@@ -88,6 +88,20 @@ describe('riksdag-incremental.yml', () => {
       const restoreKeysMatch = yaml.match(/restore-keys:\s*\|\s*\n\s*(\S+)/);
       expect(restoreKeysMatch).not.toBeNull();
       expect(restoreKeysMatch![1]).not.toContain('run_id');
+      expect(restoreKeysMatch![1]).not.toContain('run_attempt');
+    });
+
+    it('both the restore and save key carry github.run_attempt on top of github.run_id', () => {
+      // A GitHub "Re-run jobs" keeps the same run_id but bumps run_attempt. actions/cache keys can
+      // never be overwritten (a save to an existing key is a silent no-op warning), so without the
+      // attempt suffix a re-run — the documented recovery path — would restore the FIRST attempt's
+      // cache, spend more against it, and then fail to save that new work at all.
+      const keyLines = [...yaml.matchAll(/^\s+key: (.+)$/gm)].map((m) => m[1]!);
+      expect(keyLines.length).toBeGreaterThanOrEqual(2); // restore's key and save's key
+      for (const key of keyLines) {
+        expect(key).toContain('${{ github.run_id }}');
+        expect(key).toContain('${{ github.run_attempt }}');
+      }
     });
 
     it('the pipeline step has a timeout-minutes smaller than the job total', () => {

@@ -143,7 +143,6 @@ try {
         `${s.tokens} tokens, $${s.cost_usd.toFixed(4)}`,
     );
     if (outcome.report) console.log('\n' + formatAgreementReport(outcome.report));
-    if (s.status === 'complete' && s.error) console.error(s.error);
     if (s.status !== 'complete') {
       console.error(s.error);
       process.exitCode = 1;

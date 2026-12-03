@@ -86,9 +86,13 @@ jobs:
       # docs/riksdag-linking.md, "Recovery", for the full scope rationale. The restore/save key never
       # includes `github.run_id`: every tool's own cache is content-addressed (judge kind, model,
       # template version, prompt), never keyed by the run name, so a DIFFERENT run id still hits the
-      # same cache entries. Only the SAVE key carries `github.run_id` (so every run still gets its own
-      # fresh snapshot to save over); `restore-keys` matches by the term prefix alone, picking the most
-      # recent save regardless of which run made it.
+      # same cache entries. The save key DOES include `github.run_attempt` on top of `run_id`: a
+      # GitHub "Re-run jobs" keeps the same `run_id` but bumps `run_attempt`, and an actions/cache key
+      # can never be overwritten (a save to an existing key is a silent no-op warning) — without the
+      # attempt suffix, a re-run (the documented recovery path) would restore attempt 1's cache,
+      # spend more against it, and then fail to save that new work at all. `restore-keys` matches by
+      # the bare term prefix (no run id or attempt), so it still falls back to the latest available
+      # save regardless of which run or attempt made it.
       - name: Restore recovery caches
         uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
@@ -99,7 +103,7 @@ jobs:
             tools/out/score-cache
             tools/out/sfsr-cache
             tools/out/sfs-store
-          key: riksdag-incremental-2022-2026-${{ github.run_id }}
+          key: riksdag-incremental-2022-2026-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             riksdag-incremental-2022-2026-
 
@@ -163,4 +167,4 @@ jobs:
             tools/out/score-cache
             tools/out/sfsr-cache
             tools/out/sfs-store
-          key: riksdag-incremental-2022-2026-${{ github.run_id }}
+          key: riksdag-incremental-2022-2026-${{ github.run_id }}-${{ github.run_attempt }}

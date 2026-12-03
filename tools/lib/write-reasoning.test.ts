@@ -952,9 +952,79 @@ describe('recovery (hemsida-4np.21.9)', () => {
     expect(cachedTextAt('b')).toBe(okText);
   });
 
+  it('two invocations sharing a disk cache dir: capped after N of M jobs, the next sends exactly M-N', async () => {
+    const dir = mkdtempSync(resolve(tmpdir(), 'write-reasoning-recovery-cap-'));
+    dirs.push(dir);
+    const cachePath = (k: string) => resolve(dir, `${k}.json`);
+    const cachedTextAt = (k: string): string | undefined =>
+      existsSync(cachePath(k))
+        ? reasoningSchema.parse(JSON.parse(readFileSync(cachePath(k), 'utf8'))).reasoning
+        : undefined;
+    const writeCacheAt = (k: string, reasoning: string): void => {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(cachePath(k), JSON.stringify({ reasoning }));
+    };
+    const uncachedOf = (all: readonly ReasoningJob[]) =>
+      all.filter((j) => !isReasoningCached(cachedTextAt(j.key), j));
+
+    // Equal-length keys ('n1'/'n2'/'n3') keep every job's prompt the same length, so
+    // estimateReasoningCostUsd (the budget guard's pre-send estimate) is identical for all three —
+    // and the judge below reports that SAME estimate back as its real cost_usd, so the guard's
+    // running total is exact, not approximate, making the cap arithmetic below exact too.
+    const jobs = [job('n1'), job('n2'), job('n3')];
+    const estimate = (j: ReasoningJob) =>
+      estimateReasoningCostUsd(j.model, j.prompt, j.instructions);
+    const [e1, e2, e3] = jobs.map(estimate);
+    // Stops after sending 2 of 3: the cap sits exactly between the running total after 2 sends
+    // (e1 + e2) and what sending the 3rd would cost (+ e3).
+    const cap = e1! + e2! + e3! / 2;
+    let calls = 0;
+    const judge = {
+      kind: 'api',
+      write: async (prompt: string) => {
+        calls++;
+        const j = jobs.find((j) => j.prompt === prompt)!;
+        return { reasoning: okText, cost_usd: estimate(j) };
+      },
+    };
+
+    const s1 = await runReasoningJobs(uncachedOf(jobs), {
+      judge,
+      writeCache: writeCacheAt,
+      maxCostUsd: cap,
+      concurrency: 1,
+    });
+    expect(s1.status).toBe('budget_exceeded');
+    expect(s1.sent).toBe(2);
+    expect(calls).toBe(2);
+    expect(cachedTextAt('n1')).toBe(okText);
+    expect(cachedTextAt('n2')).toBe(okText);
+    expect(cachedTextAt('n3')).toBeUndefined();
+
+    // Second invocation: a fresh judge (standing in for a new workflow run), SAME disk cache dir,
+    // ample budget. Only the still-missing job is sent; the 2 already-written ones cost nothing.
+    calls = 0;
+    const rerunJobs = uncachedOf(jobs);
+    expect(rerunJobs.map((j) => j.key)).toEqual(['n3']);
+    const s2 = await runReasoningJobs(rerunJobs, {
+      judge,
+      writeCache: writeCacheAt,
+      maxCostUsd: 1000,
+      concurrency: 1,
+    });
+    expect(s2.status).toBe('complete');
+    expect(s2.sent).toBe(1); // exactly M-N: the 2 already-written jobs cost 0 new requests.
+    expect(calls).toBe(1);
+    expect(cachedTextAt('n3')).toBe(okText);
+  });
+
   it('reasoningKey has no run-name parameter at all, so it cannot fold a run name into the cache key', () => {
-    // reasoningKey(kind, model, prompt, instructions) — the same four inputs, called from two
-    // logically different runs (same window, different GITHUB_RUN_ID), always give the same key.
+    // reasoningKey(kind, model, prompt, instructions = REASONING_INSTRUCTIONS) takes exactly these
+    // 4 inputs (`.length` is 3 because `instructions` has a default) — there is no extra slot for a
+    // run name/id to ever leak into, unlike a hypothetical reasoningKey(..., runName). The
+    // determinism check below is real coverage because of that arity: it is only safe to assert
+    // "always the same key" BECAUSE there is nothing else the call could vary by.
+    expect(reasoningKey.length).toBe(3);
     const prompt = 'Löfte: T\nD\n\nDokument:\n1. proposition, 2026-03-17: "X".';
     const instructions = reasoningInstructions([item]);
     expect(reasoningKey('api', 'm', prompt, instructions)).toBe(

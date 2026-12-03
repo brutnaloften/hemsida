@@ -493,8 +493,11 @@ describe('recovery (hemsida-4np.21.9)', () => {
   });
 
   it('judgeKey has no run-name parameter at all, so it cannot fold a run name into the cache key', () => {
-    // judgeKey(kind, model, prompt, instructions) — the same four inputs, called from two logically
-    // different runs (same window, different GITHUB_RUN_ID), always give the same key.
+    // judgeKey(kind, model, prompt, instructions) takes exactly these 4 inputs — there is no 5th
+    // slot for a run name/id to ever leak into, unlike a hypothetical judgeKey(..., runName). The
+    // determinism check below is real coverage because of that arity: it is only safe to assert
+    // "always the same key" BECAUSE there is nothing else the call could vary by.
+    expect(judgeKey.length).toBe(4);
     const prompt = 'LAG\nRubrik: Lag om skärpta straff\nTitel: Skärpta straff';
     expect(judgeKey('fake', 'fake', prompt, SFS_JUDGE_INSTRUCTIONS)).toBe(
       judgeKey('fake', 'fake', prompt, SFS_JUDGE_INSTRUCTIONS),
