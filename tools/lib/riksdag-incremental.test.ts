@@ -7,6 +7,7 @@ import {
   DEFAULT_MAX_COST_USD,
   promiseIdsWithNewPropPairs,
   resolveMaxCostUsd,
+  shouldOpenPr,
   windowStart,
 } from './riksdag-incremental.ts';
 
@@ -115,6 +116,24 @@ describe('promiseIdsWithNewPropPairs', () => {
   });
 });
 
+describe('shouldOpenPr', () => {
+  // Regression test: an earlier revision of this pipeline opened a PR only when a promise changed,
+  // dropping PR #311's "or the watermark advanced" half of the gate — which would leave the scored
+  // window growing forever on any run that found nothing to judge.
+  it('opens a PR when a promise changed, regardless of the watermark', () => {
+    expect(shouldOpenPr({ promiseChanged: true, watermarkAdvanced: false })).toBe(true);
+    expect(shouldOpenPr({ promiseChanged: true, watermarkAdvanced: true })).toBe(true);
+  });
+
+  it('opens a PR when the watermark advanced, even with zero promise changes', () => {
+    expect(shouldOpenPr({ promiseChanged: false, watermarkAdvanced: true })).toBe(true);
+  });
+
+  it('opens no PR when neither happened (a fetchedAt-only bump is never worth one)', () => {
+    expect(shouldOpenPr({ promiseChanged: false, watermarkAdvanced: false })).toBe(false);
+  });
+});
+
 describe('windowStart', () => {
   it('subtracts the ingest lookback (14 days) from the previous watermark', () => {
     expect(windowStart('2026-12-01')).toBe('2026-11-17');
@@ -136,7 +155,8 @@ describe('buildPrTitle / buildPrBody', () => {
       windowEnd: '2026-12-01',
       previousWatermark: '2026-12-01',
       documentsIngested: 7,
-      pairsJudged: 3,
+      linkPairsJudged: 3,
+      sfsPairsJudged: 1,
       transitions: [{ id: 'tido-example', from: 'unassessed', to: 'in_progress' }],
       spend: [
         { step: 'link-pairs', cost_usd: 1.2345 },
@@ -147,6 +167,8 @@ describe('buildPrTitle / buildPrBody', () => {
     });
     expect(body).toContain('hemsida-4np.21.8');
     expect(body).toContain('tido-example`: unassessed → in_progress');
+    expect(body).toContain('link-pairs judged (promise/document): 3');
+    expect(body).toContain('judge-sfs judged (promise/law): 1');
     expect(body).toContain('link-pairs: $1.2345');
     expect(body).toContain('Total: $1.7345 of a $20.00 cap');
     expect(body).toContain('code-reviewer');
@@ -161,7 +183,8 @@ describe('buildPrTitle / buildPrBody', () => {
       windowEnd: '2026-12-01',
       previousWatermark: '2026-12-01',
       documentsIngested: 0,
-      pairsJudged: 0,
+      linkPairsJudged: 0,
+      sfsPairsJudged: 0,
       transitions: [],
       spend: [],
       capUsd: 20,

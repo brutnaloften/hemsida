@@ -83,6 +83,7 @@ import {
   buildPrBody,
   buildPrTitle,
   promiseIdsWithNewPropPairs,
+  shouldOpenPr,
   windowStart,
 } from './lib/riksdag-incremental.ts';
 
@@ -195,6 +196,35 @@ function abortOnBadSummary(summary: StepSummary, step: string, runName: string):
         '— aborting before any commit or PR. A later run can pick this back up from the caches.',
     );
   }
+}
+/**
+ * Runs a billed step (`node ...args`) and always reads/prints its `--summary-out` afterwards, even
+ * when the subprocess itself exits non-zero (link.ts/judge-sfs.ts/write-reasoning.ts exit 1 on a
+ * non-`complete` status via `execFileSync`, which throws BEFORE a plain `readSummary` call after it
+ * would ever run — the summary file itself is still written, in the sub-tool's own try/finally, so
+ * this catches that exact case instead of silently losing the spend visibility on abort).
+ */
+function runBilled(
+  args: string[],
+  summaryPath: string,
+  step: string,
+  runName: string,
+): StepSummary {
+  try {
+    run('node', args);
+  } catch (err) {
+    if (existsSync(summaryPath)) {
+      const summary = readSummary(summaryPath, step);
+      throw new Error(
+        `${step} run ${runName} failed (status "${summary.status}", spent $${summary.cost_usd.toFixed(4)}): ` +
+          `${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+    throw err;
+  }
+  const summary = readSummary(summaryPath, step);
+  abortOnBadSummary(summary, step, runName);
+  return summary;
 }
 
 // --- 1. Already an open PR for this pipeline? Spend nothing. -----------------------------------
@@ -337,27 +367,30 @@ const generatedLinkConfigPath = resolve(generatedConfigDir, `${linkRunName}-link
 writeFileSync(generatedLinkConfigPath, JSON.stringify(generatedLinkConfig, null, 2));
 
 const linkSummaryPath = resolve(scoreOutDir, `${linkRunName}-link-summary.json`);
-run('node', [
-  '--experimental-strip-types',
-  resolve(scriptRoot, 'tools/link.ts'),
-  generatedLinkConfigPath,
-  ...(fake ? [] : ciApiBilling ? ['--ci-api-billing'] : []),
-  '--max-cost',
-  String(budget.remaining()),
-  '--summary-out',
+const linkSummary = runBilled(
+  [
+    '--experimental-strip-types',
+    resolve(scriptRoot, 'tools/link.ts'),
+    generatedLinkConfigPath,
+    ...(fake ? [] : ciApiBilling ? ['--ci-api-billing'] : []),
+    '--max-cost',
+    String(budget.remaining()),
+    '--summary-out',
+    linkSummaryPath,
+    '--cache-dir',
+    resolve(scoreOutDir, 'link-cache'),
+    '--runs-dir',
+    resolve(scoreOutDir, 'link-runs'),
+    '--text-dir',
+    resolve(scoreOutDir, 'riksdag-text'),
+    '--promises-root',
+    root,
+  ],
   linkSummaryPath,
-  '--cache-dir',
-  resolve(scoreOutDir, 'link-cache'),
-  '--runs-dir',
-  resolve(scoreOutDir, 'link-runs'),
-  '--text-dir',
-  resolve(scoreOutDir, 'riksdag-text'),
-  '--promises-root',
-  root,
-]);
-const linkSummary = readSummary(linkSummaryPath, 'link-pairs');
+  'link-pairs',
+  linkRunName,
+);
 budget.record('link-pairs', linkSummary.cost_usd);
-abortOnBadSummary(linkSummary, 'link-pairs', linkRunName);
 const linkResultsPath = resolve(scoreOutDir, 'link-runs', linkRunName, 'results.json');
 const linkResults = JSON.parse(readFileSync(linkResultsPath, 'utf8')) as {
   results: { promise_id: string; document_id: string; proposed: boolean }[];
@@ -419,34 +452,39 @@ const sfsIds = promiseIdsWithNewPropPairs(
 
 const sfsRunName = `${linkRunName}-sfs`;
 let sfsResultsPath: string | undefined;
+let sfsPairsJudged = 0;
 if (sfsIds.length > 0) {
   const sfsSummaryPath = resolve(scoreOutDir, `${sfsRunName}-summary.json`);
-  run('node', [
-    '--experimental-strip-types',
-    resolve(scriptRoot, 'tools/judge-sfs.ts'),
-    '--term',
-    term,
-    '--since',
-    since,
-    '--ids',
-    sfsIds.join(','),
-    '--name',
-    sfsRunName,
-    '--judge',
-    fake ? 'fake' : 'api',
-    ...(fake ? [] : ciApiBilling ? ['--ci-api-billing'] : []),
-    '--max-cost',
-    String(budget.remaining()),
-    '--summary-out',
+  const sfsSummary = runBilled(
+    [
+      '--experimental-strip-types',
+      resolve(scriptRoot, 'tools/judge-sfs.ts'),
+      '--term',
+      term,
+      '--since',
+      since,
+      '--ids',
+      sfsIds.join(','),
+      '--name',
+      sfsRunName,
+      '--judge',
+      fake ? 'fake' : 'api',
+      ...(fake ? [] : ciApiBilling ? ['--ci-api-billing'] : []),
+      '--max-cost',
+      String(budget.remaining()),
+      '--summary-out',
+      sfsSummaryPath,
+      '--out-dir',
+      scoreOutDir,
+      '--promises-root',
+      root,
+    ],
     sfsSummaryPath,
-    '--out-dir',
-    scoreOutDir,
-    '--promises-root',
-    root,
-  ]);
-  const sfsSummary = readSummary(sfsSummaryPath, 'judge-sfs');
+    'judge-sfs',
+    sfsRunName,
+  );
   budget.record('judge-sfs', sfsSummary.cost_usd);
-  abortOnBadSummary(sfsSummary, 'judge-sfs', sfsRunName);
+  sfsPairsJudged = sfsSummary.sent + sfsSummary.cached;
   sfsResultsPath = resolve(scoreOutDir, 'sfs-judge-runs', sfsRunName, 'results.json');
 } else {
   console.error('No promise proposed a new prop pair this run; skipping judge-sfs.');
@@ -495,26 +533,29 @@ if (!fake && touchedIds.length > 0) {
   const touchedPath = resolve(scoreOutDir, `${linkRunName}-touched.json`);
   writeFileSync(touchedPath, JSON.stringify(touchedIds));
   const reasoningSummaryPath = resolve(scoreOutDir, `${linkRunName}-reasoning-summary.json`);
-  run('node', [
-    '--experimental-strip-types',
-    resolve(scriptRoot, 'tools/write-reasoning.ts'),
-    '--run',
-    linkRunName,
-    '--term',
-    term,
-    '--ids-file',
-    touchedPath,
-    '--judge',
-    'api',
-    ...(ciApiBilling ? ['--ci-api-billing'] : []),
-    '--max-cost',
-    String(budget.remaining()),
-    '--summary-out',
+  const reasoningSummary = runBilled(
+    [
+      '--experimental-strip-types',
+      resolve(scriptRoot, 'tools/write-reasoning.ts'),
+      '--run',
+      linkRunName,
+      '--term',
+      term,
+      '--ids-file',
+      touchedPath,
+      '--judge',
+      'api',
+      ...(ciApiBilling ? ['--ci-api-billing'] : []),
+      '--max-cost',
+      String(budget.remaining()),
+      '--summary-out',
+      reasoningSummaryPath,
+    ],
     reasoningSummaryPath,
-  ]);
-  const reasoningSummary = readSummary(reasoningSummaryPath, 'write-reasoning');
+    'write-reasoning',
+    linkRunName,
+  );
   budget.record('write-reasoning', reasoningSummary.cost_usd);
-  abortOnBadSummary(reasoningSummary, 'write-reasoning', linkRunName);
   run('pnpm', ['fmt'], root);
 } else if (fake && touchedIds.length > 0) {
   console.error(
@@ -551,11 +592,17 @@ const allChanged = changedPathsAt(root, ['src/data']);
 
 assertStagingGuard(allChanged);
 
-// A run that ingests nothing new still bumps `fetchedAt`; that alone, with no promise file changed,
-// is never worth a PR (`tools/score-new-riksdag-documents.ts`, PR #311, established this gating).
+// A run that ingests nothing new still bumps `fetchedAt`; that alone, with no promise file changed
+// AND no actual advance of the watermark's `latestPeriod`, is never worth a PR
+// (`tools/score-new-riksdag-documents.ts`, PR #311). But a run that found nothing to judge still
+// needs to move `latestPeriod` forward, or the window this pipeline scores from next time never
+// grows and the site's Riksdag freshness date goes stale forever on every quiet run — so PR #311's
+// gating is "a promise changed OR the watermark period itself advanced", not "a promise changed".
 const promiseChanges = allChanged.filter((p) => p.includes('/promises/'));
-if (promiseChanges.length === 0) {
-  console.error('No promise changes; no PR to open.');
+const after = loadManifest(manifestPath).datasets[freshnessId];
+const watermarkAdvanced = Boolean(after && after.latestPeriod !== previous.latestPeriod);
+if (!shouldOpenPr({ promiseChanged: promiseChanges.length > 0, watermarkAdvanced })) {
+  console.error('No promise changes and the watermark did not advance; no PR to open.');
   try {
     gitAt(root, 'checkout', '--', 'src/data/freshness.json');
   } catch {
@@ -574,7 +621,8 @@ const body = buildPrBody({
   windowEnd: today,
   previousWatermark: previous.latestPeriod,
   documentsIngested: Object.values(store.documents).filter((d) => d.datum >= since).length,
-  pairsJudged: linkResults.results.length,
+  linkPairsJudged: linkResults.results.length,
+  sfsPairsJudged,
   transitions,
   spend,
   capUsd,

@@ -140,11 +140,30 @@ export interface PrBodyInput {
   windowEnd: string;
   previousWatermark: string;
   documentsIngested: number;
-  pairsJudged: number;
+  /** Pairs link-pairs (step 5) judged — promise/document pairs, not promises. */
+  linkPairsJudged: number;
+  /** Pairs judge-sfs (step 7) judged — promise/law pairs; 0 when it never ran. */
+  sfsPairsJudged: number;
   transitions: readonly VerdictTransition[];
   spend: readonly StepSpend[];
   capUsd: number;
   changedPaths: readonly string[];
+}
+
+/**
+ * Whether this run is worth a PR: a promise file changed, OR the freshness watermark's
+ * `latestPeriod` itself advanced (not just `fetchedAt`). Either alone is enough — a promise change
+ * always matters regardless of the watermark, and a watermark advance with zero promise changes
+ * still has to be committed, or the window this pipeline scores from next time never grows and the
+ * site's Riksdag freshness date goes stale forever on every run that finds nothing to act on
+ * (`tools/score-new-riksdag-documents.ts`, PR #311, established this — regression-tested here after
+ * an earlier revision of this pipeline dropped the watermark-advance half of the condition).
+ */
+export function shouldOpenPr(opts: {
+  promiseChanged: boolean;
+  watermarkAdvanced: boolean;
+}): boolean {
+  return opts.promiseChanged || opts.watermarkAdvanced;
 }
 
 export function buildPrTitle(input: { windowStart: string; windowEnd: string }): string {
@@ -165,7 +184,8 @@ export function buildPrBody(input: PrBodyInput): string {
     `Incremental Riksdag pipeline for ${input.term}, window ${input.windowStart}..${input.windowEnd} ` +
       `(previous watermark ${input.previousWatermark}).`,
     `- Documents ingested in this window: ${input.documentsIngested}`,
-    `- Pairs judged (link-pairs + judge-sfs): ${input.pairsJudged}`,
+    `- link-pairs judged (promise/document): ${input.linkPairsJudged}`,
+    `- judge-sfs judged (promise/law): ${input.sfsPairsJudged}`,
     '',
     input.transitions.length > 0
       ? `**Promises changed (${input.transitions.length}):**\n` +
