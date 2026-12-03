@@ -1,14 +1,24 @@
+import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import {
   buildReasoningPrompt,
+  createApiReasoningJudge,
+  createReasoningJudge,
+  estimateReasoningCostUsd,
   hasLawInForce,
+  InvalidReasoningOutput,
+  isReasoningCached,
+  parseApiReasoning,
   pinEvidenceHash,
   pinStatus,
   absenceSentences,
+  REASONING_TEMPLATE_VERSION,
   reasoningInstructions,
   reasoningKey,
   reasoningProblems,
+  runReasoningJobs,
   type ReasoningItem,
+  type ReasoningJob,
 } from './write-reasoning.ts';
 
 const item: ReasoningItem = {
@@ -28,9 +38,9 @@ describe('write-reasoning', () => {
   });
 
   it('keys on model and prompt', () => {
-    expect(reasoningKey('a', 'p')).not.toBe(reasoningKey('b', 'p'));
-    expect(reasoningKey('a', 'p')).not.toBe(reasoningKey('a', 'q'));
-    expect(reasoningKey('a', 'p')).toMatch(/^[0-9a-f]{64}$/);
+    expect(reasoningKey('k', 'a', 'p')).not.toBe(reasoningKey('k', 'b', 'p'));
+    expect(reasoningKey('k', 'a', 'p')).not.toBe(reasoningKey('k', 'a', 'q'));
+    expect(reasoningKey('k', 'a', 'p')).toMatch(/^[0-9a-f]{64}$/);
   });
 
   it('labels a betänkande as a decision only when its stage is definitive', () => {
@@ -167,9 +177,11 @@ describe('write-reasoning', () => {
     expect(prompt).toContain('Motverkar löftet');
     expect(reasoningInstructions([item])).not.toContain('Motverkar löftet');
     expect(reasoningInstructions([item, against])).toContain('Motverkar löftet');
-    expect(reasoningKey('a', 'p', reasoningInstructions([item]))).toBe(reasoningKey('a', 'p'));
-    expect(reasoningKey('a', 'p', reasoningInstructions([against]))).not.toBe(
-      reasoningKey('a', 'p'),
+    expect(reasoningKey('k', 'a', 'p', reasoningInstructions([item]))).toBe(
+      reasoningKey('k', 'a', 'p'),
+    );
+    expect(reasoningKey('k', 'a', 'p', reasoningInstructions([against]))).not.toBe(
+      reasoningKey('k', 'a', 'p'),
     );
   });
 
@@ -194,8 +206,8 @@ describe('write-reasoning', () => {
       expect(reasoningInstructions([item], 'in_progress', today)).toBe(
         reasoningInstructions([item]),
       );
-      expect(reasoningKey('a', 'p', reasoningInstructions([item], 'in_progress', today))).toBe(
-        reasoningKey('a', 'p'),
+      expect(reasoningKey('k', 'a', 'p', reasoningInstructions([item], 'in_progress', today))).toBe(
+        reasoningKey('k', 'a', 'p'),
       );
     });
 
@@ -501,5 +513,357 @@ describe('pins', () => {
     expect(pinStatus(pin, { key: 'k2', evidence: 'h2' })).toBe('stale');
     // No stored hash: cannot prove the evidence is unchanged.
     expect(pinStatus({ key: 'k1', reasoning: 'r' }, { key: 'k2', evidence: 'h1' })).toBe('stale');
+  });
+});
+
+describe('api judge and budget guard (hemsida-4np.21.6)', () => {
+  const okText = 'Regeringen lade i mars 2026 fram ett förslag om aktivitetskrav.';
+
+  it('the claude judge refuses an API key, exactly as before', () => {
+    expect(() => createReasoningJudge('claude', 'm', { ANTHROPIC_API_KEY: 'k' })).toThrow(
+      /subscription login/,
+    );
+    expect(() => createReasoningJudge('claude', 'm', {})).not.toThrow();
+  });
+
+  it('the api judge needs the ci-api-billing gate, fails before any request could be sent', () => {
+    expect(() => createReasoningJudge('api', 'm', {})).toThrow(/--ci-api-billing/);
+    expect(() =>
+      createReasoningJudge(
+        'api',
+        'm',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: false },
+      ),
+    ).toThrow(/--ci-api-billing/);
+    expect(
+      createReasoningJudge(
+        'api',
+        'claude-sonnet-5-5',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: true },
+      ).kind,
+    ).toBe('api');
+  });
+
+  it('the api judge fails fast on an unpriced model, before any request is sent', () => {
+    expect(() =>
+      createReasoningJudge(
+        'api',
+        'sonnet',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: true },
+      ),
+    ).toThrow(/no price table entry/);
+  });
+
+  it('the cache key includes the judge kind, so api and subscription texts never mix', () => {
+    expect(reasoningKey('api', 'm', 'p')).not.toBe(reasoningKey('claude', 'm', 'p'));
+  });
+
+  it('parses a forced tool-call response and reports real cost from usage', () => {
+    const r = parseApiReasoning(
+      {
+        content: [
+          { type: 'text' },
+          { type: 'tool_use', name: 'reasoning', input: { reasoning: okText } },
+        ],
+        usage: {
+          input_tokens: 100,
+          output_tokens: 50,
+          cache_read_input_tokens: 10,
+          cache_creation_input_tokens: 5,
+        },
+      },
+      'claude-sonnet-5-5',
+    );
+    expect(r.reasoning).toBe(okText);
+    // $2/$10 per MTok input/output, cache read 10%, cache write 125% of input.
+    expect(r.cost_usd).toBeCloseTo((100 * 2 + 50 * 10 + 10 * 0.2 + 5 * 2.5) / 1e6);
+  });
+
+  it('rejects a malformed api response as InvalidReasoningOutput', () => {
+    expect(() =>
+      parseApiReasoning(
+        { content: [], usage: { input_tokens: 1, output_tokens: 1 } },
+        'claude-sonnet-5-5',
+      ),
+    ).toThrow(InvalidReasoningOutput);
+  });
+
+  it('createApiReasoningJudge uses a stubbed client: same validator, real cost from usage', async () => {
+    const create = async () => ({
+      content: [{ type: 'tool_use', name: 'reasoning', input: { reasoning: okText } }],
+      usage: {
+        input_tokens: 10,
+        output_tokens: 5,
+        cache_read_input_tokens: 0,
+        cache_creation_input_tokens: 0,
+      },
+    });
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiReasoningJudge('claude-haiku-5-5', stub);
+    expect(judge.kind).toBe('api');
+    const res = await judge.write('prompt', 'instructions');
+    expect(res.reasoning).toBe(okText);
+    expect(res.cost_usd).toBeCloseTo((10 * 0.1 + 5 * 0.5) / 1e6);
+  });
+
+  it('reasoningKey keeps the exact pre-hemsida-4np.21.6 formula for the claude kind, so existing cache entries and pins stay valid', () => {
+    const model = 'claude-sonnet-5-5';
+    const prompt = 'p';
+    // No absence-ban marker, so templateVersion resolves to the plain REASONING_TEMPLATE_VERSION.
+    const instructions = 'plain instructions text';
+    const expected = createHash('sha256')
+      .update(JSON.stringify([model, REASONING_TEMPLATE_VERSION, instructions, prompt]))
+      .digest('hex');
+    expect(reasoningKey('claude', model, prompt, instructions)).toBe(expected);
+    // Same real instructions used elsewhere in this file: the kind-aware formula still matches the
+    // old one for `claude`, whichever template version they resolve to.
+    const real = reasoningInstructions([item]);
+    const expectedReal = createHash('sha256')
+      .update(JSON.stringify([model, 'v4', real, prompt]))
+      .digest('hex');
+    expect(reasoningKey('claude', model, prompt, real)).toBe(expectedReal);
+  });
+
+  const job = (key: string, model = 'test-model-not-in-price-table'): ReasoningJob => ({
+    key,
+    model,
+    prompt:
+      'Löfte: T\nD\n\nDokument:\n1. proposition, 2026-03-17: "X". Täcker hela löftet. Anteckning: ',
+    instructions: reasoningInstructions([item]),
+    designations: [],
+    lawInForce: false,
+    inquiry: false,
+    nonLegislative: false,
+  });
+
+  it('runs the existing validator/retry logic through a stubbed api judge and caches on success', async () => {
+    const cached = new Map<string, string>();
+    let calls = 0;
+    const judge = {
+      kind: 'api',
+      write: async () => {
+        calls++;
+        return { reasoning: okText, cost_usd: 0.01 };
+      },
+    };
+    const summary = await runReasoningJobs([job('a')], {
+      judge,
+      writeCache: (k, r) => cached.set(k, r),
+    });
+    expect(summary.status).toBe('complete');
+    expect(summary.sent).toBe(1);
+    expect(summary.cost_usd).toBeCloseTo(0.01);
+    expect(calls).toBe(1);
+    expect(cached.get('a')).toBe(okText);
+  });
+
+  it('retries a rejected text up to 4 times through the real validator, then gives up', async () => {
+    let calls = 0;
+    const judge = {
+      kind: 'api',
+      write: async () => {
+        calls++;
+        // Names a designation: reasoningProblems always rejects this.
+        return { reasoning: `${okText} Se SOU 2024:1.`, cost_usd: 0.01 };
+      },
+    };
+    const summary = await runReasoningJobs([job('a')], {
+      judge,
+      writeCache: () => {
+        throw new Error('must not cache a rejected text');
+      },
+    });
+    expect(calls).toBe(4);
+    expect(summary.sent).toBe(0);
+    expect(summary.skipped).toBe(1);
+    expect(summary.status).toBe('incomplete');
+  });
+
+  it("isolates one job's hard error: logs it, counts it skipped, but keeps running the others", async () => {
+    const cached = new Map<string, string>();
+    let boomCalls = 0;
+    const judge = {
+      kind: 'api',
+      write: async (prompt: string) => {
+        if (prompt.includes('BOOM')) {
+          boomCalls++;
+          throw new Error('network error');
+        }
+        return { reasoning: okText, cost_usd: 0.01 };
+      },
+    };
+    const boom: ReasoningJob = { ...job('b'), prompt: 'BOOM' };
+    const summary = await runReasoningJobs([job('a'), boom, job('c')], {
+      judge,
+      writeCache: (k, r) => cached.set(k, r),
+    });
+    // The errored job is skipped after a SINGLE failed attempt (a hard error, unlike a rejected
+    // text, is not retried) — if this ever regressed to retrying it 4 times, boomCalls would catch it.
+    expect(boomCalls).toBe(1);
+    expect(summary.sent).toBe(2);
+    expect(summary.skipped).toBe(1);
+    expect(summary.status).toBe('incomplete');
+    expect(cached.get('a')).toBe(okText);
+    expect(cached.get('c')).toBe(okText);
+    expect(cached.has('b')).toBe(false);
+  });
+
+  it('checks the budget before every attempt, including retries of the same job', async () => {
+    // Always rejected by the validator (names a designation), forcing a retry every time; each
+    // attempt's real cost equals the job's own pre-send estimate, so a cap that fits one attempt
+    // plus one more estimate (but not two full attempts) must stop before the second is sent.
+    const a = job('a');
+    const estimate = estimateReasoningCostUsd(a.model, a.prompt, a.instructions);
+    let calls = 0;
+    const judge = {
+      kind: 'api',
+      write: async () => {
+        calls++;
+        return { reasoning: `${okText} Se SOU 2024:1.`, cost_usd: estimate };
+      },
+    };
+    const summary = await runReasoningJobs([a], {
+      judge,
+      maxCostUsd: estimate * 1.9,
+      writeCache: () => {
+        throw new Error('must not cache a rejected text');
+      },
+    });
+    expect(calls).toBe(1);
+    expect(summary.status).toBe('budget_exceeded');
+    expect(summary.cost_usd).toBeCloseTo(estimate);
+  });
+
+  it('counts the real cost of a billed-but-invalid response against --max-cost, so an always-invalid judge cannot call forever for free', async () => {
+    // Regression for the gap the reviewer found: parseApiReasoning throws InvalidReasoningOutput
+    // before earlier code computed cost, so a judge that never returns a valid tool call was free
+    // from the budget guard's perspective and could run unboundedly.
+    const a = job('a');
+    const estimate = estimateReasoningCostUsd(a.model, a.prompt, a.instructions);
+    let calls = 0;
+    const judge = {
+      kind: 'api',
+      write: async () => {
+        calls++;
+        // Always invalid output, but still billed for its (real) usage, like a truncated tool call.
+        throw new InvalidReasoningOutput('api: no valid reasoning text', estimate);
+      },
+    };
+    const summary = await runReasoningJobs([a], {
+      judge,
+      maxCostUsd: estimate * 2.5, // room for 2 billed-but-invalid attempts, not 3
+      writeCache: () => {
+        throw new Error('must not cache anything');
+      },
+    });
+    expect(calls).toBe(2);
+    expect(summary.status).toBe('budget_exceeded');
+    expect(summary.cost_usd).toBeCloseTo(estimate * 2);
+  });
+
+  it('accumulates spend from real usage and stops exactly at --max-cost, never sending the (N+1)th request', async () => {
+    let calls = 0;
+    const spends: number[] = [];
+    const judge = {
+      kind: 'api',
+      write: async () => {
+        calls++;
+        return { reasoning: okText, cost_usd: 1 };
+      },
+    };
+    const summary = await runReasoningJobs([job('a'), job('b'), job('c')], {
+      judge,
+      concurrency: 1,
+      maxCostUsd: 2,
+      writeCache: () => {},
+      onSpend: (c) => spends.push(c),
+    });
+    // a and b are sent (cost $1 each, exactly the $2 cap); c's request never fires.
+    expect(calls).toBe(2);
+    expect(summary.sent).toBe(2);
+    expect(summary.status).toBe('budget_exceeded');
+    expect(summary.error).toMatch(/budget_exceeded/);
+    expect(spends).toEqual([1, 2]);
+  });
+
+  it('--max-cost also bounds the claude judge (no real per-call cost): the pre-send estimate stands in as spend', async () => {
+    let calls = 0;
+    const judge = {
+      kind: 'claude',
+      write: async () => {
+        calls++;
+        return { reasoning: okText }; // no cost_usd: the subscription login has no per-token bill
+      },
+    };
+    const jobs = [job('a'), job('b'), job('c')];
+    const estimate = estimateReasoningCostUsd(
+      jobs[0]!.model,
+      jobs[0]!.prompt,
+      jobs[0]!.instructions,
+    );
+    const summary = await runReasoningJobs(jobs, {
+      judge,
+      concurrency: 1,
+      maxCostUsd: estimate * 2.5, // room for two jobs' estimates, not a third
+      writeCache: () => {},
+    });
+    expect(calls).toBe(2);
+    expect(summary.status).toBe('budget_exceeded');
+    expect(summary.cost_usd).toBeCloseTo(estimate * 2);
+  });
+
+  it('a second invocation sends zero requests for jobs already written to the cache, using the real production filter', async () => {
+    // Simulates an interruption: a run that only got through job 'a' before the process died (job
+    // 'b' never got a response), then a rerun. The filter is `isReasoningCached`, the exact function
+    // tools/write-reasoning.ts uses to decide what still needs a request — not a reimplementation.
+    const cache = new Map<string, string>();
+    let calls = 0;
+    const flaky = {
+      kind: 'api',
+      write: async (prompt: string) => {
+        calls++;
+        if (prompt.includes('CRASH')) throw new Error('process died mid-request');
+        return { reasoning: okText, cost_usd: 0.01 };
+      },
+    };
+    const a = job('a');
+    const crashing: ReasoningJob = { ...job('b'), prompt: 'CRASH' };
+    const cachedTextOf = (j: ReasoningJob) => cache.get(j.key);
+    const uncachedOf = (all: readonly ReasoningJob[]) =>
+      all.filter((j) => !isReasoningCached(cachedTextOf(j), j));
+
+    // First invocation: 'a' succeeds and is cached; 'b' "crashes" (its request errors, nothing cached).
+    await runReasoningJobs(uncachedOf([a, crashing]), {
+      judge: flaky,
+      writeCache: (k, r) => cache.set(k, r),
+    });
+    // a: 1 call, succeeds. b (crashing): 1 call, a hard error is not retried (unlike a rejected
+    // text), so the job is skipped after its single failed attempt and stays uncached.
+    expect(calls).toBe(2);
+    expect(cache.has('a')).toBe(true);
+    expect(cache.has('b')).toBe(false);
+
+    // Rerun with a judge that would now succeed for 'b' too: only 'b' is sent, 'a' sends nothing.
+    calls = 0;
+    const recovered = {
+      kind: 'api',
+      write: async () => {
+        calls++;
+        return { reasoning: okText, cost_usd: 0.01 };
+      },
+    };
+    const b = job('b');
+    const rerunJobs = uncachedOf([a, b]);
+    expect(rerunJobs.map((j) => j.key)).toEqual(['b']);
+    await runReasoningJobs(rerunJobs, {
+      judge: recovered,
+      writeCache: (k, r) => cache.set(k, r),
+    });
+    expect(calls).toBe(1);
+    expect(cache.get('a')).toBe(okText);
+    expect(cache.get('b')).toBe(okText);
   });
 });

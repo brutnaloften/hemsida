@@ -1,8 +1,21 @@
 /**
  * Replace the placeholder reasoning of model-set verdicts with plain Swedish.
  *   node --experimental-strip-types tools/write-reasoning.ts --run <link-run> [--term 2022-2026]
- *     [--id-prefix tido-] [--only <promise-id>] [--model claude-sonnet-5-5] [--concurrency 4]
+ *     [--id-prefix tido-] [--only <promise-id>] [--ids-file touched.json] [--model claude-sonnet-5-5]
+ *     [--judge claude|api] [--ci-api-billing] [--max-cost 15] [--concurrency 4]
  *     [--limit n] [--dry-run] [--pin <promise-id> --text <hand-written reasoning>] [--repin-stale]
+ * --judge api is billed per token (the Messages API, not the subscription login) and only runs behind
+ * tools/lib/api-billing.ts's assertCiApiBilling gate (--ci-api-billing plus env BRUTNA_CI_API_BILLING=1,
+ * env GITHUB_ACTIONS=true and ANTHROPIC_API_KEY all at once; see docs/riksdag-linking.md); without the
+ * gate it fails before any request is sent. The prompt and output validator are identical to the
+ * subscription path; only the transport/billing differs. The claude-kind cache key is UNCHANGED (it
+ * must stay so, to not invalidate the existing reasoning-cache and tools/reasoning-pins.json); only
+ * the api-kind key folds in the judge kind, which is still enough that the two never collide.
+ * --max-cost is an overall cap for this invocation, from the real
+ * cost of each response's token usage (api) or a flat estimate (claude, which has no per-token bill);
+ * the run stops with status budget_exceeded, exits non-zero, and a rerun resumes from the cache.
+ * --ids-file <file> restricts the run to the promise ids in that JSON array (e.g. apply-links
+ * --touched-out's output).
  * A hand-corrected text is kept with --pin: it is validated, stored in the cache under the promise's
  * current prompt key and recorded with that key in tools/reasoning-pins.json (committed). Every run
  * re-applies the pins whose key still matches, so a rerun reproduces the text; once the evidence
@@ -10,28 +23,33 @@
  * After a deliberate change of the instructions (every key changes) --repin-stale re-keys the pins
  * whose evidence hash (stored in the pin) is unchanged and that still pass the validator. Pins
  * without a hash get one from the first non-dry run in which their key still matches. A dry run never writes the pins file.
- * Runs through the local Claude Code login (Agent SDK), refuses an API key like the other claude tools.
+ * By default runs through the local Claude Code login (Agent SDK), refuses an API key like the other
+ * claude tools; see --judge above for the billed alternative.
  * Results are cached in tools/out/reasoning-cache by hash of model, prompt version, promise and
- * evidence, so a rerun only pays for promises whose evidence changed (a cached text that fails the
- * current validator is written again). Run `pnpm fmt` afterwards.
+ * evidence (plus judge kind, but only for --judge api; the default claude-kind key is unchanged from
+ * before this flag existed), so a rerun only pays for promises whose evidence changed (a cached text
+ * that fails the current validator is written again). Run `pnpm fmt` afterwards.
  */
-import { query } from '@anthropic-ai/claude-agent-sdk';
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { z } from 'zod';
 import { loadJson, writeJson, writeJsonAtomic } from './lib/json.ts';
 import { isRiksdagEvidence, promiseSchema } from './lib/schema.ts';
 import {
-  REASONING_JSON_SCHEMA,
   buildReasoningPrompt,
+  createReasoningJudge,
   hasLawInForce,
+  isReasoningCached,
   pinEvidenceHash,
   pinStatus,
   type Pin,
+  type ReasoningJob,
   reasoningInstructions,
   reasoningKey,
   reasoningProblems,
+  runReasoningJobs,
   reasoningSchema,
   type ReasoningItem,
 } from './lib/write-reasoning.ts';
@@ -43,6 +61,10 @@ const { values } = parseArgs({
     term: { type: 'string', default: '2022-2026' },
     'id-prefix': { type: 'string', default: '' },
     model: { type: 'string', default: 'claude-sonnet-5-5' },
+    judge: { type: 'string', default: 'claude' },
+    'ci-api-billing': { type: 'boolean', default: false },
+    'max-cost': { type: 'string' },
+    'ids-file': { type: 'string' },
     concurrency: { type: 'string', default: '4' },
     limit: { type: 'string' },
     only: { type: 'string' },
@@ -53,10 +75,9 @@ const { values } = parseArgs({
   },
 });
 if (!values.run) throw new Error('usage: write-reasoning.ts --run <link-run> [--dry-run]');
-if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN)
-  throw new Error(
-    'ANTHROPIC_API_KEY/ANTHROPIC_AUTH_TOKEN is set; unset it to use the subscription login',
-  );
+const maxCostUsd = values['max-cost'] !== undefined ? Number(values['max-cost']) : undefined;
+if (maxCostUsd !== undefined && (!Number.isFinite(maxCostUsd) || maxCostUsd <= 0))
+  throw new Error('--max-cost must be positive');
 
 type Judgement = { reason: string; stage?: 'definitive' | 'preparatory' | 'background' };
 type Row = { promise_id: string; document_id: string; judgement: Judgement };
@@ -91,10 +112,15 @@ interface Job {
 }
 const REASONED_VERDICTS: readonly string[] = ['in_progress', 'fulfilled', 'partially_fulfilled'];
 const today = new Date().toISOString().slice(0, 10);
+// Restricts the run to the touched ids apply-links --touched-out wrote (a flat JSON array of ids).
+const idsFile = values['ids-file']
+  ? new Set(z.array(z.string()).parse(loadJson(resolve(values['ids-file']!))))
+  : undefined;
 const jobs: Job[] = [];
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   if (!file.replace(/\.json$/, '').startsWith(values['id-prefix']!)) continue;
   if (values.only && file !== `${values.only}.json`) continue;
+  if (idsFile && !idsFile.has(file.replace(/\.json$/, ''))) continue;
   const rawPromise = loadJson(resolve(dir, file)) as { verdict: unknown };
   const p = promiseSchema.parse(rawPromise);
   if (p.verdict.assessedBy !== 'ai' || !REASONED_VERDICTS.includes(p.verdict.value)) continue;
@@ -139,7 +165,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     raw: rawPromise,
     prompt,
     instructions,
-    key: reasoningKey(values.model!, prompt, instructions),
+    key: reasoningKey(values.judge!, values.model!, prompt, instructions),
     designations: riksdag.map((e) => e.designation),
     lawInForce: hasLawInForce(items, today),
     inquiry,
@@ -228,77 +254,54 @@ const cachedText = (j: Job): string | undefined =>
   existsSync(cachePath(j.key))
     ? reasoningSchema.parse(JSON.parse(readFileSync(cachePath(j.key), 'utf8'))).reasoning
     : undefined;
-const usable = (j: Job): boolean => {
-  const text = cachedText(j);
-  return (
-    text !== undefined &&
-    reasoningProblems(text, j.designations, j.lawInForce, j.coverage, j.inquiry, j.nonLegislative)
-      .length === 0
-  );
-};
+const usable = (j: Job): boolean => isReasoningCached(cachedText(j), j);
 const uncached = todo.filter((j) => !usable(j));
 console.log(
-  `${todo.length} promises, ${todo.length - uncached.length} cached, ${uncached.length} to write`,
+  `${todo.length} promises, ${todo.length - uncached.length} cached, ${uncached.length} to write` +
+    (maxCostUsd !== undefined ? ` (max cost $${maxCostUsd})` : ''),
 );
 if (values['dry-run']) process.exit(0);
 
-async function write(job: Job): Promise<void> {
-  for (let attempt = 1; attempt <= 4; attempt++) {
-    for await (const message of query({
-      prompt: job.prompt,
-      options: {
-        model: values.model!,
-        settingSources: [],
-        tools: [],
-        maxTurns: 1,
-        thinking: { type: 'disabled' },
-        systemPrompt: job.instructions,
-        outputFormat: { type: 'json_schema', schema: REASONING_JSON_SCHEMA },
-      },
-    })) {
-      if (message.type !== 'result') continue;
-      if (message.subtype !== 'success' || message.is_error) {
-        throw new Error(
-          `claude: ${message.subtype} ${String((message as { result?: string }).result ?? '')}`,
-        );
-      }
-      const parsed = reasoningSchema.safeParse(message.structured_output);
-      if (!parsed.success) break;
-      const problems = reasoningProblems(
-        parsed.data.reasoning,
-        job.designations,
-        job.lawInForce,
-        job.coverage,
-        job.inquiry,
-        job.nonLegislative,
-      );
-      if (problems.length === 0) {
-        writeJsonAtomic(cachePath(job.key), parsed.data);
-        return;
-      }
-      console.error(`${job.file}: attempt ${attempt} rejected (${problems.join(', ')})`);
-      break;
-    }
-  }
-  console.error(`${job.file}: gave up, keeping the placeholder`);
-}
+// Constructed only now: a dry run needs no credentials regardless of --judge. --judge api fails here,
+// before any request is sent, unless tools/lib/api-billing.ts's assertCiApiBilling gate passes;
+// --judge claude (the default) still refuses an API key exactly as before this bead.
+const reasoningJudge = createReasoningJudge(values.judge!, values.model!, process.env, {
+  ciApiBilling: values['ci-api-billing']!,
+});
 
-let next = 0;
-let done = 0;
-await Promise.all(
-  Array.from({ length: Math.max(1, Number(values.concurrency)) }, async () => {
-    while (next < uncached.length) {
-      const job = uncached[next++]!;
-      try {
-        await write(job);
-      } catch (err) {
-        // One failed request must not lose the others; a rerun retries it.
-        console.error(`${job.file}: ${err instanceof Error ? err.message : String(err)}`);
-      }
-      if (++done % 20 === 0) console.log(`${done}/${uncached.length}`);
-    }
-  }),
+const byKey = new Map(uncached.map((j) => [j.key, j]));
+const reasoningJobs: ReasoningJob[] = uncached.map((j) => ({
+  key: j.key,
+  model: values.model!,
+  prompt: j.prompt,
+  instructions: j.instructions,
+  designations: j.designations,
+  lawInForce: j.lawInForce,
+  coverage: j.coverage,
+  inquiry: j.inquiry,
+  nonLegislative: j.nonLegislative,
+}));
+const summary = await runReasoningJobs(reasoningJobs, {
+  judge: reasoningJudge,
+  concurrency: Number(values.concurrency),
+  maxCostUsd,
+  writeCache: (key, reasoning) => {
+    const job = byKey.get(key)!;
+    writeJsonAtomic(cachePath(key), { reasoning });
+    console.error(`${job.file}: written`);
+  },
+  onProgress: (done, total) => {
+    if (done % 20 === 0 || done === total) console.log(`${done}/${total}`);
+  },
+});
+console.log(
+  `${summary.status}: sent ${summary.sent}, skipped ${summary.skipped}, cost $${summary.cost_usd.toFixed(4)}`,
 );
+if (summary.error) console.error(summary.error);
+// `incomplete` (some jobs gave up, their placeholder stays) exits 0, matching the pre-existing
+// behavior: a partial run still produced usable output and is not a CI failure. `budget_exceeded`
+// is the one status the acceptance criteria require to fail the run (distinguishable, non-zero).
+if (summary.status === 'budget_exceeded') process.exitCode = 1;
 
 let updated = 0;
 for (const job of todo) {
