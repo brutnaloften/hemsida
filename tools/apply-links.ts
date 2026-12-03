@@ -83,6 +83,9 @@ if (!values.run) throw new Error('usage: apply-links.ts --run <name> [--dry-run]
 if (values.incremental && values['allow-downgrade']) {
   throw new Error('--incremental and --allow-downgrade are mutually exclusive');
 }
+if (values['touched-out'] && !values.incremental) {
+  throw new Error('--touched-out only makes sense with --incremental');
+}
 
 type ResultRow = {
   promise_id: string;
@@ -99,10 +102,11 @@ const contradictsOverrides = loadJson(resolve(root, 'tools/contradicts-overrides
   string
 >;
 const runPairs: JudgedPair[][] = [];
-// --incremental: the first run's own min_confidence threshold is the confidence of the baseline
-// pairs synthesized from committed evidence (see applyLinksIncremental); CI gives exactly one run.
-let incrementalMinConfidence: (typeof CONFIDENCES)[number] = 'low';
-for (const [i, run] of values.run.split(',').entries()) {
+// --incremental: the confidence of the baseline pairs synthesized from committed evidence (see
+// applyLinksIncremental) is the LOWEST min_confidence threshold across all given runs — the most
+// conservative choice when several are given (CI gives exactly one).
+let incrementalMinConfidence: (typeof CONFIDENCES)[number] = 'high';
+for (const run of values.run.split(',')) {
   const results = loadJson(resolve(root, 'tools/out/link-runs', run, 'results.json')) as
     | ResultRow[]
     | { results?: ResultRow[] };
@@ -111,7 +115,12 @@ for (const [i, run] of values.run.split(',').entries()) {
   const manifest = loadJson(resolve(root, 'tools/out/link-runs', run, 'manifest.json')) as {
     config: { thresholds: { min_confidence: (typeof CONFIDENCES)[number] } };
   };
-  if (i === 0) incrementalMinConfidence = manifest.config.thresholds.min_confidence;
+  if (
+    CONFIDENCES.indexOf(manifest.config.thresholds.min_confidence) <
+    CONFIDENCES.indexOf(incrementalMinConfidence)
+  ) {
+    incrementalMinConfidence = manifest.config.thresholds.min_confidence;
+  }
   const minConfidence = CONFIDENCES.indexOf(manifest.config.thresholds.min_confidence);
   const rows = Array.isArray(results) ? results : (results.results ?? []);
   runPairs.push(
@@ -349,4 +358,4 @@ if (fulfilledRows.length > 0) {
   console.log(`\nFulfilled (law, relevance, judge confidence):\n| promise | laws |\n| --- | --- |`);
   console.log(fulfilledRows.join('\n'));
 }
-if (values['touched-out']) writeJson(resolve(values['touched-out']), touched);
+if (values['touched-out']) writeJson(resolve(values['touched-out']), touched.slice().sort());

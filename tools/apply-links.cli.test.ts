@@ -154,7 +154,9 @@ describe('apply-links CLI', () => {
     it('rejects --incremental together with --allow-downgrade', () => {
       const t = setup();
       const none = t.results('none-run', 'none');
-      expect(() => t.run([none], '--incremental', '--allow-downgrade')).toThrow();
+      expect(() => t.run([none], '--incremental', '--allow-downgrade')).toThrow(
+        /--incremental and --allow-downgrade are mutually exclusive/,
+      );
     });
 
     it('writes --touched-out with exactly the changed promise ids', () => {

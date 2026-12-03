@@ -1091,6 +1091,26 @@ describe('mergeSfsJudgementsNeverLower', () => {
       ).get('a'),
     ).toEqual(j('full', 'high', 'ny'));
   });
+
+  it('never mixes the label of one judgement with the confidence of the other (hemsida-4np.21.4 review: bug 1)', () => {
+    // A committed `full`/`medium` plus an incoming `none`/`high`: the whole incoming judgement is
+    // worse (lower label), so the committed one wins intact — never `full`/`high`, which would
+    // fabricate a confirmation nobody made.
+    expect(
+      mergeSfsJudgementsNeverLower(
+        new Map([['a', j('full', 'medium')]]),
+        new Map([['a', j('none', 'high')]]),
+      ).get('a'),
+    ).toEqual(j('full', 'medium'));
+    // Same for an incoming `partial`/`high`: still a lower label than the committed `full`, so the
+    // committed `full`/`medium` wins intact, not `full`/`high`.
+    expect(
+      mergeSfsJudgementsNeverLower(
+        new Map([['a', j('full', 'medium')]]),
+        new Map([['a', j('partial', 'high')]]),
+      ).get('a'),
+    ).toEqual(j('full', 'medium'));
+  });
 });
 
 describe('synthesizeBaselinePairs', () => {
@@ -1199,6 +1219,99 @@ describe('synthesizeBaselinePairs', () => {
       confidence: 'high',
     });
   });
+
+  it('only gives high confidence to the directive whose relevance matches the recorded verdict (hemsida-4np.21.4 review: bug 3)', () => {
+    // partially_fulfilled, via a `partial`-relevance directive (D2, high in the original judgement).
+    // D1 is a separate, `full`-relevance directive that was only ever medium confidence (unconfirmed,
+    // so it did NOT drive the verdict): it must stay at the run's threshold, not jump to high just
+    // because the promise happens to be partially_fulfilled.
+    const idocs = new Map([
+      ['D1', doc('D1', 'dir', '2023-05-01', '40')],
+      ['D2', doc('D2', 'dir', '2024-01-10', '12')],
+    ]);
+    const partiallyFulfilled = promiseSchema.parse({
+      ...base,
+      type: 'inquiry',
+      evidence: [
+        {
+          kind: 'dir',
+          dok_id: 'D1',
+          designation: 'Dir. 2025/26:40',
+          title: 'T',
+          date: '2023-05-01',
+          url: 'https://x/D1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'dir',
+          dok_id: 'D2',
+          designation: 'Dir. 2025/26:12',
+          title: 'T',
+          date: '2024-01-10',
+          url: 'https://x/D2',
+          relevance: 'partial',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'partially_fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const pairs = synthesizeBaselinePairs(partiallyFulfilled, idocs, 'low');
+    expect(pairs.find((p) => p.document_id === 'D1')).toMatchObject({
+      label: 'match',
+      confidence: 'low',
+    });
+    expect(pairs.find((p) => p.document_id === 'D2')).toMatchObject({
+      label: 'partial',
+      confidence: 'high',
+    });
+  });
+
+  it('never gives high confidence outside an inquiry promise, whatever the verdict', () => {
+    const legislativeFulfilled = promiseSchema.parse({
+      ...base,
+      type: 'legislative',
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselinePairs(legislativeFulfilled, docs, 'low')[0]).toMatchObject({
+      label: 'match',
+      confidence: 'low',
+    });
+  });
 });
 
 describe('synthesizeBaselineSfs', () => {
@@ -1224,7 +1337,7 @@ describe('synthesizeBaselineSfs', () => {
     note: null,
   };
 
-  it('gives a full law high confidence only when the verdict is already fulfilled or partially_fulfilled', () => {
+  it('gives a full law high confidence only when the verdict is fulfilled, not partially_fulfilled', () => {
     const inProgress = promiseSchema.parse({
       ...base,
       evidence: [propEvidence, sfsEvidence('full')],
@@ -1253,9 +1366,26 @@ describe('synthesizeBaselineSfs', () => {
       },
     });
     expect(synthesizeBaselineSfs(fulfilled).get('tido-x::sfs-2026-100')?.confidence).toBe('high');
+
+    // partially_fulfilled can be reached by a DIFFERENT law (a sibling weaker/undated one, or this
+    // law simply being non-full elsewhere): a full-relevance law here must not be assumed to be the
+    // one that earned it, so it stays medium (hemsida-4np.21.4 review: bug 2).
+    const partiallyFulfilled = promiseSchema.parse({
+      ...inProgress,
+      verdict: {
+        value: 'partially_fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselineSfs(partiallyFulfilled).get('tido-x::sfs-2026-100')?.confidence).toBe(
+      'medium',
+    );
   });
 
-  it('carries the note over for a partial law', () => {
+  it('carries the note over for a non-full law, synthesized as the more conservative "weaker"', () => {
     const partial = promiseSchema.parse({
       ...base,
       evidence: [sfsEvidence('partial', 'Saknar en del.')],
@@ -1267,9 +1397,11 @@ describe('synthesizeBaselineSfs', () => {
         history: [],
       },
     });
+    // The evidence schema does not keep the partial/weaker distinction; `weaker` is the safe guess
+    // (it only ever adds blocking of `fulfilled`, never removes it).
     expect(synthesizeBaselineSfs(partial).get('tido-x::sfs-2026-100')).toEqual({
-      label: 'partial',
-      confidence: 'high',
+      label: 'weaker',
+      confidence: 'medium',
       missing_sv: 'Saknar en del.',
     });
   });
@@ -1546,6 +1678,132 @@ describe('applyLinksIncremental', () => {
       'low',
     );
     expect(r?.verdict.value ?? 'in_progress').toBe('in_progress');
+  });
+
+  it('never promotes partially_fulfilled to fulfilled from an unconfirmed full law (hemsida-4np.21.4 review: bug 2)', () => {
+    // partially_fulfilled because of a weaker law, PLUS a separate full law that was never
+    // confirmed at high confidence (it did not drive the verdict). An unrelated new pair this run
+    // must not let the full law's synthesized confidence jump to high.
+    const laws2 = {
+      ...laws,
+      'sfs-2026-101': { sfs: '2026:101', title: 'Lag (2026:101) om Y', ikraft: '2026-07-01' },
+    };
+    const partiallyFulfilled = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-101',
+          designation: 'SFS 2026:101',
+          title: 'Lag (2026:101) om Y',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'partial',
+          note: 'Reglerna gäller bara en del.',
+        },
+      ],
+      verdict: {
+        value: 'partially_fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const sfs: SfsInput = {
+      laws: laws2,
+      byProp: { P1: ['sfs-2026-100', 'sfs-2026-101'] },
+      // This run only touches an unrelated document; it never re-judges either law.
+      judgements: sfsJudgements([]),
+    };
+    const r = applyLinksIncremental(
+      partiallyFulfilled,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r?.verdict.value ?? 'partially_fulfilled').toBe('partially_fulfilled');
+  });
+
+  it('never promotes a partially_fulfilled inquiry to fulfilled from an unconfirmed full directive (hemsida-4np.21.4 review: bug 3)', () => {
+    const idocs = new Map([
+      ...sdocs,
+      ['D1', doc('D1', 'dir', '2023-05-01', '40')],
+      ['D2', doc('D2', 'dir', '2024-01-10', '12')],
+    ]);
+    // partially_fulfilled via D2, a `partial`-relevance directive (judged high originally). D1 is a
+    // separate `full`-relevance directive that was only ever medium confidence (unconfirmed).
+    const partiallyFulfilledInquiry = promiseSchema.parse({
+      ...base,
+      type: 'inquiry',
+      evidence: [
+        {
+          kind: 'dir',
+          dok_id: 'D1',
+          designation: 'Dir. 2025/26:40',
+          title: 'T',
+          date: '2023-05-01',
+          url: 'https://x/D1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'dir',
+          dok_id: 'D2',
+          designation: 'Dir. 2025/26:12',
+          title: 'T',
+          date: '2024-01-10',
+          url: 'https://x/D2',
+          relevance: 'partial',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'partially_fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const r = applyLinksIncremental(
+      partiallyFulfilledInquiry,
+      // This run only touches an unrelated document; it never re-judges D1 or D2.
+      [pair('B1', { stage: 'definitive' })],
+      idocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r?.verdict.value ?? 'partially_fulfilled').toBe('partially_fulfilled');
   });
 
   it('leaves a non-ai verdict completely untouched', () => {

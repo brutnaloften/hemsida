@@ -221,11 +221,26 @@ const SFS_LABEL_RANK: Record<SfsLabel, number> = { none: 0, weaker: 1, partial: 
 const CONFIDENCE_RANK: Record<SfsJudgement['confidence'], number> = { low: 0, medium: 1, high: 2 };
 
 /**
+ * Whether judgement `a` is at least as good as `b`, compared as a WHOLE unit: the label ranks first
+ * (`full` > `partial`/`weaker` > `none`), and only a tied label falls back to confidence (`high` >
+ * `medium` > `low`). Confidence from one judgement is never paired with the label of the other — a
+ * committed `full`/`medium` is better than an incoming `none`/`high` or `partial`/`high` (the label is
+ * what was actually judged; a run that judges the SAME law less favourably never gets to keep its own,
+ * unrelated confidence).
+ */
+function sfsJudgementAtLeastAsGood(a: SfsJudgement, b: SfsJudgement): boolean {
+  const al = SFS_LABEL_RANK[a.label];
+  const bl = SFS_LABEL_RANK[b.label];
+  if (al !== bl) return al > bl;
+  return CONFIDENCE_RANK[a.confidence] >= CONFIDENCE_RANK[b.confidence];
+}
+
+/**
  * Combine a synthesized baseline of SFS judgements (see `synthesizeBaselineSfs`) with the judgements
- * of an incremental run: for a law judged in both, the better label and confidence wins (never lower,
- * `full` > `partial`/`weaker` > `none`, `high` > `medium` > `low`); a law judged in only one of the
- * two is kept as is. Used by `--incremental` so a partial run's SFS judgements can only add to, never
- * replace or drop, what the committed evidence already reflects.
+ * of an incremental run: for a law judged in both, the better JUDGEMENT wins as a whole (never a label
+ * from one mixed with the confidence of the other, see `sfsJudgementAtLeastAsGood`); a law judged in
+ * only one of the two is kept as is. Used by `--incremental` so a partial run's SFS judgements can
+ * only add to, never replace or drop, what the committed evidence already reflects.
  */
 export function mergeSfsJudgementsNeverLower(
   baseline: ReadonlyMap<string, SfsJudgement>,
@@ -234,17 +249,7 @@ export function mergeSfsJudgementsNeverLower(
   const out = new Map(baseline);
   for (const [key, inc] of incoming) {
     const prev = out.get(key);
-    if (!prev) {
-      out.set(key, inc);
-      continue;
-    }
-    const label = SFS_LABEL_RANK[inc.label] >= SFS_LABEL_RANK[prev.label] ? inc.label : prev.label;
-    const confidence =
-      CONFIDENCE_RANK[inc.confidence] >= CONFIDENCE_RANK[prev.confidence]
-        ? inc.confidence
-        : prev.confidence;
-    const missing_sv = label === inc.label ? inc.missing_sv : prev.missing_sv;
-    out.set(key, { label, confidence, missing_sv });
+    out.set(key, !prev || !sfsJudgementAtLeastAsGood(prev, inc) ? inc : prev);
   }
   return out;
 }
@@ -828,22 +833,21 @@ function applyInquiry(
  * `--incremental`: turn the Riksdag evidence already committed on `promise` into judged pairs, as if
  * an earlier run had proposed them, so `applyLinks` treats them as already decided rather than
  * recomputing from only this run's (partial) judgements. `minConfidence` (the run's `min_confidence`
- * threshold) is the synthesized confidence, EXCEPT when the promise's current verdict is already
- * `fulfilled` or `partially_fulfilled`: an inquiry promise needs a `high`-confidence directive match
- * to reach either value (see `applyInquiry`), so without this a partial run with a lower threshold
- * would read the committed directive as not confident enough and demote an already-delivered
- * promise, exactly the downgrade `--incremental` must not cause. A document no longer in `docs` is
- * left out here; `applyLinks` still keeps it (it falls back to its "not judged this run"
- * passthrough), so nothing committed is ever dropped.
+ * threshold) is the synthesized confidence for every pair EXCEPT the directive(s) that specifically
+ * drive an inquiry promise's already-recorded `fulfilled` (relevance `full`) or `partially_fulfilled`
+ * (relevance `partial`) verdict: `applyInquiry` only counts a directive match at `high` confidence, so
+ * without this a partial run with a lower threshold would read that specific directive as not
+ * confident enough and demote an already-delivered promise, exactly the downgrade `--incremental`
+ * must not cause. The exception is scoped this narrowly (inquiry only, `dir` only, relevance matching
+ * the verdict) so it never hands an unrelated document or promise type a confidence it never earned. A
+ * document no longer in `docs` is left out here; `applyLinks` still keeps it (it falls back to its
+ * "not judged this run" passthrough), so nothing committed is ever dropped.
  */
 export function synthesizeBaselinePairs(
   promise: PromiseRecord,
   docs: ReadonlyMap<string, StoreDocument>,
   minConfidence: JudgedPair['confidence'],
 ): JudgedPair[] {
-  const delivers =
-    promise.verdict.value === 'fulfilled' || promise.verdict.value === 'partially_fulfilled';
-  const confidence = delivers ? 'high' : minConfidence;
   const riksdag = promise.evidence.filter(isRiksdagEvidence).filter((e) => e.kind !== 'sfs');
   const pairs: JudgedPair[] = [];
   for (const e of riksdag) {
@@ -851,12 +855,17 @@ export function synthesizeBaselinePairs(
     if (!doc) continue;
     const label: JudgedPair['label'] =
       e.relevance === 'full' ? 'match' : e.relevance === 'partial' ? 'partial' : 'contradicts';
+    const inquiryVerdictDriver =
+      promise.type === 'inquiry' &&
+      doc.doktyp === 'dir' &&
+      ((promise.verdict.value === 'fulfilled' && e.relevance === 'full') ||
+        (promise.verdict.value === 'partially_fulfilled' && e.relevance === 'partial'));
     pairs.push({
       promise_id: promise.id,
       document_id: e.dok_id,
       label,
       stage: doc.doktyp === 'bet' ? 'definitive' : 'preparatory',
-      confidence,
+      confidence: inquiryVerdictDriver ? 'high' : minConfidence,
       proposed: true,
     });
   }
@@ -866,21 +875,25 @@ export function synthesizeBaselinePairs(
 /**
  * `--incremental`: turn the `sfs` evidence already committed on `promise` into SFS judgements, as if
  * an earlier judge run had produced them. A `full` law counts as `high` confidence only when the
- * promise's current verdict is already `fulfilled` or `partially_fulfilled` (so it already needed a
- * high-confidence full law to get there); otherwise it stays `medium`, preserving the "medium fulls
- * need confirmation" rule instead of letting an incremental run bypass it. `partial`/`weaker` laws
- * (stored as relevance `partial`, the distinction is not kept in the evidence) derive their
- * confidence the same way; their label and confidence never gate the verdict rules on their own (see
- * `sfsOutcome`), only their presence does.
+ * promise's current verdict is `fulfilled` (which, per `sfsOutcome`, requires some full law to already
+ * be high confidence and unblocked; re-reading every full-relevance law as high then cannot raise the
+ * verdict any further than it already is, so it is safe even when more than one full law is present).
+ * `partially_fulfilled` does NOT get this: it can be reached by a law other than this one (a sibling
+ * `weaker`/undated law, or a different non-full law), so a full-relevance law on a partially_fulfilled
+ * promise stays `medium` ("medium fulls need confirmation") rather than assuming it was the one that
+ * earned the verdict. A non-full law is synthesized as `weaker` rather than `partial`: the evidence
+ * schema does not keep the original `partial`/`weaker` distinction, and `weaker` is the more
+ * conservative guess (it only ever adds blocking of `fulfilled`, never removes it) — a law actually
+ * judged `partial` this run still overrides it via `mergeSfsJudgementsNeverLower` (comparing whole
+ * judgements, `full` > `partial` > `weaker`), so the guess is corrected wherever this run re-judges it.
  */
 export function synthesizeBaselineSfs(promise: PromiseRecord): Map<string, SfsJudgement> {
-  const delivers =
-    promise.verdict.value === 'fulfilled' || promise.verdict.value === 'partially_fulfilled';
+  const fulfilled = promise.verdict.value === 'fulfilled';
   const out = new Map<string, SfsJudgement>();
   for (const e of promise.evidence.filter(isRiksdagEvidence).filter((e) => e.kind === 'sfs')) {
     out.set(`${promise.id}::${e.dok_id}`, {
-      label: e.relevance === 'full' ? 'full' : 'partial',
-      confidence: delivers ? 'high' : 'medium',
+      label: e.relevance === 'full' ? 'full' : 'weaker',
+      confidence: e.relevance === 'full' && fulfilled ? 'high' : 'medium',
       missing_sv: e.note ?? '',
     });
   }
