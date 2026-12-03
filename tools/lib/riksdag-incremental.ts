@@ -166,6 +166,14 @@ export function shouldOpenPr(opts: {
   return opts.promiseChanged || opts.watermarkAdvanced;
 }
 
+// hemsida-4np.6: `buildPrTitle`/`buildPrBody` below build this pipeline's PR title/body from its
+// own run shape (window, document/pair counts, verdict transitions, per-step spend against a
+// cap). They stay here rather than moving into the shared `tools/lib/pr.ts`: other batch tools
+// (e.g. a manual backfill, a `link-pairs` run) don't share this pipeline's window/spend/transition
+// fields, so a generic "PR body from a run" helper would either take an overly generic bag of
+// strings (no real reuse) or force those other tools' run shapes to fit this one's. `pr.ts` keeps
+// the genuinely shared pieces (the git helpers, `openPrPerChange`); this module keeps the parts
+// specific to its own run.
 export function buildPrTitle(input: { windowStart: string; windowEnd: string }): string {
   return `feat(data): Riksdag incremental run ${input.windowStart}..${input.windowEnd}`;
 }
