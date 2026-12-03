@@ -158,6 +158,9 @@ function setup() {
 // execFileSync's return value on a SUCCESSFUL (exit 0) run is stdout only — and most of this
 // pipeline's own logging (readSummary, the job summary, the ::warning::/::error:: annotations) goes
 // to stderr, invisible to a success-path caller that only inspects execFileSync's return value.
+// GITHUB_STEP_SUMMARY is explicitly unset: this test itself runs inside a real GitHub Actions job
+// when CI runs it, which sets that env var for the whole job (including this spawned child) — left
+// as is, the job summary table would go to that real file instead of this test's captured output.
 function runPipeline(root: string, extraArgs: string[] = []): { status: number; output: string } {
   const result = spawnSync(
     'node',
@@ -173,7 +176,7 @@ function runPipeline(root: string, extraArgs: string[] = []): { status: number; 
       '5',
       ...extraArgs,
     ],
-    { encoding: 'utf8' },
+    { encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '' } },
   );
   return { status: result.status ?? 1, output: `${result.stdout}\n${result.stderr}` };
 }
