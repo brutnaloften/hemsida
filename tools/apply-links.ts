@@ -11,10 +11,21 @@
  *      (several judge runs, comma separated, earliest first: a later run's judgement of the same
  *       promise/law replaces the earlier one)
  *      [--sfs-overrides tools/sfs-overrides.json]]
+ *     [--incremental [--touched-out <file>]]
  * Budget promises are never touched, and a fulfilled / partially_fulfilled verdict is only recomputed
  * for legislative promises (with SFS input) and inquiry promises; elsewhere it is kept.
  * A run that would lower a fulfilled / partially_fulfilled verdict keeps it and lists it, unless
  * --allow-downgrade is given (runs only cover part of a term, so a missing judgement is not proof).
+ * --incremental: for use in CI, where only this run's judgements exist (earlier link-runs and
+ * sfs-judge-runs are local, gitignored artifacts not available there). The promise file's own
+ * committed evidence is treated as an already-judged baseline, so a run that only covers part of a
+ * term adds to that baseline instead of recomputing from (and so only reflecting) itself: existing
+ * evidence is never removed, and never downgraded in confidence or relevance (see
+ * tools/lib/apply-links.ts, `applyLinksIncremental`). Only promises with at least one pair in the
+ * given runs are touched; every other promise's file is left byte-identical. Mutually exclusive with
+ * --allow-downgrade (a plain error, since the point of --incremental is that nothing is ever lowered).
+ * --touched-out <file>: with --incremental, write the ids of every promise this run actually changed
+ * to <file> as a JSON array (for a later CI step that re-writes reasoning for just those promises).
  * Without --sfs-store and --sfs-run no SFS evidence is written and no fulfilled verdict is set.
  * Rules and limits: tools/lib/apply-links.ts. Run `pnpm fmt` afterwards.
  */
@@ -25,6 +36,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import {
   applyLinks,
+  applyLinksIncremental,
   isDowngrade,
   mergeRunPairs,
   mergeSfsResults,
@@ -62,10 +74,15 @@ const { values } = parseArgs({
     'sfs-store': { type: 'string' },
     'sfs-run': { type: 'string' },
     'sfs-overrides': { type: 'string' },
+    incremental: { type: 'boolean', default: false },
+    'touched-out': { type: 'string' },
   },
 });
 const root = resolve(values.root!);
 if (!values.run) throw new Error('usage: apply-links.ts --run <name> [--dry-run]');
+if (values.incremental && values['allow-downgrade']) {
+  throw new Error('--incremental and --allow-downgrade are mutually exclusive');
+}
 
 type ResultRow = {
   promise_id: string;
@@ -82,7 +99,10 @@ const contradictsOverrides = loadJson(resolve(root, 'tools/contradicts-overrides
   string
 >;
 const runPairs: JudgedPair[][] = [];
-for (const run of values.run.split(',')) {
+// --incremental: the first run's own min_confidence threshold is the confidence of the baseline
+// pairs synthesized from committed evidence (see applyLinksIncremental); CI gives exactly one run.
+let incrementalMinConfidence: (typeof CONFIDENCES)[number] = 'low';
+for (const [i, run] of values.run.split(',').entries()) {
   const results = loadJson(resolve(root, 'tools/out/link-runs', run, 'results.json')) as
     | ResultRow[]
     | { results?: ResultRow[] };
@@ -91,6 +111,7 @@ for (const run of values.run.split(',')) {
   const manifest = loadJson(resolve(root, 'tools/out/link-runs', run, 'manifest.json')) as {
     config: { thresholds: { min_confidence: (typeof CONFIDENCES)[number] } };
   };
+  if (i === 0) incrementalMinConfidence = manifest.config.thresholds.min_confidence;
   const minConfidence = CONFIDENCES.indexOf(manifest.config.thresholds.min_confidence);
   const rows = Array.isArray(results) ? results : (results.results ?? []);
   runPairs.push(
@@ -234,6 +255,7 @@ const baseVerdict = (file: string) => {
   }
 };
 const kept: string[] = [];
+const touched: string[] = [];
 let changed = 0;
 const counts: Record<string, number> = {};
 const fulfilledRows: string[] = [];
@@ -245,16 +267,28 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   if (!pairs) continue;
   const raw = loadJson(resolve(dir, file));
   const promise = promiseSchema.parse(raw);
-  const applied = applyLinks(
-    promise,
-    pairs,
-    docs,
-    values.today!,
-    decidedBy,
-    sfs,
-    rejectedBy.get(id) ?? new Set(),
-    dirOverrides,
-  );
+  const applied = values.incremental
+    ? applyLinksIncremental(
+        promise,
+        pairs,
+        docs,
+        values.today!,
+        decidedBy,
+        sfs,
+        rejectedBy.get(id) ?? new Set(),
+        dirOverrides,
+        incrementalMinConfidence,
+      )
+    : applyLinks(
+        promise,
+        pairs,
+        docs,
+        values.today!,
+        decidedBy,
+        sfs,
+        rejectedBy.get(id) ?? new Set(),
+        dirOverrides,
+      );
   if (!applied) continue;
   if (!values['allow-downgrade'] && isDowngrade(promise.verdict.value, applied.verdict.value)) {
     kept.push(`${id}: ${promise.verdict.value} -> ${applied.verdict.value}`);
@@ -263,6 +297,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   const verdict = rebaseVerdict(applied.verdict, baseVerdict(file), values.today!);
   const next = promiseSchema.parse({ ...(raw as object), ...applied, verdict });
   changed++;
+  touched.push(id);
   entries += applied.evidence.length - promise.evidence.length;
   if (values.list) {
     const later = /(nyare dokument|Nyare dokument)/.test(next.verdict.reasoning)
@@ -314,3 +349,4 @@ if (fulfilledRows.length > 0) {
   console.log(`\nFulfilled (law, relevance, judge confidence):\n| promise | laws |\n| --- | --- |`);
   console.log(fulfilledRows.join('\n'));
 }
+if (values['touched-out']) writeJson(resolve(values['touched-out']), touched);

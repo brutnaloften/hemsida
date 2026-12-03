@@ -118,7 +118,7 @@ function setup() {
   const verdict = () => (JSON.parse(readFileSync(file, 'utf8')) as typeof base).verdict.value;
   const results = (name: string, label: 'full' | 'none') =>
     write(`${name}.json`, { results: [judgement(label)] });
-  return { run, verdict, results };
+  return { run, verdict, results, root };
 }
 
 describe('apply-links CLI', () => {
@@ -141,5 +141,89 @@ describe('apply-links CLI', () => {
     // Reversed order: the later none wins and the downgrade is applied.
     t.run([full, none], '--allow-downgrade');
     expect(t.verdict()).toBe('in_progress');
+  });
+
+  describe('--incremental', () => {
+    it('keeps a fulfilled verdict that this run alone could not reproduce, without --allow-downgrade', () => {
+      const t = setup();
+      const none = t.results('none-run', 'none');
+      t.run([none], '--incremental');
+      expect(t.verdict()).toBe('fulfilled');
+    });
+
+    it('rejects --incremental together with --allow-downgrade', () => {
+      const t = setup();
+      const none = t.results('none-run', 'none');
+      expect(() => t.run([none], '--incremental', '--allow-downgrade')).toThrow();
+    });
+
+    it('writes --touched-out with exactly the changed promise ids', () => {
+      const t = setup();
+      const none = t.results('none-run', 'none');
+      const touchedFile = join(t.root, 'touched-out.json');
+      t.run([none], '--incremental', '--touched-out', touchedFile);
+      // The sfs-run says "none" but the law stays (never-lower merge), so nothing about the
+      // committed evidence or verdict actually changes: the promise is still touched (it had a
+      // pair this run), but the file write is a no-op (applyLinks returns null when nothing
+      // would change), so it is NOT in the touched list.
+      const touched = JSON.parse(readFileSync(touchedFile, 'utf8')) as string[];
+      expect(touched).toEqual([]);
+    });
+
+    it('lists a promise that actually changed in --touched-out', () => {
+      const root = mkdtempSync(join(tmpdir(), 'apply-links-'));
+      tmpRoots.push(root);
+      const write = (rel: string, data: unknown) => {
+        const path = join(root, rel);
+        mkdirSync(dirname(path), { recursive: true });
+        writeFileSync(path, JSON.stringify(data, null, 2));
+        return path;
+      };
+      write('tools/out/riksdag-store/2022-2026.json', {
+        version: 1,
+        term: '2022-2026',
+        cursors: {},
+        next_seq: 2,
+        documents: { P1: prop },
+      });
+      write('tools/contradicts-overrides.json', {});
+      write('tools/out/link-runs/r2/manifest.json', {
+        config: { thresholds: { min_confidence: 'medium' } },
+      });
+      write('tools/out/link-runs/r2/results.json', [
+        {
+          promise_id: 'tido-x',
+          document_id: 'P1',
+          judgement: { label: 'match', stage: 'preparatory', confidence: 'high', reason: 'r' },
+          proposed: true,
+        },
+      ]);
+      const file = write(
+        'src/data/2022-2026/promises/tido-x.json',
+        promiseSchema.parse({ ...base, evidence: [] }),
+      );
+      const touchedFile = join(root, 'touched-out.json');
+      execFileSync(
+        'node',
+        [
+          '--experimental-strip-types',
+          join(import.meta.dirname, 'apply-links.ts'),
+          '--root',
+          root,
+          '--run',
+          'r2',
+          '--today',
+          '2026-11-20',
+          '--incremental',
+          '--touched-out',
+          touchedFile,
+        ],
+        { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+      );
+      expect(JSON.parse(readFileSync(touchedFile, 'utf8'))).toEqual(['tido-x']);
+      expect((JSON.parse(readFileSync(file, 'utf8')) as typeof base).verdict.value).toBe(
+        'in_progress',
+      );
+    });
   });
 });

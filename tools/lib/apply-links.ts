@@ -217,6 +217,38 @@ export interface SfsInput {
   judgements: ReadonlyMap<string, SfsJudgement>;
 }
 
+const SFS_LABEL_RANK: Record<SfsLabel, number> = { none: 0, weaker: 1, partial: 2, full: 3 };
+const CONFIDENCE_RANK: Record<SfsJudgement['confidence'], number> = { low: 0, medium: 1, high: 2 };
+
+/**
+ * Combine a synthesized baseline of SFS judgements (see `synthesizeBaselineSfs`) with the judgements
+ * of an incremental run: for a law judged in both, the better label and confidence wins (never lower,
+ * `full` > `partial`/`weaker` > `none`, `high` > `medium` > `low`); a law judged in only one of the
+ * two is kept as is. Used by `--incremental` so a partial run's SFS judgements can only add to, never
+ * replace or drop, what the committed evidence already reflects.
+ */
+export function mergeSfsJudgementsNeverLower(
+  baseline: ReadonlyMap<string, SfsJudgement>,
+  incoming: ReadonlyMap<string, SfsJudgement>,
+): Map<string, SfsJudgement> {
+  const out = new Map(baseline);
+  for (const [key, inc] of incoming) {
+    const prev = out.get(key);
+    if (!prev) {
+      out.set(key, inc);
+      continue;
+    }
+    const label = SFS_LABEL_RANK[inc.label] >= SFS_LABEL_RANK[prev.label] ? inc.label : prev.label;
+    const confidence =
+      CONFIDENCE_RANK[inc.confidence] >= CONFIDENCE_RANK[prev.confidence]
+        ? inc.confidence
+        : prev.confidence;
+    const missing_sv = label === inc.label ? inc.missing_sv : prev.missing_sv;
+    out.set(key, { label, confidence, missing_sv });
+  }
+  return out;
+}
+
 /**
  * Judge results with overrides applied: an override replaces the label of its `promise::law` pair
  * (confidence becomes `high`, so a deliberate `full` counts) and also covers a pair the judge never saw.
@@ -790,4 +822,99 @@ function applyInquiry(
         : [...promise.verdict.history, asHistory(promise.verdict)],
     },
   };
+}
+
+/**
+ * `--incremental`: turn the Riksdag evidence already committed on `promise` into judged pairs, as if
+ * an earlier run had proposed them, so `applyLinks` treats them as already decided rather than
+ * recomputing from only this run's (partial) judgements. `minConfidence` (the run's `min_confidence`
+ * threshold) is the synthesized confidence, EXCEPT when the promise's current verdict is already
+ * `fulfilled` or `partially_fulfilled`: an inquiry promise needs a `high`-confidence directive match
+ * to reach either value (see `applyInquiry`), so without this a partial run with a lower threshold
+ * would read the committed directive as not confident enough and demote an already-delivered
+ * promise, exactly the downgrade `--incremental` must not cause. A document no longer in `docs` is
+ * left out here; `applyLinks` still keeps it (it falls back to its "not judged this run"
+ * passthrough), so nothing committed is ever dropped.
+ */
+export function synthesizeBaselinePairs(
+  promise: PromiseRecord,
+  docs: ReadonlyMap<string, StoreDocument>,
+  minConfidence: JudgedPair['confidence'],
+): JudgedPair[] {
+  const delivers =
+    promise.verdict.value === 'fulfilled' || promise.verdict.value === 'partially_fulfilled';
+  const confidence = delivers ? 'high' : minConfidence;
+  const riksdag = promise.evidence.filter(isRiksdagEvidence).filter((e) => e.kind !== 'sfs');
+  const pairs: JudgedPair[] = [];
+  for (const e of riksdag) {
+    const doc = docs.get(e.dok_id);
+    if (!doc) continue;
+    const label: JudgedPair['label'] =
+      e.relevance === 'full' ? 'match' : e.relevance === 'partial' ? 'partial' : 'contradicts';
+    pairs.push({
+      promise_id: promise.id,
+      document_id: e.dok_id,
+      label,
+      stage: doc.doktyp === 'bet' ? 'definitive' : 'preparatory',
+      confidence,
+      proposed: true,
+    });
+  }
+  return pairs;
+}
+
+/**
+ * `--incremental`: turn the `sfs` evidence already committed on `promise` into SFS judgements, as if
+ * an earlier judge run had produced them. A `full` law counts as `high` confidence only when the
+ * promise's current verdict is already `fulfilled` or `partially_fulfilled` (so it already needed a
+ * high-confidence full law to get there); otherwise it stays `medium`, preserving the "medium fulls
+ * need confirmation" rule instead of letting an incremental run bypass it. `partial`/`weaker` laws
+ * (stored as relevance `partial`, the distinction is not kept in the evidence) derive their
+ * confidence the same way; their label and confidence never gate the verdict rules on their own (see
+ * `sfsOutcome`), only their presence does.
+ */
+export function synthesizeBaselineSfs(promise: PromiseRecord): Map<string, SfsJudgement> {
+  const delivers =
+    promise.verdict.value === 'fulfilled' || promise.verdict.value === 'partially_fulfilled';
+  const out = new Map<string, SfsJudgement>();
+  for (const e of promise.evidence.filter(isRiksdagEvidence).filter((e) => e.kind === 'sfs')) {
+    out.set(`${promise.id}::${e.dok_id}`, {
+      label: e.relevance === 'full' ? 'full' : 'partial',
+      confidence: delivers ? 'high' : 'medium',
+      missing_sv: e.note ?? '',
+    });
+  }
+  return out;
+}
+
+/**
+ * `--incremental` entry point: wraps `applyLinks` so that only the pairs/judgements committed
+ * evidence does not already reflect can move a promise forward. The committed evidence (Riksdag and,
+ * for legislative promises, SFS) is synthesized as already-judged (see `synthesizeBaselinePairs` /
+ * `synthesizeBaselineSfs`) and merged with `rawPairs` / `sfs.judgements` so that nothing already
+ * committed is ever removed or downgraded: a document judged worse this run than it was before keeps
+ * its better, committed label (the dedup in `applyLinks` only ever upgrades partial to match), and an
+ * SFS law judged lower this run keeps its better, committed label and confidence (see
+ * `mergeSfsJudgementsNeverLower`). Returns null exactly when `applyLinks` would: nothing changed.
+ */
+export function applyLinksIncremental(
+  promise: PromiseRecord,
+  rawPairs: readonly JudgedPair[],
+  docs: ReadonlyMap<string, StoreDocument>,
+  today: string,
+  decidedBy: ReadonlyMap<string, readonly string[]> = new Map(),
+  sfs?: SfsInput,
+  rejected: ReadonlySet<string> = new Set(),
+  dirOverrides: readonly DirOverride[] = [],
+  minConfidence: JudgedPair['confidence'] = 'low',
+): Applied | null {
+  const baselinePairs = synthesizeBaselinePairs(promise, docs, minConfidence);
+  const pairs = [...baselinePairs, ...rawPairs];
+  const combinedSfs: SfsInput | undefined = sfs
+    ? {
+        ...sfs,
+        judgements: mergeSfsJudgementsNeverLower(synthesizeBaselineSfs(promise), sfs.judgements),
+      }
+    : sfs;
+  return applyLinks(promise, pairs, docs, today, decidedBy, combinedSfs, rejected, dirOverrides);
 }

@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { promiseSchema } from './schema.ts';
+import { isRiksdagEvidence, promiseSchema } from './schema.ts';
 import {
   applyLinks,
+  applyLinksIncremental,
   designationOf,
   evidenceFor,
   mergeRunPairs,
+  mergeSfsJudgementsNeverLower,
   isDowngrade,
   rebaseVerdict,
   selectedId,
   sfsJudgements,
+  synthesizeBaselinePairs,
+  synthesizeBaselineSfs,
   type JudgedPair,
   type SfsInput,
   type SfsLabel,
@@ -1041,5 +1045,538 @@ describe('selectedId', () => {
     expect(selectedId('a', new Set(['b']), new Set())).toBe(false);
     expect(selectedId('a', new Set(['a']), new Set(['a']))).toBe(false);
     expect(selectedId('a', new Set(), new Set(['b']))).toBe(true);
+  });
+});
+
+describe('mergeSfsJudgementsNeverLower', () => {
+  const j = (
+    label: SfsLabel,
+    confidence: 'high' | 'medium' | 'low',
+    missing_sv = '',
+  ): { label: SfsLabel; confidence: 'high' | 'medium' | 'low'; missing_sv: string } => ({
+    label,
+    confidence,
+    missing_sv,
+  });
+
+  it('keeps a law judged only in the baseline or only incoming as is', () => {
+    const merged = mergeSfsJudgementsNeverLower(
+      new Map([['a', j('full', 'high')]]),
+      new Map([['b', j('partial', 'medium')]]),
+    );
+    expect(merged.get('a')).toEqual(j('full', 'high'));
+    expect(merged.get('b')).toEqual(j('partial', 'medium'));
+  });
+
+  it('never lowers the label or the confidence for a law judged in both', () => {
+    expect(
+      mergeSfsJudgementsNeverLower(
+        new Map([['a', j('full', 'high')]]),
+        new Map([['a', j('none', 'high')]]),
+      ).get('a'),
+    ).toEqual(j('full', 'high'));
+    expect(
+      mergeSfsJudgementsNeverLower(
+        new Map([['a', j('full', 'high')]]),
+        new Map([['a', j('full', 'low')]]),
+      ).get('a'),
+    ).toEqual(j('full', 'high'));
+  });
+
+  it('takes the incoming judgement when it is better', () => {
+    expect(
+      mergeSfsJudgementsNeverLower(
+        new Map([['a', j('partial', 'medium', 'gammal')]]),
+        new Map([['a', j('full', 'high', 'ny')]]),
+      ).get('a'),
+    ).toEqual(j('full', 'high', 'ny'));
+  });
+});
+
+describe('synthesizeBaselinePairs', () => {
+  it('maps relevance back to a judged label and stage from doktyp', () => {
+    const inProgress = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'partial',
+          note: null,
+        },
+        {
+          kind: 'bet',
+          dok_id: 'B1',
+          designation: 'Bet. 2025/26:SoU18',
+          title: 'T',
+          date: '2026-05-01',
+          url: 'https://x/B1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const pairs = synthesizeBaselinePairs(inProgress, docs, 'low');
+    expect(pairs.find((p) => p.document_id === 'P1')).toMatchObject({
+      label: 'partial',
+      stage: 'preparatory',
+      confidence: 'low',
+      proposed: true,
+    });
+    expect(pairs.find((p) => p.document_id === 'B1')).toMatchObject({
+      label: 'match',
+      stage: 'definitive',
+      confidence: 'low',
+    });
+  });
+
+  it('skips evidence whose document is not in the store (applyLinks keeps it as unjudged)', () => {
+    const withGhost = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'GHOST',
+          designation: 'Prop. 2025/26:1',
+          title: 'T',
+          date: '2026-01-01',
+          url: 'https://x/g',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselinePairs(withGhost, docs, 'low')).toEqual([]);
+  });
+
+  it('synthesizes a high-confidence directive pair when the inquiry promise is already fulfilled', () => {
+    const idocs = new Map([['D1', doc('D1', 'dir', '2023-05-01', '40')]]);
+    const fulfilled = promiseSchema.parse({
+      ...base,
+      type: 'inquiry',
+      evidence: [
+        {
+          kind: 'dir',
+          dok_id: 'D1',
+          designation: 'Dir. 2025/26:40',
+          title: 'T',
+          date: '2023-05-01',
+          url: 'https://x/D1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    // The run's own threshold is low, but the synthesized baseline must stay high: a fulfilled
+    // inquiry needs a high-confidence directive match to stay fulfilled (see applyInquiry).
+    expect(synthesizeBaselinePairs(fulfilled, idocs, 'low')[0]).toMatchObject({
+      label: 'match',
+      confidence: 'high',
+    });
+  });
+});
+
+describe('synthesizeBaselineSfs', () => {
+  const sfsEvidence = (relevance: 'full' | 'partial', note: string | null = null) => ({
+    kind: 'sfs' as const,
+    dok_id: 'sfs-2026-100',
+    designation: 'SFS 2026:100',
+    title: 'Lag (2026:100) om X',
+    date: '2026-07-01',
+    url: 'https://x',
+    relevance,
+    note,
+  });
+
+  const propEvidence = {
+    kind: 'prop' as const,
+    dok_id: 'P1',
+    designation: 'Prop. 2025/26:207',
+    title: 'T',
+    date: '2026-03-17',
+    url: 'https://x/P1',
+    relevance: 'full' as const,
+    note: null,
+  };
+
+  it('gives a full law high confidence only when the verdict is already fulfilled or partially_fulfilled', () => {
+    const inProgress = promiseSchema.parse({
+      ...base,
+      evidence: [propEvidence, sfsEvidence('full')],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselineSfs(inProgress).get('tido-x::sfs-2026-100')).toEqual({
+      label: 'full',
+      confidence: 'medium',
+      missing_sv: '',
+    });
+
+    const fulfilled = promiseSchema.parse({
+      ...inProgress,
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselineSfs(fulfilled).get('tido-x::sfs-2026-100')?.confidence).toBe('high');
+  });
+
+  it('carries the note over for a partial law', () => {
+    const partial = promiseSchema.parse({
+      ...base,
+      evidence: [sfsEvidence('partial', 'Saknar en del.')],
+      verdict: {
+        value: 'partially_fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselineSfs(partial).get('tido-x::sfs-2026-100')).toEqual({
+      label: 'partial',
+      confidence: 'high',
+      missing_sv: 'Saknar en del.',
+    });
+  });
+});
+
+describe('applyLinksIncremental', () => {
+  const sdocs = new Map([...docs, ['P2', doc('P2', 'prop', '2026-04-01', '300')]]);
+  const laws = {
+    'sfs-2026-100': { sfs: '2026:100', title: 'Lag (2026:100) om X', ikraft: '2026-07-01' },
+  };
+  const today = '2026-11-10';
+
+  it('adds a new pair while keeping all previously committed evidence', () => {
+    const committed = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const r = applyLinksIncremental(
+      committed,
+      [pair('P2')],
+      sdocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    )!;
+    const ids = r.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id);
+    expect(ids).toEqual(expect.arrayContaining(['P1', 'P2']));
+    expect(ids).toHaveLength(2);
+  });
+
+  it('is a no-op when fed only the pairs already reflected in the committed evidence', () => {
+    const committed = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(
+      applyLinksIncremental(
+        committed,
+        [pair('P1')],
+        sdocs,
+        today,
+        new Map(),
+        undefined,
+        new Set(),
+        [],
+        'low',
+      ),
+    ).toBeNull();
+  });
+
+  it('is idempotent: applying the same new pair twice changes nothing the second time', () => {
+    const committed = promiseSchema.parse({
+      ...base,
+      evidence: [],
+      verdict: { value: 'unassessed', reasoning: '', date: '2026-10-01' },
+    });
+    const first = applyLinksIncremental(
+      committed,
+      [pair('P1')],
+      sdocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    )!;
+    const next = promiseSchema.parse({ ...committed, ...first });
+    expect(
+      applyLinksIncremental(
+        next,
+        [pair('P1')],
+        sdocs,
+        today,
+        new Map(),
+        undefined,
+        new Set(),
+        [],
+        'low',
+      ),
+    ).toBeNull();
+  });
+
+  it('never lowers an ai fulfilled verdict when this run only has an sfs "none" judgement for the law', () => {
+    const fulfilled = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    // This run re-judged the law as "none" (e.g. a stale/incomplete partial run) and also adds one
+    // unrelated new document pair (a bet, not a new proposition, so it never becomes pending work),
+    // so the promise is in scope for this run.
+    const sfs: SfsInput = {
+      laws,
+      byProp: { P1: ['sfs-2026-100'] },
+      judgements: sfsJudgements([
+        { id: 'tido-x::sfs-2026-100', label: 'none', confidence: 'high', missing_sv: '' },
+      ]),
+    };
+    const r = applyLinksIncremental(
+      fulfilled,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r).not.toBeNull();
+    expect(r!.verdict.value).toBe('fulfilled');
+    expect(r!.evidence.some((e) => e.kind === 'sfs' && e.dok_id === 'sfs-2026-100')).toBe(true);
+  });
+
+  it('promotes a new high-confidence full law on an in_progress promise with no other pending work', () => {
+    const inProgress = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const sfs: SfsInput = {
+      laws,
+      byProp: { P1: ['sfs-2026-100'] },
+      judgements: sfsJudgements([
+        { id: 'tido-x::sfs-2026-100', label: 'full', confidence: 'high', missing_sv: '' },
+      ]),
+    };
+    const r = applyLinksIncremental(
+      inProgress,
+      [pair('P1')],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    )!;
+    expect(r.verdict.value).toBe('fulfilled');
+  });
+
+  it('does not promote an existing medium-confidence sfs full to fulfilled on its own', () => {
+    const inProgress = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const sfs: SfsInput = {
+      laws,
+      byProp: { P1: ['sfs-2026-100'] },
+      // This run only touches an unrelated document; it never re-judges sfs-2026-100.
+      judgements: sfsJudgements([]),
+    };
+    const r = applyLinksIncremental(
+      inProgress,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r?.verdict.value ?? 'in_progress').toBe('in_progress');
+  });
+
+  it('leaves a non-ai verdict completely untouched', () => {
+    const handSet = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'OLD',
+          designation: 'Prop. 2024/25:1',
+          title: 'Hand curated',
+          date: '2025-01-01',
+          url: 'https://x/OLD',
+          relevance: 'partial',
+          note: null,
+        },
+      ],
+      verdict: { value: 'in_progress', reasoning: 'Hand review.', date: '2026-01-01' },
+    });
+    expect(
+      applyLinksIncremental(
+        handSet,
+        [pair('P1')],
+        sdocs,
+        today,
+        new Map(),
+        undefined,
+        new Set(),
+        [],
+        'low',
+      ),
+    ).toBeNull();
   });
 });
