@@ -5,8 +5,12 @@
  * describes them in words ("en proposition i mars 2026") and never repeats designations. Pure helpers;
  * tools/write-reasoning.ts does the model calls and file I/O.
  */
+import { query } from '@anthropic-ai/claude-agent-sdk';
+import type Anthropic from '@anthropic-ai/sdk';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billing.ts';
+import { createClient } from './claude.ts';
 
 export const REASONING_TEMPLATE_VERSION = 'v3';
 
@@ -345,13 +349,20 @@ export function pinStatus(
   return pin.evidence !== undefined && pin.evidence === job.evidence ? 'rekey' : 'stale';
 }
 
+/**
+ * `kind` (`claude` subscription vs `api` billed Messages API) is part of the key, so a text produced
+ * by one path never silently serves a request from the other: the prompt and validator are the same
+ * for both, but the model/transport is a real difference worth keying on, and it costs nothing to do
+ * so (unlike `judgeKey` in `tools/lib/sfs-judge.ts`, which this mirrors).
+ */
 export function reasoningKey(
+  kind: string,
   model: string,
   prompt: string,
   instructions: string = REASONING_INSTRUCTIONS,
 ): string {
   return createHash('sha256')
-    .update(JSON.stringify([model, templateVersion(instructions), instructions, prompt]))
+    .update(JSON.stringify([kind, model, templateVersion(instructions), instructions, prompt]))
     .digest('hex');
 }
 
@@ -492,4 +503,270 @@ export function reasoningProblems(
   }
   if (text.length > 600) problems.push('too long');
   return problems;
+}
+
+// ---- judges (hemsida-4np.21.6) ----
+
+/** A produced text failed schema validation; the caller retries, same as a rule violation. */
+export class InvalidReasoningOutput extends Error {}
+
+export interface ReasoningJudgeResult {
+  reasoning: string;
+  /** Real cost from token usage (the `api` judge); undefined for the free subscription login. */
+  cost_usd?: number;
+}
+export interface ReasoningJudge {
+  kind: string;
+  write(prompt: string, instructions: string): Promise<ReasoningJudgeResult>;
+}
+
+/** Agent SDK on the local Claude Code login (a subscription), not a billed API key. The original path. */
+export function createClaudeReasoningJudge(model: string): ReasoningJudge {
+  return {
+    kind: 'claude',
+    async write(prompt, instructions) {
+      for await (const message of query({
+        prompt,
+        options: {
+          model,
+          settingSources: [],
+          tools: [],
+          maxTurns: 1,
+          thinking: { type: 'disabled' },
+          systemPrompt: instructions,
+          outputFormat: { type: 'json_schema', schema: REASONING_JSON_SCHEMA },
+        },
+      })) {
+        if (message.type !== 'result') continue;
+        if (message.subtype !== 'success' || message.is_error) {
+          throw new Error(
+            `claude: ${message.subtype} ${String((message as { result?: string }).result ?? '')}`,
+          );
+        }
+        const parsed = reasoningSchema.safeParse(message.structured_output);
+        if (!parsed.success) {
+          throw new InvalidReasoningOutput(
+            `claude: structured_output does not match the schema: ${parsed.error.message}`,
+          );
+        }
+        return { reasoning: parsed.data.reasoning };
+      }
+      throw new Error('claude: query() ended without a result message');
+    },
+  };
+}
+
+/** Pull the reasoning text out of a Messages API response forced to call the `reasoning` tool. */
+export function parseApiReasoning(
+  message: {
+    content: Array<{ type: string; name?: string; input?: unknown }>;
+    usage: {
+      input_tokens: number;
+      output_tokens: number;
+      cache_read_input_tokens?: number | null;
+      cache_creation_input_tokens?: number | null;
+    };
+  },
+  model: string,
+): ReasoningJudgeResult {
+  const block = message.content.find((b) => b.type === 'tool_use' && b.name === 'reasoning');
+  const parsed = reasoningSchema.safeParse(block?.input);
+  if (!parsed.success) {
+    throw new InvalidReasoningOutput(
+      `api: no valid reasoning text in the response: ${parsed.error.message}`,
+    );
+  }
+  return { reasoning: parsed.data.reasoning, cost_usd: costUsdFromUsage(model, message.usage) };
+}
+
+/**
+ * Billed Messages API (needs ANTHROPIC_API_KEY, gated behind `assertCiApiBilling`). Same prompt and
+ * output validator as the subscription path above — only the transport and billing differ. Cost is
+ * computed from the response's real token usage at the per-model price table in `api-billing.ts`, so
+ * `--max-cost` caps real spend rather than an estimate.
+ */
+export function createApiReasoningJudge(model: string, client?: Anthropic): ReasoningJudge {
+  return {
+    kind: 'api',
+    async write(prompt, instructions) {
+      const response = await (client ??= createClient()).messages.create({
+        model,
+        max_tokens: 1024,
+        system: instructions,
+        tools: [
+          {
+            name: 'reasoning',
+            description: 'Record the written reasoning text for this verdict.',
+            input_schema: REASONING_JSON_SCHEMA as unknown as Anthropic.Tool.InputSchema,
+          },
+        ],
+        tool_choice: { type: 'tool', name: 'reasoning' },
+        messages: [{ role: 'user', content: prompt }],
+      });
+      return parseApiReasoning(response, model);
+    },
+  };
+}
+
+/**
+ * `claude` (default): the local subscription login; refuses to run with ANTHROPIC_API_KEY/
+ * ANTHROPIC_AUTH_TOKEN set, exactly as before this bead. `api`: the billed Messages API, only behind
+ * `assertCiApiBilling` (see `tools/lib/api-billing.ts` and `docs/riksdag-linking.md`), and only for a
+ * model with a price-table entry, checked before any request is sent.
+ */
+export function createReasoningJudge(
+  kind: string,
+  model: string,
+  env: Record<string, string | undefined> = process.env,
+  opts: { ciApiBilling?: boolean } = {},
+): ReasoningJudge {
+  if (kind === 'claude') {
+    if (env.ANTHROPIC_API_KEY || env.ANTHROPIC_AUTH_TOKEN) {
+      throw new Error(
+        'ANTHROPIC_API_KEY/ANTHROPIC_AUTH_TOKEN is set; unset it to use the subscription login',
+      );
+    }
+    return createClaudeReasoningJudge(model);
+  }
+  if (kind === 'api') {
+    assertCiApiBilling({ flag: opts.ciApiBilling ?? false, env });
+    // Fail fast on an unpriced model before any request is sent, so --max-cost never misses real spend.
+    priceForModel(model);
+    return createApiReasoningJudge(model);
+  }
+  throw new Error(`unknown judge kind: ${kind}`);
+}
+
+/**
+ * Flat pre-send cost estimate used only to size the budget guard before the real per-model price is
+ * known (the subscription judge has no per-token invoice at all); the `api` judge's actual spend
+ * always comes from `costUsdFromUsage` afterwards, so this only needs to be a reasonable guess, not
+ * exact. Copies the shape tuned for `tools/lib/sfs-judge.ts`'s `estimateCostUsd`.
+ */
+export const estimateReasoningCostUsd = (prompt: string, instructions: string): number =>
+  1.5 * (((prompt.length + instructions.length) / 3) * (3 / 1e6) + 400 * (15 / 1e6));
+
+export interface ReasoningJob {
+  key: string;
+  prompt: string;
+  instructions: string;
+  designations: readonly string[];
+  lawInForce: boolean;
+  coverage?: 'unconfirmed_full' | 'partial' | undefined;
+  inquiry: boolean;
+  nonLegislative: boolean;
+}
+
+export interface ReasoningRunSummary {
+  /** `incomplete`: some jobs gave up after 4 rejected attempts (not a budget or hard failure). */
+  status: 'complete' | 'incomplete' | 'budget_exceeded' | 'failed';
+  error?: string;
+  total: number;
+  sent: number;
+  skipped: number;
+  cost_usd: number;
+}
+
+/**
+ * Runs each job through the judge with a concurrency limit and an overall `--max-cost` guard,
+ * applying the SAME retry logic the subscription path has always used: up to 4 attempts, each
+ * checked with `reasoningProblems` (the existing validator), an invalid/rejected attempt is retried,
+ * and a job that still fails after 4 attempts is skipped (its placeholder stays).
+ *
+ * Per-item recovery (hemsida-4np.21.6): `writeCache` is called the moment a job's text passes the
+ * validator, before the worker moves to its next job — exactly the behaviour the current code already
+ * had (`writeJsonAtomic` right after a successful attempt). Combined with the caller only ever
+ * building `jobs` from promises whose cache entry is missing or unusable, an interrupted run loses at
+ * most the one request that was in flight: a rerun skips every job already cached and sends nothing
+ * for it. This already satisfies the resumability requirement without `tools/lib/resume.ts`'s cursor
+ * file, because the content-addressed cache IS the cursor here.
+ */
+export async function runReasoningJobs(
+  jobs: readonly ReasoningJob[],
+  opts: {
+    judge: ReasoningJudge;
+    concurrency?: number;
+    /** Overall cap for this invocation; omitted means unlimited. */
+    maxCostUsd?: number;
+    writeCache: (key: string, reasoning: string) => void;
+    onSpend?: (costUsd: number) => void;
+    onProgress?: (done: number, total: number) => void;
+  },
+): Promise<ReasoningRunSummary> {
+  const s: ReasoningRunSummary = {
+    status: 'complete',
+    total: jobs.length,
+    sent: 0,
+    skipped: 0,
+    cost_usd: 0,
+  };
+  const maxCost = opts.maxCostUsd ?? Infinity;
+  let next = 0;
+  let inflight = 0;
+  let stopped = false;
+  async function worker(): Promise<void> {
+    while (!stopped && next < jobs.length) {
+      const job = jobs[next++]!;
+      const estimate = estimateReasoningCostUsd(job.prompt, job.instructions);
+      if (s.cost_usd + inflight + estimate > maxCost) {
+        stopped = true;
+        s.status = 'budget_exceeded';
+        s.error =
+          `budget_exceeded: spent $${s.cost_usd.toFixed(4)}, next request estimated ` +
+          `$${estimate.toFixed(4)}, cap $${maxCost}; already-written texts are cached, re-run to resume`;
+        return;
+      }
+      inflight += estimate;
+      try {
+        let written = false;
+        for (let attempt = 1; attempt <= 4 && !written; attempt++) {
+          let result: ReasoningJudgeResult;
+          try {
+            result = await opts.judge.write(job.prompt, job.instructions);
+          } catch (err) {
+            if (err instanceof InvalidReasoningOutput) {
+              console.error(`attempt ${attempt} produced invalid output: ${err.message}`);
+              continue;
+            }
+            throw err;
+          }
+          s.cost_usd += result.cost_usd ?? 0;
+          opts.onSpend?.(s.cost_usd);
+          const problems = reasoningProblems(
+            result.reasoning,
+            job.designations,
+            job.lawInForce,
+            job.coverage,
+            job.inquiry,
+            job.nonLegislative,
+          );
+          if (problems.length === 0) {
+            opts.writeCache(job.key, result.reasoning);
+            written = true;
+            s.sent++;
+          } else {
+            console.error(`attempt ${attempt} rejected (${problems.join(', ')})`);
+          }
+        }
+        if (!written) {
+          s.skipped++;
+          console.error('gave up, keeping the placeholder');
+        }
+        opts.onProgress?.(s.sent + s.skipped, s.total);
+      } catch (err) {
+        stopped = true;
+        s.status = 'failed';
+        s.error = err instanceof Error ? err.message : String(err);
+      } finally {
+        inflight -= estimate;
+      }
+    }
+  }
+  const n = Math.max(1, Math.min(opts.concurrency ?? 4, jobs.length || 1));
+  await Promise.all(Array.from({ length: n }, () => worker()));
+  if (s.skipped > 0 && s.status === 'complete') {
+    s.status = 'incomplete';
+    s.error = `${s.skipped} job(s) gave up after 4 rejected attempts; their placeholder stays`;
+  }
+  return s;
 }
