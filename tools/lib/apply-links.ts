@@ -839,16 +839,28 @@ function applyInquiry(
  * without this a partial run with a lower threshold would read that specific directive as not
  * confident enough and demote an already-delivered promise, exactly the downgrade `--incremental`
  * must not cause. The exception is scoped this narrowly (inquiry only, `dir` only, relevance matching
- * the verdict) so it never hands an unrelated document or promise type a confidence it never earned. A
- * document no longer in `docs` is left out here; `applyLinks` still keeps it (it falls back to its
- * "not judged this run" passthrough), so nothing committed is ever dropped.
+ * the verdict) so it never hands an unrelated document or promise type a confidence it never earned.
+ *
+ * Only `dir`/`sou`/`ds`/`prop`/`bet` evidence is turned into a pair — the kinds `applyLinks`'s own
+ * pair-to-evidence pipeline (`byDoc`) can produce. `skr` and `mot` entries are hand-curated (a `skr`
+ * is a regeringsskrivelse added by hand for an `other_action` promise, filed under doktyp `prop` in
+ * the store but never a pair there: `isSkrivelse` excludes it from `byDoc`) and left out of synthesis
+ * entirely; synthesizing one would mark its document "judged this run" and then have it filtered out
+ * by that same exclusion, permanently dropping committed evidence `applyLinks` was never going to
+ * revise anyway. They are unaffected either way: `applyLinks` already keeps anything not judged this
+ * run via its "unjudged" passthrough, same as a document no longer in `docs`, left out here for the
+ * same reason — nothing committed is ever dropped.
  */
+const PAIRABLE_KINDS: ReadonlySet<string> = new Set(['dir', 'sou', 'ds', 'prop', 'bet']);
+
 export function synthesizeBaselinePairs(
   promise: PromiseRecord,
   docs: ReadonlyMap<string, StoreDocument>,
   minConfidence: JudgedPair['confidence'],
 ): JudgedPair[] {
-  const riksdag = promise.evidence.filter(isRiksdagEvidence).filter((e) => e.kind !== 'sfs');
+  const riksdag = promise.evidence
+    .filter(isRiksdagEvidence)
+    .filter((e) => PAIRABLE_KINDS.has(e.kind));
   const pairs: JudgedPair[] = [];
   for (const e of riksdag) {
     const doc = docs.get(e.dok_id);
@@ -881,18 +893,26 @@ export function synthesizeBaselinePairs(
  * `partially_fulfilled` does NOT get this: it can be reached by a law other than this one (a sibling
  * `weaker`/undated law, or a different non-full law), so a full-relevance law on a partially_fulfilled
  * promise stays `medium` ("medium fulls need confirmation") rather than assuming it was the one that
- * earned the verdict. A non-full law is synthesized as `weaker` rather than `partial`: the evidence
- * schema does not keep the original `partial`/`weaker` distinction, and `weaker` is the more
- * conservative guess (it only ever adds blocking of `fulfilled`, never removes it) — a law actually
- * judged `partial` this run still overrides it via `mergeSfsJudgementsNeverLower` (comparing whole
- * judgements, `full` > `partial` > `weaker`), so the guess is corrected wherever this run re-judges it.
+ * earned the verdict.
+ *
+ * A non-full law is synthesized as `partial` when the promise is already `fulfilled`, `weaker`
+ * otherwise. The evidence schema does not keep the original `partial`/`weaker` distinction, and
+ * `weaker` blocks `fulfilled` (`sfsOutcome`'s `blocked`) while `partial` does not — so guessing
+ * `weaker` on an already-`fulfilled` promise is self-contradictory (a `weaker` law could never have
+ * coexisted with `fulfilled` in the first place) and would wrongly recompute it down to
+ * `partially_fulfilled`, which then trips the downgrade guard and makes the CLI skip the whole
+ * promise, silently dropping this run's new evidence for it too. Guessing `partial` there is safe:
+ * `fulfilled` only needed a law to be full and high confidence, not this non-full one. Away from
+ * `fulfilled`, `weaker` is the conservative guess (it only ever adds blocking, never removes it); a
+ * law actually judged `partial`/`full` this run still overrides either guess via
+ * `mergeSfsJudgementsNeverLower` (comparing whole judgements, `full` > `partial` > `weaker`).
  */
 export function synthesizeBaselineSfs(promise: PromiseRecord): Map<string, SfsJudgement> {
   const fulfilled = promise.verdict.value === 'fulfilled';
   const out = new Map<string, SfsJudgement>();
   for (const e of promise.evidence.filter(isRiksdagEvidence).filter((e) => e.kind === 'sfs')) {
     out.set(`${promise.id}::${e.dok_id}`, {
-      label: e.relevance === 'full' ? 'full' : 'weaker',
+      label: e.relevance === 'full' ? 'full' : fulfilled ? 'partial' : 'weaker',
       confidence: e.relevance === 'full' && fulfilled ? 'high' : 'medium',
       missing_sv: e.note ?? '',
     });
@@ -908,7 +928,15 @@ export function synthesizeBaselineSfs(promise: PromiseRecord): Map<string, SfsJu
  * committed is ever removed or downgraded: a document judged worse this run than it was before keeps
  * its better, committed label (the dedup in `applyLinks` only ever upgrades partial to match), and an
  * SFS law judged lower this run keeps its better, committed label and confidence (see
- * `mergeSfsJudgementsNeverLower`). Returns null exactly when `applyLinks` would: nothing changed.
+ * `mergeSfsJudgementsNeverLower`).
+ *
+ * `applyLinks` rebuilds the `sfs` evidence entirely from `outcome.laws` (laws reached through the
+ * SFS store's CURRENT `byProp` mapping), not from `existingSfs`; a law whose committed evidence this
+ * run's SFS store no longer links to a proposition (the store regenerated without that mapping, not a
+ * rejection or a worse judgement) would otherwise just vanish from the result. `--incremental` must
+ * never drop committed evidence, so any committed `sfs` entry missing from the result and not on the
+ * rejection list is carried through unchanged, re-sorted in among the result's Riksdag evidence.
+ * Returns null exactly when `applyLinks` would and nothing is carried through: nothing changed.
  */
 export function applyLinksIncremental(
   promise: PromiseRecord,
@@ -929,5 +957,30 @@ export function applyLinksIncremental(
         judgements: mergeSfsJudgementsNeverLower(synthesizeBaselineSfs(promise), sfs.judgements),
       }
     : sfs;
-  return applyLinks(promise, pairs, docs, today, decidedBy, combinedSfs, rejected, dirOverrides);
+  const result = applyLinks(
+    promise,
+    pairs,
+    docs,
+    today,
+    decidedBy,
+    combinedSfs,
+    rejected,
+    dirOverrides,
+  );
+  if (!result || !sfs) return result;
+  const resultSfsIds = new Set(
+    result.evidence
+      .filter(isRiksdagEvidence)
+      .filter((e) => e.kind === 'sfs')
+      .map((e) => e.dok_id),
+  );
+  const droppedSfs = promise.evidence
+    .filter(isRiksdagEvidence)
+    .filter((e) => e.kind === 'sfs' && !resultSfsIds.has(e.dok_id) && !rejected.has(e.dok_id));
+  if (droppedSfs.length === 0) return result;
+  const otherEvidence = result.evidence.filter((e) => !isRiksdagEvidence(e));
+  const riksdag = [...result.evidence.filter(isRiksdagEvidence), ...droppedSfs].sort(
+    (a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id),
+  );
+  return { ...result, evidence: [...otherEvidence, ...riksdag] };
 }
