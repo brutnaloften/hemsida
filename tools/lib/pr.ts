@@ -1,9 +1,15 @@
 /**
- * Open one PR per change.
+ * Git helpers for tools that produce a PR from their output, plus `openPrPerChange`, a helper for
+ * the narrower case where each change really does need its own branch, commit and PR so reviewers
+ * can merge or reject them independently.
  *
- * Each change gets its own branch, commit and PR so reviewers can merge or
- * reject them independently. A failure on one PR is logged and the loop
- * continues with the rest.
+ * This is not the project's default PR shape. Per AGENTS.md ("Data changes") and how
+ * `tools/riksdag-incremental.ts` works, a tool run normally produces one PR per run/batch — e.g. a
+ * whole scoring or linking pass, with every promise it touched listed in the PR body — reviewed by
+ * `code-reviewer` rounds until approved, not one PR per individual promise or verdict change.
+ * `openPrPerChange` is still useful when a change is genuinely independent of the others (e.g. one
+ * change per source document), but most new tooling should build a single commit/PR for the whole
+ * run instead of looping this helper over promises.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -82,6 +88,11 @@ export interface PrSummary {
   failed: number;
 }
 
+/**
+ * Open one PR per change in `changes`. Use this only when each change is independently
+ * mergeable/rejectable (see the module doc comment above) — most tools should instead stage one
+ * commit for the whole run and open a single PR for it.
+ */
 export function openPrPerChange<C>(
   changes: C[],
   spec: PrSpec<C>,
