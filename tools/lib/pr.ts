@@ -10,14 +10,55 @@ import { execFileSync } from 'node:child_process';
 
 const REPO_ROOT = new URL('../../', import.meta.url).pathname;
 
-export function git(...args: string[]): string {
+/** Like `git`, but against an explicit `cwd` instead of this repo's own root (hemsida-4np.21.8: a
+ * pipeline that can be pointed at a scratch root for testing needs its git calls to follow it). */
+export function gitAt(cwd: string, ...args: string[]): string {
   // Use execFileSync with an array — no shell, so arbitrary content in
   // args (commit messages, file paths) cannot be interpreted as shell
   // syntax. Don't switch to execSync with string interpolation.
   return execFileSync('git', args, {
-    cwd: REPO_ROOT,
+    cwd,
     encoding: 'utf-8',
   }).trim();
+}
+
+export function git(...args: string[]): string {
+  return gitAt(REPO_ROOT, ...args);
+}
+
+/**
+ * Split multi-line `git` output (e.g. `diff --name-only`, `ls-files`) into clean paths. Each line
+ * is trimmed on its own, never the whole blob — unlike the `git()` helper above, which trims only
+ * the start/end of the full output and can silently eat the first character of a `git status
+ * --porcelain` line that happens to start with a space (the "unstaged" column). Callers that need
+ * one run's worth of changed paths should prefer `changedPaths` over parsing `--porcelain` by hand
+ * (hemsida-4np.21.8 found this the hard way in an earlier, unmerged draft of this file).
+ */
+export function parseNameList(output: string): string[] {
+  return output
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0);
+}
+
+/**
+ * Paths under `paths` that differ from HEAD, tracked or not: tracked changes — staged or not —
+ * (`git diff --name-only HEAD`, not a plain `git diff --name-only`, which only compares the working
+ * tree to the index and so misses anything already staged) plus new untracked files (`git ls-files
+ * --others`). Nothing here is staged by this call itself. Empty `paths` returns `[]` without
+ * shelling out (an unscoped `git diff` would report the whole repo).
+ */
+export function changedPathsAt(cwd: string, paths: string[]): string[] {
+  if (paths.length === 0) return [];
+  const modified = parseNameList(gitAt(cwd, 'diff', '--name-only', 'HEAD', '--', ...paths));
+  const untracked = parseNameList(
+    gitAt(cwd, 'ls-files', '--others', '--exclude-standard', '--', ...paths),
+  );
+  return [...new Set([...modified, ...untracked])].sort();
+}
+
+export function changedPaths(paths: string[]): string[] {
+  return changedPathsAt(REPO_ROOT, paths);
 }
 
 export interface PrSpec<C> {

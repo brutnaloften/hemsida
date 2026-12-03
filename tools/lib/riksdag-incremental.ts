@@ -1,0 +1,186 @@
+/**
+ * Pure helpers for the CI incremental Riksdag pipeline (hemsida-4np.21.8, `tools/riksdag-incremental.ts`).
+ * Everything here is side-effect free and unit tested in `riksdag-incremental.test.ts`; the script itself
+ * only wires these to real `execFileSync`/`fs` calls and the `tools/lib/pr.ts` git helpers.
+ */
+import { addDays, DEFAULT_LOOKBACK_DAYS } from './riksdag-ingest.ts';
+
+// ---- staging guard (the single most important correctness property of this pipeline) -----------
+
+/**
+ * The ONLY paths this pipeline may ever stage or commit: one promise file per term, or the shared
+ * freshness manifest. Everything else this run touches — `riksdag-candidates/`, `tools/out/` (score
+ * runs, link runs, sfs-judge runs, the generated configs, caches) — is local/ephemeral working state
+ * that must never reach git, even by accident. An allow-list (rather than a deny-list of
+ * `riksdag-candidates/`/`tools/out/`) is deliberate: a NEW kind of run output the pipeline starts
+ * writing later is rejected by default instead of silently slipping through a deny-list that was
+ * never updated for it.
+ */
+const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
+  /^src\/data\/\d{4}-\d{4}\/promises\/[^/]+\.json$/,
+  /^src\/data\/freshness\.json$/,
+];
+
+/** The subset of `paths` that is NOT one of the two allowed shapes above. */
+export function disallowedStagingPaths(paths: readonly string[]): string[] {
+  return paths.filter((p) => !ALLOWED_STAGING_PATTERNS.some((re) => re.test(p)));
+}
+
+/**
+ * Throws, naming every offending path, unless every path is a promise file
+ * (`src/data/<term>/promises/<id>.json`) or `src/data/freshness.json`. Call this AFTER reverting
+ * `riksdag-candidates/` on disk (`git checkout --`) and BEFORE `git add`, on the full changed-path
+ * list — not just the ones the pipeline meant to add — so a bug upstream that also dirtied
+ * `tools/out/` or a candidates file can never be committed by this pipeline.
+ */
+export function assertStagingGuard(paths: readonly string[]): void {
+  const bad = disallowedStagingPaths(paths);
+  if (bad.length > 0) {
+    throw new Error(
+      `riksdag-incremental: staging guard refused ${bad.length} path(s) outside the allowed ` +
+        `promise files and freshness.json — candidates and tools/out/ run output must never be ` +
+        `committed: ${bad.join(', ')}`,
+    );
+  }
+}
+
+// ---- cost cap resolution (the workflow's resolution chain, never hardcoded in the script) -------
+
+export const DEFAULT_MAX_COST_USD = 20;
+
+export interface ResolveMaxCostUsdInputs {
+  /** `inputs.max_cost_usd` from the workflow's `workflow_dispatch`; '' or undefined when not given. */
+  dispatchInput?: string;
+  /** `vars.JUDGE_MAX_COST_USD`; '' or undefined when the repo variable is not set. */
+  repoVar?: string;
+  fallback?: number;
+}
+
+/**
+ * Cap resolution order: `dispatchInput` (a manual override on this run) beats `repoVar` (the repo's
+ * standing default) beats `fallback` (20 USD). This function IS "the workflow's resolution chain" —
+ * the `riksdag-incremental.yml` workflow calls it (via a small node one-liner) in a step before
+ * invoking `tools/riksdag-incremental.ts --max-cost <resolved>`; the script's own `--max-cost` flag
+ * has no default and is required outside `--dry-run`, so the 20 USD fallback lives only here, never
+ * inside the pipeline script.
+ */
+export function resolveMaxCostUsd({
+  dispatchInput,
+  repoVar,
+  fallback = DEFAULT_MAX_COST_USD,
+}: ResolveMaxCostUsdInputs): number {
+  const candidate =
+    dispatchInput !== undefined && dispatchInput.trim() !== ''
+      ? { source: 'inputs.max_cost_usd', raw: dispatchInput }
+      : repoVar !== undefined && repoVar.trim() !== ''
+        ? { source: 'vars.JUDGE_MAX_COST_USD', raw: repoVar }
+        : { source: 'the hardcoded fallback', raw: String(fallback) };
+  const n = Number(candidate.raw);
+  if (!Number.isFinite(n) || n <= 0) {
+    throw new Error(
+      `resolveMaxCostUsd: ${candidate.source} is ${JSON.stringify(candidate.raw)}, not a positive number`,
+    );
+  }
+  return n;
+}
+
+// ---- which promises need the SFS judge --------------------------------------------------------
+
+export interface PairResultLike {
+  promise_id: string;
+  document_id: string;
+  proposed: boolean;
+}
+
+/** dok_id -> doktyp (e.g. from the riksdag ingest store). */
+export type DoktypOf = (dokId: string) => string | undefined;
+
+/**
+ * Promise ids this run's own link-pairs results proposed a NEW `prop` (proposition) pair for — the
+ * only promises `judge-sfs` needs to (re-)judge, since a law is only reached through a proposition
+ * already linked as evidence. Judging every legislative promise on every incremental run would waste
+ * the shared budget on promises this run found nothing new for.
+ */
+export function promiseIdsWithNewPropPairs(
+  results: readonly PairResultLike[],
+  doktypOf: DoktypOf,
+): string[] {
+  const ids = new Set<string>();
+  for (const r of results) {
+    if (!r.proposed) continue;
+    if (doktypOf(r.document_id) === 'prop') ids.add(r.promise_id);
+  }
+  return [...ids].sort();
+}
+
+// ---- window dates -------------------------------------------------------------------------------
+
+/** Window start: the previous watermark minus the ingest lookback, same rule `ingest-riksdag` uses. */
+export function windowStart(previousWatermark: string): string {
+  return addDays(previousWatermark, -DEFAULT_LOOKBACK_DAYS);
+}
+
+// ---- PR title/body -------------------------------------------------------------------------------
+
+export interface VerdictTransition {
+  id: string;
+  from: string;
+  to: string;
+}
+
+export interface StepSpend {
+  step: string;
+  cost_usd: number;
+}
+
+export interface PrBodyInput {
+  bead: string;
+  term: string;
+  windowStart: string;
+  windowEnd: string;
+  previousWatermark: string;
+  documentsIngested: number;
+  pairsJudged: number;
+  transitions: readonly VerdictTransition[];
+  spend: readonly StepSpend[];
+  capUsd: number;
+  changedPaths: readonly string[];
+}
+
+export function buildPrTitle(input: { windowStart: string; windowEnd: string }): string {
+  return `feat(data): Riksdag incremental run ${input.windowStart}..${input.windowEnd}`;
+}
+
+/**
+ * The PR body the bead's acceptance criteria require: the window, document and pair counts, every
+ * promise this run changed with its verdict transition, spend per step and total against the cap,
+ * and an explicit note that code-reviewer approval is required before merge (this pipeline never
+ * merges its own PR).
+ */
+export function buildPrBody(input: PrBodyInput): string {
+  const totalSpend = input.spend.reduce((sum, s) => sum + s.cost_usd, 0);
+  const lines = [
+    `Bead: ${input.bead}`,
+    '',
+    `Incremental Riksdag pipeline for ${input.term}, window ${input.windowStart}..${input.windowEnd} ` +
+      `(previous watermark ${input.previousWatermark}).`,
+    `- Documents ingested in this window: ${input.documentsIngested}`,
+    `- Pairs judged (link-pairs + judge-sfs): ${input.pairsJudged}`,
+    '',
+    input.transitions.length > 0
+      ? `**Promises changed (${input.transitions.length}):**\n` +
+        input.transitions.map((t) => `- \`${t.id}\`: ${t.from} → ${t.to}`).join('\n')
+      : '**Promises changed:** none (evidence-only changes; no verdict moved).',
+    '',
+    '**Spend:**\n' +
+      input.spend.map((s) => `- ${s.step}: $${s.cost_usd.toFixed(4)}`).join('\n') +
+      `\n- Total: $${totalSpend.toFixed(4)} of a $${input.capUsd.toFixed(2)} cap`,
+    '',
+    `Changed files: ${input.changedPaths.join(', ')}`,
+    '',
+    'Evidence and verdicts were set by a model with no human review step (see AGENTS.md); this PR ' +
+      'needs a `code-reviewer` pass and explicit approval before it may be merged. It never merges ' +
+      'itself.',
+  ];
+  return lines.join('\n');
+}

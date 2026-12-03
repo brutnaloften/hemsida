@@ -1,0 +1,117 @@
+name: Riksdag incremental pipeline
+
+# Pull newly published Riksdag documents, fetch their text, score them against promises with Jev,
+# judge the high-scoring pairs and their reached laws with the billed Messages API (`--ci-api-billing`),
+# write evidence/verdicts and plain-Swedish reasoning, and open ONE PR of the result. See
+# tools/riksdag-incremental.ts and docs/riksdag-linking.md ("CI: the incremental pipeline") for the
+# full step list and the staging guard that keeps `riksdag-candidates/` and `tools/out/` run output
+# out of every commit this workflow makes.
+#
+# `workflow_dispatch` only, not on a `schedule`: the 2022-2026 term this scores (the only term with
+# promises and Riksdag-linking configured so far) is already past `tools/lib/freshness-check.ts`'s
+# `closeAfter` date, so a biweekly run would mostly just reopen the same already-closed window for no
+# new candidates. A scheduled run for a later, open term is a separate bead, not this workflow.
+#
+# This workflow pushes a branch and opens a PR using the default `github.token`. GitHub does not run
+# other workflows (including ci.yml) on a PR opened that way, by design — the opened PR is still real
+# and reviewable, but CI needs a human with write access to re-run it (push an empty commit, or close
+# and reopen) until a `RIKSDAG_PR_TOKEN` personal access token secret is added, in which case the step
+# below uses it instead and CI triggers normally.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: print the step plan and exit. No network call, no credential, no file changed."
+        type: boolean
+        default: false
+      max_cost_usd:
+        description: "Override the shared Anthropic budget for this run (USD). Leave empty to use the vars.JUDGE_MAX_COST_USD repo variable, or 20 if that is also unset."
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: riksdag-incremental
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          # Full history (not the default shallow clone), so `origin/main` resolves locally for
+          # apply-links.ts's `--base-ref origin/main` (verdict history is computed against it).
+          fetch-depth: 0
+          # `git push`'s credential comes from THIS token (actions/checkout configures it as the git
+          # credential helper), not from the `GH_TOKEN` env var below (that one is only read by the
+          # `gh` CLI). A PAT here is what actually lets the opened PR trigger ci.yml — see the comment
+          # above `on:`.
+          token: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      - name: Install zstd
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends zstd
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      # Cap resolution order: inputs.max_cost_usd (a manual override on this dispatch) beats
+      # vars.JUDGE_MAX_COST_USD (the repo's standing default) beats 20 (a hardcoded fallback). This
+      # IS the resolution chain the bead's acceptance criteria describe — the 20 USD fallback lives
+      # HERE, never inside tools/riksdag-incremental.ts, whose own --max-cost flag has no default and
+      # is required outside --dry-run. resolveMaxCostUsd (tools/lib/riksdag-incremental.ts) is the
+      # single source of this logic and is unit tested directly in riksdag-incremental.test.ts.
+      - name: Resolve cost cap
+        id: cost
+        env:
+          DISPATCH_MAX_COST_USD: ${{ inputs.max_cost_usd }}
+          REPO_MAX_COST_USD: ${{ vars.JUDGE_MAX_COST_USD }}
+        run: |
+          MAX_COST_USD=$(node --experimental-strip-types --input-type=module -e "
+            import { resolveMaxCostUsd } from './tools/lib/riksdag-incremental.ts';
+            console.log(resolveMaxCostUsd({
+              dispatchInput: process.env.DISPATCH_MAX_COST_USD,
+              repoVar: process.env.REPO_MAX_COST_USD,
+            }));
+          ")
+          echo "max_cost_usd=$MAX_COST_USD" >> "$GITHUB_OUTPUT"
+
+      - name: Run incremental Riksdag pipeline
+        env:
+          JEV_TOKEN: ${{ secrets.JEV_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRUTNA_CI_API_BILLING: "1"
+          # A PAT (repo scope) in RIKSDAG_PR_TOKEN lets the opened PR trigger ci.yml normally; without
+          # it, this falls back to the default token (see the comment above `on:`).
+          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+        run: |
+          node --experimental-strip-types tools/riksdag-incremental.ts \
+            --max-cost "${{ steps.cost.outputs.max_cost_usd }}" \
+            --ci-api-billing \
+            ${{ inputs.dry_run && '--dry-run' || '' }}

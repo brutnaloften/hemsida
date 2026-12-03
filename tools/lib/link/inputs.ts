@@ -122,6 +122,9 @@ export function loadLinkInputs(
     limit?: number;
     /** Test seam for reading a cached document's raw text. */
     readText?: (path: string) => string;
+    /** Where to resolve `src/data/<term>/promises` and `riksdag-candidates` from, when different
+     * from `root` (hemsida-4np.21.8). */
+    promisesRoot?: string;
   } = {},
 ): LinkInputs {
   const readText = opts.readText ?? ((path: string) => readFileSync(path, 'utf8'));
@@ -135,7 +138,7 @@ export function loadLinkInputs(
   if (pairCfg.kind === 'eval-pairs') {
     pairs = evalPairs(evalFile!, id_prefix);
   } else {
-    const dir = resolve(root, 'src/data', term, 'riksdag-candidates');
+    const dir = resolve(opts.promisesRoot ?? root, 'src/data', term, 'riksdag-candidates');
     const files = readdirSync(dir)
       .filter((f) => f.endsWith('.json'))
       .sort()
@@ -157,7 +160,7 @@ export function loadLinkInputs(
   pairs.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   if (opts.limit !== undefined) pairs = pairs.slice(0, opts.limit);
 
-  const promiseDir = resolve(root, 'src/data', term, 'promises');
+  const promiseDir = resolve(opts.promisesRoot ?? root, 'src/data', term, 'promises');
   const promises = new Map<string, LinkPromise>();
   for (const id of new Set(pairs.map((p) => p.promise_id))) {
     const file = resolve(promiseDir, `${id}.json`);
