@@ -204,3 +204,82 @@ export function buildPrBody(input: PrBodyInput): string {
   ];
   return lines.join('\n');
 }
+
+// ---- recovery (hemsida-4np.21.9): an interrupted run's job summary and exit outcome -------------
+
+/**
+ * One row per billed step (link-pairs, judge-sfs, write-reasoning) actually attempted this run, for
+ * the job summary of an interrupted run. `total`/`remaining` come straight from the step's own
+ * `--summary-out` (tools/lib/run-budget.ts's `StepSummary`), which every billed tool now fills.
+ */
+export interface StepReport {
+  step: string;
+  run_name: string;
+  status: string;
+  sent: number;
+  cached: number;
+  skipped: number;
+  total?: number;
+  remaining?: number;
+  cost_usd: number;
+}
+
+/**
+ * The job summary GitHub Actions renders on the run page (`$GITHUB_STEP_SUMMARY`) for an interrupted
+ * run (budget_exceeded/incomplete/failed): one row per billed step attempted so far, with its
+ * sent/cached/skipped/remaining counts, and a closing note that nothing was committed and the next
+ * run recovers from the cache. A completed run never calls this — its PR body already carries the
+ * same spend/progress information (`buildPrBody` above).
+ */
+export function jobSummaryLines(reports: readonly StepReport[], outcomeStatus: string): string[] {
+  return [
+    `## Riksdag incremental pipeline: ${outcomeStatus}`,
+    '',
+    '| Step | Run | Status | Sent | Cached | Skipped | Remaining | Cost (USD) |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    ...reports.map(
+      (r) =>
+        `| ${r.step} | ${r.run_name} | ${r.status} | ${r.sent} | ${r.cached} | ${r.skipped} | ` +
+        `${r.remaining ?? '-'} | $${r.cost_usd.toFixed(4)} |`,
+    ),
+    '',
+    'No commit and no PR were made this run. Every judgement already sent is cached ' +
+      '(content-addressed, independent of the run name), so the next run recovers from the cache ' +
+      'and only pays for what is still remaining above.',
+  ];
+}
+
+export interface InterruptedOutcome {
+  /** `budget_exceeded` is 0 (a capped run is expected, not a CI failure); everything else is 1. */
+  exitCode: 0 | 1;
+  /** A full `::warning::`/`::error::` GitHub Actions annotation line, ready to print as is. */
+  annotation: string;
+}
+
+/**
+ * What the pipeline does on a billed step ending anything but `complete`: `budget_exceeded` exits 0
+ * with a warning annotation (raising `vars.JUDGE_MAX_COST_USD` is a deliberate choice, not a fire
+ * drill); `incomplete` (transient API errors skipped) and `failed` exit 1, a real CI failure. Either
+ * way the run is recoverable — the next run judges only what is still remaining, from the same cache.
+ */
+export function interruptedOutcome(
+  step: string,
+  runName: string,
+  status: string,
+): InterruptedOutcome {
+  if (status === 'budget_exceeded') {
+    return {
+      exitCode: 0,
+      annotation:
+        `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
+        'no commit, no PR. Every judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD ' +
+        '(or the workflow_dispatch max_cost_usd input) and re-run to continue from the cache.',
+    };
+  }
+  return {
+    exitCode: 1,
+    annotation:
+      `::error::riksdag-incremental: step "${step}" (run ${runName}) ended with status ` +
+      `"${status}"; no commit, no PR. Re-run to recover from the cache.`,
+  };
+}

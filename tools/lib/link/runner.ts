@@ -35,8 +35,8 @@ export interface LinkRunOptions {
   onProgress?: (done: number, total: number) => void;
 }
 export interface LinkRunSummary {
-  /** `complete` also covers runs that skipped transient errors; see `skipped`. */
-  status: 'complete' | 'budget_exceeded' | 'failed';
+  /** `incomplete`: finished, but some requests were skipped on a transient error; see `skipped`. */
+  status: 'complete' | 'incomplete' | 'budget_exceeded' | 'failed';
   error?: string;
   total: number;
   cached: number;
@@ -113,6 +113,7 @@ export async function runLinkPlan(plan: LinkPlan, opts: LinkRunOptions): Promise
   await Promise.all(Array.from({ length: n }, () => worker()));
   summary.remaining = todo.length - summary.sent;
   if (summary.skipped > 0 && summary.status === 'complete') {
+    summary.status = 'incomplete';
     summary.error = `${summary.skipped} request(s) skipped on transient API errors (429/529/5xx); re-run to retry them.`;
   }
   return summary;

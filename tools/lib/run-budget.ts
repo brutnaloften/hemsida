@@ -96,6 +96,13 @@ export function createBudget(
 /**
  * The shape every Anthropic-billed tool writes to `--summary-out`, read back by the ledger
  * (hemsida-4np.21.8) rather than cast unchecked from `JSON.parse`.
+ *
+ * `total`/`remaining` are optional (a dry run or an early budget-exceeded return never fills them)
+ * but every billed tool that actually plans a set of requests fills both, consistently defined as
+ * `remaining = total - cached - sent`: requests this invocation neither found cached nor completed
+ * (whether skipped on a transient error or never attempted because the cap was hit). The recovery
+ * bead (hemsida-4np.21.9) reads them to show done/remaining counts in the job summary of an
+ * interrupted run, without re-deriving that count from each tool's own run-output files.
  */
 export const stepSummarySchema = z.object({
   status: z.enum(['complete', 'incomplete', 'budget_exceeded', 'failed']),
@@ -103,6 +110,8 @@ export const stepSummarySchema = z.object({
   sent: z.number(),
   cached: z.number(),
   skipped: z.number(),
+  total: z.number().optional(),
+  remaining: z.number().optional(),
 });
 export type StepSummary = z.infer<typeof stepSummarySchema>;
 

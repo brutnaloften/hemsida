@@ -120,6 +120,8 @@ try {
         sent: s.sent,
         cached: s.cached,
         skipped: s.skipped,
+        total: s.total,
+        remaining: s.remaining,
       };
     }
     throw err;
@@ -133,6 +135,8 @@ try {
       sent: s.sent,
       cached: s.cached,
       skipped: s.skipped,
+      total: s.total,
+      remaining: s.remaining,
     };
     console.log(
       `${s.status}: ${s.sent} sent, ${s.cached} cached, ${s.remaining} remaining, ${s.skipped} skipped; ` +

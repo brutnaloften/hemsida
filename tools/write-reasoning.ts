@@ -288,10 +288,26 @@ async function run(): Promise<void> {
   );
   if (values['dry-run']) {
     // Nothing was sent or billed; a dry run never constructs a judge.
-    stepSummary = { status: 'complete', cost_usd: 0, sent: 0, cached: cachedCount, skipped: 0 };
+    stepSummary = {
+      status: 'complete',
+      cost_usd: 0,
+      sent: 0,
+      cached: cachedCount,
+      skipped: 0,
+      total: todo.length,
+      remaining: uncached.length,
+    };
     return;
   }
-  stepSummary = { status: 'failed', cost_usd: 0, sent: 0, cached: cachedCount, skipped: 0 };
+  stepSummary = {
+    status: 'failed',
+    cost_usd: 0,
+    sent: 0,
+    cached: cachedCount,
+    skipped: 0,
+    total: todo.length,
+    remaining: uncached.length,
+  };
 
   // Constructed only now: a dry run needs no credentials regardless of --judge. --judge api fails here,
   // before any request is sent, unless tools/lib/api-billing.ts's assertCiApiBilling gate passes;
@@ -331,6 +347,8 @@ async function run(): Promise<void> {
     sent: summary.sent,
     cached: cachedCount,
     skipped: summary.skipped,
+    total: todo.length,
+    remaining: summary.total - summary.sent,
   };
   console.log(
     `${summary.status}: sent ${summary.sent}, skipped ${summary.skipped}, cost $${summary.cost_usd.toFixed(4)}`,

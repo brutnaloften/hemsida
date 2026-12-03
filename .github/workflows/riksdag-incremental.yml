@@ -40,7 +40,10 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Headroom over the pipeline step's own 85-minute timeout-minutes below, so the `if: always()`
+    # cache-save step still gets to run normally (not under cancellation's tight grace period) when
+    # the pipeline step itself is the one that times out.
+    timeout-minutes: 100
     steps:
       - name: Checkout
         uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
@@ -76,6 +79,30 @@ jobs:
       - name: Install zstd
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends zstd
 
+      # Recovery (hemsida-4np.21.9): persists the judging/scoring caches across workflow runs, so an
+      # interrupted run (cost cap, timeout, transient API errors) is picked up by the NEXT run without
+      # re-judging what the earlier run already paid for. NOT `riksdag-candidates` (regenerated from
+      # cached scores each run) and NOT any run-output file holding candidate lists — see
+      # docs/riksdag-linking.md, "Recovery", for the full scope rationale. The restore/save key never
+      # includes `github.run_id`: every tool's own cache is content-addressed (judge kind, model,
+      # template version, prompt), never keyed by the run name, so a DIFFERENT run id still hits the
+      # same cache entries. Only the SAVE key carries `github.run_id` (so every run still gets its own
+      # fresh snapshot to save over); `restore-keys` matches by the term prefix alone, picking the most
+      # recent save regardless of which run made it.
+      - name: Restore recovery caches
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/link-cache
+            tools/out/sfs-judge-cache
+            tools/out/reasoning-cache
+            tools/out/score-cache
+            tools/out/sfsr-cache
+            tools/out/sfs-store
+          key: riksdag-incremental-2022-2026-${{ github.run_id }}
+          restore-keys: |
+            riksdag-incremental-2022-2026-
+
       - name: Configure git identity
         run: |
           git config user.name "github-actions[bot]"
@@ -103,6 +130,10 @@ jobs:
           echo "max_cost_usd=$MAX_COST_USD" >> "$GITHUB_OUTPUT"
 
       - name: Run incremental Riksdag pipeline
+        # Less than the job's own 100-minute timeout-minutes above: a run that hits THIS timeout is
+        # cancelled with room left in the job for the `if: always()` cache-save step below to still
+        # run normally, rather than racing cancellation's own tight grace period.
+        timeout-minutes: 85
         env:
           JEV_TOKEN: ${{ secrets.JEV_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -115,3 +146,21 @@ jobs:
             --max-cost "${{ steps.cost.outputs.max_cost_usd }}" \
             --ci-api-billing \
             ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      # Always runs, even when the pipeline step above was interrupted (budget_exceeded exits 0;
+      # incomplete/failed/timeout exit non-zero) — an interrupted run is exactly when there is new
+      # cache content worth saving for the next run to recover from. A fresh key per run id means this
+      # never overwrites another run's still-live cache entry; the next run's restore step picks up
+      # whichever save is newest via `restore-keys`.
+      - name: Save recovery caches
+        if: always()
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/link-cache
+            tools/out/sfs-judge-cache
+            tools/out/reasoning-cache
+            tools/out/score-cache
+            tools/out/sfsr-cache
+            tools/out/sfs-store
+          key: riksdag-incremental-2022-2026-${{ github.run_id }}

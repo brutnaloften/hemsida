@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { HD01SOU1_TEXT } from '../riksdag-text.fixtures.ts';
-import { createMemoryCache } from './cache.ts';
+import { createFileCache, createMemoryCache } from './cache.ts';
 import { linkConfigSchema, parseLinkConfig, type LinkConfig } from './config.ts';
 import { candidatePairs, loadLinkInputs, renderEvidence } from './inputs.ts';
 import {
@@ -353,7 +353,7 @@ describe('runner', () => {
         cache,
         concurrency: 1,
       });
-      expect(s).toMatchObject({ status: 'complete', sent: 2, skipped: 1, remaining: 1 });
+      expect(s).toMatchObject({ status: 'incomplete', sent: 2, skipped: 1, remaining: 1 });
       const s2 = await runLinkPlan(plan, { ...base, judge: fake, cache, concurrency: 1 });
       expect(s2).toMatchObject({ status: 'complete', sent: 1, skipped: 0 });
     }
@@ -396,6 +396,100 @@ describe('runner', () => {
     expect(s.status).toBe('budget_exceeded');
     expect(s.sent).toBeLessThan(3);
     expect(cache.size()).toBe(s.sent);
+  });
+});
+
+// Recovery (hemsida-4np.21.9): a run interrupted by the cost cap must be picked up by the next
+// invocation without re-sending what the earlier one already paid for, from a REAL disk cache (not
+// just the in-memory one `runner`'s own tests use), and independent of the run's own name/id.
+describe('recovery (hemsida-4np.21.9)', () => {
+  const dirs: string[] = [];
+  afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
+  function tmpCacheDir(): string {
+    const dir = mkdtempSync(resolve(tmpdir(), 'link-recovery-'));
+    dirs.push(dir);
+    return dir;
+  }
+
+  // An empty promise title makes the plan's pre-send ESTIMATE (plan.ts's `requestKey`/token count,
+  // which includes the title) exactly equal to the fake judge's ACTUAL reported cost (which does
+  // not), so the budget guard's arithmetic below is exact rather than approximate.
+  const recoveryPromise: LinkPromise = {
+    id: 'pr',
+    title: '',
+    text: 'Satsa på förlossningsvård och mödravård i hela landet.',
+  };
+  const recoveryPromises = new Map([[recoveryPromise.id, recoveryPromise]]);
+  const recoveryEvidence: Record<string, string> = {
+    r1: 'Typ: bet\nTitel: Doc r1\n\nFörlossningsvård är prioriterat i detta dokument.',
+    r2: 'Typ: bet\nTitel: Doc r2\n\nMödravård är prioriterat i detta andra dokument.',
+    r3: 'Typ: bet\nTitel: Doc r3\n\nHela landet nämns i detta tredje dokumentet.',
+  };
+  const recoveryPair = (id: string): LinkPair => ({
+    id: `pr::${id}`,
+    promise_id: 'pr',
+    document_id: id,
+    document_title: `Doc ${id}`,
+    doktyp: 'bet',
+    label: null,
+  });
+  const recoveryEvidenceFor = (p: LinkPair) => recoveryEvidence[p.document_id]!;
+  const recoveryPlan = buildLinkPlan(
+    config,
+    [recoveryPair('r1'), recoveryPair('r2'), recoveryPair('r3')],
+    recoveryPromises,
+    recoveryEvidenceFor,
+  );
+
+  it('two invocations sharing a disk cache dir: capped after N of M, the next sends exactly M-N', async () => {
+    const cacheDir = tmpCacheDir();
+    const [e1, e2, e3] = recoveryPlan.requests.map((r) => r.estimated_cost_usd);
+    // Stops after sending 2 of 3: the cap sits exactly between the running total after 2 sends and
+    // what sending the 3rd would cost (the empty-title trick above makes "running total" exact, not
+    // an estimate).
+    const cap = e1! + e2! + e3! / 2;
+    let calls = 0;
+    const countingFake: Judge = {
+      kind: 'fake',
+      judge: (i) => (calls++, createFakeJudge().judge(i)),
+    };
+    const s1 = await runLinkPlan(recoveryPlan, {
+      instructions: config.instructions,
+      usdPerMillionTokens: config.budget.usd_per_million_tokens,
+      judge: countingFake,
+      cache: createFileCache(cacheDir),
+      concurrency: 1,
+      maxCostUsd: cap,
+    });
+    expect(s1.status).toBe('budget_exceeded');
+    expect(s1.sent).toBe(2);
+    expect(s1.remaining).toBe(1);
+    expect(calls).toBe(2);
+
+    // Second invocation: a fresh in-process cache object re-opened from the SAME disk directory
+    // (simulating a new workflow run that restored the cache via actions/cache), ample budget.
+    const s2 = await runLinkPlan(recoveryPlan, {
+      instructions: config.instructions,
+      usdPerMillionTokens: config.budget.usd_per_million_tokens,
+      judge: countingFake,
+      cache: createFileCache(cacheDir),
+      concurrency: 1,
+      maxCostUsd: 1000,
+    });
+    expect(s2.status).toBe('complete');
+    expect(s2.sent).toBe(1); // exactly M-N: the 2 already-judged pairs cost 0 new requests.
+    expect(s2.cached).toBe(2);
+    expect(calls).toBe(3); // never re-judged the 2 pairs the first invocation already paid for.
+  });
+
+  it('the cache key never folds in the run name, so a new GITHUB_RUN_ID still hits the cache', () => {
+    // riksdag-incremental.ts names each generated link config `<term>-<since>-<GITHUB_RUN_ID>`; two
+    // runs on the same window differ only in that suffix. requestKey must give the same key for both.
+    const runA = { ...config, name: '2022-2026-2026-11-17-111111' };
+    const runB = { ...config, name: '2022-2026-2026-11-17-999999' };
+    expect(requestKey(runA, recoveryPromise, recoveryEvidence.r1!)).toBe(
+      requestKey(runB, recoveryPromise, recoveryEvidence.r1!),
+    );
   });
 });
 
