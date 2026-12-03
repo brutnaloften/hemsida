@@ -8,7 +8,7 @@
 import { query } from '@anthropic-ai/claude-agent-sdk';
 import type Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
-import { assertCiApiBilling, costUsdFromUsage } from './api-billing.ts';
+import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billing.ts';
 import { createClient } from './claude.ts';
 import type { SfsLaw, SfsStore } from './sfs-register.ts';
 import { sha256, stableJson } from './score/plan.ts';
@@ -563,6 +563,9 @@ export function createCoverageJudge(
   }
   if (kind === 'api') {
     assertCiApiBilling({ flag: opts.ciApiBilling ?? false, env });
+    // Fail fast on an unpriced model before any request is sent, so the budget guard never counts
+    // a real request whose cost we could not have charged against --max-cost.
+    priceForModel(model);
     return createApiCoverageJudge(model);
   }
   throw new Error(`unknown judge kind: ${kind}`);
@@ -598,7 +601,15 @@ export interface RunSummary {
   tokens: number;
 }
 
-/** Flat price used to estimate a request before it is sent (input at Sonnet pricing plus a small output, scaled by 1.5 after the pilot: SDK overhead made real cost about 1.5x the raw estimate). */
+/**
+ * Flat price used to estimate a request before it is sent (input at Sonnet pricing plus a small
+ * output, scaled by 1.5 after the pilot: SDK overhead made real cost about 1.5x the raw estimate).
+ * This predates `api-billing.ts`'s price table and still uses the older Sonnet rate it was tuned
+ * against ($3/$15 per MTok) rather than the current `claude-sonnet-5-5` price ($2/$10) — deliberately
+ * left higher: it is only a pre-send sizing guess for the budget guard (`runRequests`'s
+ * `estimated_cost_usd`), and the `api` judge's real spend always comes from `costUsdFromUsage`
+ * afterwards, so overestimating here makes the guard conservative rather than wrong.
+ */
 export const estimateCostUsd = (prompt: string, instructions: string): number =>
   1.5 * (((prompt.length + instructions.length) / 3) * (3 / 1e6) + 400 * (15 / 1e6));
 

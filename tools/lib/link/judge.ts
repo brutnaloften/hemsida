@@ -8,7 +8,7 @@ import { query } from '@anthropic-ai/claude-agent-sdk';
 import type Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { evalLabelSchema, evalStageSchema } from '../../../src/schema/eval.ts';
-import { assertCiApiBilling, costUsdFromUsage } from '../api-billing.ts';
+import { assertCiApiBilling, costUsdFromUsage, priceForModel } from '../api-billing.ts';
 import { createClient, isTransientApiError } from '../claude.ts';
 import type { ClaudeResult } from '../score/scorer.ts';
 import { confidenceSchema } from './config.ts';
@@ -266,6 +266,9 @@ export function createJudge(
   }
   if (kind === 'api') {
     assertCiApiBilling({ flag: opts.ciApiBilling ?? false, env });
+    // Fail fast on an unpriced model before any request is sent, so the budget guard never counts
+    // a real request whose cost we could not have charged against --max-cost.
+    priceForModel(model);
     return createApiJudge(model);
   }
   throw new Error(`unknown judge kind: ${kind}`);

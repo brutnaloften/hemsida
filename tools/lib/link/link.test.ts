@@ -119,6 +119,19 @@ describe('judges', () => {
     expect(() => createJudge('nope', 'x', {})).toThrow(/unknown judge kind/);
   });
 
+  it('the api judge fails fast on an unpriced model, before any request could be sent', () => {
+    // Gate conditions all satisfied; "sonnet" (an Agent SDK alias, not a Messages API model id) has
+    // no price-table entry, so this must throw on the price lookup, not reach the judge/network call.
+    expect(() =>
+      createJudge(
+        'api',
+        'sonnet',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: true },
+      ),
+    ).toThrow(/no price table entry/);
+  });
+
   it('a dry run gets a judge that refuses to be called and needs no credentials', async () => {
     const j = judgeFor('api', 'haiku', true, {});
     await expect(j.judge({ instructions: '', promise, evidence: '' })).rejects.toThrow(/dry run/);

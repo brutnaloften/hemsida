@@ -244,6 +244,19 @@ describe('schema and claude parsing', () => {
     ).toBe('api');
   });
 
+  it('the api judge fails fast on an unpriced model, before any request could be sent', () => {
+    // Gate conditions all satisfied; "sonnet" (an Agent SDK alias, not a Messages API model id) has
+    // no price-table entry, so this must throw on the price lookup, not reach the judge/network call.
+    expect(() =>
+      createCoverageJudge(
+        'api',
+        'sonnet',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: true },
+      ),
+    ).toThrow(/no price table entry/);
+  });
+
   it('parses an api response from the forced tool call, with cost from real usage including cache tokens', () => {
     const r = parseApiCoverage(
       {

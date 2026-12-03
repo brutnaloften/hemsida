@@ -46,6 +46,11 @@ describe('assertCiApiBilling', () => {
     expect(() => assertCiApiBilling({ flag: true, env })).toThrow(/ANTHROPIC_API_KEY/);
   });
 
+  it('throws when ANTHROPIC_API_KEY is an empty string', () => {
+    const env = { ...allConditions.env, ANTHROPIC_API_KEY: '' };
+    expect(() => assertCiApiBilling({ flag: true, env })).toThrow(/ANTHROPIC_API_KEY/);
+  });
+
   it('defaults env to process.env when omitted', () => {
     // No conditions hold in the test process environment, so this must throw, not crash.
     expect(() => assertCiApiBilling({ flag: false })).toThrow();

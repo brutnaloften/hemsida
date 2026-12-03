@@ -54,7 +54,11 @@ export interface ModelPrice {
   cacheWritePerMTok: number;
 }
 
-/** Cache reads and writes scale off the input price when a model's own rate isn't listed (standard Anthropic ratios). */
+/**
+ * Cache reads and writes scale off the input price when a model's own rate isn't listed (standard
+ * Anthropic ratios). The write ratio is the 5-minute ephemeral cache rate; a 1-hour cache write is
+ * priced higher (about 2x input) — reconcile this if a 1-hour cache is ever used here.
+ */
 const CACHE_READ_RATIO = 0.1;
 const CACHE_WRITE_RATIO = 1.25;
 
@@ -67,7 +71,10 @@ function priced(inputPerMTok: number, outputPerMTok: number): ModelPrice {
   };
 }
 
-/** USD per million tokens, current as of the pricing table in docs/riksdag-linking.md. */
+/**
+ * USD per million tokens (Anthropic first-party API rates, as of the model prices documented in
+ * `docs/riksdag-linking.md`'s "SFS coverage judge" section — update both when a price changes).
+ */
 export const MODEL_PRICES: Record<string, ModelPrice> = {
   'claude-opus-5-5': priced(4, 20),
   'claude-opus-5': priced(5, 25),
