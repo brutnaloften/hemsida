@@ -1937,6 +1937,205 @@ describe('applyLinksIncremental', () => {
     expect(r!.evidence.some((e) => isRiksdagEvidence(e) && e.dok_id === 'SKR1')).toBe(true);
   });
 
+  it('never wipes note, votes or vote_point on an untouched committed entry (round 3 review: bug 1)', () => {
+    const committed = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'partial',
+          note: 'Bara en del av löftet.',
+        },
+        {
+          kind: 'bet',
+          dok_id: 'B1',
+          designation: 'Bet. 2025/26:SoU18',
+          title: 'T',
+          date: '2026-05-01',
+          url: 'https://x/B1',
+          relevance: 'full',
+          note: null,
+          votes: { M: 'yes', S: 'no' },
+          vote_point: { punkt: '1', rubrik: 'Löftet', votering_id: 'V1' },
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const r = applyLinksIncremental(
+      committed,
+      // This run touches an unrelated new document; it never re-judges P1 or B1.
+      [pair('P2')],
+      sdocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    )!;
+    expect(r).not.toBeNull();
+    const p1 = r.evidence.find((e) => isRiksdagEvidence(e) && e.dok_id === 'P1') as any;
+    const b1 = r.evidence.find((e) => isRiksdagEvidence(e) && e.dok_id === 'B1') as any;
+    expect(p1.note).toBe('Bara en del av löftet.');
+    expect(b1.votes).toEqual({ M: 'yes', S: 'no' });
+    expect(b1.vote_point).toEqual({ punkt: '1', rubrik: 'Löftet', votering_id: 'V1' });
+  });
+
+  it("drops a hand-curated skr entry this run itself proposes a pair for (applyLinks's own isSkrivelse filter still applies) only if actually rejected, otherwise keeps it (round 3 review: bug 2)", () => {
+    const skrDocs = new Map([
+      ...sdocs,
+      [
+        'SKR1',
+        { ...doc('SKR1', 'prop', '2025-01-10', '77'), text: 'Regeringens skrivelse 2025/26:77' },
+      ],
+    ]);
+    const withSkr = promiseSchema.parse({
+      ...base,
+      type: 'other_action',
+      evidence: [
+        {
+          kind: 'skr',
+          dok_id: 'SKR1',
+          designation: 'Skr. 2025/26:77',
+          title: 'T',
+          date: '2025-01-10',
+          url: 'https://x/SKR1',
+          relevance: 'partial',
+          note: null,
+        },
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    // This run's OWN judge (not synthesis) proposes a real pair for SKR1 — applyLinks's own
+    // isSkrivelse check still drops it from its result, same as without --incremental. P2 is a
+    // genuinely new, unrelated document, so the promise actually changes this run.
+    const r = applyLinksIncremental(
+      withSkr,
+      [pair('P1'), pair('SKR1'), pair('P2')],
+      skrDocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r).not.toBeNull();
+    expect(r!.evidence.some((e) => isRiksdagEvidence(e) && e.dok_id === 'SKR1')).toBe(true);
+  });
+
+  it('is idempotent even when applyLinks itself thinks something changed (round 3 review: bug 3)', () => {
+    // A fulfilled promise with two laws; this run's SFS store no longer links sfs-2026-101 to P1
+    // (so applyLinks's own internal sameSfs comparison would say the sfs evidence changed), but the
+    // reconciled result is byte-identical to what is committed — a rerun must not report a change.
+    const laws2 = {
+      ...laws,
+      'sfs-2026-101': { sfs: '2026:101', title: 'Lag (2026:101) om Y', ikraft: '2026-07-01' },
+    };
+    const fulfilled = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-101',
+          designation: 'SFS 2026:101',
+          title: 'Lag (2026:101) om Y',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const sfs: SfsInput = {
+      laws: laws2,
+      byProp: { P1: ['sfs-2026-101'] }, // the store no longer links sfs-2026-100 to P1
+      judgements: sfsJudgements([]),
+    };
+    const rawPairs = [pair('P1'), pair('B1', { stage: 'definitive' })];
+    const first = applyLinksIncremental(
+      fulfilled,
+      rawPairs,
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(first).not.toBeNull();
+    // Commit the first result (as the CLI would write it to the promise file), then rerun with the
+    // SAME inputs: nothing new this time, so it must report no change.
+    const committed = promiseSchema.parse({ ...fulfilled, ...first });
+    const second = applyLinksIncremental(
+      committed,
+      rawPairs,
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(second).toBeNull();
+  });
+
   it('never demotes a fulfilled promise with a non-full committed law (round 2 review: bug 1)', () => {
     // sfs-2026-101 is `partial`-relevance, so it cannot have been the law that earned `fulfilled`
     // (that needs a full-relevance, high-confidence law): sfs-2026-100.

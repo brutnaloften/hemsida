@@ -920,6 +920,87 @@ export function synthesizeBaselineSfs(promise: PromiseRecord): Map<string, SfsJu
   return out;
 }
 
+const RELEVANCE_RANK: Record<RiksdagEvidence['relevance'], number> = {
+  contradicts: 0,
+  partial: 1,
+  full: 2,
+};
+
+/**
+ * Reconcile `applyLinks`'s recomputed Riksdag evidence (including `sfs`, also a `RiksdagEvidence`
+ * kind) against what is actually committed on `promise`, for `--incremental`: `applyLinks` always
+ * rebuilds an entry it touches from scratch (`evidenceFor` / `sfsEvidence`), which sets `note: null`
+ * and drops `votes`/`vote_point` regardless of whether anything about that entry actually changed —
+ * harmless for a normal run (it only ever touches documents this run's own judge actually saw), but
+ * `--incremental` synthesizes a pair for EVERY committed entry, so every one of them would lose its
+ * note and votes on every single run. For a document present in both, the committed entry is kept
+ * verbatim (note, votes, vote_point, everything) UNLESS the result's relevance for it is a genuine
+ * raise (`full` > `partial` > `contradicts`), in which case only the relevance field is taken from the
+ * result. A committed entry missing from the result entirely (the SFS store no longer links its law
+ * to a proposition, `isSkrivelse` filtered a hand-curated `skr`/`mot` entry out, or any other mismatch
+ * between what `applyLinks`'s pipeline can reconstruct and what is committed) is carried through
+ * unchanged, UNLESS it is on the rejection list or is a `contradicts` entry whose document this run's
+ * own `onlyRejectsMotions` check would also drop (a legitimate removal, not a side effect of
+ * `--incremental`). A document only in the result (a genuinely new one this run found) is kept as
+ * computed.
+ */
+function reconcileCommittedRiksdagEvidence(
+  promise: PromiseRecord,
+  resultEvidence: readonly Evidence[],
+  docs: ReadonlyMap<string, StoreDocument>,
+  rejected: ReadonlySet<string>,
+): Evidence[] {
+  const committedRiksdag = promise.evidence.filter(isRiksdagEvidence);
+  const resultRiksdag = resultEvidence.filter(isRiksdagEvidence);
+  const resultByDocId = new Map(resultRiksdag.map((e) => [e.dok_id, e]));
+  const handled = new Set<string>();
+  const reconciled: RiksdagEvidence[] = [];
+  for (const committed of committedRiksdag) {
+    handled.add(committed.dok_id);
+    if (rejected.has(committed.dok_id)) continue;
+    const fresh = resultByDocId.get(committed.dok_id);
+    if (!fresh) {
+      const doc = docs.get(committed.dok_id);
+      const droppedOnPurpose =
+        committed.relevance === 'contradicts' &&
+        !!doc &&
+        onlyRejectsMotions({ ...PLACEHOLDER_PAIR, document_id: committed.dok_id }, doc);
+      if (!droppedOnPurpose) reconciled.push(committed);
+      continue;
+    }
+    reconciled.push(
+      RELEVANCE_RANK[fresh.relevance] > RELEVANCE_RANK[committed.relevance]
+        ? { ...committed, relevance: fresh.relevance }
+        : committed,
+    );
+  }
+  for (const fresh of resultRiksdag) {
+    if (!handled.has(fresh.dok_id)) reconciled.push(fresh);
+  }
+  const other = resultEvidence.filter((e) => !isRiksdagEvidence(e));
+  const sorted = reconciled.sort(
+    (a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id),
+  );
+  return [...other, ...sorted];
+}
+
+/** A pair with no `reason`, so `onlyRejectsMotions` falls back to the doc text alone (no judge note is kept on evidence to check against). */
+const PLACEHOLDER_PAIR: JudgedPair = {
+  promise_id: '',
+  document_id: '',
+  label: 'contradicts',
+  stage: 'preparatory',
+  confidence: 'low',
+  proposed: true,
+};
+
+/** Whether two Riksdag/SFS evidence arrays are the same set of entries, in any order. */
+function sameEvidenceSet(a: readonly Evidence[], b: readonly Evidence[]): boolean {
+  const key = (xs: readonly Evidence[]) =>
+    JSON.stringify([...xs].sort((x, y) => JSON.stringify(x).localeCompare(JSON.stringify(y))));
+  return key(a) === key(b);
+}
+
 /**
  * `--incremental` entry point: wraps `applyLinks` so that only the pairs/judgements committed
  * evidence does not already reflect can move a promise forward. The committed evidence (Riksdag and,
@@ -928,15 +1009,17 @@ export function synthesizeBaselineSfs(promise: PromiseRecord): Map<string, SfsJu
  * committed is ever removed or downgraded: a document judged worse this run than it was before keeps
  * its better, committed label (the dedup in `applyLinks` only ever upgrades partial to match), and an
  * SFS law judged lower this run keeps its better, committed label and confidence (see
- * `mergeSfsJudgementsNeverLower`).
+ * `mergeSfsJudgementsNeverLower`). The result's evidence is then reconciled against what is actually
+ * committed (`reconcileCommittedRiksdagEvidence`), so a note, a vote or a committed entry `applyLinks`
+ * cannot reconstruct is never lost.
  *
- * `applyLinks` rebuilds the `sfs` evidence entirely from `outcome.laws` (laws reached through the
- * SFS store's CURRENT `byProp` mapping), not from `existingSfs`; a law whose committed evidence this
- * run's SFS store no longer links to a proposition (the store regenerated without that mapping, not a
- * rejection or a worse judgement) would otherwise just vanish from the result. `--incremental` must
- * never drop committed evidence, so any committed `sfs` entry missing from the result and not on the
- * rejection list is carried through unchanged, re-sorted in among the result's Riksdag evidence.
- * Returns null exactly when `applyLinks` would and nothing is carried through: nothing changed.
+ * Because that reconciliation can undo a change `applyLinks` thought it made (it compares its own
+ * recomputed evidence against committed using flags computed before reconciliation, e.g. `sameSfs`),
+ * the final decision of whether anything actually changed is made here, against the ACTUAL committed
+ * evidence and verdict value, not against `applyLinks`'s own (possibly stale) judgement — this is what
+ * makes a rerun with the same inputs idempotent. A verdict value change still carries `applyLinks`'s
+ * own recomputed reasoning/date/history; nothing changing after reconciliation returns null before any
+ * of that is written.
  */
 export function applyLinksIncremental(
   promise: PromiseRecord,
@@ -967,20 +1050,13 @@ export function applyLinksIncremental(
     rejected,
     dirOverrides,
   );
-  if (!result || !sfs) return result;
-  const resultSfsIds = new Set(
-    result.evidence
-      .filter(isRiksdagEvidence)
-      .filter((e) => e.kind === 'sfs')
-      .map((e) => e.dok_id),
-  );
-  const droppedSfs = promise.evidence
-    .filter(isRiksdagEvidence)
-    .filter((e) => e.kind === 'sfs' && !resultSfsIds.has(e.dok_id) && !rejected.has(e.dok_id));
-  if (droppedSfs.length === 0) return result;
-  const otherEvidence = result.evidence.filter((e) => !isRiksdagEvidence(e));
-  const riksdag = [...result.evidence.filter(isRiksdagEvidence), ...droppedSfs].sort(
-    (a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id),
-  );
-  return { ...result, evidence: [...otherEvidence, ...riksdag] };
+  if (!result) return null;
+  const evidence = reconcileCommittedRiksdagEvidence(promise, result.evidence, docs, rejected);
+  if (
+    result.verdict.value === promise.verdict.value &&
+    sameEvidenceSet(evidence, promise.evidence)
+  ) {
+    return null;
+  }
+  return { ...result, evidence };
 }
