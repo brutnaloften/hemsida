@@ -1,17 +1,21 @@
 name: Riksdag incremental scoring
 
-# Every other week (approximately: the 1st and 15th of each month): pull newly published Riksdag
-# documents, fetch their text, score them against Tidö promises with Jev, link the high-scoring
-# pairs to candidates, and open one PR with the result. See docs/riksdag-linking.md and
-# tools/score-new-riksdag-documents.ts (hemsida-4np.21). Never runs the `claude` scorer kind,
-# which needs an interactive subscription login this workflow cannot provide.
+# Pull newly published Riksdag documents, fetch their text, score them against Tidö promises with
+# Jev, link the high-scoring pairs to candidates, and open one PR with the result (only if there
+# is actually something to review — see tools/score-new-riksdag-documents.ts). Never runs the
+# `claude` scorer kind, which needs an interactive subscription login this workflow cannot
+# provide. See docs/riksdag-linking.md.
+#
+# `workflow_dispatch` only for now, not on a `schedule`: the 2022-2026 term this scores (the only
+# term with promises and Riksdag-linking configured so far) is already past
+# `tools/lib/freshness-check.ts`'s `closeAfter` date, so a biweekly run would mostly just reopen
+# the same already-closed window for no new candidates. Re-add a `schedule:` trigger once either
+# the term is reopened or a later term gets its own promises + score config to score against.
 on:
-  schedule:
-    - cron: "0 6 1,15 * *"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Dry run (score only, no ingest-text refetch skip, no PR)"
+        description: "Dry run: ingest and fetch text for real, but only a scoring dry run (no Jev spend, no linking, no PR)"
         type: boolean
         default: false
 

@@ -4,18 +4,24 @@
  * one PR with the result.
  *
  *   node --experimental-strip-types tools/score-new-riksdag-documents.ts [--term 2022-2026]
- *     [--dry-run] [--max-cost <usd>] [--skip-cache-restore]
+ *     [--bead hemsida-4np.21] [--dry-run] [--max-cost <usd>] [--skip-cache-restore]
  *
- * Intended for the scheduled `riksdag-incremental` GitHub Actions workflow (every other week; see
- * hemsida-4np.21). Steps:
+ * Intended for the `riksdag-incremental` GitHub Actions workflow (currently `workflow_dispatch`
+ * only — see the workflow file for why — meant to run every other week once that's safe). Steps:
  *
  *   1. Restore the `riksdag-text` and `score-cache` archives (`tools/cache-archive.ts fetch`), so
  *      this run never refetches the ~2.5 GB corpus from scratch and reuses prior score results.
- *      Skip with --skip-cache-restore for a local run against an already-populated cache.
+ *      Skip with --skip-cache-restore for a local run against an already-populated cache. Only
+ *      the text/score caches are restored this way: the ingest *store*
+ *      (`tools/out/riksdag-store/<term>.json`, cursors + document metadata) is gitignored and not
+ *      archived, so every CI run starts from an empty store and `ingest-riksdag.ts` does a full
+ *      metadata backfill (cheap: ~20 requests for the whole term, well under a minute; only the
+ *      *text* fetch and the scoring are what the cache restore is there to keep incremental).
  *   2. `tools/ingest-riksdag.ts --term <term>`: moves the per-doktyp cursors forward and updates
  *      `src/data/freshness.json`.
  *   3. `tools/fetch-riksdag-text.ts --term <term>`: fetches the text of documents not already in
- *      the cache, i.e. only the ones step 2 just added.
+ *      the cache, i.e. only the ones step 2 just added (the ingest *store* backfills every run,
+ *      but the *text* cache persists across runs via step 1, so this stays incremental).
  *   4. `tools/score.ts` on a generated copy of `tools/score-configs/tido-incremental-v1.json`
  *      with `inputs.documents.since` filled in from the *previous* `riksdag-<term>` freshness
  *      watermark (captured before step 2 moves it), minus the ingest lookback window. Documents
@@ -24,9 +30,10 @@
  *      no flag to switch it to `claude`, which needs an interactive subscription login CI cannot
  *      provide.
  *   5. `tools/link-scores.ts` turns the run's results into `riksdag-candidates/` file changes.
- *   6. If anything changed (candidates or the freshness watermark), commit it on a dated branch
- *      and open one PR for the whole run (not one per document), via `git`/`gh` the same way
- *      `tools/lib/pr.ts` does (no shell interpolation).
+ *   6. Open one PR for the whole run (not one per document) only if something a reviewer would
+ *      actually want to look at changed: a candidate file, or the freshness watermark advancing
+ *      past where it was before step 2 (so a run that only bumps `fetchedAt` opens nothing). Uses
+ *      `tools/lib/pr.ts`'s `git()`/`changedPaths()` (no shell interpolation).
  *
  * Nothing here sets or edits a verdict; it only proposes candidates for later review. A run with
  * no previous `riksdag-<term>` freshness watermark refuses to start — run the corpus-wide scoring
@@ -38,7 +45,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { defaultManifestPath, loadManifest } from './lib/freshness.ts';
-import { git } from './lib/pr.ts';
+import { changedPaths, git } from './lib/pr.ts';
 import { addDays, DEFAULT_LOOKBACK_DAYS } from './lib/riksdag-ingest.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -46,14 +53,19 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({
   options: {
     term: { type: 'string', default: '2022-2026' },
+    bead: { type: 'string', default: 'hemsida-4np.21' },
     'dry-run': { type: 'boolean', default: false },
     'max-cost': { type: 'string' },
     'skip-cache-restore': { type: 'boolean', default: false },
   },
 });
 const term = values.term!;
+const bead = values.bead!;
 const dryRun = values['dry-run']!;
 const today = new Date().toISOString().slice(0, 10);
+// Full timestamp (not just the date), so two runs the same day never collide on a branch or run
+// name — e.g. a manual re-run after a failure, or two workflow_dispatch runs in one day.
+const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 
 function run(cmd: string, args: string[]): void {
   console.error(`$ ${cmd} ${args.join(' ')}`);
@@ -100,7 +112,7 @@ if (template.scorer && (template.scorer as { kind: string }).kind !== 'jev') {
     `${templatePath} must use the jev scorer kind in CI, got ${JSON.stringify(template.scorer)}`,
   );
 }
-const runName = `tido-incremental-${term}-${today}`;
+const runName = `tido-incremental-${term}-${stamp}`;
 const maxCost = values['max-cost'] ? Number(values['max-cost']) : undefined;
 if (maxCost !== undefined && !(maxCost > 0))
   throw new Error('--max-cost must be a positive number');
@@ -150,31 +162,42 @@ if (runManifest.status !== 'complete') {
 // --- 5. Link scores to candidates. --------------------------------------------------------------
 nodeRun('tools/link-scores.ts', ['--run', runName, '--term', term]);
 
-// --- 6. One PR for the whole run, if anything changed. ------------------------------------------
+// --- 6. One PR for the whole run, only if there is something to review. ------------------------
 const candidatesDir = `src/data/${term}/riksdag-candidates`;
-const changedPaths = git('status', '--porcelain', '--', 'src/data/freshness.json', candidatesDir)
-  .split('\n')
-  .filter((l) => l.trim().length > 0)
-  .map((l) => l.slice(3).trim());
+const candidatesChanged = changedPaths([candidatesDir]);
+const after = loadManifest(manifestPath).datasets[freshnessId];
+// A run that ingests nothing new still bumps `fetchedAt`; that alone is never worth a PR, so the
+// freshness file is only part of the diff when the watermark itself actually moved.
+const watermarkAdvanced = Boolean(after && after.latestPeriod !== previous.latestPeriod);
 
-if (changedPaths.length === 0) {
-  console.error('No candidate or freshness changes; nothing to open a PR for.');
+if (candidatesChanged.length === 0 && !watermarkAdvanced) {
+  console.error('No candidate changes and the freshness watermark did not advance; no PR to open.');
+  try {
+    // Discard the fetchedAt-only bump so a local/manual re-run starts from a clean tree.
+    git('checkout', '--', 'src/data/freshness.json');
+  } catch {
+    // Best-effort; nothing downstream depends on this succeeding.
+  }
   process.exit(0);
 }
+
+const paths = watermarkAdvanced
+  ? [...candidatesChanged, 'src/data/freshness.json']
+  : candidatesChanged;
 
 const linkReportPath = resolve(root, 'tools/out/runs', runName, 'link-report.json');
 const linkReport = JSON.parse(readFileSync(linkReportPath, 'utf8')) as { summary: unknown };
 
-const branch = `data/riksdag-incremental-${term}-${today}`;
-const title = `data(riksdag): incremental scoring ${today} (${term})`;
+const branch = `data/riksdag-incremental-${term}-${stamp}`;
+const title = `feat(data): riksdag incremental scoring ${today} (${term})`;
 const body = [
-  `Bead: hemsida-4np.21`,
+  `Bead: ${bead}`,
   '',
   `Scheduled incremental Riksdag pipeline for ${today}.`,
   `- Scored documents dated on/after ${since} (previous watermark ${previous.latestPeriod}, ${DEFAULT_LOOKBACK_DAYS}-day lookback) with the \`jev\` scorer only.`,
   `- Run: \`tools/out/runs/${runName}\` (not committed).`,
   `- Link summary: \`\`\`${JSON.stringify(linkReport.summary)}\`\`\``,
-  `- Changed files: ${changedPaths.join(', ')}`,
+  `- Changed files: ${paths.join(', ')}`,
   '',
   'Candidate changes only; no verdict was set or changed. Review each candidate before promoting it to evidence.',
 ].join('\n');
@@ -182,7 +205,7 @@ const body = [
 const baseBranch = git('rev-parse', '--abbrev-ref', 'HEAD');
 git('checkout', '-B', branch);
 try {
-  git('add', '--', ...changedPaths);
+  git('add', '--', ...paths);
   git('commit', '-m', title);
   git('push', '-u', 'origin', branch);
   const pr = execFileSync('gh', ['pr', 'create', '--title', title, '--body', body], {

@@ -20,6 +20,35 @@ export function git(...args: string[]): string {
   }).trim();
 }
 
+/**
+ * Split multi-line `git` output (e.g. `diff --name-only`, `ls-files`) into clean paths. Each line
+ * is trimmed on its own, never the whole blob — unlike the `git()` helper above, which trims only
+ * the start/end of the full output and can silently eat the first character of a `git status
+ * --porcelain` line that happens to start with a space (the "unstaged" column). Callers that need
+ * one PR's worth of changed paths should prefer `changedPaths` over parsing `--porcelain` by hand.
+ */
+export function parseNameList(output: string): string[] {
+  return output
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0);
+}
+
+/**
+ * Paths under `paths` that differ from HEAD, tracked or not: modified tracked files
+ * (`git diff --name-only`) plus new untracked files (`git ls-files --others`). Nothing here is
+ * staged. Empty `paths` returns `[]` without shelling out (an unscoped `git diff` would report
+ * the whole repo).
+ */
+export function changedPaths(paths: string[]): string[] {
+  if (paths.length === 0) return [];
+  const modified = parseNameList(git('diff', '--name-only', '--', ...paths));
+  const untracked = parseNameList(
+    git('ls-files', '--others', '--exclude-standard', '--', ...paths),
+  );
+  return [...new Set([...modified, ...untracked])].sort();
+}
+
 export interface PrSpec<C> {
   /** Branch name for this change; should be unique per run. */
   branch: (change: C) => string;
