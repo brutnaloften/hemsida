@@ -6,7 +6,10 @@
  * a verdict from evidence"). Pure helpers and the judge implementations; tools/judge-sfs.ts does the I/O.
  */
 import { query } from '@anthropic-ai/claude-agent-sdk';
+import type Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
+import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billing.ts';
+import { createClient } from './claude.ts';
 import type { SfsLaw, SfsStore } from './sfs-register.ts';
 import { sha256, stableJson } from './score/plan.ts';
 
@@ -463,6 +466,61 @@ export function createClaudeCoverageJudge(model: string): CoverageJudge {
   };
 }
 
+/** Pull the coverage judgement out of a Messages API response that was forced to call the `coverage` tool. */
+export function parseApiCoverage(
+  message: {
+    content: Array<{ type: string; name?: string; input?: unknown }>;
+    usage: {
+      input_tokens: number;
+      output_tokens: number;
+      cache_read_input_tokens?: number | null;
+      cache_creation_input_tokens?: number | null;
+    };
+  },
+  model: string,
+): JudgeResult {
+  const block = message.content.find((b) => b.type === 'tool_use' && b.name === 'coverage');
+  const parsed = coverageSchema.safeParse(block?.input);
+  if (!parsed.success) {
+    throw new Error(`api: no valid coverage judgement in the response: ${parsed.error.message}`);
+  }
+  const u = message.usage;
+  const tokens =
+    u.input_tokens +
+    u.output_tokens +
+    (u.cache_read_input_tokens ?? 0) +
+    (u.cache_creation_input_tokens ?? 0);
+  return { coverage: parsed.data, tokens, cost_usd: costUsdFromUsage(model, u) };
+}
+
+/**
+ * Billed Messages API (needs ANTHROPIC_API_KEY, gated behind `assertCiApiBilling`). Cost is computed
+ * from the response's real token usage at the per-model price table in `api-billing.ts`, not the flat
+ * `estimateCostUsd` guess, so `--max-cost` caps real spend.
+ */
+export function createApiCoverageJudge(model: string, client?: Anthropic): CoverageJudge {
+  return {
+    kind: 'api',
+    async judge(prompt, instructions) {
+      const response = await (client ??= createClient()).messages.create({
+        model,
+        max_tokens: 1024,
+        system: instructions,
+        tools: [
+          {
+            name: 'coverage',
+            description: 'Record the coverage judgement of this promise/law pair.',
+            input_schema: COVERAGE_JSON_SCHEMA as unknown as Anthropic.Tool.InputSchema,
+          },
+        ],
+        tool_choice: { type: 'tool', name: 'coverage' },
+        messages: [{ role: 'user', content: prompt }],
+      });
+      return parseApiCoverage(response, model);
+    },
+  };
+}
+
 /** Deterministic offline judge for tests and smoke runs: 'none' unless the law title shares words with the promise. */
 export function createFakeCoverageJudge(): CoverageJudge {
   const words = (s: string) => new Set(s.toLowerCase().match(/[\p{L}\p{N}]{5,}/gu) ?? []);
@@ -492,6 +550,7 @@ export function createCoverageJudge(
   kind: string,
   model: string,
   env: Record<string, string | undefined> = process.env,
+  opts: { ciApiBilling?: boolean } = {},
 ): CoverageJudge {
   if (kind === 'fake') return createFakeCoverageJudge();
   if (kind === 'claude') {
@@ -501,6 +560,13 @@ export function createCoverageJudge(
       );
     }
     return createClaudeCoverageJudge(model);
+  }
+  if (kind === 'api') {
+    assertCiApiBilling({ flag: opts.ciApiBilling ?? false, env });
+    // Fail fast on an unpriced model before any request is sent, so the budget guard never counts
+    // a real request whose cost we could not have charged against --max-cost.
+    priceForModel(model);
+    return createApiCoverageJudge(model);
   }
   throw new Error(`unknown judge kind: ${kind}`);
 }
@@ -535,7 +601,15 @@ export interface RunSummary {
   tokens: number;
 }
 
-/** Flat price used to estimate a request before it is sent (input at Sonnet pricing plus a small output, scaled by 1.5 after the pilot: SDK overhead made real cost about 1.5x the raw estimate). */
+/**
+ * Flat price used to estimate a request before it is sent (input at Sonnet pricing plus a small
+ * output, scaled by 1.5 after the pilot: SDK overhead made real cost about 1.5x the raw estimate).
+ * This predates `api-billing.ts`'s price table and still uses the older Sonnet rate it was tuned
+ * against ($3/$15 per MTok) rather than the current `claude-sonnet-5-5` price ($2/$10) — deliberately
+ * left higher: it is only a pre-send sizing guess for the budget guard (`runRequests`'s
+ * `estimated_cost_usd`), and the `api` judge's real spend always comes from `costUsdFromUsage`
+ * afterwards, so overestimating here makes the guard conservative rather than wrong.
+ */
 export const estimateCostUsd = (prompt: string, instructions: string): number =>
   1.5 * (((prompt.length + instructions.length) / 3) * (3 / 1e6) + 400 * (15 / 1e6));
 

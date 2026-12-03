@@ -5,7 +5,9 @@
  *   pnpm link-pairs tools/link-configs/eval-v1.json --dry-run
  *   pnpm link-pairs tools/link-configs/eval-v1.json [--max-cost 2] [--concurrency 2] [--limit 5] [--judge fake]
  * The claude judge uses the local subscription login and refuses to run with ANTHROPIC_API_KEY set; the api
- * judge is billed and needs it. Nothing here sets evidence or a verdict.
+ * judge is billed per token and only runs when tools/lib/api-billing.ts's assertCiApiBilling gate passes
+ * (--ci-api-billing, env BRUTNA_CI_API_BILLING=1, env GITHUB_ACTIONS=true and ANTHROPIC_API_KEY all at
+ * once — see docs/link-harness.md). Nothing here sets evidence or a verdict.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -25,6 +27,7 @@ const { values, positionals } = parseArgs({
     'max-cost': { type: 'string' },
     concurrency: { type: 'string', default: '2' },
     judge: { type: 'string' },
+    'ci-api-billing': { type: 'boolean', default: false },
     limit: { type: 'string' },
     'cache-dir': { type: 'string', default: resolve(root, 'tools/out/link-cache') },
     'runs-dir': { type: 'string', default: resolve(root, 'tools/out/link-runs') },
@@ -34,7 +37,7 @@ const { values, positionals } = parseArgs({
 const configPath = positionals[0];
 if (!configPath)
   throw new Error(
-    'usage: pnpm link-pairs <config.json> [--dry-run] [--max-cost <usd>] [--limit n]',
+    'usage: pnpm link-pairs <config.json> [--dry-run] [--max-cost <usd>] [--limit n] [--ci-api-billing]',
   );
 
 let config = parseLinkConfig(JSON.parse(readFileSync(resolve(configPath), 'utf8')));
@@ -58,7 +61,9 @@ const inputs = loadLinkInputs(config, root, values['text-dir']!, { limit });
 const outcome = await executeLinkRun({
   config,
   inputs,
-  judge: judgeFor(config.judge.kind, config.judge.model, values['dry-run'] ?? false),
+  judge: judgeFor(config.judge.kind, config.judge.model, values['dry-run'] ?? false, process.env, {
+    ciApiBilling: values['ci-api-billing']!,
+  }),
   cacheDir: values['cache-dir']!,
   runsDir: values['runs-dir']!,
   dryRun: values['dry-run'],

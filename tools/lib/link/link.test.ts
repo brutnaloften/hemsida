@@ -7,6 +7,7 @@ import { createMemoryCache } from './cache.ts';
 import { linkConfigSchema, parseLinkConfig, type LinkConfig } from './config.ts';
 import { candidatePairs, loadLinkInputs, renderEvidence } from './inputs.ts';
 import {
+  createApiJudge,
   createFakeJudge,
   createJudge,
   JudgeError,
@@ -97,9 +98,38 @@ describe('judges', () => {
     expect(createJudge('claude', 'haiku', {}).kind).toBe('claude');
   });
 
-  it('the api judge needs a key and unknown kinds fail', () => {
-    expect(() => createJudge('api', 'haiku', {})).toThrow(/ANTHROPIC_API_KEY/);
+  it('the api judge needs the ci-api-billing gate, and unknown kinds fail', () => {
+    expect(() => createJudge('api', 'haiku', {})).toThrow(/--ci-api-billing/);
+    expect(() =>
+      createJudge(
+        'api',
+        'haiku',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: false },
+      ),
+    ).toThrow(/--ci-api-billing/);
+    expect(
+      createJudge(
+        'api',
+        'claude-haiku-5-5',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: true },
+      ).kind,
+    ).toBe('api');
     expect(() => createJudge('nope', 'x', {})).toThrow(/unknown judge kind/);
+  });
+
+  it('the api judge fails fast on an unpriced model, before any request could be sent', () => {
+    // Gate conditions all satisfied; "sonnet" (an Agent SDK alias, not a Messages API model id) has
+    // no price-table entry, so this must throw on the price lookup, not reach the judge/network call.
+    expect(() =>
+      createJudge(
+        'api',
+        'sonnet',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: true },
+      ),
+    ).toThrow(/no price table entry/);
   });
 
   it('a dry run gets a judge that refuses to be called and needs no credentials', async () => {
@@ -168,6 +198,43 @@ describe('judges', () => {
     });
     expect(r).toEqual({ judgement: good, tokens: 18 });
     expect(() => parseApiJudgement({ content: [], usage })).toThrow(/no valid judgement/);
+  });
+
+  it('computes cost from real usage at the per-model price when a model is given', () => {
+    const r = parseApiJudgement(
+      {
+        content: [{ type: 'tool_use', name: 'judgement', input: good }],
+        usage: {
+          input_tokens: 100,
+          output_tokens: 50,
+          cache_read_input_tokens: 10,
+          cache_creation_input_tokens: 5,
+        },
+      },
+      'claude-sonnet-5-5',
+    );
+    // $2/$10 per MTok input/output, cache read 10%, cache write 125% of input price.
+    const expected = (100 * 2 + 50 * 10 + 10 * 0.2 + 5 * 2.5) / 1e6;
+    expect(r.cost_usd).toBeCloseTo(expected);
+  });
+
+  it('createApiJudge uses a stubbed client, parses tool output and reports real cost', async () => {
+    const create = async () => ({
+      content: [{ type: 'tool_use', name: 'judgement', input: good }],
+      usage: {
+        input_tokens: 10,
+        output_tokens: 5,
+        cache_read_input_tokens: 0,
+        cache_creation_input_tokens: 0,
+      },
+    });
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiJudge('claude-haiku-5-5', stub);
+    expect(judge.kind).toBe('api');
+    const res = await judge.judge({ instructions: 'x', promise, evidence: 'e' });
+    expect(res.judgement).toEqual(good);
+    expect(res.tokens).toBe(15);
+    expect(res.cost_usd).toBeCloseTo((10 * 0.1 + 5 * 0.5) / 1e6);
   });
 });
 

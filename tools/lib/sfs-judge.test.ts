@@ -12,11 +12,13 @@ import {
   changedProposal,
   collectResults,
   coverageSchema,
+  createApiCoverageJudge,
   createCoverageJudge,
   createFakeCoverageJudge,
   createMemoryCoverageCache,
   estimateCostUsd,
   judgeKey,
+  parseApiCoverage,
   parseClaudeCoverage,
   planSfsPairs,
   renderTier1,
@@ -220,6 +222,96 @@ describe('schema and claude parsing', () => {
       /subscription/,
     );
     expect(createCoverageJudge('fake', 'm').kind).toBe('fake');
+  });
+
+  it('the api judge needs the ci-api-billing gate', () => {
+    expect(() => createCoverageJudge('api', 'm', {})).toThrow(/--ci-api-billing/);
+    expect(() =>
+      createCoverageJudge(
+        'api',
+        'm',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: false },
+      ),
+    ).toThrow(/--ci-api-billing/);
+    expect(
+      createCoverageJudge(
+        'api',
+        'claude-sonnet-5-5',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: true },
+      ).kind,
+    ).toBe('api');
+  });
+
+  it('the api judge fails fast on an unpriced model, before any request could be sent', () => {
+    // Gate conditions all satisfied; "sonnet" (an Agent SDK alias, not a Messages API model id) has
+    // no price-table entry, so this must throw on the price lookup, not reach the judge/network call.
+    expect(() =>
+      createCoverageJudge(
+        'api',
+        'sonnet',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: true },
+      ),
+    ).toThrow(/no price table entry/);
+  });
+
+  it('parses an api response from the forced tool call, with cost from real usage including cache tokens', () => {
+    const r = parseApiCoverage(
+      {
+        content: [{ type: 'text' }, { type: 'tool_use', name: 'coverage', input: ok }],
+        usage: {
+          input_tokens: 100,
+          output_tokens: 50,
+          cache_read_input_tokens: 10,
+          cache_creation_input_tokens: 5,
+        },
+      },
+      'claude-sonnet-5-5',
+    );
+    expect(r.coverage).toEqual(ok);
+    expect(r.tokens).toBe(165);
+    // $2/$10 per MTok input/output, cache read 10%, cache write 125% of input price.
+    const expected = (100 * 2 + 50 * 10 + 10 * 0.2 + 5 * 2.5) / 1e6;
+    expect(r.cost_usd).toBeCloseTo(expected);
+  });
+
+  it('rejects a malformed api response', () => {
+    expect(() =>
+      parseApiCoverage(
+        { content: [], usage: { input_tokens: 1, output_tokens: 1 } },
+        'claude-sonnet-5-5',
+      ),
+    ).toThrow(/no valid coverage judgement/);
+    expect(() =>
+      parseApiCoverage(
+        {
+          content: [{ type: 'tool_use', name: 'coverage', input: { coverage: 'maybe' } }],
+          usage: { input_tokens: 1, output_tokens: 1 },
+        },
+        'claude-sonnet-5-5',
+      ),
+    ).toThrow();
+  });
+
+  it('createApiCoverageJudge uses a stubbed client, parses tool output and reports real cost', async () => {
+    const create = async () => ({
+      content: [{ type: 'tool_use', name: 'coverage', input: ok }],
+      usage: {
+        input_tokens: 10,
+        output_tokens: 5,
+        cache_read_input_tokens: 0,
+        cache_creation_input_tokens: 0,
+      },
+    });
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiCoverageJudge('claude-haiku-5-5', stub);
+    expect(judge.kind).toBe('api');
+    const res = await judge.judge('prompt', 'instructions');
+    expect(res.coverage).toEqual(ok);
+    expect(res.tokens).toBe(15);
+    expect(res.cost_usd).toBeCloseTo((10 * 0.1 + 5 * 0.5) / 1e6);
   });
 });
 
