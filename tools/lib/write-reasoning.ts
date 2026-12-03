@@ -350,10 +350,16 @@ export function pinStatus(
 }
 
 /**
- * `kind` (`claude` subscription vs `api` billed Messages API) is part of the key, so a text produced
- * by one path never silently serves a request from the other: the prompt and validator are the same
- * for both, but the model/transport is a real difference worth keying on, and it costs nothing to do
- * so (unlike `judgeKey` in `tools/lib/sfs-judge.ts`, which this mirrors).
+ * `kind` (`claude` subscription vs `api` billed Messages API) distinguishes the two paths' cache
+ * entries, so an `api` text never silently serves a `claude` request. The `claude` key is computed
+ * with the EXACT pre-hemsida-4np.21.6 formula (no `kind` folded in): changing it would invalidate
+ * every text already in `tools/out/reasoning-cache` and every pin in `tools/reasoning-pins.json` for
+ * the (unchanged) default path, forcing a real-cost rewrite of thousands of cached texts and
+ * overwriting hand-corrected pins on the next ordinary run. Only `api` (new, no existing cache/pins
+ * to protect) folds `kind` into the hash, which is enough to guarantee the two kinds never collide:
+ * a `claude` key never equals an `api` key for the same prompt (nothing else could, since the
+ * original formula has no notion of "api" in its inputs), and `api` texts are self-consistent among
+ * themselves.
  */
 export function reasoningKey(
   kind: string,
@@ -361,9 +367,11 @@ export function reasoningKey(
   prompt: string,
   instructions: string = REASONING_INSTRUCTIONS,
 ): string {
-  return createHash('sha256')
-    .update(JSON.stringify([kind, model, templateVersion(instructions), instructions, prompt]))
-    .digest('hex');
+  const parts =
+    kind === 'claude'
+      ? [model, templateVersion(instructions), instructions, prompt]
+      : [kind, model, templateVersion(instructions), instructions, prompt];
+  return createHash('sha256').update(JSON.stringify(parts)).digest('hex');
 }
 
 const NOT_DECIDED_CLAIM =
@@ -505,6 +513,34 @@ export function reasoningProblems(
   return problems;
 }
 
+/**
+ * Whether a job's cached text (already read from disk by the caller, or `undefined` when there is
+ * none) is still usable: present and passing the CURRENT validator. The single source of truth for
+ * "does this job still need a request" — `tools/write-reasoning.ts` uses it to build the job list
+ * (only promises with no usable cache entry get a request) and tests use the same function to prove
+ * that an interrupted run's rerun sends nothing for promises already written, rather than
+ * reimplementing the check.
+ */
+export function isReasoningCached(
+  cachedText: string | undefined,
+  job: Pick<
+    ReasoningJob,
+    'designations' | 'lawInForce' | 'coverage' | 'inquiry' | 'nonLegislative'
+  >,
+): boolean {
+  return (
+    cachedText !== undefined &&
+    reasoningProblems(
+      cachedText,
+      job.designations,
+      job.lawInForce,
+      job.coverage,
+      job.inquiry,
+      job.nonLegislative,
+    ).length === 0
+  );
+}
+
 // ---- judges (hemsida-4np.21.6) ----
 
 /** A produced text failed schema validation; the caller retries, same as a rule violation. */
@@ -638,16 +674,40 @@ export function createReasoningJudge(
 }
 
 /**
- * Flat pre-send cost estimate used only to size the budget guard before the real per-model price is
- * known (the subscription judge has no per-token invoice at all); the `api` judge's actual spend
- * always comes from `costUsdFromUsage` afterwards, so this only needs to be a reasonable guess, not
- * exact. Copies the shape tuned for `tools/lib/sfs-judge.ts`'s `estimateCostUsd`.
+ * Pre-send cost estimate used to size the budget guard before a request is answered. Uses the
+ * model's real per-token price from `api-billing.ts`'s table when the model is listed there (the
+ * `api` judge always is, since `createReasoningJudge` fails fast on an unpriced model); falls back to
+ * a flat, deliberately high guess ($3/$15 per MTok, matching `tools/lib/sfs-judge.ts`'s
+ * `estimateCostUsd`) for a `claude`-kind model the table does not list (an Agent SDK alias such as
+ * `sonnet` rather than a Messages API model id). The subscription judge has no real per-token invoice
+ * at all, so for it this estimate also stands in for actual spend in `runReasoningJobs` below —
+ * otherwise `--max-cost` would never accumulate anything on that path and could only ever trip on a
+ * single job whose own estimate exceeds the whole cap.
  */
-export const estimateReasoningCostUsd = (prompt: string, instructions: string): number =>
-  1.5 * (((prompt.length + instructions.length) / 3) * (3 / 1e6) + 400 * (15 / 1e6));
+export function estimateReasoningCostUsd(
+  model: string,
+  prompt: string,
+  instructions: string,
+): number {
+  let inputPerMTok = 3;
+  let outputPerMTok = 15;
+  try {
+    const price = priceForModel(model);
+    inputPerMTok = price.inputPerMTok;
+    outputPerMTok = price.outputPerMTok;
+  } catch {
+    // Unpriced model on the claude path: keep the flat fallback above.
+  }
+  return (
+    1.5 *
+    (((prompt.length + instructions.length) / 3) * (inputPerMTok / 1e6) +
+      400 * (outputPerMTok / 1e6))
+  );
+}
 
 export interface ReasoningJob {
   key: string;
+  model: string;
   prompt: string;
   instructions: string;
   designations: readonly string[];
@@ -658,8 +718,8 @@ export interface ReasoningJob {
 }
 
 export interface ReasoningRunSummary {
-  /** `incomplete`: some jobs gave up after 4 rejected attempts (not a budget or hard failure). */
-  status: 'complete' | 'incomplete' | 'budget_exceeded' | 'failed';
+  /** `incomplete`: some jobs never produced a usable text (validator exhausted or a request error). */
+  status: 'complete' | 'incomplete' | 'budget_exceeded';
   error?: string;
   total: number;
   sent: number;
@@ -672,6 +732,21 @@ export interface ReasoningRunSummary {
  * applying the SAME retry logic the subscription path has always used: up to 4 attempts, each
  * checked with `reasoningProblems` (the existing validator), an invalid/rejected attempt is retried,
  * and a job that still fails after 4 attempts is skipped (its placeholder stays).
+ *
+ * The budget is checked before EVERY attempt, not just the job's first one: a job that needs several
+ * retries must not be able to run the cap over by making requests `--max-cost` never got to see.
+ * `cost_usd` accumulates the judge's real per-call cost when it reports one (the `api` judge, from
+ * token usage), or the same pre-send estimate used for the guard when it does not (the `claude` judge
+ * has no per-token invoice) — so `--max-cost` also does something useful on the subscription path,
+ * rather than only ever tripping when a single job's own estimate exceeds the whole cap.
+ *
+ * One job's hard error (a request that fails outright, not just an invalid/rejected text) is isolated:
+ * it is logged and the job is counted as skipped, but every other job still runs, exactly as the
+ * previous code did (`catch` around one `write(job)` call, loop continues) — a single bad promise
+ * must never block the whole batch. Transient capacity errors (429/529/5xx) are not retried again
+ * here: `tools/lib/claude.ts`'s `createClient` (the `api` judge) and the Agent SDK's own client (the
+ * `claude` judge) already retry those with backoff before an error would reach this function, so by
+ * the time one does, retrying it again locally would not help.
  *
  * Per-item recovery (hemsida-4np.21.6): `writeCache` is called the moment a job's text passes the
  * validator, before the worker moves to its next job — exactly the behaviour the current code already
@@ -703,34 +778,40 @@ export async function runReasoningJobs(
   const maxCost = opts.maxCostUsd ?? Infinity;
   let next = 0;
   let inflight = 0;
-  let stopped = false;
+  let budgetExceeded = false;
   async function worker(): Promise<void> {
-    while (!stopped && next < jobs.length) {
+    while (!budgetExceeded && next < jobs.length) {
       const job = jobs[next++]!;
-      const estimate = estimateReasoningCostUsd(job.prompt, job.instructions);
-      if (s.cost_usd + inflight + estimate > maxCost) {
-        stopped = true;
-        s.status = 'budget_exceeded';
-        s.error =
-          `budget_exceeded: spent $${s.cost_usd.toFixed(4)}, next request estimated ` +
-          `$${estimate.toFixed(4)}, cap $${maxCost}; already-written texts are cached, re-run to resume`;
-        return;
-      }
-      inflight += estimate;
-      try {
-        let written = false;
-        for (let attempt = 1; attempt <= 4 && !written; attempt++) {
+      let written = false;
+      for (let attempt = 1; attempt <= 4 && !written && !budgetExceeded; attempt++) {
+        const estimate = estimateReasoningCostUsd(job.model, job.prompt, job.instructions);
+        if (s.cost_usd + inflight + estimate > maxCost) {
+          budgetExceeded = true;
+          s.status = 'budget_exceeded';
+          s.error =
+            `budget_exceeded: spent $${s.cost_usd.toFixed(4)}, next request estimated ` +
+            `$${estimate.toFixed(4)}, cap $${maxCost}; already-written texts are cached, re-run to resume`;
+          break;
+        }
+        inflight += estimate;
+        try {
           let result: ReasoningJudgeResult;
           try {
             result = await opts.judge.write(job.prompt, job.instructions);
           } catch (err) {
             if (err instanceof InvalidReasoningOutput) {
-              console.error(`attempt ${attempt} produced invalid output: ${err.message}`);
+              console.error(
+                `${job.key}: attempt ${attempt} produced invalid output: ${err.message}`,
+              );
               continue;
             }
-            throw err;
+            // A hard error on this one job (not a rule violation) must not lose the others.
+            console.error(
+              `${job.key}: attempt ${attempt} failed: ${err instanceof Error ? err.message : String(err)}`,
+            );
+            break;
           }
-          s.cost_usd += result.cost_usd ?? 0;
+          s.cost_usd += result.cost_usd ?? estimate;
           opts.onSpend?.(s.cost_usd);
           const problems = reasoningProblems(
             result.reasoning,
@@ -745,28 +826,24 @@ export async function runReasoningJobs(
             written = true;
             s.sent++;
           } else {
-            console.error(`attempt ${attempt} rejected (${problems.join(', ')})`);
+            console.error(`${job.key}: attempt ${attempt} rejected (${problems.join(', ')})`);
           }
+        } finally {
+          inflight -= estimate;
         }
-        if (!written) {
-          s.skipped++;
-          console.error('gave up, keeping the placeholder');
-        }
-        opts.onProgress?.(s.sent + s.skipped, s.total);
-      } catch (err) {
-        stopped = true;
-        s.status = 'failed';
-        s.error = err instanceof Error ? err.message : String(err);
-      } finally {
-        inflight -= estimate;
       }
+      if (!written && !budgetExceeded) {
+        s.skipped++;
+        console.error(`${job.key}: gave up, keeping the placeholder`);
+      }
+      if (!budgetExceeded) opts.onProgress?.(s.sent + s.skipped, s.total);
     }
   }
   const n = Math.max(1, Math.min(opts.concurrency ?? 4, jobs.length || 1));
   await Promise.all(Array.from({ length: n }, () => worker()));
   if (s.skipped > 0 && s.status === 'complete') {
     s.status = 'incomplete';
-    s.error = `${s.skipped} job(s) gave up after 4 rejected attempts; their placeholder stays`;
+    s.error = `${s.skipped} job(s) did not produce a usable text (validator exhausted or a request error); their placeholder stays`;
   }
   return s;
 }

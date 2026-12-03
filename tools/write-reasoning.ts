@@ -38,6 +38,7 @@ import {
   buildReasoningPrompt,
   createReasoningJudge,
   hasLawInForce,
+  isReasoningCached,
   pinEvidenceHash,
   pinStatus,
   type Pin,
@@ -250,14 +251,7 @@ const cachedText = (j: Job): string | undefined =>
   existsSync(cachePath(j.key))
     ? reasoningSchema.parse(JSON.parse(readFileSync(cachePath(j.key), 'utf8'))).reasoning
     : undefined;
-const usable = (j: Job): boolean => {
-  const text = cachedText(j);
-  return (
-    text !== undefined &&
-    reasoningProblems(text, j.designations, j.lawInForce, j.coverage, j.inquiry, j.nonLegislative)
-      .length === 0
-  );
-};
+const usable = (j: Job): boolean => isReasoningCached(cachedText(j), j);
 const uncached = todo.filter((j) => !usable(j));
 console.log(
   `${todo.length} promises, ${todo.length - uncached.length} cached, ${uncached.length} to write` +
@@ -275,6 +269,7 @@ const reasoningJudge = createReasoningJudge(values.judge!, values.model!, proces
 const byKey = new Map(uncached.map((j) => [j.key, j]));
 const reasoningJobs: ReasoningJob[] = uncached.map((j) => ({
   key: j.key,
+  model: values.model!,
   prompt: j.prompt,
   instructions: j.instructions,
   designations: j.designations,
