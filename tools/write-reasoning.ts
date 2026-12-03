@@ -2,7 +2,7 @@
  * Replace the placeholder reasoning of model-set verdicts with plain Swedish.
  *   node --experimental-strip-types tools/write-reasoning.ts --run <link-run> [--term 2022-2026]
  *     [--id-prefix tido-] [--only <promise-id>] [--ids-file touched.json] [--model claude-sonnet-5-5]
- *     [--judge claude|api] [--ci-api-billing] [--max-cost 15] [--concurrency 4]
+ *     [--judge claude|api] [--ci-api-billing] [--max-cost 15] [--concurrency 4] [--summary-out <file>]
  *     [--limit n] [--dry-run] [--pin <promise-id> --text <hand-written reasoning>] [--repin-stale]
  * --judge api is billed per token (the Messages API, not the subscription login) and only runs behind
  * tools/lib/api-billing.ts's assertCiApiBilling gate (--ci-api-billing plus env BRUTNA_CI_API_BILLING=1,
@@ -29,6 +29,10 @@
  * evidence (plus judge kind, but only for --judge api; the default claude-kind key is unchanged from
  * before this flag existed), so a rerun only pays for promises whose evidence changed (a cached text
  * that fails the current validator is written again). Run `pnpm fmt` afterwards.
+ * --summary-out <file> writes this invocation's { status, cost_usd, sent, cached, skipped } as JSON
+ * (tools/lib/run-budget.ts's StepSummary), always (try/finally), so a shared CI run-budget ledger can
+ * read real spend regardless of how the run ended. --ci-api-billing requires an explicit --max-cost (no
+ * default), so CI can never silently fall back to an unlimited run.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -37,6 +41,7 @@ import { parseArgs } from 'node:util';
 import { z } from 'zod';
 import { loadJson, writeJson, writeJsonAtomic } from './lib/json.ts';
 import { isRiksdagEvidence, promiseSchema } from './lib/schema.ts';
+import { type StepSummary, writeStepSummary } from './lib/run-budget.ts';
 import {
   buildReasoningPrompt,
   createReasoningJudge,
@@ -72,9 +77,17 @@ const { values } = parseArgs({
     'repin-stale': { type: 'boolean', default: false },
     text: { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
+    'summary-out': { type: 'string' },
   },
 });
 if (!values.run) throw new Error('usage: write-reasoning.ts --run <link-run> [--dry-run]');
+// --max-cost has no default under --ci-api-billing: CI must always pass the shared run-budget's
+// remaining() explicitly, never fall back to an unlimited run.
+if (values['ci-api-billing'] && values['max-cost'] === undefined) {
+  throw new Error(
+    'write-reasoning.ts: --ci-api-billing requires an explicit --max-cost (no default under CI billing)',
+  );
+}
 const maxCostUsd = values['max-cost'] !== undefined ? Number(values['max-cost']) : undefined;
 if (maxCostUsd !== undefined && (!Number.isFinite(maxCostUsd) || maxCostUsd <= 0))
   throw new Error('--max-cost must be positive');
@@ -262,55 +275,78 @@ console.log(
 );
 if (values['dry-run']) process.exit(0);
 
-// Constructed only now: a dry run needs no credentials regardless of --judge. --judge api fails here,
-// before any request is sent, unless tools/lib/api-billing.ts's assertCiApiBilling gate passes;
-// --judge claude (the default) still refuses an API key exactly as before this bead.
-const reasoningJudge = createReasoningJudge(values.judge!, values.model!, process.env, {
-  ciApiBilling: values['ci-api-billing']!,
-});
+// --summary-out carries this invocation's own { status, cost_usd, sent, cached, skipped } so a shared
+// CI run-budget ledger can read real spend regardless of how the run ended; written in try/finally so
+// it is written even on a thrown error (e.g. a credential problem before any request is sent).
+let stepSummary: StepSummary = {
+  status: 'failed',
+  cost_usd: 0,
+  sent: 0,
+  cached: todo.length - uncached.length,
+  skipped: 0,
+};
+try {
+  // Constructed only now: a dry run needs no credentials regardless of --judge. --judge api fails here,
+  // before any request is sent, unless tools/lib/api-billing.ts's assertCiApiBilling gate passes;
+  // --judge claude (the default) still refuses an API key exactly as before this bead.
+  const reasoningJudge = createReasoningJudge(values.judge!, values.model!, process.env, {
+    ciApiBilling: values['ci-api-billing']!,
+  });
 
-const byKey = new Map(uncached.map((j) => [j.key, j]));
-const reasoningJobs: ReasoningJob[] = uncached.map((j) => ({
-  key: j.key,
-  model: values.model!,
-  prompt: j.prompt,
-  instructions: j.instructions,
-  designations: j.designations,
-  lawInForce: j.lawInForce,
-  coverage: j.coverage,
-  inquiry: j.inquiry,
-  nonLegislative: j.nonLegislative,
-}));
-const summary = await runReasoningJobs(reasoningJobs, {
-  judge: reasoningJudge,
-  concurrency: Number(values.concurrency),
-  maxCostUsd,
-  writeCache: (key, reasoning) => {
-    const job = byKey.get(key)!;
-    writeJsonAtomic(cachePath(key), { reasoning });
-    console.error(`${job.file}: written`);
-  },
-  onProgress: (done, total) => {
-    if (done % 20 === 0 || done === total) console.log(`${done}/${total}`);
-  },
-});
-console.log(
-  `${summary.status}: sent ${summary.sent}, skipped ${summary.skipped}, cost $${summary.cost_usd.toFixed(4)}`,
-);
-if (summary.error) console.error(summary.error);
-// `incomplete` (some jobs gave up, their placeholder stays) exits 0, matching the pre-existing
-// behavior: a partial run still produced usable output and is not a CI failure. `budget_exceeded`
-// is the one status the acceptance criteria require to fail the run (distinguishable, non-zero).
-if (summary.status === 'budget_exceeded') process.exitCode = 1;
+  const byKey = new Map(uncached.map((j) => [j.key, j]));
+  const reasoningJobs: ReasoningJob[] = uncached.map((j) => ({
+    key: j.key,
+    model: values.model!,
+    prompt: j.prompt,
+    instructions: j.instructions,
+    designations: j.designations,
+    lawInForce: j.lawInForce,
+    coverage: j.coverage,
+    inquiry: j.inquiry,
+    nonLegislative: j.nonLegislative,
+  }));
+  const summary = await runReasoningJobs(reasoningJobs, {
+    judge: reasoningJudge,
+    concurrency: Number(values.concurrency),
+    maxCostUsd,
+    writeCache: (key, reasoning) => {
+      const job = byKey.get(key)!;
+      writeJsonAtomic(cachePath(key), { reasoning });
+      console.error(`${job.file}: written`);
+    },
+    onProgress: (done, total) => {
+      if (done % 20 === 0 || done === total) console.log(`${done}/${total}`);
+    },
+  });
+  stepSummary = {
+    status: summary.status,
+    cost_usd: summary.cost_usd,
+    sent: summary.sent,
+    cached: todo.length - uncached.length,
+    skipped: summary.skipped,
+  };
+  console.log(
+    `${summary.status}: sent ${summary.sent}, skipped ${summary.skipped}, cost $${summary.cost_usd.toFixed(4)}`,
+  );
+  if (summary.error) console.error(summary.error);
+  // `incomplete` (some jobs gave up, their placeholder stays) exits 0, matching the pre-existing
+  // behavior: a partial run still produced usable output and is not a CI failure. `budget_exceeded`
+  // is the one status the acceptance criteria require to fail the run (distinguishable, non-zero).
+  if (summary.status === 'budget_exceeded') process.exitCode = 1;
 
-let updated = 0;
-for (const job of todo) {
-  if (!usable(job)) continue;
-  const { reasoning } = reasoningSchema.parse(JSON.parse(readFileSync(cachePath(job.key), 'utf8')));
-  const doc = job.raw as { verdict: { reasoning: string } };
-  if (doc.verdict.reasoning === reasoning) continue;
-  doc.verdict.reasoning = reasoning;
-  writeJson(resolve(dir, job.file), doc);
-  updated++;
+  let updated = 0;
+  for (const job of todo) {
+    if (!usable(job)) continue;
+    const { reasoning } = reasoningSchema.parse(
+      JSON.parse(readFileSync(cachePath(job.key), 'utf8')),
+    );
+    const doc = job.raw as { verdict: { reasoning: string } };
+    if (doc.verdict.reasoning === reasoning) continue;
+    doc.verdict.reasoning = reasoning;
+    writeJson(resolve(dir, job.file), doc);
+    updated++;
+  }
+  console.log(`${updated} promise files updated`);
+} finally {
+  if (values['summary-out']) writeStepSummary(resolve(values['summary-out']!), stepSummary);
 }
-console.log(`${updated} promise files updated`);

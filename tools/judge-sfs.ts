@@ -5,7 +5,12 @@
  *     [--only <promise-id>] [--ids a,b,c] [--since YYYY-MM-DD] [--limit n] [--name <run>]
  *     [--model claude-sonnet-5-5] [--judge claude|api|fake] [--concurrency 4] [--max-cost 15]
  *     [--out-dir tools/out] [--dry-run] [--pairs-from <results.json> [--labels full,partial]]
- *     [--ci-api-billing]
+ *     [--ci-api-billing] [--summary-out <file>]
+ * --summary-out <file> writes this invocation's own { status, cost_usd, sent, cached, skipped } as JSON
+ * (tools/lib/run-budget.ts's StepSummary), always (try/finally), so a shared CI budget ledger can read
+ * real spend regardless of how the run ended. --max-cost has NO default when --ci-api-billing is also
+ * passed: it must be given explicitly (the shared ledger's remaining()), so CI can never silently fall
+ * back to this tool's own default of 15.
  * --since restricts pairs to laws reached through a proposition dated on/after it (for CI, where only
  * this run's newly-ingested propositions should be judged); it composes with --ids and --id-prefix.
  * --judge api is billed per token (the Messages API, not the subscription login) and only runs when
@@ -32,6 +37,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { designationOf, type StoreDocument } from './lib/apply-links.ts';
 import { loadJson, writeJsonAtomic } from './lib/json.ts';
+import { type StepSummary, writeStepSummary } from './lib/run-budget.ts';
 import { loadStore } from './lib/riksdag-ingest.ts';
 import { parseRiksdagText } from './lib/riksdag-text.ts';
 import { extractTier1 } from './lib/riksdag-tier1.ts';
@@ -75,19 +81,28 @@ const { values } = parseArgs({
     model: { type: 'string', default: 'claude-sonnet-5-5' },
     judge: { type: 'string', default: 'claude' },
     concurrency: { type: 'string', default: '4' },
-    'max-cost': { type: 'string', default: '15' },
+    'max-cost': { type: 'string' },
     'out-dir': { type: 'string', default: resolve(root, 'tools/out') },
     'pairs-from': { type: 'string' },
     recheck: { type: 'string' },
     labels: { type: 'string', default: 'full,partial' },
     'dry-run': { type: 'boolean', default: false },
     'ci-api-billing': { type: 'boolean', default: false },
+    'summary-out': { type: 'string' },
   },
 });
 const term = values.term!;
 const outDir = resolve(values['out-dir']!);
 const dryRun = values['dry-run']!;
-const maxCost = Number(values['max-cost']);
+// --max-cost has no default under --ci-api-billing: CI must always pass the shared run-budget's
+// remaining() explicitly, never fall back to this tool's own (otherwise-reasonable) local default of
+// 15, which would silently let a single step exhaust the whole workflow's cap.
+if (values['ci-api-billing'] && values['max-cost'] === undefined) {
+  throw new Error(
+    'judge-sfs: --ci-api-billing requires an explicit --max-cost (no default under CI billing)',
+  );
+}
+const maxCost = values['max-cost'] !== undefined ? Number(values['max-cost']) : 15;
 if (!Number.isFinite(maxCost) || maxCost <= 0) throw new Error('--max-cost must be positive');
 const name = values.name ?? `${term}-${values.model}`;
 if (values.since && !/^\d{4}-\d{2}-\d{2}$/.test(values.since)) {
@@ -283,53 +298,68 @@ if (dryRun) process.exit(0);
 if (remainingCap <= 0)
   throw new Error(`run ${name} has already spent $${priorSpend.toFixed(2)} of its $${maxCost} cap`);
 
-const judge = createCoverageJudge(values.judge!, values.model!, process.env, {
-  ciApiBilling: values['ci-api-billing']!,
-});
-mkdirSync(runDir, { recursive: true });
-const writeSpend = (callCost: number) =>
-  writeJsonAtomic(manifestPath, {
-    status: 'running',
+// `--summary-out` carries THIS invocation's own spend/status (never the cumulative manifest total
+// above), so the run-budget ledger (hemsida-4np.21.7) can read exactly what this call cost, whether it
+// finished normally, hit its budget guard, or threw before producing a summary at all.
+let stepSummary: StepSummary = { status: 'failed', cost_usd: 0, sent: 0, cached: 0, skipped: 0 };
+try {
+  const judge = createCoverageJudge(values.judge!, values.model!, process.env, {
+    ciApiBilling: values['ci-api-billing']!,
+  });
+  mkdirSync(runDir, { recursive: true });
+  const writeSpend = (callCost: number) =>
+    writeJsonAtomic(manifestPath, {
+      status: 'running',
+      judge_kind: judge.kind,
+      max_cost_usd: maxCost,
+      cumulative_cost_usd: priorSpend + callCost,
+    });
+  const summary = await runRequests(requests, {
+    judge,
+    instructions: SFS_JUDGE_INSTRUCTIONS,
+    cache,
+    concurrency: Number(values.concurrency),
+    maxCostUsd: remainingCap,
+    onSpend: writeSpend,
+    onProgress: (done, total) => {
+      if (done % 10 === 0 || done === total) console.log(`${done}/${total}`);
+    },
+  });
+  stepSummary = {
+    status: summary.status,
+    cost_usd: summary.cost_usd,
+    sent: summary.sent,
+    cached: summary.cached,
+    skipped: summary.skipped,
+  };
+
+  const collected = collectResults(requests, cache, sfs.laws, OUT_VERSION);
+  const missing = collected.missing;
+  const results = [...kept, ...collected.results].sort((a, b) => (a.id < b.id ? -1 : 1));
+  const dir = runDir;
+  mkdirSync(dir, { recursive: true });
+  writeJsonAtomic(resolve(dir, 'results.json'), {
+    term,
+    model: values.model,
+    template_version: recheck ? 'mixed' : SFS_JUDGE_TEMPLATE_VERSION,
+    complete: missing === 0,
+    results,
+  });
+  writeJsonAtomic(resolve(dir, 'manifest.json'), {
+    ...summary,
+    missing,
     judge_kind: judge.kind,
     max_cost_usd: maxCost,
-    cumulative_cost_usd: priorSpend + callCost,
+    cumulative_cost_usd: priorSpend + summary.cost_usd,
   });
-const summary = await runRequests(requests, {
-  judge,
-  instructions: SFS_JUDGE_INSTRUCTIONS,
-  cache,
-  concurrency: Number(values.concurrency),
-  maxCostUsd: remainingCap,
-  onSpend: writeSpend,
-  onProgress: (done, total) => {
-    if (done % 10 === 0 || done === total) console.log(`${done}/${total}`);
-  },
-});
-
-const collected = collectResults(requests, cache, sfs.laws, OUT_VERSION);
-const missing = collected.missing;
-const results = [...kept, ...collected.results].sort((a, b) => (a.id < b.id ? -1 : 1));
-const dir = runDir;
-mkdirSync(dir, { recursive: true });
-writeJsonAtomic(resolve(dir, 'results.json'), {
-  term,
-  model: values.model,
-  template_version: recheck ? 'mixed' : SFS_JUDGE_TEMPLATE_VERSION,
-  complete: missing === 0,
-  results,
-});
-writeJsonAtomic(resolve(dir, 'manifest.json'), {
-  ...summary,
-  missing,
-  judge_kind: judge.kind,
-  max_cost_usd: maxCost,
-  cumulative_cost_usd: priorSpend + summary.cost_usd,
-});
-const counts: Record<string, number> = {};
-for (const r of results) counts[r.label] = (counts[r.label] ?? 0) + 1;
-console.log(
-  `${summary.status}: sent ${summary.sent}, cached ${summary.cached}, skipped ${summary.skipped}, ` +
-    `missing ${missing}, cost $${summary.cost_usd.toFixed(4)}; labels ${JSON.stringify(counts)}`,
-);
-if (summary.error) console.error(summary.error);
-if (summary.status !== 'complete' || missing > 0) process.exitCode = 1;
+  const counts: Record<string, number> = {};
+  for (const r of results) counts[r.label] = (counts[r.label] ?? 0) + 1;
+  console.log(
+    `${summary.status}: sent ${summary.sent}, cached ${summary.cached}, skipped ${summary.skipped}, ` +
+      `missing ${missing}, cost $${summary.cost_usd.toFixed(4)}; labels ${JSON.stringify(counts)}`,
+  );
+  if (summary.error) console.error(summary.error);
+  if (summary.status !== 'complete' || missing > 0) process.exitCode = 1;
+} finally {
+  if (values['summary-out']) writeStepSummary(resolve(values['summary-out']!), stepSummary);
+}

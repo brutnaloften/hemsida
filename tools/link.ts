@@ -4,10 +4,16 @@
  * docs/link-harness.md.
  *   pnpm link-pairs tools/link-configs/eval-v1.json --dry-run
  *   pnpm link-pairs tools/link-configs/eval-v1.json [--max-cost 2] [--concurrency 2] [--limit 5] [--judge fake]
+ *     [--ci-api-billing] [--summary-out <file>]
  * The claude judge uses the local subscription login and refuses to run with ANTHROPIC_API_KEY set; the api
  * judge is billed per token and only runs when tools/lib/api-billing.ts's assertCiApiBilling gate passes
  * (--ci-api-billing, env BRUTNA_CI_API_BILLING=1, env GITHUB_ACTIONS=true and ANTHROPIC_API_KEY all at
- * once — see docs/link-harness.md). Nothing here sets evidence or a verdict.
+ * once — see docs/link-harness.md). --max-cost has NO default when --ci-api-billing is also passed: it
+ * must be given explicitly (a shared CI run-budget's remaining(), tools/lib/run-budget.ts), so CI can
+ * never silently fall back to the link config's own budget.max_cost_usd. --summary-out <file> writes
+ * this invocation's { status, cost_usd, sent, cached, skipped } as JSON (StepSummary), always
+ * (try/finally), so that shared budget ledger can read real spend regardless of how the run ended.
+ * Nothing here sets evidence or a verdict.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -17,7 +23,8 @@ import { parseLinkConfig } from './lib/link/config.ts';
 import { loadLinkInputs } from './lib/link/inputs.ts';
 import { judgeFor } from './lib/link/judge.ts';
 import { formatAgreementReport } from './lib/link/report.ts';
-import { executeLinkRun } from './lib/link/run.ts';
+import { executeLinkRun, type LinkOutcome } from './lib/link/run.ts';
+import { type StepSummary, writeStepSummary } from './lib/run-budget.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values, positionals } = parseArgs({
@@ -32,6 +39,7 @@ const { values, positionals } = parseArgs({
     'cache-dir': { type: 'string', default: resolve(root, 'tools/out/link-cache') },
     'runs-dir': { type: 'string', default: resolve(root, 'tools/out/link-runs') },
     'text-dir': { type: 'string', default: resolve(root, 'tools/out/riksdag-text') },
+    'summary-out': { type: 'string' },
   },
 });
 const configPath = positionals[0];
@@ -39,6 +47,13 @@ if (!configPath)
   throw new Error(
     'usage: pnpm link-pairs <config.json> [--dry-run] [--max-cost <usd>] [--limit n] [--ci-api-billing]',
   );
+// --max-cost has no default under --ci-api-billing: CI must always pass the shared run-budget's
+// remaining() explicitly, never fall back to the link config's own budget.max_cost_usd.
+if (values['ci-api-billing'] && values['max-cost'] === undefined) {
+  throw new Error(
+    'link.ts: --ci-api-billing requires an explicit --max-cost (no default under CI billing)',
+  );
+}
 
 let config = parseLinkConfig(JSON.parse(readFileSync(resolve(configPath), 'utf8')));
 if (values.judge) {
@@ -58,30 +73,55 @@ if (!Number.isInteger(concurrency) || concurrency < 1)
   throw new Error('--concurrency must be a positive integer');
 
 const inputs = loadLinkInputs(config, root, values['text-dir']!, { limit });
-const outcome = await executeLinkRun({
-  config,
-  inputs,
-  judge: judgeFor(config.judge.kind, config.judge.model, values['dry-run'] ?? false, process.env, {
-    ciApiBilling: values['ci-api-billing']!,
-  }),
-  cacheDir: values['cache-dir']!,
-  runsDir: values['runs-dir']!,
-  dryRun: values['dry-run'],
-  maxCostUsd: maxCost,
-  concurrency,
-  log: (l) => console.error(l),
-});
 
-if (outcome.summary) {
-  const s = outcome.summary;
-  console.log(
-    `${s.status}: ${s.sent} sent, ${s.cached} cached, ${s.remaining} remaining, ${s.skipped} skipped; ` +
-      `${s.tokens} tokens, $${s.cost_usd.toFixed(4)}`,
-  );
-  if (outcome.report) console.log('\n' + formatAgreementReport(outcome.report));
-  if (s.status === 'complete' && s.error) console.error(s.error);
-  if (s.status !== 'complete') {
-    console.error(s.error);
-    process.exitCode = 1;
+// --summary-out carries this invocation's own { status, cost_usd, sent, cached, skipped } so a shared
+// CI run-budget ledger can read real spend regardless of how the run ended; written in try/finally so
+// it is written even on a thrown error (e.g. a credential or config problem before any request is sent).
+let stepSummary: StepSummary = { status: 'failed', cost_usd: 0, sent: 0, cached: 0, skipped: 0 };
+try {
+  const outcome: LinkOutcome = await executeLinkRun({
+    config,
+    inputs,
+    judge: judgeFor(
+      config.judge.kind,
+      config.judge.model,
+      values['dry-run'] ?? false,
+      process.env,
+      {
+        ciApiBilling: values['ci-api-billing']!,
+      },
+    ),
+    cacheDir: values['cache-dir']!,
+    runsDir: values['runs-dir']!,
+    dryRun: values['dry-run'],
+    maxCostUsd: maxCost,
+    concurrency,
+    log: (l) => console.error(l),
+  });
+
+  if (outcome.summary) {
+    const s = outcome.summary;
+    stepSummary = {
+      status: s.status,
+      cost_usd: s.cost_usd,
+      sent: s.sent,
+      cached: s.cached,
+      skipped: s.skipped,
+    };
+    console.log(
+      `${s.status}: ${s.sent} sent, ${s.cached} cached, ${s.remaining} remaining, ${s.skipped} skipped; ` +
+        `${s.tokens} tokens, $${s.cost_usd.toFixed(4)}`,
+    );
+    if (outcome.report) console.log('\n' + formatAgreementReport(outcome.report));
+    if (s.status === 'complete' && s.error) console.error(s.error);
+    if (s.status !== 'complete') {
+      console.error(s.error);
+      process.exitCode = 1;
+    }
+  } else {
+    // A dry run: nothing was sent or billed.
+    stepSummary = { status: 'complete', cost_usd: 0, sent: 0, cached: 0, skipped: 0 };
   }
+} finally {
+  if (values['summary-out']) writeStepSummary(resolve(values['summary-out']!), stepSummary);
 }

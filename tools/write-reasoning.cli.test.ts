@@ -1,0 +1,132 @@
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { randomUUID } from 'node:crypto';
+import { afterEach, describe, expect, it } from 'vitest';
+import type { StepSummary } from './lib/run-budget.ts';
+
+// End to end CLI tests for --summary-out and the --ci-api-billing/--max-cost gate (hemsida-4np.21.7).
+// write-reasoning.ts has no `fake` judge kind, so these tests never let the default `claude` judge
+// actually reach a job: either zero jobs match the filter (the judge is constructed but never called,
+// exercising a real "complete" run with no API traffic), or the budget guard trips on its pre-send
+// estimate before any job is attempted (exercising "budget_exceeded" with no API traffic either). The
+// "failed" case uses --judge api without --ci-api-billing, which throws during judge construction,
+// before any request could be sent. --run needs a results.json under the real repo's
+// tools/out/link-runs (not overridable), so each test creates and removes its own uniquely-named one.
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// A real promise: type legislative, ai-assessed in_progress, with sfs evidence (REASONED_VERDICTS + the
+// dir/sfs requirement both hold), so --only this id without --id-prefix builds exactly one job.
+const PROMISE_ID = 'tido-aktivitetskrav-forsorjningsstod';
+
+const cleanups: (() => void)[] = [];
+afterEach(() => {
+  for (const fn of cleanups.splice(0)) fn();
+});
+
+function setupLinkRun(): string {
+  const name = `cli-test-${randomUUID()}`;
+  const dir = join(root, 'tools/out/link-runs', name);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'results.json'), '[]');
+  cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
+  return name;
+}
+
+function tmpSummaryPath(): { dir: string; path: string } {
+  const dir = mkdtempSync(join(tmpdir(), 'write-reasoning-cli-'));
+  cleanups.push(() => rmSync(dir, { recursive: true, force: true }));
+  return { dir, path: join(dir, 'summary.json') };
+}
+
+function run(args: string[]): { status: number; stdout: string; stderr: string } {
+  try {
+    const stdout = execFileSync(
+      'node',
+      ['--experimental-strip-types', join(root, 'tools/write-reasoning.ts'), ...args],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    return { status: 0, stdout, stderr: '' };
+  } catch (err) {
+    const e = err as { status: number; stdout: string; stderr: string };
+    return { status: e.status, stdout: e.stdout, stderr: e.stderr };
+  }
+}
+
+function readSummary(path: string): StepSummary {
+  return JSON.parse(readFileSync(path, 'utf8')) as StepSummary;
+}
+
+describe('write-reasoning.ts CLI --summary-out / --ci-api-billing gate', () => {
+  it('rejects --ci-api-billing without --max-cost, before any request is sent', () => {
+    const runName = setupLinkRun();
+    const result = run(['--run', runName, '--ci-api-billing']);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/--ci-api-billing requires an explicit --max-cost/);
+  });
+
+  it('writes a complete --summary-out when no job matches the filter (no judge call made)', () => {
+    const runName = setupLinkRun();
+    const { path: summaryOut } = tmpSummaryPath();
+    // An id-prefix that matches no real promise: the default `claude` judge is still constructed
+    // (no credentials needed for that), but runReasoningJobs gets zero jobs and never calls it.
+    const result = run([
+      '--run',
+      runName,
+      '--id-prefix',
+      '__no-such-promise-prefix__',
+      '--summary-out',
+      summaryOut,
+    ]);
+    expect(result.status).toBe(0);
+    const summary = readSummary(summaryOut);
+    expect(summary.status).toBe('complete');
+    expect(summary.sent).toBe(0);
+    expect(summary.skipped).toBe(0);
+    expect(summary.cost_usd).toBe(0);
+  });
+
+  it('writes a budget_exceeded --summary-out when the pre-send estimate exceeds --max-cost', () => {
+    const runName = setupLinkRun();
+    const { path: summaryOut } = tmpSummaryPath();
+    const result = run([
+      '--run',
+      runName,
+      '--only',
+      PROMISE_ID,
+      '--max-cost',
+      '0.0000001',
+      '--summary-out',
+      summaryOut,
+    ]);
+    expect(result.status).not.toBe(0);
+    const summary = readSummary(summaryOut);
+    expect(summary.status).toBe('budget_exceeded');
+    expect(summary.sent).toBe(0);
+  });
+
+  it('writes a failed --summary-out when the judge construction throws (api kind without the gate)', () => {
+    const runName = setupLinkRun();
+    const { path: summaryOut } = tmpSummaryPath();
+    const result = run([
+      '--run',
+      runName,
+      '--only',
+      PROMISE_ID,
+      '--judge',
+      'api',
+      '--model',
+      'claude-sonnet-5-5',
+      '--max-cost',
+      '1',
+      '--summary-out',
+      summaryOut,
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/--ci-api-billing/);
+    const summary = readSummary(summaryOut);
+    expect(summary.status).toBe('failed');
+    expect(summary.sent).toBe(0);
+  });
+});
