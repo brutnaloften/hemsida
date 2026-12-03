@@ -217,6 +217,43 @@ export interface SfsInput {
   judgements: ReadonlyMap<string, SfsJudgement>;
 }
 
+const SFS_LABEL_RANK: Record<SfsLabel, number> = { none: 0, weaker: 1, partial: 2, full: 3 };
+const CONFIDENCE_RANK: Record<SfsJudgement['confidence'], number> = { low: 0, medium: 1, high: 2 };
+
+/**
+ * Whether judgement `a` is at least as good as `b`, compared as a WHOLE unit: the label ranks first
+ * (`full` > `partial`/`weaker` > `none`), and only a tied label falls back to confidence (`high` >
+ * `medium` > `low`). Confidence from one judgement is never paired with the label of the other — a
+ * committed `full`/`medium` is better than an incoming `none`/`high` or `partial`/`high` (the label is
+ * what was actually judged; a run that judges the SAME law less favourably never gets to keep its own,
+ * unrelated confidence).
+ */
+function sfsJudgementAtLeastAsGood(a: SfsJudgement, b: SfsJudgement): boolean {
+  const al = SFS_LABEL_RANK[a.label];
+  const bl = SFS_LABEL_RANK[b.label];
+  if (al !== bl) return al > bl;
+  return CONFIDENCE_RANK[a.confidence] >= CONFIDENCE_RANK[b.confidence];
+}
+
+/**
+ * Combine a synthesized baseline of SFS judgements (see `synthesizeBaselineSfs`) with the judgements
+ * of an incremental run: for a law judged in both, the better JUDGEMENT wins as a whole (never a label
+ * from one mixed with the confidence of the other, see `sfsJudgementAtLeastAsGood`); a law judged in
+ * only one of the two is kept as is. Used by `--incremental` so a partial run's SFS judgements can
+ * only add to, never replace or drop, what the committed evidence already reflects.
+ */
+export function mergeSfsJudgementsNeverLower(
+  baseline: ReadonlyMap<string, SfsJudgement>,
+  incoming: ReadonlyMap<string, SfsJudgement>,
+): Map<string, SfsJudgement> {
+  const out = new Map(baseline);
+  for (const [key, inc] of incoming) {
+    const prev = out.get(key);
+    out.set(key, !prev || !sfsJudgementAtLeastAsGood(prev, inc) ? inc : prev);
+  }
+  return out;
+}
+
 /**
  * Judge results with overrides applied: an override replaces the label of its `promise::law` pair
  * (confidence becomes `high`, so a deliberate `full` counts) and also covers a pair the judge never saw.
@@ -790,4 +827,244 @@ function applyInquiry(
         : [...promise.verdict.history, asHistory(promise.verdict)],
     },
   };
+}
+
+/**
+ * `--incremental`: turn the Riksdag evidence already committed on `promise` into judged pairs, as if
+ * an earlier run had proposed them, so `applyLinks` treats them as already decided rather than
+ * recomputing from only this run's (partial) judgements. `minConfidence` (the run's `min_confidence`
+ * threshold) is the synthesized confidence for every pair EXCEPT the directive(s) that specifically
+ * drive an inquiry promise's already-recorded `fulfilled` (relevance `full`) or `partially_fulfilled`
+ * (relevance `partial`) verdict: `applyInquiry` only counts a directive match at `high` confidence, so
+ * without this a partial run with a lower threshold would read that specific directive as not
+ * confident enough and demote an already-delivered promise, exactly the downgrade `--incremental`
+ * must not cause. The exception is scoped this narrowly (inquiry only, `dir` only, relevance matching
+ * the verdict) so it never hands an unrelated document or promise type a confidence it never earned.
+ *
+ * Only `dir`/`sou`/`ds`/`prop`/`bet` evidence is turned into a pair — the kinds `applyLinks`'s own
+ * pair-to-evidence pipeline (`byDoc`) can produce. `skr` and `mot` entries are hand-curated (a `skr`
+ * is a regeringsskrivelse added by hand for an `other_action` promise, filed under doktyp `prop` in
+ * the store but never a pair there: `isSkrivelse` excludes it from `byDoc`) and left out of synthesis
+ * entirely; synthesizing one would mark its document "judged this run" and then have it filtered out
+ * by that same exclusion, permanently dropping committed evidence `applyLinks` was never going to
+ * revise anyway. They are unaffected either way: `applyLinks` already keeps anything not judged this
+ * run via its "unjudged" passthrough, same as a document no longer in `docs`, left out here for the
+ * same reason — nothing committed is ever dropped.
+ */
+const PAIRABLE_KINDS: ReadonlySet<string> = new Set(['dir', 'sou', 'ds', 'prop', 'bet']);
+
+export function synthesizeBaselinePairs(
+  promise: PromiseRecord,
+  docs: ReadonlyMap<string, StoreDocument>,
+  minConfidence: JudgedPair['confidence'],
+): JudgedPair[] {
+  const riksdag = promise.evidence
+    .filter(isRiksdagEvidence)
+    .filter((e) => PAIRABLE_KINDS.has(e.kind));
+  const pairs: JudgedPair[] = [];
+  for (const e of riksdag) {
+    const doc = docs.get(e.dok_id);
+    if (!doc) continue;
+    const label: JudgedPair['label'] =
+      e.relevance === 'full' ? 'match' : e.relevance === 'partial' ? 'partial' : 'contradicts';
+    const inquiryVerdictDriver =
+      promise.type === 'inquiry' &&
+      doc.doktyp === 'dir' &&
+      ((promise.verdict.value === 'fulfilled' && e.relevance === 'full') ||
+        (promise.verdict.value === 'partially_fulfilled' && e.relevance === 'partial'));
+    pairs.push({
+      promise_id: promise.id,
+      document_id: e.dok_id,
+      label,
+      stage: doc.doktyp === 'bet' ? 'definitive' : 'preparatory',
+      confidence: inquiryVerdictDriver ? 'high' : minConfidence,
+      proposed: true,
+    });
+  }
+  return pairs;
+}
+
+/**
+ * `--incremental`: turn the `sfs` evidence already committed on `promise` into SFS judgements, as if
+ * an earlier judge run had produced them. A `full` law counts as `high` confidence only when the
+ * promise's current verdict is `fulfilled` (which, per `sfsOutcome`, requires some full law to already
+ * be high confidence and unblocked; re-reading every full-relevance law as high then cannot raise the
+ * verdict any further than it already is, so it is safe even when more than one full law is present).
+ * `partially_fulfilled` does NOT get this: it can be reached by a law other than this one (a sibling
+ * `weaker`/undated law, or a different non-full law), so a full-relevance law on a partially_fulfilled
+ * promise stays `medium` ("medium fulls need confirmation") rather than assuming it was the one that
+ * earned the verdict.
+ *
+ * A non-full law is synthesized as `partial` when the promise is already `fulfilled`, `weaker`
+ * otherwise. The evidence schema does not keep the original `partial`/`weaker` distinction, and
+ * `weaker` blocks `fulfilled` (`sfsOutcome`'s `blocked`) while `partial` does not — so guessing
+ * `weaker` on an already-`fulfilled` promise is self-contradictory (a `weaker` law could never have
+ * coexisted with `fulfilled` in the first place) and would wrongly recompute it down to
+ * `partially_fulfilled`, which then trips the downgrade guard and makes the CLI skip the whole
+ * promise, silently dropping this run's new evidence for it too. Guessing `partial` there is safe:
+ * `fulfilled` only needed a law to be full and high confidence, not this non-full one. Away from
+ * `fulfilled`, `weaker` is the conservative guess (it only ever adds blocking, never removes it); a
+ * law actually judged `partial`/`full` this run still overrides either guess via
+ * `mergeSfsJudgementsNeverLower` (comparing whole judgements, `full` > `partial` > `weaker`).
+ */
+export function synthesizeBaselineSfs(promise: PromiseRecord): Map<string, SfsJudgement> {
+  const fulfilled = promise.verdict.value === 'fulfilled';
+  const out = new Map<string, SfsJudgement>();
+  for (const e of promise.evidence.filter(isRiksdagEvidence).filter((e) => e.kind === 'sfs')) {
+    out.set(`${promise.id}::${e.dok_id}`, {
+      label: e.relevance === 'full' ? 'full' : fulfilled ? 'partial' : 'weaker',
+      confidence: e.relevance === 'full' && fulfilled ? 'high' : 'medium',
+      missing_sv: e.note ?? '',
+    });
+  }
+  return out;
+}
+
+const RELEVANCE_RANK: Record<RiksdagEvidence['relevance'], number> = {
+  contradicts: 0,
+  partial: 1,
+  full: 2,
+};
+
+/**
+ * Reconcile `applyLinks`'s recomputed Riksdag evidence (including `sfs`, also a `RiksdagEvidence`
+ * kind) against what is actually committed on `promise`, for `--incremental`: `applyLinks` always
+ * rebuilds an entry it touches from scratch (`evidenceFor` / `sfsEvidence`), which sets `note: null`
+ * and drops `votes`/`vote_point` regardless of whether anything about that entry actually changed —
+ * harmless for a normal run (it only ever touches documents this run's own judge actually saw), but
+ * `--incremental` synthesizes a pair for EVERY committed entry, so every one of them would lose its
+ * note and votes on every single run. For a document present in both, the committed entry is kept
+ * verbatim (note, votes, vote_point, everything) UNLESS the result's relevance for it is a genuine
+ * raise (`full` > `partial` > `contradicts`): a committed note describes the OLD relevance (e.g. "only
+ * covers part of it"), so it would read wrong next to a raised one (and a full SFS law's note from an
+ * earlier, lower-relevance judgement could even read wrong next to a now-`fulfilled` verdict, a
+ * combination the non-incremental path can never produce since `sfsEvidence` always nulls a full law's
+ * note). A raise therefore takes the result's `note` along with its `relevance`; everything else
+ * `applyLinks` never recomputes at all either way (`votes`, `vote_point`, `figures`) stays as
+ * committed, raise or not. A committed entry missing from the result entirely (the SFS store no
+ * longer links its law to a proposition, `isSkrivelse` filtered a hand-curated `skr`/`mot` entry
+ * out, or any other mismatch
+ * between what `applyLinks`'s pipeline can reconstruct and what is committed) is carried through
+ * unchanged, UNLESS it is on the rejection list or is a `contradicts` entry whose document this run's
+ * own `onlyRejectsMotions` check would also drop (a legitimate removal, not a side effect of
+ * `--incremental`). A document only in the result (a genuinely new one this run found) is kept as
+ * computed.
+ */
+function reconcileCommittedRiksdagEvidence(
+  promise: PromiseRecord,
+  resultEvidence: readonly Evidence[],
+  docs: ReadonlyMap<string, StoreDocument>,
+  rejected: ReadonlySet<string>,
+): Evidence[] {
+  const committedRiksdag = promise.evidence.filter(isRiksdagEvidence);
+  const resultRiksdag = resultEvidence.filter(isRiksdagEvidence);
+  const resultByDocId = new Map(resultRiksdag.map((e) => [e.dok_id, e]));
+  const handled = new Set<string>();
+  const reconciled: RiksdagEvidence[] = [];
+  for (const committed of committedRiksdag) {
+    handled.add(committed.dok_id);
+    if (rejected.has(committed.dok_id)) continue;
+    const fresh = resultByDocId.get(committed.dok_id);
+    if (!fresh) {
+      const doc = docs.get(committed.dok_id);
+      const droppedOnPurpose =
+        committed.relevance === 'contradicts' &&
+        !!doc &&
+        onlyRejectsMotions({ ...PLACEHOLDER_PAIR, document_id: committed.dok_id }, doc);
+      if (!droppedOnPurpose) reconciled.push(committed);
+      continue;
+    }
+    if (RELEVANCE_RANK[fresh.relevance] <= RELEVANCE_RANK[committed.relevance]) {
+      reconciled.push(committed);
+      continue;
+    }
+    // Only relevance and note come from the result; everything else `applyLinks` never
+    // recomputes (votes, vote_point, figures) stays as committed, raise or not.
+    reconciled.push({ ...committed, relevance: fresh.relevance, note: fresh.note });
+  }
+  for (const fresh of resultRiksdag) {
+    if (!handled.has(fresh.dok_id)) reconciled.push(fresh);
+  }
+  const other = resultEvidence.filter((e) => !isRiksdagEvidence(e));
+  const sorted = reconciled.sort(
+    (a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id),
+  );
+  return [...other, ...sorted];
+}
+
+/** A pair with no `reason`, so `onlyRejectsMotions` falls back to the doc text alone (no judge note is kept on evidence to check against). */
+const PLACEHOLDER_PAIR: JudgedPair = {
+  promise_id: '',
+  document_id: '',
+  label: 'contradicts',
+  stage: 'preparatory',
+  confidence: 'low',
+  proposed: true,
+};
+
+/** Whether two Riksdag/SFS evidence arrays are the same set of entries, in any order. */
+function sameEvidenceSet(a: readonly Evidence[], b: readonly Evidence[]): boolean {
+  const key = (xs: readonly Evidence[]) =>
+    JSON.stringify([...xs].sort((x, y) => JSON.stringify(x).localeCompare(JSON.stringify(y))));
+  return key(a) === key(b);
+}
+
+/**
+ * `--incremental` entry point: wraps `applyLinks` so that only the pairs/judgements committed
+ * evidence does not already reflect can move a promise forward. The committed evidence (Riksdag and,
+ * for legislative promises, SFS) is synthesized as already-judged (see `synthesizeBaselinePairs` /
+ * `synthesizeBaselineSfs`) and merged with `rawPairs` / `sfs.judgements` so that nothing already
+ * committed is ever removed or downgraded: a document judged worse this run than it was before keeps
+ * its better, committed label (the dedup in `applyLinks` only ever upgrades partial to match), and an
+ * SFS law judged lower this run keeps its better, committed label and confidence (see
+ * `mergeSfsJudgementsNeverLower`). The result's evidence is then reconciled against what is actually
+ * committed (`reconcileCommittedRiksdagEvidence`), so a note, a vote or a committed entry `applyLinks`
+ * cannot reconstruct is never lost.
+ *
+ * Because that reconciliation can undo a change `applyLinks` thought it made (it compares its own
+ * recomputed evidence against committed using flags computed before reconciliation, e.g. `sameSfs`),
+ * the final decision of whether anything actually changed is made here, against the ACTUAL committed
+ * evidence and verdict value, not against `applyLinks`'s own (possibly stale) judgement — this is what
+ * makes a rerun with the same inputs idempotent. A verdict value change still carries `applyLinks`'s
+ * own recomputed reasoning/date/history; nothing changing after reconciliation returns null before any
+ * of that is written.
+ */
+export function applyLinksIncremental(
+  promise: PromiseRecord,
+  rawPairs: readonly JudgedPair[],
+  docs: ReadonlyMap<string, StoreDocument>,
+  today: string,
+  decidedBy: ReadonlyMap<string, readonly string[]> = new Map(),
+  sfs?: SfsInput,
+  rejected: ReadonlySet<string> = new Set(),
+  dirOverrides: readonly DirOverride[] = [],
+  minConfidence: JudgedPair['confidence'] = 'low',
+): Applied | null {
+  const baselinePairs = synthesizeBaselinePairs(promise, docs, minConfidence);
+  const pairs = [...baselinePairs, ...rawPairs];
+  const combinedSfs: SfsInput | undefined = sfs
+    ? {
+        ...sfs,
+        judgements: mergeSfsJudgementsNeverLower(synthesizeBaselineSfs(promise), sfs.judgements),
+      }
+    : sfs;
+  const result = applyLinks(
+    promise,
+    pairs,
+    docs,
+    today,
+    decidedBy,
+    combinedSfs,
+    rejected,
+    dirOverrides,
+  );
+  if (!result) return null;
+  const evidence = reconcileCommittedRiksdagEvidence(promise, result.evidence, docs, rejected);
+  if (
+    result.verdict.value === promise.verdict.value &&
+    sameEvidenceSet(evidence, promise.evidence)
+  ) {
+    return null;
+  }
+  return { ...result, evidence };
 }
