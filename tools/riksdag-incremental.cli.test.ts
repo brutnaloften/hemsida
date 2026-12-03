@@ -20,15 +20,15 @@ import { disallowedStagingPaths } from './lib/riksdag-incremental.ts';
  * could ever judge a law it just found the proposition for. The fixture here starts from a promise
  * with NO prior evidence and a document the fake scorer/judges will score as a `match`; if the step
  * order regressed, the final promise file would have no `sfs` evidence at all.
+ *
+ * The whole suite below runs once per term (hemsida-4np.22): '2022-2026' (id prefix `tido-`, the
+ * original fixture) and '2026-2030' (id prefix `val2026-`, `id_prefix: ""` in both the per-term
+ * score and link configs) — proving the score-config lookup in `riksdag-incremental.ts` is genuinely
+ * per-term (`tools/score-configs/incremental-<term>-v1.json`), not the single hardcoded
+ * `tido-incremental-v1.json`/`tido-` prefix it used to be.
  */
-const TERM = '2022-2026';
-const PROMISE_ID = 'tido-smoke-promise';
 const DOK_ID = 'P1';
 const SFS_KEY = 'sfs-smoke-1';
-// Term '2022-2026' only accepts documents dated 2022-09-01..2026-09-30 (tools/lib/riksdag-
-// candidates.ts's termWindow), so both the watermark and the document date must fall inside that.
-const WATERMARK = '2026-08-28';
-const DOC_DATE = '2026-08-20'; // inside the window (watermark minus the 14-day lookback)
 
 // Shares every word (4+ letters, the scorer's own threshold) in the generated question — title and
 // description both reused verbatim — so the fake Jev-replacement scorer's overlap score is 1.0, well
@@ -65,8 +65,32 @@ function git(cwd: string, ...args: string[]): string {
   }).trim();
 }
 
+/** One term's fixture: a watermark/document date pair inside that term's own window (`termWindow` in
+ * tools/lib/riksdag-candidates.ts: 1 September of the first year to 30 September of the last). */
+type TermFixture = {
+  term: string;
+  promiseId: string;
+  watermark: string;
+  docDate: string;
+};
+
+const TERM_FIXTURES: TermFixture[] = [
+  {
+    term: '2022-2026',
+    promiseId: 'tido-smoke-promise',
+    watermark: '2026-08-28',
+    docDate: '2026-08-20',
+  },
+  {
+    term: '2026-2030',
+    promiseId: 'val2026-smoke-promise',
+    watermark: '2026-11-15',
+    docDate: '2026-11-10',
+  },
+];
+
 /** A scratch git repo at `<root>` with the fixtures `--fake` needs, fully isolated from this repo. */
-function setup() {
+function setup({ term, promiseId, watermark, docDate }: TermFixture) {
   const root = mkdtempSync(join(tmpdir(), 'riksdag-incremental-root-'));
   tmpDirs.push(root);
 
@@ -78,16 +102,16 @@ function setup() {
 
   write('src/data/freshness.json', {
     datasets: {
-      [`riksdag-${TERM}`]: {
+      [`riksdag-${term}`]: {
         source: 'https://data.riksdagen.se/',
-        fetchedAt: WATERMARK,
-        latestPeriod: WATERMARK,
+        fetchedAt: watermark,
+        latestPeriod: watermark,
       },
     },
   });
-  write(`src/data/${TERM}/promises/${PROMISE_ID}.json`, {
-    id: PROMISE_ID,
-    term: TERM,
+  write(`src/data/${term}/promises/${promiseId}.json`, {
+    id: promiseId,
+    term,
     title: PROMISE_TITLE,
     description: PROMISE_DESCRIPTION,
     source: { id: 'tidoavtalet' },
@@ -97,13 +121,13 @@ function setup() {
     area: 'Arbetsmarknad',
     verdict: { value: 'unassessed', reasoning: '', date: '2022-10-14' },
   });
-  mkdirSync(join(root, `src/data/${TERM}/riksdag-candidates`), { recursive: true });
-  write(`src/data/${TERM}/rejected-candidates.json`, []);
+  mkdirSync(join(root, `src/data/${term}/riksdag-candidates`), { recursive: true });
+  write(`src/data/${term}/rejected-candidates.json`, []);
   write('tools/contradicts-overrides.json', {});
 
-  write(`tools/out/riksdag-store/${TERM}.json`, {
+  write(`tools/out/riksdag-store/${term}.json`, {
     version: 1,
-    term: TERM,
+    term,
     cursors: {},
     next_seq: 2,
     documents: {
@@ -114,17 +138,17 @@ function setup() {
         rm: '2026/27',
         beteckning: '1',
         titel: 'En proposition',
-        datum: DOC_DATE,
+        datum: docDate,
         organ: '',
         url: `https://data.riksdagen.se/dokument/${DOK_ID}.html`,
         text: '',
       },
     },
   });
-  write(`tools/out/sfs-store/${TERM}.json`, {
+  write(`tools/out/sfs-store/${term}.json`, {
     version: 1,
-    term: TERM,
-    fetchedAt: `${WATERMARK}T00:00:00Z`,
+    term,
+    fetchedAt: `${watermark}T00:00:00Z`,
     laws: {
       [SFS_KEY]: {
         sfs: '2026:999',
@@ -161,14 +185,18 @@ function setup() {
 // GITHUB_STEP_SUMMARY is explicitly unset: this test itself runs inside a real GitHub Actions job
 // when CI runs it, which sets that env var for the whole job (including this spawned child) — left
 // as is, the job summary table would go to that real file instead of this test's captured output.
-function runPipeline(root: string, extraArgs: string[] = []): { status: number; output: string } {
+function runPipeline(
+  root: string,
+  term: string,
+  extraArgs: string[] = [],
+): { status: number; output: string } {
   const result = spawnSync(
     'node',
     [
       '--experimental-strip-types',
       join(import.meta.dirname, 'riksdag-incremental.ts'),
       '--term',
-      TERM,
+      term,
       '--root',
       root,
       '--fake',
@@ -181,76 +209,80 @@ function runPipeline(root: string, extraArgs: string[] = []): { status: number; 
   return { status: result.status ?? 1, output: `${result.stdout}\n${result.stderr}` };
 }
 
-describe('riksdag-incremental.ts --fake (real script, scratch root, no network)', () => {
-  it('judges the law behind a prop this SAME run found, and commits only promise/freshness paths', () => {
-    const root = setup();
-    const result = runPipeline(root);
-    expect(result.status, result.output).toBe(0);
+describe.each(TERM_FIXTURES)(
+  'riksdag-incremental.ts --fake (real script, scratch root, no network, term $term)',
+  ({ term, promiseId, watermark, docDate }) => {
+    it('judges the law behind a prop this SAME run found, and commits only promise/freshness paths', () => {
+      const root = setup({ term, promiseId, watermark, docDate });
+      const result = runPipeline(root, term);
+      expect(result.status, result.output).toBe(0);
 
-    // The pipeline checks the base branch back out once it's done (same as a real run), so the
-    // commit it made lives on the `data/riksdag-incremental-...` branch it created, not on HEAD here.
-    const dataBranch = git(
-      root,
-      'branch',
-      '--list',
-      'data/riksdag-incremental-*',
-      '--format=%(refname:short)',
-    );
-    expect(dataBranch).not.toBe('');
-    const committedPaths = git(root, 'diff', '--name-only', 'HEAD', dataBranch)
-      .split('\n')
-      .filter(Boolean);
-    expect(committedPaths.length).toBeGreaterThan(0);
-    expect(disallowedStagingPaths(committedPaths)).toEqual([]);
-    expect(committedPaths).toContain(`src/data/${TERM}/promises/${PROMISE_ID}.json`);
+      // The pipeline checks the base branch back out once it's done (same as a real run), so the
+      // commit it made lives on the `data/riksdag-incremental-...` branch it created, not on HEAD here.
+      const dataBranch = git(
+        root,
+        'branch',
+        '--list',
+        'data/riksdag-incremental-*',
+        '--format=%(refname:short)',
+      );
+      expect(dataBranch).not.toBe('');
+      const committedPaths = git(root, 'diff', '--name-only', 'HEAD', dataBranch)
+        .split('\n')
+        .filter(Boolean);
+      expect(committedPaths.length).toBeGreaterThan(0);
+      expect(disallowedStagingPaths(committedPaths)).toEqual([]);
+      expect(committedPaths).toContain(`src/data/${term}/promises/${promiseId}.json`);
 
-    // The script checks the original branch back out once it is done (same as a real run), so the
-    // promise's final content lives on `dataBranch`, not in the working tree any more.
-    const promise = JSON.parse(
-      git(root, 'show', `${dataBranch}:src/data/${TERM}/promises/${PROMISE_ID}.json`),
-    ) as {
-      verdict: { value: string };
-      evidence: { kind: string; dok_id: string }[];
-    };
-    // The prop this run found, via apply-links's FIRST pass (before judge-sfs).
-    expect(promise.evidence.some((e) => e.kind === 'prop' && e.dok_id === DOK_ID)).toBe(true);
-    // The law judge-sfs found through that SAME prop, via apply-links's SECOND pass — only possible
-    // because the prop evidence above was written before judge-sfs ran. This is the regression test
-    // for the step-ordering bug: without the fix, this assertion fails (no sfs evidence is ever
-    // added, because judge-sfs never sees the prop as the promise's own evidence).
-    expect(promise.evidence.some((e) => e.kind === 'sfs')).toBe(true);
-    expect(promise.verdict.value).toBe('in_progress'); // a `low`-confidence full law never gives `fulfilled`
+      // The script checks the original branch back out once it is done (same as a real run), so the
+      // promise's final content lives on `dataBranch`, not in the working tree any more.
+      const promise = JSON.parse(
+        git(root, 'show', `${dataBranch}:src/data/${term}/promises/${promiseId}.json`),
+      ) as {
+        verdict: { value: string };
+        evidence: { kind: string; dok_id: string }[];
+      };
+      // The prop this run found, via apply-links's FIRST pass (before judge-sfs).
+      expect(promise.evidence.some((e) => e.kind === 'prop' && e.dok_id === DOK_ID)).toBe(true);
+      // The law judge-sfs found through that SAME prop, via apply-links's SECOND pass — only possible
+      // because the prop evidence above was written before judge-sfs ran. This is the regression test
+      // for the step-ordering bug: without the fix, this assertion fails (no sfs evidence is ever
+      // added, because judge-sfs never sees the prop as the promise's own evidence).
+      expect(promise.evidence.some((e) => e.kind === 'sfs')).toBe(true);
+      expect(promise.verdict.value).toBe('in_progress'); // a `low`-confidence full law never gives `fulfilled`
 
-    // No candidates file was left dirty (link-scores wrote one; the pipeline's own step 10 reverts
-    // it), and nothing under tools/out/ (gitignored) was ever part of the commit.
-    expect(committedPaths.some((p) => p.includes('riksdag-candidates'))).toBe(false);
-    expect(committedPaths.some((p) => p.startsWith('tools/out'))).toBe(false);
-  });
+      // No candidates file was left dirty (link-scores wrote one; the pipeline's own step 10 reverts
+      // it), and nothing under tools/out/ (gitignored) was ever part of the commit.
+      expect(committedPaths.some((p) => p.includes('riksdag-candidates'))).toBe(false);
+      expect(committedPaths.some((p) => p.startsWith('tools/out'))).toBe(false);
+    });
 
-  it('a second run with an already-open PR label would spend nothing (checked via --dry-run text)', () => {
-    // --dry-run is covered on its own merits (no root/fixtures needed) in riksdag-incremental.test.ts
-    // via resolveMaxCostUsd etc.; this just confirms the CLI's --dry-run path exits cleanly here too.
-    const root = setup();
-    const result = runPipeline(root, ['--dry-run']);
-    expect(result.status, result.output).toBe(0);
-    expect(result.output).toContain('Dry run: no network call made');
-    // Nothing was committed.
-    expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
-  });
+    it('a second run with an already-open PR label would spend nothing (checked via --dry-run text)', () => {
+      // --dry-run is covered on its own merits (no root/fixtures needed) in
+      // riksdag-incremental.test.ts via resolveMaxCostUsd etc.; this just confirms the CLI's
+      // --dry-run path exits cleanly here too.
+      const root = setup({ term, promiseId, watermark, docDate });
+      const result = runPipeline(root, term, ['--dry-run']);
+      expect(result.status, result.output).toBe(0);
+      expect(result.output).toContain('Dry run: no network call made');
+      // Nothing was committed.
+      expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
+    });
 
-  // Recovery (hemsida-4np.21.9): a run interrupted by the cost cap commits nothing and opens no PR,
-  // exits 0 (not a CI failure), and prints a job summary with the remaining counts.
-  it('a run capped before link-pairs can send anything: no commit, exits 0, job summary shows remaining', () => {
-    const root = setup();
-    // A cap far below the single pair's estimated cost trips the budget guard before any request.
-    const result = runPipeline(root, ['--max-cost', '0.0000001']);
-    expect(result.status, result.output).toBe(0);
-    expect(result.output).toMatch(/::warning::riksdag-incremental: budget exceeded/);
-    expect(result.output).toContain('link-pairs');
-    expect(result.output).toMatch(/Riksdag incremental pipeline: budget_exceeded/);
-    expect(result.output).toMatch(/No commit and no PR/);
-    // Nothing was committed: still on the original branch, no new data/ branch, no extra commit.
-    expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
-    expect(git(root, 'branch', '--list', 'data/riksdag-incremental-*')).toBe('');
-  });
-});
+    // Recovery (hemsida-4np.21.9): a run interrupted by the cost cap commits nothing and opens no PR,
+    // exits 0 (not a CI failure), and prints a job summary with the remaining counts.
+    it('a run capped before link-pairs can send anything: no commit, exits 0, job summary shows remaining', () => {
+      const root = setup({ term, promiseId, watermark, docDate });
+      // A cap far below the single pair's estimated cost trips the budget guard before any request.
+      const result = runPipeline(root, term, ['--max-cost', '0.0000001']);
+      expect(result.status, result.output).toBe(0);
+      expect(result.output).toMatch(/::warning::riksdag-incremental: budget exceeded/);
+      expect(result.output).toContain('link-pairs');
+      expect(result.output).toMatch(/Riksdag incremental pipeline: budget_exceeded/);
+      expect(result.output).toMatch(/No commit and no PR/);
+      // Nothing was committed: still on the original branch, no new data/ branch, no extra commit.
+      expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
+      expect(git(root, 'branch', '--list', 'data/riksdag-incremental-*')).toBe('');
+    });
+  },
+);

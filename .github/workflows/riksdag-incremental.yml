@@ -7,10 +7,11 @@ name: Riksdag incremental pipeline
 # full step list and the staging guard that keeps `riksdag-candidates/` and `tools/out/` run output
 # out of every commit this workflow makes.
 #
-# `workflow_dispatch` only, not on a `schedule`: the 2022-2026 term this scores (the only term with
-# promises and Riksdag-linking configured so far) is already past `tools/lib/freshness-check.ts`'s
-# `closeAfter` date, so a biweekly run would mostly just reopen the same already-closed window for no
-# new candidates. A scheduled run for a later, open term is a separate bead, not this workflow.
+# `workflow_dispatch` only, not on a `schedule`, for now: a biweekly cron for the current open term
+# (2026-2030, this workflow's default) is a separate bead (hemsida-fzi.2), not this one. The 2022-2026
+# term this workflow used to default to is already past `tools/lib/freshness-check.ts`'s `closeAfter`
+# date and would mostly just reopen an already-closed window for no new candidates; dispatch with
+# `term: 2022-2026` explicitly if that corpus ever needs another incremental pass.
 #
 # This workflow pushes a branch and opens a PR using the default `github.token`. GitHub does not run
 # other workflows (including ci.yml) on a PR opened that way, by design — the opened PR is still real
@@ -20,6 +21,10 @@ name: Riksdag incremental pipeline
 on:
   workflow_dispatch:
     inputs:
+      term:
+        description: "Term to run the pipeline for (must have a riksdag-<term> freshness watermark already)."
+        type: string
+        default: "2026-2030"
       dry_run:
         description: "Dry run: print the step plan and exit. No network call, no credential, no file changed."
         type: boolean
@@ -103,9 +108,9 @@ jobs:
             tools/out/score-cache
             tools/out/sfsr-cache
             tools/out/sfs-store
-          key: riksdag-incremental-2022-2026-${{ github.run_id }}-${{ github.run_attempt }}
+          key: riksdag-incremental-${{ inputs.term }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            riksdag-incremental-2022-2026-
+            riksdag-incremental-${{ inputs.term }}-
 
       - name: Configure git identity
         run: |
@@ -145,8 +150,12 @@ jobs:
           # A PAT (repo scope) in RIKSDAG_PR_TOKEN lets the opened PR trigger ci.yml normally; without
           # it, this falls back to the default token (see the comment above `on:`).
           GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          # Routed through env, not interpolated into the script string directly: a free-text
+          # workflow_dispatch input must never be substituted straight into a `run:` shell command.
+          TERM_INPUT: ${{ inputs.term }}
         run: |
           node --experimental-strip-types tools/riksdag-incremental.ts \
+            --term "$TERM_INPUT" \
             --max-cost "${{ steps.cost.outputs.max_cost_usd }}" \
             --ci-api-billing \
             ${{ inputs.dry_run && '--dry-run' || '' }}
@@ -167,4 +176,4 @@ jobs:
             tools/out/score-cache
             tools/out/sfsr-cache
             tools/out/sfs-store
-          key: riksdag-incremental-2022-2026-${{ github.run_id }}-${{ github.run_attempt }}
+          key: riksdag-incremental-${{ inputs.term }}-${{ github.run_id }}-${{ github.run_attempt }}

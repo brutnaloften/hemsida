@@ -7,7 +7,7 @@
  * `apply-links --incremental`, `judge-sfs --since`, `write-reasoning --judge api`, and one shared
  * `tools/lib/run-budget.ts` ledger across all three billed steps.
  *
- *   node --experimental-strip-types tools/riksdag-incremental.ts [--term 2022-2026]
+ *   node --experimental-strip-types tools/riksdag-incremental.ts [--term 2026-2030]
  *     [--max-cost <usd>] [--ci-api-billing] [--dry-run] [--skip-cache-restore] [--fake] [--root <dir>]
  *     [--bead <id>]
  *
@@ -109,7 +109,7 @@ const PR_LABEL = 'riksdag-incremental';
 
 const { values } = parseArgs({
   options: {
-    term: { type: 'string', default: '2022-2026' },
+    term: { type: 'string', default: '2026-2030' },
     bead: { type: 'string', default: 'hemsida-4np.21' },
     'max-cost': { type: 'string' },
     'ci-api-billing': { type: 'boolean', default: false },
@@ -146,15 +146,34 @@ if (dryRun) {
   const manifestPath = defaultManifestPath(root);
   const freshnessId = `riksdag-${term}`;
   const previous = loadManifest(manifestPath).datasets[freshnessId];
+  // Checked here too (not just discovered on a real run): a term with no per-term config should
+  // fail --dry-run as loudly as a missing watermark, not pass dry-run and only blow up for real.
+  const dryRunScoreConfigPath = resolve(
+    scriptRoot,
+    `tools/score-configs/incremental-${term}-v1.json`,
+  );
+  const dryRunLinkConfigPath = resolve(
+    scriptRoot,
+    `tools/link-configs/ci-incremental-${term}-v1.json`,
+  );
+  const missingConfigs = [dryRunScoreConfigPath, dryRunLinkConfigPath].filter(
+    (p) => !existsSync(p),
+  );
   console.log(`riksdag-incremental --dry-run (term ${term}, root ${root})`);
   console.log(`1. Check for an open PR labelled "${PR_LABEL}" (gh pr list) — exit if one exists.`);
   console.log(
     '2. Restore the riksdag-text and score-cache archives (unless --skip-cache-restore).',
   );
-  if (!previous) {
+  if (missingConfigs.length > 0) {
     console.log(
-      `3. REFUSE: no "${freshnessId}" entry in ${manifestPath} yet — run the corpus-wide scoring ` +
-        'job once first. (The plan below assumes one exists.)',
+      `REFUSE: missing per-term config file(s) for "${term}": ${missingConfigs.join(', ')} — ` +
+        'add them before running the pipeline for this term (docs/riksdag-linking.md, ' +
+        '"Bootstrapping a new term").',
+    );
+  } else if (!previous) {
+    console.log(
+      `3. REFUSE: no "${freshnessId}" entry in ${manifestPath} yet — run ingest-riksdag.ts --term ` +
+        `${term} once first to bootstrap the watermark. (The plan below assumes one exists.)`,
     );
   } else {
     const since = windowStart(previous.latestPeriod);
@@ -336,7 +355,7 @@ if (!fake) {
   nodeRun('tools/fetch-riksdag-text.ts', ['--term', term]);
 }
 
-const scoreTemplatePath = resolve(scriptRoot, 'tools/score-configs/tido-incremental-v1.json');
+const scoreTemplatePath = resolve(scriptRoot, `tools/score-configs/incremental-${term}-v1.json`);
 const scoreTemplate = JSON.parse(readFileSync(scoreTemplatePath, 'utf8')) as Record<
   string,
   unknown
@@ -350,7 +369,7 @@ if (!fake && scoreTemplate.scorer && (scoreTemplate.scorer as { kind: string }).
     `${scoreTemplatePath} must use the jev scorer kind in CI, got ${JSON.stringify(scoreTemplate.scorer)}`,
   );
 }
-const scoreRunName = `tido-incremental-${term}-${stamp}`;
+const scoreRunName = `incremental-${term}-${stamp}`;
 const generatedScoreConfig = {
   ...scoreTemplate,
   name: scoreRunName,

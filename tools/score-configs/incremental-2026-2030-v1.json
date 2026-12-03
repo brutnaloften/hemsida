@@ -1,12 +1,12 @@
 {
-  "name": "tido-incremental-v1",
+  "name": "incremental-2026-2030-v1",
   "scorer": { "kind": "jev", "model": "jev-latest" },
   "question": {
     "template_version": "v1",
     "template": "Beskriver eller genomför dokumentet något som hör till detta vallöfte? Löfte: {title}. {text}"
   },
   "inputs": {
-    "promises": { "term": "2022-2026", "id_prefix": "tido-" },
+    "promises": { "term": "2026-2030", "id_prefix": "" },
     "documents": { "kind": "cache" }
   },
   "chunk": { "max_chars": 40000 },
