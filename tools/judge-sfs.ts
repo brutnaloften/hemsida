@@ -3,8 +3,13 @@
  * commitment, only part of it, a clearly weaker form, or none of it?
  *   node --experimental-strip-types tools/judge-sfs.ts [--term 2022-2026] [--id-prefix tido-]
  *     [--only <promise-id>] [--ids a,b,c] [--limit n] [--name <run>] [--model claude-sonnet-5-5]
- *     [--judge claude|fake] [--concurrency 4] [--max-cost 15] [--out-dir tools/out] [--dry-run]
- *     [--pairs-from <results.json> [--labels full,partial]]
+ *     [--judge claude|api|fake] [--concurrency 4] [--max-cost 15] [--out-dir tools/out] [--dry-run]
+ *     [--pairs-from <results.json> [--labels full,partial]] [--ci-api-billing]
+ * --judge api is billed per token (the Messages API, not the subscription login) and only runs when
+ * tools/lib/api-billing.ts's assertCiApiBilling gate passes: --ci-api-billing, env
+ * BRUTNA_CI_API_BILLING=1, env GITHUB_ACTIONS=true and ANTHROPIC_API_KEY all at once — see
+ * docs/riksdag-linking.md. --judge api without the gate fails before any request is sent; a --dry-run
+ * never calls the judge, so it needs no credentials regardless of --judge.
  * --max-cost is an OVERALL cap per run name: spend of earlier calls is read from manifest.json (written
  * after every request, so a crash loses nothing) and subtracted. --pairs-from re-judges only pairs the
  * earlier results.json labelled --labels (default full,partial) or never judged, plus none/weaker pairs
@@ -72,6 +77,7 @@ const { values } = parseArgs({
     recheck: { type: 'string' },
     labels: { type: 'string', default: 'full,partial' },
     'dry-run': { type: 'boolean', default: false },
+    'ci-api-billing': { type: 'boolean', default: false },
   },
 });
 const term = values.term!;
@@ -269,7 +275,9 @@ if (dryRun) process.exit(0);
 if (remainingCap <= 0)
   throw new Error(`run ${name} has already spent $${priorSpend.toFixed(2)} of its $${maxCost} cap`);
 
-const judge = createCoverageJudge(values.judge!, values.model!);
+const judge = createCoverageJudge(values.judge!, values.model!, process.env, {
+  ciApiBilling: values['ci-api-billing']!,
+});
 mkdirSync(runDir, { recursive: true });
 const writeSpend = (callCost: number) =>
   writeJsonAtomic(manifestPath, {
