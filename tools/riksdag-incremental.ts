@@ -7,7 +7,7 @@
  * `apply-links --incremental`, `judge-sfs --since`, `write-reasoning --judge api`, and one shared
  * `tools/lib/run-budget.ts` ledger across all three billed steps.
  *
- *   node --experimental-strip-types tools/riksdag-incremental.ts [--term 2022-2026]
+ *   node --experimental-strip-types tools/riksdag-incremental.ts [--term 2026-2030]
  *     [--max-cost <usd>] [--ci-api-billing] [--dry-run] [--skip-cache-restore] [--fake] [--root <dir>]
  *     [--bead <id>]
  *
@@ -109,7 +109,7 @@ const PR_LABEL = 'riksdag-incremental';
 
 const { values } = parseArgs({
   options: {
-    term: { type: 'string', default: '2022-2026' },
+    term: { type: 'string', default: '2026-2030' },
     bead: { type: 'string', default: 'hemsida-4np.21' },
     'max-cost': { type: 'string' },
     'ci-api-billing': { type: 'boolean', default: false },
@@ -336,7 +336,7 @@ if (!fake) {
   nodeRun('tools/fetch-riksdag-text.ts', ['--term', term]);
 }
 
-const scoreTemplatePath = resolve(scriptRoot, 'tools/score-configs/tido-incremental-v1.json');
+const scoreTemplatePath = resolve(scriptRoot, `tools/score-configs/incremental-${term}-v1.json`);
 const scoreTemplate = JSON.parse(readFileSync(scoreTemplatePath, 'utf8')) as Record<
   string,
   unknown
@@ -350,7 +350,7 @@ if (!fake && scoreTemplate.scorer && (scoreTemplate.scorer as { kind: string }).
     `${scoreTemplatePath} must use the jev scorer kind in CI, got ${JSON.stringify(scoreTemplate.scorer)}`,
   );
 }
-const scoreRunName = `tido-incremental-${term}-${stamp}`;
+const scoreRunName = `incremental-${term}-${stamp}`;
 const generatedScoreConfig = {
   ...scoreTemplate,
   name: scoreRunName,
