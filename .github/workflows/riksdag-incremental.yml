@@ -45,6 +45,8 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    # JEV_TOKEN and ANTHROPIC_API_KEY are set on this environment, not as repo-level secrets.
+    environment: pipeline
     # Headroom over the pipeline step's own 85-minute timeout-minutes below, so the `if: always()`
     # cache-save step still gets to run normally (not under cancellation's tight grace period) when
     # the pipeline step itself is the one that times out.
