@@ -91,6 +91,8 @@ export interface PlannableDoc {
   rm: string;
   beteckning: string;
   titel?: string | undefined;
+  /** YYYY-MM-DD; used by `--since` to drop propositions older than the cutoff. */
+  datum?: string | undefined;
 }
 
 export interface SfsPair {
@@ -107,13 +109,15 @@ export interface SfsPair {
 
 /**
  * One pair per (promise, law): only legislative promises, only laws reached through a proposition that
- * is already linked as evidence (relevance full or partial, not `contradicts`). Sorted by id.
+ * is already linked as evidence (relevance full or partial, not `contradicts`). With `since`, a law
+ * reached only through propositions dated before it is dropped (laws also reached through a newer
+ * proposition are kept, with `prop_ids` restricted to the newer ones). Sorted by id.
  */
 export function planSfsPairs(
   promises: readonly PlannablePromise[],
   sfs: Pick<SfsStore, 'laws' | 'byProp'>,
   docs: readonly PlannableDoc[],
-  opts: { idPrefix?: string; only?: string; limit?: number } = {},
+  opts: { idPrefix?: string; only?: string; limit?: number; since?: string } = {},
 ): SfsPair[] {
   const betByRef = new Map(
     docs.filter((d) => d.doktyp === 'bet').map((d) => [`${d.rm}:${d.beteckning}`, d.dok_id]),
@@ -131,6 +135,11 @@ export function planSfsPairs(
   for (const d of docs) {
     if (d.doktyp === 'prop') canonical.set(d.dok_id, mainOf.get(`${d.rm}:${d.beteckning}`)!);
   }
+  const propDateById = new Map(
+    docs
+      .filter((d) => d.doktyp === 'prop' && d.datum !== undefined)
+      .map((d) => [d.dok_id, d.datum!]),
+  );
   const pairs: SfsPair[] = [];
   for (const p of promises) {
     if (p.type !== 'legislative') continue;
@@ -139,6 +148,7 @@ export function planSfsPairs(
     const linked = new Set(
       p.evidence
         .filter((e) => e.kind === 'prop' && (e.relevance === 'full' || e.relevance === 'partial'))
+        .filter((e) => !opts.since || (propDateById.get(e.dok_id!) ?? '') >= opts.since)
         .map((e) => e.dok_id!)
         .map((id) => canonical.get(id) ?? id),
     );

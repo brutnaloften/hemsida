@@ -43,6 +43,19 @@ export const linkConfigSchema = z.strictObject({
         max_per_promise: z.number().int().positive().optional(),
         /** Eval file whose labels feed the agreement report for the candidates it also contains. */
         pairs_file: z.string().min(1).optional(),
+        /**
+         * Only candidates whose `found_by` includes this string, e.g. `score:<run name>` (a CI
+         * incremental run restricted to this run's own scoring hits). Absent keeps today's behaviour.
+         */
+        found_by: z.string().min(1).optional(),
+        /**
+         * Only candidates for documents dated on/after this date (YYYY-MM-DD), so a CI run judges only
+         * newly ingested documents. Absent keeps today's behaviour.
+         */
+        documents_since: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional(),
       }),
     ]),
   }),

@@ -2,9 +2,12 @@
  * Coverage judge for (promise, law) pairs (hemsida-d8i.3): does the enacted law implement the whole
  * commitment, only part of it, a clearly weaker form, or none of it?
  *   node --experimental-strip-types tools/judge-sfs.ts [--term 2022-2026] [--id-prefix tido-]
- *     [--only <promise-id>] [--ids a,b,c] [--limit n] [--name <run>] [--model claude-sonnet-5-5]
- *     [--judge claude|api|fake] [--concurrency 4] [--max-cost 15] [--out-dir tools/out] [--dry-run]
- *     [--pairs-from <results.json> [--labels full,partial]] [--ci-api-billing]
+ *     [--only <promise-id>] [--ids a,b,c] [--since YYYY-MM-DD] [--limit n] [--name <run>]
+ *     [--model claude-sonnet-5-5] [--judge claude|api|fake] [--concurrency 4] [--max-cost 15]
+ *     [--out-dir tools/out] [--dry-run] [--pairs-from <results.json> [--labels full,partial]]
+ *     [--ci-api-billing]
+ * --since restricts pairs to laws reached through a proposition dated on/after it (for CI, where only
+ * this run's newly-ingested propositions should be judged); it composes with --ids and --id-prefix.
  * --judge api is billed per token (the Messages API, not the subscription login) and only runs when
  * tools/lib/api-billing.ts's assertCiApiBilling gate passes: --ci-api-billing, env
  * BRUTNA_CI_API_BILLING=1, env GITHUB_ACTIONS=true and ANTHROPIC_API_KEY all at once — see
@@ -66,6 +69,7 @@ const { values } = parseArgs({
     'id-prefix': { type: 'string', default: '' },
     only: { type: 'string' },
     ids: { type: 'string' },
+    since: { type: 'string' },
     limit: { type: 'string' },
     name: { type: 'string' },
     model: { type: 'string', default: 'claude-sonnet-5-5' },
@@ -86,6 +90,9 @@ const dryRun = values['dry-run']!;
 const maxCost = Number(values['max-cost']);
 if (!Number.isFinite(maxCost) || maxCost <= 0) throw new Error('--max-cost must be positive');
 const name = values.name ?? `${term}-${values.model}`;
+if (values.since && !/^\d{4}-\d{2}-\d{2}$/.test(values.since)) {
+  throw new Error('--since must be YYYY-MM-DD');
+}
 
 const MAX_PROP_CHARS = 9000;
 const MAX_BET_CHARS = 2500;
@@ -113,6 +120,7 @@ const limit = values.limit ? Number(values.limit) : undefined;
 const pairs = planSfsPairs(promises, sfs, docs, {
   idPrefix: values['id-prefix'],
   only: values.only,
+  since: values.since,
   limit,
 });
 

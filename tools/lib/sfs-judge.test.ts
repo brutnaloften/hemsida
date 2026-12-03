@@ -96,6 +96,21 @@ describe('planSfsPairs', () => {
     expect(planSfsPairs(ps, sfs, docs, { only: 'x-2' })).toHaveLength(1);
     expect(planSfsPairs(ps, sfs, docs, { limit: 1 })).toHaveLength(1);
   });
+
+  it('with --since drops laws reached only through propositions older than the cutoff', () => {
+    const datedDocs = [
+      { dok_id: 'P1', doktyp: 'prop', rm: '2022/23', beteckning: 'X1', datum: '2023-01-01' },
+      { dok_id: 'P2', doktyp: 'prop', rm: '2023/24', beteckning: 'X2', datum: '2024-06-01' },
+    ];
+    // sfs-2025-1 is reached only through P1 (old); sfs-2025-2 through both P1 and P2.
+    const ps = [prom('a', 'legislative', [propEv('P1'), propEv('P2')])];
+    const withoutSince = planSfsPairs(ps, sfs, datedDocs);
+    expect(withoutSince.map((p) => p.id)).toEqual(['a::sfs-2025-1', 'a::sfs-2025-2']);
+    const withSince = planSfsPairs(ps, sfs, datedDocs, { since: '2024-01-01' });
+    expect(withSince.map((p) => p.id)).toEqual(['a::sfs-2025-2']);
+    expect(withSince[0]!.prop_ids).toEqual(['P2']);
+    expect(withSince.length).toBeLessThanOrEqual(withoutSince.length);
+  });
 });
 
 describe('prompt and key', () => {
