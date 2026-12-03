@@ -227,5 +227,90 @@ describe('apply-links CLI', () => {
         'in_progress',
       );
     });
+
+    it('leaves a promise byte-identical and out of --touched-out when this run only has no_match pairs for it (round 4 review: bug 2)', () => {
+      const root = mkdtempSync(join(tmpdir(), 'apply-links-'));
+      tmpRoots.push(root);
+      const write = (rel: string, data: unknown) => {
+        const path = join(root, rel);
+        mkdirSync(dirname(path), { recursive: true });
+        writeFileSync(path, JSON.stringify(data, null, 2));
+        return path;
+      };
+      const candidate: StoreDocument = {
+        dok_id: 'REJ1',
+        doktyp: 'bet',
+        rm: '2025/26',
+        beteckning: 'SoU1',
+        titel: 'En annan betänkande',
+        datum: '2026-04-01',
+        url: 'https://data.riksdagen.se/dokument/REJ1.html',
+      };
+      write('tools/out/riksdag-store/2022-2026.json', {
+        version: 1,
+        term: '2022-2026',
+        cursors: {},
+        next_seq: 2,
+        documents: { P1: prop, REJ1: candidate },
+      });
+      write('tools/contradicts-overrides.json', {});
+      write('tools/out/link-runs/r3/manifest.json', {
+        config: { thresholds: { min_confidence: 'medium' } },
+      });
+      // The judge only rejected a candidate this run (no_match); it proposes nothing for this
+      // promise, and `proposed` itself is also false, matching what a real no_match row looks like.
+      write('tools/out/link-runs/r3/results.json', [
+        {
+          promise_id: 'tido-x',
+          document_id: 'REJ1',
+          judgement: { label: 'no_match', stage: 'background', confidence: 'high', reason: 'r' },
+          proposed: false,
+        },
+      ]);
+      const committed = promiseSchema.parse({
+        ...base,
+        evidence: [
+          {
+            kind: 'prop',
+            dok_id: 'P1',
+            designation: 'Prop. 2025/26:207',
+            title: 'En proposition',
+            date: '2026-03-17',
+            url: 'https://data.riksdagen.se/dokument/P1.html',
+            relevance: 'full',
+            note: null,
+          },
+        ],
+        verdict: {
+          value: 'in_progress',
+          assessedBy: 'ai',
+          reasoning: 'r',
+          date: '2026-10-01',
+          history: [],
+        },
+      });
+      const file = write('src/data/2022-2026/promises/tido-x.json', committed);
+      const before = readFileSync(file, 'utf8');
+      const touchedFile = join(root, 'touched-out.json');
+      execFileSync(
+        'node',
+        [
+          '--experimental-strip-types',
+          join(import.meta.dirname, 'apply-links.ts'),
+          '--root',
+          root,
+          '--run',
+          'r3',
+          '--today',
+          '2026-11-20',
+          '--incremental',
+          '--touched-out',
+          touchedFile,
+        ],
+        { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+      );
+      expect(readFileSync(file, 'utf8')).toBe(before);
+      expect(JSON.parse(readFileSync(touchedFile, 'utf8'))).toEqual([]);
+    });
   });
 });

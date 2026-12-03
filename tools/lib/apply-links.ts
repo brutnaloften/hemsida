@@ -935,8 +935,13 @@ const RELEVANCE_RANK: Record<RiksdagEvidence['relevance'], number> = {
  * `--incremental` synthesizes a pair for EVERY committed entry, so every one of them would lose its
  * note and votes on every single run. For a document present in both, the committed entry is kept
  * verbatim (note, votes, vote_point, everything) UNLESS the result's relevance for it is a genuine
- * raise (`full` > `partial` > `contradicts`), in which case only the relevance field is taken from the
- * result. A committed entry missing from the result entirely (the SFS store no longer links its law
+ * raise (`full` > `partial` > `contradicts`): a committed note describes the OLD relevance (e.g. "only
+ * covers part of it"), so it would read wrong next to a raised one (and a full SFS law's note from an
+ * earlier, lower-relevance judgement could even read wrong next to a now-`fulfilled` verdict, a
+ * combination the non-incremental path can never produce since `sfsEvidence` always nulls a full law's
+ * note). A raise therefore takes the WHOLE result entry (so its note matches its new relevance), except
+ * `votes`/`vote_point`, which `applyLinks` never recomputes at all and so always carries over from
+ * committed. A committed entry missing from the result entirely (the SFS store no longer links its law
  * to a proposition, `isSkrivelse` filtered a hand-curated `skr`/`mot` entry out, or any other mismatch
  * between what `applyLinks`'s pipeline can reconstruct and what is committed) is carried through
  * unchanged, UNLESS it is on the rejection list or is a `contradicts` entry whose document this run's
@@ -968,11 +973,15 @@ function reconcileCommittedRiksdagEvidence(
       if (!droppedOnPurpose) reconciled.push(committed);
       continue;
     }
-    reconciled.push(
-      RELEVANCE_RANK[fresh.relevance] > RELEVANCE_RANK[committed.relevance]
-        ? { ...committed, relevance: fresh.relevance }
-        : committed,
-    );
+    if (RELEVANCE_RANK[fresh.relevance] <= RELEVANCE_RANK[committed.relevance]) {
+      reconciled.push(committed);
+      continue;
+    }
+    reconciled.push({
+      ...fresh,
+      ...(committed.votes !== undefined ? { votes: committed.votes } : {}),
+      ...(committed.vote_point !== undefined ? { vote_point: committed.vote_point } : {}),
+    });
   }
   for (const fresh of resultRiksdag) {
     if (!handled.has(fresh.dok_id)) reconciled.push(fresh);

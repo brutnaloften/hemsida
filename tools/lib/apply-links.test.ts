@@ -1992,6 +1992,125 @@ describe('applyLinksIncremental', () => {
     expect(b1.vote_point).toEqual({ punkt: '1', rubrik: 'Löftet', votering_id: 'V1' });
   });
 
+  it('drops the stale note when a relevance raise makes it contradict the new relevance (round 4 review: bug 1)', () => {
+    // Real-data case (val2022-m-nationell-strategi-mot-sjalvmord / HC01SoU7): the committed note
+    // says the document only partially covers the promise ("...ryms bara delvis"); this run's own
+    // judge now rates the SAME document a full match. Keeping the old note next to the new `full`
+    // relevance would read self-contradictory.
+    const committed = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'bet',
+          dok_id: 'B1',
+          designation: 'Bet. 2025/26:SoU18',
+          title: 'T',
+          date: '2026-05-01',
+          url: 'https://x/B1',
+          relevance: 'partial',
+          note: 'Löftets fokus ryms bara delvis.',
+          votes: { M: 'yes', S: 'no' },
+        },
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const r = applyLinksIncremental(
+      committed,
+      // This run re-judges B1 as a full match (a raise from the committed partial).
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      sdocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    )!;
+    expect(r).not.toBeNull();
+    const b1 = r.evidence.find((e) => isRiksdagEvidence(e) && e.dok_id === 'B1') as any;
+    expect(b1.relevance).toBe('full');
+    expect(b1.note).toBeNull();
+    // votes are never recomputed by applyLinks at all, so they still carry over on a raise.
+    expect(b1.votes).toEqual({ M: 'yes', S: 'no' });
+  });
+
+  it('never promotes a law to fulfilled while leaving a stale "leaves out" note on it (round 4 review: bug 1)', () => {
+    // Real-data case (tido-arbetstillstand-krav-sjukforsakring / sfs-2026-295): a committed partial
+    // sfs law gets a full/high judgement this run, promoting the verdict to fulfilled; the note must
+    // not still describe what the (now fully-covering) law leaves out.
+    const committed = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'partial',
+          note: 'Lagen täcker inte sjukförsäkringskravet.',
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const sfs: SfsInput = {
+      laws,
+      byProp: { P1: ['sfs-2026-100'] },
+      judgements: sfsJudgements([
+        { id: 'tido-x::sfs-2026-100', label: 'full', confidence: 'high', missing_sv: '' },
+      ]),
+    };
+    const r = applyLinksIncremental(
+      committed,
+      [pair('P1')],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    )!;
+    expect(r).not.toBeNull();
+    expect(r.verdict.value).toBe('fulfilled');
+    const law = r.evidence.find((e) => isRiksdagEvidence(e) && e.dok_id === 'sfs-2026-100') as any;
+    expect(law.relevance).toBe('full');
+    expect(law.note).toBeNull();
+  });
+
   it("drops a hand-curated skr entry this run itself proposes a pair for (applyLinks's own isSkrivelse filter still applies) only if actually rejected, otherwise keeps it (round 3 review: bug 2)", () => {
     const skrDocs = new Map([
       ...sdocs,

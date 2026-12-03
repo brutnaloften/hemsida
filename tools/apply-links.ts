@@ -274,6 +274,10 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   if (!id.startsWith(values['id-prefix']!) || !selectedId(id, only, exclude)) continue;
   const pairs = pairsBy.get(id);
   if (!pairs) continue;
+  // --incremental only touches promises this run actually has a real, proposed, non-no_match pair
+  // for; a promise mentioned only via no_match/not-proposed pairs (candidates the judge rejected)
+  // must stay byte-identical, not get rewritten by reconciliation activity alone.
+  if (values.incremental && !pairs.some((p) => p.proposed && p.label !== 'no_match')) continue;
   const raw = loadJson(resolve(dir, file));
   const promise = promiseSchema.parse(raw);
   const applied = values.incremental
