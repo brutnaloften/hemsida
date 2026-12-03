@@ -684,10 +684,14 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
 
   it("isolates one job's hard error: logs it, counts it skipped, but keeps running the others", async () => {
     const cached = new Map<string, string>();
+    let boomCalls = 0;
     const judge = {
       kind: 'api',
       write: async (prompt: string) => {
-        if (prompt.includes('BOOM')) throw new Error('network error');
+        if (prompt.includes('BOOM')) {
+          boomCalls++;
+          throw new Error('network error');
+        }
         return { reasoning: okText, cost_usd: 0.01 };
       },
     };
@@ -696,7 +700,9 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
       judge,
       writeCache: (k, r) => cached.set(k, r),
     });
-    // The errored job is skipped (after 4 failed attempts), but the other two still succeed.
+    // The errored job is skipped after a SINGLE failed attempt (a hard error, unlike a rejected
+    // text, is not retried) — if this ever regressed to retrying it 4 times, boomCalls would catch it.
+    expect(boomCalls).toBe(1);
     expect(summary.sent).toBe(2);
     expect(summary.skipped).toBe(1);
     expect(summary.status).toBe('incomplete');
@@ -729,6 +735,33 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
     expect(calls).toBe(1);
     expect(summary.status).toBe('budget_exceeded');
     expect(summary.cost_usd).toBeCloseTo(estimate);
+  });
+
+  it('counts the real cost of a billed-but-invalid response against --max-cost, so an always-invalid judge cannot call forever for free', async () => {
+    // Regression for the gap the reviewer found: parseApiReasoning throws InvalidReasoningOutput
+    // before earlier code computed cost, so a judge that never returns a valid tool call was free
+    // from the budget guard's perspective and could run unboundedly.
+    const a = job('a');
+    const estimate = estimateReasoningCostUsd(a.model, a.prompt, a.instructions);
+    let calls = 0;
+    const judge = {
+      kind: 'api',
+      write: async () => {
+        calls++;
+        // Always invalid output, but still billed for its (real) usage, like a truncated tool call.
+        throw new InvalidReasoningOutput('api: no valid reasoning text', estimate);
+      },
+    };
+    const summary = await runReasoningJobs([a], {
+      judge,
+      maxCostUsd: estimate * 2.5, // room for 2 billed-but-invalid attempts, not 3
+      writeCache: () => {
+        throw new Error('must not cache anything');
+      },
+    });
+    expect(calls).toBe(2);
+    expect(summary.status).toBe('budget_exceeded');
+    expect(summary.cost_usd).toBeCloseTo(estimate * 2);
   });
 
   it('accumulates spend from real usage and stops exactly at --max-cost, never sending the (N+1)th request', async () => {

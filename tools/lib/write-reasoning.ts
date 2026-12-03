@@ -543,8 +543,21 @@ export function isReasoningCached(
 
 // ---- judges (hemsida-4np.21.6) ----
 
-/** A produced text failed schema validation; the caller retries, same as a rule violation. */
-export class InvalidReasoningOutput extends Error {}
+/**
+ * A produced text failed schema validation; the caller retries, same as a rule violation. On the
+ * `api` path the request was still billed (the Messages API returns real usage even when its tool
+ * call doesn't parse), so `cost_usd` carries that real cost and `runReasoningJobs` must still count it
+ * against `--max-cost` — otherwise a judge that always returns invalid output is free to call
+ * forever, undetected by the budget guard. `undefined` for the `claude` path, which has no per-call
+ * bill.
+ */
+export class InvalidReasoningOutput extends Error {
+  cost_usd?: number;
+  constructor(message: string, cost_usd?: number) {
+    super(message);
+    this.cost_usd = cost_usd;
+  }
+}
 
 export interface ReasoningJudgeResult {
   reasoning: string;
@@ -608,8 +621,10 @@ export function parseApiReasoning(
   const block = message.content.find((b) => b.type === 'tool_use' && b.name === 'reasoning');
   const parsed = reasoningSchema.safeParse(block?.input);
   if (!parsed.success) {
+    // The response was still billed for its real usage even though the tool call didn't parse.
     throw new InvalidReasoningOutput(
       `api: no valid reasoning text in the response: ${parsed.error.message}`,
+      costUsdFromUsage(model, message.usage),
     );
   }
   return { reasoning: parsed.data.reasoning, cost_usd: costUsdFromUsage(model, message.usage) };
@@ -800,6 +815,11 @@ export async function runReasoningJobs(
             result = await opts.judge.write(job.prompt, job.instructions);
           } catch (err) {
             if (err instanceof InvalidReasoningOutput) {
+              // The api path still billed for this response's real usage even though its tool call
+              // didn't parse; count it, or a judge that always returns invalid output would make
+              // unlimited billed requests undetected by --max-cost.
+              s.cost_usd += err.cost_usd ?? estimate;
+              opts.onSpend?.(s.cost_usd);
               console.error(
                 `${job.key}: attempt ${attempt} produced invalid output: ${err.message}`,
               );

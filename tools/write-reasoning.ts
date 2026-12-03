@@ -8,8 +8,10 @@
  * tools/lib/api-billing.ts's assertCiApiBilling gate (--ci-api-billing plus env BRUTNA_CI_API_BILLING=1,
  * env GITHUB_ACTIONS=true and ANTHROPIC_API_KEY all at once; see docs/riksdag-linking.md); without the
  * gate it fails before any request is sent. The prompt and output validator are identical to the
- * subscription path; only the transport/billing differs, and the reasoning-cache key includes the
- * judge kind so the two never mix. --max-cost is an overall cap for this invocation, from the real
+ * subscription path; only the transport/billing differs. The claude-kind cache key is UNCHANGED (it
+ * must stay so, to not invalidate the existing reasoning-cache and tools/reasoning-pins.json); only
+ * the api-kind key folds in the judge kind, which is still enough that the two never collide.
+ * --max-cost is an overall cap for this invocation, from the real
  * cost of each response's token usage (api) or a flat estimate (claude, which has no per-token bill);
  * the run stops with status budget_exceeded, exits non-zero, and a rerun resumes from the cache.
  * --ids-file <file> restricts the run to the promise ids in that JSON array (e.g. apply-links
@@ -23,9 +25,10 @@
  * without a hash get one from the first non-dry run in which their key still matches. A dry run never writes the pins file.
  * By default runs through the local Claude Code login (Agent SDK), refuses an API key like the other
  * claude tools; see --judge above for the billed alternative.
- * Results are cached in tools/out/reasoning-cache by hash of judge kind, model, prompt version,
- * promise and evidence, so a rerun only pays for promises whose evidence changed (a cached text that
- * fails the current validator is written again). Run `pnpm fmt` afterwards.
+ * Results are cached in tools/out/reasoning-cache by hash of model, prompt version, promise and
+ * evidence (plus judge kind, but only for --judge api; the default claude-kind key is unchanged from
+ * before this flag existed), so a rerun only pays for promises whose evidence changed (a cached text
+ * that fails the current validator is written again). Run `pnpm fmt` afterwards.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -295,7 +298,10 @@ console.log(
   `${summary.status}: sent ${summary.sent}, skipped ${summary.skipped}, cost $${summary.cost_usd.toFixed(4)}`,
 );
 if (summary.error) console.error(summary.error);
-if (summary.status !== 'complete') process.exitCode = 1;
+// `incomplete` (some jobs gave up, their placeholder stays) exits 0, matching the pre-existing
+// behavior: a partial run still produced usable output and is not a CI failure. `budget_exceeded`
+// is the one status the acceptance criteria require to fail the run (distinguishable, non-zero).
+if (summary.status === 'budget_exceeded') process.exitCode = 1;
 
 let updated = 0;
 for (const job of todo) {
