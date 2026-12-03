@@ -1,10 +1,18 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { StepSummary } from './lib/run-budget.ts';
 
 // End to end CLI tests for --summary-out and the --ci-api-billing/--max-cost gate (hemsida-4np.21.7).
@@ -19,10 +27,33 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // A real promise: type legislative, ai-assessed in_progress, with sfs evidence (REASONED_VERDICTS + the
 // dir/sfs requirement both hold), so --only this id without --id-prefix builds exactly one job.
 const PROMISE_ID = 'tido-aktivitetskrav-forsorjningsstod';
+const PROMISE_FILE = resolve(root, 'src/data/2022-2026/promises', `${PROMISE_ID}.json`);
+const REASONING_CACHE_DIR = resolve(root, 'tools/out/reasoning-cache');
 
 const cleanups: (() => void)[] = [];
 afterEach(() => {
   for (const fn of cleanups.splice(0)) fn();
+});
+
+// Safety net, not a precondition of any scenario below: none of these tests is designed to let a job
+// actually complete, but if one ever did (e.g. a stray cache entry from a real local/CI run already
+// matching this promise's content-addressed key), it must never leave the real tracked promise file or
+// the real reasoning-cache changed. Snapshot both before each test and restore/prune after.
+let promiseFileBefore: string | undefined;
+let cacheEntriesBefore: Set<string>;
+beforeEach(() => {
+  promiseFileBefore = existsSync(PROMISE_FILE) ? readFileSync(PROMISE_FILE, 'utf8') : undefined;
+  cacheEntriesBefore = existsSync(REASONING_CACHE_DIR)
+    ? new Set(readdirSync(REASONING_CACHE_DIR))
+    : new Set();
+});
+afterEach(() => {
+  if (promiseFileBefore !== undefined) writeFileSync(PROMISE_FILE, promiseFileBefore);
+  if (existsSync(REASONING_CACHE_DIR)) {
+    for (const entry of readdirSync(REASONING_CACHE_DIR)) {
+      if (!cacheEntriesBefore.has(entry)) rmSync(join(REASONING_CACHE_DIR, entry), { force: true });
+    }
+  }
 });
 
 function setupLinkRun(): string {
@@ -127,6 +158,36 @@ describe('write-reasoning.ts CLI --summary-out / --ci-api-billing gate', () => {
     expect(result.stderr).toMatch(/--ci-api-billing/);
     const summary = readSummary(summaryOut);
     expect(summary.status).toBe('failed');
+    expect(summary.sent).toBe(0);
+  });
+
+  it('writes a failed --summary-out on an early throw, before any input is even loaded (missing --run results file)', () => {
+    // Reproduces the pre-fix bug where the try only started right before job-building was already
+    // done: a --run name whose results.json does not exist throws while loading it, well before any
+    // job is built or a judge constructed.
+    const { path: summaryOut } = tmpSummaryPath();
+    const result = run(['--run', `does-not-exist-${randomUUID()}`, '--summary-out', summaryOut]);
+    expect(result.status).not.toBe(0);
+    const summary = readSummary(summaryOut);
+    expect(summary.status).toBe('failed');
+    expect(summary.sent).toBe(0);
+  });
+
+  it('writes a complete --summary-out on --dry-run, with no judge constructed', () => {
+    const runName = setupLinkRun();
+    const { path: summaryOut } = tmpSummaryPath();
+    const result = run([
+      '--run',
+      runName,
+      '--only',
+      PROMISE_ID,
+      '--dry-run',
+      '--summary-out',
+      summaryOut,
+    ]);
+    expect(result.status).toBe(0);
+    const summary = readSummary(summaryOut);
+    expect(summary.status).toBe('complete');
     expect(summary.sent).toBe(0);
   });
 });

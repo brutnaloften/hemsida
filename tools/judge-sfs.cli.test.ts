@@ -172,4 +172,81 @@ describe('judge-sfs.ts CLI --summary-out / --ci-api-billing gate', () => {
     expect(summary.status).toBe('failed');
     expect(summary.sent).toBe(0);
   });
+
+  it('writes a failed --summary-out on an early throw, before any input is even loaded (missing --out-dir content)', () => {
+    // An empty out-dir: sfs-store/2022-2026.json does not exist, so loadJson throws well before the
+    // judge is ever constructed. This reproduces the pre-fix bug where the try only started right
+    // before judge construction, so an error this early left no summary file at all.
+    const outDir = mkdtempSync(join(tmpdir(), 'judge-sfs-cli-empty-'));
+    tmpDirs.push(outDir);
+    const summaryOut = join(outDir, 'summary.json');
+    const result = run([
+      '--out-dir',
+      outDir,
+      '--only',
+      PROMISE_ID,
+      '--name',
+      'cli-test-early-throw',
+      '--max-cost',
+      '1',
+      '--summary-out',
+      summaryOut,
+    ]);
+    expect(result.status).not.toBe(0);
+    const summary = readSummary(summaryOut);
+    expect(summary.status).toBe('failed');
+    expect(summary.sent).toBe(0);
+  });
+
+  it('writes a budget_exceeded --summary-out when the run name has already spent its whole cap', () => {
+    const { outDir } = setup();
+    const name = 'cli-test-already-spent';
+    // Simulate an earlier invocation of this run name that already spent the full cap.
+    mkdirSync(join(outDir, 'sfs-judge-runs', name), { recursive: true });
+    writeFileSync(
+      join(outDir, 'sfs-judge-runs', name, 'manifest.json'),
+      JSON.stringify({ cumulative_cost_usd: 1 }),
+    );
+    const summaryOut = join(outDir, 'summary.json');
+    const result = run([
+      '--out-dir',
+      outDir,
+      '--only',
+      PROMISE_ID,
+      '--judge',
+      'fake',
+      '--name',
+      name,
+      '--max-cost',
+      '1',
+      '--summary-out',
+      summaryOut,
+    ]);
+    expect(result.status).not.toBe(0);
+    const summary = readSummary(summaryOut);
+    expect(summary.status).toBe('budget_exceeded');
+    expect(summary.sent).toBe(0);
+  });
+
+  it('writes a complete --summary-out on --dry-run, with no judge constructed', () => {
+    const { outDir } = setup();
+    const summaryOut = join(outDir, 'summary.json');
+    const result = run([
+      '--out-dir',
+      outDir,
+      '--only',
+      PROMISE_ID,
+      '--name',
+      'cli-test-dry-run',
+      '--max-cost',
+      '1',
+      '--dry-run',
+      '--summary-out',
+      summaryOut,
+    ]);
+    expect(result.status).toBe(0);
+    const summary = readSummary(summaryOut);
+    expect(summary.status).toBe('complete');
+    expect(summary.sent).toBe(0);
+  });
 });

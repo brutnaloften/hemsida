@@ -182,4 +182,75 @@ describe('link.ts CLI --summary-out / --ci-api-billing gate', () => {
     expect(summary.status).toBe('failed');
     expect(summary.sent).toBe(0);
   });
+
+  it('writes a failed --summary-out on an early throw, before any input is even loaded (missing config file)', () => {
+    // Reproduces the pre-fix bug where the try only started right before executeLinkRun, so a config
+    // file that cannot even be read left no summary file at all.
+    const dir = mkdtempSync(join(tmpdir(), 'link-cli-missing-'));
+    tmpDirs.push(dir);
+    const summaryOut = join(dir, 'summary.json');
+    const result = run([
+      join(dir, 'does-not-exist.json'),
+      '--cache-dir',
+      join(dir, 'cache'),
+      '--runs-dir',
+      join(dir, 'runs'),
+      '--summary-out',
+      summaryOut,
+    ]);
+    expect(result.status).not.toBe(0);
+    const summary = readSummary(summaryOut);
+    expect(summary.status).toBe('failed');
+    expect(summary.sent).toBe(0);
+  });
+
+  it('writes a complete --summary-out on --dry-run', () => {
+    const t = setup();
+    mkdirSync(t.textDir, { recursive: true });
+    writeFakeDocText(t.textDir);
+    const summaryOut = join(t.dir, 'summary.json');
+    const result = run([
+      t.configFile,
+      '--cache-dir',
+      t.cacheDir,
+      '--runs-dir',
+      t.runsDir,
+      '--text-dir',
+      t.textDir,
+      '--dry-run',
+      '--summary-out',
+      summaryOut,
+    ]);
+    expect(result.status).toBe(0);
+    const summary = readSummary(summaryOut);
+    expect(summary.status).toBe('complete');
+    expect(summary.sent).toBe(0);
+  });
+
+  it('writes a failed --summary-out with the real spend when writing output files fails after spending', () => {
+    const t = setup();
+    mkdirSync(t.textDir, { recursive: true });
+    writeFakeDocText(t.textDir);
+    // --runs-dir points at a plain file, not a directory: runLinkPlan (the real judge call and spend)
+    // succeeds, but executeLinkRun's own mkdirSync(resolve(runsDir, name)) afterwards fails (ENOTDIR).
+    writeFileSync(t.runsDir, 'not a directory');
+    const summaryOut = join(t.dir, 'summary.json');
+    const result = run([
+      t.configFile,
+      '--cache-dir',
+      t.cacheDir,
+      '--runs-dir',
+      t.runsDir,
+      '--text-dir',
+      t.textDir,
+      '--summary-out',
+      summaryOut,
+    ]);
+    expect(result.status).not.toBe(0);
+    const summary = readSummary(summaryOut);
+    expect(summary.status).toBe('failed');
+    // The judge call it made before the write failure (`fake`'s flat per-token price) is still recorded.
+    expect(summary.sent).toBe(1);
+    expect(summary.cost_usd).toBeGreaterThan(0);
+  });
 });

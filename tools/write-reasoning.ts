@@ -92,142 +92,175 @@ const maxCostUsd = values['max-cost'] !== undefined ? Number(values['max-cost'])
 if (maxCostUsd !== undefined && (!Number.isFinite(maxCostUsd) || maxCostUsd <= 0))
   throw new Error('--max-cost must be positive');
 
-type Judgement = { reason: string; stage?: 'definitive' | 'preparatory' | 'background' };
-type Row = { promise_id: string; document_id: string; judgement: Judgement };
-// Several runs may be given, comma separated (e.g. the main run and a re-link of split promises).
-const rows = values.run.split(',').flatMap((run) => {
-  const raw = loadJson(resolve(root, 'tools/out/link-runs', run, 'results.json')) as
-    | Row[]
-    | { results: Row[] };
-  return Array.isArray(raw) ? raw : raw.results;
-});
-const judgementBy = new Map(rows.map((r) => [`${r.promise_id}:${r.document_id}`, r.judgement]));
-
-const cacheDir = resolve(root, 'tools/out/reasoning-cache');
-mkdirSync(cacheDir, { recursive: true });
-const dir = resolve(root, 'src/data', values.term!, 'promises');
-
-interface Job {
-  file: string;
-  raw: object;
-  prompt: string;
-  instructions: string;
-  key: string;
-  designations: string[];
-  lawInForce: boolean;
-  coverage?: 'unconfirmed_full' | 'partial';
-  /** An inquiry promise (type inquiry): the text is about the directive, never a law. */
-  inquiry: boolean;
-  /** Budget, other_action, outcome or vague promise without a law: no law talk, no absence claims. */
-  nonLegislative: boolean;
-  manifesto: boolean;
-  evidence: string;
+// --summary-out carries this invocation's own { status, cost_usd, sent, cached, skipped } so a shared
+// CI run-budget ledger can read real spend regardless of how the run ended. The try/finally starts
+// here, right after argument validation, so EVERY failure past this point (a missing/malformed --run
+// results file, a bad promise file, a credential problem) still gets a summary written.
+let stepSummary: StepSummary = { status: 'failed', cost_usd: 0, sent: 0, cached: 0, skipped: 0 };
+try {
+  await run();
+} finally {
+  if (values['summary-out']) writeStepSummary(resolve(values['summary-out']!), stepSummary);
 }
-const REASONED_VERDICTS: readonly string[] = ['in_progress', 'fulfilled', 'partially_fulfilled'];
-const today = new Date().toISOString().slice(0, 10);
-// Restricts the run to the touched ids apply-links --touched-out wrote (a flat JSON array of ids).
-const idsFile = values['ids-file']
-  ? new Set(z.array(z.string()).parse(loadJson(resolve(values['ids-file']!))))
-  : undefined;
-const jobs: Job[] = [];
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-  if (!file.replace(/\.json$/, '').startsWith(values['id-prefix']!)) continue;
-  if (values.only && file !== `${values.only}.json`) continue;
-  if (idsFile && !idsFile.has(file.replace(/\.json$/, ''))) continue;
-  const rawPromise = loadJson(resolve(dir, file)) as { verdict: unknown };
-  const p = promiseSchema.parse(rawPromise);
-  if (p.verdict.assessedBy !== 'ai' || !REASONED_VERDICTS.includes(p.verdict.value)) continue;
-  const riksdag = p.evidence.filter(isRiksdagEvidence);
-  const items: ReasoningItem[] = riksdag.map((e) => ({
-    kind: e.kind,
-    date: e.date,
-    title: e.title,
-    relevance: e.relevance,
-    // A betänkande without a judgement was added because it decides a linked proposition.
-    ...(judgementBy.get(`${p.id}:${e.dok_id}`)?.stage
-      ? { stage: judgementBy.get(`${p.id}:${e.dok_id}`)!.stage! }
-      : e.kind === 'bet' && { stage: 'definitive' as const }),
-    // A law's own evidence note lists what the law lacks; it is not content, so the writer never sees it.
-    note:
-      judgementBy.get(`${p.id}:${e.dok_id}`)?.reason ??
-      (e.kind === 'bet' ? 'Riksdagens beslut om en proposition som hör till löftet.' : ''),
-  }));
-  // Not from the Tidö agreement: absence claims about linked documents cannot be verified.
-  const manifesto = (p.source as { id?: string }).id !== 'tidoavtalet';
-  const inquiry = p.type === 'inquiry' && p.verdict.value !== 'in_progress';
-  if (
-    p.verdict.value !== 'in_progress' &&
-    !items.some((i) => i.kind === (p.type === 'inquiry' ? 'dir' : 'sfs'))
-  ) {
-    console.warn(
-      `WARNING ${file}: verdict ${p.verdict.value} but no ${p.type === 'inquiry' ? 'dir' : 'sfs'} evidence; skipped`,
-    );
-    continue;
-  }
-  const prompt = buildReasoningPrompt(p, items, today, inquiry);
-  // A manifesto promise backed by a law gets the same strict instructions as the Tidö ones.
-  const instructions = reasoningInstructions(
-    items,
-    p.verdict.value,
-    today,
-    p.type,
-    manifesto && !items.some((i) => i.kind === 'sfs'),
-  );
-  jobs.push({
-    file,
-    raw: rawPromise,
-    prompt,
-    instructions,
-    key: reasoningKey(values.judge!, values.model!, prompt, instructions),
-    designations: riksdag.map((e) => e.designation),
-    lawInForce: hasLawInForce(items, today),
-    inquiry,
-    manifesto,
-    evidence: pinEvidenceHash(p, items),
-    nonLegislative:
-      manifesto && p.verdict.value === 'in_progress' && !items.some((i) => i.kind === 'sfs'),
-    coverage:
-      p.verdict.value === 'partially_fulfilled' ||
-      // A manifesto promise in progress rests on an inquiry or proposal, never on the full promise.
-      (manifesto && p.verdict.value === 'in_progress' && !items.some((i) => i.kind === 'sfs'))
-        ? 'partial'
-        : p.verdict.value === 'in_progress' &&
-            items.some((i) => i.kind === 'sfs' && i.relevance === 'full')
-          ? 'unconfirmed_full'
-          : undefined,
+
+async function run(): Promise<void> {
+  type Judgement = { reason: string; stage?: 'definitive' | 'preparatory' | 'background' };
+  type Row = { promise_id: string; document_id: string; judgement: Judgement };
+  // Several runs may be given, comma separated (e.g. the main run and a re-link of split promises).
+  const rows = values.run!.split(',').flatMap((runName) => {
+    const raw = loadJson(resolve(root, 'tools/out/link-runs', runName, 'results.json')) as
+      | Row[]
+      | { results: Row[] };
+    return Array.isArray(raw) ? raw : raw.results;
   });
-}
-const cachePath = (k: string) => resolve(cacheDir, `${k}.json`);
-const pinsPath = resolve(root, 'tools/reasoning-pins.json');
-const pins: Record<string, Pin> = existsSync(pinsPath) ? (loadJson(pinsPath) as typeof pins) : {};
-if (values.pin) {
-  const job = jobs.find((j) => j.file === `${values.pin}.json`);
-  if (!job || !values.text)
-    throw new Error(`--pin needs --text and a reasoned promise ${values.pin}`);
-  const problems = reasoningProblems(
-    values.text,
-    job.designations,
-    job.lawInForce,
-    job.coverage,
-    job.inquiry,
-    job.nonLegislative,
-  );
-  if (problems.length > 0) throw new Error(`pinned text rejected: ${problems.join(', ')}`);
-  pins[values.pin] = { key: job.key, reasoning: values.text, evidence: job.evidence };
-  writeJson(pinsPath, pins);
-}
-for (const job of jobs) {
-  const id = job.file.replace(/\.json$/, '');
-  const pin = pins[id];
-  if (!pin) continue;
-  const status = pinStatus(pin, job);
-  if (status === 'fresh' && pin.evidence === undefined && !values['dry-run']) {
-    // Pins written before the evidence hash existed: record it while the key still proves they are current.
-    pins[id] = { ...pin, evidence: job.evidence };
+  const judgementBy = new Map(rows.map((r) => [`${r.promise_id}:${r.document_id}`, r.judgement]));
+
+  const cacheDir = resolve(root, 'tools/out/reasoning-cache');
+  mkdirSync(cacheDir, { recursive: true });
+  const dir = resolve(root, 'src/data', values.term!, 'promises');
+
+  interface Job {
+    file: string;
+    raw: object;
+    prompt: string;
+    instructions: string;
+    key: string;
+    designations: string[];
+    lawInForce: boolean;
+    coverage?: 'unconfirmed_full' | 'partial';
+    /** An inquiry promise (type inquiry): the text is about the directive, never a law. */
+    inquiry: boolean;
+    /** Budget, other_action, outcome or vague promise without a law: no law talk, no absence claims. */
+    nonLegislative: boolean;
+    manifesto: boolean;
+    evidence: string;
+  }
+  const REASONED_VERDICTS: readonly string[] = ['in_progress', 'fulfilled', 'partially_fulfilled'];
+  const today = new Date().toISOString().slice(0, 10);
+  // Restricts the run to the touched ids apply-links --touched-out wrote (a flat JSON array of ids).
+  const idsFile = values['ids-file']
+    ? new Set(z.array(z.string()).parse(loadJson(resolve(values['ids-file']!))))
+    : undefined;
+  const jobs: Job[] = [];
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    if (!file.replace(/\.json$/, '').startsWith(values['id-prefix']!)) continue;
+    if (values.only && file !== `${values.only}.json`) continue;
+    if (idsFile && !idsFile.has(file.replace(/\.json$/, ''))) continue;
+    const rawPromise = loadJson(resolve(dir, file)) as { verdict: unknown };
+    const p = promiseSchema.parse(rawPromise);
+    if (p.verdict.assessedBy !== 'ai' || !REASONED_VERDICTS.includes(p.verdict.value)) continue;
+    const riksdag = p.evidence.filter(isRiksdagEvidence);
+    const items: ReasoningItem[] = riksdag.map((e) => ({
+      kind: e.kind,
+      date: e.date,
+      title: e.title,
+      relevance: e.relevance,
+      // A betänkande without a judgement was added because it decides a linked proposition.
+      ...(judgementBy.get(`${p.id}:${e.dok_id}`)?.stage
+        ? { stage: judgementBy.get(`${p.id}:${e.dok_id}`)!.stage! }
+        : e.kind === 'bet' && { stage: 'definitive' as const }),
+      // A law's own evidence note lists what the law lacks; it is not content, so the writer never sees it.
+      note:
+        judgementBy.get(`${p.id}:${e.dok_id}`)?.reason ??
+        (e.kind === 'bet' ? 'Riksdagens beslut om en proposition som hör till löftet.' : ''),
+    }));
+    // Not from the Tidö agreement: absence claims about linked documents cannot be verified.
+    const manifesto = (p.source as { id?: string }).id !== 'tidoavtalet';
+    const inquiry = p.type === 'inquiry' && p.verdict.value !== 'in_progress';
+    if (
+      p.verdict.value !== 'in_progress' &&
+      !items.some((i) => i.kind === (p.type === 'inquiry' ? 'dir' : 'sfs'))
+    ) {
+      console.warn(
+        `WARNING ${file}: verdict ${p.verdict.value} but no ${p.type === 'inquiry' ? 'dir' : 'sfs'} evidence; skipped`,
+      );
+      continue;
+    }
+    const prompt = buildReasoningPrompt(p, items, today, inquiry);
+    // A manifesto promise backed by a law gets the same strict instructions as the Tidö ones.
+    const instructions = reasoningInstructions(
+      items,
+      p.verdict.value,
+      today,
+      p.type,
+      manifesto && !items.some((i) => i.kind === 'sfs'),
+    );
+    jobs.push({
+      file,
+      raw: rawPromise,
+      prompt,
+      instructions,
+      key: reasoningKey(values.judge!, values.model!, prompt, instructions),
+      designations: riksdag.map((e) => e.designation),
+      lawInForce: hasLawInForce(items, today),
+      inquiry,
+      manifesto,
+      evidence: pinEvidenceHash(p, items),
+      nonLegislative:
+        manifesto && p.verdict.value === 'in_progress' && !items.some((i) => i.kind === 'sfs'),
+      coverage:
+        p.verdict.value === 'partially_fulfilled' ||
+        // A manifesto promise in progress rests on an inquiry or proposal, never on the full promise.
+        (manifesto && p.verdict.value === 'in_progress' && !items.some((i) => i.kind === 'sfs'))
+          ? 'partial'
+          : p.verdict.value === 'in_progress' &&
+              items.some((i) => i.kind === 'sfs' && i.relevance === 'full')
+            ? 'unconfirmed_full'
+            : undefined,
+    });
+  }
+  const cachePath = (k: string) => resolve(cacheDir, `${k}.json`);
+  const pinsPath = resolve(root, 'tools/reasoning-pins.json');
+  const pins: Record<string, Pin> = existsSync(pinsPath) ? (loadJson(pinsPath) as typeof pins) : {};
+  if (values.pin) {
+    const job = jobs.find((j) => j.file === `${values.pin}.json`);
+    if (!job || !values.text)
+      throw new Error(`--pin needs --text and a reasoned promise ${values.pin}`);
+    const problems = reasoningProblems(
+      values.text,
+      job.designations,
+      job.lawInForce,
+      job.coverage,
+      job.inquiry,
+      job.nonLegislative,
+    );
+    if (problems.length > 0) throw new Error(`pinned text rejected: ${problems.join(', ')}`);
+    pins[values.pin] = { key: job.key, reasoning: values.text, evidence: job.evidence };
     writeJson(pinsPath, pins);
   }
-  if (status === 'rekey' && values['repin-stale']) {
-    // After a deliberate change of the instructions: keep the hand text if it still passes the rules.
+  for (const job of jobs) {
+    const id = job.file.replace(/\.json$/, '');
+    const pin = pins[id];
+    if (!pin) continue;
+    const status = pinStatus(pin, job);
+    if (status === 'fresh' && pin.evidence === undefined && !values['dry-run']) {
+      // Pins written before the evidence hash existed: record it while the key still proves they are current.
+      pins[id] = { ...pin, evidence: job.evidence };
+      writeJson(pinsPath, pins);
+    }
+    if (status === 'rekey' && values['repin-stale']) {
+      // After a deliberate change of the instructions: keep the hand text if it still passes the rules.
+      const problems = reasoningProblems(
+        pin.reasoning,
+        job.designations,
+        job.lawInForce,
+        job.coverage,
+        job.inquiry,
+        job.nonLegislative,
+      );
+      if (problems.length > 0) {
+        console.warn(`pin for ${id} not carried over: ${problems.join(', ')}`);
+        continue;
+      }
+      if (!values['dry-run']) {
+        pins[id] = { key: job.key, reasoning: pin.reasoning, evidence: job.evidence };
+        writeJson(pinsPath, pins);
+      }
+      console.log(`pin for ${id} re-keyed`);
+    } else if (status !== 'fresh') {
+      console.warn(`pin for ${id} is stale (evidence changed); the model writes a new text`);
+      continue;
+    }
     const problems = reasoningProblems(
       pin.reasoning,
       job.designations,
@@ -236,56 +269,30 @@ for (const job of jobs) {
       job.inquiry,
       job.nonLegislative,
     );
-    if (problems.length > 0) {
-      console.warn(`pin for ${id} not carried over: ${problems.join(', ')}`);
-      continue;
-    }
-    if (!values['dry-run']) {
-      pins[id] = { key: job.key, reasoning: pin.reasoning, evidence: job.evidence };
-      writeJson(pinsPath, pins);
-    }
-    console.log(`pin for ${id} re-keyed`);
-  } else if (status !== 'fresh') {
-    console.warn(`pin for ${id} is stale (evidence changed); the model writes a new text`);
-    continue;
+    if (problems.length > 0) throw new Error(`pin for ${id} rejected: ${problems.join(', ')}`);
+    writeJsonAtomic(cachePath(job.key), { reasoning: pin.reasoning });
   }
-  const problems = reasoningProblems(
-    pin.reasoning,
-    job.designations,
-    job.lawInForce,
-    job.coverage,
-    job.inquiry,
-    job.nonLegislative,
+  const limit = values.limit ? Number(values.limit) : jobs.length;
+  const todo = jobs.slice(0, limit);
+  // A cached text that no longer passes the rules (they get stricter) is written again.
+  const cachedText = (j: Job): string | undefined =>
+    existsSync(cachePath(j.key))
+      ? reasoningSchema.parse(JSON.parse(readFileSync(cachePath(j.key), 'utf8'))).reasoning
+      : undefined;
+  const usable = (j: Job): boolean => isReasoningCached(cachedText(j), j);
+  const uncached = todo.filter((j) => !usable(j));
+  const cachedCount = todo.length - uncached.length;
+  console.log(
+    `${todo.length} promises, ${cachedCount} cached, ${uncached.length} to write` +
+      (maxCostUsd !== undefined ? ` (max cost $${maxCostUsd})` : ''),
   );
-  if (problems.length > 0) throw new Error(`pin for ${id} rejected: ${problems.join(', ')}`);
-  writeJsonAtomic(cachePath(job.key), { reasoning: pin.reasoning });
-}
-const limit = values.limit ? Number(values.limit) : jobs.length;
-const todo = jobs.slice(0, limit);
-// A cached text that no longer passes the rules (they get stricter) is written again.
-const cachedText = (j: Job): string | undefined =>
-  existsSync(cachePath(j.key))
-    ? reasoningSchema.parse(JSON.parse(readFileSync(cachePath(j.key), 'utf8'))).reasoning
-    : undefined;
-const usable = (j: Job): boolean => isReasoningCached(cachedText(j), j);
-const uncached = todo.filter((j) => !usable(j));
-console.log(
-  `${todo.length} promises, ${todo.length - uncached.length} cached, ${uncached.length} to write` +
-    (maxCostUsd !== undefined ? ` (max cost $${maxCostUsd})` : ''),
-);
-if (values['dry-run']) process.exit(0);
+  if (values['dry-run']) {
+    // Nothing was sent or billed; a dry run never constructs a judge.
+    stepSummary = { status: 'complete', cost_usd: 0, sent: 0, cached: cachedCount, skipped: 0 };
+    return;
+  }
+  stepSummary = { status: 'failed', cost_usd: 0, sent: 0, cached: cachedCount, skipped: 0 };
 
-// --summary-out carries this invocation's own { status, cost_usd, sent, cached, skipped } so a shared
-// CI run-budget ledger can read real spend regardless of how the run ended; written in try/finally so
-// it is written even on a thrown error (e.g. a credential problem before any request is sent).
-let stepSummary: StepSummary = {
-  status: 'failed',
-  cost_usd: 0,
-  sent: 0,
-  cached: todo.length - uncached.length,
-  skipped: 0,
-};
-try {
   // Constructed only now: a dry run needs no credentials regardless of --judge. --judge api fails here,
   // before any request is sent, unless tools/lib/api-billing.ts's assertCiApiBilling gate passes;
   // --judge claude (the default) still refuses an API key exactly as before this bead.
@@ -322,7 +329,7 @@ try {
     status: summary.status,
     cost_usd: summary.cost_usd,
     sent: summary.sent,
-    cached: todo.length - uncached.length,
+    cached: cachedCount,
     skipped: summary.skipped,
   };
   console.log(
@@ -347,6 +354,4 @@ try {
     updated++;
   }
   console.log(`${updated} promise files updated`);
-} finally {
-  if (values['summary-out']) writeStepSummary(resolve(values['summary-out']!), stepSummary);
 }

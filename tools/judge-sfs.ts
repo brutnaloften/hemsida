@@ -109,200 +109,226 @@ if (values.since && !/^\d{4}-\d{2}-\d{2}$/.test(values.since)) {
   throw new Error('--since must be YYYY-MM-DD');
 }
 
-const MAX_PROP_CHARS = 9000;
-const MAX_BET_CHARS = 2500;
-const recheck = values.recheck !== undefined;
-if (recheck && values['pairs-from']) throw new Error('--recheck and --pairs-from are exclusive');
-const MAX_LAW_SECTION_CHARS = recheck ? RECHECK_LAW_SECTION_CHARS : 2500;
-// Results written by this invocation carry the recheck version when the input was the larger section.
-const OUT_VERSION = recheck ? SFS_RECHECK_TEMPLATE_VERSION : SFS_JUDGE_TEMPLATE_VERSION;
-
-const sfs = sfsStoreSchema.parse(loadJson(resolve(outDir, 'sfs-store', `${term}.json`)));
-const store = loadStore(resolve(outDir, 'riksdag-store', `${term}.json`), term);
-const docs = Object.values(store.documents) as StoreDocument[];
-const docById = new Map(docs.map((d) => [d.dok_id, d]));
-
-const promiseDir = resolve(root, 'src/data', term, 'promises');
-const ids = values.ids ? new Set(values.ids.split(',')) : undefined;
-const promises = readdirSync(promiseDir)
-  .filter((f) => f.endsWith('.json'))
-  .filter((f) => !ids || ids.has(f.replace(/\.json$/, '')))
-  .sort()
-  .map((f) => promiseSchema.parse(loadJson(resolve(promiseDir, f))));
-const promiseById = new Map(promises.map((p) => [p.id, p]));
-
-const limit = values.limit ? Number(values.limit) : undefined;
-const pairs = planSfsPairs(promises, sfs, docs, {
-  idPrefix: values['id-prefix'],
-  only: values.only,
-  since: values.since,
-  limit,
-});
-
-/** Tier-1 sections of a document: the precomputed file, else extracted from the cached text. */
-const tier1Cache = new Map<string, { heading: string; text: string }[]>();
-function sectionsOf(dokId: string): { heading: string; text: string }[] {
-  const hit = tier1Cache.get(dokId);
-  if (hit) return hit;
-  const doc = docById.get(dokId);
-  let sections: { heading: string; text: string }[] = [];
-  const t1 = resolve(outDir, 'riksdag-tier1', `${dokId}.json`);
-  const raw = resolve(outDir, 'riksdag-text', `${dokId}.xml`);
-  if (existsSync(t1)) {
-    sections = z
-      .object({ sections: z.array(z.object({ heading: z.string(), text: z.string() })) })
-      .parse(loadJson(t1)).sections;
-  } else if (existsSync(raw) && doc) {
-    sections = extractTier1(dokId, doc.doktyp, readFileSync(raw, 'utf8')).sections;
-  }
-  tier1Cache.set(dokId, sections);
-  return sections;
-}
-
-const paragraphCache = new Map<string, { text: string }[]>();
-function paragraphsOf(dokId: string): { text: string }[] {
-  let ps = paragraphCache.get(dokId);
-  if (!ps) {
-    const raw = resolve(outDir, 'riksdag-text', `${dokId}.xml`);
-    ps = existsSync(raw) ? parseRiksdagText(readFileSync(raw, 'utf8')) : [];
-    paragraphCache.set(dokId, ps);
-  }
-  return ps;
-}
-
-// --pairs-from <results.json>: only pairs the earlier run labelled --labels (default full,partial) or never
-// judged are sent; the rest keep their earlier result (with that file's template version) in the output.
-let kept: SfsResult[] = [];
-let toJudge = pairs;
-if (values['pairs-from']) {
-  const file = z
-    .object({ template_version: z.string(), results: z.array(z.looseObject({ id: z.string() })) })
-    .parse(loadJson(resolve(values['pairs-from'])));
-  const earlier = resultsWithFileVersion(file.template_version, file.results);
-  // splitByEarlierRun compares against v4: v5 results (full law section) would be re-judged with the short
-  // section and silently downgraded.
-  if (earlier.some((r) => r.template_version === SFS_RECHECK_TEMPLATE_VERSION))
-    throw new Error('--pairs-from cannot take a run containing recheck (v5) results');
-  ({ rerun: toJudge, kept } = splitByEarlierRun(
-    pairs,
-    earlier,
-    new Set(values.labels!.split(',')),
-    SFS_JUDGE_TEMPLATE_VERSION,
-  ));
-  console.log(
-    `--pairs-from: ${toJudge.length} pairs to judge, ${kept.length} keep their earlier label`,
-  );
-}
-
-// --recheck <run or results.json>: re-judge only the pairs that run labelled full (any confidence) with the
-// complete law section (template v5); every other result is carried over unchanged.
-if (recheck) {
-  const arg = values.recheck!;
-  const path = arg.endsWith('.json')
-    ? resolve(arg)
-    : resolve(outDir, 'sfs-judge-runs', arg, 'results.json');
-  const file = z
-    .object({ template_version: z.string(), results: z.array(z.looseObject({ id: z.string() })) })
-    .parse(loadJson(path));
-  const earlier = resultsWithFileVersion(file.template_version, file.results);
-  let unjudged: typeof pairs;
-  ({ rerun: toJudge, kept, unjudged } = splitForRecheck(pairs, earlier));
-  // Results of pairs outside this invocation's filter (--ids etc.) stay carried over too.
-  const seen = new Set(pairs.map((p) => p.id));
-  kept = [...kept, ...earlier.filter((r) => !seen.has(r.id))];
-  console.log(
-    `--recheck: ${toJudge.length} full pairs to re-judge, ${kept.length} carried over, ${unjudged.length} pairs not in the earlier run (skipped)`,
-  );
-}
-
-const truncatedLaw = new Set<string>();
-const requests: SfsRequest[] = toJudge.map((pair) => {
-  const promise = promiseById.get(pair.promise_id)!;
-  const law = sfs.laws[pair.sfs_key]!;
-  const propTexts = pair.prop_ids.map((id) => ({
-    designation: designationOf(docById.get(id)!),
-    text:
-      renderTier1(sectionsOf(id), MAX_PROP_CHARS / pair.prop_ids.length) ||
-      '(ingen utdragen text finns för propositionen)',
-  }));
-  const lawSections = pair.prop_ids.flatMap((id) => {
-    const text = extractLawSections(paragraphsOf(id), law.title, MAX_LAW_SECTION_CHARS);
-    return text ? [{ designation: designationOf(docById.get(id)!), text }] : [];
-  });
-  if (lawSections.some((l) => l.text.includes('[... avkortat ...]'))) truncatedLaw.add(pair.id);
-  let betProposal: { designation: string; text: string } | undefined;
-  for (const betId of pair.bet_ids) {
-    const text = changedProposal(sectionsOf(betId), MAX_BET_CHARS);
-    if (text) {
-      betProposal = { designation: designationOf(docById.get(betId)!), text };
-      break;
-    }
-  }
-  const prompt = buildPrompt({
-    promise: {
-      title: promise.title,
-      description: promise.description,
-      quote: promise.source && 'quote' in promise.source ? promise.source.quote : undefined,
-    },
-    law,
-    propTexts,
-    betProposal,
-    lawSections,
-  });
-  return {
-    pair,
-    key: judgeKey(values.judge!, values.model!, prompt, SFS_JUDGE_INSTRUCTIONS),
-    prompt,
-    estimated_cost_usd: estimateCostUsd(prompt, SFS_JUDGE_INSTRUCTIONS),
-  };
-});
-
-if (recheck) {
-  if (truncatedLaw.size)
-    console.warn(
-      `warning: ${truncatedLaw.size} recheck law sections still truncated: ${[...truncatedLaw].join(', ')}`,
-    );
-}
-
-const cacheDir = resolve(outDir, 'sfs-judge-cache');
-const cache: CoverageCache = {
-  has: (k) => existsSync(resolve(cacheDir, `${k}.json`)),
-  get: (k) =>
-    existsSync(resolve(cacheDir, `${k}.json`))
-      ? z
-          .object({ coverage: coverageSchema, tokens: z.number() })
-          .parse(loadJson(resolve(cacheDir, `${k}.json`)))
-      : undefined,
-  put: (k, e) => {
-    mkdirSync(cacheDir, { recursive: true });
-    writeJsonAtomic(resolve(cacheDir, `${k}.json`), e);
-  },
-};
-
-// The cap is overall for a run name: spend of earlier calls is recorded in manifest.json and subtracted.
-const runDir = resolve(outDir, 'sfs-judge-runs', name);
-const manifestPath = resolve(runDir, 'manifest.json');
-const priorSpend = existsSync(manifestPath)
-  ? (z.looseObject({ cumulative_cost_usd: z.number().optional() }).parse(loadJson(manifestPath))
-      .cumulative_cost_usd ?? 0)
-  : 0;
-const remainingCap = maxCost - priorSpend;
-
-const todo = requests.filter((r) => !cache.has(r.key));
-const estimate = todo.reduce((a, r) => a + r.estimated_cost_usd, 0);
-console.log(
-  `${new Set(pairs.map((p) => p.promise_id)).size} promises, ${pairs.length} pairs (${requests.length} to judge, ${kept.length} kept from the earlier run), ${requests.length - todo.length} cached, ` +
-    `${todo.length} to send; estimated $${estimate.toFixed(2)} (overall cap for run ${name}: $${maxCost}, already spent $${priorSpend.toFixed(2)}; template ${OUT_VERSION}, model ${values.model})`,
-);
-if (dryRun) process.exit(0);
-if (remainingCap <= 0)
-  throw new Error(`run ${name} has already spent $${priorSpend.toFixed(2)} of its $${maxCost} cap`);
-
-// `--summary-out` carries THIS invocation's own spend/status (never the cumulative manifest total
-// above), so the run-budget ledger (hemsida-4np.21.7) can read exactly what this call cost, whether it
-// finished normally, hit its budget guard, or threw before producing a summary at all.
+// --summary-out carries THIS invocation's own spend/status (never the cumulative manifest total used
+// below), so a shared CI run-budget ledger (tools/lib/run-budget.ts, hemsida-4np.21.7) can read exactly
+// what this call cost, whatever ended it: a normal finish, the budget guard, or a thrown error. The
+// try/finally starts here, right after argument parsing, so EVERY failure past this point (a missing
+// --out-dir file, a malformed --pairs-from/--recheck input, the run-already-spent-its-cap check below,
+// a thrown error from the judge itself) still gets a summary written.
 let stepSummary: StepSummary = { status: 'failed', cost_usd: 0, sent: 0, cached: 0, skipped: 0 };
 try {
+  await run();
+} finally {
+  if (values['summary-out']) writeStepSummary(resolve(values['summary-out']!), stepSummary);
+}
+
+async function run(): Promise<void> {
+  const MAX_PROP_CHARS = 9000;
+  const MAX_BET_CHARS = 2500;
+  const recheck = values.recheck !== undefined;
+  if (recheck && values['pairs-from']) throw new Error('--recheck and --pairs-from are exclusive');
+  const MAX_LAW_SECTION_CHARS = recheck ? RECHECK_LAW_SECTION_CHARS : 2500;
+  // Results written by this invocation carry the recheck version when the input was the larger section.
+  const OUT_VERSION = recheck ? SFS_RECHECK_TEMPLATE_VERSION : SFS_JUDGE_TEMPLATE_VERSION;
+
+  const sfs = sfsStoreSchema.parse(loadJson(resolve(outDir, 'sfs-store', `${term}.json`)));
+  const store = loadStore(resolve(outDir, 'riksdag-store', `${term}.json`), term);
+  const docs = Object.values(store.documents) as StoreDocument[];
+  const docById = new Map(docs.map((d) => [d.dok_id, d]));
+
+  const promiseDir = resolve(root, 'src/data', term, 'promises');
+  const ids = values.ids ? new Set(values.ids.split(',')) : undefined;
+  const promises = readdirSync(promiseDir)
+    .filter((f) => f.endsWith('.json'))
+    .filter((f) => !ids || ids.has(f.replace(/\.json$/, '')))
+    .sort()
+    .map((f) => promiseSchema.parse(loadJson(resolve(promiseDir, f))));
+  const promiseById = new Map(promises.map((p) => [p.id, p]));
+
+  const limit = values.limit ? Number(values.limit) : undefined;
+  const pairs = planSfsPairs(promises, sfs, docs, {
+    idPrefix: values['id-prefix'],
+    only: values.only,
+    since: values.since,
+    limit,
+  });
+
+  /** Tier-1 sections of a document: the precomputed file, else extracted from the cached text. */
+  const tier1Cache = new Map<string, { heading: string; text: string }[]>();
+  function sectionsOf(dokId: string): { heading: string; text: string }[] {
+    const hit = tier1Cache.get(dokId);
+    if (hit) return hit;
+    const doc = docById.get(dokId);
+    let sections: { heading: string; text: string }[] = [];
+    const t1 = resolve(outDir, 'riksdag-tier1', `${dokId}.json`);
+    const raw = resolve(outDir, 'riksdag-text', `${dokId}.xml`);
+    if (existsSync(t1)) {
+      sections = z
+        .object({ sections: z.array(z.object({ heading: z.string(), text: z.string() })) })
+        .parse(loadJson(t1)).sections;
+    } else if (existsSync(raw) && doc) {
+      sections = extractTier1(dokId, doc.doktyp, readFileSync(raw, 'utf8')).sections;
+    }
+    tier1Cache.set(dokId, sections);
+    return sections;
+  }
+
+  const paragraphCache = new Map<string, { text: string }[]>();
+  function paragraphsOf(dokId: string): { text: string }[] {
+    let ps = paragraphCache.get(dokId);
+    if (!ps) {
+      const raw = resolve(outDir, 'riksdag-text', `${dokId}.xml`);
+      ps = existsSync(raw) ? parseRiksdagText(readFileSync(raw, 'utf8')) : [];
+      paragraphCache.set(dokId, ps);
+    }
+    return ps;
+  }
+
+  // --pairs-from <results.json>: only pairs the earlier run labelled --labels (default full,partial) or never
+  // judged are sent; the rest keep their earlier result (with that file's template version) in the output.
+  let kept: SfsResult[] = [];
+  let toJudge = pairs;
+  if (values['pairs-from']) {
+    const file = z
+      .object({ template_version: z.string(), results: z.array(z.looseObject({ id: z.string() })) })
+      .parse(loadJson(resolve(values['pairs-from'])));
+    const earlier = resultsWithFileVersion(file.template_version, file.results);
+    // splitByEarlierRun compares against v4: v5 results (full law section) would be re-judged with the short
+    // section and silently downgraded.
+    if (earlier.some((r) => r.template_version === SFS_RECHECK_TEMPLATE_VERSION))
+      throw new Error('--pairs-from cannot take a run containing recheck (v5) results');
+    ({ rerun: toJudge, kept } = splitByEarlierRun(
+      pairs,
+      earlier,
+      new Set(values.labels!.split(',')),
+      SFS_JUDGE_TEMPLATE_VERSION,
+    ));
+    console.log(
+      `--pairs-from: ${toJudge.length} pairs to judge, ${kept.length} keep their earlier label`,
+    );
+  }
+
+  // --recheck <run or results.json>: re-judge only the pairs that run labelled full (any confidence) with the
+  // complete law section (template v5); every other result is carried over unchanged.
+  if (recheck) {
+    const arg = values.recheck!;
+    const path = arg.endsWith('.json')
+      ? resolve(arg)
+      : resolve(outDir, 'sfs-judge-runs', arg, 'results.json');
+    const file = z
+      .object({ template_version: z.string(), results: z.array(z.looseObject({ id: z.string() })) })
+      .parse(loadJson(path));
+    const earlier = resultsWithFileVersion(file.template_version, file.results);
+    let unjudged: typeof pairs;
+    ({ rerun: toJudge, kept, unjudged } = splitForRecheck(pairs, earlier));
+    // Results of pairs outside this invocation's filter (--ids etc.) stay carried over too.
+    const seen = new Set(pairs.map((p) => p.id));
+    kept = [...kept, ...earlier.filter((r) => !seen.has(r.id))];
+    console.log(
+      `--recheck: ${toJudge.length} full pairs to re-judge, ${kept.length} carried over, ${unjudged.length} pairs not in the earlier run (skipped)`,
+    );
+  }
+
+  const truncatedLaw = new Set<string>();
+  const requests: SfsRequest[] = toJudge.map((pair) => {
+    const promise = promiseById.get(pair.promise_id)!;
+    const law = sfs.laws[pair.sfs_key]!;
+    const propTexts = pair.prop_ids.map((id) => ({
+      designation: designationOf(docById.get(id)!),
+      text:
+        renderTier1(sectionsOf(id), MAX_PROP_CHARS / pair.prop_ids.length) ||
+        '(ingen utdragen text finns för propositionen)',
+    }));
+    const lawSections = pair.prop_ids.flatMap((id) => {
+      const text = extractLawSections(paragraphsOf(id), law.title, MAX_LAW_SECTION_CHARS);
+      return text ? [{ designation: designationOf(docById.get(id)!), text }] : [];
+    });
+    if (lawSections.some((l) => l.text.includes('[... avkortat ...]'))) truncatedLaw.add(pair.id);
+    let betProposal: { designation: string; text: string } | undefined;
+    for (const betId of pair.bet_ids) {
+      const text = changedProposal(sectionsOf(betId), MAX_BET_CHARS);
+      if (text) {
+        betProposal = { designation: designationOf(docById.get(betId)!), text };
+        break;
+      }
+    }
+    const prompt = buildPrompt({
+      promise: {
+        title: promise.title,
+        description: promise.description,
+        quote: promise.source && 'quote' in promise.source ? promise.source.quote : undefined,
+      },
+      law,
+      propTexts,
+      betProposal,
+      lawSections,
+    });
+    return {
+      pair,
+      key: judgeKey(values.judge!, values.model!, prompt, SFS_JUDGE_INSTRUCTIONS),
+      prompt,
+      estimated_cost_usd: estimateCostUsd(prompt, SFS_JUDGE_INSTRUCTIONS),
+    };
+  });
+
+  if (recheck) {
+    if (truncatedLaw.size)
+      console.warn(
+        `warning: ${truncatedLaw.size} recheck law sections still truncated: ${[...truncatedLaw].join(', ')}`,
+      );
+  }
+
+  const cacheDir = resolve(outDir, 'sfs-judge-cache');
+  const cache: CoverageCache = {
+    has: (k) => existsSync(resolve(cacheDir, `${k}.json`)),
+    get: (k) =>
+      existsSync(resolve(cacheDir, `${k}.json`))
+        ? z
+            .object({ coverage: coverageSchema, tokens: z.number() })
+            .parse(loadJson(resolve(cacheDir, `${k}.json`)))
+        : undefined,
+    put: (k, e) => {
+      mkdirSync(cacheDir, { recursive: true });
+      writeJsonAtomic(resolve(cacheDir, `${k}.json`), e);
+    },
+  };
+
+  // The cap is overall for a run name: spend of earlier calls is recorded in manifest.json and subtracted.
+  const runDir = resolve(outDir, 'sfs-judge-runs', name);
+  const manifestPath = resolve(runDir, 'manifest.json');
+  const priorSpend = existsSync(manifestPath)
+    ? (z.looseObject({ cumulative_cost_usd: z.number().optional() }).parse(loadJson(manifestPath))
+        .cumulative_cost_usd ?? 0)
+    : 0;
+  const remainingCap = maxCost - priorSpend;
+
+  const todo = requests.filter((r) => !cache.has(r.key));
+  const cachedCount = requests.length - todo.length;
+  const estimate = todo.reduce((a, r) => a + r.estimated_cost_usd, 0);
+  console.log(
+    `${new Set(pairs.map((p) => p.promise_id)).size} promises, ${pairs.length} pairs (${requests.length} to judge, ${kept.length} kept from the earlier run), ${cachedCount} cached, ` +
+      `${todo.length} to send; estimated $${estimate.toFixed(2)} (overall cap for run ${name}: $${maxCost}, already spent $${priorSpend.toFixed(2)}; template ${OUT_VERSION}, model ${values.model})`,
+  );
+  if (dryRun) {
+    // Nothing was sent or billed; a dry run never constructs a judge.
+    stepSummary = { status: 'complete', cost_usd: 0, sent: 0, cached: cachedCount, skipped: 0 };
+    return;
+  }
+  if (remainingCap <= 0) {
+    // This run name has already spent its whole cap in an earlier invocation (manifest.json):
+    // genuinely a budget_exceeded outcome, not a bug, so the summary says so before this throws.
+    stepSummary = {
+      status: 'budget_exceeded',
+      cost_usd: 0,
+      sent: 0,
+      cached: cachedCount,
+      skipped: 0,
+    };
+    throw new Error(
+      `run ${name} has already spent $${priorSpend.toFixed(2)} of its $${maxCost} cap`,
+    );
+  }
+
   const judge = createCoverageJudge(values.judge!, values.model!, process.env, {
     ciApiBilling: values['ci-api-billing']!,
   });
@@ -360,6 +386,4 @@ try {
   );
   if (summary.error) console.error(summary.error);
   if (summary.status !== 'complete' || missing > 0) process.exitCode = 1;
-} finally {
-  if (values['summary-out']) writeStepSummary(resolve(values['summary-out']!), stepSummary);
 }

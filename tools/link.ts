@@ -23,7 +23,7 @@ import { parseLinkConfig } from './lib/link/config.ts';
 import { loadLinkInputs } from './lib/link/inputs.ts';
 import { judgeFor } from './lib/link/judge.ts';
 import { formatAgreementReport } from './lib/link/report.ts';
-import { executeLinkRun, type LinkOutcome } from './lib/link/run.ts';
+import { executeLinkRun, LinkWriteError, type LinkOutcome } from './lib/link/run.ts';
 import { type StepSummary, writeStepSummary } from './lib/run-budget.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -55,49 +55,69 @@ if (values['ci-api-billing'] && values['max-cost'] === undefined) {
   );
 }
 
-let config = parseLinkConfig(JSON.parse(readFileSync(resolve(configPath), 'utf8')));
-if (values.judge) {
-  if (values.judge !== 'fake') throw new Error('--judge only supports "fake" (smoke runs)');
-  config = { ...config, name: `${config.name}-fake`, judge: { kind: 'fake', model: 'fake' } };
-}
-const limit = values.limit === undefined ? undefined : Number(values.limit);
-if (limit !== undefined) {
-  if (!Number.isInteger(limit) || limit < 1) throw new Error('--limit must be a positive integer');
-  config = { ...config, name: `${config.name}-limit-${limit}` };
-}
-const maxCost = values['max-cost'] === undefined ? undefined : Number(values['max-cost']);
-if (maxCost !== undefined && !(maxCost > 0))
-  throw new Error('--max-cost must be a positive number');
-const concurrency = Number(values.concurrency);
-if (!Number.isInteger(concurrency) || concurrency < 1)
-  throw new Error('--concurrency must be a positive integer');
-
-const inputs = loadLinkInputs(config, root, values['text-dir']!, { limit });
-
 // --summary-out carries this invocation's own { status, cost_usd, sent, cached, skipped } so a shared
-// CI run-budget ledger can read real spend regardless of how the run ended; written in try/finally so
-// it is written even on a thrown error (e.g. a credential or config problem before any request is sent).
+// CI run-budget ledger can read real spend regardless of how the run ended. The try/finally starts
+// here, right after argument validation, so EVERY failure past this point (a missing/malformed config
+// file, missing cached text, a credential problem, a write failure after real spend) still gets a
+// summary written.
 let stepSummary: StepSummary = { status: 'failed', cost_usd: 0, sent: 0, cached: 0, skipped: 0 };
 try {
-  const outcome: LinkOutcome = await executeLinkRun({
-    config,
-    inputs,
-    judge: judgeFor(
-      config.judge.kind,
-      config.judge.model,
-      values['dry-run'] ?? false,
-      process.env,
-      {
-        ciApiBilling: values['ci-api-billing']!,
-      },
-    ),
-    cacheDir: values['cache-dir']!,
-    runsDir: values['runs-dir']!,
-    dryRun: values['dry-run'],
-    maxCostUsd: maxCost,
-    concurrency,
-    log: (l) => console.error(l),
-  });
+  let config = parseLinkConfig(JSON.parse(readFileSync(resolve(configPath), 'utf8')));
+  if (values.judge) {
+    if (values.judge !== 'fake') throw new Error('--judge only supports "fake" (smoke runs)');
+    config = { ...config, name: `${config.name}-fake`, judge: { kind: 'fake', model: 'fake' } };
+  }
+  const limit = values.limit === undefined ? undefined : Number(values.limit);
+  if (limit !== undefined) {
+    if (!Number.isInteger(limit) || limit < 1)
+      throw new Error('--limit must be a positive integer');
+    config = { ...config, name: `${config.name}-limit-${limit}` };
+  }
+  const maxCost = values['max-cost'] === undefined ? undefined : Number(values['max-cost']);
+  if (maxCost !== undefined && !(maxCost > 0))
+    throw new Error('--max-cost must be a positive number');
+  const concurrency = Number(values.concurrency);
+  if (!Number.isInteger(concurrency) || concurrency < 1)
+    throw new Error('--concurrency must be a positive integer');
+
+  const inputs = loadLinkInputs(config, root, values['text-dir']!, { limit });
+
+  let outcome: LinkOutcome;
+  try {
+    outcome = await executeLinkRun({
+      config,
+      inputs,
+      judge: judgeFor(
+        config.judge.kind,
+        config.judge.model,
+        values['dry-run'] ?? false,
+        process.env,
+        {
+          ciApiBilling: values['ci-api-billing']!,
+        },
+      ),
+      cacheDir: values['cache-dir']!,
+      runsDir: values['runs-dir']!,
+      dryRun: values['dry-run'],
+      maxCostUsd: maxCost,
+      concurrency,
+      log: (l) => console.error(l),
+    });
+  } catch (err) {
+    // Writing this run's output files failed AFTER real spend: record that spend before rethrowing,
+    // rather than reporting cost_usd: 0 for a run that actually cost something.
+    if (err instanceof LinkWriteError) {
+      const s = err.summary;
+      stepSummary = {
+        status: s.status === 'complete' ? 'failed' : s.status,
+        cost_usd: s.cost_usd,
+        sent: s.sent,
+        cached: s.cached,
+        skipped: s.skipped,
+      };
+    }
+    throw err;
+  }
 
   if (outcome.summary) {
     const s = outcome.summary;

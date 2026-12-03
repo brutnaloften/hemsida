@@ -12,6 +12,7 @@
  */
 import { dirname } from 'node:path';
 import { mkdirSync } from 'node:fs';
+import { z } from 'zod';
 import { writeJsonAtomic } from './json.ts';
 
 export interface BudgetEntry {
@@ -42,6 +43,13 @@ export interface Budget {
   summary(): BudgetSummary;
 }
 
+/**
+ * Flat fallback tolerance when a caller does not pass `requestEstimateUsd` to `record`. This is a
+ * reasonable size for a small judge request, but a real per-request estimate varies a lot by tool and
+ * prompt size (`judge-sfs.ts`'s prompts can be much larger than this) — hemsida-4np.21.8's pipeline
+ * should pass the step's own real pre-send estimate (e.g. `estimateCostUsd`/`estimateReasoningCostUsd`)
+ * rather than rely on this default, which exists only so `record` has something sensible without one.
+ */
 const DEFAULT_REQUEST_ESTIMATE_USD = 0.05;
 
 /**
@@ -60,6 +68,11 @@ export function createBudget(
   return {
     remaining: () => capUsd - spent,
     record(step, costUsd, requestEstimateUsd = defaultRequestEstimateUsd) {
+      if (!Number.isFinite(costUsd) || costUsd < 0) {
+        throw new Error(
+          `run-budget: step "${step}" reported a cost of ${costUsd}, which is not a non-negative number`,
+        );
+      }
       const given = capUsd - spent;
       if (costUsd > given + requestEstimateUsd) {
         throw new Error(
@@ -80,14 +93,18 @@ export function createBudget(
   };
 }
 
-/** The shape every Anthropic-billed tool writes to `--summary-out`, read back by the ledger. */
-export interface StepSummary {
-  status: 'complete' | 'incomplete' | 'budget_exceeded' | 'failed';
-  cost_usd: number;
-  sent: number;
-  cached: number;
-  skipped: number;
-}
+/**
+ * The shape every Anthropic-billed tool writes to `--summary-out`, read back by the ledger
+ * (hemsida-4np.21.8) rather than cast unchecked from `JSON.parse`.
+ */
+export const stepSummarySchema = z.object({
+  status: z.enum(['complete', 'incomplete', 'budget_exceeded', 'failed']),
+  cost_usd: z.number(),
+  sent: z.number(),
+  cached: z.number(),
+  skipped: z.number(),
+});
+export type StepSummary = z.infer<typeof stepSummarySchema>;
 
 /**
  * Writes a step's `--summary-out` file. Callers write this from a `try`/`finally` around the whole
@@ -95,5 +112,5 @@ export interface StepSummary {
  */
 export function writeStepSummary(path: string, summary: StepSummary): void {
   mkdirSync(dirname(path), { recursive: true });
-  writeJsonAtomic(path, summary);
+  writeJsonAtomic(path, stepSummarySchema.parse(summary));
 }
