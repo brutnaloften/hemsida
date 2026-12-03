@@ -120,6 +120,8 @@ try {
         sent: s.sent,
         cached: s.cached,
         skipped: s.skipped,
+        total: s.total,
+        remaining: s.remaining,
       };
     }
     throw err;
@@ -133,13 +135,14 @@ try {
       sent: s.sent,
       cached: s.cached,
       skipped: s.skipped,
+      total: s.total,
+      remaining: s.remaining,
     };
     console.log(
       `${s.status}: ${s.sent} sent, ${s.cached} cached, ${s.remaining} remaining, ${s.skipped} skipped; ` +
         `${s.tokens} tokens, $${s.cost_usd.toFixed(4)}`,
     );
     if (outcome.report) console.log('\n' + formatAgreementReport(outcome.report));
-    if (s.status === 'complete' && s.error) console.error(s.error);
     if (s.status !== 'complete') {
       console.error(s.error);
       process.exitCode = 1;

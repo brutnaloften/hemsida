@@ -66,12 +66,21 @@
  *  11. Open ONE PR (`tools/lib/pr.ts`), labelled `riksdag-incremental`, never auto-merged; no PR when
  *      nothing besides `fetchedAt` changed.
  *
- * Any billed step ending `budget_exceeded`/`incomplete`/`failed` aborts the whole run before step 10
- * (its spend summary is still printed): no commit, no PR, non-zero exit. Picking the run back up
- * without re-paying for what already succeeded is a later bead, not this one.
+ * Recovery (hemsida-4np.21.9): any billed step ending `budget_exceeded`/`incomplete`/`failed` aborts
+ * the whole run before step 10 — no commit, no PR either way — and writes a job summary (the GitHub
+ * Actions run page, or stderr when `$GITHUB_STEP_SUMMARY` is unset) with each billed step's
+ * sent/cached/skipped/remaining counts. `budget_exceeded` exits 0 with a `::warning::` annotation (a
+ * capped run is expected, not a red CI failure); `incomplete`/`failed` exit 1. Either way, nothing
+ * already judged is lost: link-pairs/judge-sfs/write-reasoning each cache a judgement by a
+ * content-addressed key (judge kind, model, template version, prompt) that never folds in the run
+ * name, so the NEXT invocation — same window, any `GITHUB_RUN_ID` — only pays for what is still
+ * `remaining` above. The CI workflow persists those cache directories (`tools/out/{link-cache,
+ * sfs-judge-cache,reasoning-cache,score-cache,sfsr-cache,sfs-store}`) across workflow runs with
+ * `actions/cache`, scoped by the committed freshness watermark (it only moves once this run's PR
+ * merges, so a recovery run sees the same window). See docs/riksdag-linking.md, "Recovery".
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -82,8 +91,11 @@ import {
   assertStagingGuard,
   buildPrBody,
   buildPrTitle,
+  interruptedOutcome,
+  jobSummaryLines,
   promiseIdsWithNewPropPairs,
   shouldOpenPr,
+  type StepReport,
   windowStart,
 } from './lib/riksdag-incremental.ts';
 
@@ -185,24 +197,60 @@ function readSummary(path: string, step: string): StepSummary {
   const summary = stepSummarySchema.parse(JSON.parse(readFileSync(path, 'utf8')));
   console.error(
     `${step}: ${summary.status}, $${summary.cost_usd.toFixed(4)} (${summary.sent} sent, ` +
-      `${summary.cached} cached, ${summary.skipped} skipped)`,
+      `${summary.cached} cached, ${summary.skipped} skipped` +
+      (summary.remaining !== undefined ? `, ${summary.remaining} remaining` : '') +
+      ')',
   );
   return summary;
 }
-function abortOnBadSummary(summary: StepSummary, step: string, runName: string): void {
-  if (summary.status !== 'complete') {
-    throw new Error(
-      `${step} run ${runName} ended with status "${summary.status}" (spent $${summary.cost_usd.toFixed(4)}) ` +
-        '— aborting before any commit or PR. A later run can pick this back up from the caches.',
+
+// One row per billed step actually attempted this run (hemsida-4np.21.9), in order, for the job
+// summary of an interrupted run — so a human (or the next run) can see at a glance what is already
+// done and what is still left, without reading the raw tool logs.
+const stepReports: StepReport[] = [];
+function reportOf(step: string, runName: string, summary: StepSummary): StepReport {
+  return {
+    step,
+    run_name: runName,
+    status: summary.status,
+    sent: summary.sent,
+    cached: summary.cached,
+    skipped: summary.skipped,
+    total: summary.total,
+    remaining: summary.remaining,
+    cost_usd: summary.cost_usd,
+  };
+}
+
+/**
+ * Thrown by `runBilled` for any non-`complete` step outcome (budget_exceeded, incomplete, failed):
+ * the pipeline must abort before step 10 (no commit, no PR either way), but the exit code and
+ * annotation differ by `summary.status` — handled once, at the top level, not here.
+ */
+class BilledStepInterrupted extends Error {
+  step: string;
+  runName: string;
+  summary: StepSummary;
+  constructor(step: string, runName: string, summary: StepSummary, cause?: unknown) {
+    super(
+      `${step} run ${runName} ended with status "${summary.status}" (spent $${summary.cost_usd.toFixed(4)})` +
+        (cause ? `: ${cause instanceof Error ? cause.message : String(cause)}` : ''),
+      cause ? { cause } : undefined,
     );
+    this.name = 'BilledStepInterrupted';
+    this.step = step;
+    this.runName = runName;
+    this.summary = summary;
   }
 }
+
 /**
  * Runs a billed step (`node ...args`) and always reads/prints its `--summary-out` afterwards, even
  * when the subprocess itself exits non-zero (link.ts/judge-sfs.ts/write-reasoning.ts exit 1 on a
  * non-`complete` status via `execFileSync`, which throws BEFORE a plain `readSummary` call after it
  * would ever run — the summary file itself is still written, in the sub-tool's own try/finally, so
- * this catches that exact case instead of silently losing the spend visibility on abort).
+ * this catches that exact case instead of silently losing the spend visibility on abort). Every
+ * attempted step — successful or not — is pushed onto `stepReports` before this returns or throws.
  */
 function runBilled(
   args: string[],
@@ -210,21 +258,40 @@ function runBilled(
   step: string,
   runName: string,
 ): StepSummary {
+  let summary: StepSummary;
   try {
     run('node', args);
+    summary = readSummary(summaryPath, step);
   } catch (err) {
     if (existsSync(summaryPath)) {
-      const summary = readSummary(summaryPath, step);
-      throw new Error(
-        `${step} run ${runName} failed (status "${summary.status}", spent $${summary.cost_usd.toFixed(4)}): ` +
-          `${err instanceof Error ? err.message : String(err)}`,
-      );
+      summary = readSummary(summaryPath, step);
+      stepReports.push(reportOf(step, runName, summary));
+      throw new BilledStepInterrupted(step, runName, summary, err);
     }
     throw err;
   }
-  const summary = readSummary(summaryPath, step);
-  abortOnBadSummary(summary, step, runName);
+  stepReports.push(reportOf(step, runName, summary));
+  if (summary.status !== 'complete') {
+    throw new BilledStepInterrupted(step, runName, summary);
+  }
   return summary;
+}
+
+/**
+ * Writes the job summary GitHub Actions renders on the run page (`$GITHUB_STEP_SUMMARY`), or prints
+ * the same table to stderr when that env var is unset (a local run, or a test). Called only for an
+ * interrupted run (budget_exceeded/incomplete/failed): a completed run's PR body already carries
+ * the same spend/progress information. The table itself (`jobSummaryLines`) is a pure helper, unit
+ * tested in `riksdag-incremental.test.ts`; only the "where to write it" side effect lives here.
+ */
+function writeJobSummary(reports: readonly StepReport[], outcomeStatus: string): void {
+  const text = jobSummaryLines(reports, outcomeStatus).join('\n') + '\n';
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+  if (summaryPath) {
+    appendFileSync(summaryPath, text);
+  } else {
+    console.error(text);
+  }
 }
 
 // --- 1. Already an open PR for this pipeline? Spend nothing. -----------------------------------
@@ -343,327 +410,340 @@ nodeRun('tools/link-scores.ts', [
 // --- The shared CI budget: link-pairs, judge-sfs and write-reasoning each get remaining(). --------
 const budget = createBudget(capUsd);
 
-// --- 5. Judge the candidates (link-pairs). -------------------------------------------------------
-const linkTemplatePath = resolve(scriptRoot, `tools/link-configs/ci-incremental-${term}-v1.json`);
-const linkTemplate = JSON.parse(readFileSync(linkTemplatePath, 'utf8')) as Record<
-  string,
-  unknown
-> & { inputs: { pairs: Record<string, unknown> } };
-const linkRunName = `${term}-${since}-${process.env.GITHUB_RUN_ID ?? 'local'}`;
-const generatedLinkConfig = {
-  ...linkTemplate,
-  name: linkRunName,
-  judge: fake ? { kind: 'fake', model: 'fake' } : linkTemplate.judge,
-  inputs: {
-    ...linkTemplate.inputs,
-    pairs: {
-      ...linkTemplate.inputs.pairs,
-      found_by: `score:${scoreRunActualName}`,
-      documents_since: since,
+// Steps 5-11 (hemsida-4np.21.9): any billed step ending budget_exceeded/incomplete/failed throws a
+// BilledStepInterrupted, caught below — no commit, no PR either way, but the exit code and
+// annotation differ by status (budget_exceeded exits 0 with a warning; incomplete/failed exit 1).
+try {
+  // --- 5. Judge the candidates (link-pairs). -------------------------------------------------------
+  const linkTemplatePath = resolve(scriptRoot, `tools/link-configs/ci-incremental-${term}-v1.json`);
+  const linkTemplate = JSON.parse(readFileSync(linkTemplatePath, 'utf8')) as Record<
+    string,
+    unknown
+  > & { inputs: { pairs: Record<string, unknown> } };
+  const linkRunName = `${term}-${since}-${process.env.GITHUB_RUN_ID ?? 'local'}`;
+  const generatedLinkConfig = {
+    ...linkTemplate,
+    name: linkRunName,
+    judge: fake ? { kind: 'fake', model: 'fake' } : linkTemplate.judge,
+    inputs: {
+      ...linkTemplate.inputs,
+      pairs: {
+        ...linkTemplate.inputs.pairs,
+        found_by: `score:${scoreRunActualName}`,
+        documents_since: since,
+      },
     },
-  },
-};
-const generatedLinkConfigPath = resolve(generatedConfigDir, `${linkRunName}-link.json`);
-writeFileSync(generatedLinkConfigPath, JSON.stringify(generatedLinkConfig, null, 2));
+  };
+  const generatedLinkConfigPath = resolve(generatedConfigDir, `${linkRunName}-link.json`);
+  writeFileSync(generatedLinkConfigPath, JSON.stringify(generatedLinkConfig, null, 2));
 
-const linkSummaryPath = resolve(scoreOutDir, `${linkRunName}-link-summary.json`);
-const linkSummary = runBilled(
-  [
-    '--experimental-strip-types',
-    resolve(scriptRoot, 'tools/link.ts'),
-    generatedLinkConfigPath,
-    ...(fake ? [] : ciApiBilling ? ['--ci-api-billing'] : []),
-    '--max-cost',
-    String(budget.remaining()),
-    '--summary-out',
-    linkSummaryPath,
-    '--cache-dir',
-    resolve(scoreOutDir, 'link-cache'),
-    '--runs-dir',
-    resolve(scoreOutDir, 'link-runs'),
-    '--text-dir',
-    resolve(scoreOutDir, 'riksdag-text'),
-    '--promises-root',
-    root,
-  ],
-  linkSummaryPath,
-  'link-pairs',
-  linkRunName,
-);
-budget.record('link-pairs', linkSummary.cost_usd);
-const linkResultsPath = resolve(scoreOutDir, 'link-runs', linkRunName, 'results.json');
-const linkResults = JSON.parse(readFileSync(linkResultsPath, 'utf8')) as {
-  results: { promise_id: string; document_id: string; proposed: boolean }[];
-};
-
-// A scratch `--root` (used by --fake) is never a real clone of `origin/main`, so there is nothing
-// sensible to diff verdict history against except its own initial commit (HEAD before this run).
-const baseRef = fake ? 'HEAD' : 'origin/main';
-
-function applyLinks(touchedOutPath: string, sfs?: { store: string; run: string }): void {
-  nodeRun('tools/apply-links.ts', [
-    '--root',
-    root,
-    '--run',
-    linkRunName,
-    '--term',
-    term,
-    '--today',
-    today,
-    '--base-ref',
-    baseRef,
-    '--incremental',
-    '--touched-out',
-    touchedOutPath,
-    ...(sfs
-      ? [
-          '--sfs-store',
-          sfs.store,
-          '--sfs-run',
-          sfs.run,
-          '--sfs-overrides',
-          resolve(scriptRoot, 'tools/sfs-overrides.json'),
-        ]
-      : []),
-  ]);
-}
-function readTouched(path: string): string[] {
-  return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as string[]) : [];
-}
-
-// --- 6. Evidence and verdicts, FIRST pass, WITHOUT the SFS run. ----------------------------------
-// This writes this run's new prop/dir/sou/ds/bet evidence. It has to run before judge-sfs: judge-sfs
-// only plans pairs for propositions already present in a promise's OWN evidence, so a new prop pair
-// this run just proposed is invisible to it until apply-links has written that evidence to disk.
-const touchedPath1 = resolve(scoreOutDir, `${linkRunName}-touched-1.json`);
-applyLinks(touchedPath1);
-const touched1 = readTouched(touchedPath1);
-
-// --- 7. SFS: ingest (free, skipped under --fake), then judge only promises with a NEW prop pair. ---
-if (!fake) nodeRun('tools/ingest-sfs.ts', ['--term', term]);
-const storePath = resolve(scoreOutDir, 'riksdag-store', `${term}.json`);
-const store = JSON.parse(readFileSync(storePath, 'utf8')) as {
-  documents: Record<string, { doktyp: string; datum: string }>;
-};
-const sfsIds = promiseIdsWithNewPropPairs(
-  linkResults.results,
-  (dokId) => store.documents[dokId]?.doktyp,
-);
-
-const sfsRunName = `${linkRunName}-sfs`;
-let sfsResultsPath: string | undefined;
-let sfsPairsJudged = 0;
-if (sfsIds.length > 0) {
-  const sfsSummaryPath = resolve(scoreOutDir, `${sfsRunName}-summary.json`);
-  const sfsSummary = runBilled(
+  const linkSummaryPath = resolve(scoreOutDir, `${linkRunName}-link-summary.json`);
+  const linkSummary = runBilled(
     [
       '--experimental-strip-types',
-      resolve(scriptRoot, 'tools/judge-sfs.ts'),
-      '--term',
-      term,
-      '--since',
-      since,
-      '--ids',
-      sfsIds.join(','),
-      '--name',
-      sfsRunName,
-      '--judge',
-      fake ? 'fake' : 'api',
+      resolve(scriptRoot, 'tools/link.ts'),
+      generatedLinkConfigPath,
       ...(fake ? [] : ciApiBilling ? ['--ci-api-billing'] : []),
       '--max-cost',
       String(budget.remaining()),
       '--summary-out',
-      sfsSummaryPath,
-      '--out-dir',
-      scoreOutDir,
+      linkSummaryPath,
+      '--cache-dir',
+      resolve(scoreOutDir, 'link-cache'),
+      '--runs-dir',
+      resolve(scoreOutDir, 'link-runs'),
+      '--text-dir',
+      resolve(scoreOutDir, 'riksdag-text'),
       '--promises-root',
       root,
     ],
-    sfsSummaryPath,
-    'judge-sfs',
-    sfsRunName,
+    linkSummaryPath,
+    'link-pairs',
+    linkRunName,
   );
-  budget.record('judge-sfs', sfsSummary.cost_usd);
-  sfsPairsJudged = sfsSummary.sent + sfsSummary.cached;
-  sfsResultsPath = resolve(scoreOutDir, 'sfs-judge-runs', sfsRunName, 'results.json');
-} else {
-  console.error('No promise proposed a new prop pair this run; skipping judge-sfs.');
-}
+  budget.record('link-pairs', linkSummary.cost_usd);
+  const linkResultsPath = resolve(scoreOutDir, 'link-runs', linkRunName, 'results.json');
+  const linkResults = JSON.parse(readFileSync(linkResultsPath, 'utf8')) as {
+    results: { promise_id: string; document_id: string; proposed: boolean }[];
+  };
 
-// --- 8. Evidence and verdicts, SECOND pass, now WITH the SFS run: folds law coverage in. -----------
-const touchedPath2 = resolve(scoreOutDir, `${linkRunName}-touched-2.json`);
-let touched2: string[] = [];
-if (sfsResultsPath) {
-  applyLinks(touchedPath2, {
-    store: resolve(scoreOutDir, 'sfs-store', `${term}.json`),
-    run: sfsResultsPath,
-  });
-  touched2 = readTouched(touchedPath2);
-}
-const touchedIds = [...new Set([...touched1, ...touched2])].sort();
+  // A scratch `--root` (used by --fake) is never a real clone of `origin/main`, so there is nothing
+  // sensible to diff verdict history against except its own initial commit (HEAD before this run).
+  const baseRef = fake ? 'HEAD' : 'origin/main';
 
-// --- Verdict transitions for the PR body: base (before this run) vs the file apply-links just wrote,
-// read from the actual working tree — NOT from a git ref, since nothing has been committed yet. -----
-const verdictFromBase = (id: string): string | undefined => {
-  try {
-    const text = gitAt(root, 'show', `${baseRef}:src/data/${term}/promises/${id}.json`);
-    return (JSON.parse(text) as { verdict?: { value?: string } }).verdict?.value;
-  } catch {
-    return undefined;
-  }
-};
-const verdictOnDisk = (id: string): string | undefined => {
-  try {
-    const text = readFileSync(resolve(root, 'src/data', term, 'promises', `${id}.json`), 'utf8');
-    return (JSON.parse(text) as { verdict?: { value?: string } }).verdict?.value;
-  } catch {
-    return undefined;
-  }
-};
-const transitions = touchedIds
-  .map((id) => ({
-    id,
-    from: verdictFromBase(id) ?? 'unassessed',
-    to: verdictOnDisk(id) ?? 'unassessed',
-  }))
-  .filter((t) => t.from !== t.to);
-
-// --- 9. Plain-Swedish reasoning for the touched promises, then pnpm fmt. --------------------------
-if (!fake && touchedIds.length > 0) {
-  const touchedPath = resolve(scoreOutDir, `${linkRunName}-touched.json`);
-  writeFileSync(touchedPath, JSON.stringify(touchedIds));
-  const reasoningSummaryPath = resolve(scoreOutDir, `${linkRunName}-reasoning-summary.json`);
-  const reasoningSummary = runBilled(
-    [
-      '--experimental-strip-types',
-      resolve(scriptRoot, 'tools/write-reasoning.ts'),
+  function applyLinks(touchedOutPath: string, sfs?: { store: string; run: string }): void {
+    nodeRun('tools/apply-links.ts', [
+      '--root',
+      root,
       '--run',
       linkRunName,
       '--term',
       term,
-      '--ids-file',
-      touchedPath,
-      '--judge',
-      'api',
-      ...(ciApiBilling ? ['--ci-api-billing'] : []),
-      '--max-cost',
-      String(budget.remaining()),
-      '--summary-out',
-      reasoningSummaryPath,
-    ],
-    reasoningSummaryPath,
-    'write-reasoning',
-    linkRunName,
-  );
-  budget.record('write-reasoning', reasoningSummary.cost_usd);
-  run('pnpm', ['fmt'], root);
-} else if (fake && touchedIds.length > 0) {
-  console.error(
-    '--fake: skipping write-reasoning (no fake judge kind exists for it); the touched promises ' +
-      'keep their mechanical placeholder reasoning.',
-  );
-}
-
-// --- 10. Revert candidates, then the staging guard: the single most important correctness check. ---
-// Two separate git operations, because a candidate file link-scores just created for a promise with
-// no earlier candidates is UNTRACKED — `git checkout --` only restores a tracked file's committed
-// content, it does nothing for a new untracked one (and errors if the path matches no tracked file
-// at all); `git clean -fd` is what removes that. Both are best-effort: either can legitimately find
-// nothing to do (a run that only modified already-tracked candidates, or only added new ones).
-const candidatesPath = `src/data/${term}/riksdag-candidates`;
-try {
-  gitAt(root, 'checkout', '--', candidatesPath);
-} catch {
-  // No tracked candidate changes to revert.
-}
-try {
-  gitAt(root, 'clean', '-fd', '--', candidatesPath);
-} catch {
-  // No untracked candidate files to remove.
-}
-
-// The FULL change set under `src/data` — not just the promise files this run meant to touch — so a
-// bug anywhere upstream that also left a `riksdag-candidates/` file dirty (the revert above is
-// best-effort: it silently does nothing when there is nothing to revert) is caught here, not just by
-// the belt-and-suspenders re-check after `git add` below. `tools/out/` is excluded on purpose: it is
-// gitignored in this repo, so it is never part of `changedPathsAt`'s tracked-or-untracked result
-// anyway, and scoping to it would make the guard depend on a `.gitignore` existing at `--root`.
-const allChanged = changedPathsAt(root, ['src/data']);
-
-assertStagingGuard(allChanged);
-
-// A run that ingests nothing new still bumps `fetchedAt`; that alone, with no promise file changed
-// AND no actual advance of the watermark's `latestPeriod`, is never worth a PR
-// (`tools/score-new-riksdag-documents.ts`, PR #311). But a run that found nothing to judge still
-// needs to move `latestPeriod` forward, or the window this pipeline scores from next time never
-// grows and the site's Riksdag freshness date goes stale forever on every quiet run — so PR #311's
-// gating is "a promise changed OR the watermark period itself advanced", not "a promise changed".
-const promiseChanges = allChanged.filter((p) => p.includes('/promises/'));
-const after = loadManifest(manifestPath).datasets[freshnessId];
-const watermarkAdvanced = Boolean(after && after.latestPeriod !== previous.latestPeriod);
-if (!shouldOpenPr({ promiseChanged: promiseChanges.length > 0, watermarkAdvanced })) {
-  console.error('No promise changes and the watermark did not advance; no PR to open.');
-  try {
-    gitAt(root, 'checkout', '--', 'src/data/freshness.json');
-  } catch {
-    // Best-effort; nothing downstream depends on this succeeding.
+      '--today',
+      today,
+      '--base-ref',
+      baseRef,
+      '--incremental',
+      '--touched-out',
+      touchedOutPath,
+      ...(sfs
+        ? [
+            '--sfs-store',
+            sfs.store,
+            '--sfs-run',
+            sfs.run,
+            '--sfs-overrides',
+            resolve(scriptRoot, 'tools/sfs-overrides.json'),
+          ]
+        : []),
+    ]);
   }
-  process.exit(0);
-}
+  function readTouched(path: string): string[] {
+    return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as string[]) : [];
+  }
 
-// --- 11. One PR for the whole run. -----------------------------------------------------------------
-const spend = budget.summary().entries.map((e) => ({ step: e.step, cost_usd: e.cost_usd }));
-const title = buildPrTitle({ windowStart: since, windowEnd: today });
-const body = buildPrBody({
-  bead,
-  term,
-  windowStart: since,
-  windowEnd: today,
-  previousWatermark: previous.latestPeriod,
-  documentsIngested: Object.values(store.documents).filter((d) => d.datum >= since).length,
-  linkPairsJudged: linkResults.results.length,
-  sfsPairsJudged,
-  transitions,
-  spend,
-  capUsd,
-  changedPaths: allChanged,
-});
+  // --- 6. Evidence and verdicts, FIRST pass, WITHOUT the SFS run. ----------------------------------
+  // This writes this run's new prop/dir/sou/ds/bet evidence. It has to run before judge-sfs: judge-sfs
+  // only plans pairs for propositions already present in a promise's OWN evidence, so a new prop pair
+  // this run just proposed is invisible to it until apply-links has written that evidence to disk.
+  const touchedPath1 = resolve(scoreOutDir, `${linkRunName}-touched-1.json`);
+  applyLinks(touchedPath1);
+  const touched1 = readTouched(touchedPath1);
 
-const branch = `data/riksdag-incremental-${term}-${stamp}`;
-const baseBranch = gitAt(root, 'rev-parse', '--abbrev-ref', 'HEAD');
-gitAt(root, 'checkout', '-B', branch);
-try {
-  gitAt(root, 'add', '--', ...allChanged);
-  // Re-check exactly what was staged, not just what this run intended to add: a bug upstream that
-  // also dirtied something outside the allow-list must never slip through via `git add -A` drift.
-  assertStagingGuard(parseNameList(gitAt(root, 'diff', '--cached', '--name-only')));
-  gitAt(root, 'commit', '-m', title);
-  if (fake) {
-    console.error(
-      `--fake: committed on scratch branch ${branch} (not pushed, no PR). Would-be PR title: ${title}`,
+  // --- 7. SFS: ingest (free, skipped under --fake), then judge only promises with a NEW prop pair. ---
+  if (!fake) nodeRun('tools/ingest-sfs.ts', ['--term', term]);
+  const storePath = resolve(scoreOutDir, 'riksdag-store', `${term}.json`);
+  const store = JSON.parse(readFileSync(storePath, 'utf8')) as {
+    documents: Record<string, { doktyp: string; datum: string }>;
+  };
+  const sfsIds = promiseIdsWithNewPropPairs(
+    linkResults.results,
+    (dokId) => store.documents[dokId]?.doktyp,
+  );
+
+  const sfsRunName = `${linkRunName}-sfs`;
+  let sfsResultsPath: string | undefined;
+  let sfsPairsJudged = 0;
+  if (sfsIds.length > 0) {
+    const sfsSummaryPath = resolve(scoreOutDir, `${sfsRunName}-summary.json`);
+    const sfsSummary = runBilled(
+      [
+        '--experimental-strip-types',
+        resolve(scriptRoot, 'tools/judge-sfs.ts'),
+        '--term',
+        term,
+        '--since',
+        since,
+        '--ids',
+        sfsIds.join(','),
+        '--name',
+        sfsRunName,
+        '--judge',
+        fake ? 'fake' : 'api',
+        ...(fake ? [] : ciApiBilling ? ['--ci-api-billing'] : []),
+        '--max-cost',
+        String(budget.remaining()),
+        '--summary-out',
+        sfsSummaryPath,
+        '--out-dir',
+        scoreOutDir,
+        '--promises-root',
+        root,
+      ],
+      sfsSummaryPath,
+      'judge-sfs',
+      sfsRunName,
     );
-    console.error(body);
+    budget.record('judge-sfs', sfsSummary.cost_usd);
+    sfsPairsJudged = sfsSummary.sent + sfsSummary.cached;
+    sfsResultsPath = resolve(scoreOutDir, 'sfs-judge-runs', sfsRunName, 'results.json');
   } else {
-    gitAt(root, 'push', '-u', 'origin', branch);
+    console.error('No promise proposed a new prop pair this run; skipping judge-sfs.');
+  }
+
+  // --- 8. Evidence and verdicts, SECOND pass, now WITH the SFS run: folds law coverage in. -----------
+  const touchedPath2 = resolve(scoreOutDir, `${linkRunName}-touched-2.json`);
+  let touched2: string[] = [];
+  if (sfsResultsPath) {
+    applyLinks(touchedPath2, {
+      store: resolve(scoreOutDir, 'sfs-store', `${term}.json`),
+      run: sfsResultsPath,
+    });
+    touched2 = readTouched(touchedPath2);
+  }
+  const touchedIds = [...new Set([...touched1, ...touched2])].sort();
+
+  // --- Verdict transitions for the PR body: base (before this run) vs the file apply-links just wrote,
+  // read from the actual working tree — NOT from a git ref, since nothing has been committed yet. -----
+  const verdictFromBase = (id: string): string | undefined => {
     try {
-      execFileSync('gh', ['label', 'create', PR_LABEL, '--color', '0E8A16', '--force'], {
-        cwd: root,
-        stdio: 'ignore',
-      });
+      const text = gitAt(root, 'show', `${baseRef}:src/data/${term}/promises/${id}.json`);
+      return (JSON.parse(text) as { verdict?: { value?: string } }).verdict?.value;
     } catch {
-      // Best-effort: an existing label (or no `gh` label-admin rights) must never block the PR.
+      return undefined;
     }
-    const pr = execFileSync(
-      'gh',
-      ['pr', 'create', '--title', title, '--body', body, '--label', PR_LABEL],
-      { cwd: root, encoding: 'utf-8' },
-    ).trim();
-    console.error(`PR: ${pr}`);
+  };
+  const verdictOnDisk = (id: string): string | undefined => {
+    try {
+      const text = readFileSync(resolve(root, 'src/data', term, 'promises', `${id}.json`), 'utf8');
+      return (JSON.parse(text) as { verdict?: { value?: string } }).verdict?.value;
+    } catch {
+      return undefined;
+    }
+  };
+  const transitions = touchedIds
+    .map((id) => ({
+      id,
+      from: verdictFromBase(id) ?? 'unassessed',
+      to: verdictOnDisk(id) ?? 'unassessed',
+    }))
+    .filter((t) => t.from !== t.to);
+
+  // --- 9. Plain-Swedish reasoning for the touched promises, then pnpm fmt. --------------------------
+  if (!fake && touchedIds.length > 0) {
+    const touchedPath = resolve(scoreOutDir, `${linkRunName}-touched.json`);
+    writeFileSync(touchedPath, JSON.stringify(touchedIds));
+    const reasoningSummaryPath = resolve(scoreOutDir, `${linkRunName}-reasoning-summary.json`);
+    const reasoningSummary = runBilled(
+      [
+        '--experimental-strip-types',
+        resolve(scriptRoot, 'tools/write-reasoning.ts'),
+        '--run',
+        linkRunName,
+        '--term',
+        term,
+        '--ids-file',
+        touchedPath,
+        '--judge',
+        'api',
+        ...(ciApiBilling ? ['--ci-api-billing'] : []),
+        '--max-cost',
+        String(budget.remaining()),
+        '--summary-out',
+        reasoningSummaryPath,
+      ],
+      reasoningSummaryPath,
+      'write-reasoning',
+      linkRunName,
+    );
+    budget.record('write-reasoning', reasoningSummary.cost_usd);
+    run('pnpm', ['fmt'], root);
+  } else if (fake && touchedIds.length > 0) {
+    console.error(
+      '--fake: skipping write-reasoning (no fake judge kind exists for it); the touched promises ' +
+        'keep their mechanical placeholder reasoning.',
+    );
   }
-} finally {
+
+  // --- 10. Revert candidates, then the staging guard: the single most important correctness check. ---
+  // Two separate git operations, because a candidate file link-scores just created for a promise with
+  // no earlier candidates is UNTRACKED — `git checkout --` only restores a tracked file's committed
+  // content, it does nothing for a new untracked one (and errors if the path matches no tracked file
+  // at all); `git clean -fd` is what removes that. Both are best-effort: either can legitimately find
+  // nothing to do (a run that only modified already-tracked candidates, or only added new ones).
+  const candidatesPath = `src/data/${term}/riksdag-candidates`;
   try {
-    gitAt(root, 'checkout', baseBranch);
+    gitAt(root, 'checkout', '--', candidatesPath);
   } catch {
-    // Best-effort cleanup; don't mask a real failure above.
+    // No tracked candidate changes to revert.
   }
+  try {
+    gitAt(root, 'clean', '-fd', '--', candidatesPath);
+  } catch {
+    // No untracked candidate files to remove.
+  }
+
+  // The FULL change set under `src/data` — not just the promise files this run meant to touch — so a
+  // bug anywhere upstream that also left a `riksdag-candidates/` file dirty (the revert above is
+  // best-effort: it silently does nothing when there is nothing to revert) is caught here, not just by
+  // the belt-and-suspenders re-check after `git add` below. `tools/out/` is excluded on purpose: it is
+  // gitignored in this repo, so it is never part of `changedPathsAt`'s tracked-or-untracked result
+  // anyway, and scoping to it would make the guard depend on a `.gitignore` existing at `--root`.
+  const allChanged = changedPathsAt(root, ['src/data']);
+
+  assertStagingGuard(allChanged);
+
+  // A run that ingests nothing new still bumps `fetchedAt`; that alone, with no promise file changed
+  // AND no actual advance of the watermark's `latestPeriod`, is never worth a PR
+  // (`tools/score-new-riksdag-documents.ts`, PR #311). But a run that found nothing to judge still
+  // needs to move `latestPeriod` forward, or the window this pipeline scores from next time never
+  // grows and the site's Riksdag freshness date goes stale forever on every quiet run — so PR #311's
+  // gating is "a promise changed OR the watermark period itself advanced", not "a promise changed".
+  const promiseChanges = allChanged.filter((p) => p.includes('/promises/'));
+  const after = loadManifest(manifestPath).datasets[freshnessId];
+  const watermarkAdvanced = Boolean(after && after.latestPeriod !== previous.latestPeriod);
+  if (!shouldOpenPr({ promiseChanged: promiseChanges.length > 0, watermarkAdvanced })) {
+    console.error('No promise changes and the watermark did not advance; no PR to open.');
+    try {
+      gitAt(root, 'checkout', '--', 'src/data/freshness.json');
+    } catch {
+      // Best-effort; nothing downstream depends on this succeeding.
+    }
+    process.exit(0);
+  }
+
+  // --- 11. One PR for the whole run. -----------------------------------------------------------------
+  const spend = budget.summary().entries.map((e) => ({ step: e.step, cost_usd: e.cost_usd }));
+  const title = buildPrTitle({ windowStart: since, windowEnd: today });
+  const body = buildPrBody({
+    bead,
+    term,
+    windowStart: since,
+    windowEnd: today,
+    previousWatermark: previous.latestPeriod,
+    documentsIngested: Object.values(store.documents).filter((d) => d.datum >= since).length,
+    linkPairsJudged: linkResults.results.length,
+    sfsPairsJudged,
+    transitions,
+    spend,
+    capUsd,
+    changedPaths: allChanged,
+  });
+
+  const branch = `data/riksdag-incremental-${term}-${stamp}`;
+  const baseBranch = gitAt(root, 'rev-parse', '--abbrev-ref', 'HEAD');
+  gitAt(root, 'checkout', '-B', branch);
+  try {
+    gitAt(root, 'add', '--', ...allChanged);
+    // Re-check exactly what was staged, not just what this run intended to add: a bug upstream that
+    // also dirtied something outside the allow-list must never slip through via `git add -A` drift.
+    assertStagingGuard(parseNameList(gitAt(root, 'diff', '--cached', '--name-only')));
+    gitAt(root, 'commit', '-m', title);
+    if (fake) {
+      console.error(
+        `--fake: committed on scratch branch ${branch} (not pushed, no PR). Would-be PR title: ${title}`,
+      );
+      console.error(body);
+    } else {
+      gitAt(root, 'push', '-u', 'origin', branch);
+      try {
+        execFileSync('gh', ['label', 'create', PR_LABEL, '--color', '0E8A16', '--force'], {
+          cwd: root,
+          stdio: 'ignore',
+        });
+      } catch {
+        // Best-effort: an existing label (or no `gh` label-admin rights) must never block the PR.
+      }
+      const pr = execFileSync(
+        'gh',
+        ['pr', 'create', '--title', title, '--body', body, '--label', PR_LABEL],
+        { cwd: root, encoding: 'utf-8' },
+      ).trim();
+      console.error(`PR: ${pr}`);
+    }
+  } finally {
+    try {
+      gitAt(root, 'checkout', baseBranch);
+    } catch {
+      // Best-effort cleanup; don't mask a real failure above.
+    }
+  }
+} catch (err) {
+  if (err instanceof BilledStepInterrupted) {
+    writeJobSummary(stepReports, err.summary.status);
+    const outcome = interruptedOutcome(err.step, err.runName, err.summary.status);
+    console.error(outcome.annotation);
+    process.exit(outcome.exitCode);
+  }
+  throw err;
 }

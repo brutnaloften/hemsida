@@ -5,9 +5,12 @@ import {
   buildPrTitle,
   disallowedStagingPaths,
   DEFAULT_MAX_COST_USD,
+  interruptedOutcome,
+  jobSummaryLines,
   promiseIdsWithNewPropPairs,
   resolveMaxCostUsd,
   shouldOpenPr,
+  type StepReport,
   windowStart,
 } from './riksdag-incremental.ts';
 
@@ -191,5 +194,80 @@ describe('buildPrTitle / buildPrBody', () => {
       changedPaths: ['src/data/freshness.json'],
     });
     expect(body).toContain('none (evidence-only changes; no verdict moved)');
+  });
+});
+
+// Recovery (hemsida-4np.21.9): an interrupted run's job summary and its exit outcome.
+describe('jobSummaryLines', () => {
+  const report = (overrides: Partial<StepReport> = {}): StepReport => ({
+    step: 'link-pairs',
+    run_name: '2022-2026-2026-11-17-123',
+    status: 'budget_exceeded',
+    sent: 2,
+    cached: 1,
+    skipped: 0,
+    total: 5,
+    remaining: 3,
+    cost_usd: 1.2345,
+    ...overrides,
+  });
+
+  it('renders one table row per step, with its counts and cost', () => {
+    const lines = jobSummaryLines([report()], 'budget_exceeded').join('\n');
+    expect(lines).toContain('link-pairs');
+    expect(lines).toContain('2022-2026-2026-11-17-123');
+    expect(lines).toContain('budget_exceeded');
+    // sent | cached | skipped | remaining | cost, in that order.
+    expect(lines).toMatch(/\| 2 \| 1 \| 0 \| 3 \| \$1\.2345 \|/);
+  });
+
+  it('shows a dash for a step whose summary never filled remaining', () => {
+    const lines = jobSummaryLines([report({ remaining: undefined })], 'failed').join('\n');
+    expect(lines).toMatch(/\| 2 \| 1 \| 0 \| - \| \$1\.2345 \|/);
+  });
+
+  it('lists every attempted step, in order, not just the one that interrupted the run', () => {
+    const lines = jobSummaryLines(
+      [
+        report({ step: 'link-pairs', status: 'complete', remaining: 0 }),
+        report({ step: 'judge-sfs', status: 'budget_exceeded' }),
+      ],
+      'budget_exceeded',
+    ).join('\n');
+    const linkIdx = lines.indexOf('link-pairs');
+    const sfsIdx = lines.indexOf('judge-sfs');
+    expect(linkIdx).toBeGreaterThan(-1);
+    expect(sfsIdx).toBeGreaterThan(linkIdx);
+  });
+
+  it('says plainly that nothing was committed and the next run recovers from the cache', () => {
+    const lines = jobSummaryLines([report()], 'budget_exceeded').join('\n');
+    expect(lines).toMatch(/No commit and no PR/);
+    expect(lines).toMatch(/next run recovers from the cache/);
+  });
+});
+
+describe('interruptedOutcome', () => {
+  it('exits 0 with a warning annotation for budget_exceeded, not a red CI failure', () => {
+    const outcome = interruptedOutcome('link-pairs', 'run-1', 'budget_exceeded');
+    expect(outcome.exitCode).toBe(0);
+    expect(outcome.annotation).toMatch(/^::warning::/);
+    expect(outcome.annotation).toContain('link-pairs');
+    expect(outcome.annotation).toContain('run-1');
+    expect(outcome.annotation).toMatch(/JUDGE_MAX_COST_USD/);
+  });
+
+  it('exits 1 with an error annotation for incomplete (a transient-error run), a real CI failure', () => {
+    const outcome = interruptedOutcome('judge-sfs', 'run-2', 'incomplete');
+    expect(outcome.exitCode).toBe(1);
+    expect(outcome.annotation).toMatch(/^::error::/);
+    expect(outcome.annotation).toContain('judge-sfs');
+    expect(outcome.annotation).toContain('incomplete');
+  });
+
+  it('exits 1 with an error annotation for failed', () => {
+    const outcome = interruptedOutcome('write-reasoning', 'run-3', 'failed');
+    expect(outcome.exitCode).toBe(1);
+    expect(outcome.annotation).toMatch(/^::error::/);
   });
 });

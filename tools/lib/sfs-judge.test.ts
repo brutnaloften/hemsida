@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { resolve } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
 import {
   SFS_JUDGE_INSTRUCTIONS,
   SFS_JUDGE_TEMPLATE_VERSION,
@@ -24,6 +27,8 @@ import {
   renderTier1,
   runRequests,
   JudgeError,
+  type CoverageCache,
+  type CoverageJudge,
   type PlannablePromise,
   type SfsRequest,
 } from './sfs-judge.ts';
@@ -414,6 +419,89 @@ describe('runRequests', () => {
   });
   it('estimates a positive cost', () => {
     expect(estimateCostUsd('x'.repeat(3000), 'y'.repeat(3000))).toBeGreaterThan(0);
+  });
+});
+
+// Recovery (hemsida-4np.21.9): an interrupted judge-sfs run is picked up by the next invocation
+// without re-judging, from a REAL disk cache dir (not just the in-memory one `runRequests`'s own
+// tests use above), independent of the run's own name (judge-sfs.ts's `--name` only scopes the
+// manifest.json cumulative-spend file, never the cache key).
+describe('recovery (hemsida-4np.21.9)', () => {
+  const dirs: string[] = [];
+  afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
+  function fileCoverageCache(dir: string): CoverageCache {
+    const path = (k: string) => resolve(dir, `${k}.json`);
+    return {
+      has: (k) => existsSync(path(k)),
+      get: (k) =>
+        existsSync(path(k))
+          ? {
+              coverage: coverageSchema.parse(
+                (JSON.parse(readFileSync(path(k), 'utf8')) as { coverage: unknown }).coverage,
+              ),
+              tokens: (JSON.parse(readFileSync(path(k), 'utf8')) as { tokens: number }).tokens,
+            }
+          : undefined,
+      put: (k, e) => {
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(path(k), JSON.stringify(e));
+      },
+    };
+  }
+
+  const mk = (id: string, cost: number): SfsRequest => ({
+    pair: { id, promise_id: 'p', sfs_key: 'sfs-2025-1', prop_ids: [], bet_ids: [] },
+    key: id.padEnd(64, '0'),
+    prompt: `LAG\nRubrik: Lag om skärpta straff för bidragsbrott\nTitel: Skärpta straff bidragsbrott ${id}`,
+    estimated_cost_usd: cost,
+  });
+
+  it('two invocations sharing a disk cache dir: capped after N of M, the next sends exactly M-N', async () => {
+    const dir = mkdtempSync(resolve(tmpdir(), 'sfs-judge-recovery-'));
+    dirs.push(dir);
+    const [a, b, c] = [mk('a1', 0.2), mk('a2', 0.2), mk('a3', 0.2)];
+    let calls = 0;
+    const judge: CoverageJudge = {
+      kind: 'fake',
+      judge: async (p, i) => (calls++, createFakeCoverageJudge().judge(p, i)),
+    };
+    // Cap sits between "2 sent" (0.4) and "2 sent + the 3rd" (0.6): stops after exactly 2 of 3.
+    const s1 = await runRequests([a, b, c], {
+      judge,
+      instructions: 'i',
+      cache: fileCoverageCache(dir),
+      maxCostUsd: 0.5,
+      concurrency: 1,
+    });
+    expect(s1.status).toBe('budget_exceeded');
+    expect(s1.sent).toBe(2);
+    expect(calls).toBe(2);
+
+    // Second invocation, standing in for a new run (a different --name / GITHUB_RUN_ID): a fresh
+    // cache object re-opened from the SAME disk directory, ample budget.
+    const s2 = await runRequests([a, b, c], {
+      judge,
+      instructions: 'i',
+      cache: fileCoverageCache(dir),
+      maxCostUsd: 100,
+      concurrency: 1,
+    });
+    expect(s2.status).toBe('complete');
+    expect(s2.sent).toBe(1); // exactly M-N: the 2 already-judged pairs cost 0 new requests.
+    expect(s2.cached).toBe(2);
+    expect(calls).toBe(3); // never re-judged the 2 pairs the first invocation already paid for.
+  });
+
+  it('judgeKey has no run-name parameter at all, so it cannot fold a run name into the cache key', () => {
+    // judgeKey(kind, model, prompt, instructions) takes exactly these 4 inputs — there is no 5th
+    // slot for a run name/id to ever leak into, unlike a hypothetical judgeKey(..., runName). The
+    // determinism check below is real coverage because of that arity: it is only safe to assert
+    // "always the same key" BECAUSE there is nothing else the call could vary by.
+    expect(judgeKey.length).toBe(4);
+    const prompt = 'LAG\nRubrik: Lag om skärpta straff\nTitel: Skärpta straff';
+    expect(judgeKey('fake', 'fake', prompt, SFS_JUDGE_INSTRUCTIONS)).toBe(
+      judgeKey('fake', 'fake', prompt, SFS_JUDGE_INSTRUCTIONS),
+    );
   });
 });
 

@@ -37,4 +37,81 @@ describe('riksdag-incremental.yml', () => {
   it('passes --max-cost from the resolved cap, never a literal number, to the script', () => {
     expect(yaml).toMatch(/--max-cost "\$\{\{ steps\.cost\.outputs\.max_cost_usd \}\}"/);
   });
+
+  // Recovery (hemsida-4np.21.9): an interrupted run (cost cap, timeout, transient API errors) must be
+  // picked up by the next run without re-judging. See docs/riksdag-linking.md, "Recovery".
+  describe('recovery (hemsida-4np.21.9)', () => {
+    const RECOVERY_PATHS = [
+      'tools/out/link-cache',
+      'tools/out/sfs-judge-cache',
+      'tools/out/reasoning-cache',
+      'tools/out/score-cache',
+      'tools/out/sfsr-cache',
+      'tools/out/sfs-store',
+    ];
+
+    it('has an actions/cache restore step before the pipeline step', () => {
+      expect(yaml).toMatch(/uses:\s*actions\/cache\/restore@/);
+      const restoreIdx = yaml.indexOf('actions/cache/restore@');
+      const pipelineIdx = yaml.indexOf('Run incremental Riksdag pipeline');
+      expect(restoreIdx).toBeGreaterThan(-1);
+      expect(pipelineIdx).toBeGreaterThan(restoreIdx);
+    });
+
+    it('has an actions/cache save step with if: always()', () => {
+      const saveStepMatch = yaml.match(
+        /- name: Save recovery caches\s*\n\s*if: always\(\)\s*\n\s*uses: actions\/cache\/save@/,
+      );
+      expect(saveStepMatch).not.toBeNull();
+    });
+
+    it('saves and restores every recovery cache path, and none of riksdag-candidates', () => {
+      for (const p of RECOVERY_PATHS) {
+        // Each path must appear at least twice: once under restore, once under save.
+        const occurrences = yaml.split(p).length - 1;
+        expect(
+          occurrences,
+          `${p} should be listed under both restore and save`,
+        ).toBeGreaterThanOrEqual(2);
+      }
+      // The comment prose above may still mention riksdag-candidates/ (why it is excluded); only the
+      // actual cache `path:` blocks (the RECOVERY_PATHS list, one path per line) must never list it.
+      for (const block of yaml.matchAll(/path: \|\n((?:\s+tools\/out\/\S+\n)+)/g)) {
+        expect(block[1]).not.toMatch(/riksdag-candidates/);
+      }
+    });
+
+    it('the restore/save key does not fold the run id into cache HITS (restore-keys has no run id)', () => {
+      // The SAVE key legitimately carries github.run_id (a fresh snapshot per run); restore-keys
+      // (the prefix actually used to find a cache HIT) must not, or a new run id would never hit an
+      // older run's cache.
+      const restoreKeysMatch = yaml.match(/restore-keys:\s*\|\s*\n\s*(\S+)/);
+      expect(restoreKeysMatch).not.toBeNull();
+      expect(restoreKeysMatch![1]).not.toContain('run_id');
+      expect(restoreKeysMatch![1]).not.toContain('run_attempt');
+    });
+
+    it('both the restore and save key carry github.run_attempt on top of github.run_id', () => {
+      // A GitHub "Re-run jobs" keeps the same run_id but bumps run_attempt. actions/cache keys can
+      // never be overwritten (a save to an existing key is a silent no-op warning), so without the
+      // attempt suffix a re-run — the documented recovery path — would restore the FIRST attempt's
+      // cache, spend more against it, and then fail to save that new work at all.
+      const keyLines = [...yaml.matchAll(/^\s+key: (.+)$/gm)].map((m) => m[1]!);
+      expect(keyLines.length).toBeGreaterThanOrEqual(2); // restore's key and save's key
+      for (const key of keyLines) {
+        expect(key).toContain('${{ github.run_id }}');
+        expect(key).toContain('${{ github.run_attempt }}');
+      }
+    });
+
+    it('the pipeline step has a timeout-minutes smaller than the job total', () => {
+      const jobTimeout = Number(yaml.match(/\n {4}timeout-minutes:\s*(\d+)/)![1]);
+      const stepTimeoutMatch = yaml.match(
+        /- name: Run incremental Riksdag pipeline\s*\n(?:.*\n)*?\s*timeout-minutes:\s*(\d+)/,
+      );
+      expect(stepTimeoutMatch).not.toBeNull();
+      const stepTimeout = Number(stepTimeoutMatch![1]);
+      expect(stepTimeout).toBeLessThan(jobTimeout);
+    });
+  });
 });

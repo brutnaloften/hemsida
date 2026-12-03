@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -154,29 +154,31 @@ function setup() {
   return root;
 }
 
+// spawnSync (not execFileSync): it returns both stdout AND stderr regardless of exit code, where
+// execFileSync's return value on a SUCCESSFUL (exit 0) run is stdout only — and most of this
+// pipeline's own logging (readSummary, the job summary, the ::warning::/::error:: annotations) goes
+// to stderr, invisible to a success-path caller that only inspects execFileSync's return value.
+// GITHUB_STEP_SUMMARY is explicitly unset: this test itself runs inside a real GitHub Actions job
+// when CI runs it, which sets that env var for the whole job (including this spawned child) — left
+// as is, the job summary table would go to that real file instead of this test's captured output.
 function runPipeline(root: string, extraArgs: string[] = []): { status: number; output: string } {
-  try {
-    const output = execFileSync(
-      'node',
-      [
-        '--experimental-strip-types',
-        join(import.meta.dirname, 'riksdag-incremental.ts'),
-        '--term',
-        TERM,
-        '--root',
-        root,
-        '--fake',
-        '--max-cost',
-        '5',
-        ...extraArgs,
-      ],
-      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
-    );
-    return { status: 0, output };
-  } catch (err) {
-    const e = err as { status: number; stdout: string; stderr: string };
-    return { status: e.status, output: `${e.stdout}\n${e.stderr}` };
-  }
+  const result = spawnSync(
+    'node',
+    [
+      '--experimental-strip-types',
+      join(import.meta.dirname, 'riksdag-incremental.ts'),
+      '--term',
+      TERM,
+      '--root',
+      root,
+      '--fake',
+      '--max-cost',
+      '5',
+      ...extraArgs,
+    ],
+    { encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '' } },
+  );
+  return { status: result.status ?? 1, output: `${result.stdout}\n${result.stderr}` };
 }
 
 describe('riksdag-incremental.ts --fake (real script, scratch root, no network)', () => {
@@ -234,5 +236,21 @@ describe('riksdag-incremental.ts --fake (real script, scratch root, no network)'
     expect(result.output).toContain('Dry run: no network call made');
     // Nothing was committed.
     expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
+  });
+
+  // Recovery (hemsida-4np.21.9): a run interrupted by the cost cap commits nothing and opens no PR,
+  // exits 0 (not a CI failure), and prints a job summary with the remaining counts.
+  it('a run capped before link-pairs can send anything: no commit, exits 0, job summary shows remaining', () => {
+    const root = setup();
+    // A cap far below the single pair's estimated cost trips the budget guard before any request.
+    const result = runPipeline(root, ['--max-cost', '0.0000001']);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toMatch(/::warning::riksdag-incremental: budget exceeded/);
+    expect(result.output).toContain('link-pairs');
+    expect(result.output).toMatch(/Riksdag incremental pipeline: budget_exceeded/);
+    expect(result.output).toMatch(/No commit and no PR/);
+    // Nothing was committed: still on the original branch, no new data/ branch, no extra commit.
+    expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
+    expect(git(root, 'branch', '--list', 'data/riksdag-incremental-*')).toBe('');
   });
 });

@@ -314,7 +314,15 @@ async function run(): Promise<void> {
   );
   if (dryRun) {
     // Nothing was sent or billed; a dry run never constructs a judge.
-    stepSummary = { status: 'complete', cost_usd: 0, sent: 0, cached: cachedCount, skipped: 0 };
+    stepSummary = {
+      status: 'complete',
+      cost_usd: 0,
+      sent: 0,
+      cached: cachedCount,
+      skipped: 0,
+      total: requests.length,
+      remaining: todo.length,
+    };
     return;
   }
   if (remainingCap <= 0) {
@@ -326,6 +334,8 @@ async function run(): Promise<void> {
       sent: 0,
       cached: cachedCount,
       skipped: 0,
+      total: requests.length,
+      remaining: todo.length,
     };
     throw new Error(
       `run ${name} has already spent $${priorSpend.toFixed(2)} of its $${maxCost} cap`,
@@ -360,6 +370,8 @@ async function run(): Promise<void> {
     sent: summary.sent,
     cached: summary.cached,
     skipped: summary.skipped,
+    total: summary.total,
+    remaining: summary.total - summary.cached - summary.sent,
   };
 
   const collected = collectResults(requests, cache, sfs.laws, OUT_VERSION);

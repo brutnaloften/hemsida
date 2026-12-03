@@ -1,5 +1,8 @@
 import { createHash } from 'node:crypto';
-import { describe, expect, it } from 'vitest';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { resolve } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
 import {
   buildReasoningPrompt,
   createApiReasoningJudge,
@@ -16,6 +19,7 @@ import {
   reasoningInstructions,
   reasoningKey,
   reasoningProblems,
+  reasoningSchema,
   runReasoningJobs,
   type ReasoningItem,
   type ReasoningJob,
@@ -865,5 +869,166 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
     expect(calls).toBe(1);
     expect(cache.get('a')).toBe(okText);
     expect(cache.get('b')).toBe(okText);
+  });
+});
+
+// Recovery (hemsida-4np.21.9): an interrupted write-reasoning run is picked up by the next
+// invocation without re-writing, from a REAL disk cache dir (write-reasoning.ts itself reads/writes
+// tools/out/reasoning-cache/<key>.json; `isReasoningCached` is the single source of "does this job
+// still need a request" the CLI and this test both use, per its own doc comment).
+describe('recovery (hemsida-4np.21.9)', () => {
+  const okText = 'Regeringen lade i mars 2026 fram ett förslag om aktivitetskrav.';
+  const dirs: string[] = [];
+  afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
+
+  const job = (key: string): ReasoningJob => ({
+    key,
+    model: 'test-model-not-in-price-table',
+    prompt: `Löfte: T\nD\n\nDokument:\n1. proposition, 2026-03-17: "X". Täcker hela löftet (${key}). Anteckning: `,
+    instructions: reasoningInstructions([item]),
+    designations: [],
+    lawInForce: false,
+    inquiry: false,
+    nonLegislative: false,
+  });
+
+  it('two invocations sharing a disk cache dir: one job errors, the next sends only that job', async () => {
+    const dir = mkdtempSync(resolve(tmpdir(), 'write-reasoning-recovery-'));
+    dirs.push(dir);
+    const cachePath = (k: string) => resolve(dir, `${k}.json`);
+    const cachedTextAt = (k: string): string | undefined =>
+      existsSync(cachePath(k))
+        ? reasoningSchema.parse(JSON.parse(readFileSync(cachePath(k), 'utf8'))).reasoning
+        : undefined;
+    const writeCacheAt = (k: string, reasoning: string): void => {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(cachePath(k), JSON.stringify({ reasoning }));
+    };
+    const uncachedOf = (all: readonly ReasoningJob[]) =>
+      all.filter((j) => !isReasoningCached(cachedTextAt(j.key), j));
+
+    const a = job('a');
+    const b = job('b');
+    const crashing: ReasoningJob = { ...b, prompt: 'CRASH' };
+    let calls = 0;
+    const flaky = {
+      kind: 'api',
+      write: async (prompt: string) => {
+        calls++;
+        if (prompt === 'CRASH') throw new Error('network error');
+        return { reasoning: okText, cost_usd: 0.01 };
+      },
+    };
+
+    // First invocation: 'a' succeeds and is written to the disk cache; 'b' errors and stays
+    // uncached — the run as a whole is `incomplete` (hemsida-4np.21.9's exit-code/annotation
+    // logic treats that the same as `failed`: no commit, no PR, non-zero exit).
+    const s1 = await runReasoningJobs(uncachedOf([a, crashing]), {
+      judge: flaky,
+      writeCache: writeCacheAt,
+    });
+    expect(s1.status).toBe('incomplete');
+    expect(calls).toBe(2);
+    expect(cachedTextAt('a')).toBe(okText);
+    expect(cachedTextAt('b')).toBeUndefined();
+
+    // Second invocation: a fresh judge (standing in for a new workflow run), SAME disk cache dir
+    // (restored by actions/cache). Only the still-missing job is sent; 'a' costs nothing.
+    calls = 0;
+    const recovered = {
+      kind: 'api',
+      write: async () => {
+        calls++;
+        return { reasoning: okText, cost_usd: 0.01 };
+      },
+    };
+    const rerunJobs = uncachedOf([a, b]);
+    expect(rerunJobs.map((j) => j.key)).toEqual(['b']);
+    const s2 = await runReasoningJobs(rerunJobs, { judge: recovered, writeCache: writeCacheAt });
+    expect(s2.status).toBe('complete');
+    expect(s2.sent).toBe(1);
+    expect(calls).toBe(1);
+    expect(cachedTextAt('a')).toBe(okText);
+    expect(cachedTextAt('b')).toBe(okText);
+  });
+
+  it('two invocations sharing a disk cache dir: capped after N of M jobs, the next sends exactly M-N', async () => {
+    const dir = mkdtempSync(resolve(tmpdir(), 'write-reasoning-recovery-cap-'));
+    dirs.push(dir);
+    const cachePath = (k: string) => resolve(dir, `${k}.json`);
+    const cachedTextAt = (k: string): string | undefined =>
+      existsSync(cachePath(k))
+        ? reasoningSchema.parse(JSON.parse(readFileSync(cachePath(k), 'utf8'))).reasoning
+        : undefined;
+    const writeCacheAt = (k: string, reasoning: string): void => {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(cachePath(k), JSON.stringify({ reasoning }));
+    };
+    const uncachedOf = (all: readonly ReasoningJob[]) =>
+      all.filter((j) => !isReasoningCached(cachedTextAt(j.key), j));
+
+    // Equal-length keys ('n1'/'n2'/'n3') keep every job's prompt the same length, so
+    // estimateReasoningCostUsd (the budget guard's pre-send estimate) is identical for all three —
+    // and the judge below reports that SAME estimate back as its real cost_usd, so the guard's
+    // running total is exact, not approximate, making the cap arithmetic below exact too.
+    const jobs = [job('n1'), job('n2'), job('n3')];
+    const estimate = (j: ReasoningJob) =>
+      estimateReasoningCostUsd(j.model, j.prompt, j.instructions);
+    const [e1, e2, e3] = jobs.map(estimate);
+    // Stops after sending 2 of 3: the cap sits exactly between the running total after 2 sends
+    // (e1 + e2) and what sending the 3rd would cost (+ e3).
+    const cap = e1! + e2! + e3! / 2;
+    let calls = 0;
+    const judge = {
+      kind: 'api',
+      write: async (prompt: string) => {
+        calls++;
+        const j = jobs.find((j) => j.prompt === prompt)!;
+        return { reasoning: okText, cost_usd: estimate(j) };
+      },
+    };
+
+    const s1 = await runReasoningJobs(uncachedOf(jobs), {
+      judge,
+      writeCache: writeCacheAt,
+      maxCostUsd: cap,
+      concurrency: 1,
+    });
+    expect(s1.status).toBe('budget_exceeded');
+    expect(s1.sent).toBe(2);
+    expect(calls).toBe(2);
+    expect(cachedTextAt('n1')).toBe(okText);
+    expect(cachedTextAt('n2')).toBe(okText);
+    expect(cachedTextAt('n3')).toBeUndefined();
+
+    // Second invocation: a fresh judge (standing in for a new workflow run), SAME disk cache dir,
+    // ample budget. Only the still-missing job is sent; the 2 already-written ones cost nothing.
+    calls = 0;
+    const rerunJobs = uncachedOf(jobs);
+    expect(rerunJobs.map((j) => j.key)).toEqual(['n3']);
+    const s2 = await runReasoningJobs(rerunJobs, {
+      judge,
+      writeCache: writeCacheAt,
+      maxCostUsd: 1000,
+      concurrency: 1,
+    });
+    expect(s2.status).toBe('complete');
+    expect(s2.sent).toBe(1); // exactly M-N: the 2 already-written jobs cost 0 new requests.
+    expect(calls).toBe(1);
+    expect(cachedTextAt('n3')).toBe(okText);
+  });
+
+  it('reasoningKey has no run-name parameter at all, so it cannot fold a run name into the cache key', () => {
+    // reasoningKey(kind, model, prompt, instructions = REASONING_INSTRUCTIONS) takes exactly these
+    // 4 inputs (`.length` is 3 because `instructions` has a default) — there is no extra slot for a
+    // run name/id to ever leak into, unlike a hypothetical reasoningKey(..., runName). The
+    // determinism check below is real coverage because of that arity: it is only safe to assert
+    // "always the same key" BECAUSE there is nothing else the call could vary by.
+    expect(reasoningKey.length).toBe(3);
+    const prompt = 'Löfte: T\nD\n\nDokument:\n1. proposition, 2026-03-17: "X".';
+    const instructions = reasoningInstructions([item]);
+    expect(reasoningKey('api', 'm', prompt, instructions)).toBe(
+      reasoningKey('api', 'm', prompt, instructions),
+    );
   });
 });
