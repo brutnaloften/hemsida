@@ -246,12 +246,21 @@ describe('apply-links CLI', () => {
         datum: '2026-04-01',
         url: 'https://data.riksdagen.se/dokument/REJ1.html',
       };
+      const p2: StoreDocument = {
+        dok_id: 'P2',
+        doktyp: 'prop',
+        rm: '2025/26',
+        beteckning: '208',
+        titel: 'En annan proposition',
+        datum: '2026-04-05',
+        url: 'https://data.riksdagen.se/dokument/P2.html',
+      };
       write('tools/out/riksdag-store/2022-2026.json', {
         version: 1,
         term: '2022-2026',
         cursors: {},
         next_seq: 2,
-        documents: { P1: prop, REJ1: candidate },
+        documents: { P1: prop, P2: p2, REJ1: candidate },
       });
       write('tools/contradicts-overrides.json', {});
       write('tools/out/link-runs/r3/manifest.json', {
@@ -267,6 +276,14 @@ describe('apply-links CLI', () => {
           proposed: false,
         },
       ]);
+      // P2 was hand-removed from this promise after it was committed (reviewed and rejected). This
+      // gives reconciliation something to actually change (applyLinks's own existingKept filter
+      // drops a rejected entry regardless of whether this run judged anything), so a test against
+      // the pre-fix code must FAIL here (it would drop P2 and still count the promise as touched),
+      // not pass vacuously because there was nothing to reconcile.
+      write('src/data/2022-2026/rejected-candidates.json', [
+        { promise_id: 'tido-x', dok_id: 'P2', reason: 'test: hand-removed after committing' },
+      ]);
       const committed = promiseSchema.parse({
         ...base,
         evidence: [
@@ -278,6 +295,16 @@ describe('apply-links CLI', () => {
             date: '2026-03-17',
             url: 'https://data.riksdagen.se/dokument/P1.html',
             relevance: 'full',
+            note: null,
+          },
+          {
+            kind: 'prop',
+            dok_id: 'P2',
+            designation: 'Prop. 2025/26:208',
+            title: 'En annan proposition',
+            date: '2026-04-05',
+            url: 'https://data.riksdagen.se/dokument/P2.html',
+            relevance: 'partial',
             note: null,
           },
         ],

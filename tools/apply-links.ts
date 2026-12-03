@@ -354,8 +354,11 @@ console.log(
     .join(', ')}), ${entries} evidence entries`,
 );
 if (kept.length > 0) {
+  const hint = values.incremental
+    ? '--incremental never applies a downgrade (and rejects --allow-downgrade outright)'
+    : 'pass --allow-downgrade to apply';
   console.warn(
-    `\nKept ${kept.length} fulfilled / partially_fulfilled verdicts that these runs would lower (pass --allow-downgrade to apply):\n${kept.join('\n')}`,
+    `\nKept ${kept.length} fulfilled / partially_fulfilled verdicts that these runs would lower (${hint}):\n${kept.join('\n')}`,
   );
 }
 if (fulfilledRows.length > 0) {
