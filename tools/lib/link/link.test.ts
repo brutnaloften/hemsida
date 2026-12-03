@@ -74,6 +74,33 @@ describe('config', () => {
       false,
     );
   });
+
+  it('accepts found_by and documents_since on candidates pairs, and rejects a typo key', () => {
+    const base = {
+      ...config,
+      inputs: {
+        ...config.inputs,
+        pairs: { kind: 'candidates' as const, min_relevance: 0.5, max_per_promise: 5 },
+      },
+    };
+    expect(() => parseLinkConfig(base)).not.toThrow();
+    const withNewKeys = {
+      ...base,
+      inputs: {
+        ...base.inputs,
+        pairs: { ...base.inputs.pairs, found_by: 'score:run-a', documents_since: '2026-01-01' },
+      },
+    };
+    expect(() => parseLinkConfig(withNewKeys)).not.toThrow();
+    const typo = {
+      ...base,
+      inputs: {
+        ...base.inputs,
+        pairs: { ...base.inputs.pairs, found_byy: 'score:run-a' },
+      },
+    };
+    expect(() => parseLinkConfig(typo)).toThrow();
+  });
 });
 
 describe('judges', () => {
@@ -494,6 +521,47 @@ describe('evidence and inputs', () => {
       'val2022-a::D',
     ]);
     expect(ids({ prefix: '', maxPerPromise: 1 })).toEqual(['val2022-a::A', 'tido-b::A']);
+  });
+
+  it('filters candidates by found_by and documents_since, and leaves both unset unchanged', () => {
+    const c = (dok_id: string, datum: string, foundBy: string[]) => ({
+      dok_id,
+      doktyp: 'bet',
+      rm: '2024/25',
+      beteckning: 'x',
+      datum,
+      titel: `T ${dok_id}`,
+      organ: 'NU',
+      url: 'u',
+      found_by: foundBy,
+      score: 1,
+    });
+    const files = [
+      {
+        promise_id: 'tido-a',
+        searched_at: '2026-01-01',
+        window: { from: '', tom: '' },
+        queries: [],
+        candidates: [
+          c('OLD-KEYWORD', '2023-01-01', ['keyword:x']),
+          c('OLD-SCORE', '2023-01-01', ['score:run-a']),
+          c('NEW-KEYWORD', '2026-01-01', ['keyword:x']),
+          c('NEW-SCORE', '2026-01-01', ['score:run-a']),
+        ],
+      },
+    ];
+    const ids = (o: Omit<Parameters<typeof candidatePairs>[1], 'prefix'>) =>
+      candidatePairs(files, { prefix: '', ...o })
+        .map((p) => p.document_id)
+        .sort();
+    // Both filters absent: today's behaviour, all four candidates kept.
+    expect(ids({})).toEqual(['NEW-KEYWORD', 'NEW-SCORE', 'OLD-KEYWORD', 'OLD-SCORE']);
+    // found_by keeps only candidates found by that run.
+    expect(ids({ foundBy: 'score:run-a' })).toEqual(['NEW-SCORE', 'OLD-SCORE']);
+    // documents_since keeps only candidates for documents dated on/after it.
+    expect(ids({ documentsSince: '2025-01-01' })).toEqual(['NEW-KEYWORD', 'NEW-SCORE']);
+    // Both together compose (AND).
+    expect(ids({ foundBy: 'score:run-a', documentsSince: '2025-01-01' })).toEqual(['NEW-SCORE']);
   });
 
   const dirs: string[] = [];
