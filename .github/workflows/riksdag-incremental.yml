@@ -1,0 +1,66 @@
+name: Riksdag incremental scoring
+
+# Every other week (approximately: the 1st and 15th of each month): pull newly published Riksdag
+# documents, fetch their text, score them against Tidö promises with Jev, link the high-scoring
+# pairs to candidates, and open one PR with the result. See docs/riksdag-linking.md and
+# tools/score-new-riksdag-documents.ts (hemsida-4np.21). Never runs the `claude` scorer kind,
+# which needs an interactive subscription login this workflow cannot provide.
+on:
+  schedule:
+    - cron: "0 6 1,15 * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (score only, no ingest-text refetch skip, no PR)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: riksdag-incremental
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      - name: Install zstd
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends zstd
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Run incremental Riksdag pipeline
+        env:
+          JEV_TOKEN: ${{ secrets.JEV_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --experimental-strip-types tools/score-new-riksdag-documents.ts \
+            ${{ inputs.dry_run && '--dry-run' || '' }}
