@@ -5,7 +5,9 @@
  *     [--only <promise-id>] [--ids a,b,c] [--since YYYY-MM-DD] [--limit n] [--name <run>]
  *     [--model claude-sonnet-5-5] [--judge claude|api|fake] [--concurrency 4] [--max-cost 15]
  *     [--out-dir tools/out] [--dry-run] [--pairs-from <results.json> [--labels full,partial]]
- *     [--ci-api-billing] [--summary-out <file>]
+ *     [--ci-api-billing] [--summary-out <file>] [--promises-root <dir>]
+ * --promises-root overrides where `src/data/<term>/promises` is read from (default: this repo), for
+ * a caller that needs it fully isolated from the real tree (hemsida-4np.21.8).
  * --summary-out <file> writes this invocation's own { status, cost_usd, sent, cached, skipped } as JSON
  * (tools/lib/run-budget.ts's StepSummary), always (try/finally), so a shared CI budget ledger can read
  * real spend regardless of how the run ended. --max-cost has NO default when --ci-api-billing is also
@@ -89,6 +91,7 @@ const { values } = parseArgs({
     'dry-run': { type: 'boolean', default: false },
     'ci-api-billing': { type: 'boolean', default: false },
     'summary-out': { type: 'string' },
+    'promises-root': { type: 'string' },
   },
 });
 const term = values.term!;
@@ -136,7 +139,7 @@ async function run(): Promise<void> {
   const docs = Object.values(store.documents) as StoreDocument[];
   const docById = new Map(docs.map((d) => [d.dok_id, d]));
 
-  const promiseDir = resolve(root, 'src/data', term, 'promises');
+  const promiseDir = resolve(values['promises-root'] ?? root, 'src/data', term, 'promises');
   const ids = values.ids ? new Set(values.ids.split(',')) : undefined;
   const promises = readdirSync(promiseDir)
     .filter((f) => f.endsWith('.json'))

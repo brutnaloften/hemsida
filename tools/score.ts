@@ -3,7 +3,10 @@
  *   pnpm score tools/score-configs/tido-eval-v1.json --dry-run
  *   pnpm score tools/score-configs/tido-corpus-v1.json --shard 2/5 --dry-run   (one disjoint slice of the corpus)
  *   pnpm score tools/score-configs/tido-eval-v1.json [--max-cost 2] [--concurrency 4] [--scorer fake]
+ *     [--promises-root <dir>]
  * Needs JEV_TOKEN (loaded from .env by the pnpm script) for the jev scorer; never printed or written.
+ * --promises-root overrides where `src/data/<term>/promises` is read from (default: this repo), for
+ * a caller that needs it fully isolated from the real tree (hemsida-4np.21.8).
  */
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -29,6 +32,7 @@ const { values, positionals } = parseArgs({
     'cache-dir': { type: 'string', default: resolve(root, 'tools/out/score-cache') },
     'runs-dir': { type: 'string', default: resolve(root, 'tools/out/runs') },
     'text-dir': { type: 'string', default: resolve(root, 'tools/out/riksdag-text') },
+    'promises-root': { type: 'string' },
   },
 });
 const configPath = positionals[0];
@@ -53,6 +57,7 @@ if (!Number.isInteger(concurrency) || concurrency < 1)
 const inputs = loadInputs(config, root, values['text-dir']!, {
   storePath: values['store-file'],
   shard,
+  promisesRoot: values['promises-root'],
 });
 if (shard) {
   console.error(`shard ${shard.index}/${shard.count}: ${inputs.documents.length} documents`);

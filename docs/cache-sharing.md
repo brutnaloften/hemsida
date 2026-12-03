@@ -9,6 +9,11 @@ Two caches under `tools/out/` (gitignored) are expensive to rebuild and safe to 
 | `riksdag-text` | `tools/out/riksdag-text` | `<dok_id>.xml`, raw document text        | 3,547 files, 2.5 GB (218 MB zstd) | `tools/fetch-riksdag-text.ts`, 1 request/s, about an hour or more |
 | `score-cache`  | `tools/out/score-cache`  | `<sha256>.json`, one per scoring request | 1,070 files, 17 MB (0.4 MB zstd)  | A scoring run: minutes with `jev`, hours with `claude`            |
 
+The CI incremental pipeline (`tools/riksdag-incremental.ts`, `hemsida-4np.21.8`) restores both
+caches this way (`cache-archive.ts fetch riksdag-text` / `fetch score-cache`, skippable with
+`--skip-cache-restore` for a local run against an already-populated cache) before ingesting, exactly
+as described below — this bead did not change the restore mechanism, only who calls it.
+
 Snapshots are published as **GitHub Release assets**: a `.tar.zst` archive plus a `cache-manifest.json`, under the tag `cache-<name>-<YYYY-MM-DD>` (`-2`, `-3`, ... for a second snapshot on the same day). A release asset may be at most about 2 GiB, which `riksdag-text` stays far below once compressed. Not git: these are derived, rebuildable files that never need review, and tens of thousands of blobs in history would bloat every clone.
 
 ## Commands

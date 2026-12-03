@@ -2,7 +2,9 @@
  * Turn a scoring run's results into riksdag-candidates files plus a recall report.
  *   node --experimental-strip-types tools/link-scores.ts --run <name> [--term 2022-2026]
  *     [--threshold 0.55] [--top-k 10] [--promise <id>] [--store <path>] [--results <path>]
- *     [--allow-incomplete] [--dry-run]
+ *     [--allow-incomplete] [--dry-run] [--root <dir>]
+ * --root overrides where `tools/out/runs/<name>` and `src/data/<term>` are resolved from (default:
+ * this repo), for a caller that needs them fully isolated from the real tree (hemsida-4np.21.8).
  *
  * Reads tools/out/runs/<name>/results.json (from `pnpm score`) and the document metadata in the
  * ingest store. For every promise it appends up to --top-k documents scoring at least --threshold
@@ -33,7 +35,7 @@ import {
 } from './lib/score-link.ts';
 import { rejectedCandidatesFileSchema, rejectedKeys } from '../src/schema/rejected.ts';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const scriptRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const { values } = parseArgs({
   options: {
@@ -46,8 +48,13 @@ const { values } = parseArgs({
     results: { type: 'string' },
     'allow-incomplete': { type: 'boolean', default: false },
     'dry-run': { type: 'boolean', default: false },
+    // Where `tools/out/runs/<run>` and `src/data/<term>` are resolved from, when different from this
+    // script's own location (hemsida-4np.21.8: lets the CI pipeline point a fake/test run at a
+    // scratch root instead of writing real candidates into the actual repo tree).
+    root: { type: 'string' },
   },
 });
+const root = values.root ? resolve(values.root) : scriptRoot;
 if (!values.run) throw new Error('--run <name> is required (a directory under tools/out/runs)');
 const runName = values.run;
 const term = values.term!;

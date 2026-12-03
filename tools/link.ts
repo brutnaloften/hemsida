@@ -4,7 +4,9 @@
  * docs/link-harness.md.
  *   pnpm link-pairs tools/link-configs/eval-v1.json --dry-run
  *   pnpm link-pairs tools/link-configs/eval-v1.json [--max-cost 2] [--concurrency 2] [--limit 5] [--judge fake]
- *     [--ci-api-billing] [--summary-out <file>]
+ *     [--ci-api-billing] [--summary-out <file>] [--promises-root <dir>]
+ * --promises-root overrides where `src/data/<term>/promises` and `riksdag-candidates` are read from
+ * (default: this repo), for a caller that needs them fully isolated from the real tree (hemsida-4np.21.8).
  * The claude judge uses the local subscription login and refuses to run with ANTHROPIC_API_KEY set; the api
  * judge is billed per token and only runs when tools/lib/api-billing.ts's assertCiApiBilling gate passes
  * (--ci-api-billing, env BRUTNA_CI_API_BILLING=1, env GITHUB_ACTIONS=true and ANTHROPIC_API_KEY all at
@@ -39,6 +41,7 @@ const { values, positionals } = parseArgs({
     'cache-dir': { type: 'string', default: resolve(root, 'tools/out/link-cache') },
     'runs-dir': { type: 'string', default: resolve(root, 'tools/out/link-runs') },
     'text-dir': { type: 'string', default: resolve(root, 'tools/out/riksdag-text') },
+    'promises-root': { type: 'string' },
     'summary-out': { type: 'string' },
   },
 });
@@ -80,7 +83,10 @@ try {
   if (!Number.isInteger(concurrency) || concurrency < 1)
     throw new Error('--concurrency must be a positive integer');
 
-  const inputs = loadLinkInputs(config, root, values['text-dir']!, { limit });
+  const inputs = loadLinkInputs(config, root, values['text-dir']!, {
+    limit,
+    promisesRoot: values['promises-root'],
+  });
 
   let outcome: LinkOutcome;
   try {
