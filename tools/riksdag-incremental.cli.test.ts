@@ -212,9 +212,6 @@ function runPipeline(
 describe.each(TERM_FIXTURES)(
   'riksdag-incremental.ts --fake (real script, scratch root, no network, term $term)',
   ({ term, promiseId, watermark, docDate }) => {
-    // This spawns the real pipeline script, which itself spawns several more child node processes
-    // (score.ts, link.ts, judge-sfs.ts, apply-links.ts, ...) end to end; the default 5s test timeout
-    // is too tight under full-suite parallel load (many vitest worker processes competing for CPU).
     it('judges the law behind a prop this SAME run found, and commits only promise/freshness paths', () => {
       const root = setup({ term, promiseId, watermark, docDate });
       const result = runPipeline(root, term);
@@ -258,7 +255,7 @@ describe.each(TERM_FIXTURES)(
       // it), and nothing under tools/out/ (gitignored) was ever part of the commit.
       expect(committedPaths.some((p) => p.includes('riksdag-candidates'))).toBe(false);
       expect(committedPaths.some((p) => p.startsWith('tools/out'))).toBe(false);
-    }, 20000);
+    });
 
     it('a second run with an already-open PR label would spend nothing (checked via --dry-run text)', () => {
       // --dry-run is covered on its own merits (no root/fixtures needed) in
@@ -270,7 +267,7 @@ describe.each(TERM_FIXTURES)(
       expect(result.output).toContain('Dry run: no network call made');
       // Nothing was committed.
       expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
-    }, 20000);
+    });
 
     // Recovery (hemsida-4np.21.9): a run interrupted by the cost cap commits nothing and opens no PR,
     // exits 0 (not a CI failure), and prints a job summary with the remaining counts.
@@ -286,6 +283,6 @@ describe.each(TERM_FIXTURES)(
       // Nothing was committed: still on the original branch, no new data/ branch, no extra commit.
       expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
       expect(git(root, 'branch', '--list', 'data/riksdag-incremental-*')).toBe('');
-    }, 20000);
+    });
   },
 );

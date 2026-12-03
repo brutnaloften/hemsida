@@ -150,9 +150,12 @@ jobs:
           # A PAT (repo scope) in RIKSDAG_PR_TOKEN lets the opened PR trigger ci.yml normally; without
           # it, this falls back to the default token (see the comment above `on:`).
           GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          # Routed through env, not interpolated into the script string directly: a free-text
+          # workflow_dispatch input must never be substituted straight into a `run:` shell command.
+          TERM_INPUT: ${{ inputs.term }}
         run: |
           node --experimental-strip-types tools/riksdag-incremental.ts \
-            --term "${{ inputs.term }}" \
+            --term "$TERM_INPUT" \
             --max-cost "${{ steps.cost.outputs.max_cost_usd }}" \
             --ci-api-billing \
             ${{ inputs.dry_run && '--dry-run' || '' }}

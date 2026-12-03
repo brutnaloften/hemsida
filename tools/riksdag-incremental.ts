@@ -146,15 +146,34 @@ if (dryRun) {
   const manifestPath = defaultManifestPath(root);
   const freshnessId = `riksdag-${term}`;
   const previous = loadManifest(manifestPath).datasets[freshnessId];
+  // Checked here too (not just discovered on a real run): a term with no per-term config should
+  // fail --dry-run as loudly as a missing watermark, not pass dry-run and only blow up for real.
+  const dryRunScoreConfigPath = resolve(
+    scriptRoot,
+    `tools/score-configs/incremental-${term}-v1.json`,
+  );
+  const dryRunLinkConfigPath = resolve(
+    scriptRoot,
+    `tools/link-configs/ci-incremental-${term}-v1.json`,
+  );
+  const missingConfigs = [dryRunScoreConfigPath, dryRunLinkConfigPath].filter(
+    (p) => !existsSync(p),
+  );
   console.log(`riksdag-incremental --dry-run (term ${term}, root ${root})`);
   console.log(`1. Check for an open PR labelled "${PR_LABEL}" (gh pr list) — exit if one exists.`);
   console.log(
     '2. Restore the riksdag-text and score-cache archives (unless --skip-cache-restore).',
   );
-  if (!previous) {
+  if (missingConfigs.length > 0) {
     console.log(
-      `3. REFUSE: no "${freshnessId}" entry in ${manifestPath} yet — run the corpus-wide scoring ` +
-        'job once first. (The plan below assumes one exists.)',
+      `REFUSE: missing per-term config file(s) for "${term}": ${missingConfigs.join(', ')} — ` +
+        'add them before running the pipeline for this term (docs/riksdag-linking.md, ' +
+        '"Bootstrapping a new term").',
+    );
+  } else if (!previous) {
+    console.log(
+      `3. REFUSE: no "${freshnessId}" entry in ${manifestPath} yet — run ingest-riksdag.ts --term ` +
+        `${term} once first to bootstrap the watermark. (The plan below assumes one exists.)`,
     );
   } else {
     const since = windowStart(previous.latestPeriod);
