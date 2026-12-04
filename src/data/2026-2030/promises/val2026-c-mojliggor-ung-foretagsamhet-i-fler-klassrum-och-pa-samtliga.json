@@ -15,10 +15,28 @@
   "committee": "UbU",
   "keywords": ["Ung Företagsamhet", "UF-företag", "gymnasieprogram", "entreprenörskap"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "I november 2026 lades en departementspromemoria fram med förslag om ett förenklat skatteförfarande, så att Ung Företagsamhet och andra övningsföretag lättare kan sälja tjänster. Syftet är att öka övningsföretagandet på gymnasiet. Dokumentet gäller den delen av löftet; det visar förslag men inget beslut.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "HEB421",
+      "designation": "Ds 2026:21",
+      "title": "ds 2026 21",
+      "date": "2026-11-19",
+      "url": "https://data.riksdagen.se/dokument/HEB421.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

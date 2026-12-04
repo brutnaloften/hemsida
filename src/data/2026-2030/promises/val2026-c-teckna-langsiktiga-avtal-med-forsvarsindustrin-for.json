@@ -15,10 +15,28 @@
   "committee": "FöU",
   "keywords": ["försvarsindustrin", "långsiktiga avtal", "försvarsmateriel", "leveransprioritet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i december 2026 fram förslag om beredskapsavtal med företag. Avtalen ska förbereda uppskalning av produktionen och prioritering vid kris och krig. Utredningen gäller samhällets försörjningsberedskap brett och därmed en del av löftet. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB368",
+      "designation": "SOU 2026:68",
+      "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
+      "date": "2026-12-02",
+      "url": "https://data.riksdagen.se/dokument/HEB368.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

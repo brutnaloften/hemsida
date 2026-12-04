@@ -15,10 +15,38 @@
   "committee": "FöU",
   "keywords": ["beredskapslagring", "drivmedel", "livsmedel", "försörjningsberedskap"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för hälso- och sjukvård och social omsorg. Den föreslår lån för beredskapsinvesteringar hos Folkhälsomyndigheten och Socialstyrelsen samt medel till civilförsvar inom hälso- och sjukvården, vilket gäller medicinsk beredskapslagring. I december 2026 presenterade en statlig utredning förslag om samverkan mellan företag och stat och om beredskapsavtal för bättre försörjningsberedskap.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d11",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB368",
+      "designation": "SOU 2026:68",
+      "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
+      "date": "2026-12-02",
+      "url": "https://data.riksdagen.se/dokument/HEB368.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -15,10 +15,28 @@
   "committee": "UU",
   "keywords": ["Ukraina", "stöd till Ukraina", "utrikespolitik"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för 2027 för utgiftsområdet försvar och samhällets krisberedskap. Den innehåller ett eget anslag, \"Stöd till Ukraina\", på 40 miljarder kronor för 2027. Dokumentet visar ett förslag om fortsatt stort stöd till Ukraina, men inget beslut, och gäller stödets finansiering under 2027.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d8",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d8.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

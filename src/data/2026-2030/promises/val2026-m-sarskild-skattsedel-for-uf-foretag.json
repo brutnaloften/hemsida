@@ -15,10 +15,28 @@
   "committee": "SkU",
   "keywords": ["UF-företag", "Ung Företagsamhet", "skattsedel", "F-skatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen presenterade i november 2026 en promemoria med förslag om ett förenklat skatteförfarande, kallat ÖA-skatt och liknande F-skatt, för UF-företag och andra övningsföretag. Det motsvarar i stort den utlovade särskilda skattsedeln. Dokumentet visar förslag, inget beslut, och föreslår att reglerna börjar gälla den 1 januari 2028.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "HEB421",
+      "designation": "Ds 2026:21",
+      "title": "ds 2026 21",
+      "date": "2026-11-19",
+      "url": "https://data.riksdagen.se/dokument/HEB421.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

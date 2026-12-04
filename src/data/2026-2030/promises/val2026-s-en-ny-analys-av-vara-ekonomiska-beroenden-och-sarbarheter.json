@@ -15,10 +15,28 @@
   "committee": "NU",
   "keywords": ["ekonomiska", "beroenden", "sårbarheter", "analys"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från december 2026 har behandlat arbetet med försörjningsberedskap. Den tar upp försörjningsanalyser, en nationell strategi för försörjningsberedskap och beroenden i hamnar och produktion. Dokumentet gäller alltså en del av löftet, nämligen beroenden och sårbarheter inom försörjningsberedskapen.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB368",
+      "designation": "SOU 2026:68",
+      "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
+      "date": "2026-12-02",
+      "url": "https://data.riksdagen.se/dokument/HEB368.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }
