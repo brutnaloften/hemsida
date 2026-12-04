@@ -218,13 +218,27 @@ describe('judges', () => {
     expect(r.cost_usd).toBeCloseTo(0.03);
   });
 
-  it('parses an api response from the forced tool call', () => {
+  it('parses an api response that calls the judgement tool', () => {
     const r = parseApiJudgement({
       content: [{ type: 'text' }, { type: 'tool_use', name: 'judgement', input: good }],
       usage: { ...usage, cache_read_input_tokens: 10, cache_creation_input_tokens: null },
     });
     expect(r).toEqual({ judgement: good, tokens: 18 });
-    expect(() => parseApiJudgement({ content: [], usage })).toThrow(/no valid judgement/);
+    expect(() =>
+      parseApiJudgement({
+        content: [{ type: 'tool_use', name: 'judgement', input: { label: 'maybe' } }],
+        usage,
+      }),
+    ).toThrow(/no valid judgement/);
+  });
+
+  it('raises a clear error when the model replies without calling the judgement tool (tool_choice is auto)', () => {
+    expect(() => parseApiJudgement({ content: [], usage })).toThrow(
+      /did not call the `judgement` tool/,
+    );
+    expect(() => parseApiJudgement({ content: [{ type: 'text' }], usage })).toThrow(
+      /did not call the `judgement` tool/,
+    );
   });
 
   it('computes cost from real usage at the per-model price when a model is given', () => {
@@ -262,6 +276,36 @@ describe('judges', () => {
     expect(res.judgement).toEqual(good);
     expect(res.tokens).toBe(15);
     expect(res.cost_usd).toBeCloseTo((10 * 0.1 + 5 * 0.5) / 1e6);
+  });
+
+  it('createApiJudge uses tool_choice auto with a strict tool and instructs the model to always call it', async () => {
+    let capturedRequest: Record<string, unknown> | undefined;
+    const create = async (req: Record<string, unknown>) => {
+      capturedRequest = req;
+      return {
+        content: [{ type: 'tool_use', name: 'judgement', input: good }],
+        usage: { input_tokens: 1, output_tokens: 1 },
+      };
+    };
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiJudge('claude-haiku-5-5', stub);
+    await judge.judge({ instructions: 'x', promise, evidence: 'e' });
+    expect(capturedRequest?.tool_choice).toEqual({ type: 'auto' });
+    const tools = capturedRequest?.tools as Array<{ name: string; strict?: boolean }>;
+    expect(tools[0]?.strict).toBe(true);
+    expect(capturedRequest?.system).toMatch(/always call/i);
+  });
+
+  it('createApiJudge raises a clear error when the model does not call the judgement tool', async () => {
+    const create = async () => ({
+      content: [{ type: 'text', text: 'I am not calling a tool.' }],
+      usage: { input_tokens: 1, output_tokens: 1 },
+    });
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiJudge('claude-haiku-5-5', stub);
+    await expect(judge.judge({ instructions: 'x', promise, evidence: 'e' })).rejects.toThrow(
+      /did not call the `judgement` tool/,
+    );
   });
 });
 

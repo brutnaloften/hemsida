@@ -605,7 +605,12 @@ export function createClaudeReasoningJudge(model: string): ReasoningJudge {
   };
 }
 
-/** Pull the reasoning text out of a Messages API response forced to call the `reasoning` tool. */
+/**
+ * Pull the reasoning text out of a Messages API response. `tool_choice` is `auto` (forcing a tool call
+ * is no longer supported on current models), so the model is not guaranteed to call `reasoning` — the
+ * prompt instructs it to, but a response with no matching `tool_use` block is possible and must fail
+ * clearly rather than parse `undefined` into a confusing zod error.
+ */
 export function parseApiReasoning(
   message: {
     content: Array<{ type: string; name?: string; input?: unknown }>;
@@ -619,7 +624,14 @@ export function parseApiReasoning(
   model: string,
 ): ReasoningJudgeResult {
   const block = message.content.find((b) => b.type === 'tool_use' && b.name === 'reasoning');
-  const parsed = reasoningSchema.safeParse(block?.input);
+  if (!block) {
+    // The response was still billed for its real usage even though no tool was called.
+    throw new InvalidReasoningOutput(
+      'api: the model did not call the `reasoning` tool (no matching tool_use block in the response)',
+      costUsdFromUsage(model, message.usage),
+    );
+  }
+  const parsed = reasoningSchema.safeParse(block.input);
   if (!parsed.success) {
     // The response was still billed for its real usage even though the tool call didn't parse.
     throw new InvalidReasoningOutput(
@@ -643,15 +655,16 @@ export function createApiReasoningJudge(model: string, client?: Anthropic): Reas
       const response = await (client ??= createClient()).messages.create({
         model,
         max_tokens: 1024,
-        system: instructions,
+        system: `${instructions}\n\nAlways call the \`reasoning\` tool with your answer; never reply with plain text.`,
         tools: [
           {
             name: 'reasoning',
             description: 'Record the written reasoning text for this verdict.',
             input_schema: REASONING_JSON_SCHEMA as unknown as Anthropic.Tool.InputSchema,
+            strict: true,
           },
         ],
-        tool_choice: { type: 'tool', name: 'reasoning' },
+        tool_choice: { type: 'auto' },
         messages: [{ role: 'user', content: prompt }],
       });
       return parseApiReasoning(response, model);

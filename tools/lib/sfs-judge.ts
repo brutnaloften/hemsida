@@ -476,7 +476,12 @@ export function createClaudeCoverageJudge(model: string): CoverageJudge {
   };
 }
 
-/** Pull the coverage judgement out of a Messages API response that was forced to call the `coverage` tool. */
+/**
+ * Pull the coverage judgement out of a Messages API response. `tool_choice` is `auto` (forcing a tool
+ * call is no longer supported on current models), so the model is not guaranteed to call `coverage` —
+ * the prompt instructs it to, but a response with no matching `tool_use` block is possible and must
+ * fail clearly rather than parse `undefined` into a confusing zod error.
+ */
 export function parseApiCoverage(
   message: {
     content: Array<{ type: string; name?: string; input?: unknown }>;
@@ -490,7 +495,12 @@ export function parseApiCoverage(
   model: string,
 ): JudgeResult {
   const block = message.content.find((b) => b.type === 'tool_use' && b.name === 'coverage');
-  const parsed = coverageSchema.safeParse(block?.input);
+  if (!block) {
+    throw new Error(
+      'api: the model did not call the `coverage` tool (no matching tool_use block in the response)',
+    );
+  }
+  const parsed = coverageSchema.safeParse(block.input);
   if (!parsed.success) {
     throw new Error(`api: no valid coverage judgement in the response: ${parsed.error.message}`);
   }
@@ -515,15 +525,16 @@ export function createApiCoverageJudge(model: string, client?: Anthropic): Cover
       const response = await (client ??= createClient()).messages.create({
         model,
         max_tokens: 1024,
-        system: instructions,
+        system: `${instructions}\n\nAlways call the \`coverage\` tool with your answer; never reply with plain text.`,
         tools: [
           {
             name: 'coverage',
             description: 'Record the coverage judgement of this promise/law pair.',
             input_schema: COVERAGE_JSON_SCHEMA as unknown as Anthropic.Tool.InputSchema,
+            strict: true,
           },
         ],
-        tool_choice: { type: 'tool', name: 'coverage' },
+        tool_choice: { type: 'auto' },
         messages: [{ role: 'user', content: prompt }],
       });
       return parseApiCoverage(response, model);
