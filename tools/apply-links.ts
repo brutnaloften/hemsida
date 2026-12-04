@@ -50,7 +50,7 @@ import {
 } from './lib/apply-links.ts';
 import { dirOverridesSchema } from './lib/dir-overrides.ts';
 import { CONFIDENCES } from './lib/link/config.ts';
-import { addDecisions } from './lib/decided-by.ts';
+import { addDecisions, isBetDecided } from './lib/decided-by.ts';
 import { SFS_JUDGE_TEMPLATE_VERSION, SFS_RECHECK_TEMPLATE_VERSION } from './lib/sfs-judge.ts';
 import { loadJson, writeJson } from './lib/json.ts';
 import { defaultStorePath } from './lib/riksdag-ingest.ts';
@@ -148,15 +148,20 @@ const docs = new Map(
   Object.values(store.documents).map((d) => [d.dok_id, { ...d, text: d.text?.slice(0, 600) }]),
 );
 
-// prop -> deciding betänkanden, from the betänkanden's own references in the fetched XML.
+// prop -> deciding betänkanden, from the betänkanden's own references in the fetched XML. Also,
+// which of those betänkanden have an actual recorded decision (hemsida-itie): the "Riksdagen har
+// fattat beslut" claim must not be made for a betänkande that is still only planned.
 const decidedBy = new Map<string, string[]>();
+const decidedBets = new Set<string>();
 const textDir = resolve(root, 'tools/out/riksdag-text');
 for (const d of Object.values(store.documents)) {
   if (d.doktyp !== 'bet') continue;
   try {
-    addDecisions(decidedBy, d.dok_id, readFileSync(resolve(textDir, `${d.dok_id}.xml`), 'utf-8'));
+    const xml = readFileSync(resolve(textDir, `${d.dok_id}.xml`), 'utf-8');
+    addDecisions(decidedBy, d.dok_id, xml);
+    if (isBetDecided(xml)) decidedBets.add(d.dok_id);
   } catch (e) {
-    // no fetched XML for this document: no decision link from it
+    // no fetched XML for this document: no decision link from it, and not known to be decided
     if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
   }
 }
@@ -291,6 +296,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         rejectedBy.get(id) ?? new Set(),
         dirOverrides,
         incrementalMinConfidence,
+        decidedBets,
       )
     : applyLinks(
         promise,
@@ -301,6 +307,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         sfs,
         rejectedBy.get(id) ?? new Set(),
         dirOverrides,
+        decidedBets,
       );
   if (!applied) continue;
   if (!values['allow-downgrade'] && isDowngrade(promise.verdict.value, applied.verdict.value)) {

@@ -40,6 +40,14 @@
  *    `unassessed`;
  *  - the betänkande that decided a linked proposition (from `decidedBy`, derived from the
  *    betänkande's own references, see decided-by.ts) is added as evidence with stage definitive;
+ *  - a betänkande only counts as an actual Riksdag decision (the "Riksdagen har fattat beslut i ..."
+ *    sentence) when `decidedBets` says so (from `isBetDecided`, decided-by.ts: a real `beslutdatumtid`
+ *    or `rdbeslut` dokuppgift field on the betänkande's own XML, not its `dokumentstatus` status
+ *    string, which is not reliable for this -- hemsida-itie). `decidedBets` is optional so existing
+ *    callers and tests that only pass a pair's `stage: 'definitive'` keep working: when omitted,
+ *    every such pair is still assumed decided, as before. The evidence entry for an undecided
+ *    betänkande is kept (it genuinely shows the process under way), only the "fattat beslut" claim
+ *    is withheld until it is actually true;
  *  - eligible promises are `unassessed` ones (existing Riksdag evidence stays, new documents are merged
  *    in by dok_id; one that already has a dir/sou/ds/prop is treated as curated and skipped) and ones
  *    whose verdict is tagged `assessedBy: 'ai'`, which are recomputed (their Riksdag evidence is
@@ -525,6 +533,8 @@ export function applyLinks(
   sfs?: SfsInput,
   rejected: ReadonlySet<string> = new Set(),
   dirOverrides: readonly DirOverride[] = [],
+  /** Bet dok_ids with a real recorded decision (`isBetDecided`). Omitted = assume all are decided. */
+  decidedBets?: ReadonlySet<string>,
 ): Applied | null {
   const pairs = withDirOverrides(promise, rawPairs, docs, dirOverrides);
   // Budget promises are judged by the budget flow (anslag and macro data), never by link evidence.
@@ -703,7 +713,12 @@ export function applyLinks(
   const value = outcome ? outcome.value : 'in_progress';
   if (rerunAi && sameEvidence && sameSfs && promise.verdict.value === value) return null;
 
-  const decided = entries.filter((e) => e.doc.doktyp === 'bet' && e.pair.stage === 'definitive');
+  const decided = entries.filter(
+    (e) =>
+      e.doc.doktyp === 'bet' &&
+      e.pair.stage === 'definitive' &&
+      (decidedBets === undefined || decidedBets.has(e.doc.dok_id)),
+  );
   const full = planning.some((e) => e.pair.label === 'match');
   const list = (xs: typeof entries) =>
     xs.map((e) => `${designationOf(e.doc)} (${e.doc.titel})`).join('; ');
@@ -1039,6 +1054,7 @@ export function applyLinksIncremental(
   rejected: ReadonlySet<string> = new Set(),
   dirOverrides: readonly DirOverride[] = [],
   minConfidence: JudgedPair['confidence'] = 'low',
+  decidedBets?: ReadonlySet<string>,
 ): Applied | null {
   const baselinePairs = synthesizeBaselinePairs(promise, docs, minConfidence);
   const pairs = [...baselinePairs, ...rawPairs];
@@ -1057,6 +1073,7 @@ export function applyLinksIncremental(
     combinedSfs,
     rejected,
     dirOverrides,
+    decidedBets,
   );
   if (!result) return null;
   const evidence = reconcileCommittedRiksdagEvidence(promise, result.evidence, docs, rejected);

@@ -210,6 +210,41 @@ describe('applyLinks', () => {
     expect(none?.verdict.value ?? 'unassessed').toBe('unassessed');
   });
 
+  it('does not claim a decision for a betänkande not confirmed as decided (hemsida-itie)', () => {
+    // A bet with stage "definitive" (e.g. the judge's own classification, or the forced stage on
+    // a deciding bet) is still shown as evidence, but the "Riksdagen har fattat beslut" sentence
+    // only appears once `decidedBets` confirms it from the bet's own recorded decision fields.
+    const notDecided = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      docs,
+      '2026-11-10',
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      new Set(), // decidedBets: nothing confirmed decided
+    )!;
+    expect(notDecided.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+    expect(notDecided.verdict.reasoning).not.toContain('Riksdagen har');
+    expect(notDecided.verdict.reasoning).not.toContain('fattat beslut');
+
+    const decided = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      docs,
+      '2026-11-10',
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      new Set(['B1']),
+    )!;
+    expect(decided.verdict.reasoning).toContain(
+      'Riksdagen har även fattat beslut i Bet. 2025/26:SoU18',
+    );
+  });
+
   it('does not add deciding bets for budget propositions or bills with many of them', () => {
     const budget = doc('P0', 'prop', '2024-09-20', '1');
     const all = new Map(docs).set('P0', budget);
