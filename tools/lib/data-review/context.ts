@@ -54,13 +54,16 @@ const DECISION_CLAIM =
  * descriptive sentence, not one that itself makes an absence or decision claim — restricting
  * numbers to flagged sentences the way words are (code review round 2 on this bead) silently
  * dropped exactly the case this builder exists to catch. */
-const NUMBER_STEM = /\d+(?:\s\d{3})+|\d+,\d+|\d+/g;
-// A space-separated CONTINUATION group must be exactly 3 digits (standard Swedish thousands
-// grouping, "445" in "1 445 000"), not an arbitrary digit count: without that constraint, "2027 1
-// 445" (a year immediately followed by an unrelated amount, which happens whenever a decision
-// date and an amount sit in the same sentence) joined into one unmatchable "20271445" stem (code
-// review round 4). A real thousands group is never 1, 2 or 4+ digits, so this does not reject any
-// genuine Swedish-notation amount.
+const NUMBER_STEM = /\b\d{1,3}(?:\s\d{3})+\b|\d+,\d+|\d+/g;
+// The FIRST group of a space-grouped number is bounded to 1-3 digits (`\b\d{1,3}`, word-boundary
+// anchored) and every CONTINUATION group must be exactly 3 digits (standard Swedish thousands
+// grouping, "445"/"000" in "1 445 000"): without the 1-3 bound on the first group, "2027 1 445"
+// (a year immediately followed by an unrelated amount, which happens whenever a decision date and
+// an amount sit in the same sentence) could still join into one token, and a stricter 3-digit-only
+// first group would instead have missed a genuine short amount like "1 445" (round 4's own fix,
+// `\d+(?:\s\d{3})+`, still merged "2027 445 000" into one "2027445000" stem — the 1-3 bound here
+// closes that gap, round 5). A real Swedish thousands group is never 1, 2 or 4+ digits past the
+// first, so this never rejects a genuine amount.
 
 /** A number shaped exactly like a plausible year (1900-2099) with no separators -- "2026",
  * "2027" -- is dropped from the stem set entirely (code review round 3): nearly every paragraph
@@ -126,12 +129,25 @@ const STOPWORDS = new Set([
   'visar',
   'förslag',
   'förslaget',
+  'förslagen',
   'gäller',
   'särskilt',
   'riksdagen',
+  'riksdagens',
   'regeringen',
+  'regeringens',
   'propositionen',
+  'propositionens',
   'budgetpropositionen',
+  // Common Swedish function words that are short enough, and frequent enough across any budget
+  // document, to swamp the ranking as badly as a year number does (code review round 5 on this
+  // bead: the reviewer checked every flagged sentence's word stems against the real fixtures and
+  // found "till" alone matches 34% of all real paragraphs; "inga"/"ingen" each match ~550 because
+  // they are substrings of common "-ningar"/"-ningen" word endings).
+  'till',
+  'inga',
+  'ingen',
+  'inget',
   'november',
   'december',
   'januari',
@@ -155,6 +171,8 @@ const STOPWORDS = new Set([
   'diskuteras',
   'innehålls',
   'beslut',
+  'beslutet',
+  'besluten',
   'beslutade',
   'fattade',
   'biföll',
@@ -406,8 +424,8 @@ export function buildReviewContext(input: BuildReviewContextInput): ReviewContex
 
   const evidenceDiff = diffEvidence(base?.evidence, head.evidence);
   const newDocs = newRiksdagEvidence(evidenceDiff);
-  // Every stem is run through `toSearchStem` (digit normalization for a number, a short prefix
-  // for a word) before matching; a result shorter than 3 characters (e.g. "1,5" -> "15") is
+  // Every stem is run through `toSearchStem` (digit normalization for a number, a bounded suffix
+  // trim for a word) before matching; a result shorter than 3 characters (e.g. "1,5" -> "15") is
   // dropped, the same floor `cleanStems` already applies to the un-normalized stems. Paragraphs
   // also go through `normalizeDigits`, so a number stem matches regardless of which thousands/
   // decimal notation either side used; a map back from the normalized paragraph to its ORIGINAL

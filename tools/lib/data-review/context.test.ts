@@ -239,6 +239,19 @@ describe('reasoningStems', () => {
     expect(stems).not.toContain('beslut');
     expect(stems).not.toContain('riksdagen');
     expect(stems).not.toContain('fattade');
+    // "till" is common enough on its own (round 5: 34% of real paragraphs in a real fixture) to
+    // swamp the ranking just like a year number does.
+    expect(stems).not.toContain('till');
+  });
+
+  it('excludes "inga", "ingen" and "inget" (round 5: each matches ~550 real paragraphs as a substring of "-ningar"/"-ningen" word endings)', () => {
+    const stems = reasoningStems(
+      'Skogsskyddet nämns inte, och inga eller inget av detta finns, ingen del kvarstår.',
+    );
+    expect(stems).not.toContain('inga');
+    expect(stems).not.toContain('ingen');
+    expect(stems).not.toContain('inget');
+    expect(stems).toContain('skogsskyddet');
   });
 
   it('picks words from a decision-claim sentence', () => {
@@ -351,7 +364,7 @@ Utskottet konstaterar att frågan om skydd av urskogar har behandlats i ett anna
     expect(passages.length).toBeGreaterThan(0);
     expect(passages.length).toBeLessThanOrEqual(DEFAULT_PASSAGES_PER_DOC);
     // The real document says "urskog" (singular); the reasoning says "urskogar" (plural) — this is
-    // the exact inflection mismatch the prefix-matching fix (`toSearchStem`) exists to bridge.
+    // the exact inflection mismatch the suffix-trim fix (`toSearchStem`) exists to bridge.
     expect(passages.some((p) => p.text.toLowerCase().includes('urskog'))).toBe(true);
   });
 
@@ -419,6 +432,50 @@ Utskottet konstaterar att frågan om skydd av urskogar har behandlats i ett anna
     const ctx = buildReviewContext(input({ head, rawTextByDokId: { HE031d25: raw } }));
     const passages = ctx.documents[0]!.passages;
     expect(passages.some((p) => p.text.includes('1 445'))).toBe(true);
+  });
+
+  it('does not merge a year and a following 3-digit-first-group amount into one unmatchable stem', () => {
+    // Round 4's own fix (one continuation group must be exactly 3 digits) still merged "2027 445
+    // 000" into one "2027445000" blob, because nothing bounded the FIRST group's length: a 4-digit
+    // year followed by a 3-digit continuation group still matched the old pattern entirely. The
+    // first group is now bounded to 1-3 digits (a real Swedish thousands group's first group is
+    // never 4+ digits), so the year and the amount stay separate tokens.
+    const raw = readFileSync(resolve(FIXTURES_DIR, 'HE031d25.xml'), 'utf8');
+    const newDoc = riksdagEvidence({ kind: 'prop', dok_id: 'HE031d25' });
+    const head = promise({
+      evidence: [newDoc],
+      verdict: {
+        value: 'in_progress',
+        reasoning: 'Riksdagen fattade beslut 2027 445 000 om satsningen.',
+        date: '2026-12-04',
+        history: [],
+      },
+    });
+    const ctx = buildReviewContext(input({ head, rawTextByDokId: { HE031d25: raw } }));
+    const passages = ctx.documents[0]!.passages;
+    expect(passages.some((p) => p.text.includes('1 445 000'))).toBe(true);
+  });
+
+  it('returns NO passages for a true absence claim that also uses "till"/"inga"/"inget" (round 5: these function words alone matched hundreds of real paragraphs)', () => {
+    // Isolates exactly the round-5 fix: every word here besides the claim's own subject
+    // ("skogsskyddet", genuinely absent from the real document) is a stopword, including "till",
+    // "inga" and "inget" — before round 5 these three alone were common enough (the reviewer found
+    // "till" in 34% of real paragraphs) to make this return spurious passages regardless of what
+    // the claim is actually about.
+    const raw = readFileSync(resolve(FIXTURES_DIR, 'HE031d22.xml'), 'utf8');
+    const newDoc = riksdagEvidence({ kind: 'prop', dok_id: 'HE031d22' });
+    const head = promise({
+      evidence: [newDoc],
+      verdict: {
+        value: 'in_progress',
+        reasoning:
+          'Skogsskyddet nämns inte i propositionen. Det gäller inte till någon del, och inga eller inget av detta finns.',
+        date: '2026-12-04',
+        history: [],
+      },
+    });
+    const ctx = buildReviewContext(input({ head, rawTextByDokId: { HE031d22: raw } }));
+    expect(ctx.documents[0]!.passages).toEqual([]);
   });
 
   it('cuts the tier-1 extract to maxCharsPerDoc', () => {
