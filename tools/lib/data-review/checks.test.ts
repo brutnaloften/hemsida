@@ -73,24 +73,31 @@ function reference(over: Partial<RiksdagReference> & { ref_dok_id: string }): Ri
 }
 
 /**
- * `decided: true` adds the real decision signals (docs/riksdag-api.md, dokuppgift/dokaktivitet):
- * an `rdbeslut` note and a `BES`/`inträffat` activity. A `status` string like `Klar` or
- * `Webbpublicering` alone is NOT a decision signal — it just means the document text is
- * published, which can happen before a vote (checks.ts's isDecided ignores `status` entirely).
+ * `decided: true` adds the one real decision signal `checks.ts`'s `isDecided` trusts (same signal
+ * as `tools/lib/decided-by.ts`'s `isBetDecided`): an `rdbeslut` dokuppgift note with non-empty
+ * text. `notes`/`activities` let a test supply other, untrusted signals directly (`beslutdatumtid`,
+ * a `BES` activity) to prove they do NOT count on their own. A `status` string like `Klar` or
+ * `Webbpublicering` is never a decision signal either — it just means the document text is
+ * published, which can happen before a vote.
  */
 function docStatus(
   doc: RiksdagDocument,
-  options: { references?: readonly RiksdagReference[]; decided?: boolean } = {},
+  options: {
+    references?: readonly RiksdagReference[];
+    decided?: boolean;
+    notes?: DocumentStatus['notes'];
+    activities?: DocumentStatus['activities'];
+  } = {},
 ): DocumentStatus {
-  const { references = [], decided = false } = options;
+  const { references = [], decided = false, notes = [], activities = [] } = options;
   return {
     document: doc,
     references: [...references],
     committeeProposals: [],
-    activities: decided
-      ? [{ kod: 'BES', namn: 'Beslut', datum: doc.datum, status: 'inträffat', ordning: '1' }]
-      : [],
-    notes: decided ? [{ kod: 'rdbeslut', text: 'Kammaren biföll utskottets förslag.' }] : [],
+    activities: [...activities],
+    notes: decided
+      ? [...notes, { kod: 'rdbeslut', text: 'Kammaren biföll utskottets förslag.' }]
+      : [...notes],
   };
 }
 
@@ -222,6 +229,31 @@ describe('planned_not_decided', () => {
         (f) => f.category === 'planned_not_decided',
       ),
     ).toHaveLength(0);
+  });
+
+  // Code-reviewer round 2 on PR #329: `beslutdatumtid` looks like the obvious decision signal (it
+  // is literally the decision date/time) but a live-cache check found it can be recorded several
+  // days before the actual vote, and a BES activity marked `inträffat` was separately found with
+  // no `rdbeslut` (HD01UU5) — neither is trusted on its own (same reasoning as
+  // tools/lib/decided-by.ts's isBetDecided, which keys on rdbeslut only).
+  it('still hard-flags a bet with only beslutdatumtid and a completed BES activity', () => {
+    const head = promise({
+      evidence: [
+        riksdagEvidence({ kind: 'bet', dok_id: 'HE01NU7', designation: 'Bet. 2026/27:NU7' }),
+      ],
+    });
+    const docMeta: DocMeta = {
+      HE01NU7: docStatus(document({ dok_id: 'HE01NU7', status: 'Klar' }), {
+        notes: [{ kod: 'beslutdatumtid', text: '2026-12-16 09:00' }],
+        activities: [
+          { kod: 'BES', namn: 'Beslut', datum: '2026-12-16', status: 'inträffat', ordning: '1' },
+        ],
+      }),
+    };
+    const findings = runPreflight(preflight({ head, docMeta }));
+    expect(findings).toContainEqual(
+      expect.objectContaining({ category: 'planned_not_decided', severity: 'hard' }),
+    );
   });
 
   it('attention-flags a new bet with no live status given', () => {

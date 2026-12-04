@@ -49,16 +49,17 @@ function isNewPromotion(base: PromiseRecord | undefined, head: PromiseRecord): b
 }
 
 /**
- * Whether a cited document has actually been decided, from the real dokuppgift/dokaktivitet
- * signals (docs/riksdag-api.md): an `rdbeslut`/`beslutdatumtid` note, or a `BES` activity that has
- * happened (`inträffat`). Deliberately ignores `document.status` — a bet printed but not yet voted
- * on can carry `Webbpublicering` or even `Klar` while still undecided (PR #326's NU7, decision
- * scheduled 2026-12-16, will hit exactly this window soon).
+ * Whether a cited bet has actually been decided: a `dokuppgift` entry with `kod` `rdbeslut` and
+ * non-empty `text` (docs/riksdag-api.md; same signal as `tools/lib/decided-by.ts`'s
+ * `isBetDecided`, used by apply-links.ts — kept in sync deliberately, see hemsida-itie). No other
+ * signal is trusted: `document.status` is not one lifecycle per doktyp, so a bet printed but not
+ * yet voted on can carry `Webbpublicering` or even `Klar` while still undecided (PR #326's NU7,
+ * decision scheduled 2026-12-16, will hit exactly this window soon); `beslutdatumtid` looks like
+ * the obvious signal but can be recorded several days before the actual vote; a `BES` dokaktivitet
+ * marked `inträffat` was also found recorded with no `rdbeslut` on a live-cache check (HD01UU5).
  */
 function isDecided(meta: DocumentStatus): boolean {
-  if (meta.notes.some((n) => n.kod === 'beslutdatumtid' || n.kod === 'rdbeslut')) return true;
-  if (meta.activities.some((a) => a.kod === 'BES' && a.status === 'inträffat')) return true;
-  return false;
+  return meta.notes.some((n) => n.kod === 'rdbeslut' && n.text.trim() !== '');
 }
 
 /** The riksdag evidence entries on `head` whose `dok_id` is not already on `base` (or `base` is absent). */
@@ -133,7 +134,7 @@ function checkPlannedNotDecided(
         category: 'planned_not_decided',
         severity: 'hard',
         designation: e.designation,
-        detail: `new bet evidence ${e.designation} (${e.dok_id}) has no decision signal in its live dokumentstatus (no rdbeslut/beslutdatumtid note, no completed BES activity) — not yet decided`,
+        detail: `new bet evidence ${e.designation} (${e.dok_id}) has no rdbeslut note in its live dokumentstatus — not yet decided`,
       });
     }
   }
@@ -310,8 +311,11 @@ function checkFalseAbsenceClaim(head: PromiseRecord): Finding[] {
  * or `partially_fulfilled`, because a partial link run must not silently demote an already-settled
  * verdict), this check also needs to catch a silent `in_progress -> unassessed`/`no_evidence`
  * demotion — not a concern for apply-links' own guard, but exactly the kind of surprise D-7 wants
- * escalated here. `broken`, `unfulfilled`, `abandoned`, `not_assessable` and `expired` are outside
- * this ladder; they are covered by `REGRESSED_VERDICTS` below instead.
+ * escalated here. `broken`, `unfulfilled` and `abandoned` are outside this ladder; they are
+ * covered by `REGRESSED_VERDICTS` below instead (any move TO one of them is always flagged,
+ * regardless of `base`). A move to `not_assessable` or `expired` is caught by neither: the
+ * pipeline never sets either today (`expired` is term-end-sweep only, `assessedBy: 'ai'`), so this
+ * is a known, low-priority gap rather than a deliberate exclusion.
  */
 const PROGRESS_RANK: Readonly<Record<string, number>> = {
   unassessed: 0,
