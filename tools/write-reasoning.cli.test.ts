@@ -204,3 +204,96 @@ describe('write-reasoning.ts CLI --summary-out / --ci-api-billing gate', () => {
     expect(summary.sent).toBe(0);
   });
 });
+
+// hemsida-hmf2 (review round 3): a focused, fully isolated (`--judge fake --root <scratch>`, no
+// real repo files touched) test of `--skipped-out` itself — the one promise whose job the fake
+// judge is made to always reject (`FAKE_REASONING_FORCE_INVALID`) must be the ONLY id this writes,
+// never the one that succeeds, proving `--skipped-out` reports exactly what is still on the
+// placeholder rather than, say, every id this invocation was given.
+describe('write-reasoning.ts CLI --skipped-out', () => {
+  const term = '2022-2026';
+  const OK_ID = 'tido-skipped-out-ok';
+  const STUCK_ID = 'tido-skipped-out-stuck';
+
+  function setupScratchRoot(): { scratchRoot: string; runName: string } {
+    const scratchRoot = mkdtempSync(join(tmpdir(), 'write-reasoning-skipped-out-'));
+    cleanups.push(() => rmSync(scratchRoot, { recursive: true, force: true }));
+    const runName = `cli-test-${randomUUID()}`;
+    mkdirSync(join(scratchRoot, 'tools/out/link-runs', runName), { recursive: true });
+    writeFileSync(join(scratchRoot, 'tools/out/link-runs', runName, 'results.json'), '[]');
+    const promisesDir = join(scratchRoot, 'src/data', term, 'promises');
+    mkdirSync(promisesDir, { recursive: true });
+    const write = (id: string, description: string) =>
+      writeFileSync(
+        join(promisesDir, `${id}.json`),
+        JSON.stringify({
+          id,
+          term,
+          title: 'Ett löfte',
+          description,
+          source: { id: 'tidoavtalet' },
+          parties: ['M'],
+          roles: { M: 'government' },
+          type: 'legislative',
+          area: 'Arbetsmarknad',
+          verdict: {
+            value: 'in_progress',
+            assessedBy: 'ai',
+            reasoning:
+              'Ett dokument i riksdagens register visar att åtgärden pågår: Prop. 2026/27:9.',
+            date: '2026-06-01',
+          },
+          evidence: [
+            {
+              kind: 'prop',
+              dok_id: `${id}-DOC`,
+              designation: 'Prop. 2026/27:9',
+              title: 'En proposition',
+              date: '2026-05-01',
+              url: `https://data.riksdagen.se/dokument/${id}-DOC.html`,
+              relevance: 'full',
+              note: null,
+            },
+          ],
+        }),
+      );
+    write(OK_ID, 'Ett vanligt löfte som den fejkade domaren kan skriva en giltig text för.');
+    write(STUCK_ID, 'FAKE_REASONING_FORCE_INVALID: ett löfte vars text alltid underkänns.');
+    return { scratchRoot, runName };
+  }
+
+  it('writes exactly the always-rejected id, never the one the fake judge resolves', () => {
+    const { scratchRoot, runName } = setupScratchRoot();
+    const { path: summaryOut } = tmpSummaryPath();
+    const { dir } = tmpSummaryPath();
+    const skippedOut = join(dir, 'skipped.json');
+    const result = run([
+      '--run',
+      runName,
+      '--term',
+      term,
+      '--id-prefix',
+      'tido-skipped-out-',
+      '--judge',
+      'fake',
+      '--root',
+      scratchRoot,
+      '--summary-out',
+      summaryOut,
+      '--skipped-out',
+      skippedOut,
+    ]);
+    expect(result.status, result.stdout + result.stderr).toBe(0);
+    const summary = readSummary(summaryOut);
+    expect(summary.status).toBe('incomplete');
+
+    const skipped = JSON.parse(readFileSync(skippedOut, 'utf8')) as string[];
+    expect(skipped).toEqual([STUCK_ID]);
+
+    // The resolved one really did get real prose written to its promise file, under the scratch root.
+    const ok = JSON.parse(
+      readFileSync(join(scratchRoot, `src/data/${term}/promises/${OK_ID}.json`), 'utf8'),
+    ) as { verdict: { reasoning: string } };
+    expect(ok.verdict.reasoning).toContain('Regeringen har arbetat vidare');
+  });
+});

@@ -615,13 +615,21 @@ describe('riksdag-incremental.ts --fake: link-pairs ending budget_exceeded with 
 describe('riksdag-incremental.ts --fake: write-reasoning ending incomplete with a partial judgement', () => {
   const { term, promiseId, watermark, docDate } = TERM_FIXTURES[0]!;
   const STRAGGLER_ID = 'tido-straggler';
+  const RESOLVED_STRAGGLER_ID = 'tido-straggler-resolved';
 
   it(
     'keeps the forced-invalid straggler on its placeholder, writes real reasoning for the touched ' +
-      'promise, still commits both files, exits 0 with a warning',
+      'promise and the OTHER (resolvable) straggler, still commits, and rewrites reasoning-pending.json ' +
+      'to drop the resolved straggler while keeping the still-failing one',
     () => {
       const root = setup({ term, promiseId, watermark, docDate });
       addStraggler(root, term, STRAGGLER_ID, { forceInvalid: true });
+      // A SECOND straggler from an earlier run that this run's fake judge WILL resolve (no
+      // forceInvalid) — review round 3's gap: every existing test only ever grew
+      // reasoning-pending.json, so a mutation that made it grow-only (never drop a resolved id) still
+      // passed all of them. This promise must disappear from the file once write-reasoning succeeds.
+      addStraggler(root, term, RESOLVED_STRAGGLER_ID, {});
+
       const result = runPipeline(root, term, ['--max-cost', '5']);
       expect(result.status, result.output).toBe(0);
       expect(result.output).toMatch(
@@ -640,10 +648,12 @@ describe('riksdag-incremental.ts --fake: write-reasoning ending incomplete with 
       const committedPaths = git(root, 'diff', '--name-only', 'HEAD', dataBranch)
         .split('\n')
         .filter(Boolean);
-      // apply-links always writes the straggler's evidence-derived placeholder unchanged, so only the
-      // promise write-reasoning actually TOUCHED (the normally-linked one) is a real diff — the
-      // straggler's own file content was never modified (its text stayed the placeholder).
+      // apply-links always writes the still-failing straggler's evidence-derived placeholder
+      // unchanged, so only the promises write-reasoning actually REPLACED the reasoning of (the
+      // normally-linked one, plus the resolved straggler) are a real diff.
       expect(committedPaths).toContain(`src/data/${term}/promises/${promiseId}.json`);
+      expect(committedPaths).toContain(`src/data/${term}/promises/${RESOLVED_STRAGGLER_ID}.json`);
+      expect(committedPaths).toContain(`src/data/${term}/reasoning-pending.json`);
 
       const touched = JSON.parse(
         git(root, 'show', `${dataBranch}:src/data/${term}/promises/${promiseId}.json`),
@@ -651,12 +661,24 @@ describe('riksdag-incremental.ts --fake: write-reasoning ending incomplete with 
       // Real prose from the fake judge, not apply-links' designation-listing placeholder.
       expect(touched.verdict.reasoning).toContain('Regeringen har arbetat vidare');
 
+      const resolvedStraggler = JSON.parse(
+        git(root, 'show', `${dataBranch}:src/data/${term}/promises/${RESOLVED_STRAGGLER_ID}.json`),
+      ) as { verdict: { reasoning: string } };
+      expect(resolvedStraggler.verdict.reasoning).toContain('Regeringen har arbetat vidare');
+
       const straggler = JSON.parse(
         readFileSync(join(root, `src/data/${term}/promises/${STRAGGLER_ID}.json`), 'utf8'),
       ) as { verdict: { reasoning: string } };
       // Gave up after 4 rejected attempts: the placeholder (naming its own designation) stays exactly
       // as `addStraggler` wrote it — never overwritten with the always-invalid forced text.
       expect(straggler.verdict.reasoning).toContain(STRAGGLER_DESIGNATION);
+
+      // The crux of review round 3: reasoning-pending.json must SHRINK, not just grow — it names
+      // EXACTLY the still-failing straggler, with the resolved one explicitly dropped.
+      const pendingOnDataBranch = JSON.parse(
+        git(root, 'show', `${dataBranch}:src/data/${term}/reasoning-pending.json`),
+      ) as string[];
+      expect(pendingOnDataBranch).toEqual([STRAGGLER_ID]);
     },
   );
 });

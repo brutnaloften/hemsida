@@ -116,6 +116,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { z } from 'zod';
 import { changedPathsAt, gitAt, parseNameList } from './lib/pr.ts';
 import { defaultManifestPath, loadManifest } from './lib/freshness.ts';
 import { createBudget, stepSummarySchema, type StepSummary } from './lib/run-budget.ts';
@@ -704,9 +705,10 @@ try {
   // so relying on `touchedIds` alone would mean a promise write-reasoning alone failed to finish is
   // never retried once its evidence stops changing — the bead's motivating case (2 of 45 promises)
   // would otherwise stay stuck on the placeholder forever.
+  const idArraySchema = z.array(z.string());
   const pendingPath = resolve(root, 'src/data', term, 'reasoning-pending.json');
   const previousPendingIds: string[] = existsSync(pendingPath)
-    ? (JSON.parse(readFileSync(pendingPath, 'utf8')) as string[])
+    ? idArraySchema.parse(JSON.parse(readFileSync(pendingPath, 'utf8')))
     : [];
   const reasoningIds = [...new Set([...touchedIds, ...previousPendingIds])].sort();
 
@@ -776,15 +778,18 @@ try {
     // every other billed tool's output), so a budget_exceeded/incomplete run's partial progress is
     // reflected exactly, never re-derived.
     const skippedIds: string[] = existsSync(reasoningSkippedPath)
-      ? (JSON.parse(readFileSync(reasoningSkippedPath, 'utf8')) as string[])
+      ? idArraySchema.parse(JSON.parse(readFileSync(reasoningSkippedPath, 'utf8')))
       : reasoningIds;
     writeFileSync(pendingPath, JSON.stringify(skippedIds));
-    // hemsida-hmf2: write-reasoning now also runs under --fake (with its own fake judge), but a
-    // scratch `--root` has no package.json/node_modules of its own for `pnpm fmt` to run against —
-    // real runs still need it (write-reasoning's output is not pre-formatted), --fake runs don't
-    // (nothing from a scratch root is ever pushed or opened as a PR).
-    if (!fake) run('pnpm', ['fmt'], root);
   }
+  // hemsida-hmf2 (review round 3): run unconditionally for whichever branch above wrote
+  // `pendingPath` (the budget-skip branch writes it too, with the same bare `JSON.stringify`, so it
+  // needs the same formatting pass — oxfmt --check would otherwise reject a real run that happens to
+  // land there) — write-reasoning now also runs under --fake (with its own fake judge), but a scratch
+  // `--root` has no package.json/node_modules of its own for `pnpm fmt` to run against: real runs
+  // still need it (this run's output is not pre-formatted), --fake runs don't (nothing from a
+  // scratch root is ever pushed or opened as a PR).
+  if (!fake && reasoningIds.length > 0) run('pnpm', ['fmt'], root);
 
   // hemsida-hmf2 (CRITICAL — review round 1, narrowed in round 2 Critical A): a link-pairs/judge-sfs
   // step ending anything but `complete` (`failed` never reaches here — it threw
