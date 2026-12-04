@@ -257,6 +257,7 @@ function runPipeline(
   root: string,
   term: string,
   extraArgs: string[] = [],
+  extraEnv: Record<string, string | undefined> = {},
 ): { status: number; output: string } {
   const result = spawnSync(
     'node',
@@ -272,7 +273,18 @@ function runPipeline(
       '5',
       ...extraArgs,
     ],
-    { encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '' } },
+    {
+      encoding: 'utf8',
+      // `extraEnv`'s `undefined` values UNSET a key (e.g. GITHUB_RUN_ID, which this test itself runs
+      // under in CI) rather than passing through the literal string "undefined" — spawnSync stringifies
+      // every value it's given, so simply spreading `{ KEY: undefined }` into `process.env` would not
+      // remove it.
+      env: Object.fromEntries(
+        Object.entries({ ...process.env, GITHUB_STEP_SUMMARY: '', ...extraEnv }).filter(
+          ([, v]) => v !== undefined,
+        ),
+      ) as Record<string, string>,
+    },
   );
   return { status: result.status ?? 1, output: `${result.stdout}\n${result.stderr}` };
 }
@@ -639,6 +651,9 @@ describe('riksdag-incremental.ts --fake: a step ending "failed" aborts the whole
   it('link-pairs: forces LinkWriteError by pre-occupying its own output path with a plain file', () => {
     const root = setup({ term, promiseId, watermark, docDate });
     const since = '2026-08-14'; // windowStart(watermark) = watermark - 14 days, same as the other tests.
+    // `linkRunName` folds in `GITHUB_RUN_ID` (falling back to 'local' when unset) — this test itself
+    // may run INSIDE a real GitHub Actions job, which sets that env var for the whole job including
+    // this spawned child, so it must be explicitly cleared for the pipeline to use 'local' here too.
     const linkRunName = `${term}-${since}-local`;
     const linkRunsDir = join(root, 'tools/out/link-runs');
     mkdirSync(linkRunsDir, { recursive: true });
@@ -647,7 +662,10 @@ describe('riksdag-incremental.ts --fake: a step ending "failed" aborts the whole
     // real money judging the one real pair, which is exactly what `LinkWriteError` exists for.
     writeFileSync(join(linkRunsDir, linkRunName), 'not a directory');
 
-    const result = runPipeline(root, term, ['--max-cost', '5']);
+    const result = runPipeline(root, term, ['--max-cost', '5'], {
+      GITHUB_RUN_ID: undefined,
+      GITHUB_RUN_ATTEMPT: undefined,
+    });
     expect(result.status, result.output).not.toBe(0);
     expect(result.output).toMatch(/::error::riksdag-incremental: step "link-pairs"/);
     expect(result.output).toMatch(/ended with status "failed"/);
