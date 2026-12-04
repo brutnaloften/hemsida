@@ -1,0 +1,224 @@
+/**
+ * Judges every changed promise file of a riksdag-incremental PR against docs/data-model.md's verdict
+ * rules, under a budget cap, and writes a report plus a rendered PR-comment body. This tool is
+ * READ-ONLY on git: it never reverts, commits, pushes or comments — that is hemsida-bss6.5's job.
+ *
+ *   node --experimental-strip-types tools/review-data-pr.ts --base-ref <ref> [--head-ref HEAD]
+ *     [--term T] [--judge api|claude|fake] [--model M] [--max-cost <usd>] [--ci-api-billing]
+ *     [--out <report.json>] [--markdown-out <comment.md>] [--summary-out <file>] [--dry-run]
+ *     [--root <dir>] [--concurrency N]
+ *
+ * `--base-ref` is required; `--head-ref` defaults to `HEAD`. Changed promise files
+ * (`src/data/<term>/promises/<id>.json`) between the two refs are reviewed one by one
+ * (`tools/lib/data-review/run.ts`): the free preflight checks (hemsida-bss6.1) run first, and a file
+ * whose preflight already found a HARD problem is never sent to the model (indefensible regardless,
+ * and cheaper). Every other changed path (a non-allow-listed file, a bad `freshness.json`/
+ * `reasoning-pending.json` edit) becomes a PR-level finding instead of a per-file one.
+ *
+ * `--term` is only needed when the diff touches more than one term's dataset in one run (never
+ * happens today); otherwise it is inferred from the changed promise files.
+ *
+ * `--judge` (default `claude`, the local subscription login) matches every other billed tool in this
+ * repo: `api` is the billed Messages API, gated by `tools/lib/api-billing.ts`'s `assertCiApiBilling`
+ * (`--ci-api-billing` plus env `BRUTNA_CI_API_BILLING=1`, `GITHUB_ACTIONS=true` and
+ * `ANTHROPIC_API_KEY`) — it refuses to run without all four; `fake` is the deterministic, offline,
+ * no-credentials judge used by this tool's own CLI tests (`tools/review-data-pr.cli.test.ts`). There
+ * is no separate `--fake` flag: a `fake` judge plus a `--root` scratch repo whose
+ * `tools/out/riksdag-text/<dok_id>.xml` files are already seeded (as the CLI tests do) never makes a
+ * real network call on its own — `createTextFetcher` only fetches a document not already cached.
+ *
+ * `--max-cost` is required outside `--dry-run` (no hardcoded fallback, same rule as
+ * `tools/riksdag-incremental.ts`). `--dry-run` lists the files this run would review and their
+ * estimated cost; it makes no network call and needs no credential (it reads the diff and the two
+ * refs' promise file content locally, and never constructs a judge).
+ *
+ * `--summary-out` writes this invocation's `{ status, cost_usd, sent, cached, skipped }`
+ * (`tools/lib/run-budget.ts`'s `StepSummary`), so a future CI step can fold this tool's spend into a
+ * shared run-budget ledger the same way `tools/riksdag-incremental.ts` already does for its own
+ * billed steps. `--out`/`--markdown-out` are written even when the run ends `budget_exceeded` or
+ * `incomplete` — a file this run could not judge is reported as `unjudged`, never as defensible.
+ */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { writeJsonAtomic } from './lib/json.ts';
+import { writeStepSummary, type StepSummary } from './lib/run-budget.ts';
+import { isUndecidedBet } from './lib/decided-by.ts';
+import { createTextFetcher } from './lib/riksdag-text.ts';
+import { DEFAULT_REVIEW_MODEL, estimateReviewCostUsd, judgeFor } from './lib/data-review/judge.ts';
+import { buildReviewSystemPrompt, loadVerdictRules } from './lib/data-review/prompt.ts';
+import { prepareReviewFiles, runReview } from './lib/data-review/run.ts';
+import {
+  renderReviewMarkdown,
+  reviewRunReportSchema,
+  type ReviewRunReport,
+} from './lib/data-review/report.ts';
+
+const scriptRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const { values } = parseArgs({
+  options: {
+    'base-ref': { type: 'string' },
+    'head-ref': { type: 'string', default: 'HEAD' },
+    term: { type: 'string' },
+    judge: { type: 'string', default: 'claude' },
+    model: { type: 'string', default: DEFAULT_REVIEW_MODEL },
+    'max-cost': { type: 'string' },
+    'ci-api-billing': { type: 'boolean', default: false },
+    out: { type: 'string' },
+    'markdown-out': { type: 'string' },
+    'summary-out': { type: 'string' },
+    'dry-run': { type: 'boolean', default: false },
+    root: { type: 'string' },
+    concurrency: { type: 'string', default: '4' },
+  },
+});
+
+if (!values['base-ref']) {
+  throw new Error(
+    'usage: review-data-pr.ts --base-ref <ref> [--head-ref HEAD] [--max-cost <usd>|--dry-run]',
+  );
+}
+const root = values.root ? resolve(values.root) : scriptRoot;
+const baseRef = values['base-ref']!;
+const headRef = values['head-ref']!;
+const dryRun = values['dry-run']!;
+const judgeKind = values.judge!;
+const model = values.model!;
+const concurrency = Number(values.concurrency);
+if (!Number.isFinite(concurrency) || concurrency <= 0) {
+  throw new Error('--concurrency must be a positive number');
+}
+
+if (!dryRun && values['max-cost'] === undefined) {
+  throw new Error('review-data-pr.ts: --max-cost is required unless --dry-run');
+}
+const maxCostUsd = values['max-cost'] !== undefined ? Number(values['max-cost']) : undefined;
+if (maxCostUsd !== undefined && (!Number.isFinite(maxCostUsd) || maxCostUsd <= 0)) {
+  throw new Error('--max-cost must be a positive number');
+}
+
+// The verdict rules live in THIS repo's own docs, never at `--root` (a scratch repo under
+// `--fake`-style tests has no `docs/` of its own): `scriptRoot` locates this script's own sibling
+// files, exactly as `tools/riksdag-incremental.ts`'s `scriptRoot` does for its own config/tool files.
+const rulesText = loadVerdictRules(scriptRoot);
+
+// --- --dry-run: list what would be reviewed and the estimated cost. No network, no credential, ----
+// no model call: `fetchText` is a stand-in that always reports "not cached" (the real fetcher would
+// hit the network for an uncached document, which a dry run must never do).
+if (dryRun) {
+  const prepared = await prepareReviewFiles({
+    root,
+    baseRef,
+    headRef,
+    term: values.term,
+    fetchText: async () => null,
+  });
+  const systemPrompt = buildReviewSystemPrompt(rulesText);
+  console.log(`review-data-pr --dry-run (base ${baseRef}, head ${headRef} = ${prepared.headSha})`);
+  console.log(
+    `${prepared.changedPaths.length} changed path(s); ${prepared.promiseFiles.length} promise ` +
+      'file(s) to review.',
+  );
+  let estimatedTotal = 0;
+  for (const f of prepared.promiseFiles) {
+    if (f.hasHardFinding) {
+      console.log(`  ${f.path}: hard preflight finding, would skip the model call`);
+      continue;
+    }
+    const estimate = estimateReviewCostUsd(systemPrompt, f.context, model);
+    estimatedTotal += estimate;
+    console.log(`  ${f.path}: ~$${estimate.toFixed(4)}`);
+  }
+  if (prepared.prFindings.length > 0) {
+    console.log(`${prepared.prFindings.length} PR-level finding(s) outside the promise file set.`);
+  }
+  console.log(
+    `Estimated cost: ~$${estimatedTotal.toFixed(4)}. No network call made, no credential needed, ` +
+      'no file changed. Exiting 0.',
+  );
+  process.exit(0);
+}
+
+// --summary-out carries this invocation's own outcome so a shared CI run-budget ledger can read real
+// spend regardless of how the run ended; the try/finally starts right after argument validation, so
+// every failure past this point still gets a summary written.
+let stepSummary: StepSummary = { status: 'failed', cost_usd: 0, sent: 0, cached: 0, skipped: 0 };
+let report: ReviewRunReport | undefined;
+try {
+  const judge = judgeFor(judgeKind, model, false, process.env, {
+    ciApiBilling: values['ci-api-billing']!,
+  });
+  // Same `refetchIf` as `tools/fetch-riksdag-text.ts`: a bet cached while still `planerat` is
+  // refetched every run until its decision is recorded (hemsida-ber9) — without this, a bet that
+  // was undecided when its text was first cached (e.g. after CI restored an older `riksdag-text`
+  // cache archive) would stay "not yet decided" here forever, even once it genuinely has been,
+  // wrongly flagging an otherwise-correct promotion as a hard `planned_not_decided` finding.
+  const fetchText = createTextFetcher({
+    cacheDir: resolve(root, 'tools/out/riksdag-text'),
+    refetchIf: (_dokId, cachedXml) => isUndecidedBet(cachedXml),
+  });
+  report = await runReview({
+    root,
+    baseRef,
+    headRef,
+    term: values.term,
+    fetchText,
+    judge,
+    judgeKind,
+    model,
+    rulesText,
+    maxCostUsd: maxCostUsd!,
+    concurrency,
+  });
+  const sent = report.files.filter(
+    (f) => f.decided_by === 'judge' && f.cost_usd !== undefined,
+  ).length;
+  const cached = report.files.filter(
+    (f) => f.decided_by === 'judge' && f.cost_usd === undefined,
+  ).length;
+  const skipped = report.files.filter(
+    (f) => f.decision === 'unjudged' || f.decided_by === 'preflight',
+  ).length;
+  stepSummary = {
+    status: report.status,
+    cost_usd: report.spend.spent_usd,
+    sent,
+    cached,
+    skipped,
+    total: report.totals.reviewed_promise_files,
+    remaining: report.totals.reviewed_promise_files - sent - cached,
+  };
+} finally {
+  if (values['summary-out']) writeStepSummary(resolve(values['summary-out']!), stepSummary);
+}
+if (!report) {
+  // Unreachable in practice: `runReview` above either returns a report or throws, which propagates
+  // past the `finally` above before this line. Guards the type (`ReviewRunReport | undefined`)
+  // rather than asserting it away.
+  throw new Error('review-data-pr: internal error, no report was produced');
+}
+
+console.log(
+  `${report.status}: ${report.totals.indefensible} indefensible, ${report.totals.defensible} ` +
+    `defensible, ${report.totals.unjudged} unjudged; spent $${report.spend.spent_usd.toFixed(4)}`,
+);
+// Validate against the report's own schema before writing: a shape bug must fail loudly here, not
+// get silently written as a report hemsida-bss6.4/hemsida-bss6.5 then parse and misread.
+reviewRunReportSchema.parse(report);
+if (values.out) {
+  const outPath = resolve(values.out);
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeJsonAtomic(outPath, report);
+  console.log(`Report: ${outPath}`);
+}
+if (values['markdown-out']) {
+  const mdPath = resolve(values['markdown-out']);
+  mkdirSync(dirname(mdPath), { recursive: true });
+  writeFileSync(mdPath, renderReviewMarkdown(report));
+  console.log(`Markdown: ${mdPath}`);
+}
+// `budget_exceeded` is an expected, non-failing outcome (raising --max-cost is a deliberate choice,
+// not a fire drill), same convention as every other billed tool here; `incomplete` (a file this run
+// genuinely could not judge) is a real signal that this run is not reviewable yet.
+if (report.status === 'incomplete') process.exitCode = 1;
