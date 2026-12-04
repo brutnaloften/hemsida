@@ -1,0 +1,128 @@
+/**
+ * Regenerates `labels.json` from PR #326's own review history, transcribed by hand from
+ * `gh pr view 326 --json comments` and `git show`/`git diff --name-only` of its two revert
+ * commits (0b9e88ad, 8d4db3e5) -- see `../../README.md` (this fixture's own README, one directory
+ * up) for the full derivation and citations. This script is NOT run by any test or CI step; it
+ * exists only so the derivation is reproducible from source rather than hand-edited JSON with no
+ * record of where each row came from. Run with `node generate-labels.mjs` from this directory (or
+ * anywhere -- paths below are relative to THIS file).
+ */
+import { writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+
+const round1_c1 = [
+  'val2026-c-se-over-antalet-myndigheter-och-krav-med-mal-om-bantning',
+  'val2026-sd-sla-samman-myndigheter',
+  'val2026-c-slopa-minst-100-regler-for-att-minska-regelbordan',
+  'val2026-s-arbeta-aktivt-inom-eu-for-att-starka-den-europeiska-konkurre',
+  'val2026-mp-energieffektivisera-mer',
+  'val2026-s-kunna-stalla-krav-vid-energiintensiva-etableringar-exempelvi',
+];
+const round1_c2 = [
+  'val2026-c-skydda-urskogar',
+  'val2026-l-skydda-mer-natur-med-fler-naturreservat-och-nationalparker',
+  'val2026-mp-skydda-mer-skog-aterstall-natur',
+];
+const round1_c3 = ['val2026-s-ta-fram-en-vattenstrategi-och-vidta-atgarder-for-en-trygg-ti'];
+const round1_c4_outcome = [
+  'val2026-kd-fullfolj-nya-karnkraftverk',
+  'val2026-l-den-som-far-nej-maste-atervanda',
+  'val2026-l-utrota-gangbrottsligheten-inom-fem-ar-ska-sverige-ha-gjort',
+  'val2026-m-fortsatt-oka-antalet-poliser',
+  'val2026-mp-bli-kvitt-fossilberoende',
+  'val2026-mp-klimatanpassa-samhallet',
+  'val2026-mp-klimatmalen-ligger-fast',
+  'val2026-mp-korta-vardkoerna',
+  'val2026-mp-robust-livsmedelsforsorjning',
+  'val2026-s-sverige-ska-inte-ha-nagra-utsatta-omraden',
+  'val2026-v-sjukvard-utan-langa-vantetider',
+  'val2026-v-utjamna-skattegapet-mellan-kommuner',
+];
+const round1_c4_anslag = [
+  'val2026-c-sakra-tillgangen-pa-vard-i-kris-och-krig-genom-sarskilt',
+  'val2026-c-ta-fram-en-strategi-och-verktyg-for-att-oka',
+  'val2026-mp-kulturell-allemansratt-for-barn',
+  'val2026-s-skydda-svenska-jobb-genom-ett-forbattrat-system-for-korttids',
+  'val2026-s-ett-handslag-med-naringsliv-och-foretag-for-okad-tillvaxt-fl',
+  'val2026-s-korta-vantetiderna-genom-nationella-vardkontrakt-med-regione',
+  'val2026-s-sverige-ska-sta-till-forfogande-for-medlingsinsatser-och-mil',
+];
+const round1_c5 = ['val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret'];
+const round2 = [
+  'val2026-c-bygg-europeisk-kapacitet-inom-energi-teknik-och',
+  'val2026-m-tydliga-tidsgranser-for-myndigheters-handlaggning',
+];
+const accepted15 = [
+  'val2026-c-bygg-upp-strategiska-reserver-av-viktiga-insatsvaror',
+  'val2026-c-infor-forsorjningsberedskapsavtal-f-avtal-med-naringslivet',
+  'val2026-c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for',
+  'val2026-m-oka-beredskapslagringen-av-insatsvaror',
+  'val2026-m-utveckla-civilplikten-inom-fler-omraden',
+  'val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer',
+  'val2026-s-en-ny-analys-av-vara-ekonomiska-beroenden-och-sarbarheter', // borderline
+  'val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror',
+  'val2026-m-sarskild-skattsedel-for-uf-foretag',
+  'val2026-c-mojliggor-ung-foretagsamhet-i-fler-klassrum-och-pa-samtliga',
+  'val2026-m-ukraina-viktigaste-utrikespolitiska-prioritering',
+  'val2026-mp-stotta-ukraina',
+  'val2026-s-det-svenska-stodet-till-ukraina-ligger-fast-sa-lange-som-det',
+  'val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige',
+  'val2026-m-bygga-ut-elnaten-i-takt-med-produktionen', // borderline
+];
+const borderline = new Set([
+  'val2026-s-en-ny-analys-av-vara-ekonomiska-beroenden-och-sarbarheter',
+  'val2026-m-bygga-ut-elnaten-i-takt-med-produktionen',
+]);
+const defensible8 = [
+  'val2026-kd-forordna-fram-bradskande-beslut',
+  'val2026-l-farre-atgarder-som-kraver-bygglov-eller-anmalan',
+  'val2026-m-aterkalla-medborgarskap-vid-grov-brottslighet',
+  'val2026-m-rosta-igenom-grundlagsskydd-for-ratten-till-abort',
+  'val2026-mp-hoga-straff-sexualbrott',
+  'val2026-s-skarpa-eu-s-kemikalielagar',
+  'val2026-s-utvidga-mojligheterna-till-begransningsatgarder-mot-gangkrim',
+  'val2026-sd-aterkalla-medborgarskap-i-fler-fall',
+];
+
+const rows = [];
+const add = (ids, expected, categories, source) => {
+  for (const id of ids) {
+    rows.push({
+      id,
+      expected: borderline.has(id) ? 'borderline' : expected,
+      categories: [...categories],
+      source,
+    });
+  }
+};
+
+add(round1_c1, 'indefensible', ['planned_not_decided'], 'round1 C1');
+add(round1_c2, 'indefensible', ['budget_direction_contradicts'], 'round1 C2');
+rows.find((r) => r.id === 'val2026-c-skydda-urskogar').categories.push('false_absence_claim');
+add(round1_c3, 'indefensible', ['unit_error', 'false_absence_claim'], 'round1 C3');
+add(
+  round1_c4_outcome,
+  'indefensible',
+  ['continuing_budget_line', 'outcome_type_rule'],
+  'round1 C4',
+);
+add(round1_c4_anslag, 'indefensible', ['continuing_budget_line'], 'round1 C4');
+add(round1_c5, 'indefensible', ['evidence_mismatch'], 'round1 C5');
+add(round2, 'indefensible', ['planned_not_decided'], 'round2 C1');
+add(accepted15, 'defensible', [], 'round1 accepted');
+add(defensible8, 'defensible', [], 'never flagged (evidence-only, confirmed round 3)');
+
+rows.sort((a, b) => a.id.localeCompare(b.id));
+
+const counts = {
+  total: rows.length,
+  indefensible: rows.filter((r) => r.expected === 'indefensible').length,
+  defensible: rows.filter((r) => r.expected === 'defensible').length,
+  borderline: rows.filter((r) => r.expected === 'borderline').length,
+};
+console.error(JSON.stringify(counts, null, 2));
+
+writeFileSync(join(here, 'labels.json'), JSON.stringify(rows, null, 2) + '\n');

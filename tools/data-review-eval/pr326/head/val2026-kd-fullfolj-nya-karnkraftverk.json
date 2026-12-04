@@ -1,0 +1,52 @@
+{
+  "id": "val2026-kd-fullfolj-nya-karnkraftverk",
+  "term": "2026-2030",
+  "title": "Fullfölj byggandet av nya kärnkraftverk",
+  "description": "Fullfölj byggandet av nya kärnkraftverk för stabil elproduktion.",
+  "source": {
+    "id": "valmanifest-2026-kd",
+    "page": 6,
+    "quote": "Fullfölj byggandet av nya kärnkraftverk"
+  },
+  "parties": ["KD"],
+  "roles": {},
+  "type": "outcome",
+  "area": "Energi",
+  "committee": "NU",
+  "keywords": ["kärnkraft", "nya kärnkraftverk", "elproduktion", "stabil el"],
+  "verdict": {
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i budgetpropositionen i november 2026 anslag för nya reaktorer: 50 miljoner kronor till kostnaden för statliga lån och 1 miljon kronor till tvåvägs-differenskontrakt. I december 2026 lade en statlig utredning fram förslag om ersättning till investerare om kärnkraft avvecklas av politiska skäl, även för reaktorer under byggnation. Dokumenten visar förslag, inget beslut, och gäller finansiering och investeringsskydd.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d23",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 21 Energi",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d23.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB367",
+      "designation": "SOU 2026:67",
+      "title": "Rätt till ersättning vid avveckling av kärnkraft på grund av politiska beslut",
+      "date": "2026-12-04",
+      "url": "https://data.riksdagen.se/dokument/HEB367.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
+}

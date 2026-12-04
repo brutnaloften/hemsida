@@ -1,0 +1,52 @@
+{
+  "id": "val2026-mp-klimatanpassa-samhallet",
+  "term": "2026-2030",
+  "title": "Klimatanpassa samhället mot översvämningar, ras och skred",
+  "description": "Klimatanpassa samhället så att det blir färre översvämmade källare och mindre risk för ras och skred.",
+  "source": {
+    "id": "valmanifest-2026-mp",
+    "page": 6,
+    "quote": "Klimatanpassa samhället så vi exempelvis får färre översvämmade källare och mindre risk för ras och skred"
+  },
+  "parties": ["MP"],
+  "roles": {},
+  "type": "outcome",
+  "area": "Klimat och miljö",
+  "committee": "MJU",
+  "keywords": ["klimatanpassning", "översvämning", "ras och skred", "skyfall"],
+  "verdict": {
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram två budgetförslag för 2027. Det ena föreslår medel till klimatanpassning och till ras- och skredsäkring längs Göta älv. Det andra föreslår medel till förebyggande åtgärder mot jordskred och andra naturolyckor. Förslagen gäller klimatanpassning och risken för ras och skred. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d22",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 20 Klimat, miljö och natur",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HE031d8",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d8.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
+}

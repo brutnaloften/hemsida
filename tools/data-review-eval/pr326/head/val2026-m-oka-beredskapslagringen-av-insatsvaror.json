@@ -1,0 +1,52 @@
+{
+  "id": "val2026-m-oka-beredskapslagringen-av-insatsvaror",
+  "term": "2026-2030",
+  "title": "Öka beredskapslagringen av viktiga insatsvaror",
+  "description": "Beredskapslagringen av viktiga insatsvaror ska öka, bland annat drivmedel, medicinsk utrustning och livsmedel.",
+  "source": {
+    "id": "valmanifest-2026-m",
+    "page": 31,
+    "quote": "Öka beredskapslagringen av viktiga insatsvaror, bland annat drivmedel, medicinsk utrustning och livsmedel"
+  },
+  "parties": ["M"],
+  "roles": {},
+  "type": "other_action",
+  "area": "Försvar och krisberedskap",
+  "committee": "FöU",
+  "keywords": ["beredskapslagring", "drivmedel", "livsmedel", "försörjningsberedskap"],
+  "verdict": {
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för hälso- och sjukvård och social omsorg. Den föreslår lån för beredskapsinvesteringar hos Folkhälsomyndigheten och Socialstyrelsen samt medel till civilförsvar inom hälso- och sjukvården, vilket gäller medicinsk beredskapslagring. I december 2026 presenterade en statlig utredning förslag om samverkan mellan företag och stat och om beredskapsavtal för bättre försörjningsberedskap.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d11",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB368",
+      "designation": "SOU 2026:68",
+      "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
+      "date": "2026-12-02",
+      "url": "https://data.riksdagen.se/dokument/HEB368.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
+}
