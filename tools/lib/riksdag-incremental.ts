@@ -19,6 +19,9 @@ import { addDays, DEFAULT_LOOKBACK_DAYS } from './riksdag-ingest.ts';
 const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
   /^src\/data\/\d{4}-\d{4}\/promises\/[^/]+\.json$/,
   /^src\/data\/freshness\.json$/,
+  // hemsida-hmf2: the authoritative "still on apply-links' placeholder" tracking list write-reasoning
+  // itself reports (`--skipped-out`), one per term — see "write-reasoning stragglers" below.
+  /^src\/data\/\d{4}-\d{4}\/reasoning-pending\.json$/,
 ];
 
 /** The subset of `paths` that is NOT one of the two allowed shapes above. */
@@ -113,6 +116,40 @@ export function promiseIdsWithNewPropPairs(
   return [...ids].sort();
 }
 
+// ---- write-reasoning stragglers (hemsida-hmf2) -------------------------------------------------
+
+/**
+ * `src/data/<term>/reasoning-pending.json` is the authoritative "still on apply-links' mechanical
+ * placeholder" list for the term, written by the pipeline from write-reasoning's own `--skipped-out`
+ * output (never re-derived by pattern-matching promise content: an earlier version of this bead did
+ * that by checking whether a promise's reasoning text contained one of its own evidence designations,
+ * which review caught producing false positives against real, already-written AI reasoning that
+ * happens to cite a designation for an unrelated reason — e.g. an outcome/statistics promise whose
+ * evidence `designation` is a short, generic string). On each run this is read, unioned with this
+ * run's own `touchedIds`, fed to write-reasoning as its `--ids-file`, and replaced with whatever
+ * write-reasoning's `--skipped-out` reports is still pending afterwards — so a promise write-reasoning
+ * alone failed to finish keeps being retried on later runs even once its evidence stops changing
+ * (the bead's motivating case: 2 of 45 promises, every later run since). `tools/riksdag-incremental.ts`
+ * reads/writes the file directly (a plain `string[]`, path `src/data/<term>/reasoning-pending.json`);
+ * it is simple enough not to need a helper here.
+ */
+
+/**
+ * Whether this run's unresolved candidates are inside the SCORED WINDOW — only then must the
+ * freshness watermark be held back (see `tools/riksdag-incremental.ts`'s "CRITICAL" comment on this).
+ * A `write-reasoning` step ending anything but `complete` must NOT hold the watermark back by itself
+ * (review round 2, Critical A): its own placeholder is already safe to publish, has nothing to do
+ * with which documents this run's window covered, and the straggler-retry mechanism above already
+ * keeps trying it on later runs independently — so a single promise permanently stuck on write-
+ * reasoning's validator would otherwise block the watermark forever, even once link-pairs/judge-sfs
+ * have fully judged every candidate in the window. Only `link-pairs`/`judge-sfs` ending anything but
+ * `complete` leaves real candidates unjudged INSIDE the window, which is what must not be skipped
+ * over by an advancing watermark.
+ */
+export function shouldHoldBackWatermark(reports: readonly StepReport[]): boolean {
+  return reports.some((r) => r.status !== 'complete' && r.step !== 'write-reasoning');
+}
+
 // ---- window dates -------------------------------------------------------------------------------
 
 /** Window start: the previous watermark minus the ingest lookback, same rule `ingest-riksdag` uses. */
@@ -148,6 +185,12 @@ export interface PrBodyInput {
   spend: readonly StepSpend[];
   capUsd: number;
   changedPaths: readonly string[];
+  /**
+   * Billed steps that ended budget_exceeded/incomplete this run (hemsida-hmf2): `failed` never
+   * reaches here, since that status still aborts the whole run before any commit. Defaults to `[]`
+   * for a fully `complete` run, which adds no extra section to the body.
+   */
+  partialSteps?: readonly StepReport[];
 }
 
 /**
@@ -186,6 +229,7 @@ export function buildPrTitle(input: { windowStart: string; windowEnd: string }):
  */
 export function buildPrBody(input: PrBodyInput): string {
   const totalSpend = input.spend.reduce((sum, s) => sum + s.cost_usd, 0);
+  const partialSteps = input.partialSteps ?? [];
   const lines = [
     `Bead: ${input.bead}`,
     '',
@@ -206,6 +250,12 @@ export function buildPrBody(input: PrBodyInput): string {
     '',
     `Changed files: ${input.changedPaths.join(', ')}`,
     '',
+    // hemsida-hmf2: this run is PARTIAL — one or more billed steps hit the cost cap or a transient
+    // error before judging/writing everything they could have. What they DID finish is in this PR;
+    // what they did not is cached by content and picked up by the next run, never re-paid-for.
+    ...(partialSteps.length > 0
+      ? [...jobSummaryLines(partialSteps, aggregateStatus(partialSteps), { committed: true }), '']
+      : []),
     'Evidence and verdicts were set by a model with no human review step (see AGENTS.md); this PR ' +
       'needs a `code-reviewer` pass and explicit approval before it may be merged. It never merges ' +
       'itself.',
@@ -233,13 +283,22 @@ export interface StepReport {
 }
 
 /**
- * The job summary GitHub Actions renders on the run page (`$GITHUB_STEP_SUMMARY`) for an interrupted
- * run (budget_exceeded/incomplete/failed): one row per billed step attempted so far, with its
- * sent/cached/skipped/remaining counts, and a closing note that nothing was committed and the next
- * run recovers from the cache. A completed run never calls this — its PR body already carries the
- * same spend/progress information (`buildPrBody` above).
+ * The job summary GitHub Actions renders on the run page (`$GITHUB_STEP_SUMMARY`): one row per billed
+ * step attempted so far, with its sent/cached/skipped/remaining counts, and a closing note. By
+ * default (`committed: false`, an aborted run — a `failed` step, or a `budget_exceeded`/`incomplete`
+ * run that ended up with nothing to commit) the note says plainly that nothing was committed and the
+ * next run recovers from the cache; a completed run never calls this at all, since its PR body
+ * already carries the same spend/progress information (`buildPrBody` above). `committed: true`
+ * (hemsida-hmf2) is for a run that DID commit/open a PR despite one or more steps ending
+ * budget_exceeded/incomplete — the note then says this run committed what it finished instead of
+ * discarding it, and the next run only pays for what is still remaining.
  */
-export function jobSummaryLines(reports: readonly StepReport[], outcomeStatus: string): string[] {
+export function jobSummaryLines(
+  reports: readonly StepReport[],
+  outcomeStatus: string,
+  opts: { committed?: boolean } = {},
+): string[] {
+  const committed = opts.committed ?? false;
   return [
     `## Riksdag incremental pipeline: ${outcomeStatus}`,
     '',
@@ -251,37 +310,86 @@ export function jobSummaryLines(reports: readonly StepReport[], outcomeStatus: s
         `${r.remaining ?? '-'} | $${r.cost_usd.toFixed(4)} |`,
     ),
     '',
-    'No commit and no PR were made this run. Every judgement already sent is cached ' +
-      '(content-addressed, independent of the run name), so the next run recovers from the cache ' +
-      'and only pays for what is still remaining above.',
+    committed
+      ? 'This run committed what it DID finish instead of discarding it (see the PR). Every ' +
+        'judgement already sent is cached (content-addressed, independent of the run name) — but this ' +
+        'script refuses to start while a riksdag-incremental PR is open (step 1), and a partial run ' +
+        "never advances the freshness watermark, so re-running right now would redo this SAME run's " +
+        'work rather than continue it. Merge or close this PR first, then re-run to pick up what is ' +
+        'still remaining above.'
+      : 'No commit and no PR were made this run. Every judgement already sent is cached ' +
+        '(content-addressed, independent of the run name), so the next run recovers from the cache ' +
+        'and only pays for what is still remaining above.',
   ];
 }
 
+/**
+ * The aggregate status to head a job summary/PR-body table with, from several non-`complete` steps'
+ * own statuses: `incomplete` (a transient-error or validator-exhaustion run) if any step is
+ * `incomplete`, else `budget_exceeded` if any step is that — the two statuses this is ever actually
+ * called with (hemsida-hmf2; a `failed` step still aborts the whole run before any of this
+ * partial-commit reporting runs, via `BilledStepInterrupted` in `tools/riksdag-incremental.ts`). Falls
+ * back to the first report's own status rather than guessing, if `reports` is empty or ever carries
+ * a status outside those two — so a future status value is surfaced as itself, never mislabeled.
+ */
+export function aggregateStatus(reports: readonly StepReport[]): string {
+  if (reports.some((r) => r.status === 'incomplete')) return 'incomplete';
+  if (reports.some((r) => r.status === 'budget_exceeded')) return 'budget_exceeded';
+  return reports[0]?.status ?? 'complete';
+}
+
 export interface InterruptedOutcome {
-  /** `budget_exceeded` is 0 (a capped run is expected, not a CI failure); everything else is 1. */
+  /**
+   * `budget_exceeded` is 0 (a capped run is expected, not a CI failure); `incomplete`/`failed` are 1
+   * UNLESS `committed: true` (hemsida-hmf2), which is always 0 — a run that successfully committed
+   * real, already safe-to-publish work is not a CI failure, even when some step didn't fully finish.
+   */
   exitCode: 0 | 1;
   /** A full `::warning::`/`::error::` GitHub Actions annotation line, ready to print as is. */
   annotation: string;
 }
 
 /**
- * What the pipeline does on a billed step ending anything but `complete`: `budget_exceeded` exits 0
- * with a warning annotation (raising `vars.JUDGE_MAX_COST_USD` is a deliberate choice, not a fire
- * drill); `incomplete` (transient API errors skipped) and `failed` exit 1, a real CI failure. Either
- * way the run is recoverable — the next run judges only what is still remaining, from the same cache.
+ * What the pipeline reports for a billed step ending anything but `complete`. With the default
+ * `committed: false` (no commit/PR resulted — a `failed` step, or a `budget_exceeded`/`incomplete`
+ * run that ended up with nothing to commit): `budget_exceeded` exits 0 with a warning annotation
+ * (raising `vars.JUDGE_MAX_COST_USD` is a deliberate choice, not a fire drill); `incomplete`
+ * (transient API errors skipped) and `failed` exit 1, a real CI failure. `committed: true`
+ * (hemsida-hmf2) is for a run that DID commit/open a PR despite this step's status — the annotation
+ * then says so instead of claiming "no commit, no PR" (false in that case), and exits 0 regardless of
+ * status, since committed, already safe-to-publish work is never itself a CI failure. Either way the
+ * run is recoverable — the next run judges only what is still remaining, from the same cache.
  */
 export function interruptedOutcome(
   step: string,
   runName: string,
   status: string,
+  opts: { committed?: boolean } = {},
 ): InterruptedOutcome {
+  const committed = opts.committed ?? false;
   if (status === 'budget_exceeded') {
     return {
       exitCode: 0,
+      annotation: committed
+        ? `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
+          'committed what this run DID finish instead of discarding it (see the PR). Every ' +
+          'judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD (or the workflow_dispatch ' +
+          'max_cost_usd input), then MERGE OR CLOSE THIS PR and re-run to continue from the cache ' +
+          '(this script will not start a second run while the PR is open, and this one never ' +
+          'advanced the freshness watermark).'
+        : `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
+          'no commit, no PR. Every judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD ' +
+          '(or the workflow_dispatch max_cost_usd input) and re-run to continue from the cache.',
+    };
+  }
+  if (committed) {
+    return {
+      exitCode: 0,
       annotation:
-        `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
-        'no commit, no PR. Every judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD ' +
-        '(or the workflow_dispatch max_cost_usd input) and re-run to continue from the cache.',
+        `::warning::riksdag-incremental: step "${step}" (run ${runName}) ended with status ` +
+        `"${status}"; committed what this run DID finish instead of discarding it (see the PR). ` +
+        'Merge or close this PR, then re-run to continue from the cache (this script will not start ' +
+        'a second run while the PR is open, and this one never advanced the freshness watermark).',
     };
   }
   return {

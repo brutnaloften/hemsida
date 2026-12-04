@@ -111,11 +111,16 @@ try {
     });
   } catch (err) {
     // Writing this run's output files failed AFTER real spend: record that spend before rethrowing,
-    // rather than reporting cost_usd: 0 for a run that actually cost something.
+    // rather than reporting cost_usd: 0 for a run that actually cost something. Status is ALWAYS
+    // `failed` here (hemsida-hmf2), never the underlying judging status (complete/budget_exceeded/
+    // incomplete): the results.json a caller like riksdag-incremental.ts reads back right after this
+    // step is exactly the file that failed to write, so it must never be read as a usable partial
+    // result — a caller that tried would hit a missing or stale file, not the judgements this run
+    // actually sent.
     if (err instanceof LinkWriteError) {
       const s = err.summary;
       stepSummary = {
-        status: s.status === 'complete' ? 'failed' : s.status,
+        status: 'failed',
         cost_usd: s.cost_usd,
         sent: s.sent,
         cached: s.cached,

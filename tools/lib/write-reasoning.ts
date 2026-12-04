@@ -673,10 +673,40 @@ export function createApiReasoningJudge(model: string, client?: Anthropic): Reas
 }
 
 /**
+ * Deterministic offline judge for `--judge fake` smoke runs (hemsida-hmf2, closing the gap that used
+ * to make `tools/riksdag-incremental.ts --fake` skip write-reasoning entirely): no network, no
+ * credentials, no cost. Returns a short, rule-compliant sentence for an ordinary job, so a fixture's
+ * "good" promises get real reasoning under `--fake` exactly as link.ts/judge-sfs.ts's own fake judges
+ * do. A prompt carrying the sentinel `FAKE_REASONING_FORCE_INVALID` — set by a test fixture through
+ * the promise's own title/description, which flows straight into the prompt — instead gets a text
+ * that `reasoningProblems` always rejects (an absence claim), so a fixture can deterministically drive
+ * one job to "validator exhausted after 4 attempts, keeps the placeholder" (`incomplete`) while other
+ * jobs in the same run succeed, the same mix the bead's motivating CI run hit for real.
+ */
+export function createFakeReasoningJudge(): ReasoningJudge {
+  return {
+    kind: 'fake',
+    async write(prompt) {
+      if (prompt.includes('FAKE_REASONING_FORCE_INVALID')) {
+        return { reasoning: 'Inga beslut har fattats om detta.' };
+      }
+      // "Detta är obekräftat så här dags." also satisfies the stricter rule for an `unconfirmed_full`
+      // coverage promise (a law judged `full` at low confidence: `in_progress`, not yet `fulfilled`) —
+      // harmless to include unconditionally, since nothing forbids it for an ordinary promise.
+      return {
+        reasoning:
+          'Regeringen har arbetat vidare med frågan under den aktuella perioden. Detta är obekräftat så här dags.',
+      };
+    },
+  };
+}
+
+/**
  * `claude` (default): the local subscription login; refuses to run with ANTHROPIC_API_KEY/
  * ANTHROPIC_AUTH_TOKEN set, exactly as before this bead. `api`: the billed Messages API, only behind
  * `assertCiApiBilling` (see `tools/lib/api-billing.ts` and `docs/riksdag-linking.md`), and only for a
- * model with a price-table entry, checked before any request is sent.
+ * model with a price-table entry, checked before any request is sent. `fake`: the offline judge above,
+ * for tests and `--fake` smoke runs only.
  */
 export function createReasoningJudge(
   kind: string,
@@ -698,6 +728,7 @@ export function createReasoningJudge(
     priceForModel(model);
     return createApiReasoningJudge(model);
   }
+  if (kind === 'fake') return createFakeReasoningJudge();
   throw new Error(`unknown judge kind: ${kind}`);
 }
 
