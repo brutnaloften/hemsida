@@ -210,6 +210,108 @@ describe('applyLinks', () => {
     expect(none?.verdict.value ?? 'unassessed').toBe('unassessed');
   });
 
+  it('leaves a betänkande not confirmed as decided out of evidence entirely (hemsida-itie)', () => {
+    // A bet with stage "definitive" (e.g. the judge's own classification, or the forced stage on
+    // a deciding bet) is excluded from evidence[] altogether -- not merely kept with the
+    // "Riksdagen har fattat beslut" sentence withheld -- until `decidedBets` confirms it from the
+    // bet's own recorded decision fields. A bet-only sentence gate is not enough: write-reasoning
+    // defaults any `bet` evidence item with no judgement this run to stage "definitive" and labels
+    // it "(beslut)", so the only way to stop the false claim is to never let the undecided document
+    // become evidence (review round 2).
+    const notDecided = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      docs,
+      '2026-11-10',
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      new Set(), // decidedBets: nothing confirmed decided
+    )!;
+    expect(notDecided.evidence.map((e) => e.kind)).toEqual(['prop']);
+    expect(notDecided.evidence.some((e) => (e as { dok_id?: string }).dok_id === 'B1')).toBe(false);
+    expect(notDecided.verdict.reasoning).not.toContain('Riksdagen har');
+    expect(notDecided.verdict.reasoning).not.toContain('fattat beslut');
+    expect(notDecided.verdict.reasoning).not.toContain('SoU18');
+
+    const decided = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      docs,
+      '2026-11-10',
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      new Set(['B1']),
+    )!;
+    expect(decided.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+    expect(decided.verdict.reasoning).toContain(
+      'Riksdagen har även fattat beslut i Bet. 2025/26:SoU18',
+    );
+  });
+
+  it('excludes an undecided bet staged "preparatory" too, not only "definitive" (hemsida-itie round 3)', () => {
+    // A `preparatory` stage is the judge's own label for a planned bet with no vote outcome yet,
+    // so it is exactly as capable of being undecided as a `definitive` one; the exclusion must not
+    // be scoped to `stage === 'definitive'` only.
+    const notDecided = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'preparatory' })],
+      docs,
+      '2026-11-10',
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      new Set(), // decidedBets: nothing confirmed decided
+    )!;
+    expect(notDecided.evidence.map((e) => e.kind)).toEqual(['prop']);
+    expect(notDecided.evidence.some((e) => (e as { dok_id?: string }).dok_id === 'B1')).toBe(false);
+
+    const decided = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'preparatory' })],
+      docs,
+      '2026-11-10',
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      new Set(['B1']),
+    )!;
+    expect(decided.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+  });
+
+  it('also excludes an undecided deciding betänkande added via decidedBy', () => {
+    const notDecided = applyLinks(
+      base,
+      [pair('P1', { label: 'partial' })],
+      docs,
+      '2026-11-10',
+      new Map([['P1', ['B1']]]),
+      undefined,
+      new Set(),
+      [],
+      new Set(), // decidedBets: B1 not confirmed decided
+    )!;
+    expect(notDecided.evidence.map((e) => e.kind)).toEqual(['prop']);
+
+    const decided = applyLinks(
+      base,
+      [pair('P1', { label: 'partial' })],
+      docs,
+      '2026-11-10',
+      new Map([['P1', ['B1']]]),
+      undefined,
+      new Set(),
+      [],
+      new Set(['B1']),
+    )!;
+    expect(decided.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+  });
+
   it('does not add deciding bets for budget propositions or bills with many of them', () => {
     const budget = doc('P0', 'prop', '2024-09-20', '1');
     const all = new Map(docs).set('P0', budget);

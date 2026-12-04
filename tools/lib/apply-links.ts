@@ -39,7 +39,23 @@
  *    pulls in a deciding betänkande, and a promise whose only evidence works against it stays
  *    `unassessed`;
  *  - the betänkande that decided a linked proposition (from `decidedBy`, derived from the
- *    betänkande's own references, see decided-by.ts) is added as evidence with stage definitive;
+ *    betänkande's own references, see decided-by.ts) is added as evidence with stage definitive --
+ *    but ONLY once `decidedBets` confirms it actually is one (from `isBetDecided`, decided-by.ts: a
+ *    real `rdbeslut` dokuppgift field on the betänkande's own XML, not its `dokumentstatus` status
+ *    string, which is not reliable for this -- hemsida-itie). The same gate applies to any `bet`
+ *    pair, whatever its label or STAGE -- not just ones added via `decidedBy`, and not just ones
+ *    staged `definitive`: a `bet` pair staged `preparatory` is the judge's label for a planned bet
+ *    with no vote outcome yet, so it is exactly as capable of being an undecided bet as a
+ *    `definitive` one, and there is no "pending" evidence kind in the data model to tell an
+ *    undecided `bet` apart from a decided one once it is in `evidence[]` (any `bet` reads as "the
+ *    Riksdag decided this"). A betänkande not yet confirmed decided is left out of evidence
+ *    entirely (not merely kept with the "fattat beslut" sentence withheld) -- review round 2 found
+ *    a bet-only, stage-blind exclusion still let write-reasoning.ts default an unjudged `bet`
+ *    evidence item to stage `definitive` and label it "(beslut)"; round 3 found that gating only
+ *    `stage === 'definitive'` left a `preparatory`-staged undecided bet through the same hole. Only
+ *    excluding the whole document, regardless of stage, actually closes it. `decidedBets` is
+ *    optional so existing callers and tests that only pass a pair's `stage` keep working: when
+ *    omitted, every `bet` pair is still assumed decided;
  *  - eligible promises are `unassessed` ones (existing Riksdag evidence stays, new documents are merged
  *    in by dok_id; one that already has a dir/sou/ds/prop is treated as curated and skipped) and ones
  *    whose verdict is tagged `assessedBy: 'ai'`, which are recomputed (their Riksdag evidence is
@@ -525,6 +541,8 @@ export function applyLinks(
   sfs?: SfsInput,
   rejected: ReadonlySet<string> = new Set(),
   dirOverrides: readonly DirOverride[] = [],
+  /** Bet dok_ids with a real recorded decision (`isBetDecided`). Omitted = assume all are decided. */
+  decidedBets?: ReadonlySet<string>,
 ): Applied | null {
   const pairs = withDirOverrides(promise, rawPairs, docs, dirOverrides);
   // Budget promises are judged by the budget flow (anslag and macro data), never by link evidence.
@@ -554,6 +572,19 @@ export function applyLinks(
     return null;
   const otherEvidence = promise.evidence.filter((e) => !isRiksdagEvidence(e));
 
+  // A `bet` evidence entry inherently means a decision (docs/data-model.md): there is no "pending"
+  // evidence kind, so any betänkande kept as evidence reads as "the Riksdag decided this". When
+  // `decidedBets` is known, a bet not in it is left out of evidence entirely -- whatever stage the
+  // judge gave the pair. `preparatory` is NOT exempt: it is the judge's label for a planned bet with
+  // no vote outcome yet, so a `preparatory` pair is exactly as capable of being an undecided bet as a
+  // `definitive` one (hemsida-itie review round 3 -- round 2 wrongly gated on `stage === 'definitive'`
+  // only, which left a `preparatory`-staged undecided bet in evidence, and from there
+  // `write-reasoning.ts` defaults any unjudged `bet` evidence item to "(beslut)" regardless of the
+  // committed pair's own stage). `decidedBets` omitted keeps the old behaviour (every bet assumed
+  // decided), so unrelated tests are unaffected.
+  const notYetDecidedBet = (doc: StoreDocument): boolean =>
+    doc.doktyp === 'bet' && decidedBets !== undefined && !decidedBets.has(doc.dok_id);
+
   const byDoc = new Map<string, { pair: JudgedPair; doc: StoreDocument }>();
   const against = new Map<string, { pair: JudgedPair; doc: StoreDocument }>();
   const rejectedMotions = new Set<string>();
@@ -565,6 +596,7 @@ export function applyLinks(
     const doc = docs.get(pair.document_id);
     if (!doc || !['dir', 'sou', 'ds', 'prop', 'bet'].includes(doc.doktyp) || isSkrivelse(doc))
       continue;
+    if (notYetDecidedBet(doc)) continue;
     if (pair.label === 'contradicts') {
       if (pair.notContradiction || falseContradiction(pair, doc)) {
         rejectedMotions.add(doc.dok_id);
@@ -588,6 +620,7 @@ export function applyLinks(
     for (const betId of deciding) {
       const bet = docs.get(betId);
       if (!bet || bet.doktyp !== 'bet' || byDoc.has(bet.dok_id) || rejected.has(betId)) continue;
+      if (notYetDecidedBet(bet)) continue;
       byDoc.set(bet.dok_id, {
         pair: { ...pair, document_id: betId, stage: 'definitive' },
         doc: bet,
@@ -703,6 +736,8 @@ export function applyLinks(
   const value = outcome ? outcome.value : 'in_progress';
   if (rerunAi && sameEvidence && sameSfs && promise.verdict.value === value) return null;
 
+  // `entries` never contains an undecided bet at all (notYetDecidedBet already excluded it above,
+  // whatever its stage), so this is just the subset of it staged "definitive".
   const decided = entries.filter((e) => e.doc.doktyp === 'bet' && e.pair.stage === 'definitive');
   const full = planning.some((e) => e.pair.label === 'match');
   const list = (xs: typeof entries) =>
@@ -1039,6 +1074,7 @@ export function applyLinksIncremental(
   rejected: ReadonlySet<string> = new Set(),
   dirOverrides: readonly DirOverride[] = [],
   minConfidence: JudgedPair['confidence'] = 'low',
+  decidedBets?: ReadonlySet<string>,
 ): Applied | null {
   const baselinePairs = synthesizeBaselinePairs(promise, docs, minConfidence);
   const pairs = [...baselinePairs, ...rawPairs];
@@ -1057,6 +1093,7 @@ export function applyLinksIncremental(
     combinedSfs,
     rejected,
     dirOverrides,
+    decidedBets,
   );
   if (!result) return null;
   const evidence = reconcileCommittedRiksdagEvidence(promise, result.evidence, docs, rejected);

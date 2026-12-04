@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { addDecisions, propsHandledBy } from './decided-by.ts';
+import { addDecisions, isBetDecided, propsHandledBy } from './decided-by.ts';
 
 const ref = (type: string, docType: string, id: string) =>
   `<referens><referenstyp>${type}</referenstyp><ref_dok_id>${id}</ref_dok_id><ref_dok_typ>${docType}</ref_dok_typ></referens>`;
-const bet = (refs: string) =>
-  `<dokumentstatus><dokument><dok_id>B1</dok_id><doktyp>bet</doktyp></dokument><dokreferens>${refs}</dokreferens></dokumentstatus>`;
+const bet = (refs: string, uppgifter = '') =>
+  `<dokumentstatus><dokument><dok_id>B1</dok_id><doktyp>bet</doktyp></dokument><dokreferens>${refs}</dokreferens><dokuppgift>${uppgifter}</dokuppgift></dokumentstatus>`;
+const uppgift = (kod: string, text: string) =>
+  `<uppgift><kod>${kod}</kod><text>${text}</text></uppgift>`;
 
 describe('decided-by', () => {
   it('returns the propositions a betänkande handles', () => {
@@ -30,5 +32,41 @@ describe('decided-by', () => {
     addDecisions(map, 'B1', bet(ref('behandlar', 'prop', 'P1')));
     addDecisions(map, 'B2', bet(ref('behandlar', 'prop', 'P1')));
     expect(map.get('P1')).toEqual(['B1', 'B2']);
+  });
+});
+
+describe('isBetDecided', () => {
+  it('is false for a bet with no decision fields yet (e.g. still "planerat")', () => {
+    expect(isBetDecided(bet(''))).toBe(false);
+  });
+
+  it('is false when the decision fields are present but empty', () => {
+    expect(isBetDecided(bet('', uppgift('beslutdatumtid', '') + uppgift('rdbeslut', '')))).toBe(
+      false,
+    );
+  });
+
+  it('is false even once beslutdatumtid is recorded: it can precede the actual vote', () => {
+    // Seen live (hemsida-itie review round 2): HA01AU10 records beslutdatumtid 5 days before the
+    // vote, and 14 of 1443 cached bets showed the same pattern. Only rdbeslut is trusted.
+    expect(isBetDecided(bet('', uppgift('beslutdatumtid', '2026-12-16 09:00')))).toBe(false);
+  });
+
+  it('is true once rdbeslut is recorded', () => {
+    expect(isBetDecided(bet('', uppgift('rdbeslut', 'Kammaren biföll utskottets förslag.')))).toBe(
+      true,
+    );
+  });
+
+  it('is false for a non-bet document even with a decision-shaped field', () => {
+    const notBet = bet('', uppgift('rdbeslut', 'Kammaren biföll utskottets förslag.')).replace(
+      '<doktyp>bet',
+      '<doktyp>prop',
+    );
+    expect(isBetDecided(notBet)).toBe(false);
+  });
+
+  it('is false when the document has no </dokument> closing tag to scope the doktyp check', () => {
+    expect(isBetDecided('<dokumentstatus><dokument><doktyp>bet</doktyp>')).toBe(false);
   });
 });
