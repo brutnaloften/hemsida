@@ -17,15 +17,20 @@
   "committee": "SfU",
   "keywords": ["utvisning", "klanmedlemmar", "kriminella klaner", "utvisning på grund av brott"],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "Regeringen gav i maj 2024 en utredare i uppdrag att se över skärpta regler om utvisning på grund av brott. I april 2026 lade regeringen fram ett förslag om vidare grunder för att utvisa utlänningar som begått brott, och riksdagen biföll förslaget i juni 2026. Stegen gäller den del av löftet som handlar om att fler kriminella ska utvisas.",
-    "date": "2026-11-15",
+    "value": "unassessed",
+    "reasoning": "",
+    "date": "2026-12-04",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "reasoning": "Regeringen gav i maj 2024 en utredare i uppdrag att se över skärpta regler om utvisning på grund av brott. I april 2026 lade regeringen fram ett förslag om vidare grunder för att utvisa utlänningar som begått brott, och riksdagen biföll förslaget i juni 2026. Stegen gäller den del av löftet som handlar om att fler kriminella ska utvisas.",
+        "date": "2026-11-15",
+        "assessedBy": "ai"
       }
     ]
   },
