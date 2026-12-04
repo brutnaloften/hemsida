@@ -12,7 +12,7 @@
  * findings only by grepping the full text and checking live document status — this builder gives
  * the billed judge the same reach, deterministically, with no extra model call.
  */
-import type { DocMeta } from './checks.ts';
+import { REVERSED_ABSENCE, type DocMeta } from './checks.ts';
 import { pickPassages, cleanStems, type Passage } from '../absence-audit.ts';
 import { extractTier1 } from '../riksdag-tier1.ts';
 import { renderEvidence } from '../link/inputs.ts';
@@ -47,9 +47,13 @@ const DECISION_CLAIM =
   /riksdagen\s+(?:fattade|har\s+fattat)\s+(?:ett\s+)?beslut|riksdagen\s+(?:har\s+)?beslutade|riksdagen\s+har\s+sagt\s+ja|riksdagen\s+(?:har\s+)?(?:biföll|bifallit|godkände|godkänt|antog|antagit|avslog|avslagit|har\s+beslutat)\b/i;
 
 /** A number or Swedish-notation amount, e.g. "250" or "1,445" (comma as decimal separator) — the
- * `unit_error` check's own false positives are exactly this shape (PR #326 C3), so a sentence that
- * makes a claim AND carries a number like this must turn the number itself into a stem, or the
- * full-text search never has a chance of finding the paragraph with the real figure. */
+ * `unit_error` check's own false positives are exactly this shape (PR #326 C3). Unlike the word
+ * stems below, numbers are searched for across the WHOLE reasoning (see `reasoningStems`), because
+ * a real unit-error number (PR #326's "1,445 miljoner kronor samt en beställningsbemyndigande på
+ * 2,180 miljoner", val2026-s-ta-fram-en-vattenstrategi...) typically sits in an ordinary
+ * descriptive sentence, not one that itself makes an absence or decision claim — restricting
+ * numbers to flagged sentences the way words are (code review round 2 on this bead) silently
+ * dropped exactly the case this builder exists to catch. */
 const NUMBER_STEM = /\d[\d\s.,]*\d/g;
 
 function sentencesOf(text: string): string[] {
@@ -57,19 +61,51 @@ function sentencesOf(text: string): string[] {
 }
 
 /**
- * Search stems for `pickPassages`, deterministic (no model call): the words (4+ letters) and
- * numbers/amounts found in the reasoning's absence-claim sentences (`absenceSentences`) and
- * decision-claim sentences (`DECISION_CLAIM` above) — the two claim categories the full text must
- * confirm or refute. Exported for the judge's tests.
+ * Every sentence making an absence claim: `absenceSentences`'s strict rule plus the reversed word
+ * order it misses (`REVERSED_ABSENCE`, exported from `./checks.ts` — PR #326's real
+ * "urskogar inte nämns särskilt", val2026-c-skydda-urskogar, is exactly this shape and was the
+ * concrete case code review round 2 found this builder still missed). Dedupe by containment, same
+ * as `./checks.ts`'s `checkFalseAbsenceClaim`: `absenceSentences` strips a small "inget beslut"
+ * fragment out of its own output, so it is not always an exact string match for the raw sentence.
+ */
+function absenceClaimSentences(reasoning: string): string[] {
+  const sentences = absenceSentences(reasoning);
+  for (const s of sentencesOf(reasoning)) {
+    if (!REVERSED_ABSENCE.test(s)) continue;
+    if (sentences.some((existing) => s.includes(existing) || existing.includes(s))) continue;
+    sentences.push(s);
+  }
+  return sentences;
+}
+
+/**
+ * Search stems for `pickPassages`, deterministic (no model call): the words (4+ letters) found in
+ * the reasoning's absence-claim sentences (`absenceClaimSentences` above) and decision-claim
+ * sentences (`DECISION_CLAIM` above) — the two claim categories the full text must confirm or
+ * refute — plus every number/amount found anywhere in the reasoning (see `NUMBER_STEM`'s comment
+ * on why those are not restricted to flagged sentences). Exported for the judge's tests.
  */
 export function reasoningStems(reasoning: string): string[] {
   const flagged = [
-    ...absenceSentences(reasoning),
+    ...absenceClaimSentences(reasoning),
     ...sentencesOf(reasoning).filter((s) => DECISION_CLAIM.test(s)),
   ];
   const words = flagged.flatMap((s) => s.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []);
-  const numbers = flagged.flatMap((s) => s.match(NUMBER_STEM) ?? []).map((n) => n.trim());
+  const numbers = (reasoning.match(NUMBER_STEM) ?? []).map((n) => n.trim());
   return cleanStems([...new Set([...words, ...numbers])]);
+}
+
+/**
+ * Strips thousands/decimal punctuation BETWEEN two digits (plain space, no-break space, comma,
+ * period) so a number compares equal regardless of which notation it used: the reasoning's
+ * "1,445" (Swedish decimal comma) and the source document's "1 445" (Swedish thousands space) both
+ * normalize to "1445" — exactly the PR #326 C3 ambiguity this builder exists to let the judge
+ * check. Used only to MATCH a stem against a paragraph (`buildReviewContext` below); the passage
+ * shown to the judge is always the ORIGINAL, un-normalized paragraph text, substituted back in
+ * after matching, so Swedish readers do not see a mangled number.
+ */
+export function normalizeDigits(s: string): string {
+  return s.replace(/(?<=\d)[\s .,]+(?=\d)/g, '');
 }
 
 /** Live-status summary of one document for the header line, or 'unknown' when no `docMeta` entry. */
@@ -215,21 +251,29 @@ export function buildReviewContext(input: BuildReviewContextInput): ReviewContex
 
   const evidenceDiff = diffEvidence(base?.evidence, head.evidence);
   const newDocs = newRiksdagEvidence(evidenceDiff);
-  const stems = reasoningStems(head.verdict.reasoning);
+  // Both the stems AND the paragraphs they are matched against go through `normalizeDigits`, so a
+  // number stem matches regardless of which thousands/decimal notation either side used; a map
+  // back from the normalized paragraph to its ORIGINAL text restores the real formatting for
+  // display (`pickPassages`'s `Passage.text` would otherwise be the mangled, digit-stripped copy).
+  const stems = reasoningStems(head.verdict.reasoning).map(normalizeDigits);
+  const originalByNormalized = new Map<string, string>();
 
   // Passages are picked once across all new documents (pickPassages caps per-doc and overall), so a
   // stem that matches several documents does not starve the others.
   const paragraphsByDokId = new Map<string, string[]>();
   for (const doc of newDocs) {
     const raw = rawTextByDokId[doc.dok_id];
-    paragraphsByDokId.set(
-      doc.dok_id,
-      raw
-        ? parseRiksdagText(raw)
-            .map((p) => p.text)
-            .filter((t) => t.length > MIN_PARAGRAPH_LENGTH)
-        : [],
-    );
+    const originals = raw
+      ? parseRiksdagText(raw)
+          .map((p) => p.text)
+          .filter((t) => t.length > MIN_PARAGRAPH_LENGTH)
+      : [];
+    const normalized = originals.map((t) => {
+      const n = normalizeDigits(t);
+      originalByNormalized.set(n, t);
+      return n;
+    });
+    paragraphsByDokId.set(doc.dok_id, normalized);
   }
   const allPassages =
     stems.length > 0
@@ -241,7 +285,7 @@ export function buildReviewContext(input: BuildReviewContextInput): ReviewContex
           stems,
           passagesPerDoc,
           totalPassages,
-        )
+        ).map((p) => ({ ...p, text: originalByNormalized.get(p.text) ?? p.text }))
       : [];
 
   const documents: ReviewDocument[] = newDocs.map((doc) => {

@@ -5,10 +5,27 @@ import {
   buildReviewContext,
   diffEvidence,
   evidenceKey,
+  normalizeDigits,
   reasoningStems,
   renderReviewContext,
   type BuildReviewContextInput,
 } from './context.ts';
+
+// Verbatim reasoning strings from PR #326's real production data (commit 6877efda, src/data/2026-2030/
+// promises/val2026-c-skydda-urskogar.json and val2026-s-ta-fram-en-vattenstrategi-och-vidta-atgarder-for-en-
+// trygg-ti.json), pasted exactly as committed — NOT invented — so the regression tests below prove the
+// fix against the actual cases code review round 2 reported as still failing, not a synthetic stand-in.
+const REAL_URSKOGAR_REASONING =
+  'Regeringen lade i november 2026 fram budgetpropositionen för 2027 för området klimat, miljö och natur. ' +
+  'Den innehåller anslag för skydd av värdefull natur, cirka 775,5 miljoner kronor, och för åtgärder för ' +
+  'värdefull natur, som kan användas till skogsskydd. Dokumentet visar ett förslag och gäller en del av ' +
+  'löftet, eftersom urskogar inte nämns särskilt.';
+const REAL_VATTENSTRATEGI_REASONING =
+  'Regeringen föreslog i budgetpropositionen för 2027, den 12 november 2026, medel till åtgärder för ' +
+  'beredskap inom livsmedels- och dricksvattenområdet: 1,445 miljoner kronor samt en ' +
+  'beställningsbemyndigande på 2,180 miljoner. Förslaget hör till delen av löftet som gäller åtgärder för ' +
+  'trygg tillgång till rent vatten. Dokumentet visar förslag, inget beslut, och inga steg för själva ' +
+  'vattenstrategin.';
 
 const base = promiseSchema.parse({
   id: 'val2026-x',
@@ -103,14 +120,41 @@ describe('evidenceKey / diffEvidence', () => {
   });
 });
 
+describe('normalizeDigits', () => {
+  it('makes a comma-decimal and a space-thousands notation of the same figure compare equal', () => {
+    expect(normalizeDigits('1,445')).toBe(normalizeDigits('1 445'));
+    expect(normalizeDigits('1,445')).toBe('1445');
+  });
+
+  it('strips a no-break space between digits too', () => {
+    expect(normalizeDigits('1 445')).toBe('1445');
+  });
+
+  it('leaves non-digit-adjacent punctuation alone', () => {
+    expect(normalizeDigits('Dokumentet visar förslag, inget beslut.')).toBe(
+      'Dokumentet visar förslag, inget beslut.',
+    );
+  });
+});
+
 describe('reasoningStems', () => {
-  it('picks words and the amount from an absence-claim sentence (PR #326 C3 shape)', () => {
-    // The exact shape of PR #326's real unit-error case: a short Swedish-notation amount
-    // ("1,445" is a decimal fraction, not "1 445 miljoner") inside the flagged sentence itself.
-    const stems = reasoningStems('Beloppet 1,445 miljoner nämns inte i propositionen.');
-    expect(stems).toContain('beloppet');
-    expect(stems).toContain('miljoner');
+  it('picks up the real urskogar reversed-absence-claim case (PR #326 C2)', () => {
+    // "urskogar inte nämns särskilt" is the REVERSED word order ("inte nämns", not "nämns inte"):
+    // absenceSentences alone misses it, which is exactly why REVERSED_ABSENCE is reused here.
+    const stems = reasoningStems(REAL_URSKOGAR_REASONING);
+    expect(stems).toContain('urskogar');
+    // The amount in an unrelated, unflagged sentence is still picked up (numbers are global).
+    expect(stems).toContain('775,5');
+  });
+
+  it('picks up the real vattenstrategi unit-error case (PR #326 C3)', () => {
+    // Neither "1,445 miljoner kronor samt en beställningsbemyndigande på 2,180 miljoner" nor the
+    // sentence it sits in makes an absence or decision claim, so the OLD (round-2) code that only
+    // looked at flagged sentences returned [] for this reasoning — verified by running it before
+    // this fix (code review round 2's own repro). Numbers are now pulled from the whole reasoning.
+    const stems = reasoningStems(REAL_VATTENSTRATEGI_REASONING);
     expect(stems).toContain('1,445');
+    expect(stems).toContain('2,180');
   });
 
   it('picks words from a decision-claim sentence', () => {
@@ -200,6 +244,50 @@ Utskottet konstaterar att frågan om skydd av urskogar har behandlats i ett anna
     const ctx = buildReviewContext(input({ head, rawTextByDokId: { B1: raw } }));
     const passages = ctx.documents[0]!.passages;
     expect(passages.some((p) => p.text.includes('urskogar'))).toBe(true);
+  });
+
+  it('finds a real full-text passage for the real urskogar reversed-absence-claim case (PR #326 C2)', () => {
+    const newDoc = riksdagEvidence({ kind: 'prop', dok_id: 'P1' });
+    const head = promise({
+      evidence: [newDoc],
+      verdict: {
+        value: 'in_progress',
+        reasoning: REAL_URSKOGAR_REASONING,
+        date: '2026-12-04',
+        history: [],
+      },
+    });
+    const raw = `<dokument><text>Något helt annat stycke som bara är utfyllnad utan betydelse alls.
+Utredningen föreslår riktade medel för skydd av gammal skog och urskogar i norra Sverige, utöver det generella naturvårdsanslaget.</text></dokument>`;
+    const ctx = buildReviewContext(input({ head, rawTextByDokId: { P1: raw } }));
+    const passages = ctx.documents[0]!.passages;
+    const match = passages.find((p) => p.text.includes('urskogar'));
+    expect(match).toBeDefined();
+    // The ORIGINAL paragraph text is shown verbatim, not a digit-normalized matching copy (there
+    // is no number in this paragraph to normalize, but the sentence must be byte-for-byte intact).
+    expect(match!.text).toContain(
+      'Utredningen föreslår riktade medel för skydd av gammal skog och urskogar i norra Sverige, utöver det generella naturvårdsanslaget.',
+    );
+  });
+
+  it('finds a real full-text passage for the real vattenstrategi unit-error case (PR #326 C3), across notations', () => {
+    const newDoc = riksdagEvidence({ kind: 'prop', dok_id: 'P1' });
+    const head = promise({
+      evidence: [newDoc],
+      verdict: {
+        value: 'in_progress',
+        reasoning: REAL_VATTENSTRATEGI_REASONING,
+        date: '2026-12-04',
+        history: [],
+      },
+    });
+    // The source document's own Swedish thousands notation: a SPACE between "1" and "445", not the
+    // reasoning's decimal comma — exactly the mismatch `normalizeDigits` exists to bridge.
+    const raw = `<dokument><text>Något helt annat stycke som bara är utfyllnad utan betydelse alls.
+Regeringen avsätter 1 445 miljoner kronor till åtgärder för livsmedels- och dricksvattenberedskap under perioden.</text></dokument>`;
+    const ctx = buildReviewContext(input({ head, rawTextByDokId: { P1: raw } }));
+    const passages = ctx.documents[0]!.passages;
+    expect(passages.some((p) => p.text.includes('1 445 miljoner'))).toBe(true);
   });
 
   it('cuts the tier-1 extract to maxCharsPerDoc', () => {

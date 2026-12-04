@@ -5,13 +5,13 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   createReviewFileCache,
   createReviewMemoryCache,
+  fromCacheEntry,
   toCacheEntry,
   type ReviewCacheEntry,
 } from './cache.ts';
 import type { FileJudgeResult } from './judge.ts';
 
 const entry: ReviewCacheEntry = {
-  decision: 'defensible',
   findings: [],
   confidence: 'high',
   summary_en: 'looks fine',
@@ -19,12 +19,31 @@ const entry: ReviewCacheEntry = {
 };
 const key = 'a'.repeat(64);
 
-describe('toCacheEntry', () => {
-  it('drops cost_usd (a one-off billing fact, not worth caching)', () => {
-    const result: FileJudgeResult = { ...entry, cost_usd: 0.01 };
+describe('toCacheEntry / fromCacheEntry', () => {
+  it('drops cost_usd and decision when caching (not worth caching / recomputed on read)', () => {
+    const result: FileJudgeResult = { ...entry, decision: 'defensible', cost_usd: 0.01 };
     const cached = toCacheEntry(result);
     expect(cached).toEqual(entry);
     expect('cost_usd' in cached).toBe(false);
+    expect('decision' in cached).toBe(false);
+  });
+
+  it('recomputes decision fresh on read rather than trusting a stored value', () => {
+    const hard = {
+      ...entry,
+      findings: [
+        { category: 'planned_not_decided' as const, severity: 'hard' as const, detail: 'x' },
+      ],
+    };
+    expect(fromCacheEntry(hard).decision).toBe('indefensible');
+    expect(fromCacheEntry(entry).decision).toBe('defensible');
+    // A cache hit carries no new cost.
+    expect(fromCacheEntry(entry).cost_usd).toBeUndefined();
+  });
+
+  it('downgrades a low-confidence defensible entry to indefensible on read, same as a fresh call', () => {
+    const lowConfidence = { ...entry, confidence: 'low' as const };
+    expect(fromCacheEntry(lowConfidence).decision).toBe('indefensible');
   });
 });
 

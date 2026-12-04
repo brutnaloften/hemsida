@@ -18,17 +18,22 @@ import { resolve } from 'node:path';
 import { z } from 'zod';
 import { writeJsonAtomic } from '../json.ts';
 import {
+  finalizeJudgement,
   judgeFindingSchema,
   reviewConfidenceSchema,
-  reviewDecisionSchema,
   type FileJudgeResult,
 } from './judge.ts';
 
-/** Same shape as `FileJudgeResult` minus `cost_usd` (a one-off billing fact, not worth caching —
- * a cache hit reports no new spend regardless). `findings` uses the model's own narrower
- * hard/minor-only shape (`judgeFindingSchema`), the same one `FileJudgeResult` carries. */
+/**
+ * `FileJudgeResult` minus `cost_usd` (a one-off billing fact, not worth caching — a cache hit
+ * reports no new spend regardless) AND minus `decision`: `decision` is recomputed on every read
+ * (`fromCacheEntry` below) rather than stored, so a cached entry can never go stale against the
+ * `decisionFor` rule itself. Storing a frozen `decision` would otherwise require bumping
+ * `REVIEW_TEMPLATE_VERSION` for every change to that rule, even one that touches no prompt text
+ * (code review round 2 on this bead). `findings` uses the model's own narrower hard/minor-only
+ * shape (`judgeFindingSchema`), the same one `FileJudgeResult` carries.
+ */
 export const reviewCacheEntrySchema = z.strictObject({
-  decision: reviewDecisionSchema,
   findings: z.array(judgeFindingSchema),
   confidence: reviewConfidenceSchema,
   summary_en: z.string().min(1),
@@ -36,10 +41,21 @@ export const reviewCacheEntrySchema = z.strictObject({
 });
 export type ReviewCacheEntry = z.infer<typeof reviewCacheEntrySchema>;
 
-/** The subset of a `FileJudgeResult` worth caching (drops `cost_usd`, see above). */
+/** The subset of a `FileJudgeResult` worth caching (drops `cost_usd` and `decision`, see above). */
 export function toCacheEntry(result: FileJudgeResult): ReviewCacheEntry {
-  const { cost_usd: _cost_usd, ...entry } = result;
-  return entry;
+  return {
+    findings: result.findings,
+    confidence: result.confidence,
+    summary_en: result.summary_en,
+    tokens: result.tokens,
+  };
+}
+
+/** Rebuilds a `FileJudgeResult` from a cache hit: `decision` is recomputed fresh via
+ * `finalizeJudgement` (never stored, see `reviewCacheEntrySchema`'s comment); a cache hit carries
+ * no `cost_usd` (no new spend was made). */
+export function fromCacheEntry(entry: ReviewCacheEntry): FileJudgeResult {
+  return { ...finalizeJudgement(entry), tokens: entry.tokens };
 }
 
 export interface ReviewCache {
