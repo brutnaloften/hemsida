@@ -10,6 +10,7 @@ import {
   jobSummaryLines,
   promiseIdsWithNewPropPairs,
   resolveMaxCostUsd,
+  shouldHoldBackWatermark,
   shouldOpenPr,
   type StepReport,
   windowStart,
@@ -22,6 +23,14 @@ describe('staging guard', () => {
       'src/data/2026-2030/promises/other.json',
       'src/data/freshness.json',
     ];
+    expect(disallowedStagingPaths(paths)).toEqual([]);
+    expect(() => assertStagingGuard(paths)).not.toThrow();
+  });
+
+  // hemsida-hmf2: the write-reasoning straggler tracking file (review round 2) is a per-term file
+  // this pipeline must also be allowed to commit.
+  it('accepts a term reasoning-pending.json', () => {
+    const paths = ['src/data/2022-2026/reasoning-pending.json'];
     expect(disallowedStagingPaths(paths)).toEqual([]);
     expect(() => assertStagingGuard(paths)).not.toThrow();
   });
@@ -384,5 +393,67 @@ describe('buildPrBody with partialSteps (hemsida-hmf2)', () => {
     expect(body).toMatch(/budget_exceeded/);
     expect(body).toMatch(/committed what it DID finish/);
     expect(body).toContain('code-reviewer'); // the usual review note still follows it
+  });
+});
+
+// hemsida-hmf2 (review round 2, Critical A): only link-pairs/judge-sfs ending anything but
+// `complete` may hold the freshness watermark back — a write-reasoning step alone must never, since
+// its placeholder is already safe to publish and has nothing to do with the scored window (and the
+// reasoning-pending.json straggler mechanism keeps retrying it regardless of the watermark).
+describe('shouldHoldBackWatermark', () => {
+  const report = (overrides: Partial<StepReport> = {}): StepReport => ({
+    step: 'link-pairs',
+    run_name: 'run-1',
+    status: 'complete',
+    sent: 1,
+    cached: 0,
+    skipped: 0,
+    cost_usd: 0.01,
+    ...overrides,
+  });
+
+  it('is false when every step completed', () => {
+    expect(
+      shouldHoldBackWatermark([
+        report({ step: 'link-pairs' }),
+        report({ step: 'judge-sfs' }),
+        report({ step: 'write-reasoning' }),
+      ]),
+    ).toBe(false);
+  });
+
+  it('is true when link-pairs did not complete', () => {
+    expect(
+      shouldHoldBackWatermark([report({ step: 'link-pairs', status: 'budget_exceeded' })]),
+    ).toBe(true);
+  });
+
+  it('is true when judge-sfs did not complete', () => {
+    expect(shouldHoldBackWatermark([report({ step: 'judge-sfs', status: 'incomplete' })])).toBe(
+      true,
+    );
+  });
+
+  it('is FALSE when only write-reasoning did not complete, even though link-pairs/judge-sfs did', () => {
+    expect(
+      shouldHoldBackWatermark([
+        report({ step: 'link-pairs', status: 'complete' }),
+        report({ step: 'judge-sfs', status: 'complete' }),
+        report({ step: 'write-reasoning', status: 'incomplete' }),
+      ]),
+    ).toBe(false);
+  });
+
+  it('is true when BOTH a link-pairs/judge-sfs step and write-reasoning did not complete', () => {
+    expect(
+      shouldHoldBackWatermark([
+        report({ step: 'judge-sfs', status: 'budget_exceeded' }),
+        report({ step: 'write-reasoning', status: 'incomplete' }),
+      ]),
+    ).toBe(true);
+  });
+
+  it('is false for an empty report list', () => {
+    expect(shouldHoldBackWatermark([])).toBe(false);
   });
 });

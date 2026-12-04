@@ -19,6 +19,9 @@ import { addDays, DEFAULT_LOOKBACK_DAYS } from './riksdag-ingest.ts';
 const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
   /^src\/data\/\d{4}-\d{4}\/promises\/[^/]+\.json$/,
   /^src\/data\/freshness\.json$/,
+  // hemsida-hmf2: the authoritative "still on apply-links' placeholder" tracking list write-reasoning
+  // itself reports (`--skipped-out`), one per term — see "write-reasoning stragglers" below.
+  /^src\/data\/\d{4}-\d{4}\/reasoning-pending\.json$/,
 ];
 
 /** The subset of `paths` that is NOT one of the two allowed shapes above. */
@@ -116,31 +119,35 @@ export function promiseIdsWithNewPropPairs(
 // ---- write-reasoning stragglers (hemsida-hmf2) -------------------------------------------------
 
 /**
- * Verdict values write-reasoning ever writes real prose for — kept in sync with the identical literal
- * in `tools/write-reasoning.ts`'s own `REASONED_VERDICTS` (duplicated rather than imported: that one
- * lives inside the script's `run()` function, not a shared lib module).
+ * `src/data/<term>/reasoning-pending.json` is the authoritative "still on apply-links' mechanical
+ * placeholder" list for the term, written by the pipeline from write-reasoning's own `--skipped-out`
+ * output (never re-derived by pattern-matching promise content: an earlier version of this bead did
+ * that by checking whether a promise's reasoning text contained one of its own evidence designations,
+ * which review caught producing false positives against real, already-written AI reasoning that
+ * happens to cite a designation for an unrelated reason — e.g. an outcome/statistics promise whose
+ * evidence `designation` is a short, generic string). On each run this is read, unioned with this
+ * run's own `touchedIds`, fed to write-reasoning as its `--ids-file`, and replaced with whatever
+ * write-reasoning's `--skipped-out` reports is still pending afterwards — so a promise write-reasoning
+ * alone failed to finish keeps being retried on later runs even once its evidence stops changing
+ * (the bead's motivating case: 2 of 45 promises, every later run since). `tools/riksdag-incremental.ts`
+ * reads/writes the file directly (a plain `string[]`, path `src/data/<term>/reasoning-pending.json`);
+ * it is simple enough not to need a helper here.
  */
-const REASONED_VERDICTS: readonly string[] = ['in_progress', 'fulfilled', 'partially_fulfilled'];
-
-export interface PromiseReasoningLike {
-  verdict: { value: string; reasoning: string };
-  evidence: readonly { designation?: string }[];
-}
 
 /**
- * True when `p`'s CURRENT `verdict.reasoning` is still apply-links' mechanical placeholder (a list of
- * document designations, `tools/lib/apply-links.ts`) rather than write-reasoning's prose — detected by
- * the same rule write-reasoning's own validator (`reasoningProblems` in `tools/lib/write-reasoning.ts`)
- * uses to REJECT a text that names a designation: real reasoning never contains one, so a reasoning
- * string that does is still the placeholder. This is what lets a later run retry a promise
- * write-reasoning gave up on (its validator exhausted after 4 attempts) WITHOUT needing apply-links to
- * touch it again — `apply-links --touched-out` only lists promises it itself changed, so relying on
- * that alone would mean a straggler is never revisited once the evidence that produced it stops
- * changing (the bead's motivating case: 2 of 45 promises, every later run since).
+ * Whether this run's unresolved candidates are inside the SCORED WINDOW — only then must the
+ * freshness watermark be held back (see `tools/riksdag-incremental.ts`'s "CRITICAL" comment on this).
+ * A `write-reasoning` step ending anything but `complete` must NOT hold the watermark back by itself
+ * (review round 2, Critical A): its own placeholder is already safe to publish, has nothing to do
+ * with which documents this run's window covered, and the straggler-retry mechanism above already
+ * keeps trying it on later runs independently — so a single promise permanently stuck on write-
+ * reasoning's validator would otherwise block the watermark forever, even once link-pairs/judge-sfs
+ * have fully judged every candidate in the window. Only `link-pairs`/`judge-sfs` ending anything but
+ * `complete` leaves real candidates unjudged INSIDE the window, which is what must not be skipped
+ * over by an advancing watermark.
  */
-export function hasPlaceholderReasoning(p: PromiseReasoningLike): boolean {
-  if (!REASONED_VERDICTS.includes(p.verdict.value)) return false;
-  return p.evidence.some((e) => e.designation && p.verdict.reasoning.includes(e.designation));
+export function shouldHoldBackWatermark(reports: readonly StepReport[]): boolean {
+  return reports.some((r) => r.status !== 'complete' && r.step !== 'write-reasoning');
 }
 
 // ---- window dates -------------------------------------------------------------------------------

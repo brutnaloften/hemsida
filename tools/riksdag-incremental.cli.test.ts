@@ -1,5 +1,13 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -178,17 +186,18 @@ function setup({ term, promiseId, watermark, docDate }: TermFixture) {
   return root;
 }
 
-// A document link-pairs could never find in its own window, and an evidence designation so
-// write-reasoning's placeholder-straggler scan (hasPlaceholderReasoning) sees the promise below as
-// needing reasoning even though nothing THIS run touched it.
+// A document link-pairs could never find in its own window; its designation gives the fixture promise
+// below a believable-looking placeholder, though the pipeline no longer pattern-matches it (hemsida-hmf2
+// review round 2) — `addStraggler` declares the id pending via `reasoning-pending.json` directly.
 const STRAGGLER_DESIGNATION = 'Prop. 2026/27:77';
 
 /**
  * Adds, commits (a SEPARATE commit, after the baseline) and optionally locks a "straggler" promise:
  * already has evidence and apply-links' mechanical placeholder reasoning (containing the evidence's
- * own designation) from a run earlier than this test — exactly the shape hemsida-hmf2's
- * `hasPlaceholderReasoning` straggler scan must pick up on its own, since nothing in THIS run's own
- * link-pairs/apply-links output ever touches it.
+ * own designation) from a run earlier than this test, and is declared pending in
+ * `reasoning-pending.json` (the AUTHORITATIVE tracking file the pipeline reads, hemsida-hmf2 review
+ * round 2) — exactly the state a real earlier run's own commit would have left, since nothing in THIS
+ * run's own link-pairs/apply-links output ever touches it.
  *   - `forceInvalid`: the description carries `createFakeReasoningJudge`'s sentinel, so the fake judge
  *     always returns an absence-claim text the validator rejects — 4 attempts, then gives up, keeping
  *     the placeholder (write-reasoning's `incomplete` path).
@@ -244,6 +253,19 @@ function addStraggler(
   git(root, 'add', `src/data/${term}/promises/${id}.json`);
   git(root, 'commit', '-q', '-m', 'add straggler promise');
   if (opts.readOnly) chmodSync(path, 0o444);
+
+  // hemsida-hmf2 (review round 2, Critical B): the pipeline no longer re-derives "still a
+  // placeholder" by scanning promise content — it reads the AUTHORITATIVE
+  // `reasoning-pending.json` write-reasoning's own `--skipped-out` maintains. A fixture simulating
+  // "this promise is a straggler from an earlier run" must declare it there directly, the same way a
+  // real earlier run's commit would have.
+  const pendingPath = join(root, `src/data/${term}/reasoning-pending.json`);
+  const existingPending: string[] = existsSync(pendingPath)
+    ? (JSON.parse(readFileSync(pendingPath, 'utf8')) as string[])
+    : [];
+  writeFileSync(pendingPath, JSON.stringify([...new Set([...existingPending, id])]));
+  git(root, 'add', `src/data/${term}/reasoning-pending.json`);
+  git(root, 'commit', '-q', '-m', 'mark straggler pending');
 }
 
 // spawnSync (not execFileSync): it returns both stdout AND stderr regardless of exit code, where
@@ -695,15 +717,42 @@ describe('riksdag-incremental.ts --fake: a step ending "failed" aborts the whole
   });
 });
 
-// hemsida-hmf2 (code review round 1, CRITICAL issue 1): a partial run must never advance the
-// freshness watermark — its capped/incomplete step's unjudged candidates live inside THIS run's
-// window, and moving `latestPeriod` forward would mean a later run's window starts after them.
-describe('riksdag-incremental.ts --fake: a partial run never advances the freshness watermark', () => {
-  it('reverts freshness.json before committing, even though real promise evidence IS committed', () => {
+// hemsida-hmf2 (code review round 1, CRITICAL issue 1; narrowed round 2, Critical A): a run where
+// link-pairs or judge-sfs did not fully complete must never advance the freshness watermark — its
+// unjudged candidates live inside THIS run's window, and moving `latestPeriod` forward would mean a
+// later run's window starts after them. A run where ONLY write-reasoning did not complete must NOT
+// hold the watermark back (its placeholder is already safe to publish and has nothing to do with the
+// window) — `tools/lib/riksdag-incremental.test.ts`'s `shouldHoldBackWatermark` unit tests are the
+// direct proof of that distinction; the two tests below exercise the REAL git revert end to end.
+//
+// `--fake` never calls `ingest-riksdag.ts` (no network), so freshness.json's `latestPeriod` is never
+// actually advanced by anything in this harness — reviewer round 2 (Important C) correctly flagged
+// that asserting "latestPeriod is unchanged" alone is a false positive, since it would pass whether
+// or not the revert code even ran. Both tests below instead manually dirty `fetchedAt` (a field the
+// window calculation never reads, so it cannot affect which documents get scored) directly in the
+// WORKING TREE, uncommitted, right before running the pipeline — simulating exactly what a real
+// `ingest-riksdag.ts` call leaves behind — and then check whether that dirty value survives into the
+// commit or gets reverted, which is a genuine exercise of `gitAt(root, 'checkout', '--',
+// 'src/data/freshness.json')` either firing or not.
+describe('riksdag-incremental.ts --fake: freshness.json is reverted only when link-pairs/judge-sfs are partial', () => {
+  function dirtyFetchedAt(root: string, term: string): string {
+    const path = join(root, 'src/data/freshness.json');
+    const manifest = JSON.parse(readFileSync(path, 'utf8')) as {
+      datasets: Record<string, { fetchedAt: string }>;
+    };
+    const dirty = '1999-01-01';
+    manifest.datasets[`riksdag-${term}`]!.fetchedAt = dirty;
+    writeFileSync(path, JSON.stringify(manifest, null, 2));
+    return dirty;
+  }
+
+  it('judge-sfs capped: the dirtied fetchedAt is reverted, even though real promise evidence IS committed', () => {
     const { term, promiseId, watermark, docDate } = TERM_FIXTURES[0]!;
     const root = setup({ term, promiseId, watermark, docDate });
+    const dirtyFetchedAtValue = dirtyFetchedAt(root, term);
+
     // judge-sfs capped after link-pairs spends its share (same cap as the dedicated test above): a
-    // genuine partial-but-committed run.
+    // genuine partial-but-committed run, with judge-sfs itself ending budget_exceeded.
     const result = runPipeline(root, term, ['--max-cost', '0.005']);
     expect(result.status, result.output).toBe(0);
 
@@ -720,12 +769,48 @@ describe('riksdag-incremental.ts --fake: a partial run never advances the freshn
       .split('\n')
       .filter(Boolean);
     expect(committedPaths).toContain(`src/data/${term}/promises/${promiseId}.json`);
-    // ...but freshness.json was NOT: its latestPeriod on the data branch is byte-identical to this
-    // run's own starting watermark, not advanced past the window this run only partly judged.
+    // ...but freshness.json was reverted to the committed baseline: the dirtied fetchedAt this test
+    // injected into the working tree never reaches the commit.
     const freshnessOnDataBranch = JSON.parse(
       git(root, 'show', `${dataBranch}:src/data/freshness.json`),
-    ) as { datasets: Record<string, { latestPeriod: string }> };
+    ) as { datasets: Record<string, { fetchedAt: string; latestPeriod: string }> };
+    expect(freshnessOnDataBranch.datasets[`riksdag-${term}`]!.fetchedAt).not.toBe(
+      dirtyFetchedAtValue,
+    );
     expect(freshnessOnDataBranch.datasets[`riksdag-${term}`]!.latestPeriod).toBe(watermark);
+  });
+
+  it('write-reasoning incomplete alone (link-pairs/judge-sfs both complete): the dirtied fetchedAt is NOT reverted', () => {
+    const { term, promiseId, watermark, docDate } = TERM_FIXTURES[0]!;
+    const root = setup({ term, promiseId, watermark, docDate });
+    const straggler = 'tido-straggler-watermark';
+    addStraggler(root, term, straggler, { forceInvalid: true });
+    const dirtyFetchedAtValue = dirtyFetchedAt(root, term);
+
+    // A generous cap: link-pairs and judge-sfs both fully complete this run (as in the baseline
+    // "judges the law" test); only the forced-invalid straggler's write-reasoning job gives up.
+    const result = runPipeline(root, term, ['--max-cost', '5']);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toMatch(
+      /::warning::riksdag-incremental: step "write-reasoning" .* ended with status "incomplete"/,
+    );
+
+    const dataBranch = git(
+      root,
+      'branch',
+      '--list',
+      'data/riksdag-incremental-*',
+      '--format=%(refname:short)',
+    );
+    expect(dataBranch).not.toBe('');
+    // The dirtied fetchedAt this test injected DOES reach the commit: link-pairs/judge-sfs fully
+    // judged everything in the window, so write-reasoning alone being incomplete must never hold the
+    // watermark back (Critical A, review round 2) — otherwise a single promise permanently stuck on
+    // write-reasoning's validator would block it forever, even once nothing real is left to judge.
+    const freshnessOnDataBranch = JSON.parse(
+      git(root, 'show', `${dataBranch}:src/data/freshness.json`),
+    ) as { datasets: Record<string, { fetchedAt: string }> };
+    expect(freshnessOnDataBranch.datasets[`riksdag-${term}`]!.fetchedAt).toBe(dirtyFetchedAtValue);
   });
 });
 
@@ -791,5 +876,77 @@ describe('riksdag-incremental.ts --fake: an uncommitted incomplete run exits 1, 
     expect(result.output).toMatch(/No commit and no PR/);
     expect(git(root, 'rev-parse', 'HEAD')).toBe(headBefore);
     expect(git(root, 'branch', '--list', 'data/riksdag-incremental-*')).toBe('');
+  });
+});
+
+// hemsida-hmf2 (review round 2, Critical B regression test): a promise with REAL, already-written AI
+// reasoning that happens to cite one of its own evidence designations (plausible for an
+// outcome/statistics promise, where a "designation" can be a short, generic string that legitimately
+// appears in prose for an unrelated reason) must NEVER be mistaken for a straggler and rewritten. The
+// earlier version of this bead detected a straggler by scanning promise content for a designation
+// substring, which this exact shape would have false-positived on; the current version only ever
+// retries a promise `reasoning-pending.json` explicitly names, so this promise — never declared
+// pending, never touched by this run's own link-pairs/apply-links — must come out of the run
+// byte-for-byte unchanged.
+describe('riksdag-incremental.ts --fake: real AI reasoning that cites a designation is never mistaken for a straggler', () => {
+  it('a promise with real reasoning mentioning its own designation is left untouched', () => {
+    const { term, promiseId, watermark, docDate } = TERM_FIXTURES[0]!;
+    const root = setup({ term, promiseId, watermark, docDate });
+
+    const REAL_ID = 'tido-real-ai-reasoning';
+    const REAL_DESIGNATION = 'Prop. 2023/24:1';
+    const realPromisePath = join(root, `src/data/${term}/promises/${REAL_ID}.json`);
+    const realPromise = {
+      id: REAL_ID,
+      term,
+      title: 'Ett löfte som redan har en genuin motivering',
+      description: 'Ett helt orelaterat löfte som inte matchar dokumentet ovan.',
+      source: { id: 'tidoavtalet' },
+      parties: ['M'],
+      roles: { M: 'government' },
+      type: 'legislative',
+      area: 'Ekonomi',
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        // Mentions its own evidence designation for a legitimate reason (describing an outcome tied
+        // to a specific budget bill) — exactly the false-positive shape review round 2 caught.
+        reasoning: `Budgetpropositionen ${REAL_DESIGNATION} höjde anslaget, och statistiken visar en ökning sedan då.`,
+        date: '2026-01-01',
+      },
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'REAL1',
+          designation: REAL_DESIGNATION,
+          title: 'En budgetproposition',
+          date: '2023-09-20',
+          url: 'https://data.riksdagen.se/dokument/REAL1.html',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+    };
+    writeFileSync(realPromisePath, JSON.stringify(realPromise, null, 2));
+    git(root, 'add', `src/data/${term}/promises/${REAL_ID}.json`);
+    git(root, 'commit', '-q', '-m', 'add promise with real AI reasoning');
+    const before = readFileSync(realPromisePath, 'utf8');
+
+    const result = runPipeline(root, term, ['--max-cost', '5']);
+    expect(result.status, result.output).toBe(0);
+
+    const dataBranch = git(
+      root,
+      'branch',
+      '--list',
+      'data/riksdag-incremental-*',
+      '--format=%(refname:short)',
+    );
+    expect(dataBranch).not.toBe('');
+    const committedPaths = git(root, 'diff', '--name-only', 'HEAD', dataBranch)
+      .split('\n')
+      .filter(Boolean);
+    expect(committedPaths).not.toContain(`src/data/${term}/promises/${REAL_ID}.json`);
+    expect(readFileSync(realPromisePath, 'utf8')).toBe(before);
   });
 });

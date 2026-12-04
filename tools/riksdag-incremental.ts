@@ -56,14 +56,18 @@
  *      prop evidence, there is something for it to find.
  *   8. `apply-links.ts --incremental` AGAIN, this time WITH the SFS run, to fold the law judgement
  *      into the verdict. `--touched-out` from steps 6 and 8 are unioned for write-reasoning below.
- *   9. `write-reasoning.ts --judge api --ids-file <touched + stragglers>` (write-reasoning DOES run in
- *      CI, per decision hemsida-4np.21.1), then `pnpm fmt`. The ids-file is this run's own `touched`
- *      union plus every promise in the term whose CURRENT `verdict.reasoning` still contains one of
- *      its own evidence designations — i.e. still apply-links' mechanical placeholder, left behind by
- *      an EARLIER run's write-reasoning call that gave up on it (hemsida-hmf2's fix for the bead's
- *      motivating case: apply-links' own `--touched-out` only lists promises IT changed, so a
- *      promise write-reasoning alone failed to finish would otherwise never be retried, because no
- *      later run's apply-links ever touches it again).
+ *   9. `write-reasoning.ts --judge api --ids-file <touched + pending> --skipped-out <pending file>`
+ *      (write-reasoning DOES run in CI, per decision hemsida-4np.21.1), then `pnpm fmt`. The ids-file
+ *      is this run's own `touched` union with `src/data/<term>/reasoning-pending.json` — the
+ *      AUTHORITATIVE list of promises still on apply-links' mechanical placeholder, read back from
+ *      write-reasoning's own prior `--skipped-out` report rather than re-derived by scanning promise
+ *      content (hemsida-hmf2's review round 2 Critical B: scanning the reasoning text for a
+ *      designation substring false-positived on real, already-written AI reasoning that happens to
+ *      cite a designation for an unrelated reason). The file is overwritten after every write-reasoning
+ *      call with whatever it reports is STILL pending, so a promise write-reasoning alone failed to
+ *      finish keeps being retried on later runs — `apply-links --touched-out` only lists promises IT
+ *      changed, so relying on that alone would mean it is never retried once its evidence stops
+ *      changing (the bead's motivating case: 2 of 45 promises, every later run since).
  *  10. Revert `riksdag-candidates/` on disk, then the staging guard (`assertStagingGuard`): compute
  *      the FULL changed-path set under `src/data/` and `tools/out/` (not just the paths this script
  *      intended to touch) and hard-abort if it contains anything other than a promise file or
@@ -108,14 +112,7 @@
  * `actions/cache`. See docs/riksdag-linking.md, "Recovery".
  */
 import { execFileSync } from 'node:child_process';
-import {
-  appendFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  writeFileSync,
-} from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -127,10 +124,10 @@ import {
   assertStagingGuard,
   buildPrBody,
   buildPrTitle,
-  hasPlaceholderReasoning,
   interruptedOutcome,
   jobSummaryLines,
   promiseIdsWithNewPropPairs,
+  shouldHoldBackWatermark,
   shouldOpenPr,
   type StepReport,
   windowStart,
@@ -696,32 +693,26 @@ try {
     .filter((t) => t.from !== t.to);
 
   // --- 9. Plain-Swedish reasoning for the touched promises (PLUS any straggler), then pnpm fmt. ------
-  // hemsida-hmf2: `--ids-file` is this run's own `touchedIds` UNIONED with every promise in the term
-  // whose reasoning is STILL apply-links' mechanical placeholder (a designation list) left behind by
-  // an earlier run's write-reasoning call that gave up on it. `apply-links --touched-out` only ever
-  // lists promises IT changed, so relying on `touchedIds` alone would mean a promise write-reasoning
-  // alone failed to finish is never retried once its evidence stops changing — the bead's motivating
-  // case (2 of 45 promises) would otherwise stay stuck on the placeholder forever.
-  const promisesDir = resolve(root, 'src/data', term, 'promises');
-  const stragglerIds = existsSync(promisesDir)
-    ? readdirSync(promisesDir)
-        .filter((f) => f.endsWith('.json'))
-        .map((f) => f.replace(/\.json$/, ''))
-        .filter((id) => {
-          try {
-            return hasPlaceholderReasoning(
-              JSON.parse(readFileSync(resolve(promisesDir, `${id}.json`), 'utf8')),
-            );
-          } catch {
-            return false;
-          }
-        })
+  // hemsida-hmf2 (revised, review round 2 Critical B): `--ids-file` is this run's own `touchedIds`
+  // UNIONED with `reasoning-pending.json` — the AUTHORITATIVE list of promises still on apply-links'
+  // mechanical placeholder, maintained by reading write-reasoning's own `--skipped-out` report back
+  // after every run, never by re-deriving "still a placeholder" from promise content (an earlier
+  // version of this bead did that by checking whether the reasoning text contained one of the
+  // promise's own evidence designations, which false-positived on real, already-written AI reasoning
+  // that happens to cite a designation for an unrelated reason — e.g. a short, generic designation on
+  // an outcome/statistics promise). `apply-links --touched-out` only ever lists promises IT changed,
+  // so relying on `touchedIds` alone would mean a promise write-reasoning alone failed to finish is
+  // never retried once its evidence stops changing — the bead's motivating case (2 of 45 promises)
+  // would otherwise stay stuck on the placeholder forever.
+  const pendingPath = resolve(root, 'src/data', term, 'reasoning-pending.json');
+  const previousPendingIds: string[] = existsSync(pendingPath)
+    ? (JSON.parse(readFileSync(pendingPath, 'utf8')) as string[])
     : [];
-  const reasoningIds = [...new Set([...touchedIds, ...stragglerIds])].sort();
+  const reasoningIds = [...new Set([...touchedIds, ...previousPendingIds])].sort();
 
   if (reasoningIds.length === 0) {
     console.error(
-      'No touched or straggler promise needs reasoning this run; skipping write-reasoning.',
+      'No touched or pending promise needs reasoning this run; skipping write-reasoning.',
     );
   } else if (budget.remaining() <= 0) {
     // hemsida-hmf2 (acceptance criterion 5): nothing left in the shared cap. Calling write-reasoning
@@ -730,7 +721,8 @@ try {
     // their existing (already safe, factual) placeholder reasoning until a re-run with a higher cap
     // picks them up from the cache. `tools/write-reasoning.cli.test.ts`'s "rejects a non-positive
     // --max-cost" test is the direct exercise of why this guard exists (same reasoning as judge-sfs's
-    // identical guard above: a real spend chain never organically drives `remaining()` to <= 0).
+    // identical guard above: a real spend chain never organically drives `remaining()` to <= 0). None
+    // of this run's ids were resolved, so the pending list carries all of them forward unchanged.
     console.error(
       `No budget remaining ($${budget.remaining().toFixed(4)}); skipping write-reasoning for ` +
         `${reasoningIds.length} promise(s) — they keep their existing placeholder reasoning.`,
@@ -746,10 +738,12 @@ try {
         remaining: reasoningIds.length,
       }),
     );
+    writeFileSync(pendingPath, JSON.stringify(reasoningIds));
   } else {
     const reasoningIdsPath = resolve(scoreOutDir, `${linkRunName}-reasoning-ids.json`);
     writeFileSync(reasoningIdsPath, JSON.stringify(reasoningIds));
     const reasoningSummaryPath = resolve(scoreOutDir, `${linkRunName}-reasoning-summary.json`);
+    const reasoningSkippedPath = resolve(scoreOutDir, `${linkRunName}-reasoning-skipped.json`);
     const reasoningSummary = runBilled(
       [
         '--experimental-strip-types',
@@ -767,6 +761,8 @@ try {
         String(budget.remaining()),
         '--summary-out',
         reasoningSummaryPath,
+        '--skipped-out',
+        reasoningSkippedPath,
         '--root',
         root,
       ],
@@ -775,6 +771,14 @@ try {
       linkRunName,
     );
     budget.record('write-reasoning', reasoningSummary.cost_usd);
+    // Replace the pending list with write-reasoning's own authoritative report of what is STILL on
+    // the placeholder after this run — written regardless of final status (`--skipped-out`, like
+    // every other billed tool's output), so a budget_exceeded/incomplete run's partial progress is
+    // reflected exactly, never re-derived.
+    const skippedIds: string[] = existsSync(reasoningSkippedPath)
+      ? (JSON.parse(readFileSync(reasoningSkippedPath, 'utf8')) as string[])
+      : reasoningIds;
+    writeFileSync(pendingPath, JSON.stringify(skippedIds));
     // hemsida-hmf2: write-reasoning now also runs under --fake (with its own fake judge), but a
     // scratch `--root` has no package.json/node_modules of its own for `pnpm fmt` to run against —
     // real runs still need it (write-reasoning's output is not pre-formatted), --fake runs don't
@@ -782,19 +786,25 @@ try {
     if (!fake) run('pnpm', ['fmt'], root);
   }
 
-  // hemsida-hmf2 (CRITICAL — review round 1): every billed step that ended anything but `complete`
-  // this run (`failed` never reaches here — it threw BilledStepInterrupted, caught at the bottom of
-  // this file, before this point). `budget_exceeded`/`incomplete` no longer abort the run, but a
-  // capped/incomplete step's unjudged candidates live inside THIS run's window
-  // `[windowStart, latestPeriod)`; `ingest-riksdag.ts` (step 4, before any billed step ever ran) may
-  // already have advanced `latestPeriod` on disk based on what it found, regardless of how much of it
-  // got judged. Committing that advance now — even though this run also commits real promise evidence
-  // below — would mean a LATER run's window starts AFTER those unjudged candidates, so they are never
-  // revisited; only a FULLY complete run may ever move the watermark forward. Revert it before
+  // hemsida-hmf2 (CRITICAL — review round 1, narrowed in round 2 Critical A): a link-pairs/judge-sfs
+  // step ending anything but `complete` (`failed` never reaches here — it threw
+  // `BilledStepInterrupted`, caught at the bottom of this file, before this point) leaves real
+  // candidates unjudged INSIDE this run's window `[windowStart, latestPeriod)`; `ingest-riksdag.ts`
+  // (step 4, before any billed step ever ran) may already have advanced `latestPeriod` on disk based
+  // on what it found, regardless of how much of it got judged. Committing that advance now — even
+  // though this run also commits real promise evidence below — would mean a LATER run's window
+  // starts AFTER those unjudged candidates, so they are never revisited; only a run where link-pairs
+  // AND judge-sfs both fully completed may ever move the watermark forward. A write-reasoning step
+  // ending anything but `complete` must NOT hold the watermark back by itself
+  // (`shouldHoldBackWatermark`, `tools/lib/riksdag-incremental.ts`): its placeholder is already safe
+  // to publish and has nothing to do with the scored window, and the reasoning-pending.json straggler
+  // mechanism above already retries it on later runs regardless of the watermark — otherwise a SINGLE
+  // promise permanently stuck on write-reasoning's validator would hold the watermark back forever,
+  // even once every real candidate in the window is fully judged. Revert freshness.json before
   // `allChanged`/`watermarkAdvanced` are computed, so neither a partial run's commit nor its
   // `shouldOpenPr` decision ever sees the advance.
   const partialSteps = stepReports.filter((r) => r.status !== 'complete');
-  if (partialSteps.length > 0) {
+  if (shouldHoldBackWatermark(stepReports)) {
     try {
       gitAt(root, 'checkout', '--', 'src/data/freshness.json');
     } catch {

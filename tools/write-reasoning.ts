@@ -24,6 +24,14 @@
  * the run stops with status budget_exceeded, exits non-zero, and a rerun resumes from the cache.
  * --ids-file <file> restricts the run to the promise ids in that JSON array (e.g. apply-links
  * --touched-out's output).
+ * --skipped-out <file> (hemsida-hmf2) writes the JSON array of promise ids, from among the ones
+ * `--ids-file`/`--id-prefix`/`--only` selected for THIS run, that still do NOT have a usable (cached,
+ * validator-passing) reasoning text once the run ends — i.e. ids still on apply-links' mechanical
+ * placeholder, whether because this run gave up on them (4 rejected attempts) or never got to them
+ * (budget_exceeded) or they were never attempted at all this run. A caller tracks this explicitly
+ * (e.g. a committed `reasoning-pending.json`) rather than re-deriving "still placeholder" by pattern-
+ * matching promise content later, which risks false positives against real, already-written reasoning
+ * that happens to mention a designation for an unrelated reason.
  * A hand-corrected text is kept with --pin: it is validated, stored in the cache under the promise's
  * current prompt key and recorded with that key in tools/reasoning-pins.json (committed). Every run
  * re-applies the pins whose key still matches, so a rerun reproduces the text; once the evidence
@@ -86,6 +94,7 @@ const { values } = parseArgs({
     text: { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
     'summary-out': { type: 'string' },
+    'skipped-out': { type: 'string' },
     root: { type: 'string' },
   },
 });
@@ -397,4 +406,14 @@ async function run(): Promise<void> {
     throw err;
   }
   console.log(`${updated} promise files updated`);
+
+  // hemsida-hmf2: the authoritative "still on the placeholder" list for this invocation's own
+  // `--ids-file`/`--id-prefix`/`--only` selection — a caller tracks this explicitly (e.g. a committed
+  // `reasoning-pending.json`) instead of re-deriving it later by pattern-matching promise content,
+  // which risks false positives against real reasoning that happens to mention a designation for an
+  // unrelated reason.
+  if (values['skipped-out']) {
+    const skippedIds = jobs.filter((j) => !usable(j)).map((j) => j.file.replace(/\.json$/, ''));
+    writeJsonAtomic(resolve(values['skipped-out']!), skippedIds);
+  }
 }
