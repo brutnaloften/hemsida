@@ -15,28 +15,10 @@
   "committee": "MJU",
   "keywords": ["naturreservat", "nationalparker", "naturskydd", "områdesskydd"],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "Regeringen lämnade i november 2026 en budgetproposition för 2027 för klimat, miljö och natur. Den föreslår pengar till anslagen för skydd av värdefull natur, cirka 775,5 miljoner kronor, och för åtgärder för värdefull natur. Dessa medel används för att skydda naturområden som reservat. Dokumentet visar ett förslag, inget beslut.",
-    "date": "2026-12-04",
-    "history": [
-      {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-25"
-      }
-    ]
+    "value": "unassessed",
+    "reasoning": "",
+    "date": "2026-11-25",
+    "history": []
   },
-  "evidence": [
-    {
-      "kind": "prop",
-      "dok_id": "HE031d22",
-      "designation": "Prop. 2026/27:1",
-      "title": "Budgetpropositionen för 2027 - Utgiftsområde 20 Klimat, miljö och natur",
-      "date": "2026-11-12",
-      "url": "https://data.riksdagen.se/dokument/HE031d22.html",
-      "relevance": "partial",
-      "note": null
-    }
-  ]
+  "evidence": []
 }

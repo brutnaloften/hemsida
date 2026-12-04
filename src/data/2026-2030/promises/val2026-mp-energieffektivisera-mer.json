@@ -15,48 +15,10 @@
   "committee": "NU",
   "keywords": ["energieffektivisering", "elförbrukning", "elräkning", "energisparande"],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i budgetpropositionen för 2027 (12 november 2026) 323 miljoner kronor till insatser för energieffektivisering, plus ett bemyndigande på 750 miljoner för 2028–2030. Riksdagen fattade den 19 november ett beslut om energieffektivitet i företag och i fjärrvärme- och fjärrkylesektorn. Regeringens proposition om detta är daterad 24 november. Dokumenten gäller delar av löftet.",
-    "date": "2026-12-04",
-    "history": [
-      {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-25"
-      }
-    ]
+    "value": "unassessed",
+    "reasoning": "",
+    "date": "2026-11-25",
+    "history": []
   },
-  "evidence": [
-    {
-      "kind": "prop",
-      "dok_id": "HE031d23",
-      "designation": "Prop. 2026/27:1",
-      "title": "Budgetpropositionen för 2027 - Utgiftsområde 21 Energi",
-      "date": "2026-11-12",
-      "url": "https://data.riksdagen.se/dokument/HE031d23.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "bet",
-      "dok_id": "HE01NU5",
-      "designation": "Bet. 2026/27:NU5",
-      "title": "Energieffektivitet i företag och i fjärrvärme- och fjärrkylesektorn",
-      "date": "2026-11-19",
-      "url": "https://data.riksdagen.se/dokument/HE01NU5.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "prop",
-      "dok_id": "HE0320",
-      "designation": "Prop. 2026/27:20",
-      "title": "Energieffektivitet i företag och i fjärrvärme- och fjärrkylesektorn",
-      "date": "2026-11-24",
-      "url": "https://data.riksdagen.se/dokument/HE0320.html",
-      "relevance": "partial",
-      "note": null
-    }
-  ]
+  "evidence": []
 }

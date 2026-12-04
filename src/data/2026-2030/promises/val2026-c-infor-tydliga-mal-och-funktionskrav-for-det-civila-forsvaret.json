@@ -15,28 +15,10 @@
   "committee": "FöU",
   "keywords": ["civilt försvar", "funktionskrav", "mål", "totalförsvar"],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "En statlig utredning presenterades den 2 december 2026 under rubriken privat-offentlig samverkan för ett starkare totalförsvar. Utredningen föreslår att näringslivet involveras mer i utbildning och övningar, och att beredskapsmyndigheter får tydligare krav på att ta med privata aktörer i övningar. Dokumentet gäller den del av löftet som handlar om att öva mer tillsammans med näringslivet.",
-    "date": "2026-12-04",
-    "history": [
-      {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-25"
-      }
-    ]
+    "value": "unassessed",
+    "reasoning": "",
+    "date": "2026-11-25",
+    "history": []
   },
-  "evidence": [
-    {
-      "kind": "sou",
-      "dok_id": "HEB368",
-      "designation": "SOU 2026:68",
-      "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
-      "date": "2026-12-02",
-      "url": "https://data.riksdagen.se/dokument/HEB368.html",
-      "relevance": "partial",
-      "note": null
-    }
-  ]
+  "evidence": []
 }
