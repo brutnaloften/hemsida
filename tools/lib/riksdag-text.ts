@@ -529,12 +529,23 @@ export interface FetchTextOptions {
   minIntervalMs?: number;
   userAgent?: string;
   baseUrl?: string;
+  /**
+   * Called with a document's already-cached XML before it is used from the cache; a `true`
+   * bypasses the cache and refetches from data.riksdagen.se instead (still subject to the same
+   * rate limit and retry behaviour as an uncached fetch). For most documents the cached text
+   * never changes, so this is normally omitted; a betänkande not yet known to have a recorded
+   * decision is the one case that does change over time (`tools/lib/decided-by.ts`'s
+   * `isUndecidedBet`, hemsida-ber9) — callers that care pass that in, and once a document is no
+   * longer flagged it is cached forever again, same as any other document.
+   */
+  refetchIf?: (dokId: string, cachedXml: string) => boolean;
 }
 
 /**
  * Fetches `<dok_id>.text` into the cache (gitignored `tools/out/riksdag-text/`) unless
- * already there. Requests are spaced `minIntervalMs` apart (default 1000), retried on
- * 429/5xx. Returns the raw response, or null when the document has no text (404/empty).
+ * already there (or `refetchIf` says the cached copy is stale). Requests are spaced
+ * `minIntervalMs` apart (default 1000), retried on 429/5xx. Returns the raw response, or null
+ * when the document has no text (404/empty).
  */
 export function createTextFetcher(
   options: FetchTextOptions,
@@ -549,7 +560,10 @@ export function createTextFetcher(
   return async (dokId) => {
     if (!/^[\p{L}\p{N}_-]+$/u.test(dokId)) throw new Error(`Bad dok_id: ${dokId}`);
     const file = resolve(options.cacheDir, `${dokId}.xml`);
-    if (existsSync(file)) return readFileSync(file, 'utf8') || null;
+    if (existsSync(file)) {
+      const cached = readFileSync(file, 'utf8');
+      if (!options.refetchIf?.(dokId, cached)) return cached || null;
+    }
 
     let delay = 1000;
     for (let attempt = 0; ; attempt++) {

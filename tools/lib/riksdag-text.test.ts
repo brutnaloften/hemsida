@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -147,6 +147,48 @@ describe('createTextFetcher', () => {
     });
     expect(await fetcher('NOPE')).toBeNull();
     await expect(fetcher('../x')).rejects.toThrow('Bad dok_id');
+  });
+
+  it('refetches a cached document when refetchIf says so (hemsida-ber9), then updates the cache', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const calls: string[] = [];
+    let refetchIfCalls = 0;
+    const fetcher = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async (url: string) => {
+        calls.push(url);
+        return ok('<decided/>');
+      }) as unknown as typeof fetch,
+      refetchIf: (dokId, cachedXml) => {
+        refetchIfCalls++;
+        expect(dokId).toBe('HB01UU1');
+        expect(cachedXml).toBe('<planned/>');
+        return true;
+      },
+    });
+    writeFileSync(join(dir, 'HB01UU1.xml'), '<planned/>');
+    expect(await fetcher('HB01UU1')).toBe('<decided/>');
+    expect(calls).toEqual(['https://data.riksdagen.se/dokument/HB01UU1.text']);
+    expect(refetchIfCalls).toBe(1);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe('<decided/>');
+  });
+
+  it('leaves a cached document alone when refetchIf says it is not stale', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const calls: string[] = [];
+    const fetcher = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async (url: string) => {
+        calls.push(url);
+        return ok('<x/>');
+      }) as unknown as typeof fetch,
+      refetchIf: () => false,
+    });
+    writeFileSync(join(dir, 'HB01UU1.xml'), '<decided/>');
+    expect(await fetcher('HB01UU1')).toBe('<decided/>');
+    expect(calls).toEqual([]);
   });
 });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDecisions, isBetDecided, propsHandledBy } from './decided-by.ts';
+import { addDecisions, isBetDecided, isUndecidedBet, propsHandledBy } from './decided-by.ts';
 
 const ref = (type: string, docType: string, id: string) =>
   `<referens><referenstyp>${type}</referenstyp><ref_dok_id>${id}</ref_dok_id><ref_dok_typ>${docType}</ref_dok_typ></referens>`;
@@ -68,5 +68,21 @@ describe('isBetDecided', () => {
 
   it('is false when the document has no </dokument> closing tag to scope the doktyp check', () => {
     expect(isBetDecided('<dokumentstatus><dokument><doktyp>bet</doktyp>')).toBe(false);
+  });
+});
+
+describe('isUndecidedBet', () => {
+  it('is true for a bet with no recorded decision yet (the fetch-riksdag-text refetch target)', () => {
+    expect(isUndecidedBet(bet(''))).toBe(true);
+  });
+
+  it('is false once rdbeslut is recorded: the cached copy is good forever', () => {
+    expect(
+      isUndecidedBet(bet('', uppgift('rdbeslut', 'Kammaren biföll utskottets förslag.'))),
+    ).toBe(false);
+  });
+
+  it('is false for a non-bet document, decided or not', () => {
+    expect(isUndecidedBet(bet('').replace('<doktyp>bet', '<doktyp>prop'))).toBe(false);
   });
 });

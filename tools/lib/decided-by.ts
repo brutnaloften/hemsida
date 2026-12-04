@@ -53,3 +53,18 @@ export function isBetDecided(xml: string): boolean {
   }
   return false;
 }
+
+/**
+ * Whether a cached document is a betänkande that is NOT yet known to have a recorded decision
+ * (`isBetDecided`) -- i.e. its cached XML is stale and worth refetching (hemsida-ber9: the text
+ * fetcher caches a document's XML forever, so a bet fetched while still only planned would
+ * otherwise never pick up the real decision once it happens). A non-`bet` document, or a `bet`
+ * that already shows a decision, is not stale: a decision is permanent, so once this returns
+ * false for a given dok_id's cached XML it stays false for that same dok_id's text forever.
+ */
+export function isUndecidedBet(xml: string): boolean {
+  const closeIdx = xml.indexOf('</dokument>');
+  if (closeIdx === -1) return false;
+  if (!/<doktyp>bet<\/doktyp>/.test(xml.slice(0, closeIdx))) return false;
+  return !isBetDecided(xml);
+}
