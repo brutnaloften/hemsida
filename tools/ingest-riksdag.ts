@@ -65,7 +65,6 @@ const maxPages = positiveInt('max-pages', values['max-pages']);
 let requests = 0;
 let added = 0;
 let updated = 0;
-let skipped = 0;
 for (const doktyp of doktyper) {
   const s = await ingestDoktyp(store, doktyp, {
     term,
@@ -81,10 +80,9 @@ for (const doktyp of doktyper) {
   requests += s.requests;
   added += s.added;
   updated += s.updated;
-  skipped += s.skipped;
 }
 console.error(
-  `Done. ${requests} requests, ${added} documents added, ${updated} updated, ${skipped} skipped (not yet decided), ${Object.keys(store.documents).length} in store (${storePath}).`,
+  `Done. ${requests} requests, ${added} documents added, ${updated} updated, ${Object.keys(store.documents).length} in store (${storePath}).`,
 );
 
 // Only complete runs on the default store feed the manifest; --store, --doktyp and --max-pages

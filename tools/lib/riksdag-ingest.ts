@@ -22,21 +22,6 @@ export const INGEST_DOKTYPER = CANDIDATE_DOKTYPER;
 /** Days re-fetched before the cursor, to catch documents published late with an earlier `datum`. */
 export const DEFAULT_LOOKBACK_DAYS = 14;
 
-/**
- * The Riksdag API's `status` field is not one lifecycle (docs/riksdag-api.md: "status strings
- * vary by type"), but `planerat` ("planned") means the document is scheduled, not yet decided
- * or finalised, whatever `doktyp` it is: a `bet` with `status: "planerat"` has not been voted
- * on yet (its decision date is in the future), so it is not evidence of a Riksdag decision. Its
- * `datum` can still be a placeholder near-future date, so this cannot be caught by date alone.
- * Seen live on 2026/27:CU6, NU5, NU6 and NU7 (hemsida-itie).
- */
-export const NOT_YET_DECIDED_STATUS = 'planerat';
-
-/** True when `status` marks the document as scheduled/planned rather than final. */
-export function isNotYetDecided(status: string): boolean {
-  return status.trim().toLowerCase() === NOT_YET_DECIDED_STATUS;
-}
-
 const SNIPPET_MAX = 1500;
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -131,8 +116,6 @@ export interface IngestSummary {
   requests: number;
   added: number;
   updated: number;
-  /** Not stored because `status` marked them not yet decided (see `isNotYetDecided`). */
-  skipped: number;
 }
 
 /** Ingest one document type. Mutates `store` and calls `save` after every page. */
@@ -147,7 +130,7 @@ export async function ingestDoktyp(
   const floor = opts.from ?? window.from;
   const lookback = opts.lookbackDays ?? DEFAULT_LOOKBACK_DAYS;
   const from = cursor && !opts.from ? maxDate(floor, addDays(cursor, -lookback)) : floor;
-  const summary: IngestSummary = { requests: 0, added: 0, updated: 0, skipped: 0 };
+  const summary: IngestSummary = { requests: 0, added: 0, updated: 0 };
 
   for (let p = 1; ; p++) {
     const page = await opts.list({
@@ -163,12 +146,6 @@ export async function ingestDoktyp(
     let last = store.cursors[doktyp];
     for (const doc of page.documents) {
       if (!doc.dok_id) continue;
-      if (isNotYetDecided(doc.status)) {
-        // Not stored: not yet decided, so not evidence of a decision (hemsida-itie). Its date
-        // deliberately does not advance the cursor, so a later run re-checks it once decided.
-        summary.skipped++;
-        continue;
-      }
       const existing = store.documents[doc.dok_id];
       const stored = toStored(doc, existing?.seq ?? store.next_seq);
       if (!existing) {
@@ -183,8 +160,7 @@ export async function ingestDoktyp(
     if (last) store.cursors[doktyp] = minDate(last, opts.today);
     opts.save(store);
     opts.log?.(
-      `${doktyp} from ${from}: page ${page.page}/${page.pages} (${page.total} hits), ${summary.added} added` +
-        (summary.skipped > 0 ? `, ${summary.skipped} skipped (not yet decided)` : ''),
+      `${doktyp} from ${from}: page ${page.page}/${page.pages} (${page.total} hits), ${summary.added} added`,
     );
     if (p >= page.pages || page.documents.length === 0) break;
     if (opts.maxPages !== undefined && p >= opts.maxPages) break;
