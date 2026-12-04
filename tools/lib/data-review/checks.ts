@@ -11,7 +11,6 @@
  * verdict rules must not promote on a lone continuing budget line). See docs/data-model.md and
  * PR #326's review comments (the spec source for every check below).
  */
-import { isDowngrade } from '../apply-links.ts';
 import type { DocumentStatus } from '../riksdag.ts';
 import { assertStagingGuard } from '../riksdag-incremental.ts';
 import {
@@ -49,6 +48,19 @@ function isNewPromotion(base: PromiseRecord | undefined, head: PromiseRecord): b
   return PROMOTABLE_VERDICTS.has(head.verdict.value) && base?.verdict.value !== head.verdict.value;
 }
 
+/**
+ * Whether a cited document has actually been decided, from the real dokuppgift/dokaktivitet
+ * signals (docs/riksdag-api.md): an `rdbeslut`/`beslutdatumtid` note, or a `BES` activity that has
+ * happened (`inträffat`). Deliberately ignores `document.status` — a bet printed but not yet voted
+ * on can carry `Webbpublicering` or even `Klar` while still undecided (PR #326's NU7, decision
+ * scheduled 2026-12-16, will hit exactly this window soon).
+ */
+function isDecided(meta: DocumentStatus): boolean {
+  if (meta.notes.some((n) => n.kod === 'beslutdatumtid' || n.kod === 'rdbeslut')) return true;
+  if (meta.activities.some((a) => a.kod === 'BES' && a.status === 'inträffat')) return true;
+  return false;
+}
+
 /** The riksdag evidence entries on `head` whose `dok_id` is not already on `base` (or `base` is absent). */
 function newRiksdagEvidence(
   base: PromiseRecord | undefined,
@@ -58,10 +70,17 @@ function newRiksdagEvidence(
   return head.evidence.filter(isRiksdagEvidence).filter((e) => !baseIds.has(e.dok_id));
 }
 
-/** Evidence kinds that can qualify toward a verdict at all (never `agreement`; see data-model.md). */
+/**
+ * Evidence kinds that can qualify toward a PROMOTION at all (never `agreement`; a `mot` only ever
+ * qualifies `broken` for an opposition-only budget promise via the party's own contrary motion,
+ * never a promotion up, so it is excluded here too; see docs/data-model.md). Not exact per verdict
+ * value (e.g. `in_progress` only actually counts dir/sou/ds/prop), but close enough for
+ * `continuing_budget_line`, which only needs to know whether anything OTHER than a budget-prop
+ * chapter is present.
+ */
 function qualifyingEvidence(evidence: readonly Evidence[]): Evidence[] {
   return evidence.filter((e) => {
-    if (e.kind === 'agreement') return false;
+    if (e.kind === 'agreement' || e.kind === 'mot') return false;
     if (isRiksdagEvidence(e)) return e.relevance !== 'contradicts';
     return true; // budget, statistic
   });
@@ -88,9 +107,10 @@ function checkOutcomeTypeRule(base: PromiseRecord | undefined, head: PromiseReco
 }
 
 /**
- * `planned_not_decided` [hard/attention]: a NEW `bet` evidence entry whose live dokumentstatus is
- * still `planerat` (hard), or whose status is unknown because no `docMeta` entry was given
- * (attention). PR #326 C1: NU7, NU5, NU6 and CU6 were all cited as decisions while still planned.
+ * `planned_not_decided` [hard/attention]: a NEW `bet` evidence entry with no real decision signal
+ * (`isDecided`) in its live dokumentstatus (hard), or whose status is unknown because no `docMeta`
+ * entry was given (attention). PR #326 C1: NU7, NU5, NU6 and CU6 were all cited as decisions while
+ * still planned; the hard case also covers a bet that is printed but not yet voted on.
  */
 function checkPlannedNotDecided(
   base: PromiseRecord | undefined,
@@ -100,20 +120,20 @@ function checkPlannedNotDecided(
   const findings: Finding[] = [];
   for (const e of newRiksdagEvidence(base, head)) {
     if (e.kind !== 'bet') continue;
-    const status = docMeta[e.dok_id]?.document.status;
-    if (status === undefined) {
+    const meta = docMeta[e.dok_id];
+    if (meta === undefined) {
       findings.push({
         category: 'planned_not_decided',
         severity: 'attention',
         designation: e.designation,
         detail: `new bet evidence ${e.designation} (${e.dok_id}) has no live document status given, so it cannot be confirmed as decided`,
       });
-    } else if (/planerat/i.test(status)) {
+    } else if (!isDecided(meta)) {
       findings.push({
         category: 'planned_not_decided',
         severity: 'hard',
         designation: e.designation,
-        detail: `new bet evidence ${e.designation} (${e.dok_id}) is still 'planerat' per its live dokumentstatus — not yet decided`,
+        detail: `new bet evidence ${e.designation} (${e.dok_id}) has no decision signal in its live dokumentstatus (no rdbeslut/beslutdatumtid note, no completed BES activity) — not yet decided`,
       });
     }
   }
@@ -171,16 +191,16 @@ const DECISION_CLAIM =
 
 /**
  * `false_decision_claim` [attention]: the reasoning claims the Riksdag has decided something, but
- * no evidence entry is a decided `bet` (status not `planerat`) or an `sfs`. PR #326 C1: several
- * promises said "riksdagen fattade beslut" about a still-planned betänkande.
+ * no evidence entry is a decided `bet` (`isDecided`) or an `sfs`. PR #326 C1: several promises said
+ * "riksdagen fattade beslut" about a still-planned betänkande.
  */
 function checkFalseDecisionClaim(head: PromiseRecord, docMeta: DocMeta): Finding[] {
   if (!DECISION_CLAIM.test(head.verdict.reasoning)) return [];
   const decided = head.evidence.filter(isRiksdagEvidence).some((e) => {
     if (e.kind === 'sfs') return true;
     if (e.kind !== 'bet') return false;
-    const status = docMeta[e.dok_id]?.document.status;
-    return status !== undefined && !/planerat/i.test(status);
+    const meta = docMeta[e.dok_id];
+    return meta !== undefined && isDecided(meta);
   });
   if (decided) return [];
   return [
@@ -232,10 +252,16 @@ function checkContinuingBudgetLine(
   ];
 }
 
-/** "1,445 miljoner" where Swedish notation means 1 445, a 1000x unit error (PR #326 C3). */
-const SWEDISH_UNIT_ERROR = /\b\d{1,3},\d{3}\s+miljon(?:er)?\b|\b\d{1,3},\d{3}\s+miljard(?:er)?\b/i;
+/**
+ * "1,445 miljoner" — in Swedish "," is the DECIMAL separator (thousands are grouped with a space),
+ * so this reads as 1.445 miljoner, which can be 1000x smaller than an intended "1 445 miljoner"
+ * (PR #326 C3). Only the "miljoner" scale is checked: "N,NNN miljarder" is often genuinely correct
+ * (1,445 miljarder = 1 445 MSEK), so flagging it would risk the billed judge confirming a real
+ * number as an error (PR #326 replay: val2026-mp-robust-livsmedelsforsorjning.json).
+ */
+const SWEDISH_UNIT_ERROR = /\b\d{1,3},\d{3}\s+miljon(?:er)?\b/i;
 
-/** `unit_error` [attention]: a number shaped like Swedish-grouped thousands misread as decimals. */
+/** `unit_error` [attention]: a number shaped like a Swedish decimal fraction of a million. */
 function checkUnitError(head: PromiseRecord): Finding[] {
   if (!SWEDISH_UNIT_ERROR.test(head.verdict.reasoning)) return [];
   return [
@@ -243,8 +269,10 @@ function checkUnitError(head: PromiseRecord): Finding[] {
       category: 'unit_error',
       severity: 'attention',
       detail:
-        'reasoning contains a number shaped like "1,445 miljoner" — Swedish notation uses "," as a ' +
-        'thousands separator, so this is 1000x too small (PR #326 C3)',
+        'reasoning contains a number shaped like "1,445 miljoner" — verify the magnitude against ' +
+        'the source: Swedish text normally groups thousands with a space, not a comma ("," is the ' +
+        'decimal separator), so a figure typed this way can be 1000x too small (PR #326 C3); this ' +
+        'is a suspicion to confirm, not a confirmed error',
     },
   ];
 }
@@ -259,11 +287,17 @@ const REVERSED_ABSENCE = /\binte\s+(?:n[äa]mns|n[äa]mner)\b/i;
  * verifies each one against the cited documents' full text.
  */
 function checkFalseAbsenceClaim(head: PromiseRecord): Finding[] {
-  const sentences = new Set(absenceSentences(head.verdict.reasoning));
+  // absenceSentences returns each flagged sentence with a small "inget beslut" fragment stripped
+  // out, so its output is not always an exact string match for the raw sentence below — dedupe by
+  // containment (the stripped text is always a substring of, or equal to, the raw one) rather than
+  // by exact Set equality, or the same sentence can produce two findings.
+  const sentences = absenceSentences(head.verdict.reasoning);
   for (const s of head.verdict.reasoning.split(/(?<=[.!?])\s+/)) {
-    if (REVERSED_ABSENCE.test(s)) sentences.add(s);
+    if (!REVERSED_ABSENCE.test(s)) continue;
+    if (sentences.some((existing) => s.includes(existing) || existing.includes(s))) continue;
+    sentences.push(s);
   }
-  return [...sentences].map((s) => ({
+  return sentences.map((s) => ({
     category: 'false_absence_claim',
     severity: 'attention',
     detail: `reasoning makes an absence claim ("${s.trim()}") that must be verified against the full cited text`,
@@ -271,15 +305,38 @@ function checkFalseAbsenceClaim(head: PromiseRecord): Finding[] {
 }
 
 /**
+ * Ladder of progress values the pipeline only ever moves UP (design D-7: "any downgrade vs base").
+ * Unlike `tools/lib/apply-links.ts`'s own `isDowngrade` (which only guards a drop FROM `fulfilled`
+ * or `partially_fulfilled`, because a partial link run must not silently demote an already-settled
+ * verdict), this check also needs to catch a silent `in_progress -> unassessed`/`no_evidence`
+ * demotion — not a concern for apply-links' own guard, but exactly the kind of surprise D-7 wants
+ * escalated here. `broken`, `unfulfilled`, `abandoned`, `not_assessable` and `expired` are outside
+ * this ladder; they are covered by `REGRESSED_VERDICTS` below instead.
+ */
+const PROGRESS_RANK: Readonly<Record<string, number>> = {
+  unassessed: 0,
+  no_evidence: 0,
+  in_progress: 1,
+  partially_fulfilled: 2,
+  fulfilled: 3,
+};
+
+function isProgressDowngrade(prev: string, next: string): boolean {
+  const prevRank = PROGRESS_RANK[prev];
+  const nextRank = PROGRESS_RANK[next];
+  return prevRank !== undefined && nextRank !== undefined && nextRank < prevRank;
+}
+
+/**
  * Transition flags [hard, `other_rule_violation`]: the pipeline never auto-sets `broken`,
- * `unfulfilled` or `abandoned`, and never downgrades a `fulfilled`/`partially_fulfilled` verdict
- * (`isDowngrade`, tools/lib/apply-links.ts). Either happening means something is off (design D-7).
+ * `unfulfilled` or `abandoned`, and never lowers a progress verdict (`isProgressDowngrade` above).
+ * Either happening means something is off (design D-7).
  */
 function checkTransition(base: PromiseRecord | undefined, head: PromiseRecord): Finding[] {
   const prev = base?.verdict.value;
   const regressed =
     REGRESSED_VERDICTS.has(head.verdict.value) ||
-    (prev !== undefined && isDowngrade(prev, head.verdict.value));
+    (prev !== undefined && isProgressDowngrade(prev, head.verdict.value));
   if (!regressed) return [];
   return [
     {
@@ -325,7 +382,10 @@ export interface PrCheckInput {
   reasoningPending?: { content: unknown; knownIds: ReadonlySet<string> };
 }
 
-/** Every changed path must be one promise file or `freshness.json` (no candidates/, no tools/out/). */
+/**
+ * Every changed path must be one promise file, `freshness.json` or `reasoning-pending.json`
+ * (`assertStagingGuard`'s own allow-list) — no candidates/, no tools/out/.
+ */
 function checkStagingGuard(changedPaths: readonly string[]): Finding[] {
   try {
     assertStagingGuard(changedPaths);

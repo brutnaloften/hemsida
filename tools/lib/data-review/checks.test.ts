@@ -20,9 +20,11 @@ const unassessed = promiseSchema.parse({
   verdict: { value: 'unassessed', reasoning: '', date: '2026-11-01', history: [] },
 });
 
-// Built without re-running promiseSchema's checkVerdictEvidence refinement: these checks must
-// work on exactly the files PR #326 produced, several of which an evidence/verdict consistency
-// rule would itself reject (that is the point — this is a safety net below the schema).
+// Built without re-running promiseSchema's checkVerdictEvidence refinement. All 55 of PR #326's
+// own head files do parse against that refinement; a few fixtures below (an in_progress bet with
+// no dir/sou/ds/prop, a fulfilled/in_progress verdict with no evidence at all) are deliberately
+// evidence-light because the check under test does not read the verdict/evidence combination the
+// schema would reject, and real files never reach these checks until after they already parse.
 function promise(overrides: Partial<PromiseRecord>): PromiseRecord {
   return { ...unassessed, ...overrides } as PromiseRecord;
 }
@@ -70,16 +72,25 @@ function reference(over: Partial<RiksdagReference> & { ref_dok_id: string }): Ri
   };
 }
 
+/**
+ * `decided: true` adds the real decision signals (docs/riksdag-api.md, dokuppgift/dokaktivitet):
+ * an `rdbeslut` note and a `BES`/`inträffat` activity. A `status` string like `Klar` or
+ * `Webbpublicering` alone is NOT a decision signal — it just means the document text is
+ * published, which can happen before a vote (checks.ts's isDecided ignores `status` entirely).
+ */
 function docStatus(
   doc: RiksdagDocument,
-  references: readonly RiksdagReference[] = [],
+  options: { references?: readonly RiksdagReference[]; decided?: boolean } = {},
 ): DocumentStatus {
+  const { references = [], decided = false } = options;
   return {
     document: doc,
     references: [...references],
     committeeProposals: [],
-    activities: [],
-    notes: [],
+    activities: decided
+      ? [{ kod: 'BES', namn: 'Beslut', datum: doc.datum, status: 'inträffat', ordning: '1' }]
+      : [],
+    notes: decided ? [{ kod: 'rdbeslut', text: 'Kammaren biföll utskottets förslag.' }] : [],
   };
 }
 
@@ -179,14 +190,32 @@ describe('planned_not_decided', () => {
     );
   });
 
-  it('does not flag a new bet that is already decided', () => {
+  // The decision signal is the real dokuppgift/dokaktivitet data (isDecided), never the `status`
+  // string: a bet printed but not yet voted on can carry `Webbpublicering` or even `Klar` while
+  // still undecided (NU7, decision scheduled 2026-12-16, will hit exactly this window).
+  it('hard-flags a new bet with no decision signal even when status looks final', () => {
     const head = promise({
       evidence: [
         riksdagEvidence({ kind: 'bet', dok_id: 'HE01NU7', designation: 'Bet. 2026/27:NU7' }),
       ],
     });
     const docMeta: DocMeta = {
-      HE01NU7: docStatus(document({ dok_id: 'HE01NU7', status: 'Klar' })),
+      HE01NU7: docStatus(document({ dok_id: 'HE01NU7', status: 'Webbpublicering' })),
+    };
+    const findings = runPreflight(preflight({ head, docMeta }));
+    expect(findings).toContainEqual(
+      expect.objectContaining({ category: 'planned_not_decided', severity: 'hard' }),
+    );
+  });
+
+  it('does not flag a new bet that carries a real decision signal', () => {
+    const head = promise({
+      evidence: [
+        riksdagEvidence({ kind: 'bet', dok_id: 'HE01NU7', designation: 'Bet. 2026/27:NU7' }),
+      ],
+    });
+    const docMeta: DocMeta = {
+      HE01NU7: docStatus(document({ dok_id: 'HE01NU7', status: 'Klar' }), { decided: true }),
     };
     expect(
       runPreflight(preflight({ head, docMeta })).filter(
@@ -247,9 +276,9 @@ describe('date_inconsistency', () => {
     });
     const head = promise({ evidence: [prop, bet] });
     const docMeta: DocMeta = {
-      B1: docStatus(document({ dok_id: 'B1', status: 'planerat' }), [
-        reference({ ref_dok_id: 'P1' }),
-      ]),
+      B1: docStatus(document({ dok_id: 'B1', status: 'planerat' }), {
+        references: [reference({ ref_dok_id: 'P1' })],
+      }),
     };
     const findings = runPreflight(preflight({ head, docMeta }));
     expect(findings).toContainEqual(expect.objectContaining({ category: 'date_inconsistency' }));
@@ -270,7 +299,10 @@ describe('date_inconsistency', () => {
     });
     const head = promise({ evidence: [prop, bet] });
     const docMeta: DocMeta = {
-      B1: docStatus(document({ dok_id: 'B1', status: 'Klar' }), [reference({ ref_dok_id: 'P1' })]),
+      B1: docStatus(document({ dok_id: 'B1', status: 'Klar' }), {
+        references: [reference({ ref_dok_id: 'P1' })],
+        decided: true,
+      }),
     };
     expect(
       runPreflight(preflight({ head, docMeta })).filter((f) => f.category === 'date_inconsistency'),
@@ -329,7 +361,7 @@ describe('false_decision_claim', () => {
     expect(findings).toContainEqual(expect.objectContaining({ category: 'false_decision_claim' }));
   });
 
-  it('does not flag the same sentence when the bet is actually decided', () => {
+  it('flags the same sentence when the bet has no decision signal, even with a final-looking status', () => {
     const head = promise({
       evidence: [riksdagEvidence({ kind: 'bet', dok_id: 'B1', designation: 'Bet. 2026/27:NU7' })],
       verdict: {
@@ -339,7 +371,26 @@ describe('false_decision_claim', () => {
         history: [],
       },
     });
-    const docMeta: DocMeta = { B1: docStatus(document({ dok_id: 'B1', status: 'Klar' })) };
+    const docMeta: DocMeta = {
+      B1: docStatus(document({ dok_id: 'B1', status: 'Webbpublicering' })),
+    };
+    const findings = runPreflight(preflight({ head, docMeta }));
+    expect(findings).toContainEqual(expect.objectContaining({ category: 'false_decision_claim' }));
+  });
+
+  it('does not flag the same sentence when the bet carries a real decision signal', () => {
+    const head = promise({
+      evidence: [riksdagEvidence({ kind: 'bet', dok_id: 'B1', designation: 'Bet. 2026/27:NU7' })],
+      verdict: {
+        value: 'in_progress',
+        reasoning: 'Riksdagen fattade beslut om NU7.',
+        date: '2026-12-01',
+        history: [],
+      },
+    });
+    const docMeta: DocMeta = {
+      B1: docStatus(document({ dok_id: 'B1', status: 'Klar' }), { decided: true }),
+    };
     expect(
       runPreflight(preflight({ head, docMeta })).filter(
         (f) => f.category === 'false_decision_claim',
@@ -450,6 +501,24 @@ describe('unit_error', () => {
       runPreflight(preflight({ head })).filter((f) => f.category === 'unit_error'),
     ).toHaveLength(0);
   });
+
+  // val2026-mp-robust-livsmedelsforsorjning.json (from the PR #326 replay): "1,445 miljarder" is
+  // genuinely correct (1.445 miljarder = 1 445 MSEK). Swedish "," is the DECIMAL separator, so a
+  // number shaped this way is not by itself wrong at the "miljard" scale; the check only flags
+  // "miljoner" (where the PR #326 figures were actually wrong) and never claims a confirmed error.
+  it('does not flag a correct "N,NNN miljarder" amount', () => {
+    const head = promise({
+      verdict: {
+        value: 'in_progress',
+        reasoning: 'Totalt 1,445 miljarder kronor.',
+        date: '2026-12-01',
+        history: [],
+      },
+    });
+    expect(
+      runPreflight(preflight({ head })).filter((f) => f.category === 'unit_error'),
+    ).toHaveLength(0);
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -520,6 +589,34 @@ describe('transition flags', () => {
     expect(
       runPreflight(preflight({ head })).filter((f) => f.category === 'other_rule_violation'),
     ).toHaveLength(0);
+  });
+
+  // D-7 asks for "any downgrade vs base", not just a drop from the fulfilled tier. apply-links'
+  // own isDowngrade only guards fulfilled/partially_fulfilled, so a silent in_progress ->
+  // unassessed demotion (e.g. a run that lacks the judgements behind an earlier promotion) must
+  // still be caught here.
+  it('hard-flags a demotion from in_progress to unassessed', () => {
+    const base = promise({
+      verdict: { value: 'in_progress', reasoning: 'x', date: '2026-01-01', history: [] },
+    });
+    const head = promise({
+      verdict: { value: 'unassessed', reasoning: '', date: '2026-12-01', history: [] },
+    });
+    expect(runPreflight(preflight({ base, head }))).toContainEqual(
+      expect.objectContaining({ category: 'other_rule_violation', severity: 'hard' }),
+    );
+  });
+
+  it('hard-flags a demotion from in_progress to no_evidence', () => {
+    const base = promise({
+      verdict: { value: 'in_progress', reasoning: 'x', date: '2026-01-01', history: [] },
+    });
+    const head = promise({
+      verdict: { value: 'no_evidence', reasoning: '', date: '2026-12-01', history: [] },
+    });
+    expect(runPreflight(preflight({ base, head }))).toContainEqual(
+      expect.objectContaining({ category: 'other_rule_violation', severity: 'hard' }),
+    );
   });
 });
 
