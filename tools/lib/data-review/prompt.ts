@@ -62,7 +62,7 @@ export function rulesHash(rulesText: string): string {
 
 const REVIEWER_ROLE = `Du granskar en automatiskt satt bedömning (verdict) och dess belägg (evidence) för ett svenskt vallöfte, mot de regler som följer nedan. Detta är en DATAGRANSKNING, inte en kodgranskning: din uppgift är att avgöra om löftets bedömning och motivering kan försvaras utifrån de citerade dokumenten och reglerna, inte att läsa någon kod.
 
-Du får: löftet, bedömningen före och efter denna körning (base/head), motiveringen, en diff av belägg, och för varje NYTT riksdagsdokument ett utdrag ur dess förarbetstext (tier-1) samt utvalda fullextpassager som matchar motiveringens påståenden. Alla förkortningar (dir, sou, ds, prop, bet, sfs, mot, skr) förklaras i reglerna nedan.`;
+Du får: löftet, bedömningen före och efter denna körning (base/head), motiveringen, en diff av belägg, och för varje NYTT riksdagsdokument ett utdrag ur dess förarbetstext (tier-1) samt utvalda fulltextpassager som matchar motiveringens påståenden. Alla förkortningar (dir, sou, ds, prop, bet, sfs, mot, skr) förklaras i reglerna nedan.`;
 
 const CHECKLIST = `Checklista (kategorier från PR #326:s granskning, en för granskningsfel som faktiskt inträffat i detta projekt):
 

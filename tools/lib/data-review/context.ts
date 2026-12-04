@@ -54,7 +54,112 @@ const DECISION_CLAIM =
  * descriptive sentence, not one that itself makes an absence or decision claim — restricting
  * numbers to flagged sentences the way words are (code review round 2 on this bead) silently
  * dropped exactly the case this builder exists to catch. */
-const NUMBER_STEM = /\d[\d\s.,]*\d/g;
+const NUMBER_STEM = /\d+(?:\s\d+)+|\d+,\d+|\d+/g;
+
+/** A number shaped exactly like a plausible year (1900-2099) with no separators -- "2026",
+ * "2027" -- is dropped from the stem set entirely (code review round 3): nearly every paragraph
+ * of a budget document mentions the current/coming fiscal years, so keeping them as stems swamps
+ * the ranking with dozens of equally-scoring, irrelevant paragraphs and buries the one that
+ * actually carries the real (and much rarer) amount the reasoning is about. */
+function isYearLike(n: string): boolean {
+  return /^(19|20)\d{2}$/.test(n);
+}
+
+/** Common Swedish connective/boilerplate words that carry no topic information on their own: the
+ * absence/decision claim trigger words themselves ("nämns", "beslut", "riksdagen", ...; they
+ * exist to FIND the sentence, not to describe what it is about) plus ordinary function words.
+ * Excluding them (code review round 3's "dokumentet, visar, förslag, gäller, löftet, eftersom"
+ * example) stops them diluting the ranking the same way a year number does: a stem that occurs on
+ * nearly every page of a budget proposition is worse than useless for finding one relevant
+ * paragraph. */
+const STOPWORDS = new Set([
+  'detta',
+  'denna',
+  'dessa',
+  'dock',
+  'bland',
+  'annat',
+  'genom',
+  'under',
+  'inom',
+  'kring',
+  'sedan',
+  'sådan',
+  'sådant',
+  'sådana',
+  'finns',
+  'vilket',
+  'vilken',
+  'vilka',
+  'blivit',
+  'kommer',
+  'skulle',
+  'kunna',
+  'samma',
+  'redan',
+  'även',
+  'mycket',
+  'flera',
+  'något',
+  'några',
+  'mest',
+  'delen',
+  'delar',
+  'eller',
+  'också',
+  'samt',
+  'enligt',
+  'eftersom',
+  'därför',
+  'löftet',
+  'löfte',
+  'löftets',
+  'dokumentet',
+  'dokument',
+  'visar',
+  'förslag',
+  'förslaget',
+  'gäller',
+  'särskilt',
+  'riksdagen',
+  'regeringen',
+  'propositionen',
+  'budgetpropositionen',
+  'november',
+  'december',
+  'januari',
+  'februari',
+  'inte',
+  'nämns',
+  'nämner',
+  'framgår',
+  'ingår',
+  'saknas',
+  'berörs',
+  'täcks',
+  'anges',
+  'omfattas',
+  'regleras',
+  'uttrycks',
+  'visas',
+  'genomförs',
+  'föreslås',
+  'behandlas',
+  'diskuteras',
+  'innehålls',
+  'beslut',
+  'beslutade',
+  'fattade',
+  'biföll',
+  'bifallit',
+  'godkände',
+  'godkänt',
+  'antog',
+  'antagit',
+  'avslog',
+  'avslagit',
+  'beslutat',
+]);
 
 function sentencesOf(text: string): string[] {
   return text.split(/(?<=[.!?])\s+/).filter((s) => s.trim() !== '');
@@ -90,8 +195,16 @@ export function reasoningStems(reasoning: string): string[] {
     ...absenceClaimSentences(reasoning),
     ...sentencesOf(reasoning).filter((s) => DECISION_CLAIM.test(s)),
   ];
-  const words = flagged.flatMap((s) => s.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []);
-  const numbers = (reasoning.match(NUMBER_STEM) ?? []).map((n) => n.trim());
+  // `\p{N}` in the word pattern lets a word stem keep internal digits (e.g. "covid19"), but a
+  // PURE digit run must be excluded here: numbers are handled uniformly below via `NUMBER_STEM`
+  // (including the year-drop and multi-group normalization), so letting this pattern also catch
+  // a bare "2026" would re-introduce the year-noise problem through a second path.
+  const words = flagged
+    .flatMap((s) => s.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? [])
+    .filter((w) => !STOPWORDS.has(w) && !/^\d+$/.test(w));
+  const numbers = (reasoning.match(NUMBER_STEM) ?? [])
+    .map((n) => n.trim())
+    .filter((n) => !isYearLike(n));
   return cleanStems([...new Set([...words, ...numbers])]);
 }
 
@@ -105,7 +218,27 @@ export function reasoningStems(reasoning: string): string[] {
  * after matching, so Swedish readers do not see a mangled number.
  */
 export function normalizeDigits(s: string): string {
-  return s.replace(/(?<=\d)[\s .,]+(?=\d)/g, '');
+  return s.replace(/(?<=\d)[\s.,]+(?=\d)/g, '');
+}
+
+const DIGIT_STEM = /^[\d.,\s]+$/;
+/** A word stem longer than this is cut to a prefix (see `toSearchStem`). Short enough to survive
+ * common Swedish suffixes ("-ar", "-en", "-et", "-arna", "-ens") while still being distinctive:
+ * "urskog" from "urskogar" (6 chars) does not also mean e.g. "urval". */
+const WORD_STEM_MAX_LEN = 6;
+
+/**
+ * The actual string passed to `pickPassages`, derived from one `reasoningStems` entry: a number
+ * stem is run through `normalizeDigits` (so it matches the source document's own notation); a
+ * word stem longer than `WORD_STEM_MAX_LEN` is cut to that prefix, a crude but effective stand-in
+ * for Swedish inflection (code review round 3: the real document said "urskog", the reasoning said
+ * "urskogar", and a literal substring match between the two failed in both directions). The caller
+ * filters out a result shorter than 3 characters (e.g. "1,5" -> "15"), the same floor `cleanStems`
+ * already applies to the un-normalized stems.
+ */
+export function toSearchStem(stem: string): string {
+  if (DIGIT_STEM.test(stem)) return normalizeDigits(stem);
+  return stem.length > WORD_STEM_MAX_LEN ? stem.slice(0, WORD_STEM_MAX_LEN) : stem;
 }
 
 /** Live-status summary of one document for the header line, or 'unknown' when no `docMeta` entry. */
@@ -251,11 +384,16 @@ export function buildReviewContext(input: BuildReviewContextInput): ReviewContex
 
   const evidenceDiff = diffEvidence(base?.evidence, head.evidence);
   const newDocs = newRiksdagEvidence(evidenceDiff);
-  // Both the stems AND the paragraphs they are matched against go through `normalizeDigits`, so a
-  // number stem matches regardless of which thousands/decimal notation either side used; a map
-  // back from the normalized paragraph to its ORIGINAL text restores the real formatting for
-  // display (`pickPassages`'s `Passage.text` would otherwise be the mangled, digit-stripped copy).
-  const stems = reasoningStems(head.verdict.reasoning).map(normalizeDigits);
+  // Every stem is run through `toSearchStem` (digit normalization for a number, a short prefix
+  // for a word) before matching; a result shorter than 3 characters (e.g. "1,5" -> "15") is
+  // dropped, the same floor `cleanStems` already applies to the un-normalized stems. Paragraphs
+  // also go through `normalizeDigits`, so a number stem matches regardless of which thousands/
+  // decimal notation either side used; a map back from the normalized paragraph to its ORIGINAL
+  // text restores the real formatting for display (`pickPassages`'s `Passage.text` would
+  // otherwise be the mangled, digit-stripped copy).
+  const stems = reasoningStems(head.verdict.reasoning)
+    .map(toSearchStem)
+    .filter((s) => s.length >= 3);
   const originalByNormalized = new Map<string, string>();
 
   // Passages are picked once across all new documents (pickPassages caps per-doc and overall), so a

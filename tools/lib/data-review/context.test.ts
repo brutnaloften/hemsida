@@ -1,15 +1,24 @@
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { DocumentStatus } from '../riksdag.ts';
 import { promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
 import {
   buildReviewContext,
+  DEFAULT_PASSAGES_PER_DOC,
   diffEvidence,
   evidenceKey,
   normalizeDigits,
   reasoningStems,
   renderReviewContext,
+  toSearchStem,
   type BuildReviewContextInput,
 } from './context.ts';
+
+/** Real `Prop. 2026/27:1` chapters fetched verbatim from data.riksdagen.se (HE031d22, HE031d25) —
+ * see the "finds the real relevant passage..." tests below (code review round 3). */
+const FIXTURES_DIR = resolve(dirname(fileURLToPath(import.meta.url)), 'fixtures');
 
 // Verbatim reasoning strings from PR #326's real production data (commit 6877efda, src/data/2026-2030/
 // promises/val2026-c-skydda-urskogar.json and val2026-s-ta-fram-en-vattenstrategi-och-vidta-atgarder-for-en-
@@ -137,6 +146,26 @@ describe('normalizeDigits', () => {
   });
 });
 
+describe('toSearchStem', () => {
+  it('cuts a long word stem to a 6-character prefix, so Swedish inflection does not break matching', () => {
+    // PR #326 C2: the real document says "urskog" (singular), the reasoning says "urskogar"
+    // (plural). The full, un-truncated stem does not fit as a substring of the shorter document
+    // word at all; the truncated prefix does.
+    expect('urskog'.includes('urskogar')).toBe(false);
+    expect(toSearchStem('urskogar')).toBe('urskog');
+    expect('urskog'.includes(toSearchStem('urskogar'))).toBe(true);
+  });
+
+  it('leaves a word stem at or below the prefix length unchanged', () => {
+    expect(toSearchStem('bidrag')).toBe('bidrag');
+    expect(toSearchStem('löfte')).toBe('löfte');
+  });
+
+  it('normalizes a number stem instead of truncating it', () => {
+    expect(toSearchStem('1,445')).toBe('1445');
+  });
+});
+
 describe('reasoningStems', () => {
   it('picks up the real urskogar reversed-absence-claim case (PR #326 C2)', () => {
     // "urskogar inte nämns särskilt" is the REVERSED word order ("inte nämns", not "nämns inte"):
@@ -145,6 +174,17 @@ describe('reasoningStems', () => {
     expect(stems).toContain('urskogar');
     // The amount in an unrelated, unflagged sentence is still picked up (numbers are global).
     expect(stems).toContain('775,5');
+    // "2026" and "2027" are dropped (year-shaped): on a real budget document almost every
+    // paragraph mentions the fiscal year, so keeping them would swamp the ranking (round 3).
+    expect(stems).not.toContain('2026');
+    expect(stems).not.toContain('2027');
+    // Boilerplate words carry no topic information and are excluded too (round 3).
+    expect(stems).not.toContain('dokumentet');
+    expect(stems).not.toContain('förslag');
+    expect(stems).not.toContain('gäller');
+    expect(stems).not.toContain('löftet');
+    expect(stems).not.toContain('eftersom');
+    expect(stems).not.toContain('nämns');
   });
 
   it('picks up the real vattenstrategi unit-error case (PR #326 C3)', () => {
@@ -155,6 +195,34 @@ describe('reasoningStems', () => {
     const stems = reasoningStems(REAL_VATTENSTRATEGI_REASONING);
     expect(stems).toContain('1,445');
     expect(stems).toContain('2,180');
+    expect(stems).not.toContain('2026');
+    expect(stems).not.toContain('2027');
+  });
+
+  it('drops a year-shaped bare number but keeps a decimal amount of the same length', () => {
+    const stems = reasoningStems(
+      'Riksdagen fattade beslut 2026 om 1,234 miljoner till ett nytt bidrag.',
+    );
+    expect(stems).not.toContain('2026');
+    expect(stems).toContain('1,234');
+  });
+
+  it('does not merge two distinct numbers separated by a comma-and-space into one stem', () => {
+    // "2025, 2026" (two enumerated years) must not become the garbage stem "20252026" — both are
+    // dropped anyway (year-shaped), but the regex itself must not bridge them in the first place
+    // (round 3: the old `/\d[\d\s.,]*\d/` pattern did exactly that).
+    const stems = reasoningStems(
+      'Riksdagen biföll förslaget för åren 2025, 2026 om 5,678 miljoner.',
+    );
+    expect(stems).not.toContain('20252026');
+    expect(stems).toContain('5,678');
+  });
+
+  it('excludes the absence/decision trigger words themselves as stems (they find the sentence, not its topic)', () => {
+    const stems = reasoningStems('Riksdagen fattade beslut om ett nytt bidrag till kommunerna.');
+    expect(stems).not.toContain('beslut');
+    expect(stems).not.toContain('riksdagen');
+    expect(stems).not.toContain('fattade');
   });
 
   it('picks words from a decision-claim sentence', () => {
@@ -246,8 +314,13 @@ Utskottet konstaterar att frågan om skydd av urskogar har behandlats i ett anna
     expect(passages.some((p) => p.text.includes('urskogar'))).toBe(true);
   });
 
-  it('finds a real full-text passage for the real urskogar reversed-absence-claim case (PR #326 C2)', () => {
-    const newDoc = riksdagEvidence({ kind: 'prop', dok_id: 'P1' });
+  it('finds the real relevant passage, ranked into the top 5, for the real urskogar case against the REAL cited document (PR #326 C2)', () => {
+    // The ACTUAL document cited by this promise's evidence (HE031d22, Prop. 2026/27:1, Utgiftsområde
+    // 20) fetched from data.riksdagen.se and committed verbatim as a fixture (code review round 3:
+    // two prior rounds used an invented document, which proved nothing about real ranking behaviour
+    // against the dozens of real, genuinely competing budget paragraphs this document actually has).
+    const raw = readFileSync(resolve(FIXTURES_DIR, 'HE031d22.xml'), 'utf8');
+    const newDoc = riksdagEvidence({ kind: 'prop', dok_id: 'HE031d22' });
     const head = promise({
       evidence: [newDoc],
       verdict: {
@@ -257,21 +330,20 @@ Utskottet konstaterar att frågan om skydd av urskogar har behandlats i ett anna
         history: [],
       },
     });
-    const raw = `<dokument><text>Något helt annat stycke som bara är utfyllnad utan betydelse alls.
-Utredningen föreslår riktade medel för skydd av gammal skog och urskogar i norra Sverige, utöver det generella naturvårdsanslaget.</text></dokument>`;
-    const ctx = buildReviewContext(input({ head, rawTextByDokId: { P1: raw } }));
+    const ctx = buildReviewContext(input({ head, rawTextByDokId: { HE031d22: raw } }));
     const passages = ctx.documents[0]!.passages;
-    const match = passages.find((p) => p.text.includes('urskogar'));
-    expect(match).toBeDefined();
-    // The ORIGINAL paragraph text is shown verbatim, not a digit-normalized matching copy (there
-    // is no number in this paragraph to normalize, but the sentence must be byte-for-byte intact).
-    expect(match!.text).toContain(
-      'Utredningen föreslår riktade medel för skydd av gammal skog och urskogar i norra Sverige, utöver det generella naturvårdsanslaget.',
-    );
+    expect(passages.length).toBeGreaterThan(0);
+    expect(passages.length).toBeLessThanOrEqual(DEFAULT_PASSAGES_PER_DOC);
+    // The real document says "urskog" (singular); the reasoning says "urskogar" (plural) — this is
+    // the exact inflection mismatch the prefix-matching fix (`toSearchStem`) exists to bridge.
+    expect(passages.some((p) => p.text.toLowerCase().includes('urskog'))).toBe(true);
   });
 
-  it('finds a real full-text passage for the real vattenstrategi unit-error case (PR #326 C3), across notations', () => {
-    const newDoc = riksdagEvidence({ kind: 'prop', dok_id: 'P1' });
+  it('finds the real relevant passage, ranked into the top 5, for the real vattenstrategi case against the REAL cited document (PR #326 C3)', () => {
+    // The ACTUAL document cited by this promise's evidence (HE031d25, Prop. 2026/27:1, Utgiftsområde
+    // 23), fetched and committed verbatim, same as the urskogar fixture above.
+    const raw = readFileSync(resolve(FIXTURES_DIR, 'HE031d25.xml'), 'utf8');
+    const newDoc = riksdagEvidence({ kind: 'prop', dok_id: 'HE031d25' });
     const head = promise({
       evidence: [newDoc],
       verdict: {
@@ -281,13 +353,14 @@ Utredningen föreslår riktade medel för skydd av gammal skog och urskogar i no
         history: [],
       },
     });
-    // The source document's own Swedish thousands notation: a SPACE between "1" and "445", not the
-    // reasoning's decimal comma — exactly the mismatch `normalizeDigits` exists to bridge.
-    const raw = `<dokument><text>Något helt annat stycke som bara är utfyllnad utan betydelse alls.
-Regeringen avsätter 1 445 miljoner kronor till åtgärder för livsmedels- och dricksvattenberedskap under perioden.</text></dokument>`;
-    const ctx = buildReviewContext(input({ head, rawTextByDokId: { P1: raw } }));
+    const ctx = buildReviewContext(input({ head, rawTextByDokId: { HE031d25: raw } }));
     const passages = ctx.documents[0]!.passages;
-    expect(passages.some((p) => p.text.includes('1 445 miljoner'))).toBe(true);
+    expect(passages.length).toBeGreaterThan(0);
+    expect(passages.length).toBeLessThanOrEqual(DEFAULT_PASSAGES_PER_DOC);
+    // The document's own thousands notation ("1 445 000", space-separated) vs. the reasoning's
+    // decimal-comma notation ("1,445 miljoner") — exactly the `normalizeDigits` case.
+    expect(passages.some((p) => p.text.includes('1 445'))).toBe(true);
+    expect(passages.some((p) => p.text.includes('2 180') || p.text.includes('1:26'))).toBe(true);
   });
 
   it('cuts the tier-1 extract to maxCharsPerDoc', () => {

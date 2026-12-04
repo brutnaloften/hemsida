@@ -1,6 +1,6 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   createReviewFileCache,
@@ -83,5 +83,13 @@ describe('createReviewFileCache', () => {
   it('a fresh directory has no entries', () => {
     const cache = createReviewFileCache(dir);
     expect(cache.get(key)).toBeUndefined();
+  });
+
+  it('treats an old-shape entry (a leftover `decision` field) as a cache miss, not an error', () => {
+    const cache = createReviewFileCache(dir);
+    const oldShape = { ...entry, decision: 'defensible' };
+    writeFileSync(resolve(dir, `${key}.json`), JSON.stringify(oldShape));
+    expect(cache.has(key)).toBe(true); // the file exists...
+    expect(cache.get(key)).toBeUndefined(); // ...but does not parse, so it is a miss, not a throw.
   });
 });
