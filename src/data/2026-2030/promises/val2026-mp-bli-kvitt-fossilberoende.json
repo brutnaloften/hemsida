@@ -15,10 +15,28 @@
   "committee": "MJU",
   "keywords": ["fossila bränslen", "fossilfritt", "förnybar energi", "omställning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lämnade i november 2026 en budgetproposition för 2027 för utgiftsområdet energi. Den innehåller medel till energieffektivisering, energiforskning, laddinfrastruktur, stöd till biogas och investeringar i elnät. Dessa åtgärder gäller delen av löftet om att göra hållbara alternativ billigare och bättre samt om förnybar energi.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d23",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 21 Energi",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d23.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

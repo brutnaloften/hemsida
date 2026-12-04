@@ -15,10 +15,28 @@
   "committee": "MJU",
   "keywords": ["vattenstrategi", "rent", "vatten", "dricksvatten"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i budgetpropositionen för 2027, den 12 november 2026, medel till åtgärder för beredskap inom livsmedels- och dricksvattenområdet: 1,445 miljoner kronor samt en beställningsbemyndigande på 2,180 miljoner. Förslaget hör till delen av löftet som gäller åtgärder för trygg tillgång till rent vatten. Dokumentet visar förslag, inget beslut, och inga steg för själva vattenstrategin.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d25",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 23 Areella näringar, landsbygd och livsmedel",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d25.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

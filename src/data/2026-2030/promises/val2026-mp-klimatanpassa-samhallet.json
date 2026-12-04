@@ -15,10 +15,38 @@
   "committee": "MJU",
   "keywords": ["klimatanpassning", "översvämning", "ras och skred", "skyfall"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram två budgetförslag för 2027. Det ena föreslår medel till klimatanpassning och till ras- och skredsäkring längs Göta älv. Det andra föreslår medel till förebyggande åtgärder mot jordskred och andra naturolyckor. Förslagen gäller klimatanpassning och risken för ras och skred. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d22",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 20 Klimat, miljö och natur",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HE031d8",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d8.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -15,10 +15,28 @@
   "committee": "FöU",
   "keywords": ["strategiska reserver", "insatsvaror", "drivmedel", "reservdelar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning presenterades i december 2026 om privat-offentlig samverkan för ett starkare totalförsvar. Den innehåller förslag om samverkan med företag, försörjningsanalyser, beredskapsavtal och omställning av produktion. Dokumentet gäller försörjningsberedskap, alltså en del av löftet, men visar förslag och inget beslut.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB368",
+      "designation": "SOU 2026:68",
+      "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
+      "date": "2026-12-02",
+      "url": "https://data.riksdagen.se/dokument/HEB368.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

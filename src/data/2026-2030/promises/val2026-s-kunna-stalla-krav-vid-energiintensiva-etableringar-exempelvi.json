@@ -15,10 +15,38 @@
   "committee": "NU",
   "keywords": ["datacenter", "energiintensiva", "elpriser", "krav"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i november 2026 att datacenter som gjort en kostnads-nyttoanalys ska använda eller ta tillvara spillvärme när det är möjligt. Riksdagen fattade också i november 2026 beslut i ett ärende med samma rubrik om energieffektivitet i företag och fjärrvärme. Dokumenten gäller bara en del av löftet: ett enskilt krav på datacenter.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HE01NU5",
+      "designation": "Bet. 2026/27:NU5",
+      "title": "Energieffektivitet i företag och i fjärrvärme- och fjärrkylesektorn",
+      "date": "2026-11-19",
+      "url": "https://data.riksdagen.se/dokument/HE01NU5.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HE0320",
+      "designation": "Prop. 2026/27:20",
+      "title": "Energieffektivitet i företag och i fjärrvärme- och fjärrkylesektorn",
+      "date": "2026-11-24",
+      "url": "https://data.riksdagen.se/dokument/HE0320.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

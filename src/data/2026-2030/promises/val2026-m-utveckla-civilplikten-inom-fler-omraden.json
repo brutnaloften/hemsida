@@ -15,10 +15,38 @@
   "committee": "FöU",
   "keywords": ["civilplikt", "värnplikt", "totalförsvarsplikt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i november 2026 om ändringar kring totalförsvarsplikten, bland annat hur civilpliktiga identifieras och säkerhetsprövas, vilket rör personalförsörjningen av det civila försvaret. I december 2026 lämnade en statlig utredning förslag om att Myndigheten för civilt försvar ska undersöka om civilplikt passar för bygg- och reparationsberedskap, ett möjligt nytt område.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HE01FöU3",
+      "designation": "Bet. 2026/27:FöU3",
+      "title": "En modern personalförsörjning av det civila försvaret",
+      "date": "2026-11-11",
+      "url": "https://data.riksdagen.se/dokument/HE01FöU3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB368",
+      "designation": "SOU 2026:68",
+      "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
+      "date": "2026-12-02",
+      "url": "https://data.riksdagen.se/dokument/HEB368.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

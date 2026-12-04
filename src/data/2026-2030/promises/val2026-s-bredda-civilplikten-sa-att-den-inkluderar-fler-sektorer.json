@@ -15,10 +15,38 @@
   "committee": "FöU",
   "keywords": ["civilplikt", "sektorer", "totalförsvarsplikt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i november 2026 om ändringar i lagen om totalförsvarsplikt. Kraven utökades till fler aktörer, bland andra Riksbanken och betalningsföretag, och till identifiering av personer för civilplikt. I december 2026 föreslog en statlig utredning att MCF ska undersöka om civilplikt kan användas inom byggberedskap och reparationsberedskap, alltså en sektor. Dokumenten visar förslag där, inget beslut.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HE01FöU3",
+      "designation": "Bet. 2026/27:FöU3",
+      "title": "En modern personalförsörjning av det civila försvaret",
+      "date": "2026-11-11",
+      "url": "https://data.riksdagen.se/dokument/HE01FöU3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB368",
+      "designation": "SOU 2026:68",
+      "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
+      "date": "2026-12-02",
+      "url": "https://data.riksdagen.se/dokument/HEB368.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

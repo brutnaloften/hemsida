@@ -15,10 +15,28 @@
   "committee": "MJU",
   "keywords": ["skogsskydd", "naturrestaurering", "naturvård", "biologisk mångfald"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade den 12 november 2026 fram budgetpropositionen för 2027 för utgiftsområdet klimat, miljö och natur. Den föreslår cirka 1,77 miljarder kronor till åtgärder för värdefull natur och 775 miljoner kronor till skydd av värdefull natur, som finansierar skogsskydd och naturvård. Dokumentet visar ett förslag och gäller finansieringen av löftet.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d22",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 20 Klimat, miljö och natur",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d22.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

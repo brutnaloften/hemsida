@@ -15,10 +15,28 @@
   "committee": "JuU",
   "keywords": ["gängbrottslighet", "skjutningar", "sprängningar", "gängkriminalitet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för 2027 för rättsväsendet. Den föreslår pengar till polis, åklagare, domstolar och kriminalvård, som är verktyg mot gängbrottslighet. Dokumentet visar ett förslag, inget beslut, och gäller bara en del av löftet.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d6",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 4 Rättsväsendet",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d6.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

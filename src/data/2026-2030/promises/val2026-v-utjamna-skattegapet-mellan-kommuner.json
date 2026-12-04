@@ -15,10 +15,28 @@
   "committee": "FiU",
   "keywords": ["skattegap", "kommuner", "kommunalekonomi", "utjämning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för 2027. Den innehåller anslag för allmänna bidrag till kommuner, bland annat kommunalekonomisk utjämning på omkring 175 miljarder kronor och bidrag för utjämning av LSS-kostnader. Det system som jämnar ut skillnader i skatteunderlag mellan kommuner får alltså medel i förslaget, vilket gäller en del av löftet.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d27",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 25 Allmänna bidrag till kommuner",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d27.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

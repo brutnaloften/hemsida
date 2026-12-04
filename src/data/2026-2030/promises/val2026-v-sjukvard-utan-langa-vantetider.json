@@ -15,10 +15,28 @@
   "committee": "SoU",
   "keywords": ["väntetider", "vårdgaranti", "tillgänglig vård", "sjukvård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för 2027 för hälso- och sjukvård och social omsorg. Den innehåller ett förslag om 6,6 miljarder kronor till prestationsbundna insatser för att korta vårdköerna, samt bidrag till hälso- och sjukvården. Dokumentet visar ett förslag och gäller åtgärder mot långa väntetider, som är en del av löftet om tillgänglig sjukvård.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d11",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d11.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

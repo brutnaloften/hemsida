@@ -15,10 +15,38 @@
   "committee": "KU",
   "keywords": ["myndigheter", "bantning", "översyn", "byråkrati"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram en proposition om att slå ihop Bokföringsnämnden och Revisorsinspektionen till en myndighet, vilket minskar antalet myndigheter med en. Riksdagen fattade ett beslut om propositionen några dagar senare, i november 2026. Dokumenten gäller en del av löftet, nämligen färre myndigheter.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE0317",
+      "designation": "Prop. 2026/27:17",
+      "title": "En myndighet för redovisning och revision",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE0317.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HE01NU7",
+      "designation": "Bet. 2026/27:NU7",
+      "title": "En myndighet för redovisning och revision",
+      "date": "2026-11-18",
+      "url": "https://data.riksdagen.se/dokument/HE01NU7.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

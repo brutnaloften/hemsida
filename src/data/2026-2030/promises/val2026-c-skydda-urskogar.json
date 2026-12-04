@@ -15,10 +15,28 @@
   "committee": "MJU",
   "keywords": ["urskog", "skydd", "biologisk mångfald", "naturvård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för 2027 för området klimat, miljö och natur. Den innehåller anslag för skydd av värdefull natur, cirka 775,5 miljoner kronor, och för åtgärder för värdefull natur, som kan användas till skogsskydd. Dokumentet visar ett förslag och gäller en del av löftet, eftersom urskogar inte nämns särskilt.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d22",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 20 Klimat, miljö och natur",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d22.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -15,10 +15,38 @@
   "committee": "NU",
   "keywords": ["EU", "konkurrenskraft", "inre", "marknaden"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Dokumenten gäller lättnader i kraven på hållbarhetsrapportering, som genomför EU:s så kallade Omnibus-direktiv. De består av ett riksdagsbeslut från oktober 2026 och en proposition från november 2026 med samma rubrik. Det är en enskild åtgärd inom EU-arbetet för konkurrenskraft och täcker bara en del av löftet.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HE01CU6",
+      "designation": "Bet. 2026/27:CU6",
+      "title": "Lättnader i kraven på hållbarhetsrapportering",
+      "date": "2026-10-23",
+      "url": "https://data.riksdagen.se/dokument/HE01CU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HE0321",
+      "designation": "Prop. 2026/27:21",
+      "title": "Lättnader i kraven på hållbarhetsrapportering",
+      "date": "2026-11-24",
+      "url": "https://data.riksdagen.se/dokument/HE0321.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }
