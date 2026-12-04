@@ -158,7 +158,7 @@ describe('createTextFetcher', () => {
       sleep: async () => undefined,
       fetch: (async (url: string) => {
         calls.push(url);
-        return ok('<decided/>');
+        return ok('<decided></dokument>');
       }) as unknown as typeof fetch,
       refetchIf: (dokId, cachedXml) => {
         refetchIfCalls++;
@@ -168,10 +168,10 @@ describe('createTextFetcher', () => {
       },
     });
     writeFileSync(join(dir, 'HB01UU1.xml'), '<planned/>');
-    expect(await fetcher('HB01UU1')).toBe('<decided/>');
+    expect(await fetcher('HB01UU1')).toBe('<decided></dokument>');
     expect(calls).toEqual(['https://data.riksdagen.se/dokument/HB01UU1.text']);
     expect(refetchIfCalls).toBe(1);
-    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe('<decided/>');
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe('<decided></dokument>');
   });
 
   it('leaves a cached document alone when refetchIf says it is not stale', async () => {
@@ -189,6 +189,63 @@ describe('createTextFetcher', () => {
     writeFileSync(join(dir, 'HB01UU1.xml'), '<decided/>');
     expect(await fetcher('HB01UU1')).toBe('<decided/>');
     expect(calls).toEqual([]);
+  });
+
+  it('keeps the good cached copy when a refetch comes back empty or malformed', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const good = '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id></dokument></dokumentstatus>';
+    for (const broken of ['', 'not xml at all']) {
+      writeFileSync(join(dir, 'HB01UU1.xml'), good);
+      const fetcher = createTextFetcher({
+        cacheDir: dir,
+        sleep: async () => undefined,
+        fetch: (async () => ok(broken)) as unknown as typeof fetch,
+        refetchIf: () => true,
+      });
+      expect(await fetcher('HB01UU1')).toBe(good);
+      expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(good);
+    }
+  });
+
+  it('writes a refetch result that looks like a real document, even over the old cache', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const good = '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id></dokument></dokumentstatus>';
+    const decided =
+      '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id><rdbeslut/></dokument></dokumentstatus>';
+    writeFileSync(join(dir, 'HB01UU1.xml'), good);
+    const fetcher = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async () => ok(decided)) as unknown as typeof fetch,
+      refetchIf: () => true,
+    });
+    expect(await fetcher('HB01UU1')).toBe(decided);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(decided);
+  });
+
+  it('keeps the good cached copy when a refetch fails (404 or exhausted 5xx retries)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const good = '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id></dokument></dokumentstatus>';
+
+    writeFileSync(join(dir, 'HB01UU1.xml'), good);
+    const notFound = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async () => new Response('', { status: 404 })) as unknown as typeof fetch,
+      refetchIf: () => true,
+    });
+    expect(await notFound('HB01UU1')).toBe(good);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(good);
+
+    writeFileSync(join(dir, 'HB01UU1.xml'), good);
+    const serverError = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async () => new Response('', { status: 503 })) as unknown as typeof fetch,
+      refetchIf: () => true,
+    });
+    expect(await serverError('HB01UU1')).toBe(good);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(good);
   });
 });
 

@@ -536,7 +536,11 @@ export interface FetchTextOptions {
    * never changes, so this is normally omitted; a betänkande not yet known to have a recorded
    * decision is the one case that does change over time (`tools/lib/decided-by.ts`'s
    * `isUndecidedBet`, hemsida-ber9) — callers that care pass that in, and once a document is no
-   * longer flagged it is cached forever again, same as any other document.
+   * longer flagged it is cached forever again, same as any other document. A refetch that fails
+   * (network error, 404, exhausted 429/5xx retries) or returns a body that does not look like a
+   * complete document (no `</dokument>`) falls back to the existing cached copy instead of
+   * wiping or corrupting it; the next refetch attempt, on a later run, starts from that same
+   * good copy.
    */
   refetchIf?: (dokId: string, cachedXml: string) => boolean;
 }
@@ -560,9 +564,15 @@ export function createTextFetcher(
   return async (dokId) => {
     if (!/^[\p{L}\p{N}_-]+$/u.test(dokId)) throw new Error(`Bad dok_id: ${dokId}`);
     const file = resolve(options.cacheDir, `${dokId}.xml`);
+    // Set only when refetchIf asked for a refetch of an existing, good cache entry: a refetch
+    // that fails or comes back broken falls back to this instead of wiping or erroring out, so a
+    // transient hiccup refetching one already-cached document never loses or corrupts it (it is
+    // simply tried again on a later run, when refetchIf asks again).
+    let fallback: string | undefined;
     if (existsSync(file)) {
       const cached = readFileSync(file, 'utf8');
       if (!options.refetchIf?.(dokId, cached)) return cached || null;
+      fallback = cached;
     }
 
     let delay = 1000;
@@ -576,24 +586,37 @@ export function createTextFetcher(
           headers: { 'User-Agent': ua },
         });
       } catch (err) {
-        if (attempt >= 2) throw err;
+        if (attempt >= 2) {
+          if (fallback !== undefined) return fallback || null;
+          throw err;
+        }
         await sleep(delay);
         delay *= 2;
         continue;
       }
       if (res.ok) {
         const text = await res.text();
+        // A refetch's response must look like a real, complete document before it replaces a
+        // good cached one -- an empty or truncated 200 (e.g. a flaky response) must not
+        // overwrite otherwise-usable cached text with something isUndecidedBet would also read
+        // as "no decision", masking the real content and making the gap look self-healing when
+        // it is actually silent data loss.
+        if (fallback !== undefined && !text.includes('</dokument>')) return fallback || null;
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, text);
         return text.trim() === '' ? null : text;
       }
       await res.body?.cancel().catch(() => undefined);
-      if (res.status === 404) return null;
+      if (res.status === 404) {
+        if (fallback !== undefined) return fallback || null;
+        return null;
+      }
       if (attempt < 2 && (res.status === 429 || res.status >= 500)) {
         await sleep(delay);
         delay *= 2;
         continue;
       }
+      if (fallback !== undefined) return fallback || null;
       throw new Error(`HTTP ${res.status} for ${dokId}.text`);
     }
   };
