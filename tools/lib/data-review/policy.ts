@@ -1,0 +1,208 @@
+/**
+ * Outcome policy for the data-PR reviewer (epic hemsida-bss6, design D-7, hemsida-bss6.5): the one
+ * pure function that turns a `ReviewRunReport` (`./report.ts`, written by hemsida-bss6.3's
+ * `runReview`) into an action — `merge`, `revert_and_continue` or `escalate` — plus the reasons and
+ * (for `revert_and_continue`) the exact plan of what to revert. `./revert.ts` carries out that plan
+ * on disk; this module never touches git, the filesystem or the network, so every rule below is
+ * testable without a scratch repo.
+ *
+ * ESCALATE (no revert commit, no merge) when ANY of (design D-7, matching
+ * `.claude/skills/riksdag-pipeline-review/SKILL.md` steps 3-4, the human-run precedent this
+ * replaces):
+ *   - the review itself did not finish cleanly (`report.status !== 'complete'`, which already
+ *     covers "any file unjudged": `runReview` only reports `status: 'complete'` when every changed
+ *     promise file was judged, see `./run.ts`'s own status precedence comment);
+ *   - flagged (indefensible) changed promise files are STRICTLY MORE than `escalateFraction`
+ *     (default 0.5) of all changed promise files reviewed this round;
+ *   - reverting every flagged file would leave zero promise changes in the PR (flagged === every
+ *     reviewed promise file) — checked independently of `escalateFraction` so a caller that raises
+ *     the threshold (e.g. to 1, "only escalate once literally everything is flagged") can never
+ *     still auto-revert-to-empty;
+ *   - there is any PR-level finding (the allow-list, `freshness.json`, `reasoning-pending.json`
+ *     checks in `./checks.ts`'s `runPrChecks`);
+ *   - any file has a `hard` `other_rule_violation` finding (a `broken`/`unfulfilled`/`abandoned`
+ *     transition or a verdict downgrade — this pipeline never sets either automatically, so seeing
+ *     one means something is off, regardless of what the revert plan would otherwise do with it);
+ *   - round > 1 and this round flags a file that an earlier round of the SAME `--apply` loop already
+ *     confirmed defensible (`previouslyDefensibleIds`), or a path changed on disk since the previous
+ *     round outside this tool's own revert commits (`changedSincePreviousRound`) — both are signs of
+ *     non-determinism or an outside edit racing the loop (design D-8).
+ *
+ * MERGE when nothing is flagged and nothing above fires: every reviewed promise file is
+ * `defensible` and there are no PR-level findings.
+ *
+ * Otherwise REVERT_AND_CONTINUE: there is at least one indefensible file, but no condition above
+ * forces an escalation. `revert` lists exactly the flagged files, each with the finding categories
+ * seen for it and a one-line reason (the detail of its first `hard` finding, falling back to its
+ * first finding of any severity) — never "per review" (AGENTS.md's own house style for a revert
+ * commit, confirmed against PR #326's actual revert commits).
+ */
+import type { Finding, FindingCategory } from './types.ts';
+import type { FileReviewResult, ReviewRunReport } from './report.ts';
+
+export const DEFAULT_ESCALATE_FRACTION = 0.5;
+export const DEFAULT_MAX_ROUNDS = 3;
+
+export type OutcomeAction = 'merge' | 'revert_and_continue' | 'escalate';
+
+/** One file this round's revert plan would restore to its base-ref content. */
+export interface RevertPlanItem {
+  id: string;
+  path: string;
+  /** Every distinct finding category seen for this file this round, in finding order. */
+  categories: FindingCategory[];
+  /** One-line reason for the revert commit body: the first `hard` finding's detail, falling back
+   * to the first finding of any severity. Never a generic "per review" (AGENTS.md). */
+  reason: string;
+}
+
+export interface DecideOutcomeResult {
+  action: OutcomeAction;
+  /** Why this action was chosen — empty only for `revert_and_continue`'s own summary line and for
+   * `merge`; every escalation always has at least one reason. */
+  reasons: string[];
+  /** Non-empty only for `action: 'revert_and_continue'`. */
+  revert: RevertPlanItem[];
+}
+
+export interface DecideOutcomeOptions {
+  /** 1-based index of this review round within the current `--apply` loop. */
+  round: number;
+  /** Rounds beyond this many always escalate (design D-8: "max 3 rounds, more = escalate"). */
+  maxRounds?: number;
+  /** Fraction of reviewed promise files flagged indefensible above which this escalates instead of
+   * reverting (design D-7, strictly greater; configurable via `--escalate-fraction` /
+   * `REVIEW_ESCALATE_FRACTION`). */
+  escalateFraction?: number;
+  /** Ids an EARLIER round of this same loop reported `defensible`. Only consulted when `round > 1`:
+   * a file this round flags that is in this set is non-deterministic review, not a real finding. */
+  previouslyDefensibleIds?: ReadonlySet<string>;
+  /** Paths that changed on disk since the previous round's review, outside this tool's own revert
+   * commit (an outside edit racing the loop). Only consulted when `round > 1`. */
+  changedSincePreviousRound?: readonly string[];
+}
+
+function hasHardCategory(findings: readonly Finding[], category: FindingCategory): Finding[] {
+  return findings.filter((f) => f.severity === 'hard' && f.category === category);
+}
+
+/** The one line a flagged file's revert reason uses: its first `hard` finding, else its first
+ * finding of any severity (mirrors `./report.ts`'s `leadFinding`, the PR-comment's own choice of
+ * which finding to show per flagged file, so the revert commit and the review report agree). */
+function leadReason(file: FileReviewResult): string {
+  const lead = file.findings.find((f) => f.severity === 'hard') ?? file.findings[0];
+  return lead?.detail ?? 'flagged indefensible with no finding recorded (internal error)';
+}
+
+function toRevertPlanItem(file: FileReviewResult): RevertPlanItem {
+  return {
+    id: file.id,
+    path: file.path,
+    categories: [...new Set(file.findings.map((f) => f.category))],
+    reason: leadReason(file),
+  };
+}
+
+/**
+ * Pure decision function (design D-7). See the module doc comment above for the exact rule order;
+ * every condition is evaluated independently (not short-circuited) so `reasons` always lists every
+ * applicable cause of an escalation, not just the first one found.
+ */
+export function decideOutcome(
+  report: ReviewRunReport,
+  opts: DecideOutcomeOptions,
+): DecideOutcomeResult {
+  const escalateFraction = opts.escalateFraction ?? DEFAULT_ESCALATE_FRACTION;
+  const maxRounds = opts.maxRounds ?? DEFAULT_MAX_ROUNDS;
+  const reasons: string[] = [];
+
+  if (opts.round > maxRounds) {
+    reasons.push(`round ${opts.round} exceeds the max of ${maxRounds} rounds for one --apply loop`);
+  }
+
+  if (opts.round > 1) {
+    const flaggedIds = report.files.filter((f) => f.decision === 'indefensible').map((f) => f.id);
+    const regressed = opts.previouslyDefensibleIds
+      ? flaggedIds.filter((id) => opts.previouslyDefensibleIds!.has(id))
+      : [];
+    if (regressed.length > 0) {
+      reasons.push(
+        `non-deterministic review: ${regressed.join(', ')} were confirmed defensible in an ` +
+          `earlier round of this loop but are flagged indefensible in round ${opts.round}`,
+      );
+    }
+    if (opts.changedSincePreviousRound && opts.changedSincePreviousRound.length > 0) {
+      reasons.push(
+        `path(s) changed since the previous round outside this tool's own revert commit: ` +
+          opts.changedSincePreviousRound.join(', '),
+      );
+    }
+  }
+
+  if (report.status !== 'complete') {
+    reasons.push(
+      `review status is '${report.status}', not 'complete' (a round must judge every changed ` +
+        `promise file before this policy can decide anything but escalate)`,
+    );
+  }
+
+  const reviewed = report.totals.reviewed_promise_files;
+  const flaggedFiles = report.files.filter((f) => f.decision === 'indefensible');
+  const flagged = flaggedFiles.length;
+  if (reviewed > 0) {
+    const fraction = flagged / reviewed;
+    if (fraction > escalateFraction) {
+      reasons.push(
+        `${flagged} of ${reviewed} changed promise files (${(fraction * 100).toFixed(0)}%) are ` +
+          `flagged indefensible, above the ${(escalateFraction * 100).toFixed(0)}% escalation ` +
+          `threshold — this run looks systemically broken, not just imperfect`,
+      );
+    }
+    if (flagged === reviewed) {
+      reasons.push(
+        `reverting every flagged file would leave zero promise changes in this PR (all ` +
+          `${reviewed} reviewed file(s) are flagged)`,
+      );
+    }
+  }
+
+  if (report.pr_findings.length > 0) {
+    reasons.push(
+      `${report.pr_findings.length} PR-level finding(s): ` +
+        report.pr_findings.map((f) => `[${f.severity}] ${f.category}`).join(', '),
+    );
+  }
+
+  const hardOtherRuleViolations = report.files.flatMap((f) =>
+    hasHardCategory(f.findings, 'other_rule_violation').map(
+      (finding) => `${f.id}: ${finding.detail}`,
+    ),
+  );
+  if (hardOtherRuleViolations.length > 0) {
+    reasons.push(
+      `hard other_rule_violation finding(s) (a transition this pipeline never sets automatically, ` +
+        `or a downgrade): ${hardOtherRuleViolations.join('; ')}`,
+    );
+  }
+
+  if (reasons.length > 0) {
+    return { action: 'escalate', reasons, revert: [] };
+  }
+
+  if (flagged === 0) {
+    return {
+      action: 'merge',
+      reasons: ['no indefensible files and no PR-level findings'],
+      revert: [],
+    };
+  }
+
+  return {
+    action: 'revert_and_continue',
+    reasons: [
+      `${flagged} of ${reviewed} changed promise file(s) flagged indefensible, below the ` +
+        `${(escalateFraction * 100).toFixed(0)}% escalation threshold`,
+    ],
+    revert: flaggedFiles.map(toRevertPlanItem),
+  };
+}

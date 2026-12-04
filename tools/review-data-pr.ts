@@ -37,6 +37,18 @@
  * shared run-budget ledger the same way `tools/riksdag-incremental.ts` already does for its own
  * billed steps. `--out`/`--markdown-out` are written even when the run ends `budget_exceeded` or
  * `incomplete` — a file this run could not judge is reported as `unjudged`, never as defensible.
+ *
+ * `--apply` (hemsida-bss6.5): review -> decide -> revert-and-reloop, up to `--max-rounds` (default
+ * 3) rounds (`tools/lib/data-review/apply.ts`'s `runApplyLoop`). Requires `--pr-head-sha <sha>`,
+ * checked against the actual HEAD at `--root` before anything else runs — this refuses to act on a
+ * branch that moved since it was dispatched. Writes `--outcome-out <file>`
+ * (`tools/lib/data-review/outcome.ts`'s `Outcome`) for the CI workflow (hemsida-bss6.6) to act on:
+ * this tool itself never posts a PR comment, labels anything, opens an issue or merges. `--shadow`
+ * computes the whole loop on a throwaway local branch and never pushes a revert (design D-11, the
+ * default in the CI workflow until go-live — NOT the default of this flag, which is explicit so a
+ * local/manual run is never silently a no-op). `--no-push` skips pushing a real (non-shadow) revert
+ * commit, e.g. for a dry test against a real branch. `--escalate-fraction` overrides
+ * `REVIEW_ESCALATE_FRACTION`/the 0.5 default (design D-7, strictly greater escalates).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -49,6 +61,8 @@ import { createTextFetcher } from './lib/riksdag-text.ts';
 import { DEFAULT_REVIEW_MODEL, estimateReviewCostUsd, judgeFor } from './lib/data-review/judge.ts';
 import { buildReviewSystemPrompt, loadVerdictRules } from './lib/data-review/prompt.ts';
 import { prepareReviewFiles, runReview } from './lib/data-review/run.ts';
+import { assertHeadMatches, runApplyLoop } from './lib/data-review/apply.ts';
+import { outcomeSchema } from './lib/data-review/outcome.ts';
 import {
   renderReviewMarkdown,
   reviewRunReportSchema,
@@ -71,18 +85,27 @@ const { values } = parseArgs({
     'dry-run': { type: 'boolean', default: false },
     root: { type: 'string' },
     concurrency: { type: 'string', default: '4' },
+    apply: { type: 'boolean', default: false },
+    'pr-head-sha': { type: 'string' },
+    shadow: { type: 'boolean', default: false },
+    'no-push': { type: 'boolean', default: false },
+    'escalate-fraction': { type: 'string' },
+    'max-rounds': { type: 'string', default: '3' },
+    'outcome-out': { type: 'string' },
   },
 });
 
 if (!values['base-ref']) {
   throw new Error(
-    'usage: review-data-pr.ts --base-ref <ref> [--head-ref HEAD] [--max-cost <usd>|--dry-run]',
+    'usage: review-data-pr.ts --base-ref <ref> [--head-ref HEAD] [--max-cost <usd>|--dry-run] ' +
+      '[--apply --pr-head-sha <sha> [--shadow] [--outcome-out <file>]]',
   );
 }
 const root = values.root ? resolve(values.root) : scriptRoot;
 const baseRef = values['base-ref']!;
 const headRef = values['head-ref']!;
 const dryRun = values['dry-run']!;
+const apply = values.apply!;
 const judgeKind = values.judge!;
 const model = values.model!;
 const concurrency = Number(values.concurrency);
@@ -90,6 +113,9 @@ if (!Number.isFinite(concurrency) || concurrency <= 0) {
   throw new Error('--concurrency must be a positive number');
 }
 
+if (apply && dryRun) {
+  throw new Error('review-data-pr.ts: --apply and --dry-run are mutually exclusive');
+}
 if (!dryRun && values['max-cost'] === undefined) {
   throw new Error('review-data-pr.ts: --max-cost is required unless --dry-run');
 }
@@ -102,6 +128,79 @@ if (maxCostUsd !== undefined && (!Number.isFinite(maxCostUsd) || maxCostUsd <= 0
 // `--fake`-style tests has no `docs/` of its own): `scriptRoot` locates this script's own sibling
 // files, exactly as `tools/riksdag-incremental.ts`'s `scriptRoot` does for its own config/tool files.
 const rulesText = loadVerdictRules(scriptRoot);
+
+// --- --apply: review -> decide -> revert-and-reloop, up to --max-rounds rounds. --------------------
+if (apply) {
+  if (!values['pr-head-sha']) {
+    throw new Error('review-data-pr.ts --apply: --pr-head-sha <sha> is required');
+  }
+  const prHeadSha = values['pr-head-sha']!;
+  // Checked again inside `runApplyLoop`, but checking it here too means a moved branch is refused
+  // BEFORE this constructs a judge or (for `--judge api`) runs the billing gate (design: "--apply
+  // refuses unless --pr-head-sha matches the current HEAD at start").
+  assertHeadMatches(root, prHeadSha);
+
+  const escalateFraction =
+    values['escalate-fraction'] !== undefined
+      ? Number(values['escalate-fraction'])
+      : process.env.REVIEW_ESCALATE_FRACTION !== undefined
+        ? Number(process.env.REVIEW_ESCALATE_FRACTION)
+        : undefined;
+  if (
+    escalateFraction !== undefined &&
+    (!Number.isFinite(escalateFraction) || escalateFraction <= 0)
+  ) {
+    throw new Error('--escalate-fraction must be a positive number');
+  }
+  const maxRounds = Number(values['max-rounds']);
+  if (!Number.isFinite(maxRounds) || maxRounds <= 0) {
+    throw new Error('--max-rounds must be a positive number');
+  }
+
+  const judge = judgeFor(judgeKind, model, false, process.env, {
+    ciApiBilling: values['ci-api-billing']!,
+  });
+  const fetchText = createTextFetcher({
+    cacheDir: resolve(root, 'tools/out/riksdag-text'),
+    refetchIf: (_dokId, cachedXml) => isUndecidedBet(cachedXml),
+  });
+  const shadow = values.shadow!;
+  const outcome = await runApplyLoop({
+    root,
+    baseRef,
+    prHeadSha,
+    term: values.term,
+    judge,
+    judgeKind,
+    model,
+    rulesText,
+    maxCostUsd: maxCostUsd!,
+    concurrency,
+    escalateFraction,
+    maxRounds,
+    fetchText,
+    shadow,
+    push: !values['no-push']!,
+    // `--judge fake`/a scratch `--root` has no `node_modules` of its own for `pnpm fmt` to run
+    // against (same `!fake`-shaped guard `tools/riksdag-incremental.ts` uses for its own `pnpm fmt`
+    // call) — this tool has no separate `--fake` flag (see the top doc comment), so this reuses the
+    // judge kind as the signal instead.
+    runFmt: judgeKind !== 'fake',
+  });
+
+  console.log(
+    `--apply: ${outcome.action} after ${outcome.rounds.length} round(s), ${outcome.reverted.length} ` +
+      `file(s) reverted, final head ${outcome.final_head_sha}${outcome.shadow ? ' (shadow, not pushed)' : ''}`,
+  );
+  outcomeSchema.parse(outcome);
+  if (values['outcome-out']) {
+    const outcomePath = resolve(values['outcome-out']!);
+    mkdirSync(dirname(outcomePath), { recursive: true });
+    writeJsonAtomic(outcomePath, outcome);
+    console.log(`Outcome: ${outcomePath}`);
+  }
+  process.exit(0);
+}
 
 // --- --dry-run: list what would be reviewed and the estimated cost. No network, no credential, ----
 // no model call: `fetchText` is a stand-in that always reports "not cached" (the real fetcher would

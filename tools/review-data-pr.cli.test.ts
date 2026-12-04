@@ -357,3 +357,259 @@ describe('review-data-pr.ts --judge fake', () => {
     expect(result.stderr).toMatch(/api-billing gate/);
   });
 });
+
+/**
+ * `--apply` loop (hemsida-bss6.5): review -> decideOutcome -> revert-and-reloop against a scratch
+ * repo, `--judge fake`, same no-network/no-credential pattern as the report-only tests above. Each
+ * scenario here is a real end-to-end run of `tools/review-data-pr.ts --apply`, not a unit test of
+ * `decideOutcome`/`revertFiles` in isolation (those have their own tests in
+ * `tools/lib/data-review/policy.test.ts`/`revert.test.ts`) — this is what actually exercises the
+ * loop wiring (`tools/lib/data-review/apply.ts`'s `runApplyLoop`) end to end (AC3).
+ */
+describe('review-data-pr.ts --apply', () => {
+  /** Two promise files: one clean promotion (defensible) and one outcome-type promotion with no
+   * statistic evidence (a hard preflight finding, so always indefensible) — exactly 1 of 2 flagged
+   * (50%, the threshold boundary that does NOT escalate on the fraction rule either). */
+  function setupOneFlagged(): string {
+    const root = mkdtempSync(join(tmpdir(), 'review-data-pr-apply-'));
+    tmpDirs.push(root);
+    const write = (rel: string, data: unknown) => {
+      const path = join(root, rel);
+      mkdirSync(join(path, '..'), { recursive: true });
+      writeFileSync(path, typeof data === 'string' ? data : JSON.stringify(data, null, 2));
+    };
+
+    write(
+      'src/data/2026-2030/promises/val2026-clean.json',
+      promise({
+        id: 'val2026-clean',
+        verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01' },
+      }),
+    );
+    write(
+      'src/data/2026-2030/promises/val2026-outcome.json',
+      promise({
+        id: 'val2026-outcome',
+        type: 'outcome',
+        verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01' },
+      }),
+    );
+    git(root, 'init', '-q');
+    git(root, 'config', 'user.email', 'test@example.com');
+    git(root, 'config', 'user.name', 'test');
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+
+    write(
+      'src/data/2026-2030/promises/val2026-clean.json',
+      promise({
+        id: 'val2026-clean',
+        verdict: {
+          value: 'in_progress',
+          reasoning: 'Regeringen har tillsatt en utredning om detta.',
+          date: '2026-11-01',
+        },
+        evidence: [evidence({ kind: 'dir', dok_id: 'D1' })],
+      }),
+    );
+    write(
+      'src/data/2026-2030/promises/val2026-outcome.json',
+      promise({
+        id: 'val2026-outcome',
+        type: 'outcome',
+        verdict: {
+          value: 'in_progress',
+          reasoning: 'Regeringen har lagt fram en proposition om detta.',
+          date: '2026-11-01',
+        },
+        evidence: [evidence({ kind: 'prop', dok_id: 'P1' })],
+      }),
+    );
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'head');
+
+    mkdirSync(join(root, 'tools/out/riksdag-text'), { recursive: true });
+    writeFileSync(
+      join(root, 'tools/out/riksdag-text/D1.xml'),
+      '<dokumentstatus><dokument><doktyp>dir</doktyp></dokument></dokumentstatus>',
+    );
+    writeFileSync(
+      join(root, 'tools/out/riksdag-text/P1.xml'),
+      '<dokumentstatus><dokument><doktyp>prop</doktyp></dokument></dokumentstatus>',
+    );
+    return root;
+  }
+
+  interface Outcome {
+    action: string;
+    final_head_sha: string;
+    shadow: boolean;
+    rounds: { round: number; policy_action: string; totals: Record<string, number> }[];
+    reverted: { id: string; round: number; commit_sha: string }[];
+  }
+
+  function headSha(root: string): string {
+    return git(root, 'rev-parse', 'HEAD');
+  }
+
+  it('one flagged file: revert commit, round 2 clean, outcome merge with final_head_sha = the revert commit', () => {
+    const root = setupOneFlagged();
+    const prHeadSha = headSha(root);
+    const outcomePath = join(root, 'out', 'outcome.json');
+    const result = run([
+      '--base-ref',
+      'base',
+      '--head-ref',
+      'HEAD',
+      '--judge',
+      'fake',
+      '--model',
+      'claude-haiku-5-5',
+      '--max-cost',
+      '5',
+      '--root',
+      root,
+      '--apply',
+      '--pr-head-sha',
+      prHeadSha,
+      '--no-push',
+      '--outcome-out',
+      outcomePath,
+      '--concurrency',
+      '1',
+    ]);
+    expect(result.status).toBe(0);
+
+    const outcome = JSON.parse(readFileSync(outcomePath, 'utf8')) as Outcome;
+    expect(outcome.action).toBe('merge');
+    expect(outcome.shadow).toBe(false);
+    expect(outcome.rounds.map((r) => r.policy_action)).toEqual(['revert_and_continue', 'merge']);
+    expect(outcome.reverted).toHaveLength(1);
+    expect(outcome.reverted[0]!.id).toBe('val2026-outcome');
+    expect(outcome.reverted[0]!.round).toBe(1);
+
+    const revertCommitSha = outcome.reverted[0]!.commit_sha;
+    expect(outcome.final_head_sha).toBe(revertCommitSha);
+    expect(headSha(root)).toBe(revertCommitSha); // real (non-shadow) revert, landed on the branch
+    expect(
+      JSON.parse(
+        readFileSync(join(root, 'src/data/2026-2030/promises/val2026-outcome.json'), 'utf8'),
+      ).verdict.value,
+    ).toBe('unassessed'); // reverted to base content
+    expect(git(root, 'log', '-1', '--format=%s')).toMatch(/^revert\(data\): drop 1/);
+  });
+
+  it('a majority-flagged head escalates with NO commit made', () => {
+    const root = setup(); // the report-only fixture: 2 of 3 promise files flagged + a PR-level finding
+    const prHeadSha = headSha(root);
+    const outcomePath = join(root, 'out', 'outcome.json');
+    const result = run([
+      '--base-ref',
+      'base',
+      '--head-ref',
+      'HEAD',
+      '--judge',
+      'fake',
+      '--model',
+      'claude-haiku-5-5',
+      '--max-cost',
+      '5',
+      '--root',
+      root,
+      '--apply',
+      '--pr-head-sha',
+      prHeadSha,
+      '--no-push',
+      '--outcome-out',
+      outcomePath,
+      '--concurrency',
+      '1',
+    ]);
+    expect(result.status).toBe(0);
+
+    const outcome = JSON.parse(readFileSync(outcomePath, 'utf8')) as Outcome;
+    expect(outcome.action).toBe('escalate');
+    expect(outcome.reverted).toEqual([]);
+    expect(outcome.rounds).toEqual([
+      expect.objectContaining({ round: 1, policy_action: 'escalate' }),
+    ]);
+    expect(outcome.final_head_sha).toBe(prHeadSha);
+    expect(headSha(root)).toBe(prHeadSha); // no commit made
+  });
+
+  it('--shadow makes no change to the PR branch and reports the would-be outcome', () => {
+    const root = setupOneFlagged();
+    const prHeadSha = headSha(root);
+    const branch = git(root, 'rev-parse', '--abbrev-ref', 'HEAD');
+    const outcomePath = join(root, 'out', 'outcome.json');
+    const result = run([
+      '--base-ref',
+      'base',
+      '--head-ref',
+      'HEAD',
+      '--judge',
+      'fake',
+      '--model',
+      'claude-haiku-5-5',
+      '--max-cost',
+      '5',
+      '--root',
+      root,
+      '--apply',
+      '--pr-head-sha',
+      prHeadSha,
+      '--shadow',
+      '--outcome-out',
+      outcomePath,
+      '--concurrency',
+      '1',
+    ]);
+    expect(result.status).toBe(0);
+
+    const outcome = JSON.parse(readFileSync(outcomePath, 'utf8')) as Outcome;
+    expect(outcome.action).toBe('merge');
+    expect(outcome.shadow).toBe(true);
+    expect(outcome.reverted).toHaveLength(1);
+    // The would-be revert commit exists (dangling, from the deleted shadow branch) but was never
+    // pushed and the real branch never moved off its original head.
+    expect(outcome.final_head_sha).not.toBe(prHeadSha);
+    expect(headSha(root)).toBe(prHeadSha);
+    expect(git(root, 'rev-parse', '--abbrev-ref', 'HEAD')).toBe(branch);
+    expect(
+      JSON.parse(
+        readFileSync(join(root, 'src/data/2026-2030/promises/val2026-outcome.json'), 'utf8'),
+      ).verdict.value,
+    ).toBe('in_progress'); // working tree restored to the real branch's own (unreverted) content
+  });
+
+  it('refuses when --pr-head-sha does not match the current HEAD (AC4)', () => {
+    const root = setupOneFlagged();
+    const staleSha = git(root, 'rev-parse', 'HEAD~1');
+    const result = run([
+      '--base-ref',
+      'base',
+      '--head-ref',
+      'HEAD',
+      '--judge',
+      'fake',
+      '--max-cost',
+      '5',
+      '--root',
+      root,
+      '--apply',
+      '--pr-head-sha',
+      staleSha,
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/--apply refused/);
+  });
+
+  it('never posts a PR comment, label, issue or merge — only writes files (AC5)', () => {
+    // This tool has no gh/comment/label/merge code path at all for --apply (only --out/--markdown-out/
+    // --outcome-out file writes); a grep-level guard that it never shells out to `gh` keeps this true
+    // even if a later change adds one.
+    const source = readFileSync(resolve(scriptRoot, 'tools/review-data-pr.ts'), 'utf8');
+    expect(source).not.toMatch(/\bgh\b/);
+  });
+});
