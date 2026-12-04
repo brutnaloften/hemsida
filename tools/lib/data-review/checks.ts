@@ -278,8 +278,11 @@ function checkUnitError(head: PromiseRecord): Finding[] {
   ];
 }
 
-/** Reversed word order the strict Tidö absence rule (absenceSentences) does not already catch. */
-const REVERSED_ABSENCE = /\binte\s+(?:n[äa]mns|n[äa]mner)\b/i;
+/** Reversed word order the strict Tidö absence rule (absenceSentences) does not already catch.
+ * Exported so `./context.ts`'s `reasoningStems` can reuse the exact same pattern rather than
+ * duplicating it (code review round 2 on hemsida-bss6.2 found the real "urskogar inte nämns
+ * särskilt" case from PR #326 slipped past the context builder's stems for exactly this reason). */
+export const REVERSED_ABSENCE = /\binte\s+(?:n[äa]mns|n[äa]mner)\b/i;
 
 /**
  * `false_absence_claim` [attention]: every sentence `absenceSentences` (tools/lib/write-reasoning.ts)
