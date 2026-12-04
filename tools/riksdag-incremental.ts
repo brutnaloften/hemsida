@@ -66,15 +66,26 @@
  *  11. Open ONE PR (`tools/lib/pr.ts`), labelled `riksdag-incremental`, never auto-merged; no PR when
  *      nothing besides `fetchedAt` changed.
  *
- * Recovery (hemsida-4np.21.9): any billed step ending `budget_exceeded`/`incomplete`/`failed` aborts
- * the whole run before step 10 — no commit, no PR either way — and writes a job summary (the GitHub
- * Actions run page, or stderr when `$GITHUB_STEP_SUMMARY` is unset) with each billed step's
- * sent/cached/skipped/remaining counts. `budget_exceeded` exits 0 with a `::warning::` annotation (a
- * capped run is expected, not a red CI failure); `incomplete`/`failed` exit 1. Either way, nothing
- * already judged is lost: link-pairs/judge-sfs/write-reasoning each cache a judgement by a
- * content-addressed key (judge kind, model, template version, prompt) that never folds in the run
- * name, so the NEXT invocation — same window, any `GITHUB_RUN_ID` — only pays for what is still
- * `remaining` above. The CI workflow persists those cache directories (`tools/out/{link-cache,
+ * Recovery (hemsida-4np.21.9, revised by hemsida-hmf2): a billed step ending `failed` — a genuine
+ * unrecovered error, not a budget cap or an exhausted validator — still aborts the whole run before
+ * step 10: no commit, no PR either way, and the run exits 1. `budget_exceeded` and `incomplete`
+ * (the cost cap, or transient API errors that exhausted their retries) do NOT abort any more: the
+ * pipeline reads whatever that step DID judge/write before it stopped — its results/output files are
+ * written regardless of final status — and carries it through the remaining steps (apply-links,
+ * judge-sfs, write-reasoning, commit) instead of discarding already-paid-for, already-safe-to-publish
+ * work. `budget.remaining()` still caps what a later step is handed; once it reaches zero the
+ * pipeline skips that step outright rather than calling it with a doomed `--max-cost`. A run that
+ * ends up with nothing to commit (its capped/incomplete step produced zero usable results) still
+ * opens no PR, per the usual `shouldOpenPr` guard. Either way — committed or not — a job summary (the
+ * GitHub Actions run page, or stderr when `$GITHUB_STEP_SUMMARY` is unset) lists each billed step's
+ * sent/cached/skipped/remaining counts, and a committed partial run says so in its PR body too
+ * (`jobSummaryLines`/`buildPrBody`, `committed: true`). `budget_exceeded` and a committed `incomplete`
+ * exit 0 with a `::warning::` annotation (a capped or partially-finished-but-published run is
+ * expected, not a red CI failure); only an UNCOMMITTED `incomplete` or any `failed` step exits 1.
+ * Nothing already judged is ever lost either way: link-pairs/judge-sfs/write-reasoning each cache a
+ * judgement by a content-addressed key (judge kind, model, template version, prompt) that never folds
+ * in the run name, so the NEXT invocation — same window, any `GITHUB_RUN_ID` — only pays for what is
+ * still `remaining` above. The CI workflow persists those cache directories (`tools/out/{link-cache,
  * sfs-judge-cache,reasoning-cache,score-cache,sfsr-cache,sfs-store}`) across workflow runs with
  * `actions/cache`, scoped by the committed freshness watermark (it only moves once this run's PR
  * merges, so a recovery run sees the same window). See docs/riksdag-linking.md, "Recovery".
@@ -88,6 +99,7 @@ import { changedPathsAt, gitAt, parseNameList } from './lib/pr.ts';
 import { defaultManifestPath, loadManifest } from './lib/freshness.ts';
 import { createBudget, stepSummarySchema, type StepSummary } from './lib/run-budget.ts';
 import {
+  aggregateStatus,
   assertStagingGuard,
   buildPrBody,
   buildPrTitle,
@@ -242,9 +254,11 @@ function reportOf(step: string, runName: string, summary: StepSummary): StepRepo
 }
 
 /**
- * Thrown by `runBilled` for any non-`complete` step outcome (budget_exceeded, incomplete, failed):
- * the pipeline must abort before step 10 (no commit, no PR either way), but the exit code and
- * annotation differ by `summary.status` — handled once, at the top level, not here.
+ * Thrown by `runBilled` ONLY for a `failed` step outcome (hemsida-hmf2) — a genuine unrecovered
+ * error, never `budget_exceeded`/`incomplete`, which `runBilled` now returns normally so the pipeline
+ * can carry their partial results through to a commit. The pipeline must abort before step 10 (no
+ * commit, no PR either way) on `failed`; the exit code and annotation are handled once, at the top
+ * level, not here.
  */
 class BilledStepInterrupted extends Error {
   step: string;
@@ -270,6 +284,12 @@ class BilledStepInterrupted extends Error {
  * would ever run — the summary file itself is still written, in the sub-tool's own try/finally, so
  * this catches that exact case instead of silently losing the spend visibility on abort). Every
  * attempted step — successful or not — is pushed onto `stepReports` before this returns or throws.
+ *
+ * Returns the summary normally for `complete`, `budget_exceeded` AND `incomplete` (hemsida-hmf2): the
+ * caller reads whatever that step's own results/output file holds — written regardless of final
+ * status — and carries it through the remaining steps instead of discarding it. Only `failed` (a
+ * genuine unrecovered error, never budget or validator exhaustion) throws `BilledStepInterrupted`,
+ * which still aborts the whole run before any commit.
  */
 function runBilled(
   args: string[],
@@ -278,33 +298,37 @@ function runBilled(
   runName: string,
 ): StepSummary {
   let summary: StepSummary;
+  let caughtErr: unknown;
   try {
     run('node', args);
     summary = readSummary(summaryPath, step);
   } catch (err) {
-    if (existsSync(summaryPath)) {
-      summary = readSummary(summaryPath, step);
-      stepReports.push(reportOf(step, runName, summary));
-      throw new BilledStepInterrupted(step, runName, summary, err);
-    }
-    throw err;
+    if (!existsSync(summaryPath)) throw err;
+    summary = readSummary(summaryPath, step);
+    caughtErr = err;
   }
   stepReports.push(reportOf(step, runName, summary));
-  if (summary.status !== 'complete') {
-    throw new BilledStepInterrupted(step, runName, summary);
+  if (summary.status === 'failed') {
+    throw new BilledStepInterrupted(step, runName, summary, caughtErr);
   }
   return summary;
 }
 
 /**
  * Writes the job summary GitHub Actions renders on the run page (`$GITHUB_STEP_SUMMARY`), or prints
- * the same table to stderr when that env var is unset (a local run, or a test). Called only for an
- * interrupted run (budget_exceeded/incomplete/failed): a completed run's PR body already carries
- * the same spend/progress information. The table itself (`jobSummaryLines`) is a pure helper, unit
- * tested in `riksdag-incremental.test.ts`; only the "where to write it" side effect lives here.
+ * the same table to stderr when that env var is unset (a local run, or a test). Called whenever one
+ * or more billed steps ended anything but `complete`, whether the run then aborted (`committed:
+ * false`, the default) or went on to commit a partial result anyway (`committed: true`,
+ * hemsida-hmf2); a fully `complete` run never calls this — its PR body already carries the same
+ * spend/progress information. The table itself (`jobSummaryLines`) is a pure helper, unit tested in
+ * `riksdag-incremental.test.ts`; only the "where to write it" side effect lives here.
  */
-function writeJobSummary(reports: readonly StepReport[], outcomeStatus: string): void {
-  const text = jobSummaryLines(reports, outcomeStatus).join('\n') + '\n';
+function writeJobSummary(
+  reports: readonly StepReport[],
+  outcomeStatus: string,
+  opts: { committed?: boolean } = {},
+): void {
+  const text = jobSummaryLines(reports, outcomeStatus, opts).join('\n') + '\n';
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (summaryPath) {
     appendFileSync(summaryPath, text);
@@ -429,9 +453,11 @@ nodeRun('tools/link-scores.ts', [
 // --- The shared CI budget: link-pairs, judge-sfs and write-reasoning each get remaining(). --------
 const budget = createBudget(capUsd);
 
-// Steps 5-11 (hemsida-4np.21.9): any billed step ending budget_exceeded/incomplete/failed throws a
-// BilledStepInterrupted, caught below — no commit, no PR either way, but the exit code and
-// annotation differ by status (budget_exceeded exits 0 with a warning; incomplete/failed exit 1).
+// Steps 5-11 (hemsida-4np.21.9, revised by hemsida-hmf2): a billed step ending `failed` throws a
+// BilledStepInterrupted, caught below — no commit, no PR either way, exit 1. `budget_exceeded` and
+// `incomplete` do NOT throw any more: `runBilled` returns their summary so the steps below can carry
+// whatever partial results they produced through to a commit; the final partial-run reporting
+// (warning annotation, job summary, PR body note) happens once, near the end of this `try`.
 try {
   // --- 5. Judge the candidates (link-pairs). -------------------------------------------------------
   const linkTemplatePath = resolve(scriptRoot, `tools/link-configs/ci-incremental-${term}-v1.json`);
@@ -543,7 +569,29 @@ try {
   const sfsRunName = `${linkRunName}-sfs`;
   let sfsResultsPath: string | undefined;
   let sfsPairsJudged = 0;
-  if (sfsIds.length > 0) {
+  if (sfsIds.length === 0) {
+    console.error('No promise proposed a new prop pair this run; skipping judge-sfs.');
+  } else if (budget.remaining() <= 0) {
+    // hemsida-hmf2 (acceptance criterion 5): link-pairs already spent the whole shared cap. Calling
+    // judge-sfs with a zero/negative --max-cost would hit its own argument-validation throw (a bug,
+    // not a budget_exceeded outcome) BEFORE it ever writes a --summary-out file — so skip the call
+    // entirely and report the same outcome a real call would have reached, without the doomed request.
+    console.error(
+      `No budget remaining ($${budget.remaining().toFixed(4)}); skipping judge-sfs for ` +
+        `${sfsIds.length} promise(s). A re-run with a higher cap judges them from the cache.`,
+    );
+    stepReports.push(
+      reportOf('judge-sfs', sfsRunName, {
+        status: 'budget_exceeded',
+        cost_usd: 0,
+        sent: 0,
+        cached: 0,
+        skipped: sfsIds.length,
+        total: sfsIds.length,
+        remaining: sfsIds.length,
+      }),
+    );
+  } else {
     const sfsSummaryPath = resolve(scoreOutDir, `${sfsRunName}-summary.json`);
     const sfsSummary = runBilled(
       [
@@ -576,8 +624,6 @@ try {
     budget.record('judge-sfs', sfsSummary.cost_usd);
     sfsPairsJudged = sfsSummary.sent + sfsSummary.cached;
     sfsResultsPath = resolve(scoreOutDir, 'sfs-judge-runs', sfsRunName, 'results.json');
-  } else {
-    console.error('No promise proposed a new prop pair this run; skipping judge-sfs.');
   }
 
   // --- 8. Evidence and verdicts, SECOND pass, now WITH the SFS run: folds law coverage in. -----------
@@ -619,7 +665,33 @@ try {
     .filter((t) => t.from !== t.to);
 
   // --- 9. Plain-Swedish reasoning for the touched promises, then pnpm fmt. --------------------------
-  if (!fake && touchedIds.length > 0) {
+  if (fake && touchedIds.length > 0) {
+    console.error(
+      '--fake: skipping write-reasoning (no fake judge kind exists for it); the touched promises ' +
+        'keep their mechanical placeholder reasoning.',
+    );
+  } else if (!fake && touchedIds.length > 0 && budget.remaining() <= 0) {
+    // hemsida-hmf2 (acceptance criterion 5): nothing left in the shared cap. Calling write-reasoning
+    // with a zero/negative --max-cost would hit its own argument-validation throw (a bug, not a
+    // budget_exceeded outcome) before it writes a --summary-out file — skip it; the touched promises
+    // keep their existing (already safe, factual) placeholder reasoning until a re-run with a higher
+    // cap picks them up from the cache.
+    console.error(
+      `No budget remaining ($${budget.remaining().toFixed(4)}); skipping write-reasoning for ` +
+        `${touchedIds.length} promise(s) — they keep their existing placeholder reasoning.`,
+    );
+    stepReports.push(
+      reportOf('write-reasoning', linkRunName, {
+        status: 'budget_exceeded',
+        cost_usd: 0,
+        sent: 0,
+        cached: 0,
+        skipped: touchedIds.length,
+        total: touchedIds.length,
+        remaining: touchedIds.length,
+      }),
+    );
+  } else if (!fake && touchedIds.length > 0) {
     const touchedPath = resolve(scoreOutDir, `${linkRunName}-touched.json`);
     writeFileSync(touchedPath, JSON.stringify(touchedIds));
     const reasoningSummaryPath = resolve(scoreOutDir, `${linkRunName}-reasoning-summary.json`);
@@ -647,11 +719,6 @@ try {
     );
     budget.record('write-reasoning', reasoningSummary.cost_usd);
     run('pnpm', ['fmt'], root);
-  } else if (fake && touchedIds.length > 0) {
-    console.error(
-      '--fake: skipping write-reasoning (no fake judge kind exists for it); the touched promises ' +
-        'keep their mechanical placeholder reasoning.',
-    );
   }
 
   // --- 10. Revert candidates, then the staging guard: the single most important correctness check. ---
@@ -691,7 +758,23 @@ try {
   const promiseChanges = allChanged.filter((p) => p.includes('/promises/'));
   const after = loadManifest(manifestPath).datasets[freshnessId];
   const watermarkAdvanced = Boolean(after && after.latestPeriod !== previous.latestPeriod);
+
+  // hemsida-hmf2: every billed step that ended anything but `complete` this run (`failed` never
+  // reaches here — it threw BilledStepInterrupted, caught at the bottom of this file, before this
+  // point). `budget_exceeded`/`incomplete` no longer abort the run; this is where their partial
+  // results (already folded in above, through apply-links/write-reasoning) get reported.
+  const partialSteps = stepReports.filter((r) => r.status !== 'complete');
+
   if (!shouldOpenPr({ promiseChanged: promiseChanges.length > 0, watermarkAdvanced })) {
+    // A capped/incomplete step that produced literally nothing usable (acceptance criterion 8): same
+    // outward result as the old full-abort path (no commit, no PR), so report it the same way —
+    // `committed: false` (the default), per-step annotations via `interruptedOutcome`.
+    if (partialSteps.length > 0) {
+      writeJobSummary(stepReports, aggregateStatus(partialSteps));
+      for (const r of partialSteps) {
+        console.error(interruptedOutcome(r.step, r.run_name, r.status).annotation);
+      }
+    }
     console.error('No promise changes and the watermark did not advance; no PR to open.');
     try {
       gitAt(root, 'checkout', '--', 'src/data/freshness.json');
@@ -717,6 +800,7 @@ try {
     spend,
     capUsd,
     changedPaths: allChanged,
+    partialSteps,
   });
 
   const branch = `data/riksdag-incremental-${term}-${stamp}`;
@@ -728,6 +812,17 @@ try {
     // also dirtied something outside the allow-list must never slip through via `git add -A` drift.
     assertStagingGuard(parseNameList(gitAt(root, 'diff', '--cached', '--name-only')));
     gitAt(root, 'commit', '-m', title);
+    // hemsida-hmf2: this run committed real, already safe-to-publish work despite one or more billed
+    // steps not fully finishing — report that plainly (job summary + warning annotations), rather
+    // than the old "no commit, no PR" wording, which would now be false.
+    if (partialSteps.length > 0) {
+      writeJobSummary(stepReports, aggregateStatus(partialSteps), { committed: true });
+      for (const r of partialSteps) {
+        console.error(
+          interruptedOutcome(r.step, r.run_name, r.status, { committed: true }).annotation,
+        );
+      }
+    }
     if (fake) {
       console.error(
         `--fake: committed on scratch branch ${branch} (not pushed, no PR). Would-be PR title: ${title}`,

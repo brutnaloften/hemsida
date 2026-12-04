@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  aggregateStatus,
   assertStagingGuard,
   buildPrBody,
   buildPrTitle,
@@ -269,5 +270,119 @@ describe('interruptedOutcome', () => {
     const outcome = interruptedOutcome('write-reasoning', 'run-3', 'failed');
     expect(outcome.exitCode).toBe(1);
     expect(outcome.annotation).toMatch(/^::error::/);
+  });
+
+  // hemsida-hmf2: a run that committed partial progress despite a budget_exceeded/incomplete step
+  // (never `failed` — that still fully aborts) reports a warning, not an error, and always exits 0 —
+  // real, already safe-to-publish work being committed is never itself a CI failure.
+  describe('committed: true (hemsida-hmf2)', () => {
+    it('is still a warning (exit 0) for budget_exceeded, with wording that says it committed', () => {
+      const outcome = interruptedOutcome('link-pairs', 'run-1', 'budget_exceeded', {
+        committed: true,
+      });
+      expect(outcome.exitCode).toBe(0);
+      expect(outcome.annotation).toMatch(/^::warning::/);
+      expect(outcome.annotation).toContain('committed what this run DID finish');
+      expect(outcome.annotation).not.toMatch(/no commit, no PR/);
+    });
+
+    it("turns incomplete into a warning (exit 0) instead of the uncommitted case's error (exit 1)", () => {
+      const outcome = interruptedOutcome('judge-sfs', 'run-2', 'incomplete', { committed: true });
+      expect(outcome.exitCode).toBe(0);
+      expect(outcome.annotation).toMatch(/^::warning::/);
+      expect(outcome.annotation).toContain('committed what this run DID finish');
+    });
+  });
+});
+
+describe('aggregateStatus', () => {
+  const report = (overrides: Partial<StepReport> = {}): StepReport => ({
+    step: 'link-pairs',
+    run_name: 'run-1',
+    status: 'budget_exceeded',
+    sent: 1,
+    cached: 0,
+    skipped: 0,
+    cost_usd: 0.01,
+    ...overrides,
+  });
+
+  it('is budget_exceeded when every non-complete step was budget_exceeded', () => {
+    expect(aggregateStatus([report(), report({ step: 'judge-sfs' })])).toBe('budget_exceeded');
+  });
+
+  it('is incomplete when any step was incomplete, even if others were only budget_exceeded', () => {
+    expect(
+      aggregateStatus([report(), report({ step: 'write-reasoning', status: 'incomplete' })]),
+    ).toBe('incomplete');
+  });
+});
+
+describe('jobSummaryLines(..., { committed: true }) (hemsida-hmf2)', () => {
+  const report = (overrides: Partial<StepReport> = {}): StepReport => ({
+    step: 'judge-sfs',
+    run_name: 'run-1',
+    status: 'budget_exceeded',
+    sent: 0,
+    cached: 0,
+    skipped: 1,
+    total: 1,
+    remaining: 1,
+    cost_usd: 0,
+    ...overrides,
+  });
+
+  it('says the run committed what it finished, not that nothing was committed', () => {
+    const lines = jobSummaryLines([report()], 'budget_exceeded', { committed: true }).join('\n');
+    expect(lines).toMatch(/committed what it DID finish/);
+    expect(lines).not.toMatch(/No commit and no PR/);
+  });
+
+  it('defaults to committed: false (the old wording), so existing callers are unaffected', () => {
+    const lines = jobSummaryLines([report()], 'budget_exceeded').join('\n');
+    expect(lines).toMatch(/No commit and no PR/);
+  });
+});
+
+describe('buildPrBody with partialSteps (hemsida-hmf2)', () => {
+  const baseInput = {
+    bead: 'hemsida-hmf2',
+    term: '2022-2026',
+    windowStart: '2026-11-17',
+    windowEnd: '2026-12-01',
+    previousWatermark: '2026-12-01',
+    documentsIngested: 1,
+    linkPairsJudged: 1,
+    sfsPairsJudged: 0,
+    transitions: [{ id: 'tido-example', from: 'unassessed', to: 'in_progress' }],
+    spend: [{ step: 'link-pairs', cost_usd: 0.01 }],
+    capUsd: 20,
+    changedPaths: ['src/data/2022-2026/promises/tido-example.json'],
+  };
+
+  it('adds no extra section when every step completed (the default [])', () => {
+    const body = buildPrBody(baseInput);
+    expect(body).not.toMatch(/budget_exceeded|incomplete/);
+  });
+
+  it('names the step(s) that did not fully complete and says the run recovers from the cache', () => {
+    const partialSteps: StepReport[] = [
+      {
+        step: 'judge-sfs',
+        run_name: 'run-1-sfs',
+        status: 'budget_exceeded',
+        sent: 0,
+        cached: 0,
+        skipped: 1,
+        total: 1,
+        remaining: 1,
+        cost_usd: 0,
+      },
+    ];
+    const body = buildPrBody({ ...baseInput, partialSteps });
+    expect(body).toContain('judge-sfs');
+    expect(body).toMatch(/budget_exceeded/);
+    expect(body).toMatch(/committed what it DID finish/);
+    expect(body).toContain('code-reviewer'); // the usual review note still follows it
   });
 });

@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -270,7 +270,9 @@ describe.each(TERM_FIXTURES)(
     });
 
     // Recovery (hemsida-4np.21.9): a run interrupted by the cost cap commits nothing and opens no PR,
-    // exits 0 (not a CI failure), and prints a job summary with the remaining counts.
+    // exits 0 (not a CI failure), and prints a job summary with the remaining counts. Still true after
+    // hemsida-hmf2: a capped step with literally nothing usable behaves exactly as a full abort,
+    // because `shouldOpenPr` finds no promise change and no watermark advance either way.
     it('a run capped before link-pairs can send anything: no commit, exits 0, job summary shows remaining', () => {
       const root = setup({ term, promiseId, watermark, docDate });
       // A cap far below the single pair's estimated cost trips the budget guard before any request.
@@ -284,5 +286,223 @@ describe.each(TERM_FIXTURES)(
       expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
       expect(git(root, 'branch', '--list', 'data/riksdag-incremental-*')).toBe('');
     });
+
+    // hemsida-hmf2 (acceptance criterion 2 and 5): judge-sfs ending budget_exceeded no longer aborts
+    // the run. link-pairs' prop evidence (step 6, written before judge-sfs ever runs) is still
+    // committed; judge-sfs itself gets skipped once the shared budget is gone rather than crashing on
+    // a doomed --max-cost. The run exits 0 with a warning that says the run DID commit.
+    it('judge-sfs capped after link-pairs spends its share: prop evidence still committed, exits 0 with a warning', () => {
+      const root = setup({ term, promiseId, watermark, docDate });
+      // Affords link-pairs' one real request (~$0.0017) but leaves far less than judge-sfs' one real
+      // request (~$0.0152) needs, so judge-sfs's own budget guard reports budget_exceeded.
+      const result = runPipeline(root, term, ['--max-cost', '0.005']);
+      expect(result.status, result.output).toBe(0);
+      expect(result.output).toContain('judge-sfs');
+      expect(result.output).toMatch(
+        /::warning::riksdag-incremental: budget exceeded at step "judge-sfs"/,
+      );
+      expect(result.output).toContain('committed what this run DID finish');
+      expect(result.output).not.toMatch(/No commit and no PR/);
+
+      const dataBranch = git(
+        root,
+        'branch',
+        '--list',
+        'data/riksdag-incremental-*',
+        '--format=%(refname:short)',
+      );
+      expect(dataBranch).not.toBe('');
+      const committedPaths = git(root, 'diff', '--name-only', 'HEAD', dataBranch)
+        .split('\n')
+        .filter(Boolean);
+      expect(committedPaths).toContain(`src/data/${term}/promises/${promiseId}.json`);
+      const promise = JSON.parse(
+        git(root, 'show', `${dataBranch}:src/data/${term}/promises/${promiseId}.json`),
+      ) as { evidence: { kind: string; dok_id: string }[] };
+      // The prop link-pairs/apply-links found is committed...
+      expect(promise.evidence.some((e) => e.kind === 'prop' && e.dok_id === DOK_ID)).toBe(true);
+      // ...but no sfs evidence, since judge-sfs itself never ran this time.
+      expect(promise.evidence.some((e) => e.kind === 'sfs')).toBe(false);
+    });
+
+    // hemsida-hmf2 (acceptance criterion 4): a step ending `failed` — a genuine error, not a budget
+    // cap or a validator exhaustion — still aborts the WHOLE run with no commit at all, even though
+    // link-pairs already succeeded and wrote real evidence to the working tree. Forced here by
+    // corrupting the sfs-store file's schema (`version` must be the literal `1`), which makes
+    // judge-sfs throw before it ever constructs a judge or spends anything; its top-level try/finally
+    // still writes a `{ status: "failed" }` summary, which is exactly what `runBilled` must treat as a
+    // real abort rather than a partial success.
+    it('judge-sfs ending "failed" still aborts the whole run: no commit at all, exits 1', () => {
+      const root = setup({ term, promiseId, watermark, docDate });
+      const sfsStorePath = join(root, 'tools/out/sfs-store', `${term}.json`);
+      const sfsStore = JSON.parse(readFileSync(sfsStorePath, 'utf8')) as { version: number };
+      writeFileSync(sfsStorePath, JSON.stringify({ ...sfsStore, version: 2 }));
+
+      const result = runPipeline(root, term, ['--max-cost', '5']);
+      expect(result.status, result.output).not.toBe(0);
+      // Nothing was committed: still on the original branch, no new data/ branch at all — not even
+      // link-pairs' own evidence, which this run did successfully judge before judge-sfs failed.
+      expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
+      expect(git(root, 'branch', '--list', 'data/riksdag-incremental-*')).toBe('');
+    });
   },
 );
+
+/**
+ * hemsida-hmf2 (acceptance criterion 1): link-pairs itself ending budget_exceeded, with one pair
+ * actually judged and one left over, must not discard the judged one — apply-links (step 6) still
+ * writes its evidence, and the run commits it. Two independent promise/document pairs (distinct
+ * vocabulary each, so the fake scorer/judge never cross-matches one promise's words against the
+ * other's document) let a cost cap sit between "affords one" and "affords both".
+ */
+describe('riksdag-incremental.ts --fake: link-pairs ending budget_exceeded with a partial judgement', () => {
+  const term = '2022-2026';
+  const DOC_ID_1 = 'L1';
+  const DOC_ID_2 = 'L2';
+  const PROMISE_ID_1 = 'tido-smoke-promise-one';
+  const PROMISE_ID_2 = 'tido-smoke-promise-two';
+  const TITLE_1 = 'Aktivitetskrav för mottagare av bidrag';
+  const DESC_1 = 'Alla som uppbär bidrag ska delta i aktiviteter för att få fullt stöd.';
+  const TITLE_2 = 'Fler bostäder genom förenklade regler';
+  const DESC_2 = 'Kommunerna ska kunna bygga fler bostäder snabbare genom enklare byggregler.';
+  const watermark = '2026-08-28';
+  const docDate = '2026-08-20';
+
+  function docXml(dokId: string, title: string, desc: string): string {
+    const text = QUESTION_TEMPLATE.replace('{title}', title).replace('{text}', desc);
+    return `<dokumentstatus><dokument>
+ <dok_id>${dokId}</dok_id>
+ <html>&lt;h2&gt;&lt;span&gt;Förslag&lt;/span&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;span&gt;${text}&lt;/span&gt;&lt;/p&gt;
+</html>
+</dokument></dokumentstatus>`;
+  }
+
+  function setupTwoPairs(): string {
+    const root = mkdtempSync(join(tmpdir(), 'riksdag-incremental-root-'));
+    tmpDirs.push(root);
+    const write = (rel: string, data: unknown) => {
+      const path = join(root, rel);
+      mkdirSync(join(path, '..'), { recursive: true });
+      writeFileSync(path, typeof data === 'string' ? data : JSON.stringify(data, null, 2));
+    };
+    write('src/data/freshness.json', {
+      datasets: {
+        [`riksdag-${term}`]: {
+          source: 'https://data.riksdagen.se/',
+          fetchedAt: watermark,
+          latestPeriod: watermark,
+        },
+      },
+    });
+    for (const [id, title, desc] of [
+      [PROMISE_ID_1, TITLE_1, DESC_1],
+      [PROMISE_ID_2, TITLE_2, DESC_2],
+    ] as const) {
+      write(`src/data/${term}/promises/${id}.json`, {
+        id,
+        term,
+        title,
+        description: desc,
+        source: { id: 'tidoavtalet' },
+        parties: ['M'],
+        roles: { M: 'government' },
+        type: 'legislative',
+        area: 'Arbetsmarknad',
+        verdict: { value: 'unassessed', reasoning: '', date: '2022-10-14' },
+      });
+    }
+    mkdirSync(join(root, `src/data/${term}/riksdag-candidates`), { recursive: true });
+    write(`src/data/${term}/rejected-candidates.json`, []);
+    write('tools/contradicts-overrides.json', {});
+    write(`tools/out/riksdag-store/${term}.json`, {
+      version: 1,
+      term,
+      cursors: {},
+      next_seq: 3,
+      documents: {
+        [DOC_ID_1]: {
+          seq: 1,
+          dok_id: DOC_ID_1,
+          doktyp: 'prop',
+          rm: '2026/27',
+          beteckning: '1',
+          titel: 'En proposition',
+          datum: docDate,
+          organ: '',
+          url: `https://data.riksdagen.se/dokument/${DOC_ID_1}.html`,
+          text: '',
+        },
+        [DOC_ID_2]: {
+          seq: 2,
+          dok_id: DOC_ID_2,
+          doktyp: 'prop',
+          rm: '2026/27',
+          beteckning: '2',
+          titel: 'En annan proposition',
+          datum: docDate,
+          organ: '',
+          url: `https://data.riksdagen.se/dokument/${DOC_ID_2}.html`,
+          text: '',
+        },
+      },
+    });
+    write(`tools/out/sfs-store/${term}.json`, {
+      version: 1,
+      term,
+      fetchedAt: `${watermark}T00:00:00Z`,
+      laws: {},
+      byProp: {},
+    });
+    mkdirSync(join(root, 'tools/out/riksdag-text'), { recursive: true });
+    writeFileSync(
+      join(root, 'tools/out/riksdag-text', `${DOC_ID_1}.xml`),
+      docXml(DOC_ID_1, TITLE_1, DESC_1),
+    );
+    writeFileSync(
+      join(root, 'tools/out/riksdag-text', `${DOC_ID_2}.xml`),
+      docXml(DOC_ID_2, TITLE_2, DESC_2),
+    );
+
+    git(root, 'init', '-q');
+    git(root, 'config', 'user.email', 'test@example.com');
+    git(root, 'config', 'user.name', 'test');
+    git(root, 'add', 'src', 'tools/contradicts-overrides.json');
+    git(root, 'commit', '-q', '-m', 'baseline');
+    return root;
+  }
+
+  it('judges one pair, leaves the other, and still commits the one it finished', () => {
+    const root = setupTwoPairs();
+    // Each real request costs ~$0.0017-0.0018; a $0.003 cap affords exactly one, not both — proven by
+    // the assertions below rather than assumed, so a change to the fake judge's cost model would fail
+    // this test loudly instead of silently judging both or neither.
+    const result = runPipeline(root, term, ['--max-cost', '0.003']);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toMatch(
+      /::warning::riksdag-incremental: budget exceeded at step "link-pairs"/,
+    );
+    expect(result.output).toContain('committed what this run DID finish');
+
+    const dataBranch = git(
+      root,
+      'branch',
+      '--list',
+      'data/riksdag-incremental-*',
+      '--format=%(refname:short)',
+    );
+    expect(dataBranch).not.toBe('');
+    const committedPaths = git(root, 'diff', '--name-only', 'HEAD', dataBranch)
+      .split('\n')
+      .filter(Boolean);
+    const promise1Changed = committedPaths.includes(
+      `src/data/${term}/promises/${PROMISE_ID_1}.json`,
+    );
+    const promise2Changed = committedPaths.includes(
+      `src/data/${term}/promises/${PROMISE_ID_2}.json`,
+    );
+    // Exactly one of the two promises got new evidence this run — the other is left for a re-run that
+    // picks the remaining pair up from the cache, never re-paying for the one already judged.
+    expect(promise1Changed !== promise2Changed).toBe(true);
+  });
+});

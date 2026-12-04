@@ -148,6 +148,12 @@ export interface PrBodyInput {
   spend: readonly StepSpend[];
   capUsd: number;
   changedPaths: readonly string[];
+  /**
+   * Billed steps that ended budget_exceeded/incomplete this run (hemsida-hmf2): `failed` never
+   * reaches here, since that status still aborts the whole run before any commit. Defaults to `[]`
+   * for a fully `complete` run, which adds no extra section to the body.
+   */
+  partialSteps?: readonly StepReport[];
 }
 
 /**
@@ -186,6 +192,7 @@ export function buildPrTitle(input: { windowStart: string; windowEnd: string }):
  */
 export function buildPrBody(input: PrBodyInput): string {
   const totalSpend = input.spend.reduce((sum, s) => sum + s.cost_usd, 0);
+  const partialSteps = input.partialSteps ?? [];
   const lines = [
     `Bead: ${input.bead}`,
     '',
@@ -206,6 +213,12 @@ export function buildPrBody(input: PrBodyInput): string {
     '',
     `Changed files: ${input.changedPaths.join(', ')}`,
     '',
+    // hemsida-hmf2: this run is PARTIAL — one or more billed steps hit the cost cap or a transient
+    // error before judging/writing everything they could have. What they DID finish is in this PR;
+    // what they did not is cached by content and picked up by the next run, never re-paid-for.
+    ...(partialSteps.length > 0
+      ? [...jobSummaryLines(partialSteps, aggregateStatus(partialSteps), { committed: true }), '']
+      : []),
     'Evidence and verdicts were set by a model with no human review step (see AGENTS.md); this PR ' +
       'needs a `code-reviewer` pass and explicit approval before it may be merged. It never merges ' +
       'itself.',
@@ -233,13 +246,22 @@ export interface StepReport {
 }
 
 /**
- * The job summary GitHub Actions renders on the run page (`$GITHUB_STEP_SUMMARY`) for an interrupted
- * run (budget_exceeded/incomplete/failed): one row per billed step attempted so far, with its
- * sent/cached/skipped/remaining counts, and a closing note that nothing was committed and the next
- * run recovers from the cache. A completed run never calls this — its PR body already carries the
- * same spend/progress information (`buildPrBody` above).
+ * The job summary GitHub Actions renders on the run page (`$GITHUB_STEP_SUMMARY`): one row per billed
+ * step attempted so far, with its sent/cached/skipped/remaining counts, and a closing note. By
+ * default (`committed: false`, an aborted run — a `failed` step, or a `budget_exceeded`/`incomplete`
+ * run that ended up with nothing to commit) the note says plainly that nothing was committed and the
+ * next run recovers from the cache; a completed run never calls this at all, since its PR body
+ * already carries the same spend/progress information (`buildPrBody` above). `committed: true`
+ * (hemsida-hmf2) is for a run that DID commit/open a PR despite one or more steps ending
+ * budget_exceeded/incomplete — the note then says this run committed what it finished instead of
+ * discarding it, and the next run only pays for what is still remaining.
  */
-export function jobSummaryLines(reports: readonly StepReport[], outcomeStatus: string): string[] {
+export function jobSummaryLines(
+  reports: readonly StepReport[],
+  outcomeStatus: string,
+  opts: { committed?: boolean } = {},
+): string[] {
+  const committed = opts.committed ?? false;
   return [
     `## Riksdag incremental pipeline: ${outcomeStatus}`,
     '',
@@ -251,37 +273,76 @@ export function jobSummaryLines(reports: readonly StepReport[], outcomeStatus: s
         `${r.remaining ?? '-'} | $${r.cost_usd.toFixed(4)} |`,
     ),
     '',
-    'No commit and no PR were made this run. Every judgement already sent is cached ' +
-      '(content-addressed, independent of the run name), so the next run recovers from the cache ' +
-      'and only pays for what is still remaining above.',
+    committed
+      ? 'This run committed what it DID finish instead of discarding it (see the PR). Every ' +
+        'judgement already sent is cached (content-addressed, independent of the run name), so the ' +
+        'next run only pays for what is still remaining above.'
+      : 'No commit and no PR were made this run. Every judgement already sent is cached ' +
+        '(content-addressed, independent of the run name), so the next run recovers from the cache ' +
+        'and only pays for what is still remaining above.',
   ];
 }
 
+/**
+ * The aggregate status to head a job summary/PR-body table with, from several steps' own statuses:
+ * `incomplete` (a transient-error run) if any step is `incomplete`, else `budget_exceeded`. Never
+ * called with a `failed` step among `reports` — that status still aborts the whole run before any of
+ * this partial-commit reporting runs (hemsida-hmf2; see `BilledStepInterrupted` in
+ * `tools/riksdag-incremental.ts`).
+ */
+export function aggregateStatus(reports: readonly StepReport[]): string {
+  return reports.some((r) => r.status === 'incomplete') ? 'incomplete' : 'budget_exceeded';
+}
+
 export interface InterruptedOutcome {
-  /** `budget_exceeded` is 0 (a capped run is expected, not a CI failure); everything else is 1. */
+  /**
+   * `budget_exceeded` is 0 (a capped run is expected, not a CI failure); `incomplete`/`failed` are 1
+   * UNLESS `committed: true` (hemsida-hmf2), which is always 0 — a run that successfully committed
+   * real, already safe-to-publish work is not a CI failure, even when some step didn't fully finish.
+   */
   exitCode: 0 | 1;
   /** A full `::warning::`/`::error::` GitHub Actions annotation line, ready to print as is. */
   annotation: string;
 }
 
 /**
- * What the pipeline does on a billed step ending anything but `complete`: `budget_exceeded` exits 0
- * with a warning annotation (raising `vars.JUDGE_MAX_COST_USD` is a deliberate choice, not a fire
- * drill); `incomplete` (transient API errors skipped) and `failed` exit 1, a real CI failure. Either
- * way the run is recoverable — the next run judges only what is still remaining, from the same cache.
+ * What the pipeline reports for a billed step ending anything but `complete`. With the default
+ * `committed: false` (no commit/PR resulted — a `failed` step, or a `budget_exceeded`/`incomplete`
+ * run that ended up with nothing to commit): `budget_exceeded` exits 0 with a warning annotation
+ * (raising `vars.JUDGE_MAX_COST_USD` is a deliberate choice, not a fire drill); `incomplete`
+ * (transient API errors skipped) and `failed` exit 1, a real CI failure. `committed: true`
+ * (hemsida-hmf2) is for a run that DID commit/open a PR despite this step's status — the annotation
+ * then says so instead of claiming "no commit, no PR" (false in that case), and exits 0 regardless of
+ * status, since committed, already safe-to-publish work is never itself a CI failure. Either way the
+ * run is recoverable — the next run judges only what is still remaining, from the same cache.
  */
 export function interruptedOutcome(
   step: string,
   runName: string,
   status: string,
+  opts: { committed?: boolean } = {},
 ): InterruptedOutcome {
+  const committed = opts.committed ?? false;
   if (status === 'budget_exceeded') {
     return {
       exitCode: 0,
+      annotation: committed
+        ? `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
+          'committed what this run DID finish instead of discarding it (see the PR). Every ' +
+          'judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD (or the workflow_dispatch ' +
+          'max_cost_usd input) and re-run to continue from the cache.'
+        : `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
+          'no commit, no PR. Every judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD ' +
+          '(or the workflow_dispatch max_cost_usd input) and re-run to continue from the cache.',
+    };
+  }
+  if (committed) {
+    return {
+      exitCode: 0,
       annotation:
-        `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
-        'no commit, no PR. Every judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD ' +
-        '(or the workflow_dispatch max_cost_usd input) and re-run to continue from the cache.',
+        `::warning::riksdag-incremental: step "${step}" (run ${runName}) ended with status ` +
+        `"${status}"; committed what this run DID finish instead of discarding it (see the PR). ` +
+        'Re-run to continue from the cache.',
     };
   }
   return {
