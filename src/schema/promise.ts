@@ -419,6 +419,20 @@ const ISO_DATE_IN_TEXT = /\d{4}-\d{2}-\d{2}/;
 const MIN_SEARCH_NOTE_LENGTH = 30;
 
 /**
+ * The yearly budget bill (Prop. <rm>:1, e.g. "Prop. 2026/27:1"), as opposed to any other
+ * proposition. Used to stop a budget-bill appropriation chapter from qualifying `in_progress` on
+ * its own (hemsida-1ds7): most such chapters merely continue funding that was already there, not
+ * new government action on the promise, and a cut can be topically relevant without being
+ * progress. Exported so `tools/lib/apply-links.ts` (via `tools/lib/schema.ts`'s re-export) checks
+ * an already-formatted `RiksdagEvidence.designation` the same way instead of its own copy of this
+ * regex; `apply-links.ts`'s `isBudgetProp` is a separate, StoreDocument-shaped check (it also
+ * catches a budget bill by title when the beteckning is missing) and is not folded in here.
+ */
+export function isAnnualBudgetBillDesignation(designation: string): boolean {
+  return /^Prop\.\s*\d{4}\/\d{2}:1\b/.test(designation);
+}
+
+/**
  * Evidence-to-verdict constraints for the CURRENT verdict (history entries are not checked; they
  * were judged against the evidence available at the time). Only Riksdag evidence counts, and a
  * `contradicts` entry never qualifies a verdict, with one exception: the party's own contrary motion
@@ -502,6 +516,29 @@ function checkVerdictEvidence(
   ) {
     fail(
       'verdict in_progress requires Riksdag evidence of kind dir, sou, ds or prop (agreement and budget evidence do not count; a budget promise may instead use a tiered budget entry plus a prop or bet, or, if opposition-only, a mot entry)',
+    );
+  }
+  // A budget-bill appropriation chapter never counts toward in_progress on its own, for any
+  // promise type other than `budget` (whose own rule anchors a tiered budget entry on exactly
+  // this kind of proposition, see the budget verdict rule below): every utgiftsområde chapter of
+  // the same year's bill shares the designation `Prop. <rm>:1` but is its own `dok_id`/evidence
+  // entry, so counting entries (rather than whether a NON-budget-bill dir/sou/ds/prop exists)
+  // would let two chapters of the same bill (or one chapter plus an unrelated bet/mot/sfs entry)
+  // slip through (hemsida-1ds7, code-reviewer round 1). `in_progress` needs at least one
+  // dir/sou/ds/prop entry that is not itself a budget-bill chapter.
+  const isBudgetBillEntry = (e: RiksdagEvidence) =>
+    e.kind === 'prop' && isAnnualBudgetBillDesignation(e.designation);
+  if (
+    value === 'in_progress' &&
+    p.type !== 'budget' &&
+    // Skip when there is no dir/sou/ds/prop at all: the general check above already failed and
+    // reported that (a promise with zero planning evidence would otherwise get two errors for the
+    // same root problem).
+    riksdag.some((e) => PLANNING_KINDS.includes(e.kind)) &&
+    !riksdag.some((e) => PLANNING_KINDS.includes(e.kind) && !isBudgetBillEntry(e))
+  ) {
+    fail(
+      'verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise',
     );
   }
   if (value === 'fulfilled' || value === 'partially_fulfilled') {

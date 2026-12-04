@@ -15,15 +15,20 @@
   "committee": "TU",
   "keywords": ["laddinfrastruktur", "elbil", "laddstolpar", "elektrifiering"],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "Regeringen lade den 12 november 2026 fram budgetpropositionen för 2027 för energiområdet. Den innehåller ett eget anslag för laddinfrastruktur på 850 miljoner kronor för 2027 och ett bemyndigande att beställa för 1,2 miljarder kronor för 2028–2030. Dokumentet visar ett förslag om pengar till utbyggnad av laddinfrastruktur, inget beslut.",
+    "value": "unassessed",
+    "reasoning": "",
     "date": "2026-12-04",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-25"
+      },
+      {
+        "value": "in_progress",
+        "reasoning": "Regeringen lade den 12 november 2026 fram budgetpropositionen för 2027 för energiområdet. Den innehåller ett eget anslag för laddinfrastruktur på 850 miljoner kronor för 2027 och ett bemyndigande att beställa för 1,2 miljarder kronor för 2028–2030. Dokumentet visar ett förslag om pengar till utbyggnad av laddinfrastruktur, inget beslut.",
+        "date": "2026-12-04",
+        "assessedBy": "ai"
       }
     ]
   },

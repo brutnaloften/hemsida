@@ -144,7 +144,9 @@ function setup({ term, promiseId, watermark, docDate }: TermFixture) {
         dok_id: DOK_ID,
         doktyp: 'prop',
         rm: '2026/27',
-        beteckning: '1',
+        // Not '1': that designation is the yearly budget bill, which hemsida-1ds7 stops from
+        // qualifying `in_progress` on its own; this fixture is about an ordinary proposition.
+        beteckning: '42',
         titel: 'En proposition',
         datum: docDate,
         organ: '',
@@ -528,7 +530,9 @@ describe('riksdag-incremental.ts --fake: link-pairs ending budget_exceeded with 
           dok_id: DOC_ID_1,
           doktyp: 'prop',
           rm: '2026/27',
-          beteckning: '1',
+          // Not '1': that designation is the yearly budget bill, which hemsida-1ds7 stops from
+          // qualifying `in_progress` on its own; this fixture is about an ordinary proposition.
+          beteckning: '11',
           titel: 'En proposition',
           datum: docDate,
           organ: '',

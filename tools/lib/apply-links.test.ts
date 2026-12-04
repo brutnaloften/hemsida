@@ -192,6 +192,74 @@ describe('applyLinks', () => {
     expect(promiseSchema.safeParse({ ...base, ...r }).success).toBe(true);
   });
 
+  describe('a lone budget-bill chapter (hemsida-1ds7)', () => {
+    // Default beteckning is '1' (isBudgetProp): that year's annual budget bill, not a stand-alone
+    // proposition. The fixture does not distinguish a continuing from a cut appropriation (neither
+    // is new government action); the point is that the judge's topical match/partial label is not
+    // enough on its own either way.
+    const budgetBill = doc('BB1', 'prop', '2026-09-20');
+    const withBudgetBill = new Map(docs).set('BB1', budgetBill);
+
+    it('never promotes an ordinary promise to in_progress on its own, but still becomes evidence', () => {
+      const r = applyLinks(base, [pair('BB1')], withBudgetBill, '2026-11-10')!;
+      expect(r.evidence.map((e) => e.kind)).toEqual(['prop']);
+      expect(r.verdict.value).toBe('unassessed');
+      expect(promiseSchema.safeParse({ ...base, ...r }).success).toBe(true);
+    });
+
+    it('promotes to in_progress once another supporting planning document is linked alongside it', () => {
+      const r = applyLinks(base, [pair('BB1'), pair('S1')], withBudgetBill, '2026-11-10')!;
+      expect(r.verdict.value).toBe('in_progress');
+      expect(r.evidence.map((e) => e.kind).sort()).toEqual(['prop', 'sou']);
+    });
+
+    it('does NOT freeze a promise left unassessed with only the chapter: a later real document still promotes it (code-reviewer round 4)', () => {
+      // Run 1: only the budget-bill chapter. applyLinks leaves it unassessed (not AI-tagged, since
+      // this path never ran the reasoning/verdict-writing step) with the chapter as evidence.
+      const run1 = applyLinks(base, [pair('BB1')], withBudgetBill, '2026-11-10')!;
+      expect(run1.verdict.value).toBe('unassessed');
+      const committed = promiseSchema.parse({ ...base, ...run1 });
+      // Run 2, against the now-committed promise: a real SOU arrives alongside the chapter. Before
+      // the round-4 fix, the "unassessed with a dir/sou/ds/prop already attached" guard mistook the
+      // chapter for hand-curated evidence and returned null here, freezing the promise forever.
+      const run2 = applyLinks(committed, [pair('S1')], withBudgetBill, '2026-11-20');
+      expect(run2).not.toBeNull();
+      expect(run2!.verdict.value).toBe('in_progress');
+      expect(run2!.evidence.map((e) => e.kind).sort()).toEqual(['prop', 'sou']);
+    });
+
+    it('never promotes an outcome-type promise to in_progress either, even with a real dir or prop', () => {
+      const outcome = { ...base, type: 'outcome' as const };
+      const lone = applyLinks(outcome, [pair('BB1')], withBudgetBill, '2026-11-10')!;
+      expect(lone.verdict.value).toBe('unassessed');
+      // Unlike an ordinary promise, a second, non-budget-bill planning document still does not
+      // promote it: outcome promises are judged on a measured result, never on Riksdag documents
+      // alone (docs/data-model.md, "Outcome promises").
+      const withSou = applyLinks(outcome, [pair('BB1'), pair('S1')], withBudgetBill, '2026-11-10')!;
+      expect(withSou.verdict.value).toBe('unassessed');
+      expect(withSou.evidence.map((e) => e.kind).sort()).toEqual(['prop', 'sou']);
+    });
+
+    it('never promotes on two chapters of the SAME budget bill either (code-reviewer round 1)', () => {
+      // Every utgiftsområde chapter of a bill shares designation Prop. <rm>:1 but is its own
+      // document/evidence entry; two of them must not add up to "more than a lone chapter".
+      const chapter2 = doc('BB2', 'prop', '2026-09-20');
+      const withTwoChapters = new Map(withBudgetBill).set('BB2', chapter2);
+      const r = applyLinks(base, [pair('BB1'), pair('BB2')], withTwoChapters, '2026-11-10')!;
+      expect(r.verdict.value).toBe('unassessed');
+      expect(r.evidence.map((e) => e.kind)).toEqual(['prop', 'prop']);
+    });
+
+    it('rejects in_progress at the schema level if ever written with only the budget-bill chapter as evidence', () => {
+      const invalid = {
+        ...base,
+        evidence: [evidenceFor(pair('BB1'), budgetBill)],
+        verdict: { value: 'in_progress', reasoning: 'Fel.', date: '2026-11-10' },
+      };
+      expect(promiseSchema.safeParse(invalid).success).toBe(false);
+    });
+  });
+
   it('adds the betänkande that decided a linked proposition, with the proposition relevance', () => {
     const r = applyLinks(
       base,
@@ -783,6 +851,37 @@ describe('applyLinks with SFS', () => {
     expect(sfsOf(r).map((e) => e.dok_id)).toEqual(['sfs-2026-100']);
   });
 
+  describe('a budget-bill chapter whose law step still lands on in_progress (hemsida-1ds7, round 3)', () => {
+    // `deliversLaw` makes PB (a budget-bill chapter) satisfy `hasPlanning` on its own once it
+    // delivers a law, but `sfsOutcome` can still return `in_progress` for that same law (full below
+    // high confidence, or no in-force date yet) -- with no OTHER dir/sou/ds/prop backing it, the
+    // schema's budget-bill rule rejects a bare in_progress like that. Both cases must fall back to
+    // unassessed instead of producing a verdict `promiseSchema` throws on.
+
+    it('falls back to unassessed for a full law below high confidence', () => {
+      const sfs = sfsFor({ PB: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'medium'] });
+      const r = run(sfs, [pair('PB')])!;
+      expect(r.verdict.value).toBe('unassessed');
+      expect(sfsOf(r).map((e) => e.dok_id)).toEqual(['sfs-2026-100']);
+      valid(r);
+    });
+
+    it('falls back to unassessed for a law with no in-force date yet', () => {
+      const sfs = sfsFor({ PB: ['sfs-2026-200'] }, { 'sfs-2026-200': ['full', 'high'] });
+      const r = run(sfs, [pair('PB')])!;
+      expect(r.verdict.value).toBe('unassessed');
+      expect(sfsOf(r)).toHaveLength(0);
+      valid(r);
+    });
+
+    it('still reaches in_progress when a real, non-budget-bill prop backs it too', () => {
+      const sfs = sfsFor({ PB: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'medium'] });
+      const r = run(sfs, [pair('PB'), pair('P1')])!;
+      expect(r.verdict.value).toBe('in_progress');
+      valid(r);
+    });
+  });
+
   it('counts a proposition whose only law was judged none as having a law in force', () => {
     const sfs = sfsFor(
       { P1: ['sfs-2026-100'], P2: ['sfs-2026-101'] },
@@ -1217,7 +1316,7 @@ describe('synthesizeBaselinePairs', () => {
         {
           kind: 'prop',
           dok_id: 'GHOST',
-          designation: 'Prop. 2025/26:1',
+          designation: 'Prop. 2025/26:207',
           title: 'T',
           date: '2026-01-01',
           url: 'https://x/g',
@@ -1484,6 +1583,27 @@ describe('applyLinksIncremental', () => {
     'sfs-2026-100': { sfs: '2026:100', title: 'Lag (2026:100) om X', ikraft: '2026-07-01' },
   };
   const today = '2026-11-10';
+
+  it('does NOT freeze a promise left unassessed with only a budget-bill chapter (code-reviewer round 4)', () => {
+    const withBudgetBill = new Map(sdocs).set('BB1', doc('BB1', 'prop', '2026-09-20'));
+    // Run 1: an incremental run that only finds the budget-bill chapter. Leaves it unassessed with
+    // the chapter as evidence, same as applyLinks directly.
+    const run1 = applyLinksIncremental(base, [pair('BB1')], withBudgetBill, '2026-11-10')!;
+    expect(run1.verdict.value).toBe('unassessed');
+    const committed = promiseSchema.parse({ ...base, ...run1 });
+    // Run 2: a later incremental run finds a real, non-budget-bill prop alongside it. Before the
+    // round-4 fix, the chapter alone made the "unassessed with evidence already attached" guard
+    // mistake this for hand-curated and return null here forever.
+    const run2 = applyLinksIncremental(committed, [pair('P2')], withBudgetBill, '2026-11-20');
+    expect(run2).not.toBeNull();
+    expect(run2!.verdict.value).toBe('in_progress');
+    expect(
+      run2!.evidence
+        .filter(isRiksdagEvidence)
+        .map((e) => e.dok_id)
+        .sort(),
+    ).toEqual(['BB1', 'P2']);
+  });
 
   it('adds a new pair while keeping all previously committed evidence', () => {
     const committed = promiseSchema.parse({
@@ -2407,7 +2527,7 @@ describe('applyLinksIncremental', () => {
         {
           kind: 'prop',
           dok_id: 'OLD',
-          designation: 'Prop. 2024/25:1',
+          designation: 'Prop. 2024/25:207',
           title: 'Hand curated',
           date: '2025-01-01',
           url: 'https://x/OLD',
