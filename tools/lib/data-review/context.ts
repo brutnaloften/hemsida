@@ -54,7 +54,13 @@ const DECISION_CLAIM =
  * descriptive sentence, not one that itself makes an absence or decision claim — restricting
  * numbers to flagged sentences the way words are (code review round 2 on this bead) silently
  * dropped exactly the case this builder exists to catch. */
-const NUMBER_STEM = /\d+(?:\s\d+)+|\d+,\d+|\d+/g;
+const NUMBER_STEM = /\d+(?:\s\d{3})+|\d+,\d+|\d+/g;
+// A space-separated CONTINUATION group must be exactly 3 digits (standard Swedish thousands
+// grouping, "445" in "1 445 000"), not an arbitrary digit count: without that constraint, "2027 1
+// 445" (a year immediately followed by an unrelated amount, which happens whenever a decision
+// date and an amount sit in the same sentence) joined into one unmatchable "20271445" stem (code
+// review round 4). A real thousands group is never 1, 2 or 4+ digits, so this does not reject any
+// genuine Swedish-notation amount.
 
 /** A number shaped exactly like a plausible year (1900-2099) with no separators -- "2026",
  * "2027" -- is dropped from the stem set entirely (code review round 3): nearly every paragraph
@@ -100,6 +106,7 @@ const STOPWORDS = new Set([
   'även',
   'mycket',
   'flera',
+  'någon',
   'något',
   'några',
   'mest',
@@ -222,23 +229,38 @@ export function normalizeDigits(s: string): string {
 }
 
 const DIGIT_STEM = /^[\d.,\s]+$/;
-/** A word stem longer than this is cut to a prefix (see `toSearchStem`). Short enough to survive
- * common Swedish suffixes ("-ar", "-en", "-et", "-arna", "-ens") while still being distinctive:
- * "urskog" from "urskogar" (6 chars) does not also mean e.g. "urval". */
-const WORD_STEM_MAX_LEN = 6;
+/** A word stem shorter than or equal to this is never trimmed (see `toSearchStem`): there is no
+ * inflectional ending left to strip off a word this short without destroying it. */
+const WORD_STEM_MIN_KEPT_LEN = 6;
+/** At most this many trailing characters are trimmed off a word stem — a bounded SUFFIX trim,
+ * not a fixed-length prefix cut (code review round 4): cutting every long word down to its first
+ * 6 characters collapsed long Swedish compounds ("skogsskyddet" -> "skogss") into a generic
+ * fragment that matched a completely unrelated word ("Skogsstyrelsen") in 17 real paragraphs —
+ * for a TRUE absence claim (the topic really is absent) this fed the judge spurious "nearby"
+ * passages instead of correctly finding none, the opposite failure mode this bead exists to
+ * prevent. Trimming a bounded suffix instead keeps most of a long compound intact while still
+ * dropping a plausible Swedish inflectional ending ("-ar", "-en", "-et", "-arna", "-ens"): both
+ * ends of this file's tests are satisfied with the same constant — "urskogar" (8 chars) still
+ * reduces to "urskog" (keep 6, trim 2 within the 3-char allowance), and "skogsskyddet" (12 chars)
+ * keeps 9 of its 12 characters ("skogsskyd"), which no longer collides with "Skogsstyrelsen".
+ */
+const WORD_STEM_MAX_TRIM = 3;
 
 /**
  * The actual string passed to `pickPassages`, derived from one `reasoningStems` entry: a number
  * stem is run through `normalizeDigits` (so it matches the source document's own notation); a
- * word stem longer than `WORD_STEM_MAX_LEN` is cut to that prefix, a crude but effective stand-in
- * for Swedish inflection (code review round 3: the real document said "urskog", the reasoning said
- * "urskogar", and a literal substring match between the two failed in both directions). The caller
- * filters out a result shorter than 3 characters (e.g. "1,5" -> "15"), the same floor `cleanStems`
- * already applies to the un-normalized stems.
+ * word stem has at most `WORD_STEM_MAX_TRIM` trailing characters removed, down to a floor of
+ * `WORD_STEM_MIN_KEPT_LEN`, a crude but effective stand-in for Swedish inflection (code review
+ * round 3: the real document said "urskog", the reasoning said "urskogar", and a literal
+ * substring match between the two failed in both directions; round 4: a fixed-length prefix cut
+ * was too aggressive on longer compounds, see `WORD_STEM_MAX_TRIM`'s comment). The caller filters
+ * out a result shorter than 3 characters (e.g. "1,5" -> "15"), the same floor `cleanStems` already
+ * applies to the un-normalized stems.
  */
 export function toSearchStem(stem: string): string {
   if (DIGIT_STEM.test(stem)) return normalizeDigits(stem);
-  return stem.length > WORD_STEM_MAX_LEN ? stem.slice(0, WORD_STEM_MAX_LEN) : stem;
+  const keep = Math.max(WORD_STEM_MIN_KEPT_LEN, stem.length - WORD_STEM_MAX_TRIM);
+  return stem.slice(0, keep);
 }
 
 /** Live-status summary of one document for the header line, or 'unknown' when no `docMeta` entry. */

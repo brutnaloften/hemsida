@@ -92,4 +92,12 @@ describe('createReviewFileCache', () => {
     expect(cache.has(key)).toBe(true); // the file exists...
     expect(cache.get(key)).toBeUndefined(); // ...but does not parse, so it is a miss, not a throw.
   });
+
+  it('treats a malformed (unparseable) JSON file as a cache miss, not a throw', () => {
+    const cache = createReviewFileCache(dir);
+    writeFileSync(resolve(dir, `${key}.json`), '{ this is not valid json');
+    expect(cache.has(key)).toBe(true);
+    expect(() => cache.get(key)).not.toThrow();
+    expect(cache.get(key)).toBeUndefined();
+  });
 });

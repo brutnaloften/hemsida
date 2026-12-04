@@ -147,21 +147,37 @@ describe('normalizeDigits', () => {
 });
 
 describe('toSearchStem', () => {
-  it('cuts a long word stem to a 6-character prefix, so Swedish inflection does not break matching', () => {
+  it('trims a bounded suffix off a short-ish word, so Swedish inflection does not break matching', () => {
     // PR #326 C2: the real document says "urskog" (singular), the reasoning says "urskogar"
-    // (plural). The full, un-truncated stem does not fit as a substring of the shorter document
-    // word at all; the truncated prefix does.
+    // (plural). The full, un-trimmed stem does not fit as a substring of the shorter document
+    // word at all; the trimmed one does.
     expect('urskog'.includes('urskogar')).toBe(false);
     expect(toSearchStem('urskogar')).toBe('urskog');
     expect('urskog'.includes(toSearchStem('urskogar'))).toBe(true);
   });
 
-  it('leaves a word stem at or below the prefix length unchanged', () => {
+  it('keeps most of a long compound word (round 4: a fixed 6-char prefix was too aggressive)', () => {
+    // A fixed 6-character PREFIX cut reduced "skogsskyddet" to "skogss", which also matched the
+    // unrelated word "Skogsstyrelsen" — a false positive for a claim that is actually true
+    // (round 4's real finding on HE031d22). The bounded suffix trim keeps 9 of 12 characters.
+    expect(toSearchStem('skogsskyddet')).toBe('skogsskyd');
+    expect('skogsstyrelsen'.includes(toSearchStem('skogsskyddet'))).toBe(false);
+  });
+
+  it('leaves a word stem at or below the min-kept length unchanged', () => {
     expect(toSearchStem('bidrag')).toBe('bidrag');
     expect(toSearchStem('löfte')).toBe('löfte');
   });
 
-  it('normalizes a number stem instead of truncating it', () => {
+  it('never trims more than WORD_STEM_MAX_TRIM characters, regardless of word length', () => {
+    // A very long word still keeps everything except its last 3 characters, never collapsing to
+    // the old fixed 6-character floor once the word is long enough that doing so would lose more
+    // than 3 characters' worth of (potentially distinguishing) suffix.
+    const long = 'budgetpropositionens';
+    expect(toSearchStem(long)).toBe(long.slice(0, long.length - 3));
+  });
+
+  it('normalizes a number stem instead of trimming it', () => {
     expect(toSearchStem('1,445')).toBe('1445');
   });
 });
@@ -361,6 +377,48 @@ Utskottet konstaterar att frågan om skydd av urskogar har behandlats i ett anna
     // decimal-comma notation ("1,445 miljoner") — exactly the `normalizeDigits` case.
     expect(passages.some((p) => p.text.includes('1 445'))).toBe(true);
     expect(passages.some((p) => p.text.includes('2 180') || p.text.includes('1:26'))).toBe(true);
+  });
+
+  it('returns NO passages for a TRUE absence claim against the REAL document (round 4: the prefix cut was too aggressive)', () => {
+    // "skogsskyddet" does not occur anywhere in the real HE031d22 fixture (only "Skogsstyrelsen"
+    // does, an unrelated word). A 6-character PREFIX cut ("skogss") matched that unrelated word in
+    // 17 real paragraphs, feeding the judge spurious "nearby" passages for a claim that is actually
+    // TRUE — the opposite failure mode from this bead's purpose. The bounded SUFFIX trim
+    // (`toSearchStem`'s `WORD_STEM_MAX_TRIM`) keeps enough of the word that it correctly finds none.
+    const raw = readFileSync(resolve(FIXTURES_DIR, 'HE031d22.xml'), 'utf8');
+    const newDoc = riksdagEvidence({ kind: 'prop', dok_id: 'HE031d22' });
+    const head = promise({
+      evidence: [newDoc],
+      verdict: {
+        value: 'in_progress',
+        reasoning: 'Skogsskyddet nämns inte i propositionen.',
+        date: '2026-12-04',
+        history: [],
+      },
+    });
+    const ctx = buildReviewContext(input({ head, rawTextByDokId: { HE031d22: raw } }));
+    expect(ctx.documents[0]!.passages).toEqual([]);
+  });
+
+  it('does not merge a year and a following amount in the same sentence into one unmatchable stem', () => {
+    // "den 2027 1 445" previously matched NUMBER_STEM's old alternative greedily as one blob
+    // ("2027 1 445" -> "20271445" after normalization), hiding the real "1 445" amount from the
+    // real document. Each space-separated continuation group must now be exactly 3 digits (a real
+    // Swedish thousands group), so the year and the amount stay separate tokens.
+    const raw = readFileSync(resolve(FIXTURES_DIR, 'HE031d25.xml'), 'utf8');
+    const newDoc = riksdagEvidence({ kind: 'prop', dok_id: 'HE031d25' });
+    const head = promise({
+      evidence: [newDoc],
+      verdict: {
+        value: 'in_progress',
+        reasoning: 'Riksdagen fattade beslut den 2027 1 445 om satsningen.',
+        date: '2026-12-04',
+        history: [],
+      },
+    });
+    const ctx = buildReviewContext(input({ head, rawTextByDokId: { HE031d25: raw } }));
+    const passages = ctx.documents[0]!.passages;
+    expect(passages.some((p) => p.text.includes('1 445'))).toBe(true);
   });
 
   it('cuts the tier-1 extract to maxCharsPerDoc', () => {

@@ -72,13 +72,22 @@ export function createReviewFileCache(dir: string): ReviewCache {
   };
   return {
     has: (key) => existsSync(path(key)),
-    // An old-shape or otherwise corrupt entry (e.g. a leftover `decision` field from a cache
-    // written before `reviewCacheEntrySchema` dropped it) is treated as a cache MISS, not an
-    // error: the cache is a pure optimisation, so a schema change should cost one re-paid call
-    // per stale entry, not crash the run (code review round 3).
+    // An old-shape, malformed or otherwise corrupt entry (an unparseable JSON.parse — e.g. a
+    // truncated write — or a leftover `decision` field from a cache written before
+    // `reviewCacheEntrySchema` dropped it) is treated as a cache MISS, not an error: the cache is
+    // a pure optimisation, so a schema change or a corrupt file should cost one re-paid call per
+    // stale entry, not crash the run (code review rounds 3 and 4: round 3 only guarded the schema
+    // mismatch; `JSON.parse` itself can still throw on invalid JSON, which the comment already
+    // promised was a miss).
     get: (key) => {
       if (!existsSync(path(key))) return undefined;
-      const parsed = reviewCacheEntrySchema.safeParse(JSON.parse(readFileSync(path(key), 'utf8')));
+      let raw: unknown;
+      try {
+        raw = JSON.parse(readFileSync(path(key), 'utf8'));
+      } catch {
+        return undefined;
+      }
+      const parsed = reviewCacheEntrySchema.safeParse(raw);
       return parsed.success ? parsed.data : undefined;
     },
     put: (key, entry) => writeJsonAtomic(path(key), entry),
