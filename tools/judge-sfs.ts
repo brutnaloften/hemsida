@@ -374,25 +374,48 @@ async function run(): Promise<void> {
     remaining: summary.total - summary.cached - summary.sent,
   };
 
-  const collected = collectResults(requests, cache, sfs.laws, OUT_VERSION);
-  const missing = collected.missing;
-  const results = [...kept, ...collected.results].sort((a, b) => (a.id < b.id ? -1 : 1));
-  const dir = runDir;
-  mkdirSync(dir, { recursive: true });
-  writeJsonAtomic(resolve(dir, 'results.json'), {
-    term,
-    model: values.model,
-    template_version: recheck ? 'mixed' : SFS_JUDGE_TEMPLATE_VERSION,
-    complete: missing === 0,
-    results,
-  });
-  writeJsonAtomic(resolve(dir, 'manifest.json'), {
-    ...summary,
-    missing,
-    judge_kind: judge.kind,
-    max_cost_usd: maxCost,
-    cumulative_cost_usd: priorSpend + summary.cost_usd,
-  });
+  // hemsida-hmf2: `stepSummary` above is the OUTCOME of judging, not yet of finalizing — results.json
+  // and manifest.json are what a caller (riksdag-incremental.ts) actually reads back right after this
+  // step. If collecting or writing either one throws (disk, a bad cached entry), the real judgements
+  // this run sent may never reach disk at all; a caller that then treated `summary.status` as still
+  // `complete`/`budget_exceeded` would read a missing or stale results file as a usable partial
+  // result. Force `failed` in that case, so the run aborts instead of silently losing this work.
+  let missing: number;
+  let results: ReturnType<typeof collectResults>['results'];
+  try {
+    const collected = collectResults(requests, cache, sfs.laws, OUT_VERSION);
+    missing = collected.missing;
+    results = [...kept, ...collected.results].sort((a, b) => (a.id < b.id ? -1 : 1));
+    const dir = runDir;
+    mkdirSync(dir, { recursive: true });
+    writeJsonAtomic(resolve(dir, 'results.json'), {
+      term,
+      model: values.model,
+      template_version: recheck ? 'mixed' : SFS_JUDGE_TEMPLATE_VERSION,
+      complete: missing === 0,
+      results,
+    });
+    writeJsonAtomic(resolve(dir, 'manifest.json'), {
+      ...summary,
+      missing,
+      judge_kind: judge.kind,
+      max_cost_usd: maxCost,
+      cumulative_cost_usd: priorSpend + summary.cost_usd,
+    });
+  } catch (err) {
+    stepSummary = { ...stepSummary, status: 'failed' };
+    throw err;
+  }
+  // hemsida-hmf2: `missing > 0` while `summary.status` is still `complete` is an internal
+  // inconsistency (every request should be either cached, skipped, or stopped by the budget guard —
+  // `runRequests` is supposed to mark the run `incomplete`/`budget_exceeded` whenever anything is
+  // left over) rather than a normal degraded outcome, so `stepSummary` is downgraded to `failed`
+  // here too — a caller like `tools/riksdag-incremental.ts` must treat this the same as any other
+  // genuine bug, never as a usable partial result, which `status !== 'complete'` alone would not
+  // catch.
+  if (missing > 0 && stepSummary.status === 'complete') {
+    stepSummary = { ...stepSummary, status: 'failed' };
+  }
   const counts: Record<string, number> = {};
   for (const r of results) counts[r.label] = (counts[r.label] ?? 0) + 1;
   console.log(

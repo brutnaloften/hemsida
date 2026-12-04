@@ -113,6 +113,36 @@ export function promiseIdsWithNewPropPairs(
   return [...ids].sort();
 }
 
+// ---- write-reasoning stragglers (hemsida-hmf2) -------------------------------------------------
+
+/**
+ * Verdict values write-reasoning ever writes real prose for — kept in sync with the identical literal
+ * in `tools/write-reasoning.ts`'s own `REASONED_VERDICTS` (duplicated rather than imported: that one
+ * lives inside the script's `run()` function, not a shared lib module).
+ */
+const REASONED_VERDICTS: readonly string[] = ['in_progress', 'fulfilled', 'partially_fulfilled'];
+
+export interface PromiseReasoningLike {
+  verdict: { value: string; reasoning: string };
+  evidence: readonly { designation?: string }[];
+}
+
+/**
+ * True when `p`'s CURRENT `verdict.reasoning` is still apply-links' mechanical placeholder (a list of
+ * document designations, `tools/lib/apply-links.ts`) rather than write-reasoning's prose — detected by
+ * the same rule write-reasoning's own validator (`reasoningProblems` in `tools/lib/write-reasoning.ts`)
+ * uses to REJECT a text that names a designation: real reasoning never contains one, so a reasoning
+ * string that does is still the placeholder. This is what lets a later run retry a promise
+ * write-reasoning gave up on (its validator exhausted after 4 attempts) WITHOUT needing apply-links to
+ * touch it again — `apply-links --touched-out` only lists promises it itself changed, so relying on
+ * that alone would mean a straggler is never revisited once the evidence that produced it stops
+ * changing (the bead's motivating case: 2 of 45 promises, every later run since).
+ */
+export function hasPlaceholderReasoning(p: PromiseReasoningLike): boolean {
+  if (!REASONED_VERDICTS.includes(p.verdict.value)) return false;
+  return p.evidence.some((e) => e.designation && p.verdict.reasoning.includes(e.designation));
+}
+
 // ---- window dates -------------------------------------------------------------------------------
 
 /** Window start: the previous watermark minus the ingest lookback, same rule `ingest-riksdag` uses. */
@@ -275,8 +305,11 @@ export function jobSummaryLines(
     '',
     committed
       ? 'This run committed what it DID finish instead of discarding it (see the PR). Every ' +
-        'judgement already sent is cached (content-addressed, independent of the run name), so the ' +
-        'next run only pays for what is still remaining above.'
+        'judgement already sent is cached (content-addressed, independent of the run name) — but this ' +
+        'script refuses to start while a riksdag-incremental PR is open (step 1), and a partial run ' +
+        "never advances the freshness watermark, so re-running right now would redo this SAME run's " +
+        'work rather than continue it. Merge or close this PR first, then re-run to pick up what is ' +
+        'still remaining above.'
       : 'No commit and no PR were made this run. Every judgement already sent is cached ' +
         '(content-addressed, independent of the run name), so the next run recovers from the cache ' +
         'and only pays for what is still remaining above.',
@@ -284,14 +317,18 @@ export function jobSummaryLines(
 }
 
 /**
- * The aggregate status to head a job summary/PR-body table with, from several steps' own statuses:
- * `incomplete` (a transient-error run) if any step is `incomplete`, else `budget_exceeded`. Never
- * called with a `failed` step among `reports` — that status still aborts the whole run before any of
- * this partial-commit reporting runs (hemsida-hmf2; see `BilledStepInterrupted` in
- * `tools/riksdag-incremental.ts`).
+ * The aggregate status to head a job summary/PR-body table with, from several non-`complete` steps'
+ * own statuses: `incomplete` (a transient-error or validator-exhaustion run) if any step is
+ * `incomplete`, else `budget_exceeded` if any step is that — the two statuses this is ever actually
+ * called with (hemsida-hmf2; a `failed` step still aborts the whole run before any of this
+ * partial-commit reporting runs, via `BilledStepInterrupted` in `tools/riksdag-incremental.ts`). Falls
+ * back to the first report's own status rather than guessing, if `reports` is empty or ever carries
+ * a status outside those two — so a future status value is surfaced as itself, never mislabeled.
  */
 export function aggregateStatus(reports: readonly StepReport[]): string {
-  return reports.some((r) => r.status === 'incomplete') ? 'incomplete' : 'budget_exceeded';
+  if (reports.some((r) => r.status === 'incomplete')) return 'incomplete';
+  if (reports.some((r) => r.status === 'budget_exceeded')) return 'budget_exceeded';
+  return reports[0]?.status ?? 'complete';
 }
 
 export interface InterruptedOutcome {
@@ -330,7 +367,9 @@ export function interruptedOutcome(
         ? `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
           'committed what this run DID finish instead of discarding it (see the PR). Every ' +
           'judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD (or the workflow_dispatch ' +
-          'max_cost_usd input) and re-run to continue from the cache.'
+          'max_cost_usd input), then MERGE OR CLOSE THIS PR and re-run to continue from the cache ' +
+          '(this script will not start a second run while the PR is open, and this one never ' +
+          'advanced the freshness watermark).'
         : `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
           'no commit, no PR. Every judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD ' +
           '(or the workflow_dispatch max_cost_usd input) and re-run to continue from the cache.',
@@ -342,7 +381,8 @@ export function interruptedOutcome(
       annotation:
         `::warning::riksdag-incremental: step "${step}" (run ${runName}) ended with status ` +
         `"${status}"; committed what this run DID finish instead of discarding it (see the PR). ` +
-        'Re-run to continue from the cache.',
+        'Merge or close this PR, then re-run to continue from the cache (this script will not start ' +
+        'a second run while the PR is open, and this one never advanced the freshness watermark).',
     };
   }
   return {

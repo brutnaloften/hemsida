@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -95,6 +95,28 @@ describe('judge-sfs.ts CLI --summary-out / --ci-api-billing gate', () => {
     const result = run(['--ci-api-billing', '--out-dir', outDir, '--only', PROMISE_ID]);
     expect(result.status).not.toBe(0);
     expect(result.stderr).toMatch(/--ci-api-billing requires an explicit --max-cost/);
+  });
+
+  // hemsida-hmf2: justifies riksdag-incremental.ts's own `budget.remaining() <= 0` guard before ever
+  // calling this script — a non-positive --max-cost throws here BEFORE the try/finally that writes
+  // --summary-out, so a caller that invoked this with the shared ledger's exhausted remaining() would
+  // get an uncaught crash (no summary file at all) rather than a clean `budget_exceeded` outcome.
+  it('rejects a non-positive --max-cost, before any summary is written', () => {
+    const { outDir } = setup();
+    const summaryOut = join(outDir, 'summary.json');
+    const result = run([
+      '--out-dir',
+      outDir,
+      '--only',
+      PROMISE_ID,
+      '--max-cost',
+      '0',
+      '--summary-out',
+      summaryOut,
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/--max-cost must be positive/);
+    expect(existsSync(summaryOut)).toBe(false);
   });
 
   it('writes a complete --summary-out on a normal successful run', () => {

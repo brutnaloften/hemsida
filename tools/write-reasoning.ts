@@ -2,8 +2,16 @@
  * Replace the placeholder reasoning of model-set verdicts with plain Swedish.
  *   node --experimental-strip-types tools/write-reasoning.ts --run <link-run> [--term 2022-2026]
  *     [--id-prefix tido-] [--only <promise-id>] [--ids-file touched.json] [--model claude-sonnet-5-5]
- *     [--judge claude|api] [--ci-api-billing] [--max-cost 15] [--concurrency 4] [--summary-out <file>]
+ *     [--judge claude|api|fake] [--ci-api-billing] [--max-cost 15] [--concurrency 4] [--summary-out <file>]
  *     [--limit n] [--dry-run] [--pin <promise-id> --text <hand-written reasoning>] [--repin-stale]
+ *     [--root <dir>]
+ * --root overrides where `tools/out/link-runs`, `tools/out/reasoning-cache`,
+ * `src/data/<term>/promises` and `tools/reasoning-pins.json` are all read/written from (default: this
+ * repo), for a caller that needs them fully isolated from the real tree (hemsida-hmf2, mirroring
+ * link.ts/judge-sfs.ts's `--promises-root`).
+ * --judge fake (hemsida-hmf2) is the offline, no-network, no-credentials smoke-test judge
+ * (`createFakeReasoningJudge` in tools/lib/write-reasoning.ts) used by `tools/riksdag-incremental.ts
+ * --fake` and its own CLI tests; it is never used for a real run.
  * --judge api is billed per token (the Messages API, not the subscription login) and only runs behind
  * tools/lib/api-billing.ts's assertCiApiBilling gate (--ci-api-billing plus env BRUTNA_CI_API_BILLING=1,
  * env GITHUB_ACTIONS=true and ANTHROPIC_API_KEY all at once; see docs/riksdag-linking.md); without the
@@ -59,7 +67,7 @@ import {
   type ReasoningItem,
 } from './lib/write-reasoning.ts';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const scriptRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({
   options: {
     run: { type: 'string' },
@@ -78,8 +86,15 @@ const { values } = parseArgs({
     text: { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
     'summary-out': { type: 'string' },
+    root: { type: 'string' },
   },
 });
+// hemsida-hmf2: where `tools/out/link-runs/<run>/results.json`, `tools/out/reasoning-cache`,
+// `src/data/<term>/promises` and `tools/reasoning-pins.json` are all read/written from — defaults to
+// `scriptRoot` (this repo; the previous, hardcoded behaviour) but `--root <dir>` lets a caller
+// (notably `tools/riksdag-incremental.ts --fake --root <scratch repo>`) run this fully isolated,
+// exactly as link.ts/judge-sfs.ts's `--promises-root` already do.
+const root = values.root ? resolve(values.root) : scriptRoot;
 if (!values.run) throw new Error('usage: write-reasoning.ts --run <link-run> [--dry-run]');
 // --max-cost has no default under --ci-api-billing: CI must always pass the shared run-budget's
 // remaining() explicitly, never fall back to an unlimited run.
@@ -359,17 +374,27 @@ async function run(): Promise<void> {
   // is the one status the acceptance criteria require to fail the run (distinguishable, non-zero).
   if (summary.status === 'budget_exceeded') process.exitCode = 1;
 
+  // hemsida-hmf2: `stepSummary` above reports the JUDGING outcome, but the promise files themselves
+  // — what a caller like riksdag-incremental.ts actually commits — are only written in this loop. If
+  // writing one throws partway (disk, a bad cached entry), some promises could be left with a stale
+  // placeholder while `stepSummary` still claims `complete`/`incomplete`/`budget_exceeded`; a caller
+  // reading that status would wrongly treat this run's file set as finished rather than aborting.
   let updated = 0;
-  for (const job of todo) {
-    if (!usable(job)) continue;
-    const { reasoning } = reasoningSchema.parse(
-      JSON.parse(readFileSync(cachePath(job.key), 'utf8')),
-    );
-    const doc = job.raw as { verdict: { reasoning: string } };
-    if (doc.verdict.reasoning === reasoning) continue;
-    doc.verdict.reasoning = reasoning;
-    writeJson(resolve(dir, job.file), doc);
-    updated++;
+  try {
+    for (const job of todo) {
+      if (!usable(job)) continue;
+      const { reasoning } = reasoningSchema.parse(
+        JSON.parse(readFileSync(cachePath(job.key), 'utf8')),
+      );
+      const doc = job.raw as { verdict: { reasoning: string } };
+      if (doc.verdict.reasoning === reasoning) continue;
+      doc.verdict.reasoning = reasoning;
+      writeJson(resolve(dir, job.file), doc);
+      updated++;
+    }
+  } catch (err) {
+    stepSummary = { ...stepSummary, status: 'failed' };
+    throw err;
   }
   console.log(`${updated} promise files updated`);
 }

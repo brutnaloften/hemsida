@@ -25,14 +25,14 @@
  * `--fake` is the offline, no-network, no-credentials smoke mode (an "equivalent test harness" run):
  * it skips the `gh pr list` check, cache restore, and the real `ingest-riksdag`/`fetch-riksdag-text`/
  * `ingest-sfs` network calls (the store/text/sfs-store under `--root`'s `tools/out/` must already
- * exist — a test seeds them directly), runs `score.ts --scorer fake`, `link.ts`/`judge-sfs.ts` with
- * judge kind `fake`, skips `write-reasoning` (hemsida-4np.21.6: it has no fake judge kind, so the
- * touched promises keep their mechanical placeholder reasoning instead of a wrong one), and stops
- * after `git commit` — no `git push`, no `gh pr create` (no real remote to push to under a scratch
- * `--root`). `--root <dir>` (default: this repo) is threaded through every path the pipeline itself
- * controls (generated configs, run output, `freshness.json`, `apply-links --root`, `score.ts`/
- * `link.ts`/`judge-sfs.ts`'s `--promises-root`, `link-scores.ts --root`, and every git operation),
- * so a `--fake` run against a scratch git repository never touches this actual repo's tree.
+ * exist — a test seeds them directly), and runs `score.ts`/`link.ts`/`judge-sfs.ts`/`write-reasoning.ts`
+ * with judge kind `fake` (hemsida-hmf2 added `write-reasoning.ts`'s: `createFakeReasoningJudge` in
+ * `tools/lib/write-reasoning.ts`, deterministic and never billed), then stops after `git commit` — no
+ * `git push`, no `gh pr create` (no real remote to push to under a scratch `--root`). `--root <dir>`
+ * (default: this repo) is threaded through every path the pipeline itself controls (generated
+ * configs, run output, `freshness.json`, `apply-links --root`, `score.ts`/`link.ts`/`judge-sfs.ts`'s
+ * `--promises-root`, `link-scores.ts --root`, and every git operation), so a `--fake` run against a
+ * scratch git repository never touches this actual repo's tree.
  *
  * Steps (docs/riksdag-linking.md, "CI: the incremental pipeline"):
  *   1. Exit 0, spending nothing, if an open PR labelled `riksdag-incremental` already exists.
@@ -56,8 +56,14 @@
  *      prop evidence, there is something for it to find.
  *   8. `apply-links.ts --incremental` AGAIN, this time WITH the SFS run, to fold the law judgement
  *      into the verdict. `--touched-out` from steps 6 and 8 are unioned for write-reasoning below.
- *   9. `write-reasoning.ts --judge api --ids-file <touched>` (write-reasoning DOES run in CI, per
- *      decision hemsida-4np.21.1), then `pnpm fmt`.
+ *   9. `write-reasoning.ts --judge api --ids-file <touched + stragglers>` (write-reasoning DOES run in
+ *      CI, per decision hemsida-4np.21.1), then `pnpm fmt`. The ids-file is this run's own `touched`
+ *      union plus every promise in the term whose CURRENT `verdict.reasoning` still contains one of
+ *      its own evidence designations — i.e. still apply-links' mechanical placeholder, left behind by
+ *      an EARLIER run's write-reasoning call that gave up on it (hemsida-hmf2's fix for the bead's
+ *      motivating case: apply-links' own `--touched-out` only lists promises IT changed, so a
+ *      promise write-reasoning alone failed to finish would otherwise never be retried, because no
+ *      later run's apply-links ever touches it again).
  *  10. Revert `riksdag-candidates/` on disk, then the staging guard (`assertStagingGuard`): compute
  *      the FULL changed-path set under `src/data/` and `tools/out/` (not just the paths this script
  *      intended to touch) and hard-abort if it contains anything other than a promise file or
@@ -68,15 +74,25 @@
  *
  * Recovery (hemsida-4np.21.9, revised by hemsida-hmf2): a billed step ending `failed` — a genuine
  * unrecovered error, not a budget cap or an exhausted validator — still aborts the whole run before
- * step 10: no commit, no PR either way, and the run exits 1. `budget_exceeded` and `incomplete`
- * (the cost cap, or transient API errors that exhausted their retries) do NOT abort any more: the
- * pipeline reads whatever that step DID judge/write before it stopped — its results/output files are
- * written regardless of final status — and carries it through the remaining steps (apply-links,
- * judge-sfs, write-reasoning, commit) instead of discarding already-paid-for, already-safe-to-publish
- * work. `budget.remaining()` still caps what a later step is handed; once it reaches zero the
- * pipeline skips that step outright rather than calling it with a doomed `--max-cost`. A run that
- * ends up with nothing to commit (its capped/incomplete step produced zero usable results) still
- * opens no PR, per the usual `shouldOpenPr` guard. Either way — committed or not — a job summary (the
+ * step 10: no commit, no PR either way, and the run exits 1. A step reporting `failed` includes one
+ * whose own finalizing write (its results/manifest file, or — for write-reasoning — a promise file
+ * itself) throws partway through; `link.ts`/`judge-sfs.ts`/`write-reasoning.ts` all force `failed` in
+ * that case rather than keep reporting whatever judging status they had reached, so a caller never
+ * treats a results file that failed to write as a usable partial result. `budget_exceeded` and
+ * `incomplete` (the cost cap, or transient API errors/validator exhaustion that exhausted their
+ * retries) do NOT abort any more: the pipeline reads whatever that step DID judge/write before it
+ * stopped — its results/output files are written regardless of final status — and carries it through
+ * the remaining steps (apply-links, write-reasoning, commit) instead of discarding already-paid-for,
+ * already-safe-to-publish work. `budget.remaining()` still caps what a later step is handed; once it
+ * reaches zero the pipeline skips that step outright rather than calling it with a doomed `--max-cost`.
+ * A run that ends up with nothing to commit (its capped/incomplete step produced zero usable results)
+ * still opens no PR, per the usual `shouldOpenPr` guard, and exits 0 only if every partial step was
+ * `budget_exceeded` (an uncommitted `incomplete` still exits 1 — nothing was gained, so it stays a
+ * real CI signal). A run that DOES commit partial progress also NEVER advances the freshness
+ * watermark's `latestPeriod` (`src/data/freshness.json` is reverted before staging, same as the
+ * no-op-PR path) — its capped/incomplete step's unfinished candidates live inside the window
+ * `[windowStart, latestPeriod)`, so moving `latestPeriod` forward now would mean a LATER run's window
+ * starts after them and they are never revisited. Either way — committed or not — a job summary (the
  * GitHub Actions run page, or stderr when `$GITHUB_STEP_SUMMARY` is unset) lists each billed step's
  * sent/cached/skipped/remaining counts, and a committed partial run says so in its PR body too
  * (`jobSummaryLines`/`buildPrBody`, `committed: true`). `budget_exceeded` and a committed `incomplete`
@@ -84,14 +100,22 @@
  * expected, not a red CI failure); only an UNCOMMITTED `incomplete` or any `failed` step exits 1.
  * Nothing already judged is ever lost either way: link-pairs/judge-sfs/write-reasoning each cache a
  * judgement by a content-addressed key (judge kind, model, template version, prompt) that never folds
- * in the run name, so the NEXT invocation — same window, any `GITHUB_RUN_ID` — only pays for what is
- * still `remaining` above. The CI workflow persists those cache directories (`tools/out/{link-cache,
+ * in the run name. BUT because this script refuses to start a second run while a `riksdag-incremental`
+ * PR is still open (step 1) and a partial run never advances the watermark, "re-run to continue from
+ * the cache" only becomes true once this PR is merged OR closed — the annotations and job summary say
+ * so explicitly. The CI workflow persists those cache directories (`tools/out/{link-cache,
  * sfs-judge-cache,reasoning-cache,score-cache,sfsr-cache,sfs-store}`) across workflow runs with
- * `actions/cache`, scoped by the committed freshness watermark (it only moves once this run's PR
- * merges, so a recovery run sees the same window). See docs/riksdag-linking.md, "Recovery".
+ * `actions/cache`. See docs/riksdag-linking.md, "Recovery".
  */
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -103,6 +127,7 @@ import {
   assertStagingGuard,
   buildPrBody,
   buildPrTitle,
+  hasPlaceholderReasoning,
   interruptedOutcome,
   jobSummaryLines,
   promiseIdsWithNewPropPairs,
@@ -576,6 +601,12 @@ try {
     // judge-sfs with a zero/negative --max-cost would hit its own argument-validation throw (a bug,
     // not a budget_exceeded outcome) BEFORE it ever writes a --summary-out file — so skip the call
     // entirely and report the same outcome a real call would have reached, without the doomed request.
+    // `tools/judge-sfs.cli.test.ts`'s "rejects a non-positive --max-cost" test is the direct exercise
+    // of why this guard exists; `budget.remaining()` itself never organically reaches <= 0 in the
+    // `--fake` CLI tests (every real spend is strictly less than the pre-send estimate it was checked
+    // against, so a chain of successful sends always leaves a strictly positive remainder) — this
+    // branch is a defensive guard against a smaller-than-expected remaining cap, not something the
+    // deterministic fake-judge cost model can be made to trigger by itself.
     console.error(
       `No budget remaining ($${budget.remaining().toFixed(4)}); skipping judge-sfs for ` +
         `${sfsIds.length} promise(s). A re-run with a higher cap judges them from the cache.`,
@@ -664,21 +695,45 @@ try {
     }))
     .filter((t) => t.from !== t.to);
 
-  // --- 9. Plain-Swedish reasoning for the touched promises, then pnpm fmt. --------------------------
-  if (fake && touchedIds.length > 0) {
+  // --- 9. Plain-Swedish reasoning for the touched promises (PLUS any straggler), then pnpm fmt. ------
+  // hemsida-hmf2: `--ids-file` is this run's own `touchedIds` UNIONED with every promise in the term
+  // whose reasoning is STILL apply-links' mechanical placeholder (a designation list) left behind by
+  // an earlier run's write-reasoning call that gave up on it. `apply-links --touched-out` only ever
+  // lists promises IT changed, so relying on `touchedIds` alone would mean a promise write-reasoning
+  // alone failed to finish is never retried once its evidence stops changing — the bead's motivating
+  // case (2 of 45 promises) would otherwise stay stuck on the placeholder forever.
+  const promisesDir = resolve(root, 'src/data', term, 'promises');
+  const stragglerIds = existsSync(promisesDir)
+    ? readdirSync(promisesDir)
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => f.replace(/\.json$/, ''))
+        .filter((id) => {
+          try {
+            return hasPlaceholderReasoning(
+              JSON.parse(readFileSync(resolve(promisesDir, `${id}.json`), 'utf8')),
+            );
+          } catch {
+            return false;
+          }
+        })
+    : [];
+  const reasoningIds = [...new Set([...touchedIds, ...stragglerIds])].sort();
+
+  if (reasoningIds.length === 0) {
     console.error(
-      '--fake: skipping write-reasoning (no fake judge kind exists for it); the touched promises ' +
-        'keep their mechanical placeholder reasoning.',
+      'No touched or straggler promise needs reasoning this run; skipping write-reasoning.',
     );
-  } else if (!fake && touchedIds.length > 0 && budget.remaining() <= 0) {
+  } else if (budget.remaining() <= 0) {
     // hemsida-hmf2 (acceptance criterion 5): nothing left in the shared cap. Calling write-reasoning
     // with a zero/negative --max-cost would hit its own argument-validation throw (a bug, not a
-    // budget_exceeded outcome) before it writes a --summary-out file — skip it; the touched promises
-    // keep their existing (already safe, factual) placeholder reasoning until a re-run with a higher
-    // cap picks them up from the cache.
+    // budget_exceeded outcome) before it writes a --summary-out file — skip it; these promises keep
+    // their existing (already safe, factual) placeholder reasoning until a re-run with a higher cap
+    // picks them up from the cache. `tools/write-reasoning.cli.test.ts`'s "rejects a non-positive
+    // --max-cost" test is the direct exercise of why this guard exists (same reasoning as judge-sfs's
+    // identical guard above: a real spend chain never organically drives `remaining()` to <= 0).
     console.error(
       `No budget remaining ($${budget.remaining().toFixed(4)}); skipping write-reasoning for ` +
-        `${touchedIds.length} promise(s) — they keep their existing placeholder reasoning.`,
+        `${reasoningIds.length} promise(s) — they keep their existing placeholder reasoning.`,
     );
     stepReports.push(
       reportOf('write-reasoning', linkRunName, {
@@ -686,14 +741,14 @@ try {
         cost_usd: 0,
         sent: 0,
         cached: 0,
-        skipped: touchedIds.length,
-        total: touchedIds.length,
-        remaining: touchedIds.length,
+        skipped: reasoningIds.length,
+        total: reasoningIds.length,
+        remaining: reasoningIds.length,
       }),
     );
-  } else if (!fake && touchedIds.length > 0) {
-    const touchedPath = resolve(scoreOutDir, `${linkRunName}-touched.json`);
-    writeFileSync(touchedPath, JSON.stringify(touchedIds));
+  } else {
+    const reasoningIdsPath = resolve(scoreOutDir, `${linkRunName}-reasoning-ids.json`);
+    writeFileSync(reasoningIdsPath, JSON.stringify(reasoningIds));
     const reasoningSummaryPath = resolve(scoreOutDir, `${linkRunName}-reasoning-summary.json`);
     const reasoningSummary = runBilled(
       [
@@ -704,21 +759,47 @@ try {
         '--term',
         term,
         '--ids-file',
-        touchedPath,
+        reasoningIdsPath,
         '--judge',
-        'api',
-        ...(ciApiBilling ? ['--ci-api-billing'] : []),
+        fake ? 'fake' : 'api',
+        ...(fake ? [] : ciApiBilling ? ['--ci-api-billing'] : []),
         '--max-cost',
         String(budget.remaining()),
         '--summary-out',
         reasoningSummaryPath,
+        '--root',
+        root,
       ],
       reasoningSummaryPath,
       'write-reasoning',
       linkRunName,
     );
     budget.record('write-reasoning', reasoningSummary.cost_usd);
-    run('pnpm', ['fmt'], root);
+    // hemsida-hmf2: write-reasoning now also runs under --fake (with its own fake judge), but a
+    // scratch `--root` has no package.json/node_modules of its own for `pnpm fmt` to run against —
+    // real runs still need it (write-reasoning's output is not pre-formatted), --fake runs don't
+    // (nothing from a scratch root is ever pushed or opened as a PR).
+    if (!fake) run('pnpm', ['fmt'], root);
+  }
+
+  // hemsida-hmf2 (CRITICAL — review round 1): every billed step that ended anything but `complete`
+  // this run (`failed` never reaches here — it threw BilledStepInterrupted, caught at the bottom of
+  // this file, before this point). `budget_exceeded`/`incomplete` no longer abort the run, but a
+  // capped/incomplete step's unjudged candidates live inside THIS run's window
+  // `[windowStart, latestPeriod)`; `ingest-riksdag.ts` (step 4, before any billed step ever ran) may
+  // already have advanced `latestPeriod` on disk based on what it found, regardless of how much of it
+  // got judged. Committing that advance now — even though this run also commits real promise evidence
+  // below — would mean a LATER run's window starts AFTER those unjudged candidates, so they are never
+  // revisited; only a FULLY complete run may ever move the watermark forward. Revert it before
+  // `allChanged`/`watermarkAdvanced` are computed, so neither a partial run's commit nor its
+  // `shouldOpenPr` decision ever sees the advance.
+  const partialSteps = stepReports.filter((r) => r.status !== 'complete');
+  if (partialSteps.length > 0) {
+    try {
+      gitAt(root, 'checkout', '--', 'src/data/freshness.json');
+    } catch {
+      // Nothing to revert: freshness.json was not modified this run, or is not tracked at --root.
+    }
   }
 
   // --- 10. Revert candidates, then the staging guard: the single most important correctness check. ---
@@ -757,22 +838,24 @@ try {
   // gating is "a promise changed OR the watermark period itself advanced", not "a promise changed".
   const promiseChanges = allChanged.filter((p) => p.includes('/promises/'));
   const after = loadManifest(manifestPath).datasets[freshnessId];
+  // A partial run's freshness.json was already reverted above, so this is always false for one — only
+  // a fully `complete` run may ever move `latestPeriod` forward.
   const watermarkAdvanced = Boolean(after && after.latestPeriod !== previous.latestPeriod);
-
-  // hemsida-hmf2: every billed step that ended anything but `complete` this run (`failed` never
-  // reaches here — it threw BilledStepInterrupted, caught at the bottom of this file, before this
-  // point). `budget_exceeded`/`incomplete` no longer abort the run; this is where their partial
-  // results (already folded in above, through apply-links/write-reasoning) get reported.
-  const partialSteps = stepReports.filter((r) => r.status !== 'complete');
 
   if (!shouldOpenPr({ promiseChanged: promiseChanges.length > 0, watermarkAdvanced })) {
     // A capped/incomplete step that produced literally nothing usable (acceptance criterion 8): same
     // outward result as the old full-abort path (no commit, no PR), so report it the same way —
-    // `committed: false` (the default), per-step annotations via `interruptedOutcome`.
+    // `committed: false` (the default), per-step annotations via `interruptedOutcome`. Exit code
+    // matches `interruptedOutcome`'s own contract: 0 only if EVERY partial step was `budget_exceeded`;
+    // an UNCOMMITTED `incomplete` still exits 1 (nothing was gained this run, so it stays a real CI
+    // signal) — never silently downgraded just because other steps were merely capped.
+    let exitCode: 0 | 1 = 0;
     if (partialSteps.length > 0) {
       writeJobSummary(stepReports, aggregateStatus(partialSteps));
       for (const r of partialSteps) {
-        console.error(interruptedOutcome(r.step, r.run_name, r.status).annotation);
+        const outcome = interruptedOutcome(r.step, r.run_name, r.status);
+        console.error(outcome.annotation);
+        if (outcome.exitCode !== 0) exitCode = 1;
       }
     }
     console.error('No promise changes and the watermark did not advance; no PR to open.');
@@ -781,7 +864,7 @@ try {
     } catch {
       // Best-effort; nothing downstream depends on this succeeding.
     }
-    process.exit(0);
+    process.exit(exitCode);
   }
 
   // --- 11. One PR for the whole run. -----------------------------------------------------------------

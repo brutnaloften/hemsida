@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -176,6 +176,74 @@ function setup({ term, promiseId, watermark, docDate }: TermFixture) {
   git(root, 'commit', '-q', '-m', 'baseline');
 
   return root;
+}
+
+// A document link-pairs could never find in its own window, and an evidence designation so
+// write-reasoning's placeholder-straggler scan (hasPlaceholderReasoning) sees the promise below as
+// needing reasoning even though nothing THIS run touched it.
+const STRAGGLER_DESIGNATION = 'Prop. 2026/27:77';
+
+/**
+ * Adds, commits (a SEPARATE commit, after the baseline) and optionally locks a "straggler" promise:
+ * already has evidence and apply-links' mechanical placeholder reasoning (containing the evidence's
+ * own designation) from a run earlier than this test — exactly the shape hemsida-hmf2's
+ * `hasPlaceholderReasoning` straggler scan must pick up on its own, since nothing in THIS run's own
+ * link-pairs/apply-links output ever touches it.
+ *   - `forceInvalid`: the description carries `createFakeReasoningJudge`'s sentinel, so the fake judge
+ *     always returns an absence-claim text the validator rejects — 4 attempts, then gives up, keeping
+ *     the placeholder (write-reasoning's `incomplete` path).
+ *   - `readOnly`: chmod 0o444 AFTER committing, so write-reasoning's own per-file promise update
+ *     throws (EACCES) when it tries to replace the placeholder — the `failed` path (hemsida-hmf2's
+ *     fix: a crash finalizing output must never be reported as a lesser status).
+ */
+function addStraggler(
+  root: string,
+  term: string,
+  id: string,
+  opts: { forceInvalid?: boolean; readOnly?: boolean } = {},
+): void {
+  const path = join(root, `src/data/${term}/promises/${id}.json`);
+  writeFileSync(
+    path,
+    JSON.stringify(
+      {
+        id,
+        term,
+        title: 'Ett tidigare bedömt löfte',
+        description: opts.forceInvalid
+          ? 'FAKE_REASONING_FORCE_INVALID: ett löfte som redan fått en provisorisk motivering.'
+          : 'Ett löfte som redan fått en provisorisk motivering vid en tidigare körning.',
+        source: { id: 'tidoavtalet' },
+        parties: ['M'],
+        roles: { M: 'government' },
+        type: 'legislative',
+        area: 'Arbetsmarknad',
+        verdict: {
+          value: 'in_progress',
+          assessedBy: 'ai',
+          reasoning: `Regeringen har lagt fram ${STRAGGLER_DESIGNATION} om detta.`,
+          date: '2026-06-01',
+        },
+        evidence: [
+          {
+            kind: 'prop',
+            dok_id: 'STRAG1',
+            designation: STRAGGLER_DESIGNATION,
+            title: 'En tidigare proposition',
+            date: '2026-05-01',
+            url: 'https://data.riksdagen.se/dokument/STRAG1.html',
+            relevance: 'full',
+            note: null,
+          },
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+  git(root, 'add', `src/data/${term}/promises/${id}.json`);
+  git(root, 'commit', '-q', '-m', 'add straggler promise');
+  if (opts.readOnly) chmodSync(path, 0o444);
 }
 
 // spawnSync (not execFileSync): it returns both stdout AND stderr regardless of exit code, where
@@ -504,5 +572,206 @@ describe('riksdag-incremental.ts --fake: link-pairs ending budget_exceeded with 
     // Exactly one of the two promises got new evidence this run — the other is left for a re-run that
     // picks the remaining pair up from the cache, never re-paying for the one already judged.
     expect(promise1Changed !== promise2Changed).toBe(true);
+  });
+});
+
+// hemsida-hmf2 (code review round 1): write-reasoning's own partial-success path, now directly
+// exercisable under `--fake` via `createFakeReasoningJudge`'s sentinel (it had no fake judge kind at
+// all when the PR first shipped, so this bead's `--fake` test harness could never reach it).
+describe('riksdag-incremental.ts --fake: write-reasoning ending incomplete with a partial judgement', () => {
+  const { term, promiseId, watermark, docDate } = TERM_FIXTURES[0]!;
+  const STRAGGLER_ID = 'tido-straggler';
+
+  it(
+    'keeps the forced-invalid straggler on its placeholder, writes real reasoning for the touched ' +
+      'promise, still commits both files, exits 0 with a warning',
+    () => {
+      const root = setup({ term, promiseId, watermark, docDate });
+      addStraggler(root, term, STRAGGLER_ID, { forceInvalid: true });
+      const result = runPipeline(root, term, ['--max-cost', '5']);
+      expect(result.status, result.output).toBe(0);
+      expect(result.output).toMatch(
+        /::warning::riksdag-incremental: step "write-reasoning" .* ended with status "incomplete"/,
+      );
+      expect(result.output).toContain('committed what this run DID finish');
+
+      const dataBranch = git(
+        root,
+        'branch',
+        '--list',
+        'data/riksdag-incremental-*',
+        '--format=%(refname:short)',
+      );
+      expect(dataBranch).not.toBe('');
+      const committedPaths = git(root, 'diff', '--name-only', 'HEAD', dataBranch)
+        .split('\n')
+        .filter(Boolean);
+      // apply-links always writes the straggler's evidence-derived placeholder unchanged, so only the
+      // promise write-reasoning actually TOUCHED (the normally-linked one) is a real diff — the
+      // straggler's own file content was never modified (its text stayed the placeholder).
+      expect(committedPaths).toContain(`src/data/${term}/promises/${promiseId}.json`);
+
+      const touched = JSON.parse(
+        git(root, 'show', `${dataBranch}:src/data/${term}/promises/${promiseId}.json`),
+      ) as { verdict: { reasoning: string } };
+      // Real prose from the fake judge, not apply-links' designation-listing placeholder.
+      expect(touched.verdict.reasoning).toContain('Regeringen har arbetat vidare');
+
+      const straggler = JSON.parse(
+        readFileSync(join(root, `src/data/${term}/promises/${STRAGGLER_ID}.json`), 'utf8'),
+      ) as { verdict: { reasoning: string } };
+      // Gave up after 4 rejected attempts: the placeholder (naming its own designation) stays exactly
+      // as `addStraggler` wrote it — never overwritten with the always-invalid forced text.
+      expect(straggler.verdict.reasoning).toContain(STRAGGLER_DESIGNATION);
+    },
+  );
+});
+
+// hemsida-hmf2 (code review round 1, acceptance criterion 4): `failed` — a genuine unrecovered error,
+// never budget/validator exhaustion — still aborts the WHOLE run with NO commit at all, even when an
+// earlier billed step already judged something real. Each test below forces a different step to
+// report `failed` by making that step's own FINALIZING WRITE throw (the exact defensive fix review
+// flagged in tools/link.ts/judge-sfs.ts/write-reasoning.ts: a crash while writing output must never
+// be reported as a lesser status).
+describe('riksdag-incremental.ts --fake: a step ending "failed" aborts the whole run, no commit at all', () => {
+  const { term, promiseId, watermark, docDate } = TERM_FIXTURES[0]!;
+
+  it('link-pairs: forces LinkWriteError by pre-occupying its own output path with a plain file', () => {
+    const root = setup({ term, promiseId, watermark, docDate });
+    const since = '2026-08-14'; // windowStart(watermark) = watermark - 14 days, same as the other tests.
+    const linkRunName = `${term}-${since}-local`;
+    const linkRunsDir = join(root, 'tools/out/link-runs');
+    mkdirSync(linkRunsDir, { recursive: true });
+    // `executeLinkRun` does `mkdirSync(resolve(runsDir, config.name), { recursive: true })` — a FILE
+    // already at that exact path makes that throw (ENOTDIR), well after `runLinkPlan` already spent
+    // real money judging the one real pair, which is exactly what `LinkWriteError` exists for.
+    writeFileSync(join(linkRunsDir, linkRunName), 'not a directory');
+
+    const result = runPipeline(root, term, ['--max-cost', '5']);
+    expect(result.status, result.output).not.toBe(0);
+    expect(result.output).toMatch(/::error::riksdag-incremental: step "link-pairs"/);
+    expect(result.output).toMatch(/ended with status "failed"/);
+    // Nothing at all was committed — not even the one pair link-pairs DID successfully judge before
+    // its own output write failed.
+    expect(() => git(root, 'rev-parse', 'HEAD~1')).toThrow();
+    expect(git(root, 'branch', '--list', 'data/riksdag-incremental-*')).toBe('');
+  });
+
+  it('write-reasoning: forces a per-file write crash with a read-only straggler promise file', () => {
+    const root = setup({ term, promiseId, watermark, docDate });
+    const STRAGGLER_ID = 'tido-straggler-readonly';
+    addStraggler(root, term, STRAGGLER_ID, { readOnly: true });
+    // addStraggler makes its own commit (baseline + straggler = 2 so far); capture HEAD here so the
+    // assertion below is "the pipeline added no commit of its own", not "no commit exists at all".
+    const headBefore = git(root, 'rev-parse', 'HEAD');
+
+    const result = runPipeline(root, term, ['--max-cost', '5']);
+    expect(result.status, result.output).not.toBe(0);
+    expect(result.output).toMatch(/::error::riksdag-incremental: step "write-reasoning"/);
+    expect(result.output).toMatch(/ended with status "failed"/);
+    // Nothing at all was committed — not even the normally-linked promise's evidence, which apply-links
+    // already wrote to the working tree before write-reasoning crashed trying to update the OTHER
+    // (read-only) promise file.
+    expect(git(root, 'rev-parse', 'HEAD')).toBe(headBefore);
+    expect(git(root, 'branch', '--list', 'data/riksdag-incremental-*')).toBe('');
+  });
+});
+
+// hemsida-hmf2 (code review round 1, CRITICAL issue 1): a partial run must never advance the
+// freshness watermark — its capped/incomplete step's unjudged candidates live inside THIS run's
+// window, and moving `latestPeriod` forward would mean a later run's window starts after them.
+describe('riksdag-incremental.ts --fake: a partial run never advances the freshness watermark', () => {
+  it('reverts freshness.json before committing, even though real promise evidence IS committed', () => {
+    const { term, promiseId, watermark, docDate } = TERM_FIXTURES[0]!;
+    const root = setup({ term, promiseId, watermark, docDate });
+    // judge-sfs capped after link-pairs spends its share (same cap as the dedicated test above): a
+    // genuine partial-but-committed run.
+    const result = runPipeline(root, term, ['--max-cost', '0.005']);
+    expect(result.status, result.output).toBe(0);
+
+    const dataBranch = git(
+      root,
+      'branch',
+      '--list',
+      'data/riksdag-incremental-*',
+      '--format=%(refname:short)',
+    );
+    expect(dataBranch).not.toBe('');
+    // Real evidence WAS committed...
+    const committedPaths = git(root, 'diff', '--name-only', 'HEAD', dataBranch)
+      .split('\n')
+      .filter(Boolean);
+    expect(committedPaths).toContain(`src/data/${term}/promises/${promiseId}.json`);
+    // ...but freshness.json was NOT: its latestPeriod on the data branch is byte-identical to this
+    // run's own starting watermark, not advanced past the window this run only partly judged.
+    const freshnessOnDataBranch = JSON.parse(
+      git(root, 'show', `${dataBranch}:src/data/freshness.json`),
+    ) as { datasets: Record<string, { latestPeriod: string }> };
+    expect(freshnessOnDataBranch.datasets[`riksdag-${term}`]!.latestPeriod).toBe(watermark);
+  });
+});
+
+// hemsida-hmf2 (code review round 1, issue 4): an UNCOMMITTED `incomplete` run (nothing was gained)
+// must still exit 1 — only `budget_exceeded` (and a COMMITTED `incomplete`, tested above) exit 0.
+describe('riksdag-incremental.ts --fake: an uncommitted incomplete run exits 1, not 0', () => {
+  it('a forced-invalid straggler with nothing else to link or judge: no commit, exit 1', () => {
+    const term = '2022-2026';
+    const watermark = '2026-08-28';
+    const root = mkdtempSync(join(tmpdir(), 'riksdag-incremental-root-'));
+    tmpDirs.push(root);
+    const write = (rel: string, data: unknown) => {
+      const path = join(root, rel);
+      mkdirSync(join(path, '..'), { recursive: true });
+      writeFileSync(path, typeof data === 'string' ? data : JSON.stringify(data, null, 2));
+    };
+    write('src/data/freshness.json', {
+      datasets: {
+        [`riksdag-${term}`]: {
+          source: 'https://data.riksdagen.se/',
+          fetchedAt: watermark,
+          latestPeriod: watermark,
+        },
+      },
+    });
+    mkdirSync(join(root, `src/data/${term}/riksdag-candidates`), { recursive: true });
+    mkdirSync(join(root, `src/data/${term}/promises`), { recursive: true });
+    write(`src/data/${term}/rejected-candidates.json`, []);
+    write('tools/contradicts-overrides.json', {});
+    // No documents at all: link-pairs has literally nothing to judge (trivially `complete`, 0 sent).
+    write(`tools/out/riksdag-store/${term}.json`, {
+      version: 1,
+      term,
+      cursors: {},
+      next_seq: 1,
+      documents: {},
+    });
+    write(`tools/out/sfs-store/${term}.json`, {
+      version: 1,
+      term,
+      fetchedAt: `${watermark}T00:00:00Z`,
+      laws: {},
+      byProp: {},
+    });
+    mkdirSync(join(root, 'tools/out/riksdag-text'), { recursive: true });
+    git(root, 'init', '-q');
+    git(root, 'config', 'user.email', 'test@example.com');
+    git(root, 'config', 'user.name', 'test');
+    git(root, 'add', 'src', 'tools/contradicts-overrides.json');
+    git(root, 'commit', '-q', '-m', 'baseline');
+
+    addStraggler(root, term, 'tido-only-straggler', { forceInvalid: true });
+    // addStraggler makes its own commit (baseline + straggler = 2 so far); capture HEAD here so the
+    // assertion below is "the pipeline added no commit of its own", not "no commit exists at all".
+    const headBefore = git(root, 'rev-parse', 'HEAD');
+
+    const result = runPipeline(root, term, ['--max-cost', '5']);
+    // write-reasoning ends `incomplete` (the straggler's placeholder is never replaced), but NOTHING
+    // changed and NOTHING was committed — an uncommitted `incomplete` is still a real CI failure.
+    expect(result.status, result.output).toBe(1);
+    expect(result.output).toMatch(/::error::riksdag-incremental: step "write-reasoning"/);
+    expect(result.output).toMatch(/ended with status "incomplete"/);
+    expect(result.output).toMatch(/No commit and no PR/);
+    expect(git(root, 'rev-parse', 'HEAD')).toBe(headBefore);
+    expect(git(root, 'branch', '--list', 'data/riksdag-incremental-*')).toBe('');
   });
 });

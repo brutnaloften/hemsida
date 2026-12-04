@@ -97,6 +97,19 @@ describe('write-reasoning.ts CLI --summary-out / --ci-api-billing gate', () => {
     expect(result.stderr).toMatch(/--ci-api-billing requires an explicit --max-cost/);
   });
 
+  // hemsida-hmf2: justifies riksdag-incremental.ts's own `budget.remaining() <= 0` guard before ever
+  // calling this script — a non-positive --max-cost throws here BEFORE the try/finally that writes
+  // --summary-out, so a caller that invoked this with the shared ledger's exhausted remaining() would
+  // get an uncaught crash (no summary file at all) rather than a clean `budget_exceeded` outcome.
+  it('rejects a non-positive --max-cost, before any summary is written', () => {
+    const runName = setupLinkRun();
+    const { path: summaryOut } = tmpSummaryPath();
+    const result = run(['--run', runName, '--max-cost', '0', '--summary-out', summaryOut]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/--max-cost must be positive/);
+    expect(existsSync(summaryOut)).toBe(false);
+  });
+
   it('writes a complete --summary-out when no job matches the filter (no judge call made)', () => {
     const runName = setupLinkRun();
     const { path: summaryOut } = tmpSummaryPath();
