@@ -33,19 +33,21 @@ export function addDecisions(map: Map<string, string[]>, betId: string, xml: str
  * Whether a betänkande's own XML records an actual Riksdag decision, not merely a planned one.
  * `dokumentstatus`'s `status` field (`Klar`, `planerat`, ...) is not reliable for this (hemsida-itie:
  * it is not one lifecycle per doktyp, and a bet can carry a near-future placeholder `datum` while
- * still `planerat`). The decision itself shows up as a `dokuppgift` entry with `kod` `beslutdatumtid`
- * (the decision date) or `rdbeslut` (the decision text, e.g. "Kammaren biföll utskottets förslag.")
- * and non-empty `text` -- see docs/riksdag-api.md ("dokuppgift.uppgift[] and dokaktivitet.aktivitet[]").
- * Those fields are absent before the chamber has actually voted.
+ * still `planerat`). The decision itself shows up as a `dokuppgift` entry with `kod` `rdbeslut` (the
+ * decision text, e.g. "Kammaren biföll utskottets förslag.") and non-empty `text` -- see
+ * docs/riksdag-api.md ("dokuppgift.uppgift[] and dokaktivitet.aktivitet[]"). `beslutdatumtid` is
+ * deliberately NOT used: a live-cache check (hemsida-itie review round 2) found it can be recorded
+ * days before the actual vote (e.g. HA01AU10, 5 days early; 14 of 1443 cached bets showed this), so
+ * it is not a reliable decided-signal on its own -- only `rdbeslut` is.
  */
-const DECISION_KOD = new Set(['beslutdatumtid', 'rdbeslut']);
-
 export function isBetDecided(xml: string): boolean {
-  if (!/<doktyp>bet<\/doktyp>/.test(xml.slice(0, xml.indexOf('</dokument>')))) return false;
+  const closeIdx = xml.indexOf('</dokument>');
+  if (closeIdx === -1) return false;
+  if (!/<doktyp>bet<\/doktyp>/.test(xml.slice(0, closeIdx))) return false;
   for (const block of xml.split('<uppgift>').slice(1)) {
     const body = block.split('</uppgift>')[0] ?? '';
     const kod = body.match(/<kod>([^<]*)<\/kod>/)?.[1];
-    if (!kod || !DECISION_KOD.has(kod)) continue;
+    if (kod !== 'rdbeslut') continue;
     const text = (body.match(/<text>([^<]*)<\/text>/)?.[1] ?? '').trim();
     if (text !== '') return true;
   }

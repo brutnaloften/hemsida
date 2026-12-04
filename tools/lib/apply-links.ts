@@ -39,15 +39,17 @@
  *    pulls in a deciding betänkande, and a promise whose only evidence works against it stays
  *    `unassessed`;
  *  - the betänkande that decided a linked proposition (from `decidedBy`, derived from the
- *    betänkande's own references, see decided-by.ts) is added as evidence with stage definitive;
- *  - a betänkande only counts as an actual Riksdag decision (the "Riksdagen har fattat beslut i ..."
- *    sentence) when `decidedBets` says so (from `isBetDecided`, decided-by.ts: a real `beslutdatumtid`
- *    or `rdbeslut` dokuppgift field on the betänkande's own XML, not its `dokumentstatus` status
- *    string, which is not reliable for this -- hemsida-itie). `decidedBets` is optional so existing
- *    callers and tests that only pass a pair's `stage: 'definitive'` keep working: when omitted,
- *    every such pair is still assumed decided, as before. The evidence entry for an undecided
- *    betänkande is kept (it genuinely shows the process under way), only the "fattat beslut" claim
- *    is withheld until it is actually true;
+ *    betänkande's own references, see decided-by.ts) is added as evidence with stage definitive --
+ *    but ONLY once `decidedBets` confirms it actually is one (from `isBetDecided`, decided-by.ts: a
+ *    real `rdbeslut` dokuppgift field on the betänkande's own XML, not its `dokumentstatus` status
+ *    string, which is not reliable for this -- hemsida-itie). The same gate applies to any `bet`
+ *    pair staged `definitive` directly, not only ones added via `decidedBy`. A betänkande not yet
+ *    confirmed decided is left out of evidence entirely (not merely kept with the "fattat beslut"
+ *    sentence withheld) -- review round 2 found a bet-only exclusion still let write-reasoning.ts
+ *    default an unjudged `bet` evidence item to stage `definitive` and label it "(beslut)", so the
+ *    only fix that actually closes the hole is to never let the undecided document become evidence
+ *    at all. `decidedBets` is optional so existing callers and tests that only pass a pair's
+ *    `stage: 'definitive'` keep working: when omitted, every such pair is still assumed decided;
  *  - eligible promises are `unassessed` ones (existing Riksdag evidence stays, new documents are merged
  *    in by dok_id; one that already has a dir/sou/ds/prop is treated as curated and skipped) and ones
  *    whose verdict is tagged `assessedBy: 'ai'`, which are recomputed (their Riksdag evidence is
@@ -564,6 +566,17 @@ export function applyLinks(
     return null;
   const otherEvidence = promise.evidence.filter((e) => !isRiksdagEvidence(e));
 
+  // A bet pair staged "definitive" claims an actual Riksdag decision. When `decidedBets` is known,
+  // a bet that is not in it is left out of evidence entirely (not merely out of the decision
+  // sentence): it is not yet real evidence of anything decided, and keeping it would show the site
+  // timeline a step that never happened (hemsida-itie review round 2). `decidedBets` omitted keeps
+  // the old behaviour (every "definitive" bet assumed decided), so unrelated tests are unaffected.
+  const notYetDecidedBet = (doc: StoreDocument, pair: JudgedPair): boolean =>
+    doc.doktyp === 'bet' &&
+    pair.stage === 'definitive' &&
+    decidedBets !== undefined &&
+    !decidedBets.has(doc.dok_id);
+
   const byDoc = new Map<string, { pair: JudgedPair; doc: StoreDocument }>();
   const against = new Map<string, { pair: JudgedPair; doc: StoreDocument }>();
   const rejectedMotions = new Set<string>();
@@ -575,6 +588,7 @@ export function applyLinks(
     const doc = docs.get(pair.document_id);
     if (!doc || !['dir', 'sou', 'ds', 'prop', 'bet'].includes(doc.doktyp) || isSkrivelse(doc))
       continue;
+    if (notYetDecidedBet(doc, pair)) continue;
     if (pair.label === 'contradicts') {
       if (pair.notContradiction || falseContradiction(pair, doc)) {
         rejectedMotions.add(doc.dok_id);
@@ -598,10 +612,9 @@ export function applyLinks(
     for (const betId of deciding) {
       const bet = docs.get(betId);
       if (!bet || bet.doktyp !== 'bet' || byDoc.has(bet.dok_id) || rejected.has(betId)) continue;
-      byDoc.set(bet.dok_id, {
-        pair: { ...pair, document_id: betId, stage: 'definitive' },
-        doc: bet,
-      });
+      const betPair: JudgedPair = { ...pair, document_id: betId, stage: 'definitive' };
+      if (notYetDecidedBet(bet, betPair)) continue;
+      byDoc.set(bet.dok_id, { pair: betPair, doc: bet });
     }
   }
 
@@ -713,12 +726,9 @@ export function applyLinks(
   const value = outcome ? outcome.value : 'in_progress';
   if (rerunAi && sameEvidence && sameSfs && promise.verdict.value === value) return null;
 
-  const decided = entries.filter(
-    (e) =>
-      e.doc.doktyp === 'bet' &&
-      e.pair.stage === 'definitive' &&
-      (decidedBets === undefined || decidedBets.has(e.doc.dok_id)),
-  );
+  // `entries` never contains an undecided "definitive" bet (notYetDecidedBet already excluded it
+  // above), so this is just the already-filtered set.
+  const decided = entries.filter((e) => e.doc.doktyp === 'bet' && e.pair.stage === 'definitive');
   const full = planning.some((e) => e.pair.label === 'match');
   const list = (xs: typeof entries) =>
     xs.map((e) => `${designationOf(e.doc)} (${e.doc.titel})`).join('; ');

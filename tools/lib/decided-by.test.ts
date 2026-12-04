@@ -46,8 +46,10 @@ describe('isBetDecided', () => {
     );
   });
 
-  it('is true once beslutdatumtid is recorded', () => {
-    expect(isBetDecided(bet('', uppgift('beslutdatumtid', '2026-12-16 09:00')))).toBe(true);
+  it('is false even once beslutdatumtid is recorded: it can precede the actual vote', () => {
+    // Seen live (hemsida-itie review round 2): HA01AU10 records beslutdatumtid 5 days before the
+    // vote, and 14 of 1443 cached bets showed the same pattern. Only rdbeslut is trusted.
+    expect(isBetDecided(bet('', uppgift('beslutdatumtid', '2026-12-16 09:00')))).toBe(false);
   });
 
   it('is true once rdbeslut is recorded', () => {
@@ -56,11 +58,15 @@ describe('isBetDecided', () => {
     );
   });
 
-  it('is false for a non-bet document even with decision-shaped fields', () => {
-    const notBet = bet('', uppgift('beslutdatumtid', '2026-12-16')).replace(
+  it('is false for a non-bet document even with a decision-shaped field', () => {
+    const notBet = bet('', uppgift('rdbeslut', 'Kammaren biföll utskottets förslag.')).replace(
       '<doktyp>bet',
       '<doktyp>prop',
     );
     expect(isBetDecided(notBet)).toBe(false);
+  });
+
+  it('is false when the document has no </dokument> closing tag to scope the doktyp check', () => {
+    expect(isBetDecided('<dokumentstatus><dokument><doktyp>bet</doktyp>')).toBe(false);
   });
 });
