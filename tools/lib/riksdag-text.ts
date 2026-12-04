@@ -537,10 +537,12 @@ export interface FetchTextOptions {
    * decision is the one case that does change over time (`tools/lib/decided-by.ts`'s
    * `isUndecidedBet`, hemsida-ber9) — callers that care pass that in, and once a document is no
    * longer flagged it is cached forever again, same as any other document. A refetch that fails
-   * (network error, 404, exhausted 429/5xx retries) or returns a body that does not look like a
-   * complete document (no `</dokument>`) falls back to the existing cached copy instead of
-   * wiping or corrupting it; the next refetch attempt, on a later run, starts from that same
-   * good copy.
+   * (network error, 404, exhausted 429/5xx retries) or returns a body that does not end in
+   * `</dokumentstatus>` (truncated -- `</dokument>` alone is NOT the end of the document: the
+   * `dokaktivitet`, `dokuppgift` and `dokreferens` sections, which carry `rdbeslut` and the
+   * `referens` blocks `propsHandledBy` reads, all come after it) falls back to the existing
+   * cached copy instead of wiping or corrupting it; the next refetch attempt, on a later run,
+   * starts from that same good copy.
    */
   refetchIf?: (dokId: string, cachedXml: string) => boolean;
 }
@@ -595,13 +597,29 @@ export function createTextFetcher(
         continue;
       }
       if (res.ok) {
-        const text = await res.text();
-        // A refetch's response must look like a real, complete document before it replaces a
-        // good cached one -- an empty or truncated 200 (e.g. a flaky response) must not
-        // overwrite otherwise-usable cached text with something isUndecidedBet would also read
-        // as "no decision", masking the real content and making the gap look self-healing when
-        // it is actually silent data loss.
-        if (fallback !== undefined && !text.includes('</dokument>')) return fallback || null;
+        let text: string;
+        try {
+          text = await res.text();
+        } catch (err) {
+          // A body-stream failure mid-read (e.g. the connection drops after headers) is exactly
+          // the kind of truncation the completeness check below exists for; fall back the same
+          // way instead of throwing out of a refetch that found an otherwise-good cached copy.
+          if (fallback !== undefined) return fallback || null;
+          throw err;
+        }
+        // A refetch's response must be a complete document -- NOT just contain `</dokument>`,
+        // which is only the end of the <dokument> section; `dokaktivitet`, `dokuppgift` (which
+        // carries `rdbeslut`) and `dokreferens` (which carries the `referens` blocks
+        // `propsHandledBy` reads) all come after it, so a cut anywhere past `</dokument>` could
+        // still pass that check while dropping real content -- confirmed live: a response
+        // truncated inside `dokreferens`, after `rdbeslut`, would read as decided but with zero
+        // props, and (once written) never get refetched again (`isUndecidedBet` would see the
+        // decision and stop asking). The real end-of-document tag, `</dokumentstatus>`, cannot
+        // appear earlier: embedded HTML in the body is entity-escaped, so nothing inside the
+        // document can fake it.
+        if (fallback !== undefined && !text.trimEnd().endsWith('</dokumentstatus>')) {
+          return fallback || null;
+        }
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, text);
         return text.trim() === '' ? null : text;
