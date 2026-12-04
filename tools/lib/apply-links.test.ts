@@ -252,6 +252,38 @@ describe('applyLinks', () => {
     );
   });
 
+  it('excludes an undecided bet staged "preparatory" too, not only "definitive" (hemsida-itie round 3)', () => {
+    // A `preparatory` stage is the judge's own label for a planned bet with no vote outcome yet,
+    // so it is exactly as capable of being undecided as a `definitive` one; the exclusion must not
+    // be scoped to `stage === 'definitive'` only.
+    const notDecided = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'preparatory' })],
+      docs,
+      '2026-11-10',
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      new Set(), // decidedBets: nothing confirmed decided
+    )!;
+    expect(notDecided.evidence.map((e) => e.kind)).toEqual(['prop']);
+    expect(notDecided.evidence.some((e) => (e as { dok_id?: string }).dok_id === 'B1')).toBe(false);
+
+    const decided = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'preparatory' })],
+      docs,
+      '2026-11-10',
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      new Set(['B1']),
+    )!;
+    expect(decided.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+  });
+
   it('also excludes an undecided deciding betänkande added via decidedBy', () => {
     const notDecided = applyLinks(
       base,

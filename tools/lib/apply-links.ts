@@ -43,13 +43,19 @@
  *    but ONLY once `decidedBets` confirms it actually is one (from `isBetDecided`, decided-by.ts: a
  *    real `rdbeslut` dokuppgift field on the betänkande's own XML, not its `dokumentstatus` status
  *    string, which is not reliable for this -- hemsida-itie). The same gate applies to any `bet`
- *    pair staged `definitive` directly, not only ones added via `decidedBy`. A betänkande not yet
- *    confirmed decided is left out of evidence entirely (not merely kept with the "fattat beslut"
- *    sentence withheld) -- review round 2 found a bet-only exclusion still let write-reasoning.ts
- *    default an unjudged `bet` evidence item to stage `definitive` and label it "(beslut)", so the
- *    only fix that actually closes the hole is to never let the undecided document become evidence
- *    at all. `decidedBets` is optional so existing callers and tests that only pass a pair's
- *    `stage: 'definitive'` keep working: when omitted, every such pair is still assumed decided;
+ *    pair, whatever its label or STAGE -- not just ones added via `decidedBy`, and not just ones
+ *    staged `definitive`: a `bet` pair staged `preparatory` is the judge's label for a planned bet
+ *    with no vote outcome yet, so it is exactly as capable of being an undecided bet as a
+ *    `definitive` one, and there is no "pending" evidence kind in the data model to tell an
+ *    undecided `bet` apart from a decided one once it is in `evidence[]` (any `bet` reads as "the
+ *    Riksdag decided this"). A betänkande not yet confirmed decided is left out of evidence
+ *    entirely (not merely kept with the "fattat beslut" sentence withheld) -- review round 2 found
+ *    a bet-only, stage-blind exclusion still let write-reasoning.ts default an unjudged `bet`
+ *    evidence item to stage `definitive` and label it "(beslut)"; round 3 found that gating only
+ *    `stage === 'definitive'` left a `preparatory`-staged undecided bet through the same hole. Only
+ *    excluding the whole document, regardless of stage, actually closes it. `decidedBets` is
+ *    optional so existing callers and tests that only pass a pair's `stage` keep working: when
+ *    omitted, every `bet` pair is still assumed decided;
  *  - eligible promises are `unassessed` ones (existing Riksdag evidence stays, new documents are merged
  *    in by dok_id; one that already has a dir/sou/ds/prop is treated as curated and skipped) and ones
  *    whose verdict is tagged `assessedBy: 'ai'`, which are recomputed (their Riksdag evidence is
@@ -566,16 +572,18 @@ export function applyLinks(
     return null;
   const otherEvidence = promise.evidence.filter((e) => !isRiksdagEvidence(e));
 
-  // A bet pair staged "definitive" claims an actual Riksdag decision. When `decidedBets` is known,
-  // a bet that is not in it is left out of evidence entirely (not merely out of the decision
-  // sentence): it is not yet real evidence of anything decided, and keeping it would show the site
-  // timeline a step that never happened (hemsida-itie review round 2). `decidedBets` omitted keeps
-  // the old behaviour (every "definitive" bet assumed decided), so unrelated tests are unaffected.
-  const notYetDecidedBet = (doc: StoreDocument, pair: JudgedPair): boolean =>
-    doc.doktyp === 'bet' &&
-    pair.stage === 'definitive' &&
-    decidedBets !== undefined &&
-    !decidedBets.has(doc.dok_id);
+  // A `bet` evidence entry inherently means a decision (docs/data-model.md): there is no "pending"
+  // evidence kind, so any betänkande kept as evidence reads as "the Riksdag decided this". When
+  // `decidedBets` is known, a bet not in it is left out of evidence entirely -- whatever stage the
+  // judge gave the pair. `preparatory` is NOT exempt: it is the judge's label for a planned bet with
+  // no vote outcome yet, so a `preparatory` pair is exactly as capable of being an undecided bet as a
+  // `definitive` one (hemsida-itie review round 3 -- round 2 wrongly gated on `stage === 'definitive'`
+  // only, which left a `preparatory`-staged undecided bet in evidence, and from there
+  // `write-reasoning.ts` defaults any unjudged `bet` evidence item to "(beslut)" regardless of the
+  // committed pair's own stage). `decidedBets` omitted keeps the old behaviour (every bet assumed
+  // decided), so unrelated tests are unaffected.
+  const notYetDecidedBet = (doc: StoreDocument): boolean =>
+    doc.doktyp === 'bet' && decidedBets !== undefined && !decidedBets.has(doc.dok_id);
 
   const byDoc = new Map<string, { pair: JudgedPair; doc: StoreDocument }>();
   const against = new Map<string, { pair: JudgedPair; doc: StoreDocument }>();
@@ -588,7 +596,7 @@ export function applyLinks(
     const doc = docs.get(pair.document_id);
     if (!doc || !['dir', 'sou', 'ds', 'prop', 'bet'].includes(doc.doktyp) || isSkrivelse(doc))
       continue;
-    if (notYetDecidedBet(doc, pair)) continue;
+    if (notYetDecidedBet(doc)) continue;
     if (pair.label === 'contradicts') {
       if (pair.notContradiction || falseContradiction(pair, doc)) {
         rejectedMotions.add(doc.dok_id);
@@ -612,9 +620,11 @@ export function applyLinks(
     for (const betId of deciding) {
       const bet = docs.get(betId);
       if (!bet || bet.doktyp !== 'bet' || byDoc.has(bet.dok_id) || rejected.has(betId)) continue;
-      const betPair: JudgedPair = { ...pair, document_id: betId, stage: 'definitive' };
-      if (notYetDecidedBet(bet, betPair)) continue;
-      byDoc.set(bet.dok_id, { pair: betPair, doc: bet });
+      if (notYetDecidedBet(bet)) continue;
+      byDoc.set(bet.dok_id, {
+        pair: { ...pair, document_id: betId, stage: 'definitive' },
+        doc: bet,
+      });
     }
   }
 
@@ -726,8 +736,8 @@ export function applyLinks(
   const value = outcome ? outcome.value : 'in_progress';
   if (rerunAi && sameEvidence && sameSfs && promise.verdict.value === value) return null;
 
-  // `entries` never contains an undecided "definitive" bet (notYetDecidedBet already excluded it
-  // above), so this is just the already-filtered set.
+  // `entries` never contains an undecided bet at all (notYetDecidedBet already excluded it above,
+  // whatever its stage), so this is just the subset of it staged "definitive".
   const decided = entries.filter((e) => e.doc.doktyp === 'bet' && e.pair.stage === 'definitive');
   const full = planning.some((e) => e.pair.label === 'match');
   const list = (xs: typeof entries) =>
