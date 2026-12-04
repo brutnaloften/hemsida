@@ -589,7 +589,28 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
   it('rejects a malformed api response as InvalidReasoningOutput', () => {
     expect(() =>
       parseApiReasoning(
+        {
+          content: [{ type: 'tool_use', name: 'reasoning', input: { reasoning: 'x' } }],
+          usage: { input_tokens: 1, output_tokens: 1 },
+        },
+        'claude-sonnet-5-5',
+      ),
+    ).toThrow(InvalidReasoningOutput);
+  });
+
+  it('raises a clear InvalidReasoningOutput when the model replies without calling the reasoning tool (tool_choice is auto)', () => {
+    expect(() =>
+      parseApiReasoning(
         { content: [], usage: { input_tokens: 1, output_tokens: 1 } },
+        'claude-sonnet-5-5',
+      ),
+    ).toThrow(/did not call the `reasoning` tool/);
+    expect(() =>
+      parseApiReasoning(
+        {
+          content: [{ type: 'text' }],
+          usage: { input_tokens: 1, output_tokens: 1 },
+        },
         'claude-sonnet-5-5',
       ),
     ).toThrow(InvalidReasoningOutput);
@@ -611,6 +632,36 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
     const res = await judge.write('prompt', 'instructions');
     expect(res.reasoning).toBe(okText);
     expect(res.cost_usd).toBeCloseTo((10 * 0.1 + 5 * 0.5) / 1e6);
+  });
+
+  it('createApiReasoningJudge uses tool_choice auto with a strict tool and instructs the model to always call it', async () => {
+    let capturedRequest: Record<string, unknown> | undefined;
+    const create = async (req: Record<string, unknown>) => {
+      capturedRequest = req;
+      return {
+        content: [{ type: 'tool_use', name: 'reasoning', input: { reasoning: okText } }],
+        usage: { input_tokens: 1, output_tokens: 1 },
+      };
+    };
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiReasoningJudge('claude-haiku-5-5', stub);
+    await judge.write('prompt', 'instructions');
+    expect(capturedRequest?.tool_choice).toEqual({ type: 'auto' });
+    const tools = capturedRequest?.tools as Array<{ name: string; strict?: boolean }>;
+    expect(tools[0]?.strict).toBe(true);
+    expect(capturedRequest?.system).toMatch(/always call/i);
+  });
+
+  it('createApiReasoningJudge raises a clear error when the model does not call the reasoning tool', async () => {
+    const create = async () => ({
+      content: [{ type: 'text', text: 'I am not calling a tool.' }],
+      usage: { input_tokens: 1, output_tokens: 1 },
+    });
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiReasoningJudge('claude-haiku-5-5', stub);
+    await expect(judge.write('prompt', 'instructions')).rejects.toThrow(
+      /did not call the `reasoning` tool/,
+    );
   });
 
   it('reasoningKey keeps the exact pre-hemsida-4np.21.6 formula for the claude kind, so existing cache entries and pins stay valid', () => {

@@ -300,19 +300,31 @@ describe('schema and claude parsing', () => {
   it('rejects a malformed api response', () => {
     expect(() =>
       parseApiCoverage(
-        { content: [], usage: { input_tokens: 1, output_tokens: 1 } },
-        'claude-sonnet-5-5',
-      ),
-    ).toThrow(/no valid coverage judgement/);
-    expect(() =>
-      parseApiCoverage(
         {
           content: [{ type: 'tool_use', name: 'coverage', input: { coverage: 'maybe' } }],
           usage: { input_tokens: 1, output_tokens: 1 },
         },
         'claude-sonnet-5-5',
       ),
-    ).toThrow();
+    ).toThrow(/no valid coverage judgement/);
+  });
+
+  it('raises a clear error when the model replies without calling the coverage tool (tool_choice is auto)', () => {
+    expect(() =>
+      parseApiCoverage(
+        { content: [], usage: { input_tokens: 1, output_tokens: 1 } },
+        'claude-sonnet-5-5',
+      ),
+    ).toThrow(/did not call the `coverage` tool/);
+    expect(() =>
+      parseApiCoverage(
+        {
+          content: [{ type: 'text' }],
+          usage: { input_tokens: 1, output_tokens: 1 },
+        },
+        'claude-sonnet-5-5',
+      ),
+    ).toThrow(/did not call the `coverage` tool/);
   });
 
   it('createApiCoverageJudge uses a stubbed client, parses tool output and reports real cost', async () => {
@@ -332,6 +344,36 @@ describe('schema and claude parsing', () => {
     expect(res.coverage).toEqual(ok);
     expect(res.tokens).toBe(15);
     expect(res.cost_usd).toBeCloseTo((10 * 0.1 + 5 * 0.5) / 1e6);
+  });
+
+  it('createApiCoverageJudge uses tool_choice auto with a strict tool and instructs the model to always call it', async () => {
+    let capturedRequest: Record<string, unknown> | undefined;
+    const create = async (req: Record<string, unknown>) => {
+      capturedRequest = req;
+      return {
+        content: [{ type: 'tool_use', name: 'coverage', input: ok }],
+        usage: { input_tokens: 1, output_tokens: 1 },
+      };
+    };
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiCoverageJudge('claude-haiku-5-5', stub);
+    await judge.judge('prompt', 'instructions');
+    expect(capturedRequest?.tool_choice).toEqual({ type: 'auto' });
+    const tools = capturedRequest?.tools as Array<{ name: string; strict?: boolean }>;
+    expect(tools[0]?.strict).toBe(true);
+    expect(capturedRequest?.system).toMatch(/always call/i);
+  });
+
+  it('createApiCoverageJudge raises a clear error when the model does not call the coverage tool', async () => {
+    const create = async () => ({
+      content: [{ type: 'text', text: 'I am not calling a tool.' }],
+      usage: { input_tokens: 1, output_tokens: 1 },
+    });
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiCoverageJudge('claude-haiku-5-5', stub);
+    await expect(judge.judge('prompt', 'instructions')).rejects.toThrow(
+      /did not call the `coverage` tool/,
+    );
   });
 });
 

@@ -146,7 +146,12 @@ export function createClaudeJudge(model: string): Judge {
   };
 }
 
-/** Pull the judgement out of a Messages API response that was forced to call the `judgement` tool. */
+/**
+ * Pull the judgement out of a Messages API response. `tool_choice` is `auto` (forcing a tool call is no
+ * longer supported on current models), so the model is not guaranteed to call `judgement` — the prompt
+ * instructs it to, but a response with no matching `tool_use` block is possible and must fail clearly
+ * rather than parse `undefined` into a confusing zod error.
+ */
 export function parseApiJudgement(
   message: {
     content: Array<{ type: string; name?: string; input?: unknown }>;
@@ -160,7 +165,12 @@ export function parseApiJudgement(
   model?: string,
 ): JudgeResult {
   const block = message.content.find((b) => b.type === 'tool_use' && b.name === 'judgement');
-  const parsed = judgementSchema.safeParse(block?.input);
+  if (!block) {
+    throw new Error(
+      'api: the model did not call the `judgement` tool (no matching tool_use block in the response)',
+    );
+  }
+  const parsed = judgementSchema.safeParse(block.input);
   if (!parsed.success) {
     throw new Error(`api: no valid judgement in the response: ${parsed.error.message}`);
   }
@@ -190,15 +200,16 @@ export function createApiJudge(model: string, client?: Anthropic): Judge {
       const response = await (client ??= createClient()).messages.create({
         model,
         max_tokens: 1024,
-        system: input.instructions,
+        system: `${input.instructions}\n\nAlways call the \`judgement\` tool with your answer; never reply with plain text.`,
         tools: [
           {
             name: 'judgement',
             description: 'Record the judgement of this promise/document pair.',
             input_schema: JUDGEMENT_JSON_SCHEMA as unknown as Anthropic.Tool.InputSchema,
+            strict: true,
           },
         ],
-        tool_choice: { type: 'tool', name: 'judgement' },
+        tool_choice: { type: 'auto' },
         messages: [
           {
             role: 'user',
