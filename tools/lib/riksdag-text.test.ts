@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -147,6 +147,154 @@ describe('createTextFetcher', () => {
     });
     expect(await fetcher('NOPE')).toBeNull();
     await expect(fetcher('../x')).rejects.toThrow('Bad dok_id');
+  });
+
+  it('refetches a cached document when refetchIf says so (hemsida-ber9), then updates the cache', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const calls: string[] = [];
+    let refetchIfCalls = 0;
+    const fetcher = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async (url: string) => {
+        calls.push(url);
+        return ok(
+          '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id><rdbeslut/></dokument></dokumentstatus>',
+        );
+      }) as unknown as typeof fetch,
+      refetchIf: (dokId, cachedXml) => {
+        refetchIfCalls++;
+        expect(dokId).toBe('HB01UU1');
+        expect(cachedXml).toBe('<planned/>');
+        return true;
+      },
+    });
+    writeFileSync(join(dir, 'HB01UU1.xml'), '<planned/>');
+    const decided =
+      '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id><rdbeslut/></dokument></dokumentstatus>';
+    expect(await fetcher('HB01UU1')).toBe(decided);
+    expect(calls).toEqual(['https://data.riksdagen.se/dokument/HB01UU1.text']);
+    expect(refetchIfCalls).toBe(1);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(decided);
+  });
+
+  it('leaves a cached document alone when refetchIf says it is not stale', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const calls: string[] = [];
+    const fetcher = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async (url: string) => {
+        calls.push(url);
+        return ok('<x/>');
+      }) as unknown as typeof fetch,
+      refetchIf: () => false,
+    });
+    writeFileSync(join(dir, 'HB01UU1.xml'), '<decided/>');
+    expect(await fetcher('HB01UU1')).toBe('<decided/>');
+    expect(calls).toEqual([]);
+  });
+
+  it('keeps the good cached copy when a refetch comes back empty or malformed', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const good = '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id></dokument></dokumentstatus>';
+    for (const broken of ['', 'not xml at all']) {
+      writeFileSync(join(dir, 'HB01UU1.xml'), good);
+      const fetcher = createTextFetcher({
+        cacheDir: dir,
+        sleep: async () => undefined,
+        fetch: (async () => ok(broken)) as unknown as typeof fetch,
+        refetchIf: () => true,
+      });
+      expect(await fetcher('HB01UU1')).toBe(good);
+      expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(good);
+    }
+  });
+
+  it('writes a refetch result that looks like a real document, even over the old cache', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const good = '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id></dokument></dokumentstatus>';
+    const decided =
+      '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id><rdbeslut/></dokument></dokumentstatus>';
+    writeFileSync(join(dir, 'HB01UU1.xml'), good);
+    const fetcher = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async () => ok(decided)) as unknown as typeof fetch,
+      refetchIf: () => true,
+    });
+    expect(await fetcher('HB01UU1')).toBe(decided);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(decided);
+  });
+
+  it('keeps the good cached copy when a refetch fails (404 or exhausted 5xx retries)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const good = '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id></dokument></dokumentstatus>';
+
+    writeFileSync(join(dir, 'HB01UU1.xml'), good);
+    const notFound = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async () => new Response('', { status: 404 })) as unknown as typeof fetch,
+      refetchIf: () => true,
+    });
+    expect(await notFound('HB01UU1')).toBe(good);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(good);
+
+    writeFileSync(join(dir, 'HB01UU1.xml'), good);
+    const serverError = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async () => new Response('', { status: 503 })) as unknown as typeof fetch,
+      refetchIf: () => true,
+    });
+    expect(await serverError('HB01UU1')).toBe(good);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(good);
+  });
+
+  it('keeps the good cached copy when a refetch fails after exhausted network-error retries', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const good = '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id></dokument></dokumentstatus>';
+    writeFileSync(join(dir, 'HB01UU1.xml'), good);
+    const fetcher = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async () => {
+        throw new Error('ECONNRESET');
+      }) as unknown as typeof fetch,
+      refetchIf: () => true,
+    });
+    expect(await fetcher('HB01UU1')).toBe(good);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(good);
+  });
+
+  it('rejects a refetch truncated inside dokreferens, after rdbeslut but mid-props (hemsida-ber9 round 2)', async () => {
+    // `</dokument>` alone is not the end of the document: dokaktivitet, dokuppgift (which carries
+    // rdbeslut) and dokreferens (which carries the referens blocks propsHandledBy reads) all come
+    // after it. A response cut inside dokreferens, after rdbeslut was already written, would
+    // otherwise read as decided but with zero props -- and, once written, never get refetched
+    // again, since isUndecidedBet would see the decision and stop asking.
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const good =
+      '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id></dokument>' +
+      '<dokuppgift><uppgift><kod>rdbeslut</kod><text>beslut</text></uppgift></dokuppgift>' +
+      '<dokreferens><referens><referenstyp>behandlar</referenstyp><ref_dok_id>P1</ref_dok_id>' +
+      '<ref_dok_typ>prop</ref_dok_typ></referens></dokreferens></dokumentstatus>';
+    const truncated =
+      '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id></dokument>' +
+      '<dokuppgift><uppgift><kod>rdbeslut</kod><text>beslut</text></uppgift></dokuppgift>' +
+      '<dokreferens><referens><referenstyp>behandlar</referenstyp><ref_dok_id>P1</ref_dok_id>';
+    expect(truncated.includes('</dokument>')).toBe(true);
+    expect(truncated.trimEnd().endsWith('</dokumentstatus>')).toBe(false);
+    writeFileSync(join(dir, 'HB01UU1.xml'), good);
+    const fetcher = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async () => ok(truncated)) as unknown as typeof fetch,
+      refetchIf: () => true,
+    });
+    expect(await fetcher('HB01UU1')).toBe(good);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(good);
   });
 });
 

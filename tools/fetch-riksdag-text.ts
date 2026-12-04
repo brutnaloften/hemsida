@@ -4,14 +4,18 @@
  *     [--limit N] [--store <riksdag-store.json>] [--cache tools/out/riksdag-text] [--out tools/out/riksdag-text-stats.json]
  *
  * Sequential at 1 request per second (see createTextFetcher); documents already in the cache are not fetched
- * again, so an interrupted run resumes where it stopped. Writes one stats row per document (raw bytes, plain-text
- * characters, estimated tokens at 3 characters per token) so the cost of reading the corpus can be estimated.
- * Nothing but the stats file is derived from the text, and none of it is committed.
+ * again -- EXCEPT a betänkande not yet known to have a recorded decision (`isUndecidedBet`, hemsida-ber9),
+ * which is refetched every run until the decision is recorded (then, like any other document, cached
+ * forever: a decision is permanent). An interrupted run resumes where it stopped. Writes one stats row per
+ * document (raw bytes, plain-text characters, estimated tokens at 3 characters per token) so the cost of
+ * reading the corpus can be estimated. Nothing but the stats file is derived from the text, and none of it
+ * is committed.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { isUndecidedBet } from './lib/decided-by.ts';
 import { createTextFetcher, parseRiksdagText } from './lib/riksdag-text.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,7 +38,10 @@ let docs = Object.values(store.documents).filter((d) => types.has(d.doktyp));
 if (values.limit) docs = docs.slice(0, Number(values.limit));
 
 const CHARS_PER_TOKEN = 3;
-const fetchText = createTextFetcher({ cacheDir: resolve(values.cache!) });
+const fetchText = createTextFetcher({
+  cacheDir: resolve(values.cache!),
+  refetchIf: (_dokId, cachedXml) => isUndecidedBet(cachedXml),
+});
 interface Row {
   dok_id: string;
   doktyp: string;

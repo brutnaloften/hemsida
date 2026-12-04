@@ -529,12 +529,29 @@ export interface FetchTextOptions {
   minIntervalMs?: number;
   userAgent?: string;
   baseUrl?: string;
+  /**
+   * Called with a document's already-cached XML before it is used from the cache; a `true`
+   * bypasses the cache and refetches from data.riksdagen.se instead (still subject to the same
+   * rate limit and retry behaviour as an uncached fetch). For most documents the cached text
+   * never changes, so this is normally omitted; a betänkande not yet known to have a recorded
+   * decision is the one case that does change over time (`tools/lib/decided-by.ts`'s
+   * `isUndecidedBet`, hemsida-ber9) — callers that care pass that in, and once a document is no
+   * longer flagged it is cached forever again, same as any other document. A refetch that fails
+   * (network error, 404, exhausted 429/5xx retries) or returns a body that does not end in
+   * `</dokumentstatus>` (truncated -- `</dokument>` alone is NOT the end of the document: the
+   * `dokaktivitet`, `dokuppgift` and `dokreferens` sections, which carry `rdbeslut` and the
+   * `referens` blocks `propsHandledBy` reads, all come after it) falls back to the existing
+   * cached copy instead of wiping or corrupting it; the next refetch attempt, on a later run,
+   * starts from that same good copy.
+   */
+  refetchIf?: (dokId: string, cachedXml: string) => boolean;
 }
 
 /**
  * Fetches `<dok_id>.text` into the cache (gitignored `tools/out/riksdag-text/`) unless
- * already there. Requests are spaced `minIntervalMs` apart (default 1000), retried on
- * 429/5xx. Returns the raw response, or null when the document has no text (404/empty).
+ * already there (or `refetchIf` says the cached copy is stale). Requests are spaced
+ * `minIntervalMs` apart (default 1000), retried on 429/5xx. Returns the raw response, or null
+ * when the document has no text (404/empty).
  */
 export function createTextFetcher(
   options: FetchTextOptions,
@@ -549,7 +566,16 @@ export function createTextFetcher(
   return async (dokId) => {
     if (!/^[\p{L}\p{N}_-]+$/u.test(dokId)) throw new Error(`Bad dok_id: ${dokId}`);
     const file = resolve(options.cacheDir, `${dokId}.xml`);
-    if (existsSync(file)) return readFileSync(file, 'utf8') || null;
+    // Set only when refetchIf asked for a refetch of an existing, good cache entry: a refetch
+    // that fails or comes back broken falls back to this instead of wiping or erroring out, so a
+    // transient hiccup refetching one already-cached document never loses or corrupts it (it is
+    // simply tried again on a later run, when refetchIf asks again).
+    let fallback: string | undefined;
+    if (existsSync(file)) {
+      const cached = readFileSync(file, 'utf8');
+      if (!options.refetchIf?.(dokId, cached)) return cached || null;
+      fallback = cached;
+    }
 
     let delay = 1000;
     for (let attempt = 0; ; attempt++) {
@@ -562,24 +588,53 @@ export function createTextFetcher(
           headers: { 'User-Agent': ua },
         });
       } catch (err) {
-        if (attempt >= 2) throw err;
+        if (attempt >= 2) {
+          if (fallback !== undefined) return fallback || null;
+          throw err;
+        }
         await sleep(delay);
         delay *= 2;
         continue;
       }
       if (res.ok) {
-        const text = await res.text();
+        let text: string;
+        try {
+          text = await res.text();
+        } catch (err) {
+          // A body-stream failure mid-read (e.g. the connection drops after headers) is exactly
+          // the kind of truncation the completeness check below exists for; fall back the same
+          // way instead of throwing out of a refetch that found an otherwise-good cached copy.
+          if (fallback !== undefined) return fallback || null;
+          throw err;
+        }
+        // A refetch's response must be a complete document -- NOT just contain `</dokument>`,
+        // which is only the end of the <dokument> section; `dokaktivitet`, `dokuppgift` (which
+        // carries `rdbeslut`) and `dokreferens` (which carries the `referens` blocks
+        // `propsHandledBy` reads) all come after it, so a cut anywhere past `</dokument>` could
+        // still pass that check while dropping real content -- confirmed live: a response
+        // truncated inside `dokreferens`, after `rdbeslut`, would read as decided but with zero
+        // props, and (once written) never get refetched again (`isUndecidedBet` would see the
+        // decision and stop asking). The real end-of-document tag, `</dokumentstatus>`, cannot
+        // appear earlier: embedded HTML in the body is entity-escaped, so nothing inside the
+        // document can fake it.
+        if (fallback !== undefined && !text.trimEnd().endsWith('</dokumentstatus>')) {
+          return fallback || null;
+        }
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, text);
         return text.trim() === '' ? null : text;
       }
       await res.body?.cancel().catch(() => undefined);
-      if (res.status === 404) return null;
+      if (res.status === 404) {
+        if (fallback !== undefined) return fallback || null;
+        return null;
+      }
       if (attempt < 2 && (res.status === 429 || res.status >= 500)) {
         await sleep(delay);
         delay *= 2;
         continue;
       }
+      if (fallback !== undefined) return fallback || null;
       throw new Error(`HTTP ${res.status} for ${dokId}.text`);
     }
   };
