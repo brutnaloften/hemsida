@@ -7,6 +7,7 @@ import {
   addDays,
   emptyStore,
   ingestDoktyp,
+  isNotYetDecided,
   loadStore,
   saveStore,
   snippetOf,
@@ -137,6 +138,40 @@ describe('ingestDoktyp', () => {
     expect(store.cursors.bet).toBe('2026-06-01');
   });
 
+  it('skips a bet whose status is "planerat" (not yet decided) instead of storing it', async () => {
+    const store = emptyStore('2022-2026');
+    const s = await ingestDoktyp(store, 'bet', {
+      ...base,
+      list: fakeApi([
+        doc('A', '2026-04-23', { status: 'planerat' }),
+        doc('B', '2026-04-24', { status: 'Klar' }),
+      ]),
+    });
+    expect(s).toMatchObject({ added: 1, skipped: 1 });
+    expect(store.documents.A).toBeUndefined();
+    expect(store.documents.B).toBeDefined();
+    // Only the decided document's date advances the cursor, so a later run re-checks
+    // the planned one once it clears the lookback window and may have been decided by then.
+    expect(store.cursors.bet).toBe('2026-04-24');
+  });
+
+  it('re-checks a document that is no longer "planerat" on a later run', async () => {
+    const store = emptyStore('2022-2026');
+    await ingestDoktyp(store, 'bet', {
+      ...base,
+      list: fakeApi([doc('A', '2026-04-23', { status: 'planerat' })]),
+    });
+    expect(store.documents.A).toBeUndefined();
+    expect(store.cursors.bet).toBeUndefined();
+
+    const s = await ingestDoktyp(store, 'bet', {
+      ...base,
+      list: fakeApi([doc('A', '2026-04-23', { status: 'Klar' })]),
+    });
+    expect(s).toMatchObject({ added: 1, skipped: 0 });
+    expect(store.documents.A!.datum).toBe('2026-04-23');
+  });
+
   it('an explicit from overrides the cursor', async () => {
     const calls: ListDocumentsParams[] = [];
     const store = emptyStore('2022-2026');
@@ -148,6 +183,20 @@ describe('ingestDoktyp', () => {
       list: fakeApi([], calls),
     });
     expect(calls[0]).toMatchObject({ from: '2023-01-01', tom: '2023-01-31' });
+  });
+});
+
+describe('isNotYetDecided', () => {
+  it('matches "planerat" case- and whitespace-insensitively', () => {
+    expect(isNotYetDecided('planerat')).toBe(true);
+    expect(isNotYetDecided('Planerat')).toBe(true);
+    expect(isNotYetDecided(' planerat ')).toBe(true);
+  });
+
+  it('does not match other statuses', () => {
+    expect(isNotYetDecided('Klar')).toBe(false);
+    expect(isNotYetDecided('Webbpublicering')).toBe(false);
+    expect(isNotYetDecided('')).toBe(false);
   });
 });
 
