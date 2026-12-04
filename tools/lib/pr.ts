@@ -22,9 +22,13 @@ export function gitAt(cwd: string, ...args: string[]): string {
   // Use execFileSync with an array — no shell, so arbitrary content in
   // args (commit messages, file paths) cannot be interpreted as shell
   // syntax. Don't switch to execSync with string interpolation.
+  // HUSKY=0 (husky's documented CI opt-out) skips .husky/* hooks: a `checkout` here can otherwise
+  // fire post-checkout, which shells out to the `bd` binary -- not installed in the CI runner that
+  // runs this pipeline, so the hook (and then this git call) would fail there.
   return execFileSync('git', args, {
     cwd,
     encoding: 'utf-8',
+    env: { ...process.env, HUSKY: '0' },
   }).trim();
 }
 
