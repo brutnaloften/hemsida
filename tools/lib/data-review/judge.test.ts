@@ -43,17 +43,20 @@ function contextInput(over: Partial<BuildReviewContextInput> = {}) {
   });
 }
 
-const hardFinding: Finding = {
-  category: 'planned_not_decided',
-  severity: 'hard',
+// Not typed as the broad `Finding` (which includes `attention`): these two feed
+// `finalizeJudgement`, whose `findings` is the narrower hard/minor-only shape the model's own
+// tool schema reports (see judge.ts's module comment on why `attention` never reaches the model).
+const hardFinding = {
+  category: 'planned_not_decided' as const,
+  severity: 'hard' as const,
   detail: 'not decided',
 };
+const minorFinding = { category: 'minor' as const, severity: 'minor' as const, detail: 'typo' };
 const attentionFinding: Finding = {
   category: 'date_inconsistency',
   severity: 'attention',
   detail: 'odd date',
 };
-const minorFinding: Finding = { category: 'minor', severity: 'minor', detail: 'typo' };
 
 describe('decisionFor / finalizeJudgement', () => {
   it('is defensible when there are no findings', () => {
@@ -68,8 +71,12 @@ describe('decisionFor / finalizeJudgement', () => {
     expect(decisionFor([hardFinding])).toBe('indefensible');
   });
 
-  it('is indefensible with a confirmed attention finding', () => {
-    expect(decisionFor([attentionFinding])).toBe('indefensible');
+  // `attention` never reaches `decisionFor` from the model (its own tool schema only offers
+  // `hard`/`minor`, see judge.ts's module comment) — confirming a preflight `attention` finding
+  // means re-reporting it as `hard`, which the previous test already covers. A bare `attention`
+  // finding (e.g. from a different caller) is treated like `minor`: not itself indefensible.
+  it('does not flip on a bare attention finding (not a severity the model’s own schema reports)', () => {
+    expect(decisionFor([attentionFinding])).toBe('defensible');
   });
 
   it('downgrades a low-confidence defensible decision to indefensible', () => {

@@ -7,16 +7,23 @@
  * a strict tool schema, an explicit system-prompt instruction to always call it, and parses the
  * named `tool_use` block rather than assuming one exists.
  *
- * Output shape and the `decision` rule. The model reports `findings` (the shared `Finding[]`
- * from `./types.ts`, D-4) and an overall `confidence`, never a `decision` — `decision` is always
- * COMPUTED here, never taken from the model, so a model that is unsure of its own meta-judgement
- * cannot override the deterministic rule: a file is `indefensible` iff at least one finding is
- * `severity: 'hard'` or `severity: 'attention'` (an `attention` finding in the model's OWN output
- * means the model is re-reporting and thereby confirming a suspicion — see `./checks.ts`'s header
- * comment on what `attention` means at the preflight layer; `minor` findings never flip the
- * decision). A `defensible` decision at `confidence: 'low'` is then itself downgraded to
- * `indefensible` (`finalizeJudgement` below) — the project's "prefer unassessed over a guess" rule
- * (AGENTS.md) applies to the reviewer's own uncertainty just as much as to a verdict.
+ * Output shape and the `decision` rule. The model reports `findings` and an overall `confidence`,
+ * never a `decision` — `decision` is always COMPUTED here, never taken from the model, so a model
+ * that is unsure of its own meta-judgement cannot override the deterministic rule: a file is
+ * `indefensible` iff at least one finding is `severity: 'hard'`; `minor` findings never flip the
+ * decision. The model's OWN tool schema (`judgeFindingSchema` / `FILE_JUDGEMENT_JSON_SCHEMA` below)
+ * therefore only offers `hard` and `minor`, never `attention`: `attention` is a preflight-only
+ * concept (`./checks.ts`'s header comment) meaning "the billed judge must confirm or clear this
+ * against the full text" — once the judge itself has looked, there is no third state left to
+ * report. Confirming a preflight `attention` finding as real means re-reporting it here with
+ * `severity: 'hard'`; dismissing one means leaving it out of `findings` and saying why in
+ * `summary_en`. (Code review round 1 on this bead caught a mismatch here: the prompt told the
+ * model `attention` alone would not revert the file, while `decisionFor` reverted on `attention`
+ * unconditionally — removing `attention` from the model-facing schema entirely closes that gap
+ * instead of just reconciling the wording.) A `defensible` decision at `confidence: 'low'` is then
+ * itself downgraded to `indefensible` (`finalizeJudgement` below) — the project's "prefer
+ * unassessed over a guess" rule (AGENTS.md) applies to the reviewer's own uncertainty just as much
+ * as to a verdict.
  *
  * Billing and the budget (contrast hemsida-oc1c). A Messages API reply with no `judgement`-tool
  * `tool_use` block, or one whose `input` fails validation, is STILL billed for its real token
@@ -36,9 +43,18 @@ import { JudgeError, isTransientJudgeError } from '../link/judge.ts';
 import type { ClaudeJudgeResult } from '../link/judge.ts';
 import { renderReviewContext, type ReviewContext } from './context.ts';
 import { REVIEW_TEMPLATE_VERSION } from './prompt.ts';
-import { findingSchema, FINDING_JSON_SCHEMA, type Finding } from './types.ts';
+import { findingCategorySchema, FINDING_CATEGORIES, type Finding } from './types.ts';
 
 export { isTransientJudgeError };
+
+/** Default model for the billed judge (design): a different model from the claude-sonnet-5-5 that
+ * wrote the evidence and reasoning, for independence. Confirmed/changed by hemsida-bss6.7. */
+export const DEFAULT_REVIEW_MODEL = 'claude-opus-5-5';
+
+/** Max output tokens on the `api` path's Messages API call; `estimateReviewCostUsd` defaults its
+ * output-token estimate to this, so the "conservative" budget estimate cannot run below the real
+ * worst case the call itself allows. */
+export const API_MAX_OUTPUT_TOKENS = 2048;
 
 export const REVIEW_CONFIDENCES = ['high', 'medium', 'low'] as const;
 export const reviewConfidenceSchema = z.enum(REVIEW_CONFIDENCES);
@@ -48,11 +64,41 @@ export const REVIEW_DECISIONS = ['defensible', 'indefensible'] as const;
 export const reviewDecisionSchema = z.enum(REVIEW_DECISIONS);
 export type ReviewDecision = z.infer<typeof reviewDecisionSchema>;
 
+/**
+ * Severities the MODEL may report, deliberately narrower than the shared `./types.ts` `Finding`
+ * (`hard` | `attention` | `minor`): `attention` only exists at the preflight layer, as a suspicion
+ * for the billed judge to resolve one way or the other. Confirming one means re-reporting it here
+ * as `hard`; dismissing one means leaving it out (see module comment).
+ */
+export const JUDGE_FINDING_SEVERITIES = ['hard', 'minor'] as const;
+/** The narrower finding shape the model's own tool schema reports (exported so `./cache.ts` can
+ * type a `ReviewCacheEntry`'s `findings` the same way, rather than the broader `./types.ts`
+ * `Finding`, which would let an `attention` value slip through the cache layer's own typing). */
+export const judgeFindingSchema = z.strictObject({
+  category: findingCategorySchema,
+  severity: z.enum(JUDGE_FINDING_SEVERITIES),
+  detail: z.string().min(1),
+  designation: z.string().min(1).optional(),
+});
+const JUDGE_FINDING_JSON_SCHEMA = {
+  type: 'object',
+  properties: {
+    category: { type: 'string', enum: FINDING_CATEGORIES },
+    severity: { type: 'string', enum: JUDGE_FINDING_SEVERITIES },
+    detail: { type: 'string' },
+    designation: { type: 'string' },
+  },
+  required: ['category', 'severity', 'detail'],
+  additionalProperties: false,
+} as const;
+
 /** What the model reports in one tool call: never `decision` (see module comment). */
 export const fileJudgementSchema = z.strictObject({
-  findings: z.array(findingSchema),
+  findings: z.array(judgeFindingSchema),
   confidence: reviewConfidenceSchema,
-  /** English, one or two sentences: what the model checked and why it reached this confidence. */
+  /** English, one or two sentences: what the model checked, including why it dismissed any
+   * preflight `attention` finding it is not re-reporting as `hard`, and why it reached this
+   * confidence. */
   summary_en: z.string().min(1),
 });
 export type FileJudgement = z.infer<typeof fileJudgementSchema>;
@@ -60,7 +106,7 @@ export type FileJudgement = z.infer<typeof fileJudgementSchema>;
 export const FILE_JUDGEMENT_JSON_SCHEMA = {
   type: 'object',
   properties: {
-    findings: { type: 'array', items: FINDING_JSON_SCHEMA },
+    findings: { type: 'array', items: JUDGE_FINDING_JSON_SCHEMA },
     confidence: { type: 'string', enum: REVIEW_CONFIDENCES },
     summary_en: { type: 'string' },
   },
@@ -68,11 +114,11 @@ export const FILE_JUDGEMENT_JSON_SCHEMA = {
   additionalProperties: false,
 } as const;
 
-/** `decision` always computed, never asked of the model (module comment above). */
+/** `decision` always computed, never asked of the model (module comment above): `indefensible`
+ * iff at least one finding is `severity: 'hard'` (the model's own schema never reports `attention`
+ * — see `JUDGE_FINDING_SEVERITIES`), `minor` findings never flip it. */
 export function decisionFor(findings: readonly Finding[]): ReviewDecision {
-  return findings.some((f) => f.severity === 'hard' || f.severity === 'attention')
-    ? 'indefensible'
-    : 'defensible';
+  return findings.some((f) => f.severity === 'hard') ? 'indefensible' : 'defensible';
 }
 
 /**
@@ -232,7 +278,7 @@ export function createApiFileJudge(model: string, client?: Anthropic): FileJudge
     async judge(input) {
       const response = await (client ??= createClient()).messages.create({
         model,
-        max_tokens: 2048,
+        max_tokens: API_MAX_OUTPUT_TOKENS,
         system: `${input.instructions}\n\nAlways call the \`file_findings\` tool with your answer; never reply with plain text.`,
         tools: [
           {
@@ -259,7 +305,9 @@ export function createFakeFileJudge(charsPerToken = 3): FileJudge {
   return {
     kind: 'fake',
     async judge(input) {
-      const findings = input.context.preflightFindings.filter((f) => f.severity === 'hard');
+      const findings = input.context.preflightFindings.filter(
+        (f): f is Finding & { severity: 'hard' } => f.severity === 'hard',
+      );
       const judgement: FileJudgement = {
         findings,
         confidence: 'high',
@@ -319,7 +367,9 @@ export function judgeFor(
 /**
  * Rough pre-send budget estimate (design: "`estimateReviewCostUsd(context)` for the pre-send
  * budget check"): chars of the system prompt plus the rendered context, at `charsPerToken`, priced
- * as input tokens, plus a small fixed output-token allowance. Deliberately conservative (slightly
+ * as input tokens, plus an output-token allowance that defaults to `API_MAX_OUTPUT_TOKENS` (the
+ * `api` path's own `max_tokens`) rather than a typical-case guess — so this estimate is the real
+ * worst case the call can hit, not merely a hopeful average. Deliberately conservative (slightly
  * over, not under) so a run never blows through `--max-cost` between the estimate and the real call.
  */
 export function estimateReviewCostUsd(
@@ -329,7 +379,7 @@ export function estimateReviewCostUsd(
   opts: { charsPerToken?: number; estimatedOutputTokens?: number } = {},
 ): number {
   const charsPerToken = opts.charsPerToken ?? 3;
-  const estimatedOutputTokens = opts.estimatedOutputTokens ?? 500;
+  const estimatedOutputTokens = opts.estimatedOutputTokens ?? API_MAX_OUTPUT_TOKENS;
   const price = priceForModel(model);
   const inputTokens = (systemPrompt.length + renderReviewContext(context).length) / charsPerToken;
   return (

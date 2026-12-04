@@ -104,17 +104,31 @@ describe('evidenceKey / diffEvidence', () => {
 });
 
 describe('reasoningStems', () => {
-  it('picks words and numbers from an absence-claim sentence', () => {
-    const stems = reasoningStems(
-      'Urskogar nämns inte i propositionen. Riksdagen anslog 1 445 miljoner till satsningen.',
-    );
-    expect(stems).toContain('urskogar');
+  it('picks words and the amount from an absence-claim sentence (PR #326 C3 shape)', () => {
+    // The exact shape of PR #326's real unit-error case: a short Swedish-notation amount
+    // ("1,445" is a decimal fraction, not "1 445 miljoner") inside the flagged sentence itself.
+    const stems = reasoningStems('Beloppet 1,445 miljoner nämns inte i propositionen.');
+    expect(stems).toContain('beloppet');
+    expect(stems).toContain('miljoner');
+    expect(stems).toContain('1,445');
   });
 
   it('picks words from a decision-claim sentence', () => {
     const stems = reasoningStems('Riksdagen fattade beslut om ett nytt bidrag till kommunerna.');
     expect(stems).toContain('bidrag');
     expect(stems).toContain('kommunerna');
+  });
+
+  it('picks "biföll" as a decision claim, the most common real wording, and its amount', () => {
+    const stems = reasoningStems('Riksdagen biföll förslaget om 250 miljoner till satsningen.');
+    expect(stems).toContain('satsningen');
+    expect(stems).toContain('250');
+  });
+
+  it('also catches godkände / antog / avslog decision wordings', () => {
+    expect(reasoningStems('Riksdagen godkände propositionen om bidraget.')).toContain('bidraget');
+    expect(reasoningStems('Riksdagen antog lagförslaget om satsningen.')).toContain('satsningen');
+    expect(reasoningStems('Riksdagen avslog motionen om satsningen.')).toContain('satsningen');
   });
 
   it('is empty when the reasoning makes neither claim', () => {
@@ -186,6 +200,18 @@ Utskottet konstaterar att frågan om skydd av urskogar har behandlats i ett anna
     const ctx = buildReviewContext(input({ head, rawTextByDokId: { B1: raw } }));
     const passages = ctx.documents[0]!.passages;
     expect(passages.some((p) => p.text.includes('urskogar'))).toBe(true);
+  });
+
+  it('cuts the tier-1 extract to maxCharsPerDoc', () => {
+    const newDoc = riksdagEvidence({ kind: 'bet', dok_id: 'B1' });
+    const head = promise({ evidence: [newDoc] });
+    const longParagraph = 'Utskottet föreslår riksdagsbeslut i frågan. '.repeat(500);
+    const raw = `<dokument><text>${longParagraph}</text></dokument>`;
+    const ctx = buildReviewContext(
+      input({ head, rawTextByDokId: { B1: raw }, maxCharsPerDoc: 500 }),
+    );
+    expect(ctx.documents[0]!.tier1Text.length).toBeLessThanOrEqual(500);
+    expect(ctx.documents[0]!.tier1Text).toContain('avkortat');
   });
 
   it('notes missing cached text instead of throwing', () => {

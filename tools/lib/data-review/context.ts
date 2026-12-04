@@ -35,12 +35,22 @@ export const DEFAULT_TOTAL_PASSAGES = 12;
  * `tools/audit-absence-claims.ts` uses. */
 const MIN_PARAGRAPH_LENGTH = 40;
 
-/** "riksdagen fattade beslut", "riksdagen har fattat ett beslut", "riksdagen beslutade", "riksdagen har sagt ja".
- * Deliberately the same pattern as `./checks.ts`'s private `DECISION_CLAIM` (kept in sync by hand: both read
- * PR #326's false-decision-claim category, and duplicating a four-line regex is cheaper than exporting a
- * preflight-only constant from the checks module). */
+/**
+ * Broader than `./checks.ts`'s private `DECISION_CLAIM` (which only needs the narrow "fattade
+ * beslut" / "sagt ja" wording for its own false-positive-averse hard check): this one also has to
+ * catch the most common real decision wording so its SENTENCE still gets searched for full-text
+ * passages, even when the decision claim itself is not false. "riksdagen biföll" alone is the most
+ * common decision phrasing in real reasoning (code review round 1 on this bead: ~240 occurrences
+ * across 2022-2026/2026-2030); "godkände", "antog" and "har beslutat" are common variants, and
+ * "avslog" is the negative case (a rejected proposal, still a real decision to check). */
 const DECISION_CLAIM =
-  /riksdagen\s+(?:fattade|har\s+fattat)\s+(?:ett\s+)?beslut|riksdagen\s+beslutade|riksdagen\s+har\s+sagt\s+ja/i;
+  /riksdagen\s+(?:fattade|har\s+fattat)\s+(?:ett\s+)?beslut|riksdagen\s+(?:har\s+)?beslutade|riksdagen\s+har\s+sagt\s+ja|riksdagen\s+(?:har\s+)?(?:biföll|bifallit|godkände|godkänt|antog|antagit|avslog|avslagit|har\s+beslutat)\b/i;
+
+/** A number or Swedish-notation amount, e.g. "250" or "1,445" (comma as decimal separator) — the
+ * `unit_error` check's own false positives are exactly this shape (PR #326 C3), so a sentence that
+ * makes a claim AND carries a number like this must turn the number itself into a stem, or the
+ * full-text search never has a chance of finding the paragraph with the real figure. */
+const NUMBER_STEM = /\d[\d\s.,]*\d/g;
 
 function sentencesOf(text: string): string[] {
   return text.split(/(?<=[.!?])\s+/).filter((s) => s.trim() !== '');
@@ -58,15 +68,22 @@ export function reasoningStems(reasoning: string): string[] {
     ...sentencesOf(reasoning).filter((s) => DECISION_CLAIM.test(s)),
   ];
   const words = flagged.flatMap((s) => s.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []);
-  return cleanStems([...new Set(words)]);
+  const numbers = flagged.flatMap((s) => s.match(NUMBER_STEM) ?? []).map((n) => n.trim());
+  return cleanStems([...new Set([...words, ...numbers])]);
 }
 
 /** Live-status summary of one document for the header line, or 'unknown' when no `docMeta` entry. */
 export interface DocumentLiveStatus {
   decided: boolean;
-  /** The `rdbeslut` note's own date, when known; the field the document's dokumentstatus carries no
-   * single canonical "decided on" date, so this is the best approximation (see `./checks.ts`'s
-   * `isDecided` comment on why no other signal is trusted). */
+  /**
+   * Deliberately NEVER set today (`liveStatusOf` below never produces one): `dokumentstatus` has
+   * no single field that is the decision date. `./checks.ts`'s `isDecided` comment on why no
+   * other signal (`beslutdatumtid`, a `BES` dokaktivitet) is trusted applies just as much here —
+   * inventing a `decisionDate` from an untrusted signal would hand the judge a wrong fact dressed
+   * as a right one, which is worse than no date at all. The field stays on the type so a future
+   * bead can fill it once a trustworthy date source exists (e.g. the `rdbeslut` note itself
+   * gaining a date in a future API version), without another interface change.
+   */
   decisionDate?: string;
 }
 
