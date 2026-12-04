@@ -15,15 +15,20 @@
   "committee": "NU",
   "keywords": ["elnät", "nätutbyggnad", "elproduktion"],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för 2027 för energiområdet. Den föreslår att riksdagen godkänner Svenska kraftnäts investeringsplan för 2027–2029, som styr investeringar i elnätet, och att nätrelaterad finansiering fastställs. Dokumentet visar ett förslag och gäller en del av löftet: utbyggnaden av stamnätet.",
+    "value": "unassessed",
+    "reasoning": "",
     "date": "2026-12-04",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-25"
+      },
+      {
+        "value": "in_progress",
+        "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för 2027 för energiområdet. Den föreslår att riksdagen godkänner Svenska kraftnäts investeringsplan för 2027–2029, som styr investeringar i elnätet, och att nätrelaterad finansiering fastställs. Dokumentet visar ett förslag och gäller en del av löftet: utbyggnaden av stamnätet.",
+        "date": "2026-12-04",
+        "assessedBy": "ai"
       }
     ]
   },

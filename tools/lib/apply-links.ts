@@ -6,7 +6,11 @@
  *  - evidence = the pairs the judge proposed (match or partial at the configured confidence)
  *    whose stage is not `background`, skrivelser excluded, one entry per document; `match` becomes relevance `full`, `partial` becomes `partial`;
  *  - the verdict is `in_progress` when the evidence includes a dir, sou, ds or prop, otherwise
- *    the promise stays `unassessed` (a betänkande alone may only reject motions);
+ *    the promise stays `unassessed` (a betänkande alone may only reject motions); a lone annual
+ *    budget-bill chapter (`Prop. <rm>:1`) never counts by itself (hemsida-1ds7: most such chapters
+ *    just continue funding that was already there), only next to another dir/sou/ds/prop, or once it
+ *    delivers a law through the SFS step below; and an `outcome` promise never reaches `in_progress`
+ *    from Riksdag documents at all (a measured result decides it, see docs/data-model.md);
  *  - never `no_evidence` (the search must be exhaustive first) and never `broken` (a `contradicts`
  *    label is only reported);
  *  - SFS (only when `sfs` is passed, and only for `legislative` promises): the laws reached through the
@@ -64,6 +68,7 @@
  */
 import { findDirOverride, type DirOverride } from './dir-overrides.ts';
 import {
+  isAnnualBudgetBillDesignation,
   isRiksdagEvidence,
   type Evidence,
   type PromiseRecord,
@@ -182,6 +187,20 @@ export function designationOf(d: StoreDocument): string {
 /** Budget propositions are handled by one betänkande per utgiftsområde, none of them "the" decision. */
 export function isBudgetProp(d: StoreDocument): boolean {
   return d.doktyp === 'prop' && (d.beteckning === '1' || /^Budgetpropositionen/.test(d.titel));
+}
+
+/**
+ * Same test as `isBudgetProp`, applied to an already-committed `RiksdagEvidence` entry instead of a
+ * freshly-judged `StoreDocument` (hemsida-1ds7): a `prop` with designation `Prop. <rm>:1` is that
+ * year's annual budget bill (the shared `isAnnualBudgetBillDesignation`, from `src/schema/promise.ts`
+ * via `./schema.ts`, so this and `checkVerdictEvidence`'s copy of the rule never drift apart). Used
+ * to keep a lone budget-chapter entry from counting as `in_progress` evidence on its own (see
+ * `hasPlanning` in `applyLinks`): most appropriation chapters just continue funding that was already
+ * there, not new government action, and the judge's topical `match`/`partial` label does not say
+ * which.
+ */
+function isBudgetPropEvidence(e: { kind: string; designation: string }): boolean {
+  return e.kind === 'prop' && isAnnualBudgetBillDesignation(e.designation);
 }
 
 const MAX_DECIDING_BETS = 4;
@@ -564,10 +583,20 @@ export function applyLinks(
   const allRiksdag = promise.evidence.filter(isRiksdagEvidence);
   const existingSfs = useSfs ? allRiksdag.filter((e) => e.kind === 'sfs') : [];
   const existingRiksdag = useSfs ? allRiksdag.filter((e) => e.kind !== 'sfs') : allRiksdag;
-  // Unassessed with a dir/sou/ds/prop already attached was curated by someone: leave it.
+  // Unassessed with a dir/sou/ds/prop already attached was curated by someone: leave it. A budget-
+  // bill chapter alone does not count as that signal (hemsida-1ds7, round 4 review): this tool
+  // itself can leave an `unassessed` promise with only a budget-bill chapter as evidence (the
+  // lone-chapter and SFS-step fallbacks below), and that must not look hand-curated, or a later run
+  // with a real dir/sou/ds/prop would never be allowed to attach it or promote the promise.
   if (
     !rerunAi &&
-    existingRiksdag.some((e) => isSupporting(e) && PLANNING.has(e.kind) && !rejected.has(e.dok_id))
+    existingRiksdag.some(
+      (e) =>
+        isSupporting(e) &&
+        PLANNING.has(e.kind) &&
+        !rejected.has(e.dok_id) &&
+        !isBudgetPropEvidence(e),
+    )
   )
     return null;
   const otherEvidence = promise.evidence.filter((e) => !isRiksdagEvidence(e));
@@ -632,6 +661,17 @@ export function applyLinks(
     (a, b) => a.doc.datum.localeCompare(b.doc.datum) || a.doc.dok_id.localeCompare(b.doc.dok_id),
   );
   const planning = entries.filter((e) => PLANNING.has(e.doc.doktyp));
+  // A budget bill's chapter counts toward `hasPlanning` only when it actually delivers a law for
+  // this promise (the same test `useSfs` uses below) or sits next to another supporting planning
+  // document: on its own it usually just continues funding that was already there, not new
+  // government action (hemsida-1ds7). Evidence is still attached either way.
+  const deliversLaw = (propId: string): boolean =>
+    useSfs &&
+    (sfs!.byProp[propId] ?? []).some((k) => {
+      const j = sfs!.judgements.get(`${promise.id}::${k}`);
+      return !rejected.has(k) && !!j && j.label !== 'none';
+    });
+  const actionPlanning = planning.filter((e) => !isBudgetProp(e.doc) || deliversLaw(e.doc.dok_id));
   // A document working against the promise is evidence on any eligible promise, but a full/partial
   // judgement of the same document wins. It never counts toward the verdict (see hasPlanning).
   const judged = new Set(pairs.map((p) => p.document_id));
@@ -661,9 +701,27 @@ export function applyLinks(
       ].sort((a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id));
   let evidence: Evidence[] = [...otherEvidence, ...riksdag];
 
-  const hasPlanning = rerunAi
-    ? planning.length > 0 || unjudged.some((e) => isSupporting(e) && PLANNING.has(e.kind))
-    : planning.length > 0 || riksdag.some((e) => isSupporting(e) && PLANNING.has(e.kind));
+  // An `outcome` promise is judged on a measured result, never on Riksdag documents alone
+  // (docs/data-model.md, "Outcome promises"): a prop or dir on the same topic proves action, not the
+  // outcome, so `applyLinks` never promotes one to `in_progress` and leaves it unassessed instead.
+  const hasPlanning =
+    promise.type === 'outcome'
+      ? false
+      : rerunAi
+        ? actionPlanning.length > 0 ||
+          unjudged.some(
+            (e) =>
+              isSupporting(e) &&
+              PLANNING.has(e.kind) &&
+              (!isBudgetPropEvidence(e) || deliversLaw(e.dok_id)),
+          )
+        : actionPlanning.length > 0 ||
+          riksdag.some(
+            (e) =>
+              isSupporting(e) &&
+              PLANNING.has(e.kind) &&
+              (!isBudgetPropEvidence(e) || deliversLaw(e.dok_id)),
+          );
   const sameEvidence =
     JSON.stringify(riksdag.map((e) => [e.dok_id, e.relevance])) ===
     JSON.stringify(existingRiksdag.map((e) => [e.dok_id, e.relevance]));
@@ -699,21 +757,16 @@ export function applyLinks(
   }
 
   // SFS: laws reached through the linked propositions. A budget bill counts only when one of its
-  // laws delivers something of this promise (see `delivers`); skrivelser never count.
+  // laws delivers something of this promise (see `deliversLaw` above); skrivelser never count.
   let outcome: SfsOutcome | null = null;
   if (useSfs) {
     // A budget proposition counts, as decided and as pending, only if one of its laws has a
     // non-none, non-rejected judgement for this promise; otherwise it is ignored.
-    const delivers = (propId: string) =>
-      (sfs!.byProp[propId] ?? []).some((k) => {
-        const j = sfs!.judgements.get(`${promise.id}::${k}`);
-        return !rejected.has(k) && !!j && j.label !== 'none';
-      });
     const props = riksdag.filter(
       (e) =>
         e.kind === 'prop' &&
         isSupporting(e) &&
-        !(docs.has(e.dok_id) && isBudgetProp(docs.get(e.dok_id)!) && !delivers(e.dok_id)),
+        !(docs.has(e.dok_id) && isBudgetProp(docs.get(e.dok_id)!) && !deliversLaw(e.dok_id)),
     );
     const planning = riksdag.filter(
       (e) => ['dir', 'sou', 'ds'].includes(e.kind) && isSupporting(e),
@@ -733,7 +786,33 @@ export function applyLinks(
   const sig = (xs: readonly RiksdagEvidence[]) =>
     JSON.stringify(xs.map((e) => [e.dok_id, e.relevance, e.date, e.note]));
   const sameSfs = sig(sfsEntries) === sig(existingSfs);
-  const value = outcome ? outcome.value : 'in_progress';
+  const rawValue = outcome ? outcome.value : 'in_progress';
+  // `hasPlanning` above can be satisfied only by a budget-bill chapter that delivers a law
+  // (`deliversLaw`), and the law step can still land on `in_progress` (a full law below high
+  // confidence, or one with no in-force date yet, see `sfsOutcome`): that bare in_progress, with no
+  // OTHER dir/sou/ds/prop backing it, is exactly what the schema's budget-bill rule rejects
+  // (hemsida-1ds7, round 3 review) — so fall back to unassessed here too, the same way the
+  // `!hasPlanning` branch above does, keeping the evidence (including the sfs entry, shown for
+  // context) instead of writing a verdict `promiseSchema.parse` would throw on.
+  if (
+    rawValue === 'in_progress' &&
+    !riksdag.some((e) => isSupporting(e) && PLANNING.has(e.kind) && !isBudgetPropEvidence(e))
+  ) {
+    if (rerunAi) {
+      if (sameEvidence && sameSfs && promise.verdict.value === 'unassessed') return null;
+      return {
+        evidence,
+        verdict: {
+          value: 'unassessed',
+          reasoning: '',
+          date: today,
+          history: [...promise.verdict.history, asHistory(promise.verdict)],
+        },
+      };
+    }
+    return sameEvidence && sameSfs ? null : { evidence, verdict: promise.verdict };
+  }
+  const value = rawValue;
   if (rerunAi && sameEvidence && sameSfs && promise.verdict.value === value) return null;
 
   // `entries` never contains an undecided bet at all (notYetDecidedBet already excluded it above,

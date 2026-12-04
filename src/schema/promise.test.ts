@@ -502,6 +502,67 @@ describe('promiseSchema', () => {
       expect(messages(make('in_progress', 'Pågår.', []))[0]).toContain('in_progress requires');
     });
 
+    it('rejects in_progress resting solely on a lone annual budget-bill chapter (hemsida-1ds7)', () => {
+      // A `Prop. <rm>:1` chapter is that year's budget bill: most such chapters only continue
+      // funding that was already there, so one alone is never enough for in_progress.
+      const budgetBill = ev('prop', { designation: 'Prop. 2026/27:1' });
+      expect(ok(make('in_progress', 'Pågår.', [budgetBill]))).toBe(false);
+      // Next to another supporting planning document it is fine again.
+      expect(ok(make('in_progress', 'Pågår.', [budgetBill, { ...ev('sou'), dok_id: 'D2' }]))).toBe(
+        true,
+      );
+      // A `budget`-type promise is unaffected by this new rule: its own rule (the budget verdict
+      // rule) anchors `in_progress` on exactly this kind of proposition, and a lone prop entry
+      // already satisfied the general in_progress check before this bead.
+      expect(ok(make('in_progress', 'Pågår.', [budgetBill], { type: 'budget' }))).toBe(true);
+    });
+
+    it('rejects in_progress resting on several chapters of the SAME budget bill (code-reviewer round 1)', () => {
+      // Every utgiftsområde chapter of a budget bill shares the designation Prop. <rm>:1 but is its
+      // own dok_id/evidence entry: counting entries (rather than whether a non-budget-bill entry
+      // exists) would wrongly let two chapters of the same bill qualify in_progress on their own.
+      const chapter1 = ev('prop', { designation: 'Prop. 2026/27:1', dok_id: 'UO6' });
+      const chapter2 = ev('prop', { designation: 'Prop. 2026/27:1', dok_id: 'UO24' });
+      expect(ok(make('in_progress', 'Pågår.', [chapter1, chapter2]))).toBe(false);
+      // Nor does one chapter plus an unrelated bet/mot/sfs entry (none of those are dir/sou/ds/prop).
+      expect(ok(make('in_progress', 'Pågår.', [chapter1, { ...ev('bet'), dok_id: 'B1' }]))).toBe(
+        false,
+      );
+      // A real, non-budget-bill dir/sou/ds/prop alongside it is enough again, whichever kind it is.
+      expect(
+        ok(make('in_progress', 'Pågår.', [chapter1, chapter2, { ...ev('sou'), dok_id: 'D2' }])),
+      ).toBe(true);
+      expect(
+        ok(
+          make('in_progress', 'Pågår.', [
+            chapter1,
+            chapter2,
+            { ...ev('prop'), designation: 'Prop. 2026/27:42', dok_id: 'D3' },
+          ]),
+        ),
+      ).toBe(true);
+      // Pin the regex boundary: Prop. <rm>:10 is a different proposition, not the budget bill's
+      // chapter 1 with a trailing digit, so it counts as a real prop on its own.
+      expect(
+        ok(
+          make('in_progress', 'Pågår.', [
+            { ...ev('prop'), designation: 'Prop. 2026/27:10', dok_id: 'D4' },
+          ]),
+        ),
+      ).toBe(true);
+    });
+
+    it('never lets a lone budget-bill chapter promote an outcome promise either', () => {
+      const budgetBill = ev('prop', { designation: 'Prop. 2026/27:1' });
+      const outcome = { type: 'outcome' };
+      expect(ok(make('in_progress', 'Pågår.', [budgetBill], outcome))).toBe(false);
+      // The schema itself does not special-case `outcome` for the general in_progress check (that
+      // carve-out lives in apply-links.ts's `hasPlanning`, not here, to avoid invalidating already-
+      // committed outcome promises this rule predates): a real planning document still passes the
+      // schema on its own for an outcome promise, even though apply-links would never produce it.
+      expect(ok(make('in_progress', 'Pågår.', [ev('sou')], outcome))).toBe(true);
+    });
+
     it('accepts relevance contradicts but never counts it toward a verdict', () => {
       const against = (kind: string) => ev(kind, { relevance: 'contradicts' });
       expect(ok(make('unassessed', '', [against('prop')]))).toBe(true);
