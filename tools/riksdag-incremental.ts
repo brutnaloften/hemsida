@@ -125,6 +125,7 @@ import {
   assertStagingGuard,
   buildPrBody,
   buildPrTitle,
+  githubOutputLines,
   interruptedOutcome,
   jobSummaryLines,
   promiseIdsWithNewPropPairs,
@@ -355,6 +356,25 @@ function writeJobSummary(
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (summaryPath) {
     appendFileSync(summaryPath, text);
+  } else {
+    console.error(text);
+  }
+}
+
+/**
+ * Writes `name=value` lines to `$GITHUB_OUTPUT` (the modern replacement for the deprecated
+ * `::set-output::` annotation), or prints the same to stderr when that env var is unset (a local
+ * run, or a test) — same "write to the real file when running under Actions, else log it" shape as
+ * `writeJobSummary` above. hemsida-bss6.6's `review` job reads `pr_number`/`head_sha` from this
+ * step's output to decide whether to call the `riksdag-review.yml` reusable workflow at all (`if:`
+ * a PR was opened) and which PR/SHA to review; this script writes nothing here when it never opens
+ * a PR (no commit, no PR path above, and `--fake`, which never pushes or runs `gh pr create`).
+ */
+function writeGithubOutput(values: Record<string, string>): void {
+  const text = githubOutputLines(values);
+  const outputPath = process.env.GITHUB_OUTPUT;
+  if (outputPath) {
+    appendFileSync(outputPath, text);
   } else {
     console.error(text);
   }
@@ -942,6 +962,21 @@ try {
         { cwd: root, encoding: 'utf-8' },
       ).trim();
       console.error(`PR: ${pr}`);
+      // hemsida-bss6.6: the head sha this PR was opened at — captured HERE, on the branch itself,
+      // right after `git push` above, not derived from `baseBranch`/`HEAD` once this script checks
+      // back out below. The PR number is parsed from `gh pr create`'s own stdout, a URL ending in
+      // `/pull/<n>` (never re-derived by re-querying `gh pr list`, which this run already paid the
+      // round-trip for once above in step 1).
+      const prNumberMatch = /\/pull\/(\d+)\s*$/.exec(pr);
+      if (!prNumberMatch) {
+        throw new Error(
+          `riksdag-incremental: could not parse a PR number out of 'gh pr create' output: ${pr}`,
+        );
+      }
+      writeGithubOutput({
+        pr_number: prNumberMatch[1]!,
+        head_sha: gitAt(root, 'rev-parse', 'HEAD'),
+      });
     }
   } finally {
     try {

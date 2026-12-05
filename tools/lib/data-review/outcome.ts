@@ -81,3 +81,72 @@ export const outcomeSchema = z.strictObject({
 export type Outcome = z.infer<typeof outcomeSchema>;
 
 export type { ReviewStatus, ReviewTotals };
+
+/**
+ * The one PR comment the review workflow posts per run (hemsida-bss6.6, design: "post exactly one
+ * PR comment per run ... head SHA, rounds, reverted ids with reasons, accepted ids, minors, spend,
+ * JSON block"). Built from this `Outcome` alone — the `--apply` loop's own condensed per-round
+ * summaries, not a full `ReviewRunReport` (that per-file detail, including spend, is on
+ * `renderReviewMarkdown` in `./report.ts`, which only the non-`--apply` report mode writes) — so
+ * "accepted ids"/"minors" are reported at the round-totals level (how many were defensible/
+ * unjudged this round), not as a per-file list. Pure and unit tested, no I/O.
+ */
+export function renderOutcomeMarkdown(outcome: Outcome): string {
+  const lastRound = outcome.rounds[outcome.rounds.length - 1]!;
+  const header =
+    outcome.action === 'merge'
+      ? outcome.shadow
+        ? 'DATA REVIEW: WOULD MERGE (shadow — not merged)'
+        : 'DATA REVIEW: MERGE'
+      : outcome.action === 'nothing_to_do'
+        ? 'DATA REVIEW: NOTHING TO DO'
+        : outcome.shadow
+          ? 'DATA REVIEW: WOULD ESCALATE (shadow)'
+          : 'DATA REVIEW: ESCALATE';
+
+  const lines: string[] = [`## ${header}`, '', `Final head: \`${outcome.final_head_sha}\``];
+  if (outcome.shadow) {
+    lines.push(
+      '_Shadow mode: every decision below was computed on a throwaway branch — nothing was ' +
+        'pushed or merged on the real PR branch._',
+    );
+  }
+  lines.push('');
+
+  lines.push(`**Rounds (${outcome.rounds.length}):**`);
+  for (const r of outcome.rounds) {
+    lines.push(
+      `- Round ${r.round} (\`${r.head_sha}\`, ${r.status}): ${r.totals.reviewed_promise_files} ` +
+        `reviewed, ${r.totals.defensible} accepted, ${r.totals.indefensible} flagged, ` +
+        `${r.totals.unjudged} unjudged -> **${r.policy_action}**` +
+        (r.policy_reasons.length > 0 ? ` (${r.policy_reasons.join('; ')})` : ''),
+    );
+  }
+  lines.push('');
+
+  if (outcome.reverted.length > 0) {
+    lines.push(`**Reverted (${outcome.reverted.length}):**`);
+    for (const f of outcome.reverted) {
+      lines.push(
+        `- round ${f.round}, \`${f.id}\` (${f.path}) — ${f.categories.join(', ')}: ${f.reason}`,
+      );
+    }
+  } else {
+    lines.push('**Reverted:** none.');
+  }
+  lines.push('');
+
+  lines.push(`**Final decision reasons:**\n${outcome.reasons.map((r) => `- ${r}`).join('\n')}`);
+  if (outcome.pipeline_run_partial) {
+    lines.push('', '_The riksdag-incremental run that opened this PR was itself partial._');
+  }
+  lines.push(
+    '',
+    `Last round totals: ${lastRound.totals.defensible} accepted, ` +
+      `${lastRound.totals.indefensible} flagged, ${lastRound.totals.unjudged} unjudged of ` +
+      `${lastRound.totals.reviewed_promise_files} reviewed promise file(s).`,
+  );
+
+  lines.push('', '```json', JSON.stringify(outcome, null, 2), '```');
+  return lines.join('\n');
+}

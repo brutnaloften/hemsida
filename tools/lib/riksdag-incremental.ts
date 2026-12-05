@@ -54,29 +54,42 @@ export const DEFAULT_MAX_COST_USD = 20;
 export interface ResolveMaxCostUsdInputs {
   /** `inputs.max_cost_usd` from the workflow's `workflow_dispatch`; '' or undefined when not given. */
   dispatchInput?: string;
-  /** `vars.JUDGE_MAX_COST_USD`; '' or undefined when the repo variable is not set. */
+  /** The repo variable (e.g. `vars.JUDGE_MAX_COST_USD`); '' or undefined when not set. */
   repoVar?: string;
   fallback?: number;
+  /** The source name to report in an error for `dispatchInput` (default `inputs.max_cost_usd`,
+   * every caller's own `workflow_dispatch` input is named that today; kept overridable in case a
+   * future caller names its own input differently). */
+  dispatchInputName?: string;
+  /** The source name to report in an error for `repoVar` (default `vars.JUDGE_MAX_COST_USD`, the
+   * riksdag-incremental pipeline's own cap). hemsida-bss6.6 passes `vars.REVIEW_MAX_COST_USD` here
+   * for the review workflow's own, separate cap (epic D-6: "Separate budget... so a pipeline run
+   * that spends its cap cannot starve review"). */
+  repoVarName?: string;
 }
 
 /**
  * Cap resolution order: `dispatchInput` (a manual override on this run) beats `repoVar` (the repo's
- * standing default) beats `fallback` (20 USD). This function IS "the workflow's resolution chain" —
- * the `riksdag-incremental.yml` workflow calls it (via a small node one-liner) in a step before
- * invoking `tools/riksdag-incremental.ts --max-cost <resolved>`; the script's own `--max-cost` flag
- * has no default and is required outside `--dry-run`, so the 20 USD fallback lives only here, never
- * inside the pipeline script.
+ * standing default) beats `fallback` (20 USD unless overridden). This function IS "the workflow's
+ * resolution chain" — both `riksdag-incremental.yml` (its own `JUDGE_MAX_COST_USD`/pipeline cap) and
+ * `riksdag-review.yml` (its own `REVIEW_MAX_COST_USD`/review cap, hemsida-bss6.6) call it, via a
+ * small node one-liner, in a step before invoking their respective tool's `--max-cost <resolved>`;
+ * neither tool's own `--max-cost` flag has a default (both require it outside `--dry-run`), so the
+ * fallback lives only here, never inside either script. `dispatchInputName`/`repoVarName` only
+ * change the SOURCE NAME an error reports — they never change which inputs win.
  */
 export function resolveMaxCostUsd({
   dispatchInput,
   repoVar,
   fallback = DEFAULT_MAX_COST_USD,
+  dispatchInputName = 'inputs.max_cost_usd',
+  repoVarName = 'vars.JUDGE_MAX_COST_USD',
 }: ResolveMaxCostUsdInputs): number {
   const candidate =
     dispatchInput !== undefined && dispatchInput.trim() !== ''
-      ? { source: 'inputs.max_cost_usd', raw: dispatchInput }
+      ? { source: dispatchInputName, raw: dispatchInput }
       : repoVar !== undefined && repoVar.trim() !== ''
-        ? { source: 'vars.JUDGE_MAX_COST_USD', raw: repoVar }
+        ? { source: repoVarName, raw: repoVar }
         : { source: 'the hardcoded fallback', raw: String(fallback) };
   const n = Number(candidate.raw);
   if (!Number.isFinite(n) || n <= 0) {
@@ -257,8 +270,8 @@ export function buildPrBody(input: PrBodyInput): string {
       ? [...jobSummaryLines(partialSteps, aggregateStatus(partialSteps), { committed: true }), '']
       : []),
     'Evidence and verdicts were set by a model with no human review step (see AGENTS.md); this PR ' +
-      'needs a `code-reviewer` pass and explicit approval before it may be merged. It never merges ' +
-      'itself.',
+      'is reviewed and, when clean, merged by the `riksdag-review` workflow (hemsida-bss6.6) — ' +
+      'never by a human-free path that skipped that review.',
   ];
   return lines.join('\n');
 }
@@ -336,6 +349,25 @@ export function aggregateStatus(reports: readonly StepReport[]): string {
   if (reports.some((r) => r.status === 'incomplete')) return 'incomplete';
   if (reports.some((r) => r.status === 'budget_exceeded')) return 'budget_exceeded';
   return reports[0]?.status ?? 'complete';
+}
+
+// ---- $GITHUB_OUTPUT (hemsida-bss6.6) -------------------------------------------------------------
+
+/**
+ * `name=value\n` lines for `$GITHUB_OUTPUT` (the modern replacement for the deprecated
+ * `::set-output::` annotation) — pure and unit tested here; `tools/riksdag-incremental.ts`'s own
+ * `writeGithubOutput` wraps this with the "write to the real file when running under Actions, else
+ * log it" side effect, same shape as `jobSummaryLines`/`writeJobSummary` above. The review workflow
+ * (hemsida-bss6.6, `.github/workflows/riksdag-review.yml`) reads `pr_number`/`head_sha` from this
+ * step's output to decide whether to call itself at all (`if:` a PR was opened) and which PR/SHA to
+ * review.
+ */
+export function githubOutputLines(values: Readonly<Record<string, string>>): string {
+  return (
+    Object.entries(values)
+      .map(([k, v]) => `${k}=${v}`)
+      .join('\n') + '\n'
+  );
 }
 
 export interface InterruptedOutcome {
