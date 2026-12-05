@@ -213,17 +213,27 @@ function anyWindowLeaks(reasoningLower: string, forbidden: string): string | und
  * found exact-phrase matching wrong in the OTHER direction: "En granskare invände att…",
  * "Granskaren påpekade…", "Tidigare motivering var felaktig…", "Invändningen stämmer…" and "Den
  * förra motiveringen…" are all real paraphrases of this project's own framing that no fixed phrase
- * caught. Word-STEM regexes with explicit boundaries fix both: `granskare(n|ns|s)?\b` catches every
- * inflection of "granskare" without also matching an unrelated word that merely starts the same
- * way; `invände\b` and `invändningen\b` are exact forms, so the legitimate plural "invändningar"
- * never matches; `(tidigare|förra|ursprungliga)\s+motivering(en)?\b` catches the "earlier/former/
- * original reasoning" paraphrase family regardless of which near-synonym or inflection is used.
+ * caught. Round 4 found the round-3 stems still missed the definite plural ("granskarna",
+ * "granskarnas"), the genitive and plural of "motivering" ("motiveringens", "motiveringar"), a
+ * word inserted between "tidigare" and "motivering" ("tidigare angivna motiveringen"), a comma
+ * glued directly onto "motivering" with no space ("tidigare,motiveringen"), and the verb forms
+ * "invänder"/"invänt" used without "granskare" nearby. Word-STEM regexes with explicit boundaries
+ * fix both directions: `granskar(e|en|ens|es|na|nas)\b` never matches the bare verb "granskar"
+ * (nothing in the project's own reasoning uses "granskar" as a verb about a promise, and the
+ * alternation requires one more trailing letter group) but does match every inflection of the noun,
+ * including the definite plural and compounds like "revisionsgranskaren"; `invän(de|der|ts?)\b` and
+ * `invändningen\b` are exact forms, so the legitimate plural "invändningar" never matches;
+ * `(tidigare|förra|ursprungliga)[,\s]+(\S+[,\s]+)?motivering(en|ens|ar|arna)?\b` catches the
+ * "earlier/former/original reasoning" paraphrase family across its own inflections, with at most
+ * one word (or a bare comma) inserted between the two halves. This list is deliberately NOT
+ * exhaustive of every conceivable inflection or paraphrase (round 3's reviewer: diminishing
+ * returns past this point) — it covers every form a real review round has actually produced.
  */
 const LEAK_META_REGEXES: readonly RegExp[] = [
-  /granskare(n|ns|s)?\b/,
-  /invände\b/,
+  /granskar(e|en|ens|es|na|nas)\b/,
+  /invän(de|der|ts?)\b/,
   /invändningen\b/,
-  /(tidigare|förra|ursprungliga)\s+motivering(en)?\b/,
+  /(tidigare|förra|ursprungliga)[,\s]+(\S+[,\s]+)?motivering(en|ens|ar|arna)?\b/,
 ];
 
 /** Fixed, literal phrases this still catches as whole strings (no known real-variant paraphrase

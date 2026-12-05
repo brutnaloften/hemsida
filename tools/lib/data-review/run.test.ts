@@ -135,6 +135,55 @@ function setup(): string {
   return root;
 }
 
+/** A scratch repo with `n` clean promotions (no preflight hard findings, so every file reaches the
+ * judge), for the `judgeFiles`/`runReview` budget tests below — same shape as `setup()`'s
+ * `val2026-clean` file, repeated `n` times with distinct ids/paths. */
+function setupManyClean(n: number): string {
+  const root = mkdtempSync(join(tmpdir(), 'review-data-pr-run-many-'));
+  tmpDirs.push(root);
+  const write = (rel: string, data: unknown) => {
+    const path = join(root, rel);
+    mkdirSync(join(path, '..'), { recursive: true });
+    writeFileSync(path, typeof data === 'string' ? data : JSON.stringify(data, null, 2));
+  };
+  const idFor = (i: number) => `val2026-many-${String(i).padStart(2, '0')}`;
+  const pathFor = (i: number) => `src/data/2026-2030/promises/${idFor(i)}.json`;
+
+  for (let i = 0; i < n; i++) {
+    write(
+      pathFor(i),
+      promise({
+        id: idFor(i),
+        verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01' },
+      }),
+    );
+  }
+  git(root, 'init', '-q');
+  git(root, 'config', 'user.email', 'test@example.com');
+  git(root, 'config', 'user.name', 'test');
+  git(root, 'add', '.');
+  git(root, 'commit', '-q', '-m', 'base');
+  git(root, 'branch', 'base');
+
+  for (let i = 0; i < n; i++) {
+    write(
+      pathFor(i),
+      promise({
+        id: idFor(i),
+        verdict: {
+          value: 'in_progress',
+          reasoning: 'Regeringen har tillsatt en utredning om detta.',
+          date: '2026-11-01',
+        },
+        evidence: [evidence({ kind: 'dir', dok_id: `D${i}` })],
+      }),
+    );
+  }
+  git(root, 'add', '.');
+  git(root, 'commit', '-q', '-m', 'head');
+  return root;
+}
+
 function countingJudge(): FileJudge & { calls: () => number } {
   let calls = 0;
   return {
@@ -317,6 +366,57 @@ describe('runReview', () => {
     expect(clean.error).toBe('budget_exceeded');
     expect(report.status).toBe('budget_exceeded');
   });
+
+  it(
+    'stops sending/billing further files once a BILLED judge error overruns the cap, and reports ' +
+      'status budget_exceeded rather than incomplete (code review round 4 on hemsida-rbfg.5: a ' +
+      'judge that throws a FileJudgementError with a real cost must not let judgeFiles keep ' +
+      'sending every later file regardless of the cap)',
+    async () => {
+      const root = setupManyClean(5);
+      let calls = 0;
+      // Every call SUCCEEDS (a real, valid judgement) but reports a real cost well above its own
+      // pre-send estimate — the "success-path overspend" the round-4 review traced the bug to
+      // (run.ts's `judgeOne`, the `opts.budget.record` call right after a successful `judge()`).
+      const costlyJudge: FileJudge = {
+        kind: 'fake-costly',
+        async judge(): Promise<FileJudgeResult> {
+          calls++;
+          return {
+            ...finalizeJudgement({ findings: [], confidence: 'high', summary_en: 'ok' }),
+            tokens: 10,
+            cost_usd: 0.2,
+          };
+        },
+      };
+      const report = await runReview({
+        root,
+        baseRef: 'base',
+        headRef: 'HEAD',
+        fetchText: async () => null,
+        judge: costlyJudge,
+        judgeKind: 'fake',
+        model: 'claude-haiku-5-5',
+        rulesText: '#### Evidence constraints on the verdict\n\nTest rules.\n',
+        maxCostUsd: 0.3,
+        concurrency: 1,
+      });
+      // The 1st call's $0.20 fits under the $0.30 cap and is recorded; the 2nd call's $0.20 would
+      // bring cumulative spend to $0.40, well past the cap (plus tolerance), so `Budget.record`
+      // throws and judgeOne reports it `unjudged`/`budget_exceeded`. Calls must stop there, not
+      // run through all 5 files regardless of the cap.
+      expect(calls).toBe(2);
+      expect(report.status).toBe('budget_exceeded');
+      const unjudgedFiles = report.files.filter((f) => f.decision === 'unjudged');
+      expect(unjudgedFiles).toHaveLength(4);
+      for (const f of unjudgedFiles) {
+        expect(f.error).toMatch(/^budget_exceeded/);
+      }
+      expect(report.files.filter((f) => f.decision === 'defensible')).toHaveLength(1);
+      expect(report.spend.cap_usd).toBeDefined();
+      expect(report.spend.spent_usd).toBeLessThanOrEqual(report.spend.cap_usd!);
+    },
+  );
 });
 
 /** A scratch repo with a single promise whose verdict is UNCHANGED but which adds one new `bet`

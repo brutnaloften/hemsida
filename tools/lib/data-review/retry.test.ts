@@ -1035,6 +1035,14 @@ describe('runRetries blindness (design R-2iii)', () => {
     'Tidigare motivering var felaktig på den här punkten.',
     'Invändningen stämmer inte med dokumentets text.',
     'Den förra motiveringen innehöll ett misstag.',
+    // Round 4 code review: forms the round-3 stems still missed.
+    'Granskarna har noterat flera brister i underlaget.',
+    'Den tidigare motiveringens slutsats höll inte.',
+    'Tidigare motiveringar har visat sig felaktiga.',
+    'Den tidigare angivna motiveringen stämde inte.',
+    'Den tidigare,motiveringen var fel.',
+    'Granskaren invänder mot detta påstående.',
+    'Det har invänts mot detta i efterhand.',
   ])(
     'catches a Swedish PARAPHRASE of the retry framing, not just the exact template phrase: %s',
     async (leakedSentence) => {
@@ -1115,6 +1123,39 @@ describe('runRetries blindness (design R-2iii)', () => {
         ]),
         relabelJudge,
         reasoningJudge: pluralWordJudge,
+        reviewJudge,
+      }),
+    );
+    expect(acceptedOf(results).attempt).toBe(1);
+  });
+
+  it('does NOT revert a clean candidate whose reasoning uses the ordinary verb "granskar"', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    // "granskar" ("reviews/examines", a plain verb about an authority's own activity) must stay
+    // unmatched — only the NOUN "granskare" and its inflections (granskaren/granskarens/
+    // granskares/granskarna/granskarnas) are retry/reviewer-process framing.
+    const verbWordJudge: ReasoningJudge = {
+      kind: 'fake-verb-word',
+      async write() {
+        return {
+          reasoning: 'Myndigheten granskar ansökningar varje år enligt sitt uppdrag.',
+          cost_usd: 0.01,
+        };
+      },
+    };
+    const reviewJudge = sequentialReviewJudge([{ findings: [], confidence: 'high' }]);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          ['a', prepared({ base, head, path: 'src/data/2026-2030/promises/a.json' })],
+        ]),
+        relabelJudge,
+        reasoningJudge: verbWordJudge,
         reviewJudge,
       }),
     );
