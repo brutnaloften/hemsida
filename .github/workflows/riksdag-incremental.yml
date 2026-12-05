@@ -7,18 +7,30 @@ name: Riksdag incremental pipeline
 # full step list and the staging guard that keeps `riksdag-candidates/` and `tools/out/` run output
 # out of every commit this workflow makes.
 #
-# `workflow_dispatch` only, not on a `schedule`, for now: a biweekly cron for the current open term
-# (2026-2030, this workflow's default) is a separate bead (hemsida-fzi.2), not this one. The 2022-2026
-# term this workflow used to default to is already past `tools/lib/freshness-check.ts`'s `closeAfter`
-# date and would mostly just reopen an already-closed window for no new candidates; dispatch with
-# `term: 2022-2026` explicitly if that corpus ever needs another incremental pass.
+# Runs on a weekly `schedule` (Monday 05:17 UTC -- off the hour, less likely to be delayed/dropped
+# under GitHub's scheduled-workflow load than a top-of-hour cron -- hemsida-fzi.2) for the current open term
+# (2026-2030, below), plus `workflow_dispatch` for a manual run or to target a different term. The
+# 2022-2026 term this workflow used to default to is already past `tools/lib/freshness-check.ts`'s
+# `closeAfter` date and would mostly just reopen an already-closed window for no new candidates;
+# dispatch with `term: 2022-2026` explicitly if that corpus ever needs another incremental pass.
+#
+# The `inputs` context is only populated for a `workflow_dispatch` (or `workflow_call`) run — every
+# place below that reads `inputs.term` falls back to the same "2026-2030" default the input itself
+# declares, so a scheduled run (where `inputs` is empty) resolves to the same term a plain manual
+# dispatch would. `inputs.dry_run`/`inputs.max_cost_usd` need no such fallback: both already degrade
+# to their off/empty default through the `&&`/`||` expressions (dry_run) or `resolveMaxCostUsd`'s own
+# fallback chain (max_cost_usd) that a manual dispatch leaving them unset already exercises.
 #
 # This workflow pushes a branch and opens a PR using the default `github.token`. GitHub does not run
 # other workflows (including ci.yml) on a PR opened that way, by design — the opened PR is still real
 # and reviewable, but CI needs a human with write access to re-run it (push an empty commit, or close
 # and reopen) until a `RIKSDAG_PR_TOKEN` personal access token secret is added, in which case the step
-# below uses it instead and CI triggers normally.
+# below uses it instead and CI triggers normally. This does not block autonomous merge
+# (`vars.DATA_REVIEW_AUTO_MERGE`, hemsida-bss6.11): the `review` job below runs the full quality gates
+# itself before deciding to merge, regardless of whether ci.yml ever ran on the PR.
 on:
+  schedule:
+    - cron: "17 5 * * 1"
   workflow_dispatch:
     inputs:
       term:
@@ -129,9 +141,9 @@ jobs:
             tools/out/score-cache
             tools/out/sfsr-cache
             tools/out/sfs-store
-          key: riksdag-incremental-${{ inputs.term }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: riksdag-incremental-${{ inputs.term || '2026-2030' }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            riksdag-incremental-${{ inputs.term }}-
+            riksdag-incremental-${{ inputs.term || '2026-2030' }}-
 
       - name: Configure git identity
         run: |
@@ -174,7 +186,7 @@ jobs:
           GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
           # Routed through env, not interpolated into the script string directly: a free-text
           # workflow_dispatch input must never be substituted straight into a `run:` shell command.
-          TERM_INPUT: ${{ inputs.term }}
+          TERM_INPUT: ${{ inputs.term || '2026-2030' }}
         run: |
           node --experimental-strip-types tools/riksdag-incremental.ts \
             --term "$TERM_INPUT" \
@@ -198,7 +210,7 @@ jobs:
             tools/out/score-cache
             tools/out/sfsr-cache
             tools/out/sfs-store
-          key: riksdag-incremental-${{ inputs.term }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: riksdag-incremental-${{ inputs.term || '2026-2030' }}-${{ github.run_id }}-${{ github.run_attempt }}
 
   # hemsida-bss6.6: review, revert indefensible promotions, run the quality gates and merge (or
   # escalate) the PR this run just opened — only when one WAS opened (`run.outputs.pr_number` is
