@@ -122,11 +122,87 @@ export interface PreparedFile {
   term: string;
   base: PromiseRecord | undefined;
   head: PromiseRecord;
-  /** `runPreflight`'s own findings plus (design) a hard finding when `base` is absent: the pipeline
-   * never creates a new promise file, so one appearing in this diff is always indefensible. */
+  /** `runPreflight`'s own findings plus (design) a hard finding when the file is genuinely new (no
+   * base file at all, see `PrepareFileInput.isNewFile`): the pipeline never creates a new promise
+   * file, so one appearing in this diff is always indefensible. A base file that exists but failed
+   * to parse is a different, non-fatal case and never gets this finding. */
   preflightFindings: Finding[];
   hasHardFinding: boolean;
   context: ReviewContext;
+}
+
+export interface PrepareFileInput {
+  path: string;
+  id: string;
+  term: string;
+  /** Parsed base-branch content; `undefined` when there either is no base file (a genuinely new
+   * promise file, see `isNewFile`) or the base file exists but failed to parse (its own separate,
+   * non-fatal case — never a new-file finding, see `isNewFile`'s own doc). */
+  base: PromiseRecord | undefined;
+  /** The record to review: the head commit's parsed content for a first-pass file, or an in-memory
+   * re-grounded candidate for `reviewCandidate` below — this function does not care which. */
+  head: PromiseRecord;
+  /** Whether this promise file is genuinely new on head (no base file at all), always a hard
+   * finding — deliberately NOT derived from `base === undefined`: a base file that exists but fails
+   * JSON/schema parsing also leaves `base` undefined, and that is a different, non-fatal case (the
+   * base ref's own content is never this run's concern) that must never be reported as a new file.
+   * `prepareReviewFiles` passes `baseText === undefined` (git's own answer); `reviewCandidate` below
+   * passes `opts.base === undefined` (it never has a base file to parse at all). */
+  isNewFile: boolean;
+  fetchText: PrepareOptions['fetchText'];
+}
+
+/**
+ * Builds one promise file's `PreparedFile`: the new-file hard finding (`isNewFile`), the new riksdag
+ * documents (`diffEvidence`) and their cached text/live status (`docStatusFromXml`), the free
+ * preflight checks (`runPreflight`) and the review context (`buildReviewContext`). Pulled out of
+ * `prepareReviewFiles` so a caller reviewing an in-memory candidate (`reviewCandidate` below) runs
+ * the EXACT same preflight/context pipeline as a first-pass file, without going through git at all
+ * — the key property re-grounding depends on: a candidate reviewed in memory and the same candidate
+ * reviewed after being committed must produce the same `ReviewContext`, and therefore the same
+ * `reviewCacheKey` (`./judge.ts`).
+ */
+export async function prepareFile(input: PrepareFileInput): Promise<PreparedFile> {
+  const { path, id, term, base, head, isNewFile, fetchText } = input;
+  const extraFindings: Finding[] = [];
+  if (isNewFile) {
+    extraFindings.push({
+      category: 'other_rule_violation',
+      severity: 'hard',
+      detail: `${path} is a NEW promise file; this pipeline only ever edits existing promise files`,
+    });
+  }
+
+  const newDocs = diffEvidence(base?.evidence, head.evidence).added.filter(isRiksdagEvidence);
+  const docMeta: Record<string, DocMeta[string]> = {};
+  const rawTextByDokId: Record<string, string> = {};
+  for (const doc of newDocs) {
+    const text = await fetchText(doc.dok_id);
+    if (text) {
+      rawTextByDokId[doc.dok_id] = text;
+      docMeta[doc.dok_id] = docStatusFromXml(text);
+    }
+  }
+
+  const preflightFindings = [...extraFindings, ...runPreflight({ path, base, head, docMeta })];
+  const context = buildReviewContext({
+    path,
+    base,
+    head,
+    docMeta,
+    rawTextByDokId,
+    preflightFindings,
+  });
+  return {
+    path,
+    id,
+    term,
+    base,
+    head,
+    preflightFindings,
+    hasHardFinding: preflightFindings.some((f) => f.severity === 'hard'),
+    context,
+  };
 }
 
 export interface PrepareResult {
@@ -209,15 +285,8 @@ export async function prepareReviewFiles(opts: PrepareOptions): Promise<PrepareR
     }
     const head = headParsed.data;
     let base: PromiseRecord | undefined;
-    const extraFindings: Finding[] = [];
-    if (baseText === undefined) {
-      extraFindings.push({
-        category: 'other_rule_violation',
-        severity: 'hard',
-        detail: `${path} is a NEW promise file; this pipeline only ever edits existing promise files`,
-      });
-    } else {
-      // An unparseable/invalid base is treated the same as "no base" for the diff below (never
+    if (baseText !== undefined) {
+      // An unparseable/invalid base is treated the same as "no base" for `prepareFile` below (never
       // thrown): it is not itself this bead's concern (the base ref's own content is never
       // something this run wrote), but a malformed head must still surface as a finding above.
       try {
@@ -228,36 +297,17 @@ export async function prepareReviewFiles(opts: PrepareOptions): Promise<PrepareR
       }
     }
 
-    const newDocs = diffEvidence(base?.evidence, head.evidence).added.filter(isRiksdagEvidence);
-    const docMeta: Record<string, DocMeta[string]> = {};
-    const rawTextByDokId: Record<string, string> = {};
-    for (const doc of newDocs) {
-      const text = await opts.fetchText(doc.dok_id);
-      if (text) {
-        rawTextByDokId[doc.dok_id] = text;
-        docMeta[doc.dok_id] = docStatusFromXml(text);
-      }
-    }
-
-    const preflightFindings = [...extraFindings, ...runPreflight({ path, base, head, docMeta })];
-    const context = buildReviewContext({
-      path,
-      base,
-      head,
-      docMeta,
-      rawTextByDokId,
-      preflightFindings,
-    });
-    promiseFiles.push({
-      path,
-      id,
-      term,
-      base,
-      head,
-      preflightFindings,
-      hasHardFinding: preflightFindings.some((f) => f.severity === 'hard'),
-      context,
-    });
+    promiseFiles.push(
+      await prepareFile({
+        path,
+        id,
+        term,
+        base,
+        head,
+        isNewFile: baseText === undefined,
+        fetchText: opts.fetchText,
+      }),
+    );
   }
 
   return { headSha, changedPaths, promiseFiles, prFindings, terms };
@@ -319,18 +369,75 @@ export interface RunReviewOptions extends PrepareOptions {
   log?: (message: string) => void;
 }
 
-type FileOutcome =
+export type FileOutcome =
   | { kind: 'preflight' }
   | { kind: 'cached'; result: FileJudgeResult }
   | { kind: 'judged'; result: FileJudgeResult; costUsd: number }
   | { kind: 'unjudged'; reason: string };
 
+export interface JudgeOneOptions {
+  judge: FileJudge;
+  judgeKind: string;
+  model: string;
+  systemPrompt: string;
+  rulesHashHex: string;
+  cache: ReviewCache;
+  /** The budget this one call is charged against (`record`) and checked against (`remaining`)
+   * before sending — the caller's own budget, never one this function creates (R-5 of the
+   * hemsida-rbfg epic design: a retry's spend must land on the caller's retry ledger). */
+  budget: Budget;
+}
+
+/**
+ * Judges exactly one prepared file: cache lookup (`reviewCacheKey`), a pre-send budget check
+ * (`estimateReviewCostUsd`), the judge call itself, and the resulting `FileOutcome` — cache.put and
+ * budget.record on success, budget.record on a `FileJudgementError` that still carries a known cost
+ * (contrast hemsida-oc1c). Pulled out of `judgeFiles` (hemsida-rbfg.2) so a caller judging a single
+ * in-memory candidate (`reviewCandidate` below) gets EXACTLY the same cache key, estimate and
+ * budget accounting as a first-pass file in the worker pool below, without needing that pool's own
+ * concurrency/inflight bookkeeping (which only matters once more than one file can be in flight at
+ * once).
+ */
+export async function judgeOne(file: PreparedFile, opts: JudgeOneOptions): Promise<FileOutcome> {
+  const key = reviewCacheKey(
+    opts.judgeKind,
+    opts.model,
+    opts.rulesHashHex,
+    opts.systemPrompt,
+    file.context,
+  );
+  const cached = opts.cache.get(key);
+  if (cached) return { kind: 'cached', result: fromCacheEntry(cached) };
+
+  const estimate = estimateReviewCostUsd(opts.systemPrompt, file.context, opts.model);
+  if (opts.budget.remaining() < estimate) {
+    return { kind: 'unjudged', reason: 'budget_exceeded' };
+  }
+  try {
+    const result = await opts.judge.judge({
+      instructions: opts.systemPrompt,
+      context: file.context,
+    });
+    opts.cache.put(key, toCacheEntry(result));
+    const costUsd = result.cost_usd ?? estimate;
+    opts.budget.record(`review:${file.path}`, costUsd, estimate);
+    return { kind: 'judged', result, costUsd };
+  } catch (err) {
+    const costUsd = err instanceof FileJudgementError ? err.cost_usd : undefined;
+    if (costUsd !== undefined) opts.budget.record(`review:${file.path}`, costUsd, estimate);
+    const message = err instanceof Error ? err.message : String(err);
+    return { kind: 'unjudged', reason: message };
+  }
+}
+
 /**
  * Judges every prepared file not already made indefensible by a hard preflight finding (design: "a
  * file whose preflight already has a hard finding is indefensible regardless; saves money"), under
- * one shared budget, with up to `concurrency` judge calls in flight at once. Pre-send budget check
- * via `estimateReviewCostUsd`; a request that still comes back over-cost (or errors) is still
- * charged via `budget.record` when a cost is known, same as every other billed tool in this repo.
+ * one shared budget, with up to `concurrency` judge calls in flight at once. The pre-send cache
+ * lookup/budget check here (before incrementing `inflight`) mirrors `judgeOne`'s own, so the
+ * `budgetExceeded` latch accounts for every call already reserved by a concurrent worker, not just
+ * this file's own estimate; `judgeOne` then does the real cache lookup, estimate check (against the
+ * now-current `budget.remaining()`, already known to cover it) and judge call.
  */
 async function judgeFiles(
   files: readonly PreparedFile[],
@@ -385,20 +492,19 @@ async function judgeFiles(
       }
       inflight += estimate;
       try {
-        const result = await opts.judge.judge({
-          instructions: opts.systemPrompt,
-          context: file.context,
+        const outcome = await judgeOne(file, {
+          judge: opts.judge,
+          judgeKind: opts.judgeKind,
+          model: opts.model,
+          systemPrompt: opts.systemPrompt,
+          rulesHashHex: opts.rulesHashHex,
+          cache: opts.cache,
+          budget: opts.budget,
         });
-        opts.cache.put(key, toCacheEntry(result));
-        const costUsd = result.cost_usd ?? estimate;
-        opts.budget.record(`review:${file.path}`, costUsd, estimate);
-        results.set(file.path, { kind: 'judged', result, costUsd });
-      } catch (err) {
-        const costUsd = err instanceof FileJudgementError ? err.cost_usd : undefined;
-        if (costUsd !== undefined) opts.budget.record(`review:${file.path}`, costUsd, estimate);
-        const message = err instanceof Error ? err.message : String(err);
-        opts.log(`${file.path}: judge failed: ${message}`);
-        results.set(file.path, { kind: 'unjudged', reason: message });
+        if (outcome.kind === 'unjudged' && outcome.reason !== 'budget_exceeded') {
+          opts.log(`${file.path}: judge failed: ${outcome.reason}`);
+        }
+        results.set(file.path, outcome);
       } finally {
         inflight -= estimate;
       }
@@ -541,4 +647,64 @@ export async function runReview(opts: RunReviewOptions): Promise<ReviewRunReport
       remaining_usd: summary.remaining_usd,
     },
   };
+}
+
+export interface ReviewCandidateOptions {
+  path: string;
+  id: string;
+  term: string;
+  /** Parsed base-branch content; a re-grounding candidate (hemsida-rbfg epic) always has one — a
+   * retry is only ever attempted on a file that already exists on base. */
+  base: PromiseRecord | undefined;
+  /** The in-memory candidate to review, never written to disk by this function. */
+  candidate: PromiseRecord;
+  fetchText: PrepareOptions['fetchText'];
+  judge: FileJudge;
+  judgeKind: string;
+  model: string;
+  rulesText: string;
+  cache: ReviewCache;
+  /** The caller's own budget (e.g. the retry ledger, R-5 of the hemsida-rbfg epic design) — this
+   * function never creates its own, so every call here is charged to whatever ledger the caller is
+   * tracking. */
+  budget: Budget;
+}
+
+/**
+ * Reviews one in-memory candidate promise file exactly as `runReview` would review it after it was
+ * written to disk with `writeJsonAtomic` and committed (hemsida-rbfg.2, prerequisite for the
+ * re-grounding retry loop, hemsida-rbfg.5): the same `prepareFile` (preflight + context) and
+ * `judgeOne` (cache key, pre-send estimate, judge call, budget accounting) a first-pass file goes
+ * through, assembled into the same `FileReviewResult` shape (`toFileResult`) a report row uses.
+ * Because the context only depends on `path`/`base`/`head`/`docMeta`/`rawTextByDokId` — never on
+ * where `head` came from — a candidate reviewed here and the same candidate reviewed by `runReview`
+ * after being committed produce the same `ReviewContext` and therefore the same `reviewCacheKey`:
+ * whichever one runs second is a cache hit.
+ */
+export async function reviewCandidate(opts: ReviewCandidateOptions): Promise<FileReviewResult> {
+  const file = await prepareFile({
+    path: opts.path,
+    id: opts.id,
+    term: opts.term,
+    base: opts.base,
+    head: opts.candidate,
+    // reviewCandidate never has a base file to parse (there is no `baseText` here at all): a
+    // candidate is new iff the caller has no base record, exactly `opts.base === undefined`.
+    isNewFile: opts.base === undefined,
+    fetchText: opts.fetchText,
+  });
+  const systemPrompt = buildReviewSystemPrompt(opts.rulesText);
+  const rulesHashHex = rulesHash(opts.rulesText);
+  const outcome: FileOutcome = file.hasHardFinding
+    ? { kind: 'preflight' }
+    : await judgeOne(file, {
+        judge: opts.judge,
+        judgeKind: opts.judgeKind,
+        model: opts.model,
+        systemPrompt,
+        rulesHashHex,
+        cache: opts.cache,
+        budget: opts.budget,
+      });
+  return toFileResult(file, outcome);
 }
