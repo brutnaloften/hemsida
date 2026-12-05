@@ -20,10 +20,11 @@ interface Props {
 const { kind, term, param, subtitles = {} } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-const items = (await getTerms()).map((t) => ({
+const allTerms = await getTerms();
+const items = allTerms.map((t) => ({
   id: t.id,
   href: `${base}${termPagePath(kind, t.id, param)}`,
-  subtitle: subtitles[t.id] ?? dataStatusLabel(t),
+  subtitle: subtitles[t.id] ?? dataStatusLabel(t, allTerms),
   current: t.id === term,
 }));
 const dropdownOnly = items.length > 3;
