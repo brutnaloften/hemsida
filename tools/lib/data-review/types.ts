@@ -191,6 +191,13 @@ export interface KeptRelabelDocument {
   dok_id: string;
   relevance: RelabelHeadRelevance;
   stage?: RelabelStage;
+  /** The model's own reported confidence for this document, already confirmed to be at or above the
+   * relabel's own `minConfidence` (`verifyAndClamp` drops anything below it before this point).
+   * Carried through rather than collapsed to a fixed value (hemsida-rbfg.4 review round 1): a
+   * caller building a verdict from this result — `applyInquiry` in particular, which only counts a
+   * `match` at `high` confidence — needs the real value, not a caller-chosen placeholder that could
+   * systematically under- or over-count. */
+  confidence: 'high' | 'medium' | 'low';
   /** English note the candidate's evidence/reasoning step can cite (not shown on the site). */
   note_en: string;
 }

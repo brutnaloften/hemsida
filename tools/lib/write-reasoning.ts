@@ -242,6 +242,45 @@ export interface ReasoningItem {
   note: string;
 }
 
+/** The job flags `tools/write-reasoning.ts`'s own CLI job loop derives from a promise/verdict/
+ * evidence combination, given here once so every caller that builds a `ReasoningJob` for a promise
+ * — the CLI itself, and `tools/lib/data-review/retry-candidate.ts`'s re-grounded candidates — checks
+ * the SAME validator rules a fresh judgement's text would be checked against (code review round 1
+ * on hemsida-rbfg.4: a separately-reimplemented, narrower `coverage` computation there missed the
+ * manifesto-in_progress and unconfirmed-full-law cases entirely, letting a candidate's text claim
+ * full coverage when the CLI's own text for the identical situation would have been rejected). */
+export interface ReasoningJobFlags {
+  /** Not from the Tidö agreement: absence claims about linked documents cannot be verified. */
+  manifesto: boolean;
+  inquiry: boolean;
+  /** A manifesto promise (budget, other_action, outcome, vague... in practice: in_progress with no
+   * law behind it): there is no missing law to talk about, and the writer cannot know what the
+   * linked documents leave out. */
+  nonLegislative: boolean;
+  noAbsenceClaims: boolean;
+  coverage: 'unconfirmed_full' | 'partial' | undefined;
+}
+
+export function reasoningJobFlags(
+  promise: { source: unknown; type: string },
+  value: string,
+  items: readonly ReasoningItem[],
+): ReasoningJobFlags {
+  const manifesto = (promise.source as { id?: string }).id !== 'tidoavtalet';
+  const hasSfs = items.some((i) => i.kind === 'sfs');
+  const inquiry = promise.type === 'inquiry' && value !== 'in_progress';
+  // A manifesto promise in progress rests on an inquiry or proposal, never on the full promise.
+  const nonLegislative = manifesto && value === 'in_progress' && !hasSfs;
+  const noAbsenceClaims = manifesto && !hasSfs;
+  const coverage: ReasoningJobFlags['coverage'] =
+    value === 'partially_fulfilled' || nonLegislative
+      ? 'partial'
+      : value === 'in_progress' && items.some((i) => i.kind === 'sfs' && i.relevance === 'full')
+        ? 'unconfirmed_full'
+        : undefined;
+  return { manifesto, inquiry, nonLegislative, noAbsenceClaims, coverage };
+}
+
 const KIND_SV: Record<string, string> = {
   dir: 'kommittédirektiv',
   sou: 'statlig utredning (SOU)',

@@ -209,6 +209,7 @@ describe('verifyAndClamp', () => {
         dok_id: 'abc123',
         relevance: 'full',
         stage: 'definitive',
+        confidence: 'high',
         note_en: 'Supports the promise.',
       },
     ]);
@@ -228,6 +229,7 @@ describe('verifyAndClamp', () => {
         dok_id: 'abc123',
         relevance: 'partial',
         stage: 'definitive',
+        confidence: 'high',
         note_en: 'Supports the promise.',
       },
     ]);
@@ -352,6 +354,7 @@ describe('verifyAndClamp', () => {
         dok_id: 'abc123',
         relevance: 'full',
         stage: 'definitive',
+        confidence: 'high',
         note_en: 'Supports the promise.',
       },
     ]);

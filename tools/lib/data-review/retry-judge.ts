@@ -733,6 +733,7 @@ export function verifyAndClamp(
       dok_id: doc.dok_id,
       relevance: clampRelevance(doc.label, candidate.headRelevance),
       stage: clampStage(doc.stage, headStageCeiling(candidate)),
+      confidence: doc.confidence,
       note_en: doc.reason_en,
     });
   }

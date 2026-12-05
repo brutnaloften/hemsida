@@ -69,8 +69,9 @@ function kept(
   dokId: string,
   relevance: 'full' | 'partial',
   note = 'kept by relabel',
+  confidence: 'high' | 'medium' | 'low' = 'high',
 ): KeptRelabelDocument {
-  return { dok_id: dokId, relevance, stage: 'preparatory', note_en: note };
+  return { dok_id: dokId, relevance, stage: 'preparatory', confidence, note_en: note };
 }
 
 function relabel(overrides: Partial<RelabelResult> = {}): RelabelResult {
@@ -370,7 +371,7 @@ describe('assertCandidateInvariants', () => {
       verdict: { value: 'in_progress', assessedBy: 'ai', reasoning: 'x', date: TODAY, history: [] },
     });
     expect(() => assertCandidateInvariants(base, headPartial, [raised], 'in_progress')).toThrow(
-      /relevance full exceeds head's partial/,
+      /relevance full exceeds the ceiling partial/,
     );
   });
 
@@ -455,4 +456,203 @@ describe('buildCandidate property-style: exhaustive kept subsets of a 3-document
       expect(() => promiseSchema.parse(outcome.record)).not.toThrow();
     },
   );
+});
+
+// Code review round 1 on PR #348 (hemsida-rbfg.4): three blocking findings, each reproduced below
+// from the reviewer's own probe (adapted into real assertions rather than the `expect.fail` probes
+// themselves, which were only meant to print the current behaviour for inspection).
+describe('code review round 1 fixes', () => {
+  it('a head-added contradicts document is never silently dropped (finding 3)', async () => {
+    const C1 = riksdagEvidence({
+      kind: 'prop',
+      dok_id: 'C1',
+      designation: 'Prop. 2026/27:13',
+      relevance: 'contradicts',
+    });
+    const outcome = await buildCandidate(
+      input({
+        base: basePromise({ evidence: [] }),
+        head: basePromise({
+          evidence: [PROP, C1],
+          verdict: {
+            value: 'in_progress',
+            assessedBy: 'ai',
+            reasoning: 'x',
+            date: TODAY,
+            history: [],
+          },
+        }),
+        relabel: relabel({ kept: [kept('P1', 'partial')] }),
+      }),
+    );
+    expect(outcome.kind).toBe('candidate');
+    if (outcome.kind !== 'candidate') throw new Error('expected a candidate');
+    const riksdag = outcome.record.evidence.filter(isRiksdagEvidence);
+    const c1 = riksdag.find((e) => e.dok_id === 'C1');
+    expect(c1).toBeDefined();
+    expect(c1?.relevance).toBe('contradicts');
+    const p1 = riksdag.find((e) => e.dok_id === 'P1');
+    expect(p1?.relevance).toBe('partial');
+  });
+
+  it("carries the relabel's real confidence through, letting an inquiry promise reach fulfilled on a new high-confidence dir (finding 2)", async () => {
+    const DIR = riksdagEvidence({
+      kind: 'dir',
+      dok_id: 'D1',
+      designation: 'Dir. 2026:40',
+      relevance: 'full',
+    });
+    const outcome = await buildCandidate(
+      input({
+        base: basePromise({ type: 'inquiry', evidence: [] }),
+        head: basePromise({
+          type: 'inquiry',
+          evidence: [DIR],
+          verdict: {
+            value: 'fulfilled',
+            assessedBy: 'ai',
+            reasoning: 'En kommitté har tillsatts för att utreda frågan.',
+            date: TODAY,
+            history: [],
+          },
+        }),
+        relabel: relabel({ kept: [kept('D1', 'full', 'x', 'high')] }),
+      }),
+    );
+    expect(outcome.kind).toBe('candidate');
+    if (outcome.kind !== 'candidate') throw new Error('expected a candidate');
+    expect(outcome.record.verdict.value).toBe('fulfilled');
+  });
+
+  it('an inquiry retry at only medium confidence stays in_progress rather than claiming fulfilled', async () => {
+    const DIR = riksdagEvidence({
+      kind: 'dir',
+      dok_id: 'D1',
+      designation: 'Dir. 2026:40',
+      relevance: 'full',
+    });
+    const outcome = await buildCandidate(
+      input({
+        base: basePromise({ type: 'inquiry', evidence: [] }),
+        head: basePromise({
+          type: 'inquiry',
+          evidence: [DIR],
+          verdict: {
+            value: 'fulfilled',
+            assessedBy: 'ai',
+            reasoning: 'En kommitté har tillsatts för att utreda frågan.',
+            date: TODAY,
+            history: [],
+          },
+        }),
+        relabel: relabel({ kept: [kept('D1', 'full', 'x', 'medium')] }),
+      }),
+    );
+    expect(outcome.kind).toBe('candidate');
+    if (outcome.kind !== 'candidate') throw new Error('expected a candidate');
+    expect(outcome.record.verdict.value).toBe('in_progress');
+  });
+
+  it('rejects a manifesto in_progress candidate whose reasoning claims full coverage (finding 1)', async () => {
+    const forcedFullCoverageJudge = {
+      kind: 'fake',
+      async write() {
+        return { reasoning: 'Propositionen genomför hela löftet om fler bostäder.' };
+      },
+    };
+    const outcome = await buildCandidate(
+      input({
+        base: basePromise({ source: { id: 'val2026-m' }, evidence: [] }),
+        head: basePromise({
+          source: { id: 'val2026-m' },
+          evidence: [PROP],
+          verdict: {
+            value: 'in_progress',
+            assessedBy: 'ai',
+            reasoning: 'x',
+            date: TODAY,
+            history: [],
+          },
+        }),
+        relabel: relabel({ kept: [kept('P1', 'full')] }),
+        reasoningJudge: forcedFullCoverageJudge,
+      }),
+    );
+    // The CLI's own validator (reasoningInstructions/reasoningProblems) would reject a manifesto
+    // in_progress text that claims full coverage; `createFakeReasoningJudge`'s own fallback text
+    // ("Regeringen har arbetat vidare... Detta är obekräftat så här dags.") was deliberately written
+    // to also satisfy the stricter `coverage: 'partial'` rule, so it is NOT used here — a judge
+    // forced to always return the overclaiming text exhausts the retry budget instead of producing
+    // a candidate with an invalid text.
+    expect(outcome.kind).toBe('failed');
+    if (outcome.kind !== 'failed') throw new Error('expected failed');
+    expect(outcome.reason).toContain('reasoning validator exhausted');
+  });
+
+  it("a document only on base (head dropped it entirely) cannot be raised past base's own relevance", () => {
+    const base = basePromise({
+      evidence: [
+        riksdagEvidence({
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2026/27:12',
+          relevance: 'partial',
+        }),
+      ],
+    });
+    const headWithoutIt = basePromise({ evidence: [] });
+    expect(() => assertCandidateInvariants(base, headWithoutIt, [PROP], 'unassessed')).toThrow(
+      /relevance full exceeds the ceiling partial/,
+    );
+  });
+
+  it('rejects a candidate verdict value applyLinks never produces, even when it would otherwise rank low enough', () => {
+    const head = basePromise({
+      evidence: [PROP],
+      verdict: { value: 'in_progress', assessedBy: 'ai', reasoning: 'x', date: TODAY, history: [] },
+    });
+    const base = basePromise({ evidence: [] });
+    expect(() => assertCandidateInvariants(base, head, [PROP], 'broken')).toThrow(
+      /is not one of the values applyLinks ever produces/,
+    );
+    expect(() => assertCandidateInvariants(base, head, [PROP], 'bogus')).toThrow(
+      /is not one of the values applyLinks ever produces/,
+    );
+  });
+
+  it('never recomputes a law-backed fulfilled legislative promise without sfs input (same_as_base, a known v1 limitation)', async () => {
+    // hemsida-rbfg.4 never passes `sfs` to applyLinksIncremental (judge-sfs is out of scope for v1,
+    // design R-3), and apply-links.ts's own guard refuses to recompute an already fulfilled/
+    // partially_fulfilled legislative promise without it (recomputing would otherwise silently
+    // downgrade a law-backed verdict). So a retry on such a promise can only ever be `same_as_base`
+    // today, even when the newly-added document itself is unrelated to the law — not a bug in this
+    // bead, but a real scope boundary worth a follow-up bead if retry demand on these shows up.
+    const P0 = riksdagEvidence({
+      kind: 'prop',
+      dok_id: 'P0',
+      designation: 'Prop. 2025/26:50',
+      relevance: 'full',
+    });
+    const SFS = riksdagEvidence({
+      kind: 'sfs',
+      dok_id: 'sfs-2026-100',
+      designation: 'SFS 2026:100',
+      relevance: 'full',
+    });
+    const fulfilledVerdict = {
+      value: 'fulfilled' as const,
+      assessedBy: 'ai' as const,
+      reasoning: 'Lagen SFS 2026:100 har utfärdats och genomför löftet enligt Prop. 2025/26:50.',
+      date: TODAY,
+      history: [],
+    };
+    const outcome = await buildCandidate(
+      input({
+        base: basePromise({ evidence: [P0, SFS], verdict: fulfilledVerdict }),
+        head: basePromise({ evidence: [P0, SFS, PROP], verdict: fulfilledVerdict }),
+        relabel: relabel({ kept: [kept('P1', 'full')] }),
+      }),
+    );
+    expect(outcome).toEqual({ kind: 'same_as_base' });
+  });
 });

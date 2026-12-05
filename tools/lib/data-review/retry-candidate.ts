@@ -29,6 +29,7 @@ import {
   buildReasoningPrompt,
   hasLawInForce,
   reasoningInstructions,
+  reasoningJobFlags,
   runReasoningJobs,
   type ReasoningItem,
   type ReasoningJob,
@@ -150,13 +151,25 @@ function assertInvariant(condition: boolean, message: string): void {
  * in that omission); and the candidate's verdict never outranks `head`'s own verdict
  * (`verdictProgressRank`, the same ordering `isDowngrade` uses).
  */
+/** The only verdict values `applyLinks`/`applyInquiry` (and therefore a candidate built from them)
+ * ever produce. A candidate verdict outside this set is never legitimate, and `verdictProgressRank`
+ * alone cannot catch it (an unranked value, e.g. `broken` or a typo, ranks as `unassessed` — "fails
+ * open" against a head at a higher rank, code review round 1 on this bead: a value the ranking table
+ * does not know about must be rejected outright, not silently treated as the lowest rank). */
+const RANKED_VERDICT_VALUES: ReadonlySet<string> = new Set([
+  'unassessed',
+  'in_progress',
+  'partially_fulfilled',
+  'fulfilled',
+]);
+
 export function assertCandidateInvariants(
   base: PromiseRecord,
   head: PromiseRecord,
   candidateEvidence: readonly Evidence[],
   candidateVerdictValue: string,
 ): void {
-  const baseRiksdagIds = new Set(base.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id));
+  const baseByDokId = new Map(base.evidence.filter(isRiksdagEvidence).map((e) => [e.dok_id, e]));
   const headAddedIds = new Set(
     diffEvidence(base.evidence, head.evidence)
       .added.filter(isRiksdagEvidence)
@@ -172,20 +185,28 @@ export function assertCandidateInvariants(
 
   for (const e of candidateEvidence.filter(isRiksdagEvidence)) {
     assertInvariant(
-      baseRiksdagIds.has(e.dok_id) || headAddedIds.has(e.dok_id),
+      baseByDokId.has(e.dok_id) || headAddedIds.has(e.dok_id),
       `${e.dok_id} is neither on base nor among head's added documents`,
     );
-    const headEntry = headByDokId.get(e.dok_id);
-    if (headEntry) {
+    // The relevance ceiling is head's own relevance when head carries the document; when it does
+    // not (the document is only on base, untouched by this retry at all), the ceiling is base's own
+    // relevance instead (code review round 1 on this bead: a document head dropped entirely must
+    // not be a loophole for the candidate to raise it past what EITHER base or head ever claimed).
+    const ceilingEntry = headByDokId.get(e.dok_id) ?? baseByDokId.get(e.dok_id);
+    if (ceilingEntry) {
       assertInvariant(
-        RELEVANCE_RANK[e.relevance] <= RELEVANCE_RANK[headEntry.relevance],
-        `${e.dok_id} relevance ${e.relevance} exceeds head's ${headEntry.relevance}`,
+        RELEVANCE_RANK[e.relevance] <= RELEVANCE_RANK[ceilingEntry.relevance],
+        `${e.dok_id} relevance ${e.relevance} exceeds the ceiling ${ceilingEntry.relevance}`,
       );
     }
     if (e.kind === 'sfs') {
       assertInvariant(baseSfsIds.has(e.dok_id), `${e.dok_id} is an sfs entry not already on base`);
     }
   }
+  assertInvariant(
+    RANKED_VERDICT_VALUES.has(candidateVerdictValue),
+    `candidate verdict ${candidateVerdictValue} is not one of the values applyLinks ever produces`,
+  );
   assertInvariant(
     verdictProgressRank(candidateVerdictValue) <= verdictProgressRank(head.verdict.value),
     `candidate verdict ${candidateVerdictValue} outranks head's ${head.verdict.value}`,
@@ -267,12 +288,15 @@ function reasoningJobFor(
   objections: readonly RelabelObjection[],
   today: string,
 ): ReasoningJob {
-  const manifesto = (promise.source as { id?: string }).id !== 'tidoavtalet';
-  const hasSfs = items.some((i) => i.kind === 'sfs');
-  const inquiry = promise.type === 'inquiry' && value !== 'in_progress';
-  const nonLegislative = manifesto && value === 'in_progress' && !hasSfs;
-  const noAbsenceClaims = manifesto && !hasSfs;
-  const coverage = value === 'partially_fulfilled' ? ('partial' as const) : undefined;
+  // Same flag computation `tools/write-reasoning.ts`'s own CLI job loop uses for every OTHER
+  // promise, so a re-grounded candidate's text is checked against exactly the same validator rules
+  // a fresh judgement's text would be (code review round 1 on this bead: a narrower, separately
+  // re-derived `coverage` here missed the manifesto-in_progress and unconfirmed-full-law cases).
+  const { inquiry, nonLegislative, noAbsenceClaims, coverage } = reasoningJobFlags(
+    promise,
+    value,
+    items,
+  );
   const instructions = reasoningInstructions(items, value, today, promise.type, noAbsenceClaims);
   const basePrompt = buildReasoningPrompt(promise, items, today, inquiry);
   const objectionNotes = buildObjectionNotes(objections);
@@ -334,15 +358,35 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
       document_id: k.dok_id,
       label: k.relevance === 'full' ? ('match' as const) : ('partial' as const),
       stage: k.stage ?? 'definitive',
-      // KeptRelabelDocument does not carry the model's raw confidence (verifyAndClamp already
-      // dropped anything below the relabel's own minimum confidence); `medium` is a deliberately
-      // conservative floor that never lets a kept document claim more than that minimum, since
-      // claiming `high` unconditionally could wrongly let an inquiry promise reach `fulfilled`
-      // (applyInquiry only counts a `match` at `high` confidence) on a document the model only
-      // rated `medium`.
-      confidence: 'medium',
+      // The relabel's own re-judged confidence (already confirmed >= its minConfidence by
+      // verifyAndClamp): carried through rather than a caller-chosen placeholder, since
+      // `applyInquiry` only counts a `match` at `high` confidence — hardcoding a lower value here
+      // would systematically block a legitimate inquiry promise from reaching `fulfilled`/
+      // `partially_fulfilled` through a re-grounded directive (code review round 1 on this bead).
+      confidence: k.confidence,
       proposed: true,
       reason: k.note_en,
+    }));
+
+    // A document head added at relevance `contradicts` is never one of the relabel's own candidates
+    // (`RelabelCandidate.headRelevance` only ever claims `full`/`partial` — design R-2i: "Motverkar"
+    // is its own outcome, not something a retry re-grounds), so it never shows up in any of
+    // `relabel`'s own lists at all. Left alone, it would silently vanish from the candidate entirely
+    // — a real regression (R-6 "never hidden", R-3's own warning against quietly dropping
+    // counter-evidence) — so it is fed back in here as its own `contradicts` pair, unaffected by the
+    // relabel either way since a `contradicts` entry never counts toward a verdict (code review
+    // round 1 on this bead).
+    const headAddedContradicts = diffEvidence(base.evidence, head.evidence)
+      .added.filter(isRiksdagEvidence)
+      .filter((e) => e.relevance === 'contradicts');
+    const contradictsPairs: JudgedPair[] = headAddedContradicts.map((e) => ({
+      promise_id: base.id,
+      document_id: e.dok_id,
+      label: 'contradicts' as const,
+      stage: 'preparatory' as const,
+      confidence: 'high' as const,
+      proposed: true,
+      reason: e.note ?? undefined,
     }));
 
     // A document the history already blocked for this promise (a reviewer-revert entry) can never
@@ -357,7 +401,7 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
 
     const applied = applyLinksIncremental(
       base,
-      pairs,
+      [...pairs, ...contradictsPairs],
       docs,
       today,
       decidedBy,
@@ -409,18 +453,25 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
       verdict: { ...applied.verdict, reasoning },
     }) as PromiseRecord;
 
-    const dropped: DroppedCandidateDocument[] = [...relabel.dropped, ...relabel.contradicts].map(
-      (d) => {
-        const headEntry = head.evidence
-          .filter(isRiksdagEvidence)
-          .find((e) => e.dok_id === d.dok_id);
-        return {
-          dok_id: d.dok_id,
-          designation: headEntry?.designation ?? d.dok_id,
-          reason: d.reason,
-        };
-      },
-    );
+    // `relabel.contradicts` is kept separate from `relabel.dropped` ("dropped because unverifiable"
+    // vs "the model now labels this contradicts", design R-2ii's own "never hidden" distinction);
+    // the prefix below keeps that distinction visible in the merged list rather than reporting both
+    // kinds with an identical-looking reason string.
+    const taggedDropped = [
+      ...relabel.dropped,
+      ...relabel.contradicts.map((d) => ({
+        ...d,
+        reason: `now labelled contradicts: ${d.reason}`,
+      })),
+    ];
+    const dropped: DroppedCandidateDocument[] = taggedDropped.map((d) => {
+      const headEntry = head.evidence.filter(isRiksdagEvidence).find((e) => e.dok_id === d.dok_id);
+      return {
+        dok_id: d.dok_id,
+        designation: headEntry?.designation ?? d.dok_id,
+        reason: d.reason,
+      };
+    });
 
     const sameEvidence = riksdagSignature(record.evidence) === riksdagSignature(head.evidence);
     const sameVerdict = record.verdict.value === head.verdict.value;

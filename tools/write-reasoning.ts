@@ -68,6 +68,7 @@ import {
   type Pin,
   type ReasoningJob,
   reasoningInstructions,
+  reasoningJobFlags,
   reasoningKey,
   reasoningProblems,
   runReasoningJobs,
@@ -188,9 +189,11 @@ async function run(): Promise<void> {
         judgementBy.get(`${p.id}:${e.dok_id}`)?.reason ??
         (e.kind === 'bet' ? 'Riksdagens beslut om en proposition som hör till löftet.' : ''),
     }));
-    // Not from the Tidö agreement: absence claims about linked documents cannot be verified.
-    const manifesto = (p.source as { id?: string }).id !== 'tidoavtalet';
-    const inquiry = p.type === 'inquiry' && p.verdict.value !== 'in_progress';
+    const { manifesto, inquiry, nonLegislative, noAbsenceClaims, coverage } = reasoningJobFlags(
+      p,
+      p.verdict.value,
+      items,
+    );
     if (
       p.verdict.value !== 'in_progress' &&
       !items.some((i) => i.kind === (p.type === 'inquiry' ? 'dir' : 'sfs'))
@@ -207,7 +210,7 @@ async function run(): Promise<void> {
       p.verdict.value,
       today,
       p.type,
-      manifesto && !items.some((i) => i.kind === 'sfs'),
+      noAbsenceClaims,
     );
     jobs.push({
       file,
@@ -220,17 +223,8 @@ async function run(): Promise<void> {
       inquiry,
       manifesto,
       evidence: pinEvidenceHash(p, items),
-      nonLegislative:
-        manifesto && p.verdict.value === 'in_progress' && !items.some((i) => i.kind === 'sfs'),
-      coverage:
-        p.verdict.value === 'partially_fulfilled' ||
-        // A manifesto promise in progress rests on an inquiry or proposal, never on the full promise.
-        (manifesto && p.verdict.value === 'in_progress' && !items.some((i) => i.kind === 'sfs'))
-          ? 'partial'
-          : p.verdict.value === 'in_progress' &&
-              items.some((i) => i.kind === 'sfs' && i.relevance === 'full')
-            ? 'unconfirmed_full'
-            : undefined,
+      nonLegislative,
+      coverage,
     });
   }
   const cachePath = (k: string) => resolve(cacheDir, `${k}.json`);
