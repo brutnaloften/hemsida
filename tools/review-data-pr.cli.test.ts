@@ -447,6 +447,8 @@ describe('review-data-pr.ts --apply', () => {
     shadow: boolean;
     rounds: { round: number; policy_action: string; totals: Record<string, number> }[];
     reverted: { id: string; round: number; commit_sha: string }[];
+    reasons: string[];
+    pipeline_run_partial: boolean;
   }
 
   function headSha(root: string): string {
@@ -581,6 +583,48 @@ describe('review-data-pr.ts --apply', () => {
         readFileSync(join(root, 'src/data/2026-2030/promises/val2026-outcome.json'), 'utf8'),
       ).verdict.value,
     ).toBe('in_progress'); // working tree restored to the real branch's own (unreverted) content
+  });
+
+  it('--pr-body-file surfaces pipeline_run_partial without changing the outcome action', () => {
+    const root = setupOneFlagged();
+    const prHeadSha = headSha(root);
+    const outcomePath = join(root, 'out', 'outcome.json');
+    const prBodyPath = join(root, 'pr-body.txt');
+    writeFileSync(
+      prBodyPath,
+      '## Riksdag incremental pipeline: budget_exceeded\n\n' +
+        'This run committed what it DID finish instead of discarding it (see the PR).',
+    );
+    const result = run([
+      '--base-ref',
+      'base',
+      '--head-ref',
+      'HEAD',
+      '--judge',
+      'fake',
+      '--model',
+      'claude-haiku-5-5',
+      '--max-cost',
+      '5',
+      '--root',
+      root,
+      '--apply',
+      '--pr-head-sha',
+      prHeadSha,
+      '--no-push',
+      '--pr-body-file',
+      prBodyPath,
+      '--outcome-out',
+      outcomePath,
+      '--concurrency',
+      '1',
+    ]);
+    expect(result.status).toBe(0);
+
+    const outcome = JSON.parse(readFileSync(outcomePath, 'utf8')) as Outcome;
+    expect(outcome.action).toBe('merge'); // same scenario as the "one flagged file" test above
+    expect(outcome.pipeline_run_partial).toBe(true);
+    expect(outcome.reasons.join(' ')).toMatch(/merging a partial run is allowed/);
   });
 
   it('refuses when --pr-head-sha does not match the current HEAD (AC4)', () => {

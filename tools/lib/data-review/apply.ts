@@ -16,6 +16,7 @@ import {
   DEFAULT_ESCALATE_FRACTION,
   DEFAULT_MAX_ROUNDS,
   isPartialPipelineRunPrBody,
+  partialPipelineRunNote,
 } from './policy.ts';
 import { diffPaths, runReview } from './run.ts';
 import { revertFiles } from './revert.ts';
@@ -92,6 +93,29 @@ function currentRef(root: string): StartRef {
   return { kind: 'detached', sha: gitAt(root, 'rev-parse', 'HEAD') };
 }
 
+/**
+ * Refuses to proceed if `root` has ANY uncommitted change to a tracked file — staged or not
+ * (`git status --porcelain --untracked-files=no`; untracked files are deliberately excluded, since
+ * this tool never touches a path it doesn't already know about, so an untracked file lying around
+ * is never at risk). Code review round 2 on this bead found that `restoreToStartRef`'s `checkout
+ * -f` — needed to recover from this tool's OWN failed-mid-revert staged state — will just as
+ * happily discard pre-existing uncommitted work that had nothing to do with this run: an unstaged
+ * edit gets carried onto the shadow branch and then silently wiped by the forced restore, and a
+ * staged edit makes `revertFiles` itself refuse (its own pre-existing-staged guard), which THEN
+ * triggers this same forced-restore cleanup. Checked in BOTH shadow and non-shadow mode, right
+ * after the head-SHA guard, before anything else (no judge, no billing gate, no checkout) runs.
+ */
+function assertCleanWorkingTree(root: string): void {
+  const status = gitAt(root, 'status', '--porcelain', '--untracked-files=no');
+  if (status !== '') {
+    throw new Error(
+      `--apply refused: ${root} has uncommitted change(s) to tracked file(s) — both shadow and ` +
+        'non-shadow mode need to force-restore the working tree during cleanup, which would ' +
+        `otherwise discard this; commit, stash or discard them first:\n${status}`,
+    );
+  }
+}
+
 /** `-f` so this discards any uncommitted/staged state left behind by a `revertFiles` call that
  * threw partway through (after `git add`, before `git commit`) — restoring to the start ref must
  * never leave the real checkout dirty, regardless of where the loop failed. */
@@ -146,6 +170,7 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
   const partialPipelineRun = opts.prBody !== undefined && isPartialPipelineRunPrBody(opts.prBody);
 
   assertHeadMatches(opts.root, opts.prHeadSha);
+  assertCleanWorkingTree(opts.root);
 
   const startRef = currentRef(opts.root);
   if (!opts.shadow && startRef.kind === 'detached') {
@@ -184,6 +209,11 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
         finalAction = 'escalate';
         finalReasons = [
           `round ${round} exceeds the max of ${maxRounds} rounds for one --apply loop`,
+          // Same surfacing note `decideOutcome` itself would have appended (code review round 2:
+          // this early-exit path must not silently drop it just because it never calls
+          // `decideOutcome` for this round — `pipeline_run_partial` on the outcome carries the same
+          // fact regardless, but `reasons` should say so too).
+          ...(partialPipelineRun ? [partialPipelineRunNote()] : []),
         ];
         break;
       }
@@ -272,6 +302,18 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
       expectedHeadAtRoundStart = result.commitSha;
     }
   } catch (err) {
+    // `HEAD` has not moved past the last successfully made commit (a `revertFiles` call only moves
+    // it on a successful `git commit`), so a hard reset to `HEAD` discards exactly the staged/
+    // unstaged leftovers THIS run's own failed attempt made — never pre-existing work, which
+    // `assertCleanWorkingTree` already refused to run with. This runs in BOTH modes: code review
+    // round 2 noted a non-shadow failure used to leave the real branch dirty with no cleanup at all.
+    try {
+      gitAt(opts.root, 'reset', '--hard', 'HEAD');
+    } catch (resetErr) {
+      log(
+        `WARNING: failed to reset ${opts.root} to HEAD during error cleanup: ${String(resetErr)}`,
+      );
+    }
     if (opts.shadow) cleanupShadow(opts.root, startRef, shadowBranch, log);
     throw err;
   }

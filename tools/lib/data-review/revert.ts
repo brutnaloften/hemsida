@@ -154,10 +154,15 @@ export function fixUpReasoningPending(
  * function NEVER stages or commits a path outside `items` plus (conditionally)
  * `reasoning-pending.json`.
  */
-/** Whether `path` exists at `ref` (`git cat-file -e <ref>:<path>`), distinct from "some other git
- * error happened" — used instead of a blind try/catch around `git checkout` so a real git failure
- * (a corrupt object, a permissions problem, anything that is NOT "this path doesn't exist at
- * baseRef") propagates loudly instead of being silently treated as "delete this file". */
+/** Whether `path` exists at `ref` (`git cat-file -e <ref>:<path>`) — used instead of a blind
+ * try/catch around `git checkout` so "this path doesn't exist at `ref`" is decided by one targeted
+ * check rather than inferred from whichever error `git checkout` happened to throw. NOTE this is
+ * not itself a full distinction from every other kind of git failure: `cat-file -e` can also fail
+ * on a bad `ref` or a corrupt object, the same as `checkout` would — in BOTH cases this just
+ * returns `false` and the code below falls through to `git rm -f`, which then throws its own error
+ * if `path` genuinely isn't there to remove either. The byte-identity `git diff` check right after
+ * this loop is the actual backstop: it catches a wrong result here (e.g. a bad `baseRef` silently
+ * treated as "existed, nothing to restore") regardless of which branch this function took. */
 function existsAtRef(root: string, ref: string, path: string): boolean {
   try {
     gitAt(root, 'cat-file', '-e', `${ref}:${path}`);

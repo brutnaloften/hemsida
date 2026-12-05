@@ -68,6 +68,17 @@ export function isPartialPipelineRunPrBody(prBody: string): boolean {
   return prBody.includes(PARTIAL_PIPELINE_RUN_MARKER);
 }
 
+/** The surfacing note itself (design D-7: "surface, not escalate"), shared so `./apply.ts`'s own
+ * round > maxRounds early-exit (which never calls `decideOutcome` for that round at all) can append
+ * the exact same note instead of maintaining a second copy of this wording. */
+export function partialPipelineRunNote(): string {
+  return (
+    'note: the riksdag-incremental run that opened this PR was itself partial (budget_exceeded or ' +
+    'incomplete); merging a partial run is allowed (hemsida-hmf2) — this is informational only and ' +
+    'never escalates on its own'
+  );
+}
+
 export type OutcomeAction = 'merge' | 'revert_and_continue' | 'escalate';
 
 /** One file this round's revert plan would restore to its base-ref content. */
@@ -217,13 +228,7 @@ export function decideOutcome(
   // Surfacing note (design D-7): never changes `action`, only appended to whichever `reasons` this
   // call ends up returning, so a human/the outcome JSON always knows about a partial pipeline run
   // regardless of how this round itself turned out.
-  const surfaceNotes: string[] = opts.partialPipelineRun
-    ? [
-        'note: the riksdag-incremental run that opened this PR was itself partial (budget_exceeded ' +
-          'or incomplete); merging a partial run is allowed (hemsida-hmf2) — this is informational ' +
-          'only and never escalates on its own',
-      ]
-    : [];
+  const surfaceNotes: string[] = opts.partialPipelineRun ? [partialPipelineRunNote()] : [];
 
   if (reasons.length > 0) {
     return { action: 'escalate', reasons: [...reasons, ...surfaceNotes], revert: [] };
