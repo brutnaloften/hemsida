@@ -340,4 +340,147 @@ describe('apply-links CLI', () => {
       expect(JSON.parse(readFileSync(touchedFile, 'utf8'))).toEqual([]);
     });
   });
+
+  describe('verdict history (hemsida-bss6.9)', () => {
+    function freshRoot() {
+      const root = mkdtempSync(join(tmpdir(), 'apply-links-'));
+      tmpRoots.push(root);
+      const write = (rel: string, data: unknown) => {
+        const path = join(root, rel);
+        mkdirSync(dirname(path), { recursive: true });
+        writeFileSync(path, JSON.stringify(data, null, 2));
+        return path;
+      };
+      write('tools/out/riksdag-store/2022-2026.json', {
+        version: 1,
+        term: '2022-2026',
+        cursors: {},
+        next_seq: 2,
+        documents: { P1: prop },
+      });
+      write('tools/contradicts-overrides.json', {});
+      write('tools/out/link-runs/r4/manifest.json', {
+        config: { thresholds: { min_confidence: 'medium' } },
+      });
+      write('tools/out/link-runs/r4/results.json', [
+        {
+          promise_id: 'tido-y',
+          document_id: 'P1',
+          judgement: { label: 'match', stage: 'preparatory', confidence: 'high', reason: 'r' },
+          proposed: true,
+        },
+      ]);
+      write('src/data/2022-2026/verdict-history.json', {
+        entries: [
+          {
+            id: 'tido-y',
+            date: '2026-11-01',
+            source: 'reviewer_revert',
+            rejected_pairs: [{ dok_id: 'P1' }],
+            reason: 'planned_not_decided, reverted in review',
+            categories: ['planned_not_decided'],
+            pr_number: 326,
+            active: true,
+          },
+        ],
+      });
+      const file = write(
+        'src/data/2022-2026/promises/tido-y.json',
+        promiseSchema.parse({ ...base, id: 'tido-y', evidence: [] }),
+      );
+      return { root, write, file };
+    }
+
+    function runCli(root: string, extra: readonly string[] = []) {
+      return execFileSync(
+        'node',
+        [
+          '--experimental-strip-types',
+          join(import.meta.dirname, 'apply-links.ts'),
+          '--root',
+          root,
+          '--run',
+          'r4',
+          '--today',
+          '2026-11-20',
+          ...extra,
+        ],
+        { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+      );
+    }
+
+    it('never re-proposes a pair the history shows was already rejected: the promise file stays unchanged (AC2)', () => {
+      const { root, file } = freshRoot();
+      const before = readFileSync(file, 'utf8');
+      runCli(root);
+      expect(readFileSync(file, 'utf8')).toBe(before);
+    });
+
+    it('same for --incremental: the promise is not touched', () => {
+      const { root, file } = freshRoot();
+      const before = readFileSync(file, 'utf8');
+      const touchedFile = join(root, 'touched-out.json');
+      runCli(root, ['--incremental', '--touched-out', touchedFile]);
+      expect(readFileSync(file, 'utf8')).toBe(before);
+      expect(JSON.parse(readFileSync(touchedFile, 'utf8'))).toEqual([]);
+    });
+
+    it('proposes the pair again once the history entry has expired (document status changed)', () => {
+      const { root, write, file } = freshRoot();
+      // P1 is a `prop`, not a `bet`, so this pipeline's `currentlyDecidedOf` never tracks its live
+      // status and the rejection never expires by status change alone -- confirms the "never
+      // expires for an untracked document kind" half of the design, by showing the file STILL
+      // stays unchanged even though nothing here marks the entry inactive.
+      runCli(root);
+      expect(JSON.parse(readFileSync(file, 'utf8')).evidence).toEqual([]);
+      // Replace the history with one scoped to a `bet` document whose live status is now decided,
+      // different from what it was when rejected (`decided_at_rejection: false`): the pair must be
+      // proposed again.
+      const betDoc = {
+        dok_id: 'B1',
+        doktyp: 'bet',
+        rm: '2025/26',
+        beteckning: 'NU7',
+        titel: 'Ett betänkande',
+        datum: '2026-10-01',
+        url: 'https://data.riksdagen.se/dokument/B1.html',
+      };
+      write('tools/out/riksdag-store/2022-2026.json', {
+        version: 1,
+        term: '2022-2026',
+        cursors: {},
+        next_seq: 2,
+        documents: { P1: prop, B1: betDoc },
+      });
+      mkdirSync(join(root, 'tools/out/riksdag-text'), { recursive: true });
+      writeFileSync(
+        join(root, 'tools/out/riksdag-text/B1.xml'),
+        '<dokument><doktyp>bet</doktyp><uppgift><kod>rdbeslut</kod><text>x</text></uppgift></dokument>',
+      );
+      write('tools/out/link-runs/r4/results.json', [
+        {
+          promise_id: 'tido-y',
+          document_id: 'B1',
+          judgement: { label: 'match', stage: 'definitive', confidence: 'high', reason: 'r' },
+          proposed: true,
+        },
+      ]);
+      write('src/data/2022-2026/verdict-history.json', {
+        entries: [
+          {
+            id: 'tido-y',
+            date: '2026-11-01',
+            source: 'reviewer_revert',
+            rejected_pairs: [{ dok_id: 'B1', decided_at_rejection: false }],
+            reason: 'B1 was still planerat when this was rejected',
+            categories: ['planned_not_decided'],
+            active: true,
+          },
+        ],
+      });
+      runCli(root);
+      const after = JSON.parse(readFileSync(file, 'utf8'));
+      expect(after.evidence.map((e: { dok_id: string }) => e.dok_id)).toContain('B1');
+    });
+  });
 });

@@ -3,8 +3,15 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildRevertCommitMessage, fixUpReasoningPending, revertFiles } from './revert.ts';
+import {
+  buildRevertCommitMessage,
+  fixUpReasoningPending,
+  rejectedPairsFromDiff,
+  revertFiles,
+} from './revert.ts';
+import { verdictHistoryFileSchema } from './history.ts';
 import type { RevertPlanItem } from './policy.ts';
+import type { PromiseRecord } from '../schema.ts';
 
 const tmpDirs: string[] = [];
 afterEach(() => {
@@ -202,7 +209,12 @@ describe('revertFiles', () => {
       JSON.parse(readFileSync(join(root, 'src/data/2026-2030/promises/val2026-b.json'), 'utf8'))
         .verdict.value,
     ).toBe('in_progress'); // untouched: b was never in the revert plan
-    expect(result.committedPaths).toEqual(['src/data/2026-2030/promises/val2026-a.json']);
+    expect(result.committedPaths.sort()).toEqual(
+      [
+        'src/data/2026-2030/promises/val2026-a.json',
+        'src/data/2026-2030/verdict-history.json',
+      ].sort(),
+    );
     expect(result.pushed).toBe(false);
     expect(git(root, 'log', '-1', '--format=%s')).toMatch(/^revert\(data\):/);
   });
@@ -285,6 +297,7 @@ describe('revertFiles', () => {
       [
         'src/data/2026-2030/promises/val2026-a.json',
         'src/data/2026-2030/reasoning-pending.json',
+        'src/data/2026-2030/verdict-history.json',
       ].sort(),
     );
     expect(
@@ -364,5 +377,179 @@ describe('revertFiles', () => {
         items: [item({ id: 'val2026-a', path: 'src/data/2026-2030/promises/val2026-a.json' })],
       }),
     ).toThrow(/already-staged/);
+  });
+
+  // hemsida-bss6.9 AC1: reverting a flagged file appends a Zod-validated verdict-history entry.
+  it('appends a verdict-history entry recording what was rejected (AC1)', () => {
+    const root = initRepo();
+    write(
+      root,
+      'src/data/2026-2030/promises/val2026-a.json',
+      promise({
+        id: 'val2026-a',
+        verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01' },
+        evidence: [],
+      }),
+    );
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+
+    write(
+      root,
+      'src/data/2026-2030/promises/val2026-a.json',
+      promise({
+        id: 'val2026-a',
+        verdict: { value: 'in_progress', reasoning: 'Something.', date: '2026-11-01' },
+        evidence: [
+          {
+            kind: 'prop',
+            dok_id: 'B1',
+            designation: 'Prop. 2026/27:7',
+            title: 'En proposition',
+            date: '2026-10-01',
+            url: 'https://data.riksdagen.se/dokument/B1.html',
+            relevance: 'full',
+          },
+        ],
+      }),
+    );
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'head');
+
+    const result = revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      today: '2026-12-05',
+      prNumber: 999,
+      decidedByDokId: new Map([['B1', false]]),
+      items: [
+        item({
+          id: 'val2026-a',
+          path: 'src/data/2026-2030/promises/val2026-a.json',
+          categories: ['planned_not_decided'],
+          reason: 'B1 is still planerat, not a real decision',
+        }),
+      ],
+    });
+    expect(result.committedPaths).toContain('src/data/2026-2030/verdict-history.json');
+
+    const history = verdictHistoryFileSchema.parse(
+      JSON.parse(readFileSync(join(root, 'src/data/2026-2030/verdict-history.json'), 'utf8')),
+    );
+    expect(history.entries).toHaveLength(1);
+    const entry = history.entries[0]!;
+    expect(entry).toMatchObject({
+      id: 'val2026-a',
+      date: '2026-12-05',
+      source: 'reviewer_revert',
+      from_verdict: 'in_progress',
+      to_verdict: 'unassessed',
+      reason: 'B1 is still planerat, not a real decision',
+      categories: ['planned_not_decided'],
+      pr_number: 999,
+      active: true,
+    });
+    expect(entry.rejected_pairs).toEqual([
+      { dok_id: 'B1', designation: 'Prop. 2026/27:7', decided_at_rejection: false },
+    ]);
+  });
+
+  it('appends a history entry with an empty rejected_pairs list when no new evidence was added', () => {
+    const root = setup();
+    const result = revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      items: [item({ id: 'val2026-a', path: 'src/data/2026-2030/promises/val2026-a.json' })],
+    });
+    expect(result.committedPaths).toContain('src/data/2026-2030/verdict-history.json');
+    const history = verdictHistoryFileSchema.parse(
+      JSON.parse(readFileSync(join(root, 'src/data/2026-2030/verdict-history.json'), 'utf8')),
+    );
+    expect(history.entries).toHaveLength(1);
+    expect(history.entries[0]!.rejected_pairs).toEqual([]);
+  });
+
+  it('appends to, never overwrites, a pre-existing verdict-history.json', () => {
+    const root = setup();
+    write(root, 'src/data/2026-2030/verdict-history.json', {
+      entries: [
+        {
+          id: 'val2026-earlier',
+          date: '2026-11-01',
+          source: 'reviewer_revert',
+          rejected_pairs: [],
+          reason: 'earlier revert',
+          categories: ['unit_error'],
+          active: true,
+        },
+      ],
+    });
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'pre-existing history');
+
+    revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      items: [item({ id: 'val2026-a', path: 'src/data/2026-2030/promises/val2026-a.json' })],
+    });
+    const history = verdictHistoryFileSchema.parse(
+      JSON.parse(readFileSync(join(root, 'src/data/2026-2030/verdict-history.json'), 'utf8')),
+    );
+    expect(history.entries.map((e) => e.id)).toEqual(['val2026-earlier', 'val2026-a']);
+  });
+});
+
+describe('rejectedPairsFromDiff', () => {
+  const basePromise = (over: Partial<PromiseRecord>): PromiseRecord =>
+    promise({ evidence: [], ...over }) as PromiseRecord;
+
+  it('returns the new riksdag evidence entries on head not present on base', () => {
+    const head = basePromise({
+      evidence: [
+        {
+          kind: 'bet',
+          dok_id: 'B1',
+          designation: 'Bet. 1',
+          title: 'T',
+          date: '2026-10-01',
+          url: 'https://data.riksdagen.se/dokument/B1.html',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+    });
+    expect(rejectedPairsFromDiff(undefined, head, new Map())).toEqual([
+      { dok_id: 'B1', designation: 'Bet. 1', decided_at_rejection: undefined },
+    ]);
+  });
+
+  it('excludes an entry already present on base', () => {
+    const shared = {
+      kind: 'bet' as const,
+      dok_id: 'B1',
+      designation: 'Bet. 1',
+      title: 'T',
+      date: '2026-10-01',
+      url: 'https://data.riksdagen.se/dokument/B1.html',
+      relevance: 'full' as const,
+      note: null,
+    };
+    const base = basePromise({ evidence: [shared] });
+    const head = basePromise({ evidence: [shared] });
+    expect(rejectedPairsFromDiff(base, head, new Map())).toEqual([]);
+  });
+
+  it('returns an empty list when head is undefined (no on-disk content to diff)', () => {
+    expect(rejectedPairsFromDiff(undefined, undefined, new Map())).toEqual([]);
   });
 });

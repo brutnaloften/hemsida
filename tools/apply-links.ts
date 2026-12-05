@@ -49,6 +49,7 @@ import {
   type StoreDocument,
 } from './lib/apply-links.ts';
 import { dirOverridesSchema } from './lib/dir-overrides.ts';
+import { isPairRejected, loadVerdictHistory } from './lib/data-review/history.ts';
 import { CONFIDENCES } from './lib/link/config.ts';
 import { addDecisions, isBetDecided } from './lib/decided-by.ts';
 import { SFS_JUDGE_TEMPLATE_VERSION, SFS_RECHECK_TEMPLATE_VERSION } from './lib/sfs-judge.ts';
@@ -166,6 +167,27 @@ for (const d of Object.values(store.documents)) {
   }
 }
 
+// Verdict history (hemsida-bss6.9): a reviewer-revert entry means a (promise, dok_id) pair was
+// already proposed and rejected. Never re-propose it, unless the document's status has changed
+// since (`isPairRejected`'s own expiry rule) -- a `bet`'s decided status is the only live status
+// this pipeline can check at this point, via `decidedBets` above.
+const verdictHistory = loadVerdictHistory(root, values.term!);
+/** `decidedBets`'s own "known decided" / "known not yet decided" / "not a bet, unknown" trichotomy,
+ * for `isPairRejected`'s expiry check: only a `bet` document's live status is tracked here. */
+function currentlyDecidedOf(dokId: string): boolean | undefined {
+  const doc = docs.get(dokId);
+  if (!doc || doc.doktyp !== 'bet') return undefined;
+  return decidedBets.has(dokId);
+}
+function dropRejectedPairs(id: string, pairs: readonly JudgedPair[]): JudgedPair[] {
+  return pairs.filter(
+    (p) =>
+      !isPairRejected(verdictHistory, id, p.document_id, {
+        currentlyDecided: currentlyDecidedOf(p.document_id),
+      }),
+  );
+}
+
 // SFS: laws reached through propositions plus the judge's coverage per (promise, law).
 let sfs: SfsInput | undefined;
 if (!!values['sfs-store'] !== !!values['sfs-run']) {
@@ -277,8 +299,11 @@ let entries = 0;
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   const id = file.replace(/\.json$/, '');
   if (!id.startsWith(values['id-prefix']!) || !selectedId(id, only, exclude)) continue;
-  const pairs = pairsBy.get(id);
-  if (!pairs) continue;
+  // hemsida-bss6.9 AC2: drop any pair the verdict history shows a reviewer already rejected for
+  // this promise, unless it has since expired (the document's status changed, or the term ended --
+  // not checked here since this run is scoped to one term's own promises).
+  const pairs = dropRejectedPairs(id, pairsBy.get(id) ?? []);
+  if (pairs.length === 0) continue;
   // --incremental only touches promises this run actually has a real, proposed, non-no_match pair
   // for; a promise mentioned only via no_match/not-proposed pairs (candidates the judge rejected)
   // must stay byte-identical, not get rewritten by reconciliation activity alone.
