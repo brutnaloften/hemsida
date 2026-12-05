@@ -147,21 +147,28 @@ change with no verdict move) — a file is defensible (kept) or indefensible (wh
 - `revert_and_continue` when at least one file is indefensible but nothing below forces an escalation
   — the plan reverts exactly the flagged files and the loop re-reviews the reduced diff (reverted files
   are cache hits on the next round, since they are now byte-identical to base);
-- `escalate` (no revert commit, no merge) when ANY of: the review itself did not finish cleanly (not
-  every changed file got judged — budget exhausted, a judge error, anything short of `complete`); more
-  than `REVIEW_ESCALATE_FRACTION` (default 0.5, `--escalate-fraction` override) of this round's
-  reviewed files are flagged; reverting every flagged file would leave zero promise changes in the PR;
-  any PR-level finding (a changed path outside the pipeline's own allow-list, or a bad
-  `freshness.json`/`reasoning-pending.json` edit); any file has a hard `other_rule_violation` finding
-  (a `broken`/`unfulfilled`/`abandoned` transition or any verdict downgrade — this pipeline never sets
-  those itself, so seeing one means something is off); or, from round 2 on, this round flags a file an
+- `escalate` — no FURTHER revert and no merge FROM THIS POINT ON, but not necessarily "nothing
+  changed": a `revert_and_continue` round already committed (and, outside `--shadow`, pushed) its
+  revert BEFORE the next round runs (`tools/lib/data-review/apply.ts`'s loop), so a round-2-or-later
+  escalation can follow one or more earlier rounds' reverts that are already live on the PR branch —
+  escalate only means this round itself adds no further revert and the PR is not merged. Triggered
+  by ANY of: the review itself did not finish cleanly (not every changed file got judged — budget
+  exhausted, a judge error, anything short of `complete`); more than `REVIEW_ESCALATE_FRACTION`
+  (default 0.5, `--escalate-fraction` override) of this round's reviewed files are flagged;
+  reverting every flagged file would leave zero promise changes in the PR; any PR-level finding (a
+  changed path outside the pipeline's own allow-list, or a bad `freshness.json`/
+  `reasoning-pending.json` edit); any file has a hard `other_rule_violation` finding (a
+  `broken`/`unfulfilled`/`abandoned` transition or any verdict downgrade — this pipeline never sets
+  those itself, so seeing one means something is off); from round 2 on, this round flags a file an
   earlier round of the SAME loop already called defensible, or a path changed on disk outside this
-  tool's own revert commits (both read as non-determinism or an outside edit racing the loop). These
-  are the same conditions `.claude/skills/riksdag-pipeline-review/SKILL.md` used to ask a human to
-  apply by judgement; by design, PR #326 itself (the pipeline's first live run, which needed 3 rounds
-  of human review and had roughly 32 of 56 changed files flagged) would have escalated under this
-  policy rather than auto-merge — see `tools/data-review-eval/pr326/README.md` for the eval this was
-  checked against (recall, false positives and cost against that PR's actual review history,
+  tool's own revert commits (both read as non-determinism or an outside edit racing the loop); or the
+  loop runs past `--max-rounds` (default 3) without reaching `merge` — checked before spending
+  anything on a round that would only discover the same thing afterwards. These are the same
+  conditions `.claude/skills/riksdag-pipeline-review/SKILL.md` used to ask a human to apply by
+  judgement; by design, PR #326 itself (the pipeline's first live run, which needed 3 rounds of human
+  review and had roughly 32 of 56 changed files flagged) would have escalated under this policy
+  rather than auto-merge — see `tools/data-review-eval/pr326/README.md` for the eval this was checked
+  against (recall, false positives and cost against that PR's actual review history,
   `hemsida-bss6.4`). A PR body that says the pipeline run which opened it was itself partial
   (`budget_exceeded`/`incomplete` but safe to publish, `hemsida-hmf2`) only adds a note to the
   outcome — merging a partial run is allowed and never escalates on its own.
@@ -186,9 +193,15 @@ or the workflow does on its own.
 `vars.JUDGE_MAX_COST_USD` (the pipeline's own cap) so a pipeline run that spends its budget cannot
 starve review of its own. Resolution order (`resolveMaxCostUsd`, shared with the pipeline workflow):
 the `max_cost_usd` dispatch input (a manual override for a `workflow_dispatch` re-run) beats
-`vars.REVIEW_MAX_COST_USD` beats a hardcoded 10 USD fallback. A step that cannot finish within budget
-reports `status` short of `complete`, which — per the escalate rule above — always escalates rather
-than merging on an incomplete review.
+`vars.REVIEW_MAX_COST_USD` beats a hardcoded 10 USD fallback. **This cap is a fresh budget given to
+EACH round's review, not a total for the whole `--apply` loop** (`tools/lib/data-review/apply.ts`
+passes the same `maxCostUsd` to every round's `runReview` call, same as every other round-based tool
+in this repo never carries an unspent cap forward) — so a 3-round loop can spend up to roughly
+`REVIEW_MAX_COST_USD` × 3 in the worst case, though most of that is round 1: a reverted file is a
+cache hit (free) on every later round, since it is now byte-identical to base, so a typical round 2
+or 3 mostly re-judges nothing. A round that cannot finish within its own budget reports `status`
+short of `complete`, which — per the escalate rule above — always escalates that round rather than
+merging on an incomplete review.
 
 **Merging and deploying.** Once a round's outcome is `merge` and `DATA_REVIEW_AUTO_MERGE == 'true'`,
 the workflow runs the full quality gates (`pnpm build`, `fmt:check`, `test`, `typecheck` in root and
@@ -214,6 +227,8 @@ re-runs the review (and, outside shadow mode, the revert/merge loop) against tha
 useful after a transient failure, or to re-check a PR under shadow mode before go-live. The PR number
 must already satisfy the validation above (open, this repo, `riksdag-incremental` label, the right head
 and base branch).
+
+## Evidence and verdicts (step 8)
 
 `node --experimental-strip-types tools/apply-links.ts --run <link-run> --id-prefix tido- [--dry-run]` (rules in `tools/lib/apply-links.ts`, tested) reads a judged link run and, for each promise still `unassessed` without Riksdag evidence, adds the pairs the judge proposed as `evidence[]` (one entry per document; `match` is `full`, `partial` is `partial`) and sets the verdict:
 
