@@ -507,6 +507,17 @@ export function isDowngrade(prev: string, next: string): boolean {
   return (PROGRESS_RANK[next] ?? 0) < PROGRESS_RANK[prev]!;
 }
 
+/**
+ * The same ordering `isDowngrade` uses (`unassessed` < `in_progress` < `partially_fulfilled` <
+ * `fulfilled`), exposed for a caller that needs a general rank comparison rather than "is this
+ * specific transition a downgrade" (hemsida-rbfg.4's candidate builder: a re-grounded candidate's
+ * verdict must never outrank the pipeline head's). A value outside the four ranked ones (e.g.
+ * `broken`, `no_evidence`) ranks as `unassessed` (0), same as `isDowngrade`'s own fallback.
+ */
+export function verdictProgressRank(value: string): number {
+  return PROGRESS_RANK[value] ?? 0;
+}
+
 /** Whether `id` is selected by the `--ids` / `--exclude` options (empty `only` selects all). */
 export function selectedId(
   id: string,

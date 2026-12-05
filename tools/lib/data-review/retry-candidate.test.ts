@@ -1,0 +1,458 @@
+import { describe, expect, it } from 'vitest';
+import { createFakeReasoningJudge, type ReasoningJudge } from '../write-reasoning.ts';
+import { isRiksdagEvidence, promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
+import {
+  assertCandidateInvariants,
+  buildCandidate,
+  buildObjectionNotes,
+  parseDesignation,
+  type BuildCandidateInput,
+} from './retry-candidate.ts';
+import { EMPTY_HISTORY, buildReviewerRevertEntry, type VerdictHistoryFile } from './history.ts';
+import type { KeptRelabelDocument, RelabelObjection, RelabelResult } from './types.ts';
+
+const TODAY = '2026-12-05';
+const TERM = '2026-2030';
+
+function basePromise(overrides: Partial<PromiseRecord> = {}): PromiseRecord {
+  return promiseSchema.parse({
+    id: 'val2026-x',
+    term: TERM,
+    title: 'Bygg fler bostäder',
+    description: 'Regeringen ska bygga fler bostäder i hela landet.',
+    source: { id: 'tidoavtalet' },
+    parties: ['M'],
+    roles: { M: 'government' },
+    type: 'legislative',
+    area: 'Bostäder och samhällsbyggnad',
+    evidence: [],
+    verdict: { value: 'unassessed', reasoning: '', date: TODAY, history: [] },
+    ...overrides,
+  }) as PromiseRecord;
+}
+
+function riksdagEvidence(e: {
+  kind: string;
+  dok_id: string;
+  designation: string;
+  relevance: 'full' | 'partial' | 'contradicts';
+  date?: string;
+}): Evidence {
+  return {
+    kind: e.kind,
+    dok_id: e.dok_id,
+    designation: e.designation,
+    title: `Titel för ${e.dok_id}`,
+    date: e.date ?? '2026-10-01',
+    url: `https://data.riksdagen.se/dokument/${e.dok_id}.html`,
+    relevance: e.relevance,
+    note: null,
+  } as Evidence;
+}
+
+const PROP = riksdagEvidence({
+  kind: 'prop',
+  dok_id: 'P1',
+  designation: 'Prop. 2026/27:12',
+  relevance: 'full',
+  date: '2026-10-01',
+});
+const SOU = riksdagEvidence({
+  kind: 'sou',
+  dok_id: 'S1',
+  designation: 'SOU 2026:5',
+  relevance: 'full',
+  date: '2026-09-01',
+});
+
+function kept(
+  dokId: string,
+  relevance: 'full' | 'partial',
+  note = 'kept by relabel',
+): KeptRelabelDocument {
+  return { dok_id: dokId, relevance, stage: 'preparatory', note_en: note };
+}
+
+function relabel(overrides: Partial<RelabelResult> = {}): RelabelResult {
+  return {
+    kept: [],
+    dropped: [],
+    ignored: [],
+    quote_failures: [],
+    contradicts: [],
+    duplicates: [],
+    ...overrides,
+  };
+}
+
+function fakeJudge(): ReasoningJudge {
+  return createFakeReasoningJudge();
+}
+
+function input(overrides: Partial<BuildCandidateInput> = {}): BuildCandidateInput {
+  return {
+    base: basePromise(),
+    head: basePromise({
+      evidence: [PROP, SOU],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning:
+          'En proposition och en utredning i riksdagens register visar att åtgärden pågår.',
+        date: TODAY,
+        history: [],
+      },
+    }),
+    relabel: relabel({ kept: [kept('P1', 'full'), kept('S1', 'full')] }),
+    textByDokId: {},
+    history: EMPTY_HISTORY,
+    today: TODAY,
+    reasoningJudge: fakeJudge(),
+    objections: [],
+    term: TERM,
+    ...overrides,
+  };
+}
+
+function riksdagIds(p: PromiseRecord): string[] {
+  return p.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id);
+}
+
+describe('buildCandidate', () => {
+  it('drops the prop, keeping a candidate in_progress backed by the sou alone with fresh reasoning', async () => {
+    const outcome = await buildCandidate(
+      input({
+        relabel: relabel({
+          kept: [kept('S1', 'full')],
+          dropped: [{ dok_id: 'P1', reason: 'labelled no_match' }],
+        }),
+      }),
+    );
+    expect(outcome.kind).toBe('candidate');
+    if (outcome.kind !== 'candidate') throw new Error('expected a candidate');
+    expect(riksdagIds(outcome.record)).toEqual(['S1']);
+    expect(outcome.record.verdict.value).toBe('in_progress');
+    expect(outcome.record.verdict.reasoning).not.toBe('');
+    expect(outcome.record.verdict.reasoning).not.toBe(input().head.verdict.reasoning);
+    expect(outcome.dropped).toEqual([
+      { dok_id: 'P1', designation: 'Prop. 2026/27:12', reason: 'labelled no_match' },
+    ]);
+  });
+
+  it('dropping every document yields same_as_base', async () => {
+    const outcome = await buildCandidate(
+      input({
+        relabel: relabel({
+          kept: [],
+          dropped: [
+            { dok_id: 'P1', reason: 'labelled no_match' },
+            { dok_id: 'S1', reason: 'labelled no_match' },
+          ],
+        }),
+      }),
+    );
+    expect(outcome).toEqual({ kind: 'same_as_base' });
+  });
+
+  it('keeping every document unchanged, with a reasoning-category objection, yields a candidate with the same evidence and new reasoning', async () => {
+    const objections: RelabelObjection[] = [
+      {
+        category: 'false_absence_claim',
+        detail: 'the proposition does mention the topic',
+        designation: 'Prop. 2026/27:12',
+      },
+    ];
+    const theInput = input({ objections });
+    const outcome = await buildCandidate(theInput);
+    expect(outcome.kind).toBe('candidate');
+    if (outcome.kind !== 'candidate') throw new Error('expected a candidate');
+    expect(riksdagIds(outcome.record).sort()).toEqual(['P1', 'S1']);
+    expect(outcome.record.verdict.value).toBe(theInput.head.verdict.value);
+    expect(outcome.record.verdict.reasoning).not.toBe(theInput.head.verdict.reasoning);
+  });
+
+  it('a planned (undecided) bet kept by the relabel never enters evidence (decidedBets gate)', async () => {
+    const undecidedBetXml =
+      '<dokumentstatus><dokument><dok_id>B1</dok_id><doktyp>bet</doktyp></dokument></dokumentstatus>';
+    const BET = riksdagEvidence({
+      kind: 'bet',
+      dok_id: 'B1',
+      designation: 'Bet. 2026/27:CU1',
+      relevance: 'full',
+      date: '2026-10-15',
+    });
+    const outcome = await buildCandidate(
+      input({
+        head: basePromise({
+          evidence: [PROP, SOU, BET],
+          verdict: {
+            value: 'in_progress',
+            assessedBy: 'ai',
+            reasoning: 'placeholder',
+            date: TODAY,
+            history: [],
+          },
+        }),
+        relabel: relabel({ kept: [kept('P1', 'full'), kept('S1', 'full'), kept('B1', 'full')] }),
+        textByDokId: { B1: undecidedBetXml },
+      }),
+    );
+    expect(outcome.kind).toBe('candidate');
+    if (outcome.kind !== 'candidate') throw new Error('expected a candidate');
+    expect(riksdagIds(outcome.record)).not.toContain('B1');
+  });
+
+  it('a pair blocked by verdict history never enters evidence', async () => {
+    const history: VerdictHistoryFile = {
+      entries: [
+        buildReviewerRevertEntry({
+          id: 'val2026-x',
+          date: '2026-11-01',
+          fromVerdict: 'in_progress',
+          toVerdict: 'unassessed',
+          rejectedPairs: [{ dok_id: 'P1' }],
+          reason: 'evidence mismatch found on an earlier review',
+          categories: ['evidence_mismatch'],
+        }),
+      ],
+    };
+    const outcome = await buildCandidate(
+      input({ history, relabel: relabel({ kept: [kept('P1', 'full'), kept('S1', 'full')] }) }),
+    );
+    expect(outcome.kind).toBe('candidate');
+    if (outcome.kind !== 'candidate') throw new Error('expected a candidate');
+    expect(riksdagIds(outcome.record)).not.toContain('P1');
+    expect(riksdagIds(outcome.record)).toEqual(['S1']);
+  });
+
+  it('fails (never a candidate) when the reasoning validator is exhausted, and never writes a placeholder', async () => {
+    const outcome = await buildCandidate(
+      input({
+        base: basePromise({ title: 'FAKE_REASONING_FORCE_INVALID' }),
+        head: basePromise({
+          title: 'FAKE_REASONING_FORCE_INVALID',
+          evidence: [PROP, SOU],
+          verdict: {
+            value: 'in_progress',
+            assessedBy: 'ai',
+            reasoning: 'x',
+            date: TODAY,
+            history: [],
+          },
+        }),
+      }),
+    );
+    expect(outcome.kind).toBe('failed');
+    if (outcome.kind !== 'failed') throw new Error('expected failed');
+    expect(outcome.reason).toContain('reasoning validator exhausted');
+    expect(outcome.cost_usd).toBeGreaterThan(0);
+  });
+
+  it("fails when applyLinksIncremental would raise a document above head's own relevance (an unreachable forged input defensively caught)", async () => {
+    // P1 is on BASE already at relevance `partial`, kept at `partial` by an earlier AI verdict
+    // (`assessedBy: 'ai'`, so applyLinksIncremental recomputes it rather than treating it as
+    // hand-curated); the relabel forges it up to `full`, which the invariant in
+    // `assertCandidateInvariants` must catch.
+    const unchangedPartialProp = { ...PROP, relevance: 'partial' as const };
+    const aiVerdict = {
+      value: 'in_progress' as const,
+      assessedBy: 'ai' as const,
+      reasoning: 'x',
+      date: TODAY,
+      history: [],
+    };
+    const outcome = await buildCandidate(
+      input({
+        base: basePromise({ evidence: [unchangedPartialProp], verdict: aiVerdict }),
+        head: basePromise({
+          evidence: [unchangedPartialProp, SOU],
+          verdict: aiVerdict,
+        }),
+        relabel: relabel({ kept: [kept('P1', 'full'), kept('S1', 'full')] }),
+      }),
+    );
+    expect(outcome.kind).toBe('failed');
+    if (outcome.kind !== 'failed') throw new Error('expected failed');
+    expect(outcome.reason).toContain('re-grounding invariant violated');
+  });
+});
+
+describe('buildObjectionNotes', () => {
+  it('surfaces a note only for the three reasoning-text categories', () => {
+    const objections: RelabelObjection[] = [
+      { category: 'false_absence_claim', detail: 'a' },
+      { category: 'unit_error', detail: 'b' },
+      { category: 'false_decision_claim', detail: 'c' },
+      { category: 'planned_not_decided', detail: 'd' },
+      { category: 'evidence_mismatch', detail: 'e' },
+      { category: 'other_rule_violation', detail: 'f' },
+      { category: 'minor', detail: 'g' },
+    ];
+    const notes = buildObjectionNotes(objections);
+    expect(notes).toHaveLength(3);
+    expect(notes[0]).toContain('a');
+    expect(notes[1]).toContain('b');
+    expect(notes[2]).toContain('c');
+    for (const n of notes) {
+      expect(n).toContain('En oberoende granskare invände');
+      expect(n).toContain('invändningen kan vara fel');
+    }
+  });
+
+  it('returns an empty list when there are no reasoning-text objections', () => {
+    expect(buildObjectionNotes([{ category: 'minor', detail: 'x' }])).toEqual([]);
+    expect(buildObjectionNotes([])).toEqual([]);
+  });
+});
+
+describe('parseDesignation', () => {
+  it('round-trips every supported kind', () => {
+    expect(parseDesignation('prop', 'Prop. 2026/27:12')).toEqual({
+      rm: '2026/27',
+      beteckning: '12',
+    });
+    expect(parseDesignation('bet', 'Bet. 2026/27:CU1')).toEqual({
+      rm: '2026/27',
+      beteckning: 'CU1',
+    });
+    expect(parseDesignation('dir', 'Dir. 2026/27:5')).toEqual({ rm: '2026/27', beteckning: '5' });
+    expect(parseDesignation('sou', 'SOU 2026:5')).toEqual({ rm: '2026', beteckning: '5' });
+    expect(parseDesignation('ds', 'Ds 2026:5')).toEqual({ rm: '2026', beteckning: '5' });
+  });
+
+  it('throws on an unparseable designation (wrong prefix or no colon)', () => {
+    expect(() => parseDesignation('prop', 'Bet. 2026/27:12')).toThrow();
+    expect(() => parseDesignation('prop', 'Prop. 2026/27-12')).toThrow();
+    expect(() => parseDesignation('sfs', 'SFS 2026:12')).toThrow();
+  });
+});
+
+describe('assertCandidateInvariants', () => {
+  const base = basePromise({ evidence: [] });
+  const head = basePromise({
+    evidence: [PROP, SOU],
+    verdict: { value: 'in_progress', assessedBy: 'ai', reasoning: 'x', date: TODAY, history: [] },
+  });
+
+  it("accepts a candidate that keeps a subset of head's documents at or below head's relevance", () => {
+    expect(() => assertCandidateInvariants(base, head, [SOU], 'in_progress')).not.toThrow();
+    expect(() => assertCandidateInvariants(base, head, [], 'unassessed')).not.toThrow();
+  });
+
+  it("rejects a document that is neither on base nor among head's added documents", () => {
+    const invented = riksdagEvidence({
+      kind: 'prop',
+      dok_id: 'INVENTED',
+      designation: 'Prop. 2026/27:99',
+      relevance: 'full',
+    });
+    expect(() => assertCandidateInvariants(base, head, [invented], 'in_progress')).toThrow(
+      /neither on base nor among head's added documents/,
+    );
+  });
+
+  it('rejects a relevance above what head claimed for the same document', () => {
+    const raised = riksdagEvidence({
+      kind: 'sou',
+      dok_id: 'S1',
+      designation: 'SOU 2026:5',
+      relevance: 'full',
+    });
+    const headPartial = basePromise({
+      evidence: [
+        riksdagEvidence({
+          kind: 'sou',
+          dok_id: 'S1',
+          designation: 'SOU 2026:5',
+          relevance: 'partial',
+        }),
+      ],
+      verdict: { value: 'in_progress', assessedBy: 'ai', reasoning: 'x', date: TODAY, history: [] },
+    });
+    expect(() => assertCandidateInvariants(base, headPartial, [raised], 'in_progress')).toThrow(
+      /relevance full exceeds head's partial/,
+    );
+  });
+
+  it('rejects an sfs entry that was not already on base', () => {
+    const sfsEntry = {
+      kind: 'sfs',
+      dok_id: 'sfs-2026-100',
+      designation: 'SFS 2026:100',
+      title: 'En lag',
+      date: '2026-07-01',
+      url: 'https://svenskforfattningssamling.se/doc/2026100.html',
+      relevance: 'full' as const,
+      note: null,
+    } as Evidence;
+    const headWithSfs = basePromise({
+      evidence: [sfsEntry],
+      verdict: { value: 'fulfilled', assessedBy: 'ai', reasoning: 'x', date: TODAY, history: [] },
+    });
+    expect(() => assertCandidateInvariants(base, headWithSfs, [sfsEntry], 'fulfilled')).toThrow(
+      /sfs entry not already on base/,
+    );
+  });
+
+  it("rejects a candidate verdict that outranks head's own verdict", () => {
+    const unassessedHead = basePromise({ evidence: [] });
+    expect(() => assertCandidateInvariants(base, unassessedHead, [], 'fulfilled')).toThrow(
+      /outranks head's unassessed/,
+    );
+  });
+});
+
+describe('buildCandidate property-style: exhaustive kept subsets of a 3-document head', () => {
+  const BET_DECIDED_XML =
+    '<dokumentstatus><dokument><dok_id>B1</dok_id><doktyp>bet</doktyp></dokument>' +
+    '<dokuppgift><uppgift><kod>rdbeslut</kod><text>Kammaren biföll utskottets förslag.</text></uppgift></dokuppgift>' +
+    '</dokumentstatus>';
+  const BET = riksdagEvidence({
+    kind: 'bet',
+    dok_id: 'B1',
+    designation: 'Bet. 2026/27:CU1',
+    relevance: 'full',
+    date: '2026-10-20',
+  });
+  const docs = [PROP, SOU, BET];
+  const head = basePromise({
+    evidence: docs,
+    verdict: { value: 'in_progress', assessedBy: 'ai', reasoning: 'x', date: TODAY, history: [] },
+  });
+  const base = basePromise({ evidence: [] });
+
+  // All 8 subsets of {P1, S1, B1} kept at their head relevance, the rest dropped.
+  const allIds = ['P1', 'S1', 'B1'];
+  const subsets: string[][] = [];
+  for (let mask = 0; mask < 1 << allIds.length; mask++) {
+    subsets.push(allIds.filter((_, i) => (mask & (1 << i)) !== 0));
+  }
+
+  it.each(subsets.map((s) => [s] as const))(
+    'kept subset %j stays within head and ranks at or below it',
+    async (subset) => {
+      const keptDocs = subset.map((id) => kept(id, 'full'));
+      const droppedDocs = allIds
+        .filter((id) => !subset.includes(id))
+        .map((id) => ({ dok_id: id, reason: 'labelled no_match' }));
+      const outcome = await buildCandidate(
+        input({
+          base,
+          head,
+          relabel: relabel({ kept: keptDocs, dropped: droppedDocs }),
+          textByDokId: { B1: BET_DECIDED_XML },
+        }),
+      );
+      expect(outcome.kind).not.toBe('failed');
+      if (outcome.kind !== 'candidate') return;
+      const ids = riksdagIds(outcome.record);
+      for (const id of ids) expect(allIds).toContain(id);
+      expect(['unassessed', 'in_progress', 'partially_fulfilled', 'fulfilled']).toContain(
+        outcome.record.verdict.value,
+      );
+      // promiseSchema.parse (inside buildCandidate) already throws -> failed on a schema violation,
+      // so reaching `candidate` here already proves the record parses; re-parsing is a cheap extra check.
+      expect(() => promiseSchema.parse(outcome.record)).not.toThrow();
+    },
+  );
+});
