@@ -12,11 +12,20 @@ name: Riksdag data PR review
 # pushes a revert or merges the PR. Flipping DATA_REVIEW_AUTO_MERGE is its own go-live decision
 # (hemsida-bss6.11), made only after at least one real shadow run has been inspected.
 #
+# Re-grounding (epic hemsida-rbfg, design R-7) is orthogonal to the switch above: the repo
+# variable DATA_REVIEW_RETRY ('off' | 'shadow' | 'on', unset means 'shadow') controls whether a
+# flagged file gets one bounded re-grounding attempt loop before falling back to today's revert.
+# 'shadow' runs the attempt loop and bills it against vars.REVIEW_RETRY_MAX_COST_USD, but the
+# commit stays a pure revert either way — DATA_REVIEW_AUTO_MERGE 'shadow' already keeps every
+# outcome local, so DATA_REVIEW_RETRY 'shadow' keeps the COMMITTED RESULT identical to today's
+# revert even when DATA_REVIEW_AUTO_MERGE is 'true'. Flipping DATA_REVIEW_RETRY to 'on' is its own
+# go-live decision (hemsida-rbfg.10), made only after the eval and at least one real shadow run.
+#
 # `workflow_call` (pr_number only): called by riksdag-incremental.yml's own `review` job, right
 # after it opens a PR — see that workflow for the condition ("only when a PR was opened").
-# `workflow_dispatch` (pr_number + max_cost_usd): for manually re-running review on an existing
-# riksdag-incremental PR, e.g. after a transient failure, or for a one-off shadow-mode check
-# (acceptance criterion 5 on hemsida-bss6.6).
+# `workflow_dispatch` (pr_number + max_cost_usd + retry_max_cost_usd): for manually re-running
+# review on an existing riksdag-incremental PR, e.g. after a transient failure, or for a one-off
+# shadow-mode check (acceptance criterion 5 on hemsida-bss6.6).
 on:
   workflow_call:
     inputs:
@@ -31,6 +40,10 @@ on:
         required: true
       max_cost_usd:
         description: "Override the review budget for this run (USD). Leave empty to use the vars.REVIEW_MAX_COST_USD repo variable, or 10 if that is also unset."
+        type: string
+        default: ""
+      retry_max_cost_usd:
+        description: "Override the re-grounding retry budget for this run (USD). Leave empty to use the vars.REVIEW_RETRY_MAX_COST_USD repo variable, or 5 if that is also unset."
         type: string
         default: ""
 
@@ -214,6 +227,48 @@ jobs:
           ")
           echo "max_cost_usd=$MAX_COST_USD" >> "$GITHUB_OUTPUT"
 
+      # --- 4b. Resolve re-grounding (epic hemsida-rbfg, design R-7). Two independent resolutions:
+      # the MODE (off/shadow/on, from vars.DATA_REVIEW_RETRY — unset means shadow, a value outside
+      # off/shadow/on means off, with a warning) and the separate retry budget (same resolver/order
+      # as the review cost cap above: dispatch input > vars.REVIEW_RETRY_MAX_COST_USD > fallback 5),
+      # never the first-pass vars.REVIEW_MAX_COST_USD cap. -------------------------------------------
+      - name: Resolve retry mode
+        id: retry_mode
+        env:
+          DATA_REVIEW_RETRY: ${{ vars.DATA_REVIEW_RETRY }}
+        run: |
+          set -euo pipefail
+          case "$DATA_REVIEW_RETRY" in
+            "")
+              MODE="shadow"
+              ;;
+            off | shadow | on)
+              MODE="$DATA_REVIEW_RETRY"
+              ;;
+            *)
+              echo "::warning::riksdag-review: vars.DATA_REVIEW_RETRY='$DATA_REVIEW_RETRY' is not one of off/shadow/on; defaulting to off"
+              MODE="off"
+              ;;
+          esac
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
+      - name: Resolve retry cost cap
+        id: retry_cost
+        env:
+          DISPATCH_RETRY_MAX_COST_USD: ${{ inputs.retry_max_cost_usd }}
+          REPO_RETRY_MAX_COST_USD: ${{ vars.REVIEW_RETRY_MAX_COST_USD }}
+        run: |
+          RETRY_MAX_COST_USD=$(node --experimental-strip-types --input-type=module -e "
+            import { resolveMaxCostUsd } from './tools/lib/riksdag-incremental.ts';
+            console.log(resolveMaxCostUsd({
+              dispatchInput: process.env.DISPATCH_RETRY_MAX_COST_USD,
+              repoVar: process.env.REPO_RETRY_MAX_COST_USD,
+              repoVarName: 'vars.REVIEW_RETRY_MAX_COST_USD',
+              fallback: 5,
+            }));
+          ")
+          echo "retry_max_cost_usd=$RETRY_MAX_COST_USD" >> "$GITHUB_OUTPUT"
+
       # --- 5. Review -> decide -> revert-and-reloop (hemsida-bss6.5's --apply loop). --shadow unless
       # the user has flipped the go-live switch (epic D-11, hemsida-bss6.11); shadow mode computes
       # every decision on a throwaway branch and never pushes or merges.
@@ -228,6 +283,8 @@ jobs:
           PR_HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
           BASE_REF: ${{ steps.pr.outputs.base_ref }}
           MAX_COST_USD: ${{ steps.cost.outputs.max_cost_usd }}
+          RETRY_MODE: ${{ steps.retry_mode.outputs.mode }}
+          RETRY_MAX_COST_USD: ${{ steps.retry_cost.outputs.retry_max_cost_usd }}
           AUTO_MERGE: ${{ vars.DATA_REVIEW_AUTO_MERGE }}
           PR_NUMBER: ${{ inputs.pr_number }}
         run: |
@@ -244,6 +301,8 @@ jobs:
             --pr-number "$PR_NUMBER" \
             --ci-api-billing \
             --max-cost "$MAX_COST_USD" \
+            --retry-mode "$RETRY_MODE" \
+            --retry-max-cost "$RETRY_MAX_COST_USD" \
             --pr-body-file "$RUNNER_TEMP/pr-body.txt" \
             --outcome-out "$RUNNER_TEMP/outcome.json" \
             --outcome-markdown-out "$RUNNER_TEMP/outcome.md" \

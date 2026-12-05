@@ -82,6 +82,63 @@ describe('riksdag-review.yml', () => {
     expect(yaml).toMatch(/DISPATCH_MAX_COST_USD:\s*\$\{\{\s*inputs\.max_cost_usd\s*\}\}/);
   });
 
+  it('has a workflow_dispatch retry_max_cost_usd input', () => {
+    const dispatchBlock = yaml.slice(
+      yaml.indexOf('workflow_dispatch:'),
+      yaml.indexOf('permissions:'),
+    );
+    expect(dispatchBlock).toMatch(/retry_max_cost_usd:/);
+  });
+
+  it('resolves the retry mode from vars.DATA_REVIEW_RETRY: unset -> shadow, on/off/shadow pass through, anything else -> off with a warning', () => {
+    // epic hemsida-rbfg, design R-7/hemsida-rbfg.1 Q7: unset must default to shadow, never off or on.
+    const retryModeStep = yaml.slice(
+      yaml.indexOf('- name: Resolve retry mode'),
+      yaml.indexOf('- name: Resolve retry cost cap'),
+    );
+    expect(retryModeStep).toMatch(/DATA_REVIEW_RETRY:\s*\$\{\{\s*vars\.DATA_REVIEW_RETRY\s*\}\}/);
+    // The empty-string case (unset repo var) resolves to shadow.
+    expect(retryModeStep).toMatch(/""\)\s*\n\s*MODE="shadow"/);
+    // on/off/shadow pass through unchanged.
+    expect(retryModeStep).toMatch(
+      /off\s*\|\s*shadow\s*\|\s*on\)\s*\n\s*MODE="\$DATA_REVIEW_RETRY"/,
+    );
+    // Anything else defaults to off, with a warning, not silently to shadow or on.
+    expect(retryModeStep).toMatch(/::warning::/);
+    expect(retryModeStep).toMatch(/\*\)\s*\n(?:.*\n)*?\s*MODE="off"/);
+    expect(retryModeStep).toMatch(/echo "mode=\$MODE" >> "\$GITHUB_OUTPUT"/);
+  });
+
+  it('resolves the retry budget through the shared resolver, with its own repo var name and fallback 5, never reusing vars.REVIEW_MAX_COST_USD', () => {
+    const retryCostStep = yaml.slice(
+      yaml.indexOf('- name: Resolve retry cost cap'),
+      yaml.indexOf('- name: Run data-PR review'),
+    );
+    expect(retryCostStep).toMatch(/resolveMaxCostUsd/);
+    expect(retryCostStep).toMatch(/repoVarName:\s*'vars\.REVIEW_RETRY_MAX_COST_USD'/);
+    expect(retryCostStep).toMatch(/fallback:\s*5,/);
+    expect(retryCostStep).toMatch(
+      /DISPATCH_RETRY_MAX_COST_USD:\s*\$\{\{\s*inputs\.retry_max_cost_usd\s*\}\}/,
+    );
+    expect(retryCostStep).toMatch(
+      /REPO_RETRY_MAX_COST_USD:\s*\$\{\{\s*vars\.REVIEW_RETRY_MAX_COST_USD\s*\}\}/,
+    );
+    expect(retryCostStep).not.toMatch(/vars\.REVIEW_MAX_COST_USD/);
+  });
+
+  it('passes --retry-mode and --retry-max-cost to review-data-pr.ts, resolved from the steps above, never a literal off/shadow/on in the run: script', () => {
+    const reviewStep = yaml.slice(
+      yaml.indexOf('- name: Run data-PR review'),
+      yaml.indexOf('- name: Read the outcome'),
+    );
+    expect(reviewStep).toMatch(/RETRY_MODE:\s*\$\{\{\s*steps\.retry_mode\.outputs\.mode\s*\}\}/);
+    expect(reviewStep).toMatch(
+      /RETRY_MAX_COST_USD:\s*\$\{\{\s*steps\.retry_cost\.outputs\.retry_max_cost_usd\s*\}\}/,
+    );
+    expect(reviewStep).toMatch(/--retry-mode "\$RETRY_MODE"/);
+    expect(reviewStep).toMatch(/--retry-max-cost "\$RETRY_MAX_COST_USD"/);
+  });
+
   it('passes --shadow unless vars.DATA_REVIEW_AUTO_MERGE is literally "true"', () => {
     const reviewStep = yaml.slice(
       yaml.indexOf('Run data-PR review'),
