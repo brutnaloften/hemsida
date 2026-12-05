@@ -49,8 +49,11 @@
  * local/manual run is never silently a no-op). `--no-push` skips pushing a real (non-shadow) revert
  * commit, e.g. for a dry test against a real branch. `--escalate-fraction` overrides
  * `REVIEW_ESCALATE_FRACTION`/the 0.5 default (design D-7, strictly greater escalates).
+ * `--pr-body-file <path>` passes the PR's own body text through for the design's "surface (not
+ * escalate) when the PR body says the pipeline run was partial" note (`pipeline_run_partial` in the
+ * outcome); omitting it just means that note is never surfaced.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -92,6 +95,7 @@ const { values } = parseArgs({
     'escalate-fraction': { type: 'string' },
     'max-rounds': { type: 'string', default: '3' },
     'outcome-out': { type: 'string' },
+    'pr-body-file': { type: 'string' },
   },
 });
 
@@ -165,11 +169,15 @@ if (apply) {
     refetchIf: (_dokId, cachedXml) => isUndecidedBet(cachedXml),
   });
   const shadow = values.shadow!;
+  const prBody = values['pr-body-file']
+    ? readFileSync(resolve(values['pr-body-file']!), 'utf8')
+    : undefined;
   const outcome = await runApplyLoop({
     root,
     baseRef,
     prHeadSha,
     term: values.term,
+    prBody,
     judge,
     judgeKind,
     model,

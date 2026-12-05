@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { decideOutcome, DEFAULT_ESCALATE_FRACTION } from './policy.ts';
+import { decideOutcome, DEFAULT_ESCALATE_FRACTION, isPartialPipelineRunPrBody } from './policy.ts';
 import type { FileReviewResult, ReviewRunReport } from './report.ts';
 import type { Finding } from './types.ts';
 
@@ -293,5 +293,69 @@ describe('decideOutcome', () => {
     const result = decideOutcome(r, { round: 1 });
     expect(result.action).toBe('revert_and_continue');
     expect(result.revert[0]!.reason).toBe('untidy title');
+  });
+
+  it('surfaces a partial-pipeline-run note without changing a merge action', () => {
+    const r = report({ files: [fileResult({ id: 'a' })] });
+    const result = decideOutcome(r, { round: 1, partialPipelineRun: true });
+    expect(result.action).toBe('merge');
+    expect(result.reasons.join(' ')).toMatch(/partial.*merging a partial run is allowed/);
+  });
+
+  it('surfaces a partial-pipeline-run note without changing a revert_and_continue action', () => {
+    const r = report({
+      files: [
+        fileResult({
+          id: 'a',
+          decision: 'indefensible',
+          findings: [finding({ category: 'unit_error' })],
+        }),
+        fileResult({ id: 'b' }),
+        fileResult({ id: 'c' }),
+      ],
+    });
+    const result = decideOutcome(r, { round: 1, partialPipelineRun: true });
+    expect(result.action).toBe('revert_and_continue');
+    expect(result.reasons.join(' ')).toMatch(/merging a partial run is allowed/);
+  });
+
+  it('surfaces a partial-pipeline-run note without changing an escalate action', () => {
+    const r = report({
+      files: [fileResult({ id: 'a' })],
+      pr_findings: [finding({ category: 'other_rule_violation', severity: 'hard' })],
+    });
+    const result = decideOutcome(r, { round: 1, partialPipelineRun: true });
+    expect(result.action).toBe('escalate');
+    expect(result.reasons.join(' ')).toMatch(/merging a partial run is allowed/);
+  });
+
+  it('does not add the partial-pipeline-run note when partialPipelineRun is false/omitted', () => {
+    const r = report({ files: [fileResult({ id: 'a' })] });
+    const result = decideOutcome(r, { round: 1 });
+    expect(result.reasons.join(' ')).not.toMatch(/partial/);
+  });
+});
+
+describe('isPartialPipelineRunPrBody', () => {
+  it('matches the exact marker jobSummaryLines writes for a committed partial run', () => {
+    expect(
+      isPartialPipelineRunPrBody(
+        'Some header\n\nThis run committed what it DID finish instead of discarding it (see the PR).',
+      ),
+    ).toBe(true);
+  });
+
+  it('is false for an ordinary, complete PR body', () => {
+    expect(isPartialPipelineRunPrBody('## Riksdag incremental pipeline run\n\nAll clean.')).toBe(
+      false,
+    );
+  });
+
+  it('is false for a run that reported budget_exceeded/incomplete but committed nothing (no marker)', () => {
+    expect(
+      isPartialPipelineRunPrBody(
+        '## Riksdag incremental pipeline: budget_exceeded\n\nNo commit was made.',
+      ),
+    ).toBe(false);
   });
 });

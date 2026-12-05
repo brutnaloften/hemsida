@@ -315,4 +315,54 @@ describe('revertFiles', () => {
     const remoteSha = git(root, 'ls-remote', 'origin', `refs/heads/${branch}`).split(/\s+/)[0];
     expect(remoteSha).toBe(result.commitSha);
   });
+
+  it('never writes a bead ID into the commit message (AGENTS.md: bead IDs go in PR bodies only)', () => {
+    const root = setup();
+    const result = revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      items: [item({ id: 'val2026-a', path: 'src/data/2026-2030/promises/val2026-a.json' })],
+    });
+    expect(result.message).not.toMatch(/hemsida-[a-z0-9]+/i);
+    expect(git(root, 'log', '-1', '--format=%B')).not.toMatch(/hemsida-[a-z0-9]+/i);
+  });
+
+  it('collapses a newline inside a finding reason so the commit body stays one bullet per id', () => {
+    const root = setup();
+    const result = revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      items: [
+        item({
+          id: 'val2026-a',
+          path: 'src/data/2026-2030/promises/val2026-a.json',
+          reason: 'line one\nline two',
+        }),
+      ],
+    });
+    expect(result.message).toContain('- val2026-a [unit_error]: line one line two');
+    expect(result.message.split('\n').filter((l) => l.startsWith('- val2026-a'))).toHaveLength(1);
+  });
+
+  it('refuses to run with anything already staged before it starts', () => {
+    const root = setup();
+    write(root, 'src/data/2026-2030/promises/val2026-b.json', { already: 'staged' });
+    git(root, 'add', 'src/data/2026-2030/promises/val2026-b.json');
+    expect(() =>
+      revertFiles({
+        root,
+        baseRef: 'base',
+        term: '2026-2030',
+        push: false,
+        runFmt: false,
+        items: [item({ id: 'val2026-a', path: 'src/data/2026-2030/promises/val2026-a.json' })],
+      }),
+    ).toThrow(/already-staged/);
+  });
 });

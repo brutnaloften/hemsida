@@ -11,14 +11,21 @@
 import { gitAt } from '../pr.ts';
 import { createReviewFileCache, type ReviewCache } from './cache.ts';
 import type { FileJudge } from './judge.ts';
-import { decideOutcome, DEFAULT_ESCALATE_FRACTION, DEFAULT_MAX_ROUNDS } from './policy.ts';
-import type { ReviewTotals } from './report.ts';
+import {
+  decideOutcome,
+  DEFAULT_ESCALATE_FRACTION,
+  DEFAULT_MAX_ROUNDS,
+  isPartialPipelineRunPrBody,
+} from './policy.ts';
 import { diffPaths, runReview } from './run.ts';
 import { revertFiles } from './revert.ts';
 import type { Outcome, RevertedFile, RoundSummary } from './outcome.ts';
 
 export interface ApplyLoopOptions {
   root: string;
+  /** See `./revert.ts`'s own `RevertOptions.baseRef` doc comment: MUST be the exact ref each
+   * round's review diffed against, not just "a ref that happens to contain roughly the same
+   * history" — a caller against a real GitHub PR must pass the PR's actual base/merge-base SHA. */
   baseRef: string;
   /** The PR branch's HEAD this loop was told to review, re-checked before round 1 (design: "--apply
    * refuses unless --pr-head-sha matches the current HEAD at start"). */
@@ -38,6 +45,10 @@ export interface ApplyLoopOptions {
   maxRounds?: number;
   fetchText: (dokId: string) => Promise<string | null>;
   cache?: ReviewCache;
+  /** The PR's own body text, when available — only consulted for `isPartialPipelineRunPrBody`
+   * (design D-7: "surface, not escalate, when the PR body says the pipeline run was partial").
+   * Never required: omitting it just means this loop cannot surface that note. */
+  prBody?: string;
   /** Shadow mode (design D-11, the default in CI until go-live): every decision is computed on a
    * throwaway local branch, but nothing is ever pushed and the real branch is left exactly as it
    * started. */
@@ -64,37 +75,95 @@ export function assertHeadMatches(root: string, expectedSha: string): void {
   }
 }
 
-function emptyTotals(): ReviewTotals {
-  return {
-    changed_paths: 0,
-    reviewed_promise_files: 0,
-    defensible: 0,
-    indefensible: 0,
-    unjudged: 0,
-  };
+/** What `root` was checked out to before this loop started: either a branch name, or a detached
+ * commit SHA (`git symbolic-ref` fails on a detached HEAD — code review on this bead found that
+ * the earlier version of this file used `rev-parse --abbrev-ref HEAD`, which returns the literal
+ * STRING `"HEAD"` when detached, silently producing a branch name that does not exist). Restoring
+ * to the right one of these two shapes afterwards is the fix for that bug. */
+type StartRef = { kind: 'branch'; name: string } | { kind: 'detached'; sha: string };
+
+function currentRef(root: string): StartRef {
+  try {
+    const name = gitAt(root, 'symbolic-ref', '--short', '-q', 'HEAD');
+    if (name) return { kind: 'branch', name };
+  } catch {
+    // Detached HEAD: `git symbolic-ref` fails (exit 1); fall through to the detached case below.
+  }
+  return { kind: 'detached', sha: gitAt(root, 'rev-parse', 'HEAD') };
+}
+
+/** `-f` so this discards any uncommitted/staged state left behind by a `revertFiles` call that
+ * threw partway through (after `git add`, before `git commit`) — restoring to the start ref must
+ * never leave the real checkout dirty, regardless of where the loop failed. */
+function restoreToStartRef(root: string, start: StartRef): void {
+  if (start.kind === 'branch') {
+    gitAt(root, 'checkout', '-f', start.name);
+  } else {
+    gitAt(root, 'checkout', '-f', '--detach', start.sha);
+  }
+}
+
+/** Best-effort shadow-branch cleanup: NEVER throws (a cleanup failure must not mask the real error
+ * from the loop body, nor — on a clean run — discard the outcome this function already computed).
+ * Logs loudly instead; a stray local branch or a checkout left on it is a real problem worth
+ * noticing, but losing the outcome JSON over it would be worse. */
+function cleanupShadow(
+  root: string,
+  start: StartRef,
+  shadowBranch: string,
+  log: (m: string) => void,
+): void {
+  try {
+    restoreToStartRef(root, start);
+  } catch (err) {
+    log(
+      `WARNING: --shadow failed to restore the original ref after running (left on '${shadowBranch}'): ` +
+        String(err),
+    );
+    return; // Don't attempt the delete below — it is still checked out, so it would fail too.
+  }
+  try {
+    gitAt(root, 'branch', '-D', shadowBranch);
+  } catch (err) {
+    log(
+      `WARNING: --shadow left a stray local branch '${shadowBranch}' (failed to delete it): ${String(err)}`,
+    );
+  }
 }
 
 /**
  * Runs the full review -> decide -> revert-and-reloop loop and returns the `./outcome.ts` shape.
  * Never throws for an ordinary escalation or a round's own review problems — those are reported as
  * `action: 'escalate'`, not an exception. It DOES throw for a genuine precondition failure (the
- * head-SHA guard, or a `revertFiles` byte-identity/staging-guard failure, which would be a bug in
- * this tool, not a normal outcome).
+ * head-SHA guard, a detached-HEAD refusal outside `--shadow`, or a `revertFiles` byte-identity/
+ * staging-guard failure, which would be a bug in this tool, not a normal outcome).
  */
 export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
   const log = opts.log ?? ((m: string) => console.error(m));
   const maxRounds = opts.maxRounds ?? DEFAULT_MAX_ROUNDS;
   const escalateFraction = opts.escalateFraction ?? DEFAULT_ESCALATE_FRACTION;
   const cache = opts.cache ?? createReviewFileCache(`${opts.root}/tools/out/data-review-cache`);
+  const partialPipelineRun = opts.prBody !== undefined && isPartialPipelineRunPrBody(opts.prBody);
 
   assertHeadMatches(opts.root, opts.prHeadSha);
 
+  const startRef = currentRef(opts.root);
+  if (!opts.shadow && startRef.kind === 'detached') {
+    // A non-shadow run commits (and later pushes) on whatever `root` is checked out to. A detached
+    // HEAD has no branch for `git push` to target, so this would otherwise fail late and
+    // confusingly, after already committing locally — refuse up front instead.
+    throw new Error(
+      '--apply (non-shadow) refused: the checkout at --root is on a detached HEAD, so there is no ' +
+        'branch for a revert commit to push to — check out the PR branch first, or pass --shadow',
+    );
+  }
   // Shadow mode: do every revert on a throwaway local branch, never on the branch --apply was
   // called against, and restore that branch (and delete the throwaway one) before returning —
   // design D-11: "never pushes reverts or merges" must also mean "never even leaves the real
-  // checkout sitting on a different branch than it started on".
-  const startBranch = gitAt(opts.root, 'rev-parse', '--abbrev-ref', 'HEAD');
-  const shadowBranch = `data-review-shadow-${opts.prHeadSha.slice(0, 12)}`;
+  // checkout sitting on a different branch than it started on". The branch name mixes the head SHA
+  // with the process id and a timestamp so a concurrent/previous run's shadow branch is never
+  // silently reset by `checkout -B` reusing the same name.
+  const shadowBranch = `data-review-shadow-${opts.prHeadSha.slice(0, 12)}-${process.pid}-${Date.now()}`;
   if (opts.shadow) {
     gitAt(opts.root, 'checkout', '-B', shadowBranch, opts.prHeadSha);
   }
@@ -108,6 +177,17 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
 
   try {
     for (let round = 1; ; round++) {
+      if (round > maxRounds) {
+        // Checked BEFORE spending anything on a review this round would never act on past this
+        // point (code review: the earlier version ran the review first and only then discovered,
+        // via `decideOutcome`'s own round>maxRounds check, that it had to escalate anyway).
+        finalAction = 'escalate';
+        finalReasons = [
+          `round ${round} exceeds the max of ${maxRounds} rounds for one --apply loop`,
+        ];
+        break;
+      }
+
       const actualHeadAtRoundStart = gitAt(opts.root, 'rev-parse', 'HEAD');
       const changedSincePreviousRound =
         round > 1 && actualHeadAtRoundStart !== expectedHeadAtRoundStart
@@ -136,6 +216,7 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
         escalateFraction,
         previouslyDefensibleIds: everDefensibleIds,
         changedSincePreviousRound,
+        partialPipelineRun,
       });
       rounds.push({
         round,
@@ -190,36 +271,53 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
       }
       expectedHeadAtRoundStart = result.commitSha;
     }
-  } finally {
-    if (opts.shadow) {
-      gitAt(opts.root, 'checkout', startBranch);
-      gitAt(opts.root, 'branch', '-D', shadowBranch);
-    }
+  } catch (err) {
+    if (opts.shadow) cleanupShadow(opts.root, startRef, shadowBranch, log);
+    throw err;
   }
+  if (opts.shadow) cleanupShadow(opts.root, startRef, shadowBranch, log);
 
+  // `rounds` is empty only when `round > maxRounds` fired on round 1, i.e. `maxRounds < 1` — a
+  // caller error (every reasonable default/CLI value is >= 1), not a real loop outcome; this still
+  // reports SOMETHING sensible rather than indexing into an empty array.
   const finalHeadSha =
     reverted.length > 0
       ? reverted[reverted.length - 1]!.commit_sha
-      : rounds[rounds.length - 1]!.head_sha;
+      : rounds.length > 0
+        ? rounds[rounds.length - 1]!.head_sha
+        : opts.prHeadSha;
 
   return {
+    // NOTE for hemsida-bss6.6: under `shadow: true`, `final_head_sha` is a commit that exists only
+    // as a (possibly already garbage-collected) dangling object once this function returns — the
+    // shadow branch that reached it was deleted in `cleanupShadow` above, and it was never pushed.
+    // The workflow must never try to `--match-head-commit`/merge using this SHA in shadow mode; it
+    // is reported only so a shadow run's own log/outcome is self-describing.
     action: finalAction,
     final_head_sha: finalHeadSha,
-    rounds: rounds.length > 0 ? rounds : [{ ...emptyRoundSummary() }],
+    rounds:
+      rounds.length > 0
+        ? rounds
+        : [
+            {
+              round: 1,
+              status: 'failed',
+              head_sha: opts.prHeadSha,
+              totals: {
+                changed_paths: 0,
+                reviewed_promise_files: 0,
+                defensible: 0,
+                indefensible: 0,
+                unjudged: 0,
+              },
+              policy_action: 'escalate',
+              policy_reasons: ['internal error: no round was ever run (maxRounds < 1?)'],
+            },
+          ],
     reverted,
     reasons: finalReasons,
     shadow: opts.shadow,
-  };
-}
-
-function emptyRoundSummary(): RoundSummary {
-  return {
-    round: 1,
-    status: 'failed',
-    head_sha: 'unknown',
-    totals: emptyTotals(),
-    policy_action: 'escalate',
-    policy_reasons: ['internal error: no round was ever run'],
+    pipeline_run_partial: partialPipelineRun,
   };
 }
 

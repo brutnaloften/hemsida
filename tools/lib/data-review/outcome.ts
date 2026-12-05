@@ -1,6 +1,8 @@
 /**
  * Outcome JSON schema for the data-PR reviewer's `--apply` loop (epic hemsida-bss6, design: "Writes
- * an outcome JSON {action, final_head_sha, rounds, reverted, reasons, shadow} for the workflow").
+ * an outcome JSON {action, final_head_sha, rounds, reverted, reasons, shadow} for the workflow" —
+ * plus `pipeline_run_partial`, added for the design's own "surface (not escalate) when the PR body
+ * says the pipeline run was partial" note, see below).
  * This is the handoff shape between this bead (hemsida-bss6.5, `tools/lib/data-review/apply.ts`)
  * and the CI workflow (hemsida-bss6.6, not built yet): that workflow reads this file and decides
  * whether to post a comment, label the PR, merge it or open an escalation issue — none of which
@@ -54,18 +56,27 @@ export type RoundSummary = z.infer<typeof roundSummarySchema>;
 export const outcomeSchema = z.strictObject({
   action: outcomeActionSchema,
   /** The HEAD this loop ended on: the last revert commit's SHA, or the SHA `--apply` started from
-   * when nothing was ever reverted. Under `--shadow` this is the throwaway local branch's SHA,
-   * never pushed or reachable from the PR branch after this run exits. */
+   * when nothing was ever reverted. UNDER `--shadow` (`shadow: true` below) THIS SHA IS NEVER
+   * REACHABLE FROM ANY BRANCH after this run exits — the throwaway local branch that reached it is
+   * deleted before returning, and nothing was ever pushed. The workflow (hemsida-bss6.6) must
+   * never pass this to `git merge`/`gh pr merge --match-head-commit` when `shadow` is `true`; it
+   * exists only so a shadow run's own log/outcome is self-describing. */
   final_head_sha: z.string().min(1),
   rounds: z.array(roundSummarySchema).min(1),
   reverted: z.array(revertedFileSchema),
   /** The reasons behind the FINAL round's decision (merge's own one-line summary, or every
-   * escalation reason `decideOutcome` found on the round that escalated). */
+   * escalation reason `decideOutcome` found on the round that escalated) — may include a
+   * `partialPipelineRun` surfacing note (see `pipeline_run_partial` below) even on `merge`. */
   reasons: z.array(z.string()),
   /** `true` when this loop ran in shadow mode (design D-11: the default in CI until go-live):
    * every decision was computed, but no revert was ever pushed and no merge was ever implied for
    * the real PR branch. */
   shadow: z.boolean(),
+  /** Whether the riksdag-incremental run that opened this PR was itself partial (budget_exceeded or
+   * incomplete, but still safe to publish per hemsida-hmf2) — `policy.ts`'s
+   * `isPartialPipelineRunPrBody` on the PR body given to `runApplyLoop`, or `false` when no PR body
+   * was given. Design D-7: "surface (not escalate)" — this NEVER affects `action`. */
+  pipeline_run_partial: z.boolean(),
 });
 export type Outcome = z.infer<typeof outcomeSchema>;
 

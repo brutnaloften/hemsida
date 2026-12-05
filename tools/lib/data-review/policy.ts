@@ -35,13 +35,38 @@
  * forces an escalation. `revert` lists exactly the flagged files, each with the finding categories
  * seen for it and a one-line reason (the detail of its first `hard` finding, falling back to its
  * first finding of any severity) — never "per review" (AGENTS.md's own house style for a revert
- * commit, confirmed against PR #326's actual revert commits).
+ * commit; a similar, though not byte-identical, format to PR #326's own hand-written revert
+ * commits).
+ *
+ * SURFACE, never escalate, when the PR this round is reviewing came from a pipeline run that was
+ * itself partial (`opts.partialPipelineRun`, design D-7's own note: "merging a partial run is
+ * allowed", hemsida-hmf2 made a partial commit safe to publish). This never changes `action` — it
+ * only adds a note to `reasons` so a human reading the outcome (or hemsida-bss6.6's PR comment)
+ * knows the underlying pipeline run itself did not fully finish, without this policy treating that
+ * fact as a reason to stop.
  */
 import type { Finding, FindingCategory } from './types.ts';
 import type { FileReviewResult, ReviewRunReport } from './report.ts';
 
 export const DEFAULT_ESCALATE_FRACTION = 0.5;
 export const DEFAULT_MAX_ROUNDS = 3;
+
+/** The literal marker `tools/lib/riksdag-incremental.ts`'s `jobSummaryLines` writes into a
+ * riksdag-incremental PR's body (hemsida-hmf2) when that run committed partial progress (one or
+ * more billed steps ended `budget_exceeded`/`incomplete`, but what it did finish was still safe to
+ * publish). Matching on this exact sentence, rather than the less specific `## Riksdag incremental
+ * pipeline: <status>` header, is deliberate: only the `committed: true` branch writes it, so this
+ * never fires for a `budget_exceeded`/`incomplete` run that committed NOTHING (no PR exists for
+ * this policy to even see in that case). */
+const PARTIAL_PIPELINE_RUN_MARKER =
+  'This run committed what it DID finish instead of discarding it';
+
+/** Whether `prBody` (a riksdag-incremental PR's body) says the run that opened it was partial
+ * (design D-7: "surface (not escalate) ... merging a partial run is allowed"). Pure string match,
+ * no parsing: see `PARTIAL_PIPELINE_RUN_MARKER`'s own comment for why this exact sentence. */
+export function isPartialPipelineRunPrBody(prBody: string): boolean {
+  return prBody.includes(PARTIAL_PIPELINE_RUN_MARKER);
+}
 
 export type OutcomeAction = 'merge' | 'revert_and_continue' | 'escalate';
 
@@ -80,6 +105,10 @@ export interface DecideOutcomeOptions {
   /** Paths that changed on disk since the previous round's review, outside this tool's own revert
    * commit (an outside edit racing the loop). Only consulted when `round > 1`. */
   changedSincePreviousRound?: readonly string[];
+  /** Whether the riksdag-incremental run that opened this PR was itself partial
+   * (`isPartialPipelineRunPrBody` on the PR body). Never escalates on its own — only adds a note to
+   * `reasons` (design D-7: "surface (not escalate)"). */
+  partialPipelineRun?: boolean;
 }
 
 function hasHardCategory(findings: readonly Finding[], category: FindingCategory): Finding[] {
@@ -185,14 +214,25 @@ export function decideOutcome(
     );
   }
 
+  // Surfacing note (design D-7): never changes `action`, only appended to whichever `reasons` this
+  // call ends up returning, so a human/the outcome JSON always knows about a partial pipeline run
+  // regardless of how this round itself turned out.
+  const surfaceNotes: string[] = opts.partialPipelineRun
+    ? [
+        'note: the riksdag-incremental run that opened this PR was itself partial (budget_exceeded ' +
+          'or incomplete); merging a partial run is allowed (hemsida-hmf2) — this is informational ' +
+          'only and never escalates on its own',
+      ]
+    : [];
+
   if (reasons.length > 0) {
-    return { action: 'escalate', reasons, revert: [] };
+    return { action: 'escalate', reasons: [...reasons, ...surfaceNotes], revert: [] };
   }
 
   if (flagged === 0) {
     return {
       action: 'merge',
-      reasons: ['no indefensible files and no PR-level findings'],
+      reasons: ['no indefensible files and no PR-level findings', ...surfaceNotes],
       revert: [],
     };
   }
@@ -202,6 +242,7 @@ export function decideOutcome(
     reasons: [
       `${flagged} of ${reviewed} changed promise file(s) flagged indefensible, below the ` +
         `${(escalateFraction * 100).toFixed(0)}% escalation threshold`,
+      ...surfaceNotes,
     ],
     revert: flaggedFiles.map(toRevertPlanItem),
   };

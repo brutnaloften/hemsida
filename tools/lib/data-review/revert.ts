@@ -27,7 +27,13 @@ import type { RevertPlanItem } from './policy.ts';
 export interface RevertOptions {
   /** Repo root (or a scratch `--root`) this revert operates against. */
   root: string;
-  /** The ref every flagged file is restored to — the SAME base ref the review round diffed against. */
+  /** The ref every flagged file is restored to (`git checkout <baseRef> -- <path>`) — MUST be the
+   * exact same ref the review round diffed against (`./run.ts`'s `diffPaths`, a three-dot
+   * `<baseRef>...<headRef>` diff against their merge base). When `baseRef` is a branch whose tip
+   * has moved since the PR's actual merge base (e.g. `main` after another PR merged), the two can
+   * disagree about what "changed" even means for a given path — a caller driving this against a
+   * real GitHub PR (hemsida-bss6.6) must pass the PR's actual base/merge-base SHA here, not assume
+   * a branch name like `main` is equivalent to it. */
   baseRef: string;
   /** Term whose `reasoning-pending.json` may need a matching fix-up (design: "drop reverted ids that
    * are not in the base ref's own reasoning-pending.json"). */
@@ -56,18 +62,30 @@ export interface RevertResult {
   pushed: boolean;
 }
 
+/** Collapses internal whitespace/newlines to a single space, so a finding's `detail` (which can
+ * legitimately contain a newline, e.g. a multi-sentence absence-claim quote) never breaks the
+ * commit body's one-line-per-id bullet list. Same purpose as `./report.ts`'s own `oneLine` for its
+ * markdown table cells, duplicated rather than imported: that one also escapes `|` for a markdown
+ * table, which a git commit message has no reason to care about. */
+function oneLine(s: string): string {
+  return s.replace(/\s+/g, ' ').trim();
+}
+
 /**
  * Builds the revert commit message: a Conventional Commit title naming the count, and a body
- * listing every reverted id with its finding categories and a real, specific one-line reason — the
- * exact shape PR #326's own revert commits used (`revert: drop 30 indefensible promotions from the
- * riksdag-incremental run`, a body naming each failure class), never a generic "per review"
- * (AGENTS.md's own house style for this).
+ * listing every reverted id with its finding categories and a real, specific one-line reason —
+ * never a generic "per review" (AGENTS.md's own house style for this), and never a bead ID (AGENTS.md
+ * "Commits": the bead ID goes in the PR body, not commit messages — this commit is pushed straight
+ * to the PR branch, not squashed away, so a bead ID here would actually land on `main` verbatim).
+ * A similar spirit to PR #326's own hand-written revert commits (also a Conventional Commit naming
+ * the count, also a body naming each failure class), but deliberately not claimed to be identical
+ * to them.
  */
 export function buildRevertCommitMessage(items: readonly RevertPlanItem[]): string {
   const n = items.length;
   const title = `revert(data): drop ${n} indefensible promotion${n === 1 ? '' : 's'} from the riksdag-incremental run`;
   const body = items
-    .map((item) => `- ${item.id} [${item.categories.join(', ')}]: ${item.reason}`)
+    .map((item) => `- ${item.id} [${item.categories.join(', ')}]: ${oneLine(item.reason)}`)
     .join('\n');
   return [
     title,
@@ -75,7 +93,7 @@ export function buildRevertCommitMessage(items: readonly RevertPlanItem[]): stri
     body,
     '',
     "Restored to the base ref's content per AGENTS.md: revert a promotion that cannot be defended " +
-      'rather than polish it. Automated data-PR review (hemsida-bss6.5).',
+      'rather than polish it.',
   ].join('\n');
 }
 
@@ -136,19 +154,44 @@ export function fixUpReasoningPending(
  * function NEVER stages or commits a path outside `items` plus (conditionally)
  * `reasoning-pending.json`.
  */
+/** Whether `path` exists at `ref` (`git cat-file -e <ref>:<path>`), distinct from "some other git
+ * error happened" — used instead of a blind try/catch around `git checkout` so a real git failure
+ * (a corrupt object, a permissions problem, anything that is NOT "this path doesn't exist at
+ * baseRef") propagates loudly instead of being silently treated as "delete this file". */
+function existsAtRef(root: string, ref: string, path: string): boolean {
+  try {
+    gitAt(root, 'cat-file', '-e', `${ref}:${path}`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function revertFiles(opts: RevertOptions): RevertResult {
   if (opts.items.length === 0) {
     throw new Error('revertFiles: items must be non-empty — nothing to revert');
   }
+  // Refuse to run with anything already staged: the commit this function makes must contain
+  // EXACTLY the revert plan's own paths plus (conditionally) `reasoning-pending.json`, and `git
+  // add -- <stagePaths>` below cannot un-stage something a caller (or a stray leftover from an
+  // earlier failed run) already staged before this ran.
+  const preExistingStaged = parseNameList(gitAt(opts.root, 'diff', '--cached', '--name-only'));
+  if (preExistingStaged.length > 0) {
+    throw new Error(
+      `revertFiles: refusing to run with ${preExistingStaged.length} already-staged path(s): ` +
+        `${preExistingStaged.join(', ')} — commit or unstage them first`,
+    );
+  }
+
   const runFmt = opts.runFmt ?? true;
   const paths = [...new Set(opts.items.map((item) => item.path))];
   const restoredPaths: string[] = [];
 
   for (const path of paths) {
-    try {
+    if (existsAtRef(opts.root, opts.baseRef, path)) {
       gitAt(opts.root, 'checkout', opts.baseRef, '--', path);
       restoredPaths.push(path);
-    } catch {
+    } else {
       // `baseRef` never had this path: the pipeline only ever edits existing promise files, so a
       // file reaching this plan with no base content is itself always a preflight hard finding
       // ("NEW promise file") — restoring it to "base content" means removing it entirely, not
