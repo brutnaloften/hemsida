@@ -122,3 +122,100 @@ export const reviewReportSchema = z.strictObject({
   prFindings: z.array(findingSchema),
 });
 export type ReviewReport = z.infer<typeof reviewReportSchema>;
+
+/**
+ * Shared types for re-grounding (epic hemsida-rbfg, design R-1, R-2): the bounded RELABEL step that
+ * lets the producer model re-judge, from the full document text, exactly the Riksdag documents the
+ * pipeline head added to one flagged promise file, before the candidate goes through a full blind
+ * re-review (hemsida-rbfg.5). Defined here, not in `./judge.ts` or `./retry-judge.ts`, so later beads
+ * (`.4`'s candidate builder, `.5`'s attempt loop, `.6`'s commit) share one shape rather than each
+ * re-typing it.
+ */
+
+/** A Riksdag evidence relevance a retry is allowed to end at: never `contradicts` (that is its own
+ * outcome, see `RelabelResult.contradicts`) and never anything the head did not already claim. */
+export type RelabelHeadRelevance = 'full' | 'partial';
+
+/** How far along the process a document is (same three values the link judge uses, `src/schema/eval.ts`). */
+export type RelabelStage = 'definitive' | 'preparatory' | 'background';
+
+/**
+ * One Riksdag evidence document the pipeline head added to the flagged promise (design R-1/R-2i: the
+ * candidate set is a SUBSET of the head's own new documents — no new document is ever introduced by a
+ * retry). `documentText` is whatever text the caller showed the blind reviewer for this same document
+ * (`./context.ts`'s `ReviewDocument` tier-1 extract plus its full-text passages, rendered) — the
+ * producer must see no less than the reviewer did, never a separately-budgeted re-extraction.
+ */
+export interface RelabelCandidate {
+  dok_id: string;
+  designation: string;
+  /** Riksdag document kind, e.g. `bet`, `prop`, `dir`, `sou`. */
+  kind: string;
+  title: string;
+  date: string;
+  headRelevance: RelabelHeadRelevance;
+  /** Absent when the caller has no recorded stage for this document (today: always, since `stage` is
+   * not persisted on `RiksdagEvidence` — kept for a future caller that does carry one). */
+  headStage?: RelabelStage;
+  documentText: string;
+}
+
+/** One hard finding from an earlier pass (the first-pass judge, or an earlier retry attempt's blind
+ * review), shown to the producer as a hypothesis to check against the text, never as a fact (design
+ * R-2 ii). Only hard findings are ever passed in — a `minor` or `attention` finding gives the
+ * producer nothing to retry against. */
+export interface RelabelObjection {
+  category: FindingCategory;
+  detail: string;
+  designation?: string;
+}
+
+/** Input to one billed RELABEL call (`./retry-judge.ts`'s `RelabelJudge`). */
+export interface RelabelInput {
+  promise: {
+    id: string;
+    title: string;
+    description: string;
+    type: string;
+    /** The verdict on `base` (before this pipeline run touched the file), for context only — the
+     * retry never reasons from the head verdict, which is exactly what is being re-grounded. */
+    baseVerdict: string;
+  };
+  candidates: RelabelCandidate[];
+  objections: RelabelObjection[];
+}
+
+/** A candidate document the post-processing step kept, at a relevance that can only be at or below
+ * `headRelevance` (design R-2i). */
+export interface KeptRelabelDocument {
+  dok_id: string;
+  relevance: RelabelHeadRelevance;
+  stage?: RelabelStage;
+  /** English note the candidate's evidence/reasoning step can cite (not shown on the site). */
+  note_en: string;
+}
+
+/** A candidate document the post-processing step dropped, and why (never silently — the report
+ * always lists it, design R-6). */
+export interface DroppedRelabelDocument {
+  dok_id: string;
+  reason: string;
+}
+
+/**
+ * Deterministic result of `verifyAndClamp` (`./retry-judge.ts`): the model's raw per-document labels,
+ * verified against the candidate's own text and clamped so the result can only ever be at or below
+ * what the head claimed. `contradicts` is its own list (never hidden, design R-2ii) rather than folded
+ * into `dropped`, since "this document works against the promise" is a different kind of fact from
+ * "this document could not be kept".
+ */
+export interface RelabelResult {
+  kept: KeptRelabelDocument[];
+  dropped: DroppedRelabelDocument[];
+  /** A `dok_id` in the model's output that is not one of the candidates (never in `kept`/`dropped`). */
+  ignored: string[];
+  /** `dok_id`s dropped specifically because their quote did not verify (a subset of `dropped`'s ids,
+   * kept separately so a caller can report "N quotes failed verification" on its own). */
+  quote_failures: string[];
+  contradicts: DroppedRelabelDocument[];
+}
