@@ -398,8 +398,11 @@ export type ApplyReviewChangesResult = RevertResult;
  * the accepted candidates and reverts every other flagged file"). `reverts` may be empty (every
  * retry-eligible file accepted); `regrounded` may be empty (every retry-eligible file still
  * reverted, which makes this byte-identical in effect to `revertFiles(reverts)`, see
- * `buildReviewChangesCommitMessage`). Never called under `--retry-mode off`/`shadow` — those use
- * `revertFiles` directly so their own commit is untouched by this function's existence (AC1/AC3).
+ * `buildReviewChangesCommitMessage`). `--retry-mode off`/`shadow` never pass a non-empty
+ * `regrounded` (so their own commit is untouched by this function's existence, AC1/AC3) — but they
+ * DO still reach this function's shared body: code review round 1 (PR #350, minor 6) made
+ * `revertFiles` itself a thin wrapper around this one with `regrounded: []`, to remove the ~80
+ * lines the two used to duplicate.
  */
 export function applyReviewChanges(opts: ApplyReviewChangesOptions): ApplyReviewChangesResult {
   if (opts.reverts.length === 0 && opts.regrounded.length === 0) {

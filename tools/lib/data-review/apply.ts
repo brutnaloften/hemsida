@@ -366,15 +366,22 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
 
       // Re-grounding (epic hemsida-rbfg, design R-4/R-2v): round 1 only, and only past this point —
       // `decideOutcome` already ran above for THIS round, so an escalate/merge round never reaches
-      // here and never spends a single relabel/reasoning call (AC4). Code review round 1 (PR #350,
-      // important 4): this `round === 1` check is defense-in-depth, not reachable in practice — an
-      // accepted candidate's id joins `everDefensibleIds` below the moment it is accepted, and
-      // `decideOutcome`'s own "regressed" rule hard-escalates any later flag on a tracked id, so a
-      // round 2+ loop iteration genuinely cannot reach `revert_and_continue` with retry-eligible
-      // content (see `./apply-retry.test.ts`'s "retries never recur past round 1" test, which
-      // proves that safety net rather than this literal line). Kept anyway: it is cheap, and it is
-      // the one thing standing between a future change to that OTHER safety net and a round 2+
-      // re-grounding attempt this design never intended.
+      // here and never spends a single relabel/reasoning call (AC4). Code review round 2 (PR #350,
+      // important 4): this `round === 1` check IS load-bearing, not dead code — an earlier version
+      // of this comment argued a round 2+ `revert_and_continue` on retry-eligible content was
+      // structurally unreachable because `everDefensibleIds` tracks every accepted id and
+      // `decideOutcome`'s "regressed" rule escalates any later flag on one. That argument silently
+      // assumed `opts.baseRef` names the exact merge-base commit. It need not: `./run.ts`'s
+      // `diffPaths` diffs a three-dot `baseRef...HEAD` against the MERGE BASE of the two, while
+      // `revertFiles`/`applyReviewChanges` restore a flagged file to `baseRef` ITSELF — and the CI
+      // workflow (hemsida-rbfg.7) passes a moving branch tip (`origin/$BASE_REF`), not a pinned SHA.
+      // If `main` advances a promise file after this PR branched, reverting that file restores it to
+      // `main`'s NEWER content, not the merge-base content the three-dot diff compares against — so
+      // the file stays in every later round's diff, was never in `everDefensibleIds` (it was
+      // INDEFENSIBLE in round 1, never accepted), and a fresh flag on it in round 2+ is a genuine,
+      // untracked `revert_and_continue`, reaching this exact line were it not for `round === 1`
+      // (confirmed by `./apply-retry.test.ts`'s "an advanced base ref" test, built on exactly this
+      // scenario).
       if (round === 1 && retryMode !== 'off') {
         const integration = await runRetryIntegration({
           root: opts.root,
@@ -573,16 +580,23 @@ function categoriesOf(findings: readonly { category: string }[]): string[] {
 
 /** `RetriedFile`/`RevertedRetryResult` reasons whose text is NOT a short, bounded phrase from
  * `./retry.ts`'s own fixed vocabulary (e.g. `'retry budget exhausted'`, a reviewer finding's own
- * `detail` via `leadReviewReason`) but instead interpolates arbitrary external text — a relabel
- * judge's own `err.message`, or a nested `buildCandidate` failure reason. Code review round 1,
- * important 3 (minor): "relabel error: <message>" ended up verbatim in `verdict-history.json`,
- * which is permanent provenance a human may read later, not a debug log. Collapsed to one generic,
- * stable phrase instead; the raw text is still visible in the tool's own `log(...)` output. */
+ * `detail` via `leadReviewReason`, or `./retry-candidate.ts`'s own EXPECTED `'reasoning validator
+ * exhausted'`/`'term mismatch: ...'` failures) but instead interpolates arbitrary external text — a
+ * relabel judge's own `err.message`, a blind review's own judge error, or `./retry-candidate.ts`'s
+ * tagged `'unexpected error: ...'` catch-all (an invariant violation or any other thrown error, as
+ * opposed to its other, expected `{ kind: 'failed' }` outcomes). Code review round 1, important 3
+ * (minor): "relabel error: <message>" ended up verbatim in `verdict-history.json`, which is
+ * permanent provenance a human may read later, not a debug log. Code review round 2: the first
+ * version of this function also collapsed EVERY `'candidate build failed: ...'` reason, including
+ * the expected `'reasoning validator exhausted'`/`'term mismatch: ...'` ones wrapped inside it —
+ * mislabeling an ordinary rejection as an internal error. Now keyed on the `'unexpected error:'`
+ * marker specifically, so only the genuinely unexpected case collapses; the raw text is still
+ * visible in the tool's own `log(...)` output either way. */
 function sanitizeRetryStatus(reason: string): string {
   if (
     reason.startsWith('relabel error:') ||
-    reason.startsWith('candidate build failed:') ||
     reason.startsWith('blind review was unjudged:') ||
+    reason.includes('unexpected error:') ||
     reason.startsWith('internal error') ||
     reason.includes('(internal error)')
   ) {

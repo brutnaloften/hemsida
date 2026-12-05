@@ -513,28 +513,19 @@ function noStoreCache(): ReviewCache {
   return { has: () => false, get: () => undefined, put: () => {} };
 }
 
-describe('runApplyLoop — retries never recur past round 1 (code review round 1, important 4)', () => {
+describe('runApplyLoop — retries never recur past round 1 (code review round 1/2, important 4)', () => {
+  // Code review round 2 on PR #350: this earlier analysis was WRONG, and the reviewer proved it
+  // with a real repro — see the "an advanced base ref" test below for the actual mechanism and a
+  // real test of the `round === 1` guards. `everDefensibleIds`'s own non-determinism safety net
+  // (exercised here) is still a real, separate thing worth testing, just not a substitute for that
+  // one: this test's `decideOutcome` call ESCALATES before ever reaching either guarded call site
+  // (`decision.action === 'escalate'` breaks the loop earlier in `./apply.ts`), so it would pass
+  // identically whether or not the `round === 1` checks existed at all.
   it(
     'a round-2 flag on the accepted candidate (simulated review non-determinism) escalates with ' +
-      'ZERO additional relabel calls — the attempt loop never runs again outside round 1',
+      'ZERO additional relabel calls, via decideOutcome — a SEPARATE safety net from the round-1 ' +
+      'guards (see "an advanced base ref" below for a test of those)',
     async () => {
-      // Code review round 1 (PR #350): the reviewer removed the `round === 1` guards at
-      // `./apply.ts`'s two call sites and found every existing test still passed — because no
-      // existing test ever drove `runApplyLoop` to a SECOND round whose OWN `decideOutcome` call
-      // returned `revert_and_continue` with retry-eligible content. Investigating that gap here:
-      // it cannot actually happen while `everDefensibleIds` tracks every accepted candidate's id
-      // (`./apply.ts` line ~400) and `decideOutcome`'s "regressed" rule hard-escalates any later
-      // flag on a tracked id (design R-4's own "escalates via the existing non-determinism rule")
-      // — every round-1-flagged file is fully resolved in round 1's own commit (accepted-and-
-      // tracked, or reverted byte-identical to base and so dropped from every later round's diff),
-      // so nothing can reach round 2 as a FRESH, untracked `revert_and_continue` flag. That makes
-      // the `round === 1` guards pure defense-in-depth today, not reachable dead code the way the
-      // reviewer's own repro (just deleting the check) might suggest — this test proves the actual
-      // safety net instead: forcing a non-cached round-2 re-review that flips an ACCEPTED file back
-      // to indefensible (simulating real model non-determinism, not a contrived race) still
-      // escalates immediately, with zero extra relabel calls, before ever reaching either guarded
-      // call site. A regression in `everDefensibleIds`'s own bookkeeping — the mechanism that
-      // actually keeps the guards unreachable — would show up here as a second relabel call.
       const root = setupRetryScenario();
       const sha = git(root, 'rev-parse', 'HEAD');
       let relabelCalls = 0;
@@ -626,11 +617,9 @@ describe('runApplyLoop — retries never recur past round 1 (code review round 1
 
       expect(outcome.action).toBe('escalate');
       expect(outcome.reasons.join(' ')).toMatch(/non-deterministic review/);
-      // Exactly one relabel call: round 1's single accepted attempt. If the `round === 1` guards
-      // were removed, round 2's own `revert_and_continue`-shaped flag on `val2026-retry` would
-      // reach the retry block again and call `relabel` a second time — this assertion is the one
-      // that catches that mutation; `decideOutcome`'s hard escalate (asserted above) is what
-      // actually prevents it architecturally, the guards are the documented belt-and-suspenders.
+      // Exactly one relabel call: round 1's single accepted attempt. `decideOutcome`'s hard
+      // escalate (asserted above) is what prevents a second one here — NOT the `round === 1`
+      // guards, which this scenario never reaches either way.
       expect(relabelCalls).toBe(1);
       // Round 1 made exactly one commit (the accepted candidate + the plain outcome-type revert);
       // escalate never commits anything of its own.
@@ -638,4 +627,327 @@ describe('runApplyLoop — retries never recur past round 1 (code review round 1
       expect(log).toHaveLength(2);
     },
   );
+
+  /**
+   * The REAL mechanism (code review round 2's own repro): `./run.ts`'s `diffPaths` diffs a
+   * three-dot `baseRef...HEAD` against the MERGE BASE of the two refs, while
+   * `revertFiles`/`applyReviewChanges` restore a flagged file to `baseRef` ITSELF (`git checkout
+   * <baseRef> -- <path>`). Those are the same ref only when `baseRef` is pinned to the exact merge
+   * base. The CI workflow (hemsida-rbfg.7) passes a MOVING branch tip (`origin/$BASE_REF`), so if
+   * `main` advances a promise file after this PR branched, round 1 reverting that file restores it
+   * to `main`'s NEWER content — which still differs from the merge base, so the file stays in
+   * every later round's diff. Its id was never in `everDefensibleIds` (it was INDEFENSIBLE in
+   * round 1, never accepted), so a fresh flag on it in round 2+ is a genuine, untracked
+   * `revert_and_continue` — reaching the `round === 1`-guarded retry block were the guard not
+   * there. Set up here: `base` branches off an ancestor commit, `HEAD` (the PR) branches off the
+   * SAME ancestor with the bad prop, and `base` is then advanced on its own with UNRELATED new
+   * content for the same file (simulating `main` moving under the PR) before the loop ever runs.
+   */
+  function setupAdvancedBaseScenario(): string {
+    const root = mkdtempSync(join(tmpdir(), 'apply-retry-advanced-base-'));
+    tmpDirs.push(root);
+
+    write(root, RETRY_PATH, promise({ id: 'val2026-retry' }));
+    for (const n of [1, 2, 3]) {
+      write(
+        root,
+        `src/data/2026-2030/promises/val2026-clean-${n}.json`,
+        promise({ id: `val2026-clean-${n}` }),
+      );
+    }
+    git(root, 'init', '-q');
+    git(root, 'config', 'user.email', 'test@example.com');
+    git(root, 'config', 'user.name', 'test');
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'ancestor (the real merge base)');
+    git(root, 'branch', 'base'); // `base` starts AT the merge base.
+
+    // The PR's own head: a bad prop on `val2026-retry`, clean `dir` evidence on the rest — stays
+    // on the repo's default branch, which is what this function returns (never detached: a
+    // non-shadow `runApplyLoop` refuses to start from a detached HEAD).
+    write(
+      root,
+      RETRY_PATH,
+      promise({
+        id: 'val2026-retry',
+        verdict: {
+          value: 'in_progress',
+          reasoning: 'Regeringen har lagt fram en proposition om detta.',
+          date: '2026-11-01',
+        },
+        evidence: [evidence({ kind: 'prop', dok_id: 'P1', designation: 'Prop. 2026/27:12' })],
+      }),
+    );
+    for (const [n, dokId] of [
+      [1, 'D1'],
+      [2, 'D2'],
+      [3, 'D3'],
+    ] as const) {
+      write(
+        root,
+        `src/data/2026-2030/promises/val2026-clean-${n}.json`,
+        promise({
+          id: `val2026-clean-${n}`,
+          verdict: {
+            value: 'in_progress',
+            reasoning: 'Regeringen har tillsatt en utredning om detta.',
+            date: '2026-11-01',
+          },
+          evidence: [evidence({ kind: 'dir', dok_id: dokId })],
+        }),
+      );
+    }
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'PR head');
+    const prBranch = git(root, 'rev-parse', '--abbrev-ref', 'HEAD');
+
+    // Advance `base` past the merge base, independently of the PR — simulating CI's moving
+    // `--base-ref` picking up a `main` commit that landed after this PR branched off. Only
+    // `val2026-retry` changes, to content different from BOTH the ancestor and the PR head.
+    git(root, 'checkout', '-q', 'base');
+    write(
+      root,
+      RETRY_PATH,
+      promise({
+        id: 'val2026-retry',
+        verdict: {
+          value: 'in_progress',
+          reasoning: 'En annan utredning, oberoende av den har PR-grenen.',
+          date: '2026-10-01',
+        },
+        evidence: [evidence({ kind: 'dir', dok_id: 'D9' })],
+      }),
+    );
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'main advances independently (simulates a moving --base-ref)');
+
+    git(root, 'checkout', '-q', prBranch); // back to the PR head for the loop to actually run on.
+    seedLinkConfig(root);
+    return root;
+  }
+
+  it('an advanced base ref: the same file keeps showing up flagged in round 2 and 3, but the attempt loop never re-runs past round 1', async () => {
+    const root = setupAdvancedBaseScenario();
+    const prHeadSha = git(root, 'rev-parse', 'HEAD');
+    let relabelCalls = 0;
+    const relabelJudge = createFakeRelabelJudge();
+    const countingRelabel = {
+      kind: 'fake',
+      relabel: (...args: Parameters<typeof relabelJudge.relabel>) => {
+        relabelCalls++;
+        return relabelJudge.relabel(...args);
+      },
+    };
+
+    // Flags `RETRY_PATH` unconditionally, REGARDLESS of its content — exactly what a genuinely
+    // broken/undesirable promotion looks like to a reviewer that never changes its mind about it,
+    // no matter what `main`'s own content or a re-grounded candidate's content happen to be. Every
+    // other file is judged normally (preflight only, always clean here).
+    const calls: { path: string }[] = [];
+    const alwaysFlagJudge: FileJudge = {
+      kind: 'fake',
+      async judge(input): Promise<FileJudgeResult> {
+        calls.push({ path: input.context.path });
+        if (input.context.path !== RETRY_PATH) {
+          const findings = input.context.preflightFindings.filter(
+            (f): f is Finding & { severity: 'hard' } => f.severity === 'hard',
+          );
+          return {
+            findings,
+            confidence: 'high',
+            decision: findings.length > 0 ? 'indefensible' : 'defensible',
+            summary_en: findings.length > 0 ? 'preflight hard finding' : 'clean',
+            tokens: 10,
+          };
+        }
+        return {
+          findings: [
+            {
+              category: 'evidence_mismatch',
+              severity: 'hard',
+              designation: 'val2026-retry',
+              detail: 'Always flagged, for this test — simulates a genuinely bad promotion.',
+            },
+          ],
+          confidence: 'high',
+          decision: 'indefensible',
+          summary_en: 'always flagged',
+          tokens: 10,
+        };
+      },
+    };
+
+    const outcome = await runApplyLoop({
+      root,
+      baseRef: 'base',
+      prHeadSha,
+      judge: alwaysFlagJudge,
+      judgeKind: 'fake',
+      model: 'claude-opus-5-5',
+      rulesText: 'rules',
+      maxCostUsd: 5,
+      fetchText,
+      cache: createReviewMemoryCache(),
+      runFmt: false,
+      shadow: false,
+      push: false,
+      log: () => {},
+      relabelJudge: countingRelabel,
+      relabelModel: 'claude-sonnet-5-5',
+      reasoningJudge: createFakeReasoningJudge(),
+      reasoningModel: 'claude-sonnet-5-5',
+      retryMode: 'on',
+      retryMaxCostUsd: 2,
+      maxRetries: 1,
+    });
+
+    // 1 of 4 files flagged, every round (below the 50% escalation threshold) — rounds 1, 2 and 3
+    // are all `revert_and_continue`; round 4 (`round > maxRounds`, default 3) escalates without
+    // ever calling `decideOutcome` again.
+    expect(outcome.rounds).toHaveLength(3);
+    expect(outcome.rounds.every((r) => r.policy_action === 'revert_and_continue')).toBe(true);
+    expect(outcome.action).toBe('escalate');
+    expect(outcome.reasons.join(' ')).toMatch(/exceeds the max of 3 rounds/);
+
+    // The retry block ran exactly once (round 1's own single attempt, `maxRetries: 1`) — a
+    // regression that drops the `round === 1` guards would call `relabel` again in round 2 and
+    // round 3, since `val2026-retry` is flagged `evidence_mismatch` (retry-eligible) every round.
+    expect(relabelCalls).toBe(1);
+
+    // One commit per round (each a plain `revertFiles`, never `applyReviewChanges` with an
+    // accepted candidate — round 1's own attempt was exhausted, not accepted).
+    const newCommits = git(root, 'log', '--format=%H', `${prHeadSha}..HEAD`)
+      .split('\n')
+      .filter(Boolean);
+    expect(newCommits).toHaveLength(3);
+
+    // `val2026-retry` is restored to `base`'s CURRENT (advanced) content every round — never a
+    // re-grounded candidate's content.
+    expect(readFileSync(join(root, RETRY_PATH), 'utf8')).toBe(
+      git(root, 'show', 'base:' + RETRY_PATH) + '\n',
+    );
+  });
+});
+
+describe('runApplyLoop — a retry-reverted file keeps its original reason (code review round 2, important 3)', () => {
+  it(
+    "the final reason preserves the first pass's own reason AND appends the retry-attempt " +
+      'status, in the outcome, the history entry and the commit body alike',
+    async () => {
+      // Code review round 2: reverting `apply.ts`'s `${original.reason} (${retryStatusNote(r)})`
+      // back to just `retryStatusNote(r)` (the round-1 bug) left every existing test passing — this
+      // is the test that would have caught it. Two DIFFERENT findings, one per call, so the two
+      // halves of the final reason are distinguishable rather than accidentally identical text.
+      let retryPathCalls = 0;
+      const judge: FileJudge = {
+        kind: 'fake',
+        async judge(input): Promise<FileJudgeResult> {
+          if (input.context.path !== RETRY_PATH) {
+            const findings = input.context.preflightFindings.filter(
+              (f): f is Finding & { severity: 'hard' } => f.severity === 'hard',
+            );
+            return {
+              findings,
+              confidence: 'high',
+              decision: findings.length > 0 ? 'indefensible' : 'defensible',
+              summary_en: findings.length > 0 ? 'preflight hard finding' : 'clean',
+              tokens: 10,
+            };
+          }
+          retryPathCalls++;
+          // Call 1: round 1's first-pass review of the pipeline's own head — this becomes
+          // `RevertPlanItem.reason`, the "real, one-line reason" the file was flagged for in the
+          // first place (design: "never a generic reason").
+          const detail =
+            retryPathCalls === 1
+              ? "Prop. 2026/27:12 does not actually support this promise's claim."
+              : // Call 2: the retry's own blind review of the re-grounded candidate — still bad, a
+                // DIFFERENT reason than call 1's, so the final string's two halves are distinct.
+                'SOU 2026:5 is still insufficient on its own after re-grounding.';
+          return {
+            findings: [
+              {
+                category: 'evidence_mismatch',
+                severity: 'hard',
+                designation: 'val2026-retry',
+                detail,
+              },
+            ],
+            confidence: 'high',
+            decision: 'indefensible',
+            summary_en: 'flagged',
+            tokens: 10,
+          };
+        },
+      };
+
+      const root = setupRetryScenario();
+      const sha = git(root, 'rev-parse', 'HEAD');
+      const outcome = await runApplyLoop({
+        ...loopOpts(root, sha, []),
+        judge,
+        retryMode: 'on',
+        retryMaxCostUsd: 2,
+        maxRetries: 1, // exactly one attempt, so it fails for a KNOWN reason (not budget-exhausted)
+      });
+
+      const reverted = outcome.reverted.find((r) => r.id === 'val2026-retry');
+      expect(reverted).toBeDefined();
+      expect(reverted!.retry_attempts).toBe(1);
+      // Both halves present: the ORIGINAL first-pass reason, still verbatim and in front...
+      expect(reverted!.reason).toMatch(
+        /^Prop\. 2026\/27:12 does not actually support this promise's claim\./,
+      );
+      // ...AND the retry-attempt status appended after it, naming the attempt count and the
+      // final (second) finding's own detail.
+      expect(reverted!.reason).toContain('retried 1 time(s), still rejected:');
+      expect(reverted!.reason).toContain(
+        'SOU 2026:5 is still insufficient on its own after re-grounding.',
+      );
+
+      // Same two halves in the permanent `verdict-history.json` entry, not just the outcome JSON.
+      const history = loadVerdictHistory(root, '2026-2030');
+      const revertEntry = history.entries.find((e) => e.id === 'val2026-retry')!;
+      expect(revertEntry.reason).toBe(reverted!.reason);
+
+      // Same two halves in the commit body (`buildRevertCommitMessage`'s one-line-per-id bullet).
+      const commitBody = git(root, 'log', '-1', '--format=%B');
+      expect(commitBody).toContain(reverted!.reason);
+    },
+  );
+
+  it('collapses a raw relabel judge error to a generic, stable phrase before it reaches history — never the raw message', async () => {
+    // Code review round 1, important 3 (minor): a raw `err.message` (anything an SDK/network
+    // failure happens to say) must never land verbatim in `verdict-history.json`. Forces
+    // `./retry.ts`'s `relabel error: ${message}` path by making the relabel judge itself throw.
+    const root = setupRetryScenario();
+    const sha = git(root, 'rev-parse', 'HEAD');
+    const calls: { path: string }[] = [];
+    const throwingRelabel = {
+      kind: 'fake',
+      relabel: async () => {
+        throw new Error(
+          'ECONNRESET: a made-up transport failure, never meant to be read by a human',
+        );
+      },
+    };
+
+    const outcome = await runApplyLoop({
+      ...loopOpts(root, sha, calls),
+      relabelJudge: throwingRelabel,
+      retryMode: 'on',
+      retryMaxCostUsd: 2,
+      maxRetries: 1,
+    });
+
+    const reverted = outcome.reverted.find((r) => r.id === 'val2026-retry');
+    expect(reverted).toBeDefined();
+    expect(reverted!.reason).not.toContain('ECONNRESET');
+    expect(reverted!.reason).not.toContain('made-up transport failure');
+    expect(reverted!.reason).toContain('re-grounding attempt failed (internal error)');
+
+    const history = loadVerdictHistory(root, '2026-2030');
+    const revertEntry = history.entries.find((e) => e.id === 'val2026-retry')!;
+    expect(revertEntry.reason).not.toContain('ECONNRESET');
+  });
 });

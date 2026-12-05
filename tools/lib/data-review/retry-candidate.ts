@@ -542,9 +542,15 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
 
     return { kind: 'candidate', record, dropped, cost_usd: costUsd };
   } catch (err) {
+    // Code review round 2 on hemsida-rbfg.6 (PR #350, minor b): tagged distinctly from the
+    // function's other `{ kind: 'failed' }` returns above (`'term mismatch: ...'`, `'reasoning
+    // validator exhausted'`) — those are EXPECTED, bounded rejections; this catch-all is a genuinely
+    // unexpected failure (an invariant violation via `assertInvariant`, or any other thrown error).
+    // `./apply.ts`'s `sanitizeRetryStatus` keys off this exact marker to decide what is safe to
+    // write verbatim into `verdict-history.json` and what must be collapsed to a generic phrase.
     return {
       kind: 'failed',
-      reason: err instanceof Error ? err.message : String(err),
+      reason: `unexpected error: ${err instanceof Error ? err.message : String(err)}`,
       cost_usd: costUsd,
     };
   }
