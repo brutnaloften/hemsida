@@ -148,6 +148,55 @@ describe('quoteFoundInText', () => {
       expect(quoteFoundInText(quote, text)).toBe(true);
     });
   });
+
+  // Code review round 4 on this bead: the round-3 digit-adjacency fix itself over-rejected.
+  describe('round 4 repro cases', () => {
+    it('a quote ending at a number right before a sentence-final period still matches', () => {
+      const text =
+        'Regeringen föreslår en ökad satsning på försvaret under år 2024. Vidare föreslås andra åtgärder.';
+      const quote = 'en ökad satsning på försvaret under år 2024';
+      expect(quote.length).toBeGreaterThanOrEqual(40);
+      expect(quoteFoundInText(quote, text)).toBe(true);
+    });
+
+    it('a quote ending at a number right before a comma-then-clause still matches', () => {
+      const text =
+        'Riksdagen antog propositionen under hösten år 2024, vilket innebär nya regler för alla.';
+      const quote = 'antog propositionen under hösten år 2024';
+      expect(quote.length).toBeGreaterThanOrEqual(40);
+      expect(quoteFoundInText(quote, text)).toBe(true);
+    });
+
+    it('still rejects a quote that really is mid-decimal (digit on the far side of the period)', () => {
+      const text =
+        'Beloppet uppgår enligt förslaget i sin helhet till 2024.5 miljoner kronor idag.';
+      const quote = 'uppgår enligt förslaget i sin helhet till 2024';
+      expect(quote.length).toBeGreaterThanOrEqual(40);
+      expect(quoteFoundInText(quote, text)).toBe(false);
+    });
+
+    it('still rejects a quote that really is mid-decimal (digit on the far side of a decimal comma)', () => {
+      const text = 'Beloppet uppgår enligt förslaget i sin helhet till 15,5 miljarder kronor idag.';
+      const quote = 'uppgår enligt förslaget i sin helhet till 15';
+      expect(quote.length).toBeGreaterThanOrEqual(40);
+      expect(quoteFoundInText(quote, text)).toBe(false);
+    });
+
+    it('merges a thousands grouping even when immediately followed by a unit with no space ("500kr")', () => {
+      const text = 'Beloppet höjs enligt förslaget nedan med 1 500kr per invånare och månad i år.';
+      // The quote has the amount concatenated with its unit (no space); the text has it space-grouped.
+      const quote = 'höjs enligt förslaget nedan med 1500kr per invånare och månad i år';
+      expect(quoteFoundInText(quote, text)).toBe(true);
+    });
+
+    it('does NOT let "500kr" verify against a larger "1 500kr" via the same merge', () => {
+      const text =
+        'Beloppet höjs enligt förslaget nedan med 1 500kr per invånare och månad under hela riket.';
+      const quote = '500kr per invånare och månad under hela riket';
+      expect(quote.length).toBeGreaterThanOrEqual(40);
+      expect(quoteFoundInText(quote, text)).toBe(false);
+    });
+  });
 });
 
 describe('verifyAndClamp', () => {
@@ -688,6 +737,26 @@ describe('createRelabelJudge', () => {
     it('the ambiguous alias "opusplan" as the relabel model', () => {
       expect(() => createRelabelJudge('fake', 'opusplan', 'claude-opus-5-5', {})).toThrow(
         /resolves to whatever the caller's own/,
+      );
+    });
+
+    // Round 4: round 3 only checked `model`, not `reviewerModel`, even though review-data-pr.ts
+    // takes the reviewer model as the same kind of free-form --model string.
+    it('the ambiguous alias "default"/"opusplan" as the REVIEWER model too', () => {
+      expect(() => createRelabelJudge('fake', 'claude-sonnet-5-5', 'default', {})).toThrow(
+        /resolves to whatever the caller's own/,
+      );
+      expect(() => createRelabelJudge('fake', 'claude-sonnet-5-5', 'opusplan', {})).toThrow(
+        /resolves to whatever the caller's own/,
+      );
+    });
+
+    it('a context-window suffix with a space before the bracket (round 4: strip-then-trim)', () => {
+      expect(() =>
+        createRelabelJudge('fake', 'claude-sonnet-5-5 [1m]', 'claude-sonnet-5-5', {}),
+      ).toThrow(/must differ from the reviewer model/);
+      expect(canonicalModelId('claude-sonnet-5-5 [1m]')).toBe(
+        canonicalModelId('claude-sonnet-5-5'),
       );
     });
 

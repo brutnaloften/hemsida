@@ -338,10 +338,25 @@ const MODEL_ALIASES: Record<string, string> = {
  */
 const AMBIGUOUS_MODEL_ALIASES = new Set(['default', 'opusplan']);
 
-/** Strips a trailing Agent SDK context-window suffix, e.g. `claude-opus-5-5[1m]` -> `claude-opus-5-5`
- * (code review round 3: `[1m]` on either id must not be read as making it a different model). */
+/**
+ * Strips a trailing Agent SDK context-window suffix, e.g. `claude-opus-5-5[1m]` -> `claude-opus-5-5`
+ * (code review round 3: `[1m]` on either id must not be read as making it a different model).
+ * Trims again afterwards (round 4: the id is trimmed BEFORE this strip everywhere it's called, so a
+ * space between the id and the bracket, e.g. `"claude-opus-5-5 [1m]"`, survived the strip and left
+ * a trailing space the earlier, single up-front `.trim()` never saw).
+ */
 function stripContextWindowSuffix(model: string): string {
-  return model.replace(/\[[^[\]]*\]$/, '');
+  return model.replace(/\[[^[\]]*\]$/, '').trim();
+}
+
+/** The id normalized just enough to check against `AMBIGUOUS_MODEL_ALIASES` and emptiness: lowercased,
+ * trimmed, with the context-window suffix stripped (and the result trimmed again, see
+ * `stripContextWindowSuffix`'s comment). Shared by `createRelabelJudge`'s checks on `model` and
+ * `reviewerModel` (round 4: round 3 only ran these checks on `model`, not `reviewerModel`, even
+ * though a reviewer model string comes from the same free-form `--model` CLI flag as the relabel
+ * model in `review-data-pr.ts`). */
+function normalizeModelIdForValidation(model: string): string {
+  return stripContextWindowSuffix(model.trim().toLowerCase());
 }
 
 /**
@@ -357,9 +372,19 @@ function stripContextWindowSuffix(model: string): string {
  * guess.
  */
 export function canonicalModelId(model: string): string {
-  const normalized = stripContextWindowSuffix(model.trim().toLowerCase());
+  const normalized = normalizeModelIdForValidation(model);
   const dealiased = MODEL_ALIASES[normalized] ?? normalized;
   return dealiased.replace(/-\d{8}$/, '');
+}
+
+function assertNotAmbiguousModelAlias(model: string, role: 'relabel' | 'reviewer'): void {
+  if (AMBIGUOUS_MODEL_ALIASES.has(normalizeModelIdForValidation(model))) {
+    throw new Error(
+      `the ${role} model (${model}) is an alias ("default"/"opusplan") that resolves to whatever ` +
+        "the caller's own CLI/session config currently points at, which could silently match the " +
+        'other model — pass an explicit model id instead (design hemsida-rbfg R-2vi)',
+    );
+  }
 }
 
 /**
@@ -368,8 +393,9 @@ export function canonicalModelId(model: string): string {
  * the reviewer is a hard requirement, not a convention, so it is enforced here rather than left to
  * every caller to remember. Also refuses an empty/falsy `model` or `reviewerModel` (an empty string
  * must never silently compare as "equal" to another empty string and pass the check vacuously), and
- * refuses `model` being one of `AMBIGUOUS_MODEL_ALIASES` (code review round 3: `default`/`opusplan`
- * resolve to whatever the caller's own config points at, which could silently be the reviewer model).
+ * refuses EITHER `model` or `reviewerModel` being one of `AMBIGUOUS_MODEL_ALIASES` (code review
+ * round 3 added this for `model`; round 4: `reviewerModel` needed the identical check, since
+ * `review-data-pr.ts` takes it as the same kind of free-form `--model` string).
  */
 export function createRelabelJudge(
   kind: string,
@@ -380,14 +406,8 @@ export function createRelabelJudge(
 ): RelabelJudge {
   if (!model.trim()) throw new Error('the relabel model must not be empty');
   if (!reviewerModel.trim()) throw new Error('the reviewer model must not be empty');
-  const normalizedModel = stripContextWindowSuffix(model.trim().toLowerCase());
-  if (AMBIGUOUS_MODEL_ALIASES.has(normalizedModel)) {
-    throw new Error(
-      `the relabel model (${model}) is an alias ("default"/"opusplan") that resolves to whatever ` +
-        "the caller's own CLI/session config currently points at, which could silently be the " +
-        'reviewer model — pass an explicit model id instead (design hemsida-rbfg R-2vi)',
-    );
-  }
+  assertNotAmbiguousModelAlias(model, 'relabel');
+  assertNotAmbiguousModelAlias(reviewerModel, 'reviewer');
   if (canonicalModelId(model) === canonicalModelId(reviewerModel)) {
     throw new Error(
       `the relabel model (${model}) must differ from the reviewer model (${reviewerModel}): ` +
@@ -494,8 +514,12 @@ function collapseWhitespace(s: string): string {
 /** Matches ONLY a well-formed Swedish thousands grouping: an initial 1-3 digit group followed by
  * one or more exactly-3-digit groups, each separated by a single space (after `collapseWhitespace`
  * has already folded any non-breaking/extra whitespace down to one plain space), e.g.
- * "1 445 000" -> "1445000". */
-const THOUSANDS_GROUP = /\b\d{1,3}(?: \d{3})+\b/g;
+ * "1 445 000" -> "1445000". Bounded by digit lookarounds rather than `\b`: a word boundary does
+ * NOT exist between a digit and an immediately following letter (both are `\w`), so `\b` at the end
+ * silently refused to merge "1 500kr" into "1500kr" (code review round 4) — `(?!\d)`/`(?<![\d,.])`
+ * only care whether the group continues into a LARGER number, which is the actual thing this must
+ * avoid, regardless of what non-digit character (a letter, nothing, end of string) follows. */
+const THOUSANDS_GROUP = /(?<![\d,.])\d{1,3}(?: \d{3})+(?!\d)/g;
 
 /**
  * Strips a thousands-grouping SPACE (never a comma) so a quote matches its source text regardless
@@ -523,12 +547,36 @@ function normalizeThousandsSpacing(s: string): string {
 // ("kapitel", "punkt", "artikel", "§", "nr", ...), which is itself an open-ended, language-specific
 // list that would need its own upkeep; flagged here rather than guessed at (code review round 3).
 
-/** A digit, or a character that keeps a run of digits part of the SAME number for the boundary
- * check below: the Swedish decimal comma (never a thousands separator, see
- * `normalizeThousandsSpacing`'s comment) and a period (covers an ordinal "5." or a stray decimal
- * point). Never a space: `normalizeThousandsSpacing` has already merged every well-formed thousands
- * grouping, so a space remaining in `normText` at this point is never part of the same number. */
-const NUMBER_BOUNDARY_CHAR = /[\d,.]/;
+function charAt(s: string, i: number): string | undefined {
+  return i >= 0 && i < s.length ? s[i] : undefined;
+}
+
+/**
+ * Whether the character of `text` at `boundaryIndex` (immediately next to one of the quote's own
+ * digits; may be past either end of `text`, which is never a continuation) keeps that digit part of
+ * a LARGER number than the quote itself: true immediately for another digit; for a decimal `.`/`,`
+ * ONLY when the character one step further in the same `step` direction is ALSO a digit — e.g. the
+ * `.` in "...2024.5..." continues (there is a `5` past it), but the `.` at the plain end of a
+ * sentence, "...år 2024. Vidare...", or the `,` in an ordinary clause, "...2024, vilket...", does
+ * not (nothing but a space, then a letter, on the far side).
+ *
+ * This two-sided check matters because a period/comma next to a quote's digit is otherwise
+ * ambiguous: round 3's version of this check treated ANY `.`/`,` next to the quote's digit as
+ * "still the same number", which correctly rejected a quote mid-decimal but ALSO wrongly rejected
+ * an ordinary, correct quote that simply ends (or starts) right next to a number at a sentence or
+ * clause boundary — exactly the common case in Riksdag prose, where a sentence constantly ends in
+ * an amount or a year (code review round 4).
+ */
+function continuesIntoALargerNumber(text: string, boundaryIndex: number, step: 1 | -1): boolean {
+  const boundaryChar = charAt(text, boundaryIndex);
+  if (boundaryChar === undefined) return false;
+  if (/\d/.test(boundaryChar)) return true;
+  if (boundaryChar === '.' || boundaryChar === ',') {
+    const further = charAt(text, boundaryIndex + step);
+    return further !== undefined && /\d/.test(further);
+  }
+  return false;
+}
 
 /**
  * Whether `quote` is found verbatim in `text` (case-sensitive — a quote with different
@@ -544,10 +592,16 @@ const NUMBER_BOUNDARY_CHAR = /[\d,.]/;
  * was itself a genuine substring of a longer number — "15 miljarder..." inside "...0,15
  * miljarder...", "500 miljoner..." inside "...1 500 miljoner..."; both are real `unit_error`
  * shapes, the exact misread this bead's `MIN_QUOTE_LENGTH`/digit-normalization checks exist to
- * catch). Checked by requiring that the character immediately before the quote's first digit, and
- * immediately after its last digit, is not itself part of the same number (`NUMBER_BOUNDARY_CHAR`);
- * every occurrence of the quote in the text is tried, not just the first, in case an earlier
+ * catch). Checked via `continuesIntoALargerNumber` above (round 4: a plain "is the neighbour a
+ * digit/comma/period" check also rejected a quote that legitimately ends at an ordinary sentence or
+ * clause boundary, since Riksdag prose constantly ends a sentence right after an amount or a year).
+ * Every occurrence of the quote in the text is tried, not just the first, in case an earlier
  * occurrence fails the boundary check but a later one does not.
+ *
+ * Accepted, deliberate edge case: a quote like "15 miljarder" verifying inside a range such as
+ * "1–15 miljarder" is allowed — the quoted number IS exactly "15", correctly bounded on both sides
+ * (the dash is not a digit/decimal-continuation), so this is a correct match of a real number that
+ * happens to be the upper end of a range, not the `unit_error` shape this function guards against.
  */
 export function quoteFoundInText(quote: string, text: string): boolean {
   const collapsedQuote = collapseWhitespace(quote);
@@ -562,11 +616,9 @@ export function quoteFoundInText(quote: string, text: string): boolean {
   for (;;) {
     const idx = normText.indexOf(normQuote, fromIndex);
     if (idx < 0) return false;
-    const before = idx > 0 ? normText[idx - 1] : undefined;
-    const after = normText[idx + normQuote.length];
-    const validStart =
-      !startsWithDigit || before === undefined || !NUMBER_BOUNDARY_CHAR.test(before);
-    const validEnd = !endsWithDigit || after === undefined || !NUMBER_BOUNDARY_CHAR.test(after);
+    const validStart = !startsWithDigit || !continuesIntoALargerNumber(normText, idx - 1, -1);
+    const validEnd =
+      !endsWithDigit || !continuesIntoALargerNumber(normText, idx + normQuote.length, 1);
     if (validStart && validEnd) return true;
     fromIndex = idx + 1;
   }
@@ -663,11 +715,15 @@ export function verifyAndClamp(
 
     if (!quoteFoundInText(doc.quote, candidate.documentText)) {
       quote_failures.push(doc.dok_id);
+      // Measured the same way `quoteFoundInText` measures it (after `collapseWhitespace`, round 4):
+      // using the raw, un-collapsed length here mislabeled a padded-short quote as "not found"
+      // instead of "too short", even though it failed for being too short.
+      const collapsedLength = collapseWhitespace(doc.quote).length;
       dropped.push({
         dok_id: doc.dok_id,
         reason:
-          doc.quote.length < MIN_QUOTE_LENGTH
-            ? `the quote is only ${doc.quote.length} characters, short of the minimum ${MIN_QUOTE_LENGTH}`
+          collapsedLength < MIN_QUOTE_LENGTH
+            ? `the quote is only ${collapsedLength} characters, short of the minimum ${MIN_QUOTE_LENGTH}`
             : 'the quote was not found verbatim in the document text',
       });
       continue;
