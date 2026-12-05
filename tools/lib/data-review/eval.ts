@@ -34,7 +34,8 @@ export interface CategoryRecall {
   category: string;
   /** How many labelled files carry this category (an indefensible file can carry more than one). */
   expectedCount: number;
-  /** Of those, how many the report flagged `indefensible` (whatever its own reported category). */
+  /** Of those, how many the report flagged `indefensible` (whatever its own reported category) --
+   * via the judge, preflight, OR a CURRENT-schema rejection (see `scoreReport`'s doc comment). */
   caughtCount: number;
   /** `caughtCount / expectedCount`; `1` when `expectedCount` is 0 (nothing to miss). */
   recall: number;
@@ -42,17 +43,49 @@ export interface CategoryRecall {
 }
 
 export interface EvalCostEstimate {
-  /** Real spend this run recorded (`report.spend.spent_usd`). */
+  /** Real spend this run recorded (`report.spend.spent_usd`) -- the cost of judging only the files
+   * that actually reached the judge in THIS run (most of the 55 were pre-filtered by preflight or
+   * the current schema; see `judgeOnly` below for how few that is). */
   totalUsd: number;
-  /** Files actually sent to the judge this run (preflight hard findings and cache hits excluded):
-   * `totalUsd / filesSentToJudge`, or 0 when nothing was sent. */
+  /** Files actually sent to the judge this run (preflight hard findings, schema rejections and
+   * cache hits excluded): `totalUsd / filesSentToJudge`, or 0 when nothing was sent. */
   perFileUsd: number;
   filesSentToJudge: number;
-  /** This fixture already covers one full PR's worth of changed promise files (PR #326's own 55),
-   * so the estimated cost of a full PR run is just `totalUsd` again -- kept as its own named field
-   * (rather than reusing `totalUsd`) so a caller reading only this field never has to know that
-   * fact about the fixture. */
+  /**
+   * `perFileUsd * totalFiles` -- NOT `totalUsd` again. This fixture's preflight/schema layers
+   * happen to pre-filter all but a handful of its 55 files for free, but a different PR (or the
+   * SAME promise files once the upstream root causes that let 27 of them exist at all are fixed,
+   * hemsida-1ds7) will not get that same free ride every time; extrapolating from the real
+   * per-file judge cost across every file in the PR is the honest estimate of what a full run
+   * costs when the judge actually has to look at everything, not just the worst case this
+   * particular fixture happened to filter down to 19 files (code review round 1 on this bead:
+   * the previous version silently assumed every future PR would get the same free filtering).
+   */
   estimatedPerFullPrUsd: number;
+}
+
+/**
+ * Recall/false-positive counts restricted to files that ACTUALLY reached the billed judge
+ * (`decided_by === 'judge'`) -- i.e. excluding every file a deterministic preflight check or the
+ * current `promiseSchema` already decided on its own. This is the number that actually measures
+ * judge QUALITY (code review round 1 on this bead: the headline, unrestricted recall numbers are
+ * almost entirely preflight/schema catches and say very little about the model). On this fixture
+ * the judge only ever gets to decide a handful of files, so `indefensibleExpected` here is small
+ * (often 1) -- `renderEvalMarkdown` and the fixture README both call this out explicitly as a
+ * real limitation of the fixture, not a strength of the reviewer, whichever way the number reads.
+ */
+export interface JudgeOnlyResult {
+  /** Every labelled file the judge actually decided this run (cache hits included). */
+  decidedIds: string[];
+  indefensibleExpected: number;
+  indefensibleCaught: number;
+  recall: number;
+  falsePositiveIds: string[];
+  falsePositiveCount: number;
+  /** Borderline-labelled files the judge decided AND flagged -- excluded from recall/precision
+   * (same rule as everywhere else), but worth surfacing since the judge's few real decisions on
+   * this fixture cluster heavily on one borderline-adjacent group of promises (see the README). */
+  borderlineFlaggedIds: string[];
 }
 
 export interface EvalResult {
@@ -68,13 +101,19 @@ export interface EvalResult {
   indefensibleCaught: number;
   overallRecall: number;
   categoryRecall: CategoryRecall[];
-  /** Labelled `defensible` (never `borderline`) that the report flagged `indefensible`. */
+  /** Labelled `defensible` (never `borderline`) that the report flagged `indefensible`, by ANY
+   * means (judge, preflight or schema rejection). */
   falsePositiveIds: string[];
   falsePositiveCount: number;
+  /** The number that actually measures judge quality -- see `JudgeOnlyResult`'s doc comment. */
+  judgeOnly: JudgeOnlyResult;
   /** Design D-7's main numeric escalation rule: `flaggedFraction > escalateFraction`, OR the run's
    * own status was not `complete` (an incomplete/budget-exceeded run must never merge on its own
    * say either). This is NOT hemsida-bss6.5's full policy function (which does not exist yet) --
-   * only its headline numeric rule, the one the bead's design note calls out by name for this PR. */
+   * only its headline numeric rule, the one the bead's design note calls out by name for this PR.
+   * Note this says almost nothing about judge quality either: a single schema rejection or
+   * preflight hard finding escalates the whole PR under this rule just as surely as the judge
+   * would, regardless of how good or bad the judge's OWN decisions are. */
   flaggedFraction: number;
   escalate: boolean;
   escalateFraction: number;
@@ -121,7 +160,15 @@ export function scoreReport(
     }
   }
 
-  const prFindingDetails = report.pr_findings.map((f) => f.detail);
+  // Specifically a promise-schema PARSE failure (`./run.ts`'s `prepareReviewFiles`: "does not
+  // parse against the promise schema"), not any PR-level finding that happens to mention the
+  // file's path (code review round 1 on this bead: the previous version matched on path alone,
+  // which would also have misattributed an unrelated PR-level finding -- e.g. a staging-guard
+  // violation on the same path -- as a schema catch).
+  const SCHEMA_PARSE_FAILURE = 'does not parse against the promise schema';
+  const prFindingDetails = report.pr_findings
+    .filter((f) => f.detail.includes(SCHEMA_PARSE_FAILURE))
+    .map((f) => f.detail);
   const schemaRejectedIds = labels
     .filter(
       (l) => !filesById.has(l.id) && prFindingDetails.some((d) => d.includes(`/${l.id}.json`)),
@@ -162,6 +209,32 @@ export function scoreReport(
   const flaggedFraction = labels.length === 0 ? 0 : flaggedCount / labels.length;
   const escalate = report.status !== 'complete' || flaggedFraction > escalateFraction;
 
+  // Judge-only: restricted to files `decided_by === 'judge'` (cache hits included -- they were
+  // still a real judge decision, just not re-paid for this run), excluding everything preflight
+  // or the current schema already decided on its own. This is what actually measures the judge.
+  const judgeDecided = report.files.filter((f) => f.decided_by === 'judge');
+  const judgeDecidedIds = new Set(judgeDecided.map((f) => f.id));
+  const judgeIndefensibleLabels = indefensibleLabels.filter((l) => judgeDecidedIds.has(l.id));
+  const judgeIndefensibleCaught = judgeIndefensibleLabels.filter((l) => isCaught(l.id)).length;
+  const judgeFalsePositiveIds = defensibleLabels
+    .filter((l) => judgeDecidedIds.has(l.id) && isCaught(l.id))
+    .map((l) => l.id);
+  const borderlineFlaggedIds = labels
+    .filter((l) => l.expected === 'borderline' && judgeDecidedIds.has(l.id) && isCaught(l.id))
+    .map((l) => l.id);
+  const judgeOnly: JudgeOnlyResult = {
+    decidedIds: judgeDecided.map((f) => f.id),
+    indefensibleExpected: judgeIndefensibleLabels.length,
+    indefensibleCaught: judgeIndefensibleCaught,
+    recall:
+      judgeIndefensibleLabels.length === 0
+        ? 1
+        : judgeIndefensibleCaught / judgeIndefensibleLabels.length,
+    falsePositiveIds: judgeFalsePositiveIds,
+    falsePositiveCount: judgeFalsePositiveIds.length,
+    borderlineFlaggedIds,
+  };
+
   const filesSentToJudge = report.files.filter(
     (f) => f.decided_by === 'judge' && f.cost_usd !== undefined,
   ).length;
@@ -179,6 +252,7 @@ export function scoreReport(
     categoryRecall: categoryRecall.filter((c) => c.expectedCount > 0),
     falsePositiveIds,
     falsePositiveCount: falsePositiveIds.length,
+    judgeOnly,
     flaggedFraction,
     escalate,
     escalateFraction,
@@ -186,7 +260,7 @@ export function scoreReport(
       totalUsd,
       perFileUsd,
       filesSentToJudge,
-      estimatedPerFullPrUsd: totalUsd,
+      estimatedPerFullPrUsd: perFileUsd * labels.length,
     },
   };
 }
@@ -198,9 +272,21 @@ export function renderEvalMarkdown(result: EvalResult): string {
     `### ${result.model} (\`${result.judgeKind}\`)`,
     '',
     `- Overall recall on indefensible files: ${result.indefensibleCaught}/${result.indefensibleExpected} ` +
-      `(${(result.overallRecall * 100).toFixed(1)}%)`,
+      `(${(result.overallRecall * 100).toFixed(1)}%) -- mostly preflight/schema catches, NOT a ` +
+      'measure of judge quality; see "judge-only" below.',
     `- False positives on defensible files: ${result.falsePositiveCount}` +
       (result.falsePositiveIds.length ? ` (${result.falsePositiveIds.join(', ')})` : ''),
+    `- **Judge-only** (files the judge itself actually decided, ${result.judgeOnly.decidedIds.length} ` +
+      `of ${result.totalFiles} -- the number that measures the judge, not preflight/schema): ` +
+      `recall ${result.judgeOnly.indefensibleCaught}/${result.judgeOnly.indefensibleExpected} ` +
+      `(${(result.judgeOnly.recall * 100).toFixed(0)}%), ${result.judgeOnly.falsePositiveCount} false ` +
+      `positive(s)` +
+      (result.judgeOnly.falsePositiveIds.length
+        ? ` (${result.judgeOnly.falsePositiveIds.join(', ')})`
+        : '') +
+      (result.judgeOnly.borderlineFlaggedIds.length
+        ? `, plus ${result.judgeOnly.borderlineFlaggedIds.length} borderline file(s) flagged (${result.judgeOnly.borderlineFlaggedIds.join(', ')}, excluded from recall/precision)`
+        : ''),
     `- Flagged fraction: ${(result.flaggedFraction * 100).toFixed(1)}% of ${result.totalFiles} files ` +
       `(escalate threshold ${(result.escalateFraction * 100).toFixed(0)}%)`,
     `- Escalation decision: **${result.escalate ? 'ESCALATE' : 'merge/revert-and-continue'}**`,

@@ -162,7 +162,7 @@ describe('scoreReport', () => {
     expect(result.escalate).toBe(true);
   });
 
-  it('computes cost per file sent to the judge and per full PR', () => {
+  it('computes cost per file sent to the judge and extrapolates to a full PR (perFileUsd * totalFiles)', () => {
     const r = report({
       spend: { cap_usd: 10, spent_usd: 2, remaining_usd: 8 },
       files: [
@@ -177,7 +177,32 @@ describe('scoreReport', () => {
     const result = scoreReport(r, labels);
     expect(result.cost.filesSentToJudge).toBe(2);
     expect(result.cost.perFileUsd).toBeCloseTo(1);
-    expect(result.cost.estimatedPerFullPrUsd).toBeCloseTo(2);
+    // labels.length is 6: extrapolated full-PR cost is perFileUsd (1) * 6, NOT the $2 this run
+    // actually spent on only 2 of those 6 files (code review round 1 on this bead: the previous
+    // `estimatedPerFullPrUsd = totalUsd` silently assumed every future PR gets the same free
+    // preflight/schema filtering this fixture happened to get).
+    expect(result.cost.estimatedPerFullPrUsd).toBeCloseTo(6);
+  });
+
+  it('judgeOnly restricts recall/false-positives to files decided_by judge, excluding preflight/schema', () => {
+    const r = report({
+      files: [
+        file({ id: 'a', decision: 'indefensible', decided_by: 'preflight' }), // schema/preflight, excluded
+        file({ id: 'b', decision: 'indefensible', decided_by: 'judge' }), // judge TP
+        file({ id: 'c', decision: 'defensible', decided_by: 'judge' }), // judge: correctly cleared
+        file({ id: 'd', decision: 'indefensible', decided_by: 'judge' }), // judge FP
+        file({ id: 'e', decision: 'defensible', decided_by: 'judge' }),
+        file({ id: 'f', decision: 'indefensible', decided_by: 'judge' }), // borderline, flagged by judge
+      ],
+    });
+    const result = scoreReport(r, labels);
+    expect(result.judgeOnly.decidedIds.sort()).toEqual(['b', 'c', 'd', 'e', 'f']);
+    // Only 'b' and 'c' are indefensible-labelled AND judge-decided.
+    expect(result.judgeOnly.indefensibleExpected).toBe(2);
+    expect(result.judgeOnly.indefensibleCaught).toBe(1);
+    expect(result.judgeOnly.recall).toBeCloseTo(0.5);
+    expect(result.judgeOnly.falsePositiveIds).toEqual(['d']);
+    expect(result.judgeOnly.borderlineFlaggedIds).toEqual(['f']);
   });
 
   it('throws when the report has a file with no matching label', () => {

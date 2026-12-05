@@ -5,7 +5,9 @@
  * up) for the full derivation and citations. This script is NOT run by any test or CI step; it
  * exists only so the derivation is reproducible from source rather than hand-edited JSON with no
  * record of where each row came from. Run with `node generate-labels.mjs` from this directory (or
- * anywhere -- paths below are relative to THIS file).
+ * anywhere -- paths below are relative to THIS file), THEN `pnpm fmt` from the repo root: this
+ * script's own `JSON.stringify` output is not guaranteed to match oxfmt's JSON formatting byte for
+ * byte, so a regeneration without a follow-up `pnpm fmt` can fail `fmt:check` in CI.
  */
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -27,8 +29,13 @@ const round1_c2 = [
   'val2026-mp-skydda-mer-skog-aterstall-natur',
 ];
 const round1_c3 = ['val2026-s-ta-fram-en-vattenstrategi-och-vidta-atgarder-for-en-trygg-ti'];
+// kd-fullfolj-nya-karnkraftverk is listed under round 1's "outcome type" bucket in the review
+// comment, but it also cites SOU 2026:67 alongside Prop. 2026/27:1 -- so `checkContinuingBudgetLine`
+// would NOT actually fire for it (its qualifying evidence is NOT only a budget-prop chapter); the
+// real finding mechanism is `outcome_type_rule` alone (code review round 2 on this bead caught this
+// mislabel). Kept as its own one-item group rather than folded into `round1_c4_outcome` below.
+const round1_c4_outcome_pure = ['val2026-kd-fullfolj-nya-karnkraftverk'];
 const round1_c4_outcome = [
-  'val2026-kd-fullfolj-nya-karnkraftverk',
   'val2026-l-den-som-far-nej-maste-atervanda',
   'val2026-l-utrota-gangbrottsligheten-inom-fem-ar-ska-sverige-ha-gjort',
   'val2026-m-fortsatt-oka-antalet-poliser',
@@ -103,6 +110,7 @@ add(round1_c1, 'indefensible', ['planned_not_decided'], 'round1 C1');
 add(round1_c2, 'indefensible', ['budget_direction_contradicts'], 'round1 C2');
 rows.find((r) => r.id === 'val2026-c-skydda-urskogar').categories.push('false_absence_claim');
 add(round1_c3, 'indefensible', ['unit_error', 'false_absence_claim'], 'round1 C3');
+add(round1_c4_outcome_pure, 'indefensible', ['outcome_type_rule'], 'round1 C4');
 add(
   round1_c4_outcome,
   'indefensible',

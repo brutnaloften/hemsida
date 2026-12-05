@@ -44,8 +44,8 @@
     },
     {
       "category": "continuing_budget_line",
-      "expectedCount": 19,
-      "caughtCount": 19,
+      "expectedCount": 18,
+      "caughtCount": 18,
       "recall": 1,
       "missedIds": []
     },
@@ -97,6 +97,41 @@
     "val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror"
   ],
   "falsePositiveCount": 9,
+  "judgeOnly": {
+    "decidedIds": [
+      "val2026-c-bygg-upp-strategiska-reserver-av-viktiga-insatsvaror",
+      "val2026-c-infor-forsorjningsberedskapsavtal-f-avtal-med-naringslivet",
+      "val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret",
+      "val2026-c-mojliggor-ung-foretagsamhet-i-fler-klassrum-och-pa-samtliga",
+      "val2026-c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for",
+      "val2026-kd-forordna-fram-bradskande-beslut",
+      "val2026-l-farre-atgarder-som-kraver-bygglov-eller-anmalan",
+      "val2026-m-aterkalla-medborgarskap-vid-grov-brottslighet",
+      "val2026-m-oka-beredskapslagringen-av-insatsvaror",
+      "val2026-m-rosta-igenom-grundlagsskydd-for-ratten-till-abort",
+      "val2026-m-sarskild-skattsedel-for-uf-foretag",
+      "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+      "val2026-mp-hoga-straff-sexualbrott",
+      "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+      "val2026-s-en-ny-analys-av-vara-ekonomiska-beroenden-och-sarbarheter",
+      "val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror",
+      "val2026-s-skarpa-eu-s-kemikalielagar",
+      "val2026-s-utvidga-mojligheterna-till-begransningsatgarder-mot-gangkrim",
+      "val2026-sd-aterkalla-medborgarskap-i-fler-fall"
+    ],
+    "indefensibleExpected": 1,
+    "indefensibleCaught": 1,
+    "recall": 1,
+    "falsePositiveIds": [
+      "val2026-c-bygg-upp-strategiska-reserver-av-viktiga-insatsvaror",
+      "val2026-c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for",
+      "val2026-m-oka-beredskapslagringen-av-insatsvaror",
+      "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+      "val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror"
+    ],
+    "falsePositiveCount": 5,
+    "borderlineFlaggedIds": ["val2026-s-en-ny-analys-av-vara-ekonomiska-beroenden-och-sarbarheter"]
+  },
   "flaggedFraction": 0.7818181818181819,
   "escalate": true,
   "escalateFraction": 0.5,
@@ -104,6 +139,6 @@
     "totalUsd": 0.8079318999999999,
     "perFileUsd": 0.04252273157894736,
     "filesSentToJudge": 19,
-    "estimatedPerFullPrUsd": 0.8079318999999999
+    "estimatedPerFullPrUsd": 2.338750236842105
   }
 }

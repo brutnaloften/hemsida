@@ -8,7 +8,7 @@
  * README.md for the full derivation).
  *
  *   node --experimental-strip-types tools/eval-data-review.ts [--judge claude|fake] [--model M]
- *     [--max-cost <usd>] [--concurrency N] [--out-dir <dir>] [--fixture <dir>]
+ *     [--max-cost <usd>] [--concurrency N] [--out-dir <dir>] [--fixture <dir>] [--cache-dir <dir>]
  *
  * `--judge` defaults to `claude` (the local subscription login, same gate as `judge.ts`'s `createJudge`
  * -- refuses to run with `ANTHROPIC_API_KEY`/`ANTHROPIC_AUTH_TOKEN` set). There is deliberately no `api`
@@ -19,12 +19,24 @@
  * A scratch git repo is built on the fly (same pattern as `tools/review-data-pr.cli.test.ts`'s own
  * `setup()`): every `tools/data-review-eval/pr326/base/<id>.json` is committed as `base`, then every
  * `tools/data-review-eval/pr326/head/<id>.json` is committed as `HEAD` -- so `runReview` sees an
- * ordinary two-commit PR, with no git object from the real (long-gone) PR branch involved. Document
- * text: the fixture's own `dokumentstatus/<dok_id>.xml` freezes the live status of the 11 betänkanden
- * PR #326's review depended on (so a bet that has since actually been decided does not silently change
- * this eval's answer); every OTHER cited document is fetched on demand into this repo's own
- * `tools/out/riksdag-text` cache (design D-12 -- unchanging content, safe to (re)fetch over the real
- * network, exactly like a standalone review job would).
+ * ordinary two-commit PR, with no git object from the real (long-gone) PR branch involved.
+ *
+ * Document text, ALL of it, is pre-seeded into the committed fixture -- this eval (including
+ * `--judge fake`) must make ZERO network calls, from a cold checkout with no pre-populated
+ * `tools/out/riksdag-text`, full stop (code review round 1 on this bead caught a live-fetch
+ * fallback here that made the "offline" CLI test depend on both network reachability and a
+ * developer's local cache already having the right documents -- a real CI flakiness risk, not a
+ * theoretical one). `tools/data-review-eval/pr326/dokumentstatus/<dok_id>.xml` freezes the live
+ * status of the 11 betänkanden PR #326's review depended on (so a bet that has since actually been
+ * decided does not silently change this eval's answer); `tools/data-review-eval/pr326/
+ * riksdag-text/<dok_id>.xml` holds the full text of every other cited document (the SOUs, Ds and
+ * non-bet propositions -- their content never changes once published, so freezing them costs
+ * nothing in reproducibility and buys determinism). `--cache-dir` is an ADDITIONAL fallback cache
+ * for a dok_id the fixture does not cover (should never happen for this fixture; it exists so the
+ * same fetcher code can still serve a future, larger fixture without being rewritten) -- it
+ * defaults to this repo's own `tools/out/riksdag-text`, but `tools/eval-data-review.cli.test.ts`
+ * passes an empty, isolated temp directory instead, so a fixture coverage gap fails loudly (a
+ * network error) rather than silently reading another tool's shared cache.
  */
 import { execFileSync } from 'node:child_process';
 import {
@@ -104,23 +116,30 @@ export function buildScratchRepo(fixtureDir: string, term: string): string {
 }
 
 /**
- * `fetchText` for the eval: the fixture's own `dokumentstatus/<dok_id>.xml` wins when present
- * (freezes the 11 betänkandens' decided/planned status); anything else falls through to the real
- * `createTextFetcher`, cached in THIS repo's own `tools/out/riksdag-text` (shared with every other
- * tool here, never the fixture -- unchanging document content is fine to (re)fetch, design D-12).
+ * `fetchText` for the eval. Checked in order: (1) the fixture's own `dokumentstatus/<dok_id>.xml`
+ * (the 11 betänkanden, frozen decided/planned status), (2) the fixture's own
+ * `riksdag-text/<dok_id>.xml` (every other document PR #326 cited, full text, frozen), (3) a real
+ * `createTextFetcher` against `cacheDir` -- a fallback for a dok_id the fixture does not cover,
+ * which must never be reached for THIS fixture (every dok_id any of its 55 files cite is one of
+ * the 28 committed under (1)/(2)); `tools/eval-data-review.cli.test.ts` points `cacheDir` at an
+ * empty temp directory precisely so a coverage gap shows up as a loud network error in that test,
+ * never a silent read from this repo's shared `tools/out/riksdag-text`.
  */
 export function createEvalTextFetcher(
   fixtureDir: string,
-  realCacheDir: string,
+  cacheDir: string,
 ): (dokId: string) => Promise<string | null> {
   const dokStatusDir = join(fixtureDir, 'dokumentstatus');
+  const frozenTextDir = join(fixtureDir, 'riksdag-text');
   const real = createTextFetcher({
-    cacheDir: realCacheDir,
+    cacheDir,
     refetchIf: (_dokId, cachedXml) => isUndecidedBet(cachedXml),
   });
   return async (dokId) => {
-    const frozen = join(dokStatusDir, `${dokId}.xml`);
-    if (existsSync(frozen)) return readFileSync(frozen, 'utf8');
+    const frozenStatus = join(dokStatusDir, `${dokId}.xml`);
+    if (existsSync(frozenStatus)) return readFileSync(frozenStatus, 'utf8');
+    const frozenText = join(frozenTextDir, `${dokId}.xml`);
+    if (existsSync(frozenText)) return readFileSync(frozenText, 'utf8');
     return real(dokId);
   };
 }
@@ -134,6 +153,7 @@ async function main(): Promise<void> {
       concurrency: { type: 'string', default: '4' },
       fixture: { type: 'string' },
       'out-dir': { type: 'string' },
+      'cache-dir': { type: 'string' },
       term: { type: 'string', default: '2026-2030' },
     },
   });
@@ -166,10 +186,8 @@ async function main(): Promise<void> {
   try {
     const judge = judgeFor(judgeKind, model, false, process.env, { ciApiBilling: false });
     const rulesText = loadVerdictRules(scriptRoot);
-    const fetchText = createEvalTextFetcher(
-      fixtureDir,
-      resolve(scriptRoot, 'tools/out/riksdag-text'),
-    );
+    const cacheDir = resolve(values['cache-dir'] ?? join(scriptRoot, 'tools/out/riksdag-text'));
+    const fetchText = createEvalTextFetcher(fixtureDir, cacheDir);
     // Persistent, content-addressed cache OUTSIDE the scratch repo (which is deleted at the end of
     // every run): the scratch root's own content never changes between reruns of this same fixture,
     // so a rerun (e.g. retrying a single file that errored with `error_max_turns`) is a cache hit

@@ -50,7 +50,13 @@ interface EvalResultJson {
 describe('eval-data-review.ts --judge fake', () => {
   it('scores the real PR #326 fixture deterministically offline (AC2)', () => {
     const outDir = mkdtempSync(join(tmpdir(), 'eval-data-review-out-'));
-    tmpDirs.push(outDir);
+    // An EMPTY, isolated cache dir, never this repo's own `tools/out/riksdag-text`: if the
+    // fixture's committed `riksdag-text/`/`dokumentstatus/` ever stopped covering every dok_id
+    // this fixture's 55 files cite, the fetcher would fall through to a REAL network fetch
+    // against this empty dir and fail loudly here, instead of silently reading a developer's
+    // already-populated shared cache and passing by accident (code review round 1 on this bead).
+    const cacheDir = mkdtempSync(join(tmpdir(), 'eval-data-review-cache-'));
+    tmpDirs.push(outDir, cacheDir);
     const result = run([
       '--judge',
       'fake',
@@ -60,6 +66,8 @@ describe('eval-data-review.ts --judge fake', () => {
       '2',
       '--out-dir',
       outDir,
+      '--cache-dir',
+      cacheDir,
     ]);
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('Overall recall on indefensible files');
