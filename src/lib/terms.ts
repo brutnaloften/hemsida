@@ -26,6 +26,8 @@ export interface TermInfo {
   published?: boolean;
   /** True when the term has promises and none is `unassessed` (see `isTermComplete`). */
   complete?: boolean;
+  /** True while the term's government has not yet formed (see `Term.rolesPending`). */
+  rolesPending?: boolean;
 }
 
 /** Term id of a promise, taken from its file path `.../<term>/promises/<file>.json`. */
@@ -52,10 +54,23 @@ export function defaultTerm(terms: readonly TermInfo[]): string {
   return pick.id;
 }
 
-/** Data status subtitle for overview pages. */
-export function dataStatusLabel(info: TermInfo): string {
+/**
+ * A term counts as ended once a later term exists whose government has actually formed
+ * (`rolesPending: false`) — not merely while the next term is still awaiting its own
+ * government formation.
+ */
+export function isTermEnded(info: Pick<TermInfo, 'id'>, terms: readonly TermInfo[]): boolean {
+  return terms.some((t) => t.id.localeCompare(info.id) > 0 && !t.rolesPending);
+}
+
+/**
+ * Data status subtitle for overview pages. `terms` is the full list of terms, used to tell an
+ * ended term (a later term's government has formed) from the active one.
+ */
+export function dataStatusLabel(info: TermInfo, terms: readonly TermInfo[]): string {
   if (info.promiseCount === 0) return 'Insamling pågår';
-  return info.complete ? 'Avslutad, alla löften granskade' : 'Löften insamlade';
+  if (isTermEnded(info, terms)) return 'Mandatperioden slut';
+  return info.complete ? 'Avslutad, alla löften granskade' : 'Pågående mandatperiod';
 }
 
 /** Site-relative path of a term-dependent page. */

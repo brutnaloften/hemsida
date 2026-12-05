@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   dataStatusLabel,
   defaultTerm,
+  isTermEnded,
   partyRole,
   sortTerms,
   termOfFilePath,
@@ -47,14 +48,57 @@ describe('defaultTerm', () => {
   });
 });
 
+describe('isTermEnded', () => {
+  it('is true once a later term with a formed government exists', () => {
+    const terms = [
+      { id: '2022-2026', promiseCount: 5 },
+      { id: '2026-2030', promiseCount: 10, rolesPending: false },
+    ];
+    expect(isTermEnded(terms[0], terms)).toBe(true);
+    expect(isTermEnded(terms[1], terms)).toBe(false);
+  });
+  it('is false while the next term still awaits government formation', () => {
+    const terms = [
+      { id: '2022-2026', promiseCount: 5 },
+      { id: '2026-2030', promiseCount: 0, rolesPending: true },
+    ];
+    expect(isTermEnded(terms[0], terms)).toBe(false);
+  });
+  it('is false for the latest term', () => {
+    expect(isTermEnded({ id: 'a' }, [{ id: 'a', promiseCount: 1 }])).toBe(false);
+  });
+});
+
 describe('labels and paths', () => {
   it('labels data status', () => {
-    expect(dataStatusLabel({ id: 'a', promiseCount: 1 })).toBe('Löften insamlade');
-    expect(dataStatusLabel({ id: 'a', promiseCount: 0 })).toBe('Insamling pågår');
-    expect(dataStatusLabel({ id: 'a', promiseCount: 3, complete: false })).toBe('Löften insamlade');
-    expect(dataStatusLabel({ id: 'a', promiseCount: 3, complete: true })).toBe(
+    const noOthers = [{ id: 'a', promiseCount: 1 }];
+    expect(dataStatusLabel({ id: 'a', promiseCount: 1 }, noOthers)).toBe('Pågående mandatperiod');
+    expect(dataStatusLabel({ id: 'a', promiseCount: 0 }, noOthers)).toBe('Insamling pågår');
+    expect(dataStatusLabel({ id: 'a', promiseCount: 3, complete: false }, noOthers)).toBe(
+      'Pågående mandatperiod',
+    );
+    expect(dataStatusLabel({ id: 'a', promiseCount: 3, complete: true }, noOthers)).toBe(
       'Avslutad, alla löften granskade',
     );
+  });
+  it('labels an ended term regardless of completeness', () => {
+    const terms = [
+      { id: '2022-2026', promiseCount: 5, complete: true },
+      { id: '2026-2030', promiseCount: 10, rolesPending: false },
+    ];
+    expect(dataStatusLabel(terms[0], terms)).toBe('Mandatperioden slut');
+    const incomplete = [
+      { id: '2022-2026', promiseCount: 5, complete: false },
+      { id: '2026-2030', promiseCount: 10, rolesPending: false },
+    ];
+    expect(dataStatusLabel(incomplete[0], incomplete)).toBe('Mandatperioden slut');
+  });
+  it('labels the active term without data collected yet, even when superseded', () => {
+    const terms = [
+      { id: '2022-2026', promiseCount: 0 },
+      { id: '2026-2030', promiseCount: 10, rolesPending: false },
+    ];
+    expect(dataStatusLabel(terms[0], terms)).toBe('Insamling pågår');
   });
   it('builds term-scoped paths', () => {
     expect(termPagePath('start', '2022-2026')).toBe('2022-2026/');
