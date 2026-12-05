@@ -229,6 +229,7 @@ jobs:
           BASE_REF: ${{ steps.pr.outputs.base_ref }}
           MAX_COST_USD: ${{ steps.cost.outputs.max_cost_usd }}
           AUTO_MERGE: ${{ vars.DATA_REVIEW_AUTO_MERGE }}
+          PR_NUMBER: ${{ inputs.pr_number }}
         run: |
           set -eo pipefail
           SHADOW_FLAG=""
@@ -237,8 +238,10 @@ jobs:
           fi
           node --experimental-strip-types tools/review-data-pr.ts \
             --apply \
+            --judge api \
             --base-ref "origin/$BASE_REF" \
             --pr-head-sha "$PR_HEAD_SHA" \
+            --pr-number "$PR_NUMBER" \
             --ci-api-billing \
             --max-cost "$MAX_COST_USD" \
             --pr-body-file "$RUNNER_TEMP/pr-body.txt" \

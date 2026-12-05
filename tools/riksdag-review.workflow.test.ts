@@ -94,6 +94,28 @@ describe('riksdag-review.yml', () => {
     expect(reviewStep).toMatch(/--ci-api-billing/);
   });
 
+  it('passes --judge api, not the default `claude` kind, which refuses to run under ANTHROPIC_API_KEY', () => {
+    // hemsida-evq9: a live run crashed because this step set ANTHROPIC_API_KEY (for --ci-api-billing)
+    // but never --judge api, so review-data-pr.ts defaulted to the `claude` judge kind, which
+    // explicitly refuses to run with an API key present (tools/lib/data-review/judge.ts).
+    const reviewStep = yaml.slice(
+      yaml.indexOf('Run data-PR review'),
+      yaml.indexOf('Read the outcome'),
+    );
+    expect(reviewStep).toMatch(/--judge api/);
+  });
+
+  it('passes --pr-number, so verdict-history entries written by this run record it', () => {
+    // hemsida-bxsc: without this, production revert entries in verdict-history.json got no
+    // pr_number even though AC1 of hemsida-bss6.9 lists it as part of what's recorded.
+    const reviewStep = yaml.slice(
+      yaml.indexOf('Run data-PR review'),
+      yaml.indexOf('Read the outcome'),
+    );
+    expect(reviewStep).toMatch(/PR_NUMBER:\s*\$\{\{\s*inputs\.pr_number\s*\}\}/);
+    expect(reviewStep).toMatch(/--pr-number "\$PR_NUMBER"/);
+  });
+
   it('runs the full quality gates (build, fmt:check, test, typecheck, tools typecheck) on the final head', () => {
     expect(yaml).toMatch(/run:\s*pnpm build/);
     expect(yaml).toMatch(/run:\s*pnpm fmt:check/);
