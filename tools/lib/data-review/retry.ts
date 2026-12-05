@@ -157,6 +157,64 @@ function leadReviewReason(review: FileReviewResult): string {
   return lead?.detail ?? `indefensible with no finding recorded (internal error): ${review.path}`;
 }
 
+/** Minimum length a forbidden string (an objection's own `detail`, or the relabel's own
+ * `reason_en`) must have before a substring match counts as a real leak, not a coincidental
+ * overlap with ordinary Swedish prose. */
+const MIN_LEAK_PHRASE_LENGTH = 15;
+
+/** Obvious retry/reviewer-process vocabulary that must never appear in a candidate's Swedish
+ * reasoning (design R-6: "NOT written into the Swedish reasoning (reasoning cites evidence, never
+ * process)"). English and the actual Swedish wording `./retry-prompt.ts`/`./retry-candidate.ts`
+ * themselves use for the re-grounding process, so a leak of the PROCESS framing itself (not just
+ * an objection's own content) is caught too. */
+const LEAK_META_WORDS = [
+  'objection',
+  'retry',
+  'reattempt',
+  're-ground',
+  'reviewer',
+  'independent review',
+  'granskare',
+  'omprövning',
+] as const;
+
+/**
+ * Deterministic safety guard (design R-2ii/R-6, code review on this bead): checks the candidate's
+ * OWN rewritten reasoning never regurgitates an objection's `detail` text, the relabel judge's own
+ * `reason_en` notes, or obvious retry/reviewer vocabulary. This is the real leak path code review
+ * found: the objection note `./retry-candidate.ts`'s `buildObjectionNotes` shows the reasoning
+ * writer for the three reasoning-text categories is a HYPOTHESIS meant to be checked against the
+ * document text, never to be echoed back — but nothing stops the model from echoing it anyway; and
+ * separately, EVERY kept document's `note_en` (== the relabel's own `reason_en`, regardless of
+ * category) is fed into the reasoning prompt via `reasoningItemsFor`'s `note` field. A leak here is
+ * treated exactly like any other reasoning-validator rejection: this attempt fails before the
+ * candidate ever reaches the BLIND reviewer, which is the property this guard exists to protect
+ * (design R-2iii — the reviewer must never see anything that came from an earlier objection).
+ */
+function reasoningLeaksRetryContext(
+  reasoning: string,
+  objections: readonly RelabelObjection[],
+  relabelReasons: readonly string[],
+): string | undefined {
+  const lower = reasoning.toLowerCase();
+  for (const o of objections) {
+    const detail = o.detail.trim();
+    if (detail.length >= MIN_LEAK_PHRASE_LENGTH && lower.includes(detail.toLowerCase())) {
+      return `an objection's own detail text: "${detail}"`;
+    }
+  }
+  for (const reason of relabelReasons) {
+    const detail = reason.trim();
+    if (detail.length >= MIN_LEAK_PHRASE_LENGTH && lower.includes(detail.toLowerCase())) {
+      return `the relabel's own reason_en: "${detail}"`;
+    }
+  }
+  for (const word of LEAK_META_WORDS) {
+    if (lower.includes(word)) return `retry/reviewer process vocabulary: "${word}"`;
+  }
+  return undefined;
+}
+
 /** Renders one `ReviewDocument` (tier-1 extract + full-text passages) into the text a relabel
  * candidate is shown (design R-1: "the producer must see no less than the reviewer did") — the
  * same two sections `./context.ts`'s `renderReviewContext` renders per document, extracted here so
@@ -262,7 +320,16 @@ export function estimateAttemptCostUsd(opts: {
     opts.head.type,
     false,
   );
-  const prompt = buildReasoningPrompt(opts.head, items, opts.today, opts.head.type === 'inquiry');
+  // Padded with the objections' own text (`./retry-candidate.ts`'s `buildObjectionNotes` appends
+  // roughly this much to the real prompt for the three reasoning-text categories): without this,
+  // a file carrying several/long objections by attempt 2+ would under-estimate the reasoning call,
+  // the one piece `buildCandidate`'s own `maxCostUsd` cap (passed by the caller, not estimated
+  // here) cannot fully cover either, since that cap is the real-time budget remainder, not this
+  // estimate.
+  const objectionPadding = opts.relabelInput.objections.map((o) => o.detail).join('\n').length;
+  const prompt =
+    buildReasoningPrompt(opts.head, items, opts.today, opts.head.type === 'inquiry') +
+    'x'.repeat(objectionPadding);
   const reasoningEstimate = estimateReasoningCostUsd(opts.reasoningModel, prompt, instructions);
   const reviewEstimate = estimateReviewCostUsd(
     opts.reviewSystemPrompt,
@@ -290,6 +357,24 @@ async function runRetryForFile(
   const acceptConfidence = opts.acceptConfidence ?? DEFAULT_ACCEPT_CONFIDENCE;
   const minConfidence = opts.minConfidence ?? DEFAULT_MIN_CONFIDENCE;
   const log = opts.log ?? (() => {});
+
+  // Validated up front rather than left to fall through the attempt loop's own "unreachable"
+  // fallback (code review): a non-positive or non-integer `maxRetries` is a caller bug, not a
+  // normal retry-exhausted outcome, and deserves a clear reason rather than a confusing one.
+  if (!Number.isInteger(maxRetries) || maxRetries < 1) {
+    return {
+      budgetExhausted: false,
+      result: {
+        id: item.id,
+        path,
+        outcome: 'reverted',
+        attempts: 0,
+        reason: `invalid maxRetries (${maxRetries}): must be a positive integer`,
+        original_findings: firstPassFindings,
+        spend_usd: 0,
+      },
+    };
+  }
 
   let spend = 0;
   const charge = (step: string, costUsd: number, estimateUsd: number) => {
@@ -413,6 +498,11 @@ async function runRetryForFile(
     const relabel = verifyAndClamp(raw.documents, candidates, { minConfidence });
 
     // ---- (b)+(c) candidate (evidence/verdict by apply-links' own rules, reasoning rewritten) ----
+    // `maxCostUsd` caps `buildCandidate`'s own reasoning-writer retries (up to 4) against what is
+    // ACTUALLY left on the shared retry budget right now — never the pre-send `estimate` above,
+    // which only covers one attempt's worth and would otherwise let the writer's own retry loop
+    // spend past the ledger and crash `Budget.record` once the real cost is charged below (code
+    // review: a writer rejected 3 times against a small cap threw instead of reverting the file).
     const outcome = await buildCandidate({
       base,
       head,
@@ -423,6 +513,7 @@ async function runRetryForFile(
       reasoningJudge: opts.reasoningJudge,
       objections,
       term,
+      maxCostUsd: opts.retryBudget.remaining(),
     });
 
     if (outcome.kind === 'candidate' || outcome.kind === 'failed') {
@@ -478,7 +569,34 @@ async function runRetryForFile(
       };
     }
 
+    // ---- safety guard (design R-2ii/R-6, code review): the candidate's own rewritten reasoning
+    // must never regurgitate an objection's text, the relabel's own `reason_en` notes, or obvious
+    // retry/reviewer vocabulary — if it did, the BLIND reviewer below would be reading exactly the
+    // context it is supposed to be blind to. Treated like any other reasoning failure: this attempt
+    // never reaches the review step at all.
+    const leak = reasoningLeaksRetryContext(
+      outcome.record.verdict.reasoning,
+      objections,
+      raw.documents.map((d) => d.reason_en),
+    );
+    if (leak) {
+      return {
+        budgetExhausted: false,
+        result: {
+          id: item.id,
+          path,
+          outcome: 'reverted',
+          attempts: attempt,
+          reason: `re-grounded reasoning leaked retry context (${leak}); treated as a failed attempt`,
+          original_findings: firstPassFindings,
+          spend_usd: spend,
+          ...(lastReview ? { last_review: lastReview } : {}),
+        },
+      };
+    }
+
     // ---- blind full re-review (design R-2iii): reviewCandidate sees only base vs candidate. ----
+    const beforeReview = opts.retryBudget.remaining();
     const review = await reviewCandidate({
       path,
       id: item.id,
@@ -493,20 +611,30 @@ async function runRetryForFile(
       cache: opts.reviewCache,
       budget: opts.retryBudget,
     });
-    spend += review.cost_usd ?? 0;
+    // `reviewCandidate`'s own `judgeOne` already charges `opts.retryBudget` directly (including on
+    // an error that still carries a known cost); reading the real delta off the budget itself,
+    // rather than `review.cost_usd` (only ever set for a freshly-judged, non-error outcome), keeps
+    // this file's reported `spend_usd` accurate for a cache hit, a judged call AND a billed error.
+    spend += beforeReview - opts.retryBudget.remaining();
     lastReview = review;
 
     if (review.decision === 'unjudged') {
       // Never escalate, never retry further on an unjudged review (design R-2vii): a budget cap or
-      // judge error here is exactly as fatal as on the first pass.
+      // judge error here is exactly as fatal as on the first pass. A review that hit the budget
+      // cap mid-attempt (rather than this loop's own pre-send estimate catching it first) must
+      // propagate `budgetExhausted` the same way the pre-send check does, or every later file would
+      // still be attempted against a ledger that is already effectively spent.
+      const reviewBudgetExhausted = review.error === 'budget_exceeded';
       return {
-        budgetExhausted: false,
+        budgetExhausted: reviewBudgetExhausted,
         result: {
           id: item.id,
           path,
           outcome: 'reverted',
           attempts: attempt,
-          reason: `blind review was unjudged: ${review.error ?? 'unknown reason'}`,
+          reason: reviewBudgetExhausted
+            ? 'retry budget exhausted'
+            : `blind review was unjudged: ${review.error ?? 'unknown reason'}`,
           original_findings: firstPassFindings,
           spend_usd: spend,
           last_review: review,

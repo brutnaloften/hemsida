@@ -273,6 +273,15 @@ export interface BuildCandidateInput {
    * reasoning writer as hypotheses only for the reasoning-text categories (design R-2ii). */
   objections: readonly RelabelObjection[];
   term: string;
+  /** Caps `runReasoningJobs`'s own real spend on this one reasoning call (design R-5): the writer
+   * retries up to 4 times when `reasoningProblems` rejects its text, with no cap of its own unless
+   * given one — a caller tracking a shared budget (hemsida-rbfg.5's `runRetries`) MUST pass its own
+   * remaining budget here, or four retries at the writer's own pace can spend past what the caller
+   * had left and throw on `Budget.record` once the real cost is charged afterward (code review on
+   * hemsida-rbfg.5: a writer rejected 3 times against a small cap crashed the whole run instead of
+   * reverting the one file). Omitted means unlimited, same as `runReasoningJobs`'s own default —
+   * every EXISTING caller of `buildCandidate` keeps today's behaviour unchanged. */
+  maxCostUsd?: number;
 }
 
 /**
@@ -357,8 +366,18 @@ function reasoningItemsFor(
  * never touches git or any review step (hemsida-rbfg.5 owns both).
  */
 export async function buildCandidate(input: BuildCandidateInput): Promise<CandidateOutcome> {
-  const { base, head, relabel, textByDokId, history, today, reasoningJudge, objections, term } =
-    input;
+  const {
+    base,
+    head,
+    relabel,
+    textByDokId,
+    history,
+    today,
+    reasoningJudge,
+    objections,
+    term,
+    maxCostUsd,
+  } = input;
   if (base.term !== term || head.term !== term) {
     return { kind: 'failed', reason: `term mismatch: expected ${term}`, cost_usd: 0 };
   }
@@ -446,6 +465,7 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
       const summary = await runReasoningJobs([job], {
         judge: reasoningJudge,
         concurrency: 1,
+        maxCostUsd,
         writeCache: (_key, text) => {
           written = text;
         },

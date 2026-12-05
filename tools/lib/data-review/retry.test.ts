@@ -572,6 +572,34 @@ describe('runRetries budget', () => {
     );
     expect(budget.summary().entries.some((e) => e.cost_usd === 0.03)).toBe(true);
   });
+
+  it('never throws when the reasoning writer is rejected repeatedly against a small cap (code review)', async () => {
+    const a = singleDocPreparedItem('a', 'src/data/2026-2030/promises/a.json');
+    // A writer whose text is ALWAYS rejected by `reasoningProblems` (it makes an absence claim),
+    // so `runReasoningJobs` retries it up to 4 times — each one billed, with no cap of its own
+    // unless `buildCandidate` is given one. Before the fix, 3-4 retries at $0.06 each could spend
+    // past what was left on the ledger and `Budget.record` would throw once the real cost was
+    // charged, crashing the whole run instead of reverting this one file.
+    const alwaysRejectedReasoningJudge: ReasoningJudge = {
+      kind: 'fake-rejected',
+      async write() {
+        return { reasoning: 'Detta ämne nämns inte i dokumenten.', cost_usd: 0.06 };
+      },
+    };
+    const budget = createBudget(0.13);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [a.item],
+        preparedById: new Map([[a.item.id, a.prepared]]),
+        relabelJudge: sequentialRelabelJudge([[match('P1', SENTENCE_P1)]]).judge,
+        reasoningJudge: alwaysRejectedReasoningJudge,
+        retryBudget: budget,
+      }),
+    );
+    const reverted = revertedOf(results);
+    expect(reverted.reason).toMatch(/candidate build failed/);
+    expect(budget.summary().spent_usd).toBeLessThanOrEqual(0.13);
+  });
 });
 
 describe('runRetries blindness (design R-2iii)', () => {
@@ -725,5 +753,61 @@ describe('runRetries blindness (design R-2iii)', () => {
     });
     expect(judgeCalls).toBe(1);
     expect(confirmation.decision).toBe('defensible');
+  });
+
+  it('never lets a leaked objection reach the reviewer: an ECHOING writer is caught before any review call', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    const LEAKED_DETAIL = 'REJECTED_BECAUSE_XYZ123 is wrong about this document';
+    // A writer that echoes the OBJECTION's own text back into its reasoning (not the whole prompt,
+    // which also contains ordinary prompt vocabulary — "Anteckning" — that the EXISTING validator
+    // already rejects for an unrelated reason; this isolates the real leak path code review found:
+    // the objection note `./retry-candidate.ts`'s `buildObjectionNotes` shows the writer for
+    // `false_absence_claim`/`unit_error`/`false_decision_claim` is meant as a hypothesis to check,
+    // never to repeat, but nothing stops a model from repeating it anyway).
+    const echoingReasoningJudge: ReasoningJudge = {
+      kind: 'fake-echo',
+      async write(prompt) {
+        const m = /tidigare motiveringen: (.*?)\. Kontrollera/s.exec(prompt);
+        const leaked = m?.[1] ?? '';
+        return { reasoning: `Vanlig motivering om löftet. ${leaked}.`, cost_usd: 0.01 };
+      },
+    };
+    let reviewCalls = 0;
+    const reviewJudge: FileJudge = {
+      kind: 'fake-review',
+      async judge() {
+        reviewCalls++;
+        throw new Error('must never be called: a leak must stop this attempt before any review');
+      },
+    };
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          [
+            'a',
+            prepared({
+              base,
+              head,
+              path: 'src/data/2026-2030/promises/a.json',
+              firstPassFindings: [
+                finding({ category: 'false_absence_claim', detail: LEAKED_DETAIL }),
+              ],
+            }),
+          ],
+        ]),
+        relabelJudge,
+        reasoningJudge: echoingReasoningJudge,
+        reviewJudge,
+      }),
+    );
+    expect(reviewCalls).toBe(0);
+    const reverted = revertedOf(results);
+    expect(reverted.reason).toMatch(/leaked retry context/);
+    expect(reverted.reason).toContain(LEAKED_DETAIL);
   });
 });

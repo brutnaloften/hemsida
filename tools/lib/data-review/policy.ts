@@ -321,7 +321,11 @@ export function planRetries(
     const file = byId.get(item.id);
     const reasons: string[] = [];
 
-    if (!file || file.base_verdict === undefined) {
+    if (!file) {
+      reasons.push(
+        `internal error: ${item.id} is in the revert plan but has no entry in this report's files`,
+      );
+    } else if (file.base_verdict === undefined) {
       reasons.push(
         'the file is new on head (no base_verdict): a retry needs an existing base promise to ' +
           're-ground against',
