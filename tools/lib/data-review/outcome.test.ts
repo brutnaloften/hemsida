@@ -82,6 +82,117 @@ describe('renderOutcomeMarkdown', () => {
     expect(JSON.parse(match![1]!)).toEqual(outcome);
   });
 
+  it('mode off renders no re-grounding section at all, even if retried were somehow non-empty', () => {
+    const md = renderOutcomeMarkdown(
+      baseOutcome({
+        retry_mode: 'off',
+        retried: [
+          {
+            id: 'tido-example',
+            path: 'src/data/2022-2026/promises/tido-example.json',
+            outcome: 'accepted',
+            attempts: 1,
+            original_categories: ['unit_error'],
+            dropped: [],
+            spend_usd: 0.1,
+            applied: false,
+          },
+        ],
+      }),
+    );
+    expect(md).not.toContain('Re-grounded');
+    expect(md).not.toContain('Re-grounding attempted');
+  });
+
+  it('mode on lists accepted and reverted retries, with attempt, original categories and dropped docs', () => {
+    const md = renderOutcomeMarkdown(
+      baseOutcome({
+        retry_mode: 'on',
+        retried: [
+          {
+            id: 'tido-accepted',
+            path: 'src/data/2022-2026/promises/tido-accepted.json',
+            outcome: 'accepted',
+            attempts: 2,
+            original_categories: ['evidence_mismatch'],
+            dropped: ['doc-42'],
+            spend_usd: 0.12,
+            applied: true,
+          },
+          {
+            id: 'tido-reverted',
+            path: 'src/data/2022-2026/promises/tido-reverted.json',
+            outcome: 'reverted',
+            attempts: 2,
+            original_categories: ['unit_error'],
+            dropped: [],
+            spend_usd: 0.2,
+            applied: false,
+            reason: 'rejected at confidence medium on the last attempt',
+          },
+        ],
+        retry_spend: { cap_usd: 5, spent_usd: 0.32 },
+      }),
+    );
+    expect(md).toContain('**Re-grounded:**');
+    expect(md).toContain('tido-accepted');
+    expect(md).toContain('evidence_mismatch');
+    expect(md).toContain('dropped: doc-42');
+    expect(md).toContain('**Re-grounding attempted, reverted:**');
+    expect(md).toContain('tido-reverted');
+    expect(md).toContain('rejected at confidence medium on the last attempt');
+    expect(md).toContain('Retry spend: $0.3200 of a $5.00 cap.');
+    expect(md).not.toMatch(/not applied, DATA_REVIEW_RETRY=shadow/);
+  });
+
+  it('mode shadow shows the "would have re-grounded, not applied" heading', () => {
+    const md = renderOutcomeMarkdown(
+      baseOutcome({
+        retry_mode: 'shadow',
+        retried: [
+          {
+            id: 'tido-shadow',
+            path: 'src/data/2022-2026/promises/tido-shadow.json',
+            outcome: 'accepted',
+            attempts: 1,
+            original_categories: ['date_inconsistency'],
+            dropped: [],
+            spend_usd: 0.14,
+            applied: false,
+          },
+        ],
+        retry_spend: { cap_usd: 5, spent_usd: 0.14 },
+      }),
+    );
+    expect(md).toContain('would have re-grounded (not applied, DATA_REVIEW_RETRY=shadow)');
+    expect(md).toContain('tido-shadow');
+  });
+
+  it('carries retry_mode and the retried array into the trailing JSON block', () => {
+    const outcome = baseOutcome({
+      retry_mode: 'on',
+      retried: [
+        {
+          id: 'tido-accepted',
+          path: 'src/data/2022-2026/promises/tido-accepted.json',
+          outcome: 'accepted',
+          attempts: 1,
+          original_categories: [],
+          dropped: [],
+          spend_usd: 0.1,
+          applied: true,
+        },
+      ],
+      retry_spend: { cap_usd: 5, spent_usd: 0.1 },
+    });
+    const md = renderOutcomeMarkdown(outcome);
+    const match = /```json\n([\s\S]+)\n```\s*$/.exec(md);
+    const parsed = JSON.parse(match![1]!);
+    expect(parsed.retry_mode).toBe('on');
+    expect(parsed.retried).toHaveLength(1);
+    expect(parsed.retry_spend).toEqual({ cap_usd: 5, spent_usd: 0.1 });
+  });
+
   it('reports nothing_to_do and multi-round totals', () => {
     const md = renderOutcomeMarkdown(
       baseOutcome({

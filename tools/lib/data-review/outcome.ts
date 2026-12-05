@@ -193,6 +193,53 @@ export function renderOutcomeMarkdown(outcome: Outcome): string {
   }
   lines.push('');
 
+  // Re-grounding (epic hemsida-rbfg, design R-6d): a separate section, never folded into the
+  // "Reverted" list above or any clean-approval count — an accepted retry is NOT a clean
+  // first-pass approval (R-6, the provenance requirement this renders for) and a `retry_mode:
+  // 'off'` or no-retry-eligible-file run must render nothing extra here at all.
+  if (outcome.retry_mode !== 'off' && outcome.retried.length > 0) {
+    const accepted = outcome.retried.filter((r) => r.outcome === 'accepted');
+    const reverted = outcome.retried.filter((r) => r.outcome === 'reverted');
+    const shadowRetry = outcome.retry_mode === 'shadow';
+
+    lines.push(
+      shadowRetry
+        ? '**Re-grounded — would have re-grounded (not applied, DATA_REVIEW_RETRY=shadow):**'
+        : '**Re-grounded:**',
+    );
+    if (accepted.length > 0) {
+      for (const r of accepted) {
+        lines.push(
+          `- \`${r.id}\` (${r.path}), attempt ${r.attempts}, original: ${r.original_categories.join(', ') || 'none'}` +
+            (r.dropped.length > 0 ? `, dropped: ${r.dropped.join(', ')}` : ''),
+        );
+      }
+    } else {
+      lines.push('- none.');
+    }
+    lines.push('');
+
+    lines.push('**Re-grounding attempted, reverted:**');
+    if (reverted.length > 0) {
+      for (const r of reverted) {
+        lines.push(
+          `- \`${r.id}\` (${r.path}), ${r.attempts} attempt(s)${r.reason ? `: ${r.reason}` : ''}`,
+        );
+      }
+    } else {
+      lines.push('- none.');
+    }
+    lines.push('');
+
+    if (outcome.retry_spend) {
+      lines.push(
+        `Retry spend: $${outcome.retry_spend.spent_usd.toFixed(4)} of a ` +
+          `$${outcome.retry_spend.cap_usd.toFixed(2)} cap.`,
+      );
+      lines.push('');
+    }
+  }
+
   lines.push(`**Final decision reasons:**\n${outcome.reasons.map((r) => `- ${r}`).join('\n')}`);
   if (outcome.pipeline_run_partial) {
     lines.push('', '_The riksdag-incremental run that opened this PR was itself partial._');
