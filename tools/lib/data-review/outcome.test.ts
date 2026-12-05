@@ -25,6 +25,8 @@ function baseOutcome(overrides: Partial<Outcome> = {}): Outcome {
     reasons: ['nothing flagged'],
     shadow: false,
     pipeline_run_partial: false,
+    retry_mode: 'off',
+    retried: [],
     ...overrides,
   };
 }

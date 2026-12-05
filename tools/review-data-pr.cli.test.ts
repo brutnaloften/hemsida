@@ -663,4 +663,158 @@ describe('review-data-pr.ts --apply', () => {
     const source = readFileSync(resolve(scriptRoot, 'tools/review-data-pr.ts'), 'utf8');
     expect(source).not.toMatch(/\bgh\b/);
   });
+
+  // ---- Re-grounding CLI flags (epic hemsida-rbfg, design R-7, hemsida-rbfg.6) ------------------
+
+  it('defaults --retry-mode to off and the outcome gains only retry_mode/retried (AC1)', () => {
+    const root = setupOneFlagged();
+    const prHeadSha = headSha(root);
+    const outcomePath = join(root, 'out', 'outcome.json');
+    const result = run([
+      '--base-ref',
+      'base',
+      '--head-ref',
+      'HEAD',
+      '--judge',
+      'fake',
+      '--max-cost',
+      '5',
+      '--root',
+      root,
+      '--apply',
+      '--pr-head-sha',
+      prHeadSha,
+      '--no-push',
+      '--outcome-out',
+      outcomePath,
+      '--concurrency',
+      '1',
+    ]);
+    expect(result.status).toBe(0);
+    const outcome = JSON.parse(readFileSync(outcomePath, 'utf8')) as Outcome & {
+      retry_mode: string;
+      retried: unknown[];
+      retry_spend?: unknown;
+    };
+    expect(outcome.retry_mode).toBe('off');
+    expect(outcome.retried).toEqual([]);
+    expect(outcome.retry_spend).toBeUndefined();
+  });
+
+  it('rejects an unknown --retry-mode value before any review spend', () => {
+    const root = setupOneFlagged();
+    const prHeadSha = headSha(root);
+    const result = run([
+      '--base-ref',
+      'base',
+      '--head-ref',
+      'HEAD',
+      '--judge',
+      'fake',
+      '--max-cost',
+      '5',
+      '--root',
+      root,
+      '--apply',
+      '--pr-head-sha',
+      prHeadSha,
+      '--no-push',
+      '--retry-mode',
+      'bogus',
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/--retry-mode must be one of/);
+    expect(headSha(root)).toBe(prHeadSha); // refused before anything ran
+  });
+
+  it('requires --retry-max-cost whenever --retry-mode is not off, before any review spend (AC7)', () => {
+    const root = setupOneFlagged();
+    const prHeadSha = headSha(root);
+    const result = run([
+      '--base-ref',
+      'base',
+      '--head-ref',
+      'HEAD',
+      '--judge',
+      'fake',
+      '--max-cost',
+      '5',
+      '--root',
+      root,
+      '--apply',
+      '--pr-head-sha',
+      prHeadSha,
+      '--no-push',
+      '--retry-mode',
+      'on',
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/--retry-max-cost is required/);
+    expect(headSha(root)).toBe(prHeadSha);
+  });
+
+  it('refuses a negative --retry-max-cost before any judge is built (code review round 1, critical 2)', () => {
+    // A negative cap used to survive CLI validation (only `Number.isFinite` was checked) into
+    // `createBudget`/the outcome's `retry_spend.cap_usd` (`z.number().nonnegative()`), which only
+    // failed `outcomeSchema.parse` AFTER `runApplyLoop` had already committed and pushed. This
+    // must now fail fast, exactly like the other budget-flag checks above.
+    const root = setupOneFlagged();
+    const prHeadSha = headSha(root);
+    const result = run([
+      '--base-ref',
+      'base',
+      '--head-ref',
+      'HEAD',
+      '--judge',
+      'fake',
+      '--max-cost',
+      '5',
+      '--root',
+      root,
+      '--apply',
+      '--pr-head-sha',
+      prHeadSha,
+      '--no-push',
+      '--retry-mode',
+      'on',
+      // Node's `parseArgs` treats a separate `-1` token as ambiguous (looks like another flag);
+      // `--opt=value` is the documented way to pass a value starting with `-`.
+      '--retry-max-cost=-1',
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/--retry-max-cost must be a non-negative number/);
+    expect(headSha(root)).toBe(prHeadSha); // refused before anything ran, no commit/push
+  });
+
+  it('refuses --relabel-model equal to --model (re-grounding independence, AC7)', () => {
+    const root = setupOneFlagged();
+    const prHeadSha = headSha(root);
+    const result = run([
+      '--base-ref',
+      'base',
+      '--head-ref',
+      'HEAD',
+      '--judge',
+      'fake',
+      '--model',
+      'claude-opus-5-5',
+      '--max-cost',
+      '5',
+      '--root',
+      root,
+      '--apply',
+      '--pr-head-sha',
+      prHeadSha,
+      '--no-push',
+      '--retry-mode',
+      'on',
+      '--retry-max-cost',
+      '1',
+      '--relabel-model',
+      'claude-opus-5-5',
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/must differ from the reviewer model/);
+    expect(headSha(root)).toBe(prHeadSha); // refused before any commit
+  });
 });

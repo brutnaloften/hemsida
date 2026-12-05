@@ -5,10 +5,13 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   appendVerdictHistoryEntries,
   blockedDokIds,
+  buildReviewerRetryEntry,
   buildReviewerRevertEntry,
+  HISTORY_ENTRY_SOURCES,
   isPairRejected,
   loadVerdictHistory,
   markExpiredEntries,
+  verdictHistoryEntrySchema,
   verdictHistoryPath,
   type VerdictHistoryFile,
 } from './history.ts';
@@ -129,6 +132,94 @@ describe('isPairRejected', () => {
 
   it('never blocks once the term has ended (AC3)', () => {
     expect(isPairRejected(history, 'val2026-a', 'B1', { termEnded: true })).toBe(false);
+  });
+});
+
+// ---- Re-grounding provenance (epic hemsida-rbfg, design R-6, hemsida-rbfg.6) -------------------
+
+describe('HISTORY_ENTRY_SOURCES', () => {
+  it('includes reviewer_retry alongside the pre-existing sources', () => {
+    expect(HISTORY_ENTRY_SOURCES).toEqual([
+      'reviewer_revert',
+      'reviewer_retry',
+      'pipeline',
+      'manual',
+    ]);
+  });
+});
+
+describe('buildReviewerRetryEntry', () => {
+  const retryEntry = buildReviewerRetryEntry({
+    id: 'val2026-retry',
+    date: '2026-12-05',
+    attempt: 2,
+    fromVerdict: 'unassessed',
+    toVerdict: 'in_progress',
+    headVerdict: 'fulfilled',
+    rejectedPairs: [{ dok_id: 'P1', designation: 'Prop. 2026/27:12', decided_at_rejection: false }],
+    originalFindings: [
+      { category: 'evidence_mismatch', severity: 'hard', detail: 'does not support the claim' },
+    ],
+    reason: 're-grounded at attempt 2; dropped Prop. 2026/27:12',
+    categories: ['evidence_mismatch'],
+    prNumber: 999,
+  });
+
+  it('is tagged source: reviewer_retry and carries the retry-only fields', () => {
+    expect(retryEntry.source).toBe('reviewer_retry');
+    expect(retryEntry.attempt).toBe(2);
+    expect(retryEntry.head_verdict).toBe('fulfilled');
+    expect(retryEntry.original_findings).toEqual([
+      { category: 'evidence_mismatch', severity: 'hard', detail: 'does not support the claim' },
+    ]);
+    expect(retryEntry.from_verdict).toBe('unassessed');
+    expect(retryEntry.to_verdict).toBe('in_progress');
+    expect(retryEntry.active).toBe(true);
+    // `retry_attempts` is the `reviewer_revert`-only counterpart field — never set here.
+    expect(retryEntry.retry_attempts).toBeUndefined();
+  });
+
+  it('round-trips through the Zod schema (every new field is genuinely optional elsewhere)', () => {
+    expect(() => verdictHistoryEntrySchema.parse(retryEntry)).not.toThrow();
+    // A plain `reviewer_revert` entry — written before this bead ever existed — still parses with
+    // none of the new fields present (AC: "existing history file content still parses").
+    expect(() =>
+      verdictHistoryEntrySchema.parse({
+        id: 'val2026-old',
+        date: '2026-01-01',
+        source: 'reviewer_revert',
+        rejected_pairs: [],
+        reason: 'old entry, pre-dates re-grounding',
+        categories: ['other_rule_violation'],
+        active: true,
+      }),
+    ).not.toThrow();
+  });
+
+  it('its rejected_pairs block a later pipeline run from re-adding the dropped document (AC6)', () => {
+    const history: VerdictHistoryFile = { entries: [retryEntry] };
+    // `isPairRejected`/`blockedDokIds` do not branch on `source` — a `reviewer_retry` entry blocks
+    // exactly like a `reviewer_revert` one would.
+    expect(isPairRejected(history, 'val2026-retry', 'P1')).toBe(true);
+    expect(blockedDokIds(history, 'val2026-retry')).toEqual(new Set(['P1']));
+  });
+});
+
+describe('buildReviewerRevertEntry — retryAttempts (design R-6b)', () => {
+  it('records retry_attempts when the revert followed failed re-grounding attempts', () => {
+    const e = buildReviewerRevertEntry({
+      id: 'val2026-retry',
+      date: '2026-12-05',
+      rejectedPairs: [],
+      reason: 'retry budget exhausted (after 2 failed re-grounding attempt(s))',
+      categories: ['evidence_mismatch'],
+      retryAttempts: 2,
+    });
+    expect(e.retry_attempts).toBe(2);
+  });
+
+  it("omits retry_attempts for a plain, never-retried revert (today's behaviour, AC1)", () => {
+    expect(entry.retry_attempts).toBeUndefined();
   });
 });
 

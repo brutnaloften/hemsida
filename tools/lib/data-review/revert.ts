@@ -26,12 +26,15 @@ import { assertStagingGuard } from '../riksdag-incremental.ts';
 import { isRiksdagEvidence, promiseSchema, type PromiseRecord } from '../schema.ts';
 import {
   appendVerdictHistoryEntries,
+  buildReviewerRetryEntry,
   buildReviewerRevertEntry,
   verdictHistoryRelPath,
   type RejectedPair,
   type VerdictHistoryEntry,
 } from './history.ts';
 import type { RevertPlanItem } from './policy.ts';
+import type { DroppedCandidateDocument } from './retry-candidate.ts';
+import type { Finding } from './types.ts';
 
 export interface RevertOptions {
   /** Repo root (or a scratch `--root`) this revert operates against. */
@@ -150,6 +153,12 @@ export function fixUpReasoningPending(
   baseRef: string,
   term: string,
   revertedIds: readonly string[],
+  /** Epic hemsida-rbfg, design: "re-grounded: drop the id, its reasoning is fresh model text" — an
+   * accepted retry's candidate already carries freshly-written reasoning (`./retry-candidate.ts`'s
+   * `buildCandidate`, through `write-reasoning`'s own validator), so it is dropped unconditionally,
+   * unlike a plain revert (which only drops an id absent from `baseRef`). Default `[]`: every
+   * existing caller (`revertFiles`) is unaffected. */
+  regroundedIds: readonly string[] = [],
 ): boolean {
   const pendingPath = `src/data/${term}/reasoning-pending.json`;
   let head: unknown;
@@ -162,7 +171,10 @@ export function fixUpReasoningPending(
 
   const baseIds = new Set(stringArrayAt(root, baseRef, pendingPath));
   const revertedSet = new Set(revertedIds);
-  const next = head.filter((id: string) => !(revertedSet.has(id) && !baseIds.has(id)));
+  const regroundedSet = new Set(regroundedIds);
+  const next = head.filter(
+    (id: string) => !(revertedSet.has(id) && !baseIds.has(id)) && !regroundedSet.has(id),
+  );
   if (next.length === head.length) return false;
   writeJsonAtomic(join(root, pendingPath), next);
   return true;
@@ -186,7 +198,7 @@ export function fixUpReasoningPending(
  * if `path` genuinely isn't there to remove either. The byte-identity `git diff` check right after
  * this loop is the actual backstop: it catches a wrong result here (e.g. a bad `baseRef` silently
  * treated as "existed, nothing to restore") regardless of which branch this function took. */
-function existsAtRef(root: string, ref: string, path: string): boolean {
+export function existsAtRef(root: string, ref: string, path: string): boolean {
   try {
     gitAt(root, 'cat-file', '-e', `${ref}:${path}`);
     return true;
@@ -197,7 +209,7 @@ function existsAtRef(root: string, ref: string, path: string): boolean {
 
 /** Parses `path`'s content at `ref` as a `PromiseRecord`, or `undefined` when it does not exist or
  * does not parse (e.g. a NEW promise file this call is about to `git rm`, which never had a base). */
-function promiseAtRef(root: string, ref: string, path: string): PromiseRecord | undefined {
+export function promiseAtRef(root: string, ref: string, path: string): PromiseRecord | undefined {
   if (!existsAtRef(root, ref, path)) return undefined;
   try {
     return promiseSchema.parse(JSON.parse(gitAt(root, 'show', `${ref}:${path}`)));
@@ -206,8 +218,10 @@ function promiseAtRef(root: string, ref: string, path: string): PromiseRecord | 
   }
 }
 
-/** Same, but from the working tree (the file's current, pre-revert content on disk). */
-function promiseOnDisk(root: string, path: string): PromiseRecord | undefined {
+/** Same, but from the working tree (the file's current, pre-revert content on disk). Exported for
+ * `./apply.ts`'s retry integration, which needs each retry-eligible item's base/head
+ * `PromiseRecord` before any revert/write touches the working tree this round. */
+export function promiseOnDisk(root: string, path: string): PromiseRecord | undefined {
   try {
     return promiseSchema.parse(JSON.parse(readFileSync(join(root, path), 'utf8')));
   } catch {
@@ -254,74 +268,199 @@ export function rejectedPairsFromDiff(
     }));
 }
 
+/**
+ * Plain revert of `items` — no re-grounding candidate is ever written. Code review round 1
+ * (hemsida-rbfg.6 PR #350, minor 6) found this duplicated ~80 lines of `applyReviewChanges`'s own
+ * restore/history/staging-guard/commit body, which risked a future fix landing on only one of the
+ * two copies; this is now a thin wrapper around `applyReviewChanges` with `regrounded: []`, which
+ * is behaviour-identical to the duplicated version (`buildReviewChangesCommitMessage` itself falls
+ * back to `buildRevertCommitMessage` whenever `regrounded` is empty, and an empty `regrounded`
+ * contributes no extra write/history-entry/staged-path anywhere in that function) — this is exactly
+ * how `--retry-mode off`/`shadow` reach `applyReviewChanges`'s shared code today without ever
+ * writing a candidate (AC1/AC3).
+ */
 export function revertFiles(opts: RevertOptions): RevertResult {
   if (opts.items.length === 0) {
     throw new Error('revertFiles: items must be non-empty — nothing to revert');
   }
-  // Refuse to run with anything already staged: the commit this function makes must contain
-  // EXACTLY the revert plan's own paths plus (conditionally) `reasoning-pending.json`, and `git
-  // add -- <stagePaths>` below cannot un-stage something a caller (or a stray leftover from an
-  // earlier failed run) already staged before this ran.
+  return applyReviewChanges({
+    root: opts.root,
+    baseRef: opts.baseRef,
+    term: opts.term,
+    reverts: opts.items,
+    regrounded: [],
+    push: opts.push,
+    remote: opts.remote,
+    branch: opts.branch,
+    runFmt: opts.runFmt,
+    prNumber: opts.prNumber,
+    today: opts.today,
+    decidedByDokId: opts.decidedByDokId,
+  });
+}
+
+// ---- Re-grounding commit (epic hemsida-rbfg, design R-4/R-6c): one commit that writes every ------
+// accepted candidate AND reverts every other flagged file. --------------------------------------
+
+/** One accepted re-grounding candidate (`./retry.ts`'s `AcceptedRetryResult`, plus the `head`
+ * `PromiseRecord` `./apply.ts` already has on hand from its own `preparedById`) ready to be written
+ * and committed by `applyReviewChanges`. Deliberately not `./retry.ts`'s own `AcceptedRetryResult`
+ * type directly: this module only needs a subset of it, and never needs to know about
+ * `FileReviewResult`/`spend_usd`, which belong to the outcome JSON (`./apply.ts`'s job), not to this
+ * commit. */
+export interface AcceptedRetryForCommit {
+  id: string;
+  path: string;
+  attempt: number;
+  record: PromiseRecord;
+  /** The pipeline's own proposal for this promise (what the first-pass review flagged) — needed for
+   * `head_verdict` on the `reviewer_retry` history entry and to resolve each dropped document's
+   * `kind` for `decidedStatusOf` (a `DroppedCandidateDocument` itself carries no `kind`). */
+  head: PromiseRecord;
+  dropped: readonly DroppedCandidateDocument[];
+  originalFindings: readonly Finding[];
+}
+
+/** Collapses `regrounded`'s `dropped` list to the designations the commit body names (design R-6c:
+ * "dropped <designations>"), `'nothing'` when a candidate dropped no document at all (every attempt
+ * is allowed to keep every candidate document — design R-2i never requires a drop). */
+function droppedDesignations(dropped: readonly DroppedCandidateDocument[]): string {
+  return dropped.length > 0 ? dropped.map((d) => d.designation).join(', ') : 'nothing';
+}
+
+/**
+ * Builds the re-grounding commit message (design R-6c): today's plain-revert title/body
+ * (`buildRevertCommitMessage`) when `regrounded` is empty — so a mode that never accepts a
+ * candidate (`--retry-mode shadow`, or `on` with every attempt exhausted) produces a BYTE-IDENTICAL
+ * message to a plain revert of the same `reverts` — otherwise a title naming both counts, with one
+ * extra body line per re-grounded id ahead of the familiar per-reverted-id lines.
+ */
+export function buildReviewChangesCommitMessage(
+  reverts: readonly RevertPlanItem[],
+  regrounded: readonly AcceptedRetryForCommit[],
+): string {
+  if (regrounded.length === 0) return buildRevertCommitMessage(reverts);
+  const n = reverts.length;
+  const m = regrounded.length;
+  const title =
+    `fix(data): re-ground ${m} and revert ${n} promotion${n === 1 ? '' : 's'} from the ` +
+    'riksdag-incremental run';
+  const regroundedLines = regrounded.map((r) => {
+    const categories = [...new Set(r.originalFindings.map((f) => f.category))].join(', ');
+    return (
+      `- ${r.id} re-grounded (attempt ${r.attempt}) [${categories}]: dropped ` +
+      droppedDesignations(r.dropped)
+    );
+  });
+  const revertLines = reverts.map(
+    (item) => `- ${item.id} [${item.categories.join(', ')}]: ${oneLine(item.reason)}`,
+  );
+  const body = [...regroundedLines, ...revertLines].join('\n');
+  return [
+    title,
+    '',
+    body,
+    '',
+    "Restored reverted files to the base ref's content per AGENTS.md: revert a promotion that " +
+      'cannot be defended rather than polish it. Re-grounded files passed a fresh, bounded, blind ' +
+      'independent re-review at a stricter confidence bar — not a hand edit.',
+  ].join('\n');
+}
+
+export interface ApplyReviewChangesOptions {
+  root: string;
+  /** See `RevertOptions.baseRef`'s own doc comment — identical requirement here. */
+  baseRef: string;
+  term: string;
+  /** Flagged files restored to `baseRef`'s content, exactly as `RevertOptions.items` (may be empty
+   * when every retry-eligible file in this round was accepted — `reverts.length +
+   * regrounded.length` must be at least 1). */
+  reverts: readonly RevertPlanItem[];
+  /** Accepted re-grounding candidates written to their own path (never byte-identical to base — the
+   * whole point), in the SAME commit as `reverts` (may be empty under `--retry-mode on` when every
+   * retry-eligible file still ended up reverted). */
+  regrounded: readonly AcceptedRetryForCommit[];
+  push?: boolean;
+  remote?: string;
+  branch?: string;
+  runFmt?: boolean;
+  prNumber?: number;
+  today?: string;
+  decidedByDokId?: ReadonlyMap<string, boolean>;
+}
+
+export type ApplyReviewChangesResult = RevertResult;
+
+/**
+ * Like `revertFiles`, but also writes every `regrounded` candidate to its own path and appends a
+ * `reviewer_retry` history entry for each (design R-6a) alongside the usual `reviewer_revert`
+ * entries for `reverts` (design R-6b) — ALL of it in one commit (design R-4: "then ONE commit writes
+ * the accepted candidates and reverts every other flagged file"). `reverts` may be empty (every
+ * retry-eligible file accepted); `regrounded` may be empty (every retry-eligible file still
+ * reverted, which makes this byte-identical in effect to `revertFiles(reverts)`, see
+ * `buildReviewChangesCommitMessage`). `--retry-mode off`/`shadow` never pass a non-empty
+ * `regrounded` (so their own commit is untouched by this function's existence, AC1/AC3) — but they
+ * DO still reach this function's shared body: code review round 1 (PR #350, minor 6) made
+ * `revertFiles` itself a thin wrapper around this one with `regrounded: []`, to remove the ~80
+ * lines the two used to duplicate.
+ */
+export function applyReviewChanges(opts: ApplyReviewChangesOptions): ApplyReviewChangesResult {
+  if (opts.reverts.length === 0 && opts.regrounded.length === 0) {
+    throw new Error('applyReviewChanges: nothing to revert or re-ground');
+  }
   const preExistingStaged = parseNameList(gitAt(opts.root, 'diff', '--cached', '--name-only'));
   if (preExistingStaged.length > 0) {
     throw new Error(
-      `revertFiles: refusing to run with ${preExistingStaged.length} already-staged path(s): ` +
+      `applyReviewChanges: refusing to run with ${preExistingStaged.length} already-staged path(s): ` +
         `${preExistingStaged.join(', ')} — commit or unstage them first`,
     );
   }
 
   const runFmt = opts.runFmt ?? true;
-  const paths = [...new Set(opts.items.map((item) => item.path))];
+  const revertPaths = [...new Set(opts.reverts.map((item) => item.path))];
+  const regroundedPaths = opts.regrounded.map((r) => r.path);
   const restoredPaths: string[] = [];
 
-  // Capture each item's pre-revert (head) and base content BEFORE any `git checkout`/`rm` below
-  // overwrites the working tree, so the verdict-history entries built further down can diff the
-  // two (hemsida-bss6.9 AC1): which (promise, dok_id) pairs this revert rejects.
-  const headByPath = new Map(paths.map((path) => [path, promiseOnDisk(opts.root, path)]));
-  const baseByPath = new Map(
-    paths.map((path) => [path, promiseAtRef(opts.root, opts.baseRef, path)]),
+  const headByPath = new Map(revertPaths.map((path) => [path, promiseOnDisk(opts.root, path)]));
+  const baseByRevertPath = new Map(
+    revertPaths.map((path) => [path, promiseAtRef(opts.root, opts.baseRef, path)]),
   );
 
-  for (const path of paths) {
+  for (const path of revertPaths) {
     if (existsAtRef(opts.root, opts.baseRef, path)) {
       gitAt(opts.root, 'checkout', opts.baseRef, '--', path);
       restoredPaths.push(path);
     } else {
-      // `baseRef` never had this path: the pipeline only ever edits existing promise files, so a
-      // file reaching this plan with no base content is itself always a preflight hard finding
-      // ("NEW promise file") — restoring it to "base content" means removing it entirely, not
-      // leaving a stray file no base ref ever had. `git rm -f` already stages the removal, so this
-      // path is deliberately left out of `restoredPaths` (a later `git add` on an already-removed
-      // path fails with "pathspec did not match").
       gitAt(opts.root, 'rm', '-f', '--', path);
     }
     const diff = gitAt(opts.root, 'diff', opts.baseRef, '--', path);
     if (diff !== '') {
       throw new Error(
-        `revertFiles: ${path} is not byte-identical to ${opts.baseRef} after being restored`,
+        `applyReviewChanges: ${path} is not byte-identical to ${opts.baseRef} after being restored`,
       );
     }
   }
+
+  // Write every accepted candidate — a candidate is, by design (R-2i), never byte-identical to its
+  // own base, so there is no identity check to run here (contrast the revert loop above).
+  for (const r of opts.regrounded) writeJsonAtomic(join(opts.root, r.path), r.record);
 
   const pendingPath = `src/data/${opts.term}/reasoning-pending.json`;
   const pendingChanged = fixUpReasoningPending(
     opts.root,
     opts.baseRef,
     opts.term,
-    opts.items.map((item) => item.id),
+    opts.reverts.map((item) => item.id),
+    opts.regrounded.map((r) => r.id),
   );
-  // Verdict history (hemsida-bss6.9 AC1): one entry per reverted item, recording the promise id,
-  // every (promise, dok_id) pair the revert rejects, the reason/categories already in the revert
-  // plan, the PR number (when known) and today's date. Always appended, even when `rejectedPairs`
-  // is empty (a revert can be about the verdict/reasoning alone, with no new evidence pair to
-  // reject) — AC1 only requires recording WHAT was rejected, which can legitimately be "nothing
-  // beyond the verdict transition itself".
+
   const today = opts.today ?? new Date().toISOString().slice(0, 10);
   const decidedStatusOf = (dokId: string, kind: string): boolean | undefined =>
     opts.decidedByDokId?.get(dokId) ?? cachedBetDecidedStatus(opts.root, kind, dokId);
-  const historyEntries: VerdictHistoryEntry[] = opts.items.map((item) => {
+
+  const revertEntries: VerdictHistoryEntry[] = opts.reverts.map((item) => {
     const head = headByPath.get(item.path);
-    const base = baseByPath.get(item.path);
+    const base = baseByRevertPath.get(item.path);
     return buildReviewerRevertEntry({
       id: item.id,
       date: today,
@@ -331,28 +470,62 @@ export function revertFiles(opts: RevertOptions): RevertResult {
       reason: item.reason,
       categories: item.categories,
       prNumber: opts.prNumber,
+      retryAttempts: item.retry_attempts,
     });
   });
-  appendVerdictHistoryEntries(opts.root, opts.term, historyEntries);
+
+  const retryEntries: VerdictHistoryEntry[] = opts.regrounded.map((r) => {
+    const base = promiseAtRef(opts.root, opts.baseRef, r.path);
+    const rejectedPairs: RejectedPair[] = r.dropped.map((d) => {
+      const headEntry = r.head.evidence.find((e) => isRiksdagEvidence(e) && e.dok_id === d.dok_id);
+      const kind = headEntry && isRiksdagEvidence(headEntry) ? headEntry.kind : '';
+      return {
+        dok_id: d.dok_id,
+        designation: d.designation,
+        decided_at_rejection: decidedStatusOf(d.dok_id, kind),
+      };
+    });
+    return buildReviewerRetryEntry({
+      id: r.id,
+      date: today,
+      attempt: r.attempt,
+      fromVerdict: base?.verdict.value,
+      toVerdict: r.record.verdict.value,
+      headVerdict: r.head.verdict.value,
+      rejectedPairs,
+      originalFindings: r.originalFindings,
+      reason:
+        `re-grounded at attempt ${r.attempt} after an independent blind re-review; dropped ` +
+        `${droppedDesignations(r.dropped)}`,
+      categories: [...new Set(r.originalFindings.map((f) => f.category))],
+      prNumber: opts.prNumber,
+    });
+  });
+
+  appendVerdictHistoryEntries(opts.root, opts.term, [...retryEntries, ...revertEntries]);
   const historyPath = verdictHistoryRelPath(opts.term);
 
   if (pendingChanged && runFmt) {
     execFileSync('pnpm', ['fmt', '--', pendingPath], { cwd: opts.root, stdio: 'inherit' });
   }
+  if (regroundedPaths.length > 0 && runFmt) {
+    execFileSync('pnpm', ['fmt', '--', ...regroundedPaths], { cwd: opts.root, stdio: 'inherit' });
+  }
   if (runFmt) {
     execFileSync('pnpm', ['fmt', '--', historyPath], { cwd: opts.root, stdio: 'inherit' });
   }
 
-  const stagePaths = [...restoredPaths, ...(pendingChanged ? [pendingPath] : []), historyPath];
+  const stagePaths = [
+    ...restoredPaths,
+    ...regroundedPaths,
+    ...(pendingChanged ? [pendingPath] : []),
+    historyPath,
+  ];
   if (stagePaths.length > 0) gitAt(opts.root, 'add', '--', ...stagePaths);
   const stagedPaths = parseNameList(gitAt(opts.root, 'diff', '--cached', '--name-only'));
-  // Re-run the SAME allow-list the pipeline itself enforces before its own commit (design D-7: "the
-  // diff contains a path outside the pipeline allow-list" is an escalation condition in its own
-  // right) — on exactly what is staged, never on `items`'s own paths, so a bug in this function
-  // that staged something extra is caught here rather than silently committed.
   assertStagingGuard(stagedPaths);
 
-  const message = buildRevertCommitMessage(opts.items);
+  const message = buildReviewChangesCommitMessage(opts.reverts, opts.regrounded);
   gitAt(opts.root, 'commit', '-m', message);
   const commitSha = gitAt(opts.root, 'rev-parse', 'HEAD');
 

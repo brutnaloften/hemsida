@@ -23,6 +23,15 @@ export const OUTCOME_ACTIONS = ['merge', 'escalate', 'nothing_to_do'] as const;
 export const outcomeActionSchema = z.enum(OUTCOME_ACTIONS);
 export type OutcomeAction = z.infer<typeof outcomeActionSchema>;
 
+/** Re-grounding rollout mode (epic hemsida-rbfg, design R-7): `off` never attempts a retry; `shadow`
+ * runs the attempt loop and bills it against the retry ledger, but the commit stays a pure revert of
+ * everything flagged (exactly as `off`); `on` commits an accepted candidate instead of reverting it.
+ * The CLI's own `--retry-mode` default is `off`; the CI workflow (hemsida-rbfg.7) resolves and passes
+ * the value (unset `DATA_REVIEW_RETRY` means `shadow` there, not here). */
+export const RETRY_MODES = ['off', 'shadow', 'on'] as const;
+export const retryModeSchema = z.enum(RETRY_MODES);
+export type RetryMode = z.infer<typeof retryModeSchema>;
+
 /** One reverted promise file, tagged with the round it was reverted in (design: "lists every
  * reverted id with its categories and a real one-line reason"). */
 export const revertedFileSchema = z.strictObject({
@@ -34,8 +43,42 @@ export const revertedFileSchema = z.strictObject({
   /** The revert commit SHA this file's restore landed in (shadow mode: the throwaway local branch's
    * commit, never pushed). */
   commit_sha: z.string().min(1),
+  /** How many re-grounding attempts this file went through before reverting, when it was
+   * retry-eligible (design R-6b); absent for a file that was never retry-eligible (`--retry-mode
+   * off`, or `planRetries` sent it straight to `revertNow`). */
+  retry_attempts: z.number().int().nonnegative().optional(),
 });
 export type RevertedFile = z.infer<typeof revertedFileSchema>;
+
+/** One retry-eligible flagged file's re-grounding outcome (design R-6d: "Outcome JSON and PR comment
+ * get a 'retried' section"). `applied` is `false` under `--retry-mode shadow` (computed, never
+ * committed) and for an `outcome: 'reverted'` entry (nothing to apply either way); it is `true` only
+ * for an `outcome: 'accepted'` entry under `--retry-mode on`, which is what the commit actually wrote. */
+export const retriedFileSchema = z.strictObject({
+  id: z.string().min(1),
+  path: z.string().min(1),
+  outcome: z.enum(['accepted', 'reverted']),
+  attempts: z.number().int().nonnegative(),
+  original_categories: z.array(z.string()),
+  /** Designation of every document the accepted candidate dropped relative to head. Always `[]`
+   * for a `reverted` entry: `./retry.ts`'s `RevertedRetryResult` never carries the last attempt's
+   * own candidate (there is nothing accepted to report a drop list FOR), so there is nothing to
+   * surface here even when an attempt got as far as building one. Code review round 1 (PR #350,
+   * minor a): this used to claim otherwise; fixed the doc rather than the behaviour, since
+   * threading the last failed attempt's own drops through would need `RevertedRetryResult` to
+   * carry its candidate too, which nothing else needs. */
+  dropped: z.array(z.string()),
+  spend_usd: z.number().nonnegative(),
+  applied: z.boolean(),
+  /** Why this retry ended the way it did (`./retry.ts`'s `RetryResult.reason`/the pre-attempt
+   * `'retry budget exhausted'` short-circuit for an `outcome: 'reverted'` entry), sanitized the
+   * same way `./apply.ts`'s `sanitizeRetryStatus` keeps raw internal-error text out of
+   * `verdict-history.json` — so a shadow-mode PR comment can say WHY a would-be re-grounding
+   * failed, not just that it did (code review round 1, minor b). Absent for an `accepted` entry
+   * (there is nothing to explain; the commit message/history entry already say what was dropped). */
+  reason: z.string().min(1).optional(),
+});
+export type RetriedFile = z.infer<typeof retriedFileSchema>;
 
 export const POLICY_ACTIONS = ['merge', 'revert_and_continue', 'escalate'] as const;
 export const policyActionSchema = z.enum(POLICY_ACTIONS);
@@ -77,6 +120,20 @@ export const outcomeSchema = z.strictObject({
    * `isPartialPipelineRunPrBody` on the PR body given to `runApplyLoop`, or `false` when no PR body
    * was given. Design D-7: "surface (not escalate)" — this NEVER affects `action`. */
   pipeline_run_partial: z.boolean(),
+  /** Re-grounding rollout mode this run used (design R-7). `off` is both the CLI's own default and
+   * what every pre-hemsida-rbfg.6 outcome implicitly was — AC1: "`--retry-mode off` ... gains only
+   * `retry_mode: 'off'` with empty `retried`." */
+  retry_mode: retryModeSchema,
+  /** Every retry-eligible flagged file's re-grounding outcome (design R-6d), empty when
+   * `retry_mode` is `'off'` or round 1 was never `revert_and_continue` (escalate/merge: zero retry
+   * calls, design R-2v). */
+  retried: z.array(retriedFileSchema),
+  /** The separate retry ledger's summary (design R-5), present only once an attempt loop actually
+   * ran (i.e. `retry_mode !== 'off'` and round 1 had at least one retry-eligible file) — omitted
+   * under `retry_mode: 'off'` so AC1's "gains only retry_mode/retried" holds literally. */
+  retry_spend: z
+    .strictObject({ cap_usd: z.number().nonnegative(), spent_usd: z.number().nonnegative() })
+    .optional(),
 });
 export type Outcome = z.infer<typeof outcomeSchema>;
 
