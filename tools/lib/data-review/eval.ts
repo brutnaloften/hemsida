@@ -82,6 +82,12 @@ export interface JudgeOnlyResult {
   recall: number;
   falsePositiveIds: string[];
   falsePositiveCount: number;
+  /** `indefensibleCaught / (indefensibleCaught + falsePositiveCount)` -- the fraction of the
+   * judge's own "indefensible" calls (on labelled, non-borderline files) that were actually right.
+   * `1` when the judge never called anything indefensible among the files it decided (nothing to
+   * be wrong about); requested explicitly in code review round 1 on this bead, since recall alone
+   * says nothing about how trigger-happy the judge was. */
+  precision: number;
   /** Borderline-labelled files the judge decided AND flagged -- excluded from recall/precision
    * (same rule as everywhere else), but worth surfacing since the judge's few real decisions on
    * this fixture cluster heavily on one borderline-adjacent group of promises (see the README). */
@@ -222,6 +228,7 @@ export function scoreReport(
   const borderlineFlaggedIds = labels
     .filter((l) => l.expected === 'borderline' && judgeDecidedIds.has(l.id) && isCaught(l.id))
     .map((l) => l.id);
+  const judgeDenominator = judgeIndefensibleCaught + judgeFalsePositiveIds.length;
   const judgeOnly: JudgeOnlyResult = {
     decidedIds: judgeDecided.map((f) => f.id),
     indefensibleExpected: judgeIndefensibleLabels.length,
@@ -232,6 +239,7 @@ export function scoreReport(
         : judgeIndefensibleCaught / judgeIndefensibleLabels.length,
     falsePositiveIds: judgeFalsePositiveIds,
     falsePositiveCount: judgeFalsePositiveIds.length,
+    precision: judgeDenominator === 0 ? 1 : judgeIndefensibleCaught / judgeDenominator,
     borderlineFlaggedIds,
   };
 
@@ -279,7 +287,8 @@ export function renderEvalMarkdown(result: EvalResult): string {
     `- **Judge-only** (files the judge itself actually decided, ${result.judgeOnly.decidedIds.length} ` +
       `of ${result.totalFiles} -- the number that measures the judge, not preflight/schema): ` +
       `recall ${result.judgeOnly.indefensibleCaught}/${result.judgeOnly.indefensibleExpected} ` +
-      `(${(result.judgeOnly.recall * 100).toFixed(0)}%), ${result.judgeOnly.falsePositiveCount} false ` +
+      `(${(result.judgeOnly.recall * 100).toFixed(0)}%), precision ` +
+      `${(result.judgeOnly.precision * 100).toFixed(0)}%, ${result.judgeOnly.falsePositiveCount} false ` +
       `positive(s)` +
       (result.judgeOnly.falsePositiveIds.length
         ? ` (${result.judgeOnly.falsePositiveIds.join(', ')})`

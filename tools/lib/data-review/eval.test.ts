@@ -203,6 +203,9 @@ describe('scoreReport', () => {
     expect(result.judgeOnly.recall).toBeCloseTo(0.5);
     expect(result.judgeOnly.falsePositiveIds).toEqual(['d']);
     expect(result.judgeOnly.borderlineFlaggedIds).toEqual(['f']);
+    // precision = TP / (TP + FP) = 1 / (1 + 1) = 0.5 -- 'd' is the only false positive counted
+    // (defensible-labelled file flagged by the judge); the borderline 'f' never enters this.
+    expect(result.judgeOnly.precision).toBeCloseTo(0.5);
   });
 
   it('throws when the report has a file with no matching label', () => {

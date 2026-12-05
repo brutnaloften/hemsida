@@ -1,7 +1,7 @@
 {
   "status": "complete",
   "base_ref": "base",
-  "head_sha": "cc15105a4152f280d95cad6550ad996e5fb93f22",
+  "head_sha": "d543c006bebe8b6b7356c43517ab76316b16e929",
   "rules_hash": "e6a0e1ce36bc7acb86ca9a54311041ed8153392f35aef6a550caa390c27b7f49",
   "template_version": 1,
   "judge_kind": "fake",
@@ -32,7 +32,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.002666666666666667
     },
     {
       "path": "src/data/2026-2030/promises/val2026-c-infor-forsorjningsberedskapsavtal-f-avtal-med-naringslivet.json",
@@ -43,7 +44,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.0026705
     },
     {
       "path": "src/data/2026-2030/promises/val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret.json",
@@ -54,7 +56,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.0026690333333333335
     },
     {
       "path": "src/data/2026-2030/promises/val2026-c-mojliggor-ung-foretagsamhet-i-fler-klassrum-och-pa-samtliga.json",
@@ -65,7 +68,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.002665766666666667
     },
     {
       "path": "src/data/2026-2030/promises/val2026-c-se-over-antalet-myndigheter-och-krav-med-mal-om-bantning.json",
@@ -119,7 +123,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.0026679
     },
     {
       "path": "src/data/2026-2030/promises/val2026-kd-forordna-fram-bradskande-beslut.json",
@@ -130,7 +135,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.0024006
     },
     {
       "path": "src/data/2026-2030/promises/val2026-kd-fullfolj-nya-karnkraftverk.json",
@@ -156,7 +162,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.0023175666666666664
     },
     {
       "path": "src/data/2026-2030/promises/val2026-m-aterkalla-medborgarskap-vid-grov-brottslighet.json",
@@ -167,7 +174,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.0022916333333333335
     },
     {
       "path": "src/data/2026-2030/promises/val2026-m-oka-beredskapslagringen-av-insatsvaror.json",
@@ -178,7 +186,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.002834733333333333
     },
     {
       "path": "src/data/2026-2030/promises/val2026-m-rosta-igenom-grundlagsskydd-for-ratten-till-abort.json",
@@ -189,7 +198,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.0022883
     },
     {
       "path": "src/data/2026-2030/promises/val2026-m-sarskild-skattsedel-for-uf-foretag.json",
@@ -200,7 +210,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.002662666666666667
     },
     {
       "path": "src/data/2026-2030/promises/val2026-m-tydliga-tidsgranser-for-myndigheters-handlaggning.json",
@@ -227,7 +238,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.002943666666666667
     },
     {
       "path": "src/data/2026-2030/promises/val2026-mp-energieffektivisera-mer.json",
@@ -265,7 +277,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.002654633333333333
     },
     {
       "path": "src/data/2026-2030/promises/val2026-s-arbeta-aktivt-inom-eu-for-att-starka-den-europeiska-konkurre.json",
@@ -298,7 +311,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.0029064
     },
     {
       "path": "src/data/2026-2030/promises/val2026-s-en-ny-analys-av-vara-ekonomiska-beroenden-och-sarbarheter.json",
@@ -309,7 +323,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.002663533333333333
     },
     {
       "path": "src/data/2026-2030/promises/val2026-s-kunna-stalla-krav-vid-energiintensiva-etableringar-exempelvi.json",
@@ -342,7 +357,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.002813233333333333
     },
     {
       "path": "src/data/2026-2030/promises/val2026-s-skarpa-eu-s-kemikalielagar.json",
@@ -353,7 +369,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.0023301
     },
     {
       "path": "src/data/2026-2030/promises/val2026-s-utvidga-mojligheterna-till-begransningsatgarder-mot-gangkrim.json",
@@ -364,7 +381,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.0024048999999999997
     },
     {
       "path": "src/data/2026-2030/promises/val2026-sd-aterkalla-medborgarskap-i-fler-fall.json",
@@ -375,7 +393,8 @@
       "decided_by": "judge",
       "findings": [],
       "confidence": "high",
-      "summary_en": "fake judge: no hard preflight finding, nothing to confirm"
+      "summary_en": "fake judge: no hard preflight finding, nothing to confirm",
+      "cost_usd": 0.0022897333333333336
     },
     {
       "path": "src/data/2026-2030/promises/val2026-sd-sla-samman-myndigheter.json",
@@ -540,7 +559,7 @@
   },
   "spend": {
     "cap_usd": 20,
-    "spent_usd": 0,
-    "remaining_usd": 20
+    "spent_usd": 0.04914156666666667,
+    "remaining_usd": 19.950858433333334
   }
 }

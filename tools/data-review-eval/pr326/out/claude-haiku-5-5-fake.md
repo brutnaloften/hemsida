@@ -1,4 +1,4 @@
-## DATA REVIEW: FLAGGED cc15105a4152f280d95cad6550ad996e5fb93f22
+## DATA REVIEW: FLAGGED d543c006bebe8b6b7356c43517ab76316b16e929
 
 ### Flagged, indefensible (9)
 
@@ -72,13 +72,13 @@ None.
 
 ### Spend
 
-Spend: $0.0000 of a $20.00 cap ($20.0000 left).
+Spend: $0.0491 of a $20.00 cap ($19.9509 left).
 
 ```json
 {
   "outcome": "FLAGGED",
   "status": "complete",
-  "head_sha": "cc15105a4152f280d95cad6550ad996e5fb93f22",
+  "head_sha": "d543c006bebe8b6b7356c43517ab76316b16e929",
   "totals": {
     "changed_paths": 55,
     "reviewed_promise_files": 28,
@@ -100,11 +100,11 @@ Spend: $0.0000 of a $20.00 cap ($20.0000 left).
 
 - Overall recall on indefensible files: 31/32 (96.9%) -- mostly preflight/schema catches, NOT a measure of judge quality; see "judge-only" below.
 - False positives on defensible files: 4 (val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige, val2026-m-ukraina-viktigaste-utrikespolitiska-prioritering, val2026-mp-stotta-ukraina, val2026-s-det-svenska-stodet-till-ukraina-ligger-fast-sa-lange-som-det)
-- **Judge-only** (files the judge itself actually decided, 19 of 55 -- the number that measures the judge, not preflight/schema): recall 0/1 (0%), 0 false positive(s)
+- **Judge-only** (files the judge itself actually decided, 19 of 55 -- the number that measures the judge, not preflight/schema): recall 0/1 (0%), precision 100%, 0 false positive(s)
 - Flagged fraction: 65.5% of 55 files (escalate threshold 50%)
 - Escalation decision: **ESCALATE**
 - 27 file(s) rejected outright by the CURRENT promiseSchema (counted as caught; see the fixture README): val2026-c-sakra-tillgangen-pa-vard-i-kris-och-krig-genom-sarskilt, val2026-c-skydda-urskogar, val2026-c-ta-fram-en-strategi-och-verktyg-for-att-oka, val2026-l-den-som-far-nej-maste-atervanda, val2026-l-skydda-mer-natur-med-fler-naturreservat-och-nationalparker, val2026-l-utrota-gangbrottsligheten-inom-fem-ar-ska-sverige-ha-gjort, val2026-m-bygga-ut-elnaten-i-takt-med-produktionen, val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige, val2026-m-fortsatt-oka-antalet-poliser, val2026-m-ukraina-viktigaste-utrikespolitiska-prioritering, val2026-mp-bli-kvitt-fossilberoende, val2026-mp-klimatanpassa-samhallet, val2026-mp-klimatmalen-ligger-fast, val2026-mp-korta-vardkoerna, val2026-mp-kulturell-allemansratt-for-barn, val2026-mp-robust-livsmedelsforsorjning, val2026-mp-skydda-mer-skog-aterstall-natur, val2026-mp-stotta-ukraina, val2026-s-det-svenska-stodet-till-ukraina-ligger-fast-sa-lange-som-det, val2026-s-ett-handslag-med-naringsliv-och-foretag-for-okad-tillvaxt-fl, val2026-s-korta-vantetiderna-genom-nationella-vardkontrakt-med-regione, val2026-s-skydda-svenska-jobb-genom-ett-forbattrat-system-for-korttids, val2026-s-sverige-ska-inte-ha-nagra-utsatta-omraden, val2026-s-sverige-ska-sta-till-forfogande-for-medlingsinsatser-och-mil, val2026-s-ta-fram-en-vattenstrategi-och-vidta-atgarder-for-en-trygg-ti, val2026-v-sjukvard-utan-langa-vantetider, val2026-v-utjamna-skattegapet-mellan-kommuner
-- Cost: $0.0000 total, $0.0000/file sent to the judge (0 files), ~$0.00/full PR of this size
+- Cost: $0.0491 total, $0.0026/file sent to the judge (19 files), ~$0.14/full PR of this size
 
 | Category                     | Caught | Expected | Recall | Missed                                                                 |
 | ---------------------------- | ------ | -------- | ------ | ---------------------------------------------------------------------- |

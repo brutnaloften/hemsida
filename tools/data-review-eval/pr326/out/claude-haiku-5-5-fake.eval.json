@@ -119,15 +119,16 @@
     "recall": 0,
     "falsePositiveIds": [],
     "falsePositiveCount": 0,
+    "precision": 1,
     "borderlineFlaggedIds": []
   },
   "flaggedFraction": 0.6545454545454545,
   "escalate": true,
   "escalateFraction": 0.5,
   "cost": {
-    "totalUsd": 0,
-    "perFileUsd": 0,
-    "filesSentToJudge": 0,
-    "estimatedPerFullPrUsd": 0
+    "totalUsd": 0.04914156666666667,
+    "perFileUsd": 0.0025863982456140354,
+    "filesSentToJudge": 19,
+    "estimatedPerFullPrUsd": 0.14225190350877195
   }
 }

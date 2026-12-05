@@ -154,6 +154,7 @@ async function main(): Promise<void> {
       fixture: { type: 'string' },
       'out-dir': { type: 'string' },
       'cache-dir': { type: 'string' },
+      'review-cache-dir': { type: 'string' },
       term: { type: 'string', default: '2026-2030' },
     },
   });
@@ -192,8 +193,17 @@ async function main(): Promise<void> {
     // every run): the scratch root's own content never changes between reruns of this same fixture,
     // so a rerun (e.g. retrying a single file that errored with `error_max_turns`) is a cache hit
     // for every other file instead of re-paying its full cost -- same key shape `./cache.ts` uses
-    // everywhere else (kind, model, template version, rules hash, exact prompt).
-    const cache = createReviewFileCache(resolve(scriptRoot, 'tools/out/data-review-eval-cache'));
+    // everywhere else (kind, model, template version, rules hash, exact prompt). Defaults to this
+    // repo's own shared `tools/out/data-review-eval-cache` for interactive reruns against real
+    // `--judge claude` spend, but `--review-cache-dir` lets `tools/eval-data-review.cli.test.ts`
+    // point this at an isolated, empty temp directory instead (code review round 2 on this bead:
+    // without this, the CLI test's `--judge fake` run would write into -- and read stale entries
+    // from -- the same shared cache a real `--judge claude` run uses, so a committed report's cost
+    // figures could silently diverge from what a fresh, uncached run actually spends).
+    const reviewCacheDir = resolve(
+      values['review-cache-dir'] ?? join(scriptRoot, 'tools/out/data-review-eval-cache'),
+    );
+    const cache = createReviewFileCache(reviewCacheDir);
 
     console.log(
       `eval-data-review: judging ${labels.length} fixture files with ${judgeKind}/${model}...`,

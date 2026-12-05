@@ -30,10 +30,14 @@ const round1_c2 = [
 ];
 const round1_c3 = ['val2026-s-ta-fram-en-vattenstrategi-och-vidta-atgarder-for-en-trygg-ti'];
 // kd-fullfolj-nya-karnkraftverk is listed under round 1's "outcome type" bucket in the review
-// comment, but it also cites SOU 2026:67 alongside Prop. 2026/27:1 -- so `checkContinuingBudgetLine`
-// would NOT actually fire for it (its qualifying evidence is NOT only a budget-prop chapter); the
-// real finding mechanism is `outcome_type_rule` alone (code review round 2 on this bead caught this
-// mislabel). Kept as its own one-item group rather than folded into `round1_c4_outcome` below.
+// comment ("SOU 2026:67 is relevant but the promise is an outcome promise"), and that quote is
+// the real, human-stated reason for reverting it: the promise is `outcome`-type and was promoted
+// with no statistic evidence, i.e. `outcome_type_rule` alone, never `continuing_budget_line` --
+// unlike the rest of round1_c4_outcome below, it also cites SOU 2026:67 alongside Prop. 2026/27:1,
+// so `checkContinuingBudgetLine` would not even fire for it (its qualifying evidence is NOT only a
+// budget-prop chapter), which is consistent with, not the source of, that human-stated reason
+// (code review round 1 on this bead caught this mislabel). Kept as its own one-item group rather
+// than folded into `round1_c4_outcome` below.
 const round1_c4_outcome_pure = ['val2026-kd-fullfolj-nya-karnkraftverk'];
 const round1_c4_outcome = [
   'val2026-l-den-som-far-nej-maste-atervanda',

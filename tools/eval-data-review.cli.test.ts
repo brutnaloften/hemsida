@@ -56,7 +56,13 @@ describe('eval-data-review.ts --judge fake', () => {
     // against this empty dir and fail loudly here, instead of silently reading a developer's
     // already-populated shared cache and passing by accident (code review round 1 on this bead).
     const cacheDir = mkdtempSync(join(tmpdir(), 'eval-data-review-cache-'));
-    tmpDirs.push(outDir, cacheDir);
+    // Also an EMPTY, isolated judge-RESULT cache (separate from the document-text cache above):
+    // without this, a `--judge fake` test run would read/write the same shared
+    // `tools/out/data-review-eval-cache` a real `--judge claude` run uses, so a committed report's
+    // cost figures could silently diverge from a fresh, uncached run's real spend (code review
+    // round 2 on this bead).
+    const reviewCacheDir = mkdtempSync(join(tmpdir(), 'eval-data-review-review-cache-'));
+    tmpDirs.push(outDir, cacheDir, reviewCacheDir);
     const result = run([
       '--judge',
       'fake',
@@ -68,6 +74,8 @@ describe('eval-data-review.ts --judge fake', () => {
       outDir,
       '--cache-dir',
       cacheDir,
+      '--review-cache-dir',
+      reviewCacheDir,
     ]);
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('Overall recall on indefensible files');
