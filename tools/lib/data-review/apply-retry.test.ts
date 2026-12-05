@@ -17,6 +17,8 @@ import type { FileJudge, FileJudgeResult } from './judge.ts';
 import { createFakeRelabelJudge } from './retry-judge.ts';
 import { createFakeReasoningJudge } from '../write-reasoning.ts';
 import { loadVerdictHistory } from './history.ts';
+import { outcomeSchema } from './outcome.ts';
+import type { ReviewCache } from './cache.ts';
 import type { Finding } from './types.ts';
 
 const tmpDirs: string[] = [];
@@ -286,6 +288,15 @@ describe('runApplyLoop — retryMode on (AC2)', () => {
     expect(outcome.retry_spend).toBeDefined();
     expect(outcome.retry_spend!.spent_usd).toBeGreaterThan(0);
 
+    // Code review round 1, critical 1: `outcomeSchema` is a `z.strictObject`, and `retry_spend`
+    // used to carry `remaining_usd`/`entries` straight from `Budget.summary()` — which `.parse`
+    // rejects with `unrecognized_keys`. The CLI (`tools/review-data-pr.ts`) calls this SAME
+    // `outcomeSchema.parse(outcome)` AFTER this loop has already committed and pushed, so a
+    // regression here would (as it did) crash every real shadow/on run post-commit, not just
+    // fail a unit test in isolation. Asserted on the real object this function returns, not a
+    // hand-built fixture.
+    expect(() => outcomeSchema.parse(outcome)).not.toThrow();
+
     // Exactly one new commit was made by the loop itself (the pipeline's own "head" commit, plus
     // this one commit — one round, no second revert-and-reloop round needed since round 2 is a
     // clean merge).
@@ -474,6 +485,9 @@ describe('runApplyLoop — retryMode on (AC2)', () => {
     expect(relabelCalls).toBe(0);
     expect(outcome.action).toBe('merge');
     expect(outcome.retry_spend).toEqual({ cap_usd: 0, spent_usd: 0 });
+    // Same regression check as AC2: a negative/odd cap (critical 2) or an un-stripped
+    // `Budget.summary()` (critical 1) would both fail this on the real returned outcome.
+    expect(() => outcomeSchema.parse(outcome)).not.toThrow();
     expect(outcome.retried).toHaveLength(1);
     expect(outcome.retried[0]).toMatchObject({
       id: 'val2026-retry',
@@ -488,4 +502,140 @@ describe('runApplyLoop — retryMode on (AC2)', () => {
       git(root, 'show', 'base:' + RETRY_PATH) + '\n',
     );
   });
+});
+
+/** A `ReviewCache` that never stores anything — every review in every round is a genuine, fresh
+ * judge call, never a cache hit. Only used by the "round 1 only" test below, which deliberately
+ * needs a round-2 re-review of the accepted candidate to be a REAL call (so it can flip the
+ * verdict), not the cache hit `./apply.ts`'s design otherwise guarantees (see the AC2 test's own
+ * "never a third time" comment). */
+function noStoreCache(): ReviewCache {
+  return { has: () => false, get: () => undefined, put: () => {} };
+}
+
+describe('runApplyLoop — retries never recur past round 1 (code review round 1, important 4)', () => {
+  it(
+    'a round-2 flag on the accepted candidate (simulated review non-determinism) escalates with ' +
+      'ZERO additional relabel calls — the attempt loop never runs again outside round 1',
+    async () => {
+      // Code review round 1 (PR #350): the reviewer removed the `round === 1` guards at
+      // `./apply.ts`'s two call sites and found every existing test still passed — because no
+      // existing test ever drove `runApplyLoop` to a SECOND round whose OWN `decideOutcome` call
+      // returned `revert_and_continue` with retry-eligible content. Investigating that gap here:
+      // it cannot actually happen while `everDefensibleIds` tracks every accepted candidate's id
+      // (`./apply.ts` line ~400) and `decideOutcome`'s "regressed" rule hard-escalates any later
+      // flag on a tracked id (design R-4's own "escalates via the existing non-determinism rule")
+      // — every round-1-flagged file is fully resolved in round 1's own commit (accepted-and-
+      // tracked, or reverted byte-identical to base and so dropped from every later round's diff),
+      // so nothing can reach round 2 as a FRESH, untracked `revert_and_continue` flag. That makes
+      // the `round === 1` guards pure defense-in-depth today, not reachable dead code the way the
+      // reviewer's own repro (just deleting the check) might suggest — this test proves the actual
+      // safety net instead: forcing a non-cached round-2 re-review that flips an ACCEPTED file back
+      // to indefensible (simulating real model non-determinism, not a contrived race) still
+      // escalates immediately, with zero extra relabel calls, before ever reaching either guarded
+      // call site. A regression in `everDefensibleIds`'s own bookkeeping — the mechanism that
+      // actually keeps the guards unreachable — would show up here as a second relabel call.
+      const root = setupRetryScenario();
+      const sha = git(root, 'rev-parse', 'HEAD');
+      let relabelCalls = 0;
+      const relabelJudge = createFakeRelabelJudge();
+      const countingRelabel = {
+        kind: 'fake',
+        relabel: (...args: Parameters<typeof relabelJudge.relabel>) => {
+          relabelCalls++;
+          return relabelJudge.relabel(...args);
+        },
+      };
+
+      const calls: { path: string }[] = [];
+      let retryPathCalls = 0;
+      const flakyJudge: FileJudge = {
+        kind: 'fake',
+        async judge(input): Promise<FileJudgeResult> {
+          calls.push({ path: input.context.path });
+          if (input.context.path !== RETRY_PATH) {
+            const findings = input.context.preflightFindings.filter(
+              (f): f is Finding & { severity: 'hard' } => f.severity === 'hard',
+            );
+            return {
+              findings,
+              confidence: 'high',
+              decision: findings.length > 0 ? 'indefensible' : 'defensible',
+              summary_en: findings.length > 0 ? 'preflight hard finding' : 'clean',
+              tokens: 10,
+            };
+          }
+          retryPathCalls++;
+          const hasBadProp = input.context.documents.some((d) => d.dok_id === 'P1');
+          if (hasBadProp) {
+            // Round 1's own review of the pipeline's unmodified head.
+            return {
+              findings: [
+                {
+                  category: 'evidence_mismatch',
+                  severity: 'hard',
+                  designation: 'Prop. 2026/27:12',
+                  detail: "Prop. 2026/27:12 does not actually support this promise's claim.",
+                },
+              ],
+              confidence: 'high',
+              decision: 'indefensible',
+              summary_en: 'bad prop flagged',
+              tokens: 10,
+            };
+          }
+          if (retryPathCalls === 2) {
+            // The retry's own blind review of the re-grounded candidate (P1 dropped, S1 kept):
+            // defensible, so this attempt is accepted — same as the AC2 scenario.
+            return {
+              findings: [],
+              confidence: 'high',
+              decision: 'defensible',
+              summary_en: 'clean after re-grounding',
+              tokens: 10,
+            };
+          }
+          // Round 2's own fresh review of that SAME accepted candidate (forced by `noStoreCache`,
+          // never a real cache hit): simulates review non-determinism flipping the same file back
+          // to indefensible, still a retryable category.
+          return {
+            findings: [
+              {
+                category: 'evidence_mismatch',
+                severity: 'hard',
+                designation: 'SOU 2026:5',
+                detail: 'Flaky re-review: SOU 2026:5 no longer looks sufficient on its own.',
+              },
+            ],
+            confidence: 'high',
+            decision: 'indefensible',
+            summary_en: 'flaky re-review flag',
+            tokens: 10,
+          };
+        },
+      };
+
+      const outcome = await runApplyLoop({
+        ...loopOpts(root, sha, calls),
+        judge: flakyJudge,
+        cache: noStoreCache(),
+        relabelJudge: countingRelabel,
+        retryMode: 'on',
+        retryMaxCostUsd: 2,
+      });
+
+      expect(outcome.action).toBe('escalate');
+      expect(outcome.reasons.join(' ')).toMatch(/non-deterministic review/);
+      // Exactly one relabel call: round 1's single accepted attempt. If the `round === 1` guards
+      // were removed, round 2's own `revert_and_continue`-shaped flag on `val2026-retry` would
+      // reach the retry block again and call `relabel` a second time — this assertion is the one
+      // that catches that mutation; `decideOutcome`'s hard escalate (asserted above) is what
+      // actually prevents it architecturally, the guards are the documented belt-and-suspenders.
+      expect(relabelCalls).toBe(1);
+      // Round 1 made exactly one commit (the accepted candidate + the plain outcome-type revert);
+      // escalate never commits anything of its own.
+      const log = git(root, 'log', '--format=%H', 'base..HEAD').split('\n').filter(Boolean);
+      expect(log).toHaveLength(2);
+    },
+  );
 });

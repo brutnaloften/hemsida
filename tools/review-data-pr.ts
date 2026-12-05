@@ -157,8 +157,12 @@ if (retryMode !== 'off' && values['retry-max-cost'] === undefined) {
 }
 const retryMaxCostUsd =
   values['retry-max-cost'] !== undefined ? Number(values['retry-max-cost']) : undefined;
-if (retryMaxCostUsd !== undefined && !Number.isFinite(retryMaxCostUsd)) {
-  throw new Error('--retry-max-cost must be a number');
+// Non-negative, not just finite (code review round 1, critical 2): a negative value survived
+// CLI validation into `createBudget`/the outcome's `retry_spend.cap_usd` (`z.number().nonnegative()`
+// in `./lib/data-review/outcome.ts`), which crashed `outcomeSchema.parse` AFTER the attempt loop
+// had already committed and pushed. AC5's "retry budget of 0" must still pass.
+if (retryMaxCostUsd !== undefined && (!Number.isFinite(retryMaxCostUsd) || retryMaxCostUsd < 0)) {
+  throw new Error('--retry-max-cost must be a non-negative number');
 }
 const maxRetries =
   values['max-retries'] !== undefined ? Number(values['max-retries']) : DEFAULT_MAX_RETRIES;

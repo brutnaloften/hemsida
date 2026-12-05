@@ -366,7 +366,15 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
 
       // Re-grounding (epic hemsida-rbfg, design R-4/R-2v): round 1 only, and only past this point —
       // `decideOutcome` already ran above for THIS round, so an escalate/merge round never reaches
-      // here and never spends a single relabel/reasoning call (AC4).
+      // here and never spends a single relabel/reasoning call (AC4). Code review round 1 (PR #350,
+      // important 4): this `round === 1` check is defense-in-depth, not reachable in practice — an
+      // accepted candidate's id joins `everDefensibleIds` below the moment it is accepted, and
+      // `decideOutcome`'s own "regressed" rule hard-escalates any later flag on a tracked id, so a
+      // round 2+ loop iteration genuinely cannot reach `revert_and_continue` with retry-eligible
+      // content (see `./apply-retry.test.ts`'s "retries never recur past round 1" test, which
+      // proves that safety net rather than this literal line). Kept anyway: it is cheap, and it is
+      // the one thing standing between a future change to that OTHER safety net and a round 2+
+      // re-grounding attempt this design never intended.
       if (round === 1 && retryMode !== 'off') {
         const integration = await runRetryIntegration({
           root: opts.root,
@@ -563,6 +571,34 @@ function categoriesOf(findings: readonly { category: string }[]): string[] {
   return [...new Set(findings.map((f) => f.category))];
 }
 
+/** `RetriedFile`/`RevertedRetryResult` reasons whose text is NOT a short, bounded phrase from
+ * `./retry.ts`'s own fixed vocabulary (e.g. `'retry budget exhausted'`, a reviewer finding's own
+ * `detail` via `leadReviewReason`) but instead interpolates arbitrary external text — a relabel
+ * judge's own `err.message`, or a nested `buildCandidate` failure reason. Code review round 1,
+ * important 3 (minor): "relabel error: <message>" ended up verbatim in `verdict-history.json`,
+ * which is permanent provenance a human may read later, not a debug log. Collapsed to one generic,
+ * stable phrase instead; the raw text is still visible in the tool's own `log(...)` output. */
+function sanitizeRetryStatus(reason: string): string {
+  if (
+    reason.startsWith('relabel error:') ||
+    reason.startsWith('candidate build failed:') ||
+    reason.startsWith('blind review was unjudged:') ||
+    reason.startsWith('internal error') ||
+    reason.includes('(internal error)')
+  ) {
+    return 're-grounding attempt failed (internal error)';
+  }
+  return reason;
+}
+
+/** The retry-attempt status note appended to a reverted-after-retry item's original reason (code
+ * review round 1, important 3): names how many attempts ran, or omits that clause entirely when
+ * the file was never actually attempted (budget exhausted before attempt 1, `r.attempts === 0`). */
+function retryStatusNote(r: { attempts: number; reason: string }): string {
+  const status = sanitizeRetryStatus(r.reason);
+  return r.attempts > 0 ? `retried ${r.attempts} time(s), still rejected: ${status}` : status;
+}
+
 /**
  * Round-1-only re-grounding integration (epic hemsida-rbfg, design R-3/R-4/R-5): partitions
  * `decision.revert` into retry-eligible and not (`./policy.ts`'s `planRetries`), runs the attempt
@@ -646,7 +682,15 @@ async function runRetryIntegration(opts: RetryIntegrationOptions): Promise<Retry
         minConfidence: opts.minConfidence,
         log: opts.log,
       });
-      retrySpend = retryBudget.summary();
+      // `outcome.ts`'s `retry_spend` is a `z.strictObject({cap_usd, spent_usd})` — `summary()`
+      // (`../run-budget.ts`) also returns `remaining_usd`/`entries`, which `outcomeSchema.parse`
+      // rejects with `unrecognized_keys`. Code review round 1, critical 1: every shadow/on run
+      // that reached the attempt loop crashed on that `.parse` call in the CLI, AFTER the commit
+      // (and push) this loop makes further down had already happened. Stripped to the documented
+      // shape here rather than widening the schema: `remaining_usd`/`entries` are not meant to be
+      // surfaced in the outcome JSON.
+      const fullSummary = retryBudget.summary();
+      retrySpend = { cap_usd: fullSummary.cap_usd, spent_usd: fullSummary.spent_usd };
     }
   }
 
@@ -671,6 +715,9 @@ async function runRetryIntegration(opts: RetryIntegrationOptions): Promise<Retry
           dropped: [],
           spend_usd: r.spend_usd,
           applied: false,
+          // Minor (b), code review round 1: a shadow-mode report could not say WHY a retry
+          // failed, only that it did. Sanitized the same way the revert reason appended below is.
+          reason: sanitizeRetryStatus(r.reason),
         },
   );
 
@@ -683,15 +730,19 @@ async function runRetryIntegration(opts: RetryIntegrationOptions): Promise<Retry
     ...revertNow,
     ...revertedFromRetry.map((r) => {
       const original = retry.find((i) => i.id === r.id)!;
-      const reason =
-        r.attempts > 0
-          ? `${r.reason} (after ${r.attempts} failed re-grounding attempt(s))`
-          : r.reason;
       return {
         id: original.id,
         path: original.path,
         categories: original.categories,
-        reason,
+        // Code review round 1, important 3: this used to REPLACE `original.reason` (the real,
+        // specific reason this file was flagged for revert in the first place — "never a generic
+        // reason", `./policy.ts`'s own `leadReason`) with only the retry loop's status, so the
+        // commit body, the `reviewer_revert` history entry and `outcome.reverted[].reason` all lost
+        // why the file was ever flagged, keeping only "re-grounding also failed". The design (bead
+        // hemsida-rbfg.6) asks for today's original reason with an attempt note APPENDED, not
+        // replaced. `sanitizeRetryStatus` keeps a raw internal error (e.g. a relabel judge's own
+        // `err.message`) out of `verdict-history.json`, which is permanent provenance, not a log.
+        reason: `${original.reason} (${retryStatusNote(r)})`,
         retry_attempts: r.attempts,
       };
     }),

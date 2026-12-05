@@ -753,6 +753,39 @@ describe('review-data-pr.ts --apply', () => {
     expect(headSha(root)).toBe(prHeadSha);
   });
 
+  it('refuses a negative --retry-max-cost before any judge is built (code review round 1, critical 2)', () => {
+    // A negative cap used to survive CLI validation (only `Number.isFinite` was checked) into
+    // `createBudget`/the outcome's `retry_spend.cap_usd` (`z.number().nonnegative()`), which only
+    // failed `outcomeSchema.parse` AFTER `runApplyLoop` had already committed and pushed. This
+    // must now fail fast, exactly like the other budget-flag checks above.
+    const root = setupOneFlagged();
+    const prHeadSha = headSha(root);
+    const result = run([
+      '--base-ref',
+      'base',
+      '--head-ref',
+      'HEAD',
+      '--judge',
+      'fake',
+      '--max-cost',
+      '5',
+      '--root',
+      root,
+      '--apply',
+      '--pr-head-sha',
+      prHeadSha,
+      '--no-push',
+      '--retry-mode',
+      'on',
+      // Node's `parseArgs` treats a separate `-1` token as ambiguous (looks like another flag);
+      // `--opt=value` is the documented way to pass a value starting with `-`.
+      '--retry-max-cost=-1',
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/--retry-max-cost must be a non-negative number/);
+    expect(headSha(root)).toBe(prHeadSha); // refused before anything ran, no commit/push
+  });
+
   it('refuses --relabel-model equal to --model (re-grounding independence, AC7)', () => {
     const root = setupOneFlagged();
     const prHeadSha = headSha(root);

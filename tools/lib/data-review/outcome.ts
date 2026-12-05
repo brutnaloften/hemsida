@@ -60,12 +60,23 @@ export const retriedFileSchema = z.strictObject({
   outcome: z.enum(['accepted', 'reverted']),
   attempts: z.number().int().nonnegative(),
   original_categories: z.array(z.string()),
-  /** Designation of every document the accepted candidate dropped relative to head, or (for a
-   * `reverted` entry) of the last attempt's own drops, when any attempt got that far. Empty, never
-   * omitted, when nothing was ever dropped. */
+  /** Designation of every document the accepted candidate dropped relative to head. Always `[]`
+   * for a `reverted` entry: `./retry.ts`'s `RevertedRetryResult` never carries the last attempt's
+   * own candidate (there is nothing accepted to report a drop list FOR), so there is nothing to
+   * surface here even when an attempt got as far as building one. Code review round 1 (PR #350,
+   * minor a): this used to claim otherwise; fixed the doc rather than the behaviour, since
+   * threading the last failed attempt's own drops through would need `RevertedRetryResult` to
+   * carry its candidate too, which nothing else needs. */
   dropped: z.array(z.string()),
   spend_usd: z.number().nonnegative(),
   applied: z.boolean(),
+  /** Why this retry ended the way it did (`./retry.ts`'s `RetryResult.reason`/the pre-attempt
+   * `'retry budget exhausted'` short-circuit for an `outcome: 'reverted'` entry), sanitized the
+   * same way `./apply.ts`'s `sanitizeRetryStatus` keeps raw internal-error text out of
+   * `verdict-history.json` — so a shadow-mode PR comment can say WHY a would-be re-grounding
+   * failed, not just that it did (code review round 1, minor b). Absent for an `accepted` entry
+   * (there is nothing to explain; the commit message/history entry already say what was dropped). */
+  reason: z.string().min(1).optional(),
 });
 export type RetriedFile = z.infer<typeof retriedFileSchema>;
 

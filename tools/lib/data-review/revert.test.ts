@@ -844,6 +844,70 @@ describe('applyReviewChanges', () => {
     expect(revertEntry.source).toBe('reviewer_revert');
   });
 
+  // Code review round 1, important 5: `fixUpReasoningPending` itself is unit-tested (see
+  // `describe('fixUpReasoningPending — regroundedIds ...')` below), but its own CALL SITE inside
+  // `applyReviewChanges` (passing `opts.regrounded.map((r) => r.id)`, not `[]`) was not — the
+  // reviewer confirmed by swapping that argument for `[]` and finding every test still passed.
+  // This drives `applyReviewChanges` end to end with a REAL `reasoning-pending.json` holding both
+  // the regrounded and the reverted id, so a regression at the call site (not just the helper)
+  // would be caught.
+  it('drops the regrounded id from reasoning-pending.json unconditionally, in the same commit (AC2)', () => {
+    const root = setup();
+    // Neither id is pending on `base` (no such file there at all — `stringArrayAt` reads `[]`),
+    // so the plain-revert rule (`!baseIds.has(id)`) would drop BOTH ids whether or not the
+    // regrounded id is actually passed through — that part alone would not catch the reviewer's
+    // repro (swapping `opts.regrounded.map((r) => r.id)` for `[]`). What DOES catch it:
+    // `val2026-retry` is never in `reverts` at all (it is in `regrounded`), so ONLY the
+    // (unconditional) regrounded-id rule can drop it; with the bug it would stay pending.
+    write(root, 'src/data/2026-2030/reasoning-pending.json', ['val2026-retry', 'val2026-revert']);
+
+    const headBefore = JSON.parse(
+      readFileSync(join(root, 'src/data/2026-2030/promises/val2026-retry.json'), 'utf8'),
+    ) as PromiseRecord;
+    const candidateRecord = promiseSchema.parse(
+      promise({
+        id: 'val2026-retry',
+        verdict: { value: 'unassessed', reasoning: 'Omprövad motivering.', date: '2026-12-05' },
+        evidence: [],
+      }),
+    ) as PromiseRecord;
+
+    const result = applyReviewChanges({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      reverts: [
+        item({
+          id: 'val2026-revert',
+          path: 'src/data/2026-2030/promises/val2026-revert.json',
+          reason: 'not a real decision',
+        }),
+      ],
+      regrounded: [
+        {
+          id: 'val2026-retry',
+          path: 'src/data/2026-2030/promises/val2026-retry.json',
+          attempt: 1,
+          record: candidateRecord,
+          head: headBefore,
+          dropped: [],
+          originalFindings: [{ category: 'unit_error', severity: 'hard', detail: 'x' }],
+        },
+      ],
+    });
+
+    expect(result.committedPaths).toContain('src/data/2026-2030/reasoning-pending.json');
+    const pending = JSON.parse(
+      readFileSync(join(root, 'src/data/2026-2030/reasoning-pending.json'), 'utf8'),
+    );
+    // Both ids are dropped: `val2026-revert` via the plain-revert rule (absent from `base`,
+    // `revertFiles`' own existing behaviour), `val2026-retry` via the regrounded-id rule — the
+    // one `applyReviewChanges` must actually pass `opts.regrounded`'s ids into for this to hold.
+    expect(pending).toEqual([]);
+  });
+
   it('works with an empty revert list (every retry-eligible file accepted)', () => {
     const root = setup();
     const headBefore = JSON.parse(

@@ -268,116 +268,35 @@ export function rejectedPairsFromDiff(
     }));
 }
 
+/**
+ * Plain revert of `items` — no re-grounding candidate is ever written. Code review round 1
+ * (hemsida-rbfg.6 PR #350, minor 6) found this duplicated ~80 lines of `applyReviewChanges`'s own
+ * restore/history/staging-guard/commit body, which risked a future fix landing on only one of the
+ * two copies; this is now a thin wrapper around `applyReviewChanges` with `regrounded: []`, which
+ * is behaviour-identical to the duplicated version (`buildReviewChangesCommitMessage` itself falls
+ * back to `buildRevertCommitMessage` whenever `regrounded` is empty, and an empty `regrounded`
+ * contributes no extra write/history-entry/staged-path anywhere in that function) — this is exactly
+ * how `--retry-mode off`/`shadow` reach `applyReviewChanges`'s shared code today without ever
+ * writing a candidate (AC1/AC3).
+ */
 export function revertFiles(opts: RevertOptions): RevertResult {
   if (opts.items.length === 0) {
     throw new Error('revertFiles: items must be non-empty — nothing to revert');
   }
-  // Refuse to run with anything already staged: the commit this function makes must contain
-  // EXACTLY the revert plan's own paths plus (conditionally) `reasoning-pending.json`, and `git
-  // add -- <stagePaths>` below cannot un-stage something a caller (or a stray leftover from an
-  // earlier failed run) already staged before this ran.
-  const preExistingStaged = parseNameList(gitAt(opts.root, 'diff', '--cached', '--name-only'));
-  if (preExistingStaged.length > 0) {
-    throw new Error(
-      `revertFiles: refusing to run with ${preExistingStaged.length} already-staged path(s): ` +
-        `${preExistingStaged.join(', ')} — commit or unstage them first`,
-    );
-  }
-
-  const runFmt = opts.runFmt ?? true;
-  const paths = [...new Set(opts.items.map((item) => item.path))];
-  const restoredPaths: string[] = [];
-
-  // Capture each item's pre-revert (head) and base content BEFORE any `git checkout`/`rm` below
-  // overwrites the working tree, so the verdict-history entries built further down can diff the
-  // two (hemsida-bss6.9 AC1): which (promise, dok_id) pairs this revert rejects.
-  const headByPath = new Map(paths.map((path) => [path, promiseOnDisk(opts.root, path)]));
-  const baseByPath = new Map(
-    paths.map((path) => [path, promiseAtRef(opts.root, opts.baseRef, path)]),
-  );
-
-  for (const path of paths) {
-    if (existsAtRef(opts.root, opts.baseRef, path)) {
-      gitAt(opts.root, 'checkout', opts.baseRef, '--', path);
-      restoredPaths.push(path);
-    } else {
-      // `baseRef` never had this path: the pipeline only ever edits existing promise files, so a
-      // file reaching this plan with no base content is itself always a preflight hard finding
-      // ("NEW promise file") — restoring it to "base content" means removing it entirely, not
-      // leaving a stray file no base ref ever had. `git rm -f` already stages the removal, so this
-      // path is deliberately left out of `restoredPaths` (a later `git add` on an already-removed
-      // path fails with "pathspec did not match").
-      gitAt(opts.root, 'rm', '-f', '--', path);
-    }
-    const diff = gitAt(opts.root, 'diff', opts.baseRef, '--', path);
-    if (diff !== '') {
-      throw new Error(
-        `revertFiles: ${path} is not byte-identical to ${opts.baseRef} after being restored`,
-      );
-    }
-  }
-
-  const pendingPath = `src/data/${opts.term}/reasoning-pending.json`;
-  const pendingChanged = fixUpReasoningPending(
-    opts.root,
-    opts.baseRef,
-    opts.term,
-    opts.items.map((item) => item.id),
-  );
-  // Verdict history (hemsida-bss6.9 AC1): one entry per reverted item, recording the promise id,
-  // every (promise, dok_id) pair the revert rejects, the reason/categories already in the revert
-  // plan, the PR number (when known) and today's date. Always appended, even when `rejectedPairs`
-  // is empty (a revert can be about the verdict/reasoning alone, with no new evidence pair to
-  // reject) — AC1 only requires recording WHAT was rejected, which can legitimately be "nothing
-  // beyond the verdict transition itself".
-  const today = opts.today ?? new Date().toISOString().slice(0, 10);
-  const decidedStatusOf = (dokId: string, kind: string): boolean | undefined =>
-    opts.decidedByDokId?.get(dokId) ?? cachedBetDecidedStatus(opts.root, kind, dokId);
-  const historyEntries: VerdictHistoryEntry[] = opts.items.map((item) => {
-    const head = headByPath.get(item.path);
-    const base = baseByPath.get(item.path);
-    return buildReviewerRevertEntry({
-      id: item.id,
-      date: today,
-      fromVerdict: head?.verdict.value,
-      toVerdict: base?.verdict.value,
-      rejectedPairs: rejectedPairsFromDiff(base, head, decidedStatusOf),
-      reason: item.reason,
-      categories: item.categories,
-      prNumber: opts.prNumber,
-    });
+  return applyReviewChanges({
+    root: opts.root,
+    baseRef: opts.baseRef,
+    term: opts.term,
+    reverts: opts.items,
+    regrounded: [],
+    push: opts.push,
+    remote: opts.remote,
+    branch: opts.branch,
+    runFmt: opts.runFmt,
+    prNumber: opts.prNumber,
+    today: opts.today,
+    decidedByDokId: opts.decidedByDokId,
   });
-  appendVerdictHistoryEntries(opts.root, opts.term, historyEntries);
-  const historyPath = verdictHistoryRelPath(opts.term);
-
-  if (pendingChanged && runFmt) {
-    execFileSync('pnpm', ['fmt', '--', pendingPath], { cwd: opts.root, stdio: 'inherit' });
-  }
-  if (runFmt) {
-    execFileSync('pnpm', ['fmt', '--', historyPath], { cwd: opts.root, stdio: 'inherit' });
-  }
-
-  const stagePaths = [...restoredPaths, ...(pendingChanged ? [pendingPath] : []), historyPath];
-  if (stagePaths.length > 0) gitAt(opts.root, 'add', '--', ...stagePaths);
-  const stagedPaths = parseNameList(gitAt(opts.root, 'diff', '--cached', '--name-only'));
-  // Re-run the SAME allow-list the pipeline itself enforces before its own commit (design D-7: "the
-  // diff contains a path outside the pipeline allow-list" is an escalation condition in its own
-  // right) — on exactly what is staged, never on `items`'s own paths, so a bug in this function
-  // that staged something extra is caught here rather than silently committed.
-  assertStagingGuard(stagedPaths);
-
-  const message = buildRevertCommitMessage(opts.items);
-  gitAt(opts.root, 'commit', '-m', message);
-  const commitSha = gitAt(opts.root, 'rev-parse', 'HEAD');
-
-  let pushed = false;
-  if (opts.push !== false) {
-    const branch = opts.branch ?? gitAt(opts.root, 'rev-parse', '--abbrev-ref', 'HEAD');
-    gitAt(opts.root, 'push', opts.remote ?? 'origin', branch);
-    pushed = true;
-  }
-
-  return { commitSha, committedPaths: stagedPaths, message, pushed };
 }
 
 // ---- Re-grounding commit (epic hemsida-rbfg, design R-4/R-6c): one commit that writes every ------
