@@ -4,15 +4,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  applyReviewChanges,
   buildRevertCommitMessage,
+  buildReviewChangesCommitMessage,
   cachedBetDecidedStatus,
   fixUpReasoningPending,
   rejectedPairsFromDiff,
   revertFiles,
+  type AcceptedRetryForCommit,
 } from './revert.ts';
-import { verdictHistoryFileSchema } from './history.ts';
+import { loadVerdictHistory, verdictHistoryFileSchema } from './history.ts';
 import type { RevertPlanItem } from './policy.ts';
-import type { PromiseRecord } from '../schema.ts';
+import { promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
 
 const tmpDirs: string[] = [];
 afterEach(() => {
@@ -645,5 +648,281 @@ describe('rejectedPairsFromDiff', () => {
 
   it('returns an empty list when head is undefined (no on-disk content to diff)', () => {
     expect(rejectedPairsFromDiff(undefined, undefined, () => undefined)).toEqual([]);
+  });
+});
+
+// ---- applyReviewChanges (epic hemsida-rbfg, design R-4/R-6, hemsida-rbfg.6) --------------------
+
+function riksdagEvidence(e: {
+  kind: string;
+  dok_id: string;
+  designation: string;
+  relevance?: 'full' | 'partial' | 'contradicts';
+}): Evidence {
+  return {
+    kind: e.kind,
+    dok_id: e.dok_id,
+    designation: e.designation,
+    title: `Titel för ${e.dok_id}`,
+    date: '2026-10-01',
+    url: `https://data.riksdagen.se/dokument/${e.dok_id}.html`,
+    relevance: e.relevance ?? 'full',
+    note: null,
+  } as Evidence;
+}
+
+describe('buildReviewChangesCommitMessage', () => {
+  it('falls back to buildRevertCommitMessage byte-for-byte when nothing was re-grounded (AC1/AC3)', () => {
+    const reverts = [item({ id: 'a', path: 'p/a.json', reason: 'bad' })];
+    expect(buildReviewChangesCommitMessage(reverts, [])).toBe(buildRevertCommitMessage(reverts));
+  });
+
+  it('names both counts and lists dropped designations when something was re-grounded', () => {
+    const head = promiseSchema.parse(
+      promise({
+        id: 'val2026-retry',
+        evidence: [riksdagEvidence({ kind: 'prop', dok_id: 'P1', designation: 'Prop. 1' })],
+      }),
+    ) as PromiseRecord;
+    const candidate: AcceptedRetryForCommit = {
+      id: 'val2026-retry',
+      path: 'src/data/2026-2030/promises/val2026-retry.json',
+      attempt: 2,
+      record: head,
+      head,
+      dropped: [{ dok_id: 'P1', designation: 'Prop. 1', reason: 'quote not found' }],
+      originalFindings: [{ category: 'evidence_mismatch', severity: 'hard', detail: 'bad prop' }],
+    };
+    const msg = buildReviewChangesCommitMessage(
+      [item({ id: 'b', path: 'p/b.json', reason: 'also bad' })],
+      [candidate],
+    );
+    expect(msg).toMatch(/^fix\(data\): re-ground 1 and revert 1 promotion from/);
+    expect(msg).toContain(
+      '- val2026-retry re-grounded (attempt 2) [evidence_mismatch]: dropped Prop. 1',
+    );
+    expect(msg).toContain('- b [unit_error]: also bad');
+    expect(msg).not.toMatch(/hemsida-/i);
+  });
+
+  it('reports "dropped nothing" when a candidate kept every document', () => {
+    const head = promiseSchema.parse(promise({ id: 'val2026-retry' })) as PromiseRecord;
+    const candidate: AcceptedRetryForCommit = {
+      id: 'val2026-retry',
+      path: 'src/data/2026-2030/promises/val2026-retry.json',
+      attempt: 1,
+      record: head,
+      head,
+      dropped: [],
+      originalFindings: [{ category: 'unit_error', severity: 'hard', detail: 'x' }],
+    };
+    const msg = buildReviewChangesCommitMessage([], [candidate]);
+    expect(msg).toContain('dropped nothing');
+  });
+});
+
+describe('applyReviewChanges', () => {
+  function setup(): string {
+    const root = initRepo();
+    write(
+      root,
+      'src/data/2026-2030/promises/val2026-retry.json',
+      promise({
+        id: 'val2026-retry',
+        verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01' },
+      }),
+    );
+    write(
+      root,
+      'src/data/2026-2030/promises/val2026-revert.json',
+      promise({
+        id: 'val2026-revert',
+        verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01' },
+      }),
+    );
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+
+    write(
+      root,
+      'src/data/2026-2030/promises/val2026-retry.json',
+      promise({
+        id: 'val2026-retry',
+        verdict: { value: 'fulfilled', reasoning: 'Head reasoning.', date: '2026-11-01' },
+        evidence: [riksdagEvidence({ kind: 'prop', dok_id: 'P1', designation: 'Prop. 1' })],
+      }),
+    );
+    write(
+      root,
+      'src/data/2026-2030/promises/val2026-revert.json',
+      promise({
+        id: 'val2026-revert',
+        verdict: { value: 'in_progress', reasoning: 'Something.', date: '2026-11-01' },
+      }),
+    );
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'head');
+    return root;
+  }
+
+  it('writes the accepted candidate and reverts the other file in exactly ONE commit', () => {
+    const root = setup();
+    const headBefore = JSON.parse(
+      readFileSync(join(root, 'src/data/2026-2030/promises/val2026-retry.json'), 'utf8'),
+    ) as PromiseRecord;
+    const candidateRecord = promiseSchema.parse(
+      promise({
+        id: 'val2026-retry',
+        verdict: { value: 'unassessed', reasoning: 'Omprövad motivering.', date: '2026-12-05' },
+        evidence: [],
+      }),
+    ) as PromiseRecord;
+
+    const commitCountBefore = git(root, 'rev-list', '--count', 'HEAD').trim();
+    const result = applyReviewChanges({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      reverts: [
+        item({
+          id: 'val2026-revert',
+          path: 'src/data/2026-2030/promises/val2026-revert.json',
+          reason: 'not a real decision',
+        }),
+      ],
+      regrounded: [
+        {
+          id: 'val2026-retry',
+          path: 'src/data/2026-2030/promises/val2026-retry.json',
+          attempt: 1,
+          record: candidateRecord,
+          head: headBefore,
+          dropped: [{ dok_id: 'P1', designation: 'Prop. 1', reason: 'quote not found' }],
+          originalFindings: [
+            { category: 'evidence_mismatch', severity: 'hard', detail: 'bad prop' },
+          ],
+        },
+      ],
+    });
+
+    const commitCountAfter = git(root, 'rev-list', '--count', 'HEAD').trim();
+    expect(Number(commitCountAfter) - Number(commitCountBefore)).toBe(1);
+
+    // The retry candidate was written (not reverted to base).
+    const retryOnDisk = JSON.parse(
+      readFileSync(join(root, 'src/data/2026-2030/promises/val2026-retry.json'), 'utf8'),
+    );
+    expect(retryOnDisk.verdict.value).toBe('unassessed');
+    expect(retryOnDisk.verdict.reasoning).toBe('Omprövad motivering.');
+
+    // The other file was reverted byte-identical to base.
+    expect(git(root, 'diff', 'base', '--', 'src/data/2026-2030/promises/val2026-revert.json')).toBe(
+      '',
+    );
+
+    expect(result.committedPaths.sort()).toEqual(
+      [
+        'src/data/2026-2030/promises/val2026-retry.json',
+        'src/data/2026-2030/promises/val2026-revert.json',
+        'src/data/2026-2030/verdict-history.json',
+      ].sort(),
+    );
+    expect(result.message).toMatch(/^fix\(data\): re-ground 1 and revert 1 promotion from/);
+
+    const history = loadVerdictHistory(root, '2026-2030');
+    expect(history.entries).toHaveLength(2);
+    const retryEntry = history.entries.find((e) => e.id === 'val2026-retry')!;
+    expect(retryEntry.source).toBe('reviewer_retry');
+    expect(retryEntry.head_verdict).toBe('fulfilled');
+    expect(retryEntry.rejected_pairs).toEqual([
+      { dok_id: 'P1', designation: 'Prop. 1', decided_at_rejection: undefined },
+    ]);
+    const revertEntry = history.entries.find((e) => e.id === 'val2026-revert')!;
+    expect(revertEntry.source).toBe('reviewer_revert');
+  });
+
+  it('works with an empty revert list (every retry-eligible file accepted)', () => {
+    const root = setup();
+    const headBefore = JSON.parse(
+      readFileSync(join(root, 'src/data/2026-2030/promises/val2026-retry.json'), 'utf8'),
+    ) as PromiseRecord;
+    const candidateRecord = promiseSchema.parse(
+      promise({
+        id: 'val2026-retry',
+        verdict: { value: 'unassessed', reasoning: 'x', date: '2026-12-05' },
+      }),
+    ) as PromiseRecord;
+    // Also restore `val2026-revert` to base first so the working tree stays clean for this
+    // deliberately revert-free call (this test only exercises `regrounded`, not `reverts`).
+    git(root, 'checkout', 'base', '--', 'src/data/2026-2030/promises/val2026-revert.json');
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'restore revert file to base for this test');
+
+    const result = applyReviewChanges({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      reverts: [],
+      regrounded: [
+        {
+          id: 'val2026-retry',
+          path: 'src/data/2026-2030/promises/val2026-retry.json',
+          attempt: 1,
+          record: candidateRecord,
+          head: headBefore,
+          dropped: [],
+          originalFindings: [{ category: 'unit_error', severity: 'hard', detail: 'x' }],
+        },
+      ],
+    });
+    expect(result.committedPaths).toContain('src/data/2026-2030/promises/val2026-retry.json');
+    expect(result.message).toMatch(/^fix\(data\): re-ground 1 and revert 0 promotions from/);
+  });
+
+  it('throws with nothing to revert or re-ground', () => {
+    const root = setup();
+    expect(() =>
+      applyReviewChanges({
+        root,
+        baseRef: 'base',
+        term: '2026-2030',
+        push: false,
+        runFmt: false,
+        reverts: [],
+        regrounded: [],
+      }),
+    ).toThrow(/nothing to revert or re-ground/);
+  });
+});
+
+describe('fixUpReasoningPending — regroundedIds (design: "drop the id, its reasoning is fresh model text")', () => {
+  it('drops a re-grounded id unconditionally, even when it was already pending on base', () => {
+    const root = initRepo();
+    write(root, 'src/data/2026-2030/reasoning-pending.json', ['val2026-retry']);
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+
+    const changed = fixUpReasoningPending(root, 'base', '2026-2030', [], ['val2026-retry']);
+    expect(changed).toBe(true);
+    const pending = JSON.parse(
+      readFileSync(join(root, 'src/data/2026-2030/reasoning-pending.json'), 'utf8'),
+    );
+    expect(pending).toEqual([]);
+  });
+
+  it('leaves the file untouched when neither reverted nor regrounded ids match (AC1 byte-for-byte)', () => {
+    const root = initRepo();
+    write(root, 'src/data/2026-2030/reasoning-pending.json', ['other-id']);
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+
+    expect(fixUpReasoningPending(root, 'base', '2026-2030', ['val2026-retry'], [])).toBe(false);
   });
 });

@@ -90,6 +90,12 @@ export interface RevertPlanItem {
   /** One-line reason for the revert commit body: the first `hard` finding's detail, falling back
    * to the first finding of any severity. Never a generic "per review" (AGENTS.md). */
   reason: string;
+  /** Epic hemsida-rbfg, design R-6b: set by `./apply.ts`'s retry integration once an item has gone
+   * through the re-grounding attempt loop and still ended up reverted, so `./revert.ts` can record
+   * it on the `reviewer_revert` history entry. Never set by `decideOutcome`/`toRevertPlanItem`
+   * itself (a plain first-pass revert plan item never carries this field at all), and never read by
+   * `planRetries`. */
+  retry_attempts?: number;
 }
 
 export interface DecideOutcomeResult {

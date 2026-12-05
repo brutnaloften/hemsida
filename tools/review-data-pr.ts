@@ -67,7 +67,16 @@ import { DEFAULT_REVIEW_MODEL, estimateReviewCostUsd, judgeFor } from './lib/dat
 import { buildReviewSystemPrompt, loadVerdictRules } from './lib/data-review/prompt.ts';
 import { prepareReviewFiles, runReview } from './lib/data-review/run.ts';
 import { assertHeadMatches, runApplyLoop } from './lib/data-review/apply.ts';
-import { outcomeSchema, renderOutcomeMarkdown } from './lib/data-review/outcome.ts';
+import {
+  outcomeSchema,
+  renderOutcomeMarkdown,
+  RETRY_MODES,
+  type RetryMode,
+} from './lib/data-review/outcome.ts';
+import { DEFAULT_MAX_RETRIES } from './lib/data-review/retry.ts';
+import { DEFAULT_RELABEL_MODEL, relabelJudgeFor } from './lib/data-review/retry-judge.ts';
+import { createRelabelFileCache, defaultRelabelCacheDir } from './lib/data-review/retry-cache.ts';
+import { createReasoningJudge } from './lib/write-reasoning.ts';
 import {
   renderReviewMarkdown,
   reviewRunReportSchema,
@@ -100,6 +109,11 @@ const { values } = parseArgs({
     'outcome-markdown-out': { type: 'string' },
     'pr-body-file': { type: 'string' },
     'pr-number': { type: 'string' },
+    'retry-mode': { type: 'string', default: 'off' },
+    'max-retries': { type: 'string' },
+    'retry-max-cost': { type: 'string' },
+    'relabel-model': { type: 'string', default: DEFAULT_RELABEL_MODEL },
+    'reasoning-model': { type: 'string', default: DEFAULT_RELABEL_MODEL },
   },
 });
 
@@ -130,6 +144,34 @@ if (!dryRun && values['max-cost'] === undefined) {
 const maxCostUsd = values['max-cost'] !== undefined ? Number(values['max-cost']) : undefined;
 if (maxCostUsd !== undefined && (!Number.isFinite(maxCostUsd) || maxCostUsd <= 0)) {
   throw new Error('--max-cost must be a positive number');
+}
+
+// Re-grounding (epic hemsida-rbfg, design R-7): validated up front, before any judge is
+// constructed or any review spend happens — same "fail fast" rule `--max-cost` already follows.
+const retryMode = values['retry-mode']! as RetryMode;
+if (!RETRY_MODES.includes(retryMode)) {
+  throw new Error(`--retry-mode must be one of ${RETRY_MODES.join(', ')}, got '${retryMode}'`);
+}
+if (retryMode !== 'off' && values['retry-max-cost'] === undefined) {
+  throw new Error("review-data-pr.ts: --retry-max-cost is required when --retry-mode is not 'off'");
+}
+const retryMaxCostUsd =
+  values['retry-max-cost'] !== undefined ? Number(values['retry-max-cost']) : undefined;
+if (retryMaxCostUsd !== undefined && !Number.isFinite(retryMaxCostUsd)) {
+  throw new Error('--retry-max-cost must be a number');
+}
+const maxRetries =
+  values['max-retries'] !== undefined ? Number(values['max-retries']) : DEFAULT_MAX_RETRIES;
+if (!Number.isInteger(maxRetries) || maxRetries < 1) {
+  throw new Error('--max-retries must be a positive integer');
+}
+const relabelModel = values['relabel-model']!;
+const reasoningModel = values['reasoning-model']!;
+// `createRelabelJudge` (via `relabelJudgeFor`) already refuses `relabelModel === model`
+// (canonicalized) as part of re-grounding independence (design R-2vi); checked here too so a
+// non-`off` run refuses before constructing the reviewer's OWN judge either (AC7).
+if (retryMode !== 'off' && !relabelModel.trim()) {
+  throw new Error('--relabel-model must not be empty');
 }
 
 // The verdict rules live in THIS repo's own docs, never at `--root` (a scratch repo under
@@ -183,6 +225,27 @@ if (apply) {
       throw new Error('--pr-number must be a positive integer');
     }
   }
+  // Relabel/reasoning judges (epic hemsida-rbfg): same `--judge` kind as the reviewer and the same
+  // billing gate (`--ci-api-billing`) — `--judge fake` wires the fake relabel/reasoning judges too
+  // (design: "there is no separate --fake flag", see the top doc comment). Never constructed under
+  // `--retry-mode off`, so an `off` run needs no relabel/reasoning credential at all (AC1).
+  const relabelJudge =
+    retryMode !== 'off'
+      ? relabelJudgeFor(judgeKind, relabelModel, model, false, process.env, {
+          ciApiBilling: values['ci-api-billing']!,
+        })
+      : undefined;
+  const reasoningJudge =
+    retryMode !== 'off'
+      ? createReasoningJudge(judgeKind, reasoningModel, process.env, {
+          ciApiBilling: values['ci-api-billing']!,
+        })
+      : undefined;
+  const relabelCache =
+    retryMode !== 'off' && judgeKind !== 'fake'
+      ? createRelabelFileCache(defaultRelabelCacheDir(root))
+      : undefined;
+
   const outcome = await runApplyLoop({
     root,
     baseRef,
@@ -206,6 +269,14 @@ if (apply) {
     // call) — this tool has no separate `--fake` flag (see the top doc comment), so this reuses the
     // judge kind as the signal instead.
     runFmt: judgeKind !== 'fake',
+    retryMode,
+    retryMaxCostUsd,
+    maxRetries,
+    relabelJudge,
+    relabelModel,
+    relabelCache,
+    reasoningJudge,
+    reasoningModel,
   });
 
   console.log(

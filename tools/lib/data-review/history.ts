@@ -38,15 +38,25 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
 import { writeJsonAtomic } from '../json.ts';
-import { findingCategorySchema, type FindingCategory } from './types.ts';
+import {
+  findingCategorySchema,
+  findingSchema,
+  type Finding,
+  type FindingCategory,
+} from './types.ts';
 
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 
-/** What produced this entry. Only `reviewer_revert` is written today (`./revert.ts`); `pipeline` and
- * `manual` are reserved so a later bead can record a plain pipeline verdict transition or a hand
- * edit in the same store, per the bead's own "reusable beyond this epic" framing, without a schema
- * change. */
-export const HISTORY_ENTRY_SOURCES = ['reviewer_revert', 'pipeline', 'manual'] as const;
+/** What produced this entry. `reviewer_revert` and `reviewer_retry` (epic hemsida-rbfg, design R-6a)
+ * are written by `./revert.ts`; `pipeline` and `manual` are reserved so a later bead can record a
+ * plain pipeline verdict transition or a hand edit in the same store, per the bead's own "reusable
+ * beyond this epic" framing, without a schema change. */
+export const HISTORY_ENTRY_SOURCES = [
+  'reviewer_revert',
+  'reviewer_retry',
+  'pipeline',
+  'manual',
+] as const;
 export const historyEntrySourceSchema = z.enum(HISTORY_ENTRY_SOURCES);
 export type HistoryEntrySource = z.infer<typeof historyEntrySourceSchema>;
 
@@ -82,6 +92,21 @@ export const verdictHistoryEntrySchema = z.strictObject({
    * purposes even once inactive — see this module's own doc comment. Not consulted by
    * `isPairRejected`, which re-evaluates expiry live instead. */
   active: z.boolean(),
+  /** `reviewer_retry` only (epic hemsida-rbfg, design R-6a): the 1-based attempt that was accepted. */
+  attempt: z.number().int().min(1).optional(),
+  /** `reviewer_retry` only: the first pass's own hard findings this retry was re-grounded against
+   * (design R-6a), so a human reading the history later can see what the independent objection was,
+   * not just that a retry happened. */
+  original_findings: z.array(findingSchema).optional(),
+  /** `reviewer_retry` only: what the pipeline run originally proposed for this promise, before any
+   * retry — never equal to `to_verdict` by construction (a retry result identical to head is never
+   * accepted, see `./retry.ts`'s `same_as_head` outcome), so a reader can tell this verdict is a
+   * re-grounded, more conservative revision of head, not an equal first-pass approval (design R-6). */
+  head_verdict: z.string().min(1).optional(),
+  /** `reviewer_revert` only (design R-6b): how many re-grounding attempts ran before this file fell
+   * back to a plain revert, when it was retry-eligible at all. Absent for a file that was never
+   * retry-eligible. */
+  retry_attempts: z.number().int().min(0).optional(),
 });
 export type VerdictHistoryEntry = z.infer<typeof verdictHistoryEntrySchema>;
 
@@ -207,6 +232,9 @@ export function buildReviewerRevertEntry(input: {
   reason: string;
   categories: readonly FindingCategory[];
   prNumber?: number;
+  /** How many re-grounding attempts ran before this revert (design R-6b), when this file was
+   * retry-eligible at all; omit for a file that was never retry-eligible. */
+  retryAttempts?: number;
 }): VerdictHistoryEntry {
   return verdictHistoryEntrySchema.parse({
     id: input.id,
@@ -215,6 +243,45 @@ export function buildReviewerRevertEntry(input: {
     from_verdict: input.fromVerdict,
     to_verdict: input.toVerdict,
     rejected_pairs: input.rejectedPairs,
+    reason: input.reason,
+    categories: [...new Set(input.categories)],
+    pr_number: input.prNumber,
+    active: true,
+    retry_attempts: input.retryAttempts,
+  });
+}
+
+/** Builds one `reviewer_retry` entry (`source: 'reviewer_retry'`, `active: true`) — epic
+ * hemsida-rbfg, design R-6a: a re-grounded, independently-re-reviewed candidate that was ACCEPTED
+ * and committed (`--retry-mode on`), never a candidate that failed and fell back to a plain revert
+ * (`buildReviewerRevertEntry` with `retryAttempts` covers that case). `rejectedPairs` are the
+ * documents this candidate dropped relative to head — the SAME rejection-memory mechanism
+ * `buildReviewerRevertEntry`'s entries already give `isPairRejected`/`blockedDokIds` (which do not
+ * branch on `source`), so a later pipeline run does not re-add a document this retry's blind review
+ * already found unsupportable. */
+export function buildReviewerRetryEntry(input: {
+  id: string;
+  date: string;
+  attempt: number;
+  fromVerdict?: string;
+  toVerdict?: string;
+  headVerdict?: string;
+  rejectedPairs: readonly RejectedPair[];
+  originalFindings: readonly Finding[];
+  reason: string;
+  categories: readonly FindingCategory[];
+  prNumber?: number;
+}): VerdictHistoryEntry {
+  return verdictHistoryEntrySchema.parse({
+    id: input.id,
+    date: input.date,
+    source: 'reviewer_retry',
+    from_verdict: input.fromVerdict,
+    to_verdict: input.toVerdict,
+    head_verdict: input.headVerdict,
+    rejected_pairs: input.rejectedPairs,
+    original_findings: input.originalFindings,
+    attempt: input.attempt,
     reason: input.reason,
     categories: [...new Set(input.categories)],
     pr_number: input.prNumber,

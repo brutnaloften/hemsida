@@ -9,18 +9,50 @@
  * workflow does any of that (hemsida-bss6.5's own scope, see the bead description).
  */
 import { gitAt } from '../pr.ts';
+import { isRiksdagEvidence, type PromiseRecord } from '../schema.ts';
 import { createReviewFileCache, type ReviewCache } from './cache.ts';
-import type { FileJudge } from './judge.ts';
+import type { FileJudge, ReviewConfidence } from './judge.ts';
+import { diffEvidence } from './context.ts';
 import {
   decideOutcome,
+  planRetries,
   DEFAULT_ESCALATE_FRACTION,
   DEFAULT_MAX_ROUNDS,
   isPartialPipelineRunPrBody,
   partialPipelineRunNote,
+  type DecideOutcomeResult,
+  type RevertPlanItem,
 } from './policy.ts';
 import { diffPaths, runReview } from './run.ts';
-import { revertFiles } from './revert.ts';
-import type { Outcome, RevertedFile, RoundSummary } from './outcome.ts';
+import type { ReviewRunReport } from './report.ts';
+import {
+  applyReviewChanges,
+  promiseAtRef,
+  promiseOnDisk,
+  revertFiles,
+  type AcceptedRetryForCommit,
+} from './revert.ts';
+import { loadVerdictHistory } from './history.ts';
+import { loadLinkInstructions } from './retry-prompt.ts';
+import {
+  runRetries,
+  type AcceptedRetryResult,
+  type PreparedRetryFile,
+  type RetryResult,
+  type RevertedRetryResult,
+} from './retry.ts';
+import type { RelabelCache } from './retry-cache.ts';
+import { DEFAULT_RELABEL_MODEL, type RelabelJudge } from './retry-judge.ts';
+import type { ReasoningJudge } from '../write-reasoning.ts';
+import { createBudget } from '../run-budget.ts';
+import {
+  RETRY_MODES,
+  type Outcome,
+  type RetriedFile,
+  type RetryMode,
+  type RevertedFile,
+  type RoundSummary,
+} from './outcome.ts';
 
 export interface ApplyLoopOptions {
   root: string;
@@ -66,6 +98,29 @@ export interface ApplyLoopOptions {
    * CLI passes `false` for `--fake`/a scratch `--root`. */
   runFmt?: boolean;
   log?: (message: string) => void;
+
+  // ---- Re-grounding (epic hemsida-rbfg, design R-4/R-7). All below are unused and may be omitted
+  // when `retryMode` is `'off'` (the default) — a run with `retryMode: 'off'` never imports any of
+  // this, let alone calls it, so AC1's "byte-for-byte today's behaviour" holds by construction. ----
+
+  /** Rollout mode (design R-7). Default `'off'`. */
+  retryMode?: RetryMode;
+  /** The separate retry ledger's cap (design R-5) — required whenever `retryMode !== 'off'` (the
+   * CLI enforces this before any spend; this function throws the same way if a caller skips that
+   * check, see the top of `runApplyLoop`). A `0`/non-positive cap is a valid, deliberate "spend
+   * nothing" setting (AC5): every retry-eligible file reverts for 'retry budget exhausted' without
+   * calling the relabel judge at all, rather than throwing (`../run-budget.ts`'s `createBudget`
+   * itself refuses a non-positive cap, so this is special-cased before ever calling it). */
+  retryMaxCostUsd?: number;
+  /** `./retry.ts`'s `DEFAULT_MAX_RETRIES` when omitted. */
+  maxRetries?: number;
+  acceptConfidence?: ReviewConfidence;
+  minConfidence?: ReviewConfidence;
+  relabelJudge?: RelabelJudge;
+  relabelModel?: string;
+  relabelCache?: RelabelCache;
+  reasoningJudge?: ReasoningJudge;
+  reasoningModel?: string;
 }
 
 /** Throws unless `root`'s current HEAD is exactly `expectedSha` (design: "guards against reviewing
@@ -172,6 +227,20 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
   const escalateFraction = opts.escalateFraction ?? DEFAULT_ESCALATE_FRACTION;
   const cache = opts.cache ?? createReviewFileCache(`${opts.root}/tools/out/data-review-cache`);
   const partialPipelineRun = opts.prBody !== undefined && isPartialPipelineRunPrBody(opts.prBody);
+  const retryMode: RetryMode = opts.retryMode ?? 'off';
+  if (!RETRY_MODES.includes(retryMode)) {
+    throw new Error(
+      `runApplyLoop: invalid retryMode '${retryMode}' (expected one of ${RETRY_MODES.join(', ')})`,
+    );
+  }
+  if (retryMode !== 'off' && opts.retryMaxCostUsd === undefined) {
+    throw new Error("runApplyLoop: retryMaxCostUsd is required when retryMode is not 'off'");
+  }
+  if (retryMode !== 'off' && (!opts.relabelJudge || !opts.reasoningJudge)) {
+    throw new Error(
+      "runApplyLoop: relabelJudge and reasoningJudge are required when retryMode is not 'off'",
+    );
+  }
 
   assertHeadMatches(opts.root, opts.prHeadSha);
   assertCleanWorkingTree(opts.root);
@@ -199,8 +268,15 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
 
   const rounds: RoundSummary[] = [];
   const reverted: RevertedFile[] = [];
+  const retried: RetriedFile[] = [];
+  let retrySpend: { cap_usd: number; spent_usd: number } | undefined;
   const everDefensibleIds = new Set<string>();
   let expectedHeadAtRoundStart = opts.prHeadSha;
+  // Tracks the last commit this loop actually made, independent of `reverted` (epic hemsida-rbfg:
+  // a `retryMode: 'on'` round where EVERY retry-eligible file was accepted leaves `revertSet` — and
+  // therefore `reverted` — empty for that round, even though `applyReviewChanges` still made a real
+  // commit that `final_head_sha` below must report).
+  let lastCommitSha: string | undefined;
   let finalAction: Outcome['action'] = 'escalate';
   let finalReasons: string[] = ['internal error: the --apply loop never reached a final decision'];
 
@@ -284,17 +360,74 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
       }
 
       // revert_and_continue
-      const result = revertFiles({
-        root: opts.root,
-        baseRef: opts.baseRef,
-        term: opts.term ?? inferTermFromRevertPlan(decision.revert),
-        items: decision.revert,
-        push: opts.shadow ? false : opts.push,
-        remote: opts.remote,
-        runFmt: opts.runFmt,
-        prNumber: opts.prNumber,
-      });
-      for (const item of decision.revert) {
+      const term = opts.term ?? inferTermFromRevertPlan(decision.revert);
+      let revertSet: RevertPlanItem[] = decision.revert;
+      let acceptedSet: AcceptedRetryForCommit[] = [];
+
+      // Re-grounding (epic hemsida-rbfg, design R-4/R-2v): round 1 only, and only past this point —
+      // `decideOutcome` already ran above for THIS round, so an escalate/merge round never reaches
+      // here and never spends a single relabel/reasoning call (AC4).
+      if (round === 1 && retryMode !== 'off') {
+        const integration = await runRetryIntegration({
+          root: opts.root,
+          baseRef: opts.baseRef,
+          term,
+          decision,
+          report,
+          retryMode,
+          retryMaxCostUsd: opts.retryMaxCostUsd!,
+          maxRetries: opts.maxRetries,
+          acceptConfidence: opts.acceptConfidence,
+          minConfidence: opts.minConfidence,
+          relabelJudge: opts.relabelJudge,
+          relabelModel: opts.relabelModel,
+          relabelCache: opts.relabelCache,
+          reasoningJudge: opts.reasoningJudge,
+          reasoningModel: opts.reasoningModel,
+          reviewJudge: opts.judge,
+          judgeKind: opts.judgeKind,
+          reviewModel: opts.model,
+          reviewCache: cache,
+          verdictRulesText: opts.rulesText,
+          fetchText: opts.fetchText,
+          log,
+        });
+        retried.push(...integration.retried);
+        if (integration.retrySpend) retrySpend = integration.retrySpend;
+        if (retryMode === 'on') {
+          revertSet = integration.revertSet;
+          acceptedSet = integration.acceptedSet;
+          for (const a of acceptedSet) everDefensibleIds.add(a.id);
+        }
+        // `retryMode === 'shadow'`: `revertSet` stays `decision.revert` — the commit below must be
+        // a pure revert of everything flagged, byte-identical to `retryMode: 'off'` (AC3); only the
+        // reporting above (`retried`/`retrySpend`) differs.
+      }
+
+      const result =
+        round === 1 && retryMode === 'on'
+          ? applyReviewChanges({
+              root: opts.root,
+              baseRef: opts.baseRef,
+              term,
+              reverts: revertSet,
+              regrounded: acceptedSet,
+              push: opts.shadow ? false : opts.push,
+              remote: opts.remote,
+              runFmt: opts.runFmt,
+              prNumber: opts.prNumber,
+            })
+          : revertFiles({
+              root: opts.root,
+              baseRef: opts.baseRef,
+              term,
+              items: revertSet,
+              push: opts.shadow ? false : opts.push,
+              remote: opts.remote,
+              runFmt: opts.runFmt,
+              prNumber: opts.prNumber,
+            });
+      for (const item of revertSet) {
         reverted.push({
           round,
           id: item.id,
@@ -302,9 +435,11 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
           categories: item.categories,
           reason: item.reason,
           commit_sha: result.commitSha,
+          retry_attempts: item.retry_attempts,
         });
       }
       expectedHeadAtRoundStart = result.commitSha;
+      lastCommitSha = result.commitSha;
     }
   } catch (err) {
     // `HEAD` has not moved past the last successfully made commit (a `revertFiles` call only moves
@@ -328,11 +463,7 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
   // caller error (every reasonable default/CLI value is >= 1), not a real loop outcome; this still
   // reports SOMETHING sensible rather than indexing into an empty array.
   const finalHeadSha =
-    reverted.length > 0
-      ? reverted[reverted.length - 1]!.commit_sha
-      : rounds.length > 0
-        ? rounds[rounds.length - 1]!.head_sha
-        : opts.prHeadSha;
+    lastCommitSha ?? (rounds.length > 0 ? rounds[rounds.length - 1]!.head_sha : opts.prHeadSha);
 
   return {
     // NOTE for hemsida-bss6.6: under `shadow: true`, `final_head_sha` is a commit that exists only
@@ -365,6 +496,9 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
     reasons: finalReasons,
     shadow: opts.shadow,
     pipeline_run_partial: partialPipelineRun,
+    retry_mode: retryMode,
+    retried,
+    ...(retrySpend ? { retry_spend: retrySpend } : {}),
   };
 }
 
@@ -380,4 +514,198 @@ function inferTermFromRevertPlan(items: readonly { path: string }[]): string {
     );
   }
   return m[1]!;
+}
+
+// ---- Re-grounding integration (epic hemsida-rbfg, design R-4). --------------------------------
+
+interface RetryIntegrationOptions {
+  root: string;
+  baseRef: string;
+  term: string;
+  decision: DecideOutcomeResult;
+  report: ReviewRunReport;
+  /** Never `'off'` — the caller only invokes this when `retryMode !== 'off'`. */
+  retryMode: RetryMode;
+  retryMaxCostUsd: number;
+  maxRetries?: number;
+  acceptConfidence?: ReviewConfidence;
+  minConfidence?: ReviewConfidence;
+  relabelJudge: RelabelJudge | undefined;
+  relabelModel?: string;
+  relabelCache?: RelabelCache;
+  reasoningJudge: ReasoningJudge | undefined;
+  reasoningModel?: string;
+  reviewJudge: FileJudge;
+  judgeKind: string;
+  reviewModel: string;
+  reviewCache: ReviewCache;
+  verdictRulesText: string;
+  fetchText: (dokId: string) => Promise<string | null>;
+  log: (message: string) => void;
+}
+
+interface RetryIntegrationResult {
+  retried: RetriedFile[];
+  retrySpend?: { cap_usd: number; spent_usd: number };
+  /** Meaningful only when the caller's `retryMode === 'on'`: `revertNow` plus every retry attempt
+   * that still ended up reverted, each with `retry_attempts` set (design R-6b). Under `'shadow'`
+   * the caller ignores this and commits a pure revert of the whole original `decision.revert`
+   * instead (AC3). */
+  revertSet: RevertPlanItem[];
+  /** Meaningful only when `retryMode === 'on'`: every accepted candidate, ready for
+   * `./revert.ts`'s `applyReviewChanges`. Always `[]` under `'shadow'`. */
+  acceptedSet: AcceptedRetryForCommit[];
+}
+
+/** The categories an item/result's own findings cover — used both for a `RetriedFile`'s
+ * `original_categories` and a `reviewer_retry` history entry's `categories`. */
+function categoriesOf(findings: readonly { category: string }[]): string[] {
+  return [...new Set(findings.map((f) => f.category))];
+}
+
+/**
+ * Round-1-only re-grounding integration (epic hemsida-rbfg, design R-3/R-4/R-5): partitions
+ * `decision.revert` into retry-eligible and not (`./policy.ts`'s `planRetries`), runs the attempt
+ * loop (`./retry.ts`'s `runRetries`) under a fresh retry ledger, and reports every outcome —
+ * without writing or committing anything itself (`./apply.ts`'s own caller decides what to commit,
+ * per `retryMode`). A non-positive `retryMaxCostUsd` (AC5: "retry budget of 0") never calls
+ * `createBudget` (which itself refuses a non-positive cap) or the relabel judge at all — every
+ * eligible file reverts for 'retry budget exhausted' with zero spend, exactly as an exhausted real
+ * budget would.
+ */
+async function runRetryIntegration(opts: RetryIntegrationOptions): Promise<RetryIntegrationResult> {
+  const recordsById = new Map<string, { base: PromiseRecord | undefined; head: PromiseRecord }>();
+  for (const item of opts.decision.revert) {
+    const head = promiseOnDisk(opts.root, item.path);
+    if (!head) continue; // Internal error (the file is on disk, head came from this very report).
+    recordsById.set(item.id, { base: promiseAtRef(opts.root, opts.baseRef, item.path), head });
+  }
+
+  const headAddsSfs = (id: string): boolean => {
+    const rec = recordsById.get(id);
+    if (!rec?.base) return false; // No base: `planRetries` already excludes this (base_verdict check).
+    return diffEvidence(rec.base.evidence, rec.head.evidence).added.some(
+      (e) => isRiksdagEvidence(e) && e.kind === 'sfs',
+    );
+  };
+
+  const { retry, revertNow } = planRetries(opts.decision, opts.report, { headAddsSfs });
+
+  const preparedById = new Map<string, PreparedRetryFile>();
+  for (const item of retry) {
+    const rec = recordsById.get(item.id);
+    const fileRow = opts.report.files.find((f) => f.id === item.id);
+    if (!rec?.base || !fileRow) continue; // `runRetries` reports "no prepared base/head" itself.
+    preparedById.set(item.id, {
+      base: rec.base,
+      head: rec.head,
+      path: item.path,
+      term: opts.term,
+      firstPassFindings: fileRow.findings,
+    });
+  }
+
+  let retryResults: RetryResult[] = [];
+  let retrySpend: { cap_usd: number; spent_usd: number } | undefined;
+
+  if (retry.length > 0) {
+    if (opts.retryMaxCostUsd <= 0) {
+      retryResults = retry.map((item) => ({
+        id: item.id,
+        path: item.path,
+        outcome: 'reverted',
+        attempts: 0,
+        reason: 'retry budget exhausted',
+        original_findings:
+          preparedById.get(item.id)?.firstPassFindings.filter((f) => f.severity === 'hard') ?? [],
+        spend_usd: 0,
+      }));
+      retrySpend = { cap_usd: opts.retryMaxCostUsd, spent_usd: 0 };
+    } else {
+      const retryBudget = createBudget(opts.retryMaxCostUsd);
+      retryResults = await runRetries({
+        items: retry,
+        preparedById,
+        relabelJudge: opts.relabelJudge!,
+        relabelModel: opts.relabelModel ?? DEFAULT_RELABEL_MODEL,
+        relabelCache: opts.relabelCache,
+        reasoningJudge: opts.reasoningJudge!,
+        reasoningModel: opts.reasoningModel ?? DEFAULT_RELABEL_MODEL,
+        reviewJudge: opts.reviewJudge,
+        judgeKind: opts.judgeKind,
+        reviewModel: opts.reviewModel,
+        reviewCache: opts.reviewCache,
+        loadLinkInstructions: (t) => loadLinkInstructions(opts.root, t),
+        verdictRulesText: opts.verdictRulesText,
+        fetchText: opts.fetchText,
+        history: loadVerdictHistory(opts.root, opts.term),
+        today: new Date().toISOString().slice(0, 10),
+        retryBudget,
+        maxRetries: opts.maxRetries,
+        acceptConfidence: opts.acceptConfidence,
+        minConfidence: opts.minConfidence,
+        log: opts.log,
+      });
+      retrySpend = retryBudget.summary();
+    }
+  }
+
+  const retried: RetriedFile[] = retryResults.map((r) =>
+    r.outcome === 'accepted'
+      ? {
+          id: r.id,
+          path: r.path,
+          outcome: 'accepted',
+          attempts: r.attempt,
+          original_categories: categoriesOf(r.original_findings),
+          dropped: r.dropped.map((d) => d.designation),
+          spend_usd: r.spend_usd,
+          applied: opts.retryMode === 'on',
+        }
+      : {
+          id: r.id,
+          path: r.path,
+          outcome: 'reverted',
+          attempts: r.attempts,
+          original_categories: categoriesOf(r.original_findings),
+          dropped: [],
+          spend_usd: r.spend_usd,
+          applied: false,
+        },
+  );
+
+  const accepted = retryResults.filter((r): r is AcceptedRetryResult => r.outcome === 'accepted');
+  const revertedFromRetry = retryResults.filter(
+    (r): r is RevertedRetryResult => r.outcome === 'reverted',
+  );
+
+  const revertSet: RevertPlanItem[] = [
+    ...revertNow,
+    ...revertedFromRetry.map((r) => {
+      const original = retry.find((i) => i.id === r.id)!;
+      const reason =
+        r.attempts > 0
+          ? `${r.reason} (after ${r.attempts} failed re-grounding attempt(s))`
+          : r.reason;
+      return {
+        id: original.id,
+        path: original.path,
+        categories: original.categories,
+        reason,
+        retry_attempts: r.attempts,
+      };
+    }),
+  ];
+
+  const acceptedSet: AcceptedRetryForCommit[] = accepted.map((r) => ({
+    id: r.id,
+    path: r.path,
+    attempt: r.attempt,
+    record: r.record,
+    head: preparedById.get(r.id)!.head,
+    dropped: r.dropped,
+    originalFindings: r.original_findings,
+  }));
+
+  return { retried, retrySpend, revertSet, acceptedSet };
 }
