@@ -4,9 +4,27 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { isUndecidedBet } from '../decided-by.ts';
+import { writeJsonAtomic } from '../json.ts';
 import { createTextFetcher } from '../riksdag-text.ts';
-import { finalizeJudgement, type FileJudge, type FileJudgeResult } from './judge.ts';
-import { docStatusFromXml, prepareReviewFiles, runReview } from './run.ts';
+import { createBudget } from '../run-budget.ts';
+import { promiseSchema } from '../schema.ts';
+import { createReviewFileCache } from './cache.ts';
+import {
+  finalizeJudgement,
+  FileJudgementError,
+  reviewCacheKey,
+  type FileJudge,
+  type FileJudgeResult,
+} from './judge.ts';
+import { buildReviewSystemPrompt, rulesHash } from './prompt.ts';
+import {
+  docStatusFromXml,
+  prepareFile,
+  prepareReviewFiles,
+  reviewCandidate,
+  runReview,
+  showAt,
+} from './run.ts';
 
 const tmpDirs: string[] = [];
 afterEach(() => {
@@ -186,6 +204,60 @@ describe('prepareReviewFiles', () => {
     });
     expect(result.changedPaths).toContain('stray-file.txt');
   });
+
+  it('does not report a NEW-promise-file finding when the base file exists but fails schema parsing', async () => {
+    // A base file that fails the (possibly since-tightened) promise schema also leaves `base`
+    // undefined, same as a genuinely new file — but it must NOT get the new-file hard finding
+    // (code review on hemsida-rbfg.2: `isNewFile` must come from `baseText === undefined`, never
+    // from `base === undefined`, which this invalid-but-present base would otherwise trigger).
+    const root = mkdtempSync(join(tmpdir(), 'review-data-pr-invalid-base-'));
+    tmpDirs.push(root);
+    const write = (rel: string, data: unknown) => {
+      const p = join(root, rel);
+      mkdirSync(join(p, '..'), { recursive: true });
+      writeFileSync(p, JSON.stringify(data, null, 2));
+    };
+    const path = 'src/data/2026-2030/promises/val2026-invalid-base.json';
+    write(
+      path,
+      promise({
+        id: 'val2026-invalid-base',
+        // Not a value `verdictValueSchema` accepts: fails `promiseSchema.safeParse`, so `base`
+        // stays undefined even though the base file itself exists on disk.
+        verdict: { value: 'this-is-not-a-real-verdict', reasoning: '', date: '2026-01-01' },
+      }),
+    );
+    git(root, 'init', '-q');
+    git(root, 'config', 'user.email', 'test@example.com');
+    git(root, 'config', 'user.name', 'test');
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+    write(
+      path,
+      promise({
+        id: 'val2026-invalid-base',
+        verdict: { value: 'unassessed', reasoning: '', date: '2026-02-01' },
+      }),
+    );
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'head');
+
+    const result = await prepareReviewFiles({
+      root,
+      baseRef: 'base',
+      headRef: 'HEAD',
+      fetchText: async () => null,
+    });
+    const file = result.promiseFiles.find((f) => f.id === 'val2026-invalid-base')!;
+    expect(file.base).toBeUndefined();
+    expect(
+      file.preflightFindings.some(
+        (f) => f.category === 'other_rule_violation' && f.detail.includes('NEW promise file'),
+      ),
+    ).toBe(false);
+    expect(file.hasHardFinding).toBe(false);
+  });
 });
 
 describe('runReview', () => {
@@ -356,5 +428,177 @@ describe('createTextFetcher + isUndecidedBet (the refetchIf wiring tools/review-
     const file = prepared.promiseFiles.find((f) => f.id === 'val2026-bet')!;
     expect(file.preflightFindings.some((f) => f.category === 'planned_not_decided')).toBe(true);
     expect(file.hasHardFinding).toBe(true);
+  });
+});
+
+const CANDIDATE_PATH = 'src/data/2026-2030/promises/val2026-clean.json';
+const RULES_TEXT = '#### Evidence constraints on the verdict\n\nTest rules.\n';
+
+describe('reviewCandidate (hemsida-rbfg.2)', () => {
+  it(
+    'yields the same reviewCacheKey and FileReviewResult (minus cost) as runReview over a ' +
+      'committed copy, and a second runReview is then a cache hit with no new judge call (AC2)',
+    async () => {
+      const root = setup();
+      const base = promiseSchema.parse(JSON.parse(showAt(root, 'base', CANDIDATE_PATH)!));
+      const candidate = promiseSchema.parse(
+        promise({
+          id: 'val2026-clean',
+          verdict: {
+            value: 'in_progress',
+            reasoning: 'Regeringen har tillsatt en utredning om detta.',
+            date: '2026-11-01',
+          },
+          evidence: [evidence({ kind: 'dir', dok_id: 'D1' })],
+        }),
+      );
+
+      const judge = countingJudge();
+      const cache = createReviewFileCache(join(root, 'tools/out/data-review-cache'));
+      const budget = createBudget(10);
+
+      const candidateResult = await reviewCandidate({
+        path: CANDIDATE_PATH,
+        id: 'val2026-clean',
+        term: '2026-2030',
+        base,
+        candidate,
+        fetchText: async () => null,
+        judge,
+        judgeKind: 'fake',
+        model: 'claude-haiku-5-5',
+        rulesText: RULES_TEXT,
+        cache,
+        budget,
+      });
+      expect(judge.calls()).toBe(1);
+      // A real (non-cached) judge call must charge the caller-supplied Budget, same as a
+      // first-pass file going through `judgeFiles`.
+      expect(budget.summary().spent_usd).toBeGreaterThan(0);
+
+      // The same cache key `judgeOne` computed inside `reviewCandidate`, derived independently via
+      // `prepareFile` (the exact pipeline `reviewCandidate` uses under the hood) to check it
+      // against the committed-head review's own key below, per AC2's "same reviewCacheKey".
+      const candidateFile = await prepareFile({
+        path: CANDIDATE_PATH,
+        id: 'val2026-clean',
+        term: '2026-2030',
+        base,
+        head: candidate,
+        isNewFile: false,
+        fetchText: async () => null,
+      });
+      const systemPrompt = buildReviewSystemPrompt(RULES_TEXT);
+      const rulesHashHex = rulesHash(RULES_TEXT);
+      const candidateKey = reviewCacheKey(
+        'fake',
+        'claude-haiku-5-5',
+        rulesHashHex,
+        systemPrompt,
+        candidateFile.context,
+      );
+      expect(cache.get(candidateKey)).toBeDefined();
+
+      // Write the SAME candidate content to head, byte for byte, the way the retry loop
+      // (hemsida-rbfg.5/.6) writes an accepted candidate, and review it the ordinary way.
+      writeJsonAtomic(join(root, CANDIDATE_PATH), candidate);
+      git(root, 'add', '.');
+      git(root, 'commit', '-q', '-m', 'commit candidate');
+
+      const report = await runReview({
+        root,
+        baseRef: 'base',
+        headRef: 'HEAD',
+        fetchText: async () => null,
+        judge,
+        judgeKind: 'fake',
+        model: 'claude-haiku-5-5',
+        rulesText: RULES_TEXT,
+        maxCostUsd: 10,
+        concurrency: 1,
+        cache,
+      });
+      // Cache hit: no new judge call for the now-committed candidate.
+      expect(judge.calls()).toBe(1);
+
+      const headResult = report.files.find((f) => f.id === 'val2026-clean')!;
+      const { cost_usd: _candidateCost, ...candidateWithoutCost } = candidateResult;
+      const { cost_usd: _headCost, ...headWithoutCost } = headResult;
+      expect(headWithoutCost).toEqual(candidateWithoutCost);
+    },
+  );
+
+  it('charges the caller-supplied Budget on a FileJudgementError with a known cost, and reports unjudged (AC3)', async () => {
+    const root = setup();
+    const base = promiseSchema.parse(JSON.parse(showAt(root, 'base', CANDIDATE_PATH)!));
+    const candidate = promiseSchema.parse(
+      promise({
+        id: 'val2026-clean',
+        verdict: { value: 'in_progress', reasoning: 'x', date: '2026-11-01' },
+        evidence: [evidence({ kind: 'dir', dok_id: 'D1' })],
+      }),
+    );
+    const failingJudge: FileJudge = {
+      kind: 'fake',
+      judge: async () => {
+        throw new FileJudgementError('boom', 0.01);
+      },
+    };
+    const budget = createBudget(10);
+    const cache = createReviewFileCache(join(root, 'tools/out/data-review-cache'));
+
+    const result = await reviewCandidate({
+      path: CANDIDATE_PATH,
+      id: 'val2026-clean',
+      term: '2026-2030',
+      base,
+      candidate,
+      fetchText: async () => null,
+      judge: failingJudge,
+      judgeKind: 'fake',
+      model: 'claude-haiku-5-5',
+      rulesText: RULES_TEXT,
+      cache,
+      budget,
+    });
+    expect(result.decision).toBe('unjudged');
+    expect(result.decided_by).toBe('unjudged');
+    expect(result.error).toBe('boom');
+    expect(budget.summary().spent_usd).toBe(0.01);
+  });
+
+  it('reports unjudged/budget_exceeded (never calling the judge) when the estimate does not fit, exactly like a first-pass file (AC3)', async () => {
+    const root = setup();
+    const base = promiseSchema.parse(JSON.parse(showAt(root, 'base', CANDIDATE_PATH)!));
+    const candidate = promiseSchema.parse(
+      promise({
+        id: 'val2026-clean',
+        verdict: { value: 'in_progress', reasoning: 'x', date: '2026-11-01' },
+        evidence: [evidence({ kind: 'dir', dok_id: 'D1' })],
+      }),
+    );
+    const judge = countingJudge();
+    const budget = createBudget(0.0000001);
+    const cache = createReviewFileCache(join(root, 'tools/out/data-review-cache'));
+
+    const result = await reviewCandidate({
+      path: CANDIDATE_PATH,
+      id: 'val2026-clean',
+      term: '2026-2030',
+      base,
+      candidate,
+      fetchText: async () => null,
+      judge,
+      judgeKind: 'fake',
+      model: 'claude-haiku-5-5',
+      rulesText: RULES_TEXT,
+      cache,
+      budget,
+    });
+    expect(judge.calls()).toBe(0);
+    expect(result.decision).toBe('unjudged');
+    expect(result.decided_by).toBe('unjudged');
+    expect(result.error).toBe('budget_exceeded');
+    expect(budget.summary().spent_usd).toBe(0);
   });
 });
