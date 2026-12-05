@@ -11,10 +11,15 @@
  * row there with a non-empty `categories` list (checked below — this script refuses to run if that
  * ever stops being true, rather than silently falling back to a vague reason for a real file).
  *
- * `decided_at_rejection` is left `undefined` for every pair here (no live document status was
- * recorded at the time): per `./lib/data-review/history.ts`'s own documented default, an entry with
- * no recorded status blocks indefinitely rather than expiring — the conservative choice for a
- * historical backfill where today's actual live status is not what mattered at rejection time.
+ * `decided_at_rejection` is set explicitly to `false` for a `bet` pair on an entry whose categories
+ * include `planned_not_decided` (hemsida-bss6.9 review round 1: the real revert commits say so
+ * themselves, e.g. "six rest on betänkanden still marked 'planerat'") — reading TODAY's cached XML
+ * instead would be wrong here, since the cache may since have been refreshed to "decided" (months
+ * after the original rejection), which is not what was true AT REJECTION TIME. Every other pair
+ * (not a bet, or a bet rejected for a different reason) is left `undefined`: per
+ * `./lib/data-review/history.ts`'s own documented default, an entry with no recorded status blocks
+ * indefinitely rather than expiring — the conservative choice when the live status at rejection
+ * time genuinely is not known.
  *
  * Usage: node --experimental-strip-types tools/backfill-pr326-history.ts [--root <repo>] [--dry-run]
  * Idempotent in effect (not in file bytes): re-running appends duplicate entries, so this is meant
@@ -77,17 +82,27 @@ function promiseAtCommit(sha: string, path: string): LoosePromise | undefined {
 }
 
 /** Same idea as `./lib/data-review/revert.ts`'s `rejectedPairsFromDiff`, but against the loose,
- * unvalidated shape above instead of a `PromiseRecord` (see `LoosePromise`'s own comment on why). */
+ * unvalidated shape above instead of a `PromiseRecord` (see `LoosePromise`'s own comment on why).
+ * `categories` is this entry's own finding categories (not per-pair — this eval fixture only
+ * records categories for the file as a whole): when they include `planned_not_decided`, a `bet`
+ * pair is recorded `decided_at_rejection: false` (see this module's own doc comment on why that is
+ * safe to assert here but reading today's cache would not be). */
 function rejectedPairsFromLooseDiff(
   base: LoosePromise | undefined,
   head: LoosePromise | undefined,
+  categories: readonly FindingCategory[],
 ): RejectedPair[] {
   const baseDokIds = new Set(
     (base?.evidence ?? []).map((e) => e.dok_id).filter((id): id is string => !!id),
   );
+  const wasPlannedNotDecided = categories.includes('planned_not_decided');
   return (head?.evidence ?? [])
     .filter((e) => e.dok_id && !baseDokIds.has(e.dok_id))
-    .map((e) => ({ dok_id: e.dok_id!, designation: e.designation }));
+    .map((e) => ({
+      dok_id: e.dok_id!,
+      designation: e.designation,
+      decided_at_rejection: wasPlannedNotDecided && e.kind === 'bet' ? false : undefined,
+    }));
 }
 
 const entries: VerdictHistoryEntry[] = [];
@@ -117,7 +132,7 @@ for (const { sha, date } of REVERT_COMMITS) {
         date,
         fromVerdict: head?.verdict?.value,
         toVerdict: base?.verdict?.value,
-        rejectedPairs: rejectedPairsFromLooseDiff(base, head),
+        rejectedPairs: rejectedPairsFromLooseDiff(base, head, categories),
         reason: `PR #326 code-reviewer revert (${sha}): ${categoryReason(categories)}`,
         categories,
         prNumber: 326,

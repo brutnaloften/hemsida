@@ -21,6 +21,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { writeJsonAtomic } from '../json.ts';
 import { gitAt, parseNameList } from '../pr.ts';
+import { isBetDecided } from '../decided-by.ts';
 import { assertStagingGuard } from '../riksdag-incremental.ts';
 import { isRiksdagEvidence, promiseSchema, type PromiseRecord } from '../schema.ts';
 import {
@@ -65,9 +66,13 @@ export interface RevertOptions {
   /** Date recorded on every verdict-history entry this call appends, `YYYY-MM-DD`. Defaults to
    * today (UTC) — a parameter mainly so tests can pin it. */
   today?: string;
-  /** Live "decided" status (bet only) of every dok_id this call's rejected pairs cite, so each
-   * history entry can record `decided_at_rejection` (hemsida-bss6.9's expiry design). A dok_id with
-   * no entry here is recorded with `decided_at_rejection: undefined` (not tracked). */
+  /** Overrides the live "decided" status this call would otherwise compute itself (via
+   * `cachedBetDecidedStatus`, reading `tools/out/riksdag-text/<dok_id>.xml` under `root`) for a
+   * given dok_id, so each history entry can record an accurate `decided_at_rejection`
+   * (hemsida-bss6.9's expiry design). Mainly for tests that want a specific status without a real
+   * cached XML file on disk; production callers (`./apply.ts`'s `runApplyLoop`) can leave this
+   * unset and rely on the cache-based default, which already reflects the SAME live status the
+   * review round itself judged against (the cache the review step fetched into). */
   decidedByDokId?: ReadonlyMap<string, boolean>;
 }
 
@@ -210,13 +215,32 @@ function promiseOnDisk(root: string, path: string): PromiseRecord | undefined {
   }
 }
 
+/** A `bet`'s live decided status read directly from its own cached XML
+ * (`tools/out/riksdag-text/<dokId>.xml` under `root`) — the SAME cache
+ * `tools/apply-links.ts`/the review step itself already reads via `isBetDecided`. Returns
+ * `undefined` (UNKNOWN, never `false`) for anything but a `bet`, or when that XML is missing —
+ * hemsida-bss6.9 review round 1: a missing cache must never be read as "confirmed not decided". */
+export function cachedBetDecidedStatus(
+  root: string,
+  kind: string,
+  dokId: string,
+): boolean | undefined {
+  if (kind !== 'bet') return undefined;
+  try {
+    return isBetDecided(readFileSync(join(root, 'tools/out/riksdag-text', `${dokId}.xml`), 'utf8'));
+  } catch {
+    return undefined;
+  }
+}
+
 /** Every NEW riksdag evidence entry on `head` not present (by `dok_id`) on `base` — the
- * `(promiseId, dok_id)` pairs this revert rejects (hemsida-bss6.9 AC1). `decidedByDokId` supplies
- * each pair's `decided_at_rejection`, when known. */
+ * `(promiseId, dok_id)` pairs this revert rejects (hemsida-bss6.9 AC1). `decidedStatusOf(dokId,
+ * kind)` supplies each pair's `decided_at_rejection`, when known (see `cachedBetDecidedStatus` for
+ * `revertFiles`'s own default). */
 export function rejectedPairsFromDiff(
   base: PromiseRecord | undefined,
   head: PromiseRecord | undefined,
-  decidedByDokId: ReadonlyMap<string, boolean>,
+  decidedStatusOf: (dokId: string, kind: string) => boolean | undefined,
 ): RejectedPair[] {
   if (!head) return [];
   const baseDokIds = new Set((base?.evidence ?? []).filter(isRiksdagEvidence).map((e) => e.dok_id));
@@ -226,7 +250,7 @@ export function rejectedPairsFromDiff(
     .map((e) => ({
       dok_id: e.dok_id,
       designation: e.designation,
-      decided_at_rejection: decidedByDokId.get(e.dok_id),
+      decided_at_rejection: decidedStatusOf(e.dok_id, e.kind),
     }));
 }
 
@@ -293,7 +317,8 @@ export function revertFiles(opts: RevertOptions): RevertResult {
   // reject) — AC1 only requires recording WHAT was rejected, which can legitimately be "nothing
   // beyond the verdict transition itself".
   const today = opts.today ?? new Date().toISOString().slice(0, 10);
-  const decidedByDokId = opts.decidedByDokId ?? new Map<string, boolean>();
+  const decidedStatusOf = (dokId: string, kind: string): boolean | undefined =>
+    opts.decidedByDokId?.get(dokId) ?? cachedBetDecidedStatus(opts.root, kind, dokId);
   const historyEntries: VerdictHistoryEntry[] = opts.items.map((item) => {
     const head = headByPath.get(item.path);
     const base = baseByPath.get(item.path);
@@ -302,7 +327,7 @@ export function revertFiles(opts: RevertOptions): RevertResult {
       date: today,
       fromVerdict: head?.verdict.value,
       toVerdict: base?.verdict.value,
-      rejectedPairs: rejectedPairsFromDiff(base, head, decidedByDokId),
+      rejectedPairs: rejectedPairsFromDiff(base, head, decidedStatusOf),
       reason: item.reason,
       categories: item.categories,
       prNumber: opts.prNumber,

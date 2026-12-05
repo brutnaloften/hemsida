@@ -21,17 +21,18 @@
  *   so a revert commit CAN stage it, same as it already admits `reasoning-pending.json`.
  * - EXPIRY: an entry is never deleted (kept for audit purposes, per the bead's own lean) and its
  *   `active` flag is not required to be flipped before the blocking check itself re-evaluates expiry
- *   live every time (`isPairRejected`): a rejected pair only still blocks a later proposal while the
- *   cited document's live "decided" status matches what it was AT REJECTION TIME
- *   (`decided_at_rejection`, recorded only for documents this bead's checks can track, i.e. a `bet`
- *   whose decided status `./checks.ts`'s `isBetDecided`-style signal can report). Once that status
- *   has changed (a planned bet becomes decided) the pair no longer blocks, regardless of `active`.
+ *   live every time (`isPairRejected`/`blockedDokIds`). EXPIRY IS WHOLE-ENTRY, not per pair (code
+ *   review round 1 on this bead): a revert that rejects a `bet` together with the `prop`/`dir` it
+ *   cites was rejected for ONE reason (the bet was still `planerat`), so once that bet's live
+ *   "decided" status changes, the WHOLE entry stops blocking — including its non-`bet` pairs, which
+ *   this bead's checks never track a live status for on their own and so would otherwise block
+ *   forever. Concretely: an entry expires once ANY of its `rejected_pairs` has a defined
+ *   `decided_at_rejection` whose live counterpart (via the caller's `currentlyDecidedOf` lookup) is
+ *   now known and different, or when `termEnded` is true (the other explicit expiry signal).
  *   `active` itself is maintained separately (`markExpiredEntries` below) purely for readability of
  *   the file on disk / an audit trail ("this entry is known stale as of <date>"); it is NOT consulted
- *   by `isPairRejected`, so a caller that never calls `markExpiredEntries` still gets correct
- *   (re-evaluated-live) blocking behaviour. A document kind this bead cannot track the live status of
- *   (anything but a `bet`) has no `decided_at_rejection` and so never expires this way — it still
- *   expires at `termEnded`, the other explicit signal `isPairRejected`/`markExpiredEntries` accept.
+ *   by `isPairRejected`/`blockedDokIds`, so a caller that never calls `markExpiredEntries` still gets
+ *   correct (re-evaluated-live) blocking behaviour.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -124,66 +125,74 @@ export function appendVerdictHistoryEntries(
   return next;
 }
 
+export interface ExpiryOptions {
+  /** Live "decided" status lookup (bet only in practice; see this module's own doc comment), given
+   * a `dok_id`. Returns `undefined` when not known/not tracked (never treated as "confirmed not
+   * decided" — a missing/unfetched document's status is UNKNOWN, not `false`, so it never
+   * mistakenly expires an entry on its own). */
+  currentlyDecidedOf?: (dokId: string) => boolean | undefined;
+  /** The term this history belongs to is over: every entry expires, pairs or not. */
+  termEnded?: boolean;
+}
+
+/** Whole-entry expiry (this module's own doc comment): true once ANY of `entry.rejected_pairs` has
+ * a defined `decided_at_rejection` whose live counterpart is now known (via `currentlyDecidedOf`)
+ * and different, or `termEnded` is true. */
+function isEntryExpired(entry: VerdictHistoryEntry, opts: ExpiryOptions): boolean {
+  if (opts.termEnded) return true;
+  const currentlyDecidedOf = opts.currentlyDecidedOf ?? (() => undefined);
+  return entry.rejected_pairs.some((pair) => {
+    if (pair.decided_at_rejection === undefined) return false;
+    const current = currentlyDecidedOf(pair.dok_id);
+    return current !== undefined && current !== pair.decided_at_rejection;
+  });
+}
+
 /**
- * Whether `(promiseId, dokId)` is currently blocked from being re-proposed, per the history
- * (hemsida-bss6.9 AC2/AC3). A pair is blocked when SOME entry for `promiseId` has a
- * `rejected_pairs` row for `dokId` whose `decided_at_rejection` either (a) is undefined (never
- * tracked / a backfilled historical entry — blocks indefinitely, the conservative default) or
- * (b) still matches `currentlyDecided`. It stops blocking once (a) `currentlyDecided` is defined
- * and differs from a defined `decided_at_rejection` (the document's status changed since
- * rejection — design's "a planerat bet becomes decided" example), or (b) `termEnded` is true (the
- * term this history belongs to is over; design's other explicit expiry signal).
+ * Every `dok_id` currently blocked from being re-proposed for `promiseId`, per the history
+ * (hemsida-bss6.9 AC2/AC3): the union of `rejected_pairs` across every non-expired entry for
+ * `promiseId` (see `isEntryExpired` for what "expired" means — whole-entry, not per pair).
  */
+export function blockedDokIds(
+  history: VerdictHistoryFile,
+  promiseId: string,
+  opts: ExpiryOptions = {},
+): Set<string> {
+  const out = new Set<string>();
+  for (const entry of history.entries) {
+    if (entry.id !== promiseId) continue;
+    if (isEntryExpired(entry, opts)) continue;
+    for (const pair of entry.rejected_pairs) out.add(pair.dok_id);
+  }
+  return out;
+}
+
+/** Whether `(promiseId, dokId)` is currently blocked — `blockedDokIds(...).has(dokId)`, kept as its
+ * own entry point for a single-pair check (`tools/apply-links.ts`'s own `dropRejectedPairs`, before
+ * the fuller `blockedDokIds`-based fix also closed the `decidedBy`/sfs loophole; both are correct,
+ * `blockedDokIds` is just the one a caller that needs the whole set should prefer). */
 export function isPairRejected(
   history: VerdictHistoryFile,
   promiseId: string,
   dokId: string,
-  opts: { currentlyDecided?: boolean; termEnded?: boolean } = {},
+  opts: ExpiryOptions = {},
 ): boolean {
-  if (opts.termEnded) return false;
-  for (const entry of history.entries) {
-    if (entry.id !== promiseId) continue;
-    for (const pair of entry.rejected_pairs) {
-      if (pair.dok_id !== dokId) continue;
-      if (
-        pair.decided_at_rejection !== undefined &&
-        opts.currentlyDecided !== undefined &&
-        pair.decided_at_rejection !== opts.currentlyDecided
-      ) {
-        continue; // expired: the document's decided status has changed since rejection
-      }
-      return true;
-    }
-  }
-  return false;
+  return blockedDokIds(history, promiseId, opts).has(dokId);
 }
 
 /**
- * Pure: returns a copy of `history` with `active` set to `false` on every entry that
- * `isPairRejected`-style expiry would now treat as stale — i.e. every one of its `rejected_pairs`
- * has either expired by decided-status change (per `decidedByDokId`) or `termEnded` is true.
- * Never deletes anything (this module's own "keep for audit" design); maintained separately from
- * the live re-evaluation `isPairRejected` already does, purely so the file on disk also reflects
- * which entries are known stale. An entry with an empty `rejected_pairs` (a verdict-only revert, no
- * pair to expire) is left untouched by status-change expiry, but still deactivated at `termEnded`.
+ * Pure: returns a copy of `history` with `active` set to `false` on every entry `isEntryExpired`
+ * now treats as stale. Never deletes anything (this module's own "keep for audit" design);
+ * maintained separately from the live re-evaluation `blockedDokIds`/`isPairRejected` already do,
+ * purely so the file on disk also reflects which entries are known stale.
  */
 export function markExpiredEntries(
   history: VerdictHistoryFile,
-  opts: { decidedByDokId?: ReadonlyMap<string, boolean>; termEnded?: boolean },
+  opts: ExpiryOptions,
 ): VerdictHistoryFile {
-  const decidedByDokId = opts.decidedByDokId ?? new Map<string, boolean>();
-  const entries = history.entries.map((entry) => {
-    if (!entry.active) return entry;
-    const expired = opts.termEnded
-      ? true
-      : entry.rejected_pairs.length > 0 &&
-        entry.rejected_pairs.every((pair) => {
-          if (pair.decided_at_rejection === undefined) return false;
-          const current = decidedByDokId.get(pair.dok_id);
-          return current !== undefined && current !== pair.decided_at_rejection;
-        });
-    return expired ? { ...entry, active: false } : entry;
-  });
+  const entries = history.entries.map((entry) =>
+    entry.active && isEntryExpired(entry, opts) ? { ...entry, active: false } : entry,
+  );
   return { entries };
 }
 

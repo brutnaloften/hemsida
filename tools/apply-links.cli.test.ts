@@ -482,5 +482,71 @@ describe('apply-links CLI', () => {
       const after = JSON.parse(readFileSync(file, 'utf8'));
       expect(after.evidence.map((e: { dok_id: string }) => e.dok_id)).toContain('B1');
     });
+
+    // hemsida-bss6.9 review round 1 (Blocking Important): a history-blocked document must never
+    // slip back in through the `decidedBy` ("a proposition's deciding betänkande") path either, not
+    // just the directly-judged-pair path `dropRejectedPairs` alone used to cover.
+    it('never re-adds a history-blocked bet via the decidedBy ("deciding betänkande") path', () => {
+      const { root, write, file } = freshRoot();
+      const betDoc = {
+        dok_id: 'B1',
+        doktyp: 'bet',
+        rm: '2025/26',
+        beteckning: 'NU7',
+        titel: 'Ett betänkande',
+        datum: '2026-10-01',
+        url: 'https://data.riksdagen.se/dokument/B1.html',
+      };
+      write('tools/out/riksdag-store/2022-2026.json', {
+        version: 1,
+        term: '2022-2026',
+        cursors: {},
+        next_seq: 2,
+        documents: { P1: prop, B1: betDoc },
+      });
+      // B1 cites (behandlar) P1 and is CONFIRMED decided -- would normally qualify as P1's deciding
+      // bet (applyLinks's own decidedBy step), the exact path `rejected.has(...)` must also gate.
+      mkdirSync(join(root, 'tools/out/riksdag-text'), { recursive: true });
+      writeFileSync(
+        join(root, 'tools/out/riksdag-text/B1.xml'),
+        '<dokument><doktyp>bet</doktyp>' +
+          '<referens><referenstyp>behandlar</referenstyp><ref_dok_typ>prop</ref_dok_typ>' +
+          '<ref_dok_id>P1</ref_dok_id></referens>' +
+          '<uppgift><kod>rdbeslut</kod><text>x</text></uppgift></dokument>',
+      );
+      // The judge only matches P1 directly this run -- B1 is never a judged pair at all, so the
+      // only way it could reach evidence is via decidedBy.
+      write('tools/out/link-runs/r4/results.json', [
+        {
+          promise_id: 'tido-y',
+          document_id: 'P1',
+          judgement: { label: 'match', stage: 'definitive', confidence: 'high', reason: 'r' },
+          proposed: true,
+        },
+      ]);
+      // No `decided_at_rejection` (an `evidence_mismatch`, not a `planned_not_decided`, rejection):
+      // this must keep blocking B1 regardless of its live decided status, which this test
+      // deliberately sets to CONFIRMED DECIDED above -- isolating the `rejected` set's own effect
+      // on the `decidedBy` path from the unrelated `notYetDecidedBet` exclusion (an undecided bet
+      // would be excluded either way, which would not actually test this fix).
+      write('src/data/2022-2026/verdict-history.json', {
+        entries: [
+          {
+            id: 'tido-y',
+            date: '2026-11-01',
+            source: 'reviewer_revert',
+            rejected_pairs: [{ dok_id: 'B1' }],
+            reason: 'B1 decides a different promise, not this one',
+            categories: ['evidence_mismatch'],
+            active: true,
+          },
+        ],
+      });
+      runCli(root);
+      const after = JSON.parse(readFileSync(file, 'utf8'));
+      const ids = after.evidence.map((e: { dok_id: string }) => e.dok_id);
+      expect(ids).toContain('P1');
+      expect(ids).not.toContain('B1');
+    });
   });
 });

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   appendVerdictHistoryEntries,
+  blockedDokIds,
   buildReviewerRevertEntry,
   isPairRejected,
   loadVerdictHistory,
@@ -11,6 +12,11 @@ import {
   verdictHistoryPath,
   type VerdictHistoryFile,
 } from './history.ts';
+
+/** `currentlyDecidedOf` lookup from a plain object, for test readability. */
+function decidedOf(statuses: Record<string, boolean>): (dokId: string) => boolean | undefined {
+  return (dokId) => statuses[dokId];
+}
 
 const tmpDirs: string[] = [];
 afterEach(() => {
@@ -84,8 +90,23 @@ describe('isPairRejected', () => {
   });
 
   it('expires once the document is now decided, unlike when it was rejected (AC3)', () => {
-    expect(isPairRejected(history, 'val2026-a', 'B1', { currentlyDecided: false })).toBe(true);
-    expect(isPairRejected(history, 'val2026-a', 'B1', { currentlyDecided: true })).toBe(false);
+    expect(
+      isPairRejected(history, 'val2026-a', 'B1', { currentlyDecidedOf: decidedOf({ B1: false }) }),
+    ).toBe(true);
+    expect(
+      isPairRejected(history, 'val2026-a', 'B1', { currentlyDecidedOf: decidedOf({ B1: true }) }),
+    ).toBe(false);
+  });
+
+  it('never expires on an UNKNOWN current status (missing cache != confirmed not decided)', () => {
+    // No `currentlyDecidedOf` at all, and one that returns `undefined` for B1, must behave the
+    // same: a document whose live status could not be checked this run (e.g. its cached XML is
+    // missing) must never be treated as "confirmed not decided", or an entry correctly recorded as
+    // decided_at_rejection: true would wrongly look expired.
+    expect(isPairRejected(history, 'val2026-a', 'B1')).toBe(true);
+    expect(
+      isPairRejected(history, 'val2026-a', 'B1', { currentlyDecidedOf: () => undefined }),
+    ).toBe(true);
   });
 
   it('blocks indefinitely (no decided_at_rejection known) for a backfilled/non-bet pair', () => {
@@ -100,7 +121,9 @@ describe('isPairRejected', () => {
         }),
       ],
     };
-    expect(isPairRejected(noStatus, 'val2026-a', 'P1', { currentlyDecided: true })).toBe(true);
+    expect(
+      isPairRejected(noStatus, 'val2026-a', 'P1', { currentlyDecidedOf: decidedOf({ P1: true }) }),
+    ).toBe(true);
     expect(isPairRejected(noStatus, 'val2026-a', 'P1')).toBe(true);
   });
 
@@ -109,15 +132,48 @@ describe('isPairRejected', () => {
   });
 });
 
+describe('blockedDokIds (whole-entry expiry)', () => {
+  // The bead's own canonical example, generalized: a revert that rejects a `bet` (planerat at the
+  // time) TOGETHER with a `prop` it cites was rejected for one reason, so once the bet is decided
+  // the whole entry -- including the prop pair, whose live status this bead never tracks on its
+  // own -- stops blocking.
+  const mixedEntry = buildReviewerRevertEntry({
+    id: 'val2026-a',
+    date: '2026-12-01',
+    rejectedPairs: [
+      { dok_id: 'B1', designation: 'Bet. 1', decided_at_rejection: false },
+      { dok_id: 'P1', designation: 'Prop. 1' }, // no live status tracked for a prop
+    ],
+    reason: 'B1 (and the prop it decides) is still planerat',
+    categories: ['planned_not_decided'],
+  });
+  const history: VerdictHistoryFile = { entries: [mixedEntry] };
+
+  it('blocks every pair in the entry while the bet is still not decided (or unknown)', () => {
+    expect(blockedDokIds(history, 'val2026-a')).toEqual(new Set(['B1', 'P1']));
+    expect(
+      blockedDokIds(history, 'val2026-a', { currentlyDecidedOf: decidedOf({ B1: false }) }),
+    ).toEqual(new Set(['B1', 'P1']));
+  });
+
+  it('unblocks BOTH pairs together once the bet is decided, even though P1 has no tracked status', () => {
+    expect(
+      blockedDokIds(history, 'val2026-a', { currentlyDecidedOf: decidedOf({ B1: true }) }),
+    ).toEqual(new Set());
+  });
+});
+
 describe('markExpiredEntries', () => {
-  it('deactivates an entry whose only pair has expired by decided-status change, keeps it otherwise', () => {
+  it('deactivates an entry whose pair has expired by decided-status change, keeps it otherwise', () => {
     const history: VerdictHistoryFile = { entries: [entry] };
     const stillBlocking = markExpiredEntries(history, {
-      decidedByDokId: new Map([['B1', false]]),
+      currentlyDecidedOf: decidedOf({ B1: false }),
     });
     expect(stillBlocking.entries[0]!.active).toBe(true);
 
-    const nowExpired = markExpiredEntries(history, { decidedByDokId: new Map([['B1', true]]) });
+    const nowExpired = markExpiredEntries(history, {
+      currentlyDecidedOf: decidedOf({ B1: true }),
+    });
     expect(nowExpired.entries[0]!.active).toBe(false);
     // Never deleted, kept for audit purposes.
     expect(nowExpired.entries[0]!.rejected_pairs).toEqual(entry.rejected_pairs);
@@ -140,7 +196,13 @@ describe('markExpiredEntries', () => {
 
   it('leaves an already-inactive entry untouched', () => {
     const history: VerdictHistoryFile = { entries: [{ ...entry, active: false }] };
-    const result = markExpiredEntries(history, { decidedByDokId: new Map([['B1', true]]) });
+    const result = markExpiredEntries(history, { currentlyDecidedOf: decidedOf({ B1: true }) });
     expect(result.entries[0]).toEqual(history.entries[0]);
+  });
+
+  it('never expires on an unknown current status', () => {
+    const history: VerdictHistoryFile = { entries: [entry] };
+    const result = markExpiredEntries(history, {});
+    expect(result.entries[0]!.active).toBe(true);
   });
 });

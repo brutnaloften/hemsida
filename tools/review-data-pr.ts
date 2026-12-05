@@ -96,6 +96,7 @@ const { values } = parseArgs({
     'max-rounds': { type: 'string', default: '3' },
     'outcome-out': { type: 'string' },
     'pr-body-file': { type: 'string' },
+    'pr-number': { type: 'string' },
   },
 });
 
@@ -172,12 +173,20 @@ if (apply) {
   const prBody = values['pr-body-file']
     ? readFileSync(resolve(values['pr-body-file']!), 'utf8')
     : undefined;
+  let prNumber: number | undefined;
+  if (values['pr-number'] !== undefined) {
+    prNumber = Number(values['pr-number']);
+    if (!Number.isInteger(prNumber) || prNumber <= 0) {
+      throw new Error('--pr-number must be a positive integer');
+    }
+  }
   const outcome = await runApplyLoop({
     root,
     baseRef,
     prHeadSha,
     term: values.term,
     prBody,
+    prNumber,
     judge,
     judgeKind,
     model,
