@@ -1,0 +1,52 @@
+{
+  "id": "val2026-sd-sla-samman-myndigheter",
+  "term": "2026-2030",
+  "title": "Slå samman myndigheter",
+  "description": "Myndigheter ska slås samman som en del av hushållningsarbetet i statens finanser.",
+  "source": {
+    "id": "valmanifest-2026-sd",
+    "page": 18,
+    "quote": "slå samman myndigheter"
+  },
+  "parties": ["SD"],
+  "roles": {},
+  "type": "other_action",
+  "area": "Ekonomi och skatter",
+  "committee": "FiU",
+  "keywords": ["myndighetssammanslagning", "myndigheter", "effektivisering"],
+  "verdict": {
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram ett förslag om att slå samman Bokföringsnämnden med Revisorsinspektionen. Den nya myndigheten skulle heta Myndigheten för redovisning och revision. Några dagar senare, i november 2026, fattade riksdagen beslut i frågan. Dokumenten gäller denna sammanslagning av två myndigheter.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE0317",
+      "designation": "Prop. 2026/27:17",
+      "title": "En myndighet för redovisning och revision",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE0317.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HE01NU7",
+      "designation": "Bet. 2026/27:NU7",
+      "title": "En myndighet för redovisning och revision",
+      "date": "2026-11-18",
+      "url": "https://data.riksdagen.se/dokument/HE01NU7.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
+}

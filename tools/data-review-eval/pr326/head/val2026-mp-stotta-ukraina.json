@@ -1,0 +1,52 @@
+{
+  "id": "val2026-mp-stotta-ukraina",
+  "term": "2026-2030",
+  "title": "Stötta Ukraina i kampen för frihet och demokrati",
+  "description": "Stötta Ukraina i kampen för frihet och demokrati.",
+  "source": {
+    "id": "valmanifest-2026-mp",
+    "page": 9,
+    "quote": "Vi måste stötta Ukraina i kampen för frihet och demokrati"
+  },
+  "parties": ["MP"],
+  "roles": {},
+  "type": "other_action",
+  "area": "Utrikes, bistånd och EU",
+  "committee": "UU",
+  "keywords": ["Ukraina", "stöd till Ukraina", "bistånd", "utrikespolitik"],
+  "verdict": {
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för 2027. Inom försvar föreslås ett anslag på 40 miljarder kronor för stöd till Ukraina. Inom näringsliv föreslås kreditgarantiramar för export av försvarsmateriel till den ukrainska staten (500 miljoner kronor) och för export till Ukraina (1 000 miljoner kronor). Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d26",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 24 Näringsliv",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d26.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HE031d8",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d8.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
+}
