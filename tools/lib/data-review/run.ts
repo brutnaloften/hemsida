@@ -420,11 +420,36 @@ export async function judgeOne(file: PreparedFile, opts: JudgeOneOptions): Promi
     });
     opts.cache.put(key, toCacheEntry(result));
     const costUsd = result.cost_usd ?? estimate;
-    opts.budget.record(`review:${file.path}`, costUsd, estimate);
+    // `Budget.record` throws if `costUsd` lands far enough above `estimate` (a real cost that
+    // wildly overshot its own pre-send guess, code review on hemsida-rbfg.5 round 3): caught here
+    // rather than left to propagate, so one surprising invoice reverts/unjudges this one file
+    // instead of crashing every caller of `judgeOne` (both `runReview`'s own worker pool and
+    // `reviewCandidate`'s retry-loop caller).
+    try {
+      opts.budget.record(`review:${file.path}`, costUsd, estimate);
+    } catch (budgetErr) {
+      return {
+        kind: 'unjudged',
+        reason: `budget_exceeded: ${budgetErr instanceof Error ? budgetErr.message : String(budgetErr)}`,
+      };
+    }
     return { kind: 'judged', result, costUsd };
   } catch (err) {
     const costUsd = err instanceof FileJudgementError ? err.cost_usd : undefined;
-    if (costUsd !== undefined) opts.budget.record(`review:${file.path}`, costUsd, estimate);
+    if (costUsd !== undefined) {
+      try {
+        opts.budget.record(`review:${file.path}`, costUsd, estimate);
+      } catch (budgetErr) {
+        // The judge call itself failed AND the (known) cost it still billed could not be charged:
+        // report the budget failure, not the judge's own message — a caller tracking this ledger
+        // (e.g. `runRetries`) needs to know the ledger is effectively dead for every later file,
+        // which `reason === 'budget_exceeded'`-prefixed is exactly how it recognizes that case.
+        return {
+          kind: 'unjudged',
+          reason: `budget_exceeded: ${budgetErr instanceof Error ? budgetErr.message : String(budgetErr)}`,
+        };
+      }
+    }
     const message = err instanceof Error ? err.message : String(err);
     return { kind: 'unjudged', reason: message };
   }

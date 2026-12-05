@@ -597,7 +597,10 @@ describe('runRetries budget', () => {
       }),
     );
     const reverted = revertedOf(results);
-    expect(reverted.reason).toMatch(/candidate build failed/);
+    // The small cap is exhausted by `buildCandidate`'s own `maxCostUsd` slice before the writer's
+    // 4 retries ever get a chance to run out on their own — reported (and propagated) as a budget
+    // exhaustion, not a generic "candidate build failed" (code review round 3, minor b).
+    expect(reverted.reason).toBe('retry budget exhausted');
     expect(budget.summary().spent_usd).toBeLessThanOrEqual(0.13);
   });
 
@@ -630,6 +633,33 @@ describe('runRetries budget', () => {
       }),
     );
     // Must resolve, never throw, and must revert (the real cost could not be charged at all).
+    const reverted = revertedOf(results);
+    expect(reverted.reason).toBe('retry budget exhausted');
+    expect(budget.summary().spent_usd).toBeLessThanOrEqual(0.5);
+  });
+
+  it('never throws when a billed REVIEW error carries an absurd cost_usd (code review round 3, minor a, run.ts judgeOne)', async () => {
+    const a = singleDocPreparedItem('a', 'src/data/2026-2030/promises/a.json');
+    // `reviewCandidate` -> `judgeOne` (`./run.ts`) is a FOURTH charge site, not one of the three in
+    // `runRetryForFile` itself: a billed review call that throws `FileJudgementError` with a known
+    // but wildly oversized `cost_usd` used to crash the whole `runRetries` call the same way the
+    // reasoning charge sites did before round 2's fix.
+    const absurdlyExpensiveReviewJudge: FileJudge = {
+      kind: 'fake-absurd-review-cost',
+      async judge() {
+        throw new FileJudgementError('review backend billed something huge', 100);
+      },
+    };
+    const budget = createBudget(0.5);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [a.item],
+        preparedById: new Map([[a.item.id, a.prepared]]),
+        relabelJudge: sequentialRelabelJudge([[match('P1', SENTENCE_P1)]]).judge,
+        reviewJudge: absurdlyExpensiveReviewJudge,
+        retryBudget: budget,
+      }),
+    );
     const reverted = revertedOf(results);
     expect(reverted.reason).toBe('retry budget exhausted');
     expect(budget.summary().spent_usd).toBeLessThanOrEqual(0.5);
@@ -993,6 +1023,98 @@ describe('runRetries blindness (design R-2iii)', () => {
         ]),
         relabelJudge,
         reasoningJudge: ordinaryWordJudge,
+        reviewJudge,
+      }),
+    );
+    expect(acceptedOf(results).attempt).toBe(1);
+  });
+
+  it.each([
+    'En granskare invände att dokumentet inte stödjer löftet.',
+    'Granskaren påpekade att detta är fel.',
+    'Tidigare motivering var felaktig på den här punkten.',
+    'Invändningen stämmer inte med dokumentets text.',
+    'Den förra motiveringen innehöll ett misstag.',
+  ])(
+    'catches a Swedish PARAPHRASE of the retry framing, not just the exact template phrase: %s',
+    async (leakedSentence) => {
+      const base = basePromise();
+      const head = headWithDocs([PROP, SOU]);
+      const { judge: relabelJudge } = sequentialRelabelJudge([
+        [match('P1', SENTENCE_P1), noMatch('S1')],
+      ]);
+      const paraphrasingJudge: ReasoningJudge = {
+        kind: 'fake-paraphrase',
+        async write() {
+          return {
+            reasoning: `Regeringen har vidtagit åtgärder i frågan. ${leakedSentence}`,
+            cost_usd: 0.01,
+          };
+        },
+      };
+      let reviewCalls = 0;
+      const reviewJudge: FileJudge = {
+        kind: 'fake-review',
+        async judge() {
+          reviewCalls++;
+          throw new Error('must never be called: a paraphrased leak must stop this attempt too');
+        },
+      };
+      const results = await runRetries(
+        baseRunOpts({
+          items: [item('a', 'src/data/2026-2030/promises/a.json')],
+          preparedById: new Map([
+            [
+              'a',
+              prepared({
+                base,
+                head,
+                path: 'src/data/2026-2030/promises/a.json',
+                firstPassFindings: [
+                  finding({ category: 'evidence_mismatch', detail: 'unrelated' }),
+                ],
+              }),
+            ],
+          ]),
+          relabelJudge,
+          reasoningJudge: paraphrasingJudge,
+          reviewJudge,
+        }),
+      );
+      expect(reviewCalls).toBe(0);
+      const reverted = revertedOf(results);
+      expect(reverted.reason).toMatch(/leaked retry context/);
+      expect(reverted.reason).toMatch(/retry\/reviewer process framing/);
+    },
+  );
+
+  it('does NOT revert a clean candidate whose reasoning uses the legitimate plural "invändningar"', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    // "invändningar" ("objections", plural) is a real, legitimate subject-matter word distinct
+    // from the "invände"/"invändningen" singular forms the guard matches (code review round 3:
+    // confirmed by grep that this plural form occurs in at least one genuine committed promise).
+    const pluralWordJudge: ReasoningJudge = {
+      kind: 'fake-plural-word',
+      async write() {
+        return {
+          reasoning: 'Regeringen har bemött invändningar från flera remissinstanser i ärendet.',
+          cost_usd: 0.01,
+        };
+      },
+    };
+    const reviewJudge = sequentialReviewJudge([{ findings: [], confidence: 'high' }]);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          ['a', prepared({ base, head, path: 'src/data/2026-2030/promises/a.json' })],
+        ]),
+        relabelJudge,
+        reasoningJudge: pluralWordJudge,
         reviewJudge,
       }),
     );

@@ -196,47 +196,65 @@ function anyWindowLeaks(reasoningLower: string, forbidden: string): string | und
 /**
  * Retry/reviewer-process FRAMING that must never appear in a candidate's Swedish reasoning
  * (design R-6: "NOT written into the Swedish reasoning (reasoning cites evidence, never
- * process)") — the EXACT template phrases `./retry-prompt.ts`/`./retry-candidate.ts` themselves
- * use to talk ABOUT the re-grounding process, never a bare generic word. Round 2 of code review
- * found a flat word list wrong in both directions: "omprövning" ("reconsideration") and
- * "granskare" ("reviewer/auditor") alone are both ordinary Swedish words that occur in genuine,
- * non-leaking committed reasoning about unrelated promises (e.g.
- * `src/data/2022-2026/promises/tido-pausa-omprovning-vattenkraft-nytt-regelverk.json`), so a flat
- * word match wrongly reverted a clean candidate; meanwhile the list was MISSING the actual
- * template phrases this project's own prompts use ("den tidigare motiveringen", "invändningen"),
- * so a model that paraphrased an objection using exactly those prompt-native words got through
- * untouched. Multi-word TEMPLATE phrases fix both: specific enough that genuine political prose
- * essentially never produces them by coincidence, broad enough to catch a paraphrase that reuses
- * this project's own framing rather than the objection's literal content (which `anyWindowLeaks`
- * above already covers separately).
+ * process)"). `detail`/`reason_en` are themselves always English (`prompt.ts`'s own rule), so
+ * `anyWindowLeaks` above — which compares against those English strings — only ever catches an
+ * UNTRANSLATED echo; THIS list is the only guard against a model paraphrasing the SAME framing in
+ * its own Swedish output, so it has to be broad enough to catch real paraphrases, not just one
+ * exact rendering of each phrase.
+ *
+ * Round 2 of code review found a flat word list wrong in both directions: "omprövning"
+ * ("reconsideration") and bare "granskare" ("reviewer/auditor") are both ordinary Swedish words
+ * that occur in genuine, non-leaking committed reasoning about unrelated promises (confirmed by
+ * `grep` across every committed promise file (`src/data/.../promises/...json`): 0 files contain
+ * "granskare", "invände",
+ * "invändningen" or "tidigare/förra/ursprungliga motivering", so those specific FORMS are safe to
+ * match — but "invändningar", the plural, legitimate subject-matter word, occurs at least once and
+ * must stay unmatched), so a flat word match wrongly reverted a clean candidate. Round 3 then
+ * found exact-phrase matching wrong in the OTHER direction: "En granskare invände att…",
+ * "Granskaren påpekade…", "Tidigare motivering var felaktig…", "Invändningen stämmer…" and "Den
+ * förra motiveringen…" are all real paraphrases of this project's own framing that no fixed phrase
+ * caught. Word-STEM regexes with explicit boundaries fix both: `granskare(n|ns|s)?\b` catches every
+ * inflection of "granskare" without also matching an unrelated word that merely starts the same
+ * way; `invände\b` and `invändningen\b` are exact forms, so the legitimate plural "invändningar"
+ * never matches; `(tidigare|förra|ursprungliga)\s+motivering(en)?\b` catches the "earlier/former/
+ * original reasoning" paraphrase family regardless of which near-synonym or inflection is used.
  */
+const LEAK_META_REGEXES: readonly RegExp[] = [
+  /granskare(n|ns|s)?\b/,
+  /invände\b/,
+  /invändningen\b/,
+  /(tidigare|förra|ursprungliga)\s+motivering(en)?\b/,
+];
+
+/** Fixed, literal phrases this still catches as whole strings (no known real-variant paraphrase
+ * reported for these, unlike `LEAK_META_REGEXES`'s family above — revisit if one turns up). */
 const LEAK_META_PHRASES = [
-  // `./retry-candidate.ts`'s `buildObjectionNotes` — the ONLY place the reasoning writer is ever
-  // shown anything about this being a retry at all.
-  'en oberoende granskare invände',
-  'den tidigare motiveringen',
-  'invändningen kan vara fel',
   'kontrollera mot dokumenten',
-  // `./retry-prompt.ts`'s fixed re-grounding instructions (the relabel system prompt).
+  // `./retry-prompt.ts`'s fixed re-grounding instructions (the relabel system prompt, English).
   "independent reviewer found the pipeline's first judgement",
   'hypothesis to check against the document',
   'as part of a "re-grounding" retry',
 ] as const;
 
 /**
- * Deterministic safety guard (design R-2ii/R-6, code review on this bead, round 2): checks the
+ * Deterministic safety guard (design R-2ii/R-6, code review on this bead, rounds 2-3): checks the
  * candidate's OWN rewritten reasoning never regurgitates an objection's `detail` text (in whole or
  * in a `LEAK_WINDOW_LENGTH`-character fragment), the relabel judge's own `reason_en` notes (same),
- * or this project's own retry/reviewer framing phrases. This is the real leak path code review
- * found: the objection note `./retry-candidate.ts`'s `buildObjectionNotes` shows the reasoning
- * writer for the three reasoning-text categories is a HYPOTHESIS meant to be checked against the
- * document text, never to be echoed back — but nothing stops the model from echoing it (in whole
- * or in part) anyway; and separately, EVERY kept document's `note_en` (== the relabel's own
- * `reason_en`, regardless of category) is fed into the reasoning prompt via `reasoningItemsFor`'s
- * `note` field. A leak here is treated exactly like any other reasoning-validator rejection: this
- * attempt fails before the candidate ever reaches the BLIND reviewer, which is the property this
- * guard exists to protect (design R-2iii — the reviewer must never see anything that came from an
- * earlier objection).
+ * or this project's own retry/reviewer framing (`LEAK_META_REGEXES`/`LEAK_META_PHRASES`). This is
+ * the real leak path code review found: the objection note `./retry-candidate.ts`'s
+ * `buildObjectionNotes` shows the reasoning writer for the three reasoning-text categories is a
+ * HYPOTHESIS meant to be checked against the document text, never to be echoed back — but nothing
+ * stops the model from echoing it (in whole, in part, or paraphrased) anyway; and separately,
+ * EVERY kept document's `note_en` (== the relabel's own `reason_en`, regardless of category) is
+ * fed into the reasoning prompt via `reasoningItemsFor`'s `note` field. A leak here is treated
+ * exactly like any other reasoning-validator rejection: this attempt fails before the candidate
+ * ever reaches the BLIND reviewer, which is the property this guard exists to protect (design
+ * R-2iii — the reviewer must never see anything that came from an earlier objection).
+ *
+ * Known, accepted limits (the reviewer's own call, round 3): a Swedish restatement of an
+ * objection's SUBSTANCE that uses none of this vocabulary, or an echo just under
+ * `LEAK_WINDOW_LENGTH`, both get through — inherent to any substring/word-stem guard, not bugs to
+ * keep chasing.
  */
 function reasoningLeaksRetryContext(
   reasoning: string,
@@ -254,6 +272,10 @@ function reasoningLeaksRetryContext(
   }
   for (const phrase of LEAK_META_PHRASES) {
     if (lower.includes(phrase)) return `retry/reviewer process framing: "${phrase}"`;
+  }
+  for (const re of LEAK_META_REGEXES) {
+    const m = re.exec(lower);
+    if (m) return `retry/reviewer process framing: "${m[0]}"`;
   }
   return undefined;
 }
@@ -609,14 +631,21 @@ async function runRetryForFile(
     }
 
     if (outcome.kind === 'failed') {
+      // `buildCandidate` (`./retry-candidate.ts`) reports this distinctly from an ordinary
+      // validator-exhausted failure (code review round 2, minor b) when `runReasoningJobs` itself
+      // ran out of the `maxCostUsd` slice this loop gave it — the same fatal-for-the-ledger case
+      // the review path's own `budget_exceeded` check propagates (round 3, minor b: align the two).
+      const reasoningBudgetExhausted = outcome.reason.startsWith('reasoning budget exhausted');
       return {
-        budgetExhausted: false,
+        budgetExhausted: reasoningBudgetExhausted,
         result: {
           id: item.id,
           path,
           outcome: 'reverted',
           attempts: attempt,
-          reason: `candidate build failed: ${outcome.reason}`,
+          reason: reasoningBudgetExhausted
+            ? 'retry budget exhausted'
+            : `candidate build failed: ${outcome.reason}`,
           original_findings: firstPassFindings,
           spend_usd: spend,
           ...(lastReview ? { last_review: lastReview } : {}),
@@ -711,8 +740,11 @@ async function runRetryForFile(
       // judge error here is exactly as fatal as on the first pass. A review that hit the budget
       // cap mid-attempt (rather than this loop's own pre-send estimate catching it first) must
       // propagate `budgetExhausted` the same way the pre-send check does, or every later file would
-      // still be attempted against a ledger that is already effectively spent.
-      const reviewBudgetExhausted = review.error === 'budget_exceeded';
+      // still be attempted against a ledger that is already effectively spent. `startsWith`, not
+      // `===`: `judgeOne` (`./run.ts`) reports either the bare pre-send `'budget_exceeded'` or a
+      // more detailed `'budget_exceeded: ...'` when the OVERSPEND happened charging a real cost
+      // after the call (code review round 3) — both are the same fatal-for-the-ledger case.
+      const reviewBudgetExhausted = (review.error ?? '').startsWith('budget_exceeded');
       return {
         budgetExhausted: reviewBudgetExhausted,
         result: {
