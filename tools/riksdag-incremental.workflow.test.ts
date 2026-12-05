@@ -11,7 +11,7 @@ describe('riksdag-incremental.yml', () => {
   it('has both a weekly schedule trigger and workflow_dispatch', () => {
     // hemsida-fzi.2: a weekly cron so the pipeline (and, with vars.DATA_REVIEW_AUTO_MERGE on,
     // autonomous merge via the review job) runs without a human triggering it each time.
-    expect(yaml).toMatch(/^\s*schedule:\s*\n\s*- cron:\s*"0 5 \* \* 1"/m);
+    expect(yaml).toMatch(/^\s*schedule:\s*\n\s*- cron:\s*"17 5 \* \* 1"/m);
     expect(yaml).toMatch(/\bworkflow_dispatch:/);
   });
 

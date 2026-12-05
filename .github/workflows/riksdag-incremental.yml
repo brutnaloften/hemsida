@@ -7,7 +7,8 @@ name: Riksdag incremental pipeline
 # full step list and the staging guard that keeps `riksdag-candidates/` and `tools/out/` run output
 # out of every commit this workflow makes.
 #
-# Runs on a weekly `schedule` (Monday 05:00 UTC, hemsida-fzi.2) for the current open term
+# Runs on a weekly `schedule` (Monday 05:17 UTC -- off the hour, less likely to be delayed/dropped
+# under GitHub's scheduled-workflow load than a top-of-hour cron -- hemsida-fzi.2) for the current open term
 # (2026-2030, below), plus `workflow_dispatch` for a manual run or to target a different term. The
 # 2022-2026 term this workflow used to default to is already past `tools/lib/freshness-check.ts`'s
 # `closeAfter` date and would mostly just reopen an already-closed window for no new candidates;
@@ -29,7 +30,7 @@ name: Riksdag incremental pipeline
 # itself before deciding to merge, regardless of whether ci.yml ever ran on the PR.
 on:
   schedule:
-    - cron: "0 5 * * 1"
+    - cron: "17 5 * * 1"
   workflow_dispatch:
     inputs:
       term:
