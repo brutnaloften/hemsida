@@ -49,6 +49,7 @@ import {
   type StoreDocument,
 } from './lib/apply-links.ts';
 import { dirOverridesSchema } from './lib/dir-overrides.ts';
+import { blockedDokIds, loadVerdictHistory } from './lib/data-review/history.ts';
 import { CONFIDENCES } from './lib/link/config.ts';
 import { addDecisions, isBetDecided } from './lib/decided-by.ts';
 import { SFS_JUDGE_TEMPLATE_VERSION, SFS_RECHECK_TEMPLATE_VERSION } from './lib/sfs-judge.ts';
@@ -153,17 +154,39 @@ const docs = new Map(
 // fattat beslut" claim must not be made for a betänkande that is still only planned.
 const decidedBy = new Map<string, string[]>();
 const decidedBets = new Set<string>();
+// Tri-state, unlike `decidedBets` above: present (true OR false) only when this bet's XML was
+// actually fetched; ABSENT means "unknown", never collapsed to `false` (hemsida-bss6.9 review round
+// 1 -- a missing/not-yet-fetched cache must never be read as "confirmed not decided", or a
+// verdict-history entry correctly recorded as `decided_at_rejection: true` would wrongly look
+// expired just because this particular run's cache happens to be empty).
+const betDecidedKnown = new Map<string, boolean>();
 const textDir = resolve(root, 'tools/out/riksdag-text');
 for (const d of Object.values(store.documents)) {
   if (d.doktyp !== 'bet') continue;
   try {
     const xml = readFileSync(resolve(textDir, `${d.dok_id}.xml`), 'utf-8');
     addDecisions(decidedBy, d.dok_id, xml);
-    if (isBetDecided(xml)) decidedBets.add(d.dok_id);
+    const decided = isBetDecided(xml);
+    betDecidedKnown.set(d.dok_id, decided);
+    if (decided) decidedBets.add(d.dok_id);
   } catch (e) {
-    // no fetched XML for this document: no decision link from it, and not known to be decided
+    // no fetched XML for this document: no decision link from it, and its live status stays
+    // UNKNOWN in `betDecidedKnown` (not set at all -- see that map's own comment).
     if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
   }
+}
+
+// Verdict history (hemsida-bss6.9): a reviewer-revert entry means one or more (promise, dok_id)
+// pairs were already proposed and rejected TOGETHER (whole-entry expiry, `blockedDokIds`'s own doc
+// comment). Every dok_id still blocked is merged below into the SAME `rejected` set
+// `rejected-candidates.json` already feeds `applyLinks`/`applyLinksIncremental` with --
+// `rejected.has(...)` already gates every path that can add evidence: a judged pair directly, a
+// proposition's deciding bet via `decidedBy`, and an SFS law via `sfs.byProp`/`deliversLaw` (see
+// `tools/lib/apply-links.ts`) -- so a history-blocked document can never slip back in through any
+// of those paths, not just a direct judged pair.
+const verdictHistory = loadVerdictHistory(root, values.term!);
+function currentlyDecidedOf(dokId: string): boolean | undefined {
+  return betDecidedKnown.get(dokId);
 }
 
 // SFS: laws reached through propositions plus the judge's coverage per (promise, law).
@@ -218,6 +241,15 @@ for (const row of existsSync(rejectedFile)
   : []) {
   if (!rejectedBy.has(row.promise_id)) rejectedBy.set(row.promise_id, new Set());
   rejectedBy.get(row.promise_id)!.add(row.dok_id);
+}
+// Merge in every dok_id the verdict history still blocks (hemsida-bss6.9 AC2/AC3): same `rejected`
+// set as above, so every path in `tools/lib/apply-links.ts` that can add evidence respects it.
+for (const id of new Set(verdictHistory.entries.map((e) => e.id))) {
+  const blocked = blockedDokIds(verdictHistory, id, { currentlyDecidedOf });
+  if (blocked.size === 0) continue;
+  const set = rejectedBy.get(id) ?? new Set<string>();
+  for (const dokId of blocked) set.add(dokId);
+  rejectedBy.set(id, set);
 }
 
 // Hand-confirmed directives for inquiry promises (docs/sfs-verdict-review.md, "Hand-confirmed directives").

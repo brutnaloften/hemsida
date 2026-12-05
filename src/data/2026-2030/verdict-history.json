@@ -1,0 +1,592 @@
+{
+  "entries": [
+    {
+      "id": "val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HEB368",
+          "designation": "SOU 2026:68"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): evidence_mismatch",
+      "categories": ["evidence_mismatch"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-c-sakra-tillgangen-pa-vard-i-kris-och-krig-genom-sarskilt",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d11",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line",
+      "categories": ["continuing_budget_line"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-c-se-over-antalet-myndigheter-och-krav-med-mal-om-bantning",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE0317",
+          "designation": "Prop. 2026/27:17"
+        },
+        {
+          "dok_id": "HE01NU7",
+          "designation": "Bet. 2026/27:NU7",
+          "decided_at_rejection": false
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): planned_not_decided",
+      "categories": ["planned_not_decided"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-c-skydda-urskogar",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d22",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): budget_direction_contradicts, false_absence_claim",
+      "categories": ["budget_direction_contradicts", "false_absence_claim"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-c-slopa-minst-100-regler-for-att-minska-regelbordan",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE01CU6",
+          "designation": "Bet. 2026/27:CU6",
+          "decided_at_rejection": false
+        },
+        {
+          "dok_id": "HE0321",
+          "designation": "Prop. 2026/27:21"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): planned_not_decided",
+      "categories": ["planned_not_decided"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-c-ta-fram-en-strategi-och-verktyg-for-att-oka",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d25",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line",
+      "categories": ["continuing_budget_line"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-kd-fullfolj-nya-karnkraftverk",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d23",
+          "designation": "Prop. 2026/27:1"
+        },
+        {
+          "dok_id": "HEB367",
+          "designation": "SOU 2026:67"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): outcome_type_rule",
+      "categories": ["outcome_type_rule"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-l-den-som-far-nej-maste-atervanda",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d10",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line, outcome_type_rule",
+      "categories": ["continuing_budget_line", "outcome_type_rule"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-l-skydda-mer-natur-med-fler-naturreservat-och-nationalparker",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d22",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): budget_direction_contradicts",
+      "categories": ["budget_direction_contradicts"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-l-utrota-gangbrottsligheten-inom-fem-ar-ska-sverige-ha-gjort",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d6",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line, outcome_type_rule",
+      "categories": ["continuing_budget_line", "outcome_type_rule"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-m-fortsatt-oka-antalet-poliser",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d6",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line, outcome_type_rule",
+      "categories": ["continuing_budget_line", "outcome_type_rule"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-mp-bli-kvitt-fossilberoende",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d23",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line, outcome_type_rule",
+      "categories": ["continuing_budget_line", "outcome_type_rule"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-mp-energieffektivisera-mer",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d23",
+          "designation": "Prop. 2026/27:1"
+        },
+        {
+          "dok_id": "HE01NU5",
+          "designation": "Bet. 2026/27:NU5",
+          "decided_at_rejection": false
+        },
+        {
+          "dok_id": "HE0320",
+          "designation": "Prop. 2026/27:20"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): planned_not_decided",
+      "categories": ["planned_not_decided"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-mp-klimatanpassa-samhallet",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d22",
+          "designation": "Prop. 2026/27:1"
+        },
+        {
+          "dok_id": "HE031d8",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line, outcome_type_rule",
+      "categories": ["continuing_budget_line", "outcome_type_rule"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-mp-klimatmalen-ligger-fast",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d22",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line, outcome_type_rule",
+      "categories": ["continuing_budget_line", "outcome_type_rule"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-mp-korta-vardkoerna",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d11",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line, outcome_type_rule",
+      "categories": ["continuing_budget_line", "outcome_type_rule"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-mp-kulturell-allemansratt-for-barn",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d19",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line",
+      "categories": ["continuing_budget_line"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-mp-robust-livsmedelsforsorjning",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d25",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line, outcome_type_rule",
+      "categories": ["continuing_budget_line", "outcome_type_rule"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-mp-skydda-mer-skog-aterstall-natur",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d22",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): budget_direction_contradicts",
+      "categories": ["budget_direction_contradicts"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-s-arbeta-aktivt-inom-eu-for-att-starka-den-europeiska-konkurre",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE01CU6",
+          "designation": "Bet. 2026/27:CU6",
+          "decided_at_rejection": false
+        },
+        {
+          "dok_id": "HE0321",
+          "designation": "Prop. 2026/27:21"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): planned_not_decided",
+      "categories": ["planned_not_decided"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-s-ett-handslag-med-naringsliv-och-foretag-for-okad-tillvaxt-fl",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d26",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line",
+      "categories": ["continuing_budget_line"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-s-korta-vantetiderna-genom-nationella-vardkontrakt-med-regione",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d11",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line",
+      "categories": ["continuing_budget_line"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-s-kunna-stalla-krav-vid-energiintensiva-etableringar-exempelvi",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE01NU5",
+          "designation": "Bet. 2026/27:NU5",
+          "decided_at_rejection": false
+        },
+        {
+          "dok_id": "HE0320",
+          "designation": "Prop. 2026/27:20"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): planned_not_decided",
+      "categories": ["planned_not_decided"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-s-skydda-svenska-jobb-genom-ett-forbattrat-system-for-korttids",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d26",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line",
+      "categories": ["continuing_budget_line"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-s-sverige-ska-inte-ha-nagra-utsatta-omraden",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d15",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line, outcome_type_rule",
+      "categories": ["continuing_budget_line", "outcome_type_rule"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-s-sverige-ska-sta-till-forfogande-for-medlingsinsatser-och-mil",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d8",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line",
+      "categories": ["continuing_budget_line"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-s-ta-fram-en-vattenstrategi-och-vidta-atgarder-for-en-trygg-ti",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d25",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): unit_error, false_absence_claim",
+      "categories": ["unit_error", "false_absence_claim"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-sd-sla-samman-myndigheter",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE0317",
+          "designation": "Prop. 2026/27:17"
+        },
+        {
+          "dok_id": "HE01NU7",
+          "designation": "Bet. 2026/27:NU7",
+          "decided_at_rejection": false
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): planned_not_decided",
+      "categories": ["planned_not_decided"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-v-sjukvard-utan-langa-vantetider",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d11",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line, outcome_type_rule",
+      "categories": ["continuing_budget_line", "outcome_type_rule"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-v-utjamna-skattegapet-mellan-kommuner",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE031d27",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (0b9e88ad): continuing_budget_line, outcome_type_rule",
+      "categories": ["continuing_budget_line", "outcome_type_rule"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-c-bygg-europeisk-kapacitet-inom-energi-teknik-och",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "unassessed",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE01NU6",
+          "designation": "Bet. 2026/27:NU6",
+          "decided_at_rejection": false
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (8d4db3e5): planned_not_decided",
+      "categories": ["planned_not_decided"],
+      "pr_number": 326,
+      "active": true
+    },
+    {
+      "id": "val2026-m-tydliga-tidsgranser-for-myndigheters-handlaggning",
+      "date": "2026-12-04",
+      "source": "reviewer_revert",
+      "from_verdict": "unassessed",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE01NU6",
+          "designation": "Bet. 2026/27:NU6",
+          "decided_at_rejection": false
+        }
+      ],
+      "reason": "PR #326 code-reviewer revert (8d4db3e5): planned_not_decided",
+      "categories": ["planned_not_decided"],
+      "pr_number": 326,
+      "active": true
+    }
+  ]
+}

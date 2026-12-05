@@ -22,6 +22,11 @@ const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
   // hemsida-hmf2: the authoritative "still on apply-links' placeholder" tracking list write-reasoning
   // itself reports (`--skipped-out`), one per term — see "write-reasoning stragglers" below.
   /^src\/data\/\d{4}-\d{4}\/reasoning-pending\.json$/,
+  // hemsida-bss6.9: the per-term verdict-history file the review/revert step appends to
+  // (`tools/lib/data-review/revert.ts`, `tools/lib/data-review/history.ts`). The normal pipeline
+  // never writes this path itself, but a revert commit (which re-runs this same staging guard) must
+  // be allowed to stage it alongside the promise files it restores.
+  /^src\/data\/\d{4}-\d{4}\/verdict-history\.json$/,
 ];
 
 /** The subset of `paths` that is NOT one of the two allowed shapes above. */

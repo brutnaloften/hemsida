@@ -21,7 +21,16 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { writeJsonAtomic } from '../json.ts';
 import { gitAt, parseNameList } from '../pr.ts';
+import { isBetDecided } from '../decided-by.ts';
 import { assertStagingGuard } from '../riksdag-incremental.ts';
+import { isRiksdagEvidence, promiseSchema, type PromiseRecord } from '../schema.ts';
+import {
+  appendVerdictHistoryEntries,
+  buildReviewerRevertEntry,
+  verdictHistoryRelPath,
+  type RejectedPair,
+  type VerdictHistoryEntry,
+} from './history.ts';
 import type { RevertPlanItem } from './policy.ts';
 
 export interface RevertOptions {
@@ -51,6 +60,20 @@ export interface RevertOptions {
    * against (same convention as `tools/riksdag-incremental.ts`'s own `!fake` guard on its `pnpm fmt`
    * call). */
   runFmt?: boolean;
+  /** The PR this revert happened on, when known (hemsida-bss6.9's `VerdictHistoryEntry.pr_number`).
+   * Absent for a local `--apply` run not yet tied to a real GitHub PR. */
+  prNumber?: number;
+  /** Date recorded on every verdict-history entry this call appends, `YYYY-MM-DD`. Defaults to
+   * today (UTC) — a parameter mainly so tests can pin it. */
+  today?: string;
+  /** Overrides the live "decided" status this call would otherwise compute itself (via
+   * `cachedBetDecidedStatus`, reading `tools/out/riksdag-text/<dok_id>.xml` under `root`) for a
+   * given dok_id, so each history entry can record an accurate `decided_at_rejection`
+   * (hemsida-bss6.9's expiry design). Mainly for tests that want a specific status without a real
+   * cached XML file on disk; production callers (`./apply.ts`'s `runApplyLoop`) can leave this
+   * unset and rely on the cache-based default, which already reflects the SAME live status the
+   * review round itself judged against (the cache the review step fetched into). */
+  decidedByDokId?: ReadonlyMap<string, boolean>;
 }
 
 export interface RevertResult {
@@ -172,6 +195,65 @@ function existsAtRef(root: string, ref: string, path: string): boolean {
   }
 }
 
+/** Parses `path`'s content at `ref` as a `PromiseRecord`, or `undefined` when it does not exist or
+ * does not parse (e.g. a NEW promise file this call is about to `git rm`, which never had a base). */
+function promiseAtRef(root: string, ref: string, path: string): PromiseRecord | undefined {
+  if (!existsAtRef(root, ref, path)) return undefined;
+  try {
+    return promiseSchema.parse(JSON.parse(gitAt(root, 'show', `${ref}:${path}`)));
+  } catch {
+    return undefined;
+  }
+}
+
+/** Same, but from the working tree (the file's current, pre-revert content on disk). */
+function promiseOnDisk(root: string, path: string): PromiseRecord | undefined {
+  try {
+    return promiseSchema.parse(JSON.parse(readFileSync(join(root, path), 'utf8')));
+  } catch {
+    return undefined;
+  }
+}
+
+/** A `bet`'s live decided status read directly from its own cached XML
+ * (`tools/out/riksdag-text/<dokId>.xml` under `root`) — the SAME cache
+ * `tools/apply-links.ts`/the review step itself already reads via `isBetDecided`. Returns
+ * `undefined` (UNKNOWN, never `false`) for anything but a `bet`, or when that XML is missing —
+ * hemsida-bss6.9 review round 1: a missing cache must never be read as "confirmed not decided". */
+export function cachedBetDecidedStatus(
+  root: string,
+  kind: string,
+  dokId: string,
+): boolean | undefined {
+  if (kind !== 'bet') return undefined;
+  try {
+    return isBetDecided(readFileSync(join(root, 'tools/out/riksdag-text', `${dokId}.xml`), 'utf8'));
+  } catch {
+    return undefined;
+  }
+}
+
+/** Every NEW riksdag evidence entry on `head` not present (by `dok_id`) on `base` — the
+ * `(promiseId, dok_id)` pairs this revert rejects (hemsida-bss6.9 AC1). `decidedStatusOf(dokId,
+ * kind)` supplies each pair's `decided_at_rejection`, when known (see `cachedBetDecidedStatus` for
+ * `revertFiles`'s own default). */
+export function rejectedPairsFromDiff(
+  base: PromiseRecord | undefined,
+  head: PromiseRecord | undefined,
+  decidedStatusOf: (dokId: string, kind: string) => boolean | undefined,
+): RejectedPair[] {
+  if (!head) return [];
+  const baseDokIds = new Set((base?.evidence ?? []).filter(isRiksdagEvidence).map((e) => e.dok_id));
+  return head.evidence
+    .filter(isRiksdagEvidence)
+    .filter((e) => !baseDokIds.has(e.dok_id))
+    .map((e) => ({
+      dok_id: e.dok_id,
+      designation: e.designation,
+      decided_at_rejection: decidedStatusOf(e.dok_id, e.kind),
+    }));
+}
+
 export function revertFiles(opts: RevertOptions): RevertResult {
   if (opts.items.length === 0) {
     throw new Error('revertFiles: items must be non-empty — nothing to revert');
@@ -191,6 +273,14 @@ export function revertFiles(opts: RevertOptions): RevertResult {
   const runFmt = opts.runFmt ?? true;
   const paths = [...new Set(opts.items.map((item) => item.path))];
   const restoredPaths: string[] = [];
+
+  // Capture each item's pre-revert (head) and base content BEFORE any `git checkout`/`rm` below
+  // overwrites the working tree, so the verdict-history entries built further down can diff the
+  // two (hemsida-bss6.9 AC1): which (promise, dok_id) pairs this revert rejects.
+  const headByPath = new Map(paths.map((path) => [path, promiseOnDisk(opts.root, path)]));
+  const baseByPath = new Map(
+    paths.map((path) => [path, promiseAtRef(opts.root, opts.baseRef, path)]),
+  );
 
   for (const path of paths) {
     if (existsAtRef(opts.root, opts.baseRef, path)) {
@@ -220,11 +310,40 @@ export function revertFiles(opts: RevertOptions): RevertResult {
     opts.term,
     opts.items.map((item) => item.id),
   );
+  // Verdict history (hemsida-bss6.9 AC1): one entry per reverted item, recording the promise id,
+  // every (promise, dok_id) pair the revert rejects, the reason/categories already in the revert
+  // plan, the PR number (when known) and today's date. Always appended, even when `rejectedPairs`
+  // is empty (a revert can be about the verdict/reasoning alone, with no new evidence pair to
+  // reject) — AC1 only requires recording WHAT was rejected, which can legitimately be "nothing
+  // beyond the verdict transition itself".
+  const today = opts.today ?? new Date().toISOString().slice(0, 10);
+  const decidedStatusOf = (dokId: string, kind: string): boolean | undefined =>
+    opts.decidedByDokId?.get(dokId) ?? cachedBetDecidedStatus(opts.root, kind, dokId);
+  const historyEntries: VerdictHistoryEntry[] = opts.items.map((item) => {
+    const head = headByPath.get(item.path);
+    const base = baseByPath.get(item.path);
+    return buildReviewerRevertEntry({
+      id: item.id,
+      date: today,
+      fromVerdict: head?.verdict.value,
+      toVerdict: base?.verdict.value,
+      rejectedPairs: rejectedPairsFromDiff(base, head, decidedStatusOf),
+      reason: item.reason,
+      categories: item.categories,
+      prNumber: opts.prNumber,
+    });
+  });
+  appendVerdictHistoryEntries(opts.root, opts.term, historyEntries);
+  const historyPath = verdictHistoryRelPath(opts.term);
+
   if (pendingChanged && runFmt) {
     execFileSync('pnpm', ['fmt', '--', pendingPath], { cwd: opts.root, stdio: 'inherit' });
   }
+  if (runFmt) {
+    execFileSync('pnpm', ['fmt', '--', historyPath], { cwd: opts.root, stdio: 'inherit' });
+  }
 
-  const stagePaths = pendingChanged ? [...restoredPaths, pendingPath] : restoredPaths;
+  const stagePaths = [...restoredPaths, ...(pendingChanged ? [pendingPath] : []), historyPath];
   if (stagePaths.length > 0) gitAt(opts.root, 'add', '--', ...stagePaths);
   const stagedPaths = parseNameList(gitAt(opts.root, 'diff', '--cached', '--name-only'));
   // Re-run the SAME allow-list the pipeline itself enforces before its own commit (design D-7: "the

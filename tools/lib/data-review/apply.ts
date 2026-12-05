@@ -50,6 +50,10 @@ export interface ApplyLoopOptions {
    * (design D-7: "surface, not escalate, when the PR body says the pipeline run was partial").
    * Never required: omitting it just means this loop cannot surface that note. */
   prBody?: string;
+  /** The PR this loop is reviewing, when known — passed straight through to every `revertFiles`
+   * call's own `prNumber` (hemsida-bss6.9 AC1: a verdict-history entry records the PR it came from).
+   * Never required: omitting it just means an entry's `pr_number` stays unset. */
+  prNumber?: number;
   /** Shadow mode (design D-11, the default in CI until go-live): every decision is computed on a
    * throwaway local branch, but nothing is ever pushed and the real branch is left exactly as it
    * started. */
@@ -288,6 +292,7 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
         push: opts.shadow ? false : opts.push,
         remote: opts.remote,
         runFmt: opts.runFmt,
+        prNumber: opts.prNumber,
       });
       for (const item of decision.revert) {
         reverted.push({

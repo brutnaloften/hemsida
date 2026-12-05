@@ -37,6 +37,18 @@ describe('staging guard', () => {
     expect(() => assertStagingGuard(paths)).not.toThrow();
   });
 
+  // hemsida-bss6.9: admits exactly this one new path.
+  it('accepts a term verdict-history.json', () => {
+    const paths = ['src/data/2026-2030/verdict-history.json'];
+    expect(disallowedStagingPaths(paths)).toEqual([]);
+    expect(() => assertStagingGuard(paths)).not.toThrow();
+  });
+
+  it('rejects a verdict-history.json path missing the term directory', () => {
+    const paths = ['src/data/verdict-history.json'];
+    expect(disallowedStagingPaths(paths)).toEqual(paths);
+  });
+
   it('rejects any riksdag-candidates/ path', () => {
     const paths = ['src/data/2022-2026/riksdag-candidates/tido-example.json'];
     expect(disallowedStagingPaths(paths)).toEqual(paths);
