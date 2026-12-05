@@ -1,0 +1,368 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { buildRevertCommitMessage, fixUpReasoningPending, revertFiles } from './revert.ts';
+import type { RevertPlanItem } from './policy.ts';
+
+const tmpDirs: string[] = [];
+afterEach(() => {
+  for (const d of tmpDirs.splice(0)) rmSync(d, { recursive: true, force: true });
+});
+
+function git(cwd: string, ...args: string[]): string {
+  return execFileSync('git', args, {
+    cwd,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  }).trim();
+}
+
+function write(root: string, rel: string, data: unknown): void {
+  const path = join(root, rel);
+  mkdirSync(join(path, '..'), { recursive: true });
+  writeFileSync(path, typeof data === 'string' ? data : JSON.stringify(data, null, 2) + '\n');
+}
+
+function initRepo(): string {
+  const root = mkdtempSync(join(tmpdir(), 'revert-'));
+  tmpDirs.push(root);
+  git(root, 'init', '-q');
+  git(root, 'config', 'user.email', 'test@example.com');
+  git(root, 'config', 'user.name', 'test');
+  return root;
+}
+
+/** A second bare repo to serve as `origin`, so `revertFiles`'s push path can be exercised for real. */
+function addOriginRemote(root: string): string {
+  const bare = mkdtempSync(join(tmpdir(), 'revert-origin-'));
+  tmpDirs.push(bare);
+  git(bare, 'init', '-q', '--bare');
+  git(root, 'remote', 'add', 'origin', bare);
+  return bare;
+}
+
+function promise(over: Record<string, unknown>): Record<string, unknown> {
+  return {
+    id: 'val2026-x',
+    term: '2026-2030',
+    title: 'X',
+    description: 'Ett löfte.',
+    source: { id: 'val2026' },
+    parties: ['C'],
+    roles: { C: 'government' },
+    type: 'legislative',
+    area: 'Arbetsmarknad',
+    verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01' },
+    evidence: [],
+    ...over,
+  };
+}
+
+function item(over: Partial<RevertPlanItem> & { id: string; path: string }): RevertPlanItem {
+  return { categories: ['unit_error'], reason: 'test reason', ...over };
+}
+
+describe('buildRevertCommitMessage', () => {
+  it('names the count, singular for one item, and lists every id with categories and a real reason', () => {
+    const msg = buildRevertCommitMessage([
+      item({
+        id: 'a',
+        path: 'p/a.json',
+        categories: ['unit_error'],
+        reason: 'figure 1000x too small',
+      }),
+    ]);
+    expect(msg).toMatch(
+      /^revert\(data\): drop 1 indefensible promotion from the riksdag-incremental run/,
+    );
+    expect(msg).toContain('- a [unit_error]: figure 1000x too small');
+    expect(msg).not.toMatch(/per review/i);
+  });
+
+  it('pluralizes for more than one item', () => {
+    const msg = buildRevertCommitMessage([
+      item({ id: 'a', path: 'p/a.json' }),
+      item({ id: 'b', path: 'p/b.json' }),
+    ]);
+    expect(msg).toMatch(/drop 2 indefensible promotions/);
+    expect(msg).toContain('- a [unit_error]: test reason');
+    expect(msg).toContain('- b [unit_error]: test reason');
+  });
+});
+
+describe('fixUpReasoningPending', () => {
+  it('drops a reverted id that is not pending on base, keeps one that already was', () => {
+    const root = initRepo();
+    write(root, 'src/data/2026-2030/reasoning-pending.json', ['already-pending']);
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+
+    write(root, 'src/data/2026-2030/reasoning-pending.json', ['already-pending', 'newly-reverted']);
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'head');
+
+    const changed = fixUpReasoningPending(root, 'base', '2026-2030', [
+      'already-pending',
+      'newly-reverted',
+    ]);
+    expect(changed).toBe(true);
+    const content = JSON.parse(
+      readFileSync(join(root, 'src/data/2026-2030/reasoning-pending.json'), 'utf8'),
+    );
+    expect(content).toEqual(['already-pending']);
+  });
+
+  it('is a no-op when no reverted id would actually change the file', () => {
+    const root = initRepo();
+    write(root, 'src/data/2026-2030/reasoning-pending.json', ['already-pending']);
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+
+    const changed = fixUpReasoningPending(root, 'base', '2026-2030', ['already-pending']);
+    expect(changed).toBe(false);
+  });
+
+  it('is a no-op when the file does not exist on disk', () => {
+    const root = initRepo();
+    write(root, 'README.md', '# x');
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+
+    expect(fixUpReasoningPending(root, 'base', '2026-2030', ['x'])).toBe(false);
+  });
+});
+
+describe('revertFiles', () => {
+  function setup(): string {
+    const root = initRepo();
+    write(
+      root,
+      'src/data/2026-2030/promises/val2026-a.json',
+      promise({
+        id: 'val2026-a',
+        verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01' },
+      }),
+    );
+    write(
+      root,
+      'src/data/2026-2030/promises/val2026-b.json',
+      promise({
+        id: 'val2026-b',
+        verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01' },
+      }),
+    );
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+
+    write(
+      root,
+      'src/data/2026-2030/promises/val2026-a.json',
+      promise({
+        id: 'val2026-a',
+        verdict: { value: 'in_progress', reasoning: 'Something.', date: '2026-11-01' },
+      }),
+    );
+    write(
+      root,
+      'src/data/2026-2030/promises/val2026-b.json',
+      promise({
+        id: 'val2026-b',
+        verdict: { value: 'in_progress', reasoning: 'Something else.', date: '2026-11-01' },
+      }),
+    );
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'head');
+    return root;
+  }
+
+  it('restores the flagged file byte-identical to base and leaves the un-flagged file untouched (AC2)', () => {
+    const root = setup();
+    const result = revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      items: [
+        item({
+          id: 'val2026-a',
+          path: 'src/data/2026-2030/promises/val2026-a.json',
+          reason: 'not a real decision',
+        }),
+      ],
+    });
+    expect(git(root, 'diff', 'base', '--', 'src/data/2026-2030/promises/val2026-a.json')).toBe('');
+    expect(
+      JSON.parse(readFileSync(join(root, 'src/data/2026-2030/promises/val2026-b.json'), 'utf8'))
+        .verdict.value,
+    ).toBe('in_progress'); // untouched: b was never in the revert plan
+    expect(result.committedPaths).toEqual(['src/data/2026-2030/promises/val2026-a.json']);
+    expect(result.pushed).toBe(false);
+    expect(git(root, 'log', '-1', '--format=%s')).toMatch(/^revert\(data\):/);
+  });
+
+  it('deletes a path with no content at baseRef instead of leaving a stray file', () => {
+    const root = setup();
+    write(root, 'src/data/2026-2030/promises/val2026-new.json', promise({ id: 'val2026-new' }));
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'add new file not on base');
+
+    revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      items: [
+        item({
+          id: 'val2026-new',
+          path: 'src/data/2026-2030/promises/val2026-new.json',
+          reason: 'this pipeline only ever edits existing promise files',
+        }),
+      ],
+    });
+    expect(existsSync(join(root, 'src/data/2026-2030/promises/val2026-new.json'))).toBe(false);
+  });
+
+  it('never stages a path outside the revert items plus reasoning-pending.json (AC2)', () => {
+    const root = setup();
+    write(root, 'tools/out/stray.json', '{}');
+    revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      items: [item({ id: 'val2026-a', path: 'src/data/2026-2030/promises/val2026-a.json' })],
+    });
+    expect(git(root, 'log', '-1', '--name-only', '--format=')).not.toMatch(/stray/);
+    // untracked, unstaged stray file is still sitting there — this function must never touch it.
+    expect(existsSync(join(root, 'tools/out/stray.json'))).toBe(true);
+  });
+
+  it('fixes up reasoning-pending.json for a reverted id that only became pending on head', () => {
+    const root = initRepo();
+    write(
+      root,
+      'src/data/2026-2030/promises/val2026-a.json',
+      promise({
+        id: 'val2026-a',
+        verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01' },
+      }),
+    );
+    write(root, 'src/data/2026-2030/reasoning-pending.json', []);
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+
+    write(
+      root,
+      'src/data/2026-2030/promises/val2026-a.json',
+      promise({
+        id: 'val2026-a',
+        verdict: { value: 'in_progress', reasoning: '', date: '2026-11-01' },
+      }),
+    );
+    write(root, 'src/data/2026-2030/reasoning-pending.json', ['val2026-a']);
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'head');
+
+    const result = revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      items: [item({ id: 'val2026-a', path: 'src/data/2026-2030/promises/val2026-a.json' })],
+    });
+    expect(result.committedPaths.sort()).toEqual(
+      [
+        'src/data/2026-2030/promises/val2026-a.json',
+        'src/data/2026-2030/reasoning-pending.json',
+      ].sort(),
+    );
+    expect(
+      JSON.parse(readFileSync(join(root, 'src/data/2026-2030/reasoning-pending.json'), 'utf8')),
+    ).toEqual([]);
+  });
+
+  it('throws on an empty items list', () => {
+    const root = setup();
+    expect(() =>
+      revertFiles({ root, baseRef: 'base', term: '2026-2030', push: false, items: [] }),
+    ).toThrow(/non-empty/);
+  });
+
+  it('pushes to the remote by default, and skips with push: false', () => {
+    const root = setup();
+    addOriginRemote(root);
+    const result = revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      runFmt: false,
+      items: [item({ id: 'val2026-a', path: 'src/data/2026-2030/promises/val2026-a.json' })],
+    });
+    expect(result.pushed).toBe(true);
+    // The bare origin now has the revert commit.
+    const branch = git(root, 'rev-parse', '--abbrev-ref', 'HEAD');
+    const remoteSha = git(root, 'ls-remote', 'origin', `refs/heads/${branch}`).split(/\s+/)[0];
+    expect(remoteSha).toBe(result.commitSha);
+  });
+
+  it('never writes a bead ID into the commit message (AGENTS.md: bead IDs go in PR bodies only)', () => {
+    const root = setup();
+    const result = revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      items: [item({ id: 'val2026-a', path: 'src/data/2026-2030/promises/val2026-a.json' })],
+    });
+    expect(result.message).not.toMatch(/hemsida-[a-z0-9]+/i);
+    expect(git(root, 'log', '-1', '--format=%B')).not.toMatch(/hemsida-[a-z0-9]+/i);
+  });
+
+  it('collapses a newline inside a finding reason so the commit body stays one bullet per id', () => {
+    const root = setup();
+    const result = revertFiles({
+      root,
+      baseRef: 'base',
+      term: '2026-2030',
+      push: false,
+      runFmt: false,
+      items: [
+        item({
+          id: 'val2026-a',
+          path: 'src/data/2026-2030/promises/val2026-a.json',
+          reason: 'line one\nline two',
+        }),
+      ],
+    });
+    expect(result.message).toContain('- val2026-a [unit_error]: line one line two');
+    expect(result.message.split('\n').filter((l) => l.startsWith('- val2026-a'))).toHaveLength(1);
+  });
+
+  it('refuses to run with anything already staged before it starts', () => {
+    const root = setup();
+    write(root, 'src/data/2026-2030/promises/val2026-b.json', { already: 'staged' });
+    git(root, 'add', 'src/data/2026-2030/promises/val2026-b.json');
+    expect(() =>
+      revertFiles({
+        root,
+        baseRef: 'base',
+        term: '2026-2030',
+        push: false,
+        runFmt: false,
+        items: [item({ id: 'val2026-a', path: 'src/data/2026-2030/promises/val2026-a.json' })],
+      }),
+    ).toThrow(/already-staged/);
+  });
+});
