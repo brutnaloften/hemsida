@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { decideOutcome, DEFAULT_ESCALATE_FRACTION, isPartialPipelineRunPrBody } from './policy.ts';
+import {
+  decideOutcome,
+  DEFAULT_ESCALATE_FRACTION,
+  isPartialPipelineRunPrBody,
+  planRetries,
+  RETRYABLE_CATEGORIES,
+  type PlanRetriesOptions,
+} from './policy.ts';
 import type { FileReviewResult, ReviewRunReport } from './report.ts';
-import type { Finding } from './types.ts';
+import type { Finding, FindingCategory } from './types.ts';
 
 function finding(over: Partial<Finding> & { category: Finding['category'] }): Finding {
   return { severity: 'hard', detail: `${over.category} detail`, ...over };
@@ -357,5 +364,168 @@ describe('isPartialPipelineRunPrBody', () => {
         '## Riksdag incremental pipeline: budget_exceeded\n\nNo commit was made.',
       ),
     ).toBe(false);
+  });
+});
+
+describe('planRetries', () => {
+  function revertItem(
+    id: string,
+    categories: FindingCategory[] = ['unit_error'],
+    reason = `${id} reason`,
+  ) {
+    return { id, path: `src/data/2026-2030/promises/${id}.json`, categories, reason };
+  }
+
+  function decisionWith(revert: ReturnType<typeof revertItem>[]) {
+    return { action: 'revert_and_continue' as const, reasons: [], revert };
+  }
+
+  function neverAddsSfs(): PlanRetriesOptions {
+    return { headAddsSfs: () => false };
+  }
+
+  it.each(Array.from(RETRYABLE_CATEGORIES))(
+    'keeps a file whose only hard finding is retryable (%s) in retry',
+    (category) => {
+      const r = report({
+        files: [
+          fileResult({
+            id: 'a',
+            decision: 'indefensible',
+            findings: [finding({ category })],
+          }),
+        ],
+      });
+      const result = planRetries(decisionWith([revertItem('a', [category])]), r, neverAddsSfs());
+      expect(result.retry.map((i) => i.id)).toEqual(['a']);
+      expect(result.revertNow).toEqual([]);
+    },
+  );
+
+  it.each(['outcome_type_rule', 'budget_direction_contradicts', 'other_rule_violation'] as const)(
+    'reverts now when the only hard finding is non-retryable (%s)',
+    (category) => {
+      const r = report({
+        files: [
+          fileResult({
+            id: 'a',
+            decision: 'indefensible',
+            findings: [finding({ category })],
+          }),
+        ],
+      });
+      const result = planRetries(decisionWith([revertItem('a', [category])]), r, neverAddsSfs());
+      expect(result.retry).toEqual([]);
+      expect(result.revertNow).toHaveLength(1);
+      expect(result.revertNow[0]!.id).toBe('a');
+      expect(result.revertNow[0]!.not_retryable_reason).toMatch(/not retryable/);
+      expect(result.revertNow[0]!.not_retryable_reason).toMatch(new RegExp(category));
+    },
+  );
+
+  it('reverts now when one hard finding is retryable but another on the same file is not', () => {
+    const r = report({
+      files: [
+        fileResult({
+          id: 'a',
+          decision: 'indefensible',
+          findings: [
+            finding({ category: 'unit_error' }),
+            finding({ category: 'outcome_type_rule' }),
+          ],
+        }),
+      ],
+    });
+    const result = planRetries(
+      decisionWith([revertItem('a', ['unit_error', 'outcome_type_rule'])]),
+      r,
+      neverAddsSfs(),
+    );
+    expect(result.retry).toEqual([]);
+    expect(result.revertNow).toHaveLength(1);
+    expect(result.revertNow[0]!.not_retryable_reason).toMatch(/outcome_type_rule/);
+    expect(result.revertNow[0]!.not_retryable_reason).not.toMatch(/unit_error/);
+  });
+
+  it('reverts now when the flagged file has no hard finding at all (a low-confidence downgrade)', () => {
+    const r = report({
+      files: [
+        fileResult({
+          id: 'a',
+          decision: 'indefensible',
+          findings: [{ category: 'minor', severity: 'minor', detail: 'cosmetic' }],
+        }),
+      ],
+    });
+    const result = planRetries(decisionWith([revertItem('a', [])]), r, neverAddsSfs());
+    expect(result.retry).toEqual([]);
+    expect(result.revertNow[0]!.not_retryable_reason).toMatch(/no hard finding/);
+  });
+
+  it('reverts now when the file is new on head (no base_verdict)', () => {
+    const r = report({
+      files: [
+        fileResult({
+          id: 'a',
+          base_verdict: undefined,
+          decision: 'indefensible',
+          findings: [finding({ category: 'unit_error' })],
+        }),
+      ],
+    });
+    const result = planRetries(decisionWith([revertItem('a', ['unit_error'])]), r, neverAddsSfs());
+    expect(result.retry).toEqual([]);
+    expect(result.revertNow[0]!.not_retryable_reason).toMatch(/new on head/);
+  });
+
+  it('reverts now when head adds sfs evidence to the promise', () => {
+    const r = report({
+      files: [
+        fileResult({
+          id: 'a',
+          decision: 'indefensible',
+          findings: [finding({ category: 'unit_error' })],
+        }),
+      ],
+    });
+    const result = planRetries(decisionWith([revertItem('a', ['unit_error'])]), r, {
+      headAddsSfs: (id) => id === 'a',
+    });
+    expect(result.retry).toEqual([]);
+    expect(result.revertNow[0]!.not_retryable_reason).toMatch(/sfs/);
+  });
+
+  it('partitions decision.revert exactly: every id appears in exactly one of retry/revertNow', () => {
+    const r = report({
+      files: [
+        fileResult({
+          id: 'a',
+          decision: 'indefensible',
+          findings: [finding({ category: 'unit_error' })],
+        }),
+        fileResult({
+          id: 'b',
+          decision: 'indefensible',
+          findings: [finding({ category: 'outcome_type_rule' })],
+        }),
+        fileResult({ id: 'c', base_verdict: undefined, decision: 'indefensible', findings: [] }),
+      ],
+    });
+    const revert = [
+      revertItem('a', ['unit_error']),
+      revertItem('b', ['outcome_type_rule']),
+      revertItem('c', []),
+    ];
+    const result = planRetries(decisionWith(revert), r, neverAddsSfs());
+    const allIds = [...result.retry, ...result.revertNow].map((i) => i.id).sort();
+    expect(allIds).toEqual(['a', 'b', 'c']);
+    expect(result.retry).toEqual([revert[0]]);
+    expect(result.revertNow.map((i) => i.id).sort()).toEqual(['b', 'c']);
+  });
+
+  it('returns an empty plan for an empty revert list', () => {
+    const r = report({ files: [] });
+    const result = planRetries(decisionWith([]), r, neverAddsSfs());
+    expect(result).toEqual({ retry: [], revertNow: [] });
   });
 });

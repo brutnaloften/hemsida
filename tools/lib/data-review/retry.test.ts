@@ -1,0 +1,729 @@
+import { describe, expect, it } from 'vitest';
+import { createBudget, type Budget } from '../run-budget.ts';
+import { createFakeReasoningJudge, type ReasoningJudge } from '../write-reasoning.ts';
+import { isRiksdagEvidence, promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
+import { createReviewMemoryCache } from './cache.ts';
+import { reviewCandidate } from './run.ts';
+import { FileJudgementError, type FileJudge, type ReviewConfidence } from './judge.ts';
+import { RelabelJudgementError, type RelabelDocument, type RelabelJudge } from './retry-judge.ts';
+import { createRelabelMemoryCache } from './retry-cache.ts';
+import { EMPTY_HISTORY } from './history.ts';
+import type { RevertPlanItem } from './policy.ts';
+import type { Finding, RelabelInput } from './types.ts';
+import {
+  DEFAULT_ACCEPT_CONFIDENCE,
+  DEFAULT_MAX_RETRIES,
+  runRetries,
+  type PreparedRetryFile,
+  type RetryResult,
+  type RunRetriesOptions,
+} from './retry.ts';
+
+const TODAY = '2026-12-05';
+const TERM = '2026-2030';
+
+// `<p>SENTENCE</p>` round-trips verbatim through `extractTier1`'s `dir`/`prop`/`sou` extraction
+// (plain paragraph join), so a quote copied from these sentences always verifies against the
+// candidate's own `documentText` (`./retry-judge.ts`'s `quoteFoundInText`) without this test
+// needing to replicate that extraction pipeline itself.
+const SENTENCE_P1 =
+  'Regeringen foreslar i propositionen nya regler som paverkar bostadsbyggandet under de kommande aren.';
+const SENTENCE_S1 =
+  'Utredningen har lamnat ett forslag om nya regler for hur bostader ska byggas i hela landet.';
+const RAW_BY_DOK_ID: Record<string, string> = {
+  P1: `<p>${SENTENCE_P1}</p>`,
+  S1: `<p>${SENTENCE_S1}</p>`,
+};
+
+async function fetchText(dokId: string): Promise<string | null> {
+  return RAW_BY_DOK_ID[dokId] ?? null;
+}
+
+function basePromise(overrides: Partial<PromiseRecord> = {}): PromiseRecord {
+  return promiseSchema.parse({
+    id: 'val2026-x',
+    term: TERM,
+    title: 'Bygg fler bostäder',
+    description: 'Regeringen ska bygga fler bostäder i hela landet.',
+    source: { id: 'tidoavtalet' },
+    parties: ['M'],
+    roles: { M: 'government' },
+    type: 'legislative',
+    area: 'Bostäder och samhällsbyggnad',
+    evidence: [],
+    verdict: { value: 'unassessed', reasoning: '', date: TODAY, history: [] },
+    ...overrides,
+  }) as PromiseRecord;
+}
+
+function riksdagEvidence(e: {
+  kind: string;
+  dok_id: string;
+  designation: string;
+  relevance: 'full' | 'partial' | 'contradicts';
+  date?: string;
+}): Evidence {
+  return {
+    kind: e.kind,
+    dok_id: e.dok_id,
+    designation: e.designation,
+    title: `Titel för ${e.dok_id}`,
+    date: e.date ?? '2026-10-01',
+    url: `https://data.riksdagen.se/dokument/${e.dok_id}.html`,
+    relevance: e.relevance,
+    note: null,
+  } as Evidence;
+}
+
+const PROP = riksdagEvidence({
+  kind: 'prop',
+  dok_id: 'P1',
+  designation: 'Prop. 2026/27:12',
+  relevance: 'full',
+});
+const SOU = riksdagEvidence({
+  kind: 'sou',
+  dok_id: 'S1',
+  designation: 'SOU 2026:5',
+  relevance: 'full',
+});
+
+/** The exact text `createFakeReasoningJudge` always writes — used ONLY by the `same_as_head`
+ * test, where head's own reasoning must be byte-identical to what a retry would (re)write. */
+const FAKE_REASONING_TEXT =
+  'Regeringen har arbetat vidare med frågan under den aktuella perioden. Detta är obekräftat så här dags.';
+
+/** Head's own ORIGINAL reasoning for every other test: deliberately different from
+ * `FAKE_REASONING_TEXT`, so a retry whose relabel keeps head's evidence completely unchanged
+ * still produces a `candidate` (not `same_as_head`) and reaches the blind review — the real-world
+ * case, since write-reasoning always rewrites the text even when the evidence set does not change. */
+const HEAD_ORIGINAL_REASONING = 'Det här är den ursprungliga motiveringen, innan omprövningen.';
+
+function headWithDocs(
+  docs: Evidence[],
+  reasoning: string = HEAD_ORIGINAL_REASONING,
+): PromiseRecord {
+  return basePromise({
+    evidence: docs,
+    verdict: {
+      value: 'in_progress',
+      assessedBy: 'ai',
+      reasoning,
+      date: TODAY,
+      history: [],
+    },
+  });
+}
+
+type HardOrMinorFinding = Finding & { severity: 'hard' | 'minor' };
+
+function finding(
+  over: Partial<HardOrMinorFinding> & { category: Finding['category'] },
+): HardOrMinorFinding {
+  return { severity: 'hard', detail: `${over.category} detail`, ...over };
+}
+
+function item(id: string, path: string): RevertPlanItem {
+  return { id, path, categories: ['evidence_mismatch'], reason: 'first pass objection' };
+}
+
+function reasoningJudge(): ReasoningJudge {
+  return createFakeReasoningJudge();
+}
+
+function match(
+  dokId: string,
+  quote: string,
+  confidence: ReviewConfidence = 'high',
+): RelabelDocument {
+  return {
+    dok_id: dokId,
+    label: 'match',
+    stage: 'preparatory',
+    confidence,
+    reason_en: `kept ${dokId}`,
+    quote,
+  };
+}
+
+function noMatch(dokId: string): RelabelDocument {
+  return {
+    dok_id: dokId,
+    label: 'no_match',
+    stage: 'preparatory',
+    confidence: 'high',
+    reason_en: `dropped ${dokId}`,
+    quote: '',
+  };
+}
+
+/** A `RelabelJudge` whose answer (or thrown error) is chosen per call index, and which records
+ * every `RelabelInput` it was given (so a test can inspect what objections attempt N actually
+ * saw). */
+function sequentialRelabelJudge(
+  behaviors: ReadonlyArray<RelabelDocument[] | { error: string; cost_usd?: number }>,
+): { judge: RelabelJudge; inputs: RelabelInput[] } {
+  let n = 0;
+  const inputs: RelabelInput[] = [];
+  const judge: RelabelJudge = {
+    kind: 'fake-relabel',
+    async relabel(input) {
+      inputs.push(input.input);
+      const behavior = behaviors[Math.min(n, behaviors.length - 1)]!;
+      n++;
+      if (Array.isArray(behavior)) return { documents: behavior, tokens: 10, cost_usd: 0.01 };
+      throw new RelabelJudgementError(behavior.error, behavior.cost_usd);
+    },
+  };
+  return { judge, inputs };
+}
+
+/** A `FileJudge` whose answer (or thrown error) is chosen per call index. */
+function sequentialReviewJudge(
+  behaviors: ReadonlyArray<
+    | { findings: HardOrMinorFinding[]; confidence: ReviewConfidence }
+    | { error: string; cost_usd?: number }
+  >,
+): FileJudge {
+  let n = 0;
+  return {
+    kind: 'fake-review',
+    async judge() {
+      const behavior = behaviors[Math.min(n, behaviors.length - 1)]!;
+      n++;
+      if ('error' in behavior) throw new FileJudgementError(behavior.error, behavior.cost_usd);
+      const decision = behavior.findings.some((f) => f.severity === 'hard')
+        ? ('indefensible' as const)
+        : ('defensible' as const);
+      return {
+        findings: behavior.findings,
+        confidence: behavior.confidence,
+        summary_en: 'fake review',
+        decision,
+        tokens: 10,
+      };
+    },
+  };
+}
+
+function baseRunOpts(over: Partial<RunRetriesOptions> = {}): RunRetriesOptions {
+  return {
+    items: [],
+    preparedById: new Map(),
+    relabelJudge: sequentialRelabelJudge([[match('P1', SENTENCE_P1)]]).judge,
+    relabelModel: 'claude-sonnet-5-5',
+    reasoningJudge: reasoningJudge(),
+    reasoningModel: 'claude-sonnet-5-5',
+    reviewJudge: sequentialReviewJudge([{ findings: [], confidence: 'high' }]),
+    judgeKind: 'fake-review',
+    reviewModel: 'claude-opus-5-5',
+    reviewCache: createReviewMemoryCache(),
+    loadLinkInstructions: () => 'label/stage instructions',
+    verdictRulesText: 'verdict rules text',
+    fetchText,
+    history: EMPTY_HISTORY,
+    today: TODAY,
+    retryBudget: createBudget(10),
+    ...over,
+  };
+}
+
+function prepared(
+  over: Partial<PreparedRetryFile> & { base: PromiseRecord; head: PromiseRecord },
+): PreparedRetryFile {
+  return {
+    path: 'src/data/2026-2030/promises/val2026-x.json',
+    term: TERM,
+    firstPassFindings: [finding({ category: 'evidence_mismatch' })],
+    ...over,
+  };
+}
+
+function acceptedOf(results: RetryResult[]): RetryResult & { outcome: 'accepted' } {
+  const r = results[0]!;
+  if (r.outcome !== 'accepted')
+    throw new Error(`expected accepted, got ${r.outcome}: ${JSON.stringify(r)}`);
+  return r;
+}
+
+function revertedOf(results: RetryResult[]): RetryResult & { outcome: 'reverted' } {
+  const r = results[0]!;
+  if (r.outcome !== 'reverted') throw new Error(`expected reverted, got ${r.outcome}`);
+  return r;
+}
+
+describe('runRetries', () => {
+  it('accepts on attempt 1 when the blind review is defensible at high confidence', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          ['a', prepared({ base, head, path: 'src/data/2026-2030/promises/a.json' })],
+        ]),
+        relabelJudge,
+        reviewJudge: sequentialReviewJudge([{ findings: [], confidence: 'high' }]),
+      }),
+    );
+    expect(results).toHaveLength(1);
+    const accepted = acceptedOf(results);
+    expect(accepted.attempt).toBe(1);
+    expect(accepted.record.verdict.value).toBe('in_progress');
+    expect(accepted.spend_usd).toBeGreaterThan(0);
+    expect(accepted.dropped.some((d) => d.dok_id === 'S1')).toBe(true);
+  });
+
+  it('rejects attempt 1, accepts attempt 2, and attempt 2 is given both objections', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge, inputs } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), match('S1', SENTENCE_S1)],
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    const attempt1HardFinding = finding({
+      category: 'evidence_mismatch',
+      detail: 'S1 does not support the promise',
+    });
+    const reviewJudge = sequentialReviewJudge([
+      { findings: [attempt1HardFinding], confidence: 'high' },
+      { findings: [], confidence: 'high' },
+    ]);
+    const firstPassFinding = finding({ category: 'unit_error', detail: 'first pass objection' });
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          [
+            'a',
+            prepared({
+              base,
+              head,
+              path: 'src/data/2026-2030/promises/a.json',
+              firstPassFindings: [firstPassFinding],
+            }),
+          ],
+        ]),
+        relabelJudge,
+        reviewJudge,
+      }),
+    );
+    const accepted = acceptedOf(results);
+    expect(accepted.attempt).toBe(2);
+    expect(inputs).toHaveLength(2);
+    expect(inputs[0]!.objections).toEqual([
+      { category: 'unit_error', detail: 'first pass objection', designation: undefined },
+    ]);
+    expect(inputs[1]!.objections).toEqual([
+      { category: 'unit_error', detail: 'first pass objection', designation: undefined },
+      {
+        category: 'evidence_mismatch',
+        detail: 'S1 does not support the promise',
+        designation: undefined,
+      },
+    ]);
+  });
+
+  it('reverts after the last attempt when every attempt is rejected', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), match('S1', SENTENCE_S1)],
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    const reviewJudge = sequentialReviewJudge([
+      {
+        findings: [finding({ category: 'evidence_mismatch', detail: 'attempt 1 objection' })],
+        confidence: 'high',
+      },
+      {
+        findings: [finding({ category: 'unit_error', detail: 'attempt 2 objection' })],
+        confidence: 'high',
+      },
+    ]);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          ['a', prepared({ base, head, path: 'src/data/2026-2030/promises/a.json' })],
+        ]),
+        relabelJudge,
+        reviewJudge,
+      }),
+    );
+    const reverted = revertedOf(results);
+    expect(reverted.attempts).toBe(DEFAULT_MAX_RETRIES);
+    expect(reverted.reason).toBe('attempt 2 objection');
+    expect(reverted.last_review?.decision).toBe('indefensible');
+  });
+
+  it('does not accept a defensible-at-medium review (the stricter bar, design R-2iv)', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    const reviewJudge = sequentialReviewJudge([{ findings: [], confidence: 'medium' }]);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          ['a', prepared({ base, head, path: 'src/data/2026-2030/promises/a.json' })],
+        ]),
+        relabelJudge,
+        reviewJudge,
+        maxRetries: 1,
+      }),
+    );
+    const reverted = revertedOf(results);
+    expect(reverted.attempts).toBe(1);
+    expect(reverted.last_review?.decision).toBe('defensible');
+    expect(reverted.last_review?.confidence).toBe('medium');
+  });
+
+  it('accepting still honours a stricter acceptConfidence override', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    const reviewJudge = sequentialReviewJudge([{ findings: [], confidence: 'high' }]);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          ['a', prepared({ base, head, path: 'src/data/2026-2030/promises/a.json' })],
+        ]),
+        relabelJudge,
+        reviewJudge,
+        acceptConfidence: DEFAULT_ACCEPT_CONFIDENCE,
+        maxRetries: 1,
+      }),
+    );
+    expect(acceptedOf(results).attempt).toBe(1);
+  });
+
+  it('stops with zero review calls when the re-grounded candidate is identical to head', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP], FAKE_REASONING_TEXT);
+    const { judge: relabelJudge } = sequentialRelabelJudge([[match('P1', SENTENCE_P1)]]);
+    let reviewCalls = 0;
+    const reviewJudge: FileJudge = {
+      kind: 'fake-review',
+      async judge() {
+        reviewCalls++;
+        throw new Error('must never be called: same_as_head stops before the review step');
+      },
+    };
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          ['a', prepared({ base, head, path: 'src/data/2026-2030/promises/a.json' })],
+        ]),
+        relabelJudge,
+        reviewJudge,
+      }),
+    );
+    expect(reviewCalls).toBe(0);
+    const reverted = revertedOf(results);
+    expect(reverted.reason).toMatch(/identical to the already-flagged head/);
+  });
+
+  it('reverts without throwing on a relabel error, charging its reported cost', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge } = sequentialRelabelJudge([{ error: 'boom', cost_usd: 0.02 }]);
+    const budget = createBudget(10);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          ['a', prepared({ base, head, path: 'src/data/2026-2030/promises/a.json' })],
+        ]),
+        relabelJudge,
+        retryBudget: budget,
+      }),
+    );
+    const reverted = revertedOf(results);
+    expect(reverted.reason).toMatch(/relabel error: boom/);
+    expect(reverted.spend_usd).toBeCloseTo(0.02, 6);
+    expect(budget.summary().spent_usd).toBeCloseTo(0.02, 6);
+  });
+
+  it('reverts without throwing when buildCandidate itself fails (term mismatch)', async () => {
+    const base = basePromise({ term: '2022-2026' });
+    const head = headWithDocs([PROP, SOU]);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          ['a', prepared({ base, head, path: 'src/data/2026-2030/promises/a.json' })],
+        ]),
+      }),
+    );
+    const reverted = revertedOf(results);
+    expect(reverted.reason).toMatch(/candidate build failed/);
+  });
+
+  it('reverts without throwing when the blind review itself is unjudged (a judge error)', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    const reviewJudge = sequentialReviewJudge([{ error: 'review backend down', cost_usd: 0.01 }]);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          ['a', prepared({ base, head, path: 'src/data/2026-2030/promises/a.json' })],
+        ]),
+        relabelJudge,
+        reviewJudge,
+      }),
+    );
+    const reverted = revertedOf(results);
+    expect(reverted.reason).toMatch(/blind review was unjudged/);
+    expect(reverted.last_review?.decision).toBe('unjudged');
+  });
+});
+
+describe('runRetries budget', () => {
+  function singleDocPreparedItem(id: string, path: string) {
+    const base = basePromise();
+    const head = headWithDocs([PROP]);
+    return { item: item(id, path), prepared: prepared({ base, head, path }) };
+  }
+
+  it('reverts the exhausted file and every later file (deterministic by path) with the same reason', async () => {
+    const a = singleDocPreparedItem('a', 'src/data/2026-2030/promises/a.json');
+    const b = singleDocPreparedItem('b', 'src/data/2026-2030/promises/b.json');
+    const c = singleDocPreparedItem('c', 'src/data/2026-2030/promises/c.json');
+    // A cap of $0 can never cover even attempt 1 of the first file in path order.
+    const budget = createBudget(0.0000001);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [b.item, c.item, a.item],
+        preparedById: new Map([
+          [a.item.id, a.prepared],
+          [b.item.id, b.prepared],
+          [c.item.id, c.prepared],
+        ]),
+        retryBudget: budget,
+      }),
+    );
+    // Sorted by path: a, b, c.
+    expect(results.map((r) => r.id)).toEqual(['a', 'b', 'c']);
+    for (const r of results) {
+      expect(r.outcome).toBe('reverted');
+      if (r.outcome === 'reverted') {
+        expect(r.reason).toBe('retry budget exhausted');
+        expect(r.spend_usd).toBe(0);
+      }
+    }
+  });
+
+  it('spends on file a, then exhausts before file b, which reverts with zero extra spend', async () => {
+    const a = singleDocPreparedItem('a', 'src/data/2026-2030/promises/a.json');
+    const b = singleDocPreparedItem('b', 'src/data/2026-2030/promises/b.json');
+    // Enough for file a's one relabel+reasoning+review attempt, nowhere near enough for a second
+    // file's attempt on top of it (each attempt's pre-send estimate is dominated by the review/
+    // relabel API max-output-token allowances, well over $0.08 on its own).
+    const budget = createBudget(0.1);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [a.item, b.item],
+        preparedById: new Map([
+          [a.item.id, a.prepared],
+          [b.item.id, b.prepared],
+        ]),
+        retryBudget: budget,
+        relabelJudge: sequentialRelabelJudge([[match('P1', SENTENCE_P1)]]).judge,
+        reviewJudge: sequentialReviewJudge([{ findings: [], confidence: 'high' }]),
+      }),
+    );
+    expect(results[0]!.id).toBe('a');
+    expect(results[0]!.outcome).toBe('accepted');
+    expect(results[1]!.id).toBe('b');
+    expect(results[1]!.outcome).toBe('reverted');
+    if (results[1]!.outcome === 'reverted') {
+      expect(results[1]!.reason).toBe('retry budget exhausted');
+      expect(results[1]!.spend_usd).toBe(0);
+    }
+    const total = results.reduce((s, r) => s + r.spend_usd, 0);
+    expect(budget.summary().spent_usd).toBeCloseTo(total, 6);
+    expect(budget.summary().spent_usd).toBeLessThanOrEqual(0.1);
+  });
+
+  it('charges a relabel error that still carries a cost_usd against the retry budget', async () => {
+    const a = singleDocPreparedItem('a', 'src/data/2026-2030/promises/a.json');
+    const budget = createBudget(10);
+    await runRetries(
+      baseRunOpts({
+        items: [a.item],
+        preparedById: new Map([[a.item.id, a.prepared]]),
+        relabelJudge: sequentialRelabelJudge([{ error: 'boom', cost_usd: 0.03 }]).judge,
+        retryBudget: budget,
+      }),
+    );
+    expect(budget.summary().entries.some((e) => e.cost_usd === 0.03)).toBe(true);
+  });
+});
+
+describe('runRetries blindness (design R-2iii)', () => {
+  it('shows the reviewer only base vs the candidate: no objection text, no retry/attempt wording', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const objectionDetail = 'VERY_DISTINCTIVE_OBJECTION_TEXT_1234';
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    let seenInstructions = '';
+    let seenContext: unknown;
+    const reviewJudge: FileJudge = {
+      kind: 'fake-review',
+      async judge(input) {
+        seenInstructions = input.instructions;
+        seenContext = input.context;
+        return {
+          findings: [],
+          confidence: 'high',
+          summary_en: 'ok',
+          decision: 'defensible',
+          tokens: 10,
+        };
+      },
+    };
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          [
+            'a',
+            prepared({
+              base,
+              head,
+              path: 'src/data/2026-2030/promises/a.json',
+              firstPassFindings: [
+                finding({ category: 'evidence_mismatch', detail: objectionDetail }),
+              ],
+            }),
+          ],
+        ]),
+        relabelJudge,
+        reviewJudge,
+      }),
+    );
+    expect(acceptedOf(results).attempt).toBe(1);
+    const serializedContext = JSON.stringify(seenContext);
+    expect(serializedContext).not.toContain(objectionDetail);
+    expect(serializedContext.toLowerCase()).not.toContain('retry');
+    expect(serializedContext.toLowerCase()).not.toContain('attempt');
+    expect(serializedContext.toLowerCase()).not.toContain('objection');
+    expect(seenInstructions.toLowerCase()).not.toContain('retry');
+    expect(seenInstructions.toLowerCase()).not.toContain('attempt');
+    expect(seenInstructions.toLowerCase()).not.toContain('objection');
+  });
+
+  it("the reviewer is never told it's a retry: never shown the original head's own verdict/reasoning", async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const distinctiveHeadReasoning = 'HEAD_ONLY_REASONING_SENTINEL_5678';
+    const headWithSentinel = {
+      ...head,
+      verdict: { ...head.verdict, reasoning: distinctiveHeadReasoning },
+    } as PromiseRecord;
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    let seenContext: unknown;
+    const reviewJudge: FileJudge = {
+      kind: 'fake-review',
+      async judge(input) {
+        seenContext = input.context;
+        return {
+          findings: [],
+          confidence: 'high',
+          summary_en: 'ok',
+          decision: 'defensible',
+          tokens: 10,
+        };
+      },
+    };
+    await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          [
+            'a',
+            prepared({ base, head: headWithSentinel, path: 'src/data/2026-2030/promises/a.json' }),
+          ],
+        ]),
+        relabelJudge,
+        reviewJudge,
+      }),
+    );
+    // The reviewer sees the CANDIDATE's own (rewritten) reasoning as "head" in its context, never
+    // the original head's own reasoning this retry exists to get away from.
+    expect(JSON.stringify(seenContext)).not.toContain(distinctiveHeadReasoning);
+  });
+
+  it("an accepted candidate's cache key equals reviewing the same candidate as a first pass", async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    let judgeCalls = 0;
+    const countingReviewJudge: FileJudge = {
+      kind: 'fake-review',
+      async judge() {
+        judgeCalls++;
+        return {
+          findings: [],
+          confidence: 'high',
+          summary_en: 'ok',
+          decision: 'defensible',
+          tokens: 10,
+        };
+      },
+    };
+    const sharedReviewCache = createReviewMemoryCache();
+    const path = 'src/data/2026-2030/promises/a.json';
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', path)],
+        preparedById: new Map([['a', prepared({ base, head, path })]]),
+        relabelJudge,
+        reviewJudge: countingReviewJudge,
+        reviewCache: sharedReviewCache,
+      }),
+    );
+    const accepted = acceptedOf(results);
+    expect(judgeCalls).toBe(1);
+
+    // "Committed and reviewed again as a first-pass head file": the SAME candidate, through
+    // `reviewCandidate` again, sharing the SAME cache — if the cache key truly matches, this is a
+    // hit and the counting judge is never called a second time.
+    const confirmation = await reviewCandidate({
+      path,
+      id: 'a',
+      term: TERM,
+      base,
+      candidate: accepted.record,
+      fetchText,
+      judge: countingReviewJudge,
+      judgeKind: 'fake-review',
+      model: 'claude-opus-5-5',
+      rulesText: 'verdict rules text',
+      cache: sharedReviewCache,
+      budget: createBudget(10),
+    });
+    expect(judgeCalls).toBe(1);
+    expect(confirmation.decision).toBe('defensible');
+  });
+});

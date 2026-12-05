@@ -252,3 +252,111 @@ export function decideOutcome(
     revert: flaggedFiles.map(toRevertPlanItem),
   };
 }
+
+// ---- Re-grounding eligibility (epic hemsida-rbfg, design R-3) ----
+
+/**
+ * Hard finding categories a re-grounding retry (epic hemsida-rbfg) may attempt to fix (design R-3):
+ * all about evidence the relabel/apply-links steps can re-ground or reasoning text write-reasoning
+ * can rewrite. Deliberately excludes `outcome_type_rule` (needs statistic evidence a retry cannot
+ * add), `budget_direction_contradicts` (dropping counter-evidence would hide it, the "Motverkar"
+ * rule) and `other_rule_violation`/`minor` (the former already escalates via `decideOutcome`
+ * regardless, the latter never reverts in the first place). Overridable via
+ * `PlanRetriesOptions.retryableCategories` ("the decision bead may change the list").
+ */
+export const RETRYABLE_CATEGORIES: ReadonlySet<FindingCategory> = new Set([
+  'evidence_mismatch',
+  'false_absence_claim',
+  'unit_error',
+  'false_decision_claim',
+  'date_inconsistency',
+  'planned_not_decided',
+  'continuing_budget_line',
+]);
+
+/** A `RevertPlanItem` `planRetries` decided was NOT retry-eligible, with why. */
+export interface NotRetryablePlanItem extends RevertPlanItem {
+  not_retryable_reason: string;
+}
+
+export interface PlanRetriesResult {
+  /** Eligible for re-grounding (design R-3); every entry is also present in the `decision.revert`
+   * this was given, unchanged. */
+  retry: RevertPlanItem[];
+  /** Not retry-eligible: reverted immediately, same as today's behaviour, with the reason recorded
+   * (never silently reverted — design R-6's "never hidden" spirit applies here too). */
+  revertNow: NotRetryablePlanItem[];
+}
+
+export interface PlanRetriesOptions {
+  /** Whether the pipeline head added `sfs` evidence to this promise file (design R-3: laws need
+   * judge-sfs, out of scope for v1 retries). Pure callback so this module never has to know the
+   * `PromiseRecord`/`Evidence` shape. */
+  headAddsSfs: (id: string) => boolean;
+  /** Overridable retry-eligible category list, default `RETRYABLE_CATEGORIES`. */
+  retryableCategories?: ReadonlySet<FindingCategory>;
+}
+
+/**
+ * Partitions a `decideOutcome` revert plan (design R-3) into what is retry-eligible and what must
+ * revert immediately, never adding or removing an item — only called when `decision.action ===
+ * 'revert_and_continue'`, so `decision.revert` is exactly `decision.revert` and the caller's
+ * escalation logic (design R-2v) never sees this function at all. A flagged file is eligible iff
+ * ALL hold: it exists on base (`report.files` carries a `base_verdict` for it); head adds no `sfs`
+ * evidence to it; it has at least one `hard` finding (a `defensible`-at-`low`-confidence downgrade
+ * has no objection to retry against, so it reverts); and every `hard` finding's category is in
+ * `retryableCategories`. Pure: `report` is only ever read, `decision.revert` only ever read.
+ */
+export function planRetries(
+  decision: DecideOutcomeResult,
+  report: ReviewRunReport,
+  opts: PlanRetriesOptions,
+): PlanRetriesResult {
+  const retryableCategories = opts.retryableCategories ?? RETRYABLE_CATEGORIES;
+  const byId = new Map(report.files.map((f) => [f.id, f]));
+  const retry: RevertPlanItem[] = [];
+  const revertNow: NotRetryablePlanItem[] = [];
+
+  for (const item of decision.revert) {
+    const file = byId.get(item.id);
+    const reasons: string[] = [];
+
+    if (!file || file.base_verdict === undefined) {
+      reasons.push(
+        'the file is new on head (no base_verdict): a retry needs an existing base promise to ' +
+          're-ground against',
+      );
+    }
+    if (opts.headAddsSfs(item.id)) {
+      reasons.push(
+        'head adds sfs evidence to this promise (laws need judge-sfs; out of scope for v1 ' +
+          'retries)',
+      );
+    }
+    const hardFindings = file ? file.findings.filter((f) => f.severity === 'hard') : [];
+    if (hardFindings.length === 0) {
+      reasons.push(
+        'no hard finding to retry against (a defensible-at-low-confidence downgrade has no ' +
+          'objection for the producer to re-ground against)',
+      );
+    } else {
+      const nonRetryable = [
+        ...new Set(hardFindings.map((f) => f.category).filter((c) => !retryableCategories.has(c))),
+      ];
+      if (nonRetryable.length > 0) {
+        reasons.push(
+          `hard finding categor${nonRetryable.length === 1 ? 'y' : 'ies'} not retryable: ` +
+            nonRetryable.join(', '),
+        );
+      }
+    }
+
+    if (reasons.length > 0) {
+      revertNow.push({ ...item, not_retryable_reason: reasons.join('; ') });
+    } else {
+      retry.push(item);
+    }
+  }
+
+  return { retry, revertNow };
+}
