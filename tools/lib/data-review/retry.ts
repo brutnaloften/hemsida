@@ -157,39 +157,86 @@ function leadReviewReason(review: FileReviewResult): string {
   return lead?.detail ?? `indefensible with no finding recorded (internal error): ${review.path}`;
 }
 
-/** Minimum length a forbidden string (an objection's own `detail`, or the relabel's own
- * `reason_en`) must have before a substring match counts as a real leak, not a coincidental
- * overlap with ordinary Swedish prose. */
+/** The sliding-window size (characters) checked against the reasoning text. Round 2 of code
+ * review: a writer that echoes only a PREFIX or one CLAUSE of an objection's `detail`/the
+ * relabel's own `reason_en` — never the whole string — got through a plain whole-string
+ * `includes` check untouched, because that check only ever looked for the ENTIRE forbidden text
+ * as one substring. Sliding a window short enough to be fully contained in even a partial echo,
+ * across the WHOLE forbidden text, catches a partial leak the same way a whole one is caught. */
+const LEAK_WINDOW_LENGTH = 40;
+
+/** A forbidden string under this length is checked whole rather than windowed (a window longer
+ * than the string itself is meaningless), and — same as a window — is never checked at all below
+ * this floor: short enough that a coincidental overlap with ordinary Swedish prose is a real risk,
+ * not a sign of an actual leak. */
 const MIN_LEAK_PHRASE_LENGTH = 15;
 
-/** Obvious retry/reviewer-process vocabulary that must never appear in a candidate's Swedish
- * reasoning (design R-6: "NOT written into the Swedish reasoning (reasoning cites evidence, never
- * process)"). English and the actual Swedish wording `./retry-prompt.ts`/`./retry-candidate.ts`
- * themselves use for the re-grounding process, so a leak of the PROCESS framing itself (not just
- * an objection's own content) is caught too. */
-const LEAK_META_WORDS = [
-  'objection',
-  'retry',
-  'reattempt',
-  're-ground',
-  'reviewer',
-  'independent review',
-  'granskare',
-  'omprövning',
+/**
+ * Whether any `LEAK_WINDOW_LENGTH`-character (or, if `forbidden` itself is shorter, the whole
+ * trimmed string) window of `forbidden` appears verbatim in `reasoningLower` (already lowercased).
+ * Windows slide one character at a time — `forbidden` is always short (an objection's `detail` or
+ * one relabel `reason_en`), so this is cheap — which guarantees every contiguous substring of
+ * `forbidden` at least `LEAK_WINDOW_LENGTH` long is checked, not just ones that happen to fall on
+ * a particular alignment.
+ */
+function anyWindowLeaks(reasoningLower: string, forbidden: string): string | undefined {
+  const trimmed = forbidden.trim();
+  if (trimmed.length < MIN_LEAK_PHRASE_LENGTH) return undefined;
+  if (trimmed.length <= LEAK_WINDOW_LENGTH) {
+    return reasoningLower.includes(trimmed.toLowerCase()) ? trimmed : undefined;
+  }
+  const lower = trimmed.toLowerCase();
+  for (let i = 0; i + LEAK_WINDOW_LENGTH <= lower.length; i++) {
+    const window = lower.slice(i, i + LEAK_WINDOW_LENGTH);
+    if (reasoningLower.includes(window)) return trimmed.slice(i, i + LEAK_WINDOW_LENGTH);
+  }
+  return undefined;
+}
+
+/**
+ * Retry/reviewer-process FRAMING that must never appear in a candidate's Swedish reasoning
+ * (design R-6: "NOT written into the Swedish reasoning (reasoning cites evidence, never
+ * process)") — the EXACT template phrases `./retry-prompt.ts`/`./retry-candidate.ts` themselves
+ * use to talk ABOUT the re-grounding process, never a bare generic word. Round 2 of code review
+ * found a flat word list wrong in both directions: "omprövning" ("reconsideration") and
+ * "granskare" ("reviewer/auditor") alone are both ordinary Swedish words that occur in genuine,
+ * non-leaking committed reasoning about unrelated promises (e.g.
+ * `src/data/2022-2026/promises/tido-pausa-omprovning-vattenkraft-nytt-regelverk.json`), so a flat
+ * word match wrongly reverted a clean candidate; meanwhile the list was MISSING the actual
+ * template phrases this project's own prompts use ("den tidigare motiveringen", "invändningen"),
+ * so a model that paraphrased an objection using exactly those prompt-native words got through
+ * untouched. Multi-word TEMPLATE phrases fix both: specific enough that genuine political prose
+ * essentially never produces them by coincidence, broad enough to catch a paraphrase that reuses
+ * this project's own framing rather than the objection's literal content (which `anyWindowLeaks`
+ * above already covers separately).
+ */
+const LEAK_META_PHRASES = [
+  // `./retry-candidate.ts`'s `buildObjectionNotes` — the ONLY place the reasoning writer is ever
+  // shown anything about this being a retry at all.
+  'en oberoende granskare invände',
+  'den tidigare motiveringen',
+  'invändningen kan vara fel',
+  'kontrollera mot dokumenten',
+  // `./retry-prompt.ts`'s fixed re-grounding instructions (the relabel system prompt).
+  "independent reviewer found the pipeline's first judgement",
+  'hypothesis to check against the document',
+  'as part of a "re-grounding" retry',
 ] as const;
 
 /**
- * Deterministic safety guard (design R-2ii/R-6, code review on this bead): checks the candidate's
- * OWN rewritten reasoning never regurgitates an objection's `detail` text, the relabel judge's own
- * `reason_en` notes, or obvious retry/reviewer vocabulary. This is the real leak path code review
+ * Deterministic safety guard (design R-2ii/R-6, code review on this bead, round 2): checks the
+ * candidate's OWN rewritten reasoning never regurgitates an objection's `detail` text (in whole or
+ * in a `LEAK_WINDOW_LENGTH`-character fragment), the relabel judge's own `reason_en` notes (same),
+ * or this project's own retry/reviewer framing phrases. This is the real leak path code review
  * found: the objection note `./retry-candidate.ts`'s `buildObjectionNotes` shows the reasoning
  * writer for the three reasoning-text categories is a HYPOTHESIS meant to be checked against the
- * document text, never to be echoed back — but nothing stops the model from echoing it anyway; and
- * separately, EVERY kept document's `note_en` (== the relabel's own `reason_en`, regardless of
- * category) is fed into the reasoning prompt via `reasoningItemsFor`'s `note` field. A leak here is
- * treated exactly like any other reasoning-validator rejection: this attempt fails before the
- * candidate ever reaches the BLIND reviewer, which is the property this guard exists to protect
- * (design R-2iii — the reviewer must never see anything that came from an earlier objection).
+ * document text, never to be echoed back — but nothing stops the model from echoing it (in whole
+ * or in part) anyway; and separately, EVERY kept document's `note_en` (== the relabel's own
+ * `reason_en`, regardless of category) is fed into the reasoning prompt via `reasoningItemsFor`'s
+ * `note` field. A leak here is treated exactly like any other reasoning-validator rejection: this
+ * attempt fails before the candidate ever reaches the BLIND reviewer, which is the property this
+ * guard exists to protect (design R-2iii — the reviewer must never see anything that came from an
+ * earlier objection).
  */
 function reasoningLeaksRetryContext(
   reasoning: string,
@@ -198,19 +245,15 @@ function reasoningLeaksRetryContext(
 ): string | undefined {
   const lower = reasoning.toLowerCase();
   for (const o of objections) {
-    const detail = o.detail.trim();
-    if (detail.length >= MIN_LEAK_PHRASE_LENGTH && lower.includes(detail.toLowerCase())) {
-      return `an objection's own detail text: "${detail}"`;
-    }
+    const leaked = anyWindowLeaks(lower, o.detail);
+    if (leaked) return `an objection's own detail text: "${leaked}"`;
   }
   for (const reason of relabelReasons) {
-    const detail = reason.trim();
-    if (detail.length >= MIN_LEAK_PHRASE_LENGTH && lower.includes(detail.toLowerCase())) {
-      return `the relabel's own reason_en: "${detail}"`;
-    }
+    const leaked = anyWindowLeaks(lower, reason);
+    if (leaked) return `the relabel's own reason_en: "${leaked}"`;
   }
-  for (const word of LEAK_META_WORDS) {
-    if (lower.includes(word)) return `retry/reviewer process vocabulary: "${word}"`;
+  for (const phrase of LEAK_META_PHRASES) {
+    if (lower.includes(phrase)) return `retry/reviewer process framing: "${phrase}"`;
   }
   return undefined;
 }
@@ -377,10 +420,40 @@ async function runRetryForFile(
   }
 
   let spend = 0;
-  const charge = (step: string, costUsd: number, estimateUsd: number) => {
-    opts.retryBudget.record(step, costUsd, estimateUsd);
+  /** Records real spend against the shared retry budget; returns `false` instead of letting
+   * `Budget.record`'s own overspend guard throw (code review round 2: a real cost far above its
+   * own pre-send estimate — e.g. a reasoning call billed at $0.30 against a $0.5 cap's small
+   * remaining slice — could still exceed `record`'s tolerance and throw, which would crash this
+   * whole `runRetries` call instead of reverting the one file whose spend overran). Every call
+   * site below must check the return value and bail via `budgetExhaustedResult`. */
+  function tryCharge(step: string, costUsd: number, estimateUsd: number): boolean {
+    try {
+      opts.retryBudget.record(step, costUsd, estimateUsd);
+    } catch (err) {
+      log(
+        `${path}: retry budget overran while charging ${step}: ` +
+          (err instanceof Error ? err.message : String(err)),
+      );
+      return false;
+    }
     spend += costUsd;
-  };
+    return true;
+  }
+  function budgetExhaustedResult(attempt: number): FileRunOutcome {
+    return {
+      budgetExhausted: true,
+      result: {
+        id: item.id,
+        path,
+        outcome: 'reverted',
+        attempts: attempt,
+        reason: 'retry budget exhausted',
+        original_findings: firstPassFindings,
+        spend_usd: spend,
+        ...(lastReview ? { last_review: lastReview } : {}),
+      },
+    };
+  }
 
   const headPrepared = await prepareFile({
     path,
@@ -472,13 +545,17 @@ async function runRetryForFile(
         const relabelCostUsd =
           raw.cost_usd ??
           estimateRelabelCostUsd(relabelSystemPrompt, relabelInput, opts.relabelModel);
-        charge(`retry-relabel:${item.id}:attempt${attempt}`, relabelCostUsd, estimate);
+        if (!tryCharge(`retry-relabel:${item.id}:attempt${attempt}`, relabelCostUsd, estimate)) {
+          return budgetExhaustedResult(attempt);
+        }
         if (cacheKey) opts.relabelCache!.put(cacheKey, toRelabelCacheEntry(raw));
       }
     } catch (err) {
       const cost =
         err instanceof RelabelJudgementError && err.cost_usd !== undefined ? err.cost_usd : 0;
-      if (cost > 0) charge(`retry-relabel:${item.id}:attempt${attempt}`, cost, estimate);
+      if (cost > 0 && !tryCharge(`retry-relabel:${item.id}:attempt${attempt}`, cost, estimate)) {
+        return budgetExhaustedResult(attempt);
+      }
       const message = err instanceof Error ? err.message : String(err);
       return {
         budgetExhausted: false,
@@ -503,6 +580,15 @@ async function runRetryForFile(
     // which only covers one attempt's worth and would otherwise let the writer's own retry loop
     // spend past the ledger and crash `Budget.record` once the real cost is charged below (code
     // review: a writer rejected 3 times against a small cap threw instead of reverting the file).
+    // The blind review that follows still needs ITS OWN slice: reserving `reviewEstimate` here
+    // (code review round 2, minor c) stops the writer's own retries from spending every last cent,
+    // which would otherwise leave the review step unjudged (wasting the reasoning spend) even
+    // though the ledger still had enough for both when this attempt started.
+    const reviewEstimate = estimateReviewCostUsd(
+      reviewSystemPrompt,
+      headPrepared.context,
+      opts.reviewModel,
+    );
     const outcome = await buildCandidate({
       base,
       head,
@@ -513,11 +599,13 @@ async function runRetryForFile(
       reasoningJudge: opts.reasoningJudge,
       objections,
       term,
-      maxCostUsd: opts.retryBudget.remaining(),
+      maxCostUsd: Math.max(0, opts.retryBudget.remaining() - reviewEstimate),
     });
 
     if (outcome.kind === 'candidate' || outcome.kind === 'failed') {
-      charge(`retry-reasoning:${item.id}:attempt${attempt}`, outcome.cost_usd, estimate);
+      if (!tryCharge(`retry-reasoning:${item.id}:attempt${attempt}`, outcome.cost_usd, estimate)) {
+        return budgetExhaustedResult(attempt);
+      }
     }
 
     if (outcome.kind === 'failed') {

@@ -600,6 +600,40 @@ describe('runRetries budget', () => {
     expect(reverted.reason).toMatch(/candidate build failed/);
     expect(budget.summary().spent_usd).toBeLessThanOrEqual(0.13);
   });
+
+  it('never throws even when one real reasoning cost lands far above its own pre-send estimate (code review round 2, minor a)', async () => {
+    const a = singleDocPreparedItem('a', 'src/data/2026-2030/promises/a.json');
+    // A writer that reports a real cost wildly larger than ANY pre-send estimate for a document
+    // this small could ever predict (a billing anomaly, in effect) — succeeding on the first try,
+    // so this isolates the overrun itself from the repeated-rejection path the previous test
+    // already covers. Without the fix, `Budget.record`'s own overspend guard throws here (it must:
+    // $100 is nowhere close to what was left plus any reasonable tolerance) and crashes the whole
+    // `runRetries` call instead of reverting this one file.
+    const absurdlyExpensiveReasoningJudge: ReasoningJudge = {
+      kind: 'fake-absurd-cost',
+      async write() {
+        return {
+          reasoning:
+            'Regeringen har arbetat vidare med frågan under den aktuella perioden. Detta är obekräftat så här dags.',
+          cost_usd: 100,
+        };
+      },
+    };
+    const budget = createBudget(0.5);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [a.item],
+        preparedById: new Map([[a.item.id, a.prepared]]),
+        relabelJudge: sequentialRelabelJudge([[match('P1', SENTENCE_P1)]]).judge,
+        reasoningJudge: absurdlyExpensiveReasoningJudge,
+        retryBudget: budget,
+      }),
+    );
+    // Must resolve, never throw, and must revert (the real cost could not be charged at all).
+    const reverted = revertedOf(results);
+    expect(reverted.reason).toBe('retry budget exhausted');
+    expect(budget.summary().spent_usd).toBeLessThanOrEqual(0.5);
+  });
 });
 
 describe('runRetries blindness (design R-2iii)', () => {
@@ -808,6 +842,160 @@ describe('runRetries blindness (design R-2iii)', () => {
     expect(reviewCalls).toBe(0);
     const reverted = revertedOf(results);
     expect(reverted.reason).toMatch(/leaked retry context/);
-    expect(reverted.reason).toContain(LEAKED_DETAIL);
+    // The guard reports a 40-char WINDOW of the leaked text, not necessarily the whole string.
+    expect(reverted.reason).toContain(LEAKED_DETAIL.slice(0, 40));
+  });
+
+  it('catches a PARTIAL echo of an objection detail (only the first 60 characters)', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    const LEAKED_DETAIL =
+      'REJECTED_BECAUSE_XYZ123 is wrong about this document and the designation Bet. 2026/27:CU10 too';
+    const partialEchoJudge: ReasoningJudge = {
+      kind: 'fake-partial-echo',
+      async write(prompt) {
+        const m = /tidigare motiveringen: (.*?)\. Kontrollera/s.exec(prompt);
+        const leaked = (m?.[1] ?? '').slice(0, 60); // only the FIRST 60 characters, not the whole detail
+        return { reasoning: `Vanlig motivering om löftet. ${leaked}`, cost_usd: 0.01 };
+      },
+    };
+    let reviewCalls = 0;
+    const reviewJudge: FileJudge = {
+      kind: 'fake-review',
+      async judge() {
+        reviewCalls++;
+        throw new Error('must never be called: a partial leak must stop this attempt too');
+      },
+    };
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          [
+            'a',
+            prepared({
+              base,
+              head,
+              path: 'src/data/2026-2030/promises/a.json',
+              firstPassFindings: [
+                finding({ category: 'false_absence_claim', detail: LEAKED_DETAIL }),
+              ],
+            }),
+          ],
+        ]),
+        relabelJudge,
+        reasoningJudge: partialEchoJudge,
+        reviewJudge,
+      }),
+    );
+    expect(reviewCalls).toBe(0);
+    const reverted = revertedOf(results);
+    expect(reverted.reason).toMatch(/leaked retry context/);
+    expect(reverted.reason).toMatch(/objection's own detail text/);
+  });
+
+  it("catches a PARTIAL echo of the relabel's own reason_en (one clause, evidence_mismatch category)", async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    // `evidence_mismatch` is NOT one of the three REASONING_OBJECTION_CATEGORIES, so this leak can
+    // only come through `note_en` (== the relabel's own `reason_en`) feeding `reasoningItemsFor`'s
+    // `note` field — never through `buildObjectionNotes`.
+    const LEAKED_REASON =
+      'this document contradicts the promise and should never be cited as supporting evidence here';
+    const partialReasonEchoJudge: ReasoningJudge = {
+      kind: 'fake-partial-reason-echo',
+      async write(prompt) {
+        // Echo only ONE CLAUSE of the note (which `reasoningItemsFor` renders as "Anteckning: ...")
+        // — not the whole sentence, and never via the objection-note path at all.
+        const m = /Anteckning: (.*?)(?:\n|$)/.exec(prompt);
+        const wholeNote = m?.[1] ?? '';
+        const clause = wholeNote.slice(0, Math.min(45, wholeNote.length));
+        return { reasoning: `Vanlig motivering om löftet. ${clause}`, cost_usd: 0.01 };
+      },
+    };
+    // Override P1's reason_en to the leaked text (the match() helper's default reason is short).
+    const relabelWithReason: RelabelJudge = {
+      kind: 'fake-relabel-reason',
+      async relabel() {
+        return {
+          documents: [
+            { ...match('P1', SENTENCE_P1, 'high'), reason_en: LEAKED_REASON },
+            noMatch('S1'),
+          ],
+          tokens: 10,
+          cost_usd: 0.01,
+        };
+      },
+    };
+    let reviewCalls = 0;
+    const reviewJudge: FileJudge = {
+      kind: 'fake-review',
+      async judge() {
+        reviewCalls++;
+        throw new Error(
+          'must never be called: a partial reason_en leak must stop this attempt too',
+        );
+      },
+    };
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          [
+            'a',
+            prepared({
+              base,
+              head,
+              path: 'src/data/2026-2030/promises/a.json',
+              firstPassFindings: [finding({ category: 'evidence_mismatch', detail: 'unrelated' })],
+            }),
+          ],
+        ]),
+        relabelJudge: relabelWithReason,
+        reasoningJudge: partialReasonEchoJudge,
+        reviewJudge,
+      }),
+    );
+    expect(reviewCalls).toBe(0);
+    const reverted = revertedOf(results);
+    expect(reverted.reason).toMatch(/leaked retry context/);
+    expect(reverted.reason).toMatch(/relabel's own reason_en/);
+  });
+
+  it('does NOT revert a clean candidate whose reasoning happens to use an ordinary Swedish word ("omprövning")', async () => {
+    const base = basePromise();
+    const head = headWithDocs([PROP, SOU]);
+    const { judge: relabelJudge } = sequentialRelabelJudge([
+      [match('P1', SENTENCE_P1), noMatch('S1')],
+    ]);
+    // Genuine, non-leaking reasoning that happens to use "omprövning" ("reconsideration") — an
+    // ordinary Swedish word unrelated to this project's own retry framing (code review round 2:
+    // a flat word-list guard wrongly reverted exactly this shape of clean candidate).
+    const ordinaryWordJudge: ReasoningJudge = {
+      kind: 'fake-ordinary-word',
+      async write() {
+        return {
+          reasoning:
+            'Regeringen har genomfört en omprövning av reglerna för vattenkraften under perioden.',
+          cost_usd: 0.01,
+        };
+      },
+    };
+    const reviewJudge = sequentialReviewJudge([{ findings: [], confidence: 'high' }]);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [item('a', 'src/data/2026-2030/promises/a.json')],
+        preparedById: new Map([
+          ['a', prepared({ base, head, path: 'src/data/2026-2030/promises/a.json' })],
+        ]),
+        relabelJudge,
+        reasoningJudge: ordinaryWordJudge,
+        reviewJudge,
+      }),
+    );
+    expect(acceptedOf(results).attempt).toBe(1);
   });
 });

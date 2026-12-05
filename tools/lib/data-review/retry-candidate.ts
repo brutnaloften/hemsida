@@ -472,7 +472,15 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
       });
       costUsd = summary.cost_usd;
       if (written === undefined) {
-        return { kind: 'failed', reason: 'reasoning validator exhausted', cost_usd: costUsd };
+        // Distinguishes the two distinct reasons `written` can stay unset (code review on
+        // hemsida-rbfg.5, once a caller started passing `maxCostUsd`): the writer's own text kept
+        // failing `reasoningProblems`, vs the shared budget ran out mid-retry before it ever had a
+        // chance to pass. Reporting the latter as "validator exhausted" would be misleading.
+        const reason =
+          summary.status === 'budget_exceeded'
+            ? `reasoning budget exhausted: ${summary.error ?? 'no detail'}`
+            : 'reasoning validator exhausted';
+        return { kind: 'failed', reason, cost_usd: costUsd };
       }
       // Never write apply-links' own mechanical placeholder sentence into a candidate: by this
       // point the text is either validated model reasoning, or the whole attempt has already
