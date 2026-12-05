@@ -9,7 +9,9 @@
     "quote": "där klimatmålen ligger fast och vägleder politiken framåt"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "outcome",
   "area": "Klimat och miljö",
   "committee": "MJU",

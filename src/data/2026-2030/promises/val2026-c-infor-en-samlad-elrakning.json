@@ -9,7 +9,9 @@
     "quote": "Inför en samlad elräkning som visar samtliga kostnader för elförbrukning, elnätsavgifter och skatter"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Energi",
   "committee": "NU",

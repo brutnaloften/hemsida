@@ -9,7 +9,9 @@
     "quote": "Återta en ledarroll i klimatpolitiken: Vi ska minska utsläppen och vara en stark röst för höga klimatambitioner i EU och internationellt"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Klimat och miljö",
   "committee": "MJU",

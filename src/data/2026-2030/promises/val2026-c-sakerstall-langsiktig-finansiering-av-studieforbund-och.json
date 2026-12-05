@@ -9,7 +9,9 @@
     "quote": "Säkerställ långsiktig finansiering av studieförbund och folkhögskolor"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

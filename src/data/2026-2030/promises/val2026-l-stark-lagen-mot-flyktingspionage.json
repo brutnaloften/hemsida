@@ -9,7 +9,9 @@
     "quote": "stärka lagen mot flyktingspionage"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

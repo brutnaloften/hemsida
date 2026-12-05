@@ -9,7 +9,9 @@
     "quote": "genomför nationella övningar minst vartannat år"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

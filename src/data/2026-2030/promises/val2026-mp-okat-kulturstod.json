@@ -9,7 +9,9 @@
     "quote": "Öka stödet till kulturen"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "budget",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

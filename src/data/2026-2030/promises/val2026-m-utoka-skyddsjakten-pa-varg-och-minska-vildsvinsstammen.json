@@ -9,7 +9,9 @@
     "quote": "Utöka möjligheterna till skyddsjakt på varg och minska vildsvinsstammen där det behövs för att skydda jordbruk och trädgårdar"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

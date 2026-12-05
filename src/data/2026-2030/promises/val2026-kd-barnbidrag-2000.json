@@ -9,7 +9,9 @@
     "quote": "höj barnbidraget till 2 000 kronor"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Familj och jämställdhet",
   "committee": "SfU",

@@ -9,7 +9,9 @@
     "quote": "den som påverkas av vindkraft i närmiljön ska ha rätt till kompensation och inflytande vid byggnation av nya anläggningar"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Energi",
   "committee": "NU",

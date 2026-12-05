@@ -9,7 +9,9 @@
     "quote": "Underlätta för ombildning av hyresrätter så att fler kan äga sina egna boenden i utsatta områden"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

@@ -9,7 +9,9 @@
     "quote": "sänka sjuklöneansvaret"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Näringsliv och företagande",
   "committee": "SfU",

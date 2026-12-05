@@ -9,7 +9,9 @@
     "quote": "Införa kulturella frizoner, exempelvis i gamla industriområden, med friare regler för musik och alkohol"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Näringsliv och företagande",
   "committee": "NU",

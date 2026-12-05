@@ -9,7 +9,9 @@
     "quote": "Ett matlyft inom äldreomsorgen ska säkerställa god och näringsrik kost"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

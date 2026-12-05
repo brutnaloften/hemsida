@@ -9,7 +9,9 @@
     "quote": "Vi vill bygga 10 000 nya studentbostäder"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "outcome",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

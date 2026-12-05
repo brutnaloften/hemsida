@@ -9,7 +9,9 @@
     "quote": "Med fler dubbeldagar kan fler familjer dela på ansvaret"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Familj och jämställdhet",
   "committee": "SfU",

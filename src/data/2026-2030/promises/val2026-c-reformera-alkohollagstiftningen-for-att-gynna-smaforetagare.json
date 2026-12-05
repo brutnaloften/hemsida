@@ -9,7 +9,9 @@
     "quote": "Reformera alkohollagstiftningen för att gynna småföretagare och gäster"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

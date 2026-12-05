@@ -9,7 +9,9 @@
     "quote": "Begränsa elevinflytandet i skolans styrdokument"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

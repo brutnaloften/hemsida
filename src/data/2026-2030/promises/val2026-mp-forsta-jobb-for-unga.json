@@ -9,7 +9,9 @@
     "quote": "Fler unga får ett första jobb att gå till"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "outcome",
   "area": "Arbetsmarknad",
   "committee": "AU",

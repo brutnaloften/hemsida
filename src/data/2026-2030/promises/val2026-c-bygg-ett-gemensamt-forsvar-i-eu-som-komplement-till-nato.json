@@ -9,7 +9,9 @@
     "quote": "Bygg ett gemensamt försvar i EU som komplement till Nato"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

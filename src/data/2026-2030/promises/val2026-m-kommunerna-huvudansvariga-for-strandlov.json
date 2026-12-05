@@ -9,7 +9,9 @@
     "quote": "landets kommuner ska bli huvudansvariga för att avgöra var strandlov ska beviljas"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "MJU",

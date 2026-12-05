@@ -9,7 +9,9 @@
     "quote": "Införa möjlighet att punktmarkera barn på glid"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

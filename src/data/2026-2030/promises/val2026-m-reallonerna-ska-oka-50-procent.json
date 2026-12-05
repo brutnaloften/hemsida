@@ -9,7 +9,9 @@
     "quote": "reallönerna ska öka med 50 procent de nästkommande tio åren"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "outcome",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

@@ -9,7 +9,9 @@
     "quote": "Reformera svensk myndighetsstruktur och förvaltningskultur för att öka beslutsförmågan"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

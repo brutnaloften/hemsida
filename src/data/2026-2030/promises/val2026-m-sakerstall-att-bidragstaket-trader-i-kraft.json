@@ -9,7 +9,9 @@
     "quote": "Säkerställa att bidragstaket fullt ut träder i kraft"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

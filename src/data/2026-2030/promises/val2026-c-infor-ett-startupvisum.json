@@ -9,7 +9,9 @@
     "quote": "Inför därför ett startupvisum"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

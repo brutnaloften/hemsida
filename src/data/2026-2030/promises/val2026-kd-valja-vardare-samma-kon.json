@@ -9,7 +9,9 @@
     "quote": "Äldre ska ha rätt att välja vårdare av samma kön vid intima omsorgssituationer"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

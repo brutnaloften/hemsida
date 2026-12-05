@@ -9,7 +9,9 @@
     "quote": "Brett privat ägande i företag ska värnas genom attraktiva sparmöjligheter för småsparare, såsom ISK"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

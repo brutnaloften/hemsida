@@ -9,7 +9,9 @@
     "quote": "Inrätta ett cyberhemvärn"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

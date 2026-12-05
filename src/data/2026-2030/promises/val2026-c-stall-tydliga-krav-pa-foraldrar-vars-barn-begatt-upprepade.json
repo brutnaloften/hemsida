@@ -9,7 +9,9 @@
     "quote": "tydliga krav på föräldrar vars barn har begått upprepade brott att aktivt samverka med socialtjänsten"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

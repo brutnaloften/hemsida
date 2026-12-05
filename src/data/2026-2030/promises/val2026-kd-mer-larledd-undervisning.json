@@ -9,7 +9,9 @@
     "quote": "Mer lärarledd undervisning och mindre skärmtid"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

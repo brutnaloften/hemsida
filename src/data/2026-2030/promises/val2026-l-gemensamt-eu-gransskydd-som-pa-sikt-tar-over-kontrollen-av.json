@@ -9,7 +9,9 @@
     "quote": "Vi vill också att EU bygger upp ett gemensamt gränsskydd som på sikt tar över ansvaret för att kontrollera Europas yttre gränser"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Migration och integration",
   "committee": "SfU",

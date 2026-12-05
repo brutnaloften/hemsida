@@ -9,7 +9,9 @@
     "quote": "Skolan bör ha dagliga pulshöjande aktiviteter"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

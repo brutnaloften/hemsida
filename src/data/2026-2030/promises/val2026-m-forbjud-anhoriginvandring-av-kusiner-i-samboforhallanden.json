@@ -9,7 +9,9 @@
     "quote": "Förbjuda anhöriginvandring av kusiner i samboförhållanden"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

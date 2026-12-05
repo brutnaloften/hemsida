@@ -9,7 +9,9 @@
     "quote": "permanenta den halverade arbetsgivaravgiften för unga"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

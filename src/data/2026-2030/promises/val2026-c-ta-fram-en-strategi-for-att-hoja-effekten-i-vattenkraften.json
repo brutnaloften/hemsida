@@ -9,7 +9,9 @@
     "quote": "Ta fram en strategi för att höja effekten i vattenkraften och kraftvärmen"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Energi",
   "committee": "NU",

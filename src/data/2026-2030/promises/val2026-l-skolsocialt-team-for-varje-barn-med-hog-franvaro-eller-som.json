@@ -9,7 +9,9 @@
     "quote": "I skolan ska varje barn med hög frånvaro eller som placerats av socialtjänsten stöttas av ett skolsocialt team som följer upp att skolgången fungerar"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

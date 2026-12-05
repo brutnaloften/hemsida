@@ -9,7 +9,9 @@
     "quote": "Skydda barn från techjättarnas skadliga algoritmer"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Kultur, medier och idrott",
   "committee": "KU",

@@ -9,7 +9,9 @@
     "quote": "En tydlig strategi för digitalisering ska säkerställa att AI och annan ny teknik används för att effektivisera arbetet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

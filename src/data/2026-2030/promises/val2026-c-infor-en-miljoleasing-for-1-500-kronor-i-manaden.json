@@ -9,7 +9,9 @@
     "quote": "en kraftfull miljöleasing för 1 500 kronor i månaden"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Klimat och miljö",
   "committee": "MJU",

@@ -9,7 +9,9 @@
     "quote": "Inför ett nationellt regelverk som gör det möjligt att få IVF av hög kvalitet oavsett var man bor"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

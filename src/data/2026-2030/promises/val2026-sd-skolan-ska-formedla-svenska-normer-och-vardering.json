@@ -9,7 +9,9 @@
     "quote": "vill Sverigedemokraterna se en skola som förmedlar svenska normer och värderingar i hela landet"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

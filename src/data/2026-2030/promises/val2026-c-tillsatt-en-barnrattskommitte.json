@@ -9,7 +9,9 @@
     "quote": "En barnrättskommitté ska tillsättas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Familj och jämställdhet",
   "committee": "SoU",

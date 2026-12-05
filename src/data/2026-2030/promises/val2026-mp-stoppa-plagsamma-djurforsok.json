@@ -9,7 +9,9 @@
     "quote": "Stoppa plågsamma djurförsök och sätta stopp för turbokycklingar"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

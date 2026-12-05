@@ -9,7 +9,9 @@
     "quote": "Försäljningen av viltkött behöver också förenklas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

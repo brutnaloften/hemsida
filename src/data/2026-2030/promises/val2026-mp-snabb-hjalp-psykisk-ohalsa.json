@@ -9,7 +9,9 @@
     "quote": "Se till att fler får snabb hjälp vid psykisk ohälsa och fånga upp barn och unga i tid"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "outcome",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

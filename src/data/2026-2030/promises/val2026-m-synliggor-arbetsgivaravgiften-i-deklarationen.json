@@ -9,7 +9,9 @@
     "quote": "Synliggöra arbetsgivaravgiften i deklarationen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

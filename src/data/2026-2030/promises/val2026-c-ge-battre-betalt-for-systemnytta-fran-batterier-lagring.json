@@ -9,7 +9,9 @@
     "quote": "Ge bättre betalt för den systemnytta som batterier, storskalig lagring, vattenkraft, kraftvärme, biogas och kärnkraft bidrar med"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Energi",
   "committee": "NU",

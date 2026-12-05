@@ -9,7 +9,9 @@
     "quote": "Företag ska mötas av mindre krångel och lägre kostnader"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Näringsliv och företagande",
   "committee": "NU",

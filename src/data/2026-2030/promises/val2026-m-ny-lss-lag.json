@@ -9,7 +9,9 @@
     "quote": "Inrätta en ny LSS-lag som sätter den enskilde i centrum och säkerställer likvärdigt stöd i hela landet"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

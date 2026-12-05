@@ -9,7 +9,9 @@
     "quote": "Vi vill fortsätta styra Sverige med våra vänner i Moderaterna, Kristdemokraterna och Sverigedemokraterna"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

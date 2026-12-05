@@ -9,7 +9,9 @@
     "quote": "arbetsgivare som fuskar ska kunna nekas arbetstillstånd och uteslutas från upphandlingar och stöd"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

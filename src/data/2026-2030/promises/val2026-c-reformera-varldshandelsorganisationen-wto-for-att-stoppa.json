@@ -9,7 +9,9 @@
     "quote": "Reformera Världshandelsorganisationen, WTO, för att stoppa organisationens låsningar"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

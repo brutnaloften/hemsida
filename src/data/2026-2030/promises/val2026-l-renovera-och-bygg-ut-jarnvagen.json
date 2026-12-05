@@ -9,7 +9,9 @@
     "quote": "renovera och bygga ut järnvägen"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

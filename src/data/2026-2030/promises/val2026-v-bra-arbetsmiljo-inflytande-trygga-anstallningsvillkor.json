@@ -9,7 +9,9 @@
     "quote": "Vänsterpartiet agerar för att en bra arbetsmiljö, inflytande och att trygga anställningsvillkor ska vara en självklarhet på arbetsmarknaden"
   },
   "parties": ["V"],
-  "roles": {},
+  "roles": {
+    "V": "opposition"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

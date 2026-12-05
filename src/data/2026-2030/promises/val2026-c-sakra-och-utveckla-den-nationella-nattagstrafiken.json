@@ -9,7 +9,9 @@
     "quote": "Säkra och utveckla den nationella nattågstrafiken"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

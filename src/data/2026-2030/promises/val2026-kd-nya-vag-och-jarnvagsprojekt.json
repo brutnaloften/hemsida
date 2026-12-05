@@ -9,7 +9,9 @@
     "quote": "investera i nya väg- och järnvägsprojekt"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "budget",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

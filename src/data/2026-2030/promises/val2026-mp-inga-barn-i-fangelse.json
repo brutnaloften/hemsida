@@ -9,7 +9,9 @@
     "quote": "Inte sätta barn i fängelse"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

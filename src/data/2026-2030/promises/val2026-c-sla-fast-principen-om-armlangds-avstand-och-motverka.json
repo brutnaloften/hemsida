@@ -9,7 +9,9 @@
     "quote": "Slå fast principen om armlängds avstånd och motverka politisk detaljstyrning"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

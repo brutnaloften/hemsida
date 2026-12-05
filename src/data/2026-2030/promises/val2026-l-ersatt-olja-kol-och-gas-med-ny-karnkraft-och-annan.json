@@ -9,7 +9,9 @@
     "quote": "ersätta olja, kol och gas med ny kärnkraft och annan fossilfri energi"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Energi",
   "committee": "NU",

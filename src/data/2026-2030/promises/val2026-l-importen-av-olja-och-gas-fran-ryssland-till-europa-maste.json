@@ -9,7 +9,9 @@
     "quote": "Importen av olja och gas från Ryssland till Europa måste upphöra"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

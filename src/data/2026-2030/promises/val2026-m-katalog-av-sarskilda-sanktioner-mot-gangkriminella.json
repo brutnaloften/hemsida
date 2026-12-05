@@ -9,7 +9,9 @@
     "quote": "blir föremål för en katalog av särskilda sanktioner, exempelvis begränsningar av rörelsefriheten och tillgång till ekonomiska förmåner"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

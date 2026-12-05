@@ -9,7 +9,9 @@
     "quote": "Det är statens ansvar att avsätta de resurser som krävs för att garantera en jämlik och jämställd sjukvård i hela landet"
   },
   "parties": ["V"],
-  "roles": {},
+  "roles": {
+    "V": "opposition"
+  },
   "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Prioritera de sjukaste och mest sköra patienterna och ge dem en fast läkare med samordningsansvar"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

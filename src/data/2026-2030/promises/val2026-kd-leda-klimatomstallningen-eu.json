@@ -9,7 +9,9 @@
     "quote": "Sverige ska fortsätta leda klimatomställningen inom EU genom att gå före i att säkerställa tillgången till kritiska råvaror och fossilfri energi"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Klimat och miljö",
   "committee": "MJU",

@@ -9,7 +9,9 @@
     "quote": "effektivare dela information mellan myndigheterna"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

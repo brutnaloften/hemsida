@@ -9,7 +9,9 @@
     "quote": "Tillåt ansiktsigenkänning vid exempelvis pågående terrorattentat, men också för spaning och kartläggning av kriminella nätverk"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

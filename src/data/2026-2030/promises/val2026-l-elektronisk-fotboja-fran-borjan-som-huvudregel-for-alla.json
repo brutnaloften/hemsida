@@ -9,7 +9,9 @@
     "quote": "Vi vill att elektronisk fotboja från början ska vara huvudregel för alla som åläggs kontaktförbud"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

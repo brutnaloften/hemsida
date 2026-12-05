@@ -9,7 +9,9 @@
     "quote": "Arbeta för en svensk och nordisk-baltisk luftvärnssköld"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

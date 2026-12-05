@@ -9,7 +9,9 @@
     "quote": "införa allmän jakt på skarv"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

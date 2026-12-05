@@ -9,7 +9,9 @@
     "quote": "Det ska också bli lättare för makar och föräldrar, även ogifta, att överföra pensionsrätter mellan varandra"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

@@ -9,7 +9,9 @@
     "quote": "skärpa kraven för näthandel, så att du vet att produkterna du köper inte innehåller giftiga ämnen"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Näringsliv och företagande",
   "committee": "CU",

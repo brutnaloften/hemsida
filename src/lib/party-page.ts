@@ -35,6 +35,13 @@ export interface PartyAgreement {
   /** The agreement's own points that list the party, and how many are assessed. */
   points: number;
   pointsAssessed: number;
+  /**
+   * True once any term promise (any party) has this agreement as its source, i.e. the
+   * `[term]/overenskommelse/[agreement]` page will actually be built (see
+   * `termAgreementPaths`/`hasAgreementPoints`). Link to the agreement page only when this is
+   * true, since Astro never generates the route otherwise.
+   */
+  pageExists: boolean;
 }
 
 export interface PartyPageModel<T extends PartyPagePromise> {
@@ -88,6 +95,7 @@ export function buildPartyModel<T extends PartyPagePromise>(
         ...agreementOutcomeCounts(forAgreement),
         points: pts.points,
         pointsAssessed: pts.assessed,
+        pageExists: promises.some((p) => p.source.id === id),
       },
     ];
   });

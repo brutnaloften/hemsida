@@ -9,7 +9,9 @@
     "quote": "För barn som behöver stärka sin svenska vill vi införa obligatorisk språkförskola från tre års ålder"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

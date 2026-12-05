@@ -9,7 +9,9 @@
     "quote": "ställa tydliga krav på bibliotek, labbsalar och speciallärare på varje skola"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

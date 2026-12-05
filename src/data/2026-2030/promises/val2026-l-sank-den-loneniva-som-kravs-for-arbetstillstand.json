@@ -9,7 +9,9 @@
     "quote": "sänka den lönenivå som krävs för arbetstillstånd"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

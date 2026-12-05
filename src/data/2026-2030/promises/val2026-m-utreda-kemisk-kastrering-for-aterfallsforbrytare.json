@@ -9,7 +9,9 @@
     "quote": "Utreda kemisk kastrering för återfallsförbrytare i sexualbrott"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "inquiry",
   "area": "Kriminalpolitik",
   "committee": "JuU",

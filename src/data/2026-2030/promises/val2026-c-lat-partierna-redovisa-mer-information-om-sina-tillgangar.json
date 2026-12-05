@@ -9,7 +9,9 @@
     "quote": "partierna ska redovisa mer information om sina tillgångar och skulder, inkomster och utgifter"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

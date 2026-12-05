@@ -9,7 +9,9 @@
     "quote": "Gör det enklare att ta över och utveckla lantbruk och andra företag inom de gröna näringarna"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

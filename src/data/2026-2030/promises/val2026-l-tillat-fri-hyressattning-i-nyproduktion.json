@@ -9,7 +9,9 @@
     "quote": "tillåta fri hyressättning i nyproduktion"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

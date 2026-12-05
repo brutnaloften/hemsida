@@ -9,7 +9,9 @@
     "quote": "Nödvändiga sekretessändringar ska genomföras så att insatser kan sättas in i tid"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

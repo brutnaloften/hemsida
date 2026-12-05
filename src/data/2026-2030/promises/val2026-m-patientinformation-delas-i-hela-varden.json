@@ -9,7 +9,9 @@
     "quote": "Säkerställa att patientinformation delas i hela vården så att patienter slipper upprepa sin sjukdomshistoria"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

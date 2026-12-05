@@ -9,7 +9,9 @@
     "quote": "Den marknadsstyrda vården, där lönsamhet går före behov och där den som har råd kan köpa sig en plats längst fram i kön, ska ersättas med en väl fungerande sjukvård som styrs utifrån patienternas behov"
   },
   "parties": ["V"],
-  "roles": {},
+  "roles": {
+    "V": "opposition"
+  },
   "type": "vague",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "ska EU vara en bastion för frihet som använder frihandel och ekonomiska muskler för att öka sitt inflytande"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

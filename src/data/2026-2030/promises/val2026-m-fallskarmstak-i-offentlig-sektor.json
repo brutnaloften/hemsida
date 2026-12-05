@@ -9,7 +9,9 @@
     "quote": "införa ett fallskärmstak i offentlig sektor"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

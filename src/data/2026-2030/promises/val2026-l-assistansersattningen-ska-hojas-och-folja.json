@@ -9,7 +9,9 @@
     "quote": "Assistansersättningen ska höjas och följa kostnadsutvecklingen"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

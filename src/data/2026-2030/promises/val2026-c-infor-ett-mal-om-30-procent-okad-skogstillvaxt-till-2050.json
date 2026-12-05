@@ -9,7 +9,9 @@
     "quote": "Inför ett mål om 30% ökad tillväxt till 2050"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "outcome",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

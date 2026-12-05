@@ -9,7 +9,9 @@
     "quote": "Vi vill att vårdcentraler har öppet längre"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

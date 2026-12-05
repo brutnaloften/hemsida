@@ -9,7 +9,9 @@
     "quote": "fler EU-länder dela på ansvaret för människor på flykt"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Migration och integration",
   "committee": "SfU",

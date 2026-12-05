@@ -9,7 +9,9 @@
     "quote": "En rehabiliteringsgaranti vid psykisk ohälsa ska säkerställa snabb behandling, bättre samordning och tidiga insatser"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

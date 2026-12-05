@@ -9,7 +9,9 @@
     "quote": "införa obligatorisk screening på BVC av barns kunskaper i svenska språket"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

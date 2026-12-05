@@ -9,7 +9,9 @@
     "quote": "Kontrollerna ska skärpas så att pengarna går till rätt ändamål"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Inför en ”en väg in”-princip där småföretagare ges en samlad kontaktpunkt till statliga myndigheter och system"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "other_action",
   "area": "Näringsliv och företagande",
   "committee": "NU",

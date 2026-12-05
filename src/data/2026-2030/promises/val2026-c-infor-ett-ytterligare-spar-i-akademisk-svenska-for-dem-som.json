@@ -9,7 +9,9 @@
     "quote": "ett ytterligare spår i akademisk svenska för de som redan har en utbildning"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

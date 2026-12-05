@@ -9,7 +9,9 @@
     "quote": "Luckor i systemet som leder till missbruk ska täppas till"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

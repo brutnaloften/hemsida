@@ -9,7 +9,9 @@
     "quote": "det offentliga pensionskapitalet ska lämna fossila investeringar"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

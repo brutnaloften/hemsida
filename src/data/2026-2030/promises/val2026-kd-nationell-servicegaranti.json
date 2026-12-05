@@ -9,7 +9,9 @@
     "quote": "Inför en nationell servicegaranti där överskridna tider leder till reducerade kostnader och där ansökan beviljas om maxtiden passerats"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

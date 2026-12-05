@@ -9,7 +9,9 @@
     "quote": "Skärpa straffen för stalkning"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

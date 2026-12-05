@@ -9,7 +9,9 @@
     "quote": "Pedagogisk personal som i dag har bristfälliga kunskaper i svenska ska genomgå ett språklyft"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Skola och utbildning",
   "committee": "UbU",

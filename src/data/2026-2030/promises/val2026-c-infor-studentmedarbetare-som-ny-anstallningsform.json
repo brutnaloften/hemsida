@@ -9,7 +9,9 @@
     "quote": "Minska akademikerarbetslösheten genom en ny anställningsform som gör att företag kan anställa fler studenter under deras studietid"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

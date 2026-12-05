@@ -9,7 +9,9 @@
     "quote": "ska kunna ske helt eller delvis på distans"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

@@ -9,7 +9,9 @@
     "quote": "den som får nej måste återvända"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "outcome",
   "area": "Migration och integration",
   "committee": "SfU",

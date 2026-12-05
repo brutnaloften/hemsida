@@ -9,7 +9,9 @@
     "quote": "Införa en möjlighet att avvisa och porta personer som uppvisar ett störande och hotfullt agerande från offentliga platser"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

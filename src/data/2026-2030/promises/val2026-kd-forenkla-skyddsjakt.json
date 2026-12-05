@@ -9,7 +9,9 @@
     "quote": "Förenkla reglerna för skyddsjakt"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

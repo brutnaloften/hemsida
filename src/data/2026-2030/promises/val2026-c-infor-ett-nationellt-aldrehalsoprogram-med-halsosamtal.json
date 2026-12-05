@@ -9,7 +9,9 @@
     "quote": "Ett nationellt äldrehälsoprogram med hälsosamtal, screening och vaccinationer ska införas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

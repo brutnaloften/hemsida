@@ -9,7 +9,9 @@
     "quote": "större hänsyn ska tas till kvinnans vilja gällande förlossningssätt"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

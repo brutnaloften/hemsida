@@ -9,7 +9,9 @@
     "quote": "Chefsutbildning ska vara obligatorisk inom äldreomsorgen"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

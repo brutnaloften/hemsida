@@ -9,7 +9,9 @@
     "quote": "Sänka arbetstiden och ta de första stegen mot en fyradagarsvecka"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

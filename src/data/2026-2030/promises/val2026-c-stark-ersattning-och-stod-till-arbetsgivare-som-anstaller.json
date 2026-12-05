@@ -9,7 +9,9 @@
     "quote": "Ersättning och stöd till arbetsgivare som anställer personer med begränsad arbetsförmåga behöver stärkas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Arbetsmarknad",
   "committee": "AU",

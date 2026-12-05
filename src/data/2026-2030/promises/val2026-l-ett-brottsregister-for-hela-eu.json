@@ -9,7 +9,9 @@
     "quote": "ett brottsregister för hela EU"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

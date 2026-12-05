@@ -9,7 +9,9 @@
     "quote": "En överenskommelse ska slutas med landets kommuner för att avskaffa minutstyrningen och förbättra kvaliteten"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

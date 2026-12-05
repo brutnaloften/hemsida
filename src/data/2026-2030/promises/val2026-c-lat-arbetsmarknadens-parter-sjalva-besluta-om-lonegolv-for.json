@@ -9,7 +9,9 @@
     "quote": "Låt arbetsmarknadens parter själva besluta om lönegolv"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

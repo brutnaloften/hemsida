@@ -9,7 +9,9 @@
     "quote": "Vi vill göra medicinerna billigare för de som behöver det"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

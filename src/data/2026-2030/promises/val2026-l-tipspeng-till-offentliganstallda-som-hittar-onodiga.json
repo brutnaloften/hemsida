@@ -9,7 +9,9 @@
     "quote": "ska få tipspeng när du hittar onödiga bestämmelser som kan tas bort"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

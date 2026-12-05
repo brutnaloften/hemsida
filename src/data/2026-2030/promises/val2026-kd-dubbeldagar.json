@@ -9,7 +9,9 @@
     "quote": "ja till möjligheten att fritt ta ut så kallade dubbeldagar"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Familj och jämställdhet",
   "committee": "SfU",

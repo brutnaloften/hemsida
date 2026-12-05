@@ -9,7 +9,9 @@
     "quote": "möjligheten att ta med sig hjälpmedel över kommun- och regiongränserna"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

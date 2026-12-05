@@ -9,7 +9,9 @@
     "quote": "Vi vill se en välfungerande aktivitetsplikt"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

@@ -9,7 +9,9 @@
     "quote": "sänka avgiften det första året om du som företagare anställer en nyexaminerad akademiker"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

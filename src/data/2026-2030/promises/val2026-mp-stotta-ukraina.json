@@ -9,7 +9,9 @@
     "quote": "Vi måste stötta Ukraina i kampen för frihet och demokrati"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

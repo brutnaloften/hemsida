@@ -9,7 +9,9 @@
     "quote": "Välfärdspersonal ska ha rätt till fortbildning och fler möjligheter att specialisera sig"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

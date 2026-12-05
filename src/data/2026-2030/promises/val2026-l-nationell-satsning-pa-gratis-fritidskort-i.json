@@ -9,7 +9,9 @@
     "quote": "göra en nationell satsning på gratis fritidskort i kollektivtrafiken för barn och unga i hela landet"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

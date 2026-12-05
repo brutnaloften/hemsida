@@ -9,7 +9,9 @@
     "quote": "avskaffa den så kallade elefantkyrkogården i Regeringskansliet"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

@@ -9,7 +9,9 @@
     "quote": "Stärka äganderätten och skapa mer förutsägbara villkor för skogsbruk, lantbruk och företagande"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

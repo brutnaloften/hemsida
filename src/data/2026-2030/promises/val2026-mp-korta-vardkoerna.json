@@ -9,7 +9,9 @@
     "quote": "korta köerna"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "outcome",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

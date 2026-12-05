@@ -9,7 +9,9 @@
     "quote": "Vi vill se ett starkare skydd mot högre elpriser"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Energi",
   "committee": "NU",

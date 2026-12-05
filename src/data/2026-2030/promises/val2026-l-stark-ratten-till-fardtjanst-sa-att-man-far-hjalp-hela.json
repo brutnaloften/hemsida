@@ -9,7 +9,9 @@
     "quote": "Rätten till färdtjänst ska stärkas så att du får hjälp hela vägen från dörr till dörr"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

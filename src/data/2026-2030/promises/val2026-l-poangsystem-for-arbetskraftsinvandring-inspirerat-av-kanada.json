@@ -9,7 +9,9 @@
     "quote": "ett poängsystem för arbetskraftsinvandring inspirerat av Kanada"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

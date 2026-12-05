@@ -9,7 +9,9 @@
     "quote": "Försvåra för kriminella att kartlägga äldre och andra potentiella brottsoffer"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

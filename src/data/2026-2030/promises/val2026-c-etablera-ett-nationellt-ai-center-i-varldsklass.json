@@ -9,7 +9,9 @@
     "quote": "Etablera ett nationellt AI-center i världsklass"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Näringsliv och företagande",
   "committee": "NU",

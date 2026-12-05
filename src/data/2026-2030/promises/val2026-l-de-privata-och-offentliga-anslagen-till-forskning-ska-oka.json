@@ -9,7 +9,9 @@
     "quote": "Vi vill att de privata och offentliga anslagen ökar till sammanlagt 4 procent av BNP"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "outcome",
   "area": "Skola och utbildning",
   "committee": "UbU",

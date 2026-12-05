@@ -9,7 +9,9 @@
     "quote": "Vi vill att medlemsländer som underminerar rättsstaten, agerar illojalt eller hotar Europas säkerhet ska kunna stängas av från EU-samarbetet"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

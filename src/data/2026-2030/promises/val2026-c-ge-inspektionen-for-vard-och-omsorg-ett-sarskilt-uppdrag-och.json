@@ -9,7 +9,9 @@
     "quote": "Inspektionen för vård och omsorg behöver ges ett särskilt uppdrag och verktyg för att kontrollera lagens efterlevnad"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

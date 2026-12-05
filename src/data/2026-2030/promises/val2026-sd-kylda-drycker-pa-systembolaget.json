@@ -9,7 +9,9 @@
     "quote": "Sverigedemokraterna att Systembolaget ska erbjuda ett utbud av kylda drycker"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Välfärdsföretag ska behöva tillstånd, med obligatorisk prövning av ägare och ledning"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

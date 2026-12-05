@@ -9,7 +9,9 @@
     "quote": "Ge Åklagarmyndigheten befogenhet att stoppa utbetalningar till och häva kontrakt med utförare inom välfärdssystemen som misstänks för kopplingar till organiserad brottslighet"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "Vänsterpartiet vill höja pensionerna"
   },
   "parties": ["V"],
-  "roles": {},
+  "roles": {
+    "V": "opposition"
+  },
   "type": "budget",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

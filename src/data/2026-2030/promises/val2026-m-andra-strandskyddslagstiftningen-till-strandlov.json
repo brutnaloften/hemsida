@@ -9,7 +9,9 @@
     "quote": "Ändra strandskyddslagstiftningen så att förfarandet påminner om det vid bygglov och kallas strandlov"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "MJU",

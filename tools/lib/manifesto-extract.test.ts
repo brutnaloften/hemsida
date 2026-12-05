@@ -456,8 +456,12 @@ describe('rolesFor', () => {
       S: 'opposition',
     });
   });
-  it('gives no roles while the 2026-2030 government is not formed', () => {
-    expect(rolesFor('2026-2030', ['M', 'S'])).toEqual({});
+  it('maps 2026-2030 parties to roles (M/C/KD/L government, no support party)', () => {
+    expect(rolesFor('2026-2030', ['M', 'C', 'S'])).toEqual({
+      M: 'government',
+      C: 'government',
+      S: 'opposition',
+    });
   });
   it('throws for an unknown term', () => {
     expect(() => rolesFor('2030-2034', ['M'])).toThrow(/TERM_ROLES/);

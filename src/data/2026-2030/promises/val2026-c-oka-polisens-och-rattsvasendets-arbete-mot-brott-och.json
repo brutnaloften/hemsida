@@ -9,7 +9,9 @@
     "quote": "Polisens och rättsväsendets arbete för att bekämpa brott och bedrägerier mot äldre måste öka"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Kriminalpolitik",
   "committee": "JuU",

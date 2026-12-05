@@ -9,7 +9,9 @@
     "quote": "Inrätta ett förövarregister för personer som begått vålds- och sexualbrott mot kvinnor"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

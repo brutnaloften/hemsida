@@ -9,7 +9,9 @@
     "quote": "En vattenstrategi tas fram och åtgärder vidtas för en trygg tillgång till rent vatten"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Klimat och miljö",
   "committee": "MJU",

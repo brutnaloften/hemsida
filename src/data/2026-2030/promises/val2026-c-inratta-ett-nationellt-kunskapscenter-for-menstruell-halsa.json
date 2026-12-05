@@ -9,7 +9,9 @@
     "quote": "Ett nationellt kunskapscenter för menstruell hälsa ska inrättas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

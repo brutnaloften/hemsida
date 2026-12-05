@@ -9,7 +9,9 @@
     "quote": "Förbjud parallella rättegångar byggda på hederskultur"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

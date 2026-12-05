@@ -9,7 +9,9 @@
     "quote": "Minska den administrativa bördan på lärosätena till förmån för mer undervisning och forskning"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

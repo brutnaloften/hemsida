@@ -9,7 +9,9 @@
     "quote": "regeringen ge alla myndigheter tydliga regelförenklingsuppdrag i deras instruktioner"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Näringsliv och företagande",
   "committee": "NU",

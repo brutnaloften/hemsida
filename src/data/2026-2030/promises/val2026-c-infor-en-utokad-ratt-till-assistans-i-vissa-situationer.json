@@ -9,7 +9,9 @@
     "quote": "en utökad rätt till assistans i vissa situationer"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

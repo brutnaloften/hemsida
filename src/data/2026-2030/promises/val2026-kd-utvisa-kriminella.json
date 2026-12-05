@@ -9,7 +9,9 @@
     "quote": "utvisar kriminella som inte hör hemma här"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Migration och integration",
   "committee": "SfU",

@@ -9,7 +9,9 @@
     "quote": "skärpa kontrollen så att du som brukare får bättre skydd samtidigt som välfärdskriminalitet kan stoppas"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

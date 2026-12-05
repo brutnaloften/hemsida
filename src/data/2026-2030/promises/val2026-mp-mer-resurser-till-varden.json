@@ -9,7 +9,9 @@
     "quote": "Säkra mer resurser till vården"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Vi vill ge alla rätt till allmän förskola från två års ålder"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

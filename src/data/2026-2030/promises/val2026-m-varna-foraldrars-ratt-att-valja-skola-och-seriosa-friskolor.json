@@ -9,7 +9,9 @@
     "quote": "Slå vakt om föräldrars rätt att välja skola och se till att seriösa friskolor inte stängs av politiska skäl"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

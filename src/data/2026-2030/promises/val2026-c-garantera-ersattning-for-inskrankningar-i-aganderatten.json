@@ -9,7 +9,9 @@
     "quote": "garantera ersättning för inskränkningar"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

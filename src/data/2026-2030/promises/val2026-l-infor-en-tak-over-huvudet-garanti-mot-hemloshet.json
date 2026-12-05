@@ -9,7 +9,9 @@
     "quote": "införa en tak-över-huvudet-garanti mot hemlöshet"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

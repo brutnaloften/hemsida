@@ -9,7 +9,9 @@
     "quote": "Ställ krav i upphandlingar så att skolor, vård och omsorg i högre grad använder svenska och närodlade livsmedel"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

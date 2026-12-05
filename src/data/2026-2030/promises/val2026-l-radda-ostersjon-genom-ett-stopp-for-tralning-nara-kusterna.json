@@ -9,7 +9,9 @@
     "quote": "Vi vill rädda Östersjön genom ett stopp för trålning nära våra kuster"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

@@ -9,7 +9,9 @@
     "quote": "samla all bredbandsverksamhet som idag bedrivs av statliga aktörer"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "other_action",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

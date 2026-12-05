@@ -9,7 +9,9 @@
     "quote": "ge polisen mer resurser för att stoppa våldsvågen"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "budget",
   "area": "Kriminalpolitik",
   "committee": "JuU",

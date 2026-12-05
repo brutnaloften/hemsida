@@ -9,7 +9,9 @@
     "quote": "Minska antalet riksintressen och deras areella utbredning"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "outcome",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

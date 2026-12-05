@@ -9,7 +9,9 @@
     "quote": "Återinföra statlig kvalitetsgranskning av läromedel"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Skola och utbildning",
   "committee": "UbU",

@@ -9,7 +9,9 @@
     "quote": "Klimatanpassa samhället så vi exempelvis får färre översvämmade källare och mindre risk för ras och skred"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "outcome",
   "area": "Klimat och miljö",
   "committee": "MJU",

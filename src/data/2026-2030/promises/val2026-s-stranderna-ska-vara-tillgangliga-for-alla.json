@@ -9,7 +9,9 @@
     "quote": "stränderna ska vara tillgängliga för alla"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Klimat och miljö",
   "committee": "MJU",

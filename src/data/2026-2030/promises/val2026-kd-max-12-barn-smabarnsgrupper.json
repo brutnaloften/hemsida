@@ -9,7 +9,9 @@
     "quote": "Max 12 barn i småbarnsgrupper i förskolan"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

@@ -9,7 +9,9 @@
     "quote": "Ge regeringen möjlighet att snabbare godkänna projekt som stärker Sveriges försvarsförmåga, ekonomiska styrka eller oberoende"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

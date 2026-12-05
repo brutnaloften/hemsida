@@ -9,7 +9,9 @@
     "quote": "Peka ut områden för havsbaserad vindkraft och auktionera ut rättigheterna att bygga vindparker där"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Energi",
   "committee": "NU",

@@ -9,7 +9,9 @@
     "quote": "De ska sitta inlåsta på obestämd tid tills dess att man bedömer att återfallsrisken helt försvunnit"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

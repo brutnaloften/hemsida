@@ -9,7 +9,9 @@
     "quote": "Människor och företag ska kunna betala även vid elavbrott, nätstörningar och cyberangrepp"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

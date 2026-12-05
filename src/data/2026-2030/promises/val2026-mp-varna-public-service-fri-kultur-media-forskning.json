@@ -9,7 +9,9 @@
     "quote": "Värna public service och fri kultur, fri media och fri forskning"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

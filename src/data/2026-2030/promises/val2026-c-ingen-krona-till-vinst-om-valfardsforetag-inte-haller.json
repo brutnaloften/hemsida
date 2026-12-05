@@ -9,7 +9,9 @@
     "quote": "Det ska inte gå en krona till vinst om välfärdsföretag inte håller kvaliteten och uppfyller de krav som ställs"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

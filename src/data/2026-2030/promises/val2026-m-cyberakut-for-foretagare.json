@@ -9,7 +9,9 @@
     "quote": "Införa en cyberakut som är öppen dygnet runt för företagare"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

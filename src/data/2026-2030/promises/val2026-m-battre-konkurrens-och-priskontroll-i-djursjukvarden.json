@@ -9,7 +9,9 @@
     "quote": "Skapa bättre konkurrens och priskontroll i djursjukvården"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

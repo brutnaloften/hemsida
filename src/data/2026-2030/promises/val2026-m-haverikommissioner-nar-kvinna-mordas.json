@@ -9,7 +9,9 @@
     "quote": "Inrätta ett system med haverikommissioner varje gång en kvinna mördas"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

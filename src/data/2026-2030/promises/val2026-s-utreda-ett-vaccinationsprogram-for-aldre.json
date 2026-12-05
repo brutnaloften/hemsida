@@ -9,7 +9,9 @@
     "quote": "Ett vaccinationsprogram för äldre ska utredas"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "inquiry",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

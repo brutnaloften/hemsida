@@ -9,7 +9,9 @@
     "quote": "Reformera reglerna kring strandskydd"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

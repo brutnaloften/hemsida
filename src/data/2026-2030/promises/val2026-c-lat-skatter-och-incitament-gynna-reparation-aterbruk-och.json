@@ -9,7 +9,9 @@
     "quote": "Skatter och incitament ska gynna reparation, återbruk och återvinning, bland annat genom sänkta arbetsgivaravgifter och breddade avdrag"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

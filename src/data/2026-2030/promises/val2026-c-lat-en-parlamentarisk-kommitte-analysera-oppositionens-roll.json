@@ -9,7 +9,9 @@
     "quote": "Därför ska en parlamentarisk kommitté analysera oppositionens roll och föreslå lagstiftning som skyddar den"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "inquiry",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

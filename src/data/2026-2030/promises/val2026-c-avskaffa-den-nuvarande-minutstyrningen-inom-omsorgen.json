@@ -9,7 +9,9 @@
     "quote": "Den nuvarande minutstyrningen inom omsorgen ska avskaffas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

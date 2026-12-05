@@ -9,7 +9,9 @@
     "quote": "Inrätta en nationell hjälplinje för unga som utsätts för eller utövar våld i nära relationer"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

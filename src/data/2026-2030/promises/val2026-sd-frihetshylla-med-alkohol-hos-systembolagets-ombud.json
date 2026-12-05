@@ -9,7 +9,9 @@
     "quote": "Det ska vara möjligt att handla ett bassortiment av alkohol i de butiker som idag är ombud för Systembolaget"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

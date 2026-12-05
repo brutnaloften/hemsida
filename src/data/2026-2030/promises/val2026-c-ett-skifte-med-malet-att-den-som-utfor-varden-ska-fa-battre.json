@@ -9,7 +9,9 @@
     "quote": "Det behövs ett skifte med målet att den som utför vården ska få bättre betalt"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

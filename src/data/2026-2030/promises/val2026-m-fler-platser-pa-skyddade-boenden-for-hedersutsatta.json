@@ -9,7 +9,9 @@
     "quote": "Skapa fler platser på skyddade boenden för hedersutsatta kvinnor och flickor"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "budget",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

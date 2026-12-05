@@ -9,7 +9,9 @@
     "quote": "Föreningslivet ska engageras ytterligare i kampen mot kriminaliteten"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Kriminalpolitik",
   "committee": "JuU",

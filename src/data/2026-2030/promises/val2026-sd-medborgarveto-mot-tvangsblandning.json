@@ -9,7 +9,9 @@
     "quote": "föreslår Sverigedemokraterna ett medborgarveto mot politiskt framtvingad omvandling av villaområden"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

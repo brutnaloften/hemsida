@@ -9,7 +9,9 @@
     "quote": "Gör det enklare att sedan kunna omvandla ett UF-företag till ett vanligt företag"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Näringsliv och företagande",
   "committee": "NU",

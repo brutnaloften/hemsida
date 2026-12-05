@@ -9,7 +9,9 @@
     "quote": "den som tar jobb efter att ha behövt försörjningsstöd ska få behålla mer av sitt bidrag under en övergångstid"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

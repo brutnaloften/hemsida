@@ -9,7 +9,9 @@
     "quote": "Det ska inte vara möjligt att spara pengar eller ta ut vinst genom för låg bemanning"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

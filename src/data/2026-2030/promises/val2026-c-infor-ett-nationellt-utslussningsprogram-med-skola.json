@@ -9,7 +9,9 @@
     "quote": "frihetsberövade ska få stöd från dag ett genom ett nationellt utslussningsprogram med skola, behandling och stöd"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

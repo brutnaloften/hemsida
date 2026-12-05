@@ -9,7 +9,9 @@
     "quote": "rätten till hjälpmedel ska kunna överklagas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

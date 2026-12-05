@@ -9,7 +9,9 @@
     "quote": "säger vi absolut nej till könsuppdelad skol- eller simundervisning"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

@@ -9,7 +9,9 @@
     "quote": "Ungdomsmottagningar ska finnas i hela landet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "outcome",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

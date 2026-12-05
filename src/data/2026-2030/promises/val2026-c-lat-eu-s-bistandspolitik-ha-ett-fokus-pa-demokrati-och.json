@@ -9,7 +9,9 @@
     "quote": "EU:s biståndspolitik ska ha ett fokus på demokrati och jämställdhet globalt"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

@@ -9,7 +9,9 @@
     "quote": "Bygg fler skyddsrum och skyddade utrymmen där det saknas, särskilt vid nyexploatering och i växande orter"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

@@ -9,7 +9,9 @@
     "quote": "steg för steg fasa in en långsiktig finansiering av försvaret"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "budget",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

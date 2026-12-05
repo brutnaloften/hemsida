@@ -9,7 +9,9 @@
     "quote": "Få på plats utökade system för långräckviddig bekämpning"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

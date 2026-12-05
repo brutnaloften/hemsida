@@ -9,7 +9,9 @@
     "quote": "Elever ska få kontakt med elevhälsan senast inom ett dygn"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

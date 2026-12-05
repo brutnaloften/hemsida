@@ -9,7 +9,9 @@
     "quote": "nu är det hög tid för Sverige att införa den gemensamma valutan"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

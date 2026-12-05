@@ -9,7 +9,9 @@
     "quote": "Ge kommuner större frihet att undanta områden från bygglov och vissa byggregler"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

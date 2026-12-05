@@ -9,7 +9,9 @@
     "quote": "Strandskyddet ska förändras så att fler kan rå om sin egen fastighet, bygga en brygga eller förverkliga sin husdröm samtidigt som landsbygden kan utvecklas"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

@@ -9,7 +9,9 @@
     "quote": "ett generellt besparingsbeting för samtliga myndigheter med undantag för försvaret, rättsväsendet och infrastrukturens investerings- och underhållsanslag"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "budget",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

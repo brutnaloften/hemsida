@@ -9,7 +9,9 @@
     "quote": "behöver staten styra sjukvården mycket tydligare så att köerna kortas och sjukvården blir mer jämlik i hela landet"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

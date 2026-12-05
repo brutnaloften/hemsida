@@ -9,7 +9,9 @@
     "quote": "skydda den akademiska friheten i grundlagen"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

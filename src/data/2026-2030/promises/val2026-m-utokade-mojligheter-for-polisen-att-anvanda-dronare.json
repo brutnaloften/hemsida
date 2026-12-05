@@ -9,7 +9,9 @@
     "quote": "Ge Polisen utökade möjligheter att använda drönare för att patrullera gator och torg"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "Inför ett färdmedelsneutralt och rättvist reseavdrag"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

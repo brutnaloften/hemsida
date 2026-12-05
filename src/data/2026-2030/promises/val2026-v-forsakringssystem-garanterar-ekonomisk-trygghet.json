@@ -9,7 +9,9 @@
     "quote": "ett försäkringssystem som garanterar ekonomisk trygghet vid arbetslöshet, sjukdom eller funktionsnedsättning"
   },
   "parties": ["V"],
-  "roles": {},
+  "roles": {
+    "V": "opposition"
+  },
   "type": "vague",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

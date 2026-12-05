@@ -9,7 +9,9 @@
     "quote": "Tilliten till socialtjänsten brister på många håll och behöver stärkas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

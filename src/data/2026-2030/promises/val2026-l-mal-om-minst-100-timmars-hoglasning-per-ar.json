@@ -9,7 +9,9 @@
     "quote": "vi vill se ett mål om minst 100 timmars högläsning per år"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "outcome",
   "area": "Skola och utbildning",
   "committee": "UbU",

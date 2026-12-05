@@ -9,7 +9,9 @@
     "quote": "Du som är föräldraledig eller söker jobb ska kunna ha dina barn i förskolan 30 timmar per vecka, oavsett vilken kommun du bor i"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

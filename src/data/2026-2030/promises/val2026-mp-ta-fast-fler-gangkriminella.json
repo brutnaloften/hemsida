@@ -9,7 +9,9 @@
     "quote": "Ta fast fler gängkriminella"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "outcome",
   "area": "Kriminalpolitik",
   "committee": "JuU",

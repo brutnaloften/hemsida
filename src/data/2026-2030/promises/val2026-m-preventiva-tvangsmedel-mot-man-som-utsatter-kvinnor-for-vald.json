@@ -9,7 +9,9 @@
     "quote": "Införa preventiva tvångsmedel, exempelvis hemlig avlyssning, mot män som utsätter kvinnor för allvarligt våld"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

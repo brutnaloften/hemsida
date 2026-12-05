@@ -9,7 +9,9 @@
     "quote": "Vi vill genomföra ett program för ett minskat slöseri med skattemedel"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

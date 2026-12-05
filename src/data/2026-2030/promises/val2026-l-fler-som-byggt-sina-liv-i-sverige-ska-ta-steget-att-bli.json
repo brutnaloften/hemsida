@@ -9,7 +9,9 @@
     "quote": "Vi vill att fler som har byggt sina liv i Sverige, som sköter sig och vill vara en del av vårt samhälle tar steget att bli medborgare"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Migration och integration",
   "committee": "SfU",

@@ -9,7 +9,9 @@
     "quote": "Halvera antalet som har försörjningsstöd"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "outcome",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

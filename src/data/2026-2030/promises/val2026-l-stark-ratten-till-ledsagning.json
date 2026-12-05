@@ -9,7 +9,9 @@
     "quote": "rätten till ledsagning ska stärkas"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

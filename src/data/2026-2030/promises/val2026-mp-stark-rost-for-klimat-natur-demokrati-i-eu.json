@@ -9,7 +9,9 @@
     "quote": "Vara en stark röst för klimat, natur, demokrati och jämlikhet i EU"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

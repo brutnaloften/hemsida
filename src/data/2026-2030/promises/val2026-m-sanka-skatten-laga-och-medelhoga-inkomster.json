@@ -9,7 +9,9 @@
     "quote": "Sänka skatten för alla med låga och medelhöga inkomster"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

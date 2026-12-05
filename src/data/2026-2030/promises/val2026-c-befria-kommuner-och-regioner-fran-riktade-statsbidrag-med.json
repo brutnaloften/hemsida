@@ -9,7 +9,9 @@
     "quote": "Kommuner och regioner ska befrias från riktade statsbidrag med omfattande ansökningar, villkor och återrapportering"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

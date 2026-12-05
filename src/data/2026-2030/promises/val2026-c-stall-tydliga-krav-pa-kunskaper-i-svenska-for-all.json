@@ -9,7 +9,9 @@
     "quote": "ställa tydliga krav på kunskaper i svenska för all personal"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

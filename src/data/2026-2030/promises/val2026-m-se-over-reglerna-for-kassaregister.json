@@ -9,7 +9,9 @@
     "quote": "Se över reglerna för kassaregister mot bakgrund av minskad kontantanvändning"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "inquiry",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

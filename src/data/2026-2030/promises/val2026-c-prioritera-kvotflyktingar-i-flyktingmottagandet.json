@@ -9,7 +9,9 @@
     "quote": "Sverige ska prioritera kvotflyktingar i flyktingmottagandet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Migration och integration",
   "committee": "SfU",

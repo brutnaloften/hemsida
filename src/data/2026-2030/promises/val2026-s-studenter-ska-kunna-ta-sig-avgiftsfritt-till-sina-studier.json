@@ -9,7 +9,9 @@
     "quote": "Studenter på universitet och högskolor ska kunna ta sig avgiftsfritt till sina studier"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "budget",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

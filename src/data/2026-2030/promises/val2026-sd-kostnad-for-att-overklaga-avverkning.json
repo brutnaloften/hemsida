@@ -9,7 +9,9 @@
     "quote": "för att överklaga en avverkning vill vi införa en kostnad"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

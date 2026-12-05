@@ -9,7 +9,9 @@
     "quote": "inrätta en grön stadsmiljard"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "budget",
   "area": "Klimat och miljö",
   "committee": "MJU",

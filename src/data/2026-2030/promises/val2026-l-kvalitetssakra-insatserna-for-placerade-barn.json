@@ -9,7 +9,9 @@
     "quote": "måste insatserna för placerade barn vara kvalitetssäkrade"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

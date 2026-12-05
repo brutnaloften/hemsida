@@ -9,7 +9,9 @@
     "quote": "förbättra underhållet av vandringsleder"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Klimat och miljö",
   "committee": "MJU",

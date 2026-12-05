@@ -9,7 +9,9 @@
     "quote": "Stärka skyddet för hotade djur och växter"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Klimat och miljö",
   "committee": "MJU",

@@ -9,7 +9,9 @@
     "quote": "Öka resurserna till vården, skolan och omsorgen varje år"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "budget",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

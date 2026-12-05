@@ -9,7 +9,9 @@
     "quote": "Inrätta en Slöserikommission"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "inquiry",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

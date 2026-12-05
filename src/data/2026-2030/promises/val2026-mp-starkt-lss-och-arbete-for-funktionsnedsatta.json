@@ -9,7 +9,9 @@
     "quote": "Stärka rätten till stöd och service (LSS) och förstärka möjligheterna för personer med funktionsnedsättning att arbeta och ha en aktiv fritid"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

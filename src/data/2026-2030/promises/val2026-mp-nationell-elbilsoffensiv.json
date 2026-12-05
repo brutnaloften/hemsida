@@ -9,7 +9,9 @@
     "quote": "Rulla ut en nationell elbilsoffensiv: Alla ska ha råd att byta till elbil och laddinfrastrukturen ska byggas ut"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "budget",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

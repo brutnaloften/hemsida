@@ -9,7 +9,9 @@
     "quote": "förmånliga startlån för förstagångsköpare"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

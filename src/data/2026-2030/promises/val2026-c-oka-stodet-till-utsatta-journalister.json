@@ -9,7 +9,9 @@
     "quote": "Öka stödet till utsatta journalister"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

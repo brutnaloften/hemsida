@@ -9,7 +9,9 @@
     "quote": "Genom att värna det småskaliga kust- nära fisket skapar vi fler jobb, levande kuster och stärkt beredskap"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

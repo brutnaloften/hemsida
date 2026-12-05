@@ -9,7 +9,9 @@
     "quote": "Pensionssystemet ska utvärderas tillsammans med arbetsmarknadens parter"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "inquiry",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

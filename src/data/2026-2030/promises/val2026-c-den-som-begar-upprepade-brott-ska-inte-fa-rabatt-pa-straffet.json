@@ -9,7 +9,9 @@
     "quote": "den som begår upprepade brott ska inte få rabatt på straffet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

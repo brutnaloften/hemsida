@@ -9,7 +9,9 @@
     "quote": "Säkra en trygg förlossningsvård"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

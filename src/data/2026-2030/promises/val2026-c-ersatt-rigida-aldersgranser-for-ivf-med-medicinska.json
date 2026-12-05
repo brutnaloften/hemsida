@@ -9,7 +9,9 @@
     "quote": "Ersätt rigida åldersgränser med medicinska bedömningar som utgår från individens förutsättningar"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

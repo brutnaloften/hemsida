@@ -9,7 +9,9 @@
     "quote": "Vi behöver en starkare idrottsrörelse och fler engagerade ledare i hela landet"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

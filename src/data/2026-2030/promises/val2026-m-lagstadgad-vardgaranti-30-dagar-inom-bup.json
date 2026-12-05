@@ -9,7 +9,9 @@
     "quote": "Införa en lagstadgad vårdgaranti (30 dagar) inom BUP i syfte att korta väntetiderna"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

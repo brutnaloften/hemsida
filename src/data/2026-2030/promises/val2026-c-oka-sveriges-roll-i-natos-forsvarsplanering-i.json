@@ -9,7 +9,9 @@
     "quote": "Öka Sveriges roll i Natos försvarsplanering i Östersjöområdet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

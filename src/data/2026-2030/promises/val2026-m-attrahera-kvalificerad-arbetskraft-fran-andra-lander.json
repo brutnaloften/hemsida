@@ -9,7 +9,9 @@
     "quote": "Säkra tillgången till rätt kompetens och attrahera kvalificerad arbetskraft från andra länder"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

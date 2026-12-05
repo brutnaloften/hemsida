@@ -9,7 +9,9 @@
     "quote": "tillgången till veterinärvård tryggas"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

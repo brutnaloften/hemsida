@@ -9,7 +9,9 @@
     "quote": "redan nu börja förbereda för att övergå till euro"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

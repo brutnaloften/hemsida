@@ -9,7 +9,9 @@
     "quote": "den som riskerar återfall ska kunna få självvald inläggning i tid"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

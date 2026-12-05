@@ -9,7 +9,9 @@
     "quote": "Därför vill vi ha en helt statlig arbetslöshetsförsäkring i stället för dagens lapptäcke av a-kassor"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

@@ -9,7 +9,9 @@
     "quote": "underlätta införandet av försörjningsberedskapsavtal för företag"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

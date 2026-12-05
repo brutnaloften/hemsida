@@ -9,7 +9,9 @@
     "quote": "Skolan ska inte vara neutral i värderingsfrågor, utan alltid stå upp för demokrati, jämställdhet och allas lika rättigheter och skyldigheter"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

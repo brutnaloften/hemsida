@@ -9,7 +9,9 @@
     "quote": "göra RUT extra generöst för äldre"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

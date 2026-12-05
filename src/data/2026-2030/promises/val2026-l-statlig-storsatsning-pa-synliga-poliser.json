@@ -9,7 +9,9 @@
     "quote": "Vi vill se en statlig storsatsning på synliga poliser"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Kriminalpolitik",
   "committee": "JuU",

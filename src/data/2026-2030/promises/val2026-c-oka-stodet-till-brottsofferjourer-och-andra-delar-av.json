@@ -9,7 +9,9 @@
     "quote": "ökat stöd till brottsofferjourer och andra delar av civilsamhället"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Kriminalpolitik",
   "committee": "JuU",

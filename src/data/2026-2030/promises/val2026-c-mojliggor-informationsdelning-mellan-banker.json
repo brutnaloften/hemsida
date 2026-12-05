@@ -9,7 +9,9 @@
     "quote": "Möjliggör informationsdelning mellan banker"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

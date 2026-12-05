@@ -9,7 +9,9 @@
     "quote": "Nya påföljder och brottsförebyggande verktyg ska följas upp var för sig och samlat, samt utvärderas mot tydliga mål"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

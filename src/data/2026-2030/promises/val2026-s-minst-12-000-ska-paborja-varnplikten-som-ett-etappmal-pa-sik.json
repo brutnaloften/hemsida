@@ -9,7 +9,9 @@
     "quote": "Vi vill att minst 12 000 ska påbörja värnplikten som ett etappmål med målsättningen om att på sikt utbilda 20 000 värnpliktiga per år"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "outcome",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

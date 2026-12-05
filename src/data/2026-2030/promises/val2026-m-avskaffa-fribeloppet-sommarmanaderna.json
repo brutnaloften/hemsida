@@ -9,7 +9,9 @@
     "quote": "Avskaffa fribeloppet i studiemedelssystemet under sommarmånaderna"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

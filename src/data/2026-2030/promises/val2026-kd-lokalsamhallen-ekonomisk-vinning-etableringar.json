@@ -9,7 +9,9 @@
     "quote": "Säkra att lokalsamhällen får del av den ekonomiska vinningen vid etablering av exempelvis vindkraftsparker, solcellsanläggningar och gruvor"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Landsbygd och regional utveckling",
   "committee": "NU",

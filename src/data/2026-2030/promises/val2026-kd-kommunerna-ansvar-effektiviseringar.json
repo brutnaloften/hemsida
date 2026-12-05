@@ -9,7 +9,9 @@
     "quote": "Ge kommunerna ett tydligt ansvar för att identifiera och genomföra löpande effektiviseringar, med syfte att stärka välfärden och säkerställa en god användning av skattemedel"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

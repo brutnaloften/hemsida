@@ -9,7 +9,9 @@
     "quote": "Vi vill snabba på vissa strategiska investeringar genom särskilda projektbolag"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

@@ -9,7 +9,9 @@
     "quote": "den asylrelaterade migrationspolitiken i enlighet med EU:s miniminivå"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

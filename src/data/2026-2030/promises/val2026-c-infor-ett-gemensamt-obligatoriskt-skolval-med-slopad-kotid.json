@@ -9,7 +9,9 @@
     "quote": "Inför ett gemensamt obligatoriskt skolval med slopad kötid"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

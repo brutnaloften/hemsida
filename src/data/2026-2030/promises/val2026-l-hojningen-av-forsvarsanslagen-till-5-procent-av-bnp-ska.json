@@ -9,7 +9,9 @@
     "quote": "Höjningen till 5 procent av BNP ska genomföras"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

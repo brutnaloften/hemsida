@@ -9,7 +9,9 @@
     "quote": "Inför ett obligatoriskt nystartsår för den som ännu inte börjat jobba eller studera i Sverige"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

@@ -9,7 +9,9 @@
     "quote": "Skolläkare, sjuksköterskor, kuratorer och psykologer ska finnas tillgängliga på alla skolor"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "outcome",
   "area": "Skola och utbildning",
   "committee": "UbU",

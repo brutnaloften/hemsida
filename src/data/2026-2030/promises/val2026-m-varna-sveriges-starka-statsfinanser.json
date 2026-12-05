@@ -9,7 +9,9 @@
     "quote": "Värna Sveriges starka statsfinanser"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

@@ -9,7 +9,9 @@
     "quote": "Försäljning genom en närliggande gårdsbutik ska lyda under samma förenklade regelverk som direktförsäljning"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

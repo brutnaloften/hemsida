@@ -9,7 +9,9 @@
     "quote": "Ett nationellt system för svartlistning av oseriösa aktörer vid offentlig upphandling införs"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "FiU",

@@ -9,7 +9,9 @@
     "quote": "människor är vuxna nog att även ta med sig upphälld alkohol ut från krogen"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

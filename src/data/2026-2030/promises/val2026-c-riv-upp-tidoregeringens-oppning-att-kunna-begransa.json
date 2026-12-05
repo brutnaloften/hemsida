@@ -9,7 +9,9 @@
     "quote": "Riv upp Tidöregeringens öppning att kunna begränsa aborträtten för utländska medborgare"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

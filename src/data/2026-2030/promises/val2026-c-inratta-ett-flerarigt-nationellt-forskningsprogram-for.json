@@ -9,7 +9,9 @@
     "quote": "Ett flerårigt nationellt forskningsprogram ska inrättas för sjukdomar som drabbar kvinnor"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Den som anmäler ett brott ska få tillgång till stöd inom 24 timmar"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

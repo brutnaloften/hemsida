@@ -9,7 +9,9 @@
     "quote": "nyanlända ska underteckna ett Sverigekontrakt"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

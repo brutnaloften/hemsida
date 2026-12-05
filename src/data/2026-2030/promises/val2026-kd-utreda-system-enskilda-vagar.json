@@ -9,7 +9,9 @@
     "quote": "Utred ett långsiktigt hållbart system för investeringar i enskilda vägar, med möjlighet för vägföreningar att ansöka om medel för större underhåll- och förstärkningsprojekt"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "inquiry",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

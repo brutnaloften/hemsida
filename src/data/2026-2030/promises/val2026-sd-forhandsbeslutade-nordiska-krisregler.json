@@ -9,7 +9,9 @@
     "quote": "förhandsbeslutade regler som aktiveras i kris, höjd beredskap och krig"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

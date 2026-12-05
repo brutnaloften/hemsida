@@ -9,7 +9,9 @@
     "quote": "Göra de 500 000 första kronorna på ISK skattefria för att underlätta sparande till kontantinsatsen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

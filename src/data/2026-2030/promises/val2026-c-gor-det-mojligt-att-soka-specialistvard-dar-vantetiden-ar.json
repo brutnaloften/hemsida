@@ -9,7 +9,9 @@
     "quote": "Du ska kunna söka specialistvård där väntetiden är kortast och kvaliteten bäst"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

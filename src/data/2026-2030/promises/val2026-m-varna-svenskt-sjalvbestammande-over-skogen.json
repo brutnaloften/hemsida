@@ -9,7 +9,9 @@
     "quote": "Värna det svenska självbestämmandet över den svenska skogen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

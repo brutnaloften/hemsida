@@ -9,7 +9,9 @@
     "quote": "Införa en skyddslagstiftning för våldsutsatta kvinnor som inte vågar, eller är för psykiskt och fysiskt nedbrutna, för att anmäla sin förövare"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

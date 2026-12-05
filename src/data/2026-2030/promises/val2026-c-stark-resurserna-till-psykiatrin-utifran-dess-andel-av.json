@@ -9,7 +9,9 @@
     "quote": "resurserna till psykiatrin ska stärkas utifrån dess stora andel av den totala sjukdomsbördan"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Lätta på regler och gynna ekonomiskt de som bidrar med egen produktion av solel och lagring"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Energi",
   "committee": "NU",

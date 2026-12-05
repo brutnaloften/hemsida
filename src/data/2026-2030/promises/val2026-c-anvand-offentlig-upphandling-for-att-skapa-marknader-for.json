@@ -9,7 +9,9 @@
     "quote": "Offentlig upphandling ska användas för att skapa marknader för fossilfria material och produkter"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Klimat och miljö",
   "committee": "MJU",

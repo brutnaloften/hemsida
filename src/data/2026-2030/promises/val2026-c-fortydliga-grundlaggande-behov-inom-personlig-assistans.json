@@ -9,7 +9,9 @@
     "quote": "ett förtydligande av grundläggande behov"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

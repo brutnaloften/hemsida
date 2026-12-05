@@ -9,7 +9,9 @@
     "quote": "fler platser på grundutbildning till läkare och sjuksköterska"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Skola och utbildning",
   "committee": "UbU",

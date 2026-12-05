@@ -9,7 +9,9 @@
     "quote": "Nej till marknadshyror. Skydda hyresgästerna. Moderaternas förslag till marknadshyror riskerar att höja din hyra under nästa mandatperiod. Vi säger nej till deras förslag"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

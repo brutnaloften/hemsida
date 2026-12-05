@@ -9,7 +9,9 @@
     "quote": "Sverigedemokraterna säger nej till marknadshyror"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "vague",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

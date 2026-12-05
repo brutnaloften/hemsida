@@ -9,7 +9,9 @@
     "quote": "Införa obligatoriska bakgrundskontroller i alla yrken där man arbetar med barn"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

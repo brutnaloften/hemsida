@@ -9,7 +9,9 @@
     "quote": "genom en biopremie"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

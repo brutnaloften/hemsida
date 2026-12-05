@@ -9,7 +9,9 @@
     "quote": "Fler branscher och företag ska kunna ta del av förmånliga regler för personaloptioner"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

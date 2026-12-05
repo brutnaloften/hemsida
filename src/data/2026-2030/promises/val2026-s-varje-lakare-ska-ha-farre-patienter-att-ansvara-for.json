@@ -9,7 +9,9 @@
     "quote": "varje läkare behöver ha färre patienter att ansvara för"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

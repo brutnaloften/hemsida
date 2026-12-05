@@ -9,7 +9,9 @@
     "quote": "Inför en elevhälsogaranti – elever ska kunna komma i kontakt med elevhälsan varje skoldag"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

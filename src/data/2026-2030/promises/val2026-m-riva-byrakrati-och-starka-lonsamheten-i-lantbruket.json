@@ -9,7 +9,9 @@
     "quote": "Riva byråkrati och stärka lönsamheten i lantbruket"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

@@ -9,7 +9,9 @@
     "quote": "Ryskt markägande i Sverige ska stoppas"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

@@ -1,8 +1,17 @@
 {
   "id": "2026-2030",
-  "roles": {},
-  "rolesPending": true,
+  "roles": {
+    "S": "opposition",
+    "V": "opposition",
+    "C": "government",
+    "MP": "opposition",
+    "M": "government",
+    "KD": "government",
+    "L": "government",
+    "SD": "opposition"
+  },
+  "rolesPending": false,
   "published": true,
-  "agreements": [],
+  "agreements": ["samarbetsregeringen-2026"],
   "role_changes": []
 }

@@ -9,7 +9,9 @@
     "quote": "Inrätta ett vaccinationsprogram för äldre"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

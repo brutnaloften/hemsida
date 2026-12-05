@@ -9,7 +9,9 @@
     "quote": "resurserna läggs på lärarledd undervisning på högskolor och universitet, i stället för fler utbildningsplatser"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Skola och utbildning",
   "committee": "UbU",

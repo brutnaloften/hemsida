@@ -9,7 +9,9 @@
     "quote": "Återbruka mer kritiska metaller, plast, byggvaror och textilier, bygga klimatsmart och och rusta upp istället för att riva"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Klimat och miljö",
   "committee": "MJU",

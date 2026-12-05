@@ -9,7 +9,9 @@
     "quote": "Avskaffa det generella strandskyddet"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

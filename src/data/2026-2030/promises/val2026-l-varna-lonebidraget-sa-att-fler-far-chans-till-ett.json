@@ -9,7 +9,9 @@
     "quote": "Genom att värna lönebidraget kan fler få chans till ett meningsfullt jobb"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

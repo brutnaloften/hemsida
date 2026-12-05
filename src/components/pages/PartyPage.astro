@@ -135,7 +135,11 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
             {agreement && (
               <section class="rounded-md border p-4">
                 <h2 class="text-lg font-semibold">
-                  <a href={`${base}${termPagePath('agreement', term, agreement.source.id)}`} class="underline underline-offset-2">{agreement.name}</a>
+                  {agreement.pageExists ? (
+                    <a href={`${base}${termPagePath('agreement', term, agreement.source.id)}`} class="underline underline-offset-2">{agreement.name}</a>
+                  ) : (
+                    agreement.name
+                  )}
                 </h2>
                 {agreement.points > 0 && (
                   <p class="mt-2 text-sm text-muted-foreground">

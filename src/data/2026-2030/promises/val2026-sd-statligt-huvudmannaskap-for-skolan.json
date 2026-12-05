@@ -9,7 +9,9 @@
     "quote": "Sverigedemokraterna vill därför införa ett statligt huvudmannaskap för skolan"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

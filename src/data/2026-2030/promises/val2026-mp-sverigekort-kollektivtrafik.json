@@ -9,7 +9,9 @@
     "quote": "Införa ett Sverigekort för kollektivtrafiken i hela landet: 499 kronor för vuxna 249 kronor för barn, studenter och pensionärer"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "budget",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

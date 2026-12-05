@@ -9,7 +9,9 @@
     "quote": "Fram till år 2030 vill vi ha 20 000 färre tjänster i byråkratiska kringfunktioner i offentlig sektor"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "outcome",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

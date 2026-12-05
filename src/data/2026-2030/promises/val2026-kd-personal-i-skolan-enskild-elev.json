@@ -9,7 +9,9 @@
     "quote": "Ge socialtjänst och vård i uppdrag att i särskilda fall placera personal i skolan för att koncentrerat arbeta med en enskild elevs problem"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "other_action",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

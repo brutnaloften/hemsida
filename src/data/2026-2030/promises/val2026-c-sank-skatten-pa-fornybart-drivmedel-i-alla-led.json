@@ -9,7 +9,9 @@
     "quote": "Sänk skatten på förnybart i alla led"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

@@ -9,7 +9,9 @@
     "quote": "Revidera bullerregler, både för att värna kultur och uteliv i våra städer och för att möjliggöra fler bostäder"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

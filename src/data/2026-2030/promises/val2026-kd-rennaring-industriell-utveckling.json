@@ -9,7 +9,9 @@
     "quote": "Lös konflikterna som finns mellan rennäringen och industriell utveckling"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

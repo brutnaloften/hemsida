@@ -9,7 +9,9 @@
     "quote": "Vi är beredda att göra så igen ifall det krävs"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

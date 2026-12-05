@@ -9,7 +9,9 @@
     "quote": "straffen skärpas för ekonomisk brottslighet, inklusive grova bedrägerier och penningtvätt"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

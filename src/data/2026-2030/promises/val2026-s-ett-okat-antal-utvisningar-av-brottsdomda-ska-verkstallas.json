@@ -9,7 +9,9 @@
     "quote": "Ett ökat antal utvisningar av brottsdömda ska verkställas"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Migration och integration",
   "committee": "SfU",

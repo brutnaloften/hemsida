@@ -9,7 +9,9 @@
     "quote": "Halvera ledtiderna för elnätsutbyggnad och anslutning"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "outcome",
   "area": "Energi",
   "committee": "NU",

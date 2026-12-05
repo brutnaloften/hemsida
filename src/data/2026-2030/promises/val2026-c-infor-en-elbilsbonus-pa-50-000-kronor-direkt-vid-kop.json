@@ -9,7 +9,9 @@
     "quote": "en riktig elbilsbonus på 50 000 kronor direkt vid köp"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Klimat och miljö",
   "committee": "MJU",

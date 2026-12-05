@@ -9,7 +9,9 @@
     "quote": "Inför krav på godkända språk- och samhällsorienteringsprov som villkor för medborgarskap"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

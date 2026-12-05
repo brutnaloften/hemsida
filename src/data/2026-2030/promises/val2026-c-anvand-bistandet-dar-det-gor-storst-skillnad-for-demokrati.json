@@ -9,7 +9,9 @@
     "quote": "Bistånd ska användas där det gör störst skillnad för demokrati, frihet, stabilitet, hälsa och människors egenmakt"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

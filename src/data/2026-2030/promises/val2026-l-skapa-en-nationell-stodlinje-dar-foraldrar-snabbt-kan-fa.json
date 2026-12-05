@@ -9,7 +9,9 @@
     "quote": "skapa en nationell stödlinje där du snabbt kan få råd och hjälp"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Familj och jämställdhet",
   "committee": "SoU",

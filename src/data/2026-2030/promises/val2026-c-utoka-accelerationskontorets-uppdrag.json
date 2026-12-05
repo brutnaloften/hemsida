@@ -9,7 +9,9 @@
     "quote": "Utöka uppdraget till att aktivt utveckla lösningar med statliga, regionala, kommunala och privata aktörer"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Näringsliv och företagande",
   "committee": "NU",

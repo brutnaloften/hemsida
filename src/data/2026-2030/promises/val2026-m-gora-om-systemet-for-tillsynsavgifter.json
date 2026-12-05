@@ -9,7 +9,9 @@
     "quote": "Göra om systemet för tillsynsavgifter i grunden så att de företagare som sköter sig inte ska betala tillsynsavgifter"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Näringsliv och företagande",
   "committee": "NU",

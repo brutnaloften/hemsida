@@ -9,7 +9,9 @@
     "quote": "säkra en permanent plats för EU i säkerhetsrådet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

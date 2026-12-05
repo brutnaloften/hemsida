@@ -9,7 +9,9 @@
     "quote": "Inför obligatorisk svenskundervisning för elever som behöver det, även efter skoltid eller på lov"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

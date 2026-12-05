@@ -9,7 +9,9 @@
     "quote": "Fler handledare med ett handledaravdrag som sänker skatten för de som bidrar med sin arbetstid för lärlingar"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

@@ -9,7 +9,9 @@
     "quote": "Tandvårdsstödet ska riktas mer till äldre, sjuka och personer med funktionsnedsättning"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

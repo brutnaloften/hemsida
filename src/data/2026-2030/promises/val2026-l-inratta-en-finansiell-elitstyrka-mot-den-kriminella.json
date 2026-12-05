@@ -9,7 +9,9 @@
     "quote": "Vi vill inrätta en finansiell elitstyrka med spetskompetens från Polisen, Skatteverket, Ekobrottsmyndigheten och Kronofogden"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

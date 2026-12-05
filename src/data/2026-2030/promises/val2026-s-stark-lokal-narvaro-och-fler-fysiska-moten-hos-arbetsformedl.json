@@ -9,7 +9,9 @@
     "quote": "Nystart för Arbetsförmedlingen. Det är helt nödvändigt med en stark lokal närvaro och fler möjligheter för fysiska möten"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

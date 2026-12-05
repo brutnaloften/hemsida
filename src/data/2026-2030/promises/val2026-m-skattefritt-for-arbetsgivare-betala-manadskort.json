@@ -9,7 +9,9 @@
     "quote": "Göra det skattefritt för arbetsgivare att betala anställdas resor (månadskort) i kollektivtrafiken"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

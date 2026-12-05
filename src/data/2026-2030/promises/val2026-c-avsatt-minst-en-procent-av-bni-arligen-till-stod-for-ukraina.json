@@ -9,7 +9,9 @@
     "quote": "Avsätt minst en procent av BNI årligen"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

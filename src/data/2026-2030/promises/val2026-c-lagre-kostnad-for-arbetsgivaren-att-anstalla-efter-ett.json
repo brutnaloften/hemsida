@@ -9,7 +9,9 @@
     "quote": "Ett avslutat nystartsår ska innebära lägre kostnad för arbetsgivaren att anställa"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

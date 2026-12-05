@@ -9,7 +9,9 @@
     "quote": "Nu behöver naturen få samma skydd av ett naturpolitiskt ramverk med ett naturpolitiskt råd och en årlig redovisning av utvecklingen för naturen"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

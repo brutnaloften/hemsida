@@ -9,7 +9,9 @@
     "quote": "Genomföra ett barnsekreterarlyft för att stötta socialsekreterare som arbetar med de svåraste barnfallen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

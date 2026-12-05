@@ -9,7 +9,9 @@
     "quote": "Inrätta ett nationellt omflyttningsprogram för familjer som behöver hjälpa sina barn att helt byta miljö för att kunna slå sig fria från gäng och en kriminell livsstil"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "other_action",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Säkerställa giftfri mat och rent dricksvatten utan PFAS, mikroplaster och andra skadliga ämnen"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "outcome",
   "area": "Klimat och miljö",
   "committee": "MJU",

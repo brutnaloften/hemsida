@@ -9,7 +9,9 @@
     "quote": "Säkra tillgången till östrogenplåster och andra läkemedel för att behandla klimakteriebesvär"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

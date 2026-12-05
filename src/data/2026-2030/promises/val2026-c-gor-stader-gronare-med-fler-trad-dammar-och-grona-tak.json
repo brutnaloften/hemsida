@@ -9,7 +9,9 @@
     "quote": "Gör städer grönare och mer hållbara med fler träd, dammar, gröna tak"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

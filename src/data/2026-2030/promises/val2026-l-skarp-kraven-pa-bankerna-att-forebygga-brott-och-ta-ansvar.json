@@ -9,7 +9,9 @@
     "quote": "skärpa kraven på bankerna att förebygga brott och ta ansvar när kunder drabbas"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

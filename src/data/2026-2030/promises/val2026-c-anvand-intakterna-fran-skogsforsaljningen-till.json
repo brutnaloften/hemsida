@@ -9,7 +9,9 @@
     "quote": "Intäkterna från försäljningen ska användas till hållbarhetssatsningar och minskade utsläpp i de gröna näringarna"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

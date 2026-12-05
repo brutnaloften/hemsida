@@ -9,7 +9,9 @@
     "quote": "Straffen för sexualbrott och andra brott som allvarligt kränker och skadar människor ska vara höga"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "Med en nationell strategi ska flyget från svenska flygplatser bli fossilfritt snarast möjligt"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

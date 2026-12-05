@@ -9,7 +9,9 @@
     "quote": "Personalen ska ha rätt kompetens och kunna svenska"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

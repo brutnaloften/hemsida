@@ -9,7 +9,9 @@
     "quote": "Byta ut transportmålet mot ett elektrifieringsmål för en effektivare och rättvisare omställning"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Klimat och miljö",
   "committee": "MJU",

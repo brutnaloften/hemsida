@@ -9,7 +9,9 @@
     "quote": "Bygg ut och satsa på föräldrastödsprogram till alla familjer"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "budget",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

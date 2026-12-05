@@ -9,7 +9,9 @@
     "quote": "Minska de ekonomiska klyftorna genom att beskatta de superrika och stärka välfärds- och trygghetssystemen"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

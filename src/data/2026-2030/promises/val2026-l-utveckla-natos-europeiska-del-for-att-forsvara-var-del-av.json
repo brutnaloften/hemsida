@@ -9,7 +9,9 @@
     "quote": "vi behöver utveckla Natos europeiska del för att försvara vår del av världen"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

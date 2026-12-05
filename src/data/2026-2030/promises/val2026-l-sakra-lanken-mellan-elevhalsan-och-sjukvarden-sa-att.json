@@ -9,7 +9,9 @@
     "quote": "säkra länken till sjukvården så att den elev som snabbt behöver få hjälp inte slussas runt"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

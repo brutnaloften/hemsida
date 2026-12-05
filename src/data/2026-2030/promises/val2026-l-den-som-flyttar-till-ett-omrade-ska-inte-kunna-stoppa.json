@@ -9,7 +9,9 @@
     "quote": "Den som flyttar till ett område ska inte kunna stoppa befintliga uteställen och liknande verksamhet genom att klaga på buller och oljud"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

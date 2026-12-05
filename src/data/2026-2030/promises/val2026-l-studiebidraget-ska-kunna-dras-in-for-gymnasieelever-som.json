@@ -9,7 +9,9 @@
     "quote": "på gymnasiet ska studiebidraget kunna dras in för den som kränker eller hotar"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

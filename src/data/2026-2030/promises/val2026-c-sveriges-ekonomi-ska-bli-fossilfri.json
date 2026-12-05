@@ -9,7 +9,9 @@
     "quote": "Sveriges ekonomi ska bli fossilfri"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Klimat och miljö",
   "committee": "MJU",

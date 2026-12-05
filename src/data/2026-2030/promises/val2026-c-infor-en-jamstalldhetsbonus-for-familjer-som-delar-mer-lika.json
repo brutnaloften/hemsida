@@ -9,7 +9,9 @@
     "quote": "Inför en jämställdhetsbonus för familjer som delar mer lika på föräldraledigheten"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Familj och jämställdhet",
   "committee": "SfU",

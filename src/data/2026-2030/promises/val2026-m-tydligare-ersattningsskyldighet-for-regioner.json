@@ -9,7 +9,9 @@
     "quote": "Införa en tydligare ersättningsskyldighet för regioner som inte uppfyller vårdgarantin"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

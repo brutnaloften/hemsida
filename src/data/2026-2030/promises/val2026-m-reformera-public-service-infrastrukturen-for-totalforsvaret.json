@@ -9,7 +9,9 @@
     "quote": "Reformera infrastrukturen kopplad till public service (marknät och digitalt) för att stärka dess roll i totalförsvaret"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

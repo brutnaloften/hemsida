@@ -9,7 +9,9 @@
     "quote": "skydden ska som regel vara tidsbegränsade"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

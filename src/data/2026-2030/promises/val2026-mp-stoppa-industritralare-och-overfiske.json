@@ -9,7 +9,9 @@
     "quote": "Stoppa industritrålare och överfiske – stötta det kustnära fisket"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

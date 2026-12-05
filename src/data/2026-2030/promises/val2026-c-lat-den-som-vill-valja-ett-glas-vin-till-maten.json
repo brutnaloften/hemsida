@@ -9,7 +9,9 @@
     "quote": "Den som vill ska kunna välja ett glas vin till maten"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

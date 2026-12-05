@@ -9,7 +9,9 @@
     "quote": "Stärk vattenberedskapen med åtgärder som förebygger översvämningar, håller kvar vatten i landskapet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Klimat och miljö",
   "committee": "MJU",

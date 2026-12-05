@@ -9,7 +9,9 @@
     "quote": "Bygga ut primärvården så att den finns lättillgänglig för alla"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

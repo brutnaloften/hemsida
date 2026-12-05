@@ -9,7 +9,9 @@
     "quote": "Kommunala bostadsbolag ska arbeta aktivt för att fler ska kunna äga sin bostad i utsatta områden"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

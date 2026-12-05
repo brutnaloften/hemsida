@@ -9,7 +9,9 @@
     "quote": "Vårdgarantin, som ger dig rätt till vård i rimlig tid, ska skärpas och efterlevas"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

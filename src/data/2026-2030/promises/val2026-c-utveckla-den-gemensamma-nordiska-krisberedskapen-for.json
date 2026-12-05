@@ -9,7 +9,9 @@
     "quote": "Utveckla den gemensamma nordiska krisberedskapen för läkemedel, livsmedel och transporter"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

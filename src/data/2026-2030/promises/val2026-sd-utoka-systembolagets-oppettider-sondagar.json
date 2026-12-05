@@ -9,7 +9,9 @@
     "quote": "vill vi utöka Systembolagets öppettider så att man kan handla även på söndagar"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

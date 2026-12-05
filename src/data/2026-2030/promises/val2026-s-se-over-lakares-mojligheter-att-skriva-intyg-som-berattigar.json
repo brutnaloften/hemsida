@@ -9,7 +9,9 @@
     "quote": "Läkares möjligheter att skriva intyg som berättigar till offentliga förmåner ses över"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "inquiry",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

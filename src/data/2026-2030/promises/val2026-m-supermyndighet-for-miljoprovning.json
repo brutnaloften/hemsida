@@ -9,7 +9,9 @@
     "quote": "Införa en ny supermyndighet för miljöprövning för att samla ansvar och framförallt korta processerna"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Klimat och miljö",
   "committee": "MJU",

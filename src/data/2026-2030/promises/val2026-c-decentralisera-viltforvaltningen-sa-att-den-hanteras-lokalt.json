@@ -9,7 +9,9 @@
     "quote": "viltförvaltning decentraliseras för att hanteras lokalt i samförstånd mellan jägare och markägare"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

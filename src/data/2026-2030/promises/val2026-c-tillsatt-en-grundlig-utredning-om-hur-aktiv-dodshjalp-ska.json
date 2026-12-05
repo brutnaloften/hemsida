@@ -9,7 +9,9 @@
     "quote": "Tillsätt en grundlig utredning om hur det ska utformas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "inquiry",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

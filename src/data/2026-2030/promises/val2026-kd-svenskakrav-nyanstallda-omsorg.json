@@ -9,7 +9,9 @@
     "quote": "Ställ krav på att alla som nyanställs i barnomsorg och äldreomsorg har goda kunskaper i svenska"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

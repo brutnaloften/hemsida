@@ -9,7 +9,9 @@
     "quote": "alltid med tydliga regler som skyddar känsliga data"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Näringsliv och företagande",
   "committee": "NU",

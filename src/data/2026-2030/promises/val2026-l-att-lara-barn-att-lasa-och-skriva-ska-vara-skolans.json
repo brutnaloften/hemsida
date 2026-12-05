@@ -9,7 +9,9 @@
     "quote": "Att lära barn att läsa och skriva ska vara skolans huvuduppdrag i de lägre årskurserna"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

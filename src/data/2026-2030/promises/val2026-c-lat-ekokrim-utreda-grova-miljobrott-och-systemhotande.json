@@ -9,7 +9,9 @@
     "quote": "Ekokrim ska få ansvar för att utreda grova miljöbrott och systemhotande korruption"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

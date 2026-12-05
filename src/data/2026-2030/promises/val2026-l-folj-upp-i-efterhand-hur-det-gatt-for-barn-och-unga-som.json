@@ -9,7 +9,9 @@
     "quote": "följa upp i efterhand hur det gått för de barn och unga som varit placerade"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

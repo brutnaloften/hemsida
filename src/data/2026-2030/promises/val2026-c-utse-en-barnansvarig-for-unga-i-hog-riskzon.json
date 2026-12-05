@@ -9,7 +9,9 @@
     "quote": "En barnansvarig ska utses för unga i hög riskzon"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

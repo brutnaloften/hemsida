@@ -9,7 +9,9 @@
     "quote": "Vi vill lansera ett program för att bygga fler villor och radhus genom till exempel en aktiv markpolitik"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

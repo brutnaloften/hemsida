@@ -9,7 +9,9 @@
     "quote": "Gör om gårdsförsäljningen"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "SoU",

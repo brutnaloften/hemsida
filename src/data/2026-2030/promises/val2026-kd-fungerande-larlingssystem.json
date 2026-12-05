@@ -9,7 +9,9 @@
     "quote": "vidta åtgärder för att få till ett fungerande lärlingssystem"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

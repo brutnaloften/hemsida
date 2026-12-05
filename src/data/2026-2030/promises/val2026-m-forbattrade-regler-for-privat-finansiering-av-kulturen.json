@@ -9,7 +9,9 @@
     "quote": "Förbättra möjligheterna för en starkare, friare och roligare svensk kultur genom förbättrade regler för privat finansiering av kulturen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

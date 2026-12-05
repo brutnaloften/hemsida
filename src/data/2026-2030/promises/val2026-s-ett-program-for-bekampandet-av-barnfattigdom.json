@@ -9,7 +9,9 @@
     "quote": "Ett program för bekämpandet av barnfattigdom ska tas fram"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Familj och jämställdhet",
   "committee": "SfU",

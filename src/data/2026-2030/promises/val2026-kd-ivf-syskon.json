@@ -9,7 +9,9 @@
     "quote": "Den som har svårt att bli gravid ska få hjälp av IVF-behandling, också för att få syskon till sitt första eller andra barn"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

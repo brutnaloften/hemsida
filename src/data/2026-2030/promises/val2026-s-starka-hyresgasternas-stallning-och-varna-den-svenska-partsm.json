@@ -9,7 +9,9 @@
     "quote": "Vi vill stärka hyresgästernas ställning och värna och utveckla den svenska partsmodellen på hyresmarknaden"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

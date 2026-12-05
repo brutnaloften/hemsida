@@ -9,7 +9,9 @@
     "quote": "Upprepat antisocialt dominansbeteende ska kunna leda till straff"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

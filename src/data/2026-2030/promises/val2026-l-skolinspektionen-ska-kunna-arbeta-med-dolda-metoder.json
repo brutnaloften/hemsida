@@ -9,7 +9,9 @@
     "quote": "Skolinspektionen ska kunna arbeta med dolda metoder"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

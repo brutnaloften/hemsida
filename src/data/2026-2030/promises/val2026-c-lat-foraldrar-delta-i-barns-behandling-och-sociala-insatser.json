@@ -9,7 +9,9 @@
     "quote": "Föräldrar ska kunna delta i barns behandling och sociala insatser utan att förlora inkomst"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

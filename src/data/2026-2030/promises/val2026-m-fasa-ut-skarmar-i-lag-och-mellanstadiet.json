@@ -9,7 +9,9 @@
     "quote": "Fasa ut skärmar i låg- och mellanstadiet"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Skola och utbildning",
   "committee": "UbU",

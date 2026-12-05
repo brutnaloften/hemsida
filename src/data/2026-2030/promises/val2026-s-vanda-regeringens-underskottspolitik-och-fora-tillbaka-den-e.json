@@ -9,7 +9,9 @@
     "quote": "Vi behöver vända regeringens underskottspolitik och föra tillbaka den ekonomiska politiken till ordning och reda"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

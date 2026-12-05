@@ -9,7 +9,9 @@
     "quote": "Medlemsstater som bryter mot rättsstatens principer ska räkna med att förlora full tillgång till EU-medel och sin rösträtt i ministerrådet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

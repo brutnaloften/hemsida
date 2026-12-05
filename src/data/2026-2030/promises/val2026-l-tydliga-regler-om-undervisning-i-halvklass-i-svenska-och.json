@@ -9,7 +9,9 @@
     "quote": "tydliga regler om undervisning i halvklass i svenska och matematik på lågstadiet"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

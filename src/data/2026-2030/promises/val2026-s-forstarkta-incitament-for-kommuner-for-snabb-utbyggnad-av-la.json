@@ -9,7 +9,9 @@
     "quote": "Det kräver förstärkta incitament för kommuner för snabb utbyggnad av landbaserad vind kraft"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "budget",
   "area": "Energi",
   "committee": "NU",

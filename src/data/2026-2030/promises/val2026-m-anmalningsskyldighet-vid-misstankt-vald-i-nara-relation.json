@@ -9,7 +9,9 @@
     "quote": "Införa anmälningsskyldighet vid misstänkt våld i nära relation"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

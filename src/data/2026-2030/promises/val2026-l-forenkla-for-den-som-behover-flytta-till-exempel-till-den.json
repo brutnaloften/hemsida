@@ -9,7 +9,9 @@
     "quote": "förenkla för den som behöver flytta, till exempel till den starka arbetsmarknaden i norr"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

@@ -9,7 +9,9 @@
     "quote": "målet ska vara minst 80 procents självförsörjningsgrad"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "outcome",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

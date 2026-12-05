@@ -9,7 +9,9 @@
     "quote": "Bristen på personal och kompetens ska lösas genom ett tydligare statligt ansvar"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

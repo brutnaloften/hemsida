@@ -9,7 +9,9 @@
     "quote": "samla ansvaret för bedömning av arbetsförmåga hos en gemensam statlig instans"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

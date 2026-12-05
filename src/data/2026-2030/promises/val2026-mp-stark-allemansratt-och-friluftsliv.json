@@ -9,7 +9,9 @@
     "quote": "Göra det enkelt att komma ut i naturen med stark allemansrätt, ett friluftsliv som är tillgängligt för fler samt fler och bättre vandringsleder och naturområden som tas om hand"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Klimat och miljö",
   "committee": "MJU",

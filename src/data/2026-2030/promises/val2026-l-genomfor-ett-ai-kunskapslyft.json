@@ -9,7 +9,9 @@
     "quote": "Vi vill genomföra ett AI-kunskapslyft"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Skola och utbildning",
   "committee": "UbU",

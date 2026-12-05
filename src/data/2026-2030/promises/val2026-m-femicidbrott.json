@@ -9,7 +9,9 @@
     "quote": "Införa brottsrubriceringen femicidbrott för dödligt våld mot kvinnor"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

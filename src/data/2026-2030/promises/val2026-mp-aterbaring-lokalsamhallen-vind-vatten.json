@@ -9,7 +9,9 @@
     "quote": "Ge lokalsamhällen återbäring av vinsterna från vindkraft och vattenkraft"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Energi",
   "committee": "NU",

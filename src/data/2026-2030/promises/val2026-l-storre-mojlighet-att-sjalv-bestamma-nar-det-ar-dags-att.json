@@ -9,7 +9,9 @@
     "quote": "du ska ha större möjlighet att själv bestämma när det är dags att flytta till äldreboende"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

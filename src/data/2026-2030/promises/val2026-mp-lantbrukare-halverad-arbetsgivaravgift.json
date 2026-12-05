@@ -9,7 +9,9 @@
     "quote": "halvera arbetsgivaravgiften"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "SkU",

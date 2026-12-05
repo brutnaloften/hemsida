@@ -9,7 +9,9 @@
     "quote": "inför avgifter som gör att utländsk fossil godstrafik bättre bär sina kostnader"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

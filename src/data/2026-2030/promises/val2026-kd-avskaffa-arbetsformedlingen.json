@@ -9,7 +9,9 @@
     "quote": "Avskaffa Arbetsförmedlingen i sin nuvarande form och överför ansvaret för matchning, stöd och utbildning till kommunerna"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

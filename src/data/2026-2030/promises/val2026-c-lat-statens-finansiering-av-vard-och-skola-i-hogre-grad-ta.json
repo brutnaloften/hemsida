@@ -9,7 +9,9 @@
     "quote": "Statens finansiering av vård och skola, inklusive utjämningssystemet, ska i högre grad ta hänsyn till gleshet, småskalighet, befolkningstäthet och demografi"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

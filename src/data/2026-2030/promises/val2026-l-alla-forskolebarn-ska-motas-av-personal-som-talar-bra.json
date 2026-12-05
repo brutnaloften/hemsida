@@ -9,7 +9,9 @@
     "quote": "Alla förskolebarn ska mötas av personal som talar bra svenska"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "outcome",
   "area": "Skola och utbildning",
   "committee": "UbU",

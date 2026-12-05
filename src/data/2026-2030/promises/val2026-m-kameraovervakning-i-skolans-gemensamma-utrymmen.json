@@ -9,7 +9,9 @@
     "quote": "Införa kameraövervakning där det behövs i skolans gemensamma utrymmen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

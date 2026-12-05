@@ -9,7 +9,9 @@
     "quote": "Vi vill ytterligare fördjupa det militära samarbetet i norra Europa, runt Östersjön och inom EU"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

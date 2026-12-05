@@ -9,7 +9,9 @@
     "quote": "Inför ett förstärkt ROT-avdrag för byggande av egna skyddsrum"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

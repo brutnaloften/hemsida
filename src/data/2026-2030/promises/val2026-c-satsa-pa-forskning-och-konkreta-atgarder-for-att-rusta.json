@@ -9,7 +9,9 @@
     "quote": "vill vi satsa på både forskning och konkreta åtgärder för att rusta svensk växtodling, djurhållning och skogsbruk"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

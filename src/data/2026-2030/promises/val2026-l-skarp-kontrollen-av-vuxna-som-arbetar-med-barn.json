@@ -9,7 +9,9 @@
     "quote": "Vi vill skärpa kontrollen av vuxna som arbetar med barn så att den som är olämplig snabbt kan stoppas"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

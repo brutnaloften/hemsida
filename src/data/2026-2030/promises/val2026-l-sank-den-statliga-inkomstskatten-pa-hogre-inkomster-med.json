@@ -9,7 +9,9 @@
     "quote": "sänka den statliga inkomstskatten på högre inkomster, med målet att halvera den"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

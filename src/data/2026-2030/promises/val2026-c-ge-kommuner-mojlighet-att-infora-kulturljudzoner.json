@@ -9,7 +9,9 @@
     "quote": "ge kommuner möjlighet att införa kulturljudzoner"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

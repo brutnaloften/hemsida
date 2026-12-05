@@ -9,7 +9,9 @@
     "quote": "överlåtelse, innehav och bruk av narkotika fortsatt är straffbart"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

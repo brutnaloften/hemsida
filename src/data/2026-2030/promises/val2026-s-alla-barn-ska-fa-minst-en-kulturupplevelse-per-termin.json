@@ -9,7 +9,9 @@
     "quote": "Alla barn ska få minst en kulturupplevelse per termin"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "outcome",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

@@ -9,7 +9,9 @@
     "quote": "Konkurrensverket måste få vassare verktyg för att bevaka och utreda monopol och oligopol"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Näringsliv och företagande",
   "committee": "NU",

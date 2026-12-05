@@ -9,7 +9,9 @@
     "quote": "Inom tio år ska majoriteten i varje bostadsområde leva på inkomst från ett arbete"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "outcome",
   "area": "Migration och integration",
   "committee": "SfU",

@@ -9,7 +9,9 @@
     "quote": "Öka resurserna till polisens demokrati- och hatbrottsenheter"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Kriminalpolitik",
   "committee": "JuU",

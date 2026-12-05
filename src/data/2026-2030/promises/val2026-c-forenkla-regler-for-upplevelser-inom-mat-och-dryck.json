@@ -9,7 +9,9 @@
     "quote": "förenkla regler för upplevelser inom mat och dryck"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Landsbygd och regional utveckling",
   "committee": "NU",

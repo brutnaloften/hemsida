@@ -9,7 +9,9 @@
     "quote": "Möjligheten till kontanter förbättras"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

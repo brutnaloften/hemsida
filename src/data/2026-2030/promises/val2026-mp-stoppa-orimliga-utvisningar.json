@@ -9,7 +9,9 @@
     "quote": "Stoppa orimliga utvisningar: Människor som byggt upp sina liv i Sverige ska få stanna. Familjer ska hållas ihop"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

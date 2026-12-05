@@ -9,7 +9,9 @@
     "quote": "sanktionsavgifterna för den som upprepande gånger fuskar och utnyttjar arbetskraft höjs kraftigt"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

@@ -9,7 +9,9 @@
     "quote": "vill vi att staten tar över ansvaret för skolan från kommunerna"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

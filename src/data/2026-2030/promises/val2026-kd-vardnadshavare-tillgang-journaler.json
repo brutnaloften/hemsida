@@ -9,7 +9,9 @@
     "quote": "Säkerställ att vårdnadshavare till omyndiga tonåringar har tillgång till journaler, vårdbokningar och recept"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

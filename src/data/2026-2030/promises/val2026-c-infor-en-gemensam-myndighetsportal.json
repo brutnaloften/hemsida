@@ -9,7 +9,9 @@
     "quote": "En gemensam myndighetsportal ska göra det enklare för invånare och verksamheter att hantera sina ärenden"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

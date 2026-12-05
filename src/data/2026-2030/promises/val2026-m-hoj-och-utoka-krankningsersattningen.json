@@ -9,7 +9,9 @@
     "quote": "Höja och utöka rätten till kränkningsersättning"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

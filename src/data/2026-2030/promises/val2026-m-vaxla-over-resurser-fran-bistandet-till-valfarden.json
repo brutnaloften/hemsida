@@ -9,7 +9,9 @@
     "quote": "Växla över resurser från biståndet till välfärden och försvaret"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "budget",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

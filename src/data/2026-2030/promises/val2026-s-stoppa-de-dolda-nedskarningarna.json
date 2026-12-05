@@ -9,7 +9,9 @@
     "quote": "Stoppa de dolda nedskärningarna"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "FiU",
