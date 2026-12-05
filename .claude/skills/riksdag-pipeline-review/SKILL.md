@@ -1,46 +1,73 @@
 ---
 name: riksdag-pipeline-review
-description: Take one riksdag-incremental run from a GitHub Actions dispatch to a merged (or rejected) PR -- dispatch code-reviewer, revert indefensible promotions per AGENTS.md, re-review, merge -- stopping to ask only when a run's badness looks systemic rather than a few bad calls. Use when the user says review the pipeline, run the pipeline, or an open riksdag-incremental PR needs handling.
+description: Handle an ESCALATED riksdag-incremental data PR -- one the automated riksdag-review.yml workflow could not resolve on its own (labelled needs-human-review, with an open riksdag-review-escalation issue). Read its findings, decide revert/close/fix-pipeline, re-dispatch review, close the issue. Use when the user says review the pipeline, an escalated pipeline PR needs handling, or points at a riksdag-review-escalation issue.
 ---
 
 # riksdag-pipeline-review
 
-Take one `riksdag-incremental` run from dispatch to a merged (or rejected) PR, automatically -- except for the one judgment call that genuinely needs a human: whether a run's quality looks broken, not just imperfect.
+Getting a `riksdag-incremental` PR (`docs/riksdag-linking.md`, "CI: the incremental pipeline") from
+opened to merged is now automated: `.github/workflows/riksdag-review.yml` (epic `hemsida-bss6`) runs
+the same review -> revert -> re-review loop this skill used to describe by hand, and merges the PR
+itself once every surviving promotion is defensible and the gates pass (`docs/riksdag-linking.md`,
+"CI: automated data review and merge"). Most runs need no human and no session at all.
 
-## 1. Trigger or find the run
+**This skill's job now is narrower: handle a PR the automated workflow could NOT resolve.** That
+workflow escalates instead of guessing whenever a run looks broken rather than just imperfect (more
+than half a round's promotions flagged, a revert that would empty the PR, the review itself failing to
+finish, an out-of-scope file changed, or a disallowed transition) -- the same conditions a human used
+to apply by judgement, now enforced as policy (`tools/lib/data-review/policy.ts`). An escalated PR is
+labelled `needs-human-review` and has an open GitHub issue labelled `riksdag-review-escalation` linking
+it; `riksdag-incremental.ts` refuses to start a new run while that PR stays open, so it blocks the
+pipeline until someone acts.
 
-- To start a new run: `gh workflow run riksdag-incremental.yml -f term=<term>` (default term: `2026-2030`), then `gh run list --workflow=riksdag-incremental.yml --limit 1 --json databaseId,url` for its id.
-- To pick up an existing run instead: `gh run view <id> --json status,conclusion`.
-- Wait for completion. Long GitHub Actions waits are flaky in this project -- `Monitor` and plain background `Bash` waits have both silently failed to notify before, leaving a run sitting completed for a while unnoticed. Pair any wait with a `ScheduleWakeup` fallback around 900s, and when it fires, check `gh run view <id> --json status,conclusion` directly rather than trusting the wait alone.
-- `conclusion: success` with no new PR (`gh pr list --label riksdag-incremental`) means a clean no-op (nothing new to judge) or a `budget_exceeded`/`incomplete` run with nothing to partially commit -- nothing to review, stop here.
-- `conclusion: failure` is a pipeline bug, not a review case: fetch its logs (`gh api repos/<owner>/<repo>/actions/jobs/<job_id>/logs` -- `gh run view --log` has been unreliable here), diagnose, file a bead, fix it through the normal code loop (bead-worker + code-reviewer), then come back to step 1.
+## 1. Find the escalation
 
-## 2. Review
+`gh issue list --label riksdag-review-escalation --state open` lists open escalations; each links the
+PR and the failing `riksdag-review.yml` run. Read the PR's own review comment first -- it already has
+the full findings (per-file findings, categories, counts, the reviewed head SHA) and, if the job itself
+crashed rather than producing a clean outcome, says so plainly.
 
-Dispatch `code-reviewer` on the opened PR, but tell it explicitly this is a DATA PR, not a code PR: check every changed promise's verdict and evidence against the documents it cites and `docs/data-model.md`'s verdict rules (per AGENTS.md, "Data changes" and "Verdicts and evidence are model-set") -- not code style. Ask it to also sanity-check any non-promise files in the diff (`freshness.json`, `reasoning-pending.json`).
+## 2. Decide: revert, close, or fix the pipeline
 
-## 3. On NOT APPROVED: revert, don't polish
+The automated loop already did everything it safely could -- it stopped short specifically because
+continuing on its own judgement was the wrong call. Read the findings and the diff and choose one:
 
-Per AGENTS.md: "revert a promotion to `unassessed` rather than polish one that cannot be defended." For every promise id the review flags as indefensible, restore it to its pre-run content:
+- **Finish the revert by hand.** If most of the findings are ordinary bad calls (the same categories
+  `tools/lib/data-review/types.ts` defines: `planned_not_decided`, `continuing_budget_line`,
+  `unit_error`, `false_absence_claim`, `evidence_mismatch`, etc.) and reverting them would not empty
+  the PR, restore exactly those promise files to the base ref, same as the automated loop would have:
+  ```
+  git show origin/main:src/data/<term>/promises/<id>.json > src/data/<term>/promises/<id>.json
+  ```
+  Confirm with `git diff origin/main -- <file>` that the diff for that file is now empty. Commit with a
+  message that names _why_ each id was reverted (not just "per review"), push.
+- **Close the PR** if a revert would leave it empty (every promotion in the run turns out
+  indefensible) -- say so rather than silently discarding the run.
+- **File a pipeline bug** if the findings point at something the ingest/judge/verdict logic should have
+  caught systematically, not just one bad judgement call (a document status that should have been
+  filtered, a verdict rule the prompt doesn't enforce) -- its own bead
+  (`--deps discovered-from:<data-bead>`, P1 if clearly systemic), fixed later through the normal code
+  loop (bead-worker, code-reviewer, merge). Do not fix pipeline code inline inside the data PR.
+
+## 3. Re-dispatch review
+
+Once the PR's head reflects your decision (a revert commit pushed, or nothing left to do),
+re-run the automated workflow rather than merging by hand -- it still owns the merge step and the
+quality gates on the final head:
 
 ```
-git show origin/main:src/data/<term>/promises/<id>.json > src/data/<term>/promises/<id>.json
+gh workflow run riksdag-review.yml -f pr_number=<n>
 ```
 
-Confirm with `git diff origin/main -- <file>` that the diff for that file is now empty. Commit with a message that names _why_ each id was reverted (not just "per review"), push, comment on the PR summarizing the change, then go back to step 2 for a re-review of the reduced diff. Repeat until APPROVED or a round changes nothing.
+Wait for it to finish (`gh run list --workflow=riksdag-review.yml --limit 1` for its id, then
+`gh run view <id> --json status,conclusion`). It merges on a clean outcome (only once
+`DATA_REVIEW_AUTO_MERGE` is `true`; otherwise it still only reports shadow-mode findings and this skill
+merges by hand per the normal review conventions), or escalates again -- in which case go back to step
+2 with the new findings rather than assuming the same fix will work twice.
 
-If the review also surfaces a genuine pipeline bug behind the bad calls -- not just one bad judgment call, but something the ingest/judge/verdict logic should have caught systematically (a document status that should have been filtered, a verdict rule the prompt doesn't enforce) -- file it as its own bead (`--deps discovered-from:<data-bead>`, P1 if clearly systemic) and fix it later through the normal code loop (bead-worker, code-reviewer, merge). Do not fix pipeline code inline inside the data PR.
+## 4. Close the loop
 
-## 4. Escalate instead of auto-reverting when the run looks broken, not just imperfect
-
-Stop and tell Andreas, rather than reverting and moving on, when:
-
-- **More than roughly half the run's promotions get flagged in one round.** A few bad calls are normal variance; a majority means the pipeline itself (prompt, ingest, or verdict rules) is the real problem for this whole run, not the individual promises -- keep reviewing/reverting past that point and the signal gets lost in the noise.
-- **The same root-cause category recurs across separate runs.** Check prior `riksdag-incremental` PRs' review comments before assuming a fresh bug -- a repeat means an earlier fix didn't actually land, or a new regression appeared.
-- **A revert would leave the PR empty** (every promotion in the run turns out indefensible) -- close the PR instead of merging nothing, and say so rather than silently discarding the run.
-
-Otherwise, keep going on your own: revert what's indefensible, re-review, merge once clean, same as any other auto-run PR.
-
-## 5. Merge
-
-Once APPROVED: `gh pr merge <n> --squash --delete-branch`, `bd close <bead>`. Report in one message what merged: how many promotions survived review, what was reverted and why, and what pipeline bugs (if any) were filed as follow-up beads.
+Once the PR is merged (or closed): close the `riksdag-review-escalation` issue with a short note on
+what was done and why, and remove `needs-human-review` if it is still open. Report in one message what
+happened: what was reverted or closed and why, what (if anything) was filed as a pipeline bug, and
+whether the re-dispatch resolved it or escalated again.
