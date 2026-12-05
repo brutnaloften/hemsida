@@ -459,6 +459,7 @@ describe('review-data-pr.ts --apply', () => {
     const root = setupOneFlagged();
     const prHeadSha = headSha(root);
     const outcomePath = join(root, 'out', 'outcome.json');
+    const outcomeMdPath = join(root, 'out', 'outcome.md');
     const result = run([
       '--base-ref',
       'base',
@@ -478,6 +479,8 @@ describe('review-data-pr.ts --apply', () => {
       '--no-push',
       '--outcome-out',
       outcomePath,
+      '--outcome-markdown-out',
+      outcomeMdPath,
       '--concurrency',
       '1',
     ]);
@@ -485,6 +488,10 @@ describe('review-data-pr.ts --apply', () => {
 
     const outcome = JSON.parse(readFileSync(outcomePath, 'utf8')) as Outcome;
     expect(outcome.action).toBe('merge');
+    const outcomeMd = readFileSync(outcomeMdPath, 'utf8');
+    expect(outcomeMd).toContain('DATA REVIEW: MERGE');
+    expect(outcomeMd).toContain('val2026-outcome');
+    expect(outcomeMd).toContain('```json');
     expect(outcome.shadow).toBe(false);
     expect(outcome.rounds.map((r) => r.policy_action)).toEqual(['revert_and_continue', 'merge']);
     expect(outcome.reverted).toHaveLength(1);

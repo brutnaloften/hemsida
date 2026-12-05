@@ -6,8 +6,10 @@ import {
   buildPrTitle,
   disallowedStagingPaths,
   DEFAULT_MAX_COST_USD,
+  githubOutputLines,
   interruptedOutcome,
   jobSummaryLines,
+  parsePrNumberFromGhPrCreateOutput,
   promiseIdsWithNewPropPairs,
   resolveMaxCostUsd,
   shouldHoldBackWatermark,
@@ -99,6 +101,67 @@ describe('resolveMaxCostUsd', () => {
     expect(() => resolveMaxCostUsd({ dispatchInput: '0' })).toThrow(/not a positive number/);
     expect(() => resolveMaxCostUsd({ repoVar: '-5' })).toThrow(/vars\.JUDGE_MAX_COST_USD/);
   });
+
+  // hemsida-bss6.6: the review workflow's own, separate cap (epic D-6) resolves through the same
+  // function, with its own repo variable name reported in errors.
+  describe('for the review workflow (REVIEW_MAX_COST_USD)', () => {
+    it('prefers the dispatch input over the repo variable and the fallback', () => {
+      expect(
+        resolveMaxCostUsd({
+          dispatchInput: '5',
+          repoVar: '12',
+          repoVarName: 'vars.REVIEW_MAX_COST_USD',
+        }),
+      ).toBe(5);
+    });
+
+    it('falls back to the repo variable when no dispatch input was given', () => {
+      expect(resolveMaxCostUsd({ repoVar: '12', repoVarName: 'vars.REVIEW_MAX_COST_USD' })).toBe(
+        12,
+      );
+    });
+
+    it('falls back to the given fallback when neither is set', () => {
+      expect(resolveMaxCostUsd({ repoVarName: 'vars.REVIEW_MAX_COST_USD', fallback: 10 })).toBe(10);
+    });
+
+    it('reports vars.REVIEW_MAX_COST_USD, not vars.JUDGE_MAX_COST_USD, in its error', () => {
+      expect(() =>
+        resolveMaxCostUsd({ repoVar: '-5', repoVarName: 'vars.REVIEW_MAX_COST_USD' }),
+      ).toThrow(/vars\.REVIEW_MAX_COST_USD/);
+    });
+  });
+});
+
+describe('githubOutputLines (hemsida-bss6.6)', () => {
+  it('writes one name=value line per entry, newline terminated', () => {
+    expect(githubOutputLines({ pr_number: '123', head_sha: 'abc123' })).toBe(
+      'pr_number=123\nhead_sha=abc123\n',
+    );
+  });
+
+  it('is exactly one key=value line for a single entry', () => {
+    expect(githubOutputLines({ foo: 'bar' })).toBe('foo=bar\n');
+  });
+});
+
+describe('parsePrNumberFromGhPrCreateOutput (hemsida-bss6.6)', () => {
+  it('parses the PR number out of a real gh pr create URL', () => {
+    expect(
+      parsePrNumberFromGhPrCreateOutput('https://github.com/brutnaloften/hemsida/pull/338'),
+    ).toBe('338');
+  });
+
+  it('tolerates trailing whitespace/newlines', () => {
+    expect(
+      parsePrNumberFromGhPrCreateOutput('https://github.com/brutnaloften/hemsida/pull/42\n'),
+    ).toBe('42');
+  });
+
+  it('returns undefined for output with no /pull/<n> shape', () => {
+    expect(parsePrNumberFromGhPrCreateOutput('some unrelated output')).toBeUndefined();
+    expect(parsePrNumberFromGhPrCreateOutput('')).toBeUndefined();
+  });
 });
 
 describe('promiseIdsWithNewPropPairs', () => {
@@ -184,8 +247,9 @@ describe('buildPrTitle / buildPrBody', () => {
     expect(body).toContain('judge-sfs judged (promise/law): 1');
     expect(body).toContain('link-pairs: $1.2345');
     expect(body).toContain('Total: $1.7345 of a $20.00 cap');
-    expect(body).toContain('code-reviewer');
-    expect(body).toContain('never merges itself');
+    expect(body).toContain('riksdag-review');
+    expect(body).toContain('is reviewed and, when clean, merged');
+    expect(body).not.toContain('never merges itself');
   });
 
   it('says plainly when no promise changed', () => {
@@ -392,7 +456,7 @@ describe('buildPrBody with partialSteps (hemsida-hmf2)', () => {
     expect(body).toContain('judge-sfs');
     expect(body).toMatch(/budget_exceeded/);
     expect(body).toMatch(/committed what it DID finish/);
-    expect(body).toContain('code-reviewer'); // the usual review note still follows it
+    expect(body).toContain('riksdag-review'); // the usual review note still follows it
   });
 });
 

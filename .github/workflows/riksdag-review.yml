@@ -1,0 +1,434 @@
+name: Riksdag data PR review
+
+# Reviews one riksdag-incremental PR (hemsida-bss6, epic "move riksdag-incremental's data review
+# and merge into CI"): judges every changed promise file against docs/data-model.md's verdict
+# rules (tools/review-data-pr.ts --apply, hemsida-bss6.1/.2/.3/.5), reverts indefensible
+# promotions and re-reviews (up to 3 rounds), runs the full quality gates on whatever head that
+# loop ends on, posts exactly one PR comment, and either merges the PR or escalates it for a
+# human. See docs/riksdag-linking.md and the hemsida-bss6 epic's design notes for the full policy.
+#
+# SHIPS IN SHADOW MODE (epic D-11): unless the repo variable DATA_REVIEW_AUTO_MERGE is literally
+# 'true', this computes and reports every decision (including "would have merged") but never
+# pushes a revert or merges the PR. Flipping DATA_REVIEW_AUTO_MERGE is its own go-live decision
+# (hemsida-bss6.11), made only after at least one real shadow run has been inspected.
+#
+# `workflow_call` (pr_number only): called by riksdag-incremental.yml's own `review` job, right
+# after it opens a PR — see that workflow for the condition ("only when a PR was opened").
+# `workflow_dispatch` (pr_number + max_cost_usd): for manually re-running review on an existing
+# riksdag-incremental PR, e.g. after a transient failure, or for a one-off shadow-mode check
+# (acceptance criterion 5 on hemsida-bss6.6).
+on:
+  workflow_call:
+    inputs:
+      pr_number:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "The riksdag-incremental PR number to review (must be open, labelled riksdag-incremental, head branch data/riksdag-incremental-...)."
+        type: string
+        required: true
+      max_cost_usd:
+        description: "Override the review budget for this run (USD). Leave empty to use the vars.REVIEW_MAX_COST_USD repo variable, or 10 if that is also unset."
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write # for the deploy.yml dispatch after a github.token merge
+
+# A group keyed by the PR number, NOT riksdag-incremental.yml's own `riksdag-incremental` group:
+# when this workflow is CALLED from that one (`uses: ./.github/workflows/riksdag-review.yml`), a
+# called workflow sharing its caller's own concurrency group can deadlock the caller against
+# itself (the caller job never finishes "running" from GitHub's point of view until the thing it
+# called does, so the called workflow waiting on the same group waits on a group it is itself
+# part of).
+concurrency:
+  group: riksdag-review-${{ inputs.pr_number }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    # ANTHROPIC_API_KEY lives on this environment, not as a repo-level secret (same as
+    # riksdag-incremental.yml's own `run` job).
+    environment: pipeline
+    # Headroom over the review step's own 55-minute timeout-minutes below, so a run that is too
+    # slow hits THAT step's timeout first — an ordinary step failure, which the "always()"/
+    # "failure()" steps below still run after. A JOB-level timeout, by contrast, CANCELS the whole
+    # job outright: every remaining step (including Post review comment and Escalate) is skipped,
+    # not run with a "failure" outcome, so escalation itself would be skipped too. This 75-minute
+    # ceiling only exists as a last-resort backstop for something slower than the review step
+    # itself (install, checkout, a stuck gate) — it is not expected to ever fire in practice.
+    timeout-minutes: 75
+    steps:
+      # --- 1. Refuse unless this is a real, open riksdag-incremental PR (epic D-13). This is the
+      # actual security/safety boundary for an autonomous-merge mechanism, so it is deliberately
+      # strict: pr_number must be a plain integer (never a branch name/URL, which `gh pr view` would
+      # also accept, silently changing the concurrency group and cache key below and breaking the
+      # serialization this bead's design relies on); the PR must be from THIS repo, not a fork
+      # (`isCrossRepository`); its base must be `main` (the pipeline always branches off `main`, and
+      # a merge here targets whatever `baseRefName` says); and every field below comes from ONE `gh
+      # pr view` call/snapshot, never several separate calls, so nothing about the PR can change
+      # between checks and leave this step acting on an inconsistent view of it.
+      - name: Validate the PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "::error::riksdag-review refused: pr_number '$PR_NUMBER' is not a plain PR number"
+            exit 1
+          fi
+          gh pr view "$PR_NUMBER" \
+            --json state,labels,headRefName,headRefOid,baseRefName,body,isCrossRepository \
+            > "$RUNNER_TEMP/pr.json"
+
+          STATE=$(jq -r .state "$RUNNER_TEMP/pr.json")
+          if [ "$STATE" != "OPEN" ]; then
+            echo "::error::riksdag-review refused: PR #$PR_NUMBER is not open (state: $STATE)"
+            exit 1
+          fi
+          IS_CROSS_REPO=$(jq -r .isCrossRepository "$RUNNER_TEMP/pr.json")
+          if [ "$IS_CROSS_REPO" != "false" ]; then
+            echo "::error::riksdag-review refused: PR #$PR_NUMBER is from a fork, not this repo"
+            exit 1
+          fi
+          HAS_LABEL=$(jq -r '[.labels[].name] | any(. == "riksdag-incremental")' "$RUNNER_TEMP/pr.json")
+          if [ "$HAS_LABEL" != "true" ]; then
+            echo "::error::riksdag-review refused: PR #$PR_NUMBER is not labelled riksdag-incremental"
+            exit 1
+          fi
+          HEAD_REF=$(jq -r .headRefName "$RUNNER_TEMP/pr.json")
+          case "$HEAD_REF" in
+            data/riksdag-incremental-*) ;;
+            *)
+              echo "::error::riksdag-review refused: PR #$PR_NUMBER head branch '$HEAD_REF' does not start with data/riksdag-incremental-"
+              exit 1
+              ;;
+          esac
+          BASE_REF=$(jq -r .baseRefName "$RUNNER_TEMP/pr.json")
+          if [ "$BASE_REF" != "main" ]; then
+            echo "::error::riksdag-review refused: PR #$PR_NUMBER's base branch is '$BASE_REF', not main"
+            exit 1
+          fi
+          HEAD_SHA=$(jq -r .headRefOid "$RUNNER_TEMP/pr.json")
+          # The PR body, for review-data-pr.ts's --pr-body-file (design D-7's "surface, not
+          # escalate, when the PR body says the pipeline run was partial"). Written to a file, never
+          # interpolated into a later run: script — a PR body is free text an attacker could shape.
+          jq -r '.body // ""' "$RUNNER_TEMP/pr.json" > "$RUNNER_TEMP/pr-body.txt"
+          echo "head_ref=$HEAD_REF" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$HEAD_SHA" >> "$GITHUB_OUTPUT"
+          echo "base_ref=$BASE_REF" >> "$GITHUB_OUTPUT"
+
+      # The `secrets` context cannot be used directly in a step `if:` condition (GitHub Actions
+      # rejects the whole workflow file as invalid if it is) — this computes the one boolean the
+      # "Dispatch deploy.yml" step below needs from it, in an `env:` mapping (where `secrets` IS
+      # allowed), as a step output `if:` conditions CAN read.
+      - name: Check for a dedicated PR token
+        id: pr_token
+        env:
+          HAS_PR_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN != '' }}
+        run: echo "has_pr_token=$HAS_PR_TOKEN" >> "$GITHUB_OUTPUT"
+
+      # --- 2. Checkout, setup, install (same pinned action SHAs as riksdag-incremental.yml). -------
+      - name: Checkout PR head
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          ref: ${{ steps.pr.outputs.head_ref }}
+          # Full history, not the default shallow clone, so `origin/<base ref>` resolves locally for
+          # review-data-pr.ts's own `--base-ref` (same reasoning as riksdag-incremental.yml's own
+          # checkout step).
+          fetch-depth: 0
+          # This token is what `git push` uses as its credential (a revert commit lands on the PR
+          # branch through this, not through GH_TOKEN elsewhere, which only `gh` itself reads).
+          token: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      # --- 3. This job's OWN recovery cache, separate from riksdag-incremental.yml's own (design
+      # D-12: a standalone review job never needs the full 2.5 GB riksdag-text archive, only the
+      # documents it itself fetches on demand via the SAME `createTextFetcher` cache directory,
+      # `tools/out/riksdag-text`, that `tools/review-data-pr.ts` actually uses — this job's cache
+      # key is scoped to this PR number, so it only ever grows to hold the documents THIS PR's
+      # promises cite, never the full archive). Same reasoning as the pipeline's own recovery
+      # cache: a fresh key per run id/attempt for the SAVE, no run id in restore-keys for the
+      # restore, so a later run still hits an earlier run's save.
+      - name: Restore review recovery cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/data-review-cache
+            tools/out/riksdag-text
+          key: riksdag-review-${{ inputs.pr_number }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            riksdag-review-${{ inputs.pr_number }}-
+
+      # --- 4. Resolve the review budget: dispatch input (manual override) > vars.REVIEW_MAX_COST_USD
+      # (the repo's standing default) > 10 (hardcoded fallback, epic D-6). Same resolver, same
+      # resolution-order shape as riksdag-incremental.yml's own "Resolve cost cap" step —
+      # `resolveMaxCostUsd` (tools/lib/riksdag-incremental.ts) generalised (hemsida-bss6.6) to
+      # report `vars.REVIEW_MAX_COST_USD` (not `vars.JUDGE_MAX_COST_USD`) in its own error.
+      - name: Resolve review cost cap
+        id: cost
+        env:
+          DISPATCH_MAX_COST_USD: ${{ inputs.max_cost_usd }}
+          REPO_MAX_COST_USD: ${{ vars.REVIEW_MAX_COST_USD }}
+        run: |
+          MAX_COST_USD=$(node --experimental-strip-types --input-type=module -e "
+            import { resolveMaxCostUsd } from './tools/lib/riksdag-incremental.ts';
+            console.log(resolveMaxCostUsd({
+              dispatchInput: process.env.DISPATCH_MAX_COST_USD,
+              repoVar: process.env.REPO_MAX_COST_USD,
+              repoVarName: 'vars.REVIEW_MAX_COST_USD',
+              fallback: 10,
+            }));
+          ")
+          echo "max_cost_usd=$MAX_COST_USD" >> "$GITHUB_OUTPUT"
+
+      # --- 5. Review -> decide -> revert-and-reloop (hemsida-bss6.5's --apply loop). --shadow unless
+      # the user has flipped the go-live switch (epic D-11, hemsida-bss6.11); shadow mode computes
+      # every decision on a throwaway branch and never pushes or merges.
+      - name: Run data-PR review
+        id: review
+        timeout-minutes: 55
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRUTNA_CI_API_BILLING: "1"
+          HUSKY: "0"
+          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          PR_HEAD_SHA: ${{ steps.pr.outputs.head_sha }}
+          BASE_REF: ${{ steps.pr.outputs.base_ref }}
+          MAX_COST_USD: ${{ steps.cost.outputs.max_cost_usd }}
+          AUTO_MERGE: ${{ vars.DATA_REVIEW_AUTO_MERGE }}
+        run: |
+          set -eo pipefail
+          SHADOW_FLAG=""
+          if [ "$AUTO_MERGE" != "true" ]; then
+            SHADOW_FLAG="--shadow"
+          fi
+          node --experimental-strip-types tools/review-data-pr.ts \
+            --apply \
+            --base-ref "origin/$BASE_REF" \
+            --pr-head-sha "$PR_HEAD_SHA" \
+            --ci-api-billing \
+            --max-cost "$MAX_COST_USD" \
+            --pr-body-file "$RUNNER_TEMP/pr-body.txt" \
+            --outcome-out "$RUNNER_TEMP/outcome.json" \
+            --outcome-markdown-out "$RUNNER_TEMP/outcome.md" \
+            $SHADOW_FLAG
+
+      # hemsida-bg0s: a revert made in the LAST allowed round is committed (and, outside --shadow,
+      # pushed) even when the loop goes on to report `escalate` (no further review happens after
+      # the final round, design D-8) — so this NEVER assumes the branch is still at $PR_HEAD_SHA
+      # just because the outcome says escalate. `actual_head_sha` below is read from the real
+      # checkout, AFTER the loop returned (under --shadow this is always $PR_HEAD_SHA again, since
+      # --shadow restores the real checkout before returning); the merge step uses THIS, never
+      # `final_head_sha` from the outcome JSON alone, which the outcome's own schema docs as
+      # possibly unreachable/dangling under --shadow. Split into its own step (not appended to the
+      # step above) so a parse failure here is attributable and never masks the review step's own
+      # exit code.
+      - name: Read the outcome
+        id: outcome
+        if: success()
+        env:
+          OUTCOME_PATH: ${{ runner.temp }}/outcome.json
+        run: |
+          set -euo pipefail
+          ACTION=$(node -p "JSON.parse(require('node:fs').readFileSync(process.env.OUTCOME_PATH, 'utf8')).action")
+          SHADOW=$(node -p "JSON.parse(require('node:fs').readFileSync(process.env.OUTCOME_PATH, 'utf8')).shadow")
+          FINAL_HEAD_SHA=$(node -p "JSON.parse(require('node:fs').readFileSync(process.env.OUTCOME_PATH, 'utf8')).final_head_sha")
+          ACTUAL_HEAD_SHA=$(git rev-parse HEAD)
+          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
+          echo "shadow=$SHADOW" >> "$GITHUB_OUTPUT"
+          echo "final_head_sha=$FINAL_HEAD_SHA" >> "$GITHUB_OUTPUT"
+          echo "actual_head_sha=$ACTUAL_HEAD_SHA" >> "$GITHUB_OUTPUT"
+
+      # Always runs, even when the review step above failed or timed out — this job's own content
+      # cache is worth saving regardless (same "an interrupted run is exactly when there is new cache
+      # content worth saving" reasoning as riksdag-incremental.yml's own recovery cache).
+      - name: Save review recovery cache
+        if: always()
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/data-review-cache
+            tools/out/riksdag-text
+          key: riksdag-review-${{ inputs.pr_number }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # --- 6. Quality gates on whatever head the loop ended on (never on the PR's ORIGINAL head —
+      # reverts may have moved it). Only runs if the review step above succeeded; a gate failure here
+      # turns the final outcome into escalate via the merge/escalate steps' own conditions below.
+      - name: Build
+        id: gate_build
+        if: success()
+        run: pnpm build
+
+      - name: Format check
+        id: gate_fmt
+        if: success()
+        run: pnpm fmt:check
+
+      - name: Test
+        id: gate_test
+        if: success()
+        run: pnpm test
+
+      - name: Typecheck
+        id: gate_typecheck
+        if: success()
+        run: pnpm typecheck
+
+      - name: Typecheck (tools)
+        id: gate_typecheck_tools
+        if: success()
+        working-directory: tools
+        run: pnpm typecheck
+
+      # --- 7. Always post exactly one PR comment per run — but ONLY once the PR itself has been
+      # validated (`steps.pr.outcome == 'success'`): a bad/unrelated pr_number must hard-fail this
+      # job without ever commenting on, labelling or opening an escalation issue against whatever
+      # PR (if any) that number happened to resolve to.
+      - name: Post review comment
+        if: always() && steps.pr.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          SHADOW: ${{ steps.outcome.outputs.shadow }}
+          # No status-check function (`failure()`/`success()`) here — those are only valid inside an
+          # `if:` condition, never inside an `env:` expression. Each gate step above has its own id,
+          # so "did any gate fail" is just an OR of their own `outcome`s instead; a gate the loop
+          # never reached because an earlier one failed is `skipped`, not `failure`, so it never
+          # falsely trips this.
+          GATES_FAILED: ${{ steps.gate_build.outcome == 'failure' || steps.gate_fmt.outcome == 'failure' || steps.gate_test.outcome == 'failure' || steps.gate_typecheck.outcome == 'failure' || steps.gate_typecheck_tools.outcome == 'failure' }}
+          REVIEW_FAILED: ${{ steps.review.outcome == 'failure' || steps.review.outcome == 'cancelled' }}
+        run: |
+          set -euo pipefail
+          COMMENT_FILE="$RUNNER_TEMP/review-comment.md"
+          if [ "$REVIEW_FAILED" = "true" ] || [ ! -f "$RUNNER_TEMP/outcome.md" ]; then
+            {
+              echo "## DATA REVIEW: FAILED"
+              echo ""
+              echo "The review step itself failed, timed out, or never produced an outcome. This"
+              echo "escalates — see the run for details."
+            } > "$COMMENT_FILE"
+          else
+            cp "$RUNNER_TEMP/outcome.md" "$COMMENT_FILE"
+            if [ "$GATES_FAILED" = "true" ]; then
+              {
+                echo ""
+                echo "**Quality gates FAILED on the final head** (pnpm build / fmt:check / test /"
+                echo "typecheck) — this escalates regardless of the outcome above; nothing was merged."
+              } >> "$COMMENT_FILE"
+            elif [ "$SHADOW" = "true" ]; then
+              {
+                echo ""
+                echo "_Shadow mode: the quality gates above ran against the PR's ORIGINAL, unmodified"
+                echo "head — shadow mode never changes the real checkout, so there is no reverted head"
+                echo "to run them against._"
+              } >> "$COMMENT_FILE"
+            fi
+          fi
+          gh pr comment "$PR_NUMBER" --body-file "$COMMENT_FILE"
+          cat "$COMMENT_FILE" >> "$GITHUB_STEP_SUMMARY"
+
+      # --- 8. Merge: only outcome merge, not shadow, gates passed (implied by `success()`: every
+      # previous step, including every gate above, must have succeeded for this condition to be
+      # reachable at all). ---------------------------------------------------------------------------
+      - name: Merge
+        id: merge
+        if: success() && steps.outcome.outputs.action == 'merge' && steps.outcome.outputs.shadow == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          FINAL_HEAD_SHA: ${{ steps.outcome.outputs.actual_head_sha }}
+        run: |
+          set -euo pipefail
+          gh pr merge "$PR_NUMBER" --squash --delete-branch --match-head-commit "$FINAL_HEAD_SHA"
+
+      # A merge made with the default github.token does not trigger deploy.yml's own `push` trigger
+      # (GitHub does not run other workflows off a GITHUB_TOKEN-authored push, by design);
+      # `workflow_dispatch` is exempt from that rule, so this dispatches it explicitly instead. Only
+      # needed when RIKSDAG_PR_TOKEN is unset — a merge made with that PAT pushes as a real user and
+      # DOES trigger deploy.yml normally. `secrets` cannot be read directly in a step `if:` (GitHub
+      # rejects the whole workflow as invalid), so this reads the "Check for a dedicated PR token"
+      # step's own output instead.
+      - name: Dispatch deploy.yml
+        if: steps.merge.outcome == 'success' && steps.pr_token.outputs.has_pr_token == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run deploy.yml
+
+      # --- 9. Escalate: outcome escalate, OR any earlier step in this job failed (a crash in the
+      # review step itself, a gate failure, a timeout) — `if: failure() || ...` so this runs
+      # regardless of WHY, PROVIDED the PR itself was validated (`steps.pr.outcome == 'success'`,
+      # same reasoning as "Post review comment" above: an invalid/unrelated pr_number must never
+      # get labelled or get an escalation issue opened against it). Never merges. Always exits
+      # non-zero, so the run is red even on a path where every earlier step technically "succeeded"
+      # (outcome escalate on a clean exit).
+      - name: Escalate
+        if: (failure() || steps.outcome.outputs.action == 'escalate') && steps.pr.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          REVIEW_ACTION: ${{ steps.outcome.outputs.action }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh label create needs-human-review --color B60205 --force || true
+          gh pr edit "$PR_NUMBER" --add-label needs-human-review
+
+          gh label create riksdag-review-escalation --color B60205 --force || true
+          TITLE="riksdag-review escalated on PR #$PR_NUMBER"
+          BODY_FILE="$RUNNER_TEMP/escalation-issue-body.md"
+          {
+            echo "The automated data-PR review for PR #$PR_NUMBER escalated (outcome action:"
+            echo "\`${REVIEW_ACTION:-none - a step in the review workflow failed before producing one}\`)."
+            echo ""
+            echo "See the PR's own review comment for the full findings, and the run for the log:"
+            echo "$RUN_URL"
+          } > "$BODY_FILE"
+
+          # An EXACT title match, not GitHub's own fuzzy `in:title` text search (which can match a
+          # differently-worded issue that happens to share words) — list every open issue under this
+          # label (one review escalates at most a few times total, never thousands, so one page is
+          # enough) and compare titles verbatim.
+          EXISTING=$(gh issue list --label riksdag-review-escalation --state open --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file "$BODY_FILE"
+          else
+            gh issue create --title "$TITLE" --label riksdag-review-escalation --body-file "$BODY_FILE"
+          fi
+          exit 1

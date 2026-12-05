@@ -42,7 +42,9 @@
  * 3) rounds (`tools/lib/data-review/apply.ts`'s `runApplyLoop`). Requires `--pr-head-sha <sha>`,
  * checked against the actual HEAD at `--root` before anything else runs — this refuses to act on a
  * branch that moved since it was dispatched. Writes `--outcome-out <file>`
- * (`tools/lib/data-review/outcome.ts`'s `Outcome`) for the CI workflow (hemsida-bss6.6) to act on:
+ * (`tools/lib/data-review/outcome.ts`'s `Outcome`) and, when given, `--outcome-markdown-out <file>`
+ * (`renderOutcomeMarkdown` on that same outcome — the ONE PR comment hemsida-bss6.6's workflow
+ * posts per run) for the CI workflow (hemsida-bss6.6) to act on:
  * this tool itself never posts a PR comment, labels anything, opens an issue or merges. `--shadow`
  * computes the whole loop on a throwaway local branch and never pushes a revert (design D-11, the
  * default in the CI workflow until go-live — NOT the default of this flag, which is explicit so a
@@ -65,7 +67,7 @@ import { DEFAULT_REVIEW_MODEL, estimateReviewCostUsd, judgeFor } from './lib/dat
 import { buildReviewSystemPrompt, loadVerdictRules } from './lib/data-review/prompt.ts';
 import { prepareReviewFiles, runReview } from './lib/data-review/run.ts';
 import { assertHeadMatches, runApplyLoop } from './lib/data-review/apply.ts';
-import { outcomeSchema } from './lib/data-review/outcome.ts';
+import { outcomeSchema, renderOutcomeMarkdown } from './lib/data-review/outcome.ts';
 import {
   renderReviewMarkdown,
   reviewRunReportSchema,
@@ -95,6 +97,7 @@ const { values } = parseArgs({
     'escalate-fraction': { type: 'string' },
     'max-rounds': { type: 'string', default: '3' },
     'outcome-out': { type: 'string' },
+    'outcome-markdown-out': { type: 'string' },
     'pr-body-file': { type: 'string' },
   },
 });
@@ -206,6 +209,12 @@ if (apply) {
     mkdirSync(dirname(outcomePath), { recursive: true });
     writeJsonAtomic(outcomePath, outcome);
     console.log(`Outcome: ${outcomePath}`);
+  }
+  if (values['outcome-markdown-out']) {
+    const mdPath = resolve(values['outcome-markdown-out']!);
+    mkdirSync(dirname(mdPath), { recursive: true });
+    writeFileSync(mdPath, renderOutcomeMarkdown(outcome));
+    console.log(`Outcome markdown: ${mdPath}`);
   }
   process.exit(0);
 }

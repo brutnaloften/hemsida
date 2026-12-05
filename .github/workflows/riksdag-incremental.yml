@@ -37,6 +37,12 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  # Both needed only by the `review` job below (hemsida-bss6.6), via its own `uses:
+  # ./.github/workflows/riksdag-review.yml` + `secrets: inherit` — a reusable workflow's own
+  # `permissions:` block is capped by what the CALLING workflow grants here, so this workflow must
+  # grant them too even though the `run` job itself never uses them.
+  issues: write
+  actions: write
 
 concurrency:
   group: riksdag-incremental
@@ -45,12 +51,25 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    # Narrower than the workflow-level `permissions:` above, which exists only as the ceiling the
+    # `review` job's own called workflow needs — this job itself (the model-driven pipeline) never
+    # touches an issue or dispatches a workflow, so its own token is capped back down to what it
+    # actually uses.
+    permissions:
+      contents: write
+      pull-requests: write
     # JEV_TOKEN and ANTHROPIC_API_KEY are set on this environment, not as repo-level secrets.
     environment: pipeline
     # Headroom over the pipeline step's own 85-minute timeout-minutes below, so the `if: always()`
     # cache-save step still gets to run normally (not under cancellation's tight grace period) when
     # the pipeline step itself is the one that times out.
     timeout-minutes: 100
+    # hemsida-bss6.6: the `review` job below reads these to decide whether to run at all (`if:` a PR
+    # was opened) and which PR/SHA to review — written to `$GITHUB_OUTPUT` by the pipeline step
+    # itself (`tools/riksdag-incremental.ts`'s `writeGithubOutput`), empty when no PR was opened.
+    outputs:
+      pr_number: ${{ steps.pipeline.outputs.pr_number }}
+      head_sha: ${{ steps.pipeline.outputs.head_sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
@@ -141,6 +160,7 @@ jobs:
           echo "max_cost_usd=$MAX_COST_USD" >> "$GITHUB_OUTPUT"
 
       - name: Run incremental Riksdag pipeline
+        id: pipeline
         # Less than the job's own 100-minute timeout-minutes above: a run that hits THIS timeout is
         # cancelled with room left in the job for the `if: always()` cache-save step below to still
         # run normally, rather than racing cancellation's own tight grace period.
@@ -179,3 +199,18 @@ jobs:
             tools/out/sfsr-cache
             tools/out/sfs-store
           key: riksdag-incremental-${{ inputs.term }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # hemsida-bss6.6: review, revert indefensible promotions, run the quality gates and merge (or
+  # escalate) the PR this run just opened — only when one WAS opened (`run.outputs.pr_number` is
+  # empty when this run found nothing to open a PR for at all, e.g. a dry run or an already-open PR).
+  # A separate job, not a step appended to `run` above, so its own concurrency group
+  # (`riksdag-review-<pr_number>`, set inside riksdag-review.yml) is independent of this workflow's
+  # `riksdag-incremental` group — sharing a group with the job that CALLS a reusable workflow can
+  # deadlock the caller against itself.
+  review:
+    needs: run
+    if: needs.run.outputs.pr_number != ''
+    uses: ./.github/workflows/riksdag-review.yml
+    with:
+      pr_number: ${{ needs.run.outputs.pr_number }}
+    secrets: inherit
