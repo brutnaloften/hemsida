@@ -46,6 +46,15 @@ const {
     <link rel="icon" href="favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
+    {
+      import.meta.env.PROD && (
+        <script
+          defer
+          src="https://analytics.xn--brutnalften-xfb.se/script.js"
+          data-website-id="3a917c21-b4e1-4aa1-aa98-0e90c94705f0"
+        />
+      )
+    }
     <script is:inline>
       const stored = localStorage.getItem("theme");
       const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
