@@ -9,7 +9,9 @@
     "quote": "Inför ett nytt sammanhållet lärlingssystem där lärlingar får lön och tydliga krav och mottagande företag får kompensation för att de lär upp lärlingar"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

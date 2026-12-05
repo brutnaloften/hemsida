@@ -9,7 +9,9 @@
     "quote": "Inför principen ”en regel in, två regler ut” för att minska regelbördans kostnader"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "other_action",
   "area": "Näringsliv och företagande",
   "committee": "NU",

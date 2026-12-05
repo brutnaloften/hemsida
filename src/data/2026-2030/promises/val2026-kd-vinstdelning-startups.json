@@ -9,7 +9,9 @@
     "quote": "Gör en kraftig förbättring av startup-företagens möjligheter att bygga attraktiva modeller för vinstdelning för de anställda"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Näringsliv och företagande",
   "committee": "SkU",

@@ -9,7 +9,9 @@
     "quote": "Genomföra ett klimakterierelaterat kunskapslyft i syfte att stärka kvinnors hälsa och arbetsförmåga"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

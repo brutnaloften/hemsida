@@ -9,7 +9,9 @@
     "quote": "Staten ska därför ge garantier för kärnreaktorer och andra långsiktiga investeringar"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Energi",
   "committee": "NU",

@@ -9,7 +9,9 @@
     "quote": "Sverige år 2035 ska ha flest ingenjörer och flest patentansökningar per capita i EU"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "outcome",
   "area": "Skola och utbildning",
   "committee": "UbU",

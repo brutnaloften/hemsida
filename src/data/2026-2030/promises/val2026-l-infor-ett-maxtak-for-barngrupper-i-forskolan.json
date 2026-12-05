@@ -9,7 +9,9 @@
     "quote": "införa ett maxtak för barngrupper"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

@@ -9,7 +9,9 @@
     "quote": "den som jobbar och sköter sig ska inte utvisas för bagateller"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

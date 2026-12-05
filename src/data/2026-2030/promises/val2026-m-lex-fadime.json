@@ -9,7 +9,9 @@
     "quote": "En Lex Fadime ska införas, som innebär en obligatorisk anmälnings- och åtgärdsskyldighet för myndigheter"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

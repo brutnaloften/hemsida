@@ -9,7 +9,9 @@
     "quote": "vill vi utreda hur internationella plattformsbolag påverkar demokratin"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "inquiry",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

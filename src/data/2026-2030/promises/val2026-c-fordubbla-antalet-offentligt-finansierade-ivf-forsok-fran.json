@@ -9,7 +9,9 @@
     "quote": "Fördubbla antalet offentligt finansierade IVF-försök från tre till sex"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

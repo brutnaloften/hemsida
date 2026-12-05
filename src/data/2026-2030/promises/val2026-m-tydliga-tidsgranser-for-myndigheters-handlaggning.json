@@ -9,7 +9,9 @@
     "quote": "Införa tydliga tidsgränser för myndigheters handläggning av tillstånd och företagsärenden"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Näringsliv och företagande",
   "committee": "NU",

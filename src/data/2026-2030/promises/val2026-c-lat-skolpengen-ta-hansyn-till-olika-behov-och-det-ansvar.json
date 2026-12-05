@@ -9,7 +9,9 @@
     "quote": "Skolpengen ska ta hänsyn till olika behov och det ansvar kommunala skolor har"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

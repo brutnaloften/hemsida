@@ -9,7 +9,9 @@
     "quote": "Införa sanktioner mot trossamfund och religiösa företrädare som upprätthåller hederskultur"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

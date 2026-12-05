@@ -9,7 +9,9 @@
     "quote": "Se till att en större del av värdet från vatten- och vindkraft stannar lokalt där det produceras"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Energi",
   "committee": "NU",

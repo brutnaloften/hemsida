@@ -9,7 +9,9 @@
     "quote": "Den som sköter sig och vill bli en del av det svenska samhället ska ha goda möjligheter att stanna"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Migration och integration",
   "committee": "SfU",

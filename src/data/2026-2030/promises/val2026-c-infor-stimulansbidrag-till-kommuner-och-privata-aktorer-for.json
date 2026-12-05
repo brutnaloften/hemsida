@@ -9,7 +9,9 @@
     "quote": "Genom stimulansbidrag till både kommuner och privata aktörer kan fler trygghetsboenden byggas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

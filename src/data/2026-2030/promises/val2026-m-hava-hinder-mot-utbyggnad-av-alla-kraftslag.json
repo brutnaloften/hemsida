@@ -9,7 +9,9 @@
     "quote": "Häva hinder mot utbyggnad av samtliga kraftslag för stärkt elförsörjning och lägre priser"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Energi",
   "committee": "NU",

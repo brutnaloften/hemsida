@@ -9,7 +9,9 @@
     "quote": "Patienter ska också få tillgång till information om kvalitet och väntetider så att det blir lättare att välja vårdgivare"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

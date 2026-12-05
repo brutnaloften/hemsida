@@ -9,7 +9,9 @@
     "quote": "Införa obligatoriska bakgrundskontroller i brotts- och misstankeregistret på ny och befintlig personal i äldreomsorgen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

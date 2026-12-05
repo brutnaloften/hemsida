@@ -9,7 +9,9 @@
     "quote": "Sverige ska ta ledningen när många länder nu är beredda att ta nya steg för att fördjupa EU-samarbetet"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

@@ -9,7 +9,9 @@
     "quote": "Skapa förutsättningar för att fler medborgare engagerar sig i en frivillig försvarsorganisation och civilsamhället"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

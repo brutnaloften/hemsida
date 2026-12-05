@@ -9,7 +9,9 @@
     "quote": "krävs att tillgången till finansiering förbättras genom tydligare styrning av statligt riskkapital"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Näringsliv och företagande",
   "committee": "NU",

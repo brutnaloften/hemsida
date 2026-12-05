@@ -9,7 +9,9 @@
     "quote": "Låta barnomsorgen fokusera på omsorg, lek och social trygghet, särskilt i de lägre åldrarna"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

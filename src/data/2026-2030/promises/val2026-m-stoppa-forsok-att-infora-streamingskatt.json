@@ -9,7 +9,9 @@
     "quote": "Stoppa alla försök att införa streamingskatt"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

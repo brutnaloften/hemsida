@@ -9,7 +9,9 @@
     "quote": "sätta ett mål om att fler ska vara partipolitiskt engagerade till 2034 och långt fler till 2050"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "outcome",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

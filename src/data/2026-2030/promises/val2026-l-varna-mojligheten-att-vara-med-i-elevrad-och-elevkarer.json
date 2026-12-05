@@ -9,7 +9,9 @@
     "quote": "vi ska värna möjligheten att vara med i elevråd och elevkårer"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

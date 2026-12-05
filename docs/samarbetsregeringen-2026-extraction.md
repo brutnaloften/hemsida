@@ -1,6 +1,6 @@
 # Samarbetsregeringen 2026 candidate extraction
 
-One-time script (bead `hemsida-fzi.1`) that turns the 2026-2030 government agreement PDF ("En samarbetsregering för tillväxt och välfärd", M+C+KD+L) into **candidate** promises for human review, the same pattern `tools/extract-tidoavtalet.ts` used for Tidöavtalet (bead `hemsida-bvb.2`, see `docs/tido-extraction.md`).
+One-time script (bead `hemsida-fzi.1`) that turns the 2026-2030 government agreement PDF ("En samarbetsregering för tillväxt och välfärd", M+C+KD+L) into **candidate** promises for review before they are moved into `src/data/2026-2030/promises/` (this project has no human review step; review means the usual gates plus `code-reviewer`), the same pattern `tools/extract-tidoavtalet.ts` used for Tidöavtalet (bead `hemsida-bvb.2`, see `docs/tido-extraction.md`).
 
 ```
 export ANTHROPIC_API_KEY=...

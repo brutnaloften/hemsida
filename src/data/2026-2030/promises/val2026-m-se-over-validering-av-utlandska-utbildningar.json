@@ -9,7 +9,9 @@
     "quote": "Se över hur utländska utbildningar bättre och snabbare kan valideras och vid behov kompletteras med vidareutbildning i Sverige"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "inquiry",
   "area": "Skola och utbildning",
   "committee": "UbU",

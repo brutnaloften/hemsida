@@ -9,7 +9,9 @@
     "quote": "SVT ska ges möjligheter att sända stora sportevenemang så att alla kan vara med och heja på Sverige"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

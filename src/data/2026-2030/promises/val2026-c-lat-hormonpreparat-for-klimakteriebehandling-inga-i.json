@@ -9,7 +9,9 @@
     "quote": "Hormonpreparat för klimakteriebehandling ska ingå i högkostnadsskyddet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

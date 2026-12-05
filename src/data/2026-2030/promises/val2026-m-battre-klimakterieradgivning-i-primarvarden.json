@@ -9,7 +9,9 @@
     "quote": "verka för att förbättra klimakterierådgivningen på primärvårdsnivå"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

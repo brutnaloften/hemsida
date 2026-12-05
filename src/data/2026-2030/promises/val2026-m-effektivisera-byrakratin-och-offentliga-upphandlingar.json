@@ -9,7 +9,9 @@
     "quote": "Effektivisera byråkratin och offentliga upphandlingar"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

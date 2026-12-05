@@ -9,7 +9,9 @@
     "quote": "Korta tillståndsprocesserna för att bereda väg för en snabb utbyggnad av alla förnybara kraftslag"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

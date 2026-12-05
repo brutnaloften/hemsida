@@ -9,7 +9,9 @@
     "quote": "slå hårdare mot den kriminella ekonomin"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Kriminalpolitik",
   "committee": "JuU",

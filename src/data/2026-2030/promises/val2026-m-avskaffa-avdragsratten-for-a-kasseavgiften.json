@@ -9,7 +9,9 @@
     "quote": "avskaffa avdragsrätten för a-kasseavgiften"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

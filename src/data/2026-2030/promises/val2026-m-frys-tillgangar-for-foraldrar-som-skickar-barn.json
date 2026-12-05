@@ -9,7 +9,9 @@
     "quote": "Frysa ekonomiska tillgångar för föräldrar som skickar sina barn på \"uppfostringsresor\" utomlands"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

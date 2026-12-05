@@ -9,7 +9,9 @@
     "quote": "varje barn som besöker BUP ska ha rätt till en personlig vårdkontakt"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

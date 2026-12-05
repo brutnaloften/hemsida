@@ -9,7 +9,9 @@
     "quote": "Unga i riskzon ska få fler möjligheter till praktik och arbete genom samarbete mellan skola, kommun och näringsliv, redan från 13 års ålder"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

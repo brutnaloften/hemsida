@@ -9,7 +9,9 @@
     "quote": "Reformera skolplikten så att elever deltar i extra undervisning som lovskola eller intensivstöd när det behövs"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

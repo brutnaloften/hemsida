@@ -9,7 +9,9 @@
     "quote": "Säkerställ att fysiska besök och tillgänglighet på telefon finns kvar som alternativ till digitala kontakter"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

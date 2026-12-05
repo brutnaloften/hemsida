@@ -9,7 +9,9 @@
     "quote": "Genomför en nationell satsning på idrottsanläggningar och aktivitetsytor i hela landet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

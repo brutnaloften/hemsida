@@ -9,7 +9,9 @@
     "quote": "Om tio år ska alla lärare vara behöriga"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "outcome",
   "area": "Skola och utbildning",
   "committee": "UbU",

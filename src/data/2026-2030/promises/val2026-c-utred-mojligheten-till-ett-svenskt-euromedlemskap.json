@@ -9,7 +9,9 @@
     "quote": "Utred möjligheten till ett svenskt euromedlemskap"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "inquiry",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

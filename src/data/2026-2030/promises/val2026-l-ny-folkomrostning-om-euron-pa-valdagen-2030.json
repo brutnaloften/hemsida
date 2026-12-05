@@ -9,7 +9,9 @@
     "quote": "vill vi ha en ny folkomröstning om euron på valdagen 2030"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "KU",

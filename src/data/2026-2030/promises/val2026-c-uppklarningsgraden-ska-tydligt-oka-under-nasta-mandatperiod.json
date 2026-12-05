@@ -9,7 +9,9 @@
     "quote": "Uppklarningsgraden måste under nästa mandatperiod tydligt öka"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "outcome",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "Skapa en struktur för löpande analys och reformförslag utifrån AI:s påverkan på arbetsmarknaden och utbildningssystemet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Arbetsmarknad",
   "committee": "AU",

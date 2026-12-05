@@ -9,7 +9,9 @@
     "quote": "Bromsa höjningarna av elnätsavgifterna"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Energi",
   "committee": "NU",

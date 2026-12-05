@@ -9,7 +9,9 @@
     "quote": "Du som vill fortsätta jobba ska kunna stanna kvar i arbetslivet och bidra med din erfarenhet"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

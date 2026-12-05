@@ -9,7 +9,9 @@
     "quote": "Slopa karensavdraget"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

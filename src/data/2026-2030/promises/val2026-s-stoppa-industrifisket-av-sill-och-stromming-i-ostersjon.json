@@ -9,7 +9,9 @@
     "quote": "Stoppa industrifisket av sill och strömming i Östersjön"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

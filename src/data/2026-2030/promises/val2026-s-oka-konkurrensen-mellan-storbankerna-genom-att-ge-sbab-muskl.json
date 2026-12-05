@@ -9,7 +9,9 @@
     "quote": "Vi vill öka konkurrensen mellan storbankerna, bland annat genom att ge banken SBAB muskler att konkurrera"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

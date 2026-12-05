@@ -9,7 +9,9 @@
     "quote": "Ändra miljöbalken så att miljöskydd bättre balanseras mot tillväxt, bostadsbyggande, energiförsörjning och infrastruktur"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

@@ -9,7 +9,9 @@
     "quote": "Sverige ska gå före och sätta press på Europas och världens största utsläppsländer"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Klimat och miljö",
   "committee": "MJU",

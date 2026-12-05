@@ -9,7 +9,9 @@
     "quote": "ska skyddet för medborgarnas grundläggande rättigheter förstärkas i grundlagen"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

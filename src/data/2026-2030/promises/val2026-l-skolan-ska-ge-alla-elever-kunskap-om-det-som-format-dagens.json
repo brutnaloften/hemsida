@@ -9,7 +9,9 @@
     "quote": "kunskap om sådant som format dagens Sverige: traditioner, högtider, historiska händelser, centrala författare och andra kulturskapare"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

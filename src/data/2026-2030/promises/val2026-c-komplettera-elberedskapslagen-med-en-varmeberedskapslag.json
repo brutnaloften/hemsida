@@ -9,7 +9,9 @@
     "quote": "komplettera den befintliga elberedskapslagen med en värmeberedskapslag"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Energi",
   "committee": "NU",

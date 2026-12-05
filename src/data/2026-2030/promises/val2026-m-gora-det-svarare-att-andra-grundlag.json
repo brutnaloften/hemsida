@@ -9,7 +9,9 @@
     "quote": "Göra det svårare att ändra grundlag"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

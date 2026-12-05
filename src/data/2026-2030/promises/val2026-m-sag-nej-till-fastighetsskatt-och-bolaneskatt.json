@@ -9,7 +9,9 @@
     "quote": "Vi säger tydligt nej till de rödgrönas förslag om fastighetsskatt, bolåneskatt"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

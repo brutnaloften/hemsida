@@ -9,7 +9,9 @@
     "quote": "Värna det småskaliga fisket med goda förutsättningar för generationsväxling"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

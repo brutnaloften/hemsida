@@ -9,7 +9,9 @@
     "quote": "Säkerställ att hjälp finns tillgänglig och att exempelvis kvinnojourernas skyddade boenden har förutsättningar att leva upp till de krav och förväntningar som finns"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

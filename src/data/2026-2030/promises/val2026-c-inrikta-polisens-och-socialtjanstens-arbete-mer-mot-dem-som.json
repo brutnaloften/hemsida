@@ -9,7 +9,9 @@
     "quote": "Polisens och socialtjänstens arbete ska inriktas mer mot dem som styr, pressar och rekryterar barn till brott"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

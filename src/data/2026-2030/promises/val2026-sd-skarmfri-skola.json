@@ -9,7 +9,9 @@
     "quote": "Sverigedemokraterna vill ha en mer skärmfri skola"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

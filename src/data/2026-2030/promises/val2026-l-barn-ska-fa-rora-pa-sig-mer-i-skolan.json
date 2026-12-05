@@ -9,7 +9,9 @@
     "quote": "Vi vill att barn får röra på sig mer i skolan"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

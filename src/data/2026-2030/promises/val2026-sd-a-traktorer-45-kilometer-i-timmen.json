@@ -9,7 +9,9 @@
     "quote": "tycker Sverigedemokraterna att A-traktorer ska få färdas i 45 km/h"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "legislative",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

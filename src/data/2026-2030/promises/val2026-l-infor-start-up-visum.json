@@ -9,7 +9,9 @@
     "quote": "införa start-up-visum"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

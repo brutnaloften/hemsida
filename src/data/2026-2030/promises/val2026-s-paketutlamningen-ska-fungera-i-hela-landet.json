@@ -9,7 +9,9 @@
     "quote": "Paketutlämningen ska fungera i hela landet"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Landsbygd och regional utveckling",
   "committee": "TU",

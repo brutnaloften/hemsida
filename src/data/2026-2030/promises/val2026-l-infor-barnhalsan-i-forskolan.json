@@ -9,7 +9,9 @@
     "quote": "I förskolan vill vi införa barnhälsan: en stödfunktion som fångar upp behov, stöttar föräldrar och samverkar med socialtjänst och BVC"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

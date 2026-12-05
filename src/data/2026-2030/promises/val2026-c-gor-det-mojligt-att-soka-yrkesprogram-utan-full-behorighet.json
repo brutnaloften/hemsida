@@ -9,7 +9,9 @@
     "quote": "Gör det möjligt att söka yrkesprogram även utan full behörighet, med genomsnittsbetyg på godkänd nivå eller yrkesprov"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

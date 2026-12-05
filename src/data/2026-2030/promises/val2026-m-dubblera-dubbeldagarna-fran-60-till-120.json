@@ -9,7 +9,9 @@
     "quote": "Dubblera antalet dagar som båda föräldrarna kan vara föräldralediga med sitt barn från 60 till 120"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Familj och jämställdhet",
   "committee": "SfU",

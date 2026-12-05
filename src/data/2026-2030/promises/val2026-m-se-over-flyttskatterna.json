@@ -9,7 +9,9 @@
     "quote": "Se över flyttskatterna"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "inquiry",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

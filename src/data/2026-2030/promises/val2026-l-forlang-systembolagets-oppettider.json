@@ -9,7 +9,9 @@
     "quote": "och Systembolagets öppettider"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

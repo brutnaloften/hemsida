@@ -9,7 +9,9 @@
     "quote": "Värna möjligheten för reserverade upphandlingar för idéburna aktörer"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

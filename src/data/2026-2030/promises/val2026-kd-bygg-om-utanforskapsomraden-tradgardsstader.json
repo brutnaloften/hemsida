@@ -9,7 +9,9 @@
     "quote": "Bygg om utanförskapsområden genom att bygga nya attraktiva trädgårdsstäder och småhus"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "other_action",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

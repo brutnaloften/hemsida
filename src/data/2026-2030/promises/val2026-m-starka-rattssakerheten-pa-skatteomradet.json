@@ -9,7 +9,9 @@
     "quote": "Stärka rättsäkerheten på skatteområdet så att det blir enkelt att veta hur mycket skatt som ska betalas"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

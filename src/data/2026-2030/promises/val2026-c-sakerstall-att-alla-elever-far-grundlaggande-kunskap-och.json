@@ -9,7 +9,9 @@
     "quote": "Säkerställ att alla elever får grundläggande kunskap och färdigheter i AI samt källkritik"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Skola och utbildning",
   "committee": "UbU",

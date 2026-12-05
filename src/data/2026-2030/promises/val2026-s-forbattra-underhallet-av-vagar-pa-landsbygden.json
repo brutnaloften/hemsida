@@ -9,7 +9,9 @@
     "quote": "Vi vill förbättra underhållet av vägar på landsbygden med ökad bärighet och bättre vinterunderhåll"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

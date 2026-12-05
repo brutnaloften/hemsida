@@ -9,7 +9,9 @@
     "quote": "Snabba på utvidgningsprocesserna och förstärk relationerna med kandidatländer"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

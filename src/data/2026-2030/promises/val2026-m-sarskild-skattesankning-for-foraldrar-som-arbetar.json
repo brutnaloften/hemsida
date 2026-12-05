@@ -9,7 +9,9 @@
     "quote": "Införa en särskild skattesänkning för alla föräldrar som arbetar"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

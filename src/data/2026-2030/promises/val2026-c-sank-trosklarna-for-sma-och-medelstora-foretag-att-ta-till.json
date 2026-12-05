@@ -9,7 +9,9 @@
     "quote": "Skapa bättre möjligheter och sänk trösklarna för små och medelstora företag att ta till sig AI-teknik"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Näringsliv och företagande",
   "committee": "NU",

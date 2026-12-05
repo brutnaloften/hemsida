@@ -9,7 +9,9 @@
     "quote": "förenkla reglerna för gårdsförsäljning, krogar och uteserveringar"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

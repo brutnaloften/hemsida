@@ -9,7 +9,9 @@
     "quote": "svenska kor ska självklart få beta ute"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

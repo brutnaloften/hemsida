@@ -9,7 +9,9 @@
     "quote": "Öl och vin ska kunna säljas i butiker med särskild licens, som ett komplement till Systembolaget"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

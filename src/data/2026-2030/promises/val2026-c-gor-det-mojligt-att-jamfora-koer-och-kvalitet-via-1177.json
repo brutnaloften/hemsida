@@ -9,7 +9,9 @@
     "quote": "Via 1177 ska du enkelt kunna jämföra köer och kvalitet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

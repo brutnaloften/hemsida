@@ -9,7 +9,9 @@
     "quote": "Vi kommer att kompensera SVT för de ökade kostnaderna för marknätet"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "budget",
   "area": "Kultur, medier och idrott",
   "committee": "KU",

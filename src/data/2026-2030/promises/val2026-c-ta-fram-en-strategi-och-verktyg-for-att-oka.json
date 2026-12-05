@@ -9,7 +9,9 @@
     "quote": "behövs en riktig strategi och verktyg"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

@@ -9,7 +9,9 @@
     "quote": "Ge staten ett tydligare ansvar för den luftburna sjukvården"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Inför en ventil och ett snabbspår för att väga olika riksintressen mot varandra"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

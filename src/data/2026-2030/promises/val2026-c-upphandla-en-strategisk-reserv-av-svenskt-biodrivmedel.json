@@ -9,7 +9,9 @@
     "quote": "Upphandla en strategisk reserv av svenskt biodrivmedel"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Energi",
   "committee": "NU",

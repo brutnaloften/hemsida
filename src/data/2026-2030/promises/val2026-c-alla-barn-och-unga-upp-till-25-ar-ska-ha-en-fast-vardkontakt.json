@@ -9,7 +9,9 @@
     "quote": "Alla barn och unga upp till 25 år ska ha en fast vårdkontakt"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

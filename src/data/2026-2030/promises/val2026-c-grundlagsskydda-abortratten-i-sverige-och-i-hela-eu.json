@@ -9,7 +9,9 @@
     "quote": "Grundlagsskydda aborträtten i Sverige och i hela EU"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

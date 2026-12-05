@@ -9,7 +9,9 @@
     "quote": "Vi vill bygga upp en stark svensk biodrivmedelsindustri genom långa upphandlingskontrakt och mer svenskt i tanken"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Energi",
   "committee": "NU",

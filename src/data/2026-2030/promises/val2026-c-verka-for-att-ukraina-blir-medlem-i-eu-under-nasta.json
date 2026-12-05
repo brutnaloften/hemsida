@@ -9,7 +9,9 @@
     "quote": "Sverige ska verka för att Ukraina blir medlemmar i EU under nästa mandatperiod"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

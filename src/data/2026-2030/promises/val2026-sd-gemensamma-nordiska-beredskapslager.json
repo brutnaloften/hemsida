@@ -9,7 +9,9 @@
     "quote": "Vi vill se gemensamma beredskapslager för civilbefolkning och försvar"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

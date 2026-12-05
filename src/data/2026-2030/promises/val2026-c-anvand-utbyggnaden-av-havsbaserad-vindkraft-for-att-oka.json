@@ -9,7 +9,9 @@
     "quote": "Använd utbyggnaden av havsbaserad vindkraft för att öka energisäkerheten"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

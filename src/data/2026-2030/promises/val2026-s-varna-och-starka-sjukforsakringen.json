@@ -9,7 +9,9 @@
     "quote": "Sjukförsäkringen ska värnas och stärkas"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

@@ -9,7 +9,9 @@
     "quote": "dra in alla bidrag till föreningar som är lojala med diktaturer"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

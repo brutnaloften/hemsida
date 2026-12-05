@@ -9,7 +9,9 @@
     "quote": "Inför krav på individuella utbildningsplaner för obehöriga lärare"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

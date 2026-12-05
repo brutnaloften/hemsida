@@ -9,7 +9,9 @@
     "quote": "Alla skolbarn ska minst en gång per läsår ges möjlighet att prova på friluftsliv"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "outcome",
   "area": "Skola och utbildning",
   "committee": "UbU",

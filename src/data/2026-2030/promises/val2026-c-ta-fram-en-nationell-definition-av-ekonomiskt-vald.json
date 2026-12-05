@@ -9,7 +9,9 @@
     "quote": "ta fram en nationell definition av ekonomiskt våld"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

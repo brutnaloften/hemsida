@@ -9,7 +9,9 @@
     "quote": "Återkalla legitimationen för vårdpersonal som medverkar till könsstympning"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

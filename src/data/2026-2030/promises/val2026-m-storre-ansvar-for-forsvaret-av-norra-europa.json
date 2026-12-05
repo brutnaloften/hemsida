@@ -9,7 +9,9 @@
     "quote": "Sverige ska ta ett större ansvar för försvaret av norra Europa"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

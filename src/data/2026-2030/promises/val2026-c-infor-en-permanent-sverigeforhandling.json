@@ -9,7 +9,9 @@
     "quote": "genom en permanent Sverigeförhandling"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

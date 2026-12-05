@@ -9,7 +9,9 @@
     "quote": "Utveckla polisens arbete med fler lokala nav och mobila enheter"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "utveckla ett system för statliga byggkrediter för att få i gång bostadsbyggandet"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "budget",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

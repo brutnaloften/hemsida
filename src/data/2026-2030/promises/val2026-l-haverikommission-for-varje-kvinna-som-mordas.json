@@ -9,7 +9,9 @@
     "quote": "För varje kvinna som mördas ska en haverikommission tillsättas, för att se över hur samhället brustit i sitt stöd"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "se över trygghetssystemen så de inte missgynnar entreprenörer"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "inquiry",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

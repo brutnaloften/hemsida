@@ -9,7 +9,9 @@
     "quote": "Se över antal myndigheter och krav med mål om bantning"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "inquiry",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

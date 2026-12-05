@@ -9,7 +9,9 @@
     "quote": "Vårt mål är att svenska lärare år 2035 ska ha bäst villkor i världen"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "outcome",
   "area": "Skola och utbildning",
   "committee": "UbU",

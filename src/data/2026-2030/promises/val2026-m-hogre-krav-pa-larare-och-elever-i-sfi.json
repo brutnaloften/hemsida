@@ -9,7 +9,9 @@
     "quote": "Fortsätta utveckla SFI (Svenska för invandrare) genom att ställa högre krav på både lärare och elever"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

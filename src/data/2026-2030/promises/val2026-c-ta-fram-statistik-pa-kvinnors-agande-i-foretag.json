@@ -9,7 +9,9 @@
     "quote": "Ta fram statistik på kvinnors ägande i företag"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Näringsliv och företagande",
   "committee": "NU",

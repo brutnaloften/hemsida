@@ -9,7 +9,9 @@
     "quote": "Göra det möjligt för dejtingappar att utföra bakgrundskontroller för att kunna stänga av och varna för farliga personer"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

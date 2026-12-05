@@ -9,7 +9,9 @@
     "quote": "Ett gemensamt biljettsystem bör införas för enklare resor över kommun- och länsgränser"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

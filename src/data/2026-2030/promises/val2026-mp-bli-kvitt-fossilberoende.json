@@ -9,7 +9,9 @@
     "quote": "Bli kvitt beroendet av fossila bränslen genom att göra de hållbara alternativen billigare och bättre och det fossila dyrare, samt bli självförsörjande på förnybar energi"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "outcome",
   "area": "Klimat och miljö",
   "committee": "MJU",

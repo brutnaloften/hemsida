@@ -9,7 +9,9 @@
     "quote": "Vi vill utbilda 4 500 fler allmänläkare"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

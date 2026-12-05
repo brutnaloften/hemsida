@@ -9,7 +9,9 @@
     "quote": "Stoppa beskattning av brottsoffer, som offer för koppleri eller människohandel"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

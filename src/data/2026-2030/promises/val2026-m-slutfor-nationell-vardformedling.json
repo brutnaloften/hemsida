@@ -9,7 +9,9 @@
     "quote": "Slutföra införandet av en nationell vårdförmedling så att patienter vid behov enkelt kan söka och få vård i hela landet"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

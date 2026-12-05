@@ -9,7 +9,9 @@
     "quote": "Reglerna ska skärpas så att kommuner och regioner enklare kan ställa krav och välja bort utförare som brister i kvalitet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

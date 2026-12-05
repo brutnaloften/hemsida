@@ -9,7 +9,9 @@
     "quote": "Sök en bred bostadsöverenskommelse som håller över tid"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

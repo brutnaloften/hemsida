@@ -9,7 +9,9 @@
     "quote": "satsa på en civilsamhällesmiljard"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "budget",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

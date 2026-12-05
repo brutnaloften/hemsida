@@ -9,7 +9,9 @@
     "quote": "Bolag ska ej få ta del av detta och ska generellt inte kunna utöka sin andel av den produktiva skogsmarken"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

@@ -9,7 +9,9 @@
     "quote": "Inför ett tillägg till barnbidraget"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Familj och jämställdhet",
   "committee": "SfU",

@@ -9,7 +9,9 @@
     "quote": "Uppgradera medborgarskapet"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Migration och integration",
   "committee": "SfU",

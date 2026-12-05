@@ -9,7 +9,9 @@
     "quote": "Ge kommuner och regioner en långsiktig beredskapspeng"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

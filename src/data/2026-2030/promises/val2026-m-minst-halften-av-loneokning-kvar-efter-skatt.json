@@ -9,7 +9,9 @@
     "quote": "principen att minst hälften av en löneökning får behållas efter skatt"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

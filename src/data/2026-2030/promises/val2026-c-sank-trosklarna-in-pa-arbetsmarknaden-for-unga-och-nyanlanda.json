@@ -9,7 +9,9 @@
     "quote": "Sänk trösklarna in på arbetsmarknaden genom reformer som gör det lättare för unga och nyanlända att få sitt första jobb"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

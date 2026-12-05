@@ -80,7 +80,11 @@ type Role = 'government' | 'support' | 'opposition';
  */
 export const TERM_ROLES: Record<string, Record<string, Role> | 'pending'> = {
   '2022-2026': { M: 'government', KD: 'government', L: 'government', SD: 'support' },
-  '2026-2030': 'pending',
+  // Confirmed from primary sources (data.riksdagen.se protocol 2026/27:25, regeringen.se's
+  // regeringsförklaringen and "Sveriges nya regering" press release): a four-party M+C+KD+L
+  // government with no support party -- unlike Tidö, SD is not party to any agreement with the
+  // government (see src/data/sources/samarbetsregeringen-2026.json and bead hemsida-e3b8).
+  '2026-2030': { M: 'government', C: 'government', KD: 'government', L: 'government' },
 };
 
 export function rolesFor(term: string, parties: readonly string[]): Record<string, Role> {

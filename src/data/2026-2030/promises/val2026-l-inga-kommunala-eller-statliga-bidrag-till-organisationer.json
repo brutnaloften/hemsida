@@ -9,7 +9,9 @@
     "quote": "inga kommunala eller statliga bidrag får gå till organisationer som motarbetar vår demokrati"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

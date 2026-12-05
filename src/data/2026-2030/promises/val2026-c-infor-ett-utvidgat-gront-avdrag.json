@@ -9,7 +9,9 @@
     "quote": "Utvidgat grönt avdrag för att hjälpa hushållen att anamma ny teknik"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

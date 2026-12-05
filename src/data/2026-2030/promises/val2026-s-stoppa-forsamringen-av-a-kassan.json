@@ -9,7 +9,9 @@
     "quote": "Stoppa försämringen av a-kassan. Vi säger nej till tidöpartiernas försämring av a-kassan"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

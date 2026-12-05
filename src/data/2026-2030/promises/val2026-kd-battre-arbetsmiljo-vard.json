@@ -9,7 +9,9 @@
     "quote": "Arbetsmiljön måste förbättras, så att fler lockas att arbeta inom vården och vill stanna kvar i yrket"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

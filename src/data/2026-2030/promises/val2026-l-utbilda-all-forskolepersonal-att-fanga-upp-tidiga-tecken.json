@@ -9,7 +9,9 @@
     "quote": "utbilda så att all personal kan fånga upp tidiga tecken på att något inte står rätt till"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

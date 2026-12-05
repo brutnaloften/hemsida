@@ -9,7 +9,9 @@
     "quote": "Verka offensivt för att bygga allianser med likasinnade länder även utanför Sveriges traditionella"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

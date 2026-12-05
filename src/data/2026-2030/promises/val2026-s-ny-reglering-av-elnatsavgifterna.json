@@ -9,7 +9,9 @@
     "quote": "Det behövs en ny reglering av elnätsavgifterna som ökar effektiviteten och pressar kostnaderna"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Energi",
   "committee": "NU",

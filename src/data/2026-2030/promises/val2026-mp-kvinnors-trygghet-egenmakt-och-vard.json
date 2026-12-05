@@ -9,7 +9,9 @@
     "quote": "Kvinnor kan känna sig trygga, ha samma ekonomiska egenmakt och få vård på samma villkor som män"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Familj och jämställdhet",
   "committee": "AU",

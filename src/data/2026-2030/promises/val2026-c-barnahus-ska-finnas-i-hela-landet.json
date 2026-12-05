@@ -9,7 +9,9 @@
     "quote": "Barnahus ska finnas i hela landet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "Sänka åldersgränsen på Systembolaget till 18 år för att köpa öl och vin"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

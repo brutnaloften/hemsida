@@ -9,7 +9,9 @@
     "quote": "Gör staten skadeståndsskyldig i fler fall"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "CU",

@@ -9,7 +9,9 @@
     "quote": "utreda hur vi kan nå det målet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "inquiry",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

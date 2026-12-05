@@ -9,7 +9,9 @@
     "quote": "föreslår vi ett barnavdrag för barnfamiljer: en extra skattereduktion på arbetsinkomster med 10 000 kronor per år och barn, delat mellan föräldrarna"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

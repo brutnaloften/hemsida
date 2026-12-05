@@ -9,7 +9,9 @@
     "quote": "Öka möjligheterna att välja mat och dricka vin på äldreboenden"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

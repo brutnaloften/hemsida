@@ -9,7 +9,9 @@
     "quote": "ett fullföljt Sverigekontrakt ska vara en förutsättning för ekonomiskt stöd, kvalificering till välfärden och svenskt medborgarskap"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

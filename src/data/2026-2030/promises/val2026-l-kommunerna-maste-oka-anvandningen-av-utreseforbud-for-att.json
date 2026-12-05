@@ -9,7 +9,9 @@
     "quote": "Kommunerna måste öka användningen av utreseförbud för att skydda barn från att föras utomlands för att giftas bort, könsstympas eller utsättas för uppfostringsresor"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

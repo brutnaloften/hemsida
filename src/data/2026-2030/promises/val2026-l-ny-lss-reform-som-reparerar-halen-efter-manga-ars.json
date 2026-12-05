@@ -9,7 +9,9 @@
     "quote": "nu är det hög tid för en ny LSS-reform som reparerar hålen efter många års försämringar"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Miljöbalken måste reformeras så att tiden för tillståndsprocesser halveras"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

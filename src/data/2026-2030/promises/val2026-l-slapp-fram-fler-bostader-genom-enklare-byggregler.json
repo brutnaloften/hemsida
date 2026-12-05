@@ -9,7 +9,9 @@
     "quote": "släppa fram fler bostäder genom enklare byggregler"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

@@ -9,7 +9,9 @@
     "quote": "Justera redovisningsreglerna så att det blir möjligt för bostadsbolag att bygga även på orter med lägre marknadsvärden"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

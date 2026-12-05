@@ -9,7 +9,9 @@
     "quote": "Vi vill inrätta en författningsdomstol som kan stoppa lagar eller bestämmelser som strider mot grundlagsskyddade fri- och rättigheter"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

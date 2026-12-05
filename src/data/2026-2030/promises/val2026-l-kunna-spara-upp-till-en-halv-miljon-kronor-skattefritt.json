@@ -9,7 +9,9 @@
     "quote": "vi vill gå vidare så att du ska kunna spara upp till en halv miljon kronor skattefritt"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

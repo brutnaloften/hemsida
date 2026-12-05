@@ -9,7 +9,9 @@
     "quote": "samt en effektiv och rättssäker tillståndsprocess"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Energi",
   "committee": "NU",

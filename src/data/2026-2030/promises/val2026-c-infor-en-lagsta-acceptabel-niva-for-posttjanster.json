@@ -9,7 +9,9 @@
     "quote": "Inför en lägsta acceptabel nivå för posttjänster"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

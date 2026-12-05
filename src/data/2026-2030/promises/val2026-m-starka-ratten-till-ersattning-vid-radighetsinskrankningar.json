@@ -9,7 +9,9 @@
     "quote": "Stärka rätten till ersättning vid rådighetsinskränkningar i grundlagen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

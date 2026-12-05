@@ -9,7 +9,9 @@
     "quote": "goda matlådor från hemtjänsten"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

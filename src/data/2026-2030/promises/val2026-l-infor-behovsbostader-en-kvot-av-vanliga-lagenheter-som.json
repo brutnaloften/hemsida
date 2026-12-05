@@ -9,7 +9,9 @@
     "quote": "Vi vill införa behovsbostäder: en kvot av vanliga lägenheter som förmedlas på sociala grunder till den som lever i utsatthet, har svag ekonomi eller snabbt behöver bostad efter en separation"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

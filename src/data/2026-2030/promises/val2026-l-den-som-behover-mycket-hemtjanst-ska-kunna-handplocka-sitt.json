@@ -9,7 +9,9 @@
     "quote": "Behöver du mycket hemtjänst ska du kunna handplocka ditt eget team"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

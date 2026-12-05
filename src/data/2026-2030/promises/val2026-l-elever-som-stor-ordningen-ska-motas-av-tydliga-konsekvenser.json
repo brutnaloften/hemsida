@@ -9,7 +9,9 @@
     "quote": "Elever som stör ordningen ska mötas av tydliga konsekvenser"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

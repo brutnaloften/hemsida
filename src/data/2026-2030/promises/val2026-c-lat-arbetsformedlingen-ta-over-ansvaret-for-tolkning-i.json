@@ -9,7 +9,9 @@
     "quote": "Arbetsförmedlingen ska ta över ansvaret för tolkning i arbetslivet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

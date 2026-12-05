@@ -9,7 +9,9 @@
     "quote": "Sverige ska ansöka om att arrangera något av kommande FN-toppmöten om klimatet (COP)"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Klimat och miljö",
   "committee": "MJU",

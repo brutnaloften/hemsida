@@ -9,7 +9,9 @@
     "quote": "Säkerställa en sammanhållen och samordnad psykiatri där vård, elevhälsa och socialtjänst samverkar och ingen patient behöver samordna sin egen vård"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

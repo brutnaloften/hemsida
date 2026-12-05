@@ -9,7 +9,9 @@
     "quote": "Göra offentligt finansierad fertilitetsbehandling och äggfrysning möjligt i högre åldrar än i dag"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

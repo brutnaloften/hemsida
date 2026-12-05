@@ -9,7 +9,9 @@
     "quote": "svensk grundskola inom tio år ska vara topp tre i världen i matematik"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "outcome",
   "area": "Skola och utbildning",
   "committee": "UbU",

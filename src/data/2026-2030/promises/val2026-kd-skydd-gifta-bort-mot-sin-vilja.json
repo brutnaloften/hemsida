@@ -9,7 +9,9 @@
     "quote": "Stärk skyddet för den som riskerar att giftas bort mot sin vilja"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Kriminalpolitik",
   "committee": "JuU",

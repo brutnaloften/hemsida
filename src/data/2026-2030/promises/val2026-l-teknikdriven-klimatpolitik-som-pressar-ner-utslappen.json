@@ -9,7 +9,9 @@
     "quote": "Vi vill se en teknikdriven klimatpolitik som pressar ner utsläppen globalt"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Klimat och miljö",
   "committee": "MJU",

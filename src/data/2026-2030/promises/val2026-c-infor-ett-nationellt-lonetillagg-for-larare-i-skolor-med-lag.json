@@ -9,7 +9,9 @@
     "quote": "Inför ett nationellt lönetillägg för lärare i skolor med låg andel behöriga lärare"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Skola och utbildning",
   "committee": "UbU",

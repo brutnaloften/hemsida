@@ -9,7 +9,9 @@
     "quote": "Gängkriminella ska kunna rödflaggas i offentliga register"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

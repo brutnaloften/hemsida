@@ -9,7 +9,9 @@
     "quote": "införa ett jobbsvenskacertifikat"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Skola och utbildning",
   "committee": "UbU",

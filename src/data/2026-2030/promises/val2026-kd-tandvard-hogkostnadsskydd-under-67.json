@@ -9,7 +9,9 @@
     "quote": "Patienter som är yngre än 67 år med stora tandvårdsbehov bör också omfattas av det nya högkostnadsskyddet, där endast tio procent av tandvårdskostnaden betalas av patienten"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

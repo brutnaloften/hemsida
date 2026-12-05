@@ -9,7 +9,9 @@
     "quote": "Införa en frihetsmeter som innebär att restauranger och caféer får ställa ut bord och stolar en meter utanför sin lokal året runt utan kostnad och utan att söka tillstånd"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Näringsliv och företagande",
   "committee": "NU",

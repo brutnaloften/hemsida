@@ -9,7 +9,9 @@
     "quote": "de stelbenta reglerna om journaler måste fungera bättre både för dig som är ung och för dig som är förälder"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

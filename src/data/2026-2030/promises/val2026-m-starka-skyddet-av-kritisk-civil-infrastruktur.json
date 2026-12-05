@@ -9,7 +9,9 @@
     "quote": "stärka skyddet av kritisk civil infrastruktur"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

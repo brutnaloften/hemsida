@@ -9,7 +9,9 @@
     "quote": "Öka Polisens patrullering på nätet"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

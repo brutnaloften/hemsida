@@ -53,6 +53,22 @@ describe('buildPartyModel', () => {
     expect(m.agreements).toHaveLength(1);
     expect(m.agreements[0]?.name).toBe('Avtalet');
     expect(m.agreements[0]?.total).toBe(2);
+    expect(m.agreements[0]?.pageExists).toBe(true);
+  });
+
+  it('marks the agreement page as not existing when no promise is sourced from it yet', () => {
+    // An agreement the term lists and the party stands behind, but no promise (any party)
+    // has it as its `source` yet -- e.g. right after adding the source, before extraction has
+    // produced any candidate promises. The `[term]/overenskommelse/[agreement]` route is then
+    // never generated (see termAgreementPaths/hasAgreementPoints), so the page should say so.
+    const freshSources = [
+      ...sources,
+      src('fresh-deal', 'government_agreement', ['M'], 'Nytt avtal'),
+    ];
+    const m = buildPartyModel({ agreements: ['deal', 'fresh-deal'] }, 'M', freshSources, promises);
+    expect(m.agreements.map((a) => a.name)).toEqual(['Avtalet', 'Nytt avtal']);
+    expect(m.agreements[0]?.pageExists).toBe(true);
+    expect(m.agreements[1]?.pageExists).toBe(false);
   });
 
   it('has no agreement when the party is not behind it', () => {

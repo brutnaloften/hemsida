@@ -9,7 +9,9 @@
     "quote": "Maxtaxa för kommunala avgifter för bygglov"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

@@ -9,7 +9,9 @@
     "quote": "Bygga ut elnäten i takt med den ökade produktionen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Energi",
   "committee": "NU",

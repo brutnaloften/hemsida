@@ -9,7 +9,9 @@
     "quote": "Inför en rätt att ta med sig biståndsbeslut om exempelvis hemtjänst och äldreboende om man flyttar till en ny kommun"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

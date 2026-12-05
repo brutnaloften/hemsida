@@ -9,7 +9,9 @@
     "quote": "leva upp till Natos mål om att lägga 3,5 procent av BNP på försvaret"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "budget",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

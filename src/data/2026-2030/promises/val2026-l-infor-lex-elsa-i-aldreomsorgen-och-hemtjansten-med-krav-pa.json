@@ -9,7 +9,9 @@
     "quote": "införa ”Lex Elsa” med krav på utredning av missförhållanden"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

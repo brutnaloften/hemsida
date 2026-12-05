@@ -9,7 +9,9 @@
     "quote": "Minst 1% av BNI går till bistånd för att bekämpa fattigdom, stärka demokrati och bygga hållbara samhällen"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "budget",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

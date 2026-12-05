@@ -9,7 +9,9 @@
     "quote": "och handeln med utsläppsrätter fortsatt vara motorn"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Klimat och miljö",
   "committee": "MJU",

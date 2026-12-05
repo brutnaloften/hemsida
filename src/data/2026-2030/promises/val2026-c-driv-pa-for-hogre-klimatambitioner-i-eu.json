@@ -9,7 +9,9 @@
     "quote": "Sverige ska driva på för högre klimatambitioner i EU"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Klimat och miljö",
   "committee": "MJU",

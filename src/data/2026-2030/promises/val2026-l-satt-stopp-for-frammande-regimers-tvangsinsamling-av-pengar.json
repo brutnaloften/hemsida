@@ -9,7 +9,9 @@
     "quote": "sätta stopp för främmande regimers tvångsinsamling av pengar"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

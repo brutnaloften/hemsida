@@ -9,7 +9,9 @@
     "quote": "Se till att nyanlända matchas mot arbeten i hela landet"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

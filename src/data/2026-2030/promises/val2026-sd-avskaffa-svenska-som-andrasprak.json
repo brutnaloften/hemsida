@@ -9,7 +9,9 @@
     "quote": "vill Sverigedemokraterna avskaffa ämnet svenska som andraspråk och ersätta det med ämnet svenska för alla elever"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

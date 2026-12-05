@@ -9,7 +9,9 @@
     "quote": "Inför en mer rättvis skolpeng som tar hänsyn till gleshet och små elevunderlag"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

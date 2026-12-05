@@ -9,7 +9,9 @@
     "quote": "Vi vill utrota gängbrottsligheten: inom fem år ska vi ha gjort upp med det Sverige som präglats av att det skjuts och sprängs"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "outcome",
   "area": "Kriminalpolitik",
   "committee": "JuU",

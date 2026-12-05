@@ -9,7 +9,9 @@
     "quote": "Möjligheten att gå ner i arbetstid i slutet av yrkesliv bör förbättras"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

@@ -9,7 +9,9 @@
     "quote": "Lärlingsprogrammet ska resultera i ett yrkesbevis"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

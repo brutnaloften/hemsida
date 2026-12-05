@@ -9,7 +9,9 @@
     "quote": "varje födande kvinna ska ha en egen barnmorska vid förlossningen och eftervården i hela landet"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "outcome",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

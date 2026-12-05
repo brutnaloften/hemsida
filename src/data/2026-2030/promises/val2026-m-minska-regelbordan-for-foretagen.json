@@ -9,7 +9,9 @@
     "quote": "Minska regelbördan för företagen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Näringsliv och företagande",
   "committee": "NU",

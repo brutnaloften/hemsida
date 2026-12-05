@@ -9,7 +9,9 @@
     "quote": "ge alla lantbrukare möjlighet till semester"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "outcome",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

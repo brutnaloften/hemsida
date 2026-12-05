@@ -9,7 +9,9 @@
     "quote": "Dubbla straff för den som rekryterar barn till kriminalitet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

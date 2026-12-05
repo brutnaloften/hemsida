@@ -9,7 +9,9 @@
     "quote": "Se över systemet med tomträtt och tomträttsavgifter i våra tätorter"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "inquiry",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

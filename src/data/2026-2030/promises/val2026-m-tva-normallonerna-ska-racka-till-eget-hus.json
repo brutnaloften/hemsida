@@ -9,7 +9,9 @@
     "quote": "två normallöner ska räcka för att kunna ha ett eget hus"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "outcome",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

@@ -9,7 +9,9 @@
     "quote": "Vi vill att Sverige driver på för att ryska tillgångar används för återuppbyggnaden och försvaret av Ukraina"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

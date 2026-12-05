@@ -9,7 +9,9 @@
     "quote": "Sverige ska upphandla 300 beredskapsapotek i hela landet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

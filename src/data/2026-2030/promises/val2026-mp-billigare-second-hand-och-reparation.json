@@ -9,7 +9,9 @@
     "quote": "Göra det billigare att handla second hand och lättare att reparera istället för att köpa nytt"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "SkU",

@@ -9,7 +9,9 @@
     "quote": "Vi vill grundlagsskydda Public service"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Kultur, medier och idrott",
   "committee": "KU",

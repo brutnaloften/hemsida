@@ -9,7 +9,9 @@
     "quote": "Upphandla introduktionsarbetet från civilsamhället för att påskynda och underlätta för nyanlända att integreras i det svenska samhället"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "other_action",
   "area": "Migration och integration",
   "committee": "AU",

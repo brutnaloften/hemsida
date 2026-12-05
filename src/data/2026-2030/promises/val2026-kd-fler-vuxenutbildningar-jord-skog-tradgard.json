@@ -9,7 +9,9 @@
     "quote": "öka antalet vuxenutbildningar inom jord, skog och trädgård för att möjliggöra för yrkesbytare"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

@@ -9,7 +9,9 @@
     "quote": "Lönedumpning ska bekämpas"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

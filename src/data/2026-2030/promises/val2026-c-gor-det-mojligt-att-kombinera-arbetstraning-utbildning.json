@@ -9,7 +9,9 @@
     "quote": "Arbetsträning, utbildning, rehabilitering och socialt stöd ska kunna kombineras"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

@@ -9,7 +9,9 @@
     "quote": "ge ersättning till markägare som bidrar till biologisk mångfald"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

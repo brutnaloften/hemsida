@@ -9,7 +9,9 @@
     "quote": "Förenkla reglerna för serveringstillstånd för alkoholdrycker vid kulturevenemang"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

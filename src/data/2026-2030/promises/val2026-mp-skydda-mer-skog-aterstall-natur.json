@@ -9,7 +9,9 @@
     "quote": "Skydda mer skog och återställa mer natur"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "outcome",
   "area": "Klimat och miljö",
   "committee": "MJU",

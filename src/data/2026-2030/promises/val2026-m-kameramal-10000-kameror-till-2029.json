@@ -9,7 +9,9 @@
     "quote": "Införa ett nytt kameramål om minst 10 000 kameror till 2029"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "outcome",
   "area": "Kriminalpolitik",
   "committee": "JuU",

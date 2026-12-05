@@ -9,7 +9,9 @@
     "quote": "Sverige ska införa snabbspår för AI-upphandling och regelverk som gör det möjligt att testa och skala lösningar snabbt"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

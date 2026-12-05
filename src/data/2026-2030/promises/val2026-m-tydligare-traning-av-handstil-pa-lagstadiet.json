@@ -9,7 +9,9 @@
     "quote": "Se tydligare träning av handstil som en del av svenskämnet på lågstadiet"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Skola och utbildning",
   "committee": "UbU",

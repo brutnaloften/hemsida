@@ -9,7 +9,9 @@
     "quote": "Värnpliktigas ersättning måste vara tillräcklig och följa prisutvecklingen"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

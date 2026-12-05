@@ -9,7 +9,9 @@
     "quote": "Förbättra förutsättningarna att göra bakgrundskontroller inför och under anställning, men också vid ingående och uppföljning av avtal"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

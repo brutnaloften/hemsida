@@ -9,7 +9,9 @@
     "quote": "Utred hur det kan bli enklare att kombinera uppdrag som fritidspolitiker med familjeliv"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "inquiry",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

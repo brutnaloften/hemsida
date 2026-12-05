@@ -9,7 +9,9 @@
     "quote": "Underlätta försäljning till offentlig sektor"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

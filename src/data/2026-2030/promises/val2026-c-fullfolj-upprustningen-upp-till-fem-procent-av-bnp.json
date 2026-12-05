@@ -9,7 +9,9 @@
     "quote": "Upprustningen måste fullföljas upp till fem procent av BNP"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

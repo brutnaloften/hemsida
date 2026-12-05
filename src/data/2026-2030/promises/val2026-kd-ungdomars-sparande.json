@@ -9,7 +9,9 @@
     "quote": "Gör speciella insatser för att gynna ungdomars sparande"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

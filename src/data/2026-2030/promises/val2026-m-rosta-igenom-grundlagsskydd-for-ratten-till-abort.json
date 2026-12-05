@@ -9,7 +9,9 @@
     "quote": "Rösta igenom förslaget om att grundlagsskydda rätten till abort"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

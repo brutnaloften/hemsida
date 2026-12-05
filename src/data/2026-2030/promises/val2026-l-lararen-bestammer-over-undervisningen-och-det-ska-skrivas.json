@@ -9,7 +9,9 @@
     "quote": "över undervisningen bestämmer läraren, och det vill vi tydligt skriva in i skollagen"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

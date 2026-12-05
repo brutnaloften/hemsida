@@ -9,7 +9,9 @@
     "quote": "Sverigedemokraterna går till val på att förverkliga vanligt folks drömmar om ett eget hem"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "vague",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

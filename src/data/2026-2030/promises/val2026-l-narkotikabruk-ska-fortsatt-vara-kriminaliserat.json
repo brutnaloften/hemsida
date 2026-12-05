@@ -9,7 +9,9 @@
     "quote": "vi vill att narkotikabruk fortsatt ska vara kriminaliserat"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

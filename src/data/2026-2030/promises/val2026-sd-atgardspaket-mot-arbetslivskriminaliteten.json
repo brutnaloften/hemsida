@@ -9,7 +9,9 @@
     "quote": "Sverigedemokraterna föreslår ett åtgärdspaket där vi en gång för alla gör upp med den omfattande arbetslivskriminaliteten"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

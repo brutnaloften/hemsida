@@ -9,7 +9,9 @@
     "quote": "tänker vi sätta stopp för den exploatering av människor som har brett ut sig när skuggsamhället har tillåtits växa"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

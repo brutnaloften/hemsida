@@ -9,7 +9,9 @@
     "quote": "En ny tolktjänstlag behöver införas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

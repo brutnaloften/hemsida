@@ -9,7 +9,9 @@
     "quote": "Skärpa vårdgarantin så att första besöket respektive operation eller annan behandling inom specialistvården ges inom loppet av 30 dagar"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

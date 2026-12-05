@@ -9,7 +9,9 @@
     "quote": "Förbjuda uranbrytning och brytning i alunskiffer"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "NU",

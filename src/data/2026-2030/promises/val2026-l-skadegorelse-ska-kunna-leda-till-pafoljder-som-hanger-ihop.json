@@ -9,7 +9,9 @@
     "quote": "Skadegörelse ska kunna leda till påföljder som hänger ihop med det eleven gjort, som att städa upp eller måla om"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

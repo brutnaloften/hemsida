@@ -9,7 +9,9 @@
     "quote": "Inför offentligt finansierade IVF-behandlingar även för dem som redan har ett barn"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

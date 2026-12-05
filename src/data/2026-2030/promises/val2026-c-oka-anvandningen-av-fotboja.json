@@ -9,7 +9,9 @@
     "quote": "Elektronisk intensivövervakning ska användas mer som en del av påföljder och skyddsåtgärder"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

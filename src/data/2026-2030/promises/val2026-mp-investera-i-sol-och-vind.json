@@ -9,7 +9,9 @@
     "quote": "Investera i förnybar energi som sol och vind"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "budget",
   "area": "Energi",
   "committee": "NU",

@@ -9,7 +9,9 @@
     "quote": "Alla som söker akut vård för psykisk ohälsa ska följas upp"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

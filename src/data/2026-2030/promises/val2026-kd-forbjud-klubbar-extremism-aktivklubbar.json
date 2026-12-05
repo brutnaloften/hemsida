@@ -9,7 +9,9 @@
     "quote": "Förbjud klubbar med kopplingar till extremism, exempelvis så kallade aktivklubbar"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

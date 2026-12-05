@@ -9,7 +9,9 @@
     "quote": "låt kommunerna avgöra vilka områden som är skyddsvärda och var det får byggas"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

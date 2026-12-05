@@ -9,7 +9,9 @@
     "quote": "Reglerna för arbetskraftsinvandring ska reformeras så att fler med rätt kompetens kan arbeta i välfärden och näringslivet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

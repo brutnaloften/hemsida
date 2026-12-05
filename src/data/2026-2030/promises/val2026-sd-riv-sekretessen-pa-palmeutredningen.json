@@ -9,7 +9,9 @@
     "quote": "Riv sekretessen på Palmeutredningen"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "other_action",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

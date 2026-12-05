@@ -9,7 +9,9 @@
     "quote": "Låt praktiska ämnen som idrott och slöjd vara just praktiska"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

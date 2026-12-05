@@ -9,7 +9,9 @@
     "quote": "Stoppa de rödgrönas planer på att bygga nya miljonprogram i grön- och villaområden"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

@@ -9,7 +9,9 @@
     "quote": "Ge Teracom ett nationellt uppdrag att säkerställa bredbandsinfrastrukturen"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "other_action",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

@@ -9,7 +9,9 @@
     "quote": "sexualbrott mot barn ska kunna utredas och straffas oavsett hur lång tid som har gått"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

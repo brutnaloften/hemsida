@@ -9,7 +9,9 @@
     "quote": "fler skolutbyten redan i högstadiet"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

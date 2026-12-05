@@ -9,7 +9,9 @@
     "quote": "utöka möjligheterna att skydda hundar och tamdjur mot angrepp från varg"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

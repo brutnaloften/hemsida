@@ -9,7 +9,9 @@
     "quote": "Obligatorisk överlämning behöver säkerställas inför skolstart"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

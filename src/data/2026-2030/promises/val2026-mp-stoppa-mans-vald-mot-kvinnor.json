@@ -9,7 +9,9 @@
     "quote": "Stoppa mäns våld mot kvinnor, våld i nära relationer och hedersrelaterat våld och förtryck: Förövare ska stoppas, stödet till brottsoffer stärkas och idéburna skyddade boenden värnas"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Familj och jämställdhet",
   "committee": "JuU",

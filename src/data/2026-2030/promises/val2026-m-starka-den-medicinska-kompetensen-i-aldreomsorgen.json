@@ -9,7 +9,9 @@
     "quote": "Fortsätta stärka den medicinska kompetensen i äldreomsorgen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

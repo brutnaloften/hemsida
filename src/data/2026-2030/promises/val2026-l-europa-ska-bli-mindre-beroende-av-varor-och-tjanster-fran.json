@@ -9,7 +9,9 @@
     "quote": "Europa måste bli mindre beroende av varor och tjänster från auktoritärt styrda stater"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

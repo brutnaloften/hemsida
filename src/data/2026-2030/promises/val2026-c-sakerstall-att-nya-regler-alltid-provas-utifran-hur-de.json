@@ -9,7 +9,9 @@
     "quote": "säkerställ att nya regler alltid prövas utifrån hur de påverkar företag i landsbygder"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Landsbygd och regional utveckling",
   "committee": "NU",

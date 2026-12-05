@@ -9,7 +9,9 @@
     "quote": "Skolan och socialtjänsten ska arbeta tätare tillsammans för att tidigt nå unga i riskzon"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

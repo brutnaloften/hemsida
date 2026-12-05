@@ -9,7 +9,9 @@
     "quote": "Ett restriktionsområde för förövaren bör införas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

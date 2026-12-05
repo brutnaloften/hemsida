@@ -9,7 +9,9 @@
     "quote": "friluftslivet bättre villkor, med ökat stöd till ledarledd verksamhet, särskilt för barn"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

@@ -9,7 +9,9 @@
     "quote": "Vi vill öka inbetalningarna till pensionssystemet"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

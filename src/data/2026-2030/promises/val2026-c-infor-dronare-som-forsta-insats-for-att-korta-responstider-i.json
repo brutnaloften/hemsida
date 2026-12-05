@@ -9,7 +9,9 @@
     "quote": "Inför drönare som första insats för att korta responstider och öka tryggheten i glesbygd"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

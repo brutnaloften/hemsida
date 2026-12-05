@@ -9,7 +9,9 @@
     "quote": "Hela Sverige ska växa. Öka vår produktion i jordbruket, skogen, gruvorna och tech- och tjänstebolagen"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Näringsliv och företagande",
   "committee": "NU",

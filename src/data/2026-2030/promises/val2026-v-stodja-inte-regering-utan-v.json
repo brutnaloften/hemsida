@@ -9,7 +9,9 @@
     "quote": "vi inte kommer att stödja eller släppa fram en regering som vi inte ingår i"
   },
   "parties": ["V"],
-  "roles": {},
+  "roles": {
+    "V": "opposition"
+  },
   "type": "other_action",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

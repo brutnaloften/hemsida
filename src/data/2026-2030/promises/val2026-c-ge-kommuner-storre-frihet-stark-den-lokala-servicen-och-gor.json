@@ -9,7 +9,9 @@
     "quote": "Ge kommuner större frihet, stärk den lokala servicen och gör det enklare att driva företag, bygga och bo i hela landet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Landsbygd och regional utveckling",
   "committee": "NU",

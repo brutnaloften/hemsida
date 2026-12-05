@@ -9,7 +9,9 @@
     "quote": "Offentliga stöd och bidrag ska inte gå till kriminella eller antidemokratiska aktörer"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

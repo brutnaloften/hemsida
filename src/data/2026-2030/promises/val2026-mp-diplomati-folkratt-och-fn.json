@@ -9,7 +9,9 @@
     "quote": "Främja diplomati, försvara folkrätten och stärka FN"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

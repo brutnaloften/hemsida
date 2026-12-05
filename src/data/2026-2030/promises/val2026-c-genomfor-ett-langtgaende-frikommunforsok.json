@@ -9,7 +9,9 @@
     "quote": "vill vi genomföra ett långtgående frikommunförsök"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

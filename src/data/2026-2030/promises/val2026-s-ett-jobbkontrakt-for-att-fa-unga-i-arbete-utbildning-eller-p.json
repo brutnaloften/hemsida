@@ -9,7 +9,9 @@
     "quote": "Vi vill se ett jobbkontrakt för att få unga i arbete, utbildning eller praktik inom 90 dagar"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Arbetsmarknad",
   "committee": "AU",

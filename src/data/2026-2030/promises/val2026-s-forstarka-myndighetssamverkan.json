@@ -9,7 +9,9 @@
     "quote": "Myndighetssamverkan förstärks"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Kriminalpolitik",
   "committee": "JuU",

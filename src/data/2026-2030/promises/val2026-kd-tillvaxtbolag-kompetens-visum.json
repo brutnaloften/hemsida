@@ -9,7 +9,9 @@
     "quote": "Säkerställ att tillväxtbolag kan attrahera kompetens internationellt, genom fungerande och snabba visumprocesser och fungerande regler för arbetskraftsinvandring"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Migration och integration",
   "committee": "SfU",

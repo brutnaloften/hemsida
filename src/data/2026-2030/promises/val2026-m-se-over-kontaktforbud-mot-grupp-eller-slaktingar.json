@@ -9,7 +9,9 @@
     "quote": "Se över om kontaktförbud ska kunna meddelas mot en grupp av personer eller släktningar vid exempelvis hedersrelaterad brottslighet"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "inquiry",
   "area": "Kriminalpolitik",
   "committee": "JuU",

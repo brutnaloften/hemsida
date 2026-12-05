@@ -9,7 +9,9 @@
     "quote": "det går att driva lokala apotek med farmaceut på distans"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

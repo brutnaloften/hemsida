@@ -9,7 +9,9 @@
     "quote": "Den som utsatts för vanvård ska ha rätt till upprättelse från staten"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Bryta segregationen: Rusta upp allmännyttans hyresrätter, bygg blandat och stärk tryggheten"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "budget",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

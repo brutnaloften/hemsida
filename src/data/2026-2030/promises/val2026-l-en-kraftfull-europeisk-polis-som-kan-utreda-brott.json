@@ -9,7 +9,9 @@
     "quote": "Sverige ska gå i spetsen för att det blir verklighet: en kraftfull europeisk polis som kan utreda brott"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

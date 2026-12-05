@@ -9,7 +9,9 @@
     "quote": "lagstadga om tidsgränser för att hantera ansökningar"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

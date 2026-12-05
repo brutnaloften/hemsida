@@ -9,7 +9,9 @@
     "quote": "Polisen ska kunna agera på samma sätt på nätet som de kan agera på ett torg – ge dem verktyg att i realtid agera mot exempelvis värvning av minderåriga och mordbeställningar"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

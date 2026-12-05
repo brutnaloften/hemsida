@@ -9,7 +9,9 @@
     "quote": "Att fler småhus ska vara bygglovsbefriade"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

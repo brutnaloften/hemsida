@@ -9,7 +9,9 @@
     "quote": "använda fotboja på barn över 13 år som riskerar att dras in i gängkriminalitet"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

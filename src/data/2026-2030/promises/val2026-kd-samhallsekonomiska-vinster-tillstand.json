@@ -9,7 +9,9 @@
     "quote": "Väg in samhällsekonomiska vinster i tillståndsprocesser"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

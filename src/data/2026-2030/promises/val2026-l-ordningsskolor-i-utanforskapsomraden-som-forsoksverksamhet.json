@@ -9,7 +9,9 @@
     "quote": "Vi vill införa försöksverksamhet med särskilda ordningsskolor där lärare och skolpersonal har fullt mandat att agera mot ordningsproblem"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

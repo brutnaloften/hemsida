@@ -9,7 +9,9 @@
     "quote": "Familjepolitiken förbättras för regnbågsfamiljer och transpersoners rättigheter försvaras och stärks"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Familj och jämställdhet",
   "committee": "CU",

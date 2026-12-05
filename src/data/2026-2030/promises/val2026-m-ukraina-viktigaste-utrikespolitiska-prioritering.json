@@ -9,7 +9,9 @@
     "quote": "stödet till Ukraina ska vara Sveriges viktigaste utrikespolitiska prioritering och fortsätta även efter en eventuell fred"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

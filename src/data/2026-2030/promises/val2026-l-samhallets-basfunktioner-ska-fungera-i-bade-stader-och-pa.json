@@ -9,7 +9,9 @@
     "quote": "behöver stat och kommuner lägga betydligt mer kraft på att polis, sjukvård, mobiltäckning, postgång, vägar, vägbelysning, järnvägar och kollektivtrafik fungerar i både städer och på landsbygden"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Landsbygd och regional utveckling",
   "committee": "NU",

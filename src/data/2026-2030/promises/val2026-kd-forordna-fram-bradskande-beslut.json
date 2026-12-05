@@ -9,7 +9,9 @@
     "quote": "Möjliggör för regeringen att förordna fram beslut som brådskar för att säkra omställningen och öka Sveriges oberoende och beredskap"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

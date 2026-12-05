@@ -9,7 +9,9 @@
     "quote": "Stärk Nordens och Östersjöländernas röst inom EU genom tätare samordning och gemensamma positioner"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

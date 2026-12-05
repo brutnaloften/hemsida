@@ -9,7 +9,9 @@
     "quote": "Avskaffa den övre åldersgränsen för bröstcancerscreening"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

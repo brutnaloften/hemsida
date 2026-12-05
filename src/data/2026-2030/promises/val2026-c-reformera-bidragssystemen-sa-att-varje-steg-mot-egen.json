@@ -9,7 +9,9 @@
     "quote": "själva systemen förändras så att varje steg mot egen försörjning automatiskt och enkelt lönar sig"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

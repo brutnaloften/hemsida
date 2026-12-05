@@ -9,7 +9,9 @@
     "quote": "Begränsa rätten till offentligt finansierad tolk som huvudregel till tre år efter beviljat uppehållstillstånd"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

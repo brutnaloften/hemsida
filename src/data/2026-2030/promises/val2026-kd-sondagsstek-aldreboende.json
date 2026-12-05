@@ -9,7 +9,9 @@
     "quote": "Söndagsstek med ett glas vin på äldreboendet om så önskas"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

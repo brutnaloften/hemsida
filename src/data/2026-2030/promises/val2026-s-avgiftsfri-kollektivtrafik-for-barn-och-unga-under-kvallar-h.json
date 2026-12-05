@@ -9,7 +9,9 @@
     "quote": "avgiftsfri kollektivtrafik för barn och unga under kvällar, helger och lov"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "budget",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

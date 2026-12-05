@@ -9,7 +9,9 @@
     "quote": "stärka lagen så att alla invånare kan lista sig på fasta läkare"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

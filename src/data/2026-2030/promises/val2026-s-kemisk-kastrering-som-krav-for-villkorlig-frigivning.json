@@ -9,7 +9,9 @@
     "quote": "Kemisk kastrering ska ges som krav för villkorlig frigivning"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

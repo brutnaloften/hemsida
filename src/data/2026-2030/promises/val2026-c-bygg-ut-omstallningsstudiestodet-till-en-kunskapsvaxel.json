@@ -9,7 +9,9 @@
     "quote": "Bygg ut och utveckla omställningsstudiestödet till en Kunskapsväxel"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

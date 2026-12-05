@@ -9,7 +9,9 @@
     "quote": "stegvis göra förbättra tandvårdsförsäkringen så att kostnaderna blir rimligare"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

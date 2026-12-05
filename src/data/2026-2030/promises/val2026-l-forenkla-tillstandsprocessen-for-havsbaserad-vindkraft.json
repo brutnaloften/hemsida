@@ -9,7 +9,9 @@
     "quote": "förenkla tillståndsprocessen för havsbaserad vindkraft"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Energi",
   "committee": "NU",

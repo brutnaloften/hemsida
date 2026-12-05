@@ -9,7 +9,9 @@
     "quote": "Vi vill flytta ut trålgränsen permanent"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

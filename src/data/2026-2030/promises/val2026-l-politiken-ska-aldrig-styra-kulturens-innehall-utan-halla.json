@@ -9,7 +9,9 @@
     "quote": "Därför ska politiken aldrig styra innehållet, utan hålla armlängds avstånd så att kulturen kan vara fri, djärv och utmanande"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

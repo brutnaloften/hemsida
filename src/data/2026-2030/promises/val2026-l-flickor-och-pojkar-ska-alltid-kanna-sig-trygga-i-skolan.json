@@ -9,7 +9,9 @@
     "quote": "Flickor och pojkar ska alltid känna sig trygga i skolan"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

@@ -9,7 +9,9 @@
     "quote": "Placeringar ska vara säkra och fria från våld och övergrepp, med stopp för fortsatt gängkontakt"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

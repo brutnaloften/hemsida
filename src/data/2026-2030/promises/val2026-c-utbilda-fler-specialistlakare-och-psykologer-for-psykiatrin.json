@@ -9,7 +9,9 @@
     "quote": "Fler specialistläkare och psykologer ska utbildas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "rätt till två dagars betald ledighet vid skolrelaterade tillfällen"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

@@ -9,7 +9,9 @@
     "quote": "Mer resurser än vad som någonsin lagts tidigare behöver satsas på barns och ungas psykiska hälsa"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

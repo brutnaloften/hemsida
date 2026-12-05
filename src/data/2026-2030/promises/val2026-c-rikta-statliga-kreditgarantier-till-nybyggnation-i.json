@@ -9,7 +9,9 @@
     "quote": "Rikta statliga kreditgarantier för att underlätta för både företag och privatpersoner att få lån till nybyggnation i landsbygder"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

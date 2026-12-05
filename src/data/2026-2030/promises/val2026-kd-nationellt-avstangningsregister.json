@@ -9,7 +9,9 @@
     "quote": "Inrätta ett nationellt avstängningsregister för personal inom vård, skola och omsorg"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

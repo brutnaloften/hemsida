@@ -9,7 +9,9 @@
     "quote": "vill vi förstärka industriklivet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Energi",
   "committee": "NU",

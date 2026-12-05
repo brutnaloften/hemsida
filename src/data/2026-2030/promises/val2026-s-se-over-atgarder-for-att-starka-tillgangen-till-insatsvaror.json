@@ -9,7 +9,9 @@
     "quote": "se över åtgärder för att stärka tillgången till insatsvaror"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "inquiry",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

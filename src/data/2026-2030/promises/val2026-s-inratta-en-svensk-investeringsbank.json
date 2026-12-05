@@ -9,7 +9,9 @@
     "quote": "inrätta en svensk investeringsbank"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Näringsliv och företagande",
   "committee": "NU",

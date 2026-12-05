@@ -9,7 +9,9 @@
     "quote": "Bygga ut laddinfrastrukturen i hela Sverige så att fler väljer elbil"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

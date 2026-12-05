@@ -9,7 +9,9 @@
     "quote": "Skolor som systematiskt anställer obehöriga lärare ska betala kännbara straffavgifter"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

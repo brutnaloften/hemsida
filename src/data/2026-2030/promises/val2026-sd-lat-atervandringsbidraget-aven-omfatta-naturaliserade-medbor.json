@@ -9,7 +9,9 @@
     "quote": "Sverigedemokraterna vill dock att återvandringsbidraget utökas ytterligare till att även"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

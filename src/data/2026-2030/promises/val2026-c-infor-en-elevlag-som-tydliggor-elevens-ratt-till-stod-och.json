@@ -9,7 +9,9 @@
     "quote": "Med en elevlag som tydliggör elevens rätt till stöd och trygghet"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

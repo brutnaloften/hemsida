@@ -9,7 +9,9 @@
     "quote": "Arbetsgivaravgifterna ska automatiskt tas bort för växande småföretag med upp till tio anställda"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

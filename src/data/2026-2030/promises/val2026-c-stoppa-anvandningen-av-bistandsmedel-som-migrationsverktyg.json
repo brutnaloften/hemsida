@@ -9,7 +9,9 @@
     "quote": "Stoppa användningen av biståndsmedel som migrationsverktyg"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

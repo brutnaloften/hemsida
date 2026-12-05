@@ -9,7 +9,9 @@
     "quote": "Myndigheter ska få i uppdrag och resurser att införa AI i stor skala"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

@@ -9,7 +9,9 @@
     "quote": "Äldre ska få bättre stöd i att använda digitala tjänster som 1177"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "ska finansieringen inte höja skattetrycket och därmed vara i linje med det skattehöjarstopp på arbete och sparande"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "outcome",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

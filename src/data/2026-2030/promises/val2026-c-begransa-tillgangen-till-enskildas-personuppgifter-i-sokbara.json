@@ -9,7 +9,9 @@
     "quote": "enskildas personuppgifter i sökbara databaser begränsas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

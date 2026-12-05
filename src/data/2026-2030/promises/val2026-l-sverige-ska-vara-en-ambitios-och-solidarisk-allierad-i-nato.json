@@ -9,7 +9,9 @@
     "quote": "Sverige ska vara en ambitiös och solidarisk allierad i Nato, som tar ansvar för vår egen och andras säkerhet"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

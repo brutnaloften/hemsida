@@ -9,7 +9,9 @@
     "quote": "Ge tillbaka pengar till hushållen genom en grön återbäring och låta de största utsläpparna betala"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "SkU",

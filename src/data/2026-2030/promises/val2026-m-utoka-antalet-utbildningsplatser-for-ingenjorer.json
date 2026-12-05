@@ -9,7 +9,9 @@
     "quote": "Utöka antalet utbildningsplatser för ingenjörer"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "budget",
   "area": "Skola och utbildning",
   "committee": "UbU",

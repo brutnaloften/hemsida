@@ -9,7 +9,9 @@
     "quote": "sänk skatten för landets hushåll"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

@@ -9,7 +9,9 @@
     "quote": "Vi vill införa ett investeringsstöd för hyresrätter"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "budget",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

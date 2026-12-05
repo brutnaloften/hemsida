@@ -9,7 +9,9 @@
     "quote": "Stärka skyddet av elkablar, datakablar och annan samhällsviktig infrastruktur i Östersjön"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

@@ -9,7 +9,9 @@
     "quote": "Stärka polisens arbete mot mängdbrott som drabbar människor i vardagen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Kriminalpolitik",
   "committee": "JuU",

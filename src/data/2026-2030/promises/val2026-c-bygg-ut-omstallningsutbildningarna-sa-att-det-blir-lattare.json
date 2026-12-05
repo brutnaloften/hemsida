@@ -9,7 +9,9 @@
     "quote": "Bygg ut omställningsutbildningarna så att det blir lättare att byta jobb inom välfärden"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

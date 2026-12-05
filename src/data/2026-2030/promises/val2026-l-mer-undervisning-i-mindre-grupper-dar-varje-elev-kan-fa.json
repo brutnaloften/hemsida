@@ -9,7 +9,9 @@
     "quote": "mer undervisning i mindre grupper där varje elev kan få stöd utifrån sina behov"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

@@ -9,7 +9,9 @@
     "quote": "Se över straffen för brott i nära relation"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "inquiry",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "stärk stödet till enskilda vägar"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

@@ -9,7 +9,9 @@
     "quote": "Vi vill att EU utvecklar en försvarsunion"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

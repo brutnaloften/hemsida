@@ -9,7 +9,9 @@
     "quote": "Avveckla Statens institutionsstyrelse (SiS) och bygga upp en ny myndighet"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

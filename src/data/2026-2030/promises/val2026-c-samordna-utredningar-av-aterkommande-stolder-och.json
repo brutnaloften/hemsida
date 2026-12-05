@@ -9,7 +9,9 @@
     "quote": "Samordna utredningar av återkommande stölder och skadegörelse"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

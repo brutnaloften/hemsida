@@ -9,7 +9,9 @@
     "quote": "Vi vill se en jobbtrappa för självförsörjning"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

@@ -9,7 +9,9 @@
     "quote": "Långsiktiga avtal behövs med försvarsindustrin för leveransprioritet, uppskalning och beredskap i krig"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

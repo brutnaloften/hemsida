@@ -9,7 +9,9 @@
     "quote": "Fler poliskontor och lokala polisnav ska etableras där staten idag är frånvarande"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "Säkra barn och ungas tillgång till idrott och friluftsliv med trygga ledare"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

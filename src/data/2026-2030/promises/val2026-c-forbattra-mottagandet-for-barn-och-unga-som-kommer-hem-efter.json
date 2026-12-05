@@ -9,7 +9,9 @@
     "quote": "Förbättra mottagandet för de som kommer hem"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Ett nationellt ledarskapsprogram inom vård och omsorg"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

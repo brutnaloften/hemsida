@@ -9,7 +9,9 @@
     "quote": "behöver vi mer kärnkraft som levererar stora mängder el dygnet runt, oavsett väder"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Energi",
   "committee": "NU",

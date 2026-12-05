@@ -9,7 +9,9 @@
     "quote": "Yrkesgrupper som särskilt behöver ett lönelyft bör identifieras"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "inquiry",
   "area": "Arbetsmarknad",
   "committee": "AU",

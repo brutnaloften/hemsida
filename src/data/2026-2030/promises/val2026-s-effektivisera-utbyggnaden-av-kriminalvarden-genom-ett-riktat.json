@@ -9,7 +9,9 @@
     "quote": "Utbyggnaden av kriminalvården effektiviseras genom ett riktat samhällsuppdrag för utbyggnad i hela landet"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

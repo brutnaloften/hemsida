@@ -9,7 +9,9 @@
     "quote": "Energieffektivisera mer för att minska elförbrukningen och sänka elräkningarna"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "outcome",
   "area": "Energi",
   "committee": "NU",

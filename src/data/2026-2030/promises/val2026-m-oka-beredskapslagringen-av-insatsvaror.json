@@ -9,7 +9,9 @@
     "quote": "Öka beredskapslagringen av viktiga insatsvaror, bland annat drivmedel, medicinsk utrustning och livsmedel"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

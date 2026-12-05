@@ -9,7 +9,9 @@
     "quote": "Vi vill förbättra möjligheterna för SVT att kunna sända fler av de stora idrotts- och kulturevenemangen"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Kultur, medier och idrott",
   "committee": "KU",

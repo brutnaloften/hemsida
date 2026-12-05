@@ -9,7 +9,9 @@
     "quote": "fyra år till för att helt få bort det dödliga gängvåldet"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "outcome",
   "area": "Kriminalpolitik",
   "committee": "JuU",

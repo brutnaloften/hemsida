@@ -9,7 +9,9 @@
     "quote": "Reformera bullerlagstiftningen så att kultur, idrott och nöjesliv kan verka utan orimliga begränsningar"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

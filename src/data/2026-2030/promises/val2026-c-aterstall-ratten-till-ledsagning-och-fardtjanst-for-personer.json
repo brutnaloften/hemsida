@@ -9,7 +9,9 @@
     "quote": "Återställ rätten till ledsagning och färdtjänst för personer med synnedsättning"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

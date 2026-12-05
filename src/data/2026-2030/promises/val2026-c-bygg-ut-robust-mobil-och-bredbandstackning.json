@@ -9,7 +9,9 @@
     "quote": "Bygg ut robust mobil- och bredbandstäckning så att människor kan arbeta, driva företag och nå samhällsviktig service överallt"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

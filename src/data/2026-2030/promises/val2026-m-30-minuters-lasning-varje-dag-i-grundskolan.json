@@ -9,7 +9,9 @@
     "quote": "Ge läsning en starkare ställning i svensk skola genom att varje elev möts av 30 minuters läsning varje dag i hela grundskolan"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

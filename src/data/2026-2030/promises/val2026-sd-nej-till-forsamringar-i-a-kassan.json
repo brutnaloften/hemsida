@@ -9,7 +9,9 @@
     "quote": "Vi kommer inte att acceptera försämringar av a-kassan"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

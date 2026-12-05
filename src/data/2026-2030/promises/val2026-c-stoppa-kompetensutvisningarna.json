@@ -9,7 +9,9 @@
     "quote": "Stoppa de absurda kompetensutvisningarna"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

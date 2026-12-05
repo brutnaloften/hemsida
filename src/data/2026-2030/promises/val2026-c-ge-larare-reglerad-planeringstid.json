@@ -9,7 +9,9 @@
     "quote": "Ge lärare reglerad planeringstid"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

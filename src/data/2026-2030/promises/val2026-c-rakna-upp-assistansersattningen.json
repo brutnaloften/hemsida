@@ -9,7 +9,9 @@
     "quote": "en uppräkning av assistansersättningen"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

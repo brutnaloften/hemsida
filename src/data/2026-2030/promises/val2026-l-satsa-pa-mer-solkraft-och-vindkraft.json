@@ -9,7 +9,9 @@
     "quote": "satsa på mer solkraft och vindkraft"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Energi",
   "committee": "NU",

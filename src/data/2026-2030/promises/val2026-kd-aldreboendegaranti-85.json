@@ -9,7 +9,9 @@
     "quote": "Äldreboendegaranti för alla över 85 år"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Vi vill ändra reglerna så att aktivitetsstödet efter 300 dagar börjar på samma ersättningsnivå som gällde under de sista 100 dagarna med a-kassa"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",

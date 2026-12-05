@@ -9,7 +9,9 @@
     "quote": "slopa förmånsbeskattningen av kollektivtrafikkort"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

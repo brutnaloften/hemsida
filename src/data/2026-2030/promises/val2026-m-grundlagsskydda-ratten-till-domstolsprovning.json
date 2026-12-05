@@ -9,7 +9,9 @@
     "quote": "Grundlagsskydda rätten till domstolsprövning"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

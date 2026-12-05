@@ -9,7 +9,9 @@
     "quote": "Vi vill att skolor byggs och renoveras så att de är vackra, trygga och erbjuder välfungerande miljöer för undervisning"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

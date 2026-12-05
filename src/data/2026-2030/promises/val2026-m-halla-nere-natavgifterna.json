@@ -9,7 +9,9 @@
     "quote": "Hålla nere nätavgifterna och använda intäkterna från näten så att de gör nytta för hushåll och företag"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Energi",
   "committee": "NU",

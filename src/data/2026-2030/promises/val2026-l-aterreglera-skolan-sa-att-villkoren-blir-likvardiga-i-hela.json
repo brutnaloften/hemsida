@@ -9,7 +9,9 @@
     "quote": "återreglera skolan så att villkoren blir likvärdiga i hela landet"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

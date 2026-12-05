@@ -9,7 +9,9 @@
     "quote": "I förlängningen vill vi se att det endast är svenska och EU-medborgare som får rösta i svenska val"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "legislative",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

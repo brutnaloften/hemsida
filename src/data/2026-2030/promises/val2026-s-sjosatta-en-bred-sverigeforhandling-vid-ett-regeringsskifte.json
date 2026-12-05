@@ -9,7 +9,9 @@
     "quote": "Vid ett regeringsskifte ska en bred Sverigeförhandling sjösättas"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

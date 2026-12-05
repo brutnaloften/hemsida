@@ -9,7 +9,9 @@
     "quote": "Fortsätta öka antalet poliser"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "outcome",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "Stärka högkostnadsskyddet så att människor har råd med sina mediciner"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

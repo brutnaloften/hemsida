@@ -9,7 +9,9 @@
     "quote": "Se över möjligheten att erbjuda skyddspersoner en teknisk skyddsenhet"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "inquiry",
   "area": "Kriminalpolitik",
   "committee": "JuU",

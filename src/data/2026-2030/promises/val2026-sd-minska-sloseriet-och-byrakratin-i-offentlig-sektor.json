@@ -9,7 +9,9 @@
     "quote": "Sverigedemokraterna vill minska slöseriet och byråkratin i offentlig sektor"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

@@ -9,7 +9,9 @@
     "quote": "Fler unga kan flytta hemifrån: Satsa på billiga hyresrätter, studentbostäder och förmånliga startlån för förstagångsköpare"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "budget",
   "area": "Bostäder och samhällsbyggnad",
   "committee": "CU",

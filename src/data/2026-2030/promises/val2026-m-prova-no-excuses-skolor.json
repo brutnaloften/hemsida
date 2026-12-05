@@ -9,7 +9,9 @@
     "quote": "vill vi pröva så kallade No Excuses-skolor med höga förväntningar, tydliga regler och nolltolerans mot stök"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Skola och utbildning",
   "committee": "UbU",

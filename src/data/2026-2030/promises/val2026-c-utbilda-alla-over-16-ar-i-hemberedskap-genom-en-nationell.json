@@ -9,7 +9,9 @@
     "quote": "Utbilda alla över 16 år i hemberedskap genom en långsiktig nationell folkbildningssatsning tillsammans med civilsamhället"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

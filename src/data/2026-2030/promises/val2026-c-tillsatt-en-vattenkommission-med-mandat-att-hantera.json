@@ -9,7 +9,9 @@
     "quote": "En vattenkommission med mandat att hantera frågorna ska tillsättas"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Klimat och miljö",
   "committee": "MJU",

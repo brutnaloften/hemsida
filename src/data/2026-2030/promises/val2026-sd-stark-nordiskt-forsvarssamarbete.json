@@ -9,7 +9,9 @@
     "quote": "Sverigedemokraterna vill se ett stärkt nordiskt försvarssamarbete"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "vague",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

@@ -9,7 +9,9 @@
     "quote": "Stärka beredskapen och satsa på en mer robust livsmedelsförsörjning med mer svensk och ekologisk mat och minskat fossilberoende"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "outcome",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

@@ -9,7 +9,9 @@
     "quote": "med målet om oförändrat stöd på gårdsnivå"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

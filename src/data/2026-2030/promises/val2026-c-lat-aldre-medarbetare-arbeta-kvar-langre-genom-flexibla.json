@@ -9,7 +9,9 @@
     "quote": "Äldre medarbetare ska kunna arbeta kvar längre genom flexibla modeller för ersättning och pensionsavsättning"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "vague",
   "area": "Arbetsmarknad",
   "committee": "AU",

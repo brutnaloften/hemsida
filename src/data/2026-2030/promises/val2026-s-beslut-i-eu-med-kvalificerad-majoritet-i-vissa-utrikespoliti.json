@@ -9,7 +9,9 @@
     "quote": "Vi vill att beslut i EU ska kunna tas med kvalificerad majoritet i stället för enhällighet i vissa utrikespolitiska frågor"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

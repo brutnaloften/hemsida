@@ -9,7 +9,9 @@
     "quote": "Vård, skola och omsorg ska alltid göra utdrag ur belastnings- och misstankeregistren, både vid nyanställning och regelbundet för befintliga medarbetare"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "Inför en särskild modell för primärvård i landsbygder"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

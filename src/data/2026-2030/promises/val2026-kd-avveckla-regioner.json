@@ -9,7 +9,9 @@
     "quote": "avveckla därefter dagens 21 olika regioner"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

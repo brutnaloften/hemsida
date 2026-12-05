@@ -9,7 +9,9 @@
     "quote": "Ett nationellt introduktionsstöd ska göra det enklare för arbetsgivare att ta emot unga"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Arbetsmarknad",
   "committee": "AU",

@@ -9,7 +9,9 @@
     "quote": "Öka jakten på skarv och gråsäl för att skydda kustmiljön"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "other_action",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

@@ -9,7 +9,9 @@
     "quote": "Rusta upp och bygga ut järnvägen så att tågen går i tid"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "budget",
   "area": "Infrastruktur och transporter",
   "committee": "TU",

@@ -9,7 +9,9 @@
     "quote": "Hushållen ska skyddas mot prischocker"
   },
   "parties": ["V"],
-  "roles": {},
+  "roles": {
+    "V": "opposition"
+  },
   "type": "vague",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

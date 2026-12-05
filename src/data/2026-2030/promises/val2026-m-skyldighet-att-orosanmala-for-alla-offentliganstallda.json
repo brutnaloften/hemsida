@@ -9,7 +9,9 @@
     "quote": "Införa skyldighet att orosanmäla för alla offentliganställda vid misstanke om att barn far illa"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

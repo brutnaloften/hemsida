@@ -9,7 +9,9 @@
     "quote": "Genomför en nationell satsning för att korta köerna och säkerställa att förebyggande hiv-medicin (så kallad pre-exponeringsprofylax eller PrEP) finns tillgänglig oavsett var i Sverige man bor"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

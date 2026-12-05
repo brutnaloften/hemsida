@@ -9,7 +9,9 @@
     "quote": "Vi vill därför införa en särskild lagstiftning för gängkriminella och personer med nära koppling till kriminella nätverk"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "Vi vill ha en teknikneutral energiöverenskommelse"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Energi",
   "committee": "NU",

@@ -9,7 +9,9 @@
     "quote": "Kommunalt stöd ska säkerställas upp till 25 års ålder"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Utreda ett snabbspår till svenskt medborgarskap för den som arbetar, är välintegrerad och gör rätt för sig"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "inquiry",
   "area": "Migration och integration",
   "committee": "SfU",

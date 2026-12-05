@@ -9,7 +9,9 @@
     "quote": "Bygga ett starkt totalförsvar och ett robust samhälle som står emot både klimatförändringar, kriser och i värsta fall krig"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

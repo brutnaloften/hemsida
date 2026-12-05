@@ -9,7 +9,9 @@
     "quote": "Ge public service-bolagen ett tydligare lagstadgat formkrav för saklighet och opartiskhet i syfte att upprätthålla förtroendet"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Kultur, medier och idrott",
   "committee": "KU",

@@ -9,7 +9,9 @@
     "quote": "Satsa på matematik"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "vague",
   "area": "Skola och utbildning",
   "committee": "UbU",

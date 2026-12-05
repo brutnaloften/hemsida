@@ -70,7 +70,7 @@ Notes:
 
 ## Swapping the pilot party
 
-Everything party-specific comes from the source file: add `src/data/sources/valmanifest-2022-<party>.json` (one party), then run the same steps with `--source valmanifest-2022-<party>`. No code changes. A new term needs a `TERM_ROLES` entry in `manifesto-extract.ts`; `'pending'` (as for `2026-2030` until a government exists, matching `rolesPending: true` in its `term.json`) gives promises no roles instead of a guess.
+Everything party-specific comes from the source file: add `src/data/sources/valmanifest-2022-<party>.json` (one party), then run the same steps with `--source valmanifest-2022-<party>`. No code changes. A new term needs a `TERM_ROLES` entry in `manifesto-extract.ts`; `'pending'` (as `2026-2030` was until its government formed, matching `rolesPending: true` in its `term.json`) gives promises no roles instead of a guess, until it is replaced with a real table once the government exists.
 
 ## Not covered here
 

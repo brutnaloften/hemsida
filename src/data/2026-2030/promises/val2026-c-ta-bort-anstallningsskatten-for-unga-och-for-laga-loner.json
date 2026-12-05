@@ -9,7 +9,9 @@
     "quote": "Ta bort anställningsskatten för unga och för låga löner"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

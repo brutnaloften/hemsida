@@ -9,7 +9,9 @@
     "quote": "Mer privat kapital ska lockas att investera i vårt land"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "vague",
   "area": "Näringsliv och företagande",
   "committee": "NU",

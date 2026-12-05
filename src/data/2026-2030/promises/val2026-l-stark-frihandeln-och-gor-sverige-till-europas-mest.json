@@ -9,7 +9,9 @@
     "quote": "Vi vill stärka frihandeln och göra Sverige till Europas mest attraktiva land för investeringar i framtidens tillväxtbranscher"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "vague",
   "area": "Näringsliv och företagande",
   "committee": "NU",

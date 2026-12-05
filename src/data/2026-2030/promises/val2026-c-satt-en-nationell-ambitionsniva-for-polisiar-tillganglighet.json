@@ -9,7 +9,9 @@
     "quote": "En tydlig nationell ambitionsnivå ska sättas för polisiär tillgänglighet nära medborgarna i alla landets 290 kommuner"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

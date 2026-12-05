@@ -9,7 +9,9 @@
     "quote": "Genom en nationell strategi för egenvård"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

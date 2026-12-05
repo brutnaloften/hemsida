@@ -9,7 +9,9 @@
     "quote": "öka tryggheten vid sjukdom och funktionsnedsättning"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",

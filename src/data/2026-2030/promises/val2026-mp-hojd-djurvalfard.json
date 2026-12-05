@@ -9,7 +9,9 @@
     "quote": "Höja djurvälfärden: mindre trängsel, mer utevistelse och bättre villkor i djurhållningen"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

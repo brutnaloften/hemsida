@@ -9,7 +9,9 @@
     "quote": "Blockera män, som finns i polisens misstanke- eller belastningsregister för brott mot kvinnor, från möjligheten att ta hit en partner via anhöriginvandringen"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Migration och integration",
   "committee": "SfU",

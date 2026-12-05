@@ -9,7 +9,9 @@
     "quote": "Motverka ensamhet och ge äldre ett liv med gemenskap och livskvalitet"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",

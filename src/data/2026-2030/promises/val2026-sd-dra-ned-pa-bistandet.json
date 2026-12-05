@@ -9,7 +9,9 @@
     "quote": "Bland annat genom att dra ned på biståndet"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "budget",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

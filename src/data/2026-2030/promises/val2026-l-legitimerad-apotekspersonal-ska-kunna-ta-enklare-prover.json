@@ -9,7 +9,9 @@
     "quote": "ta enklare prover och göra hälsoundersökningar"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

@@ -9,7 +9,9 @@
     "quote": "Sverige och EU ska fortsätta trappa upp sitt bistånd till Ukraina med vapen och ekonomiskt stöd ända till den siste ryske soldaten har lämnat"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

@@ -9,7 +9,9 @@
     "quote": "införa dubbla straff för grova kvinnofridsbrott"
   },
   "parties": ["M"],
-  "roles": {},
+  "roles": {
+    "M": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

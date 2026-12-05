@@ -9,7 +9,9 @@
     "quote": "Funktionsnedsättning ska läggas till som grund för hatbrott"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

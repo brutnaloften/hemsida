@@ -9,7 +9,9 @@
     "quote": "Avverkningar under 2 ha ska kunna göras utan avverkningsanmälan"
   },
   "parties": ["SD"],
-  "roles": {},
+  "roles": {
+    "SD": "opposition"
+  },
   "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",

@@ -9,7 +9,9 @@
     "quote": "närvaro ska vara ett krav för att få bidrag"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

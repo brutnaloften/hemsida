@@ -9,7 +9,9 @@
     "quote": "Skydda äldre från bedrägerier genom att öka kraven på bankerna"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "FiU",

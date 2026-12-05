@@ -9,7 +9,9 @@
     "quote": "vill vi se ett bibliotekslyft som säkrar tillgången till litteratur och samlingsplatser, oavsett var du bor"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "budget",
   "area": "Kultur, medier och idrott",
   "committee": "KrU",

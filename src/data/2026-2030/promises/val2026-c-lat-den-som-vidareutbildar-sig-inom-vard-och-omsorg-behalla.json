@@ -9,7 +9,9 @@
     "quote": "låt den som vidareutbildar sig inom vård och omsorg behålla hela sin lön under studietiden"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "budget",
   "area": "Skola och utbildning",
   "committee": "UbU",

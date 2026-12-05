@@ -9,7 +9,9 @@
     "quote": "Skydda vårt dricksvatten och stärka samhällets förmåga att klara torka och vattenbrist"
   },
   "parties": ["MP"],
-  "roles": {},
+  "roles": {
+    "MP": "opposition"
+  },
   "type": "vague",
   "area": "Klimat och miljö",
   "committee": "MJU",

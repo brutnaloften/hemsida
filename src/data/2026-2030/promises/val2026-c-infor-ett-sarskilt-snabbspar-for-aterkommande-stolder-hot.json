@@ -9,7 +9,9 @@
     "quote": "Inför ett särskilt snabbspår för återkommande stölder, hot, bedrägerier och utpressning mot småföretagare och lokala verksamheter"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Kriminalpolitik",
   "committee": "JuU",

@@ -9,7 +9,9 @@
     "quote": "Brotten ska bekämpas"
   },
   "parties": ["V"],
-  "roles": {},
+  "roles": {
+    "V": "opposition"
+  },
   "type": "vague",
   "area": "Kriminalpolitik",
   "committee": "JuU",

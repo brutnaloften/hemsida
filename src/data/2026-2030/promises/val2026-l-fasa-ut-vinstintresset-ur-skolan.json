@@ -9,7 +9,9 @@
     "quote": "vill vi fasa ut vinstintresset ur skolan"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

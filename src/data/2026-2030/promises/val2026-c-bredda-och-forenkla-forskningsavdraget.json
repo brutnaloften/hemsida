@@ -9,7 +9,9 @@
     "quote": "Bredda och förenkla forskningsavdraget"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",

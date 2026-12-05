@@ -9,7 +9,9 @@
     "quote": "ersättningsfonden ska täcka fjällnära skog"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Klimat och miljö",
   "committee": "MJU",

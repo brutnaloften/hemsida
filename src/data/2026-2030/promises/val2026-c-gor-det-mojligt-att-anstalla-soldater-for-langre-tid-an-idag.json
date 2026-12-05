@@ -9,7 +9,9 @@
     "quote": "Det ska vara möjligt att anställa soldater för längre tid än idag"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "legislative",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",

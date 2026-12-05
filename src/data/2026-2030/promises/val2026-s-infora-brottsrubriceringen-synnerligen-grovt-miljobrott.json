@@ -9,7 +9,9 @@
     "quote": "Vi vill införa brottsrubriceringen ”synnerligen grovt miljöbrott”"
   },
   "parties": ["S"],
-  "roles": {},
+  "roles": {
+    "S": "opposition"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",

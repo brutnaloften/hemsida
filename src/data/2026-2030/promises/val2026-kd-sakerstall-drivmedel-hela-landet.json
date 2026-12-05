@@ -9,7 +9,9 @@
     "quote": "Säkerställ tillgången till drivmedel i hela landet"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "vague",
   "area": "Energi",
   "committee": "NU",

@@ -9,7 +9,9 @@
     "quote": "Stärk patientens ställning genom att se över lagstiftningen för att slå fast rätten till vård i tid, information och delaktighet"
   },
   "parties": ["KD"],
-  "roles": {},
+  "roles": {
+    "KD": "government"
+  },
   "type": "inquiry",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

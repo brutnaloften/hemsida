@@ -9,7 +9,9 @@
     "quote": "ska alla ha rätt till riktigt bra läroböcker"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",

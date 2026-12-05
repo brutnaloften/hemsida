@@ -9,7 +9,9 @@
     "quote": "Sverige ska agera aktivt för att stärka legitimiteten hos internationella domstolar som ICC"
   },
   "parties": ["C"],
-  "roles": {},
+  "roles": {
+    "C": "government"
+  },
   "type": "other_action",
   "area": "Utrikes, bistånd och EU",
   "committee": "UU",

@@ -9,7 +9,9 @@
     "quote": "Du som föder ska ha friheten att själv välja kejsarsnitt"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",

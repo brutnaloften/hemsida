@@ -9,7 +9,9 @@
     "quote": "Vi vill också att EU sätter hårdare press på globala techjättar så att din integritet skyddas och dina personuppgifter inte hamnar i fel händer"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "other_action",
   "area": "Rättsstat och demokrati",
   "committee": "KU",

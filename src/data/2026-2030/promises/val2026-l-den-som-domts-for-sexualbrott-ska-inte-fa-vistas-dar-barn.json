@@ -9,7 +9,9 @@
     "quote": "vistas på platser där barn finns eller kunna komma i kontakt med nya offer på nätet"
   },
   "parties": ["L"],
-  "roles": {},
+  "roles": {
+    "L": "government"
+  },
   "type": "legislative",
   "area": "Kriminalpolitik",
   "committee": "JuU",
