@@ -9,6 +9,7 @@ import {
   githubOutputLines,
   interruptedOutcome,
   jobSummaryLines,
+  parsePrNumberFromGhPrCreateOutput,
   promiseIdsWithNewPropPairs,
   resolveMaxCostUsd,
   shouldHoldBackWatermark,
@@ -141,6 +142,25 @@ describe('githubOutputLines (hemsida-bss6.6)', () => {
 
   it('is exactly one key=value line for a single entry', () => {
     expect(githubOutputLines({ foo: 'bar' })).toBe('foo=bar\n');
+  });
+});
+
+describe('parsePrNumberFromGhPrCreateOutput (hemsida-bss6.6)', () => {
+  it('parses the PR number out of a real gh pr create URL', () => {
+    expect(
+      parsePrNumberFromGhPrCreateOutput('https://github.com/brutnaloften/hemsida/pull/338'),
+    ).toBe('338');
+  });
+
+  it('tolerates trailing whitespace/newlines', () => {
+    expect(
+      parsePrNumberFromGhPrCreateOutput('https://github.com/brutnaloften/hemsida/pull/42\n'),
+    ).toBe('42');
+  });
+
+  it('returns undefined for output with no /pull/<n> shape', () => {
+    expect(parsePrNumberFromGhPrCreateOutput('some unrelated output')).toBeUndefined();
+    expect(parsePrNumberFromGhPrCreateOutput('')).toBeUndefined();
   });
 });
 

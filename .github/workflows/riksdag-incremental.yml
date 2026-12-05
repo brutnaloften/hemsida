@@ -51,6 +51,13 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    # Narrower than the workflow-level `permissions:` above, which exists only as the ceiling the
+    # `review` job's own called workflow needs — this job itself (the model-driven pipeline) never
+    # touches an issue or dispatches a workflow, so its own token is capped back down to what it
+    # actually uses.
+    permissions:
+      contents: write
+      pull-requests: write
     # JEV_TOKEN and ANTHROPIC_API_KEY are set on this environment, not as repo-level secrets.
     environment: pipeline
     # Headroom over the pipeline step's own 85-minute timeout-minutes below, so the `if: always()`

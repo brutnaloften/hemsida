@@ -128,6 +128,7 @@ import {
   githubOutputLines,
   interruptedOutcome,
   jobSummaryLines,
+  parsePrNumberFromGhPrCreateOutput,
   promiseIdsWithNewPropPairs,
   shouldHoldBackWatermark,
   shouldOpenPr,
@@ -967,14 +968,14 @@ try {
       // back out below. The PR number is parsed from `gh pr create`'s own stdout, a URL ending in
       // `/pull/<n>` (never re-derived by re-querying `gh pr list`, which this run already paid the
       // round-trip for once above in step 1).
-      const prNumberMatch = /\/pull\/(\d+)\s*$/.exec(pr);
-      if (!prNumberMatch) {
+      const prNumber = parsePrNumberFromGhPrCreateOutput(pr);
+      if (!prNumber) {
         throw new Error(
           `riksdag-incremental: could not parse a PR number out of 'gh pr create' output: ${pr}`,
         );
       }
       writeGithubOutput({
-        pr_number: prNumberMatch[1]!,
+        pr_number: prNumber,
         head_sha: gitAt(root, 'rev-parse', 'HEAD'),
       });
     }

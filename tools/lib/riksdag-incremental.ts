@@ -370,6 +370,15 @@ export function githubOutputLines(values: Readonly<Record<string, string>>): str
   );
 }
 
+/**
+ * The PR number out of `gh pr create`'s own stdout — a URL ending in `/pull/<n>` — or `undefined`
+ * if that shape is not found. Pure and unit tested here so `tools/riksdag-incremental.ts` itself
+ * only has to call this and throw on `undefined`, never re-implement the regex inline untested.
+ */
+export function parsePrNumberFromGhPrCreateOutput(output: string): string | undefined {
+  return /\/pull\/(\d+)\s*$/.exec(output)?.[1];
+}
+
 export interface InterruptedOutcome {
   /**
    * `budget_exceeded` is 0 (a capped run is expected, not a CI failure); `incomplete`/`failed` are 1

@@ -116,7 +116,7 @@ describe('riksdag-review.yml', () => {
   it('merges with --match-head-commit, only when success(), outcome is merge and shadow is false', () => {
     const mergeStep = yaml.slice(
       yaml.indexOf('- name: Merge'),
-      yaml.indexOf('Dispatch deploy.yml'),
+      yaml.indexOf('- name: Dispatch deploy.yml'),
     );
     expect(mergeStep).toMatch(
       /gh pr merge "\$PR_NUMBER" --squash --delete-branch --match-head-commit/,
@@ -126,25 +126,81 @@ describe('riksdag-review.yml', () => {
     );
   });
 
-  it('dispatches deploy.yml after a successful merge made without RIKSDAG_PR_TOKEN', () => {
+  it('checks for a dedicated PR token via env (never secrets directly in an if:), and dispatches deploy.yml off that output after a successful merge', () => {
+    // `secrets` cannot be read directly in a step `if:` condition — GitHub Actions rejects the
+    // whole workflow file as invalid if it is. This asserts that constraint is actually respected:
+    // no `if:` line anywhere in the file touches `secrets.` at all.
+    const ifLines = [...yaml.matchAll(/^\s*if:\s*(.+)$/gm)].map((m) => m[1]!);
+    expect(ifLines.length).toBeGreaterThan(0);
+    for (const line of ifLines) {
+      expect(line).not.toMatch(/secrets\./);
+    }
+
+    const tokenCheckStep = yaml.slice(
+      yaml.indexOf('- name: Check for a dedicated PR token'),
+      yaml.indexOf('- name: Checkout PR head'),
+    );
+    expect(tokenCheckStep).toMatch(
+      /HAS_PR_TOKEN:\s*\$\{\{\s*secrets\.RIKSDAG_PR_TOKEN != ''\s*\}\}/,
+    );
+    expect(tokenCheckStep).toMatch(/has_pr_token=\$HAS_PR_TOKEN/);
+
     const dispatchStep = yaml.slice(
-      yaml.indexOf('Dispatch deploy.yml'),
+      yaml.indexOf('- name: Dispatch deploy.yml'),
       yaml.indexOf('- name: Escalate'),
     );
     expect(dispatchStep).toMatch(/gh workflow run deploy\.yml/);
     expect(dispatchStep).toMatch(/if:\s*steps\.merge\.outcome == 'success'/);
-    expect(dispatchStep).toMatch(/secrets\.RIKSDAG_PR_TOKEN == ''/);
+    expect(dispatchStep).toMatch(/steps\.pr_token\.outputs\.has_pr_token == 'false'/);
   });
 
-  it('escalation runs on failure() and on outcome escalate, labels the PR, opens/updates an issue, and exits non-zero', () => {
+  it('every env: expression using a status-check function would be invalid — asserts none exist', () => {
+    // Status-check functions (success(), failure(), cancelled(), always()) are only valid inside an
+    // `if:` condition; GitHub Actions does not process them anywhere else, including `env:`. Only
+    // actual `${{ ... }}` expression values are checked here, not comment lines that merely mention
+    // these function names in prose.
+    const envBlocks = [...yaml.matchAll(/env:\n((?:\s{10,}\S.*\n)+)/g)].map((m) => m[1]!);
+    expect(envBlocks.length).toBeGreaterThan(0);
+    for (const block of envBlocks) {
+      const valueLines = block
+        .split('\n')
+        .filter((line) => !line.trim().startsWith('#'))
+        .join('\n');
+      expect(valueLines).not.toMatch(/\b(success|failure|cancelled|always)\(\)/);
+    }
+  });
+
+  it('escalation runs on failure() and on outcome escalate, but only once the PR itself validated, labels the PR, opens/updates an issue, and exits non-zero', () => {
     const escalateStep = yaml.slice(yaml.lastIndexOf('- name: Escalate'));
     expect(escalateStep).toMatch(
-      /if:\s*failure\(\)\s*\|\|\s*steps\.outcome\.outputs\.action == 'escalate'/,
+      /if:\s*\(failure\(\)\s*\|\|\s*steps\.outcome\.outputs\.action == 'escalate'\)\s*&&\s*steps\.pr\.outcome == 'success'/,
     );
     expect(escalateStep).toMatch(/needs-human-review/);
     expect(escalateStep).toMatch(/riksdag-review-escalation/);
     expect(escalateStep).toMatch(/gh issue create|gh issue comment/);
     expect(escalateStep).toMatch(/exit 1/);
+  });
+
+  it('the Post review comment and Escalate steps both require the PR to have validated first', () => {
+    const commentStep = yaml.slice(
+      yaml.lastIndexOf('- name: Post review comment'),
+      yaml.indexOf('- name: Merge'),
+    );
+    expect(commentStep).toMatch(/if:\s*always\(\)\s*&&\s*steps\.pr\.outcome == 'success'/);
+  });
+
+  it('validates the PR from a single gh pr view snapshot: numeric pr_number, same-repo, base main', () => {
+    const validateStep = yaml.slice(
+      yaml.indexOf('- name: Validate the PR'),
+      yaml.indexOf('- name: Check for a dedicated PR token'),
+    );
+    expect(validateStep).toMatch(/\^\[0-9\]\+\$/); // numeric pr_number check
+    expect(validateStep).toMatch(/isCrossRepository/);
+    expect(validateStep).toMatch(/GH_REPO:\s*\$\{\{\s*github\.repository\s*\}\}/);
+    expect(validateStep).toMatch(/BASE_REF.*!=.*main|!= "main"/s);
+    // Exactly one `gh pr view` call for the whole validation snapshot (plus the --json flag listing
+    // every field it needs), never several separate calls that could see an inconsistent PR state.
+    expect([...validateStep.matchAll(/gh pr view/g)]).toHaveLength(1);
   });
 
   it('never merges on the escalation path (no gh pr merge in the Escalate step)', () => {
