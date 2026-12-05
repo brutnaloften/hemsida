@@ -8,9 +8,23 @@ const yamlPath = resolve(import.meta.dirname, '..', '.github/workflows/riksdag-i
 const yaml = readFileSync(yamlPath, 'utf8');
 
 describe('riksdag-incremental.yml', () => {
-  it('is workflow_dispatch only, with no schedule trigger', () => {
+  it('has both a weekly schedule trigger and workflow_dispatch', () => {
+    // hemsida-fzi.2: a weekly cron so the pipeline (and, with vars.DATA_REVIEW_AUTO_MERGE on,
+    // autonomous merge via the review job) runs without a human triggering it each time.
+    expect(yaml).toMatch(/^\s*schedule:\s*\n\s*- cron:\s*"0 5 \* \* 1"/m);
     expect(yaml).toMatch(/\bworkflow_dispatch:/);
-    expect(yaml).not.toMatch(/^\s*schedule:/m);
+  });
+
+  it('falls back to the 2026-2030 default term everywhere inputs.term is read', () => {
+    // The `inputs` context is empty on a schedule-triggered run (it's only populated for
+    // workflow_dispatch/workflow_call), so every read of inputs.term needs its own `||` fallback —
+    // relying on the workflow_dispatch input's own `default:` alone would silently pass an empty
+    // term (`--term ""`) to the pipeline on every scheduled run.
+    const termReads = [...yaml.matchAll(/\$\{\{\s*inputs\.term(?:\s*\|\|[^}]*)?\s*\}\}/g)];
+    expect(termReads.length).toBeGreaterThan(0);
+    for (const [m] of termReads) {
+      expect(m, `${m} should fall back to the default term`).toMatch(/\|\|\s*'2026-2030'/);
+    }
   });
 
   it('references secrets.ANTHROPIC_API_KEY, vars.JUDGE_MAX_COST_USD and BRUTNA_CI_API_BILLING', () => {
