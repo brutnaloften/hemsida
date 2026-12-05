@@ -418,13 +418,41 @@ export async function judgeOne(file: PreparedFile, opts: JudgeOneOptions): Promi
       instructions: opts.systemPrompt,
       context: file.context,
     });
-    opts.cache.put(key, toCacheEntry(result));
     const costUsd = result.cost_usd ?? estimate;
-    opts.budget.record(`review:${file.path}`, costUsd, estimate);
+    // `Budget.record` throws if `costUsd` lands far enough above `estimate` (a real cost that
+    // wildly overshot its own pre-send guess, code review on hemsida-rbfg.5 round 3): caught here
+    // rather than left to propagate, so one surprising invoice reverts/unjudges this one file
+    // instead of crashing every caller of `judgeOne` (both `runReview`'s own worker pool and
+    // `reviewCandidate`'s retry-loop caller). The cache write happens only once `record` has
+    // actually succeeded (code review round 4, M2): caching an overspent call before the budget
+    // accepted it would let a later run read it back as a free `cached` hit for a judgement whose
+    // real cost was never actually recorded against any ledger.
+    try {
+      opts.budget.record(`review:${file.path}`, costUsd, estimate);
+    } catch (budgetErr) {
+      return {
+        kind: 'unjudged',
+        reason: `budget_exceeded: ${budgetErr instanceof Error ? budgetErr.message : String(budgetErr)}`,
+      };
+    }
+    opts.cache.put(key, toCacheEntry(result));
     return { kind: 'judged', result, costUsd };
   } catch (err) {
     const costUsd = err instanceof FileJudgementError ? err.cost_usd : undefined;
-    if (costUsd !== undefined) opts.budget.record(`review:${file.path}`, costUsd, estimate);
+    if (costUsd !== undefined) {
+      try {
+        opts.budget.record(`review:${file.path}`, costUsd, estimate);
+      } catch (budgetErr) {
+        // The judge call itself failed AND the (known) cost it still billed could not be charged:
+        // report the budget failure, not the judge's own message — a caller tracking this ledger
+        // (e.g. `runRetries`) needs to know the ledger is effectively dead for every later file,
+        // which `reason === 'budget_exceeded'`-prefixed is exactly how it recognizes that case.
+        return {
+          kind: 'unjudged',
+          reason: `budget_exceeded: ${budgetErr instanceof Error ? budgetErr.message : String(budgetErr)}`,
+        };
+      }
+    }
     const message = err instanceof Error ? err.message : String(err);
     return { kind: 'unjudged', reason: message };
   }
@@ -501,7 +529,15 @@ async function judgeFiles(
           cache: opts.cache,
           budget: opts.budget,
         });
-        if (outcome.kind === 'unjudged' && outcome.reason !== 'budget_exceeded') {
+        if (outcome.kind === 'unjudged' && outcome.reason.startsWith('budget_exceeded')) {
+          // `judgeOne` itself hit the cap (its own pre-send check, or a `Budget.record` throw it
+          // caught rather than let propagate — code review on hemsida-rbfg.5 round 4): latch the
+          // same flag the pool's own pre-send check sets above, so every other in-flight/later
+          // worker stops sending and billing further files instead of treating this as an ordinary
+          // judge failure that leaves the cap unenforced.
+          budgetExceeded = true;
+          opts.log(`${file.path}: ${outcome.reason}`);
+        } else if (outcome.kind === 'unjudged') {
           opts.log(`${file.path}: judge failed: ${outcome.reason}`);
         }
         results.set(file.path, outcome);
@@ -612,10 +648,10 @@ export async function runReview(opts: RunReviewOptions): Promise<ReviewRunReport
   const defensible = files.filter((f) => f.decision === 'defensible').length;
   const unjudged = files.filter((f) => f.decision === 'unjudged').length;
   const anyOtherUnjudged = files.some(
-    (f) => f.decision === 'unjudged' && f.error !== 'budget_exceeded',
+    (f) => f.decision === 'unjudged' && !f.error?.startsWith('budget_exceeded'),
   );
   const anyBudgetExceeded = files.some(
-    (f) => f.decision === 'unjudged' && f.error === 'budget_exceeded',
+    (f) => f.decision === 'unjudged' && f.error?.startsWith('budget_exceeded'),
   );
   const status = anyOtherUnjudged
     ? 'incomplete'
