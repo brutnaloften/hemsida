@@ -656,3 +656,54 @@ describe('code review round 1 fixes', () => {
     expect(outcome).toEqual({ kind: 'same_as_base' });
   });
 });
+
+// Code review round 2 on PR #348 (hemsida-rbfg.4): buildDocsMap built its StoreDocument map from
+// head's evidence alone, so a document head REMOVED relative to base was invisible to
+// synthesizeBaselinePairs and resurfaced through applyLinks's own "unjudged, carry over unchanged"
+// passthrough instead, at whatever relevance it had on base — regardless of what head decided.
+describe('code review round 2 fix: a document head removed relative to base', () => {
+  it('never resurfaces and drives an inconsistent candidate (an inquiry promise whose directive head dropped)', async () => {
+    const DIR = riksdagEvidence({
+      kind: 'dir',
+      dok_id: 'D1',
+      designation: 'Dir. 2026:40',
+      relevance: 'full',
+    });
+    const SOU = riksdagEvidence({
+      kind: 'sou',
+      dok_id: 'S1',
+      designation: 'SOU 2026:10',
+      relevance: 'partial',
+    });
+    const base = basePromise({
+      type: 'inquiry',
+      evidence: [DIR],
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'En kommitté har tillsatts för att utreda frågan.',
+        date: TODAY,
+        history: [],
+      },
+    });
+    // head's own pipeline run dropped the directive entirely and added an unrelated SOU instead.
+    const head = basePromise({
+      type: 'inquiry',
+      evidence: [SOU],
+      verdict: { value: 'in_progress', assessedBy: 'ai', reasoning: 'x', date: TODAY, history: [] },
+    });
+    const outcome = await buildCandidate(
+      input({ base, head, relabel: relabel({ kept: [kept('S1', 'partial')] }) }),
+    );
+    // Before the fix this came out `candidate` with the removed directive still listed as a full
+    // match (verdict `in_progress`, evidence still showing fulfilled-grade evidence) — an
+    // inconsistent result. After the fix, the directive is resolved by the baseline synthesis
+    // (`synthesizeBaselinePairs`) rather than silently carried over, which correctly makes the
+    // candidate's verdict rank as high as what that directive alone would support (`fulfilled`) —
+    // above head's own `in_progress` — so the invariant in `assertCandidateInvariants` catches it
+    // and the whole attempt fails rather than ever producing the inconsistent candidate.
+    expect(outcome.kind).toBe('failed');
+    if (outcome.kind !== 'failed') throw new Error('expected failed');
+    expect(outcome.reason).toContain('outranks');
+  });
+});

@@ -85,16 +85,30 @@ export function parseDesignation(
   return { rm: rest.slice(0, idx), beteckning: rest.slice(idx + 1) };
 }
 
-/** `StoreDocument`s synthesized from every one of `head`'s own `RiksdagEvidence` entries of a
- * pairable kind (design: "the head's own evidence entries ... plus the cached text start"), so
- * `applyLinksIncremental` can resolve a deciding betänkande (`decidedBy`) for a document that is not
- * itself a relabel candidate, same as `apply-links.ts`'s CLI does from its own document store. */
+/** `StoreDocument`s synthesized from `base`'s AND `head`'s own `RiksdagEvidence` entries together
+ * (head's entry wins when both have one for the same dok_id), so `applyLinksIncremental` can resolve
+ * a deciding betänkande (`decidedBy`) for a document that is not itself a relabel candidate, same as
+ * `apply-links.ts`'s CLI does from its own document store.
+ *
+ * Covering `base` too (not head alone) matters for a reason that has nothing to do with the retry's
+ * own candidates (code review round 2 on this bead): `applyLinksIncremental`'s baseline synthesis
+ * (`synthesizeBaselinePairs`, `apply-links.ts`) only produces a pair for a `base` document that
+ * resolves in `docs` — one it CANNOT resolve is treated as "unjudged this run" and carried through
+ * `applyLinks`'s own passthrough UNCHANGED, at whatever relevance it had on `base`, regardless of
+ * whether `head` still carries it at all. A document `head` removed entirely relative to `base`
+ * (never in `head.evidence`, so never in the old head-only `docs`) would otherwise be invisible to
+ * the baseline synthesis and resurface in the candidate exactly as it was on `base` — e.g. an
+ * inquiry's directive head's own pipeline run dropped, silently reappearing and driving the
+ * candidate back to `fulfilled` regardless of what `head` actually decided. Building `docs` from
+ * both sides lets the baseline synthesis see and correctly re-judge every `base` document too, so
+ * nothing outside the retry's own scope can resurface purely through an unresolved docs lookup. */
 function buildDocsMap(
+  base: PromiseRecord,
   head: PromiseRecord,
   textByDokId: Readonly<Record<string, string>>,
 ): Map<string, StoreDocument> {
   const docs = new Map<string, StoreDocument>();
-  for (const e of head.evidence.filter(isRiksdagEvidence)) {
+  for (const e of [...base.evidence, ...head.evidence].filter(isRiksdagEvidence)) {
     if (!PAIRABLE_KINDS.has(e.kind)) continue;
     const { rm, beteckning } = parseDesignation(e.kind, e.designation);
     docs.set(e.dok_id, {
@@ -350,8 +364,9 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
   }
   let costUsd = 0;
   try {
-    const docs = buildDocsMap(head, textByDokId);
+    const docs = buildDocsMap(base, head, textByDokId);
     const { decidedBy, decidedBets } = buildDecidedByAndBets(docs, textByDokId);
+    const headAdded = diffEvidence(base.evidence, head.evidence).added.filter(isRiksdagEvidence);
 
     const pairs: JudgedPair[] = relabel.kept.map((k) => ({
       promise_id: base.id,
@@ -376,9 +391,7 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
     // counter-evidence) — so it is fed back in here as its own `contradicts` pair, unaffected by the
     // relabel either way since a `contradicts` entry never counts toward a verdict (code review
     // round 1 on this bead).
-    const headAddedContradicts = diffEvidence(base.evidence, head.evidence)
-      .added.filter(isRiksdagEvidence)
-      .filter((e) => e.relevance === 'contradicts');
+    const headAddedContradicts = headAdded.filter((e) => e.relevance === 'contradicts');
     const contradictsPairs: JudgedPair[] = headAddedContradicts.map((e) => ({
       promise_id: base.id,
       document_id: e.dok_id,
@@ -472,6 +485,27 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
         reason: d.reason,
       };
     });
+
+    // Catch-all (code review round 2 on this bead, minor finding a): a head-added document can
+    // still vanish from the candidate's evidence without ever reaching `relabel.dropped`/
+    // `relabel.contradicts` — `applyLinksIncremental`'s own rules exclude it for a reason that has
+    // nothing to do with the relabel (an undecided bet via `decidedBets`, a betänkande that only
+    // rejects motions, a document kind `apply-links.ts` never pairs at all such as `mot`). Design
+    // R-6 is "never hidden", so every head-added document missing from the final evidence that
+    // `dropped` does not already explain gets a generic entry here rather than disappearing
+    // silently.
+    const candidateRiksdagIds = new Set(
+      applied.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id),
+    );
+    const alreadyReported = new Set(dropped.map((d) => d.dok_id));
+    for (const e of headAdded) {
+      if (candidateRiksdagIds.has(e.dok_id) || alreadyReported.has(e.dok_id)) continue;
+      dropped.push({
+        dok_id: e.dok_id,
+        designation: e.designation,
+        reason: "not present in the candidate's evidence (an apply-links rule excluded it)",
+      });
+    }
 
     const sameEvidence = riksdagSignature(record.evidence) === riksdagSignature(head.evidence);
     const sameVerdict = record.verdict.value === head.verdict.value;
