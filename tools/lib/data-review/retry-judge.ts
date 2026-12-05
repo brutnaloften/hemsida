@@ -23,7 +23,6 @@ import { assertCiApiBilling, costUsdFromUsage, priceForModel } from '../api-bill
 import { createClient } from '../claude.ts';
 import type { ClaudeJudgeResult } from '../link/judge.ts';
 import { JudgeError } from '../link/judge.ts';
-import { normalizeDigits } from './context.ts';
 import { reviewConfidenceSchema, type ReviewConfidence } from './judge.ts';
 import { buildRelabelUserMessage, RETRY_TEMPLATE_VERSION } from './retry-prompt.ts';
 import type {
@@ -32,6 +31,7 @@ import type {
   RelabelCandidate,
   RelabelInput,
   RelabelResult,
+  RelabelStage,
 } from './types.ts';
 
 /** Default model for the RELABEL call: the producer model (claude-sonnet-5-5), the one that wrote
@@ -304,10 +304,35 @@ export function createFakeRelabelJudge(charsPerToken = 3): RelabelJudge {
   };
 }
 
+/** Agent SDK aliases (`query()`'s own shorthand) mapped to the full id they resolve to today, so
+ * `canonicalModelId` can compare an alias against the full id it stands for, not just two raw
+ * strings that happen to differ. */
+const MODEL_ALIASES: Record<string, string> = {
+  opus: 'claude-opus-5-5',
+  sonnet: 'claude-sonnet-5-5',
+  haiku: 'claude-haiku-5-5',
+};
+
 /**
- * Creates the RELABEL judge for `kind`. Refuses when `model` equals `reviewerModel` (design R-2vi):
- * independence between the producer and the reviewer is a hard requirement, not a convention, so it
- * is enforced here rather than left to every caller to remember.
+ * Canonicalizes a model identifier for the producer/reviewer independence check (design R-2vi):
+ * lowercases, trims surrounding whitespace, de-aliases a bare Agent SDK alias ("opus", "sonnet",
+ * "haiku") to the full id it resolves to today, and strips a trailing dated-snapshot suffix
+ * (`-YYYYMMDD`, e.g. `claude-opus-5-5-20261101` -> `claude-opus-5-5`) — code review round 1 on this
+ * bead: a plain `===` on the raw strings let a case difference, an alias of the same underlying
+ * model, incidental whitespace, or a dated snapshot of the reviewer model all pass the check that
+ * exists specifically to stop the producer and reviewer from being the same model.
+ */
+export function canonicalModelId(model: string): string {
+  const normalized = model.trim().toLowerCase();
+  const dealiased = MODEL_ALIASES[normalized] ?? normalized;
+  return dealiased.replace(/-\d{8}$/, '');
+}
+
+/**
+ * Creates the RELABEL judge for `kind`. Refuses when `model` canonicalizes to the same model as
+ * `reviewerModel` (design R-2vi, `canonicalModelId` above): independence between the producer and
+ * the reviewer is a hard requirement, not a convention, so it is enforced here rather than left to
+ * every caller to remember.
  */
 export function createRelabelJudge(
   kind: string,
@@ -316,7 +341,7 @@ export function createRelabelJudge(
   env: Record<string, string | undefined> = process.env,
   opts: { ciApiBilling?: boolean } = {},
 ): RelabelJudge {
-  if (model === reviewerModel) {
+  if (canonicalModelId(model) === canonicalModelId(reviewerModel)) {
     throw new Error(
       `the relabel model (${model}) must differ from the reviewer model (${reviewerModel}): ` +
         're-grounding independence (design hemsida-rbfg R-2vi) requires a different model',
@@ -406,17 +431,54 @@ export function relabelCacheKey(
 
 const CONFIDENCE_RANK: Record<ReviewConfidence, number> = { low: 0, medium: 1, high: 2 };
 
+/** A quote shorter than this cannot establish a `match`/`partial` label on its own (the prompt asks
+ * for "about 40-400 characters"; code review round 1 on this bead: with no lower bound, a one-word
+ * "quote" like "Riksdagen" verifies against almost any document, including one that actually
+ * REJECTS the promise — see the `false_decision_claim` repro in the review comment). Measured on
+ * the quote as the model wrote it (not whitespace-collapsed), so padding cannot inflate it past the
+ * floor. */
+export const MIN_QUOTE_LENGTH = 40;
+
 function collapseWhitespace(s: string): string {
   return s.replace(/\s+/g, ' ').trim();
 }
 
-/** Whether `quote` is found verbatim in `text`, after whitespace-collapsing and digit-normalizing
- * both sides (`./context.ts`'s `normalizeDigits`) so a quote matches regardless of which thousands/
- * decimal notation either side used. */
+/** Matches ONLY a well-formed Swedish thousands grouping: an initial 1-3 digit group followed by
+ * one or more exactly-3-digit groups, each separated by a single space (after `collapseWhitespace`
+ * has already folded any non-breaking/extra whitespace down to one plain space), e.g.
+ * "1 445 000" -> "1445000". */
+const THOUSANDS_GROUP = /\b\d{1,3}(?: \d{3})+\b/g;
+
+/**
+ * Strips a thousands-grouping SPACE (never a comma) so a quote matches its source text regardless
+ * of exactly how extraction re-spaced a grouped amount. Deliberately narrower than `./context.ts`'s
+ * `normalizeDigits` (built for ranking candidate passages, where a false positive is harmless):
+ * code review round 1 on this bead found that stripping ANY punctuation between digits — comma
+ * included — let two genuinely DIFFERENT numbers compare equal for quote verification ("15
+ * miljarder" verified against "1,5 miljarder"; "1000" verified against "1,000"; a quote spanning a
+ * year and an unrelated amount, "2023, 15", verified against "202315"). In Swedish notation a comma
+ * is unambiguously the DECIMAL separator, never a thousands one, so it is never touched here — only
+ * a plain space between well-formed 3-digit groups is, which is unambiguous and therefore safe. This
+ * matters concretely because `unit_error` (a misread amount, e.g. off by a factor of 1000) is one of
+ * the retryable finding categories: a looser normalizer here would let a retry "verify" the exact
+ * numeric misread it exists to catch.
+ */
+function normalizeThousandsSpacing(s: string): string {
+  return s.replace(THOUSANDS_GROUP, (m) => m.replace(/ /g, ''));
+}
+
+/**
+ * Whether `quote` is found verbatim in `text` (case-sensitive — a quote with different
+ * capitalization than the source fails verification, same as a paraphrase would), after
+ * whitespace-collapsing and thousands-space-normalizing both sides (`normalizeThousandsSpacing`
+ * above). A quote shorter than `MIN_QUOTE_LENGTH` never verifies, regardless of whether it is found:
+ * a short fragment ("Riksdagen", a single number) can be a verbatim substring of almost any
+ * document without actually supporting the label.
+ */
 export function quoteFoundInText(quote: string, text: string): boolean {
-  if (quote.trim() === '') return false;
-  const normQuote = normalizeDigits(collapseWhitespace(quote));
-  const normText = normalizeDigits(collapseWhitespace(text));
+  if (quote.length < MIN_QUOTE_LENGTH) return false;
+  const normQuote = normalizeThousandsSpacing(collapseWhitespace(quote));
+  const normText = normalizeThousandsSpacing(collapseWhitespace(text));
   return normText.includes(normQuote);
 }
 
@@ -432,6 +494,25 @@ function clampRelevance(
   return headRelevance;
 }
 
+const STAGE_RANK: Record<RelabelStage, number> = { background: 0, preparatory: 1, definitive: 2 };
+
+/**
+ * Clamps the model's reported stage to the candidate's own head stage, the same monotone rule
+ * `clampRelevance` applies to relevance (design R-2i, code review round 1 on this bead: a reported
+ * stage was passed through unclamped, so a head stage of `preparatory` could come out `definitive`
+ * — concretely wrong, since `hemsida-rbfg.4`'s apply-links step treats a `bet` staged `definitive`
+ * as decided). `undefined` when the candidate carries no head stage at all (today: always, since
+ * `stage` is not persisted on `RiksdagEvidence` — nothing to clamp against, so the reported stage
+ * passes through as-is for a future caller that does carry one).
+ */
+function clampStage(
+  reported: RelabelStage,
+  headStage: RelabelStage | undefined,
+): RelabelStage | undefined {
+  if (headStage === undefined) return reported;
+  return STAGE_RANK[reported] > STAGE_RANK[headStage] ? headStage : reported;
+}
+
 export interface VerifyAndClampOptions {
   /** A document below this confidence is dropped (same `min_confidence` as the link config
    * thresholds the original labelling run used). */
@@ -442,8 +523,11 @@ export interface VerifyAndClampOptions {
  * Deterministic post-processing of one RELABEL call's raw output (design R-2i, acceptance criteria
  * 2): verifies every `match`/`partial` quote against the candidate's own `documentText`, drops a
  * document the model omitted, ignores a `dok_id` that is not one of the candidates, drops anything
- * below `minConfidence`, and clamps relevance so the result can never exceed the head's own claim.
- * `contradicts` is dropped from the kept evidence but always reported, never silently hidden.
+ * below `minConfidence`, and clamps relevance AND stage so the result can never exceed the head's
+ * own claim. `contradicts` is always reported in its own list, regardless of confidence (code
+ * review round 1 on this bead: checking confidence before `contradicts` could mislabel a
+ * low-confidence contradiction as a generic `dropped` entry — "never hidden", design R-2ii, means
+ * a `contradicts` label is reported as such, not folded into a different category).
  */
 export function verifyAndClamp(
   documents: readonly RelabelDocument[],
@@ -457,6 +541,7 @@ export function verifyAndClamp(
   const ignored: string[] = [];
   const quote_failures: string[] = [];
   const contradicts: DroppedRelabelDocument[] = [];
+  const duplicates: string[] = [];
 
   for (const doc of documents) {
     const candidate = byDokId.get(doc.dok_id);
@@ -464,8 +549,18 @@ export function verifyAndClamp(
       ignored.push(doc.dok_id);
       continue;
     }
-    if (seen.has(doc.dok_id)) continue; // a duplicate entry for the same dok_id: first one wins
+    if (seen.has(doc.dok_id)) {
+      // A duplicate entry for the same dok_id: the first one wins, but the duplicate is still
+      // reported (never silently skipped — it is a real model-output problem worth seeing).
+      duplicates.push(doc.dok_id);
+      continue;
+    }
     seen.add(doc.dok_id);
+
+    if (doc.label === 'contradicts') {
+      contradicts.push({ dok_id: doc.dok_id, reason: doc.reason_en });
+      continue;
+    }
 
     if (CONFIDENCE_RANK[doc.confidence] < CONFIDENCE_RANK[opts.minConfidence]) {
       dropped.push({
@@ -480,16 +575,14 @@ export function verifyAndClamp(
       continue;
     }
 
-    if (doc.label === 'contradicts') {
-      contradicts.push({ dok_id: doc.dok_id, reason: doc.reason_en });
-      continue;
-    }
-
     if (!quoteFoundInText(doc.quote, candidate.documentText)) {
       quote_failures.push(doc.dok_id);
       dropped.push({
         dok_id: doc.dok_id,
-        reason: 'the quote was not found verbatim in the document text',
+        reason:
+          doc.quote.length < MIN_QUOTE_LENGTH
+            ? `the quote is only ${doc.quote.length} characters, short of the minimum ${MIN_QUOTE_LENGTH}`
+            : 'the quote was not found verbatim in the document text',
       });
       continue;
     }
@@ -497,7 +590,7 @@ export function verifyAndClamp(
     kept.push({
       dok_id: doc.dok_id,
       relevance: clampRelevance(doc.label, candidate.headRelevance),
-      stage: doc.stage ?? candidate.headStage,
+      stage: clampStage(doc.stage, candidate.headStage),
       note_en: doc.reason_en,
     });
   }
@@ -508,5 +601,5 @@ export function verifyAndClamp(
     }
   }
 
-  return { kept, dropped, ignored, quote_failures, contradicts };
+  return { kept, dropped, ignored, quote_failures, contradicts, duplicates };
 }

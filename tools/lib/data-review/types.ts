@@ -214,8 +214,13 @@ export interface RelabelResult {
   dropped: DroppedRelabelDocument[];
   /** A `dok_id` in the model's output that is not one of the candidates (never in `kept`/`dropped`). */
   ignored: string[];
-  /** `dok_id`s dropped specifically because their quote did not verify (a subset of `dropped`'s ids,
-   * kept separately so a caller can report "N quotes failed verification" on its own). */
+  /** `dok_id`s dropped specifically because their quote did not verify — either not found verbatim
+   * or shorter than the minimum quote length (a subset of `dropped`'s ids, kept separately so a
+   * caller can report "N quotes failed verification" on its own). */
   quote_failures: string[];
   contradicts: DroppedRelabelDocument[];
+  /** A `dok_id` the model reported more than once (never in `kept`/`dropped`/`ignored`; the first
+   * entry for that id is the one actually used, code review round 1 on this bead: silently skipping
+   * a duplicate without reporting it anywhere hid a real model-output problem). */
+  duplicates: string[];
 }
