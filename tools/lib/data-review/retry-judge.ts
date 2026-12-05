@@ -258,9 +258,24 @@ export function createApiRelabelJudge(model: string, client?: Anthropic): Relabe
   };
 }
 
-/** `kind`-derived default stage, same heuristic `tools/lib/link/judge.ts`'s fake judge uses. */
-function fakeStageOf(kind: string): 'definitive' | 'preparatory' | 'background' {
+/**
+ * `kind`-derived stage ceiling, same heuristic `tools/lib/link/judge.ts`'s fake judge uses (a `bet`
+ * can be `definitive`, any other riksdag document kind tops out at `preparatory`; `background` only
+ * for an empty/unknown kind, which a real candidate never has). Used both by the fake judge below
+ * (as its own reported stage) and by `clampStage` as the ceiling to clamp AGAINST when a candidate
+ * carries no `headStage` of its own (code review round 3 on this bead: `headStage` is never set by
+ * any caller today — see `types.ts`'s `RelabelCandidate.headStage` doc comment — so without this
+ * fallback `clampStage` had no real ceiling to enforce; apply-links.ts treats a `bet` staged
+ * `definitive` as decided, so a real ceiling matters even before a caller starts passing `headStage`).
+ */
+function deriveStageCeiling(kind: string): RelabelStage {
   return kind === 'bet' ? 'definitive' : kind ? 'preparatory' : 'background';
+}
+
+/** The stage ceiling to clamp against for one candidate: its own `headStage` when the caller gave
+ * one, else the `kind`-derived ceiling (`deriveStageCeiling` above). */
+function headStageCeiling(candidate: RelabelCandidate): RelabelStage {
+  return candidate.headStage ?? deriveStageCeiling(candidate.kind);
 }
 
 /**
@@ -278,7 +293,7 @@ export function createFakeRelabelJudge(charsPerToken = 3): RelabelJudge {
         input.objections.map((o) => o.designation).filter((d): d is string => !!d),
       );
       const documents: RelabelDocument[] = input.candidates.map((c) => {
-        const stage = c.headStage ?? fakeStageOf(c.kind);
+        const stage = headStageCeiling(c);
         if (objectionDesignations.has(c.designation)) {
           return {
             dok_id: c.dok_id,
@@ -314,16 +329,35 @@ const MODEL_ALIASES: Record<string, string> = {
 };
 
 /**
+ * Aliases the real Agent SDK accepts that resolve to WHATEVER the caller's own CLI/session config
+ * currently points at, rather than to one fixed model: `default` (the session's configured default)
+ * and `opusplan` (opus while planning, something else while executing). Neither can be compared for
+ * independence at all — the id alone does not say which real model it is — so `createRelabelJudge`
+ * fails closed on either one as the relabel model (code review round 3 on this bead) instead of
+ * guessing it differs from the reviewer model.
+ */
+const AMBIGUOUS_MODEL_ALIASES = new Set(['default', 'opusplan']);
+
+/** Strips a trailing Agent SDK context-window suffix, e.g. `claude-opus-5-5[1m]` -> `claude-opus-5-5`
+ * (code review round 3: `[1m]` on either id must not be read as making it a different model). */
+function stripContextWindowSuffix(model: string): string {
+  return model.replace(/\[[^[\]]*\]$/, '');
+}
+
+/**
  * Canonicalizes a model identifier for the producer/reviewer independence check (design R-2vi):
- * lowercases, trims surrounding whitespace, de-aliases a bare Agent SDK alias ("opus", "sonnet",
- * "haiku") to the full id it resolves to today, and strips a trailing dated-snapshot suffix
- * (`-YYYYMMDD`, e.g. `claude-opus-5-5-20261101` -> `claude-opus-5-5`) — code review round 1 on this
- * bead: a plain `===` on the raw strings let a case difference, an alias of the same underlying
- * model, incidental whitespace, or a dated snapshot of the reviewer model all pass the check that
- * exists specifically to stop the producer and reviewer from being the same model.
+ * lowercases, trims surrounding whitespace, strips a trailing `[...]` context-window suffix, de-
+ * aliases a bare Agent SDK alias ("opus", "sonnet", "haiku") to the full id it resolves to today,
+ * and strips a trailing dated-snapshot suffix (`-YYYYMMDD`, e.g. `claude-opus-5-5-20261101` ->
+ * `claude-opus-5-5`). Code review round 1 found a plain `===` on the raw strings let a case
+ * difference, an alias, incidental whitespace, or a dated snapshot of the reviewer model all pass
+ * the check; round 3 found this still missed the `[1m]` context-window suffix. `AMBIGUOUS_MODEL_
+ * ALIASES` (`default`/`opusplan`) and an empty string are deliberately NOT handled here — they are
+ * rejected outright by `createRelabelJudge` below, fail closed, rather than canonicalized to a
+ * guess.
  */
 export function canonicalModelId(model: string): string {
-  const normalized = model.trim().toLowerCase();
+  const normalized = stripContextWindowSuffix(model.trim().toLowerCase());
   const dealiased = MODEL_ALIASES[normalized] ?? normalized;
   return dealiased.replace(/-\d{8}$/, '');
 }
@@ -332,7 +366,10 @@ export function canonicalModelId(model: string): string {
  * Creates the RELABEL judge for `kind`. Refuses when `model` canonicalizes to the same model as
  * `reviewerModel` (design R-2vi, `canonicalModelId` above): independence between the producer and
  * the reviewer is a hard requirement, not a convention, so it is enforced here rather than left to
- * every caller to remember.
+ * every caller to remember. Also refuses an empty/falsy `model` or `reviewerModel` (an empty string
+ * must never silently compare as "equal" to another empty string and pass the check vacuously), and
+ * refuses `model` being one of `AMBIGUOUS_MODEL_ALIASES` (code review round 3: `default`/`opusplan`
+ * resolve to whatever the caller's own config points at, which could silently be the reviewer model).
  */
 export function createRelabelJudge(
   kind: string,
@@ -341,6 +378,16 @@ export function createRelabelJudge(
   env: Record<string, string | undefined> = process.env,
   opts: { ciApiBilling?: boolean } = {},
 ): RelabelJudge {
+  if (!model.trim()) throw new Error('the relabel model must not be empty');
+  if (!reviewerModel.trim()) throw new Error('the reviewer model must not be empty');
+  const normalizedModel = stripContextWindowSuffix(model.trim().toLowerCase());
+  if (AMBIGUOUS_MODEL_ALIASES.has(normalizedModel)) {
+    throw new Error(
+      `the relabel model (${model}) is an alias ("default"/"opusplan") that resolves to whatever ` +
+        "the caller's own CLI/session config currently points at, which could silently be the " +
+        'reviewer model — pass an explicit model id instead (design hemsida-rbfg R-2vi)',
+    );
+  }
   if (canonicalModelId(model) === canonicalModelId(reviewerModel)) {
     throw new Error(
       `the relabel model (${model}) must differ from the reviewer model (${reviewerModel}): ` +
@@ -434,9 +481,10 @@ const CONFIDENCE_RANK: Record<ReviewConfidence, number> = { low: 0, medium: 1, h
 /** A quote shorter than this cannot establish a `match`/`partial` label on its own (the prompt asks
  * for "about 40-400 characters"; code review round 1 on this bead: with no lower bound, a one-word
  * "quote" like "Riksdagen" verifies against almost any document, including one that actually
- * REJECTS the promise — see the `false_decision_claim` repro in the review comment). Measured on
- * the quote as the model wrote it (not whitespace-collapsed), so padding cannot inflate it past the
- * floor. */
+ * REJECTS the promise — see the `false_decision_claim` repro in the review comment). Measured AFTER
+ * `collapseWhitespace` (round 3: measuring the raw, un-collapsed quote let padding — repeated
+ * spaces, a newline, a run of non-breaking spaces — inflate a real 9-character quote like
+ * "Riksdagen" past the floor, since the padding vanishes for the actual substring match anyway). */
 export const MIN_QUOTE_LENGTH = 40;
 
 function collapseWhitespace(s: string): string {
@@ -467,19 +515,61 @@ function normalizeThousandsSpacing(s: string): string {
   return s.replace(THOUSANDS_GROUP, (m) => m.replace(/ /g, ''));
 }
 
+// Known limitation of `normalizeThousandsSpacing`: a plain space between a 1-3 digit group and a
+// following exactly-3-digit group is, by construction, indistinguishable from an unrelated
+// chapter/point/paragraph number immediately followed by an unrelated 3-digit amount — "kapitel 5
+// 100" (chapter 5, [then] 100 of something) merges into "5100" exactly as a genuine "5 100" would.
+// A reliable fix needs a list of the Swedish ordinal/reference words that precede such a number
+// ("kapitel", "punkt", "artikel", "§", "nr", ...), which is itself an open-ended, language-specific
+// list that would need its own upkeep; flagged here rather than guessed at (code review round 3).
+
+/** A digit, or a character that keeps a run of digits part of the SAME number for the boundary
+ * check below: the Swedish decimal comma (never a thousands separator, see
+ * `normalizeThousandsSpacing`'s comment) and a period (covers an ordinal "5." or a stray decimal
+ * point). Never a space: `normalizeThousandsSpacing` has already merged every well-formed thousands
+ * grouping, so a space remaining in `normText` at this point is never part of the same number. */
+const NUMBER_BOUNDARY_CHAR = /[\d,.]/;
+
 /**
  * Whether `quote` is found verbatim in `text` (case-sensitive — a quote with different
  * capitalization than the source fails verification, same as a paraphrase would), after
  * whitespace-collapsing and thousands-space-normalizing both sides (`normalizeThousandsSpacing`
- * above). A quote shorter than `MIN_QUOTE_LENGTH` never verifies, regardless of whether it is found:
- * a short fragment ("Riksdagen", a single number) can be a verbatim substring of almost any
- * document without actually supporting the label.
+ * above). A quote shorter than `MIN_QUOTE_LENGTH`, measured AFTER whitespace-collapsing (so padding
+ * cannot inflate a short quote past the floor), never verifies: a short fragment ("Riksdagen", a
+ * single number) can be a verbatim substring of almost any document without actually supporting the
+ * label.
+ *
+ * A quote whose first/last character is a digit must not land in the MIDDLE of a longer number in
+ * `text` (code review round 3: a 40+ character quote still passed via plain `includes()` when it
+ * was itself a genuine substring of a longer number — "15 miljarder..." inside "...0,15
+ * miljarder...", "500 miljoner..." inside "...1 500 miljoner..."; both are real `unit_error`
+ * shapes, the exact misread this bead's `MIN_QUOTE_LENGTH`/digit-normalization checks exist to
+ * catch). Checked by requiring that the character immediately before the quote's first digit, and
+ * immediately after its last digit, is not itself part of the same number (`NUMBER_BOUNDARY_CHAR`);
+ * every occurrence of the quote in the text is tried, not just the first, in case an earlier
+ * occurrence fails the boundary check but a later one does not.
  */
 export function quoteFoundInText(quote: string, text: string): boolean {
-  if (quote.length < MIN_QUOTE_LENGTH) return false;
-  const normQuote = normalizeThousandsSpacing(collapseWhitespace(quote));
+  const collapsedQuote = collapseWhitespace(quote);
+  if (collapsedQuote.length < MIN_QUOTE_LENGTH) return false;
+  const normQuote = normalizeThousandsSpacing(collapsedQuote);
   const normText = normalizeThousandsSpacing(collapseWhitespace(text));
-  return normText.includes(normQuote);
+  if (normQuote.length === 0) return false;
+  const startsWithDigit = /\d/.test(normQuote[0]!);
+  const endsWithDigit = /\d/.test(normQuote[normQuote.length - 1]!);
+
+  let fromIndex = 0;
+  for (;;) {
+    const idx = normText.indexOf(normQuote, fromIndex);
+    if (idx < 0) return false;
+    const before = idx > 0 ? normText[idx - 1] : undefined;
+    const after = normText[idx + normQuote.length];
+    const validStart =
+      !startsWithDigit || before === undefined || !NUMBER_BOUNDARY_CHAR.test(before);
+    const validEnd = !endsWithDigit || after === undefined || !NUMBER_BOUNDARY_CHAR.test(after);
+    if (validStart && validEnd) return true;
+    fromIndex = idx + 1;
+  }
 }
 
 /** Clamps a `match`/`partial` label to the candidate's own head relevance (design R-2i): `match` on
@@ -497,20 +587,16 @@ function clampRelevance(
 const STAGE_RANK: Record<RelabelStage, number> = { background: 0, preparatory: 1, definitive: 2 };
 
 /**
- * Clamps the model's reported stage to the candidate's own head stage, the same monotone rule
- * `clampRelevance` applies to relevance (design R-2i, code review round 1 on this bead: a reported
- * stage was passed through unclamped, so a head stage of `preparatory` could come out `definitive`
- * — concretely wrong, since `hemsida-rbfg.4`'s apply-links step treats a `bet` staged `definitive`
- * as decided). `undefined` when the candidate carries no head stage at all (today: always, since
- * `stage` is not persisted on `RiksdagEvidence` — nothing to clamp against, so the reported stage
- * passes through as-is for a future caller that does carry one).
+ * Clamps the model's reported stage to a ceiling, the same monotone rule `clampRelevance` applies
+ * to relevance (design R-2i, code review round 1 on this bead: a reported stage was passed through
+ * unclamped, so a head stage of `preparatory` could come out `definitive` — concretely wrong, since
+ * `hemsida-rbfg.4`'s apply-links step treats a `bet` staged `definitive` as decided). The ceiling is
+ * always a concrete `RelabelStage` (round 3: `headStageCeiling` above resolves it even when the
+ * candidate carries no `headStage` of its own, via the `kind`-derived default — so the clamp has
+ * real effect today, not only once a future caller starts setting `headStage`).
  */
-function clampStage(
-  reported: RelabelStage,
-  headStage: RelabelStage | undefined,
-): RelabelStage | undefined {
-  if (headStage === undefined) return reported;
-  return STAGE_RANK[reported] > STAGE_RANK[headStage] ? headStage : reported;
+function clampStage(reported: RelabelStage, ceiling: RelabelStage): RelabelStage {
+  return STAGE_RANK[reported] > STAGE_RANK[ceiling] ? ceiling : reported;
 }
 
 export interface VerifyAndClampOptions {
@@ -590,7 +676,7 @@ export function verifyAndClamp(
     kept.push({
       dok_id: doc.dok_id,
       relevance: clampRelevance(doc.label, candidate.headRelevance),
-      stage: clampStage(doc.stage, candidate.headStage),
+      stage: clampStage(doc.stage, headStageCeiling(candidate)),
       note_en: doc.reason_en,
     });
   }

@@ -117,6 +117,37 @@ describe('quoteFoundInText', () => {
       expect(quoteFoundInText(quote, text)).toBe(false);
     });
   });
+
+  // Code review round 3 on this bead.
+  describe('round 3 repro cases', () => {
+    it('padding cannot inflate a too-short quote past MIN_QUOTE_LENGTH', () => {
+      const text = 'Riksdagen avslog förslaget.';
+      expect(quoteFoundInText('Riksdagen' + ' '.repeat(40), text)).toBe(false);
+      expect(quoteFoundInText('Riksdagen' + '\n'.repeat(40), text)).toBe(false);
+      expect(quoteFoundInText('Riksdagen' + ' '.repeat(40), text)).toBe(false);
+    });
+
+    it('a 40+ char quote does not verify against a longer number it is only a tail/substring of', () => {
+      const text =
+        'Regeringen föreslår att 0,15 miljarder kronor till försvaret under år 2024 avsätts.';
+      const quote = '15 miljarder kronor till försvaret under år 2024';
+      expect(quote.length).toBeGreaterThanOrEqual(40);
+      expect(quoteFoundInText(quote, text)).toBe(false);
+    });
+
+    it('a 40+ char quote does not verify against a larger thousands-grouped number containing it', () => {
+      const text = 'Anslaget höjs med 1 500 miljoner kronor enligt förslaget i propositionen.';
+      const quote = '500 miljoner kronor enligt förslaget i propositionen';
+      expect(quote.length).toBeGreaterThanOrEqual(40);
+      expect(quoteFoundInText(quote, text)).toBe(false);
+    });
+
+    it('still matches a genuine amount at a real word/number boundary', () => {
+      const text = 'Anslaget höjs med 500 miljoner kronor enligt förslaget i propositionen.';
+      const quote = '500 miljoner kronor enligt förslaget i propositionen';
+      expect(quoteFoundInText(quote, text)).toBe(true);
+    });
+  });
 });
 
 describe('verifyAndClamp', () => {
@@ -180,11 +211,21 @@ describe('verifyAndClamp', () => {
     expect(result.kept[0]?.stage).toBe('background');
   });
 
-  it('passes the reported stage through unclamped when the candidate has no head stage at all', () => {
-    const result = verifyAndClamp([doc({ stage: 'definitive' })], [candidate()], {
+  it('falls back to a kind-derived stage ceiling when the candidate has no head stage at all (round 3)', () => {
+    // candidate()'s kind is 'bet', whose derived ceiling is 'definitive' itself, so this stays
+    // unclamped...
+    const bet = verifyAndClamp([doc({ stage: 'definitive' })], [candidate()], {
       minConfidence: 'medium',
     });
-    expect(result.kept[0]?.stage).toBe('definitive');
+    expect(bet.kept[0]?.stage).toBe('definitive');
+
+    // ...but a non-'bet' kind (e.g. 'prop') has a 'preparatory' ceiling, so a reported 'definitive'
+    // IS clamped even with no explicit headStage (code review round 3: before this fix, clampStage
+    // had no real effect at all, since no caller sets headStage today).
+    const prop = verifyAndClamp([doc({ stage: 'definitive' })], [candidate({ kind: 'prop' })], {
+      minConfidence: 'medium',
+    });
+    expect(prop.kept[0]?.stage).toBe('preparatory');
   });
 
   it('drops a document whose quote is not found verbatim, and lists it in quote_failures', () => {
@@ -582,6 +623,11 @@ describe('canonicalModelId', () => {
     expect(canonicalModelId('claude-opus-5-5-20261101')).toBe(canonicalModelId('claude-opus-5-5'));
   });
 
+  it('strips a trailing context-window suffix (round 3)', () => {
+    expect(canonicalModelId('claude-opus-5-5[1m]')).toBe(canonicalModelId('claude-opus-5-5'));
+    expect(canonicalModelId('opus[1m]')).toBe(canonicalModelId('claude-opus-5-5'));
+  });
+
   it('treats genuinely different models as different', () => {
     expect(canonicalModelId('claude-opus-5-5')).not.toBe(canonicalModelId('claude-sonnet-5-5'));
   });
@@ -619,6 +665,45 @@ describe('createRelabelJudge', () => {
       expect(() =>
         createRelabelJudge('fake', 'claude-sonnet-5-5-20261101', 'claude-sonnet-5-5', {}),
       ).toThrow(/must differ from the reviewer model/);
+    });
+  });
+
+  // Code review round 3 on this bead: these bypasses were not caught by round 2's fix.
+  describe('refuses a disguised match or an ambiguous/empty model (code review round 3 repro cases)', () => {
+    it('a context-window suffix on either id', () => {
+      expect(() => createRelabelJudge('fake', 'sonnet[1m]', 'claude-sonnet-5-5', {})).toThrow(
+        /must differ from the reviewer model/,
+      );
+      expect(() =>
+        createRelabelJudge('fake', 'claude-sonnet-5-5', 'claude-sonnet-5-5[1m]', {}),
+      ).toThrow(/must differ from the reviewer model/);
+    });
+
+    it('the ambiguous alias "default" as the relabel model, fails closed even against an unrelated reviewer model', () => {
+      expect(() => createRelabelJudge('fake', 'default', 'claude-opus-5-5', {})).toThrow(
+        /resolves to whatever the caller's own/,
+      );
+    });
+
+    it('the ambiguous alias "opusplan" as the relabel model', () => {
+      expect(() => createRelabelJudge('fake', 'opusplan', 'claude-opus-5-5', {})).toThrow(
+        /resolves to whatever the caller's own/,
+      );
+    });
+
+    it('an empty relabel model', () => {
+      expect(() => createRelabelJudge('fake', '', 'claude-opus-5-5', {})).toThrow(
+        /relabel model must not be empty/,
+      );
+    });
+
+    it('an empty reviewer model (never compares equal-by-emptiness to another empty string)', () => {
+      expect(() => createRelabelJudge('fake', 'claude-sonnet-5-5', '', {})).toThrow(
+        /reviewer model must not be empty/,
+      );
+      expect(() => createRelabelJudge('fake', '', '', {})).toThrow(
+        /relabel model must not be empty/,
+      );
     });
   });
 
