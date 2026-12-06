@@ -79,7 +79,22 @@
       "date": "2026-06-09",
       "url": "https://data.riksdagen.se/dokument/HD01MJU29.html",
       "relevance": "contradicts",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "abstain",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "2",
+        "rubrik": "Ett tydligt regelverk för aktivt skogsbruk",
+        "votering_id": "e465c640-7553-46fe-9231-10fc860ecdec"
+      }
     }
   ]
 }
