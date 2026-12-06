@@ -48,6 +48,7 @@ import { loadVerdictRules } from '../data-review/prompt.ts';
 import type { RelabelJudge } from '../data-review/retry-judge.ts';
 import type { Budget } from '../run-budget.ts';
 import { isRiksdagEvidence, promiseSchema, type PromiseRecord } from '../schema.ts';
+import { normalizeText } from '../manifesto-extract.ts';
 import {
   rejectedCandidatesFileSchema,
   type RejectedCandidate,
@@ -626,8 +627,43 @@ async function runPromiseFlow(
   const now = (deps.now ?? (() => new Date(deps.today)))();
   const term = currentTermId(listTermIds(deps.root), now);
   const allPromises = loadAllPromises(deps.root);
-  const existingIds = new Set(allPromises.map((p) => p.id));
-  const existingOfTerm = allPromises.filter((p) => p.term === term);
+  const existingOfTermRaw = allPromises.filter((p) => p.term === term);
+  // `--revise` only (`input.prComment !== undefined`): on a comment-triggered re-review, this
+  // workflow runs against the PR branch's own already-written new-promise file from round 1 — a
+  // promise record whose `source.quote` is, by construction, this exact submission's own quote.
+  // Without stripping it back out below, two separate things go wrong:
+  //  1. `findDuplicateSourceQuote` (`./promise-draft.ts`) finds the submitted quote "already
+  //     backs" that record and self-rejects every single revise attempt, since round 1's own
+  //     draft is included in `existingOfTerm`.
+  //  2. Even once (1) is fixed, `deriveDraftId` (same module) still sees the PR's own id in
+  //     `existingIds` as "taken" and appends a `-2` suffix to what would otherwise be the exact
+  //     same id — so an UNCHANGED re-run would never actually report `no_change` (it would draft
+  //     a second, genuinely new file every time, forever).
+  // Both are fixed the same way: drop the PR's own record from both sets before drafting, so the
+  // rest of this flow (the drafter, its duplicate-quote guard, its id-collision guard) re-derives
+  // the candidate exactly as if this were the first time — mirrors `runEvidenceFlow`'s own
+  // "already present" exclusion for the PR's own existing evidence entries. Safe to identify that
+  // record by quote match alone (not a known id): round 1 already passed this same duplicate
+  // check against every OTHER existing promise before it was ever written, so the only way a
+  // match exists now is the record this PR itself created — never a different submission's own
+  // promise (that would have already blocked round 1 from drafting this quote in the first
+  // place). If the drafted title is unchanged, `deriveDraftId` then re-derives the SAME id (its
+  // own slug, no longer "taken" by itself) and the write is a true no-op; if the title changed,
+  // it derives a genuinely new id/file, correctly reported as `revised` (see
+  // `./process-submission.ts`'s own `git status --porcelain` fix for that detection).
+  const revise = input.prComment !== undefined;
+  const submittedQuoteNorm = normalizeText(submission.quote);
+  const selfRecord = revise
+    ? existingOfTermRaw.find(
+        (p) => p.record.source.quote && normalizeText(p.record.source.quote) === submittedQuoteNorm,
+      )
+    : undefined;
+  const existingOfTerm = selfRecord
+    ? existingOfTermRaw.filter((p) => p.id !== selfRecord.id)
+    : existingOfTermRaw;
+  const existingIds = new Set(
+    (selfRecord ? allPromises.filter((p) => p.id !== selfRecord.id) : allPromises).map((p) => p.id),
+  );
   const rejectedCandidates = loadRejectedCandidates(deps.root, term);
 
   const sourceItems = resolved.items.filter(

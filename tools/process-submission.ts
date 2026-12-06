@@ -237,19 +237,21 @@ try {
   // difference", 1 for "differs", and anything else (a real git error) propagates as a thrown
   // error rather than being silently treated as either.
   if (revise && outcome.action === 'open_pr') {
+    // `git diff --quiet` only compares the INDEX against the working tree for files git already
+    // tracks — a brand-new promise file (the promise flow's `--revise` path can draft one under a
+    // freshly derived id, never the same filename as the PR's own existing record) is untracked,
+    // so `git diff` finds nothing to show and exits 0 ("no difference") even though a genuinely
+    // new file now sits on disk. That silently misreports a real `revised` outcome as `no_change`
+    // (code review on this bead's PR, blocking finding #3b) — `git status --porcelain`, which
+    // reports untracked files too (unlike `git diff`), is used instead: any non-empty output for
+    // these specific files means something changed, tracked-and-modified or brand new alike.
     const changed =
       outcome.files.length > 0 &&
-      (() => {
-        try {
-          execFileSync('git', ['diff', '--quiet', '--', ...outcome.files], { cwd: root });
-          return false;
-        } catch (err) {
-          if (typeof err === 'object' && err !== null && 'status' in err && err.status === 1) {
-            return true;
-          }
-          throw err;
-        }
-      })();
+      execFileSync(
+        'git',
+        ['status', '--porcelain', '--untracked-files=normal', '--', ...outcome.files],
+        { cwd: root, encoding: 'utf8' },
+      ).trim().length > 0;
     outcome = { ...outcome, action: changed ? 'revised' : 'no_change' };
   }
 } catch (err) {

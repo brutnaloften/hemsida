@@ -618,6 +618,106 @@ describe('process-submission --fake', () => {
       // calling workflow's job, not this tool's).
       expect(git(dir, 'diff', '--name-only')).toContain(outcome.files[0]);
     });
+
+    // Code review on this bead's PR (blocking finding #3): a new-promise submission's own
+    // `--revise` run used to self-reject every time, because `runPromiseFlow` (`./lib/submission/
+    // run.ts`) compared the submitted quote against every EXISTING promise of the term, including
+    // the PR branch's own already-written draft from round 1 — a record whose `source.quote` IS
+    // the submitted quote by construction. These two tests are the ones the reviewer asked for:
+    // one proving the self-rejection is fixed (unchanged inputs -> `no_change`, not `reject`), one
+    // proving the second, masking bug underneath it is fixed too (a revise that genuinely drafts a
+    // NEW file, under a NEW id/filename, must report `revised`, not a `git diff --quiet`-silenced
+    // false `no_change` — `git status --porcelain` with `--untracked-files=normal` catches the
+    // untracked file a plain `git diff` cannot see).
+    function runFirstPromiseAndCommit(dir: string, issuePath: string): void {
+      const first = runCli([
+        '--issue-file',
+        issuePath,
+        '--fake',
+        '--root',
+        dir,
+        '--outcome-out',
+        resolve(dir, 'outcome.json'),
+      ]);
+      expect(first.status).toBe(0);
+      const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+      expect(outcome.action).toBe('open_pr');
+      git(dir, 'add', '-A');
+      git(dir, 'commit', '-q', '-m', 'simulated new-promise submission PR');
+    }
+
+    it("promise type: re-running with unchanged inputs -> no_change, never self-rejects on the PR's own already-written draft", () => {
+      const dir = initScratchRepo();
+      writeManifestoSource(dir);
+      const quote =
+        'Vi vill genomföra en kraftfull satsning på testpolitiken under mandatperioden.';
+      writeFixtures(dir, { sourcePages: { 'valmanifest-2026-c': [quote] } });
+      const issuePath = writeIssueFile(dir, PROMISE_BODY(quote));
+      runFirstPromiseAndCommit(dir, issuePath);
+
+      const commentPath = writeCommentFile(dir);
+      const before = cleanStatus(dir);
+      const result = runCli([
+        '--issue-file',
+        issuePath,
+        '--revise',
+        '--pr-comment-file',
+        commentPath,
+        '--fake',
+        '--root',
+        dir,
+        '--outcome-out',
+        resolve(dir, 'outcome.json'),
+      ]);
+      expect(result.status).toBe(0);
+      const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+      // Before the fix, `findDuplicateSourceQuote` matched the submitted quote against the PR's
+      // own round-1 draft and this came back `reject` every time.
+      expect(outcome.action).toBe('no_change');
+      expect(cleanStatus(dir)).toBe(before);
+    });
+
+    it('promise type: a revise that genuinely drafts a new file under a new id reports "revised", not a silently-swallowed "no_change"', () => {
+      const dir = initScratchRepo();
+      writeManifestoSource(dir);
+      const quote =
+        'Vi vill genomföra en kraftfull satsning på testpolitiken under mandatperioden.';
+      writeFixtures(dir, { sourcePages: { 'valmanifest-2026-c': [quote] } });
+      const issuePath = writeIssueFile(dir, PROMISE_BODY(quote));
+      runFirstPromiseAndCommit(dir, issuePath);
+
+      // Change the surrounding page text (never the submitted quote itself, which must still be
+      // locatable) so the fake drafter's title -- `pageText.slice(0, 60)` -- comes out different,
+      // which in turn derives a different id/filename (`deriveDraftId`) -- a brand-new, UNTRACKED
+      // file next to the PR's own existing one, exactly the shape of the masking bug.
+      writeFixtures(dir, {
+        sourcePages: {
+          'valmanifest-2026-c': [`En uppdaterad formulering som ändrar rubriken helt. ${quote}`],
+        },
+      });
+      const commentPath = writeCommentFile(dir);
+      const result = runCli([
+        '--issue-file',
+        issuePath,
+        '--revise',
+        '--pr-comment-file',
+        commentPath,
+        '--fake',
+        '--root',
+        dir,
+        '--outcome-out',
+        resolve(dir, 'outcome.json'),
+      ]);
+      expect(result.status).toBe(0);
+      const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+      expect(outcome.action).toBe('revised');
+      expect(outcome.files).toHaveLength(1);
+      expect(outcome.files[0]).toMatch(/^src\/data\/2026-2030\/promises\/.*\.json$/);
+      // The new file is genuinely untracked (a different filename than round 1's own commit) --
+      // `git diff --name-only` alone would NOT show it (that was the masking bug); `git status
+      // --porcelain` is what this tool now uses to decide `revised` vs `no_change`.
+      expect(git(dir, 'status', '--porcelain', '--', outcome.files[0])).toMatch(/^\?\? /);
+    });
   });
 
   // An `action: 'error'` outcome (an unexpected but

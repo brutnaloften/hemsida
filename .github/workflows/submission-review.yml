@@ -20,46 +20,91 @@ name: Submission review
 #    history on that bead) is "keep anyone" — the architect's tighter "submitter or
 #    collaborator-only" recommendation was proposed, then explicitly declined by Andreas, who
 #    chose to accept the budget-abuse tradeoff since it is bounded by
-#    SUBMISSION_MAX_REVIEWS_PER_PR and the shared daily cost cap. So the ONLY commenter-identity
-#    check here is "not a bot" (`github.event.comment.user.type != 'Bot'`) — a submitter cannot
-#    forge that (GitHub, not this workflow, sets `user.type`) — never an allow-list of logins.
+#    SUBMISSION_MAX_REVIEWS_PER_PR and the shared daily cost cap (see "Cost controls" below). So
+#    the ONLY commenter-identity check here is "not a bot"
+#    (`github.event.comment.user.type != 'Bot'`) — a submitter cannot forge that (GitHub, not this
+#    workflow, sets `user.type`) — never an allow-list of logins.
 #  - `workflow_dispatch` (pr_number, max_cost_usd): a manual (re-)run, naturally restricted to
 #    collaborators by GitHub's own dispatch permission rules.
 #
-# Concurrency (epic design, read carefully — this is the one thing the stub above flagged as a
-# known risk area):
-#  - The `review` job itself keeps its own PER-PR group, `submission-review-<pr>`, NEVER the
-#    shared `user-submission` group: `riksdag-incremental.yml` -> `riksdag-review.yml` hits the
-#    exact same shape of problem, and `riksdag-review.yml`'s own module doc explains why — a
-#    CALLED (reusable) workflow sharing its caller's own concurrency group can deadlock the
-#    caller against itself, because the caller's job never finishes "running" (from GitHub's own
-#    point of view) until the thing it called does, so a called workflow waiting on that SAME
-#    group would be waiting on a group it is itself still part of. `submission-process.yml`'s own
-#    `process` job already runs inside the `user-submission` group BEFORE it calls this workflow
-#    — if this workflow's `review` job also tried to join that group, the called run could never
-#    even start.
-#  - But the comment/dispatch ENTRY points (this workflow invoked directly, not as a called
-#    workflow) do need to wait on that SAME global `user-submission` group first — both this
-#    workflow and `submission-process.yml` read and write the same hidden-marker daily-cost
-#    ledger (`tools/lib/submission/ledger.ts`), so two runs racing each other could both compute
-#    "budget available" from a stale snapshot and jointly overspend the daily cap. The separate
-#    `gate` job below exists for exactly this: it joins `user-submission` (so it queues behind
-#    any in-flight `submission-process.yml`/`submission-review.yml` run) and does nothing else,
-#    then `review` waits on it — but ONLY for `issue_comment`/`workflow_dispatch`. On
-#    `workflow_call`, `gate`'s own `if:` skips it entirely (a workflow already running INSIDE the
-#    `user-submission` group calling this one must never try to join that group a second time —
-#    the same deadlock risk, one level removed), and `review` proceeds straight away.
+# Cost controls (epic design S-5, review on this bead's PR, blocking findings #1/#2): a re-review
+# pass per se costs nothing to REQUEST, but two independent caps bound what it can SPEND, both
+# checked BEFORE any model-calling step and BEFORE this job touches `tools/lib/submission/
+# ledger.ts` at all costs anything:
+#  1. The per-PR `SUBMISSION_MAX_REVIEWS_PER_PR` re-review cap ("Check the re-review cap" below,
+#     `issue_comment` only).
+#  2. The SHARED rolling-24h daily cost cap ("Check the daily cost cap" below, every trigger) —
+#     the same `tools/lib/submission/ledger.ts` helpers (`sumRecentCost`/`exceedsDailyCap`)
+#     `submission-process.yml`'s own "Check the ledger" step already uses, read against the exact
+#     same hidden `<!-- submission-cost usd=... -->` markers both workflows post. Without this,
+#     `--max-cost` only bounded a SINGLE run's spend (up to TWICE the per-submission cap on one
+#     comment, since it is passed to both the revise step and the independent review step) with no
+#     cumulative limit across repeated comments at all.
+# Both checks need `tools/lib/submission/ledger.ts` on disk, so BOTH run after this job's checkout
+# (see "Step ordering" below, blocking finding #1).
+#
+# Step ordering (review on this bead's PR, blocking finding #1 — a CRITICAL regression in the
+# version this bead replaces): every step that imports from `./tools/lib/submission/ledger.ts`
+# (the re-review-cap check, the daily-cost-cap check) runs AFTER checkout + `pnpm install`, never
+# before — the previous version of this file ran the re-review-cap check first, so the import
+# crashed (the file did not exist yet) on every single `issue_comment` trigger, silently skipping
+# that step and everything gated on it. `submission-review.workflow.test.ts` asserts this exact
+# ordering (checkout before any ledger-importing step) so this class of bug cannot silently
+# regress again.
+#
+# Concurrency (epic design, read carefully; review on this bead's PR, blocking findings #4/#5):
+# ONE job, no separate `gate` job. `riksdag-incremental.yml` -> `riksdag-review.yml` hits the same
+# shape of problem `riksdag-review.yml`'s own module doc explains — a CALLED (reusable) workflow
+# sharing its caller's own concurrency group can deadlock the caller, because the caller's job
+# never finishes "running" (from GitHub's own point of view) until the thing it called does.
+# `submission-process.yml`'s own `trigger_review` job calls this workflow only AFTER its `process`
+# job (which itself holds `user-submission`) has already finished and released that group — so a
+# `workflow_call` run here never needs to join it at all, and doing so would reopen exactly that
+# deadlock risk one level removed. The group is therefore picked by event type:
+#  - `workflow_call`: its own per-PR group (`submission-review-<pr>`) — this job's OWN earlier
+#    version of this file documented a per-PR group but never actually declared one (a test bug
+#    hid this, same failure mode as the sibling PR #368's broken fork-filter test — see
+#    `submission-review.workflow.test.ts`'s own fix for that). A per-PR group here is enough: two
+#    `workflow_call` runs for the SAME PR cannot happen concurrently (the caller's own PR-opening
+#    step only runs once per PR), and a DIFFERENT PR's `workflow_call` run touching the ledger at
+#    the same time is the same residual, accepted risk the original design already lived with for
+#    this entry point (no human triggers it, and `submission-process.yml`'s own daily-cap check
+#    already ran moments earlier).
+#  - `issue_comment`/`workflow_dispatch`: the SHARED `user-submission` group (the same one
+#    `submission-process.yml`'s `process` job uses) — held for the WHOLE job, start to finish,
+#    including the daily-cap check, both model-calling steps and the final decide/post/merge
+#    steps. The earlier (stub-replacing) version of this file instead ran a separate `gate` job
+#    that joined this group and then immediately exited BEFORE the real (cost-relevant) work ran
+#    in a second, ungated job — so while one comment-triggered run was still doing its real work,
+#    a DIFFERENT comment's run could already have computed "budget available" from a stale ledger
+#    snapshot and spent concurrently, overshooting the daily cap (review, blocking finding #5). A
+#    single job holding the group for its own full duration closes that window: the ledger read,
+#    this run's own spend, and this run's own cost-marker comment (which is what updates the
+#    ledger for the NEXT run to read) now all happen while no other comment/dispatch run can be
+#    mid-flight.
 #
 # Secret isolation (epic design S-11, same pattern as `submission-process.yml`): every secret is
 # granted at STEP level, never job level. The step that calls `process-submission.ts --revise`
 # and the step that calls `review-data-pr.ts --judge api` are the ONLY steps with
 # `ANTHROPIC_API_KEY` in their `env:` — neither has a git/gh token in that same block (neither
 # tool calls `git`/`gh` itself anyway). Every step that pushes/comments/labels/merges/dispatches
-# uses a git-shaped token (`secrets.RIKSDAG_PR_TOKEN || github.token`, or plain `github.token`)
-# and NEVER `ANTHROPIC_API_KEY`. No step anywhere gets `JEV_TOKEN`. The checkout step sets
-# `persist-credentials: false`, so no git-shaped token is ever written to disk where a later
-# model-calling step could reach it even by accident; the one step that actually pushes supplies
-# its own token via `git -c http.extraheader=...`, never persisted.
+# uses a git-shaped token and NEVER `ANTHROPIC_API_KEY`. No step anywhere gets `JEV_TOKEN`. The
+# checkout step sets `persist-credentials: false`, so no git-shaped token is ever written to disk
+# where a later model-calling step could reach it even by accident; the one step that actually
+# pushes supplies its own token via `git -c http.extraheader=...`, never persisted.
+#
+# Token choice (review on this bead's PR, blocking finding #6): a step that is meant to be
+# BOT-authored — every comment this workflow posts that is later counted back by `tools/lib/
+# submission/ledger.ts` (`isBotLogin`'s `github-actions`/`github-actions[bot]` check: the
+# re-review-cap count, the daily-cost ledger sum) or that announces the merge/shadow decision —
+# uses plain `github.token` ONLY, never `secrets.RIKSDAG_PR_TOKEN || github.token`.
+# `submission-process.yml` already deliberately does this for exactly the same reason: if the
+# documented `RIKSDAG_PR_TOKEN` PAT is ever actually configured, a PAT-authored comment (a) is not
+# recognised by `isBotLogin` (breaking both ledgers' counts) and (b) is NOT excluded by the
+# `user.type == 'Bot'` `issue_comment` filter above, so it could itself trigger ANOTHER paid
+# re-review — a cascade. The PR-token fallback is reserved strictly for the two places that
+# genuinely need elevated permissions beyond `github.token`'s own defaults: the actual git push
+# (committing a revision) and the real squash-merge.
 on:
   workflow_call:
     inputs:
@@ -86,27 +131,7 @@ permissions:
   actions: write # for the deploy.yml dispatch after a github.token merge
 
 jobs:
-  # Joins the GLOBAL `user-submission` group (shared with `submission-process.yml`) so the daily
-  # cost ledger is never raced — but ONLY for the comment/dispatch entry points. Skipped entirely
-  # on `workflow_call` (see the module doc above for why joining that group there would deadlock
-  # the caller).
-  gate:
-    if: github.event_name != 'workflow_call'
-    runs-on: ubuntu-latest
-    concurrency:
-      group: user-submission
-      cancel-in-progress: false
-    timeout-minutes: 5
-    steps:
-      - run: echo "gate passed for event ${{ github.event_name }}"
-
   review:
-    needs: [gate]
-    # `needs.gate.result` is `skipped` on `workflow_call` (the job's own `if:` never ran it) and
-    # `success` once a comment/dispatch run has waited its turn in the shared group — either way
-    # this proceeds. A `failure`/`cancelled` gate (should not happen; the gate step itself cannot
-    # fail) correctly blocks this job instead.
-    #
     # The cheap pre-filter for a comment trigger (epic design, decision hemsida-fngu.2 Q2): the PR
     # label/branch/state/fork checks are the real security boundary and happen as this job's own
     # FIRST step (S-8: "PR validation before any labelling"), never here — this `if:` only rules
@@ -114,21 +139,26 @@ jobs:
     # `pull_request`), and a bot-authored comment (a submitter cannot forge `user.type`, GitHub
     # itself sets it).
     if: >
-      always() && (needs.gate.result == 'success' || needs.gate.result == 'skipped') &&
+      github.event_name == 'workflow_call' ||
+      github.event_name == 'workflow_dispatch' ||
       (
-        github.event_name == 'workflow_call' ||
-        github.event_name == 'workflow_dispatch' ||
-        (
-          github.event_name == 'issue_comment' &&
-          github.event.issue.pull_request != null &&
-          github.event.comment.user.type != 'Bot'
-        )
+        github.event_name == 'issue_comment' &&
+        github.event.issue.pull_request != null &&
+        github.event.comment.user.type != 'Bot'
       )
     runs-on: ubuntu-latest
     # ANTHROPIC_API_KEY lives on this environment, not as a repo-level secret (same as every
     # other billed workflow in this repo).
     environment: pipeline
     timeout-minutes: 30
+    # See the module doc's "Concurrency" section above: `workflow_call` gets its own per-PR group
+    # (never the shared one, to avoid deadlocking its caller); `issue_comment`/`workflow_dispatch`
+    # join the SAME shared group `submission-process.yml`'s own `process` job uses, held for this
+    # job's whole duration so the daily-cost ledger is never raced.
+    concurrency:
+      group: >-
+        ${{ github.event_name == 'workflow_call' && format('submission-review-{0}', inputs.pr_number) || 'user-submission' }}
+      cancel-in-progress: false
     steps:
       # --- 0. Which PR this run is about, before anything else: `inputs.pr_number` for
       # workflow_call/workflow_dispatch, the commented-on issue's own number for issue_comment (a
@@ -154,9 +184,9 @@ jobs:
       # --- 1. Refuse unless this is a real, open user-submission PR (epic design S-8, same shape
       # as riksdag-review.yml's own "Validate the PR" step): open, labelled user-submission, head
       # branch data/user-submission-*, not cross-repository (fork), base main. This runs BEFORE
-      # any labelling/commenting (S-8: "PR validation before any labelling") and before the
-      # max-reviews check below, so a bad/unrelated pr_number can never cause this workflow to
-      # touch an unrelated PR. Every field comes from ONE `gh pr view` snapshot.
+      # any labelling/commenting (S-8: "PR validation before any labelling") and before either
+      # cost-cap check below, so a bad/unrelated pr_number can never cause this workflow to touch
+      # an unrelated PR. Every field comes from ONE `gh pr view` snapshot.
       - name: Validate the PR
         id: pr
         env:
@@ -223,15 +253,176 @@ jobs:
           HAS_PR_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN != '' }}
         run: echo "has_pr_token=$HAS_PR_TOKEN" >> "$GITHUB_OUTPUT"
 
-      # --- 2. Comment-trigger-only guard (epic design, decision hemsida-fngu.2 Q2/Q3): a re-review
-      # pass per se costs nothing to request (the "not a bot" check already ran, above, as this
-      # job's own `if:`), but it is capped at SUBMISSION_MAX_REVIEWS_PER_PR total runs on one PR —
-      # counted from EVERY bot comment on the PR carrying the `submission-review` marker (this
-      # run's own first/non-comment pass included, since that one posts the marker too). Only
-      # meaningful for `issue_comment`; `workflow_call`/`workflow_dispatch` never hit this cap.
+      # --- 2. Checkout, setup, install (same pinned action SHAs as submission-process.yml) --
+      # BEFORE either cost-cap check below (review, blocking finding #1): both import from
+      # `./tools/lib/submission/ledger.ts`, which does not exist on disk until this step runs.
+      - name: Checkout PR head
+        if: success() && steps.pr.outcome == 'success'
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          ref: ${{ steps.pr.outputs.head_ref }}
+          fetch-depth: 0
+          # persist-credentials: false (epic design S-11): see this workflow's own module doc —
+          # the default would otherwise persist a git-shaped token to disk where the later
+          # ANTHROPIC_API_KEY-bearing steps could reach it even though they never mean to touch
+          # git. The one step that actually needs to push supplies its own token explicitly.
+          persist-credentials: false
+
+      - name: Setup pnpm
+        if: success() && steps.pr.outcome == 'success'
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        if: success() && steps.pr.outcome == 'success'
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      - name: Install dependencies
+        if: success() && steps.pr.outcome == 'success'
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        if: success() && steps.pr.outcome == 'success'
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      - name: Configure git identity
+        if: success() && steps.pr.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      # --- 3. Recovery cache, scoped by PR number (same shape as riksdag-review.yml's own). -------
+      - name: Restore review recovery cache
+        if: success() && steps.pr.outcome == 'success'
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/riksdag-text
+            tools/out/submission-cache
+            tools/out/submission-review-cache
+          key: submission-review-${{ steps.pr_number.outputs.value }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            submission-review-${{ steps.pr_number.outputs.value }}-
+
+      # Cap resolution order: dispatch input > vars.SUBMISSION_MAX_COST_USD > 2 (decision
+      # hemsida-fngu.2 Q3, same resolver as every other billed workflow in this repo).
+      - name: Resolve per-run cost cap
+        id: cost
+        if: success() && steps.pr.outcome == 'success'
+        env:
+          DISPATCH_MAX_COST_USD: ${{ inputs.max_cost_usd }}
+          REPO_MAX_COST_USD: ${{ vars.SUBMISSION_MAX_COST_USD }}
+        run: |
+          MAX_COST_USD=$(node --experimental-strip-types --input-type=module -e "
+            import { resolveMaxCostUsd } from './tools/lib/riksdag-incremental.ts';
+            console.log(resolveMaxCostUsd({
+              dispatchInput: process.env.DISPATCH_MAX_COST_USD,
+              repoVar: process.env.REPO_MAX_COST_USD,
+              repoVarName: 'vars.SUBMISSION_MAX_COST_USD',
+              fallback: 2,
+            }));
+          ")
+          echo "max_cost_usd=$MAX_COST_USD" >> "$GITHUB_OUTPUT"
+
+      # No dispatch override for the DAILY cap (same as submission-process.yml's own equivalent
+      # step) -- just vars.SUBMISSION_DAILY_MAX_COST_USD > 10.
+      - name: Resolve daily cost cap
+        id: daily_cost
+        if: success() && steps.pr.outcome == 'success'
+        env:
+          REPO_DAILY_MAX_COST_USD: ${{ vars.SUBMISSION_DAILY_MAX_COST_USD }}
+        run: |
+          DAILY_MAX_COST_USD=$(node --experimental-strip-types --input-type=module -e "
+            import { resolveMaxCostUsd } from './tools/lib/riksdag-incremental.ts';
+            console.log(resolveMaxCostUsd({
+              repoVar: process.env.REPO_DAILY_MAX_COST_USD,
+              repoVarName: 'vars.SUBMISSION_DAILY_MAX_COST_USD',
+              fallback: 10,
+            }));
+          ")
+          echo "daily_max_cost_usd=$DAILY_MAX_COST_USD" >> "$GITHUB_OUTPUT"
+
+      # --- 4. Daily-cap check (epic design S-5, review on this bead's PR, blocking finding #2):
+      # the SAME shared ledger `submission-process.yml`'s own "Fetch recent submission activity"/
+      # "Check the ledger" steps read -- runs BEFORE either model-calling step, for every trigger
+      # (not just issue_comment), since a `workflow_call`/`workflow_dispatch` run also spends
+      # against the same shared daily budget. Read-only `gh issue list`/`gh pr list` with the plain
+      # `github.token` (no push, no PR creation, same as submission-process.yml's own equivalent).
+      - name: Fetch recent submission activity
+        id: ledger_fetch
+        if: success() && steps.pr.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # A generous 48h lookback (search is date-granular, not time-granular) -- the EXACT 24h
+          # rolling window is enforced later in JS (`ledger.ts`'s `sumRecentCost`), this only avoids
+          # fetching the whole repo's history.
+          SINCE=$(date -u -d '2 days ago' +%Y-%m-%d)
+          gh issue list --search "label:user-submission updated:>=$SINCE" --state all \
+            --json number,updatedAt,closedAt,labels,comments --limit 200 > "$RUNNER_TEMP/ledger-issues.json"
+          gh pr list --search "label:user-submission updated:>=$SINCE" --state all \
+            --json number,updatedAt,closedAt,labels,comments --limit 200 > "$RUNNER_TEMP/ledger-prs.json"
+
+      - name: Check the daily cost cap
+        id: daily_cap
+        if: success() && steps.ledger_fetch.outcome == 'success'
+        env:
+          PER_RUN_CAP_USD: ${{ steps.cost.outputs.max_cost_usd }}
+          DAILY_CAP_USD: ${{ steps.daily_cost.outputs.daily_max_cost_usd }}
+        run: |
+          node --experimental-strip-types --input-type=module -e "
+            import { readFileSync } from 'node:fs';
+            import { toLedgerItem, sumRecentCost, exceedsDailyCap } from './tools/lib/submission/ledger.ts';
+
+            const now = new Date();
+            const issues = JSON.parse(readFileSync('$RUNNER_TEMP/ledger-issues.json', 'utf8')).map(toLedgerItem);
+            const prs = JSON.parse(readFileSync('$RUNNER_TEMP/ledger-prs.json', 'utf8')).map(toLedgerItem);
+
+            const spentUsd = sumRecentCost([...issues, ...prs], now);
+            const perRunCapUsd = Number(process.env.PER_RUN_CAP_USD);
+            const dailyCapUsd = Number(process.env.DAILY_CAP_USD);
+            const budgetExceeded = exceedsDailyCap(spentUsd, perRunCapUsd, dailyCapUsd);
+
+            console.log('exceeded=' + budgetExceeded);
+            console.log('spent_usd=' + spentUsd.toFixed(4));
+          " | tee "$RUNNER_TEMP/daily-cap-out.txt"
+          grep '^exceeded=' "$RUNNER_TEMP/daily-cap-out.txt" >> "$GITHUB_OUTPUT"
+          grep '^spent_usd=' "$RUNNER_TEMP/daily-cap-out.txt" >> "$GITHUB_OUTPUT"
+
+      # Refuse: daily budget exhausted. No model spend -- every later step is gated (directly or
+      # transitively, via `gate2` below) on this never having fired. Plain `github.token`: this is
+      # not itself a ledger/re-review-cap marker comment, but it is routine (not a human-review
+      # case), so no label, mirroring submission-process.yml's own equivalent step exactly.
+      - name: Post daily-budget-exceeded comment
+        if: steps.daily_cap.outcome == 'success' && steps.daily_cap.outputs.exceeded == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.pr_number.outputs.value }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body \
+            "Dagens budget för granskningar är slut. Försök igen i morgon."
+
+      # --- 5. Comment-trigger-only guard (epic design, decision hemsida-fngu.2 Q2/Q3): a re-review
+      # pass per se costs nothing to request, but it is capped at SUBMISSION_MAX_REVIEWS_PER_PR
+      # total runs on one PR -- counted from EVERY bot comment on the PR carrying the
+      # `submission-review` marker (this run's own first/non-comment pass included, since that one
+      # posts the marker too). Only meaningful for `issue_comment`; `workflow_call`/
+      # `workflow_dispatch` never hit this cap. Gated on the daily cap NOT already being exceeded,
+      # so a day already over budget never even runs this (cheap, but still a real `gh` call).
       - name: Check the re-review cap
         id: review_cap
-        if: success() && github.event_name == 'issue_comment'
+        if: >
+          success() && github.event_name == 'issue_comment' &&
+          steps.daily_cap.outputs.exceeded != 'true'
         env:
           GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
           GH_REPO: ${{ github.repository }}
@@ -256,10 +447,13 @@ jobs:
             echo "exceeded=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # Plain `github.token` (review, blocking finding #6): this comment is itself counted back by
+      # `countReviewRuns`'s `isBotLogin` check on a future run, which only recognises a
+      # `github.token`-authored comment, never a PAT-authored one.
       - name: Post the max-reviews-reached comment and stop
         if: steps.review_cap.outputs.exceeded == 'true'
         env:
-          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ steps.pr_number.outputs.value }}
         run: |
@@ -269,94 +463,20 @@ jobs:
           gh pr comment "$PR_NUMBER" --body \
             "Max antal omgranskningar har nåtts för den här pull requesten. En människa tittar på den nu."
 
-      # Everything below only runs when the re-review cap (if checked at all) was not exceeded.
+      # Everything below only runs when NEITHER cap above (if checked at all) was exceeded.
       - name: Determine whether to proceed
         id: gate2
         env:
-          EXCEEDED: ${{ steps.review_cap.outputs.exceeded }}
+          DAILY_BUDGET_EXCEEDED: ${{ steps.daily_cap.outputs.exceeded }}
+          REVIEW_CAP_EXCEEDED: ${{ steps.review_cap.outputs.exceeded }}
         run: |
-          if [ "$EXCEEDED" = "true" ]; then
+          if [ "$DAILY_BUDGET_EXCEEDED" = "true" ] || [ "$REVIEW_CAP_EXCEEDED" = "true" ]; then
             echo "proceed=false" >> "$GITHUB_OUTPUT"
           else
             echo "proceed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # --- 3. Checkout, setup, install (same pinned action SHAs as submission-process.yml). ------
-      - name: Checkout PR head
-        if: success() && steps.gate2.outputs.proceed == 'true'
-        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
-        with:
-          ref: ${{ steps.pr.outputs.head_ref }}
-          fetch-depth: 0
-          # persist-credentials: false (epic design S-11): see this workflow's own module doc —
-          # the default would otherwise persist a git-shaped token to disk where the later
-          # ANTHROPIC_API_KEY-bearing steps could reach it even though they never mean to touch
-          # git. The one step that actually needs to push supplies its own token explicitly.
-          persist-credentials: false
-
-      - name: Setup pnpm
-        if: success() && steps.gate2.outputs.proceed == 'true'
-        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
-
-      - name: Setup Node
-        if: success() && steps.gate2.outputs.proceed == 'true'
-        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
-        with:
-          node-version: "24"
-          cache: pnpm
-          cache-dependency-path: |
-            pnpm-lock.yaml
-            tools/pnpm-lock.yaml
-
-      - name: Install dependencies
-        if: success() && steps.gate2.outputs.proceed == 'true'
-        run: pnpm install --frozen-lockfile
-
-      - name: Install tools dependencies
-        if: success() && steps.gate2.outputs.proceed == 'true'
-        working-directory: tools
-        run: pnpm install --frozen-lockfile
-
-      - name: Configure git identity
-        if: success() && steps.gate2.outputs.proceed == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-      # --- 4. Recovery cache, scoped by PR number (same shape as riksdag-review.yml's own). -------
-      - name: Restore review recovery cache
-        if: success() && steps.gate2.outputs.proceed == 'true'
-        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
-        with:
-          path: |
-            tools/out/riksdag-text
-            tools/out/submission-cache
-            tools/out/submission-review-cache
-          key: submission-review-${{ steps.pr_number.outputs.value }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            submission-review-${{ steps.pr_number.outputs.value }}-
-
-      # Cap resolution order: dispatch input > vars.SUBMISSION_MAX_COST_USD > 2 (decision
-      # hemsida-fngu.2 Q3, same resolver as every other billed workflow in this repo).
-      - name: Resolve per-run cost cap
-        id: cost
-        if: success() && steps.gate2.outputs.proceed == 'true'
-        env:
-          DISPATCH_MAX_COST_USD: ${{ inputs.max_cost_usd }}
-          REPO_MAX_COST_USD: ${{ vars.SUBMISSION_MAX_COST_USD }}
-        run: |
-          MAX_COST_USD=$(node --experimental-strip-types --input-type=module -e "
-            import { resolveMaxCostUsd } from './tools/lib/riksdag-incremental.ts';
-            console.log(resolveMaxCostUsd({
-              dispatchInput: process.env.DISPATCH_MAX_COST_USD,
-              repoVar: process.env.REPO_MAX_COST_USD,
-              repoVarName: 'vars.SUBMISSION_MAX_COST_USD',
-              fallback: 2,
-            }));
-          ")
-          echo "max_cost_usd=$MAX_COST_USD" >> "$GITHUB_OUTPUT"
-
-      # --- 5. On a comment trigger only: re-run process-submission.ts in --revise mode. -----------
+      # --- 6. On a comment trigger only: re-run process-submission.ts in --revise mode. -----------
       # `github.event.comment.body` is free text an attacker could shape, so it is written to a
       # file from `env`, never interpolated into a later `run:` (S-8) -- `--pr-comment-file`
       # reads it from there.
@@ -377,6 +497,24 @@ jobs:
           set -euo pipefail
           gh issue view "$ISSUE_NUMBER" --json number,title,body,author,labels,state \
             > "$RUNNER_TEMP/issue.json"
+
+      # Strips the confirmation block the bot itself appends to the submitter's issue (review on
+      # this bead's PR, blocking finding #7 -- the same security note `submission-process.yml`'s
+      # own "Strip the confirmation block and build issue.json" step already follows): without
+      # this, the bot's own appended checkbox text could fold into what `process-submission.ts`'s
+      # `parseSubmissionIssue` treats as submitter-controlled content (its last form field,
+      # `notes`) on a revise. `tools/lib/submission/ledger.ts`'s `stripConfirmationBlock` is the
+      # SAME helper the daily ledger's own resubmission-key lookup uses.
+      - name: Strip the confirmation block from the issue body
+        if: steps.issue.outcome == 'success'
+        run: |
+          node --experimental-strip-types --input-type=module -e "
+            import { readFileSync, writeFileSync } from 'node:fs';
+            import { stripConfirmationBlock } from './tools/lib/submission/ledger.ts';
+            const issue = JSON.parse(readFileSync('$RUNNER_TEMP/issue.json', 'utf8'));
+            issue.body = stripConfirmationBlock(issue.body);
+            writeFileSync('$RUNNER_TEMP/issue.json', JSON.stringify(issue));
+          "
 
       # The ONLY step with ANTHROPIC_API_KEY alongside the re-review call — no git/gh token
       # anywhere in this block (epic design S-11). `process-submission.ts` itself never touches
@@ -409,28 +547,39 @@ jobs:
           ACTION=$(node -p "JSON.parse(require('node:fs').readFileSync('$RUNNER_TEMP/revise-outcome.json', 'utf8')).action")
           echo "action=$ACTION" >> "$GITHUB_OUTPUT"
 
-      # --- 5b. Commit + push the revision, only if it actually changed anything. No
+      # --- 6b. Commit + push the revision, only if it actually changed anything. No
       # ANTHROPIC_API_KEY anywhere in this block (S-11) -- the git/PR token is supplied directly
       # to this one step via a command-scoped `-c http.extraheader` (never persisted to disk).
+      # `RIKSDAG_PR_TOKEN` is a deliberate exception to the "plain github.token" rule above
+      # (blocking finding #6): this is a genuine git push, which needs elevated permissions
+      # `github.token` alone may not have.
       - name: Commit and push the revision
         if: steps.revise_outcome.outputs.action == 'revised'
         env:
           PUSH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
           HUSKY: "0"
           ISSUE_NUMBER: ${{ steps.pr.outputs.issue_number }}
+          # Routed through env, never interpolated directly into the `run:` body (review on this
+          # bead's PR, non-blocking finding #1 -- S-8's established convention, same as every other
+          # `${{ steps.* }}`/`${{ github.event.* }}` value this workflow threads into a shell step).
+          HEAD_REF: ${{ steps.pr.outputs.head_ref }}
         run: |
           set -euo pipefail
-          FILES=$(node -p "JSON.parse(require('node:fs').readFileSync('$RUNNER_TEMP/revise-outcome.json', 'utf8')).files.join(' ')")
-          if [ -z "$FILES" ]; then
+          # An array, not a plain `$FILES` string (review on this bead's PR, non-blocking finding
+          # #2): word-splitting an unquoted variable breaks on any path containing a space, and
+          # quoting it instead would collapse every file into ONE argument when there is more than
+          # one. `mapfile` from newline-separated node output avoids both.
+          mapfile -t FILES < <(node -p "JSON.parse(require('node:fs').readFileSync('$RUNNER_TEMP/revise-outcome.json', 'utf8')).files.join('\n')")
+          if [ ${#FILES[@]} -eq 0 ]; then
             echo "::error::submission-review: outcome action is revised but no files were written"
             exit 1
           fi
-          pnpm fmt $FILES
-          git add -- $FILES
+          pnpm fmt "${FILES[@]}"
+          git add -- "${FILES[@]}"
           git commit -m "feat(data): revise user submission #$ISSUE_NUMBER after PR comment"
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
           echo "::add-mask::$AUTH_HEADER"
-          git -c http.extraheader="$AUTH_HEADER" push origin HEAD:${{ steps.pr.outputs.head_ref }}
+          git -c http.extraheader="$AUTH_HEADER" push origin "HEAD:$HEAD_REF"
 
       # Final head after an optional revise commit: read from the real checkout, never assumed to
       # still be the PR's original head (same reasoning as riksdag-review.yml's own "actual_head_sha").
@@ -439,7 +588,7 @@ jobs:
         if: success() && steps.gate2.outputs.proceed == 'true'
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      # --- 6. Independent second review pass (report-only, no --apply): `review-data-pr.ts` has
+      # --- 7. Independent second review pass (report-only, no --apply): `review-data-pr.ts` has
       # no riksdag-incremental-specific PR validation of its own (that lives in riksdag-review.yml,
       # not in the tool) -- it just diffs base..head and reviews whatever changed promise files it
       # finds, new-file promises included, so it runs unmodified against a user-submission PR's
@@ -482,7 +631,7 @@ jobs:
             echo "defensible=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # --- 7. Quality gates on the final head (after any revise commit). ---------------------------
+      # --- 8. Quality gates on the final head (after any revise commit). ---------------------------
       - name: Build
         id: gate_build
         if: steps.gate2.outputs.proceed == 'true' && steps.report.outcome == 'success'
@@ -521,15 +670,20 @@ jobs:
             tools/out/submission-review-cache
           key: submission-review-${{ steps.pr_number.outputs.value }}-${{ github.run_id }}-${{ github.run_attempt }}
 
-      # --- 8. Decide: merge, shadow-merge, or escalate. One PR comment per run, ALWAYS carrying
+      # --- 9. Decide: merge, shadow-merge, or escalate. One PR comment per run, ALWAYS carrying
       # the <!-- submission-review --> marker (the re-review cap above counts these) and the
       # <!-- submission-cost usd=... --> marker (the shared daily-cost ledger sums these) -- only
-      # once the PR itself was validated and the re-review cap (if any) was not exceeded.
+      # once the PR itself was validated and neither cap above (if checked) was exceeded. Plain
+      # `github.token` (review, blocking finding #6): this comment carries BOTH markers that a
+      # future run reads back via `isBotLogin`, which only recognises a `github.token`-authored
+      # comment -- a PAT-authored one would silently break both the re-review-cap count and the
+      # daily-cost ledger sum, and would itself not be excluded by the `issue_comment` bot filter
+      # above, risking a spend cascade.
       - name: Decide the outcome and post the review comment
         id: decide
         if: always() && steps.pr.outcome == 'success' && steps.gate2.outputs.proceed == 'true'
         env:
-          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ steps.pr_number.outputs.value }}
           AUTO_MERGE: ${{ vars.SUBMISSION_AUTO_MERGE }}
@@ -637,8 +791,10 @@ jobs:
           gh pr comment "$PR_NUMBER" --body-file "$COMMENT_FILE"
           cat "$COMMENT_FILE" >> "$GITHUB_STEP_SUMMARY"
 
-      # --- 9. Merge: only when "Decide" above said so (which already implies gates passed, the
-      # review was defensible and AUTO_MERGE is literally 'true'). --------------------------------
+      # --- 10. Merge: only when "Decide" above said so (which already implies gates passed, the
+      # review was defensible and AUTO_MERGE is literally 'true'). `RIKSDAG_PR_TOKEN` is the other
+      # deliberate exception to "plain github.token" (blocking finding #6): a real squash-merge
+      # needs elevated permissions `github.token` alone may not have. ----------------------------
       - name: Merge
         id: merge
         if: steps.decide.outputs.mergeable == 'true'
@@ -662,15 +818,16 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: gh workflow run deploy.yml
 
-      # --- 10. Escalate: "Decide" said so, or any earlier step in this job failed outright (a
+      # --- 11. Escalate: "Decide" said so, or any earlier step in this job failed outright (a
       # crash, a timeout) -- never merges, never closes the PR or the issue, posts on the LINKED
-      # ISSUE (not just the PR, which already got the review comment above).
+      # ISSUE (not just the PR, which already got the review comment above). Plain `github.token`:
+      # `issues: write` already covers this, no elevated permission needed.
       - name: Escalate
         if: >
           steps.gate2.outputs.proceed == 'true' && steps.pr.outcome == 'success' &&
           (failure() || steps.decide.outputs.escalate == 'true')
         env:
-          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ steps.pr_number.outputs.value }}
           ISSUE_NUMBER: ${{ steps.pr.outputs.issue_number }}

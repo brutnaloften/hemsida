@@ -16,22 +16,36 @@ const processYamlPath = resolve(
 );
 const processYaml = readFileSync(processYamlPath, 'utf8');
 
-/** Slices from `- name: <stepName>` to the next `- name:` at the same indentation (or EOF). */
+/** Strips a trailing run of comment-only (and blank) lines from a sliced step block. A naive
+ * slice from one `- name:` up to the next `\n      - name:` always swallows whatever
+ * documentation comment sits directly above that NEXT step too (ordinary YAML commenting style,
+ * and this file comments almost every step) -- without this, a check like "doesn't mention
+ * RIKSDAG_PR_TOKEN" or "doesn't mention issue_comment" could spuriously fail (or spuriously pass)
+ * on prose that actually describes the step AFTER this one, not this one's own `env:`/`run:`. */
+function trimTrailingComments(block: string): string {
+  const lines = block.split('\n');
+  let end = lines.length;
+  while (end > 0 && /^\s*(#.*)?$/.test(lines[end - 1]!)) end--;
+  return lines.slice(0, end).join('\n');
+}
+
+/** Slices from `- name: <stepName>` to the next `- name:` at the same indentation (or EOF),
+ * excluding a trailing comment block that documents the NEXT step. */
 function stepBlock(name: string): string {
   const idx = yaml.indexOf(`- name: ${name}`);
   expect(idx, `step "${name}" should exist`).toBeGreaterThan(-1);
   const nextIdx = yaml.indexOf('\n      - name:', idx + name.length);
-  return yaml.slice(idx, nextIdx === -1 ? undefined : nextIdx);
+  return trimTrailingComments(yaml.slice(idx, nextIdx === -1 ? undefined : nextIdx));
 }
 
 /** Every step block in the `review` job, in order (used for the cross-cutting secret-isolation
- * check below, epic design S-11). */
+ * check below, epic design S-11) -- each trimmed the same way `stepBlock` is. */
 function allStepBlocks(): string[] {
   const reviewIdx = yaml.indexOf('\n  review:');
   const body = yaml.slice(reviewIdx);
   const starts = [...body.matchAll(/\n      - name: /g)].map((m) => m.index!);
   return starts.map((start, i) =>
-    body.slice(start, i + 1 < starts.length ? starts[i + 1] : undefined),
+    trimTrailingComments(body.slice(start, i + 1 < starts.length ? starts[i + 1] : undefined)),
   );
 }
 
@@ -44,6 +58,17 @@ function stepEnvMapping(block: string): string {
     .split('\n')
     .filter((line) => !/^\s*#/.test(line))
     .join('\n');
+}
+
+/** The `review` job's own top-level block (name through the end of the file), used to pull out
+ * just its `concurrency:` mapping -- never a step's own `env:`/`run:` prose that might merely
+ * mention the word. */
+function reviewJobConcurrencyBlock(): string {
+  const reviewIdx = yaml.indexOf('\n  review:');
+  const body = yaml.slice(reviewIdx);
+  const match = /\n {4}concurrency:\n((?:(?: {6,}.*)?\n)*)/.exec(body);
+  expect(match, 'review job should have its own concurrency: block').not.toBeNull();
+  return match![0];
 }
 
 describe('submission-review.yml', () => {
@@ -61,23 +86,36 @@ describe('submission-review.yml', () => {
     expect(yaml).toMatch(/environment:\s*pipeline/);
   });
 
-  it('keeps the review job on its own per-PR concurrency group, never the shared user-submission group', () => {
-    const reviewJobBlock = yaml.slice(yaml.indexOf('\n  review:'));
-    expect(reviewJobBlock).not.toMatch(/\n {4}concurrency:/);
-    expect(yaml).toMatch(/submission-review-\$\{\{\s*steps\.pr_number\.outputs\.value\s*\}\}/);
+  // Review on this bead's PR (blocking finding #4): the previous version of this test asserted
+  // there was NO job-level `concurrency:` block on `review`, while its own "is it per-PR" regex
+  // accidentally matched an UNRELATED string elsewhere in the file (the recovery-cache key) --
+  // so it "passed" without ever proving the job's own concurrency group was correct, the same
+  // failure mode the sibling PR #368's broken fork-filter test had. There is now a genuine job-
+  // level `concurrency:` block; this test extracts exactly that block (never the whole file) and
+  // checks its real group expression.
+  it('has a job-level concurrency block on `review`: per-PR for workflow_call, the shared user-submission group otherwise (review, blocking finding #4/#5)', () => {
+    const block = reviewJobConcurrencyBlock();
+    expect(block).toMatch(/cancel-in-progress:\s*false/);
+    expect(block).toContain("github.event_name == 'workflow_call'");
+    expect(block).toMatch(/format\('submission-review-\{0\}',\s*inputs\.pr_number\)/);
+    expect(block).toContain("|| 'user-submission'");
   });
 
-  it('gates the comment/dispatch entry points on the shared user-submission concurrency group via a separate gate job, skipped on workflow_call (same caller/called deadlock reasoning as riksdag-review.yml)', () => {
-    const gateJobBlock = yaml.slice(yaml.indexOf('\n  gate:'), yaml.indexOf('\n  review:'));
-    expect(gateJobBlock).toMatch(
-      /concurrency:\s*\n\s*group:\s*user-submission\s*\n\s*cancel-in-progress:\s*false/,
-    );
-    expect(gateJobBlock).toMatch(/if:\s*github\.event_name\s*!=\s*'workflow_call'/);
-    expect(yaml).toMatch(/needs:\s*\[gate\]/);
-  });
-
-  it('never joins the global user-submission group at workflow level (that would deadlock the submission-process.yml caller)', () => {
+  it('never joins the global user-submission group at workflow level (that would deadlock the submission-process.yml caller for workflow_call)', () => {
     expect(yaml).not.toMatch(/\nconcurrency:\s*\n\s*group:\s*user-submission/);
+  });
+
+  // Review on this bead's PR (blocking finding #5): the earlier version ran a SEPARATE `gate` job
+  // that joined `user-submission` and released it immediately, before the real (cost-relevant)
+  // work in a second job even started -- so a different comment-triggered run could read a stale
+  // ledger snapshot and spend concurrently. There is now exactly one job; its own concurrency
+  // group is held for the whole run, including the ledger checks, both model-calling steps and
+  // the final decide/post/merge steps.
+  it('has exactly one job (no separate gate job that would release the group before the real work runs)', () => {
+    const jobNames = [...yaml.matchAll(/\n {2}([a-zA-Z_][a-zA-Z0-9_-]*):\n(?=\s)/g)]
+      .map((m) => m[1]!)
+      .filter((name) => yaml.slice(0, yaml.indexOf(`\n  ${name}:`)).includes('\njobs:'));
+    expect(jobNames).toEqual(['review']);
   });
 
   it('every `uses:` step is pinned to a commit SHA, not a tag or branch', () => {
@@ -128,6 +166,85 @@ describe('submission-review.yml', () => {
     expect(step).toMatch(/printf '%s' "\$COMMENT_BODY"/);
   });
 
+  // Review on this bead's PR (non-blocking finding #1): `head_ref` used to be interpolated
+  // directly into this step's own `run:` body; it now goes through `env:` like every other
+  // `${{ steps.* }}` value this workflow threads into a shell step (S-8's convention).
+  it('routes head_ref through env in the commit/push step, never interpolating it directly into the run: body', () => {
+    const step = stepBlock('Commit and push the revision');
+    expect(step).toMatch(/HEAD_REF:\s*\$\{\{\s*steps\.pr\.outputs\.head_ref\s*\}\}/);
+    expect(step).not.toMatch(/push origin "?HEAD:\$\{\{/);
+    expect(step).toContain('push origin "HEAD:$HEAD_REF"');
+  });
+
+  // Review on this bead's PR (non-blocking finding #2): `$FILES` used to be interpolated
+  // unquoted (word-splitting risk); it is now a bash array built from newline-separated input.
+  it('builds the file list as a bash array in the commit/push step, not an unquoted $FILES string', () => {
+    const step = stepBlock('Commit and push the revision');
+    expect(step).toContain('mapfile -t FILES');
+    expect(step).toContain('pnpm fmt "${FILES[@]}"');
+    expect(step).toContain('git add -- "${FILES[@]}"');
+  });
+
+  describe('cost controls (epic design S-5, review on this PR, blocking findings #1/#2)', () => {
+    it('checkout + pnpm install run BEFORE any step that imports tools/lib/submission/ledger.ts (blocking finding #1)', () => {
+      const checkoutIdx = yaml.indexOf('- name: Checkout PR head');
+      const installIdx = yaml.indexOf('- name: Install dependencies');
+      expect(checkoutIdx).toBeGreaterThan(-1);
+      expect(installIdx).toBeGreaterThan(checkoutIdx);
+      const ledgerImportingSteps = [...yaml.matchAll(/- name: ([^\n]+)\n/g)]
+        .map((m) => ({ name: m[1]!, idx: m.index! }))
+        .filter(({ name }) =>
+          trimTrailingComments(stepBlock(name)).includes('tools/lib/submission/ledger.ts'),
+        );
+      expect(ledgerImportingSteps.length).toBeGreaterThan(0);
+      for (const { name, idx } of ledgerImportingSteps) {
+        expect(idx, `"${name}" should run after checkout+install`).toBeGreaterThan(installIdx);
+      }
+    });
+
+    it('resolves a daily cost cap (vars.SUBMISSION_DAILY_MAX_COST_USD, fallback 10) for every trigger, not just issue_comment', () => {
+      const step = stepBlock('Resolve daily cost cap');
+      expect(step).toMatch(
+        /REPO_DAILY_MAX_COST_USD:\s*\$\{\{\s*vars\.SUBMISSION_DAILY_MAX_COST_USD\s*\}\}/,
+      );
+      expect(step).toContain('fallback: 10');
+      // Gated only on the PR having validated successfully -- not on github.event_name, so
+      // workflow_call/workflow_dispatch resolve it too.
+      expect(step).toContain("steps.pr.outcome == 'success'");
+      expect(step).not.toContain('issue_comment');
+    });
+
+    it('checks the daily cap with the real ledger helpers (sumRecentCost/exceedsDailyCap) before any model-calling step', () => {
+      const step = stepBlock('Check the daily cost cap');
+      expect(step).toContain('sumRecentCost');
+      expect(step).toContain('exceedsDailyCap');
+      const dailyCapIdx = yaml.indexOf('- name: Check the daily cost cap');
+      const reviseIdx = yaml.indexOf('- name: Run process-submission --revise');
+      const reviewRunIdx = yaml.indexOf('- name: Run the independent review');
+      expect(dailyCapIdx).toBeGreaterThan(-1);
+      expect(reviseIdx).toBeGreaterThan(dailyCapIdx);
+      expect(reviewRunIdx).toBeGreaterThan(dailyCapIdx);
+    });
+
+    it('posts a Swedish "budget för idag är slut" comment and refuses further spend when the daily cap is exceeded, with no model-calling step upstream', () => {
+      const step = stepBlock('Post daily-budget-exceeded comment');
+      expect(step).toContain("steps.daily_cap.outputs.exceeded == 'true'");
+      expect(step).not.toContain('ANTHROPIC_API_KEY');
+      expect(step).toMatch(/budget/);
+      expect(step).toMatch(/imorgon|i morgon/);
+      const gate2 = stepBlock('Determine whether to proceed');
+      expect(gate2).toContain('DAILY_BUDGET_EXCEEDED');
+    });
+
+    it('gates the re-review-cap check (and the revise/review-run steps) on the daily cap not already being exceeded', () => {
+      const reviewCapStep = stepBlock('Check the re-review cap');
+      expect(reviewCapStep).toContain("steps.daily_cap.outputs.exceeded != 'true'");
+      for (const name of ['Run process-submission --revise', 'Run the independent review']) {
+        expect(stepBlock(name)).toContain("steps.gate2.outputs.proceed == 'true'");
+      }
+    });
+  });
+
   describe('comment-trigger guard (decision hemsida-fngu.2 Q2: "keep anyone" -- only a bot author is excluded)', () => {
     it('the cheap job-level `if:` excludes a bot-authored comment but names no login allow-list', () => {
       const reviewIdx = yaml.indexOf('\n  review:');
@@ -143,23 +260,26 @@ describe('submission-review.yml', () => {
     it('counts earlier review runs with the real ledger helper (countReviewRuns/isBotLogin), capped at vars.SUBMISSION_MAX_REVIEWS_PER_PR (fallback 3)', () => {
       const step = stepBlock('Check the re-review cap');
       expect(step).toContain('countReviewRuns');
-      expect(step).toMatch(/if: success\(\) && github\.event_name == 'issue_comment'/);
+      expect(step).toMatch(/if: >/);
+      expect(step).toContain("github.event_name == 'issue_comment'");
       expect(step).toMatch(/MAX_REVIEWS:\s*\$\{\{\s*vars\.SUBMISSION_MAX_REVIEWS_PER_PR\s*\}\}/);
       expect(step).toContain('MAX_REVIEWS_RESOLVED="${MAX_REVIEWS:-3}"');
     });
 
-    it('posts a single Swedish "max reviews reached" comment and labels needs-human-review, no model spend', () => {
+    it('posts a single Swedish "max reviews reached" comment and labels needs-human-review, no model spend, with plain github.token (blocking finding #6)', () => {
       const step = stepBlock('Post the max-reviews-reached comment and stop');
       expect(step).toContain("steps.review_cap.outputs.exceeded == 'true'");
       expect(step).not.toContain('ANTHROPIC_API_KEY');
       expect(step).toMatch(/omgranskningar/);
       expect(step).toContain('needs-human-review');
+      expect(step).toMatch(/GH_TOKEN:\s*\$\{\{\s*github\.token\s*\}\}/);
+      expect(step).not.toContain('RIKSDAG_PR_TOKEN');
     });
 
     it('gates every later step on the re-review-cap decision (spot-check a handful spanning the whole job)', () => {
       for (const name of [
-        'Checkout PR head',
-        'Resolve per-run cost cap',
+        'Write the triggering comment to a file',
+        'Fetch the linked issue',
         'Run the independent review',
       ]) {
         expect(stepBlock(name)).toContain("steps.gate2.outputs.proceed == 'true'");
@@ -201,6 +321,20 @@ describe('submission-review.yml', () => {
         expect(stepBlock(name)).toContain("steps.pr.outcome == 'success'");
       }
     });
+  });
+
+  // Review on this bead's PR (blocking finding #7): the revise path did not strip the
+  // confirmation checkbox block before treating the issue body as submitter content, unlike
+  // submission-process.yml's own equivalent step.
+  it('strips the confirmation block from the fetched issue body before process-submission.ts --revise ever reads it (blocking finding #7)', () => {
+    const fetchIdx = yaml.indexOf('- name: Fetch the linked issue');
+    const stripIdx = yaml.indexOf('- name: Strip the confirmation block from the issue body');
+    const reviseIdx = yaml.indexOf('- name: Run process-submission --revise');
+    expect(fetchIdx).toBeGreaterThan(-1);
+    expect(stripIdx).toBeGreaterThan(fetchIdx);
+    expect(reviseIdx).toBeGreaterThan(stripIdx);
+    const stripStep = stepBlock('Strip the confirmation block from the issue body');
+    expect(stripStep).toContain('stripConfirmationBlock');
   });
 
   describe('re-review threads the PR comment into the drafter via process-submission.ts --revise', () => {
@@ -245,12 +379,14 @@ describe('submission-review.yml', () => {
   });
 
   describe('merge condition (epic design S-10: shadow unless SUBMISSION_AUTO_MERGE is literally "true")', () => {
-    it('the decide step treats anything other than a literal "true" as shadow, with a ::warning:: for an unrecognized non-empty value', () => {
+    it('the decide step treats anything other than a literal "true" as shadow, with a ::warning:: for an unrecognized non-empty value, and posts with plain github.token (blocking finding #6)', () => {
       const step = stepBlock('Decide the outcome and post the review comment');
       expect(step).toMatch(/AUTO_MERGE:\s*\$\{\{\s*vars\.SUBMISSION_AUTO_MERGE\s*\}\}/);
       expect(step).toContain('[ "$AUTO_MERGE" = "true" ]');
       expect(step).toContain('::warning::');
       expect(step).toMatch(/skulle ha slagits ihop/);
+      expect(step).toMatch(/GH_TOKEN:\s*\$\{\{\s*github\.token\s*\}\}/);
+      expect(step).not.toContain('RIKSDAG_PR_TOKEN');
     });
 
     it('mergeable is only ever set true after checking the review is defensible, gates passed, and (on a revise) the revise outcome is ok', () => {
@@ -291,7 +427,7 @@ describe('submission-review.yml', () => {
     });
   });
 
-  it('escalates (needs-human-review label + a comment on the LINKED ISSUE, never closing the PR or issue, never merging) on decide.escalate or any step failure', () => {
+  it('escalates (needs-human-review label + a comment on the LINKED ISSUE, never closing the PR or issue, never merging) on decide.escalate or any step failure, with plain github.token', () => {
     const step = stepBlock('Escalate');
     expect(step).toMatch(/failure\(\) \|\| steps\.decide\.outputs\.escalate == 'true'/);
     expect(step).toContain('needs-human-review');
@@ -300,6 +436,7 @@ describe('submission-review.yml', () => {
     expect(step).not.toContain('gh issue close');
     expect(step).not.toContain('gh pr merge');
     expect(step).toContain('exit 1');
+    expect(step).toMatch(/GH_TOKEN:\s*\$\{\{\s*github\.token\s*\}\}/);
   });
 
   it('the cross-repository (fork) filter uses isCrossRepository, never the broken headRepository.nameWithOwner pattern', () => {
@@ -316,10 +453,8 @@ describe('submission-review.yml', () => {
     expect(ghViewIdx).toBeGreaterThan(refuseIdx);
   });
 
-  it('has a job-level timeout-minutes on both jobs', () => {
-    const gateJobBlock = yaml.slice(yaml.indexOf('\n  gate:'), yaml.indexOf('\n  review:'));
+  it('has a job-level timeout-minutes', () => {
     const reviewJobBlock = yaml.slice(yaml.indexOf('\n  review:'));
-    expect(gateJobBlock).toMatch(/timeout-minutes:/);
     expect(reviewJobBlock).toMatch(/timeout-minutes:/);
   });
 
@@ -361,6 +496,22 @@ describe('submission-review.yml', () => {
       expect(step).not.toContain('ANTHROPIC_API_KEY');
       expect(step).toMatch(/http\.extraheader/);
       expect(step).toContain('::add-mask::');
+    });
+
+    // Review on this bead's PR (blocking finding #6): every bot-authored, ledger-relevant comment
+    // (counted back by `isBotLogin` on a later run) uses plain `github.token`, never the
+    // `RIKSDAG_PR_TOKEN` fallback -- reserved strictly for the git push and the real merge.
+    it('RIKSDAG_PR_TOKEN is only ever used as a fallback for the commit/push step and the Merge step, never for a bot-authored comment', () => {
+      const stepsWithPrToken = allStepBlocks().filter((b) =>
+        stepEnvMapping(b).includes('RIKSDAG_PR_TOKEN'),
+      );
+      const names = stepsWithPrToken.map((b) => /- name: (.*)\n/.exec(b)?.[1]);
+      for (const name of [
+        'Decide the outcome and post the review comment',
+        'Post the max-reviews-reached comment and stop',
+      ]) {
+        expect(names).not.toContain(name);
+      }
     });
   });
 
