@@ -1,0 +1,228 @@
+name: Submission intake
+
+# Validates a new or edited user-submission issue and gates it behind a confirmation checkbox on
+# the SUBMITTER'S OWN issue body (epic hemsida-fngu, design doc section 1; epic design S-6, S-7,
+# S-8; decision hemsida-fngu.2 Q1). The checkbox the submitter ticks lives on their own issue, not
+# a bot comment, because a non-collaborator cannot edit someone else's (the bot's) comment but can
+# always edit their own issue. Whether that checkbox is genuine is a different question -- see
+# "SECURITY" below -- and is answered using a bot comment precisely because the body alone can't.
+#
+# Pure validation, no model call: `tools/submission-validate.ts` only wraps the already-merged
+# pure parser (`tools/lib/submission/issue.ts`'s `parseSubmissionIssue`, hemsida-fngu.3). This
+# workflow therefore needs no Anthropic model credential anywhere (epic design S-11) and never
+# touches git/a PAT -- `github.token` alone is enough for posting a comment and editing the issue
+# body (so both are authored as `github-actions[bot]`, which the later confirm-transition check
+# keys on).
+#
+# Trigger is `issues: [opened, edited]`: `opened` validates every new submission; `edited` lets the
+# author fix problems (re-validated) and is also how GitHub reports a checkbox tick in their own
+# body, but this workflow's own job explicitly ignores that case (see the "Check for an existing
+# confirmation marker" step) -- reacting to the confirming tick itself is `submission-process.yml`
+# (hemsida-fngu.10), not this workflow.
+#
+# SECURITY (review of PR #365, hemsida-fngu.9): the body-only marker check is forgeable -- a
+# submitter controls their own issue body and can write `<!-- submission-confirm v1 -->` plus an
+# unchecked checkbox into it themselves, before the bot ever validates anything. "Already
+# confirmed, skip re-validating" and "is the confirming edit real" both now also require a
+# `github-actions[bot]`-authored comment containing `CONFIRM_POSTED_MARKER` (see the "Check for a
+# bot confirmation comment"/"Determine confirmation state" steps and
+# `tools/lib/submission/confirm.ts`'s module doc). `submission-process.yml` (hemsida-fngu.10, not
+# yet built) MUST do the same combined check -- via `isGenuineConfirmation`, not
+# `isConfirmTransition` alone -- before trusting a confirming edit.
+#
+# NOTE for hemsida-fngu.8/.10 (not yet built): once the bot appends the confirmation block below
+# the author's text, a later `parseSubmissionIssue` run treats everything below the "Övrigt"
+# field's own label as that field's (untrusted, never model-fed) content -- so the confirmation
+# block's marker/checkbox line can end up folded into the parsed `notes` field. Whichever bead
+# first treats `notes` as submitter content should strip the confirmation block (everything from
+# `CONFIRM_MARKER` onward) first.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: submission-intake-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    # Only the issue form's own label applies this workflow to it (S-6); every other issue in the
+    # repo is untouched.
+    if: contains(github.event.issue.labels.*.name, 'user-submission')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          ref: main
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      # S-8: the issue body is free text the author controls -- it is written to a file from
+      # `env`, never interpolated as `${{ github.event.issue.body }}` inside a `run:` script body.
+      - name: Write issue body to a file
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: printf '%s' "$ISSUE_BODY" > /tmp/issue-body.txt
+
+      # Checks only the issue BODY for the marker string -- not sufficient on its own. The
+      # submitter fully controls their own issue body, so they could write this exact marker (plus
+      # an unchecked checkbox) into it themselves, before the bot ever validates anything. The
+      # real "already confirmed, skip re-validating" decision is made by the "Determine
+      # confirmation state" step below, which also requires a genuine `github-actions[bot]`
+      # comment (see "Check for a bot confirmation comment") -- something a non-collaborator
+      # submitter cannot forge. See `tools/lib/submission/confirm.ts`'s module doc, "SECURITY".
+      - name: Check for an existing confirmation marker
+        id: marker
+        run: |
+          if grep -qF '<!-- submission-confirm v1 -->' /tmp/issue-body.txt; then
+            echo "marker_in_body=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "marker_in_body=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The forgery-resistant half: a non-collaborator submitter cannot author a comment as
+      # `github-actions[bot]` (that identity only ever comes from posting with `github.token`, as
+      # the "Post confirmation instructions comment" step below does), so finding one with
+      # `CONFIRM_POSTED_MARKER` is proof the bot itself already validated this submission and
+      # posted its own comment -- never something read out of the (submitter-controlled) body.
+      - name: Check for a bot confirmation comment
+        id: bot-comment
+        if: steps.marker.outputs.marker_in_body == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          if gh api "repos/$REPO/issues/$ISSUE_NUMBER/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]") | .body' \
+            | grep -qF '<!-- submission-confirm-posted v1 -->'; then
+            echo "bot_confirmed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "bot_confirmed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Guards every later step below: once the confirmation block has genuinely been appended
+      # (body marker AND bot comment both present), this job does nothing more for this issue, on
+      # any later `issues: edited` event, including the very edit that ticks the checkbox itself
+      # -- reacting to that tick is `submission-process.yml` (hemsida-fngu.10)'s job, not this
+      # one's. A body marker with no matching bot comment is `forged`, not `already_confirmed`:
+      # treated as unconfirmed (validation still runs) and flagged for the submitter.
+      - name: Determine confirmation state
+        id: confirm-state
+        env:
+          MARKER_IN_BODY: ${{ steps.marker.outputs.marker_in_body }}
+          BOT_CONFIRMED: ${{ steps.bot-comment.outputs.bot_confirmed }}
+        run: |
+          if [ "$MARKER_IN_BODY" = "true" ] && [ "$BOT_CONFIRMED" = "true" ]; then
+            echo "already_confirmed=true" >> "$GITHUB_OUTPUT"
+            echo "forged=false" >> "$GITHUB_OUTPUT"
+          elif [ "$MARKER_IN_BODY" = "true" ]; then
+            echo "already_confirmed=false" >> "$GITHUB_OUTPUT"
+            echo "forged=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "already_confirmed=false" >> "$GITHUB_OUTPUT"
+            echo "forged=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The body has the marker but no matching bot comment exists -- either forged by the
+      # submitter, or (harmlessly) left over from a run that never reached the "Post confirmation
+      # instructions comment" step. Either way it is not a real confirmation: say so and continue
+      # through the normal validate/append flow below, which (via the "Append the confirmation
+      # checkbox" step's own cleanup) replaces it with a genuine one.
+      - name: Post invalid confirmation comment
+        if: steps.confirm-state.outputs.forged == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body \
+            "Ogiltig bekräftelse hittades i ärendet (en bekräftelsemarkering utan en motsvarande bekräftelse från boten). Den ignoreras och inskicket granskas som vanligt. Om du inte lade till den själv, kontakta underhållarna av repot."
+
+      - name: Validate the submission
+        id: validate
+        if: steps.confirm-state.outputs.already_confirmed == 'false'
+        run: |
+          node --experimental-strip-types tools/submission-validate.ts \
+            --body-file /tmp/issue-body.txt > /tmp/validate-output.txt
+          head -n1 /tmp/validate-output.txt > /tmp/validate-status.txt
+          tail -n +2 /tmp/validate-output.txt > /tmp/validate-problems.txt
+          echo "status=$(cat /tmp/validate-status.txt)" >> "$GITHUB_OUTPUT"
+
+      # Accepted minor annoyance (review of PR #365): every edit while problems remain posts
+      # another problem comment, even one that only touches, say, the title and leaves the
+      # problems unchanged -- a lighter guard (e.g. only commenting when the problem list itself
+      # changed) would need to diff the previous run's problems against this one's, which is more
+      # machinery than this bead's scope justifies. Revisit if it turns out to be noisy in
+      # practice.
+      - name: Post problem comment
+        if: steps.confirm-state.outputs.already_confirmed == 'false' && steps.validate.outputs.status == 'PROBLEMS'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          {
+            echo "Rätta inskicket genom att redigera det ovan, enligt punkterna nedan:"
+            echo
+            sed 's/^/- /' /tmp/validate-problems.txt
+          } > /tmp/comment-body.md
+          gh issue comment "$ISSUE_NUMBER" --body-file /tmp/comment-body.md
+
+      # Appends the confirmation checkbox block below whatever the author wrote (preserved
+      # byte-for-byte above it). Strips any pre-existing `<!-- submission-confirm v1 -->` block
+      # first (and everything after it) -- only this step ever legitimately writes one, so an
+      # earlier occurrence here can only be a forged or stale one (see "Post invalid confirmation
+      # comment" above), never content worth preserving. The literal text here must stay in sync
+      # with `tools/lib/submission/confirm.ts`'s `renderConfirmation()`/`CONFIRM_MARKER` --
+      # `submission-intake.workflow.test.ts` checks that by importing the real constants.
+      - name: Append the confirmation checkbox
+        if: steps.confirm-state.outputs.already_confirmed == 'false' && steps.validate.outputs.status == 'OK'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          # Re-fetch the current body instead of trusting the event payload's snapshot from
+          # earlier in the job: if the author edits again while this run was queued, their newer
+          # edit must not be clobbered by an append built from the stale copy in /tmp/issue-body.txt.
+          gh issue view "$ISSUE_NUMBER" --json body --jq '.body' > /tmp/current-body.txt
+          sed -e '/<!-- submission-confirm v1 -->/,$d' /tmp/current-body.txt > /tmp/new-body.txt
+          printf '\n<!-- submission-confirm v1 -->\n- [ ] Jag förstår att detta startar en automatisk granskning och kan leda till en ändring på sajten.\n' >> /tmp/new-body.txt
+          gh issue edit "$ISSUE_NUMBER" --body-file /tmp/new-body.txt
+
+      # Posts the one comment a non-collaborator submitter cannot forge (authored as
+      # `github-actions[bot]` via `github.token`): `CONFIRM_POSTED_MARKER` in its body is the
+      # forgery-resistant proof "Check for a bot confirmation comment" above looks for on future
+      # runs. Keep this marker and `renderConfirmation()`'s marker in sync with
+      # `tools/lib/submission/confirm.ts` -- `submission-intake.workflow.test.ts` checks both.
+      - name: Post confirmation instructions comment
+        if: steps.confirm-state.outputs.already_confirmed == 'false' && steps.validate.outputs.status == 'OK'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          printf '%s\n\n%s\n' \
+            "Inskicket ser bra ut. Markera kryssrutan som nu lagts till längst ner i ditt ärende ovan för att bekräfta och starta den automatiska granskningen." \
+            "<!-- submission-confirm-posted v1 -->" > /tmp/announce-comment.md
+          gh issue comment "$ISSUE_NUMBER" --body-file /tmp/announce-comment.md
