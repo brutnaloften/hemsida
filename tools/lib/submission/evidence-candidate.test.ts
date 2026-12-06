@@ -163,7 +163,49 @@ describe('buildSubmissionEvidenceCandidate', () => {
       },
     });
     const outcome = await buildSubmissionEvidenceCandidate(input({ base: existing }));
-    expect(outcome).toEqual({ kind: 'no_change' });
+    expect(outcome).toEqual({ kind: 'no_change', reason: 'already_present' });
+  });
+
+  // Code review #367, blocking finding #2: `applyLinksIncremental` returns null for several
+  // genuinely different reasons, never one generic cause — these two cover distinct guards.
+  it('an expired promise yields no_change with reason "expired", not a generic cause', async () => {
+    const existing = basePromise({
+      verdict: {
+        value: 'expired',
+        assessedBy: 'ai',
+        reasoning: 'Löftesperioden är slut.',
+        date: TODAY,
+        history: [],
+      },
+    });
+    const outcome = await buildSubmissionEvidenceCandidate(input({ base: existing }));
+    expect(outcome).toEqual({ kind: 'no_change', reason: 'expired' });
+  });
+
+  it('a hand-set verdict (not AI-assessed, not unassessed) yields no_change with reason "not_ai_assessed"', async () => {
+    const existing = basePromise({
+      evidence: [
+        {
+          kind: 'dir',
+          dok_id: 'D1',
+          designation: 'Dir. 2026/27:1',
+          title: 'Kommittédirektiv om bostäder',
+          date: '2026-09-01',
+          url: 'https://data.riksdagen.se/dokument/D1.html',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      // No `assessedBy`: a hand-set verdict, never recomputed by `applyLinksIncremental`.
+      verdict: {
+        value: 'in_progress',
+        reasoning: 'En utredning har tillsatts (manuellt satt).',
+        date: TODAY,
+        history: [],
+      },
+    });
+    const outcome = await buildSubmissionEvidenceCandidate(input({ base: existing }));
+    expect(outcome).toEqual({ kind: 'no_change', reason: 'not_ai_assessed' });
   });
 
   it('fails cleanly (never throws) on a term mismatch', async () => {

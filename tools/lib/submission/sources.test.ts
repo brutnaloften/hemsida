@@ -683,7 +683,7 @@ describe('createFakeSourceDeps', () => {
             beteckning: '1',
             titel: 'Ett direktiv',
             datum: '2023-01-12',
-            url: 'https://data.riksdagen.se/dokument/HBB11.html',
+            dokument_url_html: 'https://data.riksdagen.se/dokument/HBB11.html',
             text: 'Direktivets text.',
           },
         },

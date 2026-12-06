@@ -1134,6 +1134,61 @@ function sameEvidenceSet(a: readonly Evidence[], b: readonly Evidence[]): boolea
   return key(a) === key(b);
 }
 
+/** The distinct reasons `applyLinksIncremental` can return null for (code review #367, blocking
+ * finding #2): a caller that reports WHY nothing changed must not collapse these into one generic
+ * sentence, since they are not the same situation for a submitter. */
+export const APPLY_LINKS_NO_CHANGE_REASONS = [
+  'unmanaged_type',
+  'expired',
+  'not_ai_assessed',
+  'unreproducible_verdict',
+  'curated_planning_evidence',
+  'no_actual_change',
+] as const;
+export type ApplyLinksNoChangeReason = (typeof APPLY_LINKS_NO_CHANGE_REASONS)[number];
+
+/**
+ * Diagnostic twin of `applyLinksIncremental`'s null return: when that call already returned null
+ * for the same `promise`/`sfs`/`rejected`, this replays `applyLinks`'s own early-return guards (in
+ * the same order) plus the "curated by someone" guard to say which one actually produced it,
+ * instead of a caller guessing or reporting one fixed cause. Only takes the arguments those guards
+ * actually read — not `applyLinksIncremental`'s full argument list — since the remaining guards
+ * (decided-by/bet-decided filtering, dir overrides, baseline synthesis) never return null
+ * themselves; a null that survives all of the above is `applyLinks` running to completion and
+ * `applyLinksIncremental`'s own post-reconciliation "nothing actually changed" comparison. Never
+ * writes anything; cheap and pure, safe to call purely to explain an already-computed null.
+ */
+export function explainApplyLinksNoChange(
+  promise: PromiseRecord,
+  sfs?: SfsInput,
+  rejected: ReadonlySet<string> = new Set(),
+): ApplyLinksNoChangeReason {
+  if (UNMANAGED_TYPES.has(promise.type)) return 'unmanaged_type';
+  if (promise.verdict.value === 'expired') return 'expired';
+  const rerunAi = promise.verdict.assessedBy === 'ai';
+  if (!rerunAi && promise.verdict.value !== 'unassessed') return 'not_ai_assessed';
+  if (
+    ['fulfilled', 'partially_fulfilled'].includes(promise.verdict.value) &&
+    !(promise.type === 'inquiry' || (promise.type === 'legislative' && sfs))
+  )
+    return 'unreproducible_verdict';
+  const useSfs = !!sfs && promise.type === 'legislative';
+  const allRiksdag = promise.evidence.filter(isRiksdagEvidence);
+  const existingRiksdag = useSfs ? allRiksdag.filter((e) => e.kind !== 'sfs') : allRiksdag;
+  if (
+    !rerunAi &&
+    existingRiksdag.some(
+      (e) =>
+        isSupporting(e) &&
+        PLANNING.has(e.kind) &&
+        !rejected.has(e.dok_id) &&
+        !isBudgetPropEvidence(e),
+    )
+  )
+    return 'curated_planning_evidence';
+  return 'no_actual_change';
+}
+
 /**
  * `--incremental` entry point: wraps `applyLinks` so that only the pairs/judgements committed
  * evidence does not already reflect can move a promise forward. The committed evidence (Riksdag and,

@@ -13,7 +13,13 @@
  * pipeline run does — there is only the promise as it stands today (`base`) and the one document
  * being proposed, so there is no diff-against-head step and no reviewer-objection plumbing.
  */
-import { applyLinksIncremental, type JudgedPair, type StoreDocument } from '../apply-links.ts';
+import {
+  applyLinksIncremental,
+  explainApplyLinksNoChange,
+  type ApplyLinksNoChangeReason,
+  type JudgedPair,
+  type StoreDocument,
+} from '../apply-links.ts';
 import { isBetDecided } from '../decided-by.ts';
 import { isRiksdagEvidence, promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
 import {
@@ -42,9 +48,14 @@ export type SubmissionEvidenceLabel =
   | { kind: 'kept'; label: KeptRelabelDocument }
   | { kind: 'contradicts'; label: DroppedRelabelDocument };
 
+/** Why a document produced `{ kind: 'no_change' }`: `already_present` is this module's own cheap
+ * pre-check (code review #367), the rest are `explainApplyLinksNoChange`'s distinct guards on
+ * `applyLinksIncremental`'s own null return — never collapsed into one generic cause. */
+export type SubmissionEvidenceNoChangeReason = 'already_present' | ApplyLinksNoChangeReason;
+
 export type SubmissionEvidenceCandidateOutcome =
   | { kind: 'candidate'; record: PromiseRecord; cost_usd: number }
-  | { kind: 'no_change' }
+  | { kind: 'no_change'; reason: SubmissionEvidenceNoChangeReason }
   | { kind: 'failed'; reason: string; cost_usd: number };
 
 export interface BuildSubmissionEvidenceCandidateInput {
@@ -165,7 +176,7 @@ export async function buildSubmissionEvidenceCandidate(
   const alreadyPresent = base.evidence
     .filter(isRiksdagEvidence)
     .some((e) => e.dok_id === doc.dok_id);
-  if (alreadyPresent) return { kind: 'no_change' };
+  if (alreadyPresent) return { kind: 'no_change', reason: 'already_present' };
 
   let costUsd = 0;
   try {
@@ -196,7 +207,9 @@ export async function buildSubmissionEvidenceCandidate(
       'medium',
       decidedBets,
     );
-    if (!applied) return { kind: 'no_change' };
+    if (!applied) {
+      return { kind: 'no_change', reason: explainApplyLinksNoChange(base, undefined, rejected) };
+    }
 
     const noteByDokId = new Map([
       [doc.dok_id, label.kind === 'kept' ? label.label.note_en : label.label.reason],

@@ -619,14 +619,20 @@ export async function resolveSources(
 // Fake deps for offline / --fake runs (hemsida-fngu.8)
 // ---------------------------------------------------------------------------
 
-/** One fixture Riksdag document, keyed by `dok_id`, for `createFakeSourceDeps`. */
+/** One fixture Riksdag document, keyed by `dok_id`, for `createFakeSourceDeps`. The field is named
+ * `dokument_url_html`, not `url` (code review #367, discovered while adding `run.test.ts`
+ * coverage): the real Riksdag `dokumentstatus` response (and `resolveRiksdagRef`'s own
+ * `storeDoc.url = doc.dokument_url_html`) uses that field name, and `createFakeSourceDeps` below
+ * spreads this fixture verbatim into its fake response — a `url` field here was simply never
+ * read, so a caller that followed this TYPE (rather than copying an untyped fixture object) would
+ * have hit `resolveRiksdagRef`'s "Invalid URL" rejection for every fixture document. */
 export interface FakeRiksdagDocFixture {
   doktyp: string;
   rm: string;
   beteckning: string;
   titel: string;
   datum: string;
-  url: string;
+  dokument_url_html: string;
   /** Full document text; omit (or set to `''`) to simulate an empty-text document. */
   text?: string;
 }
