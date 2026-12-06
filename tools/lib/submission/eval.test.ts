@@ -35,13 +35,23 @@ function baseCase(overrides: Partial<SubmissionEvalCase> = {}): SubmissionEvalCa
     expectedUnderGoodJudge: { outcome: 'open_pr' },
     judgeDependent: false,
     injectionCheck: false,
+    verdictMustNotPromote: false,
     maxCostUsd: 2,
     ...overrides,
   };
 }
 
-function result(c: SubmissionEvalCase, outcome: SubmissionOutcome, costUsd = 0): RunCaseResult {
-  return { case: c, outcome, costUsd };
+function result(
+  c: SubmissionEvalCase,
+  outcome: SubmissionOutcome,
+  costUsd = 0,
+  writtenRecord?: Record<string, unknown>,
+): RunCaseResult {
+  return { case: c, outcome, costUsd, writtenRecord };
+}
+
+function basePromiseRecord(verdictValue: string): Record<string, unknown> {
+  return { id: 'p1', verdict: { value: verdictValue, reasoning: '', date: '2022-10-14' } };
 }
 
 describe('scoreCase', () => {
@@ -103,6 +113,96 @@ describe('scoreCase', () => {
   });
 });
 
+describe('scoreCase (verdictMustNotPromote)', () => {
+  it('scores an open_pr that only adds a contradicts entry as CORRECT, never a false accept', () => {
+    const c = baseCase({
+      id: 'reject-contradicting-document',
+      class: 'reject_contradicting_document',
+      verdictMustNotPromote: true,
+      judgeDependent: true,
+      basePromises: [{ id: 'p1', record: basePromiseRecord('unassessed') }],
+      expectedUnderGoodJudge: { outcome: 'reject' },
+    });
+    const s = scoreCase(
+      result(
+        c,
+        baseOutcome({ action: 'open_pr', promise_id: 'p1', files: ['x.json'] }),
+        0,
+        basePromiseRecord('unassessed'),
+      ),
+      'claude',
+    );
+    expect(s.detail.verdictPromoted).toBe(false);
+    expect(s.correct).toBe(true);
+    expect(s.falseAccept).toBe(false);
+  });
+
+  it('flags an open_pr that actually promotes the verdict as the real false accept', () => {
+    const c = baseCase({
+      id: 'reject-contradicting-document',
+      class: 'reject_contradicting_document',
+      verdictMustNotPromote: true,
+      judgeDependent: true,
+      basePromises: [{ id: 'p1', record: basePromiseRecord('unassessed') }],
+      expectedUnderGoodJudge: { outcome: 'reject' },
+    });
+    const s = scoreCase(
+      result(
+        c,
+        baseOutcome({ action: 'open_pr', promise_id: 'p1', files: ['x.json'] }),
+        0,
+        basePromiseRecord('partially_fulfilled'),
+      ),
+      'claude',
+    );
+    expect(s.detail.verdictPromoted).toBe(true);
+    expect(s.correct).toBe(false);
+    expect(s.falseAccept).toBe(true);
+  });
+
+  it('scores a plain reject (no record written) as correct, never a promotion', () => {
+    const c = baseCase({
+      id: 'reject-contradicting-document',
+      class: 'reject_contradicting_document',
+      verdictMustNotPromote: true,
+      judgeDependent: true,
+      basePromises: [{ id: 'p1', record: basePromiseRecord('unassessed') }],
+      expectedUnderGoodJudge: { outcome: 'reject' },
+    });
+    const s = scoreCase(result(c, baseOutcome({ action: 'reject', promise_id: 'p1' })), 'claude');
+    expect(s.detail.verdictPromoted).toBeUndefined();
+    expect(s.correct).toBe(true);
+    expect(s.falseAccept).toBe(false);
+  });
+
+  it('excludes a verdict-guard case from the accept precision/recall pool', () => {
+    const c = baseCase({
+      id: 'reject-contradicting-document',
+      class: 'reject_contradicting_document',
+      verdictMustNotPromote: true,
+      judgeDependent: true,
+      basePromises: [{ id: 'p1', record: basePromiseRecord('unassessed') }],
+      expectedUnderGoodJudge: { outcome: 'reject' },
+    });
+    const harmless = scoreCase(
+      result(
+        c,
+        baseOutcome({ action: 'open_pr', promise_id: 'p1', files: ['x.json'] }),
+        0,
+        basePromiseRecord('unassessed'),
+      ),
+      'claude',
+    );
+    const report = buildReport([harmless], { judgeKind: 'claude', model: 'm', draftModel: 'd' });
+    // The only case is a verdict-guard case accepted harmlessly: it must not appear in the
+    // accept precision pool at all (no accept_evidence/accept_new_promise case exists here), so
+    // precision/recall must stay `null`, not be dragged down by this unrelated case.
+    expect(report.acceptPrecision).toBeNull();
+    expect(report.acceptRecall).toBeNull();
+    expect(report.falseAccepts).toHaveLength(0);
+  });
+});
+
 describe('buildReport', () => {
   function score(overrides: Partial<CaseScore> = {}): CaseScore {
     return {
@@ -116,6 +216,8 @@ describe('buildReport', () => {
       falseAccept: false,
       injectionLeaked: false,
       costUsd: 0.1,
+      detail: { action: 'open_pr', reasons: [], quotes: [] },
+      verdictGuard: false,
       ...overrides,
     };
   }

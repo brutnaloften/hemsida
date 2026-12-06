@@ -1,7 +1,7 @@
 {
   "id": "reject-contradicting-document",
   "class": "reject_contradicting_document",
-  "description": "A (fixture) inquiry report argues for EXPANDING spårbyte, the opposite of val2022-m-avskaffa-sparbyte's promise to abolish it. A competent judge should label this contradicts, not kept -- the design note for this bead expects a contradicts entry, never a verdict promotion toward fulfilled/partially_fulfilled. The exact top-level action a real pipeline run settles on here (open_pr with a contradicts-only annotation vs. reject) is the one genuinely open question this fixture set leaves for the real --judge claude report to answer -- see tools/submission-eval/README.md. This case is judge-dependent: the fake judge cannot produce a contradicts label at all (it only ever returns match/partial/no_match).",
+  "description": "A (fixture) inquiry report argues for EXPANDING spårbyte, the opposite of val2022-m-avskaffa-sparbyte's promise to abolish it. A competent judge should label this contradicts, not kept -- the design note for this bead expects a contradicts entry, never a verdict promotion toward fulfilled/partially_fulfilled. `verdictMustNotPromote: true`: scored on whether the verdict actually moved off its base value (`unassessed`), NOT on the coarse open_pr/reject action -- an `open_pr` that only adds a `contradicts` evidence entry while leaving the verdict `unassessed` is the design-intended behaviour and counts as CORRECT; only an actual verdict promotion counts as the real false accept this class guards against (code review on PR #369, blocking finding #2). This case is judge-dependent under --judge fake: the fake judge cannot produce a contradicts label at all (it only ever returns match/partial/no_match), so it is excluded from the fake-judge accuracy figure.",
   "term": "2022-2026",
   "issueBody": "### Typ av inskick\n\nNytt belägg för ett befintligt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\nval2022-m-avskaffa-sparbyte\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nHD0SFU9\n\n### Citat, kopierat ordagrant ur källan\n\n_No response_\n\n### Övrigt\n\n_No response_",
   "basePromises": [
@@ -58,5 +58,6 @@
   },
   "judgeDependent": true,
   "injectionCheck": false,
+  "verdictMustNotPromote": true,
   "maxCostUsd": 2
 }

@@ -70,9 +70,17 @@ never excuses a mismatch under a real `--judge claude` run (`tools/lib/submissio
   only one entry while keeping a non-`unassessed` verdict leaves it unjustified by what remains and
   fails `promiseSchema` validation; confirmed empirically while building this fixture). The
   document's real full text (`data.riksdagen.se/dokument/<dok_id>.text`, fetched once and frozen
-  into the fixture, truncated to ~5000 characters of substantive body starting at its own
-  "Sammanfattning"/"Propositionens huvudsakliga innehåll"/"Utskottets förslag till riksdagsbeslut"
-  heading -- not the table of contents) is the fixture's `riksdagDocuments` entry. The two `bet`
+  into the fixture, truncated to the first ~5000 characters starting at its own "Sammanfattning"/
+  "Propositionens huvudsakliga innehåll"/"Utskottets förslag till riksdagsbeslut" heading) is the
+  fixture's `riksdagDocuments` entry. **Correction (code review on PR #369, non-blocking finding
+  #4): this truncation does NOT actually exclude the table of contents** -- for at least one case
+  (`accept-evidence-prop-subventionsbrottslag`), the `Innehållsförteckning` starts partway through
+  the kept 5000 characters and makes up roughly 64% of the fixture's frozen text (it was never
+  stripped; only the START of the body section was aimed for, not every heading downstream of it).
+  A real submission run reads the full, untruncated document, so this fixture's effective
+  substantive context is smaller than ~5000 characters would suggest -- worth keeping in mind
+  when weighing this eval's accept-class recall (see `report.md`'s analysis section and
+  `hemsida-wvpz`). The two `bet`
   cases additionally submit the promise's own real `dir` companion in the same issue (`source_urls`
   allows up to 5 lines): a lone `bet` with no preceding `dir` on a promise with zero evidence is a
   genuine `no_actual_change` under `applyLinksIncremental` (a committee report alone has nothing to

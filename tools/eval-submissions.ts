@@ -34,12 +34,14 @@ import { createReasoningJudge } from './lib/write-reasoning.ts';
 import { createPromiseDraftJudge } from './lib/submission/promise-draft.ts';
 import { createPromiseReviewJudge } from './lib/submission/promise-review.ts';
 import { writeJsonAtomic } from './lib/json.ts';
+import { createBudget } from './lib/run-budget.ts';
 import {
   buildReport,
   loadCase,
   renderReportMarkdown,
   runCase,
   scoreCase,
+  skippedForOverallBudget,
   type CaseScore,
 } from './lib/submission/eval.ts';
 
@@ -70,7 +72,11 @@ async function main(): Promise<void> {
   const draftModel = values['draft-model']!;
   const concurrency = Number(values.concurrency);
   if (!Number.isFinite(concurrency) || concurrency <= 0) {
-    throw new Error('--max-cost and --concurrency must be positive numbers');
+    throw new Error('--concurrency must be a positive number');
+  }
+  const maxCostUsd = Number(values['max-cost']);
+  if (!Number.isFinite(maxCostUsd) || maxCostUsd <= 0) {
+    throw new Error('--max-cost must be a positive number');
   }
   const casesDir = resolve(values['cases-dir'] ?? join(scriptRoot, 'tools/submission-eval/cases'));
   const outDir = resolve(values['out-dir'] ?? join(scriptRoot, 'tools/submission-eval'));
@@ -100,7 +106,26 @@ async function main(): Promise<void> {
     resolve(values['review-cache-dir'] ?? join(scriptRoot, 'tools/out/submission-eval-cache')),
   );
 
-  console.log(`eval-submissions: ${cases.length} case(s) with ${judgeKind}/${model}...`);
+  console.log(
+    `eval-submissions: ${cases.length} case(s) with ${judgeKind}/${model}, overall --max-cost $${maxCostUsd.toFixed(2)}...`,
+  );
+
+  // Overall budget for the WHOLE run (code review on PR #369, blocking finding #4): `--max-cost`
+  // used to be parsed and validated but never actually enforced -- every case ran regardless,
+  // each capped only by its own, much smaller, per-case `maxCostUsd`. This mirrors
+  // `tools/lib/data-review/run.ts`'s `judgeFiles` admission-control pattern (a shared `Budget`
+  // plus an `inflight` reservation checked before starting each unit of work, a `budgetExceeded`
+  // latch once it is exhausted) rather than `tools/eval-data-review.ts`'s single-threaded
+  // `runReview`, since this tool runs its cases concurrently. The reservation per case is a flat,
+  // small estimate (matching `run-budget.ts`'s own `DEFAULT_REQUEST_ESTIMATE_USD`) rather than the
+  // case's own `maxCostUsd` cap (2 by default): reserving the full per-case cap would make the
+  // admission check wildly over-conservative relative to real per-case spend (a few cents to
+  // ~$0.15 in practice) and could abort a normal run well before it actually approached
+  // `--max-cost`'s default of $40.
+  const overallBudget = createBudget(maxCostUsd);
+  const ADMISSION_RESERVE_USD = 0.05;
+  let inflight = 0;
+  let budgetExceeded = false;
 
   const scores: CaseScore[] = [];
   let index = 0;
@@ -109,6 +134,34 @@ async function main(): Promise<void> {
       const i = index++;
       if (i >= cases.length) return;
       const c = cases[i]!;
+
+      if (budgetExceeded) {
+        const skipped = skippedForOverallBudget(
+          c,
+          { draftModel, reviewerModel: model },
+          maxCostUsd,
+        );
+        scores[i] = scoreCase(skipped, judgeKind);
+        console.error(
+          `  ${c.id}: SKIPPED (overall --max-cost $${maxCostUsd.toFixed(2)} exhausted)`,
+        );
+        continue;
+      }
+      if (overallBudget.remaining() - inflight < ADMISSION_RESERVE_USD) {
+        budgetExceeded = true;
+        console.error(
+          `eval-submissions: overall --max-cost exhausted before case ${c.id} ` +
+            `($${overallBudget.remaining().toFixed(4)} left, $${inflight.toFixed(4)} in flight)`,
+        );
+        const skipped = skippedForOverallBudget(
+          c,
+          { draftModel, reviewerModel: model },
+          maxCostUsd,
+        );
+        scores[i] = scoreCase(skipped, judgeKind);
+        continue;
+      }
+      inflight += ADMISSION_RESERVE_USD;
       const result = await runCase(
         scriptRoot,
         c,
@@ -117,7 +170,18 @@ async function main(): Promise<void> {
         { draftModel, reviewerModel: model },
         reviewCache,
       );
+      inflight -= ADMISSION_RESERVE_USD;
       if (result.error) console.error(`eval-submissions: case ${c.id} errored: ${result.error}`);
+      try {
+        overallBudget.record(`case:${c.id}`, result.costUsd);
+      } catch {
+        // The real spend overshot the admission reservation by more than its tolerance (a case
+        // can legitimately cost more than `ADMISSION_RESERVE_USD`) -- force-record it anyway so
+        // the ledger never under-reports real spend, same pattern `./lib/submission/run.ts` uses
+        // for its own shared budget.
+        overallBudget.record(`case:${c.id}`, result.costUsd, Number.POSITIVE_INFINITY);
+      }
+      if (overallBudget.remaining() <= 0) budgetExceeded = true;
       const score = scoreCase(result, judgeKind);
       scores[i] = score;
       console.error(
