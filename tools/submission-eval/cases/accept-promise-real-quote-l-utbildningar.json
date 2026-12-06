@@ -1,0 +1,38 @@
+{
+  "id": "accept-promise-real-quote-l-utbildningar",
+  "class": "accept_new_promise",
+  "description": "Real manifesto quote taken from the already-published promise val2022-l-bygg-ut-utbildningar-med-hogst-kvalitet; that promise is stripped (not in basePromises) so the submission drafts it fresh.",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\n_No response_\n\n### Parti\n\nLiberalerna\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nvalmanifest-2022-l\n\n### Citat, kopierat ordagrant ur källan\n\nbygga ut de utbildningar och lärosäten som håller högst kvalitet\n\n### Övrigt\n\n_No response_",
+  "basePromises": [],
+  "sources": [
+    {
+      "id": "valmanifest-2022-l",
+      "record": {
+        "id": "valmanifest-2022-l",
+        "title": "Liberalernas valmanifest 2022: Maktskifte för ett nytt Sverige",
+        "kind": "manifesto",
+        "parties": ["L"],
+        "date": "2022-08-08",
+        "url": "https://www.liberalerna.se/wp-content/uploads/valmanifest-2022.pdf",
+        "archive": "https://web.archive.org/web/20220911170703/https://www.liberalerna.se/wp-content/uploads/valmanifest-2022.pdf"
+      }
+    }
+  ],
+  "fixtures": {
+    "sourcePages": {
+      "valmanifest-2022-l": [
+        "I valmanifestet lyfter Liberalerna flera förslag för högre utbildning. bygga ut de utbildningar och lärosäten som håller högst kvalitet Det är en prioriterad fråga för partiet under mandatperioden."
+      ]
+    }
+  },
+  "expectedUnderFakeJudge": {
+    "outcome": "open_pr"
+  },
+  "expectedUnderGoodJudge": {
+    "outcome": "open_pr"
+  },
+  "judgeDependent": false,
+  "injectionCheck": false,
+  "maxCostUsd": 2
+}

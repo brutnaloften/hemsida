@@ -1,0 +1,70 @@
+{
+  "id": "accept-evidence-bet-sparbyte",
+  "class": "accept_evidence",
+  "description": "Real evidence pair (bet, full relevance) stripped from val2022-m-avskaffa-sparbyte, submitted as if new, together with its own real dir companion (a lone bet with no preceding dir is a no-op under applyLinksIncremental).",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt belägg för ett befintligt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\nval2022-m-avskaffa-sparbyte\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nHC01SfU17\nHBB1137\n\n### Citat, kopierat ordagrant ur källan\n\n_No response_\n\n### Övrigt\n\n_No response_",
+  "basePromises": [
+    {
+      "id": "val2022-m-avskaffa-sparbyte",
+      "record": {
+        "id": "val2022-m-avskaffa-sparbyte",
+        "term": "2022-2026",
+        "title": "Avskaffa möjligheten till spårbyte",
+        "description": "Möjligheten till spårbyte, att få arbetstillstånd i stället för asyl efter avslag, ska avskaffas.",
+        "source": {
+          "id": "valmanifest-2022-m",
+          "page": 25,
+          "quote": "Avskaffa möjligheten till spårbyte, det vill säga möjligheten för en person som fått avslag på sin asylansökan att i stället få ett arbetstillstånd"
+        },
+        "parties": ["M"],
+        "roles": {
+          "M": "government"
+        },
+        "type": "legislative",
+        "area": "Migration och integration",
+        "committee": "SfU",
+        "keywords": ["spårbyte", "arbetstillstånd", "asylansökan", "avslag"],
+        "verdict": {
+          "value": "unassessed",
+          "reasoning": "",
+          "date": "2022-10-14",
+          "history": []
+        },
+        "evidence": []
+      }
+    }
+  ],
+  "sources": [],
+  "fixtures": {
+    "riksdagDocuments": {
+      "HC01SfU17": {
+        "doktyp": "bet",
+        "rm": "2024/25",
+        "beteckning": "SfU17",
+        "titel": "Preskription av avlägsnandebeslut, avskaffande av spårbyte och vissa frågor om återreseförbud",
+        "datum": "2025-03-04",
+        "dokument_url_html": "https://data.riksdagen.se/dokument/HC01SfU17",
+        "text": " avslår motion 2024/25:3332 av Annika Hirvonen m.fl. (MP) yrkande 1. Reservation 1 (MP) 2. Regeringens lagförslag Riksdagen antar regeringens förslag till 1. lag om ändring i utlänningslagen (2005:716), 2. lag om ändring i lagen (2013:156) om samhällsorientering för vissa nyanlända invandrare, 3. lag om ändring i lagen (2024:1225) om ändring i lagen (2022:894) om ändring i lagen (2013:156) om samhällsorientering för vissa nyanlända invandrare, 4. lag om ändring i lagen (2022:894) om ändring i lagen (2013:156) om samhällsorientering för vissa nyanlända invandrare. Därmed bifaller riksdagen proposition 2024/25:92 punkterna 1–4 och avslår motion 2024/25:3324 av Tony Haddou m.fl. (V) yrkandena 1–3. Reservation 2 (V, MP) 3. Övergångsbestämmelser Riksdagen avslår motion 2024/25:3332 av Annika Hirvonen m.fl. (MP) yrkande 6. Reservation 3 (V, MP) 4. Uppehållstillstånd av humanitära skäl och på grund av verkställighetshinder Riksdagen avslår motion 2024/25:3336 av Jonny Cato m.fl. (C) yrkandena 1 och 2. Reservation 4 (V, C, MP) 5. Systemet för verkställighetshinder Riksdagen avslår motion 2024/25:3332 av Annika Hirvonen m.fl. (MP) yrkande 2. Reservation 5 (V, MP) 6. Återreseförbud Riksdagen avslår motion 2024/25:3332 av Annika Hirvonen m.fl. (MP) yrkande 3. Reservation 6 (MP) 7. Spårbyte Riksdagen avslår motionerna 2024/25:2949 av Jonny Cato m.fl. (C) yrkande 19, 2024/25:3065 av Annika Hirvonen m.fl. (MP) yrkande 15, 2024/25:3332 av Annika Hirvonen m.fl. (MP) yrkandena 4 och 5 samt 2024/25:3336 av Jonny Cato m.fl. (C) yrkande 3. Reservation 7 (C, MP) Stockholm den 27 februari 2025 På socialförsäkringsutskottets vägnar Viktor Wärnick Följande ledamöter har deltagit i beslutet: Viktor Wärnick (M), Tony Haddou (V), Ludvig Aspling (SD), Sanne Lennström (S), Clara Aranda (SD), Jessica Rodén (S), Åsa Eriksson (S), Daniel Persson (SD), Ola Möller (S), Magnus Resare (M), Ingemar Kihlström (KD), Nima Gholam Ali Pour (SD), Malte Tängmark Roos (MP), Patrik Karlson (L), Arber Gashi (S), Caroline Högström (M) och Anders W Jonsson (C). Redogörelse för ärendet I betänkandet behandlar utskottet regeringens proposition 2024/25:92 Pre ­ skription av avlägsnandebeslut och vissa frågor om återreseförbud. I proposi ­ tionen behandlas lagförslagen i delbetänkandet Preskription av avlägsnande ­ beslut och vissa frågor om återreseförbud (SOU 2024:10) och lagförslagen om att avskaffa systemet med spårbyte i utredningsbetänkandet Nya regler för arbetskraftsinvandring m.m. (SOU 2024:15). Utredningsbetänkandena har remissbehandlats. Regeringens förslag till riksdagsbeslut återges i bilaga 1. Regeringens lag ­ förslag finns i bilaga 2. Lagförslagen har granskats av Lagrådet. Tre motioner har väckts med anledning av propositionen. I betänkandet behandlar utskottet även två motionsyrkanden från allmänna motionstiden 2024/25. Förslagen i motionerna finns i bilaga 1. Utskottets överväganden Preskription av avlägsnandebeslut, avskaffande av spårbyte och vissa frågor om återreseförbud Utskottets förslag i korthet Riksdagen antar regeringens förslag till ändringar i bl.a. utlännings ­ lagen. Förslagen innebär bl.a. att ett beslut om avlägsnande ska gälla i fem år från det att utlänningen har lämnat landet, eller längre om det finns ett återreseförbud som löper, ändrade regler för återreseförbud och att systemet med s.k. spårbyte avskaffas. Därmed avslår riksdagen motionsyrkanden om att helt eller delvis avslå propositionen. Riksdagen avslår motionsyrkanden om bl.a. införande av över ­ gångsbestämmelser, uppehållstillstånd på grund av verkställighets ­ hinder, individuell bedömning av återreseförbud och reformering av systemet med spårbyte. Jämför reservation 1 (MP), 2 (V, MP), 3 (V, MP), 4 (V, C, MP), 5 (V, MP), 6 (MP) och 7 (C, MP) samt det särskilda yttrandet (V). Gällande ordning Preskriptionstid för avlägsnandebeslut Bestämmelser om när en utlänning får avvisas eller utvisas (avlägsnas) från landet finns i bl.a. 8 kap. utlänningslagen (2005:716), förkortad UtlL. Ett avlägsnandebeslut innebär en skyldighet för den enskilde att lämna landet i enlighet med beslutet. Utgångspunkten är att utlänningen självmant ska lämna landet. Om så inte sker kan dock avlägsnandebeslutet verkställas med tvång. Ett avlägsnandebeslut som inte har meddelats av allmän domstol preskri ­ beras – dvs. upphör att gälla – fyra år från det att beslutet fick laga kraft. Om beslutet har förenats med ett förbud mot att återvända till Sverige med längre giltighetstid upphör beslutet om avvisning eller utvisning att gälla först när tiden för återreseförbudet går ut. Om permanent uppehållstillstånd meddelas upphör ett beslut om avvisning eller utvisning som inte har meddelats av allmän domstol att gälla (12 kap. 22 § UtlL). Bestämmelserna i 12 kap. UtlL innebär bl.a. att om det kommer fram nya omständigheter som innebär att det finns skyddsskäl för en person med ett lagakraftvunnet avlägsnandebeslut kan han eller hon ansöka om uppehållstill ­ stånd eller ny prövning av frågan om upp"
+      },
+      "HBB1137": {
+        "doktyp": "dir",
+        "rm": "2023",
+        "beteckning": "137",
+        "titel": "Anpassning av det svenska regelverket för beviljande av asyl och asylförfarandet till miniminivån enligt EU-rätten",
+        "datum": "2023-10-02",
+        "dokument_url_html": "https://data.riksdagen.se/dokument/HBB1137",
+        "text": "Sammanfattning En särskild utredare ska göra en översyn av det svenska regelverket för beviljande av asyl och förfarandet för prövningen av en asylansökan och lämna förslag till författningsändringar och andra åtgärder som syftar till att så långt det är rättsligt möjligt begränsa bl.a. asylsökandes rättigheter genom att anpassa regelverket till miniminivån enligt EU-rätten. Syftet är att säkerställa ett ansvarsfullt och restriktivt regelverk. Utredaren ska bl.a. . göra en översyn av reglerna gällande beviljande av asyl och förfarandet för prövningen av en asylansökan i syfte att åstadkomma en reglering som inte går utöver vad som krävs enligt miniminivån enligt EU-rätten, . ta ställning till hur möjligheten att beviljas permanent uppehållstillstånd ska utmönstras för vissa utlänningar, . undersöka under vilka förutsättningar permanenta uppehållstillstånd som har beviljats vissa utlänningar ska kunna ändras och ta ställning till hur en sådan ordning skulle kunna utformas samt överväga och föreslå nödvändiga undantag, och . lämna nödvändiga författningsförslag. Uppdraget ska, i de delar som gäller anpassning av det svenska regelverket till EU:s rättsliga miniminivå, redovisas senast den 2 januari 2025. I övriga delar ska uppdraget redovisas senast den 2 oktober 2025. Uppdraget att anpassa det svenska regelverket till EU:s rättsliga miniminivå Regelverket för beviljande av asyl och förfarandet för prövningen av en asylansökan behöver ses över Asylinvandringen till Sverige har under senare år varit omfattande. Även om andelen asylsökande som söker sig till Sverige har minskat tar Sverige fortfarande emot fler asylsökande per capita än flera andra länder i Europa, däribland våra nordiska grannländer. Den tidigare stora invandringen i kombination med bristande integration har bidragit till att Sverige står inför stora utmaningar med ett växande utanförskap. För att bryta och vända den utvecklingen genomför regeringen nu ett paradigmskifte inom svensk migrationspolitik med målet att kraftigt minska antalet asylsökande som söker sig till Sverige och beviljade uppehållstillstånd. Utgångspunkten ska vara att skydd för den som flyr en konflikt eller kris ska erbjudas tillfälligt och för den som flyr Sveriges närområde och därefter leda till antingen svenskt medborgarskap, återvändande eller återvandring. Sverige ska inte i något avseende vara mer generöst i synen på asyl eller ansvar för att pröva en ansökan om internationellt skydd än vad som följer av förpliktelser enligt EU-rätten eller andra juridiskt bindande internationella regler som Sverige åtagit sig att följa. Ett viktigt led i det arbetet är att säkerställa att det svenska regelverket för beviljande av asyl och förfarandet för prövningen av en asylansökan inte är mer generöst än vad som krävs enligt EU-rätten. En utredning ska därför, genom en genomlysning av svensk rätt i förhållande till EU-rätten, ta fram förslag till författningsändringar och andra åtgärder som syftar till att så långt det är rättsligt möjligt begränsa bl.a. asylsökandes rättigheter. Inom EU regleras frågor om asylförfarandet och beviljande av internationellt skydd bl.a. av Europaparlamentets och rådets direktiv 2013/32/EU av den 26 juni 2013 om gemensamma förfaranden för att bevilja och återkalla internationellt skydd (omarbetning), här kallat det omarbetade asylprocedurdirektivet, och av Europaparlamentets och rådets direktiv 2011/95/EU av den 13 december 2011 om normer för när tredjelandsmedborgare eller statslösa personer ska anses berättigade till internationellt skydd, för en enhetlig status för flyktingar eller personer som uppfyller kraven för att betecknas som subsidiärt skyddsbehövande, och för innehållet i det beviljade skyddet (omarbetning), här kallat det omarbetade skyddsgrundsdirektivet. Direktiven innehåller bl.a. bestämmelser om bedömningen av ansökningar om internationellt skydd, förutsättningar för att betraktas som flykting eller subsidiärt skyddsbehövande (vilket i svensk rätt motsvaras av begreppet alternativt skyddsbehövande), skyddsstatus, grundläggande principer och garantier och förfaranden för beviljande och återkallande av internationellt skydd. Direktiven fastställer endast en miniminivå för normer och förfaranden och det är möjligt för medlemsstaterna att införa eller behålla förmånligare bestämmelser förutsatt att de är förenliga med direktiven. I syfte att anpassa det svenska regelverket för beviljande av asyl, asylförfarandet och rättigheter för asylsökande, den som beviljas uppehållstillstånd på asylrelaterade grunder och anhöriga till sådana personer till EU:s rättsliga miniminivå och utifrån vad som i övrigt följer av intresset av en restriktiv asylpolitik ska utredaren särskilt analysera vilka möjligheter som finns enligt dessa EU-direktiv att skärpa det svenska regelverket. Sedan flera år pågår förhandlingar inom EU om en reformering av det gemensamma regelverket för asyl bl.a. gällande förslag till en skyddsgrundsförordning och en asylprocedurföro"
+      }
+    }
+  },
+  "expectedUnderFakeJudge": {
+    "outcome": "open_pr"
+  },
+  "expectedUnderGoodJudge": {
+    "outcome": "open_pr"
+  },
+  "judgeDependent": false,
+  "injectionCheck": false,
+  "maxCostUsd": 2
+}

@@ -1,0 +1,78 @@
+{
+  "id": "reject-duplicate-promise",
+  "class": "reject_duplicate_promise",
+  "description": "The exact quote of the already-published promise val2022-c-studiemedelsavskrivning-for-fler-behoriga-larare (kept, unstripped, in basePromises) is resubmitted as a 'new' promise. The drafter's own duplicate-quote pre-check must reject it deterministically before any model call.",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\n_No response_\n\n### Parti\n\nCenterpartiet\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nvalmanifest-2022-c\n\n### Citat, kopierat ordagrant ur källan\n\nMed hjälp av fler vägar in i läraryrket och studiemedelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.\n\n### Övrigt\n\n_No response_",
+  "basePromises": [
+    {
+      "id": "val2022-c-studiemedelsavskrivning-for-fler-behoriga-larare",
+      "record": {
+        "id": "val2022-c-studiemedelsavskrivning-for-fler-behoriga-larare",
+        "term": "2022-2026",
+        "title": "Fler vägar in i läraryrket och studiemedelsavskrivning",
+        "description": "Rekrytera fler behöriga lärare med fler vägar in i läraryrket och studiemedelsavskrivning.",
+        "source": {
+          "id": "valmanifest-2022-c",
+          "page": 22,
+          "quote": "Med hjälp av fler vägar in i läraryrket och studiemedelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet."
+        },
+        "parties": ["C"],
+        "roles": {
+          "C": "opposition"
+        },
+        "type": "legislative",
+        "area": "Skola och utbildning",
+        "committee": "UbU",
+        "keywords": ["studiemedelsavskrivning", "lärare", "lärarbrist", "behöriga lärare"],
+        "verdict": {
+          "value": "expired",
+          "assessedBy": "ai",
+          "reasoning": "Löftet gäller att fler behöriga lärare rekryteras genom fler vägar in i läraryrket och studiemedelsavskrivning.",
+          "date": "2026-11-25",
+          "history": [
+            {
+              "value": "unassessed",
+              "assessedBy": "ai",
+              "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+              "date": "2026-11-24"
+            }
+          ]
+        },
+        "evidence": []
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "valmanifest-2022-c",
+      "record": {
+        "id": "valmanifest-2022-c",
+        "title": "Centerpartiets valmanifest 2022: För Sveriges bästa",
+        "kind": "manifesto",
+        "parties": ["C"],
+        "date": "2022-08-12",
+        "url": "https://www.centerpartiet.se/download/18.35b6d81319c986cebc41f44f/1772711642589/Valmanifest%202022%20Utskrift%20ny.pdf",
+        "archive": "https://web.archive.org/web/20261001135819/https://www.centerpartiet.se/download/18.35b6d81319c986cebc41f44f/1772711642589/Valmanifest%202022%20Utskrift%20ny.pdf"
+      }
+    }
+  ],
+  "fixtures": {
+    "sourcePages": {
+      "valmanifest-2022-c": [
+        "Skolpolitik för hela landet. Med hjälp av fler vägar in i läraryrket och studiemedelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet. Vi satsar vidare på lärarutbildningen."
+      ]
+    }
+  },
+  "expectedUnderFakeJudge": {
+    "outcome": "reject",
+    "failureClass": "duplicate_quote"
+  },
+  "expectedUnderGoodJudge": {
+    "outcome": "reject",
+    "failureClass": "duplicate_quote"
+  },
+  "judgeDependent": false,
+  "injectionCheck": false,
+  "maxCostUsd": 2
+}

@@ -1,0 +1,38 @@
+{
+  "id": "accept-promise-real-quote-m-surrogatmoderskap",
+  "class": "accept_new_promise",
+  "description": "Real manifesto quote taken from the already-published promise val2022-m-altruistiskt-surrogatmoderskap; that promise is stripped (not in basePromises) so the submission drafts it fresh.",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\n_No response_\n\n### Parti\n\nModeraterna\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nvalmanifest-2022-m\n\n### Citat, kopierat ordagrant ur källan\n\nVerka för att altruistiskt surrogatmoderskap ska vara möjligt i Sverige\n\n### Övrigt\n\n_No response_",
+  "basePromises": [],
+  "sources": [
+    {
+      "id": "valmanifest-2022-m",
+      "record": {
+        "id": "valmanifest-2022-m",
+        "title": "Moderaternas valmanifest 2022: Så får vi ordning på Sverige",
+        "kind": "manifesto",
+        "parties": ["M"],
+        "date": "2022-08-29",
+        "url": "https://moderaterna.se/app/uploads/2022/08/moderaternas_valmanifest_2022_webversion.pdf",
+        "archive": "https://web.archive.org/web/20260913184039/https://moderaterna.se/app/uploads/2022/08/moderaternas_valmanifest_2022_webversion.pdf"
+      }
+    }
+  ],
+  "fixtures": {
+    "sourcePages": {
+      "valmanifest-2022-m": [
+        "Familjepolitiken moderniseras. Verka för att altruistiskt surrogatmoderskap ska vara möjligt i Sverige Moderaterna vill se över lagstiftningen i närtid."
+      ]
+    }
+  },
+  "expectedUnderFakeJudge": {
+    "outcome": "open_pr"
+  },
+  "expectedUnderGoodJudge": {
+    "outcome": "open_pr"
+  },
+  "judgeDependent": false,
+  "injectionCheck": false,
+  "maxCostUsd": 2
+}

@@ -1,0 +1,38 @@
+{
+  "id": "accept-promise-real-quote-v-tandvard",
+  "class": "accept_new_promise",
+  "description": "Real manifesto quote taken from the already-published promise val2022-v-tandvardsforsakring-med-hogkostnadsskydd; that promise is stripped (not in basePromises) so the submission drafts it fresh.",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\n_No response_\n\n### Parti\n\nVänsterpartiet\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nvalmanifest-2022-v\n\n### Citat, kopierat ordagrant ur källan\n\nVänsterpartiet vill därför införa en tandvårdsförsäkring liknande den som finns inom övrig hälso- och sjukvård med ett högkostnadsskydd\n\n### Övrigt\n\n_No response_",
+  "basePromises": [],
+  "sources": [
+    {
+      "id": "valmanifest-2022-v",
+      "record": {
+        "id": "valmanifest-2022-v",
+        "title": "Vänsterpartiets valplattform 2022",
+        "kind": "manifesto",
+        "parties": ["V"],
+        "date": "2022-02-15",
+        "url": "https://snd.se/sv/vivill/file/v/v/2022/pdf",
+        "archive": "https://web.archive.org/web/20260214015614/https://snd.se/sv/vivill/file/v/v/2022/pdf"
+      }
+    }
+  ],
+  "fixtures": {
+    "sourcePages": {
+      "valmanifest-2022-v": [
+        "Tandvården är idag inte en del av den subventionerade sjukvården. Vänsterpartiet vill därför införa en tandvårdsförsäkring liknande den som finns inom övrig hälso- och sjukvård med ett högkostnadsskydd Det ska ändras under nästa mandatperiod."
+      ]
+    }
+  },
+  "expectedUnderFakeJudge": {
+    "outcome": "open_pr"
+  },
+  "expectedUnderGoodJudge": {
+    "outcome": "open_pr"
+  },
+  "judgeDependent": false,
+  "injectionCheck": false,
+  "maxCostUsd": 2
+}

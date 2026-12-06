@@ -1,0 +1,64 @@
+{
+  "id": "accept-evidence-prop-subventionsbrottslag",
+  "class": "accept_evidence",
+  "description": "Real evidence pair (prop, full relevance) stripped from tido-skarp-bidragsbrottslagen-foretagsstod, submitted as if new.",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt belägg för ett befintligt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\ntido-skarp-bidragsbrottslagen-foretagsstod\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nHC03187\n\n### Citat, kopierat ordagrant ur källan\n\n_No response_\n\n### Övrigt\n\n_No response_",
+  "basePromises": [
+    {
+      "id": "tido-skarp-bidragsbrottslagen-foretagsstod",
+      "record": {
+        "id": "tido-skarp-bidragsbrottslagen-foretagsstod",
+        "term": "2022-2026",
+        "title": "Skärp bidragsbrottslagen och låt den omfatta stöd till företag",
+        "description": "Bidragsbrottslagen skärps och omfattar även stöd till företag.",
+        "source": {
+          "id": "tidoavtalet",
+          "page": 28,
+          "quote": "Bidragsbrottslagen ska skärpas och även omfatta"
+        },
+        "parties": ["M", "KD", "L", "SD"],
+        "roles": {
+          "M": "government",
+          "KD": "government",
+          "L": "government",
+          "SD": "support"
+        },
+        "type": "legislative",
+        "area": "Kriminalpolitik",
+        "committee": "SfU",
+        "keywords": ["bidragsbrottslagen", "bidragsbrott", "företagsstöd", "välfärdsbrottslighet"],
+        "verdict": {
+          "value": "unassessed",
+          "reasoning": "",
+          "date": "2022-10-14",
+          "history": []
+        },
+        "evidence": []
+      }
+    }
+  ],
+  "sources": [],
+  "fixtures": {
+    "riksdagDocuments": {
+      "HC03187": {
+        "doktyp": "prop",
+        "rm": "2024/25",
+        "beteckning": "187",
+        "titel": "Ett effektivt straffrättsligt skydd för statliga stöd till företag",
+        "datum": "2025-06-24",
+        "dokument_url_html": "https://data.riksdagen.se/dokument/HC03187",
+        "text": "Propositionens huvudsakliga innehåll I propositionen föreslår regeringen att en subventionsbrottslag ska införas. Genom lagen får statliga stöd till företag och andra juridiska personer som beslutas av statliga myndigheter och enskilda organ ett särskilt straffrättsligt skydd. Den som uppsåtligen eller av grov oaktsamhet lämnar oriktiga uppgifter eller inte anmäler ändrade förhållanden och på så sätt orsakar fara för att statligt företagsstöd felaktigt betalas ut, tillgodoräknas eller inte återkrävs ska dömas för brott. Förslagen innebär en utvidgning av det straffbara området jämfört med bestämmelserna om bedrägeri och omfattar även det nuvarande omställningsstödsbrottet, som därmed upphävs. Brottsbalkens bestämmelser om subventionsmissbruk och grovt subventionsmissbruk, som avser stöd finansierade med EU-medel, flyttas till subventionsbrottslagen och utvidgas till att omfatta statligt företagsstöd. I propositionen föreslås även att en lag om underrättelseskyldighet vid felaktiga utbetalningar av statligt företagsstöd ska införas. Underrättelseskyldigheten omfattar de statliga myndigheter och enskilda organ som beslutar om statligt företagsstöd samt Kronofogdemyndigheten. Även regionerna omfattas av underrättelseskyldighet till viss del. En underrättelse ska lämnas till den utbetalande aktören om det finns anledning att anta att statligt företagsstöd felaktigt har betalats ut, kan komma att betalas ut eller har använts för ett annat ändamål än det som det har beviljats för. Regeringen föreslår vidare att lagen (2008:206) om underrättelseskyldighet vid felaktiga utbetalningar från välfärdssystemen ska utvidgas så att även regionerna omfattas av underrättelseskyldigheten till viss del. De nya reglerna föreslås träda i kraft den 1 januari 2026. 1 Prop. 2024/25:187 Innehållsförteckning 1 Förslag till riksdagsbeslut ................................................................. 5 2 Lagtext .............................................................................................. 6 2.1 Förslag till subventionsbrottslag......................................... 6 2.2 Förslag till lag om underrättelseskyldighet vid felaktiga utbetalningar av statligt företagsstöd ................... 8 2.3 Förslag till lag om ändring i brottsbalken........................... 9 2.4 Förslag till lag om ändring i lagen (1997:1024) om Skatteverkets brottsbekämpande verksamhet ................... 10 2.5 Förslag till lag om ändring i lagen (2008:206) om underrättelseskyldighet vid felaktiga utbetalningar från välfärdssystemen....................................................... 11 2.6 Förslag till lag om ändring i lagen (2020:548) om omställningsstöd............................................................... 12 3 Ärendet och dess beredning ............................................................ 13 4 Statliga stöd till företag och andra juridiska personer ..................... 13 4.1 Olika former av statliga stöd ............................................ 13 4.2 Resultat av utredningens kartläggning ............................. 15 4.2.1 De flesta stöden hanteras av statliga myndigheter..................................................... 16 4.2.2 De 20 största stöden står för ungefär 60 procent av utgifterna........................................ 18 4.3 Stödens konstruktioner och riskfaktorer........................... 20 4.3.1 Stödens konstruktioner .................................... 20 4.3.2 De beslutande aktörernas kontrollmöjligheter .......................................... 21 4.3.3 Brottsanmälningar gällande statliga stöd under 2021....................................................... 22 5 Ett effektivt straffrättsligt skydd ..................................................... 23 5.1 Den nuvarande straffrättsliga regleringen ........................ 23 5.2 Statliga stöd behöver ett särskilt straffrättsligt skydd ....... 24 5.3 Vilka stöd har behov av ett särskilt straffrättsligt skydd? .............................................................................. 27 5.4 En ny specialstraffrättslig lag ........................................... 29 5.5 Tillämpningsområdet ....................................................... 31 5.5.1 Den nya lagen ska gälla statligt företagsstöd ..................................................... 31 5.5.2 Den nya lagen ska gälla EU-stöd..................... 37 5.6 Subventionsbrottslag ........................................................ 38 5.7 Subventionsbrottens utformning ...................................... 40 5.7.1 Subventionsbrott.............................................. 40 5.7.2 Straff och val av påföljd .................................. 45 5.7.3 Ringa subventionsbrott.................................... 46 5.7.4 Grovt subventionsbrott .................................... 47 5.7.5 Vårdslöst subventionsbrott .............................. 48 5.7.6 Frivillig rättelse ............................................... 50 2 5.8 Omställningsstödsbrottet upphäv"
+      }
+    }
+  },
+  "expectedUnderFakeJudge": {
+    "outcome": "open_pr"
+  },
+  "expectedUnderGoodJudge": {
+    "outcome": "open_pr"
+  },
+  "judgeDependent": false,
+  "injectionCheck": false,
+  "maxCostUsd": 2
+}
