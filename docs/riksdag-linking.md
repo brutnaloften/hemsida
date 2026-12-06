@@ -201,7 +201,81 @@ in this repo never carries an unspent cap forward) — so a 3-round loop can spe
 cache hit (free) on every later round, since it is now byte-identical to base, so a typical round 2
 or 3 mostly re-judges nothing. A round that cannot finish within its own budget reports `status`
 short of `complete`, which — per the escalate rule above — always escalates that round rather than
-merging on an incomplete review.
+merging on an incomplete review. Re-grounding (below) adds its own, entirely separate cap,
+`vars.REVIEW_RETRY_MAX_COST_USD` (fallback 5 USD), so the loop's real worst-case total is roughly
+`REVIEW_MAX_COST_USD` × 3 + `REVIEW_RETRY_MAX_COST_USD`.
+
+## Re-grounding a rejected promotion (epic `hemsida-rbfg`)
+
+A round-1 `revert_and_continue` file does not have to fall straight back to a plain revert. Before
+`tools/lib/data-review/apply.ts` builds its revert plan, `tools/lib/data-review/policy.ts`'s
+`planRetries` partitions that plan into files eligible for one bounded re-grounding attempt loop
+(`tools/lib/data-review/retry.ts`'s `runRetries`) and files that still revert immediately. Eligible
+means ALL of: the file exists on base (a retry needs an existing base promise to re-ground against);
+head adds no `sfs` evidence to it (laws need `judge-sfs`, out of scope for v1 retries); it has at
+least one `hard` finding (a `defensible`-at-`low`-confidence downgrade has no objection to retry
+against); and every `hard` finding's category is in `RETRYABLE_CATEGORIES` — `evidence_mismatch`,
+`false_absence_claim`, `unit_error`, `false_decision_claim`, `date_inconsistency`,
+`planned_not_decided`, `continuing_budget_line`. Never retryable: `outcome_type_rule` (needs
+statistic evidence a retry cannot add), `budget_direction_contradicts` (dropping counter-evidence
+would hide it, the "Motverkar" rule) and `other_rule_violation` (already escalates regardless).
+
+**What is re-run, by which model.** For each eligible file, a separate relabel judge (a different
+model from the reviewer, `--relabel-model`/`DEFAULT_RELABEL_MODEL`, `tools/lib/data-review/retry-judge.ts`)
+is shown the SAME document text the reviewer saw and the first pass's own hard findings as plain
+objections, and re-labels the candidate evidence set — relevance only ever moves downward (`full` to
+`partial` to dropped, never the reverse) and every kept document needs a verbatim quote from the
+document text, checked by `verifyAndClamp`. `tools/lib/data-review/retry-candidate.ts`'s
+`buildCandidate` then rebuilds the promise record from that relabelled evidence (verdict and reasoning
+rewritten by the same `write-reasoning.ts` writer the pipeline itself uses) and
+`tools/lib/data-review/run.ts`'s `reviewCandidate` reviews the result BLIND: it is built from `base`
+and the fresh candidate alone, the same `ReviewContext` a first-pass file gets, with nothing about an
+objection, a retry or an attempt number reaching the reviewer's prompt. A deterministic guard
+(`reasoningLeaksRetryContext` in `tools/lib/data-review/retry.ts`) rejects the attempt outright if the
+candidate's own rewritten reasoning echoes an objection's text or obvious retry/reviewer vocabulary,
+before it ever reaches that blind reviewer. A retried candidate needs `defensible` at confidence
+`high` to be accepted — stricter than a first pass's `medium` — and escalation conditions are decided
+on the FIRST pass's own report, before any retry runs, never recomputed from a retry's result. Up to
+`DEFAULT_MAX_RETRIES` (2) extra attempts run per file; if attempt 2 still is not accepted, or the
+candidate ends up identical to base or to the already-flagged head, the file falls back to the same
+plain revert as today, now also carrying `retry_attempts` (how many attempts ran) and, when known, the
+last blind review.
+
+**Placement and round 2+.** The attempt loop only ever runs on ROUND 1's own revert plan
+(`tools/lib/data-review/apply.ts`): a later round only re-reviews what the previous round's
+revert/accept actually committed, so round 2 onward is a cache-hit confirmation of round 1's outcome,
+never a second re-grounding pass.
+
+**Budget (design R-5).** A separate ledger, `vars.REVIEW_RETRY_MAX_COST_USD` (repo variable, fallback
+5 USD — roughly 35 attempts at about $0.14 each), never the first-pass `REVIEW_MAX_COST_USD`/
+`vars.JUDGE_MAX_COST_USD` caps. Exhausting it falls back to a plain revert for every file still
+unprocessed — it never escalates on its own.
+
+**Provenance.** An accepted retry is recorded in `src/data/<term>/verdict-history.json` as a
+`reviewer_retry` entry (`source: 'reviewer_retry'`), carrying `attempt` (the 1-based attempt that was
+accepted), `original_findings` (the first pass's own hard findings this retry was re-grounded
+against) and `head_verdict` (what the pipeline run originally proposed, before any retry) — never
+equal to `to_verdict` by construction. A file that goes through the attempt loop but still ends up
+reverted gets a plain `reviewer_revert` entry with `retry_attempts` set (how many attempts ran before
+falling back). None of this reaches the promise's own Swedish reasoning, a promise-file field or the
+site: provenance lives only in `verdict-history.json`, the revert/retry commit body and the PR
+comment (design R-6). The one PR comment (`renderOutcomeMarkdown`, `tools/lib/data-review/outcome.ts`)
+gets its own "Re-grounded" section listing each accepted candidate (attempt, original categories,
+dropped documents) and each "re-grounding attempted, reverted" file, plus the retry ledger's spend
+against its cap.
+
+**Rollout (`DATA_REVIEW_RETRY`, design R-7).** The repo variable `DATA_REVIEW_RETRY` (`off` | `shadow`
+| `on`; unset means `shadow`, same as the CLI's own `--retry-mode off` default being resolved to
+`shadow` by the CI workflow rather than taken literally) is read by `.github/workflows/riksdag-review.yml`
+and passed to `tools/review-data-pr.ts --retry-mode`. `off` never attempts a retry. `shadow` runs the
+whole attempt loop and bills it against the retry ledger — so its cost and its "would have
+re-grounded" PR-comment section are real — but the COMMIT stays a pure revert of everything flagged,
+byte-identical to `off`; this is independent of `DATA_REVIEW_AUTO_MERGE`'s own shadow mode, so
+`DATA_REVIEW_RETRY: shadow` keeps the committed result identical to today's revert even once
+`DATA_REVIEW_AUTO_MERGE` is `true`. `on` commits an accepted candidate instead of reverting it.
+Flipping `DATA_REVIEW_RETRY` to `on` is its own go-live decision (`hemsida-rbfg.10`), made only after
+the eval (`hemsida-rbfg.8`) and at least one real shadow run have been inspected — the same two-step
+rollout `DATA_REVIEW_AUTO_MERGE` itself went through.
 
 **Merging and deploying.** Once a round's outcome is `merge` and `DATA_REVIEW_AUTO_MERGE == 'true'`,
 the workflow runs the full quality gates (`pnpm build`, `fmt:check`, `test`, `typecheck` in root and

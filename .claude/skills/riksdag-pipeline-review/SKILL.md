@@ -43,6 +43,25 @@ open escalation issue:
 - **Outcome `escalate`:** the workflow already labelled and opened an issue for this regardless of
   shadow mode (escalation is never silent) -- go straight to section B.
 
+**Re-grounding (epic `hemsida-rbfg`).** Before falling back to a plain revert, round 1's own
+revert-eligible files each get one bounded re-grounding attempt loop (gated by the repo variable
+`DATA_REVIEW_RETRY`, unset or `shadow` by default, `on` only after go-live, `hemsida-rbfg.10`) --
+`docs/riksdag-linking.md`, "Re-grounding a rejected promotion", has the full mechanism. What this
+shows up as on the PR: the comment gets its own **"Re-grounded"** section (empty, or one line per
+accepted candidate -- id, path, attempt number, the original flagged categories, and any documents
+the retry dropped relative to head) plus a **"Re-grounding attempted, reverted"** section (one line
+per file that went through the loop but still fell back to a plain revert, with how many attempts
+and why) and the retry ledger's own spend against its `vars.REVIEW_RETRY_MAX_COST_USD` cap. Under
+`DATA_REVIEW_RETRY: shadow` the section header says plainly "would have re-grounded (not applied,
+DATA_REVIEW_RETRY=shadow)" -- the commit underneath is still a pure revert, byte-identical to `off`,
+so section A's "revert by hand" instructions apply unchanged regardless of what this section says. An
+accepted retry (`on` only) is recorded in `src/data/<term>/verdict-history.json` as a `source:
+'reviewer_retry'` entry carrying `attempt`, `original_findings` (the first pass's own objections it
+was re-grounded against) and `head_verdict` (what the pipeline originally proposed); a file that
+tried and still reverted gets the usual `reviewer_revert` entry with `retry_attempts` set. None of
+this reasoning or process ever appears in the promise's own Swedish text or on the site -- only in
+this history file, the commit body and the PR comment.
+
 ## B. An escalated PR (any time, shadow mode or live)
 
 **This is the narrower job the automated workflow leaves for a human once go-live has happened: a PR
