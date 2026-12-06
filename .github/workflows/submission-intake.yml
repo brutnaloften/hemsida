@@ -1,0 +1,131 @@
+name: Submission intake
+
+# Validates a new or edited user-submission issue and gates it behind a confirmation checkbox on
+# the SUBMITTER'S OWN issue body (epic hemsida-fngu, design doc section 1; epic design S-6, S-7,
+# S-8; decision hemsida-fngu.2 Q1). The checkbox lives on the author's own issue, not a bot
+# comment, because a non-collaborator cannot edit someone else's (the bot's) comment but can
+# always edit their own issue.
+#
+# Pure validation, no model call: `tools/submission-validate.ts` only wraps the already-merged
+# pure parser (`tools/lib/submission/issue.ts`'s `parseSubmissionIssue`, hemsida-fngu.3). This
+# workflow therefore needs no Anthropic model credential anywhere (epic design S-11) and never
+# touches git/a PAT -- `github.token` alone is enough for posting a comment and editing the issue
+# body (so both are authored as `github-actions[bot]`, which the later confirm-transition check
+# keys on).
+#
+# Trigger is `issues: [opened, edited]`: `opened` validates every new submission; `edited` lets the
+# author fix problems (re-validated) and is also how GitHub reports a checkbox tick in their own
+# body, but this workflow's own job explicitly ignores that case (see the "Check for an existing
+# confirmation marker" step) -- reacting to the confirming tick itself is `submission-process.yml`
+# (hemsida-fngu.10), not this workflow.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: submission-intake-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    # Only the issue form's own label applies this workflow to it (S-6); every other issue in the
+    # repo is untouched.
+    if: contains(github.event.issue.labels.*.name, 'user-submission')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          ref: main
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      # S-8: the issue body is free text the author controls -- it is written to a file from
+      # `env`, never interpolated as `${{ github.event.issue.body }}` inside a `run:` script body.
+      - name: Write issue body to a file
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: printf '%s' "$ISSUE_BODY" > /tmp/issue-body.txt
+
+      # Guards every later step below: once the confirmation block has been appended, this job
+      # does nothing more for this issue, on any later `issues: edited` event, including the very
+      # edit that ticks the checkbox itself -- reacting to that tick is `submission-process.yml`
+      # (hemsida-fngu.10)'s job, not this one's. Without this guard, every edit after confirmation
+      # (e.g. the ticking edit itself) would re-run validation and could re-append a second block
+      # or re-post the "please confirm" comment.
+      - name: Check for an existing confirmation marker
+        id: marker
+        run: |
+          if grep -qF '<!-- submission-confirm v1 -->' /tmp/issue-body.txt; then
+            echo "already_confirmed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "already_confirmed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate the submission
+        id: validate
+        if: steps.marker.outputs.already_confirmed == 'false'
+        run: |
+          node --experimental-strip-types tools/submission-validate.ts \
+            --body-file /tmp/issue-body.txt > /tmp/validate-output.txt
+          head -n1 /tmp/validate-output.txt > /tmp/validate-status.txt
+          tail -n +2 /tmp/validate-output.txt > /tmp/validate-problems.txt
+          echo "status=$(cat /tmp/validate-status.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Post problem comment
+        if: steps.marker.outputs.already_confirmed == 'false' && steps.validate.outputs.status == 'PROBLEMS'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          {
+            echo "Rätta inskicket genom att redigera det ovan, enligt punkterna nedan:"
+            echo
+            sed 's/^/- /' /tmp/validate-problems.txt
+          } > /tmp/comment-body.md
+          gh issue comment "$ISSUE_NUMBER" --body-file /tmp/comment-body.md
+
+      # Appends the confirmation checkbox block below whatever the author wrote (preserved
+      # byte-for-byte above it). The literal text here must stay in sync with
+      # `tools/lib/submission/confirm.ts`'s `renderConfirmation()`/`CONFIRM_MARKER` --
+      # `submission-intake.workflow.test.ts` checks that by importing the real constants.
+      - name: Append the confirmation checkbox
+        if: steps.marker.outputs.already_confirmed == 'false' && steps.validate.outputs.status == 'OK'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          cp /tmp/issue-body.txt /tmp/new-body.txt
+          printf '\n<!-- submission-confirm v1 -->\n- [ ] Jag förstår att detta startar en automatisk granskning och kan leda till en ändring på sajten.\n' >> /tmp/new-body.txt
+          gh issue edit "$ISSUE_NUMBER" --body-file /tmp/new-body.txt
+
+      - name: Post confirmation instructions comment
+        if: steps.marker.outputs.already_confirmed == 'false' && steps.validate.outputs.status == 'OK'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body \
+            "Inskicket ser bra ut. Markera kryssrutan som nu lagts till längst ner i ditt ärende ovan för att bekräfta och starta den automatiska granskningen."
