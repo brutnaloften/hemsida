@@ -1,0 +1,54 @@
+name: Submission review
+
+# STUB (hemsida-fngu.10): `hemsida-fngu.11` ("submission-review.yml: independent review, quality
+# gates, comment re-review, SUBMISSION_AUTO_MERGE shadow-then-merge") is a separate, not-yet-built
+# bead. `submission-process.yml` (hemsida-fngu.10) already needs a `uses:
+# ./.github/workflows/submission-review.yml` reusable-workflow call to hand off to once it opens a
+# PR (mirroring `riksdag-incremental.yml` -> `riksdag-review.yml`), and that `uses:` target must
+# exist as a real file for the calling job to be valid at all -- so this file exists now, as a
+# clearly-marked placeholder, posting one comment that says real review is pending. hemsida-fngu.11
+# replaces this file's body wholesale; nothing in `submission-process.yml` needs to change when it
+# does, since the `with: pr_number` contract below is exactly what that bead's own design expects.
+#
+# Deliberately does NOT reuse `submission-process.yml`'s own `user-submission` concurrency group:
+# a called (reusable) workflow sharing its caller's own concurrency group can deadlock the caller
+# against itself (the caller's job never finishes "running" from GitHub's point of view until the
+# thing it called does, so a called workflow waiting on the SAME group waits on a group it is
+# itself part of) -- same reasoning `riksdag-review.yml`'s own module doc gives for its own
+# per-PR group. hemsida-fngu.11 must keep this PR-scoped group, never `user-submission`.
+on:
+  workflow_call:
+    inputs:
+      pr_number:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "The user-submission PR number to (re-)review."
+        type: string
+        required: true
+
+permissions:
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: submission-review-${{ inputs.pr_number }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Post placeholder comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+        run: |
+          gh label create needs-human-review --color B60205 --force || true
+          gh pr edit "$PR_NUMBER" --add-label needs-human-review
+          gh pr comment "$PR_NUMBER" --body \
+            "Automatisk granskning (hemsida-fngu.11) är inte byggd ännu -- den här pull requesten väntar på manuell granskning och sammanslagning av en människa."

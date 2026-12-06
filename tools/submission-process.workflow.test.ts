@@ -1,0 +1,354 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+// The workflow YAML itself (hemsida-fngu.10), same style as submission-intake.workflow.test.ts /
+// riksdag-review.workflow.test.ts: the bead's acceptance criteria require specific properties of
+// the YAML, not just of the tools it calls.
+const yamlPath = resolve(import.meta.dirname, '..', '.github/workflows/submission-process.yml');
+const yaml = readFileSync(yamlPath, 'utf8');
+
+/** Slices from `- name: <stepName>` to the next `- name:` at the same indentation (or EOF). */
+function stepBlock(name: string): string {
+  const idx = yaml.indexOf(`- name: ${name}`);
+  expect(idx, `step "${name}" should exist`).toBeGreaterThan(-1);
+  const nextIdx = yaml.indexOf('\n      - name:', idx + name.length);
+  return yaml.slice(idx, nextIdx === -1 ? undefined : nextIdx);
+}
+
+/** Every step block in the `process` job, in order (used for the cross-cutting secret-isolation
+ * check below, epic design S-11). */
+function allStepBlocks(): string[] {
+  const jobsIdx = yaml.indexOf('\njobs:');
+  const body = yaml.slice(jobsIdx);
+  const starts = [...body.matchAll(/\n      - name: /g)].map((m) => m.index!);
+  return starts.map((start, i) =>
+    body.slice(start, i + 1 < starts.length ? starts[i + 1] : undefined),
+  );
+}
+
+/** Extracts just a step block's `env:` mapping (actual `KEY: value` entries, excluding comment
+ * lines) -- never the surrounding prose, which may mention a secret's name without granting it
+ * (e.g. "NO ANTHROPIC_API_KEY anywhere in this block"). Step-level keys (`name`/`id`/`if`/`env`/
+ * `run`/...) sit at 8-space indentation; `env:`'s own entries sit at 10+. */
+function stepEnvMapping(block: string): string {
+  const match = /\n {8}env:\n((?:(?: {10,}.*)?\n)*)/.exec(block);
+  if (!match) return '';
+  return match[1]
+    .split('\n')
+    .filter((line) => !/^\s*#/.test(line))
+    .join('\n');
+}
+
+describe('submission-process.yml', () => {
+  it('triggers on issues edited and workflow_dispatch with issue_number/max_cost_usd', () => {
+    const onBlock = yaml.slice(yaml.indexOf('\non:'), yaml.indexOf('\npermissions:'));
+    expect(onBlock).toMatch(/issues:\s*\n\s*types:\s*\[edited\]/);
+    expect(onBlock).toMatch(/workflow_dispatch:/);
+    expect(onBlock).toMatch(/issue_number:/);
+    expect(onBlock).toMatch(/max_cost_usd:/);
+  });
+
+  it('gates the process job on the user-submission label, open state, and sender == issue author (or a manual dispatch)', () => {
+    const jobsBlock = yaml.slice(
+      yaml.indexOf('\njobs:\n  process:'),
+      yaml.indexOf('\n  trigger_review:'),
+    );
+    expect(jobsBlock).toContain("github.event_name == 'workflow_dispatch'");
+    expect(jobsBlock).toMatch(
+      /contains\(github\.event\.issue\.labels\.\*\.name,\s*'user-submission'\)/,
+    );
+    expect(jobsBlock).toContain("github.event.issue.state == 'open'");
+    expect(jobsBlock).toContain('github.event.sender.login == github.event.issue.user.login');
+  });
+
+  it("has the single concurrency group user-submission (shared with submission-review.yml), at JOB level so the group membership test runs against this job's own trigger condition", () => {
+    // Job-level (not workflow-level) concurrency only narrows WHO enters the group: the `if:`
+    // gate is evaluated per job, so an edit that fails this job's own trigger condition never
+    // joins the group. It does NOT change GitHub Actions' queueing rule itself -- a newer pending
+    // run in a group still cancels an older pending run in the same group whether the
+    // `concurrency:` block sits at workflow level or job level. See the comment above the
+    // `concurrency:` block in the workflow for the race window this does and does not close.
+    expect(yaml).not.toMatch(/\nconcurrency:\s*\n\s*group:\s*user-submission/);
+    const jobsBlock = yaml.slice(yaml.indexOf('\njobs:'), yaml.indexOf('\n  trigger_review:'));
+    expect(jobsBlock).toMatch(
+      /\n {4}concurrency:\s*\n\s*group:\s*user-submission\s*\n\s*cancel-in-progress:\s*false/,
+    );
+  });
+
+  it('never interpolates ${{ github.event.* }} free text directly inside a run: step body', () => {
+    const multiLineBlocks = [
+      ...yaml.matchAll(/run: \|\n([\s\S]*?)(?=\n {6}- name:|\n {4}[a-z]|\n*$)/g),
+    ].map((m) => m[1]!);
+    const singleLineBlocks = [...yaml.matchAll(/^ *run: (?!\|)(.*)$/gm)].map((m) => m[1]!);
+    expect(multiLineBlocks.length).toBeGreaterThan(0);
+    for (const block of [...multiLineBlocks, ...singleLineBlocks]) {
+      expect(block).not.toMatch(/\$\{\{\s*github\.event\./);
+    }
+  });
+
+  it('checks for a GENUINE confirmation (isGenuineConfirmation), never isConfirmTransition alone -- a submitter-forgeable body marker must not be trusted on its own', () => {
+    const step = stepBlock('Check genuine confirmation');
+    expect(step).toContain('isGenuineConfirmation');
+    // isGenuineConfirmation itself calls isConfirmTransition internally, but this workflow must
+    // never import/call isConfirmTransition directly as a shortcut around the bot-comment check.
+    expect(step).not.toMatch(/\bisConfirmTransition\b/);
+
+    const writeStep = stepBlock('Write event bodies to files');
+    expect(writeStep).toContain('BODY_BEFORE');
+    expect(writeStep).toContain('BODY_AFTER');
+    expect(writeStep).toMatch(/github\.event\.changes\.body\.from/);
+  });
+
+  it('fetches issue comments via gh api for the genuine-confirmation check, using only github.token (no model/git-PAT secret)', () => {
+    const step = stepBlock('Check genuine confirmation');
+    expect(step).toContain('gh api');
+    expect(step).toMatch(/GH_TOKEN:\s*\$\{\{\s*github\.token\s*\}\}/);
+    expect(step).not.toContain('ANTHROPIC_API_KEY');
+    expect(step).not.toContain('RIKSDAG_PR_TOKEN');
+  });
+
+  it('gates every later step on a single proceed decision, true for workflow_dispatch or a genuine confirmation', () => {
+    const step = stepBlock('Determine whether to proceed');
+    expect(step).toContain('EVENT_NAME');
+    expect(step).toContain('GENUINE');
+    expect(step).toMatch(/workflow_dispatch/);
+    // Every step after the gate must reference it (spot-check a handful spanning the whole job).
+    for (const name of [
+      'Resolve per-submission cost cap',
+      'Fetch recent submission activity and the current issue body',
+      'Check the ledger',
+    ]) {
+      expect(stepBlock(name)).toContain("steps.gate.outputs.proceed == 'true'");
+    }
+  });
+
+  it('strips the confirmation block before building issue.json, so the bot-appended text can never fold into the parsed notes field', () => {
+    const step = stepBlock('Strip the confirmation block and build issue.json');
+    expect(step).toContain('stripConfirmationBlock');
+    expect(step).toMatch(/gh issue view "\$ISSUE_NUMBER"/);
+  });
+
+  it('re-fetches the CURRENT issue body for processing and the ledger, never trusting the event payload snapshot', () => {
+    const fetchStep = stepBlock('Fetch recent submission activity and the current issue body');
+    expect(fetchStep).toMatch(/gh issue view "\$ISSUE_NUMBER" --json body --jq '\.body'/);
+    const jsonStep = stepBlock('Strip the confirmation block and build issue.json');
+    expect(jsonStep).toMatch(
+      /gh issue view "\$ISSUE_NUMBER" --json number,title,body,author,labels,state/,
+    );
+  });
+
+  it('checks the daily-cost ledger and the 90-day resubmission memory before any model spend', () => {
+    const step = stepBlock('Check the ledger');
+    expect(step).toContain('sumRecentCost');
+    expect(step).toContain('exceedsDailyCap');
+    expect(step).toContain('computeEscapedSubmissionKey');
+    expect(step).toContain('findActiveRejection');
+  });
+
+  it('refuses (no model spend) when the daily budget would be exceeded, with a Swedish comment', () => {
+    const step = stepBlock('Post daily-budget-exceeded comment');
+    expect(step).toContain("steps.ledger.outputs.budget_exceeded == 'true'");
+    expect(step).toMatch(/budget.*slut|slut.*budget/i);
+    expect(step).not.toContain('ANTHROPIC_API_KEY');
+  });
+
+  it('refuses (no model spend) a resubmission matching an active 90-day rejection', () => {
+    const step = stepBlock('Post resubmission-blocked comment');
+    expect(step).toContain("steps.ledger.outputs.rejection_number != ''");
+    expect(step).not.toContain('ANTHROPIC_API_KEY');
+  });
+
+  it('runs process-submission.ts with --judge api --ci-api-billing and the resolved per-submission cap', () => {
+    const step = stepBlock('Run process-submission');
+    expect(step).toMatch(/node --experimental-strip-types tools\/process-submission\.ts/);
+    expect(step).toContain('--judge api');
+    expect(step).toContain('--ci-api-billing');
+    expect(step).toContain('--max-cost "$MAX_COST_USD"');
+  });
+
+  it('opens the PR on branch data/user-submission-<N> with the user-submission label', () => {
+    const existingStep = stepBlock('Check for an existing branch/PR');
+    expect(existingStep).toMatch(/BRANCH="data\/user-submission-\$ISSUE_NUMBER"/);
+
+    const step = stepBlock('Open the PR');
+    expect(step).toMatch(/git checkout -B "\$BRANCH"/);
+    expect(step).toContain('--label user-submission');
+    expect(step).toContain('gh label create user-submission');
+    const commitLine = /git commit -m "([^"]*)"/.exec(step)?.[1] ?? '';
+    expect(commitLine).toMatch(/^feat\(data\): user submission #\$ISSUE_NUMBER/);
+    // The bead ID must never appear in this tool's own generated commit message.
+    expect(commitLine).not.toMatch(/hemsida-fngu/);
+  });
+
+  it('refuses to overwrite an existing open PR on the same branch instead of silently superseding it', () => {
+    const existing = stepBlock('Check for an existing branch/PR');
+    expect(existing).toContain('gh pr list --head');
+    const pointAt = stepBlock('Point at the existing open PR instead of opening a new one');
+    expect(pointAt).toContain("steps.existing.outputs.count != '0'");
+  });
+
+  it('runs the existing-PR check with fields `gh pr list --json` actually returns, and the real jq filter keeps same-repo PRs while dropping forks', () => {
+    const existing = stepBlock('Check for an existing branch/PR');
+
+    // `gh pr list --json headRepository` returns only `{id, name}` for that field -- no owner
+    // sub-field -- so a filter on `.headRepository.nameWithOwner` is always false and silently
+    // matches zero PRs, whether or not one actually exists. `isCrossRepository` is the field that
+    // actually distinguishes a fork PR from this repo's own.
+    expect(existing).not.toContain('nameWithOwner');
+    expect(existing).toContain('--json number,isCrossRepository');
+
+    const jqMatch = /--jq '([^'\n]+)'/.exec(existing);
+    expect(jqMatch, 'the --jq filter should exist as a single-quoted argument').not.toBeNull();
+    const jqFilter = jqMatch![1];
+    expect(jqFilter).toContain('isCrossRepository');
+
+    const hasJq = (() => {
+      try {
+        execFileSync('jq', ['--version'], { stdio: 'ignore' });
+        return true;
+      } catch {
+        return false;
+      }
+    })();
+
+    // Fixture shaped exactly like `gh pr list --json number,isCrossRepository` really returns:
+    // one same-repo PR, one cross-repo (fork) PR.
+    const fixture = JSON.stringify([
+      { number: 368, isCrossRepository: false },
+      { number: 999, isCrossRepository: true },
+    ]);
+
+    if (!hasJq) {
+      // jq isn't installed in this sandbox, but every GitHub Actions ubuntu runner ships it, so
+      // this still exercises the real filter in CI.
+      return;
+    }
+    const result = execFileSync('jq', [jqFilter], { input: fixture, encoding: 'utf8' }).trim();
+    expect(result).toBe('1');
+  });
+
+  it('checks for an existing open PR BEFORE the model runs, not after, so a resubmission with an already-open PR spends nothing', () => {
+    // A submitter can repeatedly untick/re-tick their confirmation checkbox; without this check
+    // running before the model step, every such retrigger would re-run (and re-spend on) the
+    // model even when a PR for this submission is already open.
+    const existingIdx = yaml.indexOf('- name: Check for an existing branch/PR');
+    const issueJsonIdx = yaml.indexOf('- name: Strip the confirmation block and build issue.json');
+    const runProcessIdx = yaml.indexOf('- name: Run process-submission');
+    expect(existingIdx).toBeGreaterThan(-1);
+    expect(existingIdx).toBeLessThan(issueJsonIdx);
+    expect(issueJsonIdx).toBeLessThan(runProcessIdx);
+
+    const issueJsonStep = stepBlock('Strip the confirmation block and build issue.json');
+    expect(issueJsonStep).toContain("steps.existing.outputs.count == '0'");
+  });
+
+  it('closes and labels a rejected submission, and labels (without closing) a budget-exceeded one', () => {
+    const rejectStep = stepBlock('Close and label a rejected submission');
+    expect(rejectStep).toContain('submission-rejected');
+    expect(rejectStep).toContain('gh issue close');
+
+    const budgetStep = stepBlock('Label a budget-exceeded submission for human review');
+    expect(budgetStep).toContain('needs-human-review');
+    expect(budgetStep).not.toContain('gh issue close');
+  });
+
+  it('labels (without closing) an error outcome for human review too', () => {
+    const errorStep = stepBlock('Label an error submission for human review');
+    expect(errorStep).toContain("steps.outcome.outputs.action == 'error'");
+    expect(errorStep).toContain('needs-human-review');
+    expect(errorStep).not.toContain('gh issue close');
+  });
+
+  it('posts the rendered comment (including an error outcome, with its cost marker) by branching on the outcome action, never purely on the model step exiting successfully', () => {
+    // `process-submission.ts` exits 0 on EVERY structured
+    // outcome (including `action: 'error'`), so gating this step only on
+    // `steps.run_process.outcome == 'success'` is correct precisely because that step can no
+    // longer fail just because the outcome was `error` -- but the condition must not ALSO require
+    // `steps.outcome.outputs.action == 'open_pr'` to be false via some exit-code-only check that
+    // would silently drop the error comment. Assert the step fires for every non-open_pr action by
+    // checking it is not additionally gated on anything the tool's own exit code alone would flip.
+    const step = stepBlock('Post the rendered comment (reject / budget_exceeded / error)');
+    expect(step).toContain("steps.run_process.outcome == 'success'");
+    expect(step).toContain("steps.outcome.outputs.action != 'open_pr'");
+    // The step must NOT be additionally conditioned on the outcome action excluding 'error' --
+    // that would be the exact regression this finding described.
+    expect(step).not.toMatch(/action\s*!=\s*'error'/);
+  });
+
+  it('calls submission-review.yml only when a PR was actually opened, in its own job', () => {
+    const triggerJobIdx = yaml.indexOf('\n  trigger_review:');
+    expect(triggerJobIdx).toBeGreaterThan(-1);
+    const triggerJob = yaml.slice(triggerJobIdx);
+    expect(triggerJob).toContain('needs: process');
+    expect(triggerJob).toContain("needs.process.outputs.pr_number != ''");
+    expect(triggerJob).toContain('uses: ./.github/workflows/submission-review.yml');
+    expect(triggerJob).toContain('pr_number: ${{ needs.process.outputs.pr_number }}');
+    // The stub only ever uses the implicit github.token, so it must not
+    // be handed every repo secret via `secrets: inherit`.
+    expect(triggerJob).not.toMatch(/secrets:\s*inherit/);
+  });
+
+  it('checkout does not persist credentials, and the push step supplies its own token explicitly and masks the derived auth header', () => {
+    const checkoutStep = stepBlock('Checkout');
+    expect(checkoutStep).toMatch(/persist-credentials:\s*false/);
+    expect(checkoutStep).not.toMatch(/\n {10}token:/);
+
+    const pushStep = stepBlock('Open the PR');
+    expect(pushStep).toContain('PUSH_TOKEN');
+    expect(pushStep).toMatch(/http\.extraheader/);
+    // The base64-encoded auth header is computed at runtime from a secret, so GitHub Actions'
+    // automatic secret masking (which only covers the literal secret value) does not cover it --
+    // the step must mask it explicitly before it can appear in any log output (e.g. `set -x`).
+    expect(pushStep).toMatch(/::add-mask::\$AUTH_HEADER/);
+    expect(pushStep.indexOf('::add-mask::$AUTH_HEADER')).toBeLessThan(
+      pushStep.indexOf('http.extraheader'),
+    );
+  });
+
+  it('validates the workflow_dispatch issue_number input is a positive integer before use', () => {
+    const step = stepBlock('Determine issue number');
+    expect(step).toMatch(/\^\[0-9\]\+\$/);
+  });
+
+  it('installs both root and tools/ dependencies before any step that needs the repo code', () => {
+    expect(yaml).toMatch(/run:\s*pnpm install --frozen-lockfile/);
+    expect(yaml).toMatch(/working-directory:\s*tools\s*\n\s*run:\s*pnpm install --frozen-lockfile/);
+  });
+
+  it('has a job-level timeout-minutes', () => {
+    expect(yaml).toMatch(/timeout-minutes:/);
+  });
+
+  // --- epic design S-11: step-level secret isolation -----------------------------------------
+  describe('secret isolation (epic design S-11)', () => {
+    const ANTHROPIC_RE = /ANTHROPIC_API_KEY/;
+    const GIT_TOKEN_RE = /RIKSDAG_PR_TOKEN|GH_TOKEN|github\.token/;
+
+    it('ANTHROPIC_API_KEY appears in exactly one step env mapping: "Run process-submission"', () => {
+      const withKey = allStepBlocks().filter((b) => ANTHROPIC_RE.test(stepEnvMapping(b)));
+      expect(withKey).toHaveLength(1);
+      expect(withKey[0]).toContain('- name: Run process-submission');
+    });
+
+    it('no single step env: mapping contains both an Anthropic-key-shaped secret and a git-token-shaped one', () => {
+      for (const block of allStepBlocks()) {
+        const envBlock = stepEnvMapping(block);
+        const hasAnthropic = ANTHROPIC_RE.test(envBlock);
+        const hasGitToken = GIT_TOKEN_RE.test(envBlock);
+        expect(hasAnthropic && hasGitToken).toBe(false);
+      }
+    });
+
+    it('no step env mapping anywhere grants JEV_TOKEN (not needed; no Jev scoring in this workflow)', () => {
+      for (const block of allStepBlocks()) {
+        expect(stepEnvMapping(block)).not.toMatch(/JEV_TOKEN/);
+      }
+    });
+
+    it('the PR-opening step env mapping has no ANTHROPIC_API_KEY', () => {
+      expect(stepEnvMapping(stepBlock('Open the PR'))).not.toContain('ANTHROPIC_API_KEY');
+    });
+  });
+});
