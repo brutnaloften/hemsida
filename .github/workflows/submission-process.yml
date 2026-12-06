@@ -635,19 +635,27 @@ jobs:
   # deadlock the caller against itself (same reasoning as riksdag-incremental.yml's own `review`
   # job, which calls riksdag-review.yml the same way).
   #
-  # `secrets: inherit` (added by hemsida-fngu.11, same pattern riksdag-incremental.yml uses for
-  # its own `uses: ./.github/workflows/riksdag-review.yml` call): a reusable workflow invoked via
-  # `uses:` receives NO secrets at all unless the caller either lists them explicitly or passes
-  # `secrets: inherit` -- `submission-review.yml`'s own review/revise steps need
-  # `ANTHROPIC_API_KEY` and `RIKSDAG_PR_TOKEN`, so this must grant them. This does not violate
-  # epic design S-11's step-level least-privilege rule: `inherit` only makes the repo's secrets
-  # available to the CALLED workflow's own `secrets` context (exactly like `riksdag-review.yml`
-  # already does) -- `submission-review.yml` itself still grants each one to only the specific
-  # steps that need it, never at job level, same as every other workflow in this epic.
+  # Explicit secrets, never `secrets: inherit` (review on hemsida-nfdp, blocking finding #2):
+  # `secrets: inherit` would hand EVERY repo/environment secret -- `JEV_TOKEN` included -- to
+  # whatever `uses:` happens to point at, with no test able to catch a future repoint to an
+  # unreviewed workflow file. Naming only the two secrets `submission-review.yml` actually
+  # declares under its own `workflow_call.secrets:` (`ANTHROPIC_API_KEY`, `RIKSDAG_PR_TOKEN`)
+  # keeps this call exactly as narrow as every step-level grant elsewhere in this epic, and
+  # `tools/submission-secrets.workflow.test.ts` asserts both that no `secrets: inherit` appears
+  # anywhere in this trio and that every `uses: ./.github/workflows/*.yml` call site among them
+  # targets one of the three known-reviewed files.
   trigger_review:
     needs: process
     if: needs.process.outputs.pr_number != ''
+    # Same environment as `process` above and as `submission-review.yml`'s own `review` job:
+    # `ANTHROPIC_API_KEY` is an ENVIRONMENT secret (not repo-level), and the explicit
+    # `secrets: { ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} }` mapping below is
+    # evaluated in THIS job's own context before the call -- without declaring the same
+    # environment here, that expression would resolve to empty and silently pass no key through.
+    environment: pipeline
     uses: ./.github/workflows/submission-review.yml
     with:
       pr_number: ${{ needs.process.outputs.pr_number }}
-    secrets: inherit
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      RIKSDAG_PR_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN }}

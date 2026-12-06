@@ -60,6 +60,13 @@ jobs:
         uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
         with:
           ref: main
+          # persist-credentials: false (epic design S-11, review on hemsida-nfdp, blocking
+          # finding #3): this workflow never calls a model and grants no Anthropic model
+          # credential anywhere, but the cross-cutting checkout invariant checked in
+          # tools/submission-secrets.workflow.test.ts applies to EVERY checkout step in this
+          # trio regardless of whether a given file happens to need it today -- so a future step
+          # added here is already covered rather than relying on this file staying model-free.
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0

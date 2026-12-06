@@ -4,12 +4,13 @@ import { describe, expect, it } from 'vitest';
 
 /**
  * Cross-cutting secret-isolation check across ALL THREE submission workflows at once (epic
- * hemsida-fngu design S-11, bead hemsida-nfdp). Each of `submission-intake.workflow.test.ts`,
+ * hemsida-fngu design S-11, bead hemsida-nfdp; hardened further on review of hemsida-nfdp's own
+ * PR #371 -- "Blocking #1"). Each of `submission-intake.workflow.test.ts`,
  * `submission-process.workflow.test.ts` and `submission-review.workflow.test.ts` already assert
  * similar properties FILE BY FILE (as part of testing each workflow's own specific step shape);
- * this file is the one place that re-derives the same three invariants generically, directly from
- * each file's raw YAML text, with no dependency on any one workflow's own step names ever staying
- * the same -- so a future step added to any of the three, under any name, is still covered.
+ * this file is the one place that re-derives the same invariants generically, directly from each
+ * file's raw YAML text, with no dependency on any one workflow's own step names ever staying the
+ * same -- so a future step added to any of the three, under any name, is still covered.
  *
  * "ANTHROPIC_API_KEY" is the model credential that lets a submission judge run; a git-token-shaped
  * secret (`secrets.RIKSDAG_PR_TOKEN`, `github.token`, `secrets.GITHUB_TOKEN`) is what lets a step
@@ -19,6 +20,16 @@ import { describe, expect, it } from 'vitest';
  * given any tool through which it could reach either value anyway (see
  * `tools/lib/submission/structured-judge.ts` and `tools/lib/data-review/retry-judge.ts`'s own
  * module docs for the "no tool access at all" half of this).
+ *
+ * The round-1 review of this bead's own PR (#371) ran MUTATION TESTING against the original
+ * version of this parser -- feeding it mutated copies of these workflows with real violations
+ * inserted -- and confirmed it caught NONE of: a workflow-level `env:` block, an inline job-level
+ * `env: {...}`, a secret in a `run:`/`with:` block instead of `env:`, bracket-notation secret
+ * access (`secrets['X']`), `toJSON(secrets)`, a comment line inside an env block prematurely
+ * ending the scan, or a token written to `$GITHUB_ENV` (which then leaks to every LATER step in
+ * the job regardless of that step's own declared `env:`). It also had no sanity check that it was
+ * matching anything at all, so it could have silently passed while matching zero steps. Every one
+ * of those gaps is covered below, each with its own explicit mutated-snippet test case.
  */
 
 const WORKFLOW_FILES = [
@@ -33,84 +44,530 @@ function readWorkflow(name: string): string {
   return readFileSync(resolve(WORKFLOWS_DIR, name), 'utf8');
 }
 
-/** Every "- name: ..." step header, 6-space indented under `steps:` in all three workflows (the
- * same indentation `submission-process.workflow.test.ts`/`submission-review.workflow.test.ts`
- * already rely on for their own per-file step lookups). Splits the file into one chunk per step,
- * from that step's own header up to (not including) the next step header or end of file -- so
- * each chunk contains exactly one step's own keys (`env:`, `with:`, `run:`, ...), never a
- * neighbour's. */
-function stepBlocks(yaml: string): string[] {
-  const headerRe = /^ {6}- name: .*$/gm;
-  const headers = [...yaml.matchAll(headerRe)];
-  return headers.map((h, i) => {
-    const start = h.index;
-    const end = i + 1 < headers.length ? headers[i + 1]!.index : yaml.length;
-    return yaml.slice(start, end);
+// ---------------------------------------------------------------------------------------------
+// Generic, indentation-based block scanning. Deliberately does NOT try to be a real YAML parser:
+// it only needs to answer "what text is nested under this key, regardless of comments/blank
+// lines in between", which is exactly where the pre-review version of this file broke (a comment
+// line at an unexpected indent ended its capture group early). A block's body is everything AFTER
+// its own key line up to (not including) the next line that is neither blank nor a comment and
+// whose indent is <= the key line's own indent -- comments and blank lines never end a block,
+// no matter how they are indented, so a stray `#` anywhere inside a block can never truncate the
+// scan (review finding #1(e)).
+// ---------------------------------------------------------------------------------------------
+
+interface Line {
+  indent: number;
+  text: string;
+  raw: string;
+  isBlank: boolean;
+  isComment: boolean;
+}
+
+function toLines(yaml: string): Line[] {
+  return yaml.split('\n').map((raw) => {
+    const text = raw.replace(/^\s*/, '');
+    const indent = raw.length - text.length;
+    const isBlank = text.length === 0;
+    const isComment = !isBlank && text.startsWith('#');
+    return { indent, text, raw, isBlank, isComment };
   });
 }
 
-/** A step's own DIRECT `env:` mapping (10+-space entries under an 8-space `env:` key -- the exact
- * shape every per-file test already uses), as plain text; `''` if the step has none. Deliberately
- * ignores `with:`/`run:`/`if:` so a secret only ever REFERENCED inside a shell string (e.g. as
- * part of a larger expression) but not actually granted as an env var is not a false positive. */
-function stepEnvMapping(block: string): string {
-  const match = /\n {8}env:\n((?:(?: {10,}.*)?\n)*)/.exec(block);
-  return match ? match[1]! : '';
+/** Everything nested under the key at `lines[keyIdx]`, as raw text (joined with '\n'), plus the
+ * index of the first line NOT part of this block (so a caller can resume scanning after it). */
+function blockBody(lines: Line[], keyIdx: number): { body: string; nextIdx: number } {
+  const baseIndent = lines[keyIdx]!.indent;
+  let end = keyIdx + 1;
+  while (end < lines.length) {
+    const l = lines[end]!;
+    if (!l.isBlank && !l.isComment && l.indent <= baseIndent) break;
+    end++;
+  }
+  return {
+    body: lines
+      .slice(keyIdx + 1, end)
+      .map((l) => l.raw)
+      .join('\n'),
+    nextIdx: end,
+  };
 }
 
-const ANTHROPIC_KEY_RE = /secrets\.ANTHROPIC_API_KEY/;
-const GIT_TOKEN_RE = /secrets\.RIKSDAG_PR_TOKEN|github\.token|secrets\.GITHUB_TOKEN/;
+/** Every `steps:` list item (`- name:`, `- uses:`, `- id:`, `- run:`, ... -- any key, review
+ * finding minor #2: the pre-review version only recognised `- name:`, so a valid step starting
+ * `- uses:` with no `name:` silently merged into the PRECEDING step), 6-space indented under
+ * `steps:` in all three workflows. Splits the file into one chunk per step, from that step's own
+ * header up to (not including) the next step header OR the first line that ends the job's own
+ * `steps:` list (any non-blank, non-comment line at indent <= 6, e.g. the NEXT job's own key, or
+ * -- review finding #1's own regression during this rewrite -- a reusable-workflow-call job like
+ * `trigger_review:` that has no `steps:` of its own at all). The pre-rewrite version of this
+ * function used "next header or end of FILE" for the very last step in the file, which let that
+ * last step's own capture run straight through into a LATER job's own `secrets:` mapping
+ * (`submission-process.yml`'s `trigger_review` job) and falsely report it as holding both an
+ * Anthropic-shaped and a git-token-shaped secret. */
+function stepBlocks(yaml: string): string[] {
+  const lines = toLines(yaml);
+  const headerIdxs: number[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i]!;
+    if (!l.isBlank && !l.isComment && l.indent === 6 && /^-\s*\S+:/.test(l.text)) {
+      headerIdxs.push(i);
+    }
+  }
+  return headerIdxs.map((startIdx) => {
+    let end = startIdx + 1;
+    while (end < lines.length) {
+      const l = lines[end]!;
+      if (!l.isBlank && !l.isComment && l.indent <= 6) break;
+      end++;
+    }
+    return lines
+      .slice(startIdx, end)
+      .map((l) => l.raw)
+      .join('\n');
+  });
+}
+
+/** `yaml` with every comment-only line removed -- used where a literal pattern (e.g. `secrets:
+ * inherit`) must only ever match real YAML, never this file's own prose explaining why a pattern
+ * is forbidden (which would otherwise flag ITSELF as a violation). */
+function codeOnly(yaml: string): string {
+  return toLines(yaml)
+    .filter((l) => !l.isComment)
+    .map((l) => l.raw)
+    .join('\n');
+}
+
+function stepName(block: string): string {
+  const m = /^ {6}- name: (.*)$/m.exec(block);
+  return m ? m[1]!.trim() : '(unnamed step)';
+}
+
+// A step/job-level secret reference, in either dot or bracket notation (review finding #1(c)),
+// matched ANYWHERE in a block's text -- inside `env:`, `with:` or `run:` alike (finding #1(b)),
+// since a secret handed to a step via a `run:`/`with:` value is exactly as much "in scope" for
+// that step as one granted via `env:`.
+const ANTHROPIC_KEY_RE = /secrets(?:\.ANTHROPIC_API_KEY\b|\[['"]ANTHROPIC_API_KEY['"]\])/;
+const GIT_TOKEN_RE =
+  /secrets(?:\.RIKSDAG_PR_TOKEN\b|\[['"]RIKSDAG_PR_TOKEN['"]\]|\.GITHUB_TOKEN\b|\[['"]GITHUB_TOKEN['"]\])|github\.token\b/;
+const JEV_TOKEN_RE = /secrets(?:\.JEV_TOKEN\b|\[['"]JEV_TOKEN['"]\])/;
+// `toJSON(secrets)` serialises EVERY secret configured for the run at once -- always a violation
+// on its own, never conditioned on which specific secret it would expose (review finding #1(d)).
+const TOJSON_SECRETS_RE = /toJSON\(\s*secrets\s*\)/;
+// A write to $GITHUB_ENV makes that value available, as a plain (unmasked-by-declaration) env
+// var, to every SUBSEQUENT step in the job -- regardless of that later step's own `env:` (review
+// finding #1(f)/(g)). Any secret in scope on a step that also does this leaks forward.
+const GITHUB_ENV_WRITE_RE = /\$GITHUB_ENV\b|\$\{GITHUB_ENV\}/;
+
+interface StepSecretProfile {
+  name: string;
+  hasAnthropic: boolean;
+  hasGitToken: boolean;
+  hasJev: boolean;
+  hasToJsonSecrets: boolean;
+  writesGithubEnv: boolean;
+}
+
+function profileStep(block: string): StepSecretProfile {
+  return {
+    name: stepName(block),
+    hasAnthropic: ANTHROPIC_KEY_RE.test(block),
+    hasGitToken: GIT_TOKEN_RE.test(block),
+    hasJev: JEV_TOKEN_RE.test(block),
+    hasToJsonSecrets: TOJSON_SECRETS_RE.test(block),
+    writesGithubEnv: GITHUB_ENV_WRITE_RE.test(block),
+  };
+}
+
+/** Workflow-level (`^env:`) and job-level (`^ {4}env:` under a `  <job_id>:`) `env:` blocks --
+ * distinct from a step's own `env:` (8-space) or an `env:` nested another level deeper still
+ * inside a `with:`/matrix block (10+-space, already covered by step-block scanning above).
+ * Granting a secret at either of these levels hands it to EVERY step in the job/workflow at
+ * once, which this architecture never does (review finding #1(a)). */
+function topLevelEnvBlockBodies(yaml: string): string[] {
+  const lines = toLines(yaml);
+  const bodies: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i]!;
+    if (l.isBlank || l.isComment) continue;
+    if ((l.indent === 0 || l.indent === 4) && /^env:\s*$/.test(l.text)) {
+      bodies.push(blockBody(lines, i).body);
+    }
+    // An inline job-level/workflow-level mapping (`env: { FOO: ${{ secrets.FOO }} }`) has no
+    // nested body to recurse into at all -- the whole violation sits on this one line.
+    if ((l.indent === 0 || l.indent === 4) && /^env:\s*\{.*\}\s*$/.test(l.text)) {
+      bodies.push(l.text);
+    }
+  }
+  return bodies;
+}
 
 describe('submission workflows: cross-cutting secret isolation (epic design S-11, hemsida-nfdp)', () => {
   for (const file of WORKFLOW_FILES) {
     describe(file, () => {
       const yaml = readWorkflow(file);
+      const steps = stepBlocks(yaml).map(profileStep);
 
-      it('no step env: mapping grants both an Anthropic-key-shaped secret and a git-token-shaped one', () => {
-        for (const block of stepBlocks(yaml)) {
-          const env = stepEnvMapping(block);
-          if (!env) continue;
-          const hasAnthropic = ANTHROPIC_KEY_RE.test(env);
-          const hasGitToken = GIT_TOKEN_RE.test(env);
-          const nameMatch = /^ {6}- name: (.*)$/m.exec(block);
-          const stepName = nameMatch ? nameMatch[1] : '(unnamed step)';
+      it('no step grants both an Anthropic-key-shaped secret and a git-token-shaped one', () => {
+        for (const s of steps) {
           expect(
-            hasAnthropic && hasGitToken,
-            `${file}: step "${stepName}" grants both an Anthropic-key-shaped secret and a ` +
-              'git-token-shaped secret in the same env: mapping -- these must never be combined ' +
-              'on one step (epic design S-11)',
+            s.hasAnthropic && s.hasGitToken,
+            `${file}: step "${s.name}" has both an Anthropic-key-shaped secret and a ` +
+              'git-token-shaped secret in scope -- these must never be combined on one step ' +
+              '(epic design S-11)',
           ).toBe(false);
         }
       });
 
-      it('never references secrets.JEV_TOKEN anywhere (not needed in this epic)', () => {
-        expect(yaml).not.toMatch(/secrets\.JEV_TOKEN/);
+      it('no step both holds a secret and writes to $GITHUB_ENV', () => {
+        for (const s of steps) {
+          if (!s.writesGithubEnv) continue;
+          expect(
+            s.hasAnthropic || s.hasGitToken,
+            `${file}: step "${s.name}" writes to $GITHUB_ENV while an Anthropic-key-shaped or ` +
+              'git-token-shaped secret is in scope -- that value (or anything derived from it) ' +
+              "becomes available to every LATER step in the job regardless of that step's own " +
+              'declared env: (epic design S-11)',
+          ).toBe(false);
+        }
       });
 
-      it('grants no secret via a job-level env: block (every secret must be step-level)', () => {
-        // Job-level keys (runs-on, permissions, timeout-minutes, concurrency, steps, and a
-        // job-level env: if one existed) sit at 4-space indent, one level under `  <job-id>:`
-        // (2-space) and one level over a step's own keys (`- name:`/`env:`/`with:`/`run:` at
-        // 6/8-space). A job-level `env:` would appear as a bare 4-space-indented `env:` key --
-        // distinct from a step's own 8-space `env:` (checked above) and from `env:` keys nested
-        // one level deeper still inside a `with:`/matrix block (10+-space).
-        expect(yaml).not.toMatch(/^ {4}env:\s*$/m);
+      it('no step references toJSON(secrets)', () => {
+        for (const s of steps) {
+          expect(
+            s.hasToJsonSecrets,
+            `${file}: step "${s.name}" calls toJSON(secrets), which serialises every secret ` +
+              'configured for this run at once -- always a violation on its own',
+          ).toBe(false);
+        }
+      });
+
+      it('never references JEV_TOKEN anywhere, step-level or above (not needed in this epic)', () => {
+        for (const s of steps) {
+          expect(s.hasJev, `${file}: step "${s.name}" references secrets.JEV_TOKEN`).toBe(false);
+        }
+        for (const body of topLevelEnvBlockBodies(yaml)) {
+          expect(JEV_TOKEN_RE.test(body)).toBe(false);
+        }
+      });
+
+      it('grants no secret via a workflow-level or job-level env: block', () => {
+        for (const body of topLevelEnvBlockBodies(yaml)) {
+          const hasAnthropic = ANTHROPIC_KEY_RE.test(body);
+          const hasGitToken = GIT_TOKEN_RE.test(body);
+          expect(
+            hasAnthropic || hasGitToken,
+            `${file}: a workflow-level or job-level env: block grants a secret -- every secret ` +
+              'must be step-level (epic design S-11); body: ' +
+              body,
+          ).toBe(false);
+        }
+      });
+
+      it('every actions/checkout step sets persist-credentials: false', () => {
+        for (const block of stepBlocks(yaml)) {
+          if (!/\n?\s*uses: actions\/checkout@/.test(block)) continue;
+          expect(
+            /persist-credentials: false/.test(block),
+            `${file}: checkout step "${stepName(block)}" does not set persist-credentials: ` +
+              'false -- the default persists a git-shaped token to disk for the rest of the ' +
+              'job, in reach of any later step even if that step never means to touch git ' +
+              '(epic design S-11, review finding #3: a cross-cutting invariant, not a check ' +
+              'tied to specific named steps)',
+          ).toBe(true);
+        }
       });
     });
   }
 
-  it('across all three files, no step env: mapping grants both an Anthropic-key-shaped secret and a git-token-shaped one', () => {
-    // Re-states the per-file check above as one combined assertion, so a reviewer scanning just
-    // this describe block's own titles sees the full cross-cutting property in one place, exactly
-    // as the bead's acceptance criteria phrase it ("no single step's env: block contains BOTH ...
-    // run against ALL THREE submission workflows at once").
+  it('found at least one actions/checkout step in each of the three files (sanity check)', () => {
     for (const file of WORKFLOW_FILES) {
       const yaml = readWorkflow(file);
-      for (const block of stepBlocks(yaml)) {
-        const env = stepEnvMapping(block);
-        if (!env) continue;
-        expect(ANTHROPIC_KEY_RE.test(env) && GIT_TOKEN_RE.test(env)).toBe(false);
+      const checkoutSteps = stepBlocks(yaml).filter((b) => /uses: actions\/checkout@/.test(b));
+      expect(
+        checkoutSteps.length,
+        `${file}: found no actions/checkout step at all -- the parser above would otherwise ` +
+          'silently pass its persist-credentials check by finding nothing to check',
+      ).toBeGreaterThan(0);
+    }
+  });
+
+  // Review finding #1's own top complaint: nothing asserted the parser found anything in the
+  // first place, so it could have matched zero steps and still passed every test above. The
+  // known, fixed count below was verified by reading the three files directly (not derived from
+  // the parser itself): submission-process.yml's "Run process-submission" step, and
+  // submission-review.yml's "Run process-submission --revise" and "Run the independent review"
+  // steps -- 3 in total, 0 in submission-intake.yml (pure validation, no model call ever).
+  const EXPECTED_MODEL_CALLING_STEPS = 3;
+
+  it(`found exactly ${EXPECTED_MODEL_CALLING_STEPS} model-calling (ANTHROPIC_API_KEY-granting) steps across all three files`, () => {
+    let count = 0;
+    const found: string[] = [];
+    for (const file of WORKFLOW_FILES) {
+      for (const s of stepBlocks(readWorkflow(file)).map(profileStep)) {
+        if (s.hasAnthropic) {
+          count++;
+          found.push(`${file}: ${s.name}`);
+        }
       }
     }
+    expect(
+      count,
+      `expected exactly ${EXPECTED_MODEL_CALLING_STEPS} ANTHROPIC_API_KEY-granting steps across ` +
+        `${WORKFLOW_FILES.join(', ')}, found ${count}: ${found.join('; ') || '(none)'} -- a ` +
+        'count of 0 here would mean the parser is silently matching nothing at all, exactly ' +
+        'the failure mode this test exists to catch',
+    ).toBe(EXPECTED_MODEL_CALLING_STEPS);
+  });
+
+  // --- secrets: inherit / reusable-workflow call-site checks (review finding #2) ----------------
+  it('never uses `secrets: inherit` anywhere in this trio', () => {
+    for (const file of WORKFLOW_FILES) {
+      const yaml = codeOnly(readWorkflow(file));
+      expect(
+        /secrets:\s*inherit\b/.test(yaml),
+        `${file}: uses \`secrets: inherit\`, which would hand EVERY repo/environment secret ` +
+          '(JEV_TOKEN included) to whatever its uses: target happens to be -- name the exact ' +
+          'secrets needed instead, via a workflow_call.secrets: declaration on the callee',
+      ).toBe(false);
+    }
+  });
+
+  it('every `uses: ./.github/workflows/*.yml` call site in this trio targets one of the three known-reviewed files', () => {
+    const callRe = /^\s*uses:\s*\.\/\.github\/workflows\/([\w.-]+\.yml)\s*$/gm;
+    for (const file of WORKFLOW_FILES) {
+      const yaml = codeOnly(readWorkflow(file));
+      for (const m of yaml.matchAll(callRe)) {
+        const target = m[1]!;
+        expect(
+          (WORKFLOW_FILES as readonly string[]).includes(target),
+          `${file}: calls ./.github/workflows/${target} via uses:, which is not one of the ` +
+            `three known-reviewed submission workflows (${WORKFLOW_FILES.join(', ')}) -- a ` +
+            'repoint to an unreviewed file would (with secrets: inherit, already banned above, ' +
+            'or an unnamed explicit secret) leak every secret this trio has access to',
+        ).toBe(true);
+      }
+    }
+  });
+
+  // --- mutated-snippet regression cases, one per violation shape confirmed missed on review ----
+  describe('mutated-snippet cases (review finding #1): each shape below must be caught', () => {
+    function stepsOf(yaml: string) {
+      return stepBlocks(yaml).map(profileStep);
+    }
+
+    it('a workflow-level env: block with a secret', () => {
+      const yaml = `name: x
+on: push
+env:
+  ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - name: noop
+        run: echo hi
+`;
+      const bodies = topLevelEnvBlockBodies(yaml);
+      expect(bodies.some((b) => ANTHROPIC_KEY_RE.test(b))).toBe(true);
+    });
+
+    it('an inline job-level env: {...}', () => {
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env: { ANTHROPIC_API_KEY: "\${{ secrets.ANTHROPIC_API_KEY }}" }
+    steps:
+      - name: noop
+        run: echo hi
+`;
+      const bodies = topLevelEnvBlockBodies(yaml);
+      expect(bodies.some((b) => ANTHROPIC_KEY_RE.test(b))).toBe(true);
+    });
+
+    it('a secret written into a run: block instead of env:', () => {
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - name: leaky run
+        run: |
+          curl -H "Authorization: Bearer \${{ secrets.RIKSDAG_PR_TOKEN }}" https://example.com
+          node -e "console.log(process.env.ANTHROPIC_API_KEY)"
+        env:
+          ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+`;
+      const [s] = stepsOf(yaml);
+      expect(s!.hasAnthropic && s!.hasGitToken).toBe(true);
+    });
+
+    it('a secret written into a with: block instead of env:', () => {
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - name: leaky with
+        uses: some/action@v1
+        with:
+          token: \${{ secrets.RIKSDAG_PR_TOKEN }}
+      - name: model step
+        env:
+          ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+        run: echo hi
+`;
+      const blocks = stepBlocks(yaml);
+      const withStep = profileStep(blocks[0]!);
+      expect(withStep.hasGitToken).toBe(true);
+    });
+
+    it("secrets['X'] bracket notation, including for JEV_TOKEN", () => {
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - name: bracketed
+        env:
+          ANTHROPIC_API_KEY: \${{ secrets['ANTHROPIC_API_KEY'] }}
+          GH: \${{ secrets["GITHUB_TOKEN"] }}
+          JEV: \${{ secrets['JEV_TOKEN'] }}
+`;
+      const [s] = stepsOf(yaml);
+      expect(s!.hasAnthropic).toBe(true);
+      expect(s!.hasGitToken).toBe(true);
+      expect(s!.hasJev).toBe(true);
+    });
+
+    it('toJSON(secrets)', () => {
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump everything
+        run: echo '\${{ toJSON(secrets) }}'
+`;
+      const [s] = stepsOf(yaml);
+      expect(s!.hasToJsonSecrets).toBe(true);
+    });
+
+    it('a comment line inside an env block does not end the scan early', () => {
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - name: commented env
+        env:
+          # a comment at the same indent as the mapping keys
+          FOO: bar
+          # another one, deliberately mis-indented
+      # a badly-indented comment line
+          ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+`;
+      const [s] = stepsOf(yaml);
+      expect(s!.hasAnthropic).toBe(true);
+      expect(s!.hasGitToken).toBe(true);
+    });
+
+    it('a token written to $GITHUB_ENV in a step that also holds a secret', () => {
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - name: leaks forward
+        env:
+          ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          echo "ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY" >> "$GITHUB_ENV"
+      - name: later step with no secret of its own
+        run: echo "still has it: $ANTHROPIC_API_KEY"
+`;
+      const [s] = stepsOf(yaml);
+      expect(s!.hasAnthropic && s!.writesGithubEnv).toBe(true);
+    });
+
+    it('every actions/checkout step must set persist-credentials: false, not just named ones', () => {
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: model step
+        env:
+          ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+        run: echo hi
+`;
+      const blocks = stepBlocks(yaml);
+      const checkout = blocks.find((b) => /uses: actions\/checkout@/.test(b))!;
+      expect(/persist-credentials: false/.test(checkout)).toBe(false);
+    });
+
+    it('a step starting with `- uses:` (no name:) is recognised as its own step boundary', () => {
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: some/action@v1
+        with:
+          token: \${{ secrets.RIKSDAG_PR_TOKEN }}
+      - name: model step
+        env:
+          ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+        run: echo hi
+`;
+      const blocks = stepBlocks(yaml);
+      // 3 distinct steps, not 1 (the pre-review parser would have merged the second and third
+      // `- uses:`-only step into the first, since it only recognised `- name:` as a boundary).
+      expect(blocks.length).toBe(3);
+      const profiles = blocks.map(profileStep);
+      // The git-token-bearing `- uses:` step must NOT also show as carrying the Anthropic key --
+      // that would only happen if it had been wrongly merged with the model step below it.
+      expect(profiles[1]!.hasGitToken && !profiles[1]!.hasAnthropic).toBe(true);
+    });
+
+    it('secrets: inherit is caught', () => {
+      const yaml = `name: x
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/some-other-workflow.yml
+    secrets: inherit
+`;
+      expect(/secrets:\s*inherit\b/.test(yaml)).toBe(true);
+    });
+
+    it('a uses: call to an unreviewed workflow file is caught', () => {
+      const callRe = /^\s*uses:\s*\.\/\.github\/workflows\/([\w.-]+\.yml)\s*$/gm;
+      const yaml = `name: x
+on: push
+jobs:
+  call:
+    uses: ./.github/workflows/some-other-workflow.yml
+    secrets:
+      ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+`;
+      const targets = [...yaml.matchAll(callRe)].map((m) => m[1]);
+      expect(targets).toEqual(['some-other-workflow.yml']);
+      expect((WORKFLOW_FILES as readonly string[]).includes('some-other-workflow.yml')).toBe(false);
+    });
   });
 });

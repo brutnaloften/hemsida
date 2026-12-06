@@ -125,6 +125,24 @@ on:
       called:
         type: boolean
         default: true
+    # Named explicitly (review on hemsida-nfdp, blocking finding #2): a reusable workflow invoked
+    # via `uses:` receives NO secrets at all unless the caller either passes `secrets: inherit` or
+    # lists them here -- `secrets: inherit` would silently extend to ANY workflow a future
+    # `uses:` was ever repointed at, with no test able to catch that; naming only the two secrets
+    # this workflow actually reads (`ANTHROPIC_API_KEY`, `RIKSDAG_PR_TOKEN`) means the caller
+    # (`submission-process.yml`'s `trigger_review` job) must pass exactly these two, explicitly,
+    # and nothing else ever flows through this call. Neither is `required: true`: this workflow's
+    # own steps already fall back to `github.token` when `RIKSDAG_PR_TOKEN` is unset (the
+    # documented PAT is optional), and `ANTHROPIC_API_KEY` living on the `pipeline` environment
+    # means it is resolved at the JOB level inside this called workflow, not necessarily present
+    # on every caller context. `github.token` itself is never declared here: GitHub always makes
+    # it available to a called workflow automatically, scoped by that workflow's own
+    # `permissions:` block above -- it is not part of the `secrets` context at all.
+    secrets:
+      ANTHROPIC_API_KEY:
+        required: false
+      RIKSDAG_PR_TOKEN:
+        required: false
   issue_comment:
     types: [created]
   workflow_dispatch:

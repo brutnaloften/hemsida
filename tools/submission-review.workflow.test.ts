@@ -827,10 +827,22 @@ describe('submission-review.yml', () => {
     });
   });
 
-  it("submission-process.yml's trigger_review job passes secrets through to this workflow (needed for ANTHROPIC_API_KEY/RIKSDAG_PR_TOKEN to reach it at all)", () => {
+  it("submission-process.yml's trigger_review job passes the exact secrets this workflow declares (never secrets: inherit)", () => {
     const triggerBlock = processYaml.slice(processYaml.indexOf('\n  trigger_review:'));
     expect(triggerBlock).toMatch(/uses:\s*\.\/\.github\/workflows\/submission-review\.yml/);
-    expect(triggerBlock).toMatch(/secrets:\s*inherit/);
+    expect(triggerBlock).not.toMatch(/secrets:\s*inherit/);
+    expect(triggerBlock).toMatch(
+      /secrets:\s*\n\s*ANTHROPIC_API_KEY:\s*\$\{\{\s*secrets\.ANTHROPIC_API_KEY\s*\}\}/,
+    );
+    expect(triggerBlock).toMatch(/RIKSDAG_PR_TOKEN:\s*\$\{\{\s*secrets\.RIKSDAG_PR_TOKEN\s*\}\}/);
+  });
+
+  it('declares exactly the two secrets it needs under workflow_call.secrets, both optional', () => {
+    const onBlock = yaml.slice(yaml.indexOf('\non:'), yaml.indexOf('\npermissions:'));
+    expect(onBlock).toMatch(
+      /workflow_call:[\s\S]*secrets:\s*\n\s*ANTHROPIC_API_KEY:\s*\n\s*required:\s*false/,
+    );
+    expect(onBlock).toMatch(/RIKSDAG_PR_TOKEN:\s*\n\s*required:\s*false/);
   });
 });
 
