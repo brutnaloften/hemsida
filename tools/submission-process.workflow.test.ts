@@ -62,10 +62,13 @@ describe('submission-process.yml', () => {
     expect(jobsBlock).toContain('github.event.sender.login == github.event.issue.user.login');
   });
 
-  it('has the single concurrency group user-submission (shared with submission-review.yml), at JOB level so queued runs never silently supersede each other', () => {
-    // Code review #368, blocking finding #5: a workflow-level `concurrency:` block (outside
-    // `jobs:`) would let a later trigger cancel/supersede an earlier pending run before this job
-    // ever starts; job-level concurrency genuinely queues instead.
+  it("has the single concurrency group user-submission (shared with submission-review.yml), at JOB level so the group membership test runs against this job's own trigger condition", () => {
+    // Job-level (not workflow-level) concurrency only narrows WHO enters the group: the `if:`
+    // gate is evaluated per job, so an edit that fails this job's own trigger condition never
+    // joins the group. It does NOT change GitHub Actions' queueing rule itself -- a newer pending
+    // run in a group still cancels an older pending run in the same group whether the
+    // `concurrency:` block sits at workflow level or job level. See the comment above the
+    // `concurrency:` block in the workflow for the race window this does and does not close.
     expect(yaml).not.toMatch(/\nconcurrency:\s*\n\s*group:\s*user-submission/);
     const jobsBlock = yaml.slice(yaml.indexOf('\njobs:'), yaml.indexOf('\n  trigger_review:'));
     expect(jobsBlock).toMatch(
@@ -186,7 +189,9 @@ describe('submission-process.yml', () => {
   });
 
   it('checks for an existing open PR BEFORE the model runs, not after, so a resubmission with an already-open PR spends nothing', () => {
-    // Code review #368, blocking finding #4.
+    // A submitter can repeatedly untick/re-tick their confirmation checkbox; without this check
+    // running before the model step, every such retrigger would re-run (and re-spend on) the
+    // model even when a PR for this submission is already open.
     const existingIdx = yaml.indexOf('- name: Check for an existing branch/PR');
     const issueJsonIdx = yaml.indexOf('- name: Strip the confirmation block and build issue.json');
     const runProcessIdx = yaml.indexOf('- name: Run process-submission');
@@ -216,7 +221,7 @@ describe('submission-process.yml', () => {
   });
 
   it('posts the rendered comment (including an error outcome, with its cost marker) by branching on the outcome action, never purely on the model step exiting successfully', () => {
-    // Code review #368, blocking finding #2: `process-submission.ts` exits 0 on EVERY structured
+    // `process-submission.ts` exits 0 on EVERY structured
     // outcome (including `action: 'error'`), so gating this step only on
     // `steps.run_process.outcome == 'success'` is correct precisely because that step can no
     // longer fail just because the outcome was `error` -- but the condition must not ALSO require
@@ -239,12 +244,12 @@ describe('submission-process.yml', () => {
     expect(triggerJob).toContain("needs.process.outputs.pr_number != ''");
     expect(triggerJob).toContain('uses: ./.github/workflows/submission-review.yml');
     expect(triggerJob).toContain('pr_number: ${{ needs.process.outputs.pr_number }}');
-    // Non-blocking finding #4: the stub only ever uses the implicit github.token, so it must not
+    // The stub only ever uses the implicit github.token, so it must not
     // be handed every repo secret via `secrets: inherit`.
     expect(triggerJob).not.toMatch(/secrets:\s*inherit/);
   });
 
-  it('checkout does not persist credentials, and the push step supplies its own token explicitly (code review #368, blocking finding #3)', () => {
+  it('checkout does not persist credentials, and the push step supplies its own token explicitly and masks the derived auth header', () => {
     const checkoutStep = stepBlock('Checkout');
     expect(checkoutStep).toMatch(/persist-credentials:\s*false/);
     expect(checkoutStep).not.toMatch(/\n {10}token:/);
@@ -252,9 +257,16 @@ describe('submission-process.yml', () => {
     const pushStep = stepBlock('Open the PR');
     expect(pushStep).toContain('PUSH_TOKEN');
     expect(pushStep).toMatch(/http\.extraheader/);
+    // The base64-encoded auth header is computed at runtime from a secret, so GitHub Actions'
+    // automatic secret masking (which only covers the literal secret value) does not cover it --
+    // the step must mask it explicitly before it can appear in any log output (e.g. `set -x`).
+    expect(pushStep).toMatch(/::add-mask::\$AUTH_HEADER/);
+    expect(pushStep.indexOf('::add-mask::$AUTH_HEADER')).toBeLessThan(
+      pushStep.indexOf('http.extraheader'),
+    );
   });
 
-  it('validates the workflow_dispatch issue_number input is a positive integer before use (non-blocking finding #2)', () => {
+  it('validates the workflow_dispatch issue_number input is a positive integer before use', () => {
     const step = stepBlock('Determine issue number');
     expect(step).toMatch(/\^\[0-9\]\+\$/);
   });

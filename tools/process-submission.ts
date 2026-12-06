@@ -247,7 +247,7 @@ console.error(
 );
 if (outcome.reasons.length) for (const r of outcome.reasons) console.error(`  - ${r}`);
 
-// Exit 0 even on an `action: 'error'` outcome (code review #368, blocking finding #2): that
+// Exit 0 even on an `action: 'error'` outcome: that
 // outcome is itself a valid, structured result the calling workflow is meant to handle --
 // `outcome.json`/`comment.md`/`pr-body.md` were all written above exactly as for any other
 // action -- not a crash of this Node process. A non-zero exit here would make the workflow's own

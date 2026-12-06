@@ -495,7 +495,7 @@ describe('process-submission --fake', () => {
     expect(result.stderr).not.toMatch(/at file:|at Object\.|\.ts:\d+:\d+/);
   });
 
-  // Code review #368, blocking finding #2: an `action: 'error'` outcome (an unexpected but
+  // An `action: 'error'` outcome (an unexpected but
   // STRUCTURED crash, caught by this tool's own top-level try/catch and reported like any other
   // outcome) must exit 0, not 1 -- the calling workflow's "post comment"/"read the outcome" steps
   // are gated on `steps.run_process.outcome == 'success'`, so a non-zero exit here would make the
@@ -534,6 +534,10 @@ describe('process-submission --fake', () => {
     const comment = readFileSync(commentPath, 'utf8');
     expect(comment).not.toContain(outcome.error_en);
     expect(comment).toMatch(/tekniskt fel/);
+    // The error-outcome comment must still carry the hidden cost marker: the calling workflow's
+    // daily-cap ledger sums these markers to track spend, so an error path that silently drops it
+    // would make real spend invisible to the cap.
+    expect(comment).toMatch(/<!-- submission-cost usd=\d+\.\d{4} -->/);
   });
 
   it('--dry-run makes no network call and writes nothing', () => {

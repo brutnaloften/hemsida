@@ -48,7 +48,7 @@ name: Submission process
 # NO git/gh token in that same block. Every step that pushes/opens a PR/comments/labels has a
 # git-shaped token (`secrets.RIKSDAG_PR_TOKEN || github.token`, or plain `github.token`) and NEVER
 # `ANTHROPIC_API_KEY`. No step anywhere gets `JEV_TOKEN` (not needed -- no Jev scoring here).
-# The "Checkout" step sets `persist-credentials: false` (code review #368, blocking finding #3):
+# The "Checkout" step sets `persist-credentials: false`:
 # the default would otherwise write its own git-shaped token to disk for the rest of the job,
 # putting it in reach of the later ANTHROPIC_API_KEY step even though nothing in that step means
 # to touch git. The one step that actually needs a push credential ("Open the PR") supplies it
@@ -78,12 +78,28 @@ jobs:
     # ONE global group, shared with the not-yet-built submission-review.yml (hemsida-fngu.11, epic
     # design S-5) -- both read/write the same daily-cost ledger (hidden <!-- submission-cost ... -->
     # markers on every user-submission issue/PR), so they must never run concurrently with each
-    # other or with themselves. JOB-level, not workflow-level (code review #368, blocking finding
-    # #5): a workflow-level `concurrency:` applies to the whole RUN, so a second trigger (e.g. any
-    # further edit to any user-submission issue) can silently cancel/supersede an earlier PENDING
-    # run before it ever reaches this job -- dropping a genuine confirmation event with no comment
-    # or signal to the submitter. Job-level concurrency with `cancel-in-progress: false` genuinely
-    # queues runs of this one job against each other instead.
+    # other or with themselves.
+    #
+    # Job-level (not workflow-level) only NARROWS who can enter this group: the group membership
+    # test (`if:` below) now runs against this one job's trigger conditions instead of the whole
+    # workflow run, so an edit that doesn't look like a confirmation (wrong label, issue closed,
+    # sender isn't the author) never enters the group at all. It does NOT change GitHub Actions'
+    # own concurrency-queueing rule, which is the same at job level as at workflow level: within a
+    # group, at most one run is "in progress" and at most one is "pending" -- a NEWER pending run
+    # always cancels an OLDER pending run in the same group, `cancel-in-progress: false` only
+    # controls whether the newer run cancels the one *currently in progress* (it does not, here),
+    # not whether it cancels another *pending* one (it still does).
+    #
+    # Remaining race window: because the real genuine-confirmation check (`isGenuineConfirmation`)
+    # happens INSIDE the job body (the "Check genuine confirmation" step), not in this `if:` gate,
+    # any edit to any OPEN user-submission issue by its own author -- including a submitter's own
+    # typo fix, or unticking/reticking the confirmation box -- still passes the `if:` gate and
+    # enters this group, queues behind whatever is in progress, and can still silently CANCEL a
+    # DIFFERENT submitter's already-pending confirmation run with no comment or signal to either
+    # party. Moving the real confirmation check into the `if:` gate itself (so only a genuinely
+    # confirming edit ever enters the group), e.g. by splitting this into an ungrouped cheap `gate`
+    # job plus a grouped `process` job that only runs when `gate` passes, would close this window;
+    # see hemsida-zfj0 for that follow-up.
     concurrency:
       group: user-submission
       cancel-in-progress: false
@@ -108,7 +124,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-          # persist-credentials: false (code review #368, blocking finding #3, epic design S-11):
+          # persist-credentials: false (epic design S-11):
           # the default (true) writes the checkout token to disk in .git/config as a credential
           # helper, where it would sit in reach of the LATER "Run process-submission" step's
           # ANTHROPIC_API_KEY -- even though that step never means to touch git, a persisted
@@ -151,7 +167,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -n "$DISPATCH_ISSUE_NUMBER" ]; then
-            # Non-blocking finding #2: a manual dispatch input is free-text, so validate it is a
+            # A manual dispatch input is free-text, so validate it is a
             # plain positive integer before it is used anywhere (branch names, gh issue
             # numbers, ...) rather than trusting it implicitly.
             if ! [[ "$DISPATCH_ISSUE_NUMBER" =~ ^[0-9]+$ ]]; then
@@ -362,7 +378,7 @@ jobs:
           gh issue comment "$ISSUE_NUMBER" --body \
             "Det här inskicket har redan avvisats inom de senaste 90 dagarna, se #$REJECTION_NUMBER. Skicka in på nytt tidigast 90 dagar efter att det avvisades."
 
-      # --- Existing-PR check (code review #368, blocking finding #4): runs BEFORE the model step,
+      # --- Existing-PR check: runs BEFORE the model step,
       # not after. A submitter can repeatedly untick/re-tick their confirmation checkbox; without
       # this check up front, every such retrigger would re-run (and re-spend on) the model even
       # when a PR for this exact submission is already open, draining the SHARED daily budget for
@@ -377,7 +393,14 @@ jobs:
         run: |
           set -euo pipefail
           BRANCH="data/user-submission-$ISSUE_NUMBER"
-          COUNT=$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')
+          # `gh pr list --head <branch>` matches on head branch NAME ALONE, across every repo on
+          # GitHub -- including forks. Without the `headRepository.nameWithOwner` filter below,
+          # anyone could grief submission #N by opening a fork PR whose head branch happens to be
+          # named "data/user-submission-<N>", tricking this check into believing a PR for this
+          # submission already exists and silently blocking the real automated PR from ever being
+          # created. Restrict to PRs whose head branch lives in THIS repo (never a fork).
+          COUNT=$(gh pr list --head "$BRANCH" --state open --json number,headRepository \
+            --jq "[.[] | select(.headRepository.nameWithOwner == \"$GH_REPO\")] | length")
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
 
@@ -418,7 +441,7 @@ jobs:
       # needs a git credential.
       #
       # `tools/process-submission.ts` exits 0 on EVERY structured outcome, `action: 'error'`
-      # included (code review #368, blocking finding #2: `error` is itself a valid, handled
+      # included (`error` is itself a valid, handled
       # outcome distinct from this process crashing outright) -- every step below branches on
       # `steps.outcome.outputs.action`, never on this step's own exit code, so the rendered
       # comment (and its cost marker) for an `error` outcome is posted exactly like any other.
@@ -454,7 +477,7 @@ jobs:
       # existing-PR check above already ran before any model spend, so `open_pr` here always means
       # a fresh branch. The git/PR token is supplied explicitly to THIS step only, via a
       # command-scoped `-c http.extraheader` (never written to disk / `.git/config`) -- the
-      # checkout step above no longer persists any credential (blocking finding #3).
+      # checkout step above no longer persists any credential.
       - name: Open the PR
         id: pr
         if: steps.outcome.outputs.action == 'open_pr'
@@ -481,9 +504,14 @@ jobs:
           git add -- $FILES
           git commit -m "feat(data): user submission #$ISSUE_NUMBER ${PROMISE_ID:-promise}"
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
+          # Mask the computed base64 value itself: GitHub Actions only auto-masks secrets it was
+          # given directly as `secrets.*`/`env:` values, not values derived from them at runtime
+          # (like this base64-encoded header), so without this the encoded token would appear in
+          # plain text in the step's log output.
+          echo "::add-mask::$AUTH_HEADER"
           # --force (not a plain push): the existing-PR check above only rules out an OPEN PR on
           # this branch; a STALE branch can still be left over from an earlier run whose PR was
-          # since closed (non-blocking finding #3) -- a plain push would fail outright on that
+          # since closed -- a plain push would fail outright on that
           # diverged history. Safe here precisely because we already confirmed no open PR depends
           # on this branch's current tip.
           git -c http.extraheader="$AUTH_HEADER" push --force -u origin "$BRANCH"
@@ -498,6 +526,17 @@ jobs:
 
       # Tells the submitter where to find it, and explains shadow mode honestly (epic S-10: a
       # user-submission PR is never auto-merged until its own go-live decision, hemsida-fngu.15).
+      #
+      # KNOWN GAP: this is the only step that posts /tmp/comment.md (with its hidden
+      # submission-cost marker) for the `open_pr` action. If "Open the PR" above fails AFTER
+      # "Run process-submission" already spent model money -- e.g. the git push or `gh pr create`
+      # call itself fails -- this step is skipped (`steps.pr.outcome` is not `success`), so the
+      # comment and its cost marker are never posted and that spend becomes invisible to the
+      # daily-cap ledger (`tools/lib/submission/ledger.ts`'s `sumRecentCost`, which only sums
+      # markers it finds on actual issue/PR comments). Fixing this properly means posting the
+      # comment and its marker unconditionally (e.g. an `if: always()` step keyed on
+      # `steps.run_process.outcome == 'success'` rather than on `steps.pr.outcome`) even when the
+      # PR itself could not be opened.
       - name: Comment on the issue with the PR link
         if: steps.pr.outcome == 'success'
         env:
@@ -550,7 +589,7 @@ jobs:
 
       # A clean `action: 'error'` outcome (process-submission.ts's own top-level try/catch) still
       # exits 0 and still gets its rendered comment above, but a human should still see it -- same
-      # label as a budget_exceeded outcome, never closed (code review #368, blocking finding #2).
+      # label as a budget_exceeded outcome, never closed.
       - name: Label an error submission for human review
         if: steps.outcome.outputs.action == 'error'
         env:
@@ -598,7 +637,7 @@ jobs:
   # leaves a comment explaining that real review is pending. hemsida-fngu.11 replaces its body
   # without needing any change here.
   #
-  # No `secrets:` block (non-blocking finding #4, epic design S-11 least-privilege): the stub only
+  # No `secrets:` block (epic design S-11 least-privilege): the stub only
   # ever uses the implicitly-available `github.token`, never a named secret, so `secrets: inherit`
   # would hand it every secret in the repo -- including ANTHROPIC_API_KEY -- for no reason. When
   # hemsida-fngu.11's real implementation needs a specific secret, it is passed explicitly here.

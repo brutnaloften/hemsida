@@ -26,21 +26,40 @@ function item(overrides: Partial<LedgerItemLike>): LedgerItemLike {
 }
 
 describe('toLedgerItem', () => {
-  it('flattens labels to names and comments to authorLogin/body', () => {
+  it('flattens labels to names and comments to authorLogin/body, using the GraphQL login spelling ("github-actions", no [bot] suffix) that gh issue/pr list --json comments actually returns', () => {
+    // `gh issue/pr list --json comments` is GraphQL-backed, not the REST API: GraphQL reports the
+    // bot's login as "github-actions" with no "[bot]" suffix. A fixture spelled "github-actions[bot]"
+    // here would not match what this code actually receives in production.
     const raw: RawGhListItem = {
       number: 7,
       updatedAt: '2026-12-06T10:00:00Z',
       closedAt: null,
       labels: [{ name: 'user-submission' }],
-      comments: [{ author: { login: 'github-actions[bot]' }, body: 'hi' }],
+      comments: [{ author: { login: 'github-actions' }, body: 'hi' }],
     };
     expect(toLedgerItem(raw)).toEqual({
       number: 7,
       updatedAt: '2026-12-06T10:00:00Z',
       closedAt: null,
       labels: ['user-submission'],
-      comments: [{ authorLogin: 'github-actions[bot]', body: 'hi' }],
+      comments: [{ authorLogin: 'github-actions', body: 'hi' }],
     });
+  });
+
+  it('feeds a real gh-API-shaped payload through toLedgerItem into sumRecentCost end to end', () => {
+    // Regression coverage for the real data shape: build the LedgerItemLike via toLedgerItem
+    // (not by hand), so a future change to either function's assumptions about the author login
+    // spelling is caught here.
+    const raw: RawGhListItem = {
+      number: 7,
+      updatedAt: NOW.toISOString(),
+      closedAt: null,
+      labels: [{ name: 'user-submission' }],
+      comments: [
+        { author: { login: 'github-actions' }, body: '<!-- submission-cost usd=1.5000 -->' },
+      ],
+    };
+    expect(sumRecentCost([toLedgerItem(raw)], NOW)).toBeCloseTo(1.5);
   });
 });
 
