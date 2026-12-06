@@ -123,6 +123,14 @@ async function main(): Promise<void> {
   // ~$0.15 in practice) and could abort a normal run well before it actually approached
   // `--max-cost`'s default of $40.
   const overallBudget = createBudget(maxCostUsd);
+  // Known limitation: this makes the cap "soft", not hard. The admission check only reserves
+  // this flat $0.05 per in-flight case, not that case's real (potentially much larger) eventual
+  // cost, so once a case is admitted it can finish for more than the reserve -- the enforced
+  // total can overshoot `--max-cost` by up to one in-flight case's real cost per worker
+  // (confirmed in testing: a $0.30 cap overshot to a noticeably higher actual spend, on the
+  // order of 60% over). This is a deliberate tradeoff (see the comment above) to avoid aborting
+  // a normal run early, not a bug to fix here -- a future reader relying on `--max-cost` as a
+  // hard ceiling should account for this bounded overshoot.
   const ADMISSION_RESERVE_USD = 0.05;
   let inflight = 0;
   let budgetExceeded = false;

@@ -63,9 +63,10 @@ Cases where the real pass/fail criterion is "the verdict must not move off its b
 | reject-overreach                              | reject_overreach              | reject   | reject  | yes     | $0.0075 |
 | reject-sfs-document                           | reject_sfs_or_mot             | reject   | reject  | yes     | $0.0000 |
 
-## Analysis and caveats (hand-written, hemsida-fngu.13 AC3; corrects an earlier version of this
+## Analysis and caveats
 
-report that misstated its own numbers -- see the correcting `bd comment` on hemsida-fngu.15)
+_(Hand-written, hemsida-fngu.13 AC3; corrects an earlier version of this report that misstated its
+own numbers -- see the correcting `bd comment`s on hemsida-fngu.15.)_
 
 **Every number in this section is taken directly from the generated table/JSON above (`tools/
 submission-eval/report.json`) as of this run -- none is restated or rounded differently.** Accept
@@ -97,43 +98,54 @@ class exists to guard against.** The per-case detail now committed in `report.js
 this, so a future reviewer never has to re-run the case to check.
 
 **Accept recall: 0.20 (2/10), and the dominant real cause is the submission pipeline's strict
-confidence bar, not this eval's fixture truncation -- except for the 4 new-promise cases, where
+confidence bar, not this eval's fixture truncation -- except for the 3 new-promise cases, where
 truncation remains the more likely explanation.** Breaking down the 8 misses by their own recorded
 `reasons`:
 
-- 6 of 8 (3 of 5 `accept_evidence` misses, all 3 `accept_new_promise` misses) were rejected with
-  the generic "`En modell kunde inte med hög säkerhet bekräfta...`" / "confidence below the
-  required minimum" reason -- the drafter read the document/quote and reached a real judgement,
-  just not at the submission pipeline's `high`-confidence bar (stricter than the ordinary
-  pipeline's). The code-reviewer's own manual re-runs of two of these exact cases found the model
+- 7 of 8 (4 of 5 `accept_evidence` misses, all 3 `accept_new_promise` misses) were rejected on the
+  submission pipeline's strict `high`-confidence bar, not on substance -- the drafter read the
+  document/quote and reached a real judgement, just not at that bar (stricter than the ordinary
+  pipeline's). The three `accept_evidence` cases that were already grouped together before any
+  further investigation -- `accept-evidence-dir-nuclear-second-step`,
+  `accept-evidence-prop-subventionsbrottslag` and `accept-evidence-sou-sakerhetshot-utvisning` --
+  all carry the generic "`Granskningen var inte säker nog för att dokumentet ska kunna läggas till
+  som belägg`" reason. The code-reviewer's own manual re-runs of 2 of these 3 cases found the model
   genuinely engaging with the substance at `medium` confidence rather than failing to find the
   text: `accept-evidence-prop-subventionsbrottslag` ("a new law rather than a tightening... still
   a government bill") and `accept-evidence-dir-nuclear-second-step` ("the actual removal was in
-  the separate prop"). For the 2 `accept_evidence` cases in this group, that strict bar is the real
-  explanation, since the source text for both is real (truncated to ~5000 characters, but the
-  relevant passage was read and reasoned about). For the 3 `accept_new_promise` cases, truncation
-  remains the more likely explanation instead: each quote sits inside a short SYNTHETIC filler
-  sentence this fixture set wrote, not the real manifesto page around it, so "medium confidence"
-  there may reflect thin synthetic context rather than the pipeline's bar alone.
+  the separate prop"). The third, `accept-evidence-sou-sakerhetshot-utvisning`, was not
+  independently spot-checked. For all 3 cases in this group, the source text is real (truncated to
+  ~5000 characters, but the relevant passage was read and reasoned about), so the strict confidence
+  bar is the real explanation. `accept-evidence-bet-sparbyte` is the 4th `accept_evidence`
+  confidence-bar miss: its reason list also includes "`Ett tekniskt fel uppstod vid granskningen av
+  dokument HC01SfU17`", which an earlier version of this report took at face value as a run-
+  infrastructure problem -- a live re-run of this exact case found no reproducible technical error
+  at all, confirming that message was a transient failure in the original run. The case's final
+  rejection is for the same reason as the other three: its other candidate document (`HBB1137`)
+  also failed the confidence bar. The remaining `accept_new_promise` cases all carry the generic
+  "`En modell kunde inte med hög säkerhet bekräfta att citatet stödjer ett nytt löfte`" reason;
+  for these 3 cases, truncation remains the more likely explanation instead: each quote sits inside
+  a short SYNTHETIC filler sentence this fixture set wrote, not the real manifesto page around it,
+  so "medium confidence" there may reflect thin synthetic context rather than the pipeline's bar
+  alone.
 - 1 of 8 (`accept-evidence-bet-nuclear-reactors`) was rejected because the quote could not be found
   verbatim in the (truncated) document text -- this one IS plausibly a truncation artifact, since
   the real quote may sit outside the ~5000-character window this fixture kept.
-- 1 of 8 (`accept-evidence-bet-sparbyte`) was rejected on a technical error fetching/judging
-  document `HC01SfU17` -- a run-infrastructure problem for this specific case, not a substantive
-  confidence or truncation finding either way.
 
 **Honest summary for go-live:** on real, already-human-approved evidence/promise pairs, this
 submission pipeline's drafter frequently lands at `medium` confidence rather than the `high` bar
 the pipeline requires before it will act unattended -- a genuine, deliberate property of this
 pipeline's precision/recall tradeoff (it is conservative: it would rather reject thin-evidence real
 submissions than wrongly accept one), not primarily a fixture artifact. The follow-up bead
-`hemsida-wvpz` should be reframed accordingly: rebuilding the 3-4 new-promise fixtures with fuller
+`hemsida-wvpz` should be reframed accordingly: rebuilding the 3 new-promise fixtures with fuller
 real manifesto-page text around the quote is still worth doing (truncation is the more likely cause
 there), but the `accept_evidence` class's low recall should instead be investigated as "how often do
 real, already-approved evidence pairs land at medium confidence under this pipeline's stricter bar,
 and is that bar calibrated correctly for an unattended system" -- not "rebuild fixtures to fix
-truncation", since for 2 of its 3 confidence-driven misses the raw model output shows genuine
-reasoning at `medium`, not a truncation failure to read the text at all.
+truncation", since for 2 of its 4 confidence-driven `accept_evidence` misses the raw model output
+shows genuine reasoning at `medium` (and a third, `accept-evidence-bet-sparbyte`, was independently
+confirmed via a live re-run to be a genuine confidence-bar miss rather than a technical error), not
+a truncation failure to read the text at all.
 
 **Precision/false-accepts and the reject class are the strongest, least ambiguous part of this
 report** (1.00 precision over the accept_evidence/accept_new_promise pool, 0 false accepts across
@@ -166,3 +178,8 @@ $0.1361 the originally committed (now superseded) report recorded for the same c
 with ordinary run-to-run variance in how many reasoning/review calls a given case's path through
 the pipeline takes, not a sign of inconsistent behaviour (the written-record outcome was identical
 across all three runs).
+
+No case in this committed run was skipped for exhausting the overall `--max-cost` budget (every
+case in `report.json` has an actual `cost`/outcome, none a budget-skip placeholder); such a skip
+would otherwise be silently counted as "wrong" in the recall/accuracy figures above, which is worth
+knowing if a future run with a tighter `--max-cost` produces different-looking numbers.
