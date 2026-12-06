@@ -1,0 +1,456 @@
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+
+/**
+ * End-to-end smoke tests for `tools/process-submission.ts` (hemsida-fngu.8): runs the REAL script
+ * with `--fake --root <scratch repo>`, never the real repo, mirroring `tools/riksdag-
+ * incremental.cli.test.ts`'s own pattern (spawn the real script, assert on its outputs/exit code,
+ * not a hand-sequenced replica).
+ *
+ * `--fake` forces every judge to the deterministic offline kind
+ * (`createFakeRelabelJudge`/`createFakeFileJudge`/the `fake` structured-judge kind) and reads a
+ * `fake-submission-fixtures.json` file at `--root` for `createFakeSourceDeps`'s fixtures (this
+ * CLI's own smoke-mode convention, see `tools/process-submission.ts`'s own doc comment).
+ */
+const repoRoot = resolve(import.meta.dirname, '..');
+const scriptPath = resolve(repoRoot, 'tools/process-submission.ts');
+
+const tmpDirs: string[] = [];
+afterEach(() => {
+  for (const d of tmpDirs.splice(0)) rmSync(d, { recursive: true, force: true });
+});
+
+function git(cwd: string, ...args: string[]): string {
+  return execFileSync('git', args, {
+    cwd,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  }).trim();
+}
+
+function initScratchRepo(): string {
+  const dir = mkdtempSync(join(tmpdir(), 'process-submission-cli-'));
+  tmpDirs.push(dir);
+  git(dir, 'init', '-q');
+  git(dir, 'config', 'user.email', 'test@example.com');
+  git(dir, 'config', 'user.name', 'Test');
+  mkdirSync(resolve(dir, 'docs'), { recursive: true });
+  cpSync(resolve(repoRoot, 'docs/data-model.md'), resolve(dir, 'docs/data-model.md'));
+  mkdirSync(resolve(dir, 'tools/link-configs'), { recursive: true });
+  writeFileSync(
+    resolve(dir, 'tools/link-configs/ci-incremental-2026-2030-v1.json'),
+    JSON.stringify({
+      name: 'fixture',
+      judge: { kind: 'fake', model: 'fake' },
+      template_version: '1',
+      instructions:
+        'Label documents match/partial/contradicts/no_match. Stage: preparatory/definitive.',
+      inputs: {
+        promises: { term: '2026-2030', id_prefix: '' },
+        pairs: { kind: 'candidates' },
+      },
+      evidence: { max_tokens: 2000, chars_per_token: 3 },
+      thresholds: { accept_labels: ['match'], min_confidence: 'medium' },
+      budget: { max_cost_usd: 1, usd_per_million_tokens: 1 },
+    }),
+  );
+  mkdirSync(resolve(dir, 'src/data/2026-2030/promises'), { recursive: true });
+  writeFileSync(
+    resolve(dir, 'src/data/2026-2030/term.json'),
+    JSON.stringify({
+      id: '2026-2030',
+      roles: { S: 'opposition', M: 'government' },
+      rolesPending: false,
+      published: true,
+      agreements: [],
+      role_changes: [],
+    }),
+  );
+  mkdirSync(resolve(dir, 'src/data/sources'), { recursive: true });
+  return dir;
+}
+
+function writeIssueFile(dir: string, body: string, number = 42): string {
+  const path = resolve(dir, 'issue.json');
+  writeFileSync(
+    path,
+    JSON.stringify({
+      number,
+      title: 'Test submission',
+      body,
+      author: 'tester',
+      labels: [],
+      state: 'open',
+    }),
+  );
+  return path;
+}
+
+function writeFixtures(dir: string, fixtures: unknown): void {
+  writeFileSync(resolve(dir, 'fake-submission-fixtures.json'), JSON.stringify(fixtures));
+}
+
+interface RunResult {
+  status: number | null;
+  stdout: string;
+  stderr: string;
+}
+
+function runCli(args: string[]): RunResult {
+  const result = spawnSync(process.execPath, ['--experimental-strip-types', scriptPath, ...args], {
+    encoding: 'utf8',
+  });
+  return { status: result.status, stdout: result.stdout, stderr: result.stderr };
+}
+
+const EVIDENCE_BODY = (promiseId: string, dokId: string) =>
+  [
+    '### Typ av inskick',
+    '',
+    'Nytt belägg för ett befintligt löfte',
+    '',
+    '### Löfte (länk till löftessidan eller löftets id)',
+    '',
+    promiseId,
+    '',
+    '### Källor (en URL eller ett dok_id per rad, högst 5)',
+    '',
+    dokId,
+    '',
+    '### Citat, kopierat ordagrant ur källan',
+    '',
+    '_No response_',
+    '',
+    '### Övrigt',
+    '',
+    '_No response_',
+  ].join('\n');
+
+const PROMISE_BODY = (quote: string) =>
+  [
+    '### Typ av inskick',
+    '',
+    'Nytt löfte',
+    '',
+    '### Löfte (länk till löftessidan eller löftets id)',
+    '',
+    '_No response_',
+    '',
+    '### Parti',
+    '',
+    'Centerpartiet',
+    '',
+    '### Källor (en URL eller ett dok_id per rad, högst 5)',
+    '',
+    'valmanifest-2026-c',
+    '',
+    '### Citat, kopierat ordagrant ur källan',
+    '',
+    quote,
+    '',
+    '### Övrigt',
+    '',
+    '_No response_',
+  ].join('\n');
+
+function writeBasePromise(dir: string, id: string): void {
+  writeFileSync(
+    resolve(dir, 'src/data/2026-2030/promises', `${id}.json`),
+    JSON.stringify({
+      id,
+      term: '2026-2030',
+      title: 'Ett testlöfte',
+      description: 'Beskrivning av testlöftet för granskningstester.',
+      source: { id: 'valmanifest-2026-c', page: 1, quote: 'Ett testlöfte om något viktigt.' },
+      parties: ['C'],
+      roles: { C: 'government' },
+      type: 'legislative',
+      area: 'Kriminalpolitik',
+      keywords: ['test'],
+      verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01', history: [] },
+      evidence: [],
+    }),
+  );
+}
+
+function writeManifestoSource(dir: string): void {
+  writeFileSync(
+    resolve(dir, 'src/data/sources/valmanifest-2026-c.json'),
+    JSON.stringify({
+      id: 'valmanifest-2026-c',
+      title: 'Centerpartiets valmanifest 2026',
+      kind: 'manifesto',
+      parties: ['C'],
+      date: '2026-07-03',
+      url: 'https://example.org/valmanifest-2026-c.pdf',
+      archive: 'https://web.archive.org/web/2026/https://example.org/valmanifest-2026-c.pdf',
+    }),
+  );
+}
+
+describe('process-submission --fake', () => {
+  it('evidence submission -> open_pr, exactly one promise file changed', () => {
+    const dir = initScratchRepo();
+    writeBasePromise(dir, 'val2026-c-test-promise');
+    writeFixtures(dir, {
+      riksdagDocuments: {
+        H1A1: {
+          doktyp: 'dir',
+          rm: '2026/27',
+          beteckning: '1',
+          titel: 'Kommittédirektiv om testlöftet',
+          datum: '2026-11-01',
+          url: 'https://data.riksdagen.se/dokument/H1A1',
+          dokument_url_html: 'https://data.riksdagen.se/dokument/H1A1',
+          text: 'Regeringen beslutar att en utredning ska tillsättas för att genomföra testlöftet i sin helhet.',
+        },
+      },
+    });
+    const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
+    const result = runCli([
+      '--issue-file',
+      issuePath,
+      '--fake',
+      '--root',
+      dir,
+      '--outcome-out',
+      resolve(dir, 'outcome.json'),
+      '--pr-body-out',
+      resolve(dir, 'pr-body.md'),
+      '--comment-out',
+      resolve(dir, 'comment.md'),
+    ]);
+    expect(result.stderr + result.stdout).not.toContain('Error');
+    expect(result.status).toBe(0);
+    const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+    expect(outcome.action).toBe('open_pr');
+    expect(outcome.files).toHaveLength(1);
+    expect(outcome.files[0]).toBe('src/data/2026-2030/promises/val2026-c-test-promise.json');
+    const prBody = readFileSync(resolve(dir, 'pr-body.md'), 'utf8');
+    expect(prBody).toContain('Closes #42');
+  });
+
+  it('already-present evidence -> reject, no file written', () => {
+    const dir = initScratchRepo();
+    writeBasePromise(dir, 'val2026-c-test-promise');
+    // Pre-seed the promise with the document already as evidence.
+    const path = resolve(dir, 'src/data/2026-2030/promises/val2026-c-test-promise.json');
+    const existing = JSON.parse(readFileSync(path, 'utf8'));
+    existing.evidence = [
+      {
+        kind: 'dir',
+        dok_id: 'H1A1',
+        designation: 'Dir. 2026/27:1',
+        title: 'Kommittédirektiv om testlöftet',
+        date: '2026-11-01',
+        url: 'https://data.riksdagen.se/dokument/H1A1',
+        relevance: 'full',
+        confidence: 'high',
+        note: 'test',
+      },
+    ];
+    writeFileSync(path, JSON.stringify(existing));
+    const before = git(dir, 'status', '--porcelain', '--', 'src/data');
+    writeFixtures(dir, {
+      riksdagDocuments: {
+        H1A1: {
+          doktyp: 'dir',
+          rm: '2026/27',
+          beteckning: '1',
+          titel: 'Kommittédirektiv om testlöftet',
+          datum: '2026-11-01',
+          url: 'https://data.riksdagen.se/dokument/H1A1',
+          dokument_url_html: 'https://data.riksdagen.se/dokument/H1A1',
+          text: 'Regeringen beslutar att en utredning ska tillsättas för att genomföra testlöftet i sin helhet.',
+        },
+      },
+    });
+    const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
+    const result = runCli([
+      '--issue-file',
+      issuePath,
+      '--fake',
+      '--root',
+      dir,
+      '--outcome-out',
+      resolve(dir, 'outcome.json'),
+      '--comment-out',
+      resolve(dir, 'comment.md'),
+    ]);
+    expect(result.status).toBe(0);
+    const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+    expect(outcome.action).toBe('reject');
+    expect(outcome.files).toHaveLength(0);
+    const comment = readFileSync(resolve(dir, 'comment.md'), 'utf8');
+    expect(comment).toMatch(/redan/);
+    expect(git(dir, 'status', '--porcelain', '--', 'src/data')).toBe(before);
+  });
+
+  it('non-Riksdag source for evidence -> reject with a Swedish reason, no file written', () => {
+    const dir = initScratchRepo();
+    writeBasePromise(dir, 'val2026-c-test-promise');
+    writeFixtures(dir, {});
+    const issuePath = writeIssueFile(
+      dir,
+      EVIDENCE_BODY('val2026-c-test-promise', 'https://example.com/not-riksdag'),
+    );
+    const result = runCli([
+      '--issue-file',
+      issuePath,
+      '--fake',
+      '--root',
+      dir,
+      '--outcome-out',
+      resolve(dir, 'outcome.json'),
+    ]);
+    expect(result.status).toBe(0);
+    const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+    expect(outcome.action).toBe('reject');
+    expect(outcome.files).toHaveLength(0);
+    expect(outcome.reasons.join(' ')).toMatch(/riksdagsdokument/);
+  });
+
+  it('promise submission -> open_pr with a new promise file', () => {
+    const dir = initScratchRepo();
+    writeManifestoSource(dir);
+    const quote = 'Vi vill genomföra en kraftfull satsning på testpolitiken under mandatperioden.';
+    writeFixtures(dir, { sourcePages: { 'valmanifest-2026-c': [quote] } });
+    const issuePath = writeIssueFile(dir, PROMISE_BODY(quote));
+    const result = runCli([
+      '--issue-file',
+      issuePath,
+      '--fake',
+      '--root',
+      dir,
+      '--outcome-out',
+      resolve(dir, 'outcome.json'),
+      '--pr-body-out',
+      resolve(dir, 'pr-body.md'),
+    ]);
+    expect(result.status).toBe(0);
+    const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+    expect(outcome.action).toBe('open_pr');
+    expect(outcome.files).toHaveLength(1);
+    expect(outcome.files[0]).toMatch(/^src\/data\/2026-2030\/promises\/.*\.json$/);
+    const written = JSON.parse(readFileSync(resolve(dir, outcome.files[0]), 'utf8'));
+    expect(written.verdict.value).toBe('unassessed');
+    expect(written.evidence).toEqual([]);
+  });
+
+  it('duplicate promise quote -> reject, no file written', () => {
+    const dir = initScratchRepo();
+    writeManifestoSource(dir);
+    const quote = 'Vi vill genomföra en kraftfull satsning på testpolitiken under mandatperioden.';
+    writeFileSync(
+      resolve(dir, 'src/data/2026-2030/promises/val2026-c-existing.json'),
+      JSON.stringify({
+        id: 'val2026-c-existing',
+        term: '2026-2030',
+        title: 'Ett redan existerande löfte',
+        description: 'Beskrivning.',
+        source: { id: 'valmanifest-2026-c', page: 1, quote },
+        parties: ['C'],
+        roles: { C: 'government' },
+        type: 'legislative',
+        area: 'Kriminalpolitik',
+        keywords: ['test'],
+        verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01', history: [] },
+        evidence: [],
+      }),
+    );
+    writeFixtures(dir, { sourcePages: { 'valmanifest-2026-c': [quote] } });
+    const issuePath = writeIssueFile(dir, PROMISE_BODY(quote));
+    const before = git(dir, 'status', '--porcelain', '--', 'src/data');
+    const result = runCli([
+      '--issue-file',
+      issuePath,
+      '--fake',
+      '--root',
+      dir,
+      '--outcome-out',
+      resolve(dir, 'outcome.json'),
+    ]);
+    expect(result.status).toBe(0);
+    const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+    expect(outcome.action).toBe('reject');
+    expect(outcome.reasons.join(' ')).toMatch(/används redan/);
+    expect(git(dir, 'status', '--porcelain', '--', 'src/data')).toBe(before);
+  });
+
+  it('a --max-cost below the first estimate -> budget_exceeded, clean git status', () => {
+    const dir = initScratchRepo();
+    writeBasePromise(dir, 'val2026-c-test-promise');
+    writeFixtures(dir, {
+      riksdagDocuments: {
+        H1A1: {
+          doktyp: 'dir',
+          rm: '2026/27',
+          beteckning: '1',
+          titel: 'Kommittédirektiv om testlöftet',
+          datum: '2026-11-01',
+          url: 'https://data.riksdagen.se/dokument/H1A1',
+          dokument_url_html: 'https://data.riksdagen.se/dokument/H1A1',
+          text: 'Regeringen beslutar att en utredning ska tillsättas för att genomföra testlöftet i sin helhet.',
+        },
+      },
+    });
+    const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
+    const before = git(dir, 'status', '--porcelain', '--', 'src/data');
+    const result = runCli([
+      '--issue-file',
+      issuePath,
+      '--fake',
+      '--root',
+      dir,
+      '--max-cost',
+      '0.0000001',
+      '--outcome-out',
+      resolve(dir, 'outcome.json'),
+    ]);
+    expect(result.status).toBe(0);
+    const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+    expect(outcome.action).toBe('budget_exceeded');
+    expect(git(dir, 'status', '--porcelain', '--', 'src/data')).toBe(before);
+  });
+
+  it('--judge api without --ci-api-billing exits non-zero before any network call', () => {
+    const dir = initScratchRepo();
+    writeBasePromise(dir, 'val2026-c-test-promise');
+    const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
+    const result = runCli([
+      '--issue-file',
+      issuePath,
+      '--judge',
+      'api',
+      '--root',
+      dir,
+      '--max-cost',
+      '2',
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/ci-api-billing|api-billing gate/);
+  });
+
+  it('missing --max-cost with a real judge exits non-zero', () => {
+    const dir = initScratchRepo();
+    writeBasePromise(dir, 'val2026-c-test-promise');
+    const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
+    const result = runCli(['--issue-file', issuePath, '--judge', 'claude', '--root', dir]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/--max-cost is required/);
+  });
+
+  it('--dry-run makes no network call and writes nothing', () => {
+    const dir = initScratchRepo();
+    writeBasePromise(dir, 'val2026-c-test-promise');
+    const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
+    const before = git(dir, 'status', '--porcelain');
+    const result = runCli(['--issue-file', issuePath, '--dry-run', '--root', dir]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toMatch(/dry-run/);
+    expect(git(dir, 'status', '--porcelain')).toBe(before);
+  });
+});
