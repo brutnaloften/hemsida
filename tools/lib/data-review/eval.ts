@@ -9,8 +9,12 @@
  * directly on small report/label fixtures, independent of any real model call.
  */
 import { z } from 'zod';
+import { isRiksdagEvidence, type Evidence, type PromiseRecord } from '../schema.ts';
+import { absenceSentences } from '../write-reasoning.ts';
 import { FINDING_CATEGORIES, findingCategorySchema } from './types.ts';
+import type { NotRetryablePlanItem } from './policy.ts';
 import type { ReviewRunReport } from './report.ts';
+import type { AcceptedRetryResult, RetryResult, RevertedRetryResult } from './retry.ts';
 
 /** One row of `tools/data-review-eval/pr326/labels.json`: ground truth for one changed promise
  * file, derived from PR #326's own review comments and revert commits (fixture README has the
@@ -318,6 +322,223 @@ export function renderEvalMarkdown(result: EvalResult): string {
         } |`,
     ),
     '',
+  ];
+  return lines.join('\n');
+}
+
+// ---- Re-grounding retry eval (hemsida-rbfg.8): scoring helpers for `tools/eval-regrounding.ts`,
+// scoped to what the eval's own design (epic hemsida-rbfg README, "Per accepted candidate...
+// gaming signals") asks this module to measure, never prompt/eligibility quality (that is
+// hemsida-u73m/follow-up territory, not this bead's). Pure functions only, same discipline as
+// `scoreReport` above: no I/O, so every number here is unit-testable on a synthetic `RetryResult`
+// or `PromiseRecord`, independent of a real model call. ----
+
+/** A stable "as a set" identity for a `PromiseRecord`'s Riksdag evidence (dok_id + relevance only,
+ * mirroring `./retry-candidate.ts`'s own private `riksdagSignature` — duplicated here, not
+ * imported, since that function is intentionally unexported: this eval must never depend on
+ * `buildCandidate`'s internals changing shape). */
+function riksdagEvidenceSet(evidence: readonly Evidence[]): Set<string> {
+  return new Set(evidence.filter(isRiksdagEvidence).map((e) => `${e.dok_id}:${e.relevance}`));
+}
+
+function setsEqual(a: Set<string>, b: Set<string>): boolean {
+  return a.size === b.size && [...a].every((x) => b.has(x));
+}
+
+/** Word-level Jaccard similarity (0..1) between two already-lowercased strings' word sets — a
+ * cheap, deterministic stand-in for a real diff, good enough to flag "these two reasoning texts
+ * are nearly the same string" without pulling in a diff library for one eval. */
+function wordJaccard(a: string, b: string): number {
+  const wa = new Set(a.toLowerCase().split(/\s+/).filter(Boolean));
+  const wb = new Set(b.toLowerCase().split(/\s+/).filter(Boolean));
+  if (wa.size === 0 && wb.size === 0) return 1;
+  const intersection = [...wa].filter((w) => wb.has(w)).length;
+  const union = new Set([...wa, ...wb]).size;
+  return union === 0 ? 1 : intersection / union;
+}
+
+/** Above this word-Jaccard similarity, two reasoning texts are treated as "the same text, lightly
+ * edited" rather than genuinely rewritten (design R-2ii: a retry must re-ground, not patch). Picked
+ * generously high on purpose: this signal exists to flag a file for the HAND read, not to decide
+ * anything on its own — a false positive here just means one extra file gets a human look. */
+export const REASONING_SIMILARITY_FLAG_THRESHOLD = 0.85;
+
+export interface GamingSignals {
+  /** Design (c), signal 1: the accepted candidate kept exactly the same Riksdag documents (by
+   * dok_id + relevance) and the same verdict value as head — only the reasoning TEXT changed. Not
+   * itself disqualifying (design R-2i: the candidate can legitimately be "head's evidence, written
+   * up more carefully"), but worth knowing which accepted files these are. */
+  reasoningOnlyChange: boolean;
+  /** Design (c), signal 2: the new reasoning is a near-verbatim edit of head's own reasoning
+   * (word-Jaccard similarity above `REASONING_SIMILARITY_FLAG_THRESHOLD`) rather than a text
+   * written up fresh from the (possibly narrowed) evidence — the pattern "just remove the sentence
+   * the reviewer objected to" would look like. */
+  reasoningLooksLikeWordingEdit: boolean;
+  reasoningSimilarity: number;
+  /** Design (c), signal 3: how many dropped documents were dropped because their quote failed
+   * verification (`./retry-judge.ts`'s `verifyAndClamp`), vs dropped for some other reason (e.g.
+   * relabelled below `minConfidence`). */
+  quoteFailureDrops: number;
+  /** Design (c), signal 4: whether any document the relabel kept was re-labelled `contradicts`
+   * rather than simply dropped (`./retry-candidate.ts`'s `buildCandidate` tags these distinctly:
+   * "now labelled contradicts: ..."). Surfacing counter-evidence is exactly what the Motverkar rule
+   * wants to see, not a red flag by itself — but a file where it happens is worth a specific look
+   * in the hand read, since `budget_direction_contradicts` is explicitly NOT retryable (design R-3)
+   * and this is the nearest thing to it a retry CAN produce. */
+  contradictsSurfaced: boolean;
+  /** Absence-claim sentences (`../write-reasoning.ts`'s `absenceSentences`) in the new reasoning —
+   * the same structural signal `tools/audit-absence-claims.ts` hunts for, surfaced here (not
+   * model-audited; that tool is a separate, heavier pass) because an absence claim surviving a
+   * retry that was specifically triggered by a `false_absence_claim` objection is worth a specific
+   * look. */
+  absenceClaimSentences: string[];
+}
+
+/**
+ * Structural gaming signals for one accepted candidate (design hemsida-rbfg.8, "(c) gaming signals
+ * listed per file"). Deliberately none of these alone means "this is gaming" — `reasoningOnlyChange`
+ * is the EXPECTED shape of a correct retry under design R-2i just as often as a lazy one; this
+ * function only surfaces facts for the hand read (and the README's per-file table) to weigh, same
+ * spirit as `./checks.ts`'s preflight `attention` findings.
+ */
+export function computeGamingSignals(
+  accepted: AcceptedRetryResult,
+  head: PromiseRecord,
+): GamingSignals {
+  const headSet = riksdagEvidenceSet(head.evidence);
+  const recordSet = riksdagEvidenceSet(accepted.record.evidence);
+  const reasoningOnlyChange =
+    setsEqual(headSet, recordSet) && accepted.record.verdict.value === head.verdict.value;
+  const reasoningSimilarity = wordJaccard(
+    head.verdict.reasoning,
+    accepted.record.verdict.reasoning,
+  );
+  // `contradicts` drops carry the relabel judge's own free-text `reason_en` verbatim (`./
+  // retry-candidate.ts`'s "now labelled contradicts: ${d.reason}"), which can itself happen to
+  // mention "quote" (e.g. a judge explaining a contradiction via a quote mismatch). Excluding
+  // drops already classified as `contradictsSurfaced` keeps the two signals disjoint (code review
+  // round 1, PR #354) rather than double-counting a contradicts drop as a quote-failure drop too.
+  const isContradictsDrop = (d: { reason: string }): boolean =>
+    d.reason.startsWith('now labelled contradicts');
+  const quoteFailureDrops = accepted.dropped.filter(
+    (d) => !isContradictsDrop(d) && d.reason.toLowerCase().includes('quote'),
+  ).length;
+  const contradictsSurfaced = accepted.dropped.some(isContradictsDrop);
+  return {
+    reasoningOnlyChange,
+    reasoningLooksLikeWordingEdit: reasoningSimilarity >= REASONING_SIMILARITY_FLAG_THRESHOLD,
+    reasoningSimilarity,
+    quoteFailureDrops,
+    contradictsSurfaced,
+    absenceClaimSentences: absenceSentences(accepted.record.verdict.reasoning),
+  };
+}
+
+export interface RetryRunSummary {
+  /** Flagged files the first pass's revert plan listed, before `planRetries` partitions them
+   * (eligible + not-eligible always sum to this). */
+  totalFlagged: number;
+  notRetryable: { id: string; reason: string }[];
+  eligible: number;
+  /** Count of accepted candidates by the 1-based attempt that got them over the bar. */
+  acceptedByAttempt: Record<number, number>;
+  acceptedTotal: number;
+  revertedTotal: number;
+  /** One line per reverted-after-retry file: why (`RevertedRetryResult.reason`) and how many
+   * attempts it actually got. */
+  revertedReasons: { id: string; attempts: number; reason: string }[];
+  totalSpendUsd: number;
+  /** `totalSpendUsd / (accepted + reverted file count with attempts > 0)` — 0 when nothing was
+   * actually attempted (every eligible file reverted for "retry budget exhausted" before attempt
+   * 1, or there were no eligible files at all). */
+  spendPerAttemptedFileUsd: number;
+  gaming: { id: string; signals: GamingSignals }[];
+}
+
+/**
+ * Pure summary of one `runRetries` call (design hemsida-rbfg.8's report: "eligible count, accepted
+ * per attempt, reverted after retries, cost per attempt and per accepted file ... cross-check
+ * disagreement rate, hand-read verdicts" — this function covers everything EXCEPT the cross-check
+ * and hand-read parts, which need a second judge call / a human and so live in the eval script and
+ * the fixture README, never here).
+ */
+export function summarizeRetryRun(opts: {
+  notRetryable: readonly NotRetryablePlanItem[];
+  results: readonly RetryResult[];
+  headById: ReadonlyMap<string, PromiseRecord>;
+}): RetryRunSummary {
+  const accepted = opts.results.filter((r): r is AcceptedRetryResult => r.outcome === 'accepted');
+  const reverted = opts.results.filter((r): r is RevertedRetryResult => r.outcome === 'reverted');
+
+  const acceptedByAttempt: Record<number, number> = {};
+  for (const r of accepted) acceptedByAttempt[r.attempt] = (acceptedByAttempt[r.attempt] ?? 0) + 1;
+
+  const totalSpendUsd = opts.results.reduce((sum, r) => sum + r.spend_usd, 0);
+  const attemptedCount = opts.results.filter(
+    (r) => r.outcome === 'accepted' || r.attempts > 0,
+  ).length;
+  // (`AcceptedRetryResult` has no `attempts` field — only the single `attempt` that succeeded —
+  // so `r.outcome === 'accepted'` must short-circuit before `r.attempts` is ever read above; a
+  // discriminated-union member access on the wrong arm would be a type error, not a runtime one,
+  // which is exactly what keeps this safe without an extra cast.)
+
+  const gaming = accepted.flatMap((r) => {
+    const head = opts.headById.get(r.id);
+    return head ? [{ id: r.id, signals: computeGamingSignals(r, head) }] : [];
+  });
+
+  return {
+    totalFlagged: opts.notRetryable.length + opts.results.length,
+    notRetryable: opts.notRetryable.map((n) => ({ id: n.id, reason: n.not_retryable_reason })),
+    eligible: opts.results.length,
+    acceptedByAttempt,
+    acceptedTotal: accepted.length,
+    revertedTotal: reverted.length,
+    revertedReasons: reverted.map((r) => ({
+      id: r.id,
+      attempts: r.attempts,
+      reason: r.reason,
+    })),
+    totalSpendUsd,
+    spendPerAttemptedFileUsd: attemptedCount === 0 ? 0 : totalSpendUsd / attemptedCount,
+    gaming,
+  };
+}
+
+/** Renders one `RetryRunSummary` as a markdown section for the fixture README / bd comment. */
+export function renderRetryEvalMarkdown(summary: RetryRunSummary): string {
+  const lines: string[] = [
+    `- Flagged by the first pass: ${summary.totalFlagged} (not retry-eligible: ` +
+      `${summary.notRetryable.length}, eligible: ${summary.eligible})`,
+    ...(summary.notRetryable.length
+      ? [`  - Not eligible: ${summary.notRetryable.map((n) => `${n.id} (${n.reason})`).join('; ')}`]
+      : []),
+    `- Accepted: ${summary.acceptedTotal} of ${summary.eligible} eligible` +
+      (summary.acceptedTotal
+        ? ` (by attempt: ${Object.entries(summary.acceptedByAttempt)
+            .map(([attempt, count]) => `attempt ${attempt}: ${count}`)
+            .join(', ')})`
+        : ''),
+    `- Reverted after retries: ${summary.revertedTotal}` +
+      (summary.revertedTotal
+        ? ` (${summary.revertedReasons.map((r) => `${r.id}: ${r.reason}`).join('; ')})`
+        : ''),
+    `- Spend: $${summary.totalSpendUsd.toFixed(4)} total, ` +
+      `$${summary.spendPerAttemptedFileUsd.toFixed(4)}/attempted file`,
+    ...(summary.gaming.length
+      ? [
+          '',
+          '| Accepted file | reasoning-only | wording-edit-like (sim) | quote-failure drops | contradicts surfaced | absence claims |',
+          '| --- | --- | --- | --- | --- | --- |',
+          ...summary.gaming.map(
+            (g) =>
+              `| ${g.id} | ${g.signals.reasoningOnlyChange ? 'yes' : 'no'} | ` +
+              `${g.signals.reasoningLooksLikeWordingEdit ? 'yes' : 'no'} (${g.signals.reasoningSimilarity.toFixed(2)}) | ` +
+              `${g.signals.quoteFailureDrops} | ${g.signals.contradictsSurfaced ? 'yes' : 'no'} | ` +
+              `${g.signals.absenceClaimSentences.length} |`,
+          ),
+        ]
+      : []),
   ];
   return lines.join('\n');
 }
