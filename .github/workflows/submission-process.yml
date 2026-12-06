@@ -1,0 +1,551 @@
+name: Submission process
+
+# Processes one CONFIRMED user-submission issue (epic hemsida-fngu, bead hemsida-fngu.10, design
+# S-5/S-6/S-8/S-9; decision hemsida-fngu.2 Q1): enforces the cost caps and the 90-day resubmission
+# memory, re-parses and runs the issue through `tools/process-submission.ts`, and either opens a
+# labelled PR (branch `data/user-submission-<N>`, then hands off to `submission-review.yml`) or
+# posts a Swedish rejection/budget/error comment back on the issue. No human and no model is ever
+# in a position to merge anything here -- this workflow never merges a PR itself (that's
+# `submission-review.yml`, hemsida-fngu.11, not yet built -- see "Trigger the review workflow"
+# below).
+#
+# Trigger (decision hemsida-fngu.2 Q1): `issues: edited` where the SENDER is the issue's own
+# author (so only the submitter's own edit can ever fire this, never a collaborator editing
+# someone else's issue), the issue still carries the `user-submission` label and is still open.
+# `workflow_dispatch` (issue_number, max_cost_usd) is for a manual re-run, naturally restricted to
+# collaborators by GitHub's own permission rules on dispatching a workflow.
+#
+# SECURITY (epic hemsida-fngu.10's own security notes, from PR #365's review of the sibling
+# `submission-intake.yml` bead):
+#  1. A body-only "did the checkbox go from unchecked to checked" check
+#     (`tools/lib/submission/confirm.ts`'s `isConfirmTransition`) is FORGEABLE -- a submitter
+#     controls their own issue body from the moment they create it, so they could write the
+#     confirmation marker plus an unchecked box into it themselves before the bot ever validates
+#     anything, then "confirm" it later. The "Check genuine confirmation" step below therefore
+#     calls `isGenuineConfirmation`, which ALSO requires a real `github-actions[bot]`-authored
+#     comment on the issue containing `CONFIRM_POSTED_MARKER` -- something only
+#     `submission-intake.yml`'s own "Post confirmation instructions comment" step can create, and
+#     a non-collaborator submitter cannot forge. See `confirm.ts`'s module doc, "SECURITY", and
+#     `submission-intake.yml`'s own "Check for a bot confirmation comment" step for the same
+#     pattern.
+#  2. This workflow does NOT trust that `submission-intake.yml` already validated the body it is
+#     about to process -- a validate-then-append race there means the appended confirmation block
+#     could sit on content that was never actually validated. `tools/process-submission.ts`
+#     re-parses and re-validates the CURRENT issue body itself (never a cached/event-payload
+#     snapshot); this workflow always re-fetches the current body with `gh issue view` right
+#     before running it (the "Fetch the current issue" step below), rather than reusing the
+#     `issues: edited` event payload's own (possibly already-stale-by-the-time-this-runs) body.
+#  3. The confirmation block the bot appends to the submitter's own issue sits BELOW whatever the
+#     submitter wrote, and `tools/lib/submission/issue.ts`'s `parseSubmissionIssue` would
+#     otherwise fold its text into the parsed `notes` field (the issue's last form field). The
+#     "Fetch the current issue" step strips everything from the confirmation marker onward
+#     (`tools/lib/submission/ledger.ts`'s `stripConfirmationBlock`, the SAME helper the ledger's
+#     own 90-day resubmission-key lookup uses) before writing `issue.json`, so `notes` can never
+#     contain the bot's own appended text.
+#
+# Secret isolation (epic design S-11): every secret is granted at STEP level, never job level. The
+# ONLY step with `ANTHROPIC_API_KEY` in its `env:` is "Run process-submission" below, and it has
+# NO git/gh token in that same block. Every step that pushes/opens a PR/comments/labels has a
+# git-shaped token (`secrets.RIKSDAG_PR_TOKEN || github.token`, or plain `github.token`) and NEVER
+# `ANTHROPIC_API_KEY`. No step anywhere gets `JEV_TOKEN` (not needed -- no Jev scoring here).
+on:
+  issues:
+    types: [edited]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "The user-submission issue number to (re-)process."
+        type: string
+        required: true
+      max_cost_usd:
+        description: "Override the per-submission budget for this run (USD). Leave empty to use the vars.SUBMISSION_MAX_COST_USD repo variable, or 2 if that is also unset."
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+# ONE global group, shared with the not-yet-built submission-review.yml (hemsida-fngu.11, epic
+# design S-5) -- both read/write the same daily-cost ledger (hidden <!-- submission-cost ... -->
+# markers on every user-submission issue/PR), so they must never run concurrently with each other
+# or with themselves.
+concurrency:
+  group: user-submission
+  cancel-in-progress: false
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    # Only a genuine confirming edit by the issue's own author (checked for real two steps below --
+    # this is just the cheap pre-filter: right label, right event shape, issue still open), or a
+    # manual workflow_dispatch (collaborators only, by GitHub's own dispatch permission rules).
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.action == 'edited' &&
+       contains(github.event.issue.labels.*.name, 'user-submission') &&
+       github.event.issue.state == 'open' &&
+       github.event.sender.login == github.event.issue.user.login)
+    # ANTHROPIC_API_KEY lives on this environment, not as a repo-level secret (same as
+    # riksdag-incremental.yml's own `run` job).
+    environment: pipeline
+    timeout-minutes: 30
+    outputs:
+      pr_number: ${{ steps.pr.outputs.pr_number }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          ref: main
+          fetch-depth: 0
+          # Only actually used as a git push credential if this run reaches the PR-opening step
+          # below -- harmless to configure unconditionally.
+          token: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      # Resolves to the triggering issue's own number for the `issues: edited` event, or the
+      # dispatch input for a manual re-run. Routed through env, never interpolated directly.
+      - name: Determine issue number
+        id: issue_number
+        env:
+          DISPATCH_ISSUE_NUMBER: ${{ inputs.issue_number }}
+          EVENT_ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if [ -n "$DISPATCH_ISSUE_NUMBER" ]; then
+            echo "value=$DISPATCH_ISSUE_NUMBER" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=$EVENT_ISSUE_NUMBER" >> "$GITHUB_OUTPUT"
+          fi
+
+      # --- SECURITY step 1: a genuine confirmation needs BOTH the body's own unchecked -> checked
+      # transition AND independent proof (a github-actions[bot] comment) that the bot itself
+      # validated and posted the checkbox -- see this workflow's own module doc above, and
+      # `tools/lib/submission/confirm.ts`'s module doc, "SECURITY". Never trusts
+      # `isConfirmTransition` alone. `github.event.changes.body.from`/`github.event.issue.body` are
+      # written to files from `env` (S-8), never interpolated into the script body.
+      - name: Write event bodies to files
+        if: github.event_name == 'issues'
+        env:
+          BODY_BEFORE: ${{ github.event.changes.body.from }}
+          BODY_AFTER: ${{ github.event.issue.body }}
+        run: |
+          printf '%s' "$BODY_BEFORE" > /tmp/body-before.txt
+          printf '%s' "$BODY_AFTER" > /tmp/body-after.txt
+
+      - name: Check genuine confirmation
+        id: confirm
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/issues/$ISSUE_NUMBER/comments" --paginate > /tmp/issue-comments.json
+          GENUINE=$(node --experimental-strip-types --input-type=module -e "
+            import { readFileSync } from 'node:fs';
+            import { isGenuineConfirmation } from './tools/lib/submission/confirm.ts';
+            const before = readFileSync('/tmp/body-before.txt', 'utf8');
+            const after = readFileSync('/tmp/body-after.txt', 'utf8');
+            const raw = JSON.parse(readFileSync('/tmp/issue-comments.json', 'utf8'));
+            const comments = raw.map((c) => ({ authorLogin: c.user.login, body: c.body }));
+            console.log(isGenuineConfirmation(before, after, comments));
+          ")
+          echo "genuine=$GENUINE" >> "$GITHUB_OUTPUT"
+
+      # Everything from here on is gated on this one boolean: a manual dispatch always proceeds; an
+      # `issues: edited` event only proceeds once the confirmation above is proven genuine. Not
+      # genuine -> the job exits quietly (every later step below is skipped, nothing is posted, no
+      # cost is spent) -- exactly the forged-marker / unrelated-edit case this guards against.
+      - name: Determine whether to proceed
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GENUINE: ${{ steps.confirm.outputs.genuine }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ "$GENUINE" = "true" ]; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # --- Recovery cache: this run's own fetched-document cache, scoped by issue number (same
+      # shape/reasoning as riksdag-review.yml's own per-PR recovery cache).
+      - name: Restore recovery cache
+        if: steps.gate.outputs.proceed == 'true'
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/riksdag-text
+            tools/out/submission-cache
+            tools/out/submission-review-cache
+          key: submission-process-${{ steps.issue_number.outputs.value }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            submission-process-${{ steps.issue_number.outputs.value }}-
+
+      # Cap resolution order: dispatch input (manual override) > vars.SUBMISSION_MAX_COST_USD (the
+      # repo's standing default) > 2 (hardcoded fallback, epic design S-5/decision hemsida-fngu.2
+      # Q3). Same resolver as riksdag-incremental.yml's own "Resolve cost cap" step.
+      - name: Resolve per-submission cost cap
+        id: cost
+        if: steps.gate.outputs.proceed == 'true'
+        env:
+          DISPATCH_MAX_COST_USD: ${{ inputs.max_cost_usd }}
+          REPO_MAX_COST_USD: ${{ vars.SUBMISSION_MAX_COST_USD }}
+        run: |
+          MAX_COST_USD=$(node --experimental-strip-types --input-type=module -e "
+            import { resolveMaxCostUsd } from './tools/lib/riksdag-incremental.ts';
+            console.log(resolveMaxCostUsd({
+              dispatchInput: process.env.DISPATCH_MAX_COST_USD,
+              repoVar: process.env.REPO_MAX_COST_USD,
+              repoVarName: 'vars.SUBMISSION_MAX_COST_USD',
+              fallback: 2,
+            }));
+          ")
+          echo "max_cost_usd=$MAX_COST_USD" >> "$GITHUB_OUTPUT"
+
+      # No dispatch override for the DAILY cap (epic design S-5 only ever describes overriding the
+      # per-submission cap via dispatch) -- just vars.SUBMISSION_DAILY_MAX_COST_USD > 10.
+      - name: Resolve daily cost cap
+        id: daily_cost
+        if: steps.gate.outputs.proceed == 'true'
+        env:
+          REPO_DAILY_MAX_COST_USD: ${{ vars.SUBMISSION_DAILY_MAX_COST_USD }}
+        run: |
+          DAILY_MAX_COST_USD=$(node --experimental-strip-types --input-type=module -e "
+            import { resolveMaxCostUsd } from './tools/lib/riksdag-incremental.ts';
+            console.log(resolveMaxCostUsd({
+              repoVar: process.env.REPO_DAILY_MAX_COST_USD,
+              repoVarName: 'vars.SUBMISSION_DAILY_MAX_COST_USD',
+              fallback: 10,
+            }));
+          ")
+          echo "daily_max_cost_usd=$DAILY_MAX_COST_USD" >> "$GITHUB_OUTPUT"
+
+      # --- Ledger: epic design S-5's daily cap and S-9's 90-day resubmission memory
+      # (`tools/lib/submission/ledger.ts`). Both run BEFORE any model call or git operation -- a
+      # refusal here costs nothing. `gh issue list`/`gh pr list` here use the plain `github.token`
+      # (read-only listing of PUBLIC issue/PR metadata and comments -- no push, no PR creation), so
+      # this step never needs RIKSDAG_PR_TOKEN.
+      - name: Fetch recent submission activity and the current issue body
+        id: fetch
+        if: steps.gate.outputs.proceed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+        run: |
+          set -euo pipefail
+          # A generous 48h lookback (search is date-granular, not time-granular) -- the EXACT 24h
+          # rolling window is enforced later in JS (`ledger.ts`'s `sumRecentCost`), this only avoids
+          # fetching the whole repo's history.
+          SINCE=$(date -u -d '2 days ago' +%Y-%m-%d)
+          gh issue list --search "label:user-submission updated:>=$SINCE" --state all \
+            --json number,updatedAt,closedAt,labels,comments --limit 200 > /tmp/ledger-issues.json
+          gh pr list --search "label:user-submission updated:>=$SINCE" --state all \
+            --json number,updatedAt,closedAt,labels,comments --limit 200 > /tmp/ledger-prs.json
+          # The 90-day resubmission-memory check (epic S-9) needs every submission-rejected issue
+          # closed within that window, not just ones updated in the last 48h.
+          gh issue list --search "label:submission-rejected" --state closed \
+            --json number,updatedAt,closedAt,labels,comments --limit 200 > /tmp/ledger-rejected.json
+          # Re-fetch the CURRENT issue body (SECURITY note 2 above: never trust the event payload's
+          # possibly-stale snapshot). `--jq .body` so the rest of this step only ever sees the body
+          # text, never anything else that might shape later parsing.
+          gh issue view "$ISSUE_NUMBER" --json body --jq '.body' > /tmp/current-issue-body.txt
+
+      - name: Check the ledger
+        id: ledger
+        if: steps.gate.outputs.proceed == 'true'
+        env:
+          PER_SUBMISSION_CAP_USD: ${{ steps.cost.outputs.max_cost_usd }}
+          DAILY_CAP_USD: ${{ steps.daily_cost.outputs.daily_max_cost_usd }}
+        run: |
+          node --experimental-strip-types --input-type=module -e "
+            import { readFileSync } from 'node:fs';
+            import {
+              toLedgerItem,
+              sumRecentCost,
+              exceedsDailyCap,
+              computeEscapedSubmissionKey,
+              findActiveRejection,
+            } from './tools/lib/submission/ledger.ts';
+
+            const now = new Date();
+            const issues = JSON.parse(readFileSync('/tmp/ledger-issues.json', 'utf8')).map(toLedgerItem);
+            const prs = JSON.parse(readFileSync('/tmp/ledger-prs.json', 'utf8')).map(toLedgerItem);
+            const rejected = JSON.parse(readFileSync('/tmp/ledger-rejected.json', 'utf8')).map(toLedgerItem);
+            const currentBody = readFileSync('/tmp/current-issue-body.txt', 'utf8');
+
+            const spentUsd = sumRecentCost([...issues, ...prs], now);
+            const perSubmissionCapUsd = Number(process.env.PER_SUBMISSION_CAP_USD);
+            const dailyCapUsd = Number(process.env.DAILY_CAP_USD);
+            const budgetExceeded = exceedsDailyCap(spentUsd, perSubmissionCapUsd, dailyCapUsd);
+
+            const submissionKey = computeEscapedSubmissionKey(currentBody);
+            const rejection = submissionKey ? findActiveRejection(rejected, submissionKey, now) : null;
+
+            console.log('budget_exceeded=' + budgetExceeded);
+            console.log('spent_usd=' + spentUsd.toFixed(4));
+            console.log('rejection_number=' + (rejection ? rejection.number : ''));
+          " | tee /tmp/ledger-out.txt
+          grep '^budget_exceeded=' /tmp/ledger-out.txt >> "$GITHUB_OUTPUT"
+          grep '^spent_usd=' /tmp/ledger-out.txt >> "$GITHUB_OUTPUT"
+          grep '^rejection_number=' /tmp/ledger-out.txt >> "$GITHUB_OUTPUT"
+
+      # Refuse: daily budget exhausted. No model spend (the "Run process-submission" step below is
+      # itself gated to never run when this is true).
+      - name: Post daily-budget-exceeded comment
+        if: steps.gate.outputs.proceed == 'true' && steps.ledger.outputs.budget_exceeded == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body \
+            "Dagens budget för inskick är slut. Försök igen i morgon."
+
+      # Refuse: this exact submission (by its submission-key) was already rejected within the last
+      # 90 days (epic design S-9). No model spend.
+      - name: Post resubmission-blocked comment
+        if: steps.gate.outputs.proceed == 'true' && steps.ledger.outputs.budget_exceeded != 'true' && steps.ledger.outputs.rejection_number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          REJECTION_NUMBER: ${{ steps.ledger.outputs.rejection_number }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body \
+            "Det här inskicket har redan avvisats inom de senaste 90 dagarna, se #$REJECTION_NUMBER. Skicka in på nytt tidigast 90 dagar efter att det avvisades."
+
+      # --- Process: only once neither refusal above applies. Re-parses and re-validates the
+      # CURRENT issue body itself (SECURITY note 2); strips the confirmation block first (SECURITY
+      # note 3) so the bot's own appended text can never fold into the parsed `notes` field.
+      - name: Strip the confirmation block and build issue.json
+        id: issue_json
+        if: steps.gate.outputs.proceed == 'true' && steps.ledger.outputs.budget_exceeded != 'true' && steps.ledger.outputs.rejection_number == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+        run: |
+          set -euo pipefail
+          gh issue view "$ISSUE_NUMBER" --json number,title,body,author,labels,state > /tmp/issue-raw.json
+          node --experimental-strip-types --input-type=module -e "
+            import { readFileSync, writeFileSync } from 'node:fs';
+            import { stripConfirmationBlock } from './tools/lib/submission/ledger.ts';
+            const issue = JSON.parse(readFileSync('/tmp/issue-raw.json', 'utf8'));
+            issue.body = stripConfirmationBlock(issue.body);
+            writeFileSync('/tmp/issue.json', JSON.stringify(issue));
+          "
+
+      # The ONLY step in this workflow with ANTHROPIC_API_KEY in its env: -- no git/gh token
+      # anywhere in this block (epic design S-11). `--ci-api-billing` requires
+      # BRUTNA_CI_API_BILLING=1 (`tools/lib/api-billing.ts`'s `assertCiApiBilling`); neither flag
+      # needs a git credential.
+      - name: Run process-submission
+        id: run_process
+        if: steps.issue_json.outcome == 'success'
+        timeout-minutes: 20
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRUTNA_CI_API_BILLING: "1"
+          MAX_COST_USD: ${{ steps.cost.outputs.max_cost_usd }}
+        run: |
+          node --experimental-strip-types tools/process-submission.ts \
+            --issue-file /tmp/issue.json \
+            --judge api \
+            --ci-api-billing \
+            --max-cost "$MAX_COST_USD" \
+            --outcome-out /tmp/outcome.json \
+            --comment-out /tmp/comment.md \
+            --pr-body-out /tmp/pr-body.md
+
+      - name: Read the outcome
+        id: outcome
+        if: steps.run_process.outcome == 'success'
+        run: |
+          set -euo pipefail
+          ACTION=$(node -p "JSON.parse(require('node:fs').readFileSync('/tmp/outcome.json', 'utf8')).action")
+          PROMISE_ID=$(node -p "JSON.parse(require('node:fs').readFileSync('/tmp/outcome.json', 'utf8')).promise_id ?? ''")
+          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
+          echo "promise_id=$PROMISE_ID" >> "$GITHUB_OUTPUT"
+
+      # --- Git/PR step: NO ANTHROPIC_API_KEY anywhere in this block (epic design S-11). Refuses
+      # (points at the existing PR) if the branch already exists with an open PR, rather than
+      # force-pushing over a run that is still being reviewed.
+      - name: Check for an existing branch/PR
+        id: existing
+        if: steps.outcome.outputs.action == 'open_pr'
+        env:
+          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+        run: |
+          set -euo pipefail
+          BRANCH="data/user-submission-$ISSUE_NUMBER"
+          COUNT=$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: Point at the existing open PR instead of opening a new one
+        if: steps.outcome.outputs.action == 'open_pr' && steps.existing.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          BRANCH: ${{ steps.existing.outputs.branch }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body \
+            "Det finns redan en öppen pull request för det här inskicket (grenen \`$BRANCH\`). Inget nytt har skapats."
+
+      - name: Open the PR
+        id: pr
+        if: steps.outcome.outputs.action == 'open_pr' && steps.existing.outputs.count == '0'
+        env:
+          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          GH_REPO: ${{ github.repository }}
+          # HUSKY=0 (husky's documented CI opt-out): `git checkout -B` below otherwise fires
+          # post-checkout, which shells out to the `bd` binary -- not installed in this CI runner.
+          # Same fix every other workflow that creates a branch this way already applies.
+          HUSKY: "0"
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          BRANCH: ${{ steps.existing.outputs.branch }}
+          PROMISE_ID: ${{ steps.outcome.outputs.promise_id }}
+        run: |
+          set -euo pipefail
+          git checkout -B "$BRANCH"
+          FILES=$(node -p "JSON.parse(require('node:fs').readFileSync('/tmp/outcome.json', 'utf8')).files.join(' ')")
+          if [ -z "$FILES" ]; then
+            echo "::error::submission-process: outcome action is open_pr but no files were written"
+            exit 1
+          fi
+          pnpm fmt $FILES
+          git add -- $FILES
+          git commit -m "feat(data): user submission #$ISSUE_NUMBER ${PROMISE_ID:-promise}"
+          git push -u origin "$BRANCH"
+          gh label create user-submission --color 1D76DB --force || true
+          gh pr create \
+            --title "feat(data): user submission #$ISSUE_NUMBER" \
+            --base main \
+            --label user-submission \
+            --body-file /tmp/pr-body.md
+          PR_NUMBER=$(gh pr view "$BRANCH" --json number --jq .number)
+          echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+
+      # Tells the submitter where to find it, and explains shadow mode honestly (epic S-10: a
+      # user-submission PR is never auto-merged until its own go-live decision, hemsida-fngu.15).
+      - name: Comment on the issue with the PR link
+        if: steps.pr.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
+          GH_REPO: ${{ github.repository }}
+          AUTO_MERGE: ${{ vars.SUBMISSION_AUTO_MERGE }}
+        run: |
+          set -euo pipefail
+          {
+            cat /tmp/comment.md
+            echo
+            echo "En pull request har skapats: #$PR_NUMBER."
+            if [ "$AUTO_MERGE" != "true" ]; then
+              echo
+              echo "En människa behöver slå ihop den."
+            fi
+          } > /tmp/final-comment.md
+          gh issue comment "$ISSUE_NUMBER" --body-file /tmp/final-comment.md
+
+      # --- Refuse/error paths: no git/model secret, just the rendered Swedish comment
+      # (`tools/process-submission.ts`'s own `--comment-out`, which already carries the hidden
+      # submission-key/submission-cost markers the ledger reads back later).
+      - name: Post the rendered comment (reject / budget_exceeded / error)
+        if: steps.run_process.outcome == 'success' && steps.outcome.outputs.action != 'open_pr'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+        run: gh issue comment "$ISSUE_NUMBER" --body-file /tmp/comment.md
+
+      - name: Close and label a rejected submission
+        if: steps.outcome.outputs.action == 'reject'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+        run: |
+          gh label create submission-rejected --color B60205 --force || true
+          gh issue edit "$ISSUE_NUMBER" --add-label submission-rejected
+          gh issue close "$ISSUE_NUMBER" --reason "not planned"
+
+      - name: Label a budget-exceeded submission for human review
+        if: steps.outcome.outputs.action == 'budget_exceeded'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+        run: |
+          gh label create needs-human-review --color B60205 --force || true
+          gh issue edit "$ISSUE_NUMBER" --add-label needs-human-review
+
+      # Anything that failed outright (a step above crashed/timed out, rather than process-
+      # submission.ts itself returning a clean `error` outcome -- that case already posted its own
+      # comment above via "Post the rendered comment") gets a generic Swedish apology and the same
+      # label, so a human always sees it.
+      - name: Comment and label on an unexpected failure
+        if: failure() && steps.gate.outputs.proceed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+        run: |
+          gh label create needs-human-review --color B60205 --force || true
+          gh issue comment "$ISSUE_NUMBER" --body \
+            "Något gick fel, vi tittar på det." || true
+          gh issue edit "$ISSUE_NUMBER" --add-label needs-human-review || true
+
+      - name: Save recovery cache
+        if: always() && steps.gate.outputs.proceed == 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: |
+            tools/out/riksdag-text
+            tools/out/submission-cache
+            tools/out/submission-review-cache
+          key: submission-process-${{ steps.issue_number.outputs.value }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # Hands off to the independent review workflow (hemsida-fngu.11) -- only when THIS run actually
+  # opened a PR. A separate job, not a step appended to `process` above, so its own concurrency
+  # group (per-PR, set inside submission-review.yml) is independent of this workflow's own
+  # `user-submission` group -- a called workflow sharing its caller's own concurrency group can
+  # deadlock the caller against itself (same reasoning as riksdag-incremental.yml's own `review`
+  # job, which calls riksdag-review.yml the same way).
+  #
+  # `submission-review.yml` does not fully exist yet as of this bead (hemsida-fngu.11 is a
+  # separate, not-yet-built bead) -- the file in this repo right now is a clearly-marked stub that
+  # accepts `pr_number`, uses its own per-PR concurrency group (never `user-submission`), and
+  # leaves a comment explaining that real review is pending. hemsida-fngu.11 replaces its body
+  # without needing any change here.
+  trigger_review:
+    needs: process
+    if: needs.process.outputs.pr_number != ''
+    uses: ./.github/workflows/submission-review.yml
+    with:
+      pr_number: ${{ needs.process.outputs.pr_number }}
+    secrets: inherit
