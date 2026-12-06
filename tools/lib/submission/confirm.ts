@@ -9,11 +9,37 @@
  * `CONFIRM_MARKER` HTML comment first, so `hasConfirmMarker`/`isConfirmTransition` can find it
  * reliably regardless of what the author's own body contains (including, adversarially, text
  * that looks like the marker -- see `isConfirmTransition`'s module doc below).
+ *
+ * SECURITY (found in review of PR #365, hemsida-fngu.9): the issue BODY is entirely
+ * submitter-controlled, including before the bot ever touches it -- a submitter can write
+ * `CONFIRM_MARKER` plus an unchecked checkbox into their own issue body at creation time, which
+ * makes `hasConfirmMarker` return true without the bot ever having validated or appended
+ * anything. A body-only check can therefore never prove the marker is genuine. The only thing a
+ * non-collaborator submitter cannot forge is a comment authored by `github-actions[bot]`
+ * (`github.token` posts as that identity; a plain user cannot). So genuine confirmation requires
+ * BOTH halves: `isConfirmTransition` (the body's own unchecked -> checked transition, forgery-
+ * resistant only insofar as it requires `before` to already have the marker) AND
+ * `hasBotConfirmationComment` (a real `github-actions[bot]` comment containing
+ * `CONFIRM_POSTED_MARKER`, which only `submission-intake.yml`'s own "Post confirmation
+ * instructions comment" step can create). `isGenuineConfirmation` composes both. Any workflow
+ * that trusts a confirmation -- `submission-intake.yml`'s own "already confirmed, skip
+ * re-validating" guard, and `submission-process.yml` (hemsida-fngu.10, not yet built) reacting to
+ * the confirming edit -- MUST check both halves, never the body marker alone.
  */
 
 /** Marks the confirmation block. `v1` so a future shape change can coexist with old open issues
  * instead of silently reinterpreting their checkbox. */
 export const CONFIRM_MARKER = '<!-- submission-confirm v1 -->';
+
+/** Marks the bot's own "please confirm" comment (posted by `submission-intake.yml`'s "Post
+ * confirmation instructions comment" step, with `github.token`, so its author is always
+ * `github-actions[bot]`). Unlike `CONFIRM_MARKER`, a non-collaborator submitter cannot forge a
+ * comment with this author, which is exactly why `hasBotConfirmationComment` keys on it instead
+ * of on anything in the issue body. */
+export const CONFIRM_POSTED_MARKER = '<!-- submission-confirm-posted v1 -->';
+
+/** The GitHub login every comment posted with `github.token` is authored as. */
+const BOT_LOGIN = 'github-actions[bot]';
 
 /** Matches the marker followed by the task-list checkbox line, capturing its checked state
  * (` ` unchecked, `x`/`X` checked). Anchored to the marker so a lookalike checkbox elsewhere in
@@ -43,7 +69,7 @@ function checkboxState(body: string): 'checked' | 'unchecked' | null {
 }
 
 /**
- * True only for the one transition that counts as a real confirmation: the marked checkbox goes
+ * True for the one BODY transition that looks like a real confirmation: the marked checkbox goes
  * from unchecked to checked, and NOTHING else in the body changes. Used by `submission-process.yml`
  * on an `issues: edited` event, comparing `github.event.changes.body.from` (`before`) against the
  * current body (`after`).
@@ -55,12 +81,21 @@ function checkboxState(body: string): 'checked' | 'unchecked' | null {
  * confirmation at all (the submitter can still re-edit cleanly afterwards).
  *
  * Also false when:
- * - no marker in `before` at all (so a marker block forged by the user, present only in `after`,
- *   never counts -- the real marker is only ever written by the bot);
+ * - no marker in `before` at all (`before` is just one point in the body's own history, so this
+ *   only rules out the marker appearing in this particular edit -- it does NOT prove the marker
+ *   in `before` was bot-written; see the module doc above, "SECURITY");
  * - marker present in both but already checked in `before` (ticking is one-way; an edit that
  *   un-ticks and re-ticks, or an already-checked body re-saved unchanged, is not a fresh
  *   confirmation);
  * - the checkbox goes from checked to unchecked (the reverse direction never counts).
+ *
+ * IMPORTANT: this checks only the body. It is NOT sufficient on its own to prove a genuine
+ * confirmation -- a submitter fully controls their own issue body and can forge `CONFIRM_MARKER`
+ * plus an unchecked box into `before` themselves, long before the bot ever validates anything, and
+ * then "confirm" it in a later edit with nothing else changed. Any caller that needs to know
+ * whether a confirmation is real, rather than merely well-shaped, MUST additionally call
+ * `hasBotConfirmationComment` (or use `isGenuineConfirmation`, which composes both). This
+ * includes `submission-process.yml` (hemsida-fngu.10, not yet built as of this fix).
  */
 export function isConfirmTransition(before: string, after: string): boolean {
   const beforeState = checkboxState(before);
@@ -71,4 +106,42 @@ export function isConfirmTransition(before: string, after: string): boolean {
     matched.replace(/\[[ xX]\]/, '[ ]'),
   );
   return afterWithCheckboxUnticked === before;
+}
+
+/** One issue comment, as narrowed from a GitHub API/`gh` response -- just enough for
+ * `hasBotConfirmationComment` to check authorship and content. */
+export interface IssueCommentLike {
+  /** The comment author's GitHub login, e.g. `octocat` or `github-actions[bot]`. */
+  authorLogin: string;
+  body: string;
+}
+
+/**
+ * True only if `comments` includes one actually authored by `github-actions[bot]` (the identity
+ * every comment posted with `github.token` gets) whose body contains `CONFIRM_POSTED_MARKER`.
+ *
+ * This is the half of confirmation a submitter cannot forge: unlike the issue body, a
+ * non-collaborator cannot author a comment as `github-actions[bot]`, so a true result here can
+ * only come from `submission-intake.yml`'s own "Post confirmation instructions comment" step
+ * having actually run (i.e. validation actually passed). See the module doc above, "SECURITY".
+ */
+export function hasBotConfirmationComment(comments: readonly IssueCommentLike[]): boolean {
+  return comments.some(
+    (comment) => comment.authorLogin === BOT_LOGIN && comment.body.includes(CONFIRM_POSTED_MARKER),
+  );
+}
+
+/**
+ * True only when the confirmation is genuine: the body's own unchecked -> checked transition
+ * (`isConfirmTransition`) AND independent proof the bot actually validated this submission and
+ * posted its own comment (`hasBotConfirmationComment`). Neither half alone is sufficient --
+ * see the module doc above, "SECURITY", and each function's own doc comment. Any workflow that
+ * acts on "the submitter confirmed" should call this, not `isConfirmTransition` by itself.
+ */
+export function isGenuineConfirmation(
+  before: string,
+  after: string,
+  comments: readonly IssueCommentLike[],
+): boolean {
+  return isConfirmTransition(before, after) && hasBotConfirmationComment(comments);
 }

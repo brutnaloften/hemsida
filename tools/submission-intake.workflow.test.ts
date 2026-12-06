@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { CONFIRM_MARKER, renderConfirmation } from './lib/submission/confirm.ts';
+import {
+  CONFIRM_MARKER,
+  CONFIRM_POSTED_MARKER,
+  renderConfirmation,
+} from './lib/submission/confirm.ts';
 
 // The workflow YAML itself (hemsida-fngu.9), same style as riksdag-review.workflow.test.ts: the
 // bead's acceptance criteria require specific properties of the YAML, not just of the tools it
@@ -50,12 +54,15 @@ describe('submission-intake.yml', () => {
   it('never interpolates ${{ github.event.* }} free text directly inside a run: step body', () => {
     // `${{ github.event.* }}` may appear inside `with:`/`env:` mappings, `if:` conditions and
     // `concurrency.group` (all YAML-level substitution) -- never as part of the literal text of a
-    // `run:` script body, where it would be shell-injectable (S-8).
-    const runBlocks = [
+    // `run:` script body, where it would be shell-injectable (S-8). Covers both multi-line
+    // `run: |` blocks and single-line `run: <command>` steps.
+    const multiLineBlocks = [
       ...yaml.matchAll(/run: \|\n([\s\S]*?)(?=\n {6}- name:|\n {4}[a-z]|\n*$)/g),
     ].map((m) => m[1]!);
-    expect(runBlocks.length).toBeGreaterThan(0);
-    for (const block of runBlocks) {
+    const singleLineBlocks = [...yaml.matchAll(/^ *run: (?!\|)(.*)$/gm)].map((m) => m[1]!);
+    expect(multiLineBlocks.length).toBeGreaterThan(0);
+    expect(singleLineBlocks.length).toBeGreaterThan(0);
+    for (const block of [...multiLineBlocks, ...singleLineBlocks]) {
       expect(block).not.toMatch(/\$\{\{\s*github\.event\./);
     }
   });
@@ -71,7 +78,7 @@ describe('submission-intake.yml', () => {
     expect(writeStep).toMatch(/printf '%s' "\$ISSUE_BODY" > \/tmp\/issue-body\.txt/);
   });
 
-  it('guards validation, the problem comment and the confirmation append all on the marker not already being present', () => {
+  it('guards validation, the problem comment and the confirmation append all on confirm-state, not the marker alone', () => {
     for (const stepName of [
       '- name: Validate the submission',
       '- name: Post problem comment',
@@ -82,10 +89,65 @@ describe('submission-intake.yml', () => {
       expect(idx, `${stepName} should exist`).toBeGreaterThan(-1);
       const nextStepIdx = yaml.indexOf('\n      - name:', idx + stepName.length);
       const step = yaml.slice(idx, nextStepIdx === -1 ? undefined : nextStepIdx);
-      expect(step, `${stepName} should guard on already_confirmed == 'false'`).toMatch(
-        /steps\.marker\.outputs\.already_confirmed == 'false'/,
-      );
+      expect(
+        step,
+        `${stepName} should guard on confirm-state's already_confirmed == 'false'`,
+      ).toMatch(/steps\.confirm-state\.outputs\.already_confirmed == 'false'/);
+      // Never the raw body-marker check alone -- that's exactly the forgeable shortcut this fix
+      // removes (see tools/lib/submission/confirm.ts, "SECURITY").
+      expect(step).not.toMatch(/steps\.marker\.outputs\.already_confirmed/);
     }
+  });
+
+  it('checks for a bot-authored confirmation comment before trusting the body marker, and never treats the body marker alone as already-confirmed', () => {
+    // The "Check for a bot confirmation comment" step only runs once a body marker was found, and
+    // queries the issue's own comments (via gh api) for one authored by github-actions[bot] --
+    // not anything read out of the submitter-controlled body.
+    const botCommentStep = yaml.slice(
+      yaml.indexOf('- name: Check for a bot confirmation comment'),
+      yaml.indexOf('- name: Determine confirmation state'),
+    );
+    expect(botCommentStep.length).toBeGreaterThan(0);
+    expect(botCommentStep).toMatch(/steps\.marker\.outputs\.marker_in_body == 'true'/);
+    expect(botCommentStep).toMatch(/github\.actions\[bot\]|github-actions\[bot\]/);
+    expect(botCommentStep).toContain('gh api');
+    expect(botCommentStep).toContain(CONFIRM_POSTED_MARKER);
+
+    // "Determine confirmation state" is the only step allowed to set already_confirmed=true, and
+    // it requires BOTH the body marker AND the bot-comment check, not the marker alone.
+    const confirmStateStep = yaml.slice(
+      yaml.indexOf('- name: Determine confirmation state'),
+      yaml.indexOf('- name: Post invalid confirmation comment'),
+    );
+    expect(confirmStateStep).toMatch(
+      /MARKER_IN_BODY[\s\S]*?steps\.marker\.outputs\.marker_in_body/,
+    );
+    expect(confirmStateStep).toMatch(
+      /BOT_CONFIRMED[\s\S]*?steps\.bot-comment\.outputs\.bot_confirmed/,
+    );
+    expect(confirmStateStep).toMatch(
+      /"\$MARKER_IN_BODY" = "true" ] && \[ "\$BOT_CONFIRMED" = "true"/,
+    );
+
+    // A marker with no matching bot comment is flagged, not silently trusted.
+    const invalidStep = yaml.slice(
+      yaml.indexOf('- name: Post invalid confirmation comment'),
+      yaml.indexOf('- name: Validate the submission'),
+    );
+    expect(invalidStep).toMatch(/steps\.confirm-state\.outputs\.forged == 'true'/);
+  });
+
+  it('re-fetches the current issue body before appending, instead of trusting the event payload snapshot', () => {
+    const appendStep = yaml.slice(
+      yaml.indexOf('- name: Append the confirmation checkbox'),
+      yaml.indexOf('- name: Post confirmation instructions comment'),
+    );
+    expect(appendStep).toMatch(/gh issue view "\$ISSUE_NUMBER" --json body --jq '\.body'/);
+  });
+
+  it('posts the bot-only marker in the confirmation instructions comment so later runs can detect a genuine confirmation', () => {
+    const announceStep = yaml.slice(yaml.indexOf('- name: Post confirmation instructions comment'));
+    expect(announceStep).toContain(CONFIRM_POSTED_MARKER);
   });
 
   it('only posts a problem comment when validation found problems, and only appends/announces the confirmation when validation was OK', () => {
