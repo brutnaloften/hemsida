@@ -97,6 +97,14 @@ const PIPELINE_FILES = [
   },
   { file: resolve(toolsRoot, 'process-submission.ts'), label: 'tools/process-submission.ts' },
   { file: resolve(toolsRoot, 'write-reasoning.ts'), label: 'tools/write-reasoning.ts' },
+  // tools/lib/write-reasoning.ts (the LIBRARY module, distinct from the tools/write-reasoning.ts
+  // CLI above) was missing from this list entirely (review on hemsida-nfdp round 3, minor
+  // finding #4) -- it holds both `buildReasoningPrompt` and the reasoning judge factory that
+  // threads a caller-supplied `env` through to `assertCiApiBilling`.
+  {
+    file: resolve(toolsRoot, 'lib', 'write-reasoning.ts'),
+    label: 'tools/lib/write-reasoning.ts',
+  },
   { file: resolve(toolsRoot, 'review-data-pr.ts'), label: 'tools/review-data-pr.ts' },
 ];
 

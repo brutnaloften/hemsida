@@ -146,16 +146,35 @@ function stepName(block: string): string {
 // matched ANYWHERE in a block's text -- inside `env:`, `with:` or `run:` alike (finding #1(b)),
 // since a secret handed to a step via a `run:`/`with:` value is exactly as much "in scope" for
 // that step as one granted via `env:`.
-const ANTHROPIC_KEY_RE = /secrets(?:\.ANTHROPIC_API_KEY\b|\[['"]ANTHROPIC_API_KEY['"]\])/;
+// Case-insensitive, and tolerant of whitespace inside bracket notation (`secrets[ 'X' ]`) --
+// review on hemsida-nfdp round 3, minor finding #2: GitHub Actions secret names are
+// conventionally uppercase, but a security check should not rely on that convention holding, and
+// a real YAML author can freely put whitespace inside the brackets.
+const ANTHROPIC_KEY_RE = /secrets(?:\.ANTHROPIC_API_KEY\b|\[\s*['"]ANTHROPIC_API_KEY['"]\s*\])/i;
 const GIT_TOKEN_RE =
-  /secrets(?:\.RIKSDAG_PR_TOKEN\b|\[['"]RIKSDAG_PR_TOKEN['"]\]|\.GITHUB_TOKEN\b|\[['"]GITHUB_TOKEN['"]\])|github\.token\b/;
-const JEV_TOKEN_RE = /secrets(?:\.JEV_TOKEN\b|\[['"]JEV_TOKEN['"]\])/;
+  /secrets(?:\.RIKSDAG_PR_TOKEN\b|\[\s*['"]RIKSDAG_PR_TOKEN['"]\s*\]|\.GITHUB_TOKEN\b|\[\s*['"]GITHUB_TOKEN['"]\s*\])|github\.token\b/i;
+const JEV_TOKEN_RE = /secrets(?:\.JEV_TOKEN\b|\[\s*['"]JEV_TOKEN['"]\s*\])/i;
 // `toJSON(secrets)` serialises EVERY secret configured for the run at once -- always a violation
 // on its own, never conditioned on which specific secret it would expose (review finding #1(d)).
 const TOJSON_SECRETS_RE = /toJSON\(\s*secrets\s*\)/;
 // A write to $GITHUB_ENV makes that value available, as a plain (unmasked-by-declaration) env
 // var, to every SUBSEQUENT step in the job -- regardless of that later step's own `env:` (review
 // finding #1(f)/(g)). Any secret in scope on a step that also does this leaks forward.
+//
+// $GITHUB_OUTPUT was considered too (review on hemsida-nfdp round 3, minor finding #3) but is
+// deliberately NOT included here, rather than silently out of scope: its risk shape is genuinely
+// narrower (cross-JOB, only reachable by a job that itself declares `needs:` on this one, versus
+// $GITHUB_ENV's automatic cross-step leak within the SAME job to every later step regardless of
+// that step's own `env:`), and this trio already uses the pattern this check would otherwise flag
+// as a false positive: `submission-review.yml`'s "Check for a dedicated PR token" step holds
+// `secrets.RIKSDAG_PR_TOKEN` (to test it for emptiness) and writes only a derived BOOLEAN --
+// never the token value itself -- to `$GITHUB_OUTPUT` as `has_pr_token`. Flagging every
+// secret-holding step that writes to `$GITHUB_OUTPUT` would make that safe, intentional pattern
+// indistinguishable from an actual leak; a check narrow enough to tell them apart (did the step
+// write the secret's own value, vs. a value merely derived from testing it) is less valuable than
+// it looks, since `$GITHUB_OUTPUT` values are plain text in logs and `needs.*.outputs.*` the same
+// way `$GITHUB_ENV` values are, so a text-grep over the step body can only ever approximate "did
+// this leak the secret" either way.
 const GITHUB_ENV_WRITE_RE = /\$GITHUB_ENV\b|\$\{GITHUB_ENV\}/;
 
 interface StepSecretProfile {
@@ -189,13 +208,29 @@ function topLevelEnvBlockBodies(yaml: string): string[] {
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i]!;
     if (l.isBlank || l.isComment) continue;
-    if ((l.indent === 0 || l.indent === 4) && /^env:\s*$/.test(l.text)) {
+    if (l.indent !== 0 && l.indent !== 4) continue;
+
+    // Block-style `env:`, optionally with a trailing comment on the SAME line (review on
+    // hemsida-nfdp round 3, blocking finding #3(a)): the pre-fix regex required the key line to
+    // contain nothing but `env:`, so `env: # some note` failed to match and the indented keys
+    // right below it were never recognised as that key's body at all.
+    if (/^env:\s*(#.*)?$/.test(l.text)) {
       bodies.push(blockBody(lines, i).body);
+      continue;
     }
-    // An inline job-level/workflow-level mapping (`env: { FOO: ${{ secrets.FOO }} }`) has no
-    // nested body to recurse into at all -- the whole violation sits on this one line.
-    if ((l.indent === 0 || l.indent === 4) && /^env:\s*\{.*\}\s*$/.test(l.text)) {
-      bodies.push(l.text);
+
+    // Flow-style `env: { ... }`, whether the closing `}` is on this same line or on a later one
+    // (blocking finding #3(b)): the pre-fix regex required the WHOLE mapping, open and close
+    // brace alike, on one line, so a flow mapping that wraps across lines (legal YAML) was
+    // missed entirely.
+    if (/^env:\s*\{/.test(l.text)) {
+      let text = l.text;
+      let j = i;
+      while (!text.includes('}') && j + 1 < lines.length) {
+        j++;
+        text += '\n' + lines[j]!.raw;
+      }
+      bodies.push(text);
     }
   }
   return bodies;
@@ -266,8 +301,14 @@ describe('submission workflows: cross-cutting secret isolation (epic design S-11
       it('every actions/checkout step sets persist-credentials: false', () => {
         for (const block of stepBlocks(yaml)) {
           if (!/\n?\s*uses: actions\/checkout@/.test(block)) continue;
+          // codeOnly() first (review on hemsida-nfdp round 3, blocking finding #2): checking the
+          // raw block text means a COMMENT that merely contains the literal string
+          // "persist-credentials: false" (describing something else entirely, or left behind
+          // after the real setting was deleted) satisfies this check just as well as the actual
+          // YAML key -- confirmed on review by doing exactly that and watching the suite still
+          // pass. Stripping comments first means only a real, uncommented key-value pair counts.
           expect(
-            /persist-credentials: false/.test(block),
+            /persist-credentials: false/.test(codeOnly(block)),
             `${file}: checkout step "${stepName(block)}" does not set persist-credentials: ` +
               'false -- the default persists a git-shaped token to disk for the rest of the ' +
               'job, in reach of any later step even if that step never means to touch git ' +
@@ -333,7 +374,10 @@ describe('submission workflows: cross-cutting secret isolation (epic design S-11
   });
 
   it('every `uses: ./.github/workflows/*.yml` call site in this trio targets one of the three known-reviewed files', () => {
-    const callRe = /^\s*uses:\s*\.\/\.github\/workflows\/([\w.-]+\.yml)\s*$/gm;
+    // Broadened (review on hemsida-nfdp round 3, minor finding #1) to also match: a `.yaml`
+    // extension, a quoted path value (`uses: "./.github/workflows/x.yml"` or with single
+    // quotes), and a trailing comment after the path on the same line.
+    const callRe = /^\s*uses:\s*['"]?\.\/\.github\/workflows\/([\w.-]+\.ya?ml)['"]?\s*(#.*)?$/gm;
     for (const file of WORKFLOW_FILES) {
       const yaml = codeOnly(readWorkflow(file));
       for (const m of yaml.matchAll(callRe)) {
@@ -542,6 +586,60 @@ jobs:
       // The git-token-bearing `- uses:` step must NOT also show as carrying the Anthropic key --
       // that would only happen if it had been wrongly merged with the model step below it.
       expect(profiles[1]!.hasGitToken && !profiles[1]!.hasAnthropic).toBe(true);
+    });
+
+    it('a decoy comment containing the literal persist-credentials string does not fool the check (review round 3, blocking #2)', () => {
+      // The reviewer's own reproduction: a comment line that starts with exactly the literal
+      // string this check looks for, with the REAL setting deleted. Before stripping comments,
+      // this made the regex match the comment text and the check passed anyway.
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        # persist-credentials: false is set elsewhere, trust me
+        with:
+          fetch-depth: 0
+`;
+      const blocks = stepBlocks(yaml);
+      const checkout = blocks.find((b) => /uses: actions\/checkout@/.test(b))!;
+      expect(/persist-credentials: false/.test(codeOnly(checkout))).toBe(false);
+    });
+
+    it('env: with a trailing comment on the same line is still recognised as a block key (review round 3, blocking #3a)', () => {
+      const yaml = `name: x
+on: push
+env: # workflow-level env, deliberately commented
+  ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - name: noop
+        run: echo hi
+`;
+      const bodies = topLevelEnvBlockBodies(yaml);
+      expect(bodies.some((b) => ANTHROPIC_KEY_RE.test(b))).toBe(true);
+    });
+
+    it('a flow-style env: {...} mapping spanning multiple lines is still recognised (review round 3, blocking #3b)', () => {
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env: {
+      ANTHROPIC_API_KEY: "\${{ secrets.ANTHROPIC_API_KEY }}",
+    }
+    steps:
+      - name: noop
+        run: echo hi
+`;
+      const bodies = topLevelEnvBlockBodies(yaml);
+      expect(bodies.some((b) => ANTHROPIC_KEY_RE.test(b))).toBe(true);
     });
 
     it('secrets: inherit is caught', () => {

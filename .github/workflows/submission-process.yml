@@ -647,12 +647,15 @@ jobs:
   trigger_review:
     needs: process
     if: needs.process.outputs.pr_number != ''
-    # Same environment as `process` above and as `submission-review.yml`'s own `review` job:
-    # `ANTHROPIC_API_KEY` is an ENVIRONMENT secret (not repo-level), and the explicit
-    # `secrets: { ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} }` mapping below is
-    # evaluated in THIS job's own context before the call -- without declaring the same
-    # environment here, that expression would resolve to empty and silently pass no key through.
-    environment: pipeline
+    # No `environment:` here (review on hemsida-nfdp round 3, blocking finding #1): a job whose
+    # body is only `uses:`/`with:`/`secrets:` (a reusable-workflow call) cannot also declare
+    # `environment:` -- GitHub rejects the whole workflow file if it does (confirmed by a real
+    # push-triggered run failing with "Unexpected value 'uses'... Required property is missing:
+    # runs-on"). The CALLED workflow's own `review` job already declares `environment: pipeline`
+    # itself and reads the environment-scoped `ANTHROPIC_API_KEY` there when it runs; the caller
+    # does not need and cannot use `environment:` to pass it through. The explicit, named
+    # `secrets:` mapping below (see blocking finding #2 from the prior round, further up this
+    # file) is all that's needed to hand the two named secrets to the callee.
     uses: ./.github/workflows/submission-review.yml
     with:
       pr_number: ${{ needs.process.outputs.pr_number }}

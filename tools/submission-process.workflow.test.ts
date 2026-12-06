@@ -293,11 +293,14 @@ describe('submission-process.yml', () => {
     // `tools/submission-secrets.workflow.test.ts` bans `secrets: inherit` outright across this
     // trio. This does not violate step-level least-privilege (epic design S-11):
     // submission-review.yml itself still grants each secret only to the specific steps that need
-    // it, never at job level. `ANTHROPIC_API_KEY` is an environment secret, so the job also
-    // declares the same `environment: pipeline` as `process` above -- otherwise the
-    // `${{ secrets.ANTHROPIC_API_KEY }}` expression below would resolve to empty before the call.
+    // it, never at job level. The job does NOT declare `environment: pipeline` itself (review
+    // round 3, blocking finding #1): GitHub rejects `environment:` on a job whose body is only a
+    // reusable-workflow call (`uses:`/`with:`/`secrets:`), and the CALLED workflow's own `review`
+    // job already declares that environment and reads the environment-scoped
+    // `ANTHROPIC_API_KEY` there when it runs -- the caller doesn't need it to pass the value
+    // through.
     expect(triggerJob).not.toMatch(/secrets:\s*inherit/);
-    expect(triggerJob).toContain('environment: pipeline');
+    expect(triggerJob).not.toMatch(/^\s*environment:/m);
     expect(triggerJob).toMatch(
       /secrets:\s*\n\s*ANTHROPIC_API_KEY:\s*\$\{\{\s*secrets\.ANTHROPIC_API_KEY\s*\}\}/,
     );
