@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { promiseSchema, type Source } from '../../../src/schema/promise.ts';
 import { rejectedCandidateSchema } from '../../../src/schema/rejected.ts';
+import { normalizeText } from '../manifesto-extract.ts';
 import { createBudget } from '../run-budget.ts';
 import {
   buildPromiseDraftSystemPrompt,
@@ -22,6 +23,7 @@ import {
   promiseDraftIdPrefix,
   REJECTED_NEW_PROMISE_SENTINEL,
   rejectedQuoteKey,
+  titleSlugOrFallback,
 } from './promise-draft.ts';
 
 const LONG_QUOTE =
@@ -72,6 +74,22 @@ describe('locateQuote', () => {
     if (!result.ok) expect(result.reasonSv).toMatch(/tecken/);
   });
 
+  it('rejects a quote at exactly 39 collapsed characters (one under MIN_QUOTE_LENGTH)', () => {
+    const quote39 = 'x'.repeat(39);
+    expect(quote39.length).toBe(39);
+    const pages = pagesWith(quote39, 1);
+    const result = locateQuote(pages, quote39);
+    expect(result.ok).toBe(false);
+  });
+
+  it('accepts a quote at exactly 40 collapsed characters (the MIN_QUOTE_LENGTH boundary)', () => {
+    const quote40 = 'Vi kommer att bygga fyrtio tecken totalt';
+    expect(quote40.length).toBe(40);
+    const pages = pagesWith(quote40, 1);
+    const result = locateQuote(pages, quote40);
+    expect(result.ok).toBe(true);
+  });
+
   it('rejects a paraphrase that never appears verbatim', () => {
     const pages = pagesWith(LONG_QUOTE, 1);
     const paraphrase =
@@ -91,6 +109,10 @@ describe('locateQuote', () => {
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.match.quote.includes('  ')).toBe(false);
+      // Equality, not just "no double space": the stored quote is exactly the source's own
+      // (whitespace-collapsed) text, never the submitter's raw (double-spaced) string.
+      expect(result.match.quote).toBe(normalizeText(sourceQuote));
+      expect(result.match.quote).not.toBe(submitted);
     }
   });
 
@@ -162,6 +184,20 @@ describe('promiseDraftIdPrefix / deriveDraftId', () => {
   it('adds a numeric suffix on collision', () => {
     const taken = new Set(['val2022-m-bygg-bostader']);
     expect(deriveDraftId('val2022-m', 'bygg-bostader', taken)).toBe('val2022-m-bygg-bostader-2');
+  });
+});
+
+describe('titleSlugOrFallback', () => {
+  it('slugifies a normal title', () => {
+    expect(titleSlugOrFallback('Bygg fler bostäder')).toBe('bygg-fler-bostader');
+  });
+
+  it('falls back to a non-empty deterministic slug for a title with no letters or digits', () => {
+    const slug = titleSlugOrFallback('!!! — ???');
+    expect(slug.length).toBeGreaterThan(0);
+    expect(slug).toMatch(/^[a-z0-9-]+$/);
+    // Deterministic: the same title always derives the same fallback slug.
+    expect(titleSlugOrFallback('!!! — ???')).toBe(slug);
   });
 });
 
@@ -237,10 +273,22 @@ describe('draftNewPromise', () => {
     }
   });
 
-  it('rejects when the party is not among the source parties', async () => {
-    const outcome = await draftNewPromise(baseInput({ party: 'S' }), deps());
+  it('rejects when the party is not among the source parties, with no judge call', async () => {
+    let called = false;
+    const spyJudge = {
+      kind: 'fake',
+      judge: async (i: Parameters<ReturnType<typeof createFakePromiseDraftJudge>['judge']>[0]) => {
+        called = true;
+        return createFakePromiseDraftJudge().judge(i);
+      },
+    };
+    const outcome = await draftNewPromise(baseInput({ party: 'S' }), {
+      ...deps(),
+      judge: spyJudge,
+    });
     expect(outcome.kind).toBe('rejected');
     if (outcome.kind === 'rejected') expect(outcome.reason_sv).toMatch(/parti/i);
+    expect(called).toBe(false);
   });
 
   it('rejects a quote that does not locate, with no judge call', async () => {
@@ -305,7 +353,7 @@ describe('draftNewPromise', () => {
     expect(called).toBe(false);
   });
 
-  it('rejects cleanly on a pre-send estimate above the remaining budget, with no judge call', async () => {
+  it('aborts cleanly with a distinct budget_exceeded kind (not rejected) on a pre-send estimate above the remaining budget, with no judge call', async () => {
     let called = false;
     const spyJudge = {
       kind: 'fake',
@@ -316,8 +364,10 @@ describe('draftNewPromise', () => {
     };
     const tinyBudgetDeps = { ...deps(0.0000001) };
     const outcome = await draftNewPromise(baseInput(), { ...tinyBudgetDeps, judge: spyJudge });
-    expect(outcome.kind).toBe('rejected');
-    if (outcome.kind === 'rejected') expect(outcome.reason_en).toMatch(/budget/);
+    expect(outcome.kind).toBe('budget_exceeded');
+    if (outcome.kind === 'budget_exceeded') {
+      expect(outcome.estimated_usd).toBeGreaterThan(outcome.remaining_usd);
+    }
     expect(called).toBe(false);
   });
 

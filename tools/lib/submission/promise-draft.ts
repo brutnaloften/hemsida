@@ -128,7 +128,15 @@ export function locateQuote(pages: readonly string[], quote: string): LocateQuot
 // ---- pre-checks (S-9) ----
 
 /** Normalised-compare a quote against every existing promise's `source.quote` in the (caller-
- * filtered-to-term) list. Returns the matching promise's id, or undefined. */
+ * filtered-to-term) list. Returns the matching promise's id, or undefined.
+ *
+ * Known limitation: this (and `findRejectedQuote` below, via `rejectedQuoteKey`'s hash of the
+ * same normalised string) requires an EXACT match after normalisation. A quote that is a slightly
+ * longer or shorter selection of the same passage -- one extra sentence, a dropped leading word --
+ * normalises to a different string and so slips past both checks, even though it is substantively
+ * the same already-known-or-rejected passage. Not fixed here; whichever bead first writes
+ * sentinel rows for rejected quotes in earnest should document this convention/limitation in
+ * `docs/data-model.md`. */
 export function findDuplicateSourceQuote(
   existingPromises: readonly { id: string; source: { quote?: string } }[],
   quote: string,
@@ -185,6 +193,16 @@ export function promiseDraftIdPrefix(
   return `${source.id}-${party.toLowerCase()}`;
 }
 
+/** `slugify(title)`, but never empty: a title with no letters or digits (e.g. all punctuation/
+ * emoji) would otherwise slugify to `''`, producing an id ending `-<prefix>-` that fails
+ * `promiseSchema.parse`'s id regex. Falls back to a short deterministic hash of the raw title so
+ * the id is always a valid, non-empty slug component. */
+export function titleSlugOrFallback(title: string): string {
+  const slug = slugify(title);
+  if (slug) return slug;
+  return `lofte-${createHash('sha256').update(title).digest('hex').slice(0, 8)}`;
+}
+
 /** Appends a numeric suffix until the id is free, same dedup rule `toManifestoEntry` uses. */
 export function deriveDraftId(
   prefix: string,
@@ -202,7 +220,9 @@ export interface BuildDraftedRecordOptions {
   party: Party;
   source: Pick<Source, 'id' | 'kind' | 'parties' | 'date'>;
   page: number;
-  /** The LOCATED source substring (`LocateQuoteMatch.quote`), never the submitter's pasted text. */
+  /** The LOCATED, normalised source substring (`LocateQuoteMatch.quote` -- curly quotes/dashes
+   * etc. normalised by `normalizeText`, not necessarily byte-identical to the source's raw text),
+   * never the submitter's pasted text. */
   quote: string;
   term: string;
   existingIds: ReadonlySet<string>;
@@ -217,7 +237,7 @@ export interface BuildDraftedRecordOptions {
 export function buildDraftedRecord(opts: BuildDraftedRecordOptions): PromiseRecord {
   const { judgement, party, source, page, quote, term, existingIds, verdictDate } = opts;
   const prefix = promiseDraftIdPrefix(source, party);
-  const id = deriveDraftId(prefix, slugify(judgement.title), existingIds);
+  const id = deriveDraftId(prefix, titleSlugOrFallback(judgement.title), existingIds);
   const verdict: Verdict = { value: 'unassessed', reasoning: '', date: verdictDate, history: [] };
   return promiseSchema.parse({
     id,
@@ -293,7 +313,12 @@ export interface DraftNewPromiseInput {
 
 export type DraftNewPromiseOutcome =
   | { kind: 'drafted'; record: PromiseRecord; cost_usd?: number; otherPages: readonly number[] }
-  | { kind: 'rejected'; reason_en: string; reason_sv: string; cost_usd?: number };
+  | { kind: 'rejected'; reason_en: string; reason_sv: string; cost_usd?: number }
+  /** Budget exhausted before the drafter judge was ever called: a clean abort, never attempted,
+   * distinct from `rejected` (naming matches evidence-draft.ts's own `budget_exceeded`, hemsida-
+   * fngu.5). The hemsida-fngu.8 orchestrator must not treat this as a reviewed rejection -- it
+   * should not close the submission issue or write a `rejected-candidates.json` entry for it. */
+  | { kind: 'budget_exceeded'; estimated_usd: number; remaining_usd: number };
 
 export interface DraftNewPromiseDeps {
   judge: PromiseDraftJudge;
@@ -372,11 +397,7 @@ export async function draftNewPromise(
   const estimate = deps.estimateCostUsd(deps.systemPrompt, context);
   const remaining = deps.budget.remaining();
   if (estimate > remaining) {
-    return {
-      kind: 'rejected',
-      reason_en: `estimated cost $${estimate.toFixed(4)} exceeds the remaining budget $${remaining.toFixed(4)}`,
-      reason_sv: 'Det här förslaget är för dyrt att behandla just nu. Försök igen senare.',
-    };
+    return { kind: 'budget_exceeded', estimated_usd: estimate, remaining_usd: remaining };
   }
 
   let result;

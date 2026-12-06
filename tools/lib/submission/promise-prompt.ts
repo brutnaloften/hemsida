@@ -97,8 +97,6 @@ export function buildPromiseDraftSystemPrompt(fieldRules: string): string {
   ].join('\n\n---\n\n');
 }
 
-export const PARTY_CODES = PARTIES;
-
 /** What the drafter is given about the party and source; never the submitter's own text (S-2). */
 export interface PromiseDraftContext {
   party: (typeof PARTIES)[number];

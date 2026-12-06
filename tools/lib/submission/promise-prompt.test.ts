@@ -1,7 +1,13 @@
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './untrusted.ts';
+import type { Source } from '../../../src/schema/promise.ts';
+import { createBudget } from '../run-budget.ts';
+import {
+  draftNewPromise,
+  estimatePromiseDraftCostUsd,
+  type DraftNewPromiseInput,
+} from './promise-draft.ts';
 import {
   buildPromiseDraftSystemPrompt,
   buildPromiseDraftUserMessage,
@@ -9,6 +15,7 @@ import {
   loadPromiseFieldRules,
   type PromiseDraftContext,
 } from './promise-prompt.ts';
+import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './untrusted.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 
@@ -91,13 +98,97 @@ describe('buildPromiseDraftUserMessage', () => {
     expect(msg).toContain('Föregående sidas text.');
     expect(msg).toContain('<untrusted label="valmanifest-2022-m sida 4">');
   });
+});
 
-  it('never includes any submitter free text (there is none in the context type at all)', () => {
-    const msg = buildPromiseDraftUserMessage(context);
-    // Sanity: the context object itself cannot carry submitter notes/quote (S-2) -- this test
-    // documents the invariant by construction rather than searching for a specific string.
-    expect(Object.keys(context)).not.toContain('notes');
-    expect(Object.keys(context)).not.toContain('submittedQuote');
-    expect(msg).not.toContain('notes');
+describe('draftNewPromise (S-2: the submitter text never reaches the prompt)', () => {
+  const SOURCE: Pick<Source, 'id' | 'title' | 'kind' | 'parties' | 'date'> = {
+    id: 'valmanifest-2022-m',
+    title: 'M:s valmanifest 2022',
+    kind: 'manifesto',
+    parties: ['M'],
+    date: '2022-08-01',
+  };
+
+  // The source's OWN text uses a plain straight quote and single spacing.
+  const SOURCE_QUOTE =
+    'Vi lovar att "bygga fler bostäder i hela landet" under hela mandatperioden framöver.';
+  // The submitter pastes the SAME passage, but typed with curly quote marks and extra inner
+  // spacing -- a realistic copy-paste variant, not a different passage. `locateQuote` still finds
+  // it (quoteMatchKind normalises both), but the raw string below must never reach the judge.
+  const SUBMITTED_QUOTE =
+    'Vi lovar att “bygga  fler bostäder i hela landet” under hela mandatperioden framöver.';
+
+  function pages(): string[] {
+    return ['Sida ett, inget intressant här.', `Inledande text. ${SOURCE_QUOTE} Avslutande text.`];
+  }
+
+  const FIELD_RULES = loadPromiseFieldRules(root);
+  const SYSTEM_PROMPT = buildPromiseDraftSystemPrompt(FIELD_RULES);
+
+  it('passes the judge exactly the expected context keys and never the raw submitted string', async () => {
+    let capturedInstructions: string | undefined;
+    let capturedContext: PromiseDraftContext | undefined;
+    const spyJudge = {
+      kind: 'fake',
+      judge: async (i: { instructions: string; context: PromiseDraftContext }) => {
+        capturedInstructions = i.instructions;
+        capturedContext = i.context;
+        return {
+          output: {
+            title: 'Bygg fler bostäder',
+            description: 'Partiet vill bygga fler bostäder i hela landet.',
+            type: 'other_action' as const,
+            area: 'Bostäder och samhällsbyggnad' as const,
+            committee: 'CU' as const,
+            keywords: ['bostäder'],
+            quote_confirms_position: true,
+            confidence: 'high' as const,
+            reason_en: 'clear commitment',
+          },
+          tokens: 10,
+        };
+      },
+    };
+
+    const input: DraftNewPromiseInput = {
+      party: 'M',
+      source: SOURCE,
+      pages: pages(),
+      submittedQuote: SUBMITTED_QUOTE,
+      term: '2022-2026',
+      existingPromises: [],
+      rejectedCandidates: [],
+      existingIds: new Set(),
+      verdictDate: '2026-12-06',
+    };
+    const deps = {
+      judge: spyJudge,
+      systemPrompt: SYSTEM_PROMPT,
+      estimateCostUsd: (sp: string, ctx: PromiseDraftContext) =>
+        estimatePromiseDraftCostUsd(sp, ctx, 'claude-sonnet-5-5'),
+      budget: createBudget(5),
+    };
+
+    const outcome = await draftNewPromise(input, deps);
+    expect(outcome.kind).toBe('drafted');
+    expect(capturedContext).toBeDefined();
+
+    // Exactly the expected keys: party, source metadata, page, page text, neighbour page --
+    // nothing else, and certainly no submitter-text field.
+    expect(Object.keys(capturedContext!).sort()).toEqual(
+      ['neighbour', 'page', 'pageText', 'party', 'source'].sort(),
+    );
+    expect(Object.keys(capturedContext!.source).sort()).toEqual(
+      ['date', 'id', 'kind', 'title'].sort(),
+    );
+
+    const userMessage = buildPromiseDraftUserMessage(capturedContext!);
+    // The distinguishing spacing/quote-mark variant must never appear anywhere sent to the judge.
+    expect(capturedInstructions).not.toContain(SUBMITTED_QUOTE);
+    expect(userMessage).not.toContain(SUBMITTED_QUOTE);
+    expect(userMessage).not.toContain('“');
+    expect(userMessage).not.toContain('  ');
+    // Only the source's own clean text appears.
+    expect(userMessage).toContain(SOURCE_QUOTE);
   });
 });

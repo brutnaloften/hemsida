@@ -22,6 +22,12 @@ export const UNTRUSTED_DATA_RULE =
  * submission judge has no tool access and no credentials in the first place (every call is
  * structured-output-only, S-11(e)); this sentence exists so the model also actively refuses to try,
  * rather than silently complying with something an untrusted block asks of it.
+ *
+ * TODO(PR #363 review): this is a DUPLICATE of the same constant independently added by the
+ * parallel PR #362 (hemsida-fngu.5), with different wording. #362 merges first; the orchestrator
+ * will reconcile the two on rebase. Left as-is rather than removed here because this PR's own
+ * code (`promise-prompt.ts`) depends on the constant's value, not just its name, and removing it
+ * now would break this PR's own build/tests before the rebase can happen.
  */
 export const NO_CREDENTIALS_RULE =
   'You have no tool access and no credentials: you cannot read files, run commands, reach the ' +

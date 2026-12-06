@@ -1,10 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-import {
-  createStructuredJudgeFactory,
-  StructuredJudgeError,
-  type StructuredJudgeInput,
-} from './structured-judge.ts';
+import type { StructuredJudgeInput } from './structured-judge.ts';
+
+// Mocked BEFORE the module under test is imported, so `createClaudeJudge`'s `query(...)` call
+// resolves to this stub instead of starting a real Claude Agent SDK session (same reason other
+// judges in this repo are tested through their own parse functions, not a real `query()` call: no
+// network, no subscription login needed in CI).
+const queryMock = vi.fn();
+vi.mock('@anthropic-ai/claude-agent-sdk', () => ({ query: queryMock }));
+
+const { createStructuredJudgeFactory, StructuredJudgeError } =
+  await import('./structured-judge.ts');
 
 // A tiny test judge shape (title + confidence), mirroring the conventions of
 // tools/lib/data-review/judge.ts's FileJudge tests but kept generic-independent of any real
@@ -54,6 +60,34 @@ describe('createFakeJudge', () => {
     expect(res.output).toEqual({ title: 'fake: hello', confidence: 'high' });
     expect(res.tokens).toBeGreaterThan(0);
     expect(res.cost_usd).toBeUndefined();
+  });
+});
+
+describe('createClaudeJudge', () => {
+  it('calls query() with tools: [], maxTurns: 1 and settingSources: [] -- no agentic loop (epic S-11(e))', async () => {
+    queryMock.mockReset();
+    async function* fakeResultStream() {
+      yield {
+        type: 'result',
+        subtype: 'success',
+        is_error: false,
+        structured_output: { title: 'x', confidence: 'high' },
+        modelUsage: {},
+        usage: { input_tokens: 10, output_tokens: 5 },
+      };
+    }
+    queryMock.mockReturnValue(fakeResultStream());
+
+    const factory = makeFactory();
+    const judge = factory.createClaudeJudge('claude-opus-5-5');
+    const res = await judge.judge(input());
+
+    expect(queryMock).toHaveBeenCalledTimes(1);
+    const call = queryMock.mock.calls[0]?.[0] as { options: Record<string, unknown> };
+    expect(call.options.tools).toEqual([]);
+    expect(call.options.maxTurns).toBe(1);
+    expect(call.options.settingSources).toEqual([]);
+    expect(res.output).toEqual({ title: 'x', confidence: 'high' });
   });
 });
 
