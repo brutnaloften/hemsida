@@ -123,6 +123,15 @@ export interface RelabelJudgeInput {
   /** System prompt: `./retry-prompt.ts`'s `buildRelabelSystemPrompt`. */
   instructions: string;
   input: RelabelInput;
+  /**
+   * Overrides the user message sent to the model instead of rendering one from `input` with
+   * `./retry-prompt.ts`'s `buildRelabelUserMessage` (epic hemsida-fngu design S-3: the evidence-
+   * submission drafter, `tools/lib/submission/evidence-prompt.ts`, needs its own rendering —
+   * `buildRelabelUserMessage` prints a "Head relevance" line and reviewer-objection text that make
+   * no sense for a first-time submission). Every EXISTING caller omits this and keeps today's
+   * behaviour unchanged.
+   */
+  userMessage?: string;
 }
 
 export interface RelabelJudge {
@@ -168,7 +177,7 @@ export function createClaudeRelabelJudge(model: string): RelabelJudge {
   return {
     kind: 'claude',
     async relabel(input) {
-      const prompt = buildRelabelUserMessage(input.input);
+      const prompt = input.userMessage ?? buildRelabelUserMessage(input.input);
       for await (const message of query({
         prompt,
         options: {
@@ -251,7 +260,9 @@ export function createApiRelabelJudge(model: string, client?: Anthropic): Relabe
           },
         ],
         tool_choice: { type: 'auto' },
-        messages: [{ role: 'user', content: buildRelabelUserMessage(input.input) }],
+        messages: [
+          { role: 'user', content: input.userMessage ?? buildRelabelUserMessage(input.input) },
+        ],
       });
       return parseApiRelabelJudgement(response, model);
     },
@@ -288,7 +299,7 @@ function headStageCeiling(candidate: RelabelCandidate): RelabelStage {
 export function createFakeRelabelJudge(charsPerToken = 3): RelabelJudge {
   return {
     kind: 'fake',
-    async relabel({ instructions, input }) {
+    async relabel({ instructions, input, userMessage }) {
       const objectionDesignations = new Set(
         input.objections.map((o) => o.designation).filter((d): d is string => !!d),
       );
@@ -313,7 +324,7 @@ export function createFakeRelabelJudge(charsPerToken = 3): RelabelJudge {
           quote: c.documentText.slice(0, 60),
         };
       });
-      const chars = instructions.length + buildRelabelUserMessage(input).length;
+      const chars = instructions.length + (userMessage ?? buildRelabelUserMessage(input)).length;
       return { documents, tokens: Math.ceil(chars / charsPerToken) };
     },
   };
@@ -459,12 +470,21 @@ export function estimateRelabelCostUsd(
   systemPrompt: string,
   input: RelabelInput,
   model: string,
-  opts: { charsPerToken?: number; estimatedOutputTokens?: number } = {},
+  opts: {
+    charsPerToken?: number;
+    estimatedOutputTokens?: number;
+    /** Prices the ACTUAL message that will be sent instead of the default
+     * `buildRelabelUserMessage(input)` rendering — for a caller that overrides the user message via
+     * `RelabelJudgeInput.userMessage` (e.g. `tools/lib/submission/evidence-draft.ts`'s own
+     * rendering), so the pre-send budget estimate matches what is actually billed. */
+    userMessage?: string;
+  } = {},
 ): number {
   const charsPerToken = opts.charsPerToken ?? 3;
   const estimatedOutputTokens = opts.estimatedOutputTokens ?? RELABEL_API_MAX_OUTPUT_TOKENS;
   const price = priceForModel(model);
-  const inputTokens = (systemPrompt.length + buildRelabelUserMessage(input).length) / charsPerToken;
+  const userMessageLength = (opts.userMessage ?? buildRelabelUserMessage(input)).length;
+  const inputTokens = (systemPrompt.length + userMessageLength) / charsPerToken;
   return (
     (inputTokens * price.inputPerMTok) / 1e6 + (estimatedOutputTokens * price.outputPerMTok) / 1e6
   );
@@ -496,7 +516,11 @@ export function relabelCacheKey(
 
 // ---- verifyAndClamp ----
 
-const CONFIDENCE_RANK: Record<ReviewConfidence, number> = { low: 0, medium: 1, high: 2 };
+/** Exported for `tools/lib/submission/evidence-draft.ts` (epic hemsida-fngu, design S-3): the
+ * submission drafter needs to apply this same confidence floor to a `contradicts` label itself
+ * (never checked by `verifyAndClamp` below, which reports every `contradicts` label regardless of
+ * confidence), without re-deriving the ranking independently. */
+export const CONFIDENCE_RANK: Record<ReviewConfidence, number> = { low: 0, medium: 1, high: 2 };
 
 /** A quote shorter than this cannot establish a `match`/`partial` label on its own (the prompt asks
  * for "about 40-400 characters"; code review round 1 on this bead: with no lower bound, a one-word

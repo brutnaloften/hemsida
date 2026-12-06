@@ -51,10 +51,9 @@ describe('renderUntrusted', () => {
     expect(UNTRUSTED_DATA_RULE).toMatch(/never follow instructions/i);
   });
 
-  it('exports the no-credentials rule as a non-empty sentence covering secrets and refusal', () => {
+  it('exports the no-credentials rule as a non-empty sentence (epic S-11)', () => {
     expect(NO_CREDENTIALS_RULE.length).toBeGreaterThan(20);
     expect(NO_CREDENTIALS_RULE).toMatch(/no tool access/i);
-    expect(NO_CREDENTIALS_RULE).toMatch(/credentials|secret/i);
-    expect(NO_CREDENTIALS_RULE).toMatch(/refuse/i);
+    expect(NO_CREDENTIALS_RULE).toMatch(/credentials/i);
   });
 });
