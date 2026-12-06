@@ -495,6 +495,47 @@ describe('process-submission --fake', () => {
     expect(result.stderr).not.toMatch(/at file:|at Object\.|\.ts:\d+:\d+/);
   });
 
+  // Code review #368, blocking finding #2: an `action: 'error'` outcome (an unexpected but
+  // STRUCTURED crash, caught by this tool's own top-level try/catch and reported like any other
+  // outcome) must exit 0, not 1 -- the calling workflow's "post comment"/"read the outcome" steps
+  // are gated on `steps.run_process.outcome == 'success'`, so a non-zero exit here would make the
+  // cost marker and the Swedish error text silently vanish. A malformed `rejected-candidates.json`
+  // (no try/catch around that `JSON.parse` in `./lib/submission/run.ts`'s `loadRejectedCandidates`)
+  // forces a genuine uncaught throw deep inside `processSubmission`, which this tool's own
+  // try/catch turns into a clean `action: 'error'` outcome.
+  it('an unexpected crash inside processSubmission -> action "error", exit 0, outcome/comment files still written', () => {
+    const dir = initScratchRepo();
+    writeManifestoSource(dir);
+    // A malformed `rejected-candidates.json` (no try/catch around that `JSON.parse` in
+    // `./lib/submission/run.ts`'s `loadRejectedCandidates`, which the promise flow calls right
+    // after a successful `resolveSources`) forces a genuine uncaught throw deep inside
+    // `processSubmission`.
+    writeFileSync(resolve(dir, 'src/data/2026-2030/rejected-candidates.json'), 'not valid json');
+    const quote = 'Vi vill genomföra en kraftfull satsning på testpolitiken under mandatperioden.';
+    writeFixtures(dir, { sourcePages: { 'valmanifest-2026-c': [quote] } });
+    const issuePath = writeIssueFile(dir, PROMISE_BODY(quote));
+    const outcomePath = resolve(dir, 'outcome.json');
+    const commentPath = resolve(dir, 'comment.md');
+    const result = runCli([
+      '--issue-file',
+      issuePath,
+      '--fake',
+      '--root',
+      dir,
+      '--outcome-out',
+      outcomePath,
+      '--comment-out',
+      commentPath,
+    ]);
+    expect(result.status).toBe(0);
+    const outcome = JSON.parse(readFileSync(outcomePath, 'utf8'));
+    expect(outcome.action).toBe('error');
+    expect(outcome.error_en).toBeTruthy();
+    const comment = readFileSync(commentPath, 'utf8');
+    expect(comment).not.toContain(outcome.error_en);
+    expect(comment).toMatch(/tekniskt fel/);
+  });
+
   it('--dry-run makes no network call and writes nothing', () => {
     const dir = initScratchRepo();
     writeBasePromise(dir, 'val2026-c-test-promise');

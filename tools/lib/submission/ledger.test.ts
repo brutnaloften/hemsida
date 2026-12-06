@@ -77,6 +77,15 @@ describe('sumRecentCost', () => {
     expect(sumRecentCost(items, NOW)).toBe(0);
   });
 
+  it('sums markers authored under the GraphQL login spelling ("github-actions", no [bot] suffix) -- gh issue/pr list --json comments is GraphQL-backed and reports the bot without the REST suffix', () => {
+    const items: LedgerItemLike[] = [
+      item({
+        comments: [{ authorLogin: 'github-actions', body: '<!-- submission-cost usd=1.5000 -->' }],
+      }),
+    ];
+    expect(sumRecentCost(items, NOW)).toBeCloseTo(1.5);
+  });
+
   it('ignores markers not authored by github-actions[bot] -- a submitter cannot inflate or deflate the ledger', () => {
     const items: LedgerItemLike[] = [
       item({
@@ -199,5 +208,30 @@ describe('findActiveRejection', () => {
   it('ignores a non-matching key', () => {
     const closed = new Date(NOW.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString();
     expect(findActiveRejection([rejectedItem(closed, 'promise=other dok=X')], key, NOW)).toBeNull();
+  });
+
+  it('matches a submission-key marker authored under the GraphQL login spelling ("github-actions", no [bot] suffix)', () => {
+    const closed = new Date(NOW.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString();
+    const graphqlSpelled = item({
+      number: 43,
+      labels: ['user-submission', REJECTED_LABEL],
+      closedAt: closed,
+      comments: [{ authorLogin: 'github-actions', body: `<!-- submission-key ${key} -->` }],
+    });
+    expect(findActiveRejection([graphqlSpelled], key, NOW)).toEqual({
+      number: 43,
+      closedAt: closed,
+    });
+  });
+
+  it("ignores a submission-key marker not authored by the bot -- a submitter could otherwise plant a comment mentioning another submission's key to falsely block it", () => {
+    const closed = new Date(NOW.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString();
+    const planted = item({
+      number: 44,
+      labels: ['user-submission', REJECTED_LABEL],
+      closedAt: closed,
+      comments: [{ authorLogin: 'some-random-user', body: `<!-- submission-key ${key} -->` }],
+    });
+    expect(findActiveRejection([planted], key, NOW)).toBeNull();
   });
 });

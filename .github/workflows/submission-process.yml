@@ -48,6 +48,11 @@ name: Submission process
 # NO git/gh token in that same block. Every step that pushes/opens a PR/comments/labels has a
 # git-shaped token (`secrets.RIKSDAG_PR_TOKEN || github.token`, or plain `github.token`) and NEVER
 # `ANTHROPIC_API_KEY`. No step anywhere gets `JEV_TOKEN` (not needed -- no Jev scoring here).
+# The "Checkout" step sets `persist-credentials: false` (code review #368, blocking finding #3):
+# the default would otherwise write its own git-shaped token to disk for the rest of the job,
+# putting it in reach of the later ANTHROPIC_API_KEY step even though nothing in that step means
+# to touch git. The one step that actually needs a push credential ("Open the PR") supplies it
+# itself, command-scoped via `git -c http.extraheader=...`, never persisted.
 on:
   issues:
     types: [edited]
@@ -67,17 +72,21 @@ permissions:
   pull-requests: write
   issues: write
 
-# ONE global group, shared with the not-yet-built submission-review.yml (hemsida-fngu.11, epic
-# design S-5) -- both read/write the same daily-cost ledger (hidden <!-- submission-cost ... -->
-# markers on every user-submission issue/PR), so they must never run concurrently with each other
-# or with themselves.
-concurrency:
-  group: user-submission
-  cancel-in-progress: false
-
 jobs:
   process:
     runs-on: ubuntu-latest
+    # ONE global group, shared with the not-yet-built submission-review.yml (hemsida-fngu.11, epic
+    # design S-5) -- both read/write the same daily-cost ledger (hidden <!-- submission-cost ... -->
+    # markers on every user-submission issue/PR), so they must never run concurrently with each
+    # other or with themselves. JOB-level, not workflow-level (code review #368, blocking finding
+    # #5): a workflow-level `concurrency:` applies to the whole RUN, so a second trigger (e.g. any
+    # further edit to any user-submission issue) can silently cancel/supersede an earlier PENDING
+    # run before it ever reaches this job -- dropping a genuine confirmation event with no comment
+    # or signal to the submitter. Job-level concurrency with `cancel-in-progress: false` genuinely
+    # queues runs of this one job against each other instead.
+    concurrency:
+      group: user-submission
+      cancel-in-progress: false
     # Only a genuine confirming edit by the issue's own author (checked for real two steps below --
     # this is just the cheap pre-filter: right label, right event shape, issue still open), or a
     # manual workflow_dispatch (collaborators only, by GitHub's own dispatch permission rules).
@@ -99,9 +108,14 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-          # Only actually used as a git push credential if this run reaches the PR-opening step
-          # below -- harmless to configure unconditionally.
-          token: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          # persist-credentials: false (code review #368, blocking finding #3, epic design S-11):
+          # the default (true) writes the checkout token to disk in .git/config as a credential
+          # helper, where it would sit in reach of the LATER "Run process-submission" step's
+          # ANTHROPIC_API_KEY -- even though that step never means to touch git, a persisted
+          # on-disk credential is reachable by anything that step runs, violating "never both
+          # secrets in reach of the same step". The git/PR token is instead supplied explicitly,
+          # only inside the one later step that actually pushes ("Open the PR"), never persisted.
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
@@ -135,7 +149,15 @@ jobs:
           DISPATCH_ISSUE_NUMBER: ${{ inputs.issue_number }}
           EVENT_ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
+          set -euo pipefail
           if [ -n "$DISPATCH_ISSUE_NUMBER" ]; then
+            # Non-blocking finding #2: a manual dispatch input is free-text, so validate it is a
+            # plain positive integer before it is used anywhere (branch names, gh issue
+            # numbers, ...) rather than trusting it implicitly.
+            if ! [[ "$DISPATCH_ISSUE_NUMBER" =~ ^[0-9]+$ ]]; then
+              echo "::error::issue_number must be a positive integer, got: $DISPATCH_ISSUE_NUMBER"
+              exit 1
+            fi
             echo "value=$DISPATCH_ISSUE_NUMBER" >> "$GITHUB_OUTPUT"
           else
             echo "value=$EVENT_ISSUE_NUMBER" >> "$GITHUB_OUTPUT"
@@ -340,12 +362,42 @@ jobs:
           gh issue comment "$ISSUE_NUMBER" --body \
             "Det här inskicket har redan avvisats inom de senaste 90 dagarna, se #$REJECTION_NUMBER. Skicka in på nytt tidigast 90 dagar efter att det avvisades."
 
-      # --- Process: only once neither refusal above applies. Re-parses and re-validates the
-      # CURRENT issue body itself (SECURITY note 2); strips the confirmation block first (SECURITY
-      # note 3) so the bot's own appended text can never fold into the parsed `notes` field.
+      # --- Existing-PR check (code review #368, blocking finding #4): runs BEFORE the model step,
+      # not after. A submitter can repeatedly untick/re-tick their confirmation checkbox; without
+      # this check up front, every such retrigger would re-run (and re-spend on) the model even
+      # when a PR for this exact submission is already open, draining the SHARED daily budget for
+      # no reason. `RIKSDAG_PR_TOKEN` here is read-only (`gh pr list`), never a push credential.
+      - name: Check for an existing branch/PR
+        id: existing
+        if: steps.gate.outputs.proceed == 'true' && steps.ledger.outputs.budget_exceeded != 'true' && steps.ledger.outputs.rejection_number == ''
+        env:
+          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+        run: |
+          set -euo pipefail
+          BRANCH="data/user-submission-$ISSUE_NUMBER"
+          COUNT=$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: Point at the existing open PR instead of opening a new one
+        if: steps.existing.outcome == 'success' && steps.existing.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          BRANCH: ${{ steps.existing.outputs.branch }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body \
+            "Det finns redan en öppen pull request för det här inskicket (grenen \`$BRANCH\`). Inget nytt har skapats."
+
+      # --- Process: only once neither refusal above applies and no PR is already open for this
+      # issue. Re-parses and re-validates the CURRENT issue body itself (SECURITY note 2); strips
+      # the confirmation block first (SECURITY note 3) so the bot's own appended text can never
+      # fold into the parsed `notes` field.
       - name: Strip the confirmation block and build issue.json
         id: issue_json
-        if: steps.gate.outputs.proceed == 'true' && steps.ledger.outputs.budget_exceeded != 'true' && steps.ledger.outputs.rejection_number == ''
+        if: steps.existing.outcome == 'success' && steps.existing.outputs.count == '0'
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
@@ -364,6 +416,12 @@ jobs:
       # anywhere in this block (epic design S-11). `--ci-api-billing` requires
       # BRUTNA_CI_API_BILLING=1 (`tools/lib/api-billing.ts`'s `assertCiApiBilling`); neither flag
       # needs a git credential.
+      #
+      # `tools/process-submission.ts` exits 0 on EVERY structured outcome, `action: 'error'`
+      # included (code review #368, blocking finding #2: `error` is itself a valid, handled
+      # outcome distinct from this process crashing outright) -- every step below branches on
+      # `steps.outcome.outputs.action`, never on this step's own exit code, so the rendered
+      # comment (and its cost marker) for an `error` outcome is posted exactly like any other.
       - name: Run process-submission
         id: run_process
         if: steps.issue_json.outcome == 'success'
@@ -392,38 +450,17 @@ jobs:
           echo "action=$ACTION" >> "$GITHUB_OUTPUT"
           echo "promise_id=$PROMISE_ID" >> "$GITHUB_OUTPUT"
 
-      # --- Git/PR step: NO ANTHROPIC_API_KEY anywhere in this block (epic design S-11). Refuses
-      # (points at the existing PR) if the branch already exists with an open PR, rather than
-      # force-pushing over a run that is still being reviewed.
-      - name: Check for an existing branch/PR
-        id: existing
+      # --- Git/PR step: NO ANTHROPIC_API_KEY anywhere in this block (epic design S-11). The
+      # existing-PR check above already ran before any model spend, so `open_pr` here always means
+      # a fresh branch. The git/PR token is supplied explicitly to THIS step only, via a
+      # command-scoped `-c http.extraheader` (never written to disk / `.git/config`) -- the
+      # checkout step above no longer persists any credential (blocking finding #3).
+      - name: Open the PR
+        id: pr
         if: steps.outcome.outputs.action == 'open_pr'
         env:
           GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
-          GH_REPO: ${{ github.repository }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
-        run: |
-          set -euo pipefail
-          BRANCH="data/user-submission-$ISSUE_NUMBER"
-          COUNT=$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')
-          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
-          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
-
-      - name: Point at the existing open PR instead of opening a new one
-        if: steps.outcome.outputs.action == 'open_pr' && steps.existing.outputs.count != '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
-          BRANCH: ${{ steps.existing.outputs.branch }}
-        run: |
-          gh issue comment "$ISSUE_NUMBER" --body \
-            "Det finns redan en öppen pull request för det här inskicket (grenen \`$BRANCH\`). Inget nytt har skapats."
-
-      - name: Open the PR
-        id: pr
-        if: steps.outcome.outputs.action == 'open_pr' && steps.existing.outputs.count == '0'
-        env:
-          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+          PUSH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
           GH_REPO: ${{ github.repository }}
           # HUSKY=0 (husky's documented CI opt-out): `git checkout -B` below otherwise fires
           # post-checkout, which shells out to the `bd` binary -- not installed in this CI runner.
@@ -443,7 +480,13 @@ jobs:
           pnpm fmt $FILES
           git add -- $FILES
           git commit -m "feat(data): user submission #$ISSUE_NUMBER ${PROMISE_ID:-promise}"
-          git push -u origin "$BRANCH"
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
+          # --force (not a plain push): the existing-PR check above only rules out an OPEN PR on
+          # this branch; a STALE branch can still be left over from an earlier run whose PR was
+          # since closed (non-blocking finding #3) -- a plain push would fail outright on that
+          # diverged history. Safe here precisely because we already confirmed no open PR depends
+          # on this branch's current tip.
+          git -c http.extraheader="$AUTH_HEADER" push --force -u origin "$BRANCH"
           gh label create user-submission --color 1D76DB --force || true
           gh pr create \
             --title "feat(data): user submission #$ISSUE_NUMBER" \
@@ -505,6 +548,18 @@ jobs:
           gh label create needs-human-review --color B60205 --force || true
           gh issue edit "$ISSUE_NUMBER" --add-label needs-human-review
 
+      # A clean `action: 'error'` outcome (process-submission.ts's own top-level try/catch) still
+      # exits 0 and still gets its rendered comment above, but a human should still see it -- same
+      # label as a budget_exceeded outcome, never closed (code review #368, blocking finding #2).
+      - name: Label an error submission for human review
+        if: steps.outcome.outputs.action == 'error'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+        run: |
+          gh label create needs-human-review --color B60205 --force || true
+          gh issue edit "$ISSUE_NUMBER" --add-label needs-human-review
+
       # Anything that failed outright (a step above crashed/timed out, rather than process-
       # submission.ts itself returning a clean `error` outcome -- that case already posted its own
       # comment above via "Post the rendered comment") gets a generic Swedish apology and the same
@@ -542,10 +597,14 @@ jobs:
   # accepts `pr_number`, uses its own per-PR concurrency group (never `user-submission`), and
   # leaves a comment explaining that real review is pending. hemsida-fngu.11 replaces its body
   # without needing any change here.
+  #
+  # No `secrets:` block (non-blocking finding #4, epic design S-11 least-privilege): the stub only
+  # ever uses the implicitly-available `github.token`, never a named secret, so `secrets: inherit`
+  # would hand it every secret in the repo -- including ANTHROPIC_API_KEY -- for no reason. When
+  # hemsida-fngu.11's real implementation needs a specific secret, it is passed explicitly here.
   trigger_review:
     needs: process
     if: needs.process.outputs.pr_number != ''
     uses: ./.github/workflows/submission-review.yml
     with:
       pr_number: ${{ needs.process.outputs.pr_number }}
-    secrets: inherit

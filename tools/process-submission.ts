@@ -247,4 +247,12 @@ console.error(
 );
 if (outcome.reasons.length) for (const r of outcome.reasons) console.error(`  - ${r}`);
 
-process.exit(outcome.action === 'error' ? 1 : 0);
+// Exit 0 even on an `action: 'error'` outcome (code review #368, blocking finding #2): that
+// outcome is itself a valid, structured result the calling workflow is meant to handle --
+// `outcome.json`/`comment.md`/`pr-body.md` were all written above exactly as for any other
+// action -- not a crash of this Node process. A non-zero exit here would make the workflow's own
+// `if: steps.run_process.outcome == 'success'` gate skip reading the outcome and posting its
+// rendered comment (losing the cost marker the daily-cap ledger needs, and the Swedish error text
+// the submitter needs), falling through to a generic failure path instead. The calling workflow
+// branches on `outcome.action`, not on this process's exit code, for exactly that reason.
+process.exit(0);

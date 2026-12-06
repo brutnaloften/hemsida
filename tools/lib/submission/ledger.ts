@@ -42,8 +42,22 @@ export const REJECTED_LABEL = 'submission-rejected';
 
 /** The GitHub login every comment posted with `github.token` gets. Only a comment with this
  * author counts toward the ledger or the rejection-memory check — a submitter cannot forge one
- * (see `./confirm.ts`'s module doc for the same property used elsewhere). */
-const BOT_LOGIN = 'github-actions[bot]';
+ * (see `./confirm.ts`'s module doc for the same property used elsewhere).
+ *
+ * The REST API spells this `github-actions[bot]` (used by `submission-intake.yml`'s own
+ * bot-comment check), but this module's data comes from `gh issue list`/`gh pr list --json
+ * comments`, which is GraphQL-backed under the hood — and GraphQL reports the same account's
+ * login WITHOUT the `[bot]` suffix, as plain `github-actions`. Both spellings must be accepted
+ * here or the comparison silently never matches and every bot-authored check (the daily-cost
+ * ledger, the rejection-memory check) becomes a no-op. `isBotLogin` normalises by stripping a
+ * trailing `[bot]` before comparing. */
+const BOT_LOGIN = 'github-actions';
+
+/** True when `login` is the submission workflow's own bot account, under either the REST
+ * (`github-actions[bot]`) or GraphQL (`github-actions`) spelling — see `BOT_LOGIN`'s doc. */
+function isBotLogin(login: string): boolean {
+  return login.replace(/\[bot\]$/, '') === BOT_LOGIN;
+}
 
 const COST_MARKER_RE = /<!-- submission-cost usd=([0-9]+(?:\.[0-9]+)?) -->/;
 const KEY_MARKER_RE = /<!-- submission-key (.*?) -->/;
@@ -101,7 +115,7 @@ export function sumRecentCost(
     const updatedAt = new Date(item.updatedAt);
     if (updatedAt < windowStart) continue;
     for (const comment of item.comments) {
-      if (comment.authorLogin !== BOT_LOGIN) continue;
+      if (!isBotLogin(comment.authorLogin)) continue;
       const match = COST_MARKER_RE.exec(comment.body);
       if (match) total += Number(match[1]);
     }
@@ -164,6 +178,10 @@ export interface RejectionMatch {
  * practice), never counts. The 90-day window is measured against `closedAt`, inclusive of exactly
  * `windowDays` days ago; a `submission-rejected` issue closed further in the past than that no
  * longer blocks a resubmission.
+ *
+ * Only a `<!-- submission-key ... -->` marker posted by the bot itself (`isBotLogin`) counts —
+ * otherwise a submitter could plant a comment mentioning another submission's key on an unrelated
+ * `submission-rejected` issue and falsely block that OTHER submission's resubmission for 90 days.
  */
 export function findActiveRejection(
   items: readonly LedgerItemLike[],
@@ -178,6 +196,7 @@ export function findActiveRejection(
     const closedAt = new Date(item.closedAt);
     if (closedAt < cutoff) continue;
     for (const comment of item.comments) {
+      if (!isBotLogin(comment.authorLogin)) continue;
       const match = KEY_MARKER_RE.exec(comment.body);
       if (match && match[1] === escapedSubmissionKey) {
         return { number: item.number, closedAt: item.closedAt };

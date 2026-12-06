@@ -62,9 +62,14 @@ describe('submission-process.yml', () => {
     expect(jobsBlock).toContain('github.event.sender.login == github.event.issue.user.login');
   });
 
-  it('has the single global concurrency group user-submission (shared with submission-review.yml)', () => {
-    expect(yaml).toMatch(
-      /\nconcurrency:\s*\n\s*group:\s*user-submission\s*\n\s*cancel-in-progress:\s*false/,
+  it('has the single concurrency group user-submission (shared with submission-review.yml), at JOB level so queued runs never silently supersede each other', () => {
+    // Code review #368, blocking finding #5: a workflow-level `concurrency:` block (outside
+    // `jobs:`) would let a later trigger cancel/supersede an earlier pending run before this job
+    // ever starts; job-level concurrency genuinely queues instead.
+    expect(yaml).not.toMatch(/\nconcurrency:\s*\n\s*group:\s*user-submission/);
+    const jobsBlock = yaml.slice(yaml.indexOf('\njobs:'), yaml.indexOf('\n  trigger_review:'));
+    expect(jobsBlock).toMatch(
+      /\n {4}concurrency:\s*\n\s*group:\s*user-submission\s*\n\s*cancel-in-progress:\s*false/,
     );
   });
 
@@ -173,13 +178,24 @@ describe('submission-process.yml', () => {
     expect(commitLine).not.toMatch(/hemsida-fngu/);
   });
 
-  it('refuses to overwrite an existing open PR on the same branch instead of force-pushing over it', () => {
+  it('refuses to overwrite an existing open PR on the same branch instead of silently superseding it', () => {
     const existing = stepBlock('Check for an existing branch/PR');
     expect(existing).toContain('gh pr list --head');
     const pointAt = stepBlock('Point at the existing open PR instead of opening a new one');
     expect(pointAt).toContain("steps.existing.outputs.count != '0'");
-    const open = stepBlock('Open the PR');
-    expect(open).toContain("steps.existing.outputs.count == '0'");
+  });
+
+  it('checks for an existing open PR BEFORE the model runs, not after, so a resubmission with an already-open PR spends nothing', () => {
+    // Code review #368, blocking finding #4.
+    const existingIdx = yaml.indexOf('- name: Check for an existing branch/PR');
+    const issueJsonIdx = yaml.indexOf('- name: Strip the confirmation block and build issue.json');
+    const runProcessIdx = yaml.indexOf('- name: Run process-submission');
+    expect(existingIdx).toBeGreaterThan(-1);
+    expect(existingIdx).toBeLessThan(issueJsonIdx);
+    expect(issueJsonIdx).toBeLessThan(runProcessIdx);
+
+    const issueJsonStep = stepBlock('Strip the confirmation block and build issue.json');
+    expect(issueJsonStep).toContain("steps.existing.outputs.count == '0'");
   });
 
   it('closes and labels a rejected submission, and labels (without closing) a budget-exceeded one', () => {
@@ -192,6 +208,29 @@ describe('submission-process.yml', () => {
     expect(budgetStep).not.toContain('gh issue close');
   });
 
+  it('labels (without closing) an error outcome for human review too', () => {
+    const errorStep = stepBlock('Label an error submission for human review');
+    expect(errorStep).toContain("steps.outcome.outputs.action == 'error'");
+    expect(errorStep).toContain('needs-human-review');
+    expect(errorStep).not.toContain('gh issue close');
+  });
+
+  it('posts the rendered comment (including an error outcome, with its cost marker) by branching on the outcome action, never purely on the model step exiting successfully', () => {
+    // Code review #368, blocking finding #2: `process-submission.ts` exits 0 on EVERY structured
+    // outcome (including `action: 'error'`), so gating this step only on
+    // `steps.run_process.outcome == 'success'` is correct precisely because that step can no
+    // longer fail just because the outcome was `error` -- but the condition must not ALSO require
+    // `steps.outcome.outputs.action == 'open_pr'` to be false via some exit-code-only check that
+    // would silently drop the error comment. Assert the step fires for every non-open_pr action by
+    // checking it is not additionally gated on anything the tool's own exit code alone would flip.
+    const step = stepBlock('Post the rendered comment (reject / budget_exceeded / error)');
+    expect(step).toContain("steps.run_process.outcome == 'success'");
+    expect(step).toContain("steps.outcome.outputs.action != 'open_pr'");
+    // The step must NOT be additionally conditioned on the outcome action excluding 'error' --
+    // that would be the exact regression this finding described.
+    expect(step).not.toMatch(/action\s*!=\s*'error'/);
+  });
+
   it('calls submission-review.yml only when a PR was actually opened, in its own job', () => {
     const triggerJobIdx = yaml.indexOf('\n  trigger_review:');
     expect(triggerJobIdx).toBeGreaterThan(-1);
@@ -200,6 +239,24 @@ describe('submission-process.yml', () => {
     expect(triggerJob).toContain("needs.process.outputs.pr_number != ''");
     expect(triggerJob).toContain('uses: ./.github/workflows/submission-review.yml');
     expect(triggerJob).toContain('pr_number: ${{ needs.process.outputs.pr_number }}');
+    // Non-blocking finding #4: the stub only ever uses the implicit github.token, so it must not
+    // be handed every repo secret via `secrets: inherit`.
+    expect(triggerJob).not.toMatch(/secrets:\s*inherit/);
+  });
+
+  it('checkout does not persist credentials, and the push step supplies its own token explicitly (code review #368, blocking finding #3)', () => {
+    const checkoutStep = stepBlock('Checkout');
+    expect(checkoutStep).toMatch(/persist-credentials:\s*false/);
+    expect(checkoutStep).not.toMatch(/\n {10}token:/);
+
+    const pushStep = stepBlock('Open the PR');
+    expect(pushStep).toContain('PUSH_TOKEN');
+    expect(pushStep).toMatch(/http\.extraheader/);
+  });
+
+  it('validates the workflow_dispatch issue_number input is a positive integer before use (non-blocking finding #2)', () => {
+    const step = stepBlock('Determine issue number');
+    expect(step).toMatch(/\^\[0-9\]\+\$/);
   });
 
   it('installs both root and tools/ dependencies before any step that needs the repo code', () => {
