@@ -16,7 +16,11 @@
  * structured-output-only call via `./structured-judge.ts`, never a tool-use/agentic loop.
  */
 import { z } from 'zod';
-import { JUDGE_FINDING_SEVERITIES, REVIEW_CONFIDENCES, reviewConfidenceSchema } from '../data-review/judge.ts';
+import {
+  JUDGE_FINDING_SEVERITIES,
+  REVIEW_CONFIDENCES,
+  reviewConfidenceSchema,
+} from '../data-review/judge.ts';
 import { NO_CREDENTIALS_RULE, renderUntrusted, UNTRUSTED_DATA_RULE } from './untrusted.ts';
 
 /** Bumped whenever this module's structure changes in a way that could change the model's answer.
@@ -193,7 +197,9 @@ export function buildPromiseReviewUserMessage(context: PromiseReviewContext): st
 
   const duplicateLines = nearestPromises.length
     ? nearestPromises
-        .map((p) => `- ${p.id} (lexical score ${p.score.toFixed(3)}): ${p.title} — ${p.description}`)
+        .map(
+          (p) => `- ${p.id} (lexical score ${p.score.toFixed(3)}): ${p.title} — ${p.description}`,
+        )
         .join('\n')
     : '(none)';
   parts.push(

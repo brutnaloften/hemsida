@@ -76,7 +76,12 @@ describe('buildPromiseReviewUserMessage', () => {
     const msg = buildPromiseReviewUserMessage(
       baseContext({
         nearestPromises: [
-          { id: 'val2022-m-existing', title: 'Existing title', description: 'Existing desc', score: 0.82 },
+          {
+            id: 'val2022-m-existing',
+            title: 'Existing title',
+            description: 'Existing desc',
+            score: 0.82,
+          },
         ],
       }),
     );

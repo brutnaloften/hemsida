@@ -57,7 +57,11 @@ describe('nearestPromises', () => {
   };
 
   function unrelatedPromise(id: string): DuplicateCandidate {
-    return { id, title: `Löfte om ${id}`, description: `Beskrivning som inte handlar om bostäder alls (${id}).` };
+    return {
+      id,
+      title: `Löfte om ${id}`,
+      description: `Beskrivning som inte handlar om bostäder alls (${id}).`,
+    };
   }
 
   it('is deterministic: the same inputs always produce the same ordering', () => {
@@ -84,9 +88,13 @@ describe('nearestPromises', () => {
     const nearIdentical: DuplicateCandidate = {
       id: 'val2022-m-bostader',
       title: 'Bygg fler bostäder i hela landet',
-      description: 'Partiet vill öka bostadsbyggandet varje år under mandatperioden, i hela landet.',
+      description:
+        'Partiet vill öka bostadsbyggandet varje år under mandatperioden, i hela landet.',
     };
-    const existing = [...Array.from({ length: 15 }, (_, i) => unrelatedPromise(`p-${i}`)), nearIdentical];
+    const existing = [
+      ...Array.from({ length: 15 }, (_, i) => unrelatedPromise(`p-${i}`)),
+      nearIdentical,
+    ];
     const result = nearestPromises(candidate, existing);
     expect(result.map((r) => r.id)).toContain('val2022-m-bostader');
     expect(result[0]!.id).toBe('val2022-m-bostader');
@@ -95,10 +103,21 @@ describe('nearestPromises', () => {
 
   it('breaks ties deterministically by id (ascending)', () => {
     const existing: DuplicateCandidate[] = [
-      { id: 'b-promise', title: 'completely unrelated text here', description: 'nothing in common' },
-      { id: 'a-promise', title: 'completely unrelated text here', description: 'nothing in common' },
+      {
+        id: 'b-promise',
+        title: 'completely unrelated text here',
+        description: 'nothing in common',
+      },
+      {
+        id: 'a-promise',
+        title: 'completely unrelated text here',
+        description: 'nothing in common',
+      },
     ];
-    const result = nearestPromises({ title: 'something else entirely', description: 'zzz' }, existing);
+    const result = nearestPromises(
+      { title: 'something else entirely', description: 'zzz' },
+      existing,
+    );
     // Both score 0 against the candidate; 'a-promise' must sort before 'b-promise'.
     expect(result.map((r) => r.id)).toEqual(['a-promise', 'b-promise']);
   });
@@ -168,7 +187,9 @@ describe('finalizePromiseReview', () => {
 
 describe('assertReviewerIndependentOfDrafter / createPromiseReviewJudge', () => {
   it('passes when the models differ', () => {
-    expect(() => assertReviewerIndependentOfDrafter('claude-opus-5-5', 'claude-sonnet-5-5')).not.toThrow();
+    expect(() =>
+      assertReviewerIndependentOfDrafter('claude-opus-5-5', 'claude-sonnet-5-5'),
+    ).not.toThrow();
   });
 
   it('throws when the raw ids are identical', () => {
@@ -190,8 +211,12 @@ describe('assertReviewerIndependentOfDrafter / createPromiseReviewJudge', () => 
   });
 
   it('throws on an empty reviewer or drafter model', () => {
-    expect(() => assertReviewerIndependentOfDrafter('', 'claude-sonnet-5-5')).toThrow(/must not be empty/);
-    expect(() => assertReviewerIndependentOfDrafter('claude-opus-5-5', '')).toThrow(/must not be empty/);
+    expect(() => assertReviewerIndependentOfDrafter('', 'claude-sonnet-5-5')).toThrow(
+      /must not be empty/,
+    );
+    expect(() => assertReviewerIndependentOfDrafter('claude-opus-5-5', '')).toThrow(
+      /must not be empty/,
+    );
   });
 
   it('createPromiseReviewJudge throws before ever building a judge, even for kind "fake"', () => {
@@ -201,14 +226,17 @@ describe('assertReviewerIndependentOfDrafter / createPromiseReviewJudge', () => 
   });
 
   it('createPromiseReviewJudge succeeds for kind "fake" when the models differ', () => {
-    expect(() => createPromiseReviewJudge('fake', DEFAULT_PROMISE_REVIEW_MODEL, 'claude-sonnet-5-5')).not.toThrow();
+    expect(() =>
+      createPromiseReviewJudge('fake', DEFAULT_PROMISE_REVIEW_MODEL, 'claude-sonnet-5-5'),
+    ).not.toThrow();
   });
 });
 
 // ---- blindness: the rendered prompt never carries submitter text, drafter reasoning, or "it's a submission" ----
 
 describe('blindness (epic S-2/S-11)', () => {
-  const SUBMITTER_RAW_TEXT = 'Jag tycker ni borde kolla upp detta löfte, det kommer från min insändare!';
+  const SUBMITTER_RAW_TEXT =
+    'Jag tycker ni borde kolla upp detta löfte, det kommer från min insändare!';
   const DRAFTER_REASONING = 'The drafter was 93% confident this is a clear commitment because X.';
 
   const context: PromiseReviewContext = {
@@ -225,7 +253,12 @@ describe('blindness (epic S-2/S-11)', () => {
     page: 5,
     pageText: 'Detta är sidans text med ett åtagande om att bygga fler bostäder i hela landet.',
     nearestPromises: [
-      { id: 'val2022-m-existing', title: 'Ett annat löfte', description: 'En annan beskrivning', score: 0.1 },
+      {
+        id: 'val2022-m-existing',
+        title: 'Ett annat löfte',
+        description: 'En annan beskrivning',
+        score: 0.1,
+      },
     ],
   };
 

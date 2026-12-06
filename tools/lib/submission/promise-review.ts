@@ -77,7 +77,11 @@ function tokenize(text: string): Set<string> {
   return new Set(words);
 }
 
-function bagText(fields: { title: string; description: string; keywords?: readonly string[] }): string {
+function bagText(fields: {
+  title: string;
+  description: string;
+  keywords?: readonly string[];
+}): string {
   return [fields.title, fields.description, ...(fields.keywords ?? [])].join(' ');
 }
 
@@ -146,7 +150,10 @@ export function finalizePromiseReview(
  * between the relabel and reviewer models (design: "refuse if canonicalModelId(reviewer) ===
  * canonicalModelId(drafter)"). Also refuses an empty/falsy model on either side.
  */
-export function assertReviewerIndependentOfDrafter(reviewerModel: string, drafterModel: string): void {
+export function assertReviewerIndependentOfDrafter(
+  reviewerModel: string,
+  drafterModel: string,
+): void {
   if (!reviewerModel.trim()) throw new Error('the reviewer model must not be empty');
   if (!drafterModel.trim()) throw new Error('the drafter model must not be empty');
   if (canonicalModelId(reviewerModel) === canonicalModelId(drafterModel)) {
@@ -159,7 +166,10 @@ export function assertReviewerIndependentOfDrafter(reviewerModel: string, drafte
 
 // ---- the structured judge for this reviewer ----
 
-const promiseReviewJudgeFactory = createStructuredJudgeFactory<PromiseReviewContext, PromiseReviewJudgement>({
+const promiseReviewJudgeFactory = createStructuredJudgeFactory<
+  PromiseReviewContext,
+  PromiseReviewJudgement
+>({
   toolName: 'promise_review',
   toolDescription:
     'Report every finding against the candidate promise (empty if none), plus an overall confidence and summary.',
