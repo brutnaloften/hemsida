@@ -47,7 +47,13 @@ export const NO_CREDENTIALS_RULE =
  *     unescaped source text if the quote contains any of those characters. Any quote-matching
  *     logic downstream must compare against the escaped form, or unescape first.
  */
-function escapeHtml(s: string): string {
+/**
+ * Exported so any other renderer that embeds submitter-controlled text next to literal HTML
+ * comment syntax (e.g. `./outcome.ts`'s `<!-- submission-key ... -->`/`<!-- submission-cost ...
+ * -->` markers, code review #367 finding #4) can neutralize `-->`/`<!--` the same way this
+ * module's own `<untrusted>` delimiter does, rather than inventing a second escaping scheme.
+ */
+export function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 

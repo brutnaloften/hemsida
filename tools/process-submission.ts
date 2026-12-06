@@ -54,6 +54,14 @@ import {
 
 const scriptRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
+/** Reports a flag-validation problem as a clean one-line message on stderr and a non-zero exit,
+ * never a raw thrown-Error stack trace (code review #367, non-blocking finding #5: every
+ * top-level argument check in this file reports this way, `--revise` included). */
+function fail(message: string): never {
+  console.error(`process-submission: ${message}`);
+  process.exit(1);
+}
+
 const { values } = parseArgs({
   options: {
     'issue-file': { type: 'string' },
@@ -74,13 +82,11 @@ const { values } = parseArgs({
 });
 
 if (values.revise) {
-  throw new Error(
-    'process-submission: --revise is not implemented (hemsida-fngu.8 follow-up); do not pass it',
-  );
+  fail('--revise is not implemented (hemsida-fngu.8 follow-up); do not pass it');
 }
 
 if (!values['issue-file']) {
-  throw new Error('process-submission: --issue-file is required');
+  fail('--issue-file is required');
 }
 
 interface IssueJson {
@@ -102,7 +108,7 @@ const draftModel = values['draft-model'] ?? DEFAULT_RELABEL_MODEL;
 const reviewerModel = values.model ?? DEFAULT_REVIEW_MODEL;
 
 if (fake && ciApiBilling) {
-  throw new Error('process-submission: --fake and --ci-api-billing are mutually exclusive');
+  fail('--fake and --ci-api-billing are mutually exclusive');
 }
 
 // --- --dry-run: a plan, no network, no credential, no file change. ------------------------------
@@ -120,14 +126,14 @@ if (dryRun) {
 }
 
 if (values['max-cost'] === undefined && !fake) {
-  throw new Error(
-    'process-submission: --max-cost is required unless --dry-run/--fake (the calling workflow ' +
+  fail(
+    '--max-cost is required unless --dry-run/--fake (the calling workflow ' +
       'resolves the cap before calling this script, epic hemsida-fngu design S-5)',
   );
 }
 const capUsd = values['max-cost'] !== undefined ? Number(values['max-cost']) : 2;
 if (!Number.isFinite(capUsd) || capUsd <= 0) {
-  throw new Error('process-submission: --max-cost must be a positive number');
+  fail('--max-cost must be a positive number');
 }
 
 // Every judge is constructed BEFORE any network call (`resolveSources`, inside `processSubmission`)

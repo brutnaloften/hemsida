@@ -17,6 +17,7 @@
  * follow-up bead for `--revise` support.
  */
 import { z } from 'zod';
+import { escapeHtml } from './untrusted.ts';
 
 export const SUBMISSION_TYPES = ['evidence', 'promise'] as const;
 export const submissionTypeSchema = z.enum(SUBMISSION_TYPES);
@@ -58,9 +59,16 @@ export const submissionOutcomeSchema = z.object({
   /** Repo-relative paths written this run — empty for every action except `open_pr`/`revised`. */
   files: z.array(z.string()).default([]),
   /** The epic S-6 `<!-- submission-key ... -->` marker value, computed from the raw submission so
-   * it exists even when resolution/drafting/review never ran (e.g. a budget abort). */
+   * it exists even when resolution/drafting/review never ran (e.g. a budget abort). May contain
+   * submitter-controlled text (e.g. a raw URL); `renderIssueComment` HTML-escapes it before
+   * embedding it in its marker (code review #367 finding #4). */
   submission_key: z.string().optional(),
-  /** English, one sentence each: why this action, one per failed step/document. */
+  /** SWEDISH, one sentence each: why this action, one per failed step/document — this is the
+   * visitor-facing wording `renderIssueComment` prints verbatim (escaped) in the issue comment.
+   * May contain submitter-controlled text (e.g. a raw URL quoted back in a rejection reason), so
+   * `renderIssueComment` HTML-escapes each entry before printing it. Never shown in the English
+   * `renderPrBody` output (code review #367 finding #3: these used to leak into the English PR
+   * body verbatim). */
   reasons: z.array(z.string()).default([]),
   spend: z.object({ cap_usd: z.number(), spent_usd: z.number() }),
   review: submissionReviewSchema.optional(),
@@ -104,7 +112,12 @@ export function renderIssueComment(outcome: SubmissionOutcome): string {
   }
   if (outcome.reasons.length > 0) {
     lines.push('Detaljer:');
-    for (const reason of outcome.reasons) lines.push(`- ${reason}`);
+    // Escaped (code review #367 finding #4): a `reason` can quote back submitter-controlled text
+    // (e.g. a raw submitted URL) verbatim. Unescaped, a `-->` in it would end this comment's own
+    // `<!-- submission-key ... -->`/`<!-- submission-cost ... -->` markers early, letting
+    // whatever follows render as literal content a naive bot-comment parser could mistake for a
+    // forged marker (e.g. a fabricated `submission-cost`/`submission-confirm` value).
+    for (const reason of outcome.reasons) lines.push(`- ${escapeHtml(reason)}`);
   }
   if (outcome.review && outcome.review.findings.length > 0) {
     lines.push('', 'Granskningens synpunkter:');
@@ -114,7 +127,12 @@ export function renderIssueComment(outcome: SubmissionOutcome): string {
     '',
     `Kostnad: $${outcome.spend.spent_usd.toFixed(4)} av $${outcome.spend.cap_usd.toFixed(4)}.`,
   );
-  if (outcome.submission_key) lines.push('', SUBMISSION_KEY_MARKER(outcome.submission_key));
+  // The submission key is built from raw submitter text too (`buildSubmissionKey`, `./run.ts`) and
+  // is embedded INSIDE its own `<!-- submission-key ... -->` marker, so it is escaped before that
+  // marker is built, not just before being printed as plain text.
+  if (outcome.submission_key) {
+    lines.push('', SUBMISSION_KEY_MARKER(escapeHtml(outcome.submission_key)));
+  }
   lines.push(SUBMISSION_COST_MARKER(outcome.spend.spent_usd));
   return lines.join('\n');
 }
@@ -137,10 +155,10 @@ export function renderPrBody(outcome: SubmissionOutcome): string {
     lines.push('', 'Files changed:');
     for (const f of outcome.files) lines.push(`- \`${f}\``);
   }
-  if (outcome.reasons.length > 0) {
-    lines.push('', 'Drafter notes:');
-    for (const reason of outcome.reasons) lines.push(`- ${reason}`);
-  }
+  // `outcome.reasons` is Swedish, visitor-facing text (see its schema doc comment) — never copied
+  // into this English PR body (code review #367 finding #3; this function used to do exactly
+  // that under a "Drafter notes" heading). The reviewer verdict/findings below already give an
+  // English-facing summary of what happened.
   if (outcome.review) {
     lines.push(
       '',

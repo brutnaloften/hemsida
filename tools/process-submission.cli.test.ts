@@ -3,6 +3,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { promiseSchema } from './lib/schema.ts';
 
 /**
  * End-to-end smoke tests for `tools/process-submission.ts` (hemsida-fngu.8): runs the REAL script
@@ -29,6 +30,29 @@ function git(cwd: string, ...args: string[]): string {
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   }).trim();
+}
+
+/**
+ * The whole scratch repo's status, excluding only paths this CLI is ALWAYS expected to touch on
+ * every invocation regardless of outcome: its own gitignored-in-the-real-repo cache directory
+ * (`tools/out`, created/written by `resolveSources`/`createTextFetcher` even on a reject) and the
+ * exact `--outcome-out`/`--comment-out`/`--pr-body-out` files a test itself asked the CLI to
+ * write. Code review #367, non-blocking finding #6: the earlier assertions here only checked
+ * `src/data`, so an unexpected write anywhere else (docs/, src/data/sources, term.json, ...) would
+ * have gone uncaught.
+ */
+function cleanStatus(dir: string): string {
+  return git(
+    dir,
+    'status',
+    '--porcelain',
+    '--',
+    '.',
+    ':(exclude)tools/out',
+    ':(exclude)outcome.json',
+    ':(exclude)comment.md',
+    ':(exclude)pr-body.md',
+  );
 }
 
 function initScratchRepo(): string {
@@ -253,7 +277,6 @@ describe('process-submission --fake', () => {
       },
     ];
     writeFileSync(path, JSON.stringify(existing));
-    const before = git(dir, 'status', '--porcelain', '--', 'src/data');
     writeFixtures(dir, {
       riksdagDocuments: {
         H1A1: {
@@ -269,6 +292,7 @@ describe('process-submission --fake', () => {
       },
     });
     const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
+    const before = cleanStatus(dir);
     const result = runCli([
       '--issue-file',
       issuePath,
@@ -286,7 +310,7 @@ describe('process-submission --fake', () => {
     expect(outcome.files).toHaveLength(0);
     const comment = readFileSync(resolve(dir, 'comment.md'), 'utf8');
     expect(comment).toMatch(/redan/);
-    expect(git(dir, 'status', '--porcelain', '--', 'src/data')).toBe(before);
+    expect(cleanStatus(dir)).toBe(before);
   });
 
   it('non-Riksdag source for evidence -> reject with a Swedish reason, no file written', () => {
@@ -305,12 +329,19 @@ describe('process-submission --fake', () => {
       dir,
       '--outcome-out',
       resolve(dir, 'outcome.json'),
+      '--comment-out',
+      resolve(dir, 'comment.md'),
     ]);
     expect(result.status).toBe(0);
     const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
     expect(outcome.action).toBe('reject');
     expect(outcome.files).toHaveLength(0);
     expect(outcome.reasons.join(' ')).toMatch(/riksdagsdokument/);
+    // Code review #367, blocking finding #5: not just the `reasons` array, but the actual
+    // rendered Swedish comment a visitor would read.
+    const comment = readFileSync(resolve(dir, 'comment.md'), 'utf8');
+    expect(comment).toMatch(/riksdagsdokument/);
+    expect(comment).toContain('kunde inte godkännas automatiskt');
   });
 
   it('promise submission -> open_pr with a new promise file', () => {
@@ -338,6 +369,10 @@ describe('process-submission --fake', () => {
     const written = JSON.parse(readFileSync(resolve(dir, outcome.files[0]), 'utf8'));
     expect(written.verdict.value).toBe('unassessed');
     expect(written.evidence).toEqual([]);
+    // Code review #367, blocking finding #5: a real schema violation in a drafted new promise
+    // must be caught by CI, not just by chance — so parse the actual written file through the
+    // SAME schema the site/content-collection load uses, not just spot-check a couple of fields.
+    expect(() => promiseSchema.parse(written)).not.toThrow();
   });
 
   it('duplicate promise quote -> reject, no file written', () => {
@@ -363,7 +398,7 @@ describe('process-submission --fake', () => {
     );
     writeFixtures(dir, { sourcePages: { 'valmanifest-2026-c': [quote] } });
     const issuePath = writeIssueFile(dir, PROMISE_BODY(quote));
-    const before = git(dir, 'status', '--porcelain', '--', 'src/data');
+    const before = cleanStatus(dir);
     const result = runCli([
       '--issue-file',
       issuePath,
@@ -372,12 +407,19 @@ describe('process-submission --fake', () => {
       dir,
       '--outcome-out',
       resolve(dir, 'outcome.json'),
+      '--comment-out',
+      resolve(dir, 'comment.md'),
     ]);
     expect(result.status).toBe(0);
     const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
     expect(outcome.action).toBe('reject');
     expect(outcome.reasons.join(' ')).toMatch(/används redan/);
-    expect(git(dir, 'status', '--porcelain', '--', 'src/data')).toBe(before);
+    // Code review #367, blocking finding #5: also check the actual rendered Swedish comment, not
+    // just the `reasons` array.
+    const comment = readFileSync(resolve(dir, 'comment.md'), 'utf8');
+    expect(comment).toMatch(/används redan/);
+    expect(comment).toContain('kunde inte godkännas automatiskt');
+    expect(cleanStatus(dir)).toBe(before);
   });
 
   it('a --max-cost below the first estimate -> budget_exceeded, clean git status', () => {
@@ -398,7 +440,7 @@ describe('process-submission --fake', () => {
       },
     });
     const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
-    const before = git(dir, 'status', '--porcelain', '--', 'src/data');
+    const before = cleanStatus(dir);
     const result = runCli([
       '--issue-file',
       issuePath,
@@ -413,7 +455,7 @@ describe('process-submission --fake', () => {
     expect(result.status).toBe(0);
     const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
     expect(outcome.action).toBe('budget_exceeded');
-    expect(git(dir, 'status', '--porcelain', '--', 'src/data')).toBe(before);
+    expect(cleanStatus(dir)).toBe(before);
   });
 
   it('--judge api without --ci-api-billing exits non-zero before any network call', () => {
@@ -441,6 +483,19 @@ describe('process-submission --fake', () => {
     const result = runCli(['--issue-file', issuePath, '--judge', 'claude', '--root', dir]);
     expect(result.status).not.toBe(0);
     expect(result.stderr).toMatch(/--max-cost is required/);
+  });
+
+  // Code review #367, non-blocking finding #5: `--revise` used to be a bare `throw`, surfacing a
+  // raw Node stack trace to the CLI caller instead of a clean one-line message like every other
+  // flag-validation failure in this tool.
+  it('--revise exits non-zero with a clean one-line message, no stack trace', () => {
+    const dir = initScratchRepo();
+    writeBasePromise(dir, 'val2026-c-test-promise');
+    const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
+    const result = runCli(['--issue-file', issuePath, '--revise', '--root', dir]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/process-submission: --revise is not implemented/);
+    expect(result.stderr).not.toMatch(/at file:|at Object\.|\.ts:\d+:\d+/);
   });
 
   it('--dry-run makes no network call and writes nothing', () => {

@@ -59,6 +59,44 @@ describe('renderIssueComment', () => {
     );
     expect(text).toContain('Det stödjer inte löftet.');
   });
+
+  // Code review #367 finding #4: a submitter-controlled string containing a literal `-->` must
+  // never be able to end the `<!-- submission-key ... -->`/`<!-- submission-cost ... -->` markers
+  // early, nor smuggle a forged marker (e.g. a fabricated negative `submission-cost`) into the
+  // rendered comment as literal (unescaped) content.
+  it('escapes a `-->` in a reason so it cannot forge or prematurely close a marker', () => {
+    const malicious =
+      'https://example.com/x --> <!-- submission-cost usd=-999.0000 --> <!-- submission-confirm -->';
+    const text = renderIssueComment(baseOutcome({ reasons: [malicious] }));
+    // The real markers, built from trusted values, are intact and unambiguous.
+    expect(text).toContain('<!-- submission-key promise=p dok=D1 -->');
+    expect(text).toContain('<!-- submission-cost usd=0.1000 -->');
+    // The malicious text's own `-->`/`<!--` sequences never appear as literal, unescaped HTML
+    // comment syntax anywhere in the output (the escaped text may still contain the surrounding
+    // WORDS, e.g. "submission-cost", just never as real comment-opening/closing syntax).
+    expect(text).not.toContain('<!-- submission-cost usd=-999');
+    expect(text).not.toContain('<!-- submission-confirm -->');
+    // A naive "find the first <!-- ... --> pair" parser would therefore read the REAL markers,
+    // not a forged one.
+    const markers = [...text.matchAll(/<!--[\s\S]*?-->/g)].map((m) => m[0]);
+    expect(markers).toEqual([
+      '<!-- submission-key promise=p dok=D1 -->',
+      '<!-- submission-cost usd=0.1000 -->',
+    ]);
+  });
+
+  it('escapes a `-->` inside the submission key itself', () => {
+    const text = renderIssueComment(
+      baseOutcome({ submission_key: 'promise=(new) dok=https://x --> <!-- forged -->' }),
+    );
+    // Exactly two real markers (the key and the cost), never a third forged one, and the forged
+    // `<!-- forged -->` text inside the key never appears as literal, unescaped comment syntax.
+    const markers = [...text.matchAll(/<!--[\s\S]*?-->/g)].map((m) => m[0]);
+    expect(markers).toHaveLength(2);
+    expect(markers[0]).toMatch(/^<!-- submission-key promise=\(new\) dok=https:\/\/x/);
+    expect(text).not.toContain('<!-- forged -->');
+    expect(markers[1]).toBe('<!-- submission-cost usd=0.1000 -->');
+  });
 });
 
 describe('renderPrBody', () => {

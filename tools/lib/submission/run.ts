@@ -10,7 +10,13 @@
  *    `./types.ts`), run the drafter (`./evidence-draft.ts`) and, for a kept/contradicting label,
  *    fold it into a running candidate (`./evidence-candidate.ts`, chained call to call so every
  *    kept document ends up on ONE final candidate record) -> `reviewCandidate`
- *    (`../data-review/run.ts`, the EXISTING riksdag-review reviewer, unchanged).
+ *    (`../data-review/run.ts`, the EXISTING riksdag-review reviewer, unchanged). KNOWN GAP (code
+ *    review on PR #367, finding #2): this chaining is NOT equivalent to one batched call across
+ *    every kept document — a second document can be silently eligible for
+ *    `../apply-links.ts`'s "curated by someone" guard once the first call's candidate carries
+ *    planning evidence, which drops it from the final record. That drop is now reported as an
+ *    explicit reason (never silent), but is not yet fixed by a real batched call; see this bead's
+ *    own follow-up for the larger redesign.
  *  - promise: try each resolved source in turn for `draftNewPromise` (`./promise-draft.ts`) until
  *    one locates the quote and drafts a record -> `reviewNewPromise` (`./promise-review.ts`).
  *
@@ -262,14 +268,54 @@ async function runEvidenceFlow(
   const originalBase = found.record;
   const term = found.term;
 
-  const resolved = await resolveSources(submission, deps.sourceDeps);
-  if (!resolved.ok) {
-    return { ...base, action: 'reject', reasons: resolved.problems, spend: spendOf(deps) };
-  }
-  const reasons: string[] = [...resolved.problems];
-
   const history = loadVerdictHistory(deps.root, term);
   const rejectedDokIds = blockedDokIds(history, originalBase.id);
+
+  // S-9 pre-checks (design doc, epic design): "already present" and "previously rejected" cost
+  // nothing to detect, since a `riksdag` ref already carries its raw `dok_id` before any
+  // resolution/fetch happens. Running them here, BEFORE `resolveSources`, avoids a wasted network
+  // fetch on a document the rest of this function would reject anyway (code review #367,
+  // non-blocking finding #1) — no model spend ever happened before them either way, so this is a
+  // politeness/performance fix, not a security one.
+  const reasons: string[] = [];
+  const refsToResolve: typeof submission.refs = [];
+  for (const ref of submission.refs) {
+    if (ref.kind === 'riksdag') {
+      const alreadyPresent = originalBase.evidence
+        .filter(isRiksdagEvidence)
+        .some((e) => e.dok_id === ref.dokId);
+      if (alreadyPresent) {
+        reasons.push(`Dokumentet ${ref.dokId} finns redan som belägg på löftet.`);
+        continue;
+      }
+      if (rejectedDokIds.has(ref.dokId)) {
+        reasons.push(`Dokumentet ${ref.dokId} har redan granskats och avvisats tidigare.`);
+        continue;
+      }
+    }
+    refsToResolve.push(ref);
+  }
+
+  if (refsToResolve.length === 0) {
+    return {
+      ...base,
+      action: 'reject',
+      reasons: reasons.length ? reasons : ['Inget av de inskickade dokumenten kunde verifieras.'],
+      spend: spendOf(deps),
+    };
+  }
+
+  const resolved = await resolveSources({ ...submission, refs: refsToResolve }, deps.sourceDeps);
+  if (!resolved.ok) {
+    return {
+      ...base,
+      action: 'reject',
+      reasons: [...reasons, ...resolved.problems],
+      spend: spendOf(deps),
+    };
+  }
+  reasons.push(...resolved.problems);
+
   const linkInstructions = loadLinkInstructions(deps.root, term);
   const verdictRules = loadVerdictRules(deps.root);
 
@@ -281,17 +327,6 @@ async function runEvidenceFlow(
   );
   for (const item of riksdagItems) {
     const dokId = item.doc.dok_id;
-    const alreadyPresent = running.evidence
-      .filter(isRiksdagEvidence)
-      .some((e) => e.dok_id === dokId);
-    if (alreadyPresent) {
-      reasons.push(`Dokumentet ${dokId} finns redan som belägg på löftet.`);
-      continue;
-    }
-    if (rejectedDokIds.has(dokId)) {
-      reasons.push(`Dokumentet ${dokId} har redan granskats och avvisats tidigare.`);
-      continue;
-    }
 
     const draftOutcome = await draftSubmissionEvidenceLabel({
       promise: {
@@ -347,13 +382,65 @@ async function runEvidenceFlow(
       term,
       maxCostUsd: deps.budget.remaining(),
     });
+
+    // Both `candidate` and `failed` outcomes report the real cost of the one reasoning call this
+    // step may have made (`cost_usd`, possibly 0 when it never reached the reasoning step at all);
+    // `no_change` never spends anything. Recording it against the SHARED budget immediately, right
+    // here, is what makes the next document's own `maxCostUsd: deps.budget.remaining()` reflect
+    // real spend so far — leaving this unrecorded (code review #367 finding #1) let every chained
+    // document spend up to the ENTIRE remaining cap, with no accounting for it in `spend.spent_usd`
+    // or the `submission-cost` marker other workflows read back.
+    if (candidateOutcome.kind === 'candidate' || candidateOutcome.kind === 'failed') {
+      try {
+        deps.budget.record(`submission-evidence-candidate:${dokId}`, candidateOutcome.cost_usd);
+      } catch {
+        // `Budget.record` throws when the real cost overshot what this call was given beyond its
+        // own tolerance — a real overspend, not legitimate accounting. Report it as the budget
+        // outcome it is rather than letting it crash the orchestrator.
+        return {
+          ...base,
+          action: 'budget_exceeded',
+          reasons: [
+            ...reasons,
+            `Kostnadsgränsen nåddes vid uppdateringen av löftet för dokument ${dokId}.`,
+          ],
+          spend: spendOf(deps),
+        };
+      }
+    }
+
     if (candidateOutcome.kind === 'candidate') {
       running = candidateOutcome.record;
       anyKept = true;
     } else if (candidateOutcome.kind === 'failed') {
+      // A reasoning call that itself ran out of its own `maxCostUsd` reports this exact prefix
+      // (`buildSubmissionEvidenceCandidate`'s own `summary.status === 'budget_exceeded'` branch):
+      // surface it as a real `budget_exceeded` outcome, not a generic "tekniskt fel" (code review
+      // #367 finding #1).
+      if (candidateOutcome.reason.startsWith('reasoning budget exhausted')) {
+        return {
+          ...base,
+          action: 'budget_exceeded',
+          reasons: [
+            ...reasons,
+            `Kostnadsgränsen nåddes vid uppdateringen av löftet för dokument ${dokId}.`,
+          ],
+          spend: spendOf(deps),
+        };
+      }
       reasons.push(`Ett tekniskt fel uppstod vid uppdateringen av löftet för dokument ${dokId}.`);
+    } else {
+      // `no_change`: `applyLinksIncremental` decided this document changes nothing — most often
+      // because the promise already carries hand-curated planning evidence (the "curated by
+      // someone" guard in `../apply-links.ts`) and this chained call is never allowed to touch it.
+      // Explicit, never silent (code review #367 finding #2): a visitor whose second document gets
+      // dropped this way must see that it was considered, even though a fully batched call across
+      // every kept document (not yet built, see this bead's own follow-up) might have kept it.
+      reasons.push(
+        `Dokumentet ${dokId} lades inte till som belägg (löftet hade redan annan planerande ` +
+          'bevisning, så den här granskningen rör inte den bevisningen).',
+      );
     }
-    // 'no_change' needs no reason; applyLinksIncremental decided nothing changed.
   }
 
   if (!anyKept) {
@@ -417,8 +504,12 @@ async function runEvidenceFlow(
     term,
     reasons: [
       ...reasons,
+      // Never interpolate `result.error`'s own (English) text directly into this Swedish
+      // sentence (code review #367, non-blocking finding #3): either message below stays
+      // entirely Swedish regardless of whether the reviewer failed outright or simply did not
+      // reach a defensible/high-confidence verdict.
       result.error
-        ? `Granskningen kunde inte slutföras: ${result.error}`
+        ? 'Granskningen kunde inte slutföras på grund av ett tekniskt fel.'
         : 'Den oberoende granskningen kunde inte bekräfta ändringen med hög säkerhet.',
     ],
     review,

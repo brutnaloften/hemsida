@@ -1,9 +1,18 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createBudget } from '../run-budget.ts';
+import { createBudget, type Budget } from '../run-budget.ts';
 import { createReviewMemoryCache } from '../data-review/cache.ts';
+import { createFakeFileJudge } from '../data-review/judge.ts';
+import { createFakeRelabelJudge } from '../data-review/retry-judge.ts';
+import { createFakeReasoningJudge } from '../write-reasoning.ts';
+import { createTextFetcher } from '../riksdag-text.ts';
+import { promiseSchema } from '../schema.ts';
+import { createFakePromiseDraftJudge } from './promise-draft.ts';
+import { createFakePromiseReviewJudge } from './promise-review.ts';
+import { createFakeSourceDeps, type FakeSourceFixtures } from './sources.ts';
+import { renderIssueComment } from './outcome.ts';
 import { buildSubmissionKey, processSubmission, type ProcessSubmissionDeps } from './run.ts';
 
 function unusedJudgeStub(): never {
@@ -59,6 +68,168 @@ const EVIDENCE_BODY = (promiseId: string, dokId: string) =>
     '',
     '_No response_',
   ].join('\n');
+
+const EVIDENCE_BODY_MULTI = (promiseId: string, dokIds: readonly string[]) =>
+  [
+    '### Typ av inskick',
+    '',
+    'Nytt belägg för ett befintligt löfte',
+    '',
+    '### Löfte (länk till löftessidan eller löftets id)',
+    '',
+    promiseId,
+    '',
+    '### Källor (en URL eller ett dok_id per rad, högst 5)',
+    '',
+    ...dokIds,
+    '',
+    '### Citat, kopierat ordagrant ur källan',
+    '',
+    '_No response_',
+    '',
+    '### Övrigt',
+    '',
+    '_No response_',
+  ].join('\n');
+
+const PROMISE_BODY = (quote: string) =>
+  [
+    '### Typ av inskick',
+    '',
+    'Nytt löfte',
+    '',
+    '### Löfte (länk till löftessidan eller löftets id)',
+    '',
+    '_No response_',
+    '',
+    '### Parti',
+    '',
+    'Centerpartiet',
+    '',
+    '### Källor (en URL eller ett dok_id per rad, högst 5)',
+    '',
+    'valmanifest-2026-c',
+    '',
+    '### Citat, kopierat ordagrant ur källan',
+    '',
+    quote,
+    '',
+    '### Övrigt',
+    '',
+    '_No response_',
+  ].join('\n');
+
+const repoRoot = resolve(import.meta.dirname, '../../..');
+
+/** `docs/data-model.md` (verdict rules + promise field rules) and a minimal link-config: every
+ * real flow this module runs (evidence AND promise) reads one or both from `root`, exactly like
+ * `tools/process-submission.cli.test.ts`'s own `initScratchRepo`. */
+function writeDocsAndLinkConfig(dir: string, term = '2026-2030'): void {
+  mkdirSync(resolve(dir, 'docs'), { recursive: true });
+  cpSync(resolve(repoRoot, 'docs/data-model.md'), resolve(dir, 'docs/data-model.md'));
+  mkdirSync(resolve(dir, 'tools/link-configs'), { recursive: true });
+  writeFileSync(
+    resolve(dir, `tools/link-configs/ci-incremental-${term}-v1.json`),
+    JSON.stringify({
+      name: 'fixture',
+      judge: { kind: 'fake', model: 'fake' },
+      template_version: '1',
+      instructions:
+        'Label documents match/partial/contradicts/no_match. Stage: preparatory/definitive.',
+      inputs: { promises: { term, id_prefix: '' }, pairs: { kind: 'candidates' } },
+      evidence: { max_tokens: 2000, chars_per_token: 3 },
+      thresholds: { accept_labels: ['match'], min_confidence: 'medium' },
+      budget: { max_cost_usd: 1, usd_per_million_tokens: 1 },
+    }),
+  );
+}
+
+function writeTerm(dir: string, term = '2026-2030'): void {
+  mkdirSync(resolve(dir, `src/data/${term}/promises`), { recursive: true });
+  writeFileSync(
+    resolve(dir, `src/data/${term}/term.json`),
+    JSON.stringify({
+      id: term,
+      roles: { C: 'government' },
+      rolesPending: false,
+      published: true,
+      agreements: [],
+      role_changes: [],
+    }),
+  );
+  writeDocsAndLinkConfig(dir, term);
+}
+
+function writeBasePromise(
+  dir: string,
+  id: string,
+  overrides: Record<string, unknown> = {},
+  term = '2026-2030',
+): void {
+  writeFileSync(
+    resolve(dir, `src/data/${term}/promises`, `${id}.json`),
+    JSON.stringify({
+      id,
+      term,
+      title: 'Ett testlöfte',
+      description: 'Beskrivning av testlöftet för granskningstester.',
+      source: { id: 'valmanifest-2026-c', page: 1, quote: 'Ett testlöfte om något viktigt.' },
+      parties: ['C'],
+      roles: { C: 'government' },
+      type: 'legislative',
+      area: 'Kriminalpolitik',
+      keywords: ['test'],
+      verdict: { value: 'unassessed', reasoning: '', date: '2026-01-01', history: [] },
+      evidence: [],
+      ...overrides,
+    }),
+  );
+}
+
+function writeManifestoSource(dir: string): void {
+  mkdirSync(resolve(dir, 'src/data/sources'), { recursive: true });
+  writeFileSync(
+    resolve(dir, 'src/data/sources/valmanifest-2026-c.json'),
+    JSON.stringify({
+      id: 'valmanifest-2026-c',
+      title: 'Centerpartiets valmanifest 2026',
+      kind: 'manifesto',
+      parties: ['C'],
+      date: '2026-07-03',
+      url: 'https://example.org/valmanifest-2026-c.pdf',
+      archive: 'https://web.archive.org/web/2026/https://example.org/valmanifest-2026-c.pdf',
+    }),
+  );
+}
+
+/** A `ProcessSubmissionDeps` driven entirely by real (deterministic) fake judges and
+ * `createFakeSourceDeps`'s offline fixtures, for tests that need the whole flow (unlike
+ * `fakeDeps`'s default `unusedJudgeStub`s, which exist precisely to PROVE a code path never calls
+ * a judge at all). */
+function fakeFixtureDeps(
+  dir: string,
+  fixtures: FakeSourceFixtures,
+  overrides: Partial<ProcessSubmissionDeps> = {},
+): ProcessSubmissionDeps {
+  const sourceDeps = createFakeSourceDeps(dir, fixtures, {
+    cacheDir: resolve(dir, 'tools/out/fake-submission'),
+  });
+  const fetchText = createTextFetcher({
+    cacheDir: sourceDeps.riksdagTextCacheDir,
+    fetch: sourceDeps.fetch,
+    minIntervalMs: 0,
+  });
+  return fakeDeps(dir, {
+    sourceDeps,
+    fetchText,
+    evidenceDrafterJudge: createFakeRelabelJudge(),
+    fileReviewerJudge: createFakeFileJudge(),
+    promiseDrafterJudge: createFakePromiseDraftJudge(),
+    promiseReviewerJudge: createFakePromiseReviewJudge(),
+    reasoningJudge: createFakeReasoningJudge(),
+    ...overrides,
+  });
+}
 
 describe('buildSubmissionKey', () => {
   it('for evidence: sorted dok_ids under one promise id', () => {
@@ -122,5 +293,305 @@ describe('processSubmission', () => {
     const outcome = await processSubmission({ issueNumber: 2, issueBody: 'not a form body' }, deps);
     expect(outcome.action).toBe('reject');
     expect(outcome.reasons.length).toBeGreaterThan(0);
+  });
+
+  // ---------------------------------------------------------------------------
+  // Code review #367, blocking finding #5: S-9 pre-checks must spend nothing and must never call
+  // a judge at all — `fakeDeps`'s default `unusedJudgeStub`s already throw if a judge is called,
+  // so a passing test here IS the "never called" proof, not just an incidental side effect.
+  // ---------------------------------------------------------------------------
+
+  it('already-present evidence: zero model calls, zero spend, no network fetch needed', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
+    tmpDirs.push(dir);
+    writeTerm(dir);
+    writeBasePromise(dir, 'val2026-c-test', {
+      evidence: [
+        {
+          kind: 'dir',
+          dok_id: 'H1A1',
+          designation: 'Dir. 2026/27:1',
+          title: 'Kommittédirektiv om testlöftet',
+          date: '2026-11-01',
+          url: 'https://data.riksdagen.se/dokument/H1A1',
+          relevance: 'full',
+          confidence: 'high',
+          note: 'test',
+        },
+      ],
+    });
+    const deps = fakeDeps(dir); // every judge is `unusedJudgeStub`: calling one throws.
+    const outcome = await processSubmission(
+      { issueNumber: 10, issueBody: EVIDENCE_BODY('val2026-c-test', 'H1A1') },
+      deps,
+    );
+    expect(outcome.action).toBe('reject');
+    expect(outcome.spend.spent_usd).toBe(0);
+    expect(outcome.reasons.join(' ')).toMatch(/redan/);
+    const comment = renderIssueComment(outcome);
+    expect(comment).toMatch(/redan/);
+    expect(comment).toContain('kunde inte godkännas automatiskt');
+  });
+
+  it('a document already blocked by verdict history: zero model calls, zero spend', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
+    tmpDirs.push(dir);
+    writeTerm(dir);
+    writeBasePromise(dir, 'val2026-c-test');
+    writeFileSync(
+      resolve(dir, 'src/data/2026-2030/verdict-history.json'),
+      JSON.stringify({
+        entries: [
+          {
+            id: 'val2026-c-test',
+            date: '2026-11-15',
+            source: 'reviewer_revert',
+            rejected_pairs: [{ dok_id: 'H1A1', designation: 'Dir. 2026/27:1' }],
+            reason: 'reviewer objected: document does not support the promise',
+            categories: ['evidence_mismatch'],
+            active: true,
+          },
+        ],
+      }),
+    );
+    const deps = fakeDeps(dir); // every judge is `unusedJudgeStub`: calling one throws.
+    const outcome = await processSubmission(
+      { issueNumber: 11, issueBody: EVIDENCE_BODY('val2026-c-test', 'H1A1') },
+      deps,
+    );
+    expect(outcome.action).toBe('reject');
+    expect(outcome.spend.spent_usd).toBe(0);
+    expect(outcome.reasons.join(' ')).toMatch(/avvisats tidigare/);
+  });
+
+  // ---------------------------------------------------------------------------
+  // Fabricated quote (code review #367, blocking finding #5: no such test existed at all).
+  // `locateQuote` runs before any model call/budget check, so this is also zero-spend.
+  // ---------------------------------------------------------------------------
+
+  it('a submitted quote that does not appear verbatim in the source -> reject, zero spend', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
+    tmpDirs.push(dir);
+    writeTerm(dir);
+    writeManifestoSource(dir);
+    const realPage =
+      'Vi vill genomföra en kraftfull satsning på testpolitiken under mandatperioden.';
+    const fabricated =
+      'Detta citat är helt uppfunnet och förekommer inte i källan alls, ordagrant.';
+    const deps = fakeFixtureDeps(
+      dir,
+      { sourcePages: { 'valmanifest-2026-c': [realPage] } },
+      { budget: createBudget(2) },
+    );
+    const outcome = await processSubmission(
+      { issueNumber: 12, issueBody: PROMISE_BODY(fabricated) },
+      deps,
+    );
+    expect(outcome.action).toBe('reject');
+    expect(outcome.spend.spent_usd).toBe(0);
+    expect(outcome.reasons.join(' ')).toMatch(/hittades inte ordagrant/);
+  });
+
+  // ---------------------------------------------------------------------------
+  // Multi-document evidence (code review #367, blocking findings #1 and #2).
+  // ---------------------------------------------------------------------------
+
+  it('two kept documents: real spend of EACH call is recorded on the shared budget', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
+    tmpDirs.push(dir);
+    writeTerm(dir);
+    writeBasePromise(dir, 'val2026-c-test', { type: 'legislative' });
+    const fixtures: FakeSourceFixtures = {
+      riksdagDocuments: {
+        PR01: {
+          doktyp: 'prop',
+          rm: '2026/27',
+          beteckning: '45',
+          titel: 'Proposition 1 om testlöftet',
+          datum: '2026-10-01',
+          dokument_url_html: 'https://data.riksdagen.se/dokument/PR01',
+          text: 'Regeringen föreslår åtgärder för att genomföra den första delen av testlöftet.',
+        },
+        PR02: {
+          doktyp: 'prop',
+          rm: '2026/27',
+          beteckning: '46',
+          titel: 'Proposition 2 om testlöftet',
+          datum: '2026-10-05',
+          dokument_url_html: 'https://data.riksdagen.se/dokument/PR02',
+          text: 'Regeringen föreslår ytterligare åtgärder för att genomföra resten av testlöftet.',
+        },
+      },
+    };
+    const budget = createBudget(10);
+    const deps = fakeFixtureDeps(dir, fixtures, { budget });
+    const outcome = await processSubmission(
+      { issueNumber: 13, issueBody: EVIDENCE_BODY_MULTI('val2026-c-test', ['PR01', 'PR02']) },
+      deps,
+    );
+    const entries = budget.summary().entries;
+    const p1Candidate = entries.find((e) => e.step === 'submission-evidence-candidate:PR01');
+    const p2Candidate = entries.find((e) => e.step === 'submission-evidence-candidate:PR02');
+    // Before the fix (code review #367 finding #1), NEITHER of these entries existed at all: the
+    // reasoning call's own real cost was never recorded against the shared budget.
+    expect(p1Candidate).toBeDefined();
+    expect(p2Candidate).toBeDefined();
+    expect(p1Candidate!.cost_usd).toBeGreaterThan(0);
+    expect(p2Candidate!.cost_usd).toBeGreaterThan(0);
+    // The ledger's own total is exactly the sum of every entry it recorded (not just the last
+    // call's cost overwriting everything before it).
+    const total = entries.reduce((sum, e) => sum + e.cost_usd, 0);
+    expect(budget.summary().spent_usd).toBeCloseTo(total, 10);
+    expect(outcome.spend.spent_usd).toBeCloseTo(total, 10);
+    expect(outcome.spend.spent_usd).toBeGreaterThan(0);
+  });
+
+  it('exceeding the cap partway through the second document yields budget_exceeded, not an overspend', async () => {
+    const fixtures: FakeSourceFixtures = {
+      riksdagDocuments: {
+        PR01: {
+          doktyp: 'prop',
+          rm: '2026/27',
+          beteckning: '45',
+          titel: 'Proposition 1 om testlöftet',
+          datum: '2026-10-01',
+          dokument_url_html: 'https://data.riksdagen.se/dokument/PR01',
+          text: 'Regeringen föreslår åtgärder för att genomföra den första delen av testlöftet.',
+        },
+        PR02: {
+          doktyp: 'prop',
+          rm: '2026/27',
+          beteckning: '46',
+          titel: 'Proposition 2 om testlöftet',
+          datum: '2026-10-05',
+          dokument_url_html: 'https://data.riksdagen.se/dokument/PR02',
+          text: 'Regeringen föreslår ytterligare åtgärder för att genomföra resten av testlöftet.',
+        },
+      },
+    };
+    const body = EVIDENCE_BODY_MULTI('val2026-c-test', ['PR01', 'PR02']);
+
+    // Two separate scratch repos with IDENTICAL starting state: a calibration run (abundant
+    // budget) must never contaminate the capped run's own starting promise file (an `open_pr`
+    // write on the calibration run would otherwise make the capped run see the documents as
+    // "already present").
+    function freshDir(): string {
+      const d = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
+      tmpDirs.push(d);
+      writeTerm(d);
+      writeBasePromise(d, 'val2026-c-test', { type: 'legislative' });
+      return d;
+    }
+
+    // Calibration run with an abundant budget: find exactly how much the FIRST document's own
+    // chain cost (its relabel call plus its reasoning call), by cutting the ledger off right after
+    // the `submission-evidence-candidate:PR01` entry.
+    const abundantBudget = createBudget(10);
+    await processSubmission(
+      { issueNumber: 14, issueBody: body },
+      fakeFixtureDeps(freshDir(), fixtures, { budget: abundantBudget }),
+    );
+    const entries = abundantBudget.summary().entries;
+    const p1Index = entries.findIndex((e) => e.step === 'submission-evidence-candidate:PR01');
+    expect(p1Index).toBeGreaterThanOrEqual(0);
+    const doc1Total = entries.slice(0, p1Index + 1).reduce((sum, e) => sum + e.cost_usd, 0);
+    expect(doc1Total).toBeGreaterThan(0);
+
+    // A fresh run, same fixtures, same starting promise, with JUST enough budget for document 1's
+    // own real spend plus a sliver too little for document 2's very next call.
+    const cappedBudget = createBudget(doc1Total + 0.000001);
+    const outcome = await processSubmission(
+      { issueNumber: 15, issueBody: body },
+      fakeFixtureDeps(freshDir(), fixtures, { budget: cappedBudget }),
+    );
+    expect(outcome.action).toBe('budget_exceeded');
+    // Document 1's real spend WAS recorded before the abort (the fix for finding #1) — this is
+    // not a generic "never spent anything" abort.
+    expect(cappedBudget.summary().spent_usd).toBeGreaterThan(0);
+    expect(cappedBudget.summary().spent_usd).toBeCloseTo(doc1Total, 6);
+    // And the ledger never recorded more than its own cap allowed (no silent overspend).
+    expect(cappedBudget.summary().spent_usd).toBeLessThanOrEqual(cappedBudget.summary().cap_usd);
+  });
+
+  it(
+    'a second kept document silently eligible for the "curated by someone" guard is reported ' +
+      'explicitly, never silently dropped (known chaining gap, code review #367 finding #2)',
+    async () => {
+      const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
+      tmpDirs.push(dir);
+      writeTerm(dir);
+      // `type: 'outcome'` promises never gain `assessedBy: 'ai'` from planning evidence alone
+      // (`../apply-links.ts`'s `hasPlanning` is always false for them), so after the FIRST
+      // document is kept, the promise reads as "unassessed with hand-curated planning evidence" —
+      // exactly the case `../apply-links.ts`'s "curated by someone" guard exists for, and exactly
+      // what silently dropped the SECOND document before this fix.
+      writeBasePromise(dir, 'val2026-c-outcome', { type: 'outcome' });
+      const fixtures: FakeSourceFixtures = {
+        riksdagDocuments: {
+          PR01: {
+            doktyp: 'prop',
+            rm: '2026/27',
+            beteckning: '45',
+            titel: 'Proposition 1 om testlöftet',
+            datum: '2026-10-01',
+            dokument_url_html: 'https://data.riksdagen.se/dokument/PR01',
+            text: 'Regeringen föreslår åtgärder för att genomföra den första delen av testlöftet.',
+          },
+          PR02: {
+            doktyp: 'prop',
+            rm: '2026/27',
+            beteckning: '46',
+            titel: 'Proposition 2 om testlöftet',
+            datum: '2026-10-05',
+            dokument_url_html: 'https://data.riksdagen.se/dokument/PR02',
+            text: 'Regeringen föreslår ytterligare åtgärder för att genomföra resten av testlöftet.',
+          },
+        },
+      };
+      const deps = fakeFixtureDeps(dir, fixtures, { budget: createBudget(10) });
+      const outcome = await processSubmission(
+        { issueNumber: 15, issueBody: EVIDENCE_BODY_MULTI('val2026-c-outcome', ['PR01', 'PR02']) },
+        deps,
+      );
+      // The never-silent part of the fix: PR02 not landing is now an explicit reason, not a mystery.
+      expect(outcome.reasons.join(' ')).toMatch(/PR02/);
+      expect(outcome.reasons.join(' ')).toMatch(/lades inte till som belägg/);
+      // Document 1 was still kept: this is a partial, reported gap, not a total failure.
+      if (outcome.action === 'open_pr') {
+        const written = JSON.parse(readFileSync(resolve(dir, outcome.files[0]!), 'utf8'));
+        const dokIds = (written.evidence as Array<{ dok_id?: string }>)
+          .map((e) => e.dok_id)
+          .filter((id): id is string => !!id);
+        expect(dokIds).toContain('PR01');
+        // Document PR02 known gap: not yet included (see the bead's own follow-up for the batched
+        // redesign that would fix this for real).
+        expect(dokIds).not.toContain('PR02');
+      }
+    },
+  );
+
+  // ---------------------------------------------------------------------------
+  // `--revise` and other acceptance-criteria gaps.
+  // ---------------------------------------------------------------------------
+
+  it('new-promise acceptance: the written file parses through the real promiseSchema', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
+    tmpDirs.push(dir);
+    writeTerm(dir);
+    writeManifestoSource(dir);
+    const quote = 'Vi vill genomföra en kraftfull satsning på testpolitiken under mandatperioden.';
+    const deps = fakeFixtureDeps(
+      dir,
+      { sourcePages: { 'valmanifest-2026-c': [quote] } },
+      { budget: createBudget(2) },
+    );
+    const outcome = await processSubmission(
+      { issueNumber: 16, issueBody: PROMISE_BODY(quote) },
+      deps,
+    );
+    expect(outcome.action).toBe('open_pr');
+    expect(outcome.files).toHaveLength(1);
+    const written = JSON.parse(readFileSync(resolve(dir, outcome.files[0]!), 'utf8'));
+    expect(() => promiseSchema.parse(written)).not.toThrow();
   });
 });
