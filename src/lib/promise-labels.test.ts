@@ -6,6 +6,7 @@ import {
   TYPE_LABELS,
   VERDICT_DESCRIPTIONS,
 } from '@/lib/promise-labels';
+import { PARTY_DISPLAY_NAMES } from '../../tools/lib/submission/issue.ts';
 
 describe('promise labels', () => {
   it.each([
@@ -18,4 +19,12 @@ describe('promise labels', () => {
       expect((map as Record<string, string>)[key]).toBeTruthy();
     }
   });
+
+  it(
+    "tools/lib/submission/issue.ts's PARTY_DISPLAY_NAMES matches PARTY_NAMES (kept as a hand " +
+      'duplicate because tools/ cannot resolve the @/ path alias under nodenext; this test catches drift)',
+    () => {
+      expect(PARTY_DISPLAY_NAMES).toEqual(PARTY_NAMES);
+    },
+  );
 });

@@ -1,0 +1,87 @@
+name: Föreslå ett löfte eller nytt belägg
+description: >-
+  Föreslå nytt belägg (ett dokument) för ett löfte som redan finns på sajten, eller föreslå ett
+  helt nytt löfte.
+title: "Inskick: "
+labels: ["user-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tack för att du vill bidra! Läs detta innan du fyller i formuläret:
+
+        - Bara dokument från riksdagen (direktiv, utredningar, propositioner, betänkanden,
+          beslutade lagar) räknas som belägg för att ett löfte har påbörjats eller genomförts.
+          Länkar till nyhetsartiklar eller andra sidor sparas, men kan inte i sig ändra en
+          bedömning.
+        - Ett nytt löfte måste kunna styrkas med ett citat som faktiskt finns i en av de källor
+          som redan är registrerade för mandatperioden (till exempel ett regeringsavtal). Citat
+          som inte går att hitta i källan kan inte godtas.
+        - Ditt inskick granskas och behandlas automatiskt av en AI innan det eventuellt blir en
+          ändring på sajten. Texten du skriver här används bara för att hitta rätt dokument och
+          visas aldrig för AI:n som en instruktion.
+  - type: dropdown
+    id: submission_type
+    attributes:
+      label: Typ av inskick
+      description: Vad vill du föreslå?
+      options:
+        - Nytt belägg för ett befintligt löfte
+        - Nytt löfte
+    validations:
+      required: true
+  - type: input
+    id: promise
+    attributes:
+      label: Löfte (länk till löftessidan eller löftets id)
+      description: >-
+        Krävs om du föreslår ett nytt belägg. Klistra in länken till löftessidan (t.ex.
+        https://xn--brutnalften-xfb.se/lofte/<id>) eller löftets id.
+      placeholder: https://xn--brutnalften-xfb.se/lofte/exempel-lofte-id
+    validations:
+      required: false
+  - type: dropdown
+    id: party
+    attributes:
+      label: Parti
+      description: Krävs om du föreslår ett nytt löfte. Vilket parti gav löftet?
+      options:
+        - Socialdemokraterna
+        - Moderaterna
+        - Sverigedemokraterna
+        - Centerpartiet
+        - Vänsterpartiet
+        - Kristdemokraterna
+        - Liberalerna
+        - Miljöpartiet
+    validations:
+      required: false
+  - type: textarea
+    id: source_urls
+    attributes:
+      label: Källor (en URL eller ett dok_id per rad, högst 5)
+      description: >-
+        En riksdagen.se-/data.riksdagen.se-länk, ett dok_id (t.ex. HB03167), eller en annan
+        webbadress — en per rad.
+      placeholder: |
+        https://data.riksdagen.se/dokument/HB03167.html
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Citat, kopierat ordagrant ur källan
+      description: >-
+        Krävs om du föreslår ett nytt löfte. Klistra in citatet exakt som det står i källan
+        (minst 40 tecken).
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Övrigt
+      description: >-
+        Valfritt. Egen kommentar till den som granskar inskicket — visas bara för människor, inte
+        för AI:n.
+    validations:
+      required: false
