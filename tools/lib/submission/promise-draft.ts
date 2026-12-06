@@ -1,0 +1,416 @@
+/**
+ * Drafting step for a NEW-PROMISE submission (epic hemsida-fngu, bead hemsida-fngu.6): party +
+ * existing source + pasted quote -> deterministic quote location -> a drafted promise record
+ * (`verdict: unassessed`, `evidence: []`). No git, no review, no CLI here — `tools/process-
+ * submission.ts` (hemsida-fngu.8) orchestrates parsing, source resolution (hemsida-fngu.4) and
+ * this drafting step, then hands the drafted record to the blind reviewer (hemsida-fngu.7).
+ *
+ * Design point 1 (locate): `locateQuote` is deterministic, no model call. It requires
+ * `quoteMatchKind` (manifesto-extract.ts, the same matcher existing manifesto promises were
+ * validated with) to report `'exact'` AND the collapsed quote to clear `MIN_QUOTE_LENGTH`
+ * (retry-judge.ts); a `'loose'` match (hyphen/space-insensitive only) is never enough on its own.
+ * The STORED quote is always a substring sliced from the source's own (normalised) page text, not
+ * the submitter's pasted text (design: "use the SOURCE's text, not the submitter's").
+ *
+ * Design point 2 (pre-checks, S-9): no model call for a quote that already backs an existing
+ * promise in the term, or that was already reviewed and rejected (see `REJECTED_NEW_PROMISE_SENTINEL`
+ * below for how that reuses the shared `rejected-candidates.json` file), or for a party not among
+ * the source's own parties.
+ *
+ * Secret isolation (epic S-11, see this bead's notes): the drafter's system prompt includes both
+ * `UNTRUSTED_DATA_RULE` and `NO_CREDENTIALS_RULE` (`promise-prompt.ts`'s
+ * `buildPromiseDraftSystemPrompt`), and the model call itself (`structured-judge.ts`) is
+ * structured-output-only, never a tool-use/agentic loop.
+ */
+import { createHash } from 'node:crypto';
+import type { RejectedCandidate } from '../../../src/schema/rejected.ts';
+import { AREAS } from '../../../src/schema/areas.ts';
+import {
+  PARTIES,
+  type PromiseRecord,
+  promiseSchema,
+  type Source,
+  type Verdict,
+} from '../../../src/schema/promise.ts';
+import { slugify } from '../common.ts';
+import { idPrefix, normalizeText, quoteMatchKind, rolesFor } from '../manifesto-extract.ts';
+import { DEFAULT_RELABEL_MODEL, MIN_QUOTE_LENGTH } from '../data-review/retry-judge.ts';
+import type { Budget } from '../run-budget.ts';
+import {
+  buildPromiseDraftSystemPrompt,
+  buildPromiseDraftUserMessage,
+  PROMISE_DRAFT_JSON_SCHEMA,
+  type PromiseDraftContext,
+  type PromiseDraftJudgement,
+  promiseDraftJudgementSchema,
+} from './promise-prompt.ts';
+import { createStructuredJudgeFactory, StructuredJudgeError } from './structured-judge.ts';
+
+export { buildPromiseDraftSystemPrompt, loadPromiseFieldRules } from './promise-prompt.ts';
+
+/** Default model for the drafter (design point 6): the same model that writes evidence/reasoning
+ * elsewhere in the pipeline, `DEFAULT_RELABEL_MODEL` (claude-sonnet-5-5). */
+export const DEFAULT_PROMISE_DRAFT_MODEL = DEFAULT_RELABEL_MODEL;
+
+/** Max output tokens on the `api` path's Messages API call: a handful of short string fields. */
+export const PROMISE_DRAFT_API_MAX_OUTPUT_TOKENS = 2048;
+
+type Party = (typeof PARTIES)[number];
+
+// ---- locateQuote ----
+
+/** A page offset within `EDGE_THRESHOLD` normalised characters of either end of its page text
+ * triggers including the adjacent page's text alongside it, so the drafter is never shown a quote
+ * with no surrounding context just because it sits at a page break. */
+const EDGE_THRESHOLD = 150;
+
+export interface LocateQuoteMatch {
+  /** 1-based page number. */
+  page: number;
+  /** The source's own clean substring (sliced from `normalizeText(pageText)`), never the
+   * submitter's pasted text verbatim. */
+  quote: string;
+  nearStart: boolean;
+  nearEnd: boolean;
+}
+
+export type LocateQuoteResult =
+  | { ok: true; match: LocateQuoteMatch; otherPages: readonly number[] }
+  | { ok: false; reasonEn: string; reasonSv: string };
+
+/**
+ * Locates `quote` verbatim (design point 1) in `pages` (1-based page texts). Requires
+ * `quoteMatchKind` to report `'exact'` for a page AND the whitespace-collapsed quote to be at
+ * least `MIN_QUOTE_LENGTH` characters — a short fragment or a `'loose'`-only match (hyphen/space
+ * differences only) never locates. When more than one page matches exactly, the first page wins
+ * and the rest are reported in `otherPages` so the caller can flag the ambiguity rather than hide it.
+ */
+export function locateQuote(pages: readonly string[], quote: string): LocateQuoteResult {
+  const collapsedLength = normalizeText(quote).length;
+  if (collapsedLength < MIN_QUOTE_LENGTH) {
+    return {
+      ok: false,
+      reasonEn: `the quote is only ${collapsedLength} characters, short of the minimum ${MIN_QUOTE_LENGTH}`,
+      reasonSv: `Citatet är bara ${collapsedLength} tecken, kortare än minimilängden ${MIN_QUOTE_LENGTH} tecken.`,
+    };
+  }
+  const matches: LocateQuoteMatch[] = [];
+  for (let i = 0; i < pages.length; i++) {
+    const page = i + 1;
+    const pageText = pages[i]!;
+    if (quoteMatchKind(pageText, quote) !== 'exact') continue;
+    for (const mode of ['join', 'hyphen'] as const) {
+      const normPage = normalizeText(pageText, mode);
+      const normQuote = normalizeText(quote, mode);
+      const idx = normPage.indexOf(normQuote);
+      if (idx >= 0) {
+        matches.push({
+          page,
+          quote: normPage.slice(idx, idx + normQuote.length),
+          nearStart: idx < EDGE_THRESHOLD,
+          nearEnd: idx + normQuote.length > normPage.length - EDGE_THRESHOLD,
+        });
+        break;
+      }
+    }
+  }
+  if (matches.length === 0) {
+    return {
+      ok: false,
+      reasonEn: 'the quote was not found verbatim in the source text',
+      reasonSv: 'Citatet hittades inte ordagrant i källan.',
+    };
+  }
+  const [first, ...rest] = matches;
+  return { ok: true, match: first!, otherPages: rest.map((m) => m.page) };
+}
+
+// ---- pre-checks (S-9) ----
+
+/** Normalised-compare a quote against every existing promise's `source.quote` in the (caller-
+ * filtered-to-term) list. Returns the matching promise's id, or undefined. */
+export function findDuplicateSourceQuote(
+  existingPromises: readonly { id: string; source: { quote?: string } }[],
+  quote: string,
+): string | undefined {
+  const norm = normalizeText(quote);
+  return existingPromises.find((p) => p.source.quote && normalizeText(p.source.quote) === norm)?.id;
+}
+
+/**
+ * Sentinel `promise_id` for a NEW-promise quote rejection recorded in the shared
+ * `src/data/<term>/rejected-candidates.json` file (S-9, `src/schema/rejected.ts`). That file's
+ * schema is `(promise_id, dok_id)` pairs for already-linked matcher candidates — it has no concept
+ * of a brand-new, not-yet-a-promise submission and no quote field at all. Writing an entry with
+ * `promise_id: REJECTED_NEW_PROMISE_SENTINEL` and `dok_id: rejectedQuoteKey(...)` lets a future
+ * reviewer/orchestrator (hemsida-fngu.7/.8) record "this exact quote at this source/page was
+ * already rejected" into the SAME file, with no schema change, so it is never re-proposed for
+ * free (design S-9's "lightweight rejection memory"). The value itself must still be a valid
+ * `promise_id` slug (`rejectedCandidateSchema`'s own regex: lowercase letters/digits and single
+ * hyphens, no leading underscore) since it is written into the same shared, schema-validated file.
+ */
+export const REJECTED_NEW_PROMISE_SENTINEL = 'new-promise-quote';
+
+/** Deterministic key for one (source, page, quote) rejection, matched against normalised to
+ * ignore incidental whitespace/casing differences the same way `quoteMatchKind` does. */
+export function rejectedQuoteKey(sourceId: string, page: number, quote: string): string {
+  const hash = createHash('sha256').update(normalizeText(quote)).digest('hex').slice(0, 16);
+  return `${sourceId}:p${page}:${hash}`;
+}
+
+/** Looks up a prior rejection of this exact (source, page, located quote) in `rejected`. */
+export function findRejectedQuote(
+  rejected: readonly RejectedCandidate[],
+  sourceId: string,
+  page: number,
+  quote: string,
+): RejectedCandidate | undefined {
+  const key = rejectedQuoteKey(sourceId, page, quote);
+  return rejected.find((r) => r.promise_id === REJECTED_NEW_PROMISE_SENTINEL && r.dok_id === key);
+}
+
+// ---- id derivation and record assembly ----
+
+/** `val2022-l-<slug>` for a single-party manifesto source (reusing `manifesto-extract.ts`'s
+ * `idPrefix`, same prefix existing manifesto promises use); `<source-id>-<party>` for any other
+ * source kind (e.g. a multi-party government agreement), since `idPrefix` only accepts a
+ * single-party manifesto source. */
+export function promiseDraftIdPrefix(
+  source: Pick<Source, 'id' | 'kind' | 'parties' | 'date'>,
+  party: Party,
+): string {
+  if (source.kind === 'manifesto' && source.parties.length === 1) {
+    return idPrefix(source);
+  }
+  return `${source.id}-${party.toLowerCase()}`;
+}
+
+/** Appends a numeric suffix until the id is free, same dedup rule `toManifestoEntry` uses. */
+export function deriveDraftId(
+  prefix: string,
+  titleSlug: string,
+  taken: ReadonlySet<string>,
+): string {
+  const base = `${prefix}-${titleSlug}`;
+  let id = base;
+  for (let i = 2; taken.has(id); i++) id = `${base}-${i}`;
+  return id;
+}
+
+export interface BuildDraftedRecordOptions {
+  judgement: PromiseDraftJudgement;
+  party: Party;
+  source: Pick<Source, 'id' | 'kind' | 'parties' | 'date'>;
+  page: number;
+  /** The LOCATED source substring (`LocateQuoteMatch.quote`), never the submitter's pasted text. */
+  quote: string;
+  term: string;
+  existingIds: ReadonlySet<string>;
+  verdictDate: string;
+}
+
+/** Turns the model's judgement into a schema-valid draft promise record: `verdict: unassessed`,
+ * `evidence: []` (design point 5, epic S-4 — relevance against other promises is judged later by
+ * the ordinary riksdag-incremental run, not here). Throws if `promiseSchema.parse` rejects the
+ * result (an invariant bug, never expected in normal operation — the caller should treat it as a
+ * failed outcome, not crash the whole run). */
+export function buildDraftedRecord(opts: BuildDraftedRecordOptions): PromiseRecord {
+  const { judgement, party, source, page, quote, term, existingIds, verdictDate } = opts;
+  const prefix = promiseDraftIdPrefix(source, party);
+  const id = deriveDraftId(prefix, slugify(judgement.title), existingIds);
+  const verdict: Verdict = { value: 'unassessed', reasoning: '', date: verdictDate, history: [] };
+  return promiseSchema.parse({
+    id,
+    term,
+    title: judgement.title.trim(),
+    description: judgement.description.trim(),
+    source: { id: source.id, page, quote },
+    parties: [party],
+    roles: rolesFor(term, [party]),
+    type: judgement.type,
+    area: judgement.area,
+    committee: judgement.committee,
+    keywords: judgement.keywords.map((k) => k.trim()).filter(Boolean),
+    verdict,
+    evidence: [],
+  });
+}
+
+// ---- the structured judge for this drafter ----
+
+const promiseDraftJudgeFactory = createStructuredJudgeFactory<
+  PromiseDraftContext,
+  PromiseDraftJudgement
+>({
+  toolName: 'promise_draft',
+  toolDescription:
+    'Report the drafted fields for one new promise candidate from the located passage, or why it is not a genuine new commitment.',
+  schema: promiseDraftJudgementSchema,
+  jsonSchema: PROMISE_DRAFT_JSON_SCHEMA,
+  renderUserMessage: buildPromiseDraftUserMessage,
+  maxOutputTokens: PROMISE_DRAFT_API_MAX_OUTPUT_TOKENS,
+  // Deterministic offline output for the `fake` kind (tests, --fake CLI mode): confident and
+  // confirming, so a fake run exercises the normal "drafted" path by default.
+  fakeOutput: (context) => ({
+    title: context.pageText.slice(0, 60).trim() || 'Testlöfte',
+    description: context.pageText.slice(0, 200).trim() || 'Testbeskrivning av löftet.',
+    type: 'other_action',
+    area: AREAS[0]!,
+    keywords: ['test'],
+    quote_confirms_position: true,
+    confidence: 'high',
+    reason_en: 'fake judge: deterministic draft from the located page text',
+  }),
+});
+
+export const createClaudePromiseDraftJudge = promiseDraftJudgeFactory.createClaudeJudge;
+export const createApiPromiseDraftJudge = promiseDraftJudgeFactory.createApiJudge;
+export const createFakePromiseDraftJudge = promiseDraftJudgeFactory.createFakeJudge;
+export const createPromiseDraftJudge = promiseDraftJudgeFactory.createJudge;
+export const promiseDraftJudgeFor = promiseDraftJudgeFactory.judgeFor;
+export const estimatePromiseDraftCostUsd = promiseDraftJudgeFactory.estimateCostUsd;
+export type PromiseDraftJudge = ReturnType<typeof createFakePromiseDraftJudge>;
+
+// ---- orchestration ----
+
+export interface DraftNewPromiseInput {
+  party: Party;
+  source: Pick<Source, 'id' | 'title' | 'kind' | 'parties' | 'date'>;
+  /** 1-based page texts of the source's own extracted text. */
+  pages: readonly string[];
+  /** The submitter's pasted quote: used ONLY as a deterministic locator (S-2). Never passed to
+   * the model, never stored. */
+  submittedQuote: string;
+  term: string;
+  /** Existing promises of `term` (id + `source.quote`), for the duplicate-quote pre-check. */
+  existingPromises: readonly { id: string; source: { quote?: string } }[];
+  /** `src/data/<term>/rejected-candidates.json` contents, for the rejection-memory pre-check. */
+  rejectedCandidates: readonly RejectedCandidate[];
+  /** Ids of existing promise files (any term), so the derived id cannot collide. */
+  existingIds: ReadonlySet<string>;
+  verdictDate: string;
+}
+
+export type DraftNewPromiseOutcome =
+  | { kind: 'drafted'; record: PromiseRecord; cost_usd?: number; otherPages: readonly number[] }
+  | { kind: 'rejected'; reason_en: string; reason_sv: string; cost_usd?: number };
+
+export interface DraftNewPromiseDeps {
+  judge: PromiseDraftJudge;
+  systemPrompt: string;
+  /** `estimatePromiseDraftCostUsd` bound to the drafter's model (design point 6: pre-send
+   * estimate, clean abort). */
+  estimateCostUsd: (systemPrompt: string, context: PromiseDraftContext) => number;
+  budget: Budget;
+}
+
+function buildContext(input: DraftNewPromiseInput, match: LocateQuoteMatch): PromiseDraftContext {
+  const { source, party, pages } = input;
+  const pageText = pages[match.page - 1] ?? '';
+  let neighbour: PromiseDraftContext['neighbour'];
+  if (match.nearStart && match.page > 1) {
+    neighbour = { label: `sida ${match.page - 1}`, text: pages[match.page - 2] ?? '' };
+  } else if (match.nearEnd && match.page < pages.length) {
+    neighbour = { label: `sida ${match.page + 1}`, text: pages[match.page] ?? '' };
+  }
+  return {
+    party,
+    source: { id: source.id, title: source.title, kind: source.kind, date: source.date },
+    page: match.page,
+    pageText,
+    neighbour,
+  };
+}
+
+/**
+ * The full drafting step (design points 1-6): deterministic locate + pre-checks (no model call on
+ * any of those paths), then one structured-judge call, then deterministic record assembly.
+ * `confidence < 'high'` or `quote_confirms_position: false` always rejects (design point 5),
+ * whatever the model's own reasoning says — the caller never has to re-check that itself.
+ */
+export async function draftNewPromise(
+  input: DraftNewPromiseInput,
+  deps: DraftNewPromiseDeps,
+): Promise<DraftNewPromiseOutcome> {
+  const { party, source, term, existingPromises, rejectedCandidates, existingIds, verdictDate } =
+    input;
+
+  if (!source.parties.includes(party)) {
+    return {
+      kind: 'rejected',
+      reason_en: `party ${party} is not among the source's own parties (${source.parties.join(', ')})`,
+      reason_sv: `Partiet ${party} är inte ett av källans partier.`,
+    };
+  }
+
+  const located = locateQuote(input.pages, input.submittedQuote);
+  if (!located.ok) {
+    return { kind: 'rejected', reason_en: located.reasonEn, reason_sv: located.reasonSv };
+  }
+  const { page, quote } = located.match;
+
+  const duplicateId = findDuplicateSourceQuote(existingPromises, quote);
+  if (duplicateId) {
+    return {
+      kind: 'rejected',
+      reason_en: `the quote already backs the existing promise "${duplicateId}"`,
+      reason_sv: `Citatet används redan som belägg för löftet "${duplicateId}".`,
+    };
+  }
+
+  const rejectedEntry = findRejectedQuote(rejectedCandidates, source.id, page, quote);
+  if (rejectedEntry) {
+    const suffix = rejectedEntry.reason ? `: ${rejectedEntry.reason}` : '';
+    return {
+      kind: 'rejected',
+      reason_en: `this exact quote was already reviewed and rejected${suffix}`,
+      reason_sv: `Det här citatet har redan granskats och avvisats tidigare${suffix}.`,
+    };
+  }
+
+  const context = buildContext(input, located.match);
+  const estimate = deps.estimateCostUsd(deps.systemPrompt, context);
+  const remaining = deps.budget.remaining();
+  if (estimate > remaining) {
+    return {
+      kind: 'rejected',
+      reason_en: `estimated cost $${estimate.toFixed(4)} exceeds the remaining budget $${remaining.toFixed(4)}`,
+      reason_sv: 'Det här förslaget är för dyrt att behandla just nu. Försök igen senare.',
+    };
+  }
+
+  let result;
+  try {
+    result = await deps.judge.judge({ instructions: deps.systemPrompt, context });
+  } catch (err) {
+    // Still record the real billed cost even when the call itself failed (contrast hemsida-oc1c).
+    const cost_usd = err instanceof StructuredJudgeError ? err.cost_usd : undefined;
+    if (cost_usd !== undefined) deps.budget.record('promise-draft', cost_usd);
+    throw err;
+  }
+  if (result.cost_usd !== undefined) deps.budget.record('promise-draft', result.cost_usd);
+
+  const { output } = result;
+  if (output.confidence !== 'high' || !output.quote_confirms_position) {
+    return {
+      kind: 'rejected',
+      reason_en: output.reason_en,
+      reason_sv:
+        'En modell kunde inte med hög säkerhet bekräfta att citatet stödjer ett nytt löfte.',
+      cost_usd: result.cost_usd,
+    };
+  }
+
+  const record = buildDraftedRecord({
+    judgement: output,
+    party,
+    source,
+    page,
+    quote,
+    term,
+    existingIds,
+    verdictDate,
+  });
+
+  return { kind: 'drafted', record, cost_usd: result.cost_usd, otherPages: located.otherPages };
+}
