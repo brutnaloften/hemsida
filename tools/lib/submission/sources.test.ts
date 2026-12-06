@@ -8,6 +8,8 @@ import {
   dokumentstatusPropNoText,
   dokumentstatusSfs,
   dokumentstatusSkr,
+  dokumentstatusSkrAsProp,
+  dokumentstatusSkrAsPropText,
 } from './fixtures/riksdag-docs.ts';
 import {
   createFakeSourceDeps,
@@ -187,6 +189,68 @@ describe('resolveSources: evidence submissions (riksdag refs)', () => {
     expect(result.problems.some((p) => /saknar text/.test(p))).toBe(true);
   });
 
+  it('rejects a skrivelse even though the Riksdag store files it under doktyp prop (isSkrivelse)', async () => {
+    const root = tmpRoot();
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.includes('/dokumentstatus/HB04Skr5.json'))
+        return jsonResponse(dokumentstatusSkrAsProp);
+      if (url.includes('/dokument/HB04Skr5.text'))
+        return new Response(dokumentstatusSkrAsPropText, { status: 200 });
+      return new Response('not found', { status: 404 });
+    });
+    const result = await resolveSources(
+      evidenceSubmission(['HB04Skr5']),
+      baseDeps(root, { fetch: fetchMock as unknown as typeof fetch }),
+    );
+    expect(result.ok).toBe(false);
+    if (result.ok) throw new Error('expected not ok (a skrivelse is never evidence)');
+    expect(result.problems).toHaveLength(1);
+    expect(result.problems[0]).toMatch(/[Ss]krivelser/);
+  });
+
+  it('rejects a dokId that does not match the bare-dok-id shape without making any fetch call', async () => {
+    const root = tmpRoot();
+    const fetchMock = vi.fn();
+    const submission: EvidenceSubmission = {
+      type: 'evidence',
+      promiseId: 'tido-exempel',
+      // Bypasses sourceRefSchema's own BARE_DOK_ID_RE check, as a caller that builds a Submission
+      // without going through that schema would; resolveSources must not trust it either.
+      refs: [{ kind: 'riksdag', dokId: '../../etc/passwd' }],
+    };
+    const result = await resolveSources(
+      submission,
+      baseDeps(root, { fetch: fetchMock as unknown as typeof fetch }),
+    );
+    expect(result.ok).toBe(false);
+    if (result.ok) throw new Error('expected not ok');
+    expect(result.problems[0]).toMatch(/inte ett giltigt/);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('resolves a document whose dok_id and metadata were themselves extracted from a full riksdagen.se URL upstream, giving back the full document url', async () => {
+    const root = tmpRoot();
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.includes('/dokumentstatus/HBB11.json')) return jsonResponse(dokumentstatusDir);
+      if (url.includes('/dokument/HBB11.text'))
+        return new Response('Direktivets text.', { status: 200 });
+      return new Response('not found', { status: 404 });
+    });
+    // issue.ts's resolveSourceLine extracts a bare dok_id out of a full
+    // https://data.riksdagen.se/dokument/HBB11 URL before this reaches a SourceRef; sources.ts
+    // never sees the original URL, only the extracted dokId, so this exercises that the full
+    // document url survives into the resolved item regardless.
+    const result = await resolveSources(
+      evidenceSubmission(['HBB11']),
+      baseDeps(root, { fetch: fetchMock as unknown as typeof fetch }),
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error('expected ok');
+    const item = result.items[0]!;
+    if (item.kind !== 'riksdag') throw new Error('expected riksdag item');
+    expect(item.doc.url).toBe('https://data.riksdagen.se/dokument/HBB11.html');
+  });
+
   it('rejects a url ref outright without resolving it as a source (only riksdag documents count as evidence)', async () => {
     const root = tmpRoot();
     const fetchMock = vi.fn();
@@ -290,6 +354,81 @@ describe('resolveSources: new-promise submissions (url refs matched against sour
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("accepts a manifesto dated BEFORE the election it targets (real valmanifest-2026-* dates: parties publish manifestos in the months before the September election, so the date falls in the PREVIOUS term's date range, not the current one)", async () => {
+    const root = tmpRoot();
+    writeTerm(root, '2022-2026');
+    writeTerm(root, '2026-2030');
+    const url = 'https://val2026.centerpartiet.se/wp-content/uploads/2026/06/Valmanifest-2026.pdf';
+    writeJson(root, 'src/data/sources/valmanifest-2026-c.json', {
+      id: 'valmanifest-2026-c',
+      title: 'Centerpartiets valmanifest 2026: Sverige kan mer',
+      kind: 'manifesto',
+      parties: ['C'],
+      // The real date (hemsida-fngu.4 PR #364 review): well before the 11 September 2026
+      // election, so it falls inside the OLD term's 1 Sept 2022 - 1 Sept 2026 range, not
+      // 2026-2030's. termContaining on this date alone would (incorrectly) reject it.
+      date: '2026-07-03',
+      url,
+      archive:
+        'http://web.archive.org/web/20260913164526/https://val2026.centerpartiet.se/wp-content/uploads/2026/06/Valmanifest-2026.pdf',
+    });
+    const fetchMock = vi.fn(async () => new Response(new Uint8Array([1, 2, 3]), { status: 200 }));
+    const extractPdfText = vi.fn(() => ['Sida ett']);
+    const result = await resolveSources(
+      promiseSubmission([url]),
+      // "now" is after the election, same as every other test's baseDeps clock.
+      baseDeps(root, { fetch: fetchMock as unknown as typeof fetch, extractPdfText }),
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error(`expected ok, got problems: ${result.problems.join('; ')}`);
+    expect(result.items[0]!.kind).toBe('source');
+    if (result.items[0]!.kind !== 'source') throw new Error('expected source item');
+    expect(result.items[0]!.source.id).toBe('valmanifest-2026-c');
+  });
+
+  it("matches a government_agreement source to a term via term.json's own agreements list, not its date", async () => {
+    const root = tmpRoot();
+    writeTerm(root, '2026-2030');
+    writeJson(root, 'src/data/2026-2030/term.json', {
+      id: '2026-2030',
+      roles: {
+        S: 'opposition',
+        V: 'opposition',
+        C: 'government',
+        MP: 'opposition',
+        M: 'government',
+        KD: 'government',
+        L: 'government',
+        SD: 'opposition',
+      },
+      published: true,
+      agreements: ['samarbetsregeringen-2026'],
+      role_changes: [],
+    });
+    const url = 'https://www.liberalerna.se/wp-content/uploads/en-samarbetsregering.pdf';
+    writeJson(root, 'src/data/sources/samarbetsregeringen-2026.json', {
+      id: 'samarbetsregeringen-2026',
+      title: 'En samarbetsregering för tillväxt och välfärd',
+      shortTitle: 'Samarbetsregeringen 2026',
+      kind: 'government_agreement',
+      parties: ['M', 'C', 'KD', 'L'],
+      date: '2026-11-27',
+      url,
+      archive: 'https://web.archive.org/web/20261205113739/' + url,
+    });
+    const fetchMock = vi.fn(async () => new Response(new Uint8Array([1, 2, 3]), { status: 200 }));
+    const extractPdfText = vi.fn(() => ['Sida ett']);
+    const result = await resolveSources(
+      promiseSubmission([url]),
+      baseDeps(root, { fetch: fetchMock as unknown as typeof fetch, extractPdfText }),
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error(`expected ok, got problems: ${result.problems.join('; ')}`);
+    expect(result.items[0]!.kind).toBe('source');
+    if (result.items[0]!.kind !== 'source') throw new Error('expected source item');
+    expect(result.items[0]!.source.id).toBe('samarbetsregeringen-2026');
+  });
+
   it('rejects an unrelated URL without making any fetch call', async () => {
     const root = tmpRoot();
     writeTerm(root, '2026-2030');
@@ -342,6 +481,137 @@ describe('resolveSources: new-promise submissions (url refs matched against sour
     if (result.ok) throw new Error('expected not ok');
     expect(result.problems[0]).toMatch(/inte tillåten/);
     expect(extractPdfText).not.toHaveBeenCalled();
+  });
+
+  it('refuses a redirect to the same host on a different port or scheme (allowlist pins the origin, not just the hostname)', async () => {
+    const root = tmpRoot();
+    writeTerm(root, '2026-2030');
+    const url = 'https://partiet.example/2026.pdf';
+    writeJson(root, 'src/data/sources/valmanifest-2026-x.json', {
+      id: 'valmanifest-2026-x',
+      title: 'Exempelpartiets valmanifest 2026',
+      kind: 'manifesto',
+      parties: ['M'],
+      date: '2026-10-01',
+      url,
+      archive: 'https://web.archive.org/web/20260101000000/https://partiet.example/2026.pdf',
+    });
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(null, {
+          status: 302,
+          // Same hostname, but plain http: instead of https: -- must not be treated as allowed
+          // just because the hostname matches.
+          headers: { location: 'http://partiet.example/2026.pdf' },
+        }),
+    );
+    const extractPdfText = vi.fn();
+    const result = await resolveSources(
+      promiseSubmission([url]),
+      baseDeps(root, { fetch: fetchMock as unknown as typeof fetch, extractPdfText }),
+    );
+    expect(result.ok).toBe(false);
+    if (result.ok) throw new Error('expected not ok');
+    expect(result.problems[0]).toMatch(/inte tillåten/);
+    expect(extractPdfText).not.toHaveBeenCalled();
+  });
+
+  it('stops reading the body as soon as it exceeds the size cap, without waiting for the whole response (no content-length)', async () => {
+    const root = tmpRoot();
+    writeTerm(root, '2026-2030');
+    const url = 'https://partiet.example/2026.pdf';
+    writeJson(root, 'src/data/sources/valmanifest-2026-x.json', {
+      id: 'valmanifest-2026-x',
+      title: 'Exempelpartiets valmanifest 2026',
+      kind: 'manifesto',
+      parties: ['M'],
+      date: '2026-10-01',
+      url,
+      archive: 'https://web.archive.org/web/20260101000000/https://partiet.example/2026.pdf',
+    });
+    let pulls = 0;
+    const totalChunksIfFullyRead = 1000;
+    const chunkBytes = 1024;
+    const fetchMock = vi.fn(async () => {
+      const stream = new ReadableStream<Uint8Array>({
+        pull(controller) {
+          pulls++;
+          if (pulls > totalChunksIfFullyRead) {
+            controller.close();
+            return;
+          }
+          controller.enqueue(new Uint8Array(chunkBytes));
+        },
+      });
+      // No content-length header: the only signal is the stream itself.
+      return new Response(stream, { status: 200 });
+    });
+    const extractPdfText = vi.fn();
+    const result = await resolveSources(
+      promiseSubmission([url]),
+      baseDeps(root, {
+        fetch: fetchMock as unknown as typeof fetch,
+        extractPdfText,
+        maxResponseBytes: 10 * 1024,
+      }),
+    );
+    expect(result.ok).toBe(false);
+    if (result.ok) throw new Error('expected not ok (over the cap)');
+    expect(result.problems[0]).toMatch(/för stort/);
+    expect(extractPdfText).not.toHaveBeenCalled();
+    // Must have stopped well short of reading the whole (huge) stream.
+    expect(pulls).toBeLessThan(totalChunksIfFullyRead);
+  });
+
+  it('aborts a slow body read once the timeout elapses, even though the response headers arrived immediately', async () => {
+    const root = tmpRoot();
+    writeTerm(root, '2026-2030');
+    const url = 'https://partiet.example/2026.pdf';
+    writeJson(root, 'src/data/sources/valmanifest-2026-x.json', {
+      id: 'valmanifest-2026-x',
+      title: 'Exempelpartiets valmanifest 2026',
+      kind: 'manifesto',
+      parties: ['M'],
+      date: '2026-10-01',
+      url,
+      archive: 'https://web.archive.org/web/20260101000000/https://partiet.example/2026.pdf',
+    });
+    const fetchMock = vi.fn(async (_input: unknown, init?: { signal?: AbortSignal }) => {
+      const signal = init?.signal;
+      const stream = new ReadableStream<Uint8Array>({
+        pull(controller) {
+          return new Promise<void>((_resolve, reject) => {
+            // Drips one chunk every 200ms, far slower than the 50ms timeout below, and never
+            // finishes on its own -- only the abort should end the read.
+            const onAbort = () => reject(new DOMException('aborted', 'AbortError'));
+            if (signal?.aborted) return onAbort();
+            signal?.addEventListener('abort', onAbort, { once: true });
+            setTimeout(() => {
+              signal?.removeEventListener('abort', onAbort);
+              if (signal?.aborted) return onAbort();
+              controller.enqueue(new Uint8Array(64));
+            }, 200);
+          });
+        },
+      });
+      return new Response(stream, { status: 200 });
+    });
+    const extractPdfText = vi.fn();
+    const started = Date.now();
+    const result = await resolveSources(
+      promiseSubmission([url]),
+      baseDeps(root, {
+        fetch: fetchMock as unknown as typeof fetch,
+        extractPdfText,
+        fetchTimeoutMs: 50,
+      }),
+    );
+    const elapsedMs = Date.now() - started;
+    expect(result.ok).toBe(false);
+    if (result.ok) throw new Error('expected not ok (timed out)');
+    expect(extractPdfText).not.toHaveBeenCalled();
+    // Bounded by the timeout, not by the stream's own 200ms drip interval repeated many times.
+    expect(elapsedMs).toBeLessThan(1000);
   });
 
   it('rejects a riksdag ref for a new promise (it must cite an existing source, not a Riksdag document)', async () => {

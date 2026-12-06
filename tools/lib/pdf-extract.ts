@@ -16,13 +16,25 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const EXTRACT_PDF_PAGES_SCRIPT = resolve(here, '../extract-pdf-pages.py');
 
 /**
- * Extracts raw per-page text from a PDF file. Throws (with the subprocess's stderr in the
+ * Runs the python subprocess and returns its raw stdout (a JSON array of page strings),
+ * unparsed. Split out from `extractPdfPages` so a caller that needs the original CLI's exact
+ * error-handling shape (`tools/extract-pdf-text.ts`: only a FAILED subprocess gets the friendly
+ * "python extraction failed" message; malformed JSON from an exit-0 subprocess is a bug and
+ * surfaces as its own uncaught error, same as before this function existed) can wrap only this
+ * call in its own try/catch and parse separately. Throws (with the subprocess's stderr in the
  * error message) if python3/pypdf is missing or the PDF cannot be read.
  */
-export function extractPdfPages(pdfPath: string, python = 'python3'): string[] {
-  const json = execFileSync(python, ['-I', EXTRACT_PDF_PAGES_SCRIPT, resolve(pdfPath)], {
+export function runPdfExtractScript(pdfPath: string, python = 'python3'): string {
+  return execFileSync(python, ['-I', EXTRACT_PDF_PAGES_SCRIPT, resolve(pdfPath)], {
     encoding: 'utf8',
     maxBuffer: 256 * 1024 * 1024,
   });
-  return JSON.parse(json) as string[];
+}
+
+/**
+ * Extracts raw per-page text from a PDF file. Throws if python3/pypdf is missing, the PDF
+ * cannot be read, or the subprocess's stdout is not valid JSON.
+ */
+export function extractPdfPages(pdfPath: string, python = 'python3'): string[] {
+  return JSON.parse(runPdfExtractScript(pdfPath, python)) as string[];
 }

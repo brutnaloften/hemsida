@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { extractPdfPages } from './lib/pdf-extract.ts';
+import { runPdfExtractScript } from './lib/pdf-extract.ts';
 import { joinPages } from './lib/pdf-text.ts';
 
 const args = process.argv.slice(2);
@@ -20,15 +20,20 @@ if (!pdf || !sourceId) {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-let pages: string[];
+// Only the subprocess call is wrapped, exactly as before this was split out of
+// tools/lib/pdf-extract.ts: a failed subprocess gets the friendly message below, while malformed
+// JSON from a successful run (a bug, not an environment problem) still surfaces as its own
+// uncaught error with a stack trace, same as before the shared-function refactor.
+let json: string;
 try {
-  pages = extractPdfPages(pdf, python);
+  json = runPdfExtractScript(pdf, python);
 } catch (e) {
   console.error(
     `python extraction failed (is pypdf installed for ${python}? see docs/manifesto-extraction.md):\n${e instanceof Error ? e.message : e}`,
   );
   process.exit(1);
 }
+const pages = JSON.parse(json) as string[];
 const outPath = resolve(here, 'out', `${sourceId}.txt`);
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, joinPages(pages));

@@ -17,8 +17,10 @@ const PROMISE_ID_RE = /^[A-Za-z0-9_-]+$/;
 /** A bare Riksdag `dok_id` shape, mirroring `issue.ts`'s `BARE_DOK_ID_RE` so a `dokId` that
  * reaches this schema (whether classified from a bare line or extracted from a URL) is
  * structurally checked here too, not only by `classifySourceLine`'s own `looksLikeBareDokId`
- * check. Later beads (hemsida-fngu.4) use `dokId` in fetch URLs and cache file paths. */
-const BARE_DOK_ID_RE = /^[A-Za-zÅÄÖåäö0-9]{4,12}$/;
+ * check. Later beads (hemsida-fngu.4) use `dokId` in fetch URLs and cache file paths. Exported so
+ * `./sources.ts` can re-check it there too (defense in depth: it ends up in a cache file path, and
+ * `resolveSources` must not trust that its caller already ran it through this schema). */
+export const BARE_DOK_ID_RE = /^[A-Za-zÅÄÖåäö0-9]{4,12}$/;
 
 /**
  * A classified (but not yet fetched/resolved) source line from the `source_urls` field

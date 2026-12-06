@@ -67,6 +67,28 @@ export const dokumentstatusSkr = {
   },
 };
 
+/** A regeringens skrivelse, as the Riksdag store actually files it: doktyp `prop`, distinguishable
+ * from a real proposition only by its text starting with "Regeringens skrivelse" (`isSkrivelse` in
+ * `../../apply-links.ts`). Paired with `dokumentstatusSkrAsPropText` in sources.test.ts. */
+export const dokumentstatusSkrAsProp = {
+  dokumentstatus: {
+    dokument: {
+      dok_id: 'HB04Skr5',
+      doktyp: 'prop',
+      rm: '2023/24',
+      beteckning: '5',
+      datum: '2023-10-20',
+      titel: 'Regeringens skrivelse om en nationell strategi',
+      organ: '',
+      status: 'Klar',
+      dokument_url_html: 'https://data.riksdagen.se/dokument/HB04Skr5.html',
+    },
+  },
+};
+
+export const dokumentstatusSkrAsPropText =
+  'Regeringens skrivelse 2023/24:5 om en nationell strategi.';
+
 /** A `prop` with no `dokument_url_html`: paired with an empty-text fixture to exercise the
  * "document has no text" rejection. */
 export const dokumentstatusPropNoText = {

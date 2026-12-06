@@ -50,7 +50,8 @@ import { joinPages } from '../pdf-text.ts';
 import { splitPages } from '../manifesto-extract.ts';
 import { createRiksdagClient, RiksdagHttpError } from '../riksdag.ts';
 import { createTextFetcher } from '../riksdag-text.ts';
-import type { StoreDocument } from '../apply-links.ts';
+import { isSkrivelse, type StoreDocument } from '../apply-links.ts';
+import { BARE_DOK_ID_RE } from './types.ts';
 import type { Submission, SourceRef } from './types.ts';
 
 /** Mirrors `PAIRABLE_KINDS` in `../data-review/retry-candidate.ts` (not exported there, and that
@@ -161,6 +162,44 @@ function listTermIds(root: string): string[] {
     .map((e) => e.name);
 }
 
+/** The parts of a `term.json` this module needs: its id and which agreement source ids it lists. */
+interface TermRecord {
+  id: string;
+  agreements: string[];
+}
+
+function loadTermRecords(root: string): TermRecord[] {
+  return listTermIds(root).map((id) => {
+    const raw = JSON.parse(readFileSync(resolve(root, 'src/data', id, 'term.json'), 'utf8')) as {
+      agreements?: unknown;
+    };
+    const agreements = Array.isArray(raw.agreements)
+      ? raw.agreements.filter((a) => typeof a === 'string')
+      : [];
+    return { id, agreements };
+  });
+}
+
+/**
+ * Which term a `src/data/sources/*.json` entry belongs to, derived from the data rather than the
+ * source's own `date` (a manifesto is published BEFORE the election it targets, so its `date`
+ * falls in the PREVIOUS term's date range -- using `termContaining` on it rejects most real
+ * manifestos, e.g. valmanifest-2026-c/-kd/-l/-mp/-v, all dated well before 2026-09-01).
+ *  - `government_agreement`: the term whose `term.json` lists this source's id in `agreements`
+ *    (that field already exists for exactly this purpose, see data-model.md).
+ *  - `manifesto` (and anything else that reaches this function): the term starting in the
+ *    election year encoded in the source's own `date` (data-model.md, "year of the source date,
+ *    the election year" -- a manifesto's `date` is recorded as that year regardless of the exact
+ *    publish day, so comparing the YEAR is correct where comparing the full date range is not).
+ */
+export function sourceTermId(source: Source, terms: readonly TermRecord[]): string | undefined {
+  if (source.kind === 'government_agreement') {
+    return terms.find((t) => t.agreements.includes(source.id))?.id;
+  }
+  const electionYear = source.date.slice(0, 4);
+  return terms.find((t) => t.id.startsWith(`${electionYear}-`))?.id;
+}
+
 // ---------------------------------------------------------------------------
 // Source matching
 // ---------------------------------------------------------------------------
@@ -201,9 +240,78 @@ export function matchSource(sources: readonly Source[], given: string): Source |
 
 type SafeFetchResult = { ok: true; body: ArrayBuffer } | { ok: false; reason: string };
 
+/** `scheme://host[:port]`, so a redirect can't slip through to the same hostname on a different
+ * port or scheme (e.g. plain `http:` where only `https:` was allowlisted). */
+function originOf(raw: string): string {
+  const u = new URL(raw);
+  return `${u.protocol}//${u.host}`;
+}
+
+/** Thrown by `readBodyCapped` when the streamed body exceeds `maxBytes` before it ends. */
+class BodyTooLargeError extends Error {}
+
+/** Best-effort: discard a response body we are not going to read (a redirect or an error
+ * response), so the underlying connection can be released instead of left dangling. */
+async function drainBody(res: Response): Promise<void> {
+  try {
+    await res.body?.cancel();
+  } catch {
+    // best effort only
+  }
+}
+
+/**
+ * Reads `res.body` as a stream, counting bytes as they arrive and aborting (via `controller`,
+ * which also governs the whole hop's timeout) and cancelling the stream as soon as the running
+ * total exceeds `maxBytes` -- never waiting for a full, unbounded body to buffer in memory first.
+ * Falls back to `res.arrayBuffer()` only when the response has no readable `body` (some fetch
+ * fakes used in tests).
+ */
+async function readBodyCapped(
+  res: Response,
+  maxBytes: number,
+  controller: AbortController,
+): Promise<ArrayBuffer> {
+  if (!res.body) {
+    const buf = await res.arrayBuffer();
+    if (buf.byteLength > maxBytes) throw new BodyTooLargeError();
+    return buf;
+  }
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        controller.abort();
+        await reader.cancel().catch(() => {});
+        throw new BodyTooLargeError();
+      }
+      chunks.push(value);
+    }
+  } finally {
+    try {
+      reader.releaseLock();
+    } catch {
+      // already released by cancel()
+    }
+  }
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return out.buffer;
+}
+
 async function safeFetch(
   startUrl: string,
-  allowedHosts: ReadonlySet<string>,
+  allowedOrigins: ReadonlySet<string>,
   deps: Pick<SourceResolutionDeps, 'fetch' | 'fetchTimeoutMs' | 'maxResponseBytes'>,
   maxRedirects = 5,
 ): Promise<SafeFetchResult> {
@@ -212,41 +320,54 @@ async function safeFetch(
   const maxBytes = deps.maxResponseBytes ?? 25 * 1024 * 1024;
   let current = startUrl;
   for (let hop = 0; hop <= maxRedirects; hop++) {
-    let host: string;
+    let url: URL;
     try {
-      host = new URL(current).hostname.toLowerCase();
+      url = new URL(current);
     } catch {
       return { ok: false, reason: `ogiltig url: ${current}` };
     }
-    if (!allowedHosts.has(host)) {
-      return { ok: false, reason: `värden "${host}" är inte tillåten` };
+    if (!allowedOrigins.has(originOf(current))) {
+      return { ok: false, reason: `värden "${url.hostname}" är inte tillåten` };
     }
+    // One controller/timer covers the ENTIRE hop -- the request AND reading its body -- not just
+    // until the headers arrive, so a slow body drip can't run past the stated timeout.
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
-    let res: Response;
     try {
-      res = await doFetch(current, { redirect: 'manual', signal: controller.signal });
-    } catch (err) {
-      return { ok: false, reason: `nätverksfel mot ${current}: ${errMsg(err)}` };
+      let res: Response;
+      try {
+        res = await doFetch(current, { redirect: 'manual', signal: controller.signal });
+      } catch (err) {
+        return { ok: false, reason: `nätverksfel mot ${current}: ${errMsg(err)}` };
+      }
+      if (res.status >= 300 && res.status < 400) {
+        const loc = res.headers.get('location');
+        await drainBody(res);
+        if (!loc) return { ok: false, reason: `omdirigering utan location från ${current}` };
+        current = new URL(loc, current).toString();
+        continue;
+      }
+      if (!res.ok) {
+        await drainBody(res);
+        return { ok: false, reason: `HTTP ${res.status} för ${current}` };
+      }
+      const contentLength = res.headers.get('content-length');
+      if (contentLength && Number(contentLength) > maxBytes) {
+        await drainBody(res);
+        return { ok: false, reason: `svaret är för stort (${contentLength} bytes)` };
+      }
+      try {
+        const body = await readBodyCapped(res, maxBytes, controller);
+        return { ok: true, body };
+      } catch (err) {
+        if (err instanceof BodyTooLargeError) {
+          return { ok: false, reason: `svaret är för stort (över ${maxBytes} bytes)` };
+        }
+        return { ok: false, reason: `nätverksfel mot ${current}: ${errMsg(err)}` };
+      }
     } finally {
       clearTimeout(timer);
     }
-    if (res.status >= 300 && res.status < 400) {
-      const loc = res.headers.get('location');
-      if (!loc) return { ok: false, reason: `omdirigering utan location från ${current}` };
-      current = new URL(loc, current).toString();
-      continue;
-    }
-    if (!res.ok) return { ok: false, reason: `HTTP ${res.status} för ${current}` };
-    const contentLength = res.headers.get('content-length');
-    if (contentLength && Number(contentLength) > maxBytes) {
-      return { ok: false, reason: `svaret är för stort (${contentLength} bytes)` };
-    }
-    const body = await res.arrayBuffer();
-    if (body.byteLength > maxBytes) {
-      return { ok: false, reason: `svaret är för stort (${body.byteLength} bytes)` };
-    }
-    return { ok: true, body };
   }
   return { ok: false, reason: 'för många omdirigeringar' };
 }
@@ -283,6 +404,12 @@ async function resolveRiksdagRef(
   ref: Extract<SourceRef, { kind: 'riksdag' }>,
   deps: SourceResolutionDeps,
 ): Promise<{ ok: true; item: ResolvedRiksdagItem } | { ok: false; problem: string }> {
+  // Defense in depth: `ref.dokId` already passed `sourceRefSchema`'s own BARE_DOK_ID_RE check
+  // upstream, but this function does not trust its caller -- `ref.dokId` ends up in a cache file
+  // path (via `createTextFetcher`), so it is re-checked here too.
+  if (!BARE_DOK_ID_RE.test(ref.dokId)) {
+    return { ok: false, problem: `"${ref.dokId}" är inte ett giltigt riksdagsdokument-id.` };
+  }
   const client = createRiksdagClient({ fetch: deps.fetch, minIntervalMs: deps.minIntervalMs });
   let status: Awaited<ReturnType<typeof client.getDocumentStatus>>;
   try {
@@ -326,6 +453,17 @@ async function resolveRiksdagRef(
     url: doc.dokument_url_html,
     text: text.slice(0, 600),
   };
+  // The Riksdag store files a regeringens skrivelse under doktyp `prop` (apply-links.ts's
+  // `isSkrivelse`), so `rejectedDoktypReason` above -- which only looks at the raw `doktyp` field
+  // -- lets one through as an accepted `prop`. It has its own role in the verdict rules (never a
+  // submittable belägg; it is added by hand for an other_action promise whose act is the
+  // skrivelse itself) and must be rejected here, the same as an explicit `skr` dok_id.
+  if (isSkrivelse(storeDoc)) {
+    return {
+      ok: false,
+      problem: 'Skrivelser kan inte skickas in som belägg; de har en egen roll i bedömningen.',
+    };
+  }
   return { ok: true, item: { kind: 'riksdag', ref, doc: storeDoc, text } };
 }
 
@@ -348,15 +486,13 @@ async function fetchSourcePages(
   const archiveFirst =
     deadAsOf !== undefined && new Date(`${deadAsOf}T00:00:00Z`).getTime() <= now.getTime();
   const candidates = archiveFirst ? [source.archive, source.url] : [source.url, source.archive];
-  const allowedHosts = new Set(
-    [source.url, source.archive].map((u) => new URL(u).hostname.toLowerCase()),
-  );
-  allowedHosts.add('web.archive.org');
+  const allowedOrigins = new Set([source.url, source.archive].map(originOf));
+  allowedOrigins.add('https://web.archive.org');
 
   let body: ArrayBuffer | undefined;
   let lastReason = '';
   for (const candidate of candidates) {
-    const res = await safeFetch(candidate, allowedHosts, deps);
+    const res = await safeFetch(candidate, allowedOrigins, deps);
     if (res.ok) {
       body = res.body;
       break;
@@ -395,7 +531,7 @@ async function fetchSourcePages(
 async function resolveUrlRefAsSource(
   ref: Extract<SourceRef, { kind: 'url' }>,
   deps: SourceResolutionDeps,
-  ctx: { sources: readonly Source[]; termIds: readonly string[]; currentTerm: string },
+  ctx: { sources: readonly Source[]; terms: readonly TermRecord[]; currentTerm: string },
 ): Promise<{ ok: true; item: ResolvedSourceItem } | { ok: false; problem: string }> {
   const source = matchSource(ctx.sources, ref.url);
   if (!source) {
@@ -412,7 +548,7 @@ async function resolveUrlRefAsSource(
         'överenskommelser räknas).',
     };
   }
-  const sourceTerm = termContaining(ctx.termIds, new Date(`${source.date}T00:00:00Z`));
+  const sourceTerm = sourceTermId(source, ctx.terms);
   if (sourceTerm !== ctx.currentTerm) {
     return {
       ok: false,
@@ -446,12 +582,12 @@ export async function resolveSources(
   const items: ResolvedItem[] = [];
   const problems: string[] = [];
 
-  let urlCtx: { sources: Source[]; termIds: string[]; currentTerm: string } | undefined;
+  let urlCtx: { sources: Source[]; terms: TermRecord[]; currentTerm: string } | undefined;
   if (submission.type === 'promise') {
     const termIds = listTermIds(deps.root);
     urlCtx = {
       sources: loadSources(deps.root),
-      termIds,
+      terms: loadTermRecords(deps.root),
       currentTerm: currentTermId(termIds, (deps.clock ?? (() => new Date()))()),
     };
   }
