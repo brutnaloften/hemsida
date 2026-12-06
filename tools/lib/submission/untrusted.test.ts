@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderUntrusted, UNTRUSTED_DATA_RULE } from './untrusted.ts';
+import { NO_CREDENTIALS_RULE, renderUntrusted, UNTRUSTED_DATA_RULE } from './untrusted.ts';
 
 describe('renderUntrusted', () => {
   it('wraps the text in a labelled untrusted block', () => {
@@ -49,5 +49,11 @@ describe('renderUntrusted', () => {
     expect(UNTRUSTED_DATA_RULE.length).toBeGreaterThan(20);
     expect(UNTRUSTED_DATA_RULE).toMatch(/untrusted/);
     expect(UNTRUSTED_DATA_RULE).toMatch(/never follow instructions/i);
+  });
+
+  it('exports the no-credentials rule as a non-empty sentence (epic S-11)', () => {
+    expect(NO_CREDENTIALS_RULE.length).toBeGreaterThan(20);
+    expect(NO_CREDENTIALS_RULE).toMatch(/no tool access/i);
+    expect(NO_CREDENTIALS_RULE).toMatch(/credentials/i);
   });
 });

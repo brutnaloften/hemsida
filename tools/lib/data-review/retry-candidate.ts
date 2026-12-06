@@ -102,7 +102,10 @@ export function parseDesignation(
  * candidate back to `fulfilled` regardless of what `head` actually decided. Building `docs` from
  * both sides lets the baseline synthesis see and correctly re-judge every `base` document too, so
  * nothing outside the retry's own scope can resurface purely through an unresolved docs lookup. */
-function buildDocsMap(
+/** Exported for `tools/lib/submission/evidence-candidate.ts` (epic hemsida-fngu, design S-3): the
+ * evidence-submission candidate builder reuses this exact synthesis rather than re-implementing it,
+ * passing the same promise as both `base` and `head` (it has no separate "head" of its own). */
+export function buildDocsMap(
   base: PromiseRecord,
   head: PromiseRecord,
   textByDokId: Readonly<Record<string, string>>,
@@ -130,7 +133,8 @@ function buildDocsMap(
  * functions (`addDecisions`, `isBetDecided`) `apply-links.ts`'s CLI reads straight off disk for. A
  * bet with no cached text at all is treated as unknown (never "decided"), the same conservative
  * default `decidedBets` being merely absent already gives every other caller. */
-function buildDecidedByAndBets(
+/** Exported for `tools/lib/submission/evidence-candidate.ts` (epic hemsida-fngu, design S-3). */
+export function buildDecidedByAndBets(
   docs: ReadonlyMap<string, StoreDocument>,
   textByDokId: Readonly<Record<string, string>>,
 ): { decidedBy: Map<string, string[]>; decidedBets: Set<string> } {

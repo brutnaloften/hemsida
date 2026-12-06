@@ -123,6 +123,15 @@ export interface RelabelJudgeInput {
   /** System prompt: `./retry-prompt.ts`'s `buildRelabelSystemPrompt`. */
   instructions: string;
   input: RelabelInput;
+  /**
+   * Overrides the user message sent to the model instead of rendering one from `input` with
+   * `./retry-prompt.ts`'s `buildRelabelUserMessage` (epic hemsida-fngu design S-3: the evidence-
+   * submission drafter, `tools/lib/submission/evidence-prompt.ts`, needs its own rendering —
+   * `buildRelabelUserMessage` prints a "Head relevance" line and reviewer-objection text that make
+   * no sense for a first-time submission). Every EXISTING caller omits this and keeps today's
+   * behaviour unchanged.
+   */
+  userMessage?: string;
 }
 
 export interface RelabelJudge {
@@ -168,7 +177,7 @@ export function createClaudeRelabelJudge(model: string): RelabelJudge {
   return {
     kind: 'claude',
     async relabel(input) {
-      const prompt = buildRelabelUserMessage(input.input);
+      const prompt = input.userMessage ?? buildRelabelUserMessage(input.input);
       for await (const message of query({
         prompt,
         options: {
@@ -251,7 +260,9 @@ export function createApiRelabelJudge(model: string, client?: Anthropic): Relabe
           },
         ],
         tool_choice: { type: 'auto' },
-        messages: [{ role: 'user', content: buildRelabelUserMessage(input.input) }],
+        messages: [
+          { role: 'user', content: input.userMessage ?? buildRelabelUserMessage(input.input) },
+        ],
       });
       return parseApiRelabelJudgement(response, model);
     },
@@ -288,7 +299,7 @@ function headStageCeiling(candidate: RelabelCandidate): RelabelStage {
 export function createFakeRelabelJudge(charsPerToken = 3): RelabelJudge {
   return {
     kind: 'fake',
-    async relabel({ instructions, input }) {
+    async relabel({ instructions, input, userMessage }) {
       const objectionDesignations = new Set(
         input.objections.map((o) => o.designation).filter((d): d is string => !!d),
       );
@@ -313,7 +324,7 @@ export function createFakeRelabelJudge(charsPerToken = 3): RelabelJudge {
           quote: c.documentText.slice(0, 60),
         };
       });
-      const chars = instructions.length + buildRelabelUserMessage(input).length;
+      const chars = instructions.length + (userMessage ?? buildRelabelUserMessage(input)).length;
       return { documents, tokens: Math.ceil(chars / charsPerToken) };
     },
   };

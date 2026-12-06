@@ -618,6 +618,27 @@ describe('createApiRelabelJudge', () => {
     expect(capturedRequest?.system).toMatch(/always call/i);
     expect(res.documents).toEqual([]);
   });
+
+  it('sends a caller-supplied userMessage verbatim instead of buildRelabelUserMessage (epic hemsida-fngu S-3)', async () => {
+    let capturedRequest: Record<string, unknown> | undefined;
+    const create = async (req: Record<string, unknown>) => {
+      capturedRequest = req;
+      return {
+        content: [{ type: 'tool_use', name: 'relabel', input: { documents: [] } }],
+        usage: { input_tokens: 1, output_tokens: 1 },
+      };
+    };
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiRelabelJudge('claude-sonnet-5-5', stub);
+    await judge.relabel({
+      instructions: 'be a producer',
+      input: input(),
+      userMessage: 'a one-document submission prompt',
+    });
+    const messages = capturedRequest?.messages as Array<{ content: string }>;
+    expect(messages[0]?.content).toBe('a one-document submission prompt');
+    expect(messages[0]?.content).not.toMatch(/Head relevance/);
+  });
 });
 
 describe('createFakeRelabelJudge', () => {
@@ -658,6 +679,20 @@ describe('createFakeRelabelJudge', () => {
     const a = await judge.relabel({ instructions: 'x', input: input() });
     const b = await judge.relabel({ instructions: 'x', input: input() });
     expect(a.documents).toEqual(b.documents);
+  });
+
+  it('accepts an optional userMessage override without changing the labelled documents (epic hemsida-fngu S-3)', async () => {
+    const judge = createFakeRelabelJudge();
+    const withoutOverride = await judge.relabel({ instructions: 'x', input: input() });
+    const withOverride = await judge.relabel({
+      instructions: 'x',
+      input: input(),
+      userMessage: 'short',
+    });
+    expect(withOverride.documents).toEqual(withoutOverride.documents);
+    // The token estimate is derived from the actual message sent, so a much shorter override
+    // message produces a smaller estimate than the default rendering.
+    expect(withOverride.tokens).toBeLessThan(withoutOverride.tokens);
   });
 });
 
