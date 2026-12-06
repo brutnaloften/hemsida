@@ -64,22 +64,18 @@
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { writeJsonAtomic } from './lib/json.ts';
 import { createBudget } from './lib/run-budget.ts';
 import { diffEvidence } from './lib/data-review/context.ts';
 import { isRiksdagEvidence, type PromiseRecord } from './lib/schema.ts';
 import { DEFAULT_REVIEW_MODEL, judgeFor } from './lib/data-review/judge.ts';
-import { buildReviewSystemPrompt, loadVerdictRules } from './lib/data-review/prompt.ts';
+import { loadVerdictRules } from './lib/data-review/prompt.ts';
 import { reviewCandidate, runReview } from './lib/data-review/run.ts';
 import type { FileReviewResult, ReviewRunReport } from './lib/data-review/report.ts';
 import { createReviewFileCache } from './lib/data-review/cache.ts';
-import {
-  planRetries,
-  type NotRetryablePlanItem,
-  type RevertPlanItem,
-} from './lib/data-review/policy.ts';
+import { planRetries, type RevertPlanItem } from './lib/data-review/policy.ts';
 import {
   runRetries,
   type AcceptedRetryResult,
@@ -136,7 +132,15 @@ interface CrossCheckRow {
   secondReviewModel: string;
   secondReviewDecision: string;
   secondReviewConfidence: string | undefined;
+  /** `true` only when the second reviewer actually judged the candidate `defensible`; always
+   * `false` for `indefensible` AND for `unjudged` (a budget cap or judge error never means
+   * agreement). Use `unjudged`, not `!agree`, to tell a real disagreement apart from a review
+   * that never happened. */
   agree: boolean;
+  /** The second review hit a budget cap or judge error and never reached a verdict (code review
+   * round 1, PR #354): this is neither agreement nor disagreement, so callers must exclude it from
+   * a disagreement count rather than let `!agree` silently count it as one. */
+  unjudged: boolean;
 }
 
 async function main(): Promise<void> {
@@ -170,6 +174,19 @@ async function main(): Promise<void> {
   const relabelModel = values['relabel-model']!;
   const reasoningModel = values['reasoning-model']!;
   const secondReviewerModel = values['second-reviewer-model'] ?? otherDefaultModel(model);
+  // Code review round 1 (PR #354): the cross-check (a) must use a genuinely different reviewer
+  // config from the blind retry review it is checking, or it collapses into a no-op. Both
+  // `reviewCandidate` calls share `reviewCache`, and `reviewCacheKey` includes `model` -- so a
+  // cross-check with the SAME model as `--model` is a guaranteed cache hit on the exact review
+  // that already accepted the candidate, which "agrees" trivially every time rather than checking
+  // anything. Reject this at startup instead of silently producing a meaningless cross-check.
+  if (secondReviewerModel === model) {
+    throw new Error(
+      `eval-regrounding: --second-reviewer-model ('${secondReviewerModel}') must differ from ` +
+        `--model ('${model}'); a cross-check with the same reviewer model is a cache hit on the ` +
+        `exact review it is meant to check and always "agrees" trivially.`,
+    );
+  }
   const maxCostUsd = Number(values['max-cost']);
   if (!Number.isFinite(maxCostUsd) || maxCostUsd <= 0)
     throw new Error('--max-cost must be a positive number');
@@ -347,6 +364,7 @@ async function main(): Promise<void> {
           secondReviewDecision: second.decision,
           secondReviewConfidence: second.confidence,
           agree: second.decision === 'defensible',
+          unjudged: second.decision === 'unjudged',
         });
       }
     }
@@ -369,7 +387,12 @@ async function main(): Promise<void> {
     writeJsonAtomic(join(outDir, `${base}.report.json`), report);
     writeJsonAtomic(join(outDir, `${base}.retry.json`), out);
 
-    const disagreements = crossChecks.filter((c) => !c.agree);
+    // A second review that never reached a verdict (budget cap / judge error) is neither
+    // agreement nor disagreement (code review round 1, PR #354) -- exclude it from both counts and
+    // report it separately so it cannot be mistaken for a real cross-check finding.
+    const unjudgedChecks = crossChecks.filter((c) => c.unjudged);
+    const disagreements = crossChecks.filter((c) => !c.agree && !c.unjudged);
+    const judgedChecks = crossChecks.length - unjudgedChecks.length;
     const md = [
       firstPassEval
         ? renderEvalMarkdown(firstPassEval)
@@ -379,8 +402,12 @@ async function main(): Promise<void> {
       renderRetryEvalMarkdown(retrySummary),
       '',
       `- Second-reviewer cross-check (${secondReviewerModel}): ${disagreements.length} ` +
-        `disagreement(s) of ${crossChecks.length} accepted candidate(s)` +
-        (disagreements.length ? ` (${disagreements.map((d) => d.id).join(', ')})` : ''),
+        `disagreement(s) of ${judgedChecks} judged accepted candidate(s)` +
+        (disagreements.length ? ` (${disagreements.map((d) => d.id).join(', ')})` : '') +
+        (unjudgedChecks.length
+          ? `; ${unjudgedChecks.length} unjudged (budget cap or judge error, excluded from both ` +
+            `counts: ${unjudgedChecks.map((c) => c.id).join(', ')})`
+          : ''),
       '',
     ].join('\n');
     writeFileSync(join(outDir, `${base}.md`), md);
@@ -388,18 +415,12 @@ async function main(): Promise<void> {
     console.log(
       `Reports written under ${outDir} (${base}.report.json, ${base}.retry.json, ${base}.md)`,
     );
-
-    if (buildReviewSystemPrompt(rulesText).length < 100) {
-      throw new Error(
-        'eval-regrounding: internal error, the rendered system prompt looks too short',
-      );
-    }
   } finally {
     rmSync(scratchRoot, { recursive: true, force: true });
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((err) => {
     console.error(err);
     process.exitCode = 1;

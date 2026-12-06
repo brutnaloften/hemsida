@@ -333,6 +333,22 @@ describe('computeGamingSignals', () => {
     expect(computeGamingSignals(accepted, head).contradictsSurfaced).toBe(true);
   });
 
+  it('does not double-count a contradicts drop as a quote-failure drop even when its free-text reason mentions "quote" (code review round 1, PR #354)', () => {
+    const head = basePromise({ evidence: [riksdagEvidence({ dok_id: 'P1', relevance: 'full' })] });
+    const accepted = acceptedResult({
+      dropped: [
+        {
+          dok_id: 'P1',
+          designation: 'Prop. P1',
+          reason: 'now labelled contradicts: the quote does not support this reading',
+        },
+      ],
+    });
+    const signals = computeGamingSignals(accepted, head);
+    expect(signals.contradictsSurfaced).toBe(true);
+    expect(signals.quoteFailureDrops).toBe(0);
+  });
+
   it('flags a near-verbatim reasoning edit as reasoningLooksLikeWordingEdit', () => {
     const longReasoning =
       'Regeringen har genomfört flera konkreta åtgärder enligt utredningens förslag under perioden.';

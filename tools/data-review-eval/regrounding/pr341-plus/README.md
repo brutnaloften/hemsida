@@ -43,3 +43,21 @@ This directory is kept (rather than deleted) so that the NEXT real revert, whene
 an obvious place to land: re-run the derivation above against the then-current PR list, freeze the
 new reverted file(s)' `base`/`head`/document text exactly as `tools/data-review-eval/pr326/` does,
 and update this README.
+
+## Feeding files into this fixture once it is non-empty
+
+Code review round 1 (PR #354) on this bead flagged that there was no documented way to actually
+USE this fixture once it holds files. Once populated, it needs the same shape `tools/
+data-review-eval/pr326/` has -- `base/`, `head/`, `dokumentstatus/`, `riksdag-text/` and a
+`labels.json` (see that fixture's own README for what each of those holds and how to build them
+from a real PR) -- and then runs through the exact same tool, pointed at this directory instead:
+
+```
+node --experimental-strip-types tools/eval-regrounding.ts --judge <claude|fake> \
+  --fixture tools/data-review-eval/regrounding/pr341-plus [other flags as usual]
+```
+
+`tools/eval-regrounding.ts` never hardcodes the PR #326 path -- `--fixture` is exactly this
+directory's intended entry point, already wired into `buildScratchRepo`/`createEvalTextFetcher`
+(shared with the PR #326 fixture, `tools/eval-data-review.ts`); nothing else in the tool needs to
+change to pick this fixture up.

@@ -38,7 +38,16 @@ happen before go-live".**
    for the derivation. This is a real, reportable result (no evidence yet of what re-grounding
    would face in an actual post-go-live run), not a missing fixture.
 
-## Eligibility derivation (PR #326 fixture, first-pass review)
+## Eligibility derivation (PR #326 fixture, `--judge fake` first-pass review)
+
+**The table and numbers below are the `--judge fake` run's own eligibility partition, not a fixed
+property of the fixture.** The fake judge only ever reports the deterministic preflight-layer
+categories (`checks.ts`'s hard findings); a real `--judge claude` first pass calls an actual model
+over every changed file and can flag a different set, in different categories, for different
+reasons -- including files this fake run accepts outright. Anyone running `--judge claude` for
+real should expect eligibility (which files, how many, which categories) to come out differently,
+re-derive this table from that run's own `report.json`, and replace the table below rather than
+assume these 9/2/7 numbers still apply.
 
 A first-pass review of the fixture (`--judge fake`, the deterministic preflight layer; the exact
 same categories a real judge would additionally need to confirm) flags **9 of the 55 files** --
@@ -109,6 +118,24 @@ node --experimental-strip-types tools/eval-regrounding.ts --judge fake \
 - **Hand read: not applicable.** There is no real judgement to hand-read against the fixture's
   document text when every call is a stub.
 
+## Known gaps against the bead's own design (filed as follow-ups, code review round 1, PR #354)
+
+Two items from this bead's design section are NOT implemented here, by explicit decision rather
+than oversight:
+
+- **No per-attempt or per-accepted-file cost breakdown.** `RetryRunSummary` (`./lib/data-review/
+  eval.ts`) only reports a total spend and a per-attempted-file average; it does not split spend
+  into relabel / reasoning / review legs. Doing this properly means threading three separate cost
+  accumulators through `runRetries`'s attempt loop (`./lib/data-review/retry.ts`) and widening
+  `RetryResult` to carry them -- a change to an already-merged, carefully-specified module
+  (hemsida-rbfg.5/.6) that is out of scope for this eval-only bead. Filed as hemsida-ftjk.
+- **Gaming check (c) only runs the structural `absenceSentences` regex, never `tools/
+  lib/absence-audit.ts`'s model-backed audit.** `tools/audit-absence-claims.ts` is a standalone CLI
+  script, not structured for reuse (no exported function that takes a claim + document text and
+  returns a verdict); wiring its actual judge call into this eval means refactoring that tool to
+  expose a reusable entry point first, plus another billed model call per absence-claim sentence
+  per accepted candidate. Filed as hemsida-gmjq.
+
 ## What still needs to happen before go-live
 
 This README's own numbers cannot answer the question the epic asks ("does re-grounding get closer
@@ -127,10 +154,20 @@ node --experimental-strip-types tools/eval-regrounding.ts --judge claude \
   --second-reviewer-model claude-sonnet-5-5 --max-cost 10 --retry-max-cost 5
 ```
 
-against the 7 eligible PR #326 files, then, for every accepted candidate: read `out/
-claude-opus-5-5-claude.retry.json`'s `gamingSignalsById` and `crossChecks`, read the candidate's
-cited document text (already frozen under `tools/data-review-eval/pr326/riksdag-text/`/
-`dokumentstatus/`) against `docs/data-model.md`'s verdict rules, and record a one-sentence
-defensible/indefensible/borderline verdict per file in a new section of THIS README, replacing this
-paragraph. The 7-file sample is small enough that this hand read is a few minutes of work, not a
-blocker -- it is the one step this bead's sandboxed session could not do for real.
+**Note `--second-reviewer-model` must differ from `--model`** (the script now rejects equal
+models at startup): the cross-check reuses the same content-addressed review cache as the blind
+retry review, keyed in part by model, so a cross-check with the same model as the first reviewer
+would just be a cache hit on the review it is meant to check.
+
+against the PR #326 fixture. **This real run will almost certainly flag a different set of files
+than the `--judge fake` table above** -- the fake judge only ever reports deterministic
+preflight-layer categories, while a real model reviews every changed file on its merits. Read the
+run's own `report.json` to see which files it actually flagged and which of those are
+retry-eligible before doing anything else; do not assume the 7 files named above are the ones to
+check. Then, for every accepted candidate: read `out/claude-opus-5-5-claude.retry.json`'s
+`gamingSignalsById` and `crossChecks`, read the candidate's cited document text (already frozen
+under `tools/data-review-eval/pr326/riksdag-text/`/`dokumentstatus/`) against `docs/data-model.md`'s
+verdict rules, and record a one-sentence defensible/indefensible/borderline verdict per file in a
+new section of THIS README, replacing both this paragraph and the eligibility table above with the
+real run's own partition and verdicts. This hand read is the one step this bead's sandboxed session
+could not do for real.

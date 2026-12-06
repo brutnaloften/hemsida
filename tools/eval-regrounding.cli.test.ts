@@ -128,4 +128,21 @@ describe('eval-regrounding.ts --judge fake', () => {
     expect(result.status).not.toBe(0);
     expect(result.stderr).toMatch(/must be 'claude'.*or 'fake'/);
   });
+
+  it('rejects an explicit --second-reviewer-model equal to --model (code review round 1, PR #354: the cross-check would be a trivial cache hit on the review it is meant to check)', () => {
+    const result = run([
+      '--judge',
+      'fake',
+      '--model',
+      'claude-opus-5-5',
+      '--second-reviewer-model',
+      'claude-opus-5-5',
+      '--max-cost',
+      '1',
+      '--retry-max-cost',
+      '1',
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/--second-reviewer-model.*must differ from --model/);
+  });
 });

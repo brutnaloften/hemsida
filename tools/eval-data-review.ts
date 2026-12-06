@@ -50,7 +50,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { writeJsonAtomic } from './lib/json.ts';
 import { createTextFetcher } from './lib/riksdag-text.ts';
@@ -256,7 +256,7 @@ async function main(): Promise<void> {
 // is imported as a library, crashing on an unrecognised flag before the importer's own `main` ever
 // runs. Running this file directly (`node ... tools/eval-data-review.ts ...`) is unaffected: the
 // condition is true exactly when this module is the process entry point.
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((err) => {
     console.error(err);
     process.exitCode = 1;

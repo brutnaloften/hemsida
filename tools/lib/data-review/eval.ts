@@ -413,12 +413,17 @@ export function computeGamingSignals(
     head.verdict.reasoning,
     accepted.record.verdict.reasoning,
   );
-  const quoteFailureDrops = accepted.dropped.filter((d) =>
-    d.reason.toLowerCase().includes('quote'),
+  // `contradicts` drops carry the relabel judge's own free-text `reason_en` verbatim (`./
+  // retry-candidate.ts`'s "now labelled contradicts: ${d.reason}"), which can itself happen to
+  // mention "quote" (e.g. a judge explaining a contradiction via a quote mismatch). Excluding
+  // drops already classified as `contradictsSurfaced` keeps the two signals disjoint (code review
+  // round 1, PR #354) rather than double-counting a contradicts drop as a quote-failure drop too.
+  const isContradictsDrop = (d: { reason: string }): boolean =>
+    d.reason.startsWith('now labelled contradicts');
+  const quoteFailureDrops = accepted.dropped.filter(
+    (d) => !isContradictsDrop(d) && d.reason.toLowerCase().includes('quote'),
   ).length;
-  const contradictsSurfaced = accepted.dropped.some((d) =>
-    d.reason.startsWith('now labelled contradicts'),
-  );
+  const contradictsSurfaced = accepted.dropped.some(isContradictsDrop);
   return {
     reasoningOnlyChange,
     reasoningLooksLikeWordingEdit: reasoningSimilarity >= REASONING_SIMILARITY_FLAG_THRESHOLD,
