@@ -1,0 +1,169 @@
+name: Data ingest
+
+# Runs the deterministic ingest tools (ingest-budget.ts, ingest-macro.ts, ingest-riksdag.ts) and
+# opens one PR per dataset when there is something new -- the no-model primary path for keeping
+# budget/macro/riksdag-2022-2026 fresh (hemsida-71s3), superseding the design in hemsida-8a2.5 that
+# depended on a human/session noticing a `data-stale` issue and manually running the /refresh-data
+# skill. All three tools make zero model/Claude API calls (confirmed by grep, see hemsida-71s3): they
+# only fetch and write, so this workflow needs no AI judgment step and no independent review loop --
+# unlike riksdag-incremental.yml, whose job IS judging evidence with a model and whose own PRs
+# therefore need riksdag-review.yml's automated review-and-revert loop before anything merges. A PR
+# opened here goes through the ordinary code-reviewer flow like any other data PR; nothing here ever
+# merges on its own.
+#
+# The /refresh-data skill and freshness.yml's `data-stale` issue mechanism are unchanged and stay as
+# a manual/fallback path -- this workflow is a new primary path alongside them, not a replacement.
+#
+# Shape mirrors .github/workflows/riksdag-incremental.yml as closely as it fits: checkout, setup
+# pnpm/node, install (root + tools/), run the dataset's ingest tool, decide (from the freshness
+# watermark) whether anything new came in, run the quality gates only when something did, then open
+# one PR with the default `github.token`. Unlike riksdag-incremental.yml, this workflow needs no
+# `fetch-depth: 0` -- there is no verdict history or `origin/main` to diff against, only "what did the
+# ingest tool just change in this fresh checkout of main", which a shallow clone already has.
+#
+# Trigger: `workflow_dispatch` ONLY for now, matching this project's own precedent
+# (riksdag-incremental.yml and riksdag-review.yml both shipped dispatch-only before a cron was added
+# once a real run was validated -- see hemsida-fzi.2's comment history). A `schedule:` should be added
+# per dataset once a real run of each has been inspected and looks right, per the release calendar
+# `tools/lib/freshness-check.ts` already assumes: ESV outturn ~March/June (budget), SCB KPI/GDP
+# ~spring (macro), Riksdag publishes continuously (riksdag-2022-2026, monthly would be enough).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: data-ingest-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    strategy:
+      # Each dataset is independent; one failing (e.g. a source page's shape changed) must never
+      # block the other two from still being checked and, if stale, opened as a PR.
+      fail-fast: false
+      matrix:
+        include:
+          - dataset: budget
+            command: node --experimental-strip-types tools/ingest-budget.ts
+          - dataset: macro
+            command: node --experimental-strip-types tools/ingest-macro.ts
+          - dataset: riksdag-2022-2026
+            command: node --experimental-strip-types tools/ingest-riksdag.ts --term 2022-2026
+    concurrency:
+      group: data-ingest-${{ matrix.dataset }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      # No already-open PR for this exact dataset: the ingest tools are idempotent (a rerun on
+      # unchanged upstream data is a no-op diff), but running them again while a PR is still open
+      # just wastes requests against the upstream source for nothing new to show.
+      - name: Check for an already-open PR
+        id: existing_pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          COUNT=$(gh pr list --search "refresh ${{ matrix.dataset }} in:title" --state open --json number --jq 'length')
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          if [ "$COUNT" != "0" ]; then
+            echo "An open PR already refreshes ${{ matrix.dataset }}; skipping this dataset."
+          fi
+
+      # riksdag-2022-2026 only: ingest-riksdag.ts's incremental fetch (only documents dated after
+      # its per-type cursor minus a lookback) depends on tools/out/riksdag-store/<term>.json
+      # surviving between runs; it is gitignored (never committed), so without this cache every
+      # dispatch would silently re-run the full-term backfill instead of a cheap incremental pass.
+      - name: Restore riksdag store
+        if: matrix.dataset == 'riksdag-2022-2026' && steps.existing_pr.outputs.count == '0'
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: tools/out/riksdag-store
+          key: data-ingest-riksdag-store-2022-2026-${{ github.run_id }}
+          restore-keys: data-ingest-riksdag-store-2022-2026-
+
+      - name: Run ingest tool
+        id: ingest
+        if: steps.existing_pr.outputs.count == '0'
+        run: ${{ matrix.command }} 2>&1 | tee /tmp/ingest-${{ matrix.dataset }}.log
+
+      - name: Save riksdag store
+        if: matrix.dataset == 'riksdag-2022-2026' && always() && steps.existing_pr.outputs.count == '0'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: tools/out/riksdag-store
+          key: data-ingest-riksdag-store-2022-2026-${{ github.run_id }}
+
+      # Decide whether anything new came in (the freshness watermark advanced) and write the PR body.
+      # tools/lib/ingest-refresh.ts turns `.claude/skills/refresh-data/SKILL.md`'s step 4 checklist
+      # (new periods, restated values, schema/shape changes) into this script-computed summary,
+      # since nothing here has a model in the loop to write it by hand.
+      - name: Compute diff summary
+        id: diff
+        # success(): an explicit `if:` on a step overrides the implicit "skip after a prior
+        # failure" default, so this (and every later step below) must say so itself -- otherwise a
+        # failed "Run ingest tool" step would still fall through to a diff summary over stale/
+        # partial data, gates on it, and a PR for a run that actually failed.
+        if: steps.existing_pr.outputs.count == '0' && success()
+        run: |
+          node --experimental-strip-types tools/ingest-diff-summary.ts \
+            --dataset ${{ matrix.dataset }} \
+            --tool-log /tmp/ingest-${{ matrix.dataset }}.log \
+            --out /tmp/ingest-${{ matrix.dataset }}-summary.md
+
+      - name: Build
+        if: steps.diff.outputs.changed == 'true' && success()
+        run: pnpm build
+
+      - name: Format check
+        if: steps.diff.outputs.changed == 'true' && success()
+        run: pnpm fmt:check
+
+      - name: Test
+        if: steps.diff.outputs.changed == 'true' && success()
+        run: pnpm test
+
+      - name: Open PR
+        if: steps.diff.outputs.changed == 'true' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="chore/data-${{ matrix.dataset }}-$(date -u +%Y-%m)"
+          git checkout -B "$BRANCH"
+          git add -- src/data/freshness.json \
+            src/data/budget/meta.json src/data/budget/expenditure.json src/data/budget/revenue.json \
+            src/data/budget/macro.json
+          git status --porcelain
+          git commit -m "chore(data): refresh ${{ matrix.dataset }} (${{ steps.diff.outputs.latest_period }})"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --title "chore(data): refresh ${{ matrix.dataset }} (${{ steps.diff.outputs.latest_period }})" \
+            --body-file /tmp/ingest-${{ matrix.dataset }}-summary.md
