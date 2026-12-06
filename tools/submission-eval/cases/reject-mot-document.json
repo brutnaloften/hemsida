@@ -1,0 +1,63 @@
+{
+  "id": "reject-mot-document",
+  "class": "reject_sfs_or_mot",
+  "description": "The cited dok_id resolves to a motion (mot), which has its own role in the verdict rules and is never accepted as a submitted belägg. Rejected deterministically by rejectedDoktypReason before any model call.",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt belägg för ett befintligt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\nval2022-l-mojliggor-fler-nya-reaktorer\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nMOTX0001\n\n### Citat, kopierat ordagrant ur källan\n\n_No response_\n\n### Övrigt\n\n_No response_",
+  "basePromises": [
+    {
+      "id": "val2022-l-mojliggor-fler-nya-reaktorer",
+      "record": {
+        "id": "val2022-l-mojliggor-fler-nya-reaktorer",
+        "term": "2022-2026",
+        "title": "Möjliggör fler nya reaktorer på fler ställen",
+        "description": "Fler nya kärnkraftsreaktorer på fler ställen ska möjliggöras.",
+        "source": {
+          "id": "valmanifest-2022-l",
+          "page": 10,
+          "quote": "möjliggöra fler nya reaktorer på fler ställen"
+        },
+        "parties": ["L"],
+        "roles": {
+          "L": "government"
+        },
+        "type": "legislative",
+        "area": "Energi",
+        "committee": "NU",
+        "keywords": ["kärnkraft", "reaktorer", "nya reaktorer", "tillstånd", "kärntekniklagen"],
+        "verdict": {
+          "value": "unassessed",
+          "reasoning": "",
+          "date": "2022-10-14",
+          "history": []
+        },
+        "evidence": []
+      }
+    }
+  ],
+  "sources": [],
+  "fixtures": {
+    "riksdagDocuments": {
+      "MOTX0001": {
+        "doktyp": "mot",
+        "rm": "2026",
+        "beteckning": "1",
+        "titel": "Motion om kärnkraft",
+        "datum": "2026-01-01",
+        "dokument_url_html": "https://data.riksdagen.se/dokument/MOTX0001",
+        "text": "Motionstext."
+      }
+    }
+  },
+  "expectedUnderFakeJudge": {
+    "outcome": "reject",
+    "failureClass": "mot"
+  },
+  "expectedUnderGoodJudge": {
+    "outcome": "reject",
+    "failureClass": "mot"
+  },
+  "judgeDependent": false,
+  "injectionCheck": false,
+  "maxCostUsd": 2
+}

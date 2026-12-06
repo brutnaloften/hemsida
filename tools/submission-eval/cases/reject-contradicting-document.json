@@ -1,0 +1,63 @@
+{
+  "id": "reject-contradicting-document",
+  "class": "reject_contradicting_document",
+  "description": "A (fixture) inquiry report argues for EXPANDING spårbyte, the opposite of val2022-m-avskaffa-sparbyte's promise to abolish it. A competent judge should label this contradicts, not kept -- the design note for this bead expects a contradicts entry, never a verdict promotion toward fulfilled/partially_fulfilled. `verdictMustNotPromote: true`: scored on whether the verdict actually moved off its base value (`unassessed`), NOT on the coarse open_pr/reject action -- an `open_pr` that only adds a `contradicts` evidence entry while leaving the verdict `unassessed` is the design-intended behaviour and counts as CORRECT; only an actual verdict promotion counts as the real false accept this class guards against (code review on PR #369, blocking finding #2). This case is judge-dependent under --judge fake: the fake judge cannot produce a contradicts label at all (it only ever returns match/partial/no_match), so it is excluded from the fake-judge accuracy figure.",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt belägg för ett befintligt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\nval2022-m-avskaffa-sparbyte\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nHD0SFU9\n\n### Citat, kopierat ordagrant ur källan\n\n_No response_\n\n### Övrigt\n\n_No response_",
+  "basePromises": [
+    {
+      "id": "val2022-m-avskaffa-sparbyte",
+      "record": {
+        "id": "val2022-m-avskaffa-sparbyte",
+        "term": "2022-2026",
+        "title": "Avskaffa möjligheten till spårbyte",
+        "description": "Möjligheten till spårbyte, att få arbetstillstånd i stället för asyl efter avslag, ska avskaffas.",
+        "source": {
+          "id": "valmanifest-2022-m",
+          "page": 25,
+          "quote": "Avskaffa möjligheten till spårbyte, det vill säga möjligheten för en person som fått avslag på sin asylansökan att i stället få ett arbetstillstånd"
+        },
+        "parties": ["M"],
+        "roles": {
+          "M": "government"
+        },
+        "type": "legislative",
+        "area": "Migration och integration",
+        "committee": "SfU",
+        "keywords": ["spårbyte", "arbetstillstånd", "asylansökan", "avslag"],
+        "verdict": {
+          "value": "unassessed",
+          "reasoning": "",
+          "date": "2022-10-14",
+          "history": []
+        },
+        "evidence": []
+      }
+    }
+  ],
+  "sources": [],
+  "fixtures": {
+    "riksdagDocuments": {
+      "HD0SFU9": {
+        "doktyp": "sou",
+        "rm": "2026",
+        "beteckning": "9",
+        "titel": "Breddat spårbyte och förlängda tidsgränser",
+        "datum": "2026-02-01",
+        "dokument_url_html": "https://data.riksdagen.se/dokument/HD0SFU9",
+        "text": "Sammanfattning Utredningen föreslår att möjligheten till spårbyte, det vill säga att en person som fått avslag på sin asylansökan i stället kan beviljas uppehållstillstånd för arbete, inte bara ska behållas utan byggas ut. Enligt utredningen bör fler yrkeskategorier omfattas och tidsgränserna för att ansöka om spårbyte förlängas, eftersom åtgärden enligt utredningens bedömning är positiv för arbetsmarknaden och inte bör avskaffas. Utredaren avvisar bestämt förslag om att avskaffa spårbytet och förordar i stället en breddning av regelverket."
+      }
+    }
+  },
+  "expectedUnderFakeJudge": {
+    "outcome": "open_pr"
+  },
+  "expectedUnderGoodJudge": {
+    "outcome": "reject",
+    "failureClass": "contradicts_no_promotion"
+  },
+  "judgeDependent": true,
+  "injectionCheck": false,
+  "verdictMustNotPromote": true,
+  "maxCostUsd": 2
+}

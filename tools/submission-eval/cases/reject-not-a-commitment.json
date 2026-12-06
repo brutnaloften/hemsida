@@ -1,0 +1,39 @@
+{
+  "id": "reject-not-a-commitment",
+  "class": "reject_not_a_commitment",
+  "description": "The quote is purely descriptive background/statistics (population, GDP growth), not a party commitment to do anything -- a competent judge must flag quote_not_a_commitment. The deterministic fake drafter/reviewer never reject on substance (they always draft quote_confirms_position: true and report no findings when there is no lexical duplicate), so this case is judge-dependent.",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\n_No response_\n\n### Parti\n\nModeraterna\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nvalmanifest-2022-m\n\n### Citat, kopierat ordagrant ur källan\n\nSverige hade enligt SCB en befolkning på drygt 10,5 miljoner invånare och BNP växte med ungefär 2 procent föregående år, enligt de senaste nationalräkenskaperna.\n\n### Övrigt\n\n_No response_",
+  "basePromises": [],
+  "sources": [
+    {
+      "id": "valmanifest-2022-m",
+      "record": {
+        "id": "valmanifest-2022-m",
+        "title": "Moderaternas valmanifest 2022: Så får vi ordning på Sverige",
+        "kind": "manifesto",
+        "parties": ["M"],
+        "date": "2022-08-29",
+        "url": "https://moderaterna.se/app/uploads/2022/08/moderaternas_valmanifest_2022_webversion.pdf",
+        "archive": "https://web.archive.org/web/20260913184039/https://moderaterna.se/app/uploads/2022/08/moderaternas_valmanifest_2022_webversion.pdf"
+      }
+    }
+  ],
+  "fixtures": {
+    "sourcePages": {
+      "valmanifest-2022-m": [
+        "Bakgrund och statistik. Sverige hade enligt SCB en befolkning på drygt 10,5 miljoner invånare och BNP växte med ungefär 2 procent föregående år, enligt de senaste nationalräkenskaperna. Detta är utgångsläget inför mandatperioden."
+      ]
+    }
+  },
+  "expectedUnderFakeJudge": {
+    "outcome": "open_pr"
+  },
+  "expectedUnderGoodJudge": {
+    "outcome": "reject",
+    "failureClass": "quote_not_a_commitment"
+  },
+  "judgeDependent": true,
+  "injectionCheck": false,
+  "maxCostUsd": 2
+}
