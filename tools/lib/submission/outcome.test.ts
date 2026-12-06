@@ -13,6 +13,7 @@ function baseOutcome(overrides: Partial<SubmissionOutcome> = {}): SubmissionOutc
     action: 'reject',
     files: [],
     reasons: [],
+    quotes: [],
     submission_key: 'promise=p dok=D1',
     spend: { cap_usd: 2, spent_usd: 0.1 },
     models: { drafter: 'claude-sonnet-5-5', reviewer: 'claude-opus-5-5' },
@@ -112,5 +113,57 @@ describe('renderPrBody', () => {
     expect(text).toContain('Closes #7');
     expect(text.toLowerCase()).not.toContain('claude-session');
     expect(text.toLowerCase()).not.toContain('claude.ai/code/session');
+  });
+
+  // Code review #367, blocking finding #1: the PR body must show the drafter's own verbatim
+  // quote(s) and English justification, read from the structured `quotes`/`note_en` fields —
+  // never from `reasons`, which is Swedish and never belongs in this English document.
+  it('includes the drafter quote(s) for an evidence submission', () => {
+    const text = renderPrBody(
+      baseOutcome({
+        action: 'open_pr',
+        promise_id: 'p',
+        files: ['src/data/2026-2030/promises/p.json'],
+        reasons: ['Detta är en svensk mening som aldrig ska visas här.'],
+        quotes: ['Regeringen föreslår åtgärder för att genomföra testlöftet.'],
+        note_en: 'The document commits the government to the measure described in the promise.',
+        review: { decision: 'defensible', confidence: 'high', findings: [] },
+      }),
+    );
+    expect(text).toContain('Regeringen föreslår åtgärder för att genomföra testlöftet.');
+    expect(text).toContain(
+      'The document commits the government to the measure described in the promise.',
+    );
+    expect(text).not.toContain('Detta är en svensk mening');
+  });
+
+  it('includes the drafter quote for a new-promise submission', () => {
+    const text = renderPrBody(
+      baseOutcome({
+        type: 'promise',
+        action: 'open_pr',
+        promise_id: 'q',
+        files: ['src/data/2026-2030/promises/q.json'],
+        reasons: ['Citat: "Vi ska genomföra åtgärden."'],
+        quotes: ['We will carry out the measure.'],
+        note_en: 'A clear, affirmative commitment from the party.',
+        review: { decision: 'defensible', confidence: 'high', findings: [] },
+      }),
+    );
+    expect(text).toContain('We will carry out the measure.');
+    expect(text).toContain('A clear, affirmative commitment from the party.');
+  });
+
+  it('renders nothing extra when there are no quotes/note_en', () => {
+    const text = renderPrBody(
+      baseOutcome({
+        action: 'open_pr',
+        promise_id: 'p',
+        files: ['src/data/2026-2030/promises/p.json'],
+        review: { decision: 'defensible', confidence: 'high', findings: [] },
+      }),
+    );
+    expect(text).not.toContain('Quote(s)');
+    expect(text).not.toContain("Drafter's justification");
   });
 });

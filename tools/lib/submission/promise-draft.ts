@@ -312,7 +312,17 @@ export interface DraftNewPromiseInput {
 }
 
 export type DraftNewPromiseOutcome =
-  | { kind: 'drafted'; record: PromiseRecord; cost_usd?: number; otherPages: readonly number[] }
+  // `reason_en`: the drafter's own English justification for the drafted fields
+  // (`PromiseDraftJudgement.reason_en`) — surfaced by the orchestrator as the drafter's
+  // justification in the English PR body (code review #367, blocking finding #1), never the
+  // Swedish-only reasons the caller also reports to the submitter.
+  | {
+      kind: 'drafted';
+      record: PromiseRecord;
+      reason_en: string;
+      cost_usd?: number;
+      otherPages: readonly number[];
+    }
   | { kind: 'rejected'; reason_en: string; reason_sv: string; cost_usd?: number }
   /** Budget exhausted before the drafter judge was ever called: a clean abort, never attempted,
    * distinct from `rejected` (naming matches evidence-draft.ts's own `budget_exceeded`, hemsida-
@@ -433,5 +443,11 @@ export async function draftNewPromise(
     verdictDate,
   });
 
-  return { kind: 'drafted', record, cost_usd: result.cost_usd, otherPages: located.otherPages };
+  return {
+    kind: 'drafted',
+    record,
+    reason_en: output.reason_en,
+    cost_usd: result.cost_usd,
+    otherPages: located.otherPages,
+  };
 }

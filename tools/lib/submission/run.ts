@@ -15,8 +15,8 @@
  *    every kept document — a second document can be silently eligible for
  *    `../apply-links.ts`'s "curated by someone" guard once the first call's candidate carries
  *    planning evidence, which drops it from the final record. That drop is now reported as an
- *    explicit reason (never silent), but is not yet fixed by a real batched call; see this bead's
- *    own follow-up for the larger redesign.
+ *    explicit, per-reason sentence (never silent, never one guessed cause), but is not yet fixed
+ *    by a real batched call; see the follow-up bead hemsida-gsk1 for the larger redesign.
  *  - promise: try each resolved source in turn for `draftNewPromise` (`./promise-draft.ts`) until
  *    one locates the quote and drafts a record -> `reviewNewPromise` (`./promise-review.ts`).
  *
@@ -59,6 +59,7 @@ import type { Submission } from './types.ts';
 import {
   buildSubmissionEvidenceCandidate,
   type SubmissionEvidenceLabel,
+  type SubmissionEvidenceNoChangeReason,
 } from './evidence-candidate.ts';
 import { draftSubmissionEvidenceLabel } from './evidence-draft.ts';
 import type { ReasoningJudge } from '../write-reasoning.ts';
@@ -217,6 +218,28 @@ function swedishFindingDetail(category: string, table: Record<string, string>): 
   return table[category] ?? 'Granskningen fann ett problem som inte kunde godkännas automatiskt.';
 }
 
+// `applyLinksIncremental` (via `buildSubmissionEvidenceCandidate`) returns null for several
+// genuinely different reasons (code review #367, blocking finding #2): a single generic sentence
+// ("löftet hade redan annan planerande bevisning") was often factually wrong, since even one
+// submitted document can hit any of these. Each reason below is reported with its own, accurate
+// Swedish wording instead.
+const NO_CHANGE_REASON_SV: Record<SubmissionEvidenceNoChangeReason, string> = {
+  already_present: 'det redan finns som belägg på löftet',
+  unmanaged_type:
+    'den här typen av löfte (budget) inte hanteras via riksdagsdokument, utan via statistik',
+  expired: 'löftet är markerat som avslutat (expired) och inte uppdateras automatiskt',
+  not_ai_assessed: 'löftets nuvarande bedömning är satt manuellt och inte ändras automatiskt',
+  unreproducible_verdict:
+    'löftets nuvarande bedömning (uppfylld eller delvis uppfylld) inte kan räknas om från den här typen av dokument',
+  curated_planning_evidence:
+    'löftet redan hade annan planerande bevisning kopplad till sig, så den här granskningen inte rör den bevisningen',
+  no_actual_change: 'dokumentet inte ändrade belägget eller bedömningen för löftet',
+};
+
+function noChangeReasonSv(dokId: string, reason: SubmissionEvidenceNoChangeReason): string {
+  return `Dokumentet ${dokId} lades inte till som belägg, eftersom ${NO_CHANGE_REASON_SV[reason]}.`;
+}
+
 // ---------------------------------------------------------------------------
 // Shared outcome builders
 // ---------------------------------------------------------------------------
@@ -236,6 +259,7 @@ function baseOutcome(
     type: submission?.type,
     files: [],
     reasons: [],
+    quotes: [],
     submission_key: submission ? buildSubmissionKey(submission) : undefined,
     spend: spendOf(deps),
     models: { drafter: deps.draftModel, reviewer: deps.reviewerModel },
@@ -321,6 +345,11 @@ async function runEvidenceFlow(
 
   let running: PromiseRecord = originalBase;
   let anyKept = false;
+  // Verbatim quote(s)/English note(s) for only the documents that actually ended up in `running`
+  // (`candidateOutcome.kind === 'candidate'` below) — the PR body's "what grounds this" (code
+  // review #367, blocking finding #1), never a translation of `reasons`.
+  const quotes: string[] = [];
+  const noteEnParts: string[] = [];
 
   const riksdagItems = resolved.items.filter(
     (i): i is Extract<ResolvedItem, { kind: 'riksdag' }> => i.kind === 'riksdag',
@@ -395,8 +424,16 @@ async function runEvidenceFlow(
         deps.budget.record(`submission-evidence-candidate:${dokId}`, candidateOutcome.cost_usd);
       } catch {
         // `Budget.record` throws when the real cost overshot what this call was given beyond its
-        // own tolerance — a real overspend, not legitimate accounting. Report it as the budget
-        // outcome it is rather than letting it crash the orchestrator.
+        // own tolerance — a real overspend, not legitimate accounting. The call was still real
+        // money, though: force-record it anyway (an effectively unlimited tolerance, so this
+        // second call cannot itself throw) so total spend/the `submission-cost` marker never
+        // under-reports it (code review #367, non-blocking finding #3) — only THEN report the
+        // budget outcome, rather than letting it crash the orchestrator.
+        deps.budget.record(
+          `submission-evidence-candidate:${dokId}`,
+          candidateOutcome.cost_usd,
+          Number.POSITIVE_INFINITY,
+        );
         return {
           ...base,
           action: 'budget_exceeded',
@@ -412,6 +449,10 @@ async function runEvidenceFlow(
     if (candidateOutcome.kind === 'candidate') {
       running = candidateOutcome.record;
       anyKept = true;
+      if (draftOutcome.quote) quotes.push(draftOutcome.quote);
+      const noteEn =
+        draftOutcome.kind === 'kept' ? draftOutcome.label.note_en : draftOutcome.label.reason;
+      if (noteEn) noteEnParts.push(noteEn);
     } else if (candidateOutcome.kind === 'failed') {
       // A reasoning call that itself ran out of its own `maxCostUsd` reports this exact prefix
       // (`buildSubmissionEvidenceCandidate`'s own `summary.status === 'budget_exceeded'` branch):
@@ -430,16 +471,14 @@ async function runEvidenceFlow(
       }
       reasons.push(`Ett tekniskt fel uppstod vid uppdateringen av löftet för dokument ${dokId}.`);
     } else {
-      // `no_change`: `applyLinksIncremental` decided this document changes nothing — most often
-      // because the promise already carries hand-curated planning evidence (the "curated by
-      // someone" guard in `../apply-links.ts`) and this chained call is never allowed to touch it.
-      // Explicit, never silent (code review #367 finding #2): a visitor whose second document gets
-      // dropped this way must see that it was considered, even though a fully batched call across
-      // every kept document (not yet built, see this bead's own follow-up) might have kept it.
-      reasons.push(
-        `Dokumentet ${dokId} lades inte till som belägg (löftet hade redan annan planerande ` +
-          'bevisning, så den här granskningen rör inte den bevisningen).',
-      );
+      // `no_change`: `applyLinksIncremental` decided this document changes nothing, for one of
+      // several genuinely different reasons (`SubmissionEvidenceNoChangeReason`) — reported
+      // accurately per-reason, never collapsed into one guessed cause (code review #367, blocking
+      // finding #2). Explicit, never silent: a visitor whose document is dropped this way must see
+      // that it was considered, even though a fully batched call across every kept document (not
+      // yet built, see the follow-up bead hemsida-gsk1) might have kept it in the
+      // `curated_planning_evidence` case specifically.
+      reasons.push(noChangeReasonSv(dokId, candidateOutcome.reason));
     }
   }
 
@@ -493,6 +532,8 @@ async function runEvidenceFlow(
       term,
       files: [repoRelative(deps.root, path)],
       reasons,
+      quotes,
+      note_en: noteEnParts.length > 0 ? noteEnParts.join('; ') : undefined,
       review,
       spend: spendOf(deps),
     };
@@ -682,6 +723,8 @@ async function runPromiseFlow(
         term,
         files: [repoRelative(deps.root, path)],
         reasons: [...reasons, `Citat: "${quote}"`],
+        quotes: [quote],
+        note_en: draftOutcome.reason_en,
         review,
         spend: spendOf(deps),
       };
@@ -723,6 +766,7 @@ export async function processSubmission(
       action: 'reject',
       files: [],
       reasons: parsed.problems,
+      quotes: [],
       spend: spendOf(deps),
       models: { drafter: deps.draftModel, reviewer: deps.reviewerModel },
     };

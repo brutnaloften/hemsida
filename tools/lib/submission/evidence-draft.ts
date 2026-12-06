@@ -68,8 +68,14 @@ export interface DraftSubmissionEvidenceInput {
 }
 
 export type SubmissionEvidenceDraftOutcome =
-  | { kind: 'kept'; label: KeptRelabelDocument; cost_usd: number }
-  | { kind: 'contradicts'; label: DroppedRelabelDocument; cost_usd: number }
+  // `quote`: the model's own verbatim quote from the document's text (`raw.documents[].quote`,
+  // already verified to exist in the document text for `kept` by `verifyAndClamp`'s own check;
+  // `''` when the model gave none, which `verifyAndClamp` only requires for `match`/`partial`, not
+  // for `contradicts`). This is what `../../process-submission.ts`'s caller surfaces as the
+  // drafter's quote in the English PR body (code review #367, blocking finding #1) — never the
+  // Swedish `reasons[]` strings, which must stay out of that body.
+  | { kind: 'kept'; label: KeptRelabelDocument; quote: string; cost_usd: number }
+  | { kind: 'contradicts'; label: DroppedRelabelDocument; quote: string; cost_usd: number }
   | { kind: 'rejected'; reason_en: string; reason_sv: string; cost_usd: number }
   | { kind: 'budget_exceeded'; estimated_usd: number; remaining_usd: number }
   /** A thrown judge error (e.g. a transient API error), distinct from `rejected` (design doc: the
@@ -193,11 +199,13 @@ export async function draftSubmissionEvidenceLabel(
     minConfidence: MIN_SUBMISSION_CONFIDENCE,
   });
 
+  const quote = rawEntry?.quote ?? '';
+
   const kept = result.kept.find((k) => k.dok_id === doc.dok_id);
-  if (kept) return { kind: 'kept', label: kept, cost_usd: costUsd };
+  if (kept) return { kind: 'kept', label: kept, quote, cost_usd: costUsd };
 
   const contradicts = result.contradicts.find((c) => c.dok_id === doc.dok_id);
-  if (contradicts) return { kind: 'contradicts', label: contradicts, cost_usd: costUsd };
+  if (contradicts) return { kind: 'contradicts', label: contradicts, quote, cost_usd: costUsd };
 
   const dropped = result.dropped.find((d) => d.dok_id === doc.dok_id);
   const reasonEn = dropped?.reason ?? 'the model did not return a judgement for the document';

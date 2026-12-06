@@ -556,17 +556,19 @@ describe('processSubmission', () => {
       // The never-silent part of the fix: PR02 not landing is now an explicit reason, not a mystery.
       expect(outcome.reasons.join(' ')).toMatch(/PR02/);
       expect(outcome.reasons.join(' ')).toMatch(/lades inte till som belägg/);
-      // Document 1 was still kept: this is a partial, reported gap, not a total failure.
-      if (outcome.action === 'open_pr') {
-        const written = JSON.parse(readFileSync(resolve(dir, outcome.files[0]!), 'utf8'));
-        const dokIds = (written.evidence as Array<{ dok_id?: string }>)
-          .map((e) => e.dok_id)
-          .filter((id): id is string => !!id);
-        expect(dokIds).toContain('PR01');
-        // Document PR02 known gap: not yet included (see the bead's own follow-up for the batched
-        // redesign that would fix this for real).
-        expect(dokIds).not.toContain('PR02');
-      }
+      // Document 1 was still kept: this is a partial, reported gap, not a total failure. Assert
+      // the outcome kind directly (code review #367, non-blocking finding #1) — a regression that
+      // changes `action` away from `open_pr` must fail this test, not silently skip the assertions
+      // on what got written.
+      expect(outcome.action).toBe('open_pr');
+      const written = JSON.parse(readFileSync(resolve(dir, outcome.files[0]!), 'utf8'));
+      const dokIds = (written.evidence as Array<{ dok_id?: string }>)
+        .map((e) => e.dok_id)
+        .filter((id): id is string => !!id);
+      expect(dokIds).toContain('PR01');
+      // Document PR02 known gap: not yet included (see the follow-up bead hemsida-gsk1 for the
+      // batched redesign that would fix this for real).
+      expect(dokIds).not.toContain('PR02');
     },
   );
 

@@ -8,9 +8,11 @@
  *    `<!-- submission-cost usd=... -->` markers (epic S-6/S-5) the calling workflow's daily-cap
  *    ledger and rejection-memory re-submission check read back later.
  *  - `renderPrBody` (English, code/PR-facing, epic S-7): "Closes #N", what changed, the drafter's
- *    own quote/justification, the reviewer's verdict, spend and models. Ends with NO Claude
- *    attribution line (AGENTS.md: this tool's own PR-body output must never carry the session
- *    attribution line, even though the commits/PR for THIS bead itself do).
+ *    own quote(s) (`quotes`, verbatim from the submitted document/source, never from `reasons`)
+ *    and English justification (`note_en`, when the drafter gave one), the reviewer's verdict,
+ *    spend and models. Ends with NO Claude attribution line (AGENTS.md: this tool's own PR-body
+ *    output must never carry the session attribution line, even though the commits/PR for THIS
+ *    bead itself do).
  *
  * `action: 'no_change' | 'revised'` (the `--revise` flow, used by the not-yet-built review workflow
  * hemsida-fngu.11) are reserved here but not yet produced by `./run.ts` — see hemsida-fngu.8's own
@@ -70,6 +72,22 @@ export const submissionOutcomeSchema = z.object({
    * `renderPrBody` output (code review #367 finding #3: these used to leak into the English PR
    * body verbatim). */
   reasons: z.array(z.string()).default([]),
+  /** The drafter's own verbatim quote(s) from the submitted document/source — ENGLISH-safe (a
+   * quote is the document's own text, not submitter-authored prose), structured separately from
+   * `reasons` so `renderPrBody` can show real evidence without reading Swedish-only text (code
+   * review #367, blocking finding #1). Empty when the drafter step never ran or produced no quote
+   * (e.g. an unverified `contradicts` label). */
+  quotes: z.array(z.string()).default([]),
+  /** A short ENGLISH justification from the drafter step, when it gave one (e.g. a new-promise
+   * drafter's own `reason_en`) — the English-facing counterpart to a Swedish justification/reason,
+   * never a translation of anything in `reasons`. */
+  note_en: z.string().optional(),
+  /** Internal, ENGLISH-only diagnostic for an `action: 'error'` outcome (an unexpected crash) —
+   * e.g. the raw `err.message` from the top-level try/catch. NEVER rendered by `renderIssueComment`
+   * (the public comment gets a fixed generic Swedish sentence instead, never this raw text — code
+   * review #367, blocking finding #4) and not meant for `renderPrBody` either; it exists only so
+   * the calling workflow's own escalation path (or a human) can see what actually went wrong. */
+  error_en: z.string().optional(),
   spend: z.object({ cap_usd: z.number(), spent_usd: z.number() }),
   review: submissionReviewSchema.optional(),
   models: z.object({ drafter: z.string(), reviewer: z.string() }),
@@ -142,8 +160,9 @@ export function renderIssueComment(outcome: SubmissionOutcome): string {
 // ---------------------------------------------------------------------------
 
 /** Renders the English PR body for an `open_pr`/`revised` outcome: "Closes #N", what changed, the
- * drafter's own quote/justification, the reviewer's verdict, spend and models. Deliberately ends
- * with NO Claude attribution line (AGENTS.md: this tool's own output must never carry one). */
+ * drafter's own verbatim quote(s) (`outcome.quotes`) and English justification (`outcome.note_en`,
+ * when given), the reviewer's verdict, spend and models. Deliberately ends with NO Claude
+ * attribution line (AGENTS.md: this tool's own output must never carry one). */
 export function renderPrBody(outcome: SubmissionOutcome): string {
   const lines: string[] = [`Closes #${outcome.issue}`, ''];
   lines.push(
@@ -157,8 +176,17 @@ export function renderPrBody(outcome: SubmissionOutcome): string {
   }
   // `outcome.reasons` is Swedish, visitor-facing text (see its schema doc comment) — never copied
   // into this English PR body (code review #367 finding #3; this function used to do exactly
-  // that under a "Drafter notes" heading). The reviewer verdict/findings below already give an
-  // English-facing summary of what happened.
+  // that under a "Drafter notes" heading). The structured `quotes`/`note_en` fields below are the
+  // English-safe replacement (code review #367, blocking finding #1): the drafter's own verbatim
+  // quote(s) from the document/source, and its own English justification, never a translation of
+  // any Swedish text.
+  if (outcome.quotes.length > 0) {
+    lines.push('', 'Quote(s) the draft is based on:');
+    for (const q of outcome.quotes) lines.push(`> ${q}`);
+  }
+  if (outcome.note_en) {
+    lines.push('', `Drafter's justification: ${outcome.note_en}`);
+  }
   if (outcome.review) {
     lines.push(
       '',

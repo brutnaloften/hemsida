@@ -46,8 +46,7 @@ export const NO_CREDENTIALS_RULE =
  *     quote" out of a wrapped block will NOT get a byte-for-byte match against the raw,
  *     unescaped source text if the quote contains any of those characters. Any quote-matching
  *     logic downstream must compare against the escaped form, or unescape first.
- */
-/**
+ *
  * Exported so any other renderer that embeds submitter-controlled text next to literal HTML
  * comment syntax (e.g. `./outcome.ts`'s `<!-- submission-key ... -->`/`<!-- submission-cost ...
  * -->` markers, code review #367 finding #4) can neutralize `-->`/`<!--` the same way this

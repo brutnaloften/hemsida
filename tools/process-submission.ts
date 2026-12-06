@@ -209,12 +209,23 @@ let outcome: SubmissionOutcome;
 try {
   outcome = await processSubmission({ issueNumber: issue.number, issueBody: issue.body }, deps);
 } catch (err) {
+  const message = err instanceof Error ? err.message : String(err);
+  // The real (English, possibly internals-revealing) error goes to stderr and the diagnostic-only
+  // `error_en` field — NEVER into `reasons`, which is Swedish-only and surfaces verbatim in the
+  // public GitHub issue comment (`renderIssueComment`). A fixed, generic Swedish sentence there
+  // instead (code review #367, blocking finding #4): this crash path must never leak an internal
+  // error message, in English or otherwise, to a visitor.
+  console.error(`process-submission: unexpected error: ${message}`);
   const summary = budget.summary();
   outcome = {
     issue: issue.number,
     action: 'error',
     files: [],
-    reasons: [`unexpected error: ${err instanceof Error ? err.message : String(err)}`],
+    reasons: [
+      'Ett oväntat fel uppstod vid behandlingen av ditt inskick. Våra utvecklare har meddelats.',
+    ],
+    quotes: [],
+    error_en: message,
     spend: { cap_usd: summary.cap_usd, spent_usd: summary.spent_usd },
     models: { drafter: draftModel, reviewer: reviewerModel },
   };
