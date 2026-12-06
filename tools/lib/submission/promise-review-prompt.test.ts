@@ -18,6 +18,7 @@ describe('buildPromiseReviewSystemPrompt', () => {
       'wrong_type_or_area',
       'duplicate',
       'compound',
+      'other',
     ]) {
       expect(prompt).toContain(category);
     }

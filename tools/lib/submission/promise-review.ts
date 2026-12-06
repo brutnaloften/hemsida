@@ -22,7 +22,7 @@
  * confidence below high -> indefensible").
  */
 import { decisionFor, DEFAULT_REVIEW_MODEL, type ReviewDecision } from '../data-review/judge.ts';
-import { canonicalModelId } from '../data-review/retry-judge.ts';
+import { assertNotAmbiguousModelAlias, canonicalModelId } from '../data-review/retry-judge.ts';
 import type { Finding } from '../data-review/types.ts';
 import type { Budget } from '../run-budget.ts';
 import {
@@ -118,8 +118,29 @@ export function nearestPromises(
       description: p.description,
       score: lexicalOverlapScore(candidateText, bagText(p)),
     }))
-    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
+    .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
     .slice(0, limit);
+}
+
+/**
+ * Picks ONLY the 7 documented blind-review fields off a candidate (title, description, type, area,
+ * committee, parties, roles — `PromiseReviewContext`'s `candidate`, `./promise-review-prompt.ts`),
+ * into a brand-new object, rather than passing the caller's candidate object through by reference
+ * or spreading it wholesale. A caller's `candidate` may legitimately carry extra fields it uses for
+ * its own bookkeeping (submitter notes, drafter confidence/reasoning, a "from a submission" flag,
+ * ...); without this explicit allowlist those fields would travel straight into the judge's context
+ * and into the returned `outcome.context`, defeating the blind-reviewer design (epic S-2/S-11).
+ */
+function pickBlindCandidateFields(candidate: PromiseReviewCandidate): PromiseReviewCandidate {
+  return {
+    title: candidate.title,
+    description: candidate.description,
+    type: candidate.type,
+    area: candidate.area,
+    committee: candidate.committee,
+    parties: [...candidate.parties],
+    roles: { ...candidate.roles },
+  };
 }
 
 // ---- decision (always computed, never asked of the model) ----
@@ -134,11 +155,45 @@ export function nearestPromises(
  */
 export function finalizePromiseReview(
   judgement: PromiseReviewJudgement,
+  nearestPromiseIds?: readonly string[],
 ): PromiseReviewJudgement & { decision: ReviewDecision } {
-  const hasHardFinding = decisionFor(judgement.findings as unknown as Finding[]) === 'indefensible';
+  const findings = flagHallucinatedDuplicateFindings(judgement.findings, nearestPromiseIds);
+  const hasHardFinding = decisionFor(findings as unknown as Finding[]) === 'indefensible';
   const decision: ReviewDecision =
     hasHardFinding || judgement.confidence !== 'high' ? 'indefensible' : 'defensible';
-  return { ...judgement, decision };
+  return { ...judgement, findings, decision };
+}
+
+/**
+ * Guards against a hallucinated `duplicate` finding: the model is shown only the top-10 nearest
+ * existing promises (`nearestPromises`/`PromiseReviewContext.nearestPromises`), so a `duplicate`
+ * finding naming an id that was never shown to it cannot be grounded in anything the reviewer
+ * actually saw. When `nearestPromiseIds` is given (the ids the model was actually shown) and a
+ * `duplicate` finding's `detail` does not mention any of them, this appends a hard `other` finding
+ * flagging that — rather than silently trusting the unverifiable reference — which fails the result
+ * closed to `indefensible` via `decisionFor`. `nearestPromiseIds` is optional so existing callers
+ * that pass a bare judgement (no context) keep their prior behaviour.
+ */
+function flagHallucinatedDuplicateFindings(
+  findings: PromiseReviewJudgement['findings'],
+  nearestPromiseIds?: readonly string[],
+): PromiseReviewJudgement['findings'] {
+  if (nearestPromiseIds === undefined) return findings;
+  const shown = new Set(nearestPromiseIds);
+  const hallucinated = findings.filter(
+    (f) => f.category === 'duplicate' && ![...shown].some((id) => f.detail.includes(id)),
+  );
+  if (hallucinated.length === 0) return findings;
+  return [
+    ...findings,
+    {
+      category: 'other' as const,
+      severity: 'hard' as const,
+      detail:
+        'the reviewer reported a duplicate against a promise id it was never shown ' +
+        `(nearest-promise ids shown: ${[...shown].join(', ') || '(none)'})`,
+    },
+  ];
 }
 
 // ---- independence (reviewer model must differ from the drafter model) ----
@@ -148,14 +203,27 @@ export function finalizePromiseReview(
  * which also de-aliases "opus"/"sonnet"/"haiku" and strips context-window/dated-snapshot suffixes)
  * to the same model as `drafterModel` — same independence invariant `createRelabelJudge` enforces
  * between the relabel and reviewer models (design: "refuse if canonicalModelId(reviewer) ===
- * canonicalModelId(drafter)"). Also refuses an empty/falsy model on either side.
+ * canonicalModelId(drafter)"). Also refuses an empty/falsy model on either side, and refuses EITHER
+ * model being one of the ambiguous Agent SDK aliases ("default"/"opusplan") that can silently
+ * resolve to a different underlying model over time, making independence unverifiable — mirrors
+ * `createRelabelJudge`'s identical check (`assertNotAmbiguousModelAlias`).
  */
 export function assertReviewerIndependentOfDrafter(
   reviewerModel: string,
   drafterModel: string,
 ): void {
-  if (!reviewerModel.trim()) throw new Error('the reviewer model must not be empty');
-  if (!drafterModel.trim()) throw new Error('the drafter model must not be empty');
+  // `canonicalModelId` strips a trailing `[1m]`-style context-window suffix before this emptiness
+  // check, so a model id that is only that suffix (e.g. "[1m]") is treated as empty rather than as
+  // a non-empty (but meaningless) id — consistent with how `canonicalModelId` treats it everywhere
+  // else in this check.
+  if (!reviewerModel.trim() || !canonicalModelId(reviewerModel)) {
+    throw new Error('the reviewer model must not be empty');
+  }
+  if (!drafterModel.trim() || !canonicalModelId(drafterModel)) {
+    throw new Error('the drafter model must not be empty');
+  }
+  assertNotAmbiguousModelAlias(reviewerModel, 'reviewer');
+  assertNotAmbiguousModelAlias(drafterModel, 'drafter');
   if (canonicalModelId(reviewerModel) === canonicalModelId(drafterModel)) {
     throw new Error(
       `the reviewer model (${reviewerModel}) must differ from the drafter model (${drafterModel}): ` +
@@ -294,8 +362,8 @@ export async function reviewNewPromise(
     input.existingPromises,
   );
   const context: PromiseReviewContext = {
-    candidate: input.candidate,
-    source: input.source,
+    candidate: pickBlindCandidateFields(input.candidate),
+    source: { title: input.source.title, kind: input.source.kind, date: input.source.date },
     page: input.page,
     pageText: input.pageText,
     neighbour: input.neighbour,
@@ -321,7 +389,10 @@ export async function reviewNewPromise(
 
   return {
     kind: 'reviewed',
-    judgement: finalizePromiseReview(result.output),
+    judgement: finalizePromiseReview(
+      result.output,
+      nearest.map((p) => p.id),
+    ),
     context,
     cost_usd: result.cost_usd,
   };

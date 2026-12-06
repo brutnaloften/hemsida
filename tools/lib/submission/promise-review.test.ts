@@ -219,6 +219,24 @@ describe('assertReviewerIndependentOfDrafter / createPromiseReviewJudge', () => 
     );
   });
 
+  it('throws when the reviewer model is the ambiguous alias "default"', () => {
+    expect(() => assertReviewerIndependentOfDrafter('default', 'claude-sonnet-5-5')).toThrow(
+      /alias/,
+    );
+  });
+
+  it('throws when the drafter model is the ambiguous alias "opusplan"', () => {
+    expect(() => assertReviewerIndependentOfDrafter('claude-opus-5-5', 'opusplan')).toThrow(
+      /alias/,
+    );
+  });
+
+  it('throws on the ambiguous alias "default" case-insensitively and with whitespace', () => {
+    expect(() => assertReviewerIndependentOfDrafter(' Default ', 'claude-sonnet-5-5')).toThrow(
+      /alias/,
+    );
+  });
+
   it('createPromiseReviewJudge throws before ever building a judge, even for kind "fake"', () => {
     expect(() => createPromiseReviewJudge('fake', 'opus', 'claude-opus-5-5')).toThrow(
       /must differ from the drafter model/,
@@ -272,14 +290,9 @@ describe('blindness (epic S-2/S-11)', () => {
     expect(full.toLowerCase()).not.toContain('inskick');
   });
 
-  it('PromiseReviewContext has no field for submitter text or drafter confidence/reasoning', () => {
-    expect(Object.keys(context.candidate).sort()).toEqual(
-      ['area', 'committee', 'description', 'parties', 'roles', 'title', 'type'].sort(),
-    );
-    expect(Object.keys(context).sort()).toEqual(
-      ['candidate', 'nearestPromises', 'page', 'pageText', 'source'].sort(),
-    );
-  });
+  // The real guarantee (that an actual caller's extra fields never reach the judge) is tested
+  // end to end below, through `reviewNewPromise` itself: see "never leaks extra fields on the
+  // candidate into the judge context, the rendered prompt, or outcome.context".
 });
 
 // ---- reviewNewPromise orchestration ----
@@ -356,5 +369,110 @@ describe('reviewNewPromise', () => {
       expect(outcome.estimated_usd).toBeGreaterThan(outcome.remaining_usd);
     }
     expect(called).toBe(false);
+  });
+
+  // Blocking finding #1 (PR #366 review): `reviewNewPromise` must not copy `input.candidate` by
+  // reference into the judge's context — any extra field a caller happens to put on the candidate
+  // object (submitter notes, drafter confidence/reasoning, a "this came from a submission" flag)
+  // must never travel into the judge's context, the rendered prompt, or `outcome.context`. This
+  // test goes through the REAL `reviewNewPromise` code path (unlike the old test, which only
+  // checked `Object.keys` against a hand-built literal the test itself constructed).
+  it('never leaks extra fields on the candidate into the judge context, the rendered prompt, or outcome.context', async () => {
+    let capturedContext: PromiseReviewContext | undefined;
+    const spyJudge = {
+      kind: 'fake',
+      judge: async (i: { instructions: string; context: PromiseReviewContext }) => {
+        capturedContext = i.context;
+        return createFakePromiseReviewJudge().judge(i);
+      },
+    };
+
+    const dirtyCandidate = {
+      title: 'Bygg fler bostäder',
+      description: 'Partiet vill bygga fler bostäder i hela landet.',
+      type: 'other_action',
+      area: 'Bostäder och samhällsbyggnad',
+      committee: 'CU',
+      parties: ['M'],
+      roles: { M: 'government' },
+      // Junk fields a real caller's candidate object might carry for its own bookkeeping — none of
+      // these are part of the documented `PromiseReviewCandidate` shape.
+      _submitterNotes: 'Jag tycker ni borde kolla upp detta löfte, det kommer från min insändare!',
+      _drafterConfidence: 0.93,
+      _drafterReasoning: 'The drafter was 93% confident this is a clear commitment because X.',
+      _submissionFlag: true,
+    };
+
+    const outcome = await reviewNewPromise(
+      baseInput({ candidate: dirtyCandidate as unknown as ReviewNewPromiseInput['candidate'] }),
+      { ...deps(), judge: spyJudge },
+    );
+
+    expect(outcome.kind).toBe('reviewed');
+    expect(capturedContext).toBeDefined();
+
+    // Exact key set on the captured judge context and its candidate: nothing extra.
+    expect(Object.keys(capturedContext!.candidate).sort()).toEqual(
+      ['area', 'committee', 'description', 'parties', 'roles', 'title', 'type'].sort(),
+    );
+    expect(Object.keys(capturedContext!).sort()).toEqual(
+      ['candidate', 'nearestPromises', 'neighbour', 'page', 'pageText', 'source'].sort(),
+    );
+    if (outcome.kind === 'reviewed') {
+      expect(Object.keys(outcome.context.candidate).sort()).toEqual(
+        ['area', 'committee', 'description', 'parties', 'roles', 'title', 'type'].sort(),
+      );
+    }
+
+    // Neither the system prompt nor the rendered user message mentions the junk values, nor the
+    // words "submission"/"inskick" anywhere.
+    const system = buildPromiseReviewSystemPrompt();
+    const user = buildPromiseReviewUserMessage(capturedContext!);
+    const full = `${system}\n\n${user}`;
+    expect(full).not.toContain(dirtyCandidate._submitterNotes);
+    expect(full).not.toContain(dirtyCandidate._drafterReasoning);
+    expect(full).not.toContain('0.93');
+    expect(full.toLowerCase()).not.toContain('submission');
+    expect(full.toLowerCase()).not.toContain('inskick');
+  });
+
+  // Non-blocking finding #3 (PR #366 review): a `duplicate` finding naming a promise id that was
+  // never among the top-10 nearest promises shown to the judge must not be trusted as-is.
+  it('flags a hallucinated duplicate reference (an id never shown to the judge) as indefensible', async () => {
+    const hallucinatingJudge = {
+      kind: 'fake',
+      judge: async () => ({
+        output: {
+          findings: [
+            {
+              category: 'duplicate' as const,
+              severity: 'hard' as const,
+              detail: 'matches existing promise this-id-was-never-shown',
+            },
+          ],
+          confidence: 'high' as const,
+          summary_en: 'looks like a duplicate',
+        },
+        tokens: 0,
+        cost_usd: 0,
+      }),
+    };
+    const outcome = await reviewNewPromise(
+      baseInput({
+        existingPromises: [
+          { id: 'val2022-m-other', title: 'Annat löfte', description: 'Helt annan text' },
+        ],
+      }),
+      { ...deps(), judge: hallucinatingJudge },
+    );
+    expect(outcome.kind).toBe('reviewed');
+    if (outcome.kind === 'reviewed') {
+      expect(outcome.judgement.decision).toBe('indefensible');
+      expect(
+        outcome.judgement.findings.some(
+          (f) => f.category === 'other' && f.detail.includes('never shown'),
+        ),
+      ).toBe(true);
+    }
   });
 });
