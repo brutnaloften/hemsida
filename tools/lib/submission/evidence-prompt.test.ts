@@ -72,6 +72,22 @@ describe('buildSubmissionEvidenceUserMessage', () => {
     expect(msg).not.toMatch(/\bquote\b/i);
   });
 
+  it('never leaks a submitter notes/quote field even if one is present on the input object', () => {
+    // A distinctive sentinel, not the mere absence of the words "notes"/"quote" above: this catches
+    // a real leak (e.g. a future field added to the input accidentally getting rendered) rather
+    // than just the absence of those two words.
+    const SENTINEL = 'SENTINEL_SUBMITTER_TEXT_8f3c1a';
+    const withSubmitterFields = {
+      ...input(),
+      notes: SENTINEL,
+      quote: SENTINEL,
+    } as RelabelInput & { notes: string; quote: string };
+    const msg = buildSubmissionEvidenceUserMessage(withSubmitterFields);
+    expect(msg).toContain('Bygg fler bostäder');
+    expect(msg).toContain('Beskrivning av löftet.');
+    expect(msg).not.toContain(SENTINEL);
+  });
+
   it('never renders "Head relevance" or an objections block (unlike buildRelabelUserMessage)', () => {
     const msg = buildSubmissionEvidenceUserMessage(input());
     expect(msg).not.toMatch(/head relevance/i);

@@ -12,10 +12,13 @@
  * prompt — only the promise record (title/description/type, already-trusted repo data) and the
  * fetched official document text (wrapped `renderUntrusted`-style) are shown to the model. S-11:
  * every submission judge's system prompt also carries `NO_CREDENTIALS_RULE` alongside
- * `UNTRUSTED_DATA_RULE`, and this is a structured-output-only call (no tool-use given to the model,
- * enforced by `../data-review/retry-judge.ts`'s `createClaudeRelabelJudge`/`createApiRelabelJudge`,
- * both reused unchanged — `tools: []` / no `tools` entry besides the one fixed `relabel` tool, with
- * `tool_choice` never letting the model decline it).
+ * `UNTRUSTED_DATA_RULE`, and this is a structured-output-only call: no OTHER tool is ever given to
+ * the model, enforced by `../data-review/retry-judge.ts`'s `createClaudeRelabelJudge`/
+ * `createApiRelabelJudge`, both reused unchanged — besides the one fixed `relabel` tool, there is no
+ * `tools` entry at all. The API-judge path actually sends that one tool with `tool_choice: 'auto'`
+ * (the model CAN decline it, even though the system prompt instructs it to always call it); so
+ * `NO_CREDENTIALS_RULE`'s "no tool access" wording (`./untrusted.ts`) is about credentials and
+ * side-effects, never about having zero tools at all.
  */
 import type { RelabelInput } from '../data-review/types.ts';
 import { NO_CREDENTIALS_RULE, renderUntrusted, UNTRUSTED_DATA_RULE } from './untrusted.ts';

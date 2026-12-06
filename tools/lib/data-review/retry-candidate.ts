@@ -101,8 +101,9 @@ export function parseDesignation(
  * inquiry's directive head's own pipeline run dropped, silently reappearing and driving the
  * candidate back to `fulfilled` regardless of what `head` actually decided. Building `docs` from
  * both sides lets the baseline synthesis see and correctly re-judge every `base` document too, so
- * nothing outside the retry's own scope can resurface purely through an unresolved docs lookup. */
-/** Exported for `tools/lib/submission/evidence-candidate.ts` (epic hemsida-fngu, design S-3): the
+ * nothing outside the retry's own scope can resurface purely through an unresolved docs lookup.
+ *
+ * Exported for `tools/lib/submission/evidence-candidate.ts` (epic hemsida-fngu, design S-3): the
  * evidence-submission candidate builder reuses this exact synthesis rather than re-implementing it,
  * passing the same promise as both `base` and `head` (it has no separate "head" of its own). */
 export function buildDocsMap(

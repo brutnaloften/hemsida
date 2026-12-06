@@ -31,13 +31,14 @@ function doc(overrides: Partial<StoreDocument> = {}): StoreDocument {
   };
 }
 
-function promise() {
+function promise(overrides: Partial<DraftSubmissionEvidenceInput['promise']> = {}) {
   return {
     id: 'val2026-x',
     title: 'Bygg fler bostäder',
     description: 'Beskrivning.',
     type: 'legislative',
     baseVerdict: 'unassessed',
+    ...overrides,
   };
 }
 
@@ -225,6 +226,43 @@ describe('draftSubmissionEvidenceLabel', () => {
     );
     expect(outcome.kind).toBe('contradicts');
     if (outcome.kind === 'contradicts') expect(outcome.label.dok_id).toBe('abc123');
+  });
+
+  it('yields rejected, not contradicts, for a contradicts label below high confidence (bar is high)', async () => {
+    // An already-assessed promise (not unassessed): the worry this guards against is a bad
+    // low-confidence contradiction landing on a promise that already has a real verdict.
+    const outcome = await draftSubmissionEvidenceLabel(
+      input({
+        promise: promise({ baseVerdict: 'fulfilled' }),
+        judge: fixedJudge([
+          {
+            dok_id: 'abc123',
+            label: 'contradicts',
+            stage: 'preparatory',
+            confidence: 'medium',
+            reason_en: 'Cuts the promised funding.',
+            quote: '',
+          },
+        ]),
+      }),
+    );
+    expect(outcome.kind).toBe('rejected');
+    if (outcome.kind === 'rejected') {
+      expect(outcome.reason_en).toMatch(/confidence medium is below the minimum high/);
+      expect(outcome.reason_sv).toMatch(/inte säker nog/i);
+    }
+  });
+
+  it('yields failed, distinct from rejected, when the judge throws', async () => {
+    const judge: RelabelJudge = {
+      kind: 'fake',
+      relabel: async () => {
+        throw new Error('503 overloaded');
+      },
+    };
+    const outcome = await draftSubmissionEvidenceLabel(input({ judge }));
+    expect(outcome.kind).toBe('failed');
+    if (outcome.kind === 'failed') expect(outcome.reason).toMatch(/503 overloaded/);
   });
 
   it('refuses without calling the judge when the pre-send estimate exceeds the remaining budget', async () => {

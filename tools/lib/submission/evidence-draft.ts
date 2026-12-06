@@ -7,7 +7,11 @@
  * model's raw label is never taken on trust. The submission bar is HIGH confidence
  * (`minConfidence: 'high'`), stricter than re-grounding's caller-chosen floor: there is no existing
  * evidence entry or reviewer finding to ground this document in, so the design calls for "defensible
- * at high confidence" rather than a lower bar.
+ * at high confidence" rather than a lower bar. That bar applies to `contradicts` too: `verifyAndClamp`
+ * itself reports a `contradicts` label at ANY confidence (it only floors `match`/`partial`), so
+ * `draftSubmissionEvidenceLabel` checks the RAW model output for a sub-`high`-confidence
+ * `contradicts` label before calling `verifyAndClamp` and rejects it there — a low-confidence
+ * contradiction must never become a public "Motverkar" entry (code review, this bead).
  *
  * Every call goes through a caller-supplied `Budget` (`../run-budget.ts`, design S-5): the cost is
  * estimated with `estimateRelabelCostUsd` BEFORE sending, and the call is refused — the judge is
@@ -15,6 +19,7 @@
  */
 import { designationOf, type StoreDocument } from '../apply-links.ts';
 import {
+  CONFIDENCE_RANK,
   MIN_QUOTE_LENGTH,
   RelabelJudgementError,
   estimateRelabelCostUsd,
@@ -66,7 +71,13 @@ export type SubmissionEvidenceDraftOutcome =
   | { kind: 'kept'; label: KeptRelabelDocument; cost_usd: number }
   | { kind: 'contradicts'; label: DroppedRelabelDocument; cost_usd: number }
   | { kind: 'rejected'; reason_en: string; reason_sv: string; cost_usd: number }
-  | { kind: 'budget_exceeded'; estimated_usd: number; remaining_usd: number };
+  | { kind: 'budget_exceeded'; estimated_usd: number; remaining_usd: number }
+  /** A thrown judge error (e.g. a transient API error), distinct from `rejected` (design doc: the
+   * caller, hemsida-fngu.8's orchestrator, must be able to tell a transient failure from an actual
+   * content rejection without sniffing `reason_en`'s string prefix) — same `failed` kind name
+   * `./evidence-candidate.ts`'s `SubmissionEvidenceCandidateOutcome` already uses for its own
+   * unexpected-error path. */
+  | { kind: 'failed'; reason: string; cost_usd: number };
 
 /** `RelabelCandidate` for the one submitted document, at `headRelevance: 'full'`: there is no
  * "head" to clamp against for a fresh submission — the ceiling is `verifyAndClamp`'s own
@@ -138,7 +149,7 @@ export async function draftSubmissionEvidenceLabel(
   const systemPrompt = buildSubmissionEvidenceSystemPrompt(linkInstructions, verdictRules);
   const userMessage = buildSubmissionEvidenceUserMessage(relabelInput);
 
-  const estimate = estimateRelabelCostUsd(systemPrompt, relabelInput, model);
+  const estimate = estimateRelabelCostUsd(systemPrompt, relabelInput, model, { userMessage });
   const remaining = budget.remaining();
   if (remaining < estimate) {
     return { kind: 'budget_exceeded', estimated_usd: estimate, remaining_usd: remaining };
@@ -152,16 +163,31 @@ export async function draftSubmissionEvidenceLabel(
       err instanceof RelabelJudgementError && err.cost_usd !== undefined ? err.cost_usd : 0;
     if (cost > 0) recordSpend(budget, cost, estimate);
     const message = err instanceof Error ? err.message : String(err);
-    return {
-      kind: 'rejected',
-      reason_en: `relabel error: ${message}`,
-      reason_sv: 'Granskningen misslyckades. Försök igen senare.',
-      cost_usd: cost,
-    };
+    return { kind: 'failed', reason: `relabel error: ${message}`, cost_usd: cost };
   }
 
   const costUsd = raw.cost_usd ?? estimate;
   recordSpend(budget, costUsd, estimate);
+
+  // A `contradicts` label is reported by `verifyAndClamp` at ANY confidence (that function checks
+  // confidence only for `match`/`partial`, never for `contradicts` — see its own doc comment), so
+  // the submission bar's confidence floor has to be applied here, against the model's RAW output,
+  // before a low-confidence contradiction is ever treated as a verified `contradicts` outcome (code
+  // review on this bead: an unverified low-confidence contradiction could otherwise reach a public
+  // "Motverkar" entry at a hard-coded `confidence: 'high'`, which the model never actually gave).
+  const rawEntry = raw.documents.find((d) => d.dok_id === doc.dok_id);
+  if (
+    rawEntry?.label === 'contradicts' &&
+    CONFIDENCE_RANK[rawEntry.confidence] < CONFIDENCE_RANK[MIN_SUBMISSION_CONFIDENCE]
+  ) {
+    const reasonEn = `confidence ${rawEntry.confidence} is below the minimum ${MIN_SUBMISSION_CONFIDENCE}`;
+    return {
+      kind: 'rejected',
+      reason_en: reasonEn,
+      reason_sv: swedishRejectionReason(reasonEn),
+      cost_usd: costUsd,
+    };
+  }
 
   const result = verifyAndClamp(raw.documents, [candidate], {
     minConfidence: MIN_SUBMISSION_CONFIDENCE,
