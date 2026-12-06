@@ -388,7 +388,10 @@ export function canonicalModelId(model: string): string {
   return dealiased.replace(/-\d{8}$/, '');
 }
 
-function assertNotAmbiguousModelAlias(model: string, role: 'relabel' | 'reviewer'): void {
+export function assertNotAmbiguousModelAlias(
+  model: string,
+  role: 'relabel' | 'reviewer' | 'drafter',
+): void {
   if (AMBIGUOUS_MODEL_ALIASES.has(normalizeModelIdForValidation(model))) {
     throw new Error(
       `the ${role} model (${model}) is an alias ("default"/"opusplan") that resolves to whatever ` +
