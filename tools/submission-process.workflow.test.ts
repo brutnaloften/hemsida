@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -186,6 +187,46 @@ describe('submission-process.yml', () => {
     expect(existing).toContain('gh pr list --head');
     const pointAt = stepBlock('Point at the existing open PR instead of opening a new one');
     expect(pointAt).toContain("steps.existing.outputs.count != '0'");
+  });
+
+  it('runs the existing-PR check with fields `gh pr list --json` actually returns, and the real jq filter keeps same-repo PRs while dropping forks', () => {
+    const existing = stepBlock('Check for an existing branch/PR');
+
+    // `gh pr list --json headRepository` returns only `{id, name}` for that field -- no owner
+    // sub-field -- so a filter on `.headRepository.nameWithOwner` is always false and silently
+    // matches zero PRs, whether or not one actually exists. `isCrossRepository` is the field that
+    // actually distinguishes a fork PR from this repo's own.
+    expect(existing).not.toContain('nameWithOwner');
+    expect(existing).toContain('--json number,isCrossRepository');
+
+    const jqMatch = /--jq '([^'\n]+)'/.exec(existing);
+    expect(jqMatch, 'the --jq filter should exist as a single-quoted argument').not.toBeNull();
+    const jqFilter = jqMatch![1];
+    expect(jqFilter).toContain('isCrossRepository');
+
+    const hasJq = (() => {
+      try {
+        execFileSync('jq', ['--version'], { stdio: 'ignore' });
+        return true;
+      } catch {
+        return false;
+      }
+    })();
+
+    // Fixture shaped exactly like `gh pr list --json number,isCrossRepository` really returns:
+    // one same-repo PR, one cross-repo (fork) PR.
+    const fixture = JSON.stringify([
+      { number: 368, isCrossRepository: false },
+      { number: 999, isCrossRepository: true },
+    ]);
+
+    if (!hasJq) {
+      // jq isn't installed in this sandbox, but every GitHub Actions ubuntu runner ships it, so
+      // this still exercises the real filter in CI.
+      return;
+    }
+    const result = execFileSync('jq', [jqFilter], { input: fixture, encoding: 'utf8' }).trim();
+    expect(result).toBe('1');
   });
 
   it('checks for an existing open PR BEFORE the model runs, not after, so a resubmission with an already-open PR spends nothing', () => {

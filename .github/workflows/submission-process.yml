@@ -393,14 +393,18 @@ jobs:
         run: |
           set -euo pipefail
           BRANCH="data/user-submission-$ISSUE_NUMBER"
-          # `gh pr list --head <branch>` matches on head branch NAME ALONE, across every repo on
-          # GitHub -- including forks. Without the `headRepository.nameWithOwner` filter below,
-          # anyone could grief submission #N by opening a fork PR whose head branch happens to be
-          # named "data/user-submission-<N>", tricking this check into believing a PR for this
-          # submission already exists and silently blocking the real automated PR from ever being
-          # created. Restrict to PRs whose head branch lives in THIS repo (never a fork).
-          COUNT=$(gh pr list --head "$BRANCH" --state open --json number,headRepository \
-            --jq "[.[] | select(.headRepository.nameWithOwner == \"$GH_REPO\")] | length")
+          # `gh pr list --head <branch>` only lists PRs opened against THIS repo, but that still
+          # includes a fork's branch whose head branch NAME happens to match -- `--head` matches on
+          # name alone, not on which repo the branch lives in. Without the `isCrossRepository`
+          # filter below, anyone could grief submission #N by opening a fork PR whose head branch
+          # happens to be named "data/user-submission-<N>", tricking this check into believing a PR
+          # for this submission already exists and silently blocking the real automated PR from
+          # ever being created. Restrict to PRs whose head branch lives in THIS repo (never a
+          # fork). `--json headRepository` only returns `{id, name}`, with no owner field, so it
+          # cannot be used to tell a fork apart from this repo -- `isCrossRepository` is the field
+          # that actually distinguishes them (same pattern as riksdag-review.yml's PR validation).
+          COUNT=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository | not)] | length')
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
 
