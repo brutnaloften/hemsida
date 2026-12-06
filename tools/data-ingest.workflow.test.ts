@@ -82,4 +82,42 @@ describe('data-ingest.yml', () => {
   it('branches as chore/data-<dataset>-<yyyy-mm>, the refresh-data skill convention', () => {
     expect(yaml).toMatch(/chore\/data-\$\{\{\s*matrix\.dataset\s*\}\}-\$\(date -u \+%Y-%m\)/);
   });
+
+  it('branch name includes the run id, so a same-month re-dispatch never collides with a merged/closed branch of the same name', () => {
+    expect(yaml).toMatch(
+      /chore\/data-\$\{\{\s*matrix\.dataset\s*\}\}-\$\(date -u \+%Y-%m\)-\$\{\{\s*github\.run_id\s*\}\}/,
+    );
+  });
+
+  it("runs the ingest tool under bash with pipefail, so a failed tool cannot hide behind tee's always-zero exit code", () => {
+    const stepIdx = yaml.indexOf('- name: Run ingest tool');
+    expect(stepIdx).toBeGreaterThan(-1);
+    const nextStepIdx = yaml.indexOf('\n      - name:', stepIdx + 1);
+    const stepBlock = yaml.slice(stepIdx, nextStepIdx === -1 ? undefined : nextStepIdx);
+    expect(stepBlock, 'the ingest step must pipe through tee, the thing pipefail protects').toMatch(
+      /\|\s*tee/,
+    );
+    expect(stepBlock, 'the ingest step must set shell: bash explicitly').toMatch(/shell:\s*bash/);
+    expect(
+      stepBlock,
+      "the ingest step must set -o pipefail before the piped command, otherwise the step exit code is tee's (always 0) and a crashed ingest tool never fails the step",
+    ).toMatch(/set -o pipefail/);
+  });
+
+  it('checks for an already-open PR by head branch prefix, not a loose title substring search that could match an unrelated PR', () => {
+    const existingPrIdx = yaml.indexOf('Check for an already-open PR');
+    const nextStepIdx = yaml.indexOf('\n      - name:', existingPrIdx + 1);
+    const stepBlock = yaml.slice(existingPrIdx, nextStepIdx === -1 ? undefined : nextStepIdx);
+    expect(stepBlock).not.toMatch(/in:title/);
+    expect(stepBlock).toMatch(/startswith\("chore\/data-\$\{\{\s*matrix\.dataset\s*\}\}-"\)/);
+  });
+
+  it('saves the riksdag store cache keyed on both run_id and run_attempt, so a job re-run can still save its cache', () => {
+    const saveIdx = yaml.indexOf('name: Save riksdag store');
+    const nextStepIdx = yaml.indexOf('\n      - name:', saveIdx + 1);
+    const stepBlock = yaml.slice(saveIdx, nextStepIdx === -1 ? undefined : nextStepIdx);
+    expect(stepBlock).toMatch(
+      /key:.*\$\{\{\s*github\.run_id\s*\}\}-\$\{\{\s*github\.run_attempt\s*\}\}/,
+    );
+  });
 });

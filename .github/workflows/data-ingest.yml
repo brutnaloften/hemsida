@@ -86,13 +86,17 @@ jobs:
 
       # No already-open PR for this exact dataset: the ingest tools are idempotent (a rerun on
       # unchanged upstream data is a no-op diff), but running them again while a PR is still open
-      # just wastes requests against the upstream source for nothing new to show.
+      # just wastes requests against the upstream source for nothing new to show. Matched by head
+      # branch prefix (chore/data-<dataset>-), not a title substring search -- a title search for
+      # e.g. "refresh budget in:title" could also match an unrelated PR that happens to mention
+      # "budget", wrongly skipping a dataset that actually needs a run.
       - name: Check for an already-open PR
         id: existing_pr
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          COUNT=$(gh pr list --search "refresh ${{ matrix.dataset }} in:title" --state open --json number --jq 'length')
+          COUNT=$(gh pr list --state open --json headRefName \
+            --jq '[.[] | select(.headRefName | startswith("chore/data-${{ matrix.dataset }}-"))] | length')
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
           if [ "$COUNT" != "0" ]; then
             echo "An open PR already refreshes ${{ matrix.dataset }}; skipping this dataset."
@@ -110,17 +114,28 @@ jobs:
           key: data-ingest-riksdag-store-2022-2026-${{ github.run_id }}
           restore-keys: data-ingest-riksdag-store-2022-2026-
 
+      # `shell: bash` with `set -o pipefail` (the default `bash -e {0}` GitHub picks for a `run:`
+      # step has no pipefail): without it, this step's exit code is `tee`'s, which is always 0, so a
+      # crashed ingest tool would never fail the step and every later `success()` guard below would
+      # never trip for that case.
       - name: Run ingest tool
         id: ingest
         if: steps.existing_pr.outputs.count == '0'
-        run: ${{ matrix.command }} 2>&1 | tee /tmp/ingest-${{ matrix.dataset }}.log
+        shell: bash
+        run: |
+          set -o pipefail
+          ${{ matrix.command }} 2>&1 | tee /tmp/ingest-${{ matrix.dataset }}.log
 
+      # The save key includes `github.run_attempt` on top of `run_id`: a GitHub "Re-run jobs" keeps
+      # the same `run_id` but bumps `run_attempt`, and an `actions/cache` save to an existing key is
+      # a silent no-op -- without the attempt suffix, a re-run would be unable to save its own store
+      # at all (mirrors riksdag-incremental.yml's own recovery-cache key).
       - name: Save riksdag store
         if: matrix.dataset == 'riksdag-2022-2026' && always() && steps.existing_pr.outputs.count == '0'
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: tools/out/riksdag-store
-          key: data-ingest-riksdag-store-2022-2026-${{ github.run_id }}
+          key: data-ingest-riksdag-store-2022-2026-${{ github.run_id }}-${{ github.run_attempt }}
 
       # Decide whether anything new came in (the freshness watermark advanced) and write the PR body.
       # tools/lib/ingest-refresh.ts turns `.claude/skills/refresh-data/SKILL.md`'s step 4 checklist
@@ -151,12 +166,16 @@ jobs:
         if: steps.diff.outputs.changed == 'true' && success()
         run: pnpm test
 
+      # The run id suffix keeps this unique even when a second dispatch happens in the same month
+      # after an earlier same-month branch was merged or closed (gone from `git ls-remote` and from
+      # the open-PR check above, but still a real ref on the remote) -- without it, `git push` to the
+      # reused branch name would fail non-fast-forward only after every gate above already ran.
       - name: Open PR
         if: steps.diff.outputs.changed == 'true' && success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          BRANCH="chore/data-${{ matrix.dataset }}-$(date -u +%Y-%m)"
+          BRANCH="chore/data-${{ matrix.dataset }}-$(date -u +%Y-%m)-${{ github.run_id }}"
           git checkout -B "$BRANCH"
           git add -- src/data/freshness.json \
             src/data/budget/meta.json src/data/budget/expenditure.json src/data/budget/revenue.json \

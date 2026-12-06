@@ -11,6 +11,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { resolve } from 'node:path';
 
 export type DatasetId = 'budget' | 'macro' | 'riksdag-2022-2026';
 
@@ -143,17 +144,19 @@ export function summarizeBudget(root: string, baseRef: string): DiffSummary {
   const oldMeta = readJsonAtRef(root, baseRef, 'src/data/budget/meta.json') as
     | { years: number[] }
     | undefined;
-  const newMeta = readJsonFile('src/data/budget/meta.json') as { years: number[] } | undefined;
+  const newMeta = readJsonFile(resolve(root, 'src/data/budget/meta.json')) as
+    | { years: number[] }
+    | undefined;
   const oldExp = readJsonAtRef(root, baseRef, 'src/data/budget/expenditure.json') as
     | { anslag: Record<string, unknown>[] }
     | undefined;
-  const newExp = readJsonFile('src/data/budget/expenditure.json') as
+  const newExp = readJsonFile(resolve(root, 'src/data/budget/expenditure.json')) as
     | { anslag: Record<string, unknown>[] }
     | undefined;
   const oldRev = readJsonAtRef(root, baseRef, 'src/data/budget/revenue.json') as
     | { titlar: Record<string, unknown>[] }
     | undefined;
-  const newRev = readJsonFile('src/data/budget/revenue.json') as
+  const newRev = readJsonFile(resolve(root, 'src/data/budget/revenue.json')) as
     | { titlar: Record<string, unknown>[] }
     | undefined;
 
@@ -195,7 +198,7 @@ export function summarizeMacro(root: string, baseRef: string): DiffSummary {
     bnp: { values: Record<string, number | null> };
   };
   const old = readJsonAtRef(root, baseRef, 'src/data/budget/macro.json') as MacroShape | undefined;
-  const now = readJsonFile('src/data/budget/macro.json') as MacroShape | undefined;
+  const now = readJsonFile(resolve(root, 'src/data/budget/macro.json')) as MacroShape | undefined;
 
   const years = newYears(old?.years, now?.years);
   const kpi = diffRecord(old?.kpi.values, now?.kpi.values);
