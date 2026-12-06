@@ -54,13 +54,34 @@ export const REJECTED_LABEL = 'submission-rejected';
 const BOT_LOGIN = 'github-actions';
 
 /** True when `login` is the submission workflow's own bot account, under either the REST
- * (`github-actions[bot]`) or GraphQL (`github-actions`) spelling — see `BOT_LOGIN`'s doc. */
-function isBotLogin(login: string): boolean {
+ * (`github-actions[bot]`) or GraphQL (`github-actions`) spelling — see `BOT_LOGIN`'s doc.
+ *
+ * Exported (not just used internally by this module) so `submission-review.yml`'s own comment-
+ * trigger guard (hemsida-fngu.11, epic design: "comment author is NOT a bot") reuses this exact
+ * normalisation for its own non-bot check, rather than re-deriving a second, possibly-inconsistent
+ * bot-login test that only handles one of the two spellings. */
+export function isBotLogin(login: string): boolean {
   return login.replace(/\[bot\]$/, '') === BOT_LOGIN;
+}
+
+/** Counts earlier `submission-review.yml` runs on one PR (epic design: "count of earlier review
+ * runs on this PR ... < SUBMISSION_MAX_REVIEWS_PER_PR, else ... stop") — every BOT-authored
+ * comment (never a forged submitter comment) containing `SUBMISSION_REVIEW_MARKER`. Counts every
+ * such comment ever posted on the PR, not windowed to 24h like `sumRecentCost` (a re-review cap
+ * is a lifetime-per-PR budget, not a rolling one). */
+export function countReviewRuns(comments: readonly LedgerCommentLike[]): number {
+  return comments.filter(
+    (c) => isBotLogin(c.authorLogin) && c.body.includes(SUBMISSION_REVIEW_MARKER),
+  ).length;
 }
 
 const COST_MARKER_RE = /<!-- submission-cost usd=([0-9]+(?:\.[0-9]+)?) -->/;
 const KEY_MARKER_RE = /<!-- submission-key (.*?) -->/;
+
+/** The marker `submission-review.yml` (hemsida-fngu.11) embeds verbatim in its own posted PR
+ * comment, every run (first review and every re-review alike) — the literal string, no
+ * interpolation, so `countReviewRuns` below can count occurrences by exact substring. */
+export const SUBMISSION_REVIEW_MARKER = '<!-- submission-review -->';
 
 /** One comment, narrowed from a `gh issue list`/`gh pr list --json comments` element. */
 export interface LedgerCommentLike {

@@ -1,5 +1,13 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -482,17 +490,259 @@ describe('process-submission --fake', () => {
     expect(result.stderr).toMatch(/--max-cost is required/);
   });
 
-  // Code review #367, non-blocking finding #5: `--revise` used to be a bare `throw`, surfacing a
-  // raw Node stack trace to the CLI caller instead of a clean one-line message like every other
-  // flag-validation failure in this tool.
-  it('--revise exits non-zero with a clean one-line message, no stack trace', () => {
+  // Code review #367, non-blocking finding #5: a flag-validation failure must be a clean one-line
+  // message, never a raw Node stack trace.
+  it('--revise without --pr-comment-file exits non-zero with a clean one-line message', () => {
     const dir = initScratchRepo();
     writeBasePromise(dir, 'val2026-c-test-promise');
     const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
     const result = runCli(['--issue-file', issuePath, '--revise', '--root', dir]);
     expect(result.status).not.toBe(0);
-    expect(result.stderr).toMatch(/process-submission: --revise is not implemented/);
+    expect(result.stderr).toMatch(/process-submission: --revise requires --pr-comment-file/);
     expect(result.stderr).not.toMatch(/at file:|at Object\.|\.ts:\d+:\d+/);
+  });
+
+  it('--pr-comment-file without --revise exits non-zero with a clean one-line message', () => {
+    const dir = initScratchRepo();
+    writeBasePromise(dir, 'val2026-c-test-promise');
+    const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
+    const commentPath = resolve(dir, 'comment-in.txt');
+    writeFileSync(commentPath, 'Please re-check this.');
+    const result = runCli([
+      '--issue-file',
+      issuePath,
+      '--pr-comment-file',
+      commentPath,
+      '--root',
+      dir,
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/--pr-comment-file is only valid with --revise/);
+  });
+
+  describe('--revise', () => {
+    // `beteckning` (not just `text`) is what varies between the two fixtures below: the fake
+    // judge's own `reason_en`/label is a fixed string regardless of document text (so the
+    // persisted evidence `note` never actually changes with the text alone), but `beteckning`
+    // feeds straight into the persisted `designation` field (`Dir. 2026/27:<beteckning>`) — a real
+    // difference the written promise file (and so `git diff`) can actually see.
+    function docFixtures(beteckning: string) {
+      return {
+        riksdagDocuments: {
+          H1A1: {
+            doktyp: 'dir',
+            rm: '2026/27',
+            beteckning,
+            titel: 'Kommittédirektiv om testlöftet',
+            datum: '2026-11-01',
+            dokument_url_html: 'https://data.riksdagen.se/dokument/H1A1',
+            text: 'Regeringen beslutar att en utredning ska tillsättas för att genomföra testlöftet i sin helhet.',
+          },
+        },
+      };
+    }
+
+    /** Runs the real CLI once, exactly like the "open_pr" smoke test above, then commits whatever
+     * it wrote — simulating the already-open PR branch `--revise` runs against. */
+    function runFirstAndCommit(dir: string, issuePath: string): void {
+      const first = runCli([
+        '--issue-file',
+        issuePath,
+        '--fake',
+        '--root',
+        dir,
+        '--outcome-out',
+        resolve(dir, 'outcome.json'),
+      ]);
+      expect(first.status).toBe(0);
+      const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+      expect(outcome.action).toBe('open_pr');
+      git(dir, 'add', '-A');
+      git(dir, 'commit', '-q', '-m', 'simulated submission PR');
+    }
+
+    function writeCommentFile(dir: string, text = 'Please double-check this.'): string {
+      const path = resolve(dir, 'comment-in.txt');
+      writeFileSync(path, text);
+      return path;
+    }
+
+    it('re-running with unchanged inputs -> no_change, working tree stays clean', () => {
+      const dir = initScratchRepo();
+      writeBasePromise(dir, 'val2026-c-test-promise');
+      writeFixtures(dir, docFixtures('1'));
+      const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
+      runFirstAndCommit(dir, issuePath);
+
+      const commentPath = writeCommentFile(dir);
+      const before = cleanStatus(dir);
+      const result = runCli([
+        '--issue-file',
+        issuePath,
+        '--revise',
+        '--pr-comment-file',
+        commentPath,
+        '--fake',
+        '--root',
+        dir,
+        '--outcome-out',
+        resolve(dir, 'outcome.json'),
+      ]);
+      expect(result.status).toBe(0);
+      const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+      expect(outcome.action).toBe('no_change');
+      expect(cleanStatus(dir)).toBe(before);
+    });
+
+    it('re-running after the cited document was re-designated -> revised, file differs from HEAD', () => {
+      const dir = initScratchRepo();
+      writeBasePromise(dir, 'val2026-c-test-promise');
+      writeFixtures(dir, docFixtures('1'));
+      const issuePath = writeIssueFile(dir, EVIDENCE_BODY('val2026-c-test-promise', 'H1A1'));
+      runFirstAndCommit(dir, issuePath);
+
+      // Simulate the document's own metadata having changed since the first run (e.g. a
+      // refetch/re-designation) — this changes the deterministically-persisted `designation`
+      // field on the written evidence entry.
+      writeFixtures(dir, docFixtures('2'));
+      const commentPath = writeCommentFile(dir);
+      const result = runCli([
+        '--issue-file',
+        issuePath,
+        '--revise',
+        '--pr-comment-file',
+        commentPath,
+        '--fake',
+        '--root',
+        dir,
+        '--outcome-out',
+        resolve(dir, 'outcome.json'),
+      ]);
+      expect(result.status).toBe(0);
+      const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+      expect(outcome.action).toBe('revised');
+      expect(outcome.files).toHaveLength(1);
+      // The working tree now differs from HEAD at that path (uncommitted — committing it is the
+      // calling workflow's job, not this tool's).
+      expect(git(dir, 'diff', '--name-only')).toContain(outcome.files[0]);
+    });
+
+    // Code review on this bead's PR (blocking finding #3): a new-promise submission's own
+    // `--revise` run used to self-reject every time, because `runPromiseFlow` (`./lib/submission/
+    // run.ts`) compared the submitted quote against every EXISTING promise of the term, including
+    // the PR branch's own already-written draft from round 1 — a record whose `source.quote` IS
+    // the submitted quote by construction. These two tests are the ones the reviewer asked for:
+    // one proving the self-rejection is fixed (unchanged inputs -> `no_change`, not `reject`), one
+    // proving the second, masking bug underneath it is fixed too (a revise that genuinely drafts a
+    // NEW file, under a NEW id/filename, must report `revised`, not a `git diff --quiet`-silenced
+    // false `no_change` — `git status --porcelain` with `--untracked-files=normal` catches the
+    // untracked file a plain `git diff` cannot see).
+    function runFirstPromiseAndCommit(dir: string, issuePath: string): void {
+      const first = runCli([
+        '--issue-file',
+        issuePath,
+        '--fake',
+        '--root',
+        dir,
+        '--outcome-out',
+        resolve(dir, 'outcome.json'),
+      ]);
+      expect(first.status).toBe(0);
+      const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+      expect(outcome.action).toBe('open_pr');
+      git(dir, 'add', '-A');
+      git(dir, 'commit', '-q', '-m', 'simulated new-promise submission PR');
+    }
+
+    it("promise type: re-running with unchanged inputs -> no_change, never self-rejects on the PR's own already-written draft", () => {
+      const dir = initScratchRepo();
+      writeManifestoSource(dir);
+      const quote =
+        'Vi vill genomföra en kraftfull satsning på testpolitiken under mandatperioden.';
+      writeFixtures(dir, { sourcePages: { 'valmanifest-2026-c': [quote] } });
+      const issuePath = writeIssueFile(dir, PROMISE_BODY(quote));
+      runFirstPromiseAndCommit(dir, issuePath);
+
+      const commentPath = writeCommentFile(dir);
+      const before = cleanStatus(dir);
+      const result = runCli([
+        '--issue-file',
+        issuePath,
+        '--revise',
+        '--pr-comment-file',
+        commentPath,
+        '--fake',
+        '--root',
+        dir,
+        '--outcome-out',
+        resolve(dir, 'outcome.json'),
+      ]);
+      expect(result.status).toBe(0);
+      const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+      // Before the fix, `findDuplicateSourceQuote` matched the submitted quote against the PR's
+      // own round-1 draft and this came back `reject` every time.
+      expect(outcome.action).toBe('no_change');
+      expect(cleanStatus(dir)).toBe(before);
+    });
+
+    // Review on PR #370 blocking finding #2: a title-changing revise used to derive a brand-new
+    // id/filename (`deriveDraftId`, since the PR's own existing record is deliberately excluded
+    // from `existingIds` so it cannot self-reject) while nothing deleted the original round-1
+    // file -- leaving TWO promise files in the PR quoting the same source passage. The fix
+    // (`run.ts` threads `selfRecord.id` through as `draftNewPromise`'s `reuseId`) makes the
+    // redraft overwrite the SAME file under the SAME id regardless of the title change, so this
+    // test now asserts exactly that: one file, same path as round 1's own, modified (not
+    // untracked).
+    it('promise type: a title-changing revise reuses the original id/file -- exactly one promise file, reported "revised"', () => {
+      const dir = initScratchRepo();
+      writeManifestoSource(dir);
+      const quote =
+        'Vi vill genomföra en kraftfull satsning på testpolitiken under mandatperioden.';
+      writeFixtures(dir, { sourcePages: { 'valmanifest-2026-c': [quote] } });
+      const issuePath = writeIssueFile(dir, PROMISE_BODY(quote));
+      runFirstPromiseAndCommit(dir, issuePath);
+
+      const promisesDir = resolve(dir, 'src/data/2026-2030/promises');
+      const originalFiles = readdirSync(promisesDir);
+      expect(originalFiles).toHaveLength(1);
+      const originalFile = originalFiles[0]!;
+
+      // Change the surrounding page text (never the submitted quote itself, which must still be
+      // locatable) so the fake drafter's title -- `pageText.slice(0, 60)` -- comes out different.
+      // Before the fix this derived a different id/filename (`deriveDraftId`); now the id is
+      // reused verbatim, so only the content of the SAME file changes.
+      writeFixtures(dir, {
+        sourcePages: {
+          'valmanifest-2026-c': [`En uppdaterad formulering som ändrar rubriken helt. ${quote}`],
+        },
+      });
+      const commentPath = writeCommentFile(dir);
+      const result = runCli([
+        '--issue-file',
+        issuePath,
+        '--revise',
+        '--pr-comment-file',
+        commentPath,
+        '--fake',
+        '--root',
+        dir,
+        '--outcome-out',
+        resolve(dir, 'outcome.json'),
+      ]);
+      expect(result.status).toBe(0);
+      const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+      expect(outcome.action).toBe('revised');
+      expect(outcome.files).toHaveLength(1);
+      expect(outcome.files[0]).toBe(`src/data/2026-2030/promises/${originalFile}`);
+
+      // Exactly one promise file on disk -- never two.
+      const filesAfter = readdirSync(promisesDir);
+      expect(filesAfter).toEqual([originalFile]);
+
+      // The SAME file was modified in place, not left untracked alongside a new one -- `git
+      // status --porcelain` reports a tracked modification (`"M "`/`" M "`), never `"?? "`.
+      expect(git(dir, 'status', '--porcelain', '--', outcome.files[0])).toMatch(/^.?M /);
+    });
   });
 
   // An `action: 'error'` outcome (an unexpected but

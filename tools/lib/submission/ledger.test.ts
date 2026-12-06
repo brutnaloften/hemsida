@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
   computeEscapedSubmissionKey,
+  countReviewRuns,
   exceedsDailyCap,
   findActiveRejection,
+  isBotLogin,
   REJECTED_LABEL,
   stripConfirmationBlock,
+  SUBMISSION_REVIEW_MARKER,
   sumRecentCost,
   toLedgerItem,
+  type LedgerCommentLike,
   type LedgerItemLike,
   type RawGhListItem,
 } from './ledger.ts';
@@ -252,5 +256,44 @@ describe('findActiveRejection', () => {
       comments: [{ authorLogin: 'some-random-user', body: `<!-- submission-key ${key} -->` }],
     });
     expect(findActiveRejection([planted], key, NOW)).toBeNull();
+  });
+});
+
+describe('isBotLogin', () => {
+  it('matches both the REST ("github-actions[bot]") and GraphQL ("github-actions") spellings', () => {
+    expect(isBotLogin('github-actions[bot]')).toBe(true);
+    expect(isBotLogin('github-actions')).toBe(true);
+  });
+
+  it('does not match an unrelated login, including one a submitter could pick to impersonate it', () => {
+    expect(isBotLogin('some-random-user')).toBe(false);
+    expect(isBotLogin('github-actions-pretender')).toBe(false);
+  });
+});
+
+describe('countReviewRuns', () => {
+  function comment(overrides: Partial<LedgerCommentLike>): LedgerCommentLike {
+    return { authorLogin: 'github-actions', body: '', ...overrides };
+  }
+
+  it('counts bot comments carrying the submission-review marker', () => {
+    const comments = [
+      comment({ body: `Some review notes.\n\n${SUBMISSION_REVIEW_MARKER}` }),
+      comment({ body: `More review notes.\n\n${SUBMISSION_REVIEW_MARKER}` }),
+      comment({ body: 'An unrelated bot comment.' }),
+    ];
+    expect(countReviewRuns(comments)).toBe(2);
+  });
+
+  it('never counts a marker planted by a non-bot commenter', () => {
+    const comments = [comment({ authorLogin: 'some-random-user', body: SUBMISSION_REVIEW_MARKER })];
+    expect(countReviewRuns(comments)).toBe(0);
+  });
+
+  it('matches the REST ("[bot]") bot-login spelling too', () => {
+    const comments = [
+      comment({ authorLogin: 'github-actions[bot]', body: SUBMISSION_REVIEW_MARKER }),
+    ];
+    expect(countReviewRuns(comments)).toBe(1);
   });
 });

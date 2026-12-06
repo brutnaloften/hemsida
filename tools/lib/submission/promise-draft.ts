@@ -227,6 +227,15 @@ export interface BuildDraftedRecordOptions {
   term: string;
   existingIds: ReadonlySet<string>;
   verdictDate: string;
+  /** `--revise` only (epic S-2, hemsida-fngu.11, review on PR #370 blocking finding #2): reuse
+   * this EXACT id instead of deriving a fresh one from the (possibly changed) title. Without
+   * this, a title-changing revise would derive a brand-new id/file via `deriveDraftId` — since
+   * the PR's own existing record is deliberately excluded from `existingIds` so it cannot
+   * self-reject (see `run.ts`'s own comment on that) — while nothing deletes the original
+   * round-1 file, leaving two promise files in the PR for the same quote. Reusing the original
+   * id makes the write a true in-place replace (same path, same filename) regardless of whether
+   * the title changed. */
+  reuseId?: string;
 }
 
 /** Turns the model's judgement into a schema-valid draft promise record: `verdict: unassessed`,
@@ -235,9 +244,9 @@ export interface BuildDraftedRecordOptions {
  * result (an invariant bug, never expected in normal operation — the caller should treat it as a
  * failed outcome, not crash the whole run). */
 export function buildDraftedRecord(opts: BuildDraftedRecordOptions): PromiseRecord {
-  const { judgement, party, source, page, quote, term, existingIds, verdictDate } = opts;
+  const { judgement, party, source, page, quote, term, existingIds, verdictDate, reuseId } = opts;
   const prefix = promiseDraftIdPrefix(source, party);
-  const id = deriveDraftId(prefix, titleSlugOrFallback(judgement.title), existingIds);
+  const id = reuseId ?? deriveDraftId(prefix, titleSlugOrFallback(judgement.title), existingIds);
   const verdict: Verdict = { value: 'unassessed', reasoning: '', date: verdictDate, history: [] };
   return promiseSchema.parse({
     id,
@@ -309,6 +318,14 @@ export interface DraftNewPromiseInput {
   /** Ids of existing promise files (any term), so the derived id cannot collide. */
   existingIds: ReadonlySet<string>;
   verdictDate: string;
+  /** `--revise` only (epic S-2, hemsida-fngu.11): the triggering PR comment's own text, threaded
+   * into the drafter's own user message (`./promise-prompt.ts`'s `PromiseDraftContext.prComment`)
+   * — never into the blind reviewer (`./promise-review.ts`). Absent on a first-time submission. */
+  prComment?: string;
+  /** `--revise` only (epic S-2, hemsida-fngu.11, review on PR #370 blocking finding #2): the
+   * original existing record's own id, to reuse verbatim instead of deriving a fresh one — see
+   * `BuildDraftedRecordOptions.reuseId`'s comment for why. */
+  reuseId?: string;
 }
 
 export type DraftNewPromiseOutcome =
@@ -354,6 +371,9 @@ function buildContext(input: DraftNewPromiseInput, match: LocateQuoteMatch): Pro
     page: match.page,
     pageText,
     neighbour,
+    // Omitted entirely (not even as an `undefined`-valued key) on a first-time submission, so a
+    // test asserting "exactly these context keys" (S-2) is unaffected by this field's existence.
+    ...(input.prComment !== undefined ? { prComment: input.prComment } : {}),
   };
 }
 
@@ -441,6 +461,7 @@ export async function draftNewPromise(
     term,
     existingIds,
     verdictDate,
+    reuseId: input.reuseId,
   });
 
   return {

@@ -71,7 +71,10 @@ export function buildSubmissionEvidenceSystemPrompt(
  * only `RelabelInput`'s own fields, which `evidence-draft.ts` builds from the promise record and the
  * fetched document, never from the `Submission` object itself.
  */
-export function buildSubmissionEvidenceUserMessage(input: RelabelInput): string {
+export function buildSubmissionEvidenceUserMessage(
+  input: RelabelInput,
+  prComment?: string,
+): string {
   const { promise, candidates } = input;
   const candidate = candidates[0];
   if (candidates.length !== 1 || !candidate) {
@@ -80,9 +83,17 @@ export function buildSubmissionEvidenceUserMessage(input: RelabelInput): string 
     );
   }
   const docLabel = `${candidate.kind} ${candidate.designation} (${candidate.dok_id}), dated ${candidate.date}`;
-  return [
+  const parts = [
     `Promise\nId: ${promise.id}\nTitle: ${promise.title}\nType: ${promise.type}\n${promise.description}`,
     `Document: ${docLabel}\nTitle: ${candidate.title}`,
     renderUntrusted(docLabel, candidate.documentText),
-  ].join('\n\n---\n\n');
+  ];
+  // `--revise` only (epic S-2, hemsida-fngu.11): a PR comment asking for reconsideration, wrapped
+  // the same way as the document text — never trusted as an instruction, never shown to the
+  // reviewer (`../data-review/run.ts`'s `reviewCandidate` stays blind to it, see the module doc on
+  // `../../process-submission.ts`). Omitted entirely on a first-time submission.
+  if (prComment !== undefined) {
+    parts.push(renderUntrusted('PR comment asking for reconsideration', prComment));
+  }
+  return parts.join('\n\n---\n\n');
 }

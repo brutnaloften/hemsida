@@ -12,7 +12,7 @@
  *   node --experimental-strip-types tools/process-submission.ts --issue-file <issue.json>
  *     [--judge api|claude|fake] [--model <reviewer>] [--draft-model <drafter>] [--max-cost <usd>]
  *     [--ci-api-billing] [--outcome-out f.json] [--comment-out f.md] [--pr-body-out f.md]
- *     [--dry-run] [--root <dir>] [--fake]
+ *     [--dry-run] [--root <dir>] [--fake] [--revise --pr-comment-file <path>]
  *
  * `--max-cost` is REQUIRED unless `--dry-run`/`--fake` (no silent default here; the workflow's own
  * fallback lives in its own `resolveMaxCostUsd`-style logic, epic design S-5). `--judge api`
@@ -25,9 +25,18 @@
  * `tools/lib/submission/sources.ts`'s `createFakeSourceDeps`) for the fetched-document fixtures —
  * a convention specific to this CLI's smoke mode, not a public data format.
  *
- * `--revise` (the not-yet-built hemsida-fngu.11 review workflow's use case) is NOT implemented by
- * this bead; passing it is a hard error. See this bead's own follow-up (`discovered-from`).
+ * `--revise` (`submission-review.yml`/hemsida-fngu.11's comment-triggered re-review): requires
+ * `--pr-comment-file <path>`, the triggering PR comment's own text — threaded into the drafter
+ * only (epic design S-2: `processSubmission`'s `prComment` input), never the
+ * reviewer, which stays blind to it exactly like a first-time submission. This CLI runs in the
+ * calling workflow's own checkout of the submission's PR branch, so `root` here IS that branch's
+ * current (committed) HEAD; after `processSubmission` returns an `open_pr`-shaped outcome, this
+ * tool diffs the files it just wrote (via `git diff --quiet`) against that HEAD and reports
+ * `action: 'no_change'` when nothing actually changed, `'revised'` otherwise — `./lib/submission/
+ * run.ts` itself never produces either of those two actions, only `open_pr`. Every other action
+ * (`reject`/`budget_exceeded`/`error`) is reported unchanged, same meaning as a first-time run.
  */
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -81,8 +90,11 @@ const { values } = parseArgs({
   },
 });
 
-if (values.revise) {
-  fail('--revise is not implemented (hemsida-fngu.8 follow-up); do not pass it');
+if (values.revise && !values['pr-comment-file']) {
+  fail('--revise requires --pr-comment-file <path>');
+}
+if (!values.revise && values['pr-comment-file']) {
+  fail('--pr-comment-file is only valid with --revise');
 }
 
 if (!values['issue-file']) {
@@ -102,10 +114,16 @@ const issue = JSON.parse(readFileSync(values['issue-file']!, 'utf8')) as IssueJs
 const root = values.root ? resolve(values.root) : scriptRoot;
 const dryRun = values['dry-run']!;
 const fake = values.fake!;
+const revise = values.revise!;
 const ciApiBilling = values['ci-api-billing']!;
 const judgeKind = fake ? 'fake' : values.judge!;
 const draftModel = values['draft-model'] ?? DEFAULT_RELABEL_MODEL;
 const reviewerModel = values.model ?? DEFAULT_REVIEW_MODEL;
+// `--revise` only (epic design S-2): the triggering PR comment's own text, read once here and
+// threaded into the drafter below (never the reviewer). Never logged, never echoed into any
+// rendered output — it exists purely as model input, same untrusted-data handling as fetched
+// document/source text (`./lib/submission/untrusted.ts`'s `renderUntrusted`).
+const prComment = revise ? readFileSync(resolve(values['pr-comment-file']!), 'utf8') : undefined;
 
 if (fake && ciApiBilling) {
   fail('--fake and --ci-api-billing are mutually exclusive');
@@ -207,7 +225,35 @@ const deps: ProcessSubmissionDeps = {
 
 let outcome: SubmissionOutcome;
 try {
-  outcome = await processSubmission({ issueNumber: issue.number, issueBody: issue.body }, deps);
+  outcome = await processSubmission(
+    { issueNumber: issue.number, issueBody: issue.body, prComment },
+    deps,
+  );
+  // `--revise` only: `./lib/submission/run.ts` always reports `open_pr` for this shape of
+  // outcome (first-time submission and re-review are otherwise identical) — this tool is the one
+  // that knows it is running against an ALREADY-OPEN PR's own checkout, so it is the one that
+  // decides whether the file(s) `processSubmission` just wrote actually differ from that PR
+  // branch's current HEAD (`no_change`) or not (`revised`). `git diff --quiet` exits 0 for "no
+  // difference", 1 for "differs", and anything else (a real git error) propagates as a thrown
+  // error rather than being silently treated as either.
+  if (revise && outcome.action === 'open_pr') {
+    // `git diff --quiet` only compares the INDEX against the working tree for files git already
+    // tracks — a brand-new promise file (the promise flow's `--revise` path can draft one under a
+    // freshly derived id, never the same filename as the PR's own existing record) is untracked,
+    // so `git diff` finds nothing to show and exits 0 ("no difference") even though a genuinely
+    // new file now sits on disk. That silently misreports a real `revised` outcome as `no_change`
+    // (code review on this bead's PR, blocking finding #3b) — `git status --porcelain`, which
+    // reports untracked files too (unlike `git diff`), is used instead: any non-empty output for
+    // these specific files means something changed, tracked-and-modified or brand new alike.
+    const changed =
+      outcome.files.length > 0 &&
+      execFileSync(
+        'git',
+        ['status', '--porcelain', '--untracked-files=normal', '--', ...outcome.files],
+        { cwd: root, encoding: 'utf8' },
+      ).trim().length > 0;
+    outcome = { ...outcome, action: changed ? 'revised' : 'no_change' };
+  }
 } catch (err) {
   const message = err instanceof Error ? err.message : String(err);
   // The real (English, possibly internals-revealing) error goes to stderr and the diagnostic-only

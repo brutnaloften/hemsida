@@ -98,6 +98,21 @@ describe('buildPromiseDraftUserMessage', () => {
     expect(msg).toContain('Föregående sidas text.');
     expect(msg).toContain('<untrusted label="valmanifest-2022-m sida 4">');
   });
+
+  it('omits any PR-comment block when prComment is not given', () => {
+    const msg = buildPromiseDraftUserMessage(context);
+    expect(msg).not.toContain('PR comment');
+  });
+
+  it('wraps a given prComment with renderUntrusted (epic S-2, --revise only)', () => {
+    const withComment: PromiseDraftContext = {
+      ...context,
+      prComment: 'Please double-check this draft.',
+    };
+    const msg = buildPromiseDraftUserMessage(withComment);
+    expect(msg).toContain('<untrusted label="PR comment asking for reconsideration">');
+    expect(msg).toContain('Please double-check this draft.');
+  });
 });
 
 describe('draftNewPromise (S-2: the submitter text never reaches the prompt)', () => {
