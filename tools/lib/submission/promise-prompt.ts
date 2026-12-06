@@ -107,13 +107,17 @@ export interface PromiseDraftContext {
   pageText: string;
   /** An adjacent page's text, included only when the located passage sits near a page edge. */
   neighbour?: { label: string; text: string };
+  /** `--revise` only (epic S-2, hemsida-fngu.11): the triggering PR comment's own text, wrapped
+   * the same way as the page text below — never trusted as an instruction, never shown to the
+   * blind reviewer (`./promise-review.ts`). Absent on a first-time submission. */
+  prComment?: string;
 }
 
 /** The per-call user message: party/source metadata in plain text (trusted, already validated
  * against real data), the located page text wrapped as untrusted data (S-2) — never the
  * submitter's quote or notes, which never reach this module at all. */
 export function buildPromiseDraftUserMessage(context: PromiseDraftContext): string {
-  const { party, source, page, pageText, neighbour } = context;
+  const { party, source, page, pageText, neighbour, prComment } = context;
   const parts = [
     `Party: ${party}`,
     `Source: ${source.title} (kind: ${source.kind}, dated ${source.date}, id: ${source.id})`,
@@ -121,6 +125,9 @@ export function buildPromiseDraftUserMessage(context: PromiseDraftContext): stri
     renderUntrusted(`${source.id} p.${page}`, pageText),
   ];
   if (neighbour) parts.push(renderUntrusted(`${source.id} ${neighbour.label}`, neighbour.text));
+  if (prComment !== undefined) {
+    parts.push(renderUntrusted('PR comment asking for reconsideration', prComment));
+  }
   return parts.join('\n\n');
 }
 

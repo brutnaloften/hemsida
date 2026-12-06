@@ -28,9 +28,14 @@
  * error from a step that has no `failed`/`rejected` outcome of its own) propagates out of this
  * function; the CLI's own top-level try/catch turns that into `action: 'error'`.
  *
- * `--revise` (epic design, the not-yet-built hemsida-fngu.11 review workflow) is NOT implemented by
- * this bead — see hemsida-fngu.8's own follow-up bead (`discovered-from`) for threading a PR
- * comment into the drafter only, blind to the reviewer.
+ * `--revise` (epic design S-2, hemsida-fngu.11's review workflow): `ProcessSubmissionInput.prComment`
+ * threads the triggering PR comment's own text into the drafter only (`draftSubmissionEvidenceLabel`/
+ * `draftNewPromise`, both wrapped `renderUntrusted` the same way as fetched document/source text) —
+ * the reviewer (`reviewCandidate`/`reviewNewPromise`) stays blind to it, unchanged from the
+ * first-time-submission path. `tools/process-submission.ts` is the one that decides whether the
+ * resulting `open_pr`-shaped outcome is reported as `no_change` or `revised` (by diffing the
+ * written file against the PR branch's current HEAD) — this module itself always reports `open_pr`
+ * for that outcome, same as a first-time submission.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -107,6 +112,11 @@ export interface ProcessSubmissionDeps {
 export interface ProcessSubmissionInput {
   issueNumber: number;
   issueBody: string;
+  /** `--revise` only (epic S-2, hemsida-fngu.11): the triggering PR comment's own text, threaded
+   * into the drafter only (never the reviewer, which stays blind to it — design S-2 "reviewers
+   * never see submitter or PR-comment text at all"). Absent on a first-time submission
+   * (`tools/process-submission.ts`'s ordinary, non-`--revise` run). */
+  prComment?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -289,7 +299,25 @@ async function runEvidenceFlow(
       spend: spendOf(deps),
     };
   }
-  const originalBase = found.record;
+  // `--revise` only (`input.prComment !== undefined`): the document(s) this revise is about were
+  // very likely already written to `found.record.evidence` by the first run this is re-reviewing
+  // — strip those specific entries back out before anything below sees `originalBase`, so the
+  // rest of this flow (the drafter, and `./evidence-candidate.ts`'s own independent "already
+  // present" guard) re-derives the candidate exactly as if this were the first time, rather than
+  // immediately rejecting a document it finds already present. Never strips an entry for a
+  // DIFFERENT document than the one(s) actually being revised.
+  const revise = input.prComment !== undefined;
+  const reviseDokIds = new Set(
+    submission.refs.filter((r) => r.kind === 'riksdag').map((r) => r.dokId),
+  );
+  const originalBase = revise
+    ? {
+        ...found.record,
+        evidence: found.record.evidence.filter(
+          (e) => !(isRiksdagEvidence(e) && reviseDokIds.has(e.dok_id)),
+        ),
+      }
+    : found.record;
   const term = found.term;
 
   const history = loadVerdictHistory(deps.root, term);
@@ -305,6 +333,9 @@ async function runEvidenceFlow(
   const refsToResolve: typeof submission.refs = [];
   for (const ref of submission.refs) {
     if (ref.kind === 'riksdag') {
+      // `originalBase` already has this revise's own document(s) stripped back out above, so this
+      // check (same as a first-time submission) only ever fires for a DIFFERENT, genuinely
+      // already-present document — never for the one(s) this revise is actually about.
       const alreadyPresent = originalBase.evidence
         .filter(isRiksdagEvidence)
         .some((e) => e.dok_id === ref.dokId);
@@ -372,6 +403,7 @@ async function runEvidenceFlow(
       linkInstructions,
       verdictRules,
       budget: deps.budget,
+      prComment: input.prComment,
     });
 
     if (draftOutcome.kind === 'budget_exceeded') {
@@ -621,6 +653,7 @@ async function runPromiseFlow(
         rejectedCandidates,
         existingIds,
         verdictDate: deps.today,
+        prComment: input.prComment,
       },
       { judge: deps.promiseDrafterJudge, systemPrompt, estimateCostUsd, budget: deps.budget },
     );

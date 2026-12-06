@@ -94,6 +94,17 @@ describe('buildSubmissionEvidenceUserMessage', () => {
     expect(msg).not.toMatch(/objection/i);
   });
 
+  it('omits any PR-comment block when prComment is not given', () => {
+    const msg = buildSubmissionEvidenceUserMessage(input());
+    expect(msg).not.toContain('PR comment');
+  });
+
+  it('wraps a given prComment with renderUntrusted (epic S-2, --revise only)', () => {
+    const msg = buildSubmissionEvidenceUserMessage(input(), 'Please double-check this document.');
+    expect(msg).toContain('<untrusted label="PR comment asking for reconsideration">');
+    expect(msg).toContain('Please double-check this document.');
+  });
+
   it('throws if given anything other than exactly one candidate', () => {
     expect(() => buildSubmissionEvidenceUserMessage(input({ candidates: [] }))).toThrow();
     const two = input();

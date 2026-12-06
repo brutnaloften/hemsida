@@ -285,9 +285,13 @@ describe('submission-process.yml', () => {
     expect(triggerJob).toContain("needs.process.outputs.pr_number != ''");
     expect(triggerJob).toContain('uses: ./.github/workflows/submission-review.yml');
     expect(triggerJob).toContain('pr_number: ${{ needs.process.outputs.pr_number }}');
-    // The stub only ever uses the implicit github.token, so it must not
-    // be handed every repo secret via `secrets: inherit`.
-    expect(triggerJob).not.toMatch(/secrets:\s*inherit/);
+    // hemsida-fngu.11's real implementation needs ANTHROPIC_API_KEY/RIKSDAG_PR_TOKEN inside
+    // submission-review.yml -- a reusable workflow call gets NO secrets at all unless the caller
+    // passes them (same pattern riksdag-incremental.yml uses for its own riksdag-review.yml
+    // call). This does not violate step-level least-privilege (epic design S-11):
+    // submission-review.yml itself still grants each secret only to the specific steps that need
+    // it, never at job level.
+    expect(triggerJob).toMatch(/secrets:\s*inherit/);
   });
 
   it('checkout does not persist credentials, and the push step supplies its own token explicitly and masks the derived auth header', () => {

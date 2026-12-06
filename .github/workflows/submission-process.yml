@@ -635,19 +635,19 @@ jobs:
   # deadlock the caller against itself (same reasoning as riksdag-incremental.yml's own `review`
   # job, which calls riksdag-review.yml the same way).
   #
-  # `submission-review.yml` does not fully exist yet as of this bead (hemsida-fngu.11 is a
-  # separate, not-yet-built bead) -- the file in this repo right now is a clearly-marked stub that
-  # accepts `pr_number`, uses its own per-PR concurrency group (never `user-submission`), and
-  # leaves a comment explaining that real review is pending. hemsida-fngu.11 replaces its body
-  # without needing any change here.
-  #
-  # No `secrets:` block (epic design S-11 least-privilege): the stub only
-  # ever uses the implicitly-available `github.token`, never a named secret, so `secrets: inherit`
-  # would hand it every secret in the repo -- including ANTHROPIC_API_KEY -- for no reason. When
-  # hemsida-fngu.11's real implementation needs a specific secret, it is passed explicitly here.
+  # `secrets: inherit` (added by hemsida-fngu.11, same pattern riksdag-incremental.yml uses for
+  # its own `uses: ./.github/workflows/riksdag-review.yml` call): a reusable workflow invoked via
+  # `uses:` receives NO secrets at all unless the caller either lists them explicitly or passes
+  # `secrets: inherit` -- `submission-review.yml`'s own review/revise steps need
+  # `ANTHROPIC_API_KEY` and `RIKSDAG_PR_TOKEN`, so this must grant them. This does not violate
+  # epic design S-11's step-level least-privilege rule: `inherit` only makes the repo's secrets
+  # available to the CALLED workflow's own `secrets` context (exactly like `riksdag-review.yml`
+  # already does) -- `submission-review.yml` itself still grants each one to only the specific
+  # steps that need it, never at job level, same as every other workflow in this epic.
   trigger_review:
     needs: process
     if: needs.process.outputs.pr_number != ''
     uses: ./.github/workflows/submission-review.yml
     with:
       pr_number: ${{ needs.process.outputs.pr_number }}
+    secrets: inherit

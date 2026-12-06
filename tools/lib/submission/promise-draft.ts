@@ -309,6 +309,10 @@ export interface DraftNewPromiseInput {
   /** Ids of existing promise files (any term), so the derived id cannot collide. */
   existingIds: ReadonlySet<string>;
   verdictDate: string;
+  /** `--revise` only (epic S-2, hemsida-fngu.11): the triggering PR comment's own text, threaded
+   * into the drafter's own user message (`./promise-prompt.ts`'s `PromiseDraftContext.prComment`)
+   * — never into the blind reviewer (`./promise-review.ts`). Absent on a first-time submission. */
+  prComment?: string;
 }
 
 export type DraftNewPromiseOutcome =
@@ -354,6 +358,9 @@ function buildContext(input: DraftNewPromiseInput, match: LocateQuoteMatch): Pro
     page: match.page,
     pageText,
     neighbour,
+    // Omitted entirely (not even as an `undefined`-valued key) on a first-time submission, so a
+    // test asserting "exactly these context keys" (S-2) is unaffected by this field's existence.
+    ...(input.prComment !== undefined ? { prComment: input.prComment } : {}),
   };
 }
 

@@ -65,6 +65,11 @@ export interface DraftSubmissionEvidenceInput {
   /** The verdict rules, loaded by the caller (`../data-review/prompt.ts`'s `loadVerdictRules`). */
   verdictRules: string;
   budget: Budget;
+  /** `--revise` only (epic S-2, hemsida-fngu.11): the triggering PR comment's own text, threaded
+   * into the drafter's user message as an untrusted block (`./evidence-prompt.ts`'s
+   * `buildSubmissionEvidenceUserMessage`) — never into the reviewer, which stays blind to it.
+   * Absent on a first-time submission. */
+  prComment?: string;
 }
 
 export type SubmissionEvidenceDraftOutcome =
@@ -149,11 +154,12 @@ function recordSpend(budget: Budget, costUsd: number, estimateUsd: number): void
 export async function draftSubmissionEvidenceLabel(
   input: DraftSubmissionEvidenceInput,
 ): Promise<SubmissionEvidenceDraftOutcome> {
-  const { promise, doc, text, judge, model, linkInstructions, verdictRules, budget } = input;
+  const { promise, doc, text, judge, model, linkInstructions, verdictRules, budget, prComment } =
+    input;
   const candidate = candidateFromDoc(doc, text);
   const relabelInput: RelabelInput = { promise, candidates: [candidate], objections: [] };
   const systemPrompt = buildSubmissionEvidenceSystemPrompt(linkInstructions, verdictRules);
-  const userMessage = buildSubmissionEvidenceUserMessage(relabelInput);
+  const userMessage = buildSubmissionEvidenceUserMessage(relabelInput, prComment);
 
   const estimate = estimateRelabelCostUsd(systemPrompt, relabelInput, model, { userMessage });
   const remaining = budget.remaining();

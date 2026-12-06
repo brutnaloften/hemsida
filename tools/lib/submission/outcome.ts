@@ -14,9 +14,10 @@
  *    output must never carry the session attribution line, even though the commits/PR for THIS
  *    bead itself do).
  *
- * `action: 'no_change' | 'revised'` (the `--revise` flow, used by the not-yet-built review workflow
- * hemsida-fngu.11) are reserved here but not yet produced by `./run.ts` — see hemsida-fngu.8's own
- * follow-up bead for `--revise` support.
+ * `action: 'no_change' | 'revised'` (the `--revise` flow, `submission-review.yml`/hemsida-fngu.11):
+ * `tools/process-submission.ts` produces these by re-running the ordinary pipeline (`./run.ts`
+ * itself only ever reports `open_pr`/`reject`/`budget_exceeded`/`error`) and diffing the written
+ * file against the PR branch's current HEAD — `no_change` when identical, `revised` otherwise.
  */
 import { z } from 'zod';
 import { escapeHtml } from './untrusted.ts';
@@ -29,7 +30,7 @@ export const SUBMISSION_ACTIONS = [
   'reject',
   'budget_exceeded',
   'error',
-  /** Reserved for the `--revise` flow (not yet implemented, see this bead's follow-up). */
+  /** Only produced by `tools/process-submission.ts`'s `--revise` flow (hemsida-fngu.11). */
   'no_change',
   'revised',
 ] as const;
