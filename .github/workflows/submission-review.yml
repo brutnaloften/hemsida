@@ -111,6 +111,20 @@ on:
       pr_number:
         required: true
         type: string
+      # Review on this bead's PR (blocking finding #1): inside a CALLED (reusable) workflow,
+      # `github.event_name` is NEVER the literal string 'workflow_call' -- it reflects the
+      # CALLER's own triggering event (here, submission-process.yml's `issues: edited`), so a job
+      # `if:`/`concurrency:` expression keyed on `github.event_name == 'workflow_call'` matches
+      # NOTHING on the real main path and silently skips the whole job on every normal
+      # submission. This input exists purely so the job can tell "I was invoked via
+      # workflow_call" apart from "I was triggered by issue_comment/workflow_dispatch" --
+      # `issue_comment`/`workflow_dispatch` key on their OWN real `github.event_name` directly
+      # (which DOES correctly reflect those triggers), never on a synthetic input of their own.
+      # Defaults to true so `submission-process.yml`'s own `uses:` call (which only ever passes
+      # `pr_number`) does not need to change.
+      called:
+        type: boolean
+        default: true
   issue_comment:
     types: [created]
   workflow_dispatch:
@@ -136,14 +150,22 @@ jobs:
     # label/branch/state/fork checks are the real security boundary and happen as this job's own
     # FIRST step (S-8: "PR validation before any labelling"), never here — this `if:` only rules
     # out the shapes that must never even start a run: a comment on a plain issue (no
-    # `pull_request`), and a bot-authored comment (a submitter cannot forge `user.type`, GitHub
-    # itself sets it).
+    # `pull_request`), a comment on a PR not labelled user-submission (review, blocking finding
+    # #3 — otherwise ANY comment on ANY PR, including an unrelated code PR, could enter the
+    # shared `user-submission` concurrency group below and silently cancel a pending submission
+    # run), and a bot-authored comment (a submitter cannot forge `user.type`, GitHub itself sets
+    # it).
+    #
+    # `inputs.called == true`, never `github.event_name == 'workflow_call'` (review, blocking
+    # finding #1 — see the `called` input's own comment above for why that string never matches
+    # on the real `workflow_call` path).
     if: >
-      github.event_name == 'workflow_call' ||
+      inputs.called == true ||
       github.event_name == 'workflow_dispatch' ||
       (
         github.event_name == 'issue_comment' &&
         github.event.issue.pull_request != null &&
+        contains(github.event.issue.labels.*.name, 'user-submission') &&
         github.event.comment.user.type != 'Bot'
       )
     runs-on: ubuntu-latest
@@ -156,8 +178,11 @@ jobs:
     # join the SAME shared group `submission-process.yml`'s own `process` job uses, held for this
     # job's whole duration so the daily-cost ledger is never raced.
     concurrency:
+      # `inputs.called == true` (never a check against `github.event_name` -- see the job `if:`
+      # above and the `called` input's own comment for why that never matches the real
+      # `workflow_call` path; this branch was equally dead code before this fix).
       group: >-
-        ${{ github.event_name == 'workflow_call' && format('submission-review-{0}', inputs.pr_number) || 'user-submission' }}
+        ${{ inputs.called == true && format('submission-review-{0}', inputs.pr_number) || 'user-submission' }}
       cancel-in-progress: false
     steps:
       # --- 0. Which PR this run is about, before anything else: `inputs.pr_number` for
@@ -371,12 +396,21 @@ jobs:
           gh pr list --search "label:user-submission updated:>=$SINCE" --state all \
             --json number,updatedAt,closedAt,labels,comments --limit 200 > "$RUNNER_TEMP/ledger-prs.json"
 
+      # `BILLED_STEPS` (review, blocking finding #4): a `workflow_call`/`workflow_dispatch` run
+      # only ever reaches ONE billed step below ("Run the independent review" — `workflow_call`
+      # reviews a submission that was just freshly drafted, so there is no preceding revise to
+      # re-run; `workflow_dispatch`'s own "Run process-submission --revise" step is gated
+      # `github.event_name == 'issue_comment'` and never fires either), while an `issue_comment`
+      # run reaches BOTH ("Run process-submission --revise" then "Run the independent review"),
+      # each capped at `PER_RUN_CAP_USD` independently. Reserving only one cap's worth for an
+      # `issue_comment` run would let it spend up to TWICE what this check accounted for.
       - name: Check the daily cost cap
         id: daily_cap
         if: success() && steps.ledger_fetch.outcome == 'success'
         env:
           PER_RUN_CAP_USD: ${{ steps.cost.outputs.max_cost_usd }}
           DAILY_CAP_USD: ${{ steps.daily_cost.outputs.daily_max_cost_usd }}
+          BILLED_STEPS: ${{ github.event_name == 'issue_comment' && '2' || '1' }}
         run: |
           node --experimental-strip-types --input-type=module -e "
             import { readFileSync } from 'node:fs';
@@ -388,8 +422,9 @@ jobs:
 
             const spentUsd = sumRecentCost([...issues, ...prs], now);
             const perRunCapUsd = Number(process.env.PER_RUN_CAP_USD);
+            const billedSteps = Number(process.env.BILLED_STEPS);
             const dailyCapUsd = Number(process.env.DAILY_CAP_USD);
-            const budgetExceeded = exceedsDailyCap(spentUsd, perRunCapUsd, dailyCapUsd);
+            const budgetExceeded = exceedsDailyCap(spentUsd, perRunCapUsd * billedSteps, dailyCapUsd);
 
             console.log('exceeded=' + budgetExceeded);
             console.log('spent_usd=' + spentUsd.toFixed(4));
@@ -822,6 +857,16 @@ jobs:
       # crash, a timeout) -- never merges, never closes the PR or the issue, posts on the LINKED
       # ISSUE (not just the PR, which already got the review comment above). Plain `github.token`:
       # `issues: write` already covers this, no elevated permission needed.
+      #
+      # ACCEPTED GAP (review on this bead's PR, non-blocking note #1): this step is itself gated
+      # on `steps.gate2.outputs.proceed == 'true'`, so a TRANSIENT failure before `gate2` ever ran
+      # -- the PR-validation `gh pr view`, the ledger fetch, either cap-check step, or checkout/
+      # install itself -- ends the job red with no `needs-human-review` label and no comment to
+      # anyone (the submitter, a maintainer watching labels). This is the same residual risk every
+      # early-exit-before-the-real-gate step in this repo's billed workflows carries (nothing
+      # distinguishes "transient infra hiccup" from "deliberate refusal" that early); it is not
+      # fixed here. A maintainer who notices a red run on this workflow should treat it the same
+      # as a `needs-human-review` escalation.
       - name: Escalate
         if: >
           steps.gate2.outputs.proceed == 'true' && steps.pr.outcome == 'success' &&

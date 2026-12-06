@@ -640,17 +640,23 @@ async function runPromiseFlow(
   //     same id — so an UNCHANGED re-run would never actually report `no_change` (it would draft
   //     a second, genuinely new file every time, forever).
   // Both are fixed the same way: drop the PR's own record from both sets before drafting, so the
-  // rest of this flow (the drafter, its duplicate-quote guard, its id-collision guard) re-derives
-  // the candidate exactly as if this were the first time — mirrors `runEvidenceFlow`'s own
-  // "already present" exclusion for the PR's own existing evidence entries. Safe to identify that
-  // record by quote match alone (not a known id): round 1 already passed this same duplicate
-  // check against every OTHER existing promise before it was ever written, so the only way a
-  // match exists now is the record this PR itself created — never a different submission's own
-  // promise (that would have already blocked round 1 from drafting this quote in the first
-  // place). If the drafted title is unchanged, `deriveDraftId` then re-derives the SAME id (its
-  // own slug, no longer "taken" by itself) and the write is a true no-op; if the title changed,
-  // it derives a genuinely new id/file, correctly reported as `revised` (see
-  // `./process-submission.ts`'s own `git status --porcelain` fix for that detection).
+  // rest of this flow (the drafter, its duplicate-quote guard) re-derives the candidate exactly
+  // as if this were the first time — mirrors `runEvidenceFlow`'s own "already present" exclusion
+  // for the PR's own existing evidence entries. Safe to identify that record by quote match alone
+  // (not a known id): round 1 already passed this same duplicate check against every OTHER
+  // existing promise before it was ever written, so the only way a match exists now is the
+  // record this PR itself created — never a different submission's own promise (that would have
+  // already blocked round 1 from drafting this quote in the first place).
+  //
+  // Review on PR #370 blocking finding #2: excluding the self-record from `existingIds` alone is
+  // NOT enough — once it is no longer "taken", a title-changing revise would have `deriveDraftId`
+  // mint a genuinely NEW id/file while nothing deleted the original, leaving two promise files
+  // for the same quote in the PR. `selfRecord.id` is therefore threaded through as
+  // `draftNewPromise`'s `reuseId` below, so the redraft REUSES the original record's own id (and
+  // therefore its own file path) verbatim, whatever the (possibly changed) title would otherwise
+  // slugify to. An unchanged redraft reports `no_change` (same id, same content); a changed one
+  // reports `revised` (same id, different content) — see `./process-submission.ts`'s own
+  // `git status --porcelain` fix for that detection — but either way there is exactly one file.
   const revise = input.prComment !== undefined;
   const submittedQuoteNorm = normalizeText(submission.quote);
   const selfRecord = revise
@@ -688,8 +694,20 @@ async function runPromiseFlow(
         })),
         rejectedCandidates,
         existingIds,
-        verdictDate: deps.today,
+        // Review on PR #370, non-blocking note #2: on a revise, reuse the ORIGINAL record's own
+        // `verdict.date` rather than `deps.today` -- without this, an otherwise-UNCHANGED revise
+        // run on a LATER calendar day than round 1 would still touch this one field, making
+        // `./process-submission.ts`'s own `git status --porcelain` diff see a change and report
+        // `revised` instead of `no_change`, even though nothing substantive changed. The verdict
+        // stays `unassessed` either way, so its `date` only ever means "when this (empty)
+        // verdict was first set" -- preserving it on a revise is the more correct reading, not
+        // just a workaround.
+        verdictDate: selfRecord?.record.verdict.date ?? deps.today,
         prComment: input.prComment,
+        // Review on PR #370 blocking finding #2: reuse the PR's own existing record's id so a
+        // title-changing revise overwrites the SAME file rather than leaving two promise files
+        // for the same quote (one from round 1, one from this revise) in the diff.
+        reuseId: selfRecord?.id,
       },
       { judge: deps.promiseDrafterJudge, systemPrompt, estimateCostUsd, budget: deps.budget },
     );

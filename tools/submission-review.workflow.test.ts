@@ -71,8 +71,280 @@ function reviewJobConcurrencyBlock(): string {
   return match![0];
 }
 
+// ---------------------------------------------------------------------------------------------
+// A tiny GitHub Actions expression evaluator (review on this bead's PR, round 3, blocking
+// finding #1): the earlier version of this test file only string-matched the YAML for
+// `github.event_name == 'workflow_call'`, which is exactly the broken condition it was meant to
+// catch -- a string match can assert that a wrong-but-plausible-looking substring exists without
+// ever proving what the expression actually EVALUATES TO for a given trigger. This evaluator
+// supports just the grammar this workflow's `if:`/`concurrency:` expressions actually use:
+// dotted/`*`-wildcard property paths, string/boolean/null literals, `==`/`!=`, `&&`/`||`,
+// parentheses, and the `contains`/`format` built-ins -- enough to actually simulate the
+// workflow_call / issue_comment / workflow_dispatch trigger shapes below.
+type GhCtx = Record<string, unknown>;
+
+function ghToBool(v: unknown): boolean {
+  if (v === null || v === undefined) return false;
+  if (typeof v === 'boolean') return v;
+  if (typeof v === 'number') return v !== 0 && !Number.isNaN(v);
+  if (typeof v === 'string') return v.length > 0;
+  return true;
+}
+
+function ghEquals(a: unknown, b: unknown): boolean {
+  if (typeof a === 'boolean' || typeof b === 'boolean') return ghToBool(a) === ghToBool(b);
+  if (a === null || b === null) return a === b;
+  return a === b;
+}
+
+function ghResolvePathSegs(obj: unknown, segs: readonly string[]): unknown {
+  let cur = obj;
+  for (const seg of segs) {
+    if (cur === null || cur === undefined) return null;
+    cur = (cur as Record<string, unknown>)[seg];
+  }
+  return cur === undefined ? null : cur;
+}
+
+function ghResolvePath(ctx: GhCtx, path: string): unknown {
+  const segs = path.split('.');
+  let cur: unknown = ctx;
+  for (let idx = 0; idx < segs.length; idx++) {
+    const seg = segs[idx]!;
+    if (cur === null || cur === undefined) return null;
+    if (seg === '*') {
+      if (!Array.isArray(cur)) return null;
+      const rest = segs.slice(idx + 1);
+      return cur.map((item) => ghResolvePathSegs(item, rest));
+    }
+    cur = (cur as Record<string, unknown>)[seg];
+  }
+  return cur === undefined ? null : cur;
+}
+
+/** Evaluates a (small subset of) GitHub Actions expression against a mock context -- NOT a
+ * general-purpose implementation, just enough for this workflow's own `if:`/`concurrency:`
+ * expressions, so a test can prove what they evaluate to under a REAL trigger shape instead of
+ * string-matching the YAML. */
+function evalGhExpr(expr: string, ctx: GhCtx): unknown {
+  let i = 0;
+  const s = expr;
+  const PATH_RE = /^[A-Za-z_][A-Za-z0-9_]*(\.(\*|[A-Za-z_][A-Za-z0-9_]*))*/;
+
+  function skipWs() {
+    while (i < s.length && /\s/.test(s[i]!)) i++;
+  }
+  function peek(tok: string): boolean {
+    skipWs();
+    return s.startsWith(tok, i);
+  }
+  function consume(tok: string) {
+    skipWs();
+    if (!s.startsWith(tok, i)) {
+      throw new Error(`ghExpr: expected "${tok}" at ${i}: ...${s.slice(i, i + 30)}`);
+    }
+    i += tok.length;
+  }
+
+  function parseString(): string {
+    consume("'");
+    const start = i;
+    while (i < s.length && s[i] !== "'") i++;
+    const out = s.slice(start, i);
+    consume("'");
+    return out;
+  }
+
+  function parsePrimary(): unknown {
+    skipWs();
+    if (peek('(')) {
+      consume('(');
+      const v = parseOr();
+      consume(')');
+      return v;
+    }
+    if (peek("'")) return parseString();
+    const m = PATH_RE.exec(s.slice(i));
+    if (!m) throw new Error(`ghExpr: unexpected token at ${i}: ...${s.slice(i, i + 30)}`);
+    const name = m[0];
+    i += name.length;
+    if (peek('(')) {
+      consume('(');
+      const args: unknown[] = [];
+      if (!peek(')')) {
+        args.push(parseOr());
+        while (peek(',')) {
+          consume(',');
+          args.push(parseOr());
+        }
+      }
+      consume(')');
+      if (name === 'contains') {
+        const [haystack, needle] = args;
+        if (Array.isArray(haystack)) return haystack.includes(needle);
+        if (typeof haystack === 'string') {
+          return haystack.toLowerCase().includes(String(needle).toLowerCase());
+        }
+        return false;
+      }
+      if (name === 'format') {
+        const [template, ...rest] = args as [string, ...unknown[]];
+        return template.replace(/\{(\d+)\}/g, (_, idx) => String(rest[Number(idx)]));
+      }
+      throw new Error(`ghExpr: unknown function "${name}"`);
+    }
+    if (name === 'true') return true;
+    if (name === 'false') return false;
+    if (name === 'null') return null;
+    return ghResolvePath(ctx, name);
+  }
+
+  function parseEq(): unknown {
+    let v = parsePrimary();
+    for (;;) {
+      if (peek('==')) {
+        consume('==');
+        v = ghEquals(v, parsePrimary());
+      } else if (peek('!=')) {
+        consume('!=');
+        v = !ghEquals(v, parsePrimary());
+      } else {
+        return v;
+      }
+    }
+  }
+
+  function parseAnd(): unknown {
+    let v = parseEq();
+    while (peek('&&')) {
+      consume('&&');
+      const r = parseEq();
+      v = ghToBool(v) ? r : v;
+    }
+    return v;
+  }
+
+  function parseOr(): unknown {
+    let v = parseAnd();
+    while (peek('||')) {
+      consume('||');
+      const r = parseAnd();
+      v = ghToBool(v) ? v : r;
+    }
+    return v;
+  }
+
+  const result = parseOr();
+  skipWs();
+  if (i < s.length) throw new Error(`ghExpr: trailing input at ${i}: ...${s.slice(i, i + 30)}`);
+  return result;
+}
+
+/** The review job's own `if:` expression text (after `if: >`, before `runs-on:`). */
+function jobIfExpr(): string {
+  const reviewIdx = yaml.indexOf('\n  review:');
+  const runsOnIdx = yaml.indexOf('\n    runs-on:', reviewIdx);
+  const ifIdx = yaml.indexOf('if: >', reviewIdx);
+  expect(ifIdx, 'review job should have a folded `if: >` block').toBeGreaterThan(-1);
+  expect(ifIdx).toBeLessThan(runsOnIdx);
+  return yaml.slice(ifIdx + 'if: >'.length, runsOnIdx);
+}
+
+/** The review job's own `concurrency.group` expression, unwrapped from its `${{ ... }}`. */
+function concurrencyGroupExpr(): string {
+  const block = reviewJobConcurrencyBlock();
+  const m = /\$\{\{([\s\S]*?)\}\}/.exec(block);
+  expect(m, 'concurrency.group should be a ${{ ... }} expression').not.toBeNull();
+  return m![1]!;
+}
+
+describe("submission-review.yml job `if:`/`concurrency.group` evaluated under the three real trigger shapes (review on this bead's PR, round 3, blocking finding #1)", () => {
+  // `workflow_call`: `github.event_name` is the CALLER's own triggering event
+  // (`submission-process.yml` fires on `issues`), never the literal string `'workflow_call'` --
+  // that is exactly the bug this round's review found (the job `if:`/`concurrency.group` used to
+  // key on that string and so never matched here). `submission-process.yml`'s own `uses:` call
+  // only ever passes `pr_number`, so `called` resolves to its declared `default: true` at
+  // runtime -- GitHub substitutes a reusable workflow's input defaults before any expression in
+  // it is evaluated, so `inputs.called` really is `true` here, not absent.
+  const workflowCallCtx: GhCtx = {
+    inputs: { pr_number: '42', called: true },
+    github: { event_name: 'issues', event: {} },
+  };
+
+  function issueCommentCtx(opts: { labelled: boolean; isPr: boolean; botAuthor: boolean }): GhCtx {
+    return {
+      inputs: {},
+      github: {
+        event_name: 'issue_comment',
+        event: {
+          issue: {
+            pull_request: opts.isPr ? { url: 'https://example.invalid/pr/370' } : null,
+            labels: opts.labelled ? [{ name: 'user-submission' }] : [{ name: 'other-label' }],
+          },
+          comment: { user: { type: opts.botAuthor ? 'Bot' : 'User' } },
+        },
+      },
+    };
+  }
+
+  const workflowDispatchCtx: GhCtx = {
+    inputs: { pr_number: '42', max_cost_usd: '' },
+    github: { event_name: 'workflow_dispatch', event: {} },
+  };
+
+  describe('job `if:`', () => {
+    it('matches a real workflow_call invocation (via the default-true `called` input, not github.event_name)', () => {
+      expect(evalGhExpr(jobIfExpr(), workflowCallCtx)).toBe(true);
+    });
+
+    it('matches workflow_dispatch', () => {
+      expect(evalGhExpr(jobIfExpr(), workflowDispatchCtx)).toBe(true);
+    });
+
+    it('matches a non-bot comment on a labelled user-submission PR', () => {
+      expect(
+        evalGhExpr(jobIfExpr(), issueCommentCtx({ labelled: true, isPr: true, botAuthor: false })),
+      ).toBe(true);
+    });
+
+    it('rejects a comment on a PR NOT labelled user-submission (blocking finding #3 -- the missing label filter)', () => {
+      expect(
+        evalGhExpr(jobIfExpr(), issueCommentCtx({ labelled: false, isPr: true, botAuthor: false })),
+      ).toBe(false);
+    });
+
+    it('rejects a comment on a plain issue (not a PR)', () => {
+      expect(
+        evalGhExpr(jobIfExpr(), issueCommentCtx({ labelled: true, isPr: false, botAuthor: false })),
+      ).toBe(false);
+    });
+
+    it('rejects a bot-authored comment', () => {
+      expect(
+        evalGhExpr(jobIfExpr(), issueCommentCtx({ labelled: true, isPr: true, botAuthor: true })),
+      ).toBe(false);
+    });
+  });
+
+  describe('concurrency.group', () => {
+    it('resolves to the per-PR group for a real workflow_call invocation, never the shared group', () => {
+      expect(evalGhExpr(concurrencyGroupExpr(), workflowCallCtx)).toBe('submission-review-42');
+    });
+
+    it('resolves to the shared user-submission group for issue_comment and workflow_dispatch', () => {
+      expect(
+        evalGhExpr(
+          concurrencyGroupExpr(),
+          issueCommentCtx({ labelled: true, isPr: true, botAuthor: false }),
+        ),
+      ).toBe('user-submission');
+      expect(evalGhExpr(concurrencyGroupExpr(), workflowDispatchCtx)).toBe('user-submission');
+    });
+  });
+});
+
 describe('submission-review.yml', () => {
-  it('has all three triggers: workflow_call (pr_number), issue_comment created, workflow_dispatch (pr_number + max_cost_usd)', () => {
+  it('has all three triggers: workflow_call (pr_number, called), issue_comment created, workflow_dispatch (pr_number + max_cost_usd)', () => {
     const onBlock = yaml.slice(yaml.indexOf('\non:'), yaml.indexOf('\npermissions:'));
     expect(onBlock).toMatch(/workflow_call:\s*\n\s*inputs:\s*\n\s*pr_number:/);
     expect(onBlock).toMatch(/issue_comment:\s*\n\s*types:\s*\[created\]/);
@@ -80,6 +352,16 @@ describe('submission-review.yml', () => {
     const dispatchBlock = onBlock.slice(onBlock.indexOf('workflow_dispatch:'));
     expect(dispatchBlock).toMatch(/pr_number:/);
     expect(dispatchBlock).toMatch(/max_cost_usd:/);
+    // Review on this bead's PR, round 3 (blocking finding #1): `workflow_call`'s own
+    // `inputs.called` boolean, defaulting to true, is what the job `if:`/`concurrency:` keys on
+    // to tell a real `workflow_call` invocation apart from `issue_comment`/`workflow_dispatch` --
+    // `github.event_name` never reports the literal string `'workflow_call'` for a called
+    // workflow (it reports the CALLER's own triggering event instead).
+    const workflowCallBlock = onBlock.slice(
+      onBlock.indexOf('workflow_call:'),
+      onBlock.indexOf('issue_comment:'),
+    );
+    expect(workflowCallBlock).toMatch(/called:\s*\n\s*type:\s*boolean\s*\n\s*default:\s*true/);
   });
 
   it('runs on the pipeline environment (ANTHROPIC_API_KEY lives there)', () => {
@@ -96,7 +378,11 @@ describe('submission-review.yml', () => {
   it('has a job-level concurrency block on `review`: per-PR for workflow_call, the shared user-submission group otherwise (review, blocking finding #4/#5)', () => {
     const block = reviewJobConcurrencyBlock();
     expect(block).toMatch(/cancel-in-progress:\s*false/);
-    expect(block).toContain("github.event_name == 'workflow_call'");
+    // Review on this bead's PR, round 3 (blocking finding #1): `github.event_name ==
+    // 'workflow_call'` NEVER matches on the real `workflow_call` path (see the `called` input's
+    // own comment in the YAML) -- the per-PR branch keys on `inputs.called` instead.
+    expect(block).not.toContain("github.event_name == 'workflow_call'");
+    expect(block).toContain('inputs.called == true');
     expect(block).toMatch(/format\('submission-review-\{0\}',\s*inputs\.pr_number\)/);
     expect(block).toContain("|| 'user-submission'");
   });
@@ -226,6 +512,20 @@ describe('submission-review.yml', () => {
       expect(reviewRunIdx).toBeGreaterThan(dailyCapIdx);
     });
 
+    // Review on this bead's PR, round 3 (blocking finding #4): an `issue_comment`-triggered run
+    // can spend up to TWO billed steps (the `--revise` drafting pass AND the independent
+    // `review-data-pr.ts` pass), while `workflow_call`/`workflow_dispatch` only ever reach the
+    // independent review pass (the revise step's own `if:` is `github.event_name ==
+    // 'issue_comment'`). Reserving only one `PER_RUN_CAP_USD` worth regardless of trigger would
+    // let an issue_comment run spend up to twice what the daily-cap check accounted for.
+    it('reserves TWO per-run caps against the daily budget for issue_comment (both billed steps), one otherwise', () => {
+      const step = stepBlock('Check the daily cost cap');
+      expect(step).toMatch(
+        /BILLED_STEPS:\s*\$\{\{\s*github\.event_name == 'issue_comment' && '2' \|\| '1'\s*\}\}/,
+      );
+      expect(step).toContain('perRunCapUsd * billedSteps');
+    });
+
     it('posts a Swedish "budget för idag är slut" comment and refuses further spend when the daily cap is exceeded, with no model-calling step upstream', () => {
       const step = stepBlock('Post daily-budget-exceeded comment');
       expect(step).toContain("steps.daily_cap.outputs.exceeded == 'true'");
@@ -255,6 +555,18 @@ describe('submission-review.yml', () => {
       // author_association (that was the architect's recommendation, explicitly declined).
       expect(ifBlock).not.toMatch(/author_association/);
       expect(ifBlock).not.toMatch(/issue\.user\.login/);
+    });
+
+    // Review on this bead's PR, round 3 (blocking finding #3): without a label check in the
+    // job-level `if:` itself, a comment on ANY pull request -- not just an actually-labelled
+    // user-submission one -- would already enter the shared `user-submission` concurrency group
+    // below (the PR-label check inside "Validate the PR" runs too late to prevent that).
+    it('the job-level `if:` requires the user-submission label on an issue_comment trigger', () => {
+      const reviewIdx = yaml.indexOf('\n  review:');
+      const ifBlock = yaml.slice(reviewIdx, yaml.indexOf('\n    runs-on:', reviewIdx));
+      expect(ifBlock).toMatch(
+        /contains\(github\.event\.issue\.labels\.\*\.name,\s*'user-submission'\)/,
+      );
     });
 
     it('counts earlier review runs with the real ledger helper (countReviewRuns/isBotLogin), capped at vars.SUBMISSION_MAX_REVIEWS_PER_PR (fallback 3)', () => {

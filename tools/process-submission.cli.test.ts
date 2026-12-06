@@ -1,5 +1,13 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -677,7 +685,15 @@ describe('process-submission --fake', () => {
       expect(cleanStatus(dir)).toBe(before);
     });
 
-    it('promise type: a revise that genuinely drafts a new file under a new id reports "revised", not a silently-swallowed "no_change"', () => {
+    // Review on PR #370 blocking finding #2: a title-changing revise used to derive a brand-new
+    // id/filename (`deriveDraftId`, since the PR's own existing record is deliberately excluded
+    // from `existingIds` so it cannot self-reject) while nothing deleted the original round-1
+    // file -- leaving TWO promise files in the PR quoting the same source passage. The fix
+    // (`run.ts` threads `selfRecord.id` through as `draftNewPromise`'s `reuseId`) makes the
+    // redraft overwrite the SAME file under the SAME id regardless of the title change, so this
+    // test now asserts exactly that: one file, same path as round 1's own, modified (not
+    // untracked).
+    it('promise type: a title-changing revise reuses the original id/file -- exactly one promise file, reported "revised"', () => {
       const dir = initScratchRepo();
       writeManifestoSource(dir);
       const quote =
@@ -686,10 +702,15 @@ describe('process-submission --fake', () => {
       const issuePath = writeIssueFile(dir, PROMISE_BODY(quote));
       runFirstPromiseAndCommit(dir, issuePath);
 
+      const promisesDir = resolve(dir, 'src/data/2026-2030/promises');
+      const originalFiles = readdirSync(promisesDir);
+      expect(originalFiles).toHaveLength(1);
+      const originalFile = originalFiles[0]!;
+
       // Change the surrounding page text (never the submitted quote itself, which must still be
-      // locatable) so the fake drafter's title -- `pageText.slice(0, 60)` -- comes out different,
-      // which in turn derives a different id/filename (`deriveDraftId`) -- a brand-new, UNTRACKED
-      // file next to the PR's own existing one, exactly the shape of the masking bug.
+      // locatable) so the fake drafter's title -- `pageText.slice(0, 60)` -- comes out different.
+      // Before the fix this derived a different id/filename (`deriveDraftId`); now the id is
+      // reused verbatim, so only the content of the SAME file changes.
       writeFixtures(dir, {
         sourcePages: {
           'valmanifest-2026-c': [`En uppdaterad formulering som ändrar rubriken helt. ${quote}`],
@@ -712,11 +733,15 @@ describe('process-submission --fake', () => {
       const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
       expect(outcome.action).toBe('revised');
       expect(outcome.files).toHaveLength(1);
-      expect(outcome.files[0]).toMatch(/^src\/data\/2026-2030\/promises\/.*\.json$/);
-      // The new file is genuinely untracked (a different filename than round 1's own commit) --
-      // `git diff --name-only` alone would NOT show it (that was the masking bug); `git status
-      // --porcelain` is what this tool now uses to decide `revised` vs `no_change`.
-      expect(git(dir, 'status', '--porcelain', '--', outcome.files[0])).toMatch(/^\?\? /);
+      expect(outcome.files[0]).toBe(`src/data/2026-2030/promises/${originalFile}`);
+
+      // Exactly one promise file on disk -- never two.
+      const filesAfter = readdirSync(promisesDir);
+      expect(filesAfter).toEqual([originalFile]);
+
+      // The SAME file was modified in place, not left untracked alongside a new one -- `git
+      // status --porcelain` reports a tracked modification (`"M "`/`" M "`), never `"?? "`.
+      expect(git(dir, 'status', '--porcelain', '--', outcome.files[0])).toMatch(/^.?M /);
     });
   });
 
