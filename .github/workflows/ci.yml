@@ -39,7 +39,7 @@ jobs:
         # YAML/schema validity (the class of bug this step exists to catch -- confirmed that
         # disabling shellcheck still catches the `environment:` -on-a-reusable-workflow-call
         # error this step was added for). Fixing those shell-style findings is out of scope here;
-        # file a follow-up if shellcheck coverage is wanted later.
+        # follow-up filed as hemsida-pgbw if shellcheck coverage is wanted later.
         run: /tmp/actionlint -color -shellcheck=
 
       - name: Setup pnpm

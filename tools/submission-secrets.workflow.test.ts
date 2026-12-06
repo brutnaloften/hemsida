@@ -127,14 +127,34 @@ function stepBlocks(yaml: string): string[] {
   });
 }
 
-/** `yaml` with every comment-only line removed -- used where a literal pattern (e.g. `secrets:
- * inherit`) must only ever match real YAML, never this file's own prose explaining why a pattern
- * is forbidden (which would otherwise flag ITSELF as a violation). */
+/** Strips a trailing `# ...` comment from one raw line, outside of any quoted string, so a
+ * decoy comment appended to an unrelated code line (review round 5, blocking #2: e.g.
+ * `uses: actions/checkout@abc # ...persist-credentials: false... `) cannot make that line's
+ * text contain a literal string it does not actually assign. A line that starts with `#` (after
+ * leading whitespace) is reduced to an empty string, same as before. `#` characters inside a
+ * single- or double-quoted string are never treated as a comment start. */
+function stripTrailingComment(raw: string): string {
+  let inSingle = false;
+  let inDouble = false;
+  for (let i = 0; i < raw.length; i++) {
+    const c = raw[i]!;
+    if (c === "'" && !inDouble) inSingle = !inSingle;
+    else if (c === '"' && !inSingle) inDouble = !inDouble;
+    else if (c === '#' && !inSingle && !inDouble) {
+      if (i === 0 || /\s/.test(raw[i - 1]!)) {
+        return raw.slice(0, i).replace(/\s+$/, '');
+      }
+    }
+  }
+  return raw;
+}
+
+/** `yaml` with every comment -- whole-line or trailing -- stripped out, used where a literal
+ * pattern (e.g. `secrets: inherit`, `persist-credentials: false`) must only ever match real
+ * YAML, never this file's own prose explaining why a pattern is forbidden, nor a decoy comment
+ * appended after unrelated real YAML on the same line (review round 5, blocking #2). */
 function codeOnly(yaml: string): string {
-  return toLines(yaml)
-    .filter((l) => !l.isComment)
-    .map((l) => l.raw)
-    .join('\n');
+  return yaml.split('\n').map(stripTrailingComment).join('\n');
 }
 
 function stepName(block: string): string {
@@ -176,6 +196,11 @@ const TOJSON_SECRETS_RE = /toJSON\(\s*secrets\s*\)/;
 // way `$GITHUB_ENV` values are, so a text-grep over the step body can only ever approximate "did
 // this leak the secret" either way.
 const GITHUB_ENV_WRITE_RE = /\$GITHUB_ENV\b|\$\{GITHUB_ENV\}/;
+// Matches ONLY a real `persist-credentials: false` key assignment on its own line (optionally
+// followed by an end-of-line comment, which codeOnly() would have already stripped anyway) --
+// never a decoy occurrence of that literal text trailing an unrelated key on the same line, e.g.
+// `uses: actions/checkout@abc # ...persist-credentials: false...` (review round 5, blocking #2).
+const PERSIST_CREDENTIALS_FALSE_RE = /^\s*persist-credentials:\s*['"]?false['"]?\s*(#.*)?$/m;
 
 interface StepSecretProfile {
   name: string;
@@ -223,14 +248,16 @@ function topLevelEnvBlockBodies(yaml: string): string[] {
     // (blocking finding #3(b)): the pre-fix regex required the WHOLE mapping, open and close
     // brace alike, on one line, so a flow mapping that wraps across lines (legal YAML) was
     // missed entirely.
+    //
+    // The first fix for that (scan forward line by line until a line CONTAINS a `}` character)
+    // was itself wrong (review round 5, blocking #1): every `${{ ... }}` expression also
+    // contains a `}` character, so a non-secret expression line placed BEFORE the real
+    // secret-holding line (e.g. `SHA: "${{ github.sha }}"`) made the scan stop there and never
+    // see the secret line at all. Capturing the block by INDENTATION instead -- the same
+    // `blockBody` helper used for the block-style `env:` case above -- is immune to how many `}`
+    // characters appear on intermediate lines, because it never looks for one.
     if (/^env:\s*\{/.test(l.text)) {
-      let text = l.text;
-      let j = i;
-      while (!text.includes('}') && j + 1 < lines.length) {
-        j++;
-        text += '\n' + lines[j]!.raw;
-      }
-      bodies.push(text);
+      bodies.push(l.text + '\n' + blockBody(lines, i).body);
     }
   }
   return bodies;
@@ -308,7 +335,7 @@ describe('submission workflows: cross-cutting secret isolation (epic design S-11
           // YAML key -- confirmed on review by doing exactly that and watching the suite still
           // pass. Stripping comments first means only a real, uncommented key-value pair counts.
           expect(
-            /persist-credentials: false/.test(codeOnly(block)),
+            PERSIST_CREDENTIALS_FALSE_RE.test(codeOnly(block)),
             `${file}: checkout step "${stepName(block)}" does not set persist-credentials: ` +
               'false -- the default persists a git-shaped token to disk for the rest of the ' +
               'job, in reach of any later step even if that step never means to touch git ' +
@@ -557,7 +584,7 @@ jobs:
 `;
       const blocks = stepBlocks(yaml);
       const checkout = blocks.find((b) => /uses: actions\/checkout@/.test(b))!;
-      expect(/persist-credentials: false/.test(checkout)).toBe(false);
+      expect(PERSIST_CREDENTIALS_FALSE_RE.test(checkout)).toBe(false);
     });
 
     it('a step starting with `- uses:` (no name:) is recognised as its own step boundary', () => {
@@ -606,7 +633,31 @@ jobs:
 `;
       const blocks = stepBlocks(yaml);
       const checkout = blocks.find((b) => /uses: actions\/checkout@/.test(b))!;
-      expect(/persist-credentials: false/.test(codeOnly(checkout))).toBe(false);
+      expect(PERSIST_CREDENTIALS_FALSE_RE.test(codeOnly(checkout))).toBe(false);
+    });
+
+    it('a trailing decoy comment on an unrelated line does not fool the check, and the real setting being absent is correctly caught (review round 5, blocking #2)', () => {
+      // The round-5 reviewer's own reproduction, via mutation testing: codeOnly() stripped only
+      // whole-comment LINES, so a comment trailing the END of an unrelated code line (here, the
+      // `uses:` line itself) survived unchanged and still contained the literal substring
+      // "persist-credentials: false" -- which a plain substring search (the round-3 fix) matched
+      // anyway, even though the REAL setting is absent from this step entirely. Both the
+      // trailing-comment strip in codeOnly() and the anchored, own-line regex must agree this is
+      // a violation.
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@abc # v4, persist-credentials: false below
+        with:
+          fetch-depth: 0
+`;
+      const blocks = stepBlocks(yaml);
+      const checkout = blocks.find((b) => /uses: actions\/checkout@/.test(b))!;
+      expect(PERSIST_CREDENTIALS_FALSE_RE.test(codeOnly(checkout))).toBe(false);
     });
 
     it('env: with a trailing comment on the same line is still recognised as a block key (review round 3, blocking #3a)', () => {
@@ -632,6 +683,31 @@ jobs:
   j:
     runs-on: ubuntu-latest
     env: {
+      ANTHROPIC_API_KEY: "\${{ secrets.ANTHROPIC_API_KEY }}",
+    }
+    steps:
+      - name: noop
+        run: echo hi
+`;
+      const bodies = topLevelEnvBlockBodies(yaml);
+      expect(bodies.some((b) => ANTHROPIC_KEY_RE.test(b))).toBe(true);
+    });
+
+    it('a flow-style env: {...} mapping is still recognised when a non-secret ${{ }} expression line comes BEFORE the secret line (review round 5, blocking #1)', () => {
+      // The round-3 fix for the multi-line flow mapping (above) scanned forward line by line
+      // and stopped at the FIRST line containing a `}` character -- but every GitHub Actions
+      // `${{ ... }}` expression ALSO contains a `}` character. The round-3 regression test above
+      // only happened to pass because its secret line was coincidentally the first line
+      // containing `}` in that fixture. Here, a non-secret `${{ github.sha }}` expression line
+      // is placed first, so the old scan would have stopped there and never seen the real
+      // secret line at all -- confirmed via mutation testing on review.
+      const yaml = `name: x
+on: push
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env: {
+      SHA: "\${{ github.sha }}",
       ANTHROPIC_API_KEY: "\${{ secrets.ANTHROPIC_API_KEY }}",
     }
     steps:
