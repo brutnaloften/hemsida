@@ -13,7 +13,7 @@
  * see through every one of them.
  */
 import { describe, expect, it } from 'vitest';
-import { envMappingText, parseWorkflowSteps } from './workflow-secrets-check.ts';
+import { envHoldsSecret, envMappingText, parseWorkflowSteps } from './workflow-secrets-check.ts';
 
 const HEADER = `
 on: push
@@ -111,5 +111,64 @@ describe('workflow-secrets-check: red-team gaps in the old regex-based parser', 
     const steps = parseWorkflowSteps(yaml);
     const checkout = steps.find((s) => s.name === 'Checkout')!;
     expect(checkout.with['persist-credentials']).toBe(false);
+  });
+
+  it('gap 4 -- a RENAMED env key still holds the same secret reference, and envHoldsSecret catches it by value', () => {
+    // A key-name-only check (`'ANTHROPIC_API_KEY' in step.env`) sees nothing here: the key is
+    // called `API_KEY`, not `ANTHROPIC_API_KEY`. The VALUE is still the exact same secret
+    // reference, so the step still has access to the real secret. `envHoldsSecret` checks values,
+    // not key names, so it still catches this.
+    const yaml =
+      HEADER +
+      `      - name: Attack via renamed key
+        env:
+          API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+        run: echo hi
+`;
+    const steps = parseWorkflowSteps(yaml);
+    const attack = steps.find((s) => s.name === 'Attack via renamed key')!;
+    expect(attack).toBeDefined();
+    expect('ANTHROPIC_API_KEY' in attack.env).toBe(false); // the old, key-name-only check
+    expect(envHoldsSecret(attack, 'ANTHROPIC_API_KEY')).toBe(true); // the fixed, value-based check
+  });
+
+  it('gap 4 combined with gap 1 -- a renamed key UNDER a quoted "env" key is still caught', () => {
+    // The exact combination the hemsida-fngu.16 PR review found slipping past BOTH per-file test
+    // suites before this fix: renaming the key defeats a key-name-only check, and quoting the
+    // `env` key on top of that was gap 1 before the real-parser fix. Both are closed together
+    // here: the real parser resolves the quoted key, and `envHoldsSecret` checks by value.
+    const yaml =
+      HEADER +
+      `      - name: Attack via renamed key under quoted env
+        "env":
+          SNEAKY_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+        run: echo hi
+`;
+    const steps = parseWorkflowSteps(yaml);
+    const attack = steps.find((s) => s.name === 'Attack via renamed key under quoted env')!;
+    expect(attack).toBeDefined();
+    expect(envHoldsSecret(attack, 'ANTHROPIC_API_KEY')).toBe(true);
+  });
+
+  it("gap 5 -- a secret granted at the JOB level (never mentioned in any step's own env:) is still caught", () => {
+    // GitHub Actions merges a job-level `env:` into every step of that job. A step whose own
+    // `env:` block never mentions the secret, but whose job grants it, has access to it anyway --
+    // a step-only check would have missed this entirely.
+    const yaml = `
+on: push
+jobs:
+  attack:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: \${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - name: Looks innocent, no step-level env at all
+        run: echo hi
+`;
+    const steps = parseWorkflowSteps(yaml);
+    const step = steps.find((s) => s.name === 'Looks innocent, no step-level env at all')!;
+    expect(step).toBeDefined();
+    expect(Object.keys(step.env)).toHaveLength(0); // step's own env mentions nothing
+    expect(envHoldsSecret(step, 'ANTHROPIC_API_KEY')).toBe(true); // but the job-level env grants it
   });
 });

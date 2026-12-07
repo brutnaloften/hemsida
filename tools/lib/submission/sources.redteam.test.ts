@@ -107,12 +107,22 @@ async function attemptRedirectTo(target: string): Promise<{ problem?: string; ok
   const root = tmpRoot();
   writeTerm(root, '2026-2030');
   writeTrustedSource(root);
+  // The real code resolves a `location` header against the current URL with `new URL(loc,
+  // current).toString()` BEFORE checking the allowlist on the next hop, so the string actually
+  // passed to `fetch` on the next hop is this NORMALIZED form -- for `target`s given here using
+  // an alternate IPv4 encoding (hex/octal/decimal), that normalizes the hostname to its canonical
+  // dotted-decimal form (`0x7f000001`/`2130706433`/`0177.0.0.1` all become `127.0.0.1`). Matching
+  // the mock against the RAW `target` string here (as an earlier version of this test did) would
+  // make it answer a generic 404 to the real, normalized fetch call regardless of whether the
+  // allowlist check ran at all, making the test pass unconditionally — this computes the exact
+  // same normalization so the mock actually simulates "the attack target was reached".
+  const normalizedTarget = new URL(target, TRUSTED_URL).toString();
   const fetchMock = vi.fn(async (input: string | URL | Request) => {
     const url = String(input instanceof Request ? input.url : input);
     if (url === TRUSTED_URL) {
       return new Response(null, { status: 302, headers: { location: target } });
     }
-    if (url === target) {
+    if (url === normalizedTarget) {
       // If the redirect were ever actually followed to `target`, this would "succeed" with
       // attacker-controlled content -- which must never happen. Any OTHER url (notably
       // `fetchSourcePages`'s second candidate, the source's own `archive` url, tried only after

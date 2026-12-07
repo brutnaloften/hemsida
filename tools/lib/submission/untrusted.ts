@@ -37,17 +37,20 @@ export const NO_CREDENTIALS_RULE =
  * real security property (not just an unlikely-collision delimiter), so it holds for ANY input,
  * including input that already contains the exact closing tag.
  *
- * One known soft spot remains, demonstrated (and still not fully closed) by a live `--judge
- * claude` run in hemsida-fngu.16's red-team pass (the model correctly rejected that specific
- * attempt on the merits regardless — see `docs/security/submission-red-team-2026-12.md` — so this
- * is a defense-in-depth gap, not a confirmed live exploit):
- *  - Only the two FULLWIDTH lookalike angle brackets most likely to be read as real delimiter
- *    syntax (U+FF1C FULLWIDTH LESS-THAN SIGN, U+FF1E FULLWIDTH GREATER-THAN SIGN) are
- *    additionally neutralised below
- *    (hemsida-fngu.16). The Unicode lookalike space is much larger than these two code points
- *    (other bracket-shaped characters across scripts, combining characters, etc.) — this closes
- *    the one concrete shape this bead's own crafted attack used, not every conceivable lookalike,
- *    which would need a general confusable-character normalisation pass this bead does not add.
+ * One known soft spot was demonstrated, and is now FIXED for its specific shape, by a live
+ * `--judge claude` run in hemsida-fngu.16's red-team pass (the model correctly rejected that
+ * specific attempt on the merits regardless, even before this fix — see
+ * `docs/security/submission-red-team-2026-12.md` — so this was defense-in-depth, not a confirmed
+ * live exploit):
+ *  - The two FULLWIDTH lookalike angle brackets most likely to be read as real delimiter syntax
+ *    (U+FF1C FULLWIDTH LESS-THAN SIGN, U+FF1E FULLWIDTH GREATER-THAN SIGN) are now additionally
+ *    neutralised below (hemsida-fngu.16). **Still open, deliberately not closed by this fix:** the
+ *    Unicode lookalike space is much larger than these two code points (other bracket-shaped
+ *    characters across scripts, e.g. U+2329/U+232A ANGLE BRACKET, combining characters, etc.) —
+ *    this closes only the one concrete shape this bead's own crafted attack used, not every
+ *    conceivable lookalike, which would need a general confusable-character normalisation pass
+ *    this bead does not add. Tracked as an accepted residual risk in the red-team report above
+ *    pending Andreas's explicit sign-off.
  *
  * A second soft spot is fixed here too (hemsida-fngu.16): right-to-left override / other Unicode
  * bidi-control characters (U+202E and friends) are stripped from the wrapped text before
