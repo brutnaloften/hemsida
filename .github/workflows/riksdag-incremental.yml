@@ -212,6 +212,33 @@ jobs:
             tools/out/sfs-store
           key: riksdag-incremental-${{ inputs.term || '2026-2030' }}-${{ github.run_id }}-${{ github.run_attempt }}
 
+      # hemsida-xkzc: shares this run's new score-cache entries with everyone else (CI and local), not
+      # just the next CI run (the actions/cache pair above). See docs/cache-sharing.md and
+      # docs/riksdag-linking.md ("Why the cache already has that work") for the full rationale. Runs
+      # AFTER "Save recovery caches" above (not before it) and has its own short timeout-minutes, so a
+      # slow/stuck publish can never eat into the job's 100-minute budget before that more important
+      # step runs. Skipped on a dry run (`!inputs.dry_run`): a dry-run pipeline step still exits 0, but
+      # must never cause a real network call or a real published Release — see the dry-run contract
+      # near the top of this file. `continue-on-error: true` plus the explicit swallow below mean this
+      # auxiliary step can never fail the `run` job (and so can never block the `review` job, which only
+      # runs when `run` succeeds); only the two specific, expected no-op messages are swallowed, any
+      # other failure (gh auth, network, a corrupt remote manifest) still shows as a visible,
+      # non-blocking step failure.
+      - name: Publish score-cache delta
+        if: steps.pipeline.outcome == 'success' && !inputs.dry_run
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
+        run: |
+          set +e
+          output=$(node --experimental-strip-types tools/cache-archive.ts pack score-cache --delta --publish 2>&1)
+          code=$?
+          echo "$output"
+          if [ $code -ne 0 ] && ! echo "$output" | grep -qE "nothing new since|has no \.json files"; then
+            exit $code
+          fi
+
   # hemsida-bss6.6: review, revert indefensible promotions, run the quality gates and merge (or
   # escalate) the PR this run just opened — only when one WAS opened (`run.outputs.pr_number` is
   # empty when this run found nothing to open a PR for at all, e.g. a dry run or an already-open PR).
