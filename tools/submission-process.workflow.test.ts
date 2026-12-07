@@ -2,6 +2,11 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import {
+  envHoldsSecret,
+  envMappingText,
+  parseWorkflowSteps,
+} from './lib/workflow-secrets-check.ts';
 
 // The workflow YAML itself (hemsida-fngu.10), same style as submission-intake.workflow.test.ts /
 // riksdag-review.workflow.test.ts: the bead's acceptance criteria require specific properties of
@@ -366,6 +371,43 @@ describe('submission-process.yml', () => {
 
     it('the PR-opening step env mapping has no ANTHROPIC_API_KEY', () => {
       expect(stepEnvMapping(stepBlock('Open the PR'))).not.toContain('ANTHROPIC_API_KEY');
+    });
+  });
+
+  // --- hemsida-fngu.16 red-team hardening: the same S-11 invariants, re-checked with a REAL YAML
+  // parser instead of the text regexes above. `allStepBlocks`/`stepEnvMapping` above have three
+  // known gaps (quoted "env" key, flow-style/anchored/tagged env mapping, persist-credentials
+  // matched outside its real with: block -- see `./lib/workflow-secrets-check.ts`'s module doc and
+  // `./lib/workflow-secrets-check.redteam.test.ts` for a demonstration against crafted YAML) that a
+  // future edit to THIS file could slip through undetected. These checks read the actual parsed
+  // `env:`/`with:` of the actual step, so none of those three gaps apply to them, regardless of
+  // which YAML form a future edit uses.
+  describe('secret isolation (epic design S-11), re-checked with a real YAML parser', () => {
+    it('ANTHROPIC_API_KEY appears in exactly one step across the whole workflow: "Run process-submission"', () => {
+      // Checked by VALUE (`envHoldsSecret`), not by the literal env key name: a step that renamed
+      // the key but still threaded `${{ secrets.ANTHROPIC_API_KEY }}` as its value would otherwise
+      // slip past a key-name-only check (hemsida-fngu.16 PR review, blocking finding #3).
+      const steps = parseWorkflowSteps(yaml);
+      const withKey = steps.filter((s) => envHoldsSecret(s, 'ANTHROPIC_API_KEY'));
+      expect(withKey.map((s) => s.name)).toEqual(['Run process-submission']);
+    });
+
+    it('no single step env mapping contains both an Anthropic-key-shaped secret and a git-token-shaped one', () => {
+      const GIT_TOKEN_RE = /RIKSDAG_PR_TOKEN|GH_TOKEN|github\.token/;
+      for (const step of parseWorkflowSteps(yaml)) {
+        const hasAnthropic = envHoldsSecret(step, 'ANTHROPIC_API_KEY');
+        const hasGitToken =
+          Object.keys(step.env).some((k) => GIT_TOKEN_RE.test(k)) ||
+          GIT_TOKEN_RE.test(envMappingText(step));
+        expect(hasAnthropic && hasGitToken, `step "${step.name}"`).toBe(false);
+      }
+    });
+
+    it("the Checkout step's real with: block sets persist-credentials: false (strict boolean)", () => {
+      const checkout = parseWorkflowSteps(yaml).find((s) => s.name === 'Checkout');
+      expect(checkout).toBeDefined();
+      expect(checkout!.with['persist-credentials']).toBe(false);
+      expect(checkout!.with['token']).toBeUndefined();
     });
   });
 });
