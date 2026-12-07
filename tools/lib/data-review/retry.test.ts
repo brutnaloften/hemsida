@@ -532,8 +532,10 @@ describe('runRetries budget', () => {
     const b = singleDocPreparedItem('b', 'src/data/2026-2030/promises/b.json');
     // Enough for file a's one relabel+reasoning+review attempt, nowhere near enough for a second
     // file's attempt on top of it (each attempt's pre-send estimate is dominated by the review/
-    // relabel API max-output-token allowances, well over $0.08 on its own).
-    const budget = createBudget(0.1);
+    // relabel API max-output-token allowances, well over $0.08 on its own -- bumped from $0.1 on
+    // hemsida-u73m, which lengthened the review system prompt's checklist enough to push a single
+    // file's own pre-send estimate past the old constant and make file a itself revert).
+    const budget = createBudget(0.15);
     const results = await runRetries(
       baseRunOpts({
         items: [a.item, b.item],

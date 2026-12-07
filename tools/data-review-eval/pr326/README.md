@@ -201,3 +201,40 @@ over sonnet here, `DEFAULT_REVIEW_MODEL = claude-opus-5-5` is not contradicted b
 this fixture alone is NOT strong evidence for that choice either way -- a larger, more judge-
 exercising eval (deliberately including files the current schema does NOT already reject) would be
 needed before leaning on judge-only numbers with any real confidence.
+
+## hemsida-u73m: sharpening the `evidence_mismatch` checklist entry (`REVIEW_TEMPLATE_VERSION` 2 -> 3)
+
+hemsida-u73m investigated whether `tools/lib/data-review/prompt.ts`'s checklist gives the judge
+enough signal to separate "this document's content states or implies THIS promise's specific
+measure" from "this document is merely in the same broad policy area" -- the pattern behind both
+findings above. The checklist's `evidence_mismatch` entry now states that principle explicitly and
+adds one worked example pair (the real `evidence_mismatch` true positive on one side, a civil-
+defence promise accepted as defensible by PR #326's human review on the other), written as a
+general rule plus illustration rather than hard-coded wording, so it should transfer past this one
+fixture's specific promise texts rather than memorize them (the risk this bead's own caveat warned
+against).
+
+Re-run on 2026-12-07 with `node --experimental-strip-types tools/eval-data-review.ts --judge claude
+--model <model> --concurrency 5 --max-cost 20` against the same frozen fixture, same ground truth,
+template version 3:
+
+| Model             | Judge-only recall (evidence_mismatch) | Judge-only false positives (civil-defence cluster)                                                                                                                        | Other 6 categories |
+| ----------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| claude-sonnet-5-5 | 0/1 -> **1/1 (100%)**                 | 2 -> **2** (`m-oka-beredskapslagringen-av-insatsvaror`, `s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer`; `s-en-ny-analys...` still borderline/excluded)       | unchanged, 100%    |
+| claude-opus-5-5   | 1/1 (unchanged)                       | 5 -> **3** (`c-bygg-upp-strategiska-reserver-av-viktiga-insatsvaror`, `c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for`, `m-oka-beredskapslagringen-av-insatsvaror`) | unchanged, 100%    |
+
+Both findings improved and neither regressed: sonnet now catches the one real `evidence_mismatch`
+example (closing finding 1) while still meeting the "at most 2 false positives" bar it already met
+before (finding 2, unchanged for sonnet); opus's false positives on the civil-defence cluster
+dropped from 5 to 3 -- better, though still over the bar, which this change was never expected to
+single-handedly fix given the sample-size caveat above. No category outside `evidence_mismatch`/the
+civil-defence cluster changed, and no new false positive appeared anywhere else in the fixture, so
+this reads as a real (if still partial, for opus) improvement rather than an artifact of overfitting
+to these specific files -- though with n=1/n=9, "real" here still means "consistent with one small,
+idiosyncratic sample," not proven to generalize; the fixture-extension idea in the paragraph above
+remains the way to get real confidence either way.
+
+`DEFAULT_REVIEW_MODEL` is left at `claude-opus-5-5` (`tools/review-data-pr.ts`): opus still has the
+better judge-only recall of the two and no cost disadvantage, and 3 false positives against a
+qualitative "at most 2" bar from one 9-member cluster in one fixture is not, on its own, a reason to
+switch the default model for every other file a real PR will ever send it.

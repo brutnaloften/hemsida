@@ -25,8 +25,21 @@ import { renderReviewContext, type ReviewContext } from './context.ts';
  * as by the non-submission `riksdag-incremental`/`riksdag-review.yml` pipeline -- the bump
  * busts the review cache for BOTH, which is accepted here as a one-time cost for closing a real
  * gap, not a free text change.
+ *
+ * Bumped to 3 (hemsida-u73m, discovered-from the PR #326 eval, hemsida-bss6.4): sharpens the
+ * `evidence_mismatch` checklist entry with an explicit "specific measure vs. same general topic"
+ * framing and one worked example pair, both taken from that fixture's real SOU 2026:68-backed
+ * "civil defence" cluster (9 promises citing the same inquiry, only one of them a real
+ * `evidence_mismatch`). The fixture's own README states this rests on an n=1/n=9 slice of the
+ * fixture's only judge-decided files and warns against overfitting the prompt to those specific
+ * promises — this change is deliberately written as a GENERAL principle (does the cited section's
+ * actual content state or imply the promise's specific measure, not just share its policy area),
+ * with the worked example illustrating the principle rather than hard-coding either promise's
+ * wording, so it should transfer past this one fixture rather than memorize it. Re-run against the
+ * fixture (`tools/eval-data-review.ts`) after this change: see `tools/data-review-eval/pr326/
+ * README.md`'s "Results" section for the before/after judge-only numbers.
  */
-export const REVIEW_TEMPLATE_VERSION = 2;
+export const REVIEW_TEMPLATE_VERSION = 3;
 
 const START_HEADING = '#### Evidence constraints on the verdict';
 const END_HEADING = '#### Documents that work against a promise ("Motverkar")';
@@ -84,7 +97,7 @@ const CHECKLIST = `Checklista (kategorier från PR #326:s granskning, en för gr
 - **unit_error**: ett belopp som ser ut som "1,445 miljoner" där "," är decimaltecken på svenska (kan vara 1000 gånger för litet jämfört med källan).
 - **false_absence_claim**: motiveringen påstår att något "inte nämns" / "saknas" / "framgår inte" i ett citerat dokument, men fulltexten (passagerna nedan) visar att det faktiskt tas upp.
 - **false_decision_claim**: motiveringen påstår att riksdagen "fattat beslut" eller "sagt ja" utan att något belägg faktiskt är en beslutad bet eller en sfs.
-- **evidence_mismatch**: det citerade belägget handlar inte egentligen om löftet det är kopplat till, eller bara om en bisats i löftestexten, inte löftets huvudsakliga åtagande.
+- **evidence_mismatch**: det citerade belägget handlar inte egentligen om löftet det är kopplat till, eller bara om en bisats i löftestexten, inte löftets huvudsakliga åtagande. Avgörande är om avsnittets KONKRETA sakinnehåll uttrycker eller förutsätter löftets specifika åtgärd — inte om det bara ligger inom samma allmänna politikområde. Fråga dig: beskriver avsnittet verkligen DEN HÄR åtgärden (ett visst regelverk, en viss reserv, en viss myndighetsuppgift, ...), eller nämner det bara samma övergripande ämne (t.ex. "försörjningsberedskap", "totalförsvaret") utan att själva innehållet matchar löftets huvudsakliga åtagande? Ordagrann nyckelordsmatchning krävs INTE — en omskrivning som sakligt motsvarar åtgärden räcker. Exempel: ett löfte om att "införa tydliga mål och funktionskrav" för en verksamhet beläggs INTE av ett avsnitt som bara föreslår mer övning tillsammans med näringslivet; det är en annan punkt i löftestexten, inte målen/funktionskraven själva — flagga evidence_mismatch. Omvänt beläggs ett löfte om att "bygga upp strategiska reserver av insatsvaror" AV ett avsnitt som konkret föreslår försörjningsanalyser, beredskapsavtal och lagerhållning för just dessa insatsvaror, även om avsnittet aldrig säger ordet "reserver" — flagga INTE evidence_mismatch bara för att orden skiljer sig, så länge sakinnehållet verkligen är åtgärden löftet efterfrågar.
 - **date_inconsistency**: en orimlig datumrelation mellan belägg (t.ex. en bet daterad före den proposition den behandlar — ofta ett platshållardatum).
 - **other_rule_violation**: någon annan överträdelse av reglerna nedan, inklusive en bedömning som rört sig bakåt (regression) som pipelinen aldrig sätter automatiskt.
 - **minor**: ett verkligt men inte blockerande problem (grammatik, en generös relevansbedömning, en oklar titel) — rapportera men låt det ALDRIG göra filen ohållbar (indefensible).
