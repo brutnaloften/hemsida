@@ -223,7 +223,7 @@ export function findDuplicateSourceQuote(
 export const REJECTED_NEW_PROMISE_SENTINEL = 'new-promise-quote';
 
 /** Deterministic key for one (source, page, quote) rejection, hashed on `looseKey` (not plain
- * `normalizeText`) so it ignores incidental whitespace/casing differences the same way
+ * `normalizeText`) so it ignores incidental whitespace/hyphenation differences the same way
  * `quoteMatchKind` does, AND the same unhealed-vs-healed line-wrap artifact difference
  * `findDuplicateSourceQuote` above has to account for -- otherwise a quote rejected once in one
  * form (healed or not) would not be recognised when resubmitted in the other. */

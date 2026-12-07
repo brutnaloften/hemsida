@@ -171,8 +171,15 @@ export function normalizeText(s: string, softHyphen: 'join' | 'hyphen' = 'join')
  * quote for the same underlying text may be in healed (or differently split) form; comparing with
  * `normalizeText` alone would miss that they are the same passage (hemsida-wylq).
  */
+const LOOSE_STRIP_RE = /[-\s]/g;
+
+/** Characters `looseKey` and `looseMatchSpan` both ignore: hyphens and whitespace. */
+function isLooseStripped(ch: string): boolean {
+  return /[-\s]/.test(ch);
+}
+
 export function looseKey(s: string): string {
-  return normalizeText(s).replace(/[-\s]/g, '');
+  return normalizeText(s).replace(LOOSE_STRIP_RE, '');
 }
 
 /**
@@ -205,14 +212,14 @@ export function looseMatchSpan(
 ): { start: number; end: number } | null {
   const normPage = normalizeText(pageText, mode);
   const normQuote = normalizeText(quote, mode);
-  const looseQuote = normQuote.replace(/[-\s]/g, '');
+  const looseQuote = normQuote.replace(LOOSE_STRIP_RE, '');
   if (looseQuote === '') return null;
-  // Map each character kept by `loose()` back to its index in `normPage`.
+  // Map each character kept by `looseKey`'s stripping rule back to its index in `normPage`.
   const keptIndices: number[] = [];
   let loosePage = '';
   for (let i = 0; i < normPage.length; i++) {
     const ch = normPage[i]!;
-    if (/[-\s]/.test(ch)) continue;
+    if (isLooseStripped(ch)) continue;
     keptIndices.push(i);
     loosePage += ch;
   }

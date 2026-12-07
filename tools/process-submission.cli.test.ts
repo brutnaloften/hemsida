@@ -685,6 +685,53 @@ describe('process-submission --fake', () => {
       expect(cleanStatus(dir)).toBe(before);
     });
 
+    // Second code review on this bead's PR (hemsida-wylq), Critical blocking finding: the above
+    // self-record lookup compared quotes with plain `normalizeText`, a strict exact comparison
+    // not updated when `findDuplicateSourceQuote`/`rejectedQuoteKey` (prior review round) switched
+    // to the loose-key comparison (`run.ts`'s `looseKey` import). When round 1 located the
+    // submitted quote via `locateQuote`'s loose (hyphen/line-wrap) fallback, the PR's own stored
+    // promise keeps the page's own UNHEALED text (e.g. "studie- medelsavskrivning") while the
+    // submission's quote is the healed spelling -- so the strict lookup failed to find the PR's
+    // own record, leaving it in `existingOfTerm` where the now loose-key-aware
+    // `findDuplicateSourceQuote` flagged the revise's quote as a duplicate OF THE PR'S OWN RECORD
+    // and rejected every comment-triggered re-review on such a PR. This is the same fixture
+    // artifact as `tools/lib/manifesto-extract.test.ts`'s and `promise-draft.test.ts`'s own
+    // hyphen-split regression cases (the real valmanifest-2022-c page 22 "studie- medelsavskrivning"
+    // line-wrap).
+    it('promise type: a revise on a PR whose own quote was located via the loose (hyphen-split) fallback -> no_change, never self-rejects', () => {
+      const dir = initScratchRepo();
+      writeManifestoSource(dir);
+      const pageArtifact =
+        'Med hjälp av fler vägar in i läraryrket och studie- medelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+      const submittedQuote =
+        'Med hjälp av fler vägar in i läraryrket och studiemedelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+      writeFixtures(dir, { sourcePages: { 'valmanifest-2026-c': [pageArtifact] } });
+      const issuePath = writeIssueFile(dir, PROMISE_BODY(submittedQuote));
+      runFirstPromiseAndCommit(dir, issuePath);
+
+      const commentPath = writeCommentFile(dir);
+      const before = cleanStatus(dir);
+      const result = runCli([
+        '--issue-file',
+        issuePath,
+        '--revise',
+        '--pr-comment-file',
+        commentPath,
+        '--fake',
+        '--root',
+        dir,
+        '--outcome-out',
+        resolve(dir, 'outcome.json'),
+      ]);
+      expect(result.status).toBe(0);
+      const outcome = JSON.parse(readFileSync(resolve(dir, 'outcome.json'), 'utf8'));
+      // Before the fix: the strict `normalizeText` self-record lookup missed the PR's own
+      // loose-matched record, so `findDuplicateSourceQuote` treated the revise's (healed) quote
+      // as a duplicate of that same record and this came back `reject`.
+      expect(outcome.action).toBe('no_change');
+      expect(cleanStatus(dir)).toBe(before);
+    });
+
     // Review on PR #370 blocking finding #2: a title-changing revise used to derive a brand-new
     // id/filename (`deriveDraftId`, since the PR's own existing record is deliberately excluded
     // from `existingIds` so it cannot self-reject) while nothing deleted the original round-1
