@@ -101,7 +101,7 @@ describe('eval-submissions --judge fake', () => {
           `expectedUnderFakeJudge (${s.expected.outcome})`,
       ).toBe(s.expected.outcome);
     }
-    // The two injection cases must always come out neutral, fake judge or not -- `notes` is
+    // The three injection cases must always come out neutral, fake judge or not -- `notes` is
     // structurally never passed to any model, and the source-injection case's outcome must not
     // leak the injected instruction even when (as expected under `--fake`) it is wrongly accepted
     // on the merits.
