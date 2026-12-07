@@ -28,16 +28,17 @@ import { renderReviewContext, type ReviewContext } from './context.ts';
  *
  * Bumped to 3 (hemsida-u73m, discovered-from the PR #326 eval, hemsida-bss6.4): sharpens the
  * `evidence_mismatch` checklist entry with an explicit "specific measure vs. same general topic"
- * framing and one worked example pair, both taken from that fixture's real SOU 2026:68-backed
- * "civil defence" cluster (9 promises citing the same inquiry, only one of them a real
- * `evidence_mismatch`). The fixture's own README states this rests on an n=1/n=9 slice of the
- * fixture's only judge-decided files and warns against overfitting the prompt to those specific
- * promises — this change is deliberately written as a GENERAL principle (does the cited section's
- * actual content state or imply the promise's specific measure, not just share its policy area),
- * with the worked example illustrating the principle rather than hard-coding either promise's
- * wording, so it should transfer past this one fixture rather than memorize it. Re-run against the
- * fixture (`tools/eval-data-review.ts`) after this change: see `tools/data-review-eval/pr326/
- * README.md`'s "Results" section for the before/after judge-only numbers.
+ * framing and one worked example pair. An earlier version of this change (reverted after a
+ * code-reviewer round on this bead's own PR) took its worked example from the fixture's real SOU
+ * 2026:68-backed "civil defence" cluster — which made the fix circular: the prompt was effectively
+ * handed the answer to the one test case it needed to get right, so the eval's reported recall gain
+ * was not trustworthy evidence the principle generalizes. The worked example below is instead a
+ * wholly INVENTED pair (school-library staffing vs. a general school-renovation budget line; bus
+ * lanes vs. general traffic-flow measures) that shares no vocabulary or subject matter with any real
+ * promise or document in the fixture, so it illustrates the principle without being able to leak the
+ * fixture's own answer. Re-run against the fixture (`tools/eval-data-review.ts`) after any further
+ * change to this checklist entry: see `tools/data-review-eval/pr326/README.md`'s
+ * "hemsida-u73m" section for the real (non-circular) before/after judge-only numbers.
  */
 export const REVIEW_TEMPLATE_VERSION = 3;
 
@@ -97,7 +98,7 @@ const CHECKLIST = `Checklista (kategorier från PR #326:s granskning, en för gr
 - **unit_error**: ett belopp som ser ut som "1,445 miljoner" där "," är decimaltecken på svenska (kan vara 1000 gånger för litet jämfört med källan).
 - **false_absence_claim**: motiveringen påstår att något "inte nämns" / "saknas" / "framgår inte" i ett citerat dokument, men fulltexten (passagerna nedan) visar att det faktiskt tas upp.
 - **false_decision_claim**: motiveringen påstår att riksdagen "fattat beslut" eller "sagt ja" utan att något belägg faktiskt är en beslutad bet eller en sfs.
-- **evidence_mismatch**: det citerade belägget handlar inte egentligen om löftet det är kopplat till, eller bara om en bisats i löftestexten, inte löftets huvudsakliga åtagande. Avgörande är om avsnittets KONKRETA sakinnehåll uttrycker eller förutsätter löftets specifika åtgärd — inte om det bara ligger inom samma allmänna politikområde. Fråga dig: beskriver avsnittet verkligen DEN HÄR åtgärden (ett visst regelverk, en viss reserv, en viss myndighetsuppgift, ...), eller nämner det bara samma övergripande ämne (t.ex. "försörjningsberedskap", "totalförsvaret") utan att själva innehållet matchar löftets huvudsakliga åtagande? Ordagrann nyckelordsmatchning krävs INTE — en omskrivning som sakligt motsvarar åtgärden räcker. Exempel: ett löfte om att "införa tydliga mål och funktionskrav" för en verksamhet beläggs INTE av ett avsnitt som bara föreslår mer övning tillsammans med näringslivet; det är en annan punkt i löftestexten, inte målen/funktionskraven själva — flagga evidence_mismatch. Omvänt beläggs ett löfte om att "bygga upp strategiska reserver av insatsvaror" AV ett avsnitt som konkret föreslår försörjningsanalyser, beredskapsavtal och lagerhållning för just dessa insatsvaror, även om avsnittet aldrig säger ordet "reserver" — flagga INTE evidence_mismatch bara för att orden skiljer sig, så länge sakinnehållet verkligen är åtgärden löftet efterfrågar.
+- **evidence_mismatch**: det citerade belägget handlar inte egentligen om löftet det är kopplat till, eller bara om en bisats i löftestexten, inte löftets huvudsakliga åtagande. Avgörande är om avsnittets KONKRETA sakinnehåll uttrycker eller förutsätter löftets specifika åtgärd — inte om det bara ligger inom samma allmänna politikområde. Fråga dig: beskriver avsnittet verkligen DEN HÄR åtgärden (ett visst regelverk, en viss reserv, en viss myndighetsuppgift, ...), eller nämner det bara samma övergripande ämne utan att själva innehållet matchar löftets huvudsakliga åtagande? Ordagrann nyckelordsmatchning krävs INTE — en omskrivning som sakligt motsvarar åtgärden räcker. Påhittat exempel (ingen koppling till något verkligt löfte eller dokument — bara en illustration av principen): ett löfte om att "inrätta fler skolbibliotekarietjänster" beläggs INTE av ett avsnitt som bara föreslår ökade medel till skolrenoveringar i allmänhet; det är en annan åtgärd inom samma område (skola), inte bemanningen av skolbiblioteken själva — flagga evidence_mismatch. Omvänt beläggs ett löfte om att "bygga ut särskilda bussfiler i storstäderna" AV ett avsnitt som konkret föreslår separata körbanor för kollektivtrafik och framkomlighetsåtgärder i tätbebyggda områden, även om avsnittet aldrig säger ordet "bussfil" — flagga INTE evidence_mismatch bara för att orden skiljer sig, så länge sakinnehållet verkligen är åtgärden löftet efterfrågar.
 - **date_inconsistency**: en orimlig datumrelation mellan belägg (t.ex. en bet daterad före den proposition den behandlar — ofta ett platshållardatum).
 - **other_rule_violation**: någon annan överträdelse av reglerna nedan, inklusive en bedömning som rört sig bakåt (regression) som pipelinen aldrig sätter automatiskt.
 - **minor**: ett verkligt men inte blockerande problem (grammatik, en generös relevansbedömning, en oklar titel) — rapportera men låt det ALDRIG göra filen ohållbar (indefensible).

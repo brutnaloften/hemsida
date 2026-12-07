@@ -3,7 +3,7 @@ import { createBudget, type Budget } from '../run-budget.ts';
 import { createFakeReasoningJudge, type ReasoningJudge } from '../write-reasoning.ts';
 import { isRiksdagEvidence, promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
 import { createReviewMemoryCache } from './cache.ts';
-import { reviewCandidate } from './run.ts';
+import { prepareFile, reviewCandidate } from './run.ts';
 import { FileJudgementError, type FileJudge, type ReviewConfidence } from './judge.ts';
 import { RelabelJudgementError, type RelabelDocument, type RelabelJudge } from './retry-judge.ts';
 import { createRelabelMemoryCache } from './retry-cache.ts';
@@ -13,11 +13,14 @@ import type { Finding, RelabelInput } from './types.ts';
 import {
   DEFAULT_ACCEPT_CONFIDENCE,
   DEFAULT_MAX_RETRIES,
+  estimateAttemptCostUsd,
   runRetries,
   type PreparedRetryFile,
   type RetryResult,
   type RunRetriesOptions,
 } from './retry.ts';
+import { buildRelabelSystemPrompt } from './retry-prompt.ts';
+import { buildReviewSystemPrompt } from './prompt.ts';
 
 const TODAY = '2026-12-05';
 const TERM = '2026-2030';
@@ -499,6 +502,53 @@ describe('runRetries budget', () => {
     return { item: item(id, path), prepared: prepared({ base, head, path }) };
   }
 
+  /** The same pre-send estimate `runRetryForFile` itself checks against (`estimateAttemptCostUsd`),
+   * built from the one `PreparedRetryFile` a budget test cares about -- computed here instead of a
+   * hardcoded dollar literal (code-reviewer round on hemsida-u73m: a hardcoded constant silently
+   * needs re-tuning on every unrelated prompt-length change). `candidates: []` is an approximation
+   * (the real loop's non-empty candidate list is built from the review context's documents, not
+   * reproduced here), so this is an estimate of the estimate, not an exact replica -- good enough
+   * for choosing a budget cap with headroom, not for asserting an exact dollar amount. */
+  async function estimateOneAttemptUsd(
+    opts: RunRetriesOptions,
+    p: { base: PromiseRecord; head: PromiseRecord; path: string; term: string },
+  ): Promise<number> {
+    const headPrepared = await prepareFile({
+      path: p.path,
+      id: 'estimate',
+      term: p.term,
+      base: p.base,
+      head: p.head,
+      isNewFile: false,
+      fetchText: opts.fetchText,
+    });
+    const relabelInput: RelabelInput = {
+      promise: {
+        id: p.head.id,
+        title: p.head.title,
+        description: p.head.description,
+        type: p.head.type,
+        baseVerdict: p.base.verdict.value,
+      },
+      candidates: [],
+      objections: [],
+    };
+    return estimateAttemptCostUsd({
+      relabelSystemPrompt: buildRelabelSystemPrompt(
+        opts.loadLinkInstructions(p.term),
+        opts.verdictRulesText,
+      ),
+      relabelInput,
+      relabelModel: opts.relabelModel,
+      head: p.head,
+      reasoningModel: opts.reasoningModel,
+      today: opts.today,
+      reviewSystemPrompt: buildReviewSystemPrompt(opts.verdictRulesText),
+      reviewContext: headPrepared.context,
+      reviewModel: opts.reviewModel,
+    });
+  }
+
   it('reverts the exhausted file and every later file (deterministic by path) with the same reason', async () => {
     const a = singleDocPreparedItem('a', 'src/data/2026-2030/promises/a.json');
     const b = singleDocPreparedItem('b', 'src/data/2026-2030/promises/b.json');
@@ -530,12 +580,14 @@ describe('runRetries budget', () => {
   it('spends on file a, then exhausts before file b, which reverts with zero extra spend', async () => {
     const a = singleDocPreparedItem('a', 'src/data/2026-2030/promises/a.json');
     const b = singleDocPreparedItem('b', 'src/data/2026-2030/promises/b.json');
-    // Enough for file a's one relabel+reasoning+review attempt, nowhere near enough for a second
-    // file's attempt on top of it (each attempt's pre-send estimate is dominated by the review/
-    // relabel API max-output-token allowances, well over $0.08 on its own -- bumped from $0.1 on
-    // hemsida-u73m, which lengthened the review system prompt's checklist enough to push a single
-    // file's own pre-send estimate past the old constant and make file a itself revert).
-    const budget = createBudget(0.15);
+    // Enough for file a's one relabel+reasoning+review attempt (headroom above the estimate, since
+    // the estimate above is itself an approximation, see `estimateOneAttemptUsd`'s doc), nowhere
+    // near enough for a second file's attempt on top of it: derived from `estimateAttemptCostUsd`
+    // itself (the same pre-send check `runRetryForFile` applies) rather than a hardcoded dollar
+    // literal, so a future prompt-length change does not silently need this re-tuned by hand.
+    const baseOpts = baseRunOpts({});
+    const oneAttempt = await estimateOneAttemptUsd(baseOpts, a.prepared);
+    const budget = createBudget(oneAttempt * 1.5);
     const results = await runRetries(
       baseRunOpts({
         items: [a.item, b.item],
