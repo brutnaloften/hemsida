@@ -207,6 +207,22 @@ export function existsAtRef(root: string, ref: string, path: string): boolean {
   }
 }
 
+/**
+ * Whether `path`'s CURRENT content (working tree / HEAD at `root`, whichever `git diff` without
+ * `--cached` compares — this loop's working tree is always clean at this point, so the two agree)
+ * is already byte-identical to its content at `ref` (`git diff <ref> -- <path>` with empty output
+ * — the same check `applyReviewChanges` already uses right after restoring a file, to assert the
+ * restore worked). Reused by `./apply.ts` (hemsida-4ejk) to detect a flagged file that is ALREADY
+ * resolved relative to `baseRef`'s CURRENT content — e.g. a file an earlier round of the same
+ * `--apply` loop already reverted to `baseRef`, while `baseRef` (a moving branch tip such as
+ * `origin/main`) has since advanced past the merge base `./run.ts`'s `diffPaths` diffs against —
+ * before committing another no-op revert for it that would change nothing on disk, only append a
+ * redundant verdict-history entry.
+ */
+export function isByteIdenticalToRef(root: string, ref: string, path: string): boolean {
+  return gitAt(root, 'diff', ref, '--', path) === '';
+}
+
 /** Parses `path`'s content at `ref` as a `PromiseRecord`, or `undefined` when it does not exist or
  * does not parse (e.g. a NEW promise file this call is about to `git rm`, which never had a base). */
 export function promiseAtRef(root: string, ref: string, path: string): PromiseRecord | undefined {

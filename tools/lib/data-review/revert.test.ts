@@ -9,6 +9,7 @@ import {
   buildReviewChangesCommitMessage,
   cachedBetDecidedStatus,
   fixUpReasoningPending,
+  isByteIdenticalToRef,
   rejectedPairsFromDiff,
   revertFiles,
   type AcceptedRetryForCommit,
@@ -74,6 +75,46 @@ function promise(over: Record<string, unknown>): Record<string, unknown> {
 function item(over: Partial<RevertPlanItem> & { id: string; path: string }): RevertPlanItem {
   return { categories: ['unit_error'], reason: 'test reason', ...over };
 }
+
+describe('isByteIdenticalToRef (hemsida-4ejk)', () => {
+  it('is true when the working tree content exactly matches the ref', () => {
+    const root = initRepo();
+    write(root, 'a.json', promise({ id: 'a' }));
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+    expect(isByteIdenticalToRef(root, 'base', 'a.json')).toBe(true);
+  });
+
+  it('is false when the working tree content differs from the ref', () => {
+    const root = initRepo();
+    write(root, 'a.json', promise({ id: 'a' }));
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+    write(root, 'a.json', promise({ id: 'a', title: 'changed' }));
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'head diverges');
+    expect(isByteIdenticalToRef(root, 'base', 'a.json')).toBe(false);
+  });
+
+  it('is true again once a diverged path is restored to the ref (the exact revert-then-recheck sequence `./apply.ts` relies on)', () => {
+    const root = initRepo();
+    write(root, 'a.json', promise({ id: 'a' }));
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'base');
+    git(root, 'branch', 'base');
+    write(root, 'a.json', promise({ id: 'a', title: 'changed' }));
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'head diverges');
+    expect(isByteIdenticalToRef(root, 'base', 'a.json')).toBe(false);
+
+    git(root, 'checkout', 'base', '--', 'a.json');
+    git(root, 'add', '.');
+    git(root, 'commit', '-q', '-m', 'restore to base');
+    expect(isByteIdenticalToRef(root, 'base', 'a.json')).toBe(true);
+  });
+});
 
 describe('buildRevertCommitMessage', () => {
   it('names the count, singular for one item, and lists every id with categories and a real reason', () => {

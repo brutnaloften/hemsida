@@ -27,6 +27,7 @@ import { diffPaths, runReview } from './run.ts';
 import type { ReviewRunReport } from './report.ts';
 import {
   applyReviewChanges,
+  isByteIdenticalToRef,
   promiseAtRef,
   promiseOnDisk,
   revertFiles,
@@ -417,6 +418,42 @@ export async function runApplyLoop(opts: ApplyLoopOptions): Promise<Outcome> {
         // `retryMode === 'shadow'`: `revertSet` stays `decision.revert` — the commit below must be
         // a pure revert of everything flagged, byte-identical to `retryMode: 'off'` (AC3); only the
         // reporting above (`retried`/`retrySpend`) differs.
+      }
+
+      // hemsida-4ejk: a flagged file can be ALREADY byte-identical to `baseRef`'s CURRENT content
+      // — the exact mechanism the big comment above describes: `diffPaths` keeps reporting it as
+      // "changed" (it diffs against the ORIGINAL merge base) even after an earlier round of this
+      // same loop already restored it to `baseRef`, once `baseRef` (a moving ref) has advanced past
+      // that merge base. Committing another revert for such a file would change nothing on disk —
+      // only append a redundant verdict-history entry — and loop to `maxRounds`/escalation for a
+      // situation that is otherwise harmless. Drop it from this round's revert set instead; never
+      // filters `acceptedSet` (a re-grounded candidate is, by design, never byte-identical to base).
+      const alreadyResolved = revertSet.filter((item) =>
+        isByteIdenticalToRef(opts.root, opts.baseRef, item.path),
+      );
+      if (alreadyResolved.length > 0) {
+        const resolvedIds = new Set(alreadyResolved.map((item) => item.id));
+        revertSet = revertSet.filter((item) => !resolvedIds.has(item.id));
+        log(
+          `round ${round}: ${alreadyResolved.length} flagged file(s) already byte-identical to ` +
+            `${opts.baseRef} — skipping a no-op revert for: ` +
+            alreadyResolved.map((i) => i.id).join(', '),
+        );
+      }
+
+      if (revertSet.length === 0 && acceptedSet.length === 0) {
+        // Nothing left to actually commit this round. `decideOutcome` never returns an empty
+        // `decision.revert` for `revert_and_continue` (`flagged === 0` is the `merge` branch), so
+        // reaching this with an empty filtered `revertSet` and no accepted candidates means every
+        // flagged file this round was already resolved above — treat the loop as finished (merge)
+        // rather than re-reviewing the same already-resolved content again next round.
+        finalAction = 'merge';
+        finalReasons = [
+          `${alreadyResolved.length} flagged file(s) were already byte-identical to ` +
+            `${opts.baseRef}'s current content (a no-op revert) and needed no further commit: ` +
+            alreadyResolved.map((i) => i.id).join(', '),
+        ];
+        break;
       }
 
       const result =
