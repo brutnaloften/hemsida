@@ -160,6 +160,9 @@ describe('write-reasoning', () => {
       'Frågan pågår fortfarande.',
       'Resten är fortfarande under beredning.',
       'Det pågår en utredning.'.replace('Det pågår en', 'Det finns en pågående'),
+      // hemsida-x1zo: a leading `\b` is ASCII-only in JS, so it never matched right before a word
+      // starting with "ö" like "övervägs".
+      'Frågan övervägs fortfarande.',
     ])
       expect(reasoningProblems(`${ok} ${bad}`, [], true), bad).toContain(
         'claims something is still being prepared',

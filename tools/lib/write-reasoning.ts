@@ -435,9 +435,18 @@ const MANDATE_CLAUSE =
   /(^|[,;]\s+)((?:men|och)\s+)?((?:utredning(?:en|arna)?|utredare(?:n)?|utredarna|kommitté(?:n|erna)?|uppdraget|direktivet)\s+ska\s+(?:ännu\s+)?(?:ta\s+ställning|behandla|besluta)\b)/gi;
 const NO_DECISION_NOUN = /\b(inte|ej)\s+(något|ett)\s+beslut|\binget\s+beslut/i;
 
-/** The writer only sees linked documents, so it cannot know that something is still being prepared. */
+/**
+ * The writer only sees linked documents, so it cannot know that something is still being prepared.
+ *
+ * Same ASCII-`\b` gap as SOU_CREDITED_TO_DIRECTIVES_INQUIRY (hemsida-x1zo): a leading `\b` is
+ * ASCII-word-aware in JS without the `u`/Unicode-property form, so it never matches right before a
+ * word starting with a Swedish letter like "ö" ("övervägs" — e.g. "Frågan övervägs fortfarande.").
+ * Replaced every leading `\b` here with a Unicode-aware `(?<!\p{L})` lookbehind and added the `u`
+ * flag; the trailing `\b`s are left as-is since every alternative they follow ends in an ASCII
+ * letter.
+ */
 const STILL_PENDING_CLAIM =
-  /\b(?:bereds|pågår|utreds|övervägs|bearbetas)\s+(?:fortfarande|alltjämt|ännu)\b|\b(?:fortfarande|alltjämt)\s+(?:under\s+beredning|(?:bereds|pågår|utreds|övervägs))\b|\bpågående\s+(?:beredning|utredning)\b/i;
+  /(?<!\p{L})(?:bereds|pågår|utreds|övervägs|bearbetas)\s+(?:fortfarande|alltjämt|ännu)\b|(?<!\p{L})(?:fortfarande|alltjämt)\s+(?:under\s+beredning|(?:bereds|pågår|utreds|övervägs))\b|(?<!\p{L})pågående\s+(?:beredning|utredning)\b/iu;
 
 /**
  * An inquiry text crediting a betänkande (SOU) in the evidence to "the inquiry" the directive just
