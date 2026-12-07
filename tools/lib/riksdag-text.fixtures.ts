@@ -26,6 +26,55 @@ export const HD01SOU1_TEXT = `<dokumentstatus><dokument>
 export const HC01SOU1_AMOUNT_PARAGRAPH =
   'För 2024 avsattes 1 600 000 000 kronor för förlossningsvård och kvinnors hälsa. För 2025 avsätts motsvarande belopp.';
 
+/**
+ * Verbatim paragraph from HA01UbU1 (bet. 2022/23:UbU1), "Utskottets ställningstagande" section,
+ * committee speaker. Real-data regression fixture for hemsida-wzb2: `parseAmounts` once
+ * attributed the 800 000 000 kronor figure to 2024 (the nearer year textually, belonging to the
+ * PRECEDING amount's own clause) instead of 2025, its own clause's year.
+ */
+export const HA01UBU1_SPECIALLARARE_PARAGRAPH =
+  'När det sedan gäller frågan om kvalitetsdialoger för att stärka kvaliteten i undervisningen ' +
+  'stöder utskottet regeringens förslag om en effektivisering av arbetet med riktade insatser ' +
+  'mot huvudmän, bl.a. genom en omprioritering från kvalitetsdialoger. I fråga om ' +
+  'motionärernas förslag om att stärka kvaliteten i undervisningen och att man behöver satsa på ' +
+  'speciallärare och specialpedagogiska insatser vill utskottet särskilt framhålla regeringens ' +
+  'satsning på en ökad tillgång till speciallärare, specialpedagogiska insatser och särskilda ' +
+  'undervisningsgrupper. Regeringen föreslår en ökning med 400 000 000 kronor för 2023 och ' +
+  'beräknar ökningar med 700 000 000 kronor för 2024 och 800 000 000 kronor för 2025. Utskottet ' +
+  'bedömer även att regeringens satsningar på att erbjuda lovskola till elever i lägre ' +
+  'årskurser och för att stimulera kvaliteten i och tillkomsten av spetsklasser kommer att ' +
+  'förbättra elevernas kunskapsinhämtning.';
+
+/**
+ * Verbatim paragraph from HA01SkU1 (bet. 2022/23:SkU1), "Säkerställa finansieringen av den
+ * offentliga sektorn" section, speaker "Regeringen (refererad)". Real-data regression fixture
+ * for hemsida-wzb2: the paragraph is long enough (>700 chars) that `findPassages`' displayed
+ * excerpt is a window centred on the matched term, not the whole paragraph -- `parseAmounts` was
+ * run over the full paragraph text regardless, so the reported "793 000 mn kr" (793 miljarder
+ * kronor) figure came with a quote that did not contain that amount anywhere in it. The 793
+ * miljarder kronor sentence sits well outside the window a short excerpt keeps around the
+ * matched term "skatter"/"avgifter" near the start of this paragraph.
+ */
+export const HA01SKU1_UPPBORD_PARAGRAPH =
+  'Av regeringens resultatredovisning framgår att totalt inbetalda skatter, tullar och ' +
+  'avgifter och indrivna belopp har ökat. Skatteverket fastställer och redovisar den stora ' +
+  'merparten av de skatter och avgifter som betalas i Sverige. Under 2021 ökade inbetalda ' +
+  'skatter och avgifter till Skatteverket med 9,2 procent jämfört med 2020, vilket motsvarar ' +
+  '191 miljarder kronor. Tullverket fastställer och tar ut tullar, skatter och avgifter i ' +
+  'samband med import och i förekommande fall export. Det totala importvärdet ökade under 2021 ' +
+  'med ca 36 procent jämfört med föregående år, vilket till stor del beror på att e-handeln ' +
+  'ökade kraftigt till följd av pandemin, men även på grund av Storbritanniens utträde ur EU. ' +
+  'Den inbetalda uppbörden för 2021 ökade också kraftigt, med ca 16 procent, jämfört med 2020. ' +
+  'Det totala exportvärdet för 2021 var nästan 793 miljarder kronor, vilket även det är en ' +
+  'ökning jämfört med 2020. Eftersom det inte tas ut någon tull på varor vid export påverkas ' +
+  'inte uppbörden. En huvuduppgift för Kronofogdemyndigheten är att driva in skulder. Det ' +
+  'indrivna beloppet har ökat med ca 30 procent de senaste tio åren. Under 2021 ökade det ' +
+  'indrivna beloppet med 743 miljoner kronor jämfört med föregående år. Av det indrivna ' +
+  'beloppet hänfördes 5,7 miljarder kronor till statliga fordringsägare och 6,9 miljarder ' +
+  'kronor till enskilda. Det totala antalet gäldenärer med skulder registrerade i ' +
+  'Kronofogdemyndighetens indrivningsdatabas har legat på strax under 500 000 de senaste tio ' +
+  'åren.';
+
 /** Condensed PDF-to-HTML SOU: ToC as a table with #page_N links, headings only as font classes. */
 export const SOU_PDF_TOC = `<STYLE>.p1{}</STYLE>
 <DIV id="page_1"><P class="p0 ft0">SOU 2025:1 Ett förslag</P></DIV>
