@@ -25,9 +25,9 @@ import { isRiksdagEvidence, promiseSchema, type Evidence, type PromiseRecord } f
 import {
   buildReasoningPrompt,
   hasLawInForce,
-  reasoningInstructions,
   reasoningJobFlags,
   runReasoningJobs,
+  submissionReasoningInstructions,
   type ReasoningItem,
   type ReasoningJob,
   type ReasoningJudge,
@@ -35,6 +35,7 @@ import {
 import { buildDecidedByAndBets, buildDocsMap } from '../data-review/retry-candidate.ts';
 import { blockedDokIds, type VerdictHistoryFile } from '../data-review/history.ts';
 import type { DroppedRelabelDocument, KeptRelabelDocument } from '../data-review/types.ts';
+import { renderUntrusted } from './untrusted.ts';
 
 /** No real per-token invoice is computed here for the `claude`/`fake` judge kinds; this is only the
  * fallback model id the reasoning estimate prices a pre-send/accounting estimate against when the
@@ -98,7 +99,14 @@ function reasoningItemsFor(
  * promise, and `../data-review/retry-candidate.ts`'s `reasoningJobFor` reuses for re-grounding — so
  * a submitted candidate's text is checked against exactly the same validator rules a fresh
  * judgement's text would be. No objection notes here (design: a submission carries no reviewer
- * objections to show the writer as hypotheses, unlike a re-grounding retry). */
+ * objections to show the writer as hypotheses, unlike a re-grounding retry).
+ *
+ * Unlike every other `reasoningInstructions()` caller, this is the user-submission path
+ * (hemsida-oy0c): the instructions use `submissionReasoningInstructions()`, which additionally
+ * carries `UNTRUSTED_DATA_RULE`/`NO_CREDENTIALS_RULE`, and `promise.title`/`promise.description`
+ * are wrapped with `renderUntrusted()` before they reach the user message, matching every other
+ * submission judge prompt (`evidence-prompt.ts`, `promise-prompt.ts`, `promise-review-prompt.ts`).
+ */
 function reasoningJobFor(
   promise: PromiseRecord,
   value: string,
@@ -111,8 +119,22 @@ function reasoningJobFor(
     value,
     items,
   );
-  const instructions = reasoningInstructions(items, value, today, promise.type, noAbsenceClaims);
-  const prompt = buildReasoningPrompt(promise, items, today, inquiry);
+  const instructions = submissionReasoningInstructions(
+    items,
+    value,
+    today,
+    promise.type,
+    noAbsenceClaims,
+  );
+  const prompt = buildReasoningPrompt(
+    {
+      title: renderUntrusted('submitted promise title', promise.title),
+      description: renderUntrusted('submitted promise description', promise.description),
+    },
+    items,
+    today,
+    inquiry,
+  );
   return {
     key: `submission-evidence:${promise.id}`,
     model: COST_ESTIMATE_MODEL,

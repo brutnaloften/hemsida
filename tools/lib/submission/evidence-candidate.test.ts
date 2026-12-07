@@ -4,6 +4,7 @@ import { EMPTY_HISTORY } from '../data-review/history.ts';
 import type { KeptRelabelDocument, DroppedRelabelDocument } from '../data-review/types.ts';
 import { isRiksdagEvidence, promiseSchema, type PromiseRecord } from '../schema.ts';
 import { createFakeReasoningJudge, type ReasoningJudge } from '../write-reasoning.ts';
+import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './untrusted.ts';
 import {
   buildSubmissionEvidenceCandidate,
   type BuildSubmissionEvidenceCandidateInput,
@@ -211,5 +212,36 @@ describe('buildSubmissionEvidenceCandidate', () => {
   it('fails cleanly (never throws) on a term mismatch', async () => {
     const outcome = await buildSubmissionEvidenceCandidate(input({ term: '2022-2026' }));
     expect(outcome.kind).toBe('failed');
+  });
+
+  it('hemsida-oy0c: the reasoning system prompt carries UNTRUSTED_DATA_RULE/NO_CREDENTIALS_RULE, and the promise title/description reach the user prompt only wrapped with renderUntrusted', async () => {
+    let seenInstructions = '';
+    let seenPrompt = '';
+    const capturingJudge: ReasoningJudge = {
+      kind: 'fake',
+      async write(prompt, instructions) {
+        seenPrompt = prompt;
+        seenInstructions = instructions;
+        return (await createFakeReasoningJudge().write(prompt, instructions)) as {
+          reasoning: string;
+        };
+      },
+    };
+    const theInput = input({ reasoningJudge: capturingJudge });
+    const outcome = await buildSubmissionEvidenceCandidate(theInput);
+    expect(outcome.kind).toBe('candidate');
+
+    expect(seenInstructions).toContain(UNTRUSTED_DATA_RULE);
+    expect(seenInstructions).toContain(NO_CREDENTIALS_RULE);
+
+    // The promise title/description must reach the prompt only inside renderUntrusted()'s
+    // <untrusted ...> delimiter, exactly as every other submission judge prompt wraps user-facing
+    // text (evidence-prompt.ts, promise-prompt.ts).
+    expect(seenPrompt).toContain(
+      `<untrusted label="submitted promise title">\n${theInput.base.title}\n</untrusted>`,
+    );
+    expect(seenPrompt).toContain(
+      `<untrusted label="submitted promise description">\n${theInput.base.description}\n</untrusted>`,
+    );
   });
 });
