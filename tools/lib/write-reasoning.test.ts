@@ -514,12 +514,34 @@ describe('write-reasoning', () => {
         expect(flags.souVerifiedFromDir).toBe(false);
       });
 
+      // PR #376 review: the original regex missed two real phrasings, both live in committed data,
+      // because `\bbetänkande` requires a space immediately before the noun and `har\s+lämnat`
+      // requires no word between the auxiliary and the main verb.
+      it('catches a compound "delbetänkande"/"slutbetänkande" (live in tido-utred-omvandling-befintliga-permanenta-uppehallstillstand)', () => {
+        const text =
+          'Regeringen tillsatte i juli 2023 en utredning om X genom ett direktiv. Utredningen lämnade ett delbetänkande i november 2023.';
+        expect(reasoningProblems(text, [], false, undefined, true)).toContain(
+          'credits the betänkande (SOU) to the directive’s inquiry without a verified link',
+        );
+      });
+
+      it('catches "har [adverb] lämnat" with a word between the auxiliary and the verb (live in tido-utredning-forenkla-miljotillstandsprovning)', () => {
+        const text =
+          'Regeringen tillsatte i juli 2023 en utredning om X genom ett direktiv. Utredningen har därefter lämnat sitt betänkande i november 2023.';
+        expect(reasoningProblems(text, [], false, undefined, true)).toContain(
+          'credits the betänkande (SOU) to the directive’s inquiry without a verified link',
+        );
+      });
+
       it('the hand-pinned text for val2022-m-utreda-straffmyndighetsalder-ungdomsfangelse already passes (it omits the SOU rather than crediting it)', () => {
-        // tools/reasoning-pins.json's text for this promise: it names the directive but never
+        // Loaded from the real tools/reasoning-pins.json (not copied inline) so this test still
+        // catches a regression if that pin's text is ever edited: it names the directive but never
         // mentions the SOU at all, which is the other safe option this bead's fix allows
-        // ("omit the causal claim about the SOU's origin entirely"). No change to the pin is needed.
-        const pinned =
-          'Regeringen tillsatte en utredning genom ett direktiv den 6 juli 2023. Utredaren fick i uppdrag att överväga och vid behov föreslå en sänkt straffmyndighetsålder, samt att se över skärpta påföljder för unga och en större roll för Kriminalvården. Direktivet täcker den del av löftet som gäller straffmyndighetsåldern.';
+        // ("omit the causal claim about the SOU's origin entirely").
+        const pins = JSON.parse(
+          readFileSync(resolve(import.meta.dirname, '..', 'reasoning-pins.json'), 'utf8'),
+        );
+        const pinned = pins['val2022-m-utreda-straffmyndighetsalder-ungdomsfangelse'].reasoning;
         expect(reasoningProblems(pinned, [], false, undefined, true)).toEqual([]);
       });
     });

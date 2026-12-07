@@ -452,8 +452,15 @@ const STILL_PENDING_CLAIM =
 // No leading `\b` on the verb group: `\b` is ASCII-word-aware in JS without the `u`/Unicode-property
 // form, so it never matches before an initial "ö" (as in "överlämnade") — `utredningen\b` already
 // anchors the left side, and a trailing `\b` is safe since every alternative ends in an ASCII letter.
+// The auxiliary ("har"/"hade") may have an adverb between it and the main verb ("har därefter
+// lämnat"), so an optional single word is allowed in between (hemsida-qgc review: this slipped past
+// tido-utredning-forenkla-miljotillstandsprovning's "har därefter lämnat sitt betänkande"). The noun
+// may be a compound ("slutbetänkande", "delbetänkande") with no space before "betänkande", so the
+// prefix is matched as a run of letters instead of requiring a `\b` immediately before it (same
+// ASCII-`\b` gap as above — this slipped past tido-utred-omvandling-befintliga-permanenta-
+// uppehallstillstand's "lämnade ett delbetänkande").
 const SOU_CREDITED_TO_DIRECTIVES_INQUIRY =
-  /\butredningen\b[^.!?]{0,80}(lämnade|har\s+lämnat|hade\s+lämnat|överlämnade|har\s+överlämnat|hade\s+överlämnat)\b[^.!?]{0,40}\bbetänkande/i;
+  /\butredningen\b[^.!?]{0,80}(lämnade|har\s+(?:\S+\s+)?lämnat|hade\s+(?:\S+\s+)?lämnat|överlämnade|har\s+(?:\S+\s+)?överlämnat|hade\s+(?:\S+\s+)?överlämnat)\b[^.!?]{0,40}\p{L}*betänkande/iu;
 
 const IN_FORCE_CLAIM =
   /\btr[äa]dde\s+i\s+kraft|\b(?:har|hade)\s+(?:nu\s+)?trätt\s+i\s+kraft|\bträtt\s+i\s+kraft|\bgäller\s+(?:sedan|från)|\bgäller\s+nu|\bär\s+i\s+kraft|\bi\s+kraft\s+sedan|\bbörjade\s+gälla/i;
