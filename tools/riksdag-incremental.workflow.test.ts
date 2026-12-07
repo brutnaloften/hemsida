@@ -33,9 +33,12 @@ describe('riksdag-incremental.yml', () => {
     expect(yaml).toMatch(/BRUTNA_CI_API_BILLING/);
   });
 
-  it('never persists candidates: no upload-artifact step and no release step', () => {
+  it('never persists candidates as an artifact', () => {
+    // This used to also ban the word "release" outright; the score-cache delta publish step
+    // (hemsida-xkzc, below) legitimately creates a GitHub Release of the *cache* via
+    // tools/cache-archive.ts, so that check is gone — the recovery describe block below already
+    // asserts riksdag-candidates/ never appears in a cache `path:` block.
     expect(yaml).not.toMatch(/upload-artifact/);
-    expect(yaml).not.toMatch(/\brelease\b/i);
   });
 
   it('has a timeout and a concurrency group, and never auto-merges', () => {
@@ -126,6 +129,50 @@ describe('riksdag-incremental.yml', () => {
       expect(stepTimeoutMatch).not.toBeNull();
       const stepTimeout = Number(stepTimeoutMatch![1]);
       expect(stepTimeout).toBeLessThan(jobTimeout);
+    });
+  });
+
+  // hemsida-xkzc: share this run's new score-cache entries as a GitHub Release delta
+  // (docs/cache-sharing.md), so the next run — in CI or locally — doesn't pay to re-score them.
+  describe('score-cache delta publish (hemsida-xkzc)', () => {
+    const stepMatch = yaml.match(
+      /- name: Publish score-cache delta[\s\S]*?(?=\n {6}- name:|\n {4}- name:|\n {4}\S)/,
+    );
+
+    it('has a Publish score-cache delta step after the pipeline step, gated on its own success', () => {
+      expect(stepMatch).not.toBeNull();
+      const step = stepMatch![0];
+      expect(step).toMatch(/if:\s*steps\.pipeline\.outcome == 'success'/);
+      const pipelineIdx = yaml.indexOf('Run incremental Riksdag pipeline');
+      const publishIdx = yaml.indexOf('Publish score-cache delta');
+      expect(publishIdx).toBeGreaterThan(pipelineIdx);
+    });
+
+    it('never fails the job (continue-on-error), so it can never block the review job', () => {
+      const step = stepMatch![0];
+      expect(step).toMatch(/continue-on-error:\s*true/);
+    });
+
+    it('is not gated on a PR having been opened', () => {
+      const step = stepMatch![0];
+      expect(step).not.toMatch(/pr_number/);
+    });
+
+    it('runs tools/cache-archive.ts pack score-cache --delta --publish', () => {
+      const step = stepMatch![0];
+      expect(step).toMatch(/cache-archive\.ts pack score-cache --delta --publish/);
+    });
+
+    it('has a GH_TOKEN so gh can authenticate, following the RIKSDAG_PR_TOKEN fallback convention', () => {
+      const step = stepMatch![0];
+      expect(step).toMatch(
+        /GH_TOKEN:\s*\$\{\{\s*secrets\.RIKSDAG_PR_TOKEN \|\| github\.token\s*\}\}/,
+      );
+    });
+
+    it('swallows the expected no-op ("nothing new") case instead of failing the step on it', () => {
+      const step = stepMatch![0];
+      expect(step).toMatch(/nothing new since/);
     });
   });
 });
