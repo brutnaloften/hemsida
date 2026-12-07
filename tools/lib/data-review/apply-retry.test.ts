@@ -726,7 +726,7 @@ describe('runApplyLoop — retries never recur past round 1 (code review round 1
     return root;
   }
 
-  it('an advanced base ref: the same file keeps showing up flagged in round 2 and 3, but the attempt loop never re-runs past round 1', async () => {
+  it('an advanced base ref: round 2 detects the same flagged file is already byte-identical to baseRef and resolves without a no-op revert or escalation (hemsida-4ejk)', async () => {
     const root = setupAdvancedBaseScenario();
     const prHeadSha = git(root, 'rev-parse', 'HEAD');
     let relabelCalls = 0;
@@ -801,25 +801,32 @@ describe('runApplyLoop — retries never recur past round 1 (code review round 1
       maxRetries: 1,
     });
 
-    // 1 of 4 files flagged, every round (below the 50% escalation threshold) — rounds 1, 2 and 3
-    // are all `revert_and_continue`; round 4 (`round > maxRounds`, default 3) escalates without
-    // ever calling `decideOutcome` again.
-    expect(outcome.rounds).toHaveLength(3);
+    // 1 of 4 files flagged in BOTH rounds (below the 50% escalation threshold), so `decideOutcome`
+    // itself still returns `revert_and_continue` for round 2 — but by round 2 `val2026-retry` is
+    // already byte-identical to `base`'s current content (round 1's own revert restored it there,
+    // and `base` has not moved since), so the new hemsida-4ejk check drops it from round 2's revert
+    // set before committing anything, finds nothing left to do, and resolves the loop as `merge`
+    // instead of committing a no-op revert and looping on to round 3/escalation.
+    expect(outcome.rounds).toHaveLength(2);
     expect(outcome.rounds.every((r) => r.policy_action === 'revert_and_continue')).toBe(true);
-    expect(outcome.action).toBe('escalate');
-    expect(outcome.reasons.join(' ')).toMatch(/exceeds the max of 3 rounds/);
+    expect(outcome.action).toBe('merge');
+    expect(outcome.reasons.join(' ')).toMatch(
+      /already byte-identical to base's current content.*val2026-retry/,
+    );
 
-    // The retry block ran exactly once (round 1's own single attempt, `maxRetries: 1`) — a
-    // regression that drops the `round === 1` guards would call `relabel` again in round 2 and
-    // round 3, since `val2026-retry` is flagged `evidence_mismatch` (retry-eligible) every round.
+    // The retry block ran exactly once (round 1's own single attempt, `maxRetries: 1`) — round 2
+    // never reaches the retry integration at all (it is round-1-only), and the hemsida-4ejk check
+    // resolves round 2 before any commit, so there is nothing for a regression to call `relabel`
+    // again against.
     expect(relabelCalls).toBe(1);
 
-    // One commit per round (each a plain `revertFiles`, never `applyReviewChanges` with an
-    // accepted candidate — round 1's own attempt was exhausted, not accepted).
+    // Exactly one commit: round 1's own real revert (restoring `val2026-retry` to base's then-
+    // current content). Round 2 makes NO commit — the hemsida-4ejk fix is precisely that it must
+    // not commit another no-op revert for an already-resolved file.
     const newCommits = git(root, 'log', '--format=%H', `${prHeadSha}..HEAD`)
       .split('\n')
       .filter(Boolean);
-    expect(newCommits).toHaveLength(3);
+    expect(newCommits).toHaveLength(1);
 
     // `val2026-retry` is restored to `base`'s CURRENT (advanced) content every round — never a
     // re-grounded candidate's content.
