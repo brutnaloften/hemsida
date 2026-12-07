@@ -349,24 +349,39 @@ describe("submission-review.yml job `if:`/`concurrency.group` evaluated under th
 });
 
 describe('submission-review.yml', () => {
-  it('has all three triggers: workflow_call (pr_number, called), issue_comment created, workflow_dispatch (pr_number + max_cost_usd)', () => {
-    const onBlock = yaml.slice(yaml.indexOf('\non:'), yaml.indexOf('\npermissions:'));
+  // hemsida-4bjn: this file's own `issue_comment`/`workflow_dispatch` triggers moved to the new
+  // wrapper `submission-review-trigger.yml` -- declaring them here ALONGSIDE `workflow_call` AND
+  // a `permissions:` block anywhere in this file made GitHub Actions reject the entire CALLING
+  // workflow outright (zero jobs, startup_failure), confirmed via live bisection on a scratch
+  // branch. `workflow_call` is now this file's ONLY trigger.
+  it('has exactly one trigger: workflow_call (pr_number, called, max_cost_usd), never issue_comment/workflow_dispatch directly', () => {
+    const onBlock = yaml.slice(yaml.indexOf('\non:'), yaml.indexOf('\njobs:'));
     expect(onBlock).toMatch(/workflow_call:\s*\n\s*inputs:\s*\n\s*pr_number:/);
-    expect(onBlock).toMatch(/issue_comment:\s*\n\s*types:\s*\[created\]/);
-    expect(onBlock).toMatch(/workflow_dispatch:/);
-    const dispatchBlock = onBlock.slice(onBlock.indexOf('workflow_dispatch:'));
-    expect(dispatchBlock).toMatch(/pr_number:/);
-    expect(dispatchBlock).toMatch(/max_cost_usd:/);
+    expect(onBlock).not.toMatch(/\n {2}issue_comment:/);
+    expect(onBlock).not.toMatch(/\n {2}workflow_dispatch:/);
     // Review on this bead's PR, round 3 (blocking finding #1): `workflow_call`'s own
     // `inputs.called` boolean, defaulting to true, is what the job `if:`/`concurrency:` keys on
-    // to tell a real `workflow_call` invocation apart from `issue_comment`/`workflow_dispatch` --
-    // `github.event_name` never reports the literal string `'workflow_call'` for a called
-    // workflow (it reports the CALLER's own triggering event instead).
-    const workflowCallBlock = onBlock.slice(
-      onBlock.indexOf('workflow_call:'),
-      onBlock.indexOf('issue_comment:'),
-    );
+    // to tell a real `workflow_call` invocation FROM submission-process.yml apart from one from
+    // the issue_comment/workflow_dispatch wrapper -- `github.event_name` never reports the
+    // literal string `'workflow_call'` for a called workflow (it reports the ORIGINATING
+    // triggering event instead).
+    const workflowCallBlock = onBlock.slice(onBlock.indexOf('workflow_call:'));
     expect(workflowCallBlock).toMatch(/called:\s*\n\s*type:\s*boolean\s*\n\s*default:\s*true/);
+    // max_cost_usd moved here as a workflow_call input (hemsida-4bjn) since the
+    // workflow_dispatch trigger that used to declare it directly no longer lives in this file --
+    // submission-review-trigger.yml's own workflow_dispatch passes it through explicitly.
+    expect(workflowCallBlock).toMatch(/max_cost_usd:\s*\n\s*description:/);
+  });
+
+  // hemsida-4bjn: this is the actual root cause -- any permissions: declaration anywhere in this
+  // file, combined with declaring other direct triggers alongside workflow_call, made GitHub
+  // Actions reject the entire calling workflow (confirmed via live bisection). Now that
+  // workflow_call is the only trigger, permissions here would still be harmless on its own, but
+  // the fix moves every permission to the calling job instead (submission-process.yml's
+  // trigger_review job, submission-review-trigger.yml's own job) so this file carries none.
+  it('declares no permissions: block anywhere (workflow-level or job-level) -- hemsida-4bjn root cause', () => {
+    expect(yaml).not.toMatch(/^permissions:/m);
+    expect(yaml).not.toMatch(/\n {4}permissions:/);
   });
 
   it('runs on the pipeline environment (ANTHROPIC_API_KEY lives there)', () => {
@@ -430,14 +445,6 @@ describe('submission-review.yml', () => {
       expect(ownSha, `${action} should be used in submission-review.yml`).toBeTruthy();
       expect(ownSha).toBe(processSha);
     }
-  });
-
-  it('grants contents: write, pull-requests: write, issues: write and actions: write', () => {
-    const permBlock = yaml.slice(yaml.indexOf('\npermissions:'), yaml.indexOf('\njobs:'));
-    expect(permBlock).toMatch(/contents:\s*write/);
-    expect(permBlock).toMatch(/pull-requests:\s*write/);
-    expect(permBlock).toMatch(/issues:\s*write/);
-    expect(permBlock).toMatch(/actions:\s*write/);
   });
 
   it('never interpolates ${{ github.event.* }} free text directly inside a run: step body', () => {
@@ -884,7 +891,7 @@ describe('submission-review.yml', () => {
   });
 
   it('declares exactly the two secrets it needs under workflow_call.secrets, both optional', () => {
-    const onBlock = yaml.slice(yaml.indexOf('\non:'), yaml.indexOf('\npermissions:'));
+    const onBlock = yaml.slice(yaml.indexOf('\non:'), yaml.indexOf('\njobs:'));
     expect(onBlock).toMatch(
       /workflow_call:[\s\S]*secrets:\s*\n\s*ANTHROPIC_API_KEY:\s*\n\s*required:\s*false/,
     );

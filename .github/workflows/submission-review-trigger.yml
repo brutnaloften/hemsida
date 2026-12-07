@@ -1,0 +1,95 @@
+name: Submission review trigger
+
+# Owns the `issue_comment`/`workflow_dispatch` entry points into `submission-review.yml` (epic
+# hemsida-fngu, bead hemsida-fngu.11; split out by hemsida-4bjn). `submission-review.yml` itself
+# used to declare these two triggers directly, alongside `workflow_call` and a `permissions:`
+# block -- GitHub Actions REJECTS THE WHOLE CALLING WORKFLOW outright (zero jobs,
+# `conclusion: startup_failure`) the instant anything invokes a `uses:`-target file via
+# `workflow_call` if that file both has OTHER direct triggers alongside `workflow_call` AND
+# declares `permissions:` anywhere (confirmed via live bisection on a now-deleted scratch branch).
+# This silently broke EVERY `submission-process.yml` run, via every trigger, since
+# hemsida-fngu.11 merged (PR #370): `trigger_review`'s own `uses: ./.github/workflows/
+# submission-review.yml` call never actually ran. `submission-review.yml` now declares ONLY
+# `workflow_call` and NO `permissions:` anywhere; this file supplies the direct-dispatch entry
+# points instead, with its own job declaring `permissions:` at JOB level (the one shape confirmed
+# to work) and immediately calling the reusable file -- mirroring exactly how
+# `submission-process.yml`'s own `trigger_review` job already calls it.
+#
+# Pre-filter (same shape `submission-review.yml`'s own job `if:` used to carry for these two
+# triggers): a comment on a plain issue (no `pull_request`), a comment on a PR not labelled
+# user-submission, or a bot-authored comment never even starts this job, so an unrelated comment
+# never enters `submission-review.yml`'s shared `user-submission` concurrency group. The real
+# security boundary (PR open/not-a-fork/base-main/head-branch-shape) still lives inside
+# `submission-review.yml`'s own "Validate the PR" step, run again there for defense in depth.
+#
+# Event-context propagation (hemsida-4bjn; VERIFY live, not just by this comment's say-so):
+# GitHub Actions propagates the ORIGINATING event's own `github.event_name`/`github.event.issue.*`/
+# `github.event.comment.*` through a `workflow_call` invocation unchanged, so
+# `submission-review.yml`'s own job `if:`/`concurrency:`/step conditions that key on
+# `github.event_name == 'issue_comment'`/`'workflow_dispatch'` see THIS file's real triggering
+# event, exactly as if `submission-review.yml` had been triggered directly. `pr_number` is still
+# passed as an explicit input below rather than relying on that propagation for the one piece of
+# data that actually needs validating.
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "The user-submission PR number to (re-)review."
+        type: string
+        required: true
+      max_cost_usd:
+        description: "Override the per-run review budget (USD). Leave empty to use vars.SUBMISSION_MAX_COST_USD, or 2 if that is also unset."
+        type: string
+        default: ""
+
+jobs:
+  trigger:
+    # Cheap pre-filter, same shape `submission-review.yml`'s own job `if:` carried for these two
+    # triggers before this split: a comment on a plain issue (no `pull_request`), a comment on a
+    # PR not labelled user-submission, and a bot-authored comment never even start this job.
+    # Decision hemsida-fngu.2 Q2's FINAL answer is "keep anyone" for a genuine commenter -- the
+    # ONLY identity check is "not a bot" (`github.event.comment.user.type != 'Bot'`), never an
+    # allow-list of logins.
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event_name == 'issue_comment' &&
+        github.event.issue.pull_request != null &&
+        contains(github.event.issue.labels.*.name, 'user-submission') &&
+        github.event.comment.user.type != 'Bot'
+      )
+    # Job-level permissions (the shape confirmed to work, hemsida-4bjn): a job whose body is only
+    # `if:`/`permissions:`/`uses:`/`with:`/`secrets:` (a reusable-workflow call) can declare
+    # `permissions:` itself -- this is what grants the token `submission-review.yml`'s own steps
+    # use once GitHub resolves this call. Same four permissions `submission-process.yml`'s own
+    # `trigger_review` job now also declares, for the same reason.
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write # for the deploy.yml dispatch after a github.token merge
+    # No `environment:` here (same reasoning as submission-process.yml's `trigger_review` job):
+    # GitHub rejects `environment:` on a job whose body is only a reusable-workflow call, and the
+    # CALLED workflow's own `review` job already declares `environment: pipeline` itself.
+    uses: ./.github/workflows/submission-review.yml
+    with:
+      # The commented-on issue's own number for issue_comment (a PR *is* an issue for GitHub's API
+      # purposes), or the dispatch input otherwise -- resolved here as an explicit input, rather
+      # than relying on submission-review.yml inferring it from the propagated event itself.
+      pr_number: ${{ github.event_name == 'workflow_dispatch' && inputs.pr_number || github.event.issue.number }}
+      # Always false here (never the default `true`): `called` is what submission-review.yml's
+      # own job `if:`/`concurrency:` use to tell "called from submission-process.yml right after
+      # opening a PR" (per-PR concurrency group) apart from "called from this
+      # issue_comment/workflow_dispatch wrapper" (the shared user-submission group).
+      called: false
+      max_cost_usd: ${{ inputs.max_cost_usd }}
+    # Explicit secrets, never the blanket `inherit` form (same reasoning as
+    # submission-process.yml's own `trigger_review` job, review on hemsida-nfdp, blocking finding
+    # #2): naming only the two secrets `submission-review.yml` actually declares under its own
+    # `workflow_call.secrets:` keeps this call exactly as narrow as every step-level grant
+    # elsewhere in this epic.
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      RIKSDAG_PR_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN }}

@@ -12,20 +12,48 @@ name: Submission review
 # this computes and reports the merge decision but never merges, deletes the branch, or dispatches
 # deploy.yml. Flipping SUBMISSION_AUTO_MERGE is its own go-live decision (hemsida-fngu.15).
 #
-# Triggers (epic design, decision hemsida-fngu.2 Q2):
-#  - `workflow_call` (pr_number): called by `submission-process.yml` right after it opens a PR —
-#    the first, non-revise review pass.
-#  - `issue_comment: [created]` on a PR (`github.event.issue.pull_request` present): a
-#    comment-triggered RE-review. Decision hemsida-fngu.2 Q2's FINAL answer (see the bd comment
-#    history on that bead) is "keep anyone" — the architect's tighter "submitter or
-#    collaborator-only" recommendation was proposed, then explicitly declined by Andreas, who
-#    chose to accept the budget-abuse tradeoff since it is bounded by
-#    SUBMISSION_MAX_REVIEWS_PER_PR and the shared daily cost cap (see "Cost controls" below). So
-#    the ONLY commenter-identity check here is "not a bot"
-#    (`github.event.comment.user.type != 'Bot'`) — a submitter cannot forge that (GitHub, not this
-#    workflow, sets `user.type`) — never an allow-list of logins.
-#  - `workflow_dispatch` (pr_number, max_cost_usd): a manual (re-)run, naturally restricted to
-#    collaborators by GitHub's own dispatch permission rules.
+# Triggers (epic design, decision hemsida-fngu.2 Q2; split from this file by hemsida-4bjn, see
+# "Why this file has no permissions:" below):
+#  - `workflow_call` is this file's ONLY direct trigger. It is invoked two ways, both of which pass
+#    `pr_number` (and, for the second, `max_cost_usd`) as an explicit input rather than this job
+#    ever inferring it from `github.event.*` itself:
+#    1. By `submission-process.yml`'s own `trigger_review` job right after it opens a PR — the
+#       first, non-revise review pass. That caller's own triggering event is `issues: edited` or
+#       `workflow_dispatch`, never `issue_comment`.
+#    2. By the small wrapper workflow `submission-review-trigger.yml`, which owns the
+#       `issue_comment: [created]` and `workflow_dispatch` (pr_number, max_cost_usd) triggers this
+#       file used to declare directly, for a comment-triggered RE-review or a manual (re-)run.
+#       GitHub Actions propagates the ORIGINATING event's own context (`github.event_name`,
+#       `github.event.issue.*`, `github.event.comment.*`) through a `workflow_call` invocation
+#       unchanged, so this job's own `if:`/`concurrency:`/step conditions below that key on
+#       `github.event_name == 'issue_comment'`/`'workflow_dispatch'` still see the WRAPPER's real
+#       triggering event, exactly as if this file had been triggered directly (confirmed via a
+#       real dispatch, not just by this comment's say-so). Decision hemsida-fngu.2 Q2's FINAL
+#       answer (see the bd comment history on that bead) is "keep anyone" for the comment-trigger
+#       identity check — the architect's tighter "submitter or collaborator-only" recommendation
+#       was proposed, then explicitly declined by Andreas, who chose to accept the budget-abuse
+#       tradeoff since it is bounded by SUBMISSION_MAX_REVIEWS_PER_PR and the shared daily cost cap
+#       (see "Cost controls" below). So the ONLY commenter-identity check here is "not a bot"
+#       (`github.event.comment.user.type != 'Bot'`) — a submitter cannot forge that (GitHub, not
+#       this workflow, sets `user.type`) — never an allow-list of logins.
+#    The `called` input (default `true`) tells these two shapes apart for the job `if:`/
+#    `concurrency:` below: `submission-process.yml` only ever passes `pr_number` (so `called`
+#    resolves to its default, `true`); `submission-review-trigger.yml` explicitly passes
+#    `called: false`.
+#
+# Why this file has no permissions: anywhere (hemsida-4bjn): empirically confirmed via live
+# bisection on a scratch branch (now deleted) that GitHub Actions REJECTS THE ENTIRE CALLING
+# WORKFLOW outright (zero jobs, `conclusion: startup_failure`) the instant any workflow invokes a
+# `uses:`-target file via `workflow_call` if that target file BOTH (a) declares `workflow_call` as
+# one of several `on:` triggers alongside OTHER direct triggers (as this file used to, with
+# `issue_comment`/`workflow_dispatch`) AND (b) declares ANY `permissions:` block anywhere in the
+# file, workflow-level or job-level. This broke EVERY `submission-process.yml` run, via every
+# trigger type, silently, since hemsida-fngu.11 merged (PR #370) — `trigger_review`'s own `uses:`
+# call into this file never actually ran a single job. The fix: this file now declares ONLY
+# `workflow_call` as a trigger and NO `permissions:` anywhere; every secret-touching permission
+# instead lives at JOB level on whichever job actually calls this file via `uses:`
+# (`submission-process.yml`'s `trigger_review` job, `submission-review-trigger.yml`'s one job) —
+# the one shape confirmed NOT to trigger this rejection.
 #
 # Cost controls (epic design S-5, review on this bead's PR, blocking findings #1/#2): a re-review
 # pass per se costs nothing to REQUEST, but two independent caps bound what it can SPEND, both
@@ -106,6 +134,9 @@ name: Submission review
 # genuinely need elevated permissions beyond `github.token`'s own defaults: the actual git push
 # (committing a revision) and the real squash-merge.
 on:
+  # The ONLY trigger (hemsida-4bjn): see "Why this file has no permissions:" above for why this
+  # file can never again declare `issue_comment`/`workflow_dispatch` alongside `workflow_call`
+  # while also declaring `permissions:` anywhere.
   workflow_call:
     inputs:
       pr_number:
@@ -113,54 +144,45 @@ on:
         type: string
       # Review on this bead's PR (blocking finding #1): inside a CALLED (reusable) workflow,
       # `github.event_name` is NEVER the literal string 'workflow_call' -- it reflects the
-      # CALLER's own triggering event (here, submission-process.yml's `issues: edited`), so a job
-      # `if:`/`concurrency:` expression keyed on `github.event_name == 'workflow_call'` matches
-      # NOTHING on the real main path and silently skips the whole job on every normal
-      # submission. This input exists purely so the job can tell "I was invoked via
-      # workflow_call" apart from "I was triggered by issue_comment/workflow_dispatch" --
-      # `issue_comment`/`workflow_dispatch` key on their OWN real `github.event_name` directly
-      # (which DOES correctly reflect those triggers), never on a synthetic input of their own.
-      # Defaults to true so `submission-process.yml`'s own `uses:` call (which only ever passes
-      # `pr_number`) does not need to change.
+      # ORIGINATING event instead (here, either submission-process.yml's `issues: edited`/
+      # `workflow_dispatch`, or -- since hemsida-4bjn -- submission-review-trigger.yml's
+      # `issue_comment`/`workflow_dispatch`), so a job `if:`/`concurrency:` expression keyed on
+      # `github.event_name == 'workflow_call'` matches NOTHING on the real main path and silently
+      # skips the whole job on every normal submission. This input exists purely so the job can
+      # tell "I was invoked via workflow_call FROM submission-process.yml" apart from "I was
+      # invoked via workflow_call from the issue_comment/workflow_dispatch wrapper" --
+      # `submission-review-trigger.yml` explicitly passes `called: false`; `submission-process.yml`
+      # only ever passes `pr_number`, so `called` resolves to its declared `default: true`.
       called:
         type: boolean
         default: true
+      # Added by hemsida-4bjn: this file no longer has its own `workflow_dispatch` trigger with
+      # this input declared directly, so `submission-review-trigger.yml`'s own `workflow_dispatch`
+      # passes it through explicitly as a workflow_call input instead.
+      max_cost_usd:
+        description: "Override the per-run review budget (USD). Leave empty to use vars.SUBMISSION_MAX_COST_USD, or 2 if that is also unset."
+        type: string
+        default: ""
     # Named explicitly (review on hemsida-nfdp, blocking finding #2): a reusable workflow invoked
     # via `uses:` receives NO secrets at all unless the caller either passes `secrets: inherit` or
     # lists them here -- `secrets: inherit` would silently extend to ANY workflow a future
     # `uses:` was ever repointed at, with no test able to catch that; naming only the two secrets
-    # this workflow actually reads (`ANTHROPIC_API_KEY`, `RIKSDAG_PR_TOKEN`) means the caller
-    # (`submission-process.yml`'s `trigger_review` job) must pass exactly these two, explicitly,
-    # and nothing else ever flows through this call. Neither is `required: true`: this workflow's
-    # own steps already fall back to `github.token` when `RIKSDAG_PR_TOKEN` is unset (the
-    # documented PAT is optional), and `ANTHROPIC_API_KEY` living on the `pipeline` environment
-    # means it is resolved at the JOB level inside this called workflow, not necessarily present
-    # on every caller context. `github.token` itself is never declared here: GitHub always makes
-    # it available to a called workflow automatically, scoped by that workflow's own
-    # `permissions:` block above -- it is not part of the `secrets` context at all.
+    # this workflow actually reads (`ANTHROPIC_API_KEY`, `RIKSDAG_PR_TOKEN`) means every caller
+    # (`submission-process.yml`'s `trigger_review` job, `submission-review-trigger.yml`'s own job)
+    # must pass exactly these two, explicitly, and nothing else ever flows through this call.
+    # Neither is `required: true`: this workflow's own steps already fall back to `github.token`
+    # when `RIKSDAG_PR_TOKEN` is unset (the documented PAT is optional), and `ANTHROPIC_API_KEY`
+    # living on the `pipeline` environment means it is resolved at the JOB level inside this called
+    # workflow, not necessarily present on every caller context. `github.token` itself is never
+    # declared here: GitHub always makes it available to a called workflow automatically, scoped
+    # by whichever CALLING job's own `permissions:` block invoked it -- it is not part of the
+    # `secrets` context at all, and (hemsida-4bjn) this file itself declares no `permissions:` of
+    # its own anywhere.
     secrets:
       ANTHROPIC_API_KEY:
         required: false
       RIKSDAG_PR_TOKEN:
         required: false
-  issue_comment:
-    types: [created]
-  workflow_dispatch:
-    inputs:
-      pr_number:
-        description: "The user-submission PR number to (re-)review."
-        type: string
-        required: true
-      max_cost_usd:
-        description: "Override the per-run review budget (USD). Leave empty to use vars.SUBMISSION_MAX_COST_USD, or 2 if that is also unset."
-        type: string
-        default: ""
-
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
-  actions: write # for the deploy.yml dispatch after a github.token merge
 
 jobs:
   review:
@@ -203,26 +225,26 @@ jobs:
         ${{ inputs.called == true && format('submission-review-{0}', inputs.pr_number) || 'user-submission' }}
       cancel-in-progress: false
     steps:
-      # --- 0. Which PR this run is about, before anything else: `inputs.pr_number` for
-      # workflow_call/workflow_dispatch, the commented-on issue's own number for issue_comment (a
-      # PR *is* an issue for GitHub's API purposes) — written as a step output, never interpolated
-      # directly into a later `run:` (S-8).
+      # --- 0. Which PR this run is about, before anything else: always `inputs.pr_number` now
+      # (hemsida-4bjn) -- this file is only ever invoked via `workflow_call`, and `pr_number` is a
+      # `required: true` input on every call site (`submission-process.yml` passes its own
+      # `pr_number` output; `submission-review-trigger.yml` resolves the commented-on issue's own
+      # number, a PR *is* an issue for GitHub's API purposes, or its own dispatch input, and passes
+      # that through explicitly) -- never inferred here from `github.event.issue.number` directly,
+      # since there is no longer any trigger shape where this job is reached WITHOUT an explicit
+      # `pr_number` input. Written as a step output, never interpolated directly into a later
+      # `run:` (S-8).
       - name: Determine PR number
         id: pr_number
         env:
-          DISPATCH_PR_NUMBER: ${{ inputs.pr_number }}
-          EVENT_PR_NUMBER: ${{ github.event.issue.number }}
+          PR_NUMBER_INPUT: ${{ inputs.pr_number }}
         run: |
           set -euo pipefail
-          if [ -n "$DISPATCH_PR_NUMBER" ]; then
-            if ! [[ "$DISPATCH_PR_NUMBER" =~ ^[0-9]+$ ]]; then
-              echo "::error::pr_number must be a positive integer, got: $DISPATCH_PR_NUMBER"
-              exit 1
-            fi
-            echo "value=$DISPATCH_PR_NUMBER" >> "$GITHUB_OUTPUT"
-          else
-            echo "value=$EVENT_PR_NUMBER" >> "$GITHUB_OUTPUT"
+          if ! [[ "$PR_NUMBER_INPUT" =~ ^[0-9]+$ ]]; then
+            echo "::error::pr_number must be a positive integer, got: $PR_NUMBER_INPUT"
+            exit 1
           fi
+          echo "value=$PR_NUMBER_INPUT" >> "$GITHUB_OUTPUT"
 
       # --- 1. Refuse unless this is a real, open user-submission PR (epic design S-8, same shape
       # as riksdag-review.yml's own "Validate the PR" step): open, labelled user-submission, head

@@ -312,6 +312,26 @@ describe('submission-process.yml', () => {
     expect(triggerJob).toMatch(/RIKSDAG_PR_TOKEN:\s*\$\{\{\s*secrets\.RIKSDAG_PR_TOKEN\s*\}\}/);
   });
 
+  // hemsida-4bjn: submission-review.yml itself no longer declares permissions: anywhere (doing
+  // so while ALSO declaring other direct triggers alongside workflow_call made GitHub Actions
+  // reject this entire calling workflow outright, zero jobs, startup_failure, confirmed via live
+  // bisection) -- the trigger_review job that actually calls it via uses: now supplies the
+  // permissions instead, at JOB level (the shape confirmed to work).
+  it('grants contents/pull-requests/issues/actions write at JOB level on trigger_review (hemsida-4bjn: submission-review.yml itself must declare none)', () => {
+    const triggerJobIdx = yaml.indexOf('\n  trigger_review:');
+    const triggerJob = yaml.slice(triggerJobIdx);
+    const permBlockMatch = /\n {4}permissions:\n((?:(?: {6,}.*)?\n)*)/.exec(triggerJob);
+    expect(
+      permBlockMatch,
+      'trigger_review should have its own job-level permissions: block',
+    ).not.toBeNull();
+    const permBlock = permBlockMatch![0];
+    expect(permBlock).toMatch(/contents:\s*write/);
+    expect(permBlock).toMatch(/pull-requests:\s*write/);
+    expect(permBlock).toMatch(/issues:\s*write/);
+    expect(permBlock).toMatch(/actions:\s*write/);
+  });
+
   it('checkout does not persist credentials, and the push step supplies its own token explicitly and masks the derived auth header', () => {
     const checkoutStep = stepBlock('Checkout');
     expect(checkoutStep).toMatch(/persist-credentials:\s*false/);
