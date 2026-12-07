@@ -39,6 +39,15 @@ export interface Budget {
    * let it overspend, which is a bug in the step, not in the ledger.
    */
   record(step: string, costUsd: number, requestEstimateUsd?: number): void;
+  /**
+   * Records `costUsd` spent by `step` unconditionally — never throws for an overspend, only for an
+   * invalid (non-finite or negative) `costUsd`, same as `record`. For callers that already decided
+   * `record`'s throw is non-fatal here (the call was real money either way, so losing track of it
+   * would make `summary().spent_usd` under-report true spend) and would otherwise have reached for
+   * a try/catch around `record` that force-records with an infinite tolerance — use this instead of
+   * that pattern.
+   */
+  recordRegardless(step: string, costUsd: number): void;
   /** A snapshot of every recorded step, for a final report. */
   summary(): BudgetSummary;
 }
@@ -81,6 +90,16 @@ export function createBudget(
             `one in-flight request) — likely a bug in that step's own --max-cost guard, not legitimate spend`,
         );
       }
+      spent += costUsd;
+      entries.push({ step, given_usd: given, cost_usd: costUsd });
+    },
+    recordRegardless(step, costUsd) {
+      if (!Number.isFinite(costUsd) || costUsd < 0) {
+        throw new Error(
+          `run-budget: step "${step}" reported a cost of ${costUsd}, which is not a non-negative number`,
+        );
+      }
+      const given = capUsd - spent;
       spent += costUsd;
       entries.push({ step, given_usd: given, cost_usd: costUsd });
     },

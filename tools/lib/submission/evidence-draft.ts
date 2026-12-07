@@ -139,8 +139,10 @@ function recordSpend(budget: Budget, costUsd: number, estimateUsd: number): void
   try {
     budget.record(BUDGET_STEP, costUsd, estimateUsd);
   } catch {
-    // Already billed; a ledger mismatch here is a bookkeeping problem for the caller to notice via
-    // its own budget summary, never a reason to crash this call.
+    // Already billed; record the real cost anyway (hemsida-50gr) so `summary().spent_usd` never
+    // silently under-reports it — a ledger mismatch here is still a bookkeeping problem for the
+    // caller to notice via its own budget summary, never a reason to crash this call.
+    budget.recordRegardless(BUDGET_STEP, costUsd);
   }
 }
 

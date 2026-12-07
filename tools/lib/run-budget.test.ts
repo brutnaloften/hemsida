@@ -106,4 +106,53 @@ describe('createBudget', () => {
     expect(total).toBeLessThanOrEqual(1.0);
     expect(budget.remaining()).toBeCloseTo(1.0 - total);
   });
+
+  describe('recordRegardless', () => {
+    it('records the real cost of a call that would have overspent the cap (hemsida-50gr repro)', () => {
+      // Reproduces the bead's own scenario: a $1.00 cap mostly spent, then a call that was really
+      // billed $1.00 lands as a caught overspend. Before the fix, catching `record`'s throw without
+      // recording anything left the ledger showing $0.20 spent while $1.00 was actually billed.
+      const budget = createBudget(1, 0);
+      budget.record('step-a', 0.2); // remaining is now 0.8
+      expect(() => budget.record('step-b', 1.0)).toThrow(/reported spending/);
+      // Caught at the call site, as every real caller does — then recorded via the non-throwing
+      // path instead of being silently lost.
+      budget.recordRegardless('step-b', 1.0);
+      expect(budget.summary().spent_usd).toBeCloseTo(1.2);
+      expect(budget.remaining()).toBeCloseTo(-0.2);
+    });
+
+    it('never throws for an overspend, unlike record', () => {
+      const budget = createBudget(1, 0);
+      budget.record('step-a', 0.9);
+      expect(() => budget.recordRegardless('step-b', 5)).not.toThrow();
+      expect(budget.summary().spent_usd).toBeCloseTo(5.9);
+    });
+
+    it('still rejects a NaN or negative cost, same as record', () => {
+      const budget = createBudget(1);
+      expect(() => budget.recordRegardless('step-a', NaN)).toThrow(/not a non-negative number/);
+      expect(() => budget.recordRegardless('step-a', -0.01)).toThrow(/not a non-negative number/);
+      expect(budget.remaining()).toBe(1);
+    });
+
+    it('adds a normal entry (step, given_usd, cost_usd) to summary().entries', () => {
+      const budget = createBudget(1, 0);
+      budget.record('step-a', 0.9); // remaining is now 0.1
+      budget.recordRegardless('step-b', 0.5);
+      const entries = budget.summary().entries;
+      expect(entries[0]).toEqual({ step: 'step-a', given_usd: 1, cost_usd: 0.9 });
+      expect(entries[1].step).toBe('step-b');
+      expect(entries[1].given_usd).toBeCloseTo(0.1);
+      expect(entries[1].cost_usd).toBe(0.5);
+    });
+
+    it("does not change record's own throwing behavior for a genuinely fatal overspend", () => {
+      const budget = createBudget(1, 0);
+      budget.record('step-a', 0.9);
+      expect(() => budget.record('step-b', 5)).toThrow(/reported spending/);
+      // record still did not add the failed call's cost (recordRegardless is a distinct opt-in).
+      expect(budget.remaining()).toBeCloseTo(0.1);
+    });
+  });
 });

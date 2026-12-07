@@ -686,10 +686,12 @@ describe('runRetries budget', () => {
         retryBudget: budget,
       }),
     );
-    // Must resolve, never throw, and must revert (the real cost could not be charged at all).
+    // Must resolve, never throw, and must revert (the real cost could not be charged at all against
+    // `record`'s own overspend guard). It must still be recorded via `recordRegardless` (hemsida-50gr)
+    // so the ledger reflects the real $100 bill rather than silently losing track of it.
     const reverted = revertedOf(results);
     expect(reverted.reason).toBe('retry budget exhausted');
-    expect(budget.summary().spent_usd).toBeLessThanOrEqual(0.5);
+    expect(budget.summary().spent_usd).toBeGreaterThanOrEqual(100);
   });
 
   it('never throws when a billed REVIEW error carries an absurd cost_usd (code review round 3, minor a, run.ts judgeOne)', async () => {
@@ -714,9 +716,11 @@ describe('runRetries budget', () => {
         retryBudget: budget,
       }),
     );
+    // Recorded via `recordRegardless` (hemsida-50gr) so the ledger reflects the real ~$100 bill
+    // rather than silently losing track of it.
     const reverted = revertedOf(results);
     expect(reverted.reason).toBe('retry budget exhausted');
-    expect(budget.summary().spent_usd).toBeLessThanOrEqual(0.5);
+    expect(budget.summary().spent_usd).toBeGreaterThanOrEqual(100);
   });
 });
 

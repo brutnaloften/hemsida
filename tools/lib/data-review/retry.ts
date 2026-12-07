@@ -462,6 +462,10 @@ async function runRetryForFile(
     try {
       opts.retryBudget.record(step, costUsd, estimateUsd);
     } catch (err) {
+      // The call was already billed: record the real cost anyway (hemsida-50gr) so
+      // `summary().spent_usd` never under-reports it, even though this charge is treated as
+      // exhausting the retry budget.
+      opts.retryBudget.recordRegardless(step, costUsd);
       log(
         `${path}: retry budget overran while charging ${step}: ` +
           (err instanceof Error ? err.message : String(err)),
