@@ -7,10 +7,21 @@
  *
  * Design point 1 (locate): `locateQuote` is deterministic, no model call. It requires
  * `quoteMatchKind` (manifesto-extract.ts, the same matcher existing manifesto promises were
- * validated with) to report `'exact'` AND the collapsed quote to clear `MIN_QUOTE_LENGTH`
- * (retry-judge.ts); a `'loose'` match (hyphen/space-insensitive only) is never enough on its own.
- * The STORED quote is always a substring sliced from the source's own (normalised) page text, not
- * the submitter's pasted text (design: "use the SOURCE's text, not the submitter's").
+ * validated with) to report `'exact'` OR `'loose'` (hyphen/space-insensitive only, `looseMatchSpan`)
+ * AND the collapsed quote to clear `MIN_QUOTE_LENGTH` (retry-judge.ts). The loose fallback exists
+ * for the same reason it exists in the candidate-quote validator (docs/manifesto-extraction.md,
+ * "Loose quote fallback"): PDF text extraction can turn a real hyphen split by a line break into a
+ * visible `"word- word"` artifact (whitespace is already collapsed by the time this runs, so the
+ * stricter soft-hyphen handling below never fires for it) — a visitor who copy-pastes the correctly
+ * spelled word verbatim would otherwise be rejected as a mismatch for an artifact that is the
+ * page's fault, not theirs (hemsida-wylq). The STORED quote is always a substring sliced from the
+ * source's own (normalised) page text, not the submitter's pasted text (design: "use the SOURCE's
+ * text, not the submitter's") — on a loose-only match this means the stored quote keeps WHATEVER
+ * artifact the page's own text has (e.g. the "word- word" split); unlike the candidate pipeline,
+ * nothing here rewrites it to the clean spelling, because doing that generically is unsafe (a
+ * blind "join letter-hyphen-space-letter" rule would also corrupt genuine Swedish suspended
+ * compounds like "hälso- och sjukvård"). A loose-only match is reported via `LocateQuoteMatch.loose`
+ * so a caller can flag it for extra scrutiny.
  *
  * Design point 2 (pre-checks, S-9): no model call for a quote that already backs an existing
  * promise in the term, or that was already reviewed and rejected (see `REJECTED_NEW_PROMISE_SENTINEL`
@@ -33,7 +44,13 @@ import {
   type Verdict,
 } from '../../../src/schema/promise.ts';
 import { slugify } from '../common.ts';
-import { idPrefix, normalizeText, quoteMatchKind, rolesFor } from '../manifesto-extract.ts';
+import {
+  idPrefix,
+  looseMatchSpan,
+  normalizeText,
+  quoteMatchKind,
+  rolesFor,
+} from '../manifesto-extract.ts';
 import { DEFAULT_RELABEL_MODEL, MIN_QUOTE_LENGTH } from '../data-review/retry-judge.ts';
 import type { Budget } from '../run-budget.ts';
 import {
@@ -72,6 +89,10 @@ export interface LocateQuoteMatch {
   quote: string;
   nearStart: boolean;
   nearEnd: boolean;
+  /** True when this page only matched via the loose (hyphen/space-insensitive) fallback, not the
+   * primary exact check — see this file's top comment, "Design point 1". Exact matches (even on
+   * other pages) are always preferred; this is only ever true when no page matched exactly. */
+  loose: boolean;
 }
 
 export type LocateQuoteResult =
@@ -79,11 +100,13 @@ export type LocateQuoteResult =
   | { ok: false; reasonEn: string; reasonSv: string };
 
 /**
- * Locates `quote` verbatim (design point 1) in `pages` (1-based page texts). Requires
- * `quoteMatchKind` to report `'exact'` for a page AND the whitespace-collapsed quote to be at
- * least `MIN_QUOTE_LENGTH` characters — a short fragment or a `'loose'`-only match (hyphen/space
- * differences only) never locates. When more than one page matches exactly, the first page wins
- * and the rest are reported in `otherPages` so the caller can flag the ambiguity rather than hide it.
+ * Locates `quote` verbatim (design point 1) in `pages` (1-based page texts). Requires the
+ * whitespace-collapsed quote to be at least `MIN_QUOTE_LENGTH` characters — a short fragment never
+ * locates, on any page. Tries every page for an `'exact'` `quoteMatchKind` match first; only if
+ * NO page matches exactly does it fall back to a `'loose'` match (hyphen/space-insensitive only,
+ * via `looseMatchSpan`) on any page, so an exact match anywhere always wins over a loose one. When
+ * more than one page matches (within whichever tier was used), the first page wins and the rest
+ * are reported in `otherPages` so the caller can flag the ambiguity rather than hide it.
  */
 export function locateQuote(pages: readonly string[], quote: string): LocateQuoteResult {
   const collapsedLength = normalizeText(quote).length;
@@ -94,7 +117,7 @@ export function locateQuote(pages: readonly string[], quote: string): LocateQuot
       reasonSv: `Citatet är bara ${collapsedLength} tecken, kortare än minimilängden ${MIN_QUOTE_LENGTH} tecken.`,
     };
   }
-  const matches: LocateQuoteMatch[] = [];
+  const exactMatches: LocateQuoteMatch[] = [];
   for (let i = 0; i < pages.length; i++) {
     const page = i + 1;
     const pageText = pages[i]!;
@@ -104,25 +127,51 @@ export function locateQuote(pages: readonly string[], quote: string): LocateQuot
       const normQuote = normalizeText(quote, mode);
       const idx = normPage.indexOf(normQuote);
       if (idx >= 0) {
-        matches.push({
+        exactMatches.push({
           page,
           quote: normPage.slice(idx, idx + normQuote.length),
           nearStart: idx < EDGE_THRESHOLD,
           nearEnd: idx + normQuote.length > normPage.length - EDGE_THRESHOLD,
+          loose: false,
         });
         break;
       }
     }
   }
-  if (matches.length === 0) {
-    return {
-      ok: false,
-      reasonEn: 'the quote was not found verbatim in the source text',
-      reasonSv: 'Citatet hittades inte ordagrant i källan.',
-    };
+  if (exactMatches.length > 0) {
+    const [first, ...rest] = exactMatches;
+    return { ok: true, match: first!, otherPages: rest.map((m) => m.page) };
   }
-  const [first, ...rest] = matches;
-  return { ok: true, match: first!, otherPages: rest.map((m) => m.page) };
+
+  const looseMatches: LocateQuoteMatch[] = [];
+  for (let i = 0; i < pages.length; i++) {
+    const page = i + 1;
+    const pageText = pages[i]!;
+    for (const mode of ['join', 'hyphen'] as const) {
+      const normPage = normalizeText(pageText, mode);
+      const span = looseMatchSpan(pageText, quote, mode);
+      if (span) {
+        looseMatches.push({
+          page,
+          quote: normPage.slice(span.start, span.end),
+          nearStart: span.start < EDGE_THRESHOLD,
+          nearEnd: span.end > normPage.length - EDGE_THRESHOLD,
+          loose: true,
+        });
+        break;
+      }
+    }
+  }
+  if (looseMatches.length > 0) {
+    const [first, ...rest] = looseMatches;
+    return { ok: true, match: first!, otherPages: rest.map((m) => m.page) };
+  }
+
+  return {
+    ok: false,
+    reasonEn: 'the quote was not found verbatim in the source text',
+    reasonSv: 'Citatet hittades inte ordagrant i källan.',
+  };
 }
 
 // ---- pre-checks (S-9) ----

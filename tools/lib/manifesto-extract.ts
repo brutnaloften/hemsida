@@ -181,6 +181,41 @@ export function quoteMatchKind(pageText: string, quote: string): 'exact' | 'loos
 }
 
 /**
+ * The span of `pageText` (as indices into `normalizeText(pageText, mode)`) that a `'loose'` match
+ * (hyphens and spaces ignored entirely) corresponds to, or `null` when no such span exists for
+ * that `mode`. This exists so a caller that needs to slice the matched text back out of the page
+ * (not just learn that a match exists, the way `quoteMatchKind` does) can do so even when the
+ * match is loose-only, e.g. a real hyphen split by a line break that whitespace-collapsing turned
+ * into a visible `"word- word"` artifact (`docs/manifesto-extraction.md`, "Loose quote fallback").
+ * The returned span is sliced from the PAGE text, never reconstructed from `quote` — same
+ * provenance rule as the exact-match path.
+ */
+export function looseMatchSpan(
+  pageText: string,
+  quote: string,
+  mode: 'join' | 'hyphen' = 'join',
+): { start: number; end: number } | null {
+  const normPage = normalizeText(pageText, mode);
+  const normQuote = normalizeText(quote, mode);
+  const looseQuote = normQuote.replace(/[-\s]/g, '');
+  if (looseQuote === '') return null;
+  // Map each character kept by `loose()` back to its index in `normPage`.
+  const keptIndices: number[] = [];
+  let loosePage = '';
+  for (let i = 0; i < normPage.length; i++) {
+    const ch = normPage[i]!;
+    if (/[-\s]/.test(ch)) continue;
+    keptIndices.push(i);
+    loosePage += ch;
+  }
+  const looseIdx = loosePage.indexOf(looseQuote);
+  if (looseIdx < 0) return null;
+  const start = keptIndices[looseIdx]!;
+  const end = keptIndices[looseIdx + looseQuote.length - 1]! + 1;
+  return { start, end };
+}
+
+/**
  * Where a quote that matches the page exactly starts or ends in the middle of a word, i.e. a
  * letter or digit sits right before its first or after its last character on the page.
  */

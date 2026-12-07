@@ -63,6 +63,41 @@ describe('locateQuote', () => {
       'Vi kommer att bygga fler bostäder i hela landet för alla familjer.',
     );
     expect(result.ok).toBe(true);
+    if (result.ok) expect(result.match.loose).toBe(false);
+  });
+
+  // hemsida-wylq: PDF text extraction can turn a real hyphen split by a line break into a visible
+  // "word- word" artifact once whitespace is collapsed (no newline survives for the soft-hyphen
+  // handling above to catch), e.g. the real valmanifest-2022-c page 22 text has "studie-
+  // medelsavskrivning" where the printed word is "studiemedelsavskrivning". A visitor who
+  // copy-pastes the correctly spelled word must still locate, via the same loose (hyphen/space-
+  // insensitive) fallback `quoteMatchKind` already uses for stored candidate quotes.
+  it('heals a real hyphen split by a line break via the loose fallback (hemsida-wylq)', () => {
+    const artifact =
+      'Med hjälp av fler vägar in i läraryrket och studie- medelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const pages = pagesWith(artifact, 1);
+    const submitted =
+      'Med hjälp av fler vägar in i läraryrket och studiemedelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const result = locateQuote(pages, submitted);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.match.page).toBe(1);
+      expect(result.match.loose).toBe(true);
+      // Sliced from the PAGE text, so it keeps the page's own artifact rather than the
+      // submitter's clean spelling (see this file's top comment, "Design point 1").
+      expect(result.match.quote).toContain('studie- medelsavskrivning');
+    }
+  });
+
+  it('still rejects when only hyphens/spaces are ignored but the words themselves differ', () => {
+    const artifact =
+      'Med hjälp av fler vägar in i läraryrket och studie- medelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const pages = pagesWith(artifact, 1);
+    // Genuinely different word (avdrag, not avskrivning), not just a hyphen/space difference.
+    const wrongWord =
+      'Med hjälp av fler vägar in i läraryrket och studiemedelsavdrag kan vi rekrytera fler behöriga lärare i hela landet.';
+    const result = locateQuote(pages, wrongWord);
+    expect(result.ok).toBe(false);
   });
 
   it('rejects a quote shorter than the minimum length', () => {
