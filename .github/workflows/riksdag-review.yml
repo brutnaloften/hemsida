@@ -136,9 +136,11 @@ jobs:
           # escalate, when the PR body says the pipeline run was partial"). Written to a file, never
           # interpolated into a later run: script — a PR body is free text an attacker could shape.
           jq -r '.body // ""' "$RUNNER_TEMP/pr.json" > "$RUNNER_TEMP/pr-body.txt"
-          echo "head_ref=$HEAD_REF" >> "$GITHUB_OUTPUT"
-          echo "head_sha=$HEAD_SHA" >> "$GITHUB_OUTPUT"
-          echo "base_ref=$BASE_REF" >> "$GITHUB_OUTPUT"
+          {
+            echo "head_ref=$HEAD_REF"
+            echo "head_sha=$HEAD_SHA"
+            echo "base_ref=$BASE_REF"
+          } >> "$GITHUB_OUTPUT"
 
       # The `secrets` context cannot be used directly in a step `if:` condition (GitHub Actions
       # rejects the whole workflow file as invalid if it is) — this computes the one boolean the
@@ -329,10 +331,12 @@ jobs:
           SHADOW=$(node -p "JSON.parse(require('node:fs').readFileSync(process.env.OUTCOME_PATH, 'utf8')).shadow")
           FINAL_HEAD_SHA=$(node -p "JSON.parse(require('node:fs').readFileSync(process.env.OUTCOME_PATH, 'utf8')).final_head_sha")
           ACTUAL_HEAD_SHA=$(git rev-parse HEAD)
-          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
-          echo "shadow=$SHADOW" >> "$GITHUB_OUTPUT"
-          echo "final_head_sha=$FINAL_HEAD_SHA" >> "$GITHUB_OUTPUT"
-          echo "actual_head_sha=$ACTUAL_HEAD_SHA" >> "$GITHUB_OUTPUT"
+          {
+            echo "action=$ACTION"
+            echo "shadow=$SHADOW"
+            echo "final_head_sha=$FINAL_HEAD_SHA"
+            echo "actual_head_sha=$ACTUAL_HEAD_SHA"
+          } >> "$GITHUB_OUTPUT"
 
       # Always runs, even when the review step above failed or timed out — this job's own content
       # cache is worth saving regardless (same "an interrupted run is exactly when there is new cache
