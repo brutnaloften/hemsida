@@ -62,6 +62,14 @@ export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
 }
 
+/** A `max-age` rule that actually has a `closeAfter` date set (narrows `rule.kind` and
+ * `rule.closeAfter` together, so callers never need to cast to read `closeAfter`). */
+export type ClosableRule = Extract<Rule, { kind: 'max-age' }> & { closeAfter: string };
+
+export function hasCloseAfter(rule: Rule | undefined): rule is ClosableRule {
+  return rule !== undefined && rule.kind === 'max-age' && rule.closeAfter !== undefined;
+}
+
 /**
  * A max-age dataset with a `closeAfter` date becomes a permanently final snapshot once one
  * fetch's `fetchedAt` is on/after that date -- never stale again regardless of `today` (see
@@ -69,11 +77,17 @@ export function daysBetween(from: string, to: string): number {
  * which has no "is this dataset still live" check of its own) can reuse this one notion of
  * "closed" instead of re-deriving it from `today`/age, which `checkFreshness` needs but this
  * check does not.
+ *
+ * `entry` is still checked for `undefined` here (so a caller can pass a possibly-missing entry
+ * directly); callers that already know `entry` is defined get `entry.fetchedAt` back without a
+ * non-null assertion by checking that themselves first (`entry && isClosed(rule, entry)`) rather
+ * than relying on this function's return type to narrow it -- a type predicate here would narrow
+ * the *false* branch to `never` for any entry type narrower than `{ fetchedAt: string }`, which is
+ * exactly the manifest's own entry type.
  */
 export function isClosed(rule: Rule, entry: { fetchedAt: string } | undefined): boolean {
   return (
-    rule.kind === 'max-age' &&
-    rule.closeAfter !== undefined &&
+    hasCloseAfter(rule) &&
     entry !== undefined &&
     isValidDate(entry.fetchedAt) &&
     entry.fetchedAt >= rule.closeAfter
@@ -93,8 +107,8 @@ export function checkFreshness(
       continue;
     }
     if (rule.kind === 'max-age') {
-      if (isClosed(rule, entry)) {
-        verdicts.push({ id, stale: false, reason: `final snapshot taken ${entry!.fetchedAt}` });
+      if (entry && isClosed(rule, entry)) {
+        verdicts.push({ id, stale: false, reason: `final snapshot taken ${entry.fetchedAt}` });
       } else if (!entry) {
         verdicts.push({ id, stale: true, reason: 'never ingested (no manifest entry)' });
       } else {

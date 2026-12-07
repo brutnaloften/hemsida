@@ -59,22 +59,26 @@ const config = DATASETS[dataset];
 
 const freshnessPath = 'src/data/freshness.json';
 const oldManifest = readJsonAtRef(root, baseRef, freshnessPath) as
-  | { datasets?: Record<string, { latestPeriod?: string }> }
+  | { datasets?: Record<string, { fetchedAt: string; latestPeriod?: string }> }
   | undefined;
 const newManifest = readJsonFile(resolve(root, freshnessPath)) as
   | { datasets?: Record<string, { fetchedAt: string; latestPeriod?: string }> }
   | undefined;
 
-const previousPeriod = oldManifest?.datasets?.[config.freshnessId]?.latestPeriod;
+const oldEntry = oldManifest?.datasets?.[config.freshnessId];
+const previousPeriod = oldEntry?.latestPeriod;
 const newEntry = newManifest?.datasets?.[config.freshnessId];
 const latestPeriod = newEntry?.latestPeriod;
 // Reconciles the latestPeriod-based "new periods appeared" check with the max-age/closeAfter-
 // based "is this dataset still within its staleness window at all" check from
 // tools/lib/freshness-check.ts (see computeWatermarkChange's own comment) -- generic over any
 // dataset's rule, so a future max-age dataset (riksdag-2026-2030) gets the same closed-dataset
-// handling for free once it has a rule there.
+// handling for free once it has a rule there. Both the OLD (base-ref) and NEW (just-fetched)
+// entries are needed: the ingest tool always stamps `fetchedAt` with today's date, so checking
+// "closed" on the new entry alone would also call the one-time crossing run "closed" and skip
+// the final-snapshot PR it should produce.
 const { changed, reason: watermarkReason } = computeWatermarkChange(
-  previousPeriod,
+  oldEntry,
   newEntry,
   RULES[config.freshnessId],
 );

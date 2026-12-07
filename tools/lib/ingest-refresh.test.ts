@@ -67,10 +67,12 @@ describe('computeWatermarkChange', () => {
   const maxAge: Rule = { kind: 'max-age', days: 30, closeAfter: '2026-10-31' };
   const annual: Rule = { kind: 'annual', month: 7, day: 1 };
 
-  it('skips a max-age dataset already past its closeAfter date, even if latestPeriod moved', () => {
+  it('skips a max-age dataset already closed before this run, even if latestPeriod moved', () => {
+    // The OLD entry is already on/after closeAfter: this is not the crossing run, just an
+    // ordinary re-fetch of an already-closed dataset. Stays closed forever.
     const result = computeWatermarkChange(
-      '2026-09-30',
       { fetchedAt: '2026-11-10', latestPeriod: '2026-10-05' },
+      { fetchedAt: '2026-12-10', latestPeriod: '2026-10-20' },
       maxAge,
     );
     expect(result.changed).toBe(false);
@@ -78,9 +80,22 @@ describe('computeWatermarkChange', () => {
     expect(result.reason).toMatch(/2026-11-10/);
   });
 
+  it('opens a "final snapshot" PR the run that crosses closeAfter for the first time, even if latestPeriod is unchanged', () => {
+    // The OLD entry was NOT yet closed, but the NEW (just-fetched) entry now is: this is the
+    // one-time closing event that must produce a reviewable PR, not a silent skip.
+    const result = computeWatermarkChange(
+      { fetchedAt: '2026-09-30', latestPeriod: '2026-10-05' },
+      { fetchedAt: '2026-11-10', latestPeriod: '2026-10-05' },
+      maxAge,
+    );
+    expect(result.changed).toBe(true);
+    expect(result.reason).toMatch(/crosses its closeAfter date/);
+    expect(result.reason).toMatch(/2026-11-10/);
+  });
+
   it('still opens a PR for a max-age dataset within its staleness window with a new latestPeriod', () => {
     const result = computeWatermarkChange(
-      '2026-08-01',
+      { fetchedAt: '2026-07-01', latestPeriod: '2026-08-01' },
       { fetchedAt: '2026-09-01', latestPeriod: '2026-08-15' },
       maxAge,
     );
@@ -90,7 +105,7 @@ describe('computeWatermarkChange', () => {
 
   it('skips a max-age dataset within its window when latestPeriod is unchanged', () => {
     const result = computeWatermarkChange(
-      '2026-08-01',
+      { fetchedAt: '2026-07-01', latestPeriod: '2026-08-01' },
       { fetchedAt: '2026-09-01', latestPeriod: '2026-08-01' },
       maxAge,
     );
@@ -100,7 +115,7 @@ describe('computeWatermarkChange', () => {
 
   it('falls back to the latestPeriod rule for a non-max-age (e.g. annual) dataset', () => {
     const result = computeWatermarkChange(
-      '2024',
+      { fetchedAt: '2025-11-24', latestPeriod: '2024' },
       { fetchedAt: '2026-11-24', latestPeriod: '2025' },
       annual,
     );
@@ -119,18 +134,28 @@ describe('computeWatermarkChange', () => {
   it('generalises to a hypothetical second max-age+closeAfter dataset (e.g. a future riksdag-2026-2030 rule), not just a hardcoded one', () => {
     const futureTermRule: Rule = { kind: 'max-age', days: 30, closeAfter: '2030-10-31' };
     const stillOpen = computeWatermarkChange(
-      '2030-09-01',
+      { fetchedAt: '2030-08-15', latestPeriod: '2030-09-01' },
       { fetchedAt: '2030-09-15', latestPeriod: '2030-09-10' },
       futureTermRule,
     );
     expect(stillOpen.changed).toBe(true);
 
-    const closed = computeWatermarkChange(
-      '2030-09-01',
+    // Crossing closeAfter for the first time: opens the closing PR.
+    const crossing = computeWatermarkChange(
+      { fetchedAt: '2030-09-01', latestPeriod: '2030-09-10' },
       { fetchedAt: '2030-11-01', latestPeriod: '2030-09-10' },
       futureTermRule,
     );
-    expect(closed.changed).toBe(false);
-    expect(closed.reason).toMatch(/permanently closed/);
+    expect(crossing.changed).toBe(true);
+    expect(crossing.reason).toMatch(/crosses its closeAfter date/);
+
+    // Already closed before this run: stays skipped.
+    const alreadyClosed = computeWatermarkChange(
+      { fetchedAt: '2030-11-01', latestPeriod: '2030-09-10' },
+      { fetchedAt: '2030-12-01', latestPeriod: '2030-09-10' },
+      futureTermRule,
+    );
+    expect(alreadyClosed.changed).toBe(false);
+    expect(alreadyClosed.reason).toMatch(/permanently closed/);
   });
 });

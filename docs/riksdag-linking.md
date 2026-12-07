@@ -389,6 +389,29 @@ It prints a recall summary and writes `tools/out/runs/<name>/link-report.json`: 
 
 The policy behind step 8 (when a verdict may be `in_progress`, `fulfilled`, `partially_fulfilled` or `broken`, how compound promises are split, and how documents that work against a promise are shown) is in `docs/data-model.md`, "Rules for setting a verdict from evidence".
 
+### Dataset freshness and closing a term
+
+`src/data/freshness.json` records, per dataset, the last `fetchedAt` date and (for most datasets) a
+`latestPeriod` watermark. `tools/lib/freshness-check.ts`'s `RULES` map says how staleness is judged
+per dataset: `annual` (budget, macro, statistics -- a new year is expected once a fixed month/day of
+the following year passes) or `max-age` (`riksdag-2022-2026` -- the last fetch must be at most
+`days` old). A `max-age` rule can also carry a `closeAfter` date: once one fetch lands on or after
+it, `isClosed` treats the dataset as a permanently final snapshot and `checkFreshness` never flags
+it stale again, no matter how old the next fetch gets -- this is how a term's Riksdag dataset (e.g.
+`riksdag-2022-2026`, closed from 2026-10-31, the term's end) stops demanding fresh data forever once
+there is none left to fetch.
+
+`tools/ingest-diff-summary.ts` (via `computeWatermarkChange` in `tools/lib/ingest-refresh.ts`)
+reconciles this with the ordinary "did `latestPeriod` advance" PR-worthiness check for a `max-age`
+dataset, using BOTH the base-ref (old) and just-fetched (new) manifest entries, since the ingest
+tool always stamps `fetchedAt` with today's date: closed-before-this-run stays closed (skip,
+nothing to do); not-closed-before but closed-by-this-run's fetch is the one-time crossing event
+and always opens a "final snapshot" PR, even if `latestPeriod` itself did not move, because that
+run's commit is the one that needs to land on `main` and be reviewed; otherwise it falls back to
+the plain `latestPeriod`-advanced check. This is generic over the rule, so a future dataset (e.g.
+`riksdag-2026-2030`, once it gets a `closeAfter` rule here) gets the same closing behaviour with no
+code changes of its own.
+
 ### Splitting compound promises
 
 A promise that bundles separate commitments is split with `tools/split-promises.ts --plan tools/split-plans/<plan>.json` (rule: `docs/data-model.md`, "Compound promises"). The plan lists, per parent, the parts with title, description, page and verbatim quote from the agreement text; the tool replaces the parent by one unassessed promise per part (a part whose slug starts with `utred` becomes an `inquiry`), copies the parent's candidates, points links from manifesto promises and candidates at all parts, and redirects the old page URL to the first part (`src/data/promise-redirects.json`, read by `astro.config.mjs`). Then link again: a link config with `inputs.promises.ids` set to the part ids (`tools/link-configs/link-tido-split-sonnet-v1.json`), `apply-links --run <main run>,<that run>` (comma separated; for a promise judged in both, the later run replaces the earlier, so the split run goes last and applying them one after the other no longer flip-flops), and `write-reasoning --run <main run>,<split run>` so the other promises keep their cached texts. The promises that were checked and kept as one are listed in `docs/tido-split-review.md`.
