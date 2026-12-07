@@ -66,6 +66,18 @@ describe('isConfirmTransition', () => {
     expect(isConfirmTransition(ORIGINAL_BODY, `${ORIGINAL_BODY}\n\nnågot annat`)).toBe(false);
   });
 
+  it('is true despite one spurious extra trailing newline on `after` vs `before` (hemsida-f6qz: a confirmed GitHub issues:edited webhook quirk where github.event.issue.body reports one more trailing newline than github.event.changes.body.from for the same edit)', () => {
+    const before = `${withBlock(false)}\n\n`;
+    const after = `${withBlock(true)}\n\n\n`;
+    expect(isConfirmTransition(before, after)).toBe(true);
+  });
+
+  it('is still false when a real unrelated content change is combined with the tick in the same edit, even with the same trailing-newline quirk present (the core security property the hemsida-f6qz fix must not regress)', () => {
+    const before = `${withBlock(false)}\n\n`;
+    const after = `${withBlock(true)}\n\nOch en till ändring i anteckningarna.\n\n\n`;
+    expect(isConfirmTransition(before, after)).toBe(false);
+  });
+
   it('is true for a forged marker that the submitter wrote into their own body themselves (body-only, by design -- see hasBotConfirmationComment/isGenuineConfirmation below)', () => {
     // isConfirmTransition only ever looks at the body. A submitter who writes the marker block
     // into their own issue body (at creation or in an earlier edit, not this one) and then ticks

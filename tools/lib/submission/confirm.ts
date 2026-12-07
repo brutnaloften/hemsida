@@ -61,11 +61,30 @@ export function renderConfirmation(): string {
 export function hasConfirmMarker(body: string): boolean {
   return body.includes(CONFIRM_MARKER);
 }
+// Checked for the same webhook-body-serialization sensitivity as `isConfirmTransition`
+// (hemsida-f6qz): `hasConfirmMarker` is a plain `.includes()` substring presence check, not a
+// byte-for-byte comparison, so it is unaffected by the spurious extra trailing newline that
+// `github.event.issue.body` can carry -- the marker substring itself is unchanged either way.
 
 function checkboxState(body: string): 'checked' | 'unchecked' | null {
   const m = CONFIRM_BLOCK_RE.exec(body);
   if (!m) return null;
   return m[1] === ' ' ? 'unchecked' : 'checked';
+}
+
+/** Collapses a run of trailing newlines at the very end of `s` to exactly one (or leaves `s`
+ * unchanged if it has no trailing newline at all). Only the trailing run is touched -- every
+ * other character, including any other whitespace earlier in the body, is left exactly as-is.
+ *
+ * Exists to absorb one specific, empirically-confirmed GitHub webhook quirk (hemsida-f6qz): for
+ * an `issues: edited` event, `github.event.issue.body` (`after`) consistently carries one MORE
+ * trailing newline than `github.event.changes.body.from` (`before`) reports for the very same
+ * edit, even though the body actually stored (confirmed via a raw REST read of the issue) has no
+ * such extra newline -- i.e. the discrepancy is introduced by the webhook payload itself, not by
+ * the edit. Without this normalization, `isConfirmTransition`'s byte-for-byte comparison would
+ * reject every real confirming edit delivered via that webhook. */
+function normalizeTrailingNewlines(s: string): string {
+  return /\n$/.test(s) ? s.replace(/\n+$/, '\n') : s;
 }
 
 /**
@@ -79,6 +98,13 @@ function checkboxState(body: string): 'checked' | 'unchecked' | null {
  * and a careless reading of "did they confirm" might wave that through unexamined. By requiring
  * the rest of the body to be byte-for-byte unchanged, any such combined edit is rejected as not a
  * confirmation at all (the submitter can still re-edit cleanly afterwards).
+ *
+ * The ONE exception, added for hemsida-f6qz: trailing newlines on both sides are first collapsed
+ * to at most a single trailing `\n` each (see `normalizeTrailingNewlines`), to absorb a confirmed
+ * webhook-payload quirk where `after` reports one extra trailing newline beyond what `before`
+ * reports for the same edit, independent of what was actually typed or stored. This narrows the
+ * strictness to exactly that one byte-position class -- every other difference anywhere else in
+ * the body, including any OTHER whitespace, still fails the comparison exactly as before.
  *
  * Also false when:
  * - no marker in `before` at all (`before` is just one point in the body's own history, so this
@@ -105,7 +131,7 @@ export function isConfirmTransition(before: string, after: string): boolean {
   const afterWithCheckboxUnticked = after.replace(CONFIRM_BLOCK_RE, (matched) =>
     matched.replace(/\[[ xX]\]/, '[ ]'),
   );
-  return afterWithCheckboxUnticked === before;
+  return normalizeTrailingNewlines(afterWithCheckboxUnticked) === normalizeTrailingNewlines(before);
 }
 
 /** One issue comment, as narrowed from a GitHub API/`gh` response -- just enough for
