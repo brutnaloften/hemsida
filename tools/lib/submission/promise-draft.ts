@@ -7,10 +7,21 @@
  *
  * Design point 1 (locate): `locateQuote` is deterministic, no model call. It requires
  * `quoteMatchKind` (manifesto-extract.ts, the same matcher existing manifesto promises were
- * validated with) to report `'exact'` AND the collapsed quote to clear `MIN_QUOTE_LENGTH`
- * (retry-judge.ts); a `'loose'` match (hyphen/space-insensitive only) is never enough on its own.
- * The STORED quote is always a substring sliced from the source's own (normalised) page text, not
- * the submitter's pasted text (design: "use the SOURCE's text, not the submitter's").
+ * validated with) to report `'exact'` OR `'loose'` (hyphen/space-insensitive only, `looseMatchSpan`)
+ * AND the collapsed quote to clear `MIN_QUOTE_LENGTH` (retry-judge.ts). The loose fallback exists
+ * for the same reason it exists in the candidate-quote validator (docs/manifesto-extraction.md,
+ * "Loose quote fallback"): PDF text extraction can turn a real hyphen split by a line break into a
+ * visible `"word- word"` artifact (whitespace is already collapsed by the time this runs, so the
+ * stricter soft-hyphen handling below never fires for it) — a visitor who copy-pastes the correctly
+ * spelled word verbatim would otherwise be rejected as a mismatch for an artifact that is the
+ * page's fault, not theirs (hemsida-wylq). The STORED quote is always a substring sliced from the
+ * source's own (normalised) page text, not the submitter's pasted text (design: "use the SOURCE's
+ * text, not the submitter's") — on a loose-only match this means the stored quote keeps WHATEVER
+ * artifact the page's own text has (e.g. the "word- word" split); unlike the candidate pipeline,
+ * nothing here rewrites it to the clean spelling, because doing that generically is unsafe (a
+ * blind "join letter-hyphen-space-letter" rule would also corrupt genuine Swedish suspended
+ * compounds like "hälso- och sjukvård"). A loose-only match is reported via `LocateQuoteMatch.loose`
+ * so a caller can flag it for extra scrutiny.
  *
  * Design point 2 (pre-checks, S-9): no model call for a quote that already backs an existing
  * promise in the term, or that was already reviewed and rejected (see `REJECTED_NEW_PROMISE_SENTINEL`
@@ -33,7 +44,14 @@ import {
   type Verdict,
 } from '../../../src/schema/promise.ts';
 import { slugify } from '../common.ts';
-import { idPrefix, normalizeText, quoteMatchKind, rolesFor } from '../manifesto-extract.ts';
+import {
+  idPrefix,
+  looseKey,
+  looseMatchSpan,
+  normalizeText,
+  quoteMatchKind,
+  rolesFor,
+} from '../manifesto-extract.ts';
 import { DEFAULT_RELABEL_MODEL, MIN_QUOTE_LENGTH } from '../data-review/retry-judge.ts';
 import type { Budget } from '../run-budget.ts';
 import {
@@ -72,6 +90,14 @@ export interface LocateQuoteMatch {
   quote: string;
   nearStart: boolean;
   nearEnd: boolean;
+  /** True when this page only matched via the loose (hyphen/space-insensitive) fallback, not the
+   * primary exact check — see this file's top comment, "Design point 1". Exact matches (even on
+   * other pages) are always preferred; this is only ever true when no page matched exactly.
+   * Currently informational only: no caller branches on it. (The duplicate/rejected-quote checks
+   * below don't need it either — they compare on `looseKey` regardless of how `quote` was
+   * located, which already covers the loose-match case this field would flag.) A future caller
+   * wanting extra scrutiny specifically on a loose-only match can still read it here. */
+  loose: boolean;
 }
 
 export type LocateQuoteResult =
@@ -79,11 +105,13 @@ export type LocateQuoteResult =
   | { ok: false; reasonEn: string; reasonSv: string };
 
 /**
- * Locates `quote` verbatim (design point 1) in `pages` (1-based page texts). Requires
- * `quoteMatchKind` to report `'exact'` for a page AND the whitespace-collapsed quote to be at
- * least `MIN_QUOTE_LENGTH` characters — a short fragment or a `'loose'`-only match (hyphen/space
- * differences only) never locates. When more than one page matches exactly, the first page wins
- * and the rest are reported in `otherPages` so the caller can flag the ambiguity rather than hide it.
+ * Locates `quote` verbatim (design point 1) in `pages` (1-based page texts). Requires the
+ * whitespace-collapsed quote to be at least `MIN_QUOTE_LENGTH` characters — a short fragment never
+ * locates, on any page. Tries every page for an `'exact'` `quoteMatchKind` match first; only if
+ * NO page matches exactly does it fall back to a `'loose'` match (hyphen/space-insensitive only,
+ * via `looseMatchSpan`) on any page, so an exact match anywhere always wins over a loose one. When
+ * more than one page matches (within whichever tier was used), the first page wins and the rest
+ * are reported in `otherPages` so the caller can flag the ambiguity rather than hide it.
  */
 export function locateQuote(pages: readonly string[], quote: string): LocateQuoteResult {
   const collapsedLength = normalizeText(quote).length;
@@ -94,7 +122,7 @@ export function locateQuote(pages: readonly string[], quote: string): LocateQuot
       reasonSv: `Citatet är bara ${collapsedLength} tecken, kortare än minimilängden ${MIN_QUOTE_LENGTH} tecken.`,
     };
   }
-  const matches: LocateQuoteMatch[] = [];
+  const exactMatches: LocateQuoteMatch[] = [];
   for (let i = 0; i < pages.length; i++) {
     const page = i + 1;
     const pageText = pages[i]!;
@@ -104,45 +132,80 @@ export function locateQuote(pages: readonly string[], quote: string): LocateQuot
       const normQuote = normalizeText(quote, mode);
       const idx = normPage.indexOf(normQuote);
       if (idx >= 0) {
-        matches.push({
+        exactMatches.push({
           page,
           quote: normPage.slice(idx, idx + normQuote.length),
           nearStart: idx < EDGE_THRESHOLD,
           nearEnd: idx + normQuote.length > normPage.length - EDGE_THRESHOLD,
+          loose: false,
         });
         break;
       }
     }
   }
-  if (matches.length === 0) {
-    return {
-      ok: false,
-      reasonEn: 'the quote was not found verbatim in the source text',
-      reasonSv: 'Citatet hittades inte ordagrant i källan.',
-    };
+  if (exactMatches.length > 0) {
+    const [first, ...rest] = exactMatches;
+    return { ok: true, match: first!, otherPages: rest.map((m) => m.page) };
   }
-  const [first, ...rest] = matches;
-  return { ok: true, match: first!, otherPages: rest.map((m) => m.page) };
+
+  const looseMatches: LocateQuoteMatch[] = [];
+  for (let i = 0; i < pages.length; i++) {
+    const page = i + 1;
+    const pageText = pages[i]!;
+    for (const mode of ['join', 'hyphen'] as const) {
+      const normPage = normalizeText(pageText, mode);
+      const span = looseMatchSpan(pageText, quote, mode);
+      if (span) {
+        looseMatches.push({
+          page,
+          quote: normPage.slice(span.start, span.end),
+          nearStart: span.start < EDGE_THRESHOLD,
+          nearEnd: span.end > normPage.length - EDGE_THRESHOLD,
+          loose: true,
+        });
+        break;
+      }
+    }
+  }
+  if (looseMatches.length > 0) {
+    const [first, ...rest] = looseMatches;
+    return { ok: true, match: first!, otherPages: rest.map((m) => m.page) };
+  }
+
+  return {
+    ok: false,
+    reasonEn: 'the quote was not found verbatim in the source text',
+    reasonSv: 'Citatet hittades inte ordagrant i källan.',
+  };
 }
 
 // ---- pre-checks (S-9) ----
 
-/** Normalised-compare a quote against every existing promise's `source.quote` in the (caller-
- * filtered-to-term) list. Returns the matching promise's id, or undefined.
+/** Compares a quote against every existing promise's `source.quote` in the (caller-filtered-to-
+ * term) list, using `looseKey` (hyphen/space-insensitive) rather than plain `normalizeText`.
+ * Returns the matching promise's id, or undefined.
+ *
+ * `looseKey`, not `normalizeText`, on purpose: `locateQuote`'s loose fallback can return the
+ * PAGE's own unhealed line-wrap artifact (e.g. "studie- medelsavskrivning") for a quote whose
+ * already-stored form (from an earlier, healed submission or a hand-written entry) is the clean
+ * spelling ("studiemedelsavskrivning") — or vice versa. Those two strings differ under
+ * `normalizeText` but collapse to the same `looseKey`, so comparing on `looseKey` still catches
+ * the duplicate (hemsida-wylq); comparing on `normalizeText` alone would let a resubmission of an
+ * already-published quote slip past this check and reach the paid model calls.
  *
  * Known limitation: this (and `findRejectedQuote` below, via `rejectedQuoteKey`'s hash of the
- * same normalised string) requires an EXACT match after normalisation. A quote that is a slightly
- * longer or shorter selection of the same passage -- one extra sentence, a dropped leading word --
- * normalises to a different string and so slips past both checks, even though it is substantively
- * the same already-known-or-rejected passage. Not fixed here; whichever bead first writes
- * sentinel rows for rejected quotes in earnest should document this convention/limitation in
- * `docs/data-model.md`. */
+ * same `looseKey` string) still requires the collapsed quote to match in full. A quote that is a
+ * slightly longer or shorter selection of the same passage -- one extra sentence, a dropped
+ * leading word -- collapses to a different string and so slips past both checks, even though it
+ * is substantively the same already-known-or-rejected passage. Not fixed here; whichever bead
+ * first writes sentinel rows for rejected quotes in earnest should document this convention/
+ * limitation in `docs/data-model.md`. */
 export function findDuplicateSourceQuote(
   existingPromises: readonly { id: string; source: { quote?: string } }[],
   quote: string,
 ): string | undefined {
-  const norm = normalizeText(quote);
-  return existingPromises.find((p) => p.source.quote && normalizeText(p.source.quote) === norm)?.id;
+  const key = looseKey(quote);
+  return existingPromises.find((p) => p.source.quote && looseKey(p.source.quote) === key)?.id;
 }
 
 /**
@@ -159,10 +222,13 @@ export function findDuplicateSourceQuote(
  */
 export const REJECTED_NEW_PROMISE_SENTINEL = 'new-promise-quote';
 
-/** Deterministic key for one (source, page, quote) rejection, matched against normalised to
- * ignore incidental whitespace/casing differences the same way `quoteMatchKind` does. */
+/** Deterministic key for one (source, page, quote) rejection, hashed on `looseKey` (not plain
+ * `normalizeText`) so it ignores incidental whitespace/hyphenation differences the same way
+ * `quoteMatchKind` does, AND the same unhealed-vs-healed line-wrap artifact difference
+ * `findDuplicateSourceQuote` above has to account for -- otherwise a quote rejected once in one
+ * form (healed or not) would not be recognised when resubmitted in the other. */
 export function rejectedQuoteKey(sourceId: string, page: number, quote: string): string {
-  const hash = createHash('sha256').update(normalizeText(quote)).digest('hex').slice(0, 16);
+  const hash = createHash('sha256').update(looseKey(quote)).digest('hex').slice(0, 16);
   return `${sourceId}:p${page}:${hash}`;
 }
 

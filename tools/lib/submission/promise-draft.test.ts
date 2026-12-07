@@ -63,6 +63,41 @@ describe('locateQuote', () => {
       'Vi kommer att bygga fler bostäder i hela landet för alla familjer.',
     );
     expect(result.ok).toBe(true);
+    if (result.ok) expect(result.match.loose).toBe(false);
+  });
+
+  // hemsida-wylq: PDF text extraction can turn a real hyphen split by a line break into a visible
+  // "word- word" artifact once whitespace is collapsed (no newline survives for the soft-hyphen
+  // handling above to catch), e.g. the real valmanifest-2022-c page 22 text has "studie-
+  // medelsavskrivning" where the printed word is "studiemedelsavskrivning". A visitor who
+  // copy-pastes the correctly spelled word must still locate, via the same loose (hyphen/space-
+  // insensitive) fallback `quoteMatchKind` already uses for stored candidate quotes.
+  it('heals a real hyphen split by a line break via the loose fallback (hemsida-wylq)', () => {
+    const artifact =
+      'Med hjälp av fler vägar in i läraryrket och studie- medelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const pages = pagesWith(artifact, 1);
+    const submitted =
+      'Med hjälp av fler vägar in i läraryrket och studiemedelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const result = locateQuote(pages, submitted);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.match.page).toBe(1);
+      expect(result.match.loose).toBe(true);
+      // Sliced from the PAGE text, so it keeps the page's own artifact rather than the
+      // submitter's clean spelling (see this file's top comment, "Design point 1").
+      expect(result.match.quote).toContain('studie- medelsavskrivning');
+    }
+  });
+
+  it('still rejects when only hyphens/spaces are ignored but the words themselves differ', () => {
+    const artifact =
+      'Med hjälp av fler vägar in i läraryrket och studie- medelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const pages = pagesWith(artifact, 1);
+    // Genuinely different word (avdrag, not avskrivning), not just a hyphen/space difference.
+    const wrongWord =
+      'Med hjälp av fler vägar in i läraryrket och studiemedelsavdrag kan vi rekrytera fler behöriga lärare i hela landet.';
+    const result = locateQuote(pages, wrongWord);
+    expect(result.ok).toBe(false);
   });
 
   it('rejects a quote shorter than the minimum length', () => {
@@ -139,6 +174,30 @@ describe('findDuplicateSourceQuote', () => {
     const existing = [{ id: 'val2022-m-existing', source: { quote: 'something else entirely' } }];
     expect(findDuplicateSourceQuote(existing, LONG_QUOTE)).toBeUndefined();
   });
+
+  // hemsida-wylq: a located quote can be the PAGE's own unhealed line-wrap artifact (via the
+  // loose fallback in `locateQuote`), while an already-published promise's stored quote for the
+  // SAME underlying passage may be in healed form (or vice versa). The two differ under
+  // `normalizeText` alone -- see `src/data/2022-2026/promises/
+  // val2022-c-studiemedelsavskrivning-for-fler-behoriga-larare.json`, whose stored quote is the
+  // healed "studiemedelsavskrivning" for a page that actually reads "studie- medelsavskrivning".
+  // The duplicate check must still catch this, or a resubmission of an already-covered quote
+  // reaches the paid model calls.
+  it('catches a duplicate when the located quote is unhealed and the stored quote is healed (hemsida-wylq)', () => {
+    const unhealedLocatedQuote =
+      'Med hjälp av fler vägar in i läraryrket och studie- medelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const healedStoredQuote =
+      'Med hjälp av fler vägar in i läraryrket och studiemedelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const existing = [
+      {
+        id: 'val2022-c-studiemedelsavskrivning-for-fler-behoriga-larare',
+        source: { quote: healedStoredQuote },
+      },
+    ];
+    expect(findDuplicateSourceQuote(existing, unhealedLocatedQuote)).toBe(
+      'val2022-c-studiemedelsavskrivning-for-fler-behoriga-larare',
+    );
+  });
 });
 
 describe('rejectedQuoteKey / findRejectedQuote', () => {
@@ -163,6 +222,22 @@ describe('rejectedQuoteKey / findRejectedQuote', () => {
   it('does not match a normal matcher-rejection entry for an unrelated promise', () => {
     const entry = rejectedCandidateSchema.parse({ promise_id: 'val2022-m-other', dok_id: 'HA123' });
     expect(findRejectedQuote([entry], SOURCE.id, 2, LONG_QUOTE)).toBeUndefined();
+  });
+
+  // hemsida-wylq: the key must match across the same unhealed/healed difference a resubmission
+  // can hit (see `findDuplicateSourceQuote`'s regression test above).
+  it('matches a prior rejection keyed on the healed form when re-submitted unhealed', () => {
+    const unhealed =
+      'Med hjälp av fler vägar in i läraryrket och studie- medelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const healed =
+      'Med hjälp av fler vägar in i läraryrket och studiemedelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const entry = rejectedCandidateSchema.parse({
+      promise_id: REJECTED_NEW_PROMISE_SENTINEL,
+      dok_id: rejectedQuoteKey(SOURCE.id, 1, healed),
+      reason: 'redan inlämnat',
+    });
+    const found = findRejectedQuote([entry], SOURCE.id, 1, unhealed);
+    expect(found?.reason).toBe('redan inlämnat');
   });
 });
 

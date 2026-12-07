@@ -57,7 +57,7 @@ import { loadVerdictRules } from '../data-review/prompt.ts';
 import type { RelabelJudge } from '../data-review/retry-judge.ts';
 import type { Budget } from '../run-budget.ts';
 import { isRiksdagEvidence, promiseSchema, type PromiseRecord } from '../schema.ts';
-import { normalizeText } from '../manifesto-extract.ts';
+import { looseKey } from '../manifesto-extract.ts';
 import {
   rejectedCandidatesFileSchema,
   type RejectedCandidate,
@@ -681,11 +681,22 @@ async function runPromiseFlow(
   // slugify to. An unchanged redraft reports `no_change` (same id, same content); a changed one
   // reports `revised` (same id, different content) — see `./process-submission.ts`'s own
   // `git status --porcelain` fix for that detection — but either way there is exactly one file.
+  //
+  // The quote comparison below uses `looseKey`, not plain `normalizeText`, for the same reason
+  // `findDuplicateSourceQuote`/`rejectedQuoteKey` do (`./promise-draft.ts`): round 1 may have
+  // located the submitted quote on the page via the loose (hyphen/line-wrap) fallback, in which
+  // case the record this PR wrote keeps the page's own unhealed text while a later revise's
+  // visitor-submitted quote may be healed (or vice versa). A strict `normalizeText` comparison
+  // would then fail to find the PR's own record here, leaving it in `existingOfTerm` -- where the
+  // now loose-key-aware `findDuplicateSourceQuote` would flag the revise's quote as a duplicate of
+  // the PR's own record and reject every revise on such a PR. The safety argument above still
+  // holds with `looseKey`: round 1 already passed the same loose duplicate check, so a match here
+  // can still only be this PR's own record.
   const revise = input.prComment !== undefined;
-  const submittedQuoteNorm = normalizeText(submission.quote);
+  const submittedQuoteLoose = looseKey(submission.quote);
   const selfRecord = revise
     ? existingOfTermRaw.find(
-        (p) => p.record.source.quote && normalizeText(p.record.source.quote) === submittedQuoteNorm,
+        (p) => p.record.source.quote && looseKey(p.record.source.quote) === submittedQuoteLoose,
       )
     : undefined;
   const existingOfTerm = selfRecord
