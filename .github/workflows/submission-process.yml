@@ -393,9 +393,11 @@ jobs:
             console.log('spent_usd=' + spentUsd.toFixed(4));
             console.log('rejection_number=' + (rejection ? rejection.number : ''));
           " | tee /tmp/ledger-out.txt
-          grep '^budget_exceeded=' /tmp/ledger-out.txt >> "$GITHUB_OUTPUT"
-          grep '^spent_usd=' /tmp/ledger-out.txt >> "$GITHUB_OUTPUT"
-          grep '^rejection_number=' /tmp/ledger-out.txt >> "$GITHUB_OUTPUT"
+          {
+            grep '^budget_exceeded=' /tmp/ledger-out.txt
+            grep '^spent_usd=' /tmp/ledger-out.txt
+            grep '^rejection_number=' /tmp/ledger-out.txt
+          } >> "$GITHUB_OUTPUT"
 
       # Refuse: daily budget exhausted. No model spend (the "Run process-submission" step below is
       # itself gated to never run when this is true).
@@ -542,13 +544,14 @@ jobs:
         run: |
           set -euo pipefail
           git checkout -B "$BRANCH"
-          FILES=$(node -p "JSON.parse(require('node:fs').readFileSync('/tmp/outcome.json', 'utf8')).files.join(' ')")
+          FILES=$(node -p "JSON.parse(require('node:fs').readFileSync('/tmp/outcome.json', 'utf8')).files.join('\n')")
           if [ -z "$FILES" ]; then
             echo "::error::submission-process: outcome action is open_pr but no files were written"
             exit 1
           fi
-          pnpm fmt $FILES
-          git add -- $FILES
+          mapfile -t FILE_ARR <<< "$FILES"
+          pnpm fmt "${FILE_ARR[@]}"
+          git add -- "${FILE_ARR[@]}"
           git commit -m "feat(data): user submission #$ISSUE_NUMBER ${PROMISE_ID:-promise}"
           AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
           # Mask the computed base64 value itself: GitHub Actions only auto-masks secrets it was

@@ -312,10 +312,12 @@ jobs:
             echo "::error::submission-review refused: PR #$PR_NUMBER has no linked (Closes #N) issue"
             exit 1
           fi
-          echo "head_ref=$HEAD_REF" >> "$GITHUB_OUTPUT"
-          echo "head_sha=$HEAD_SHA" >> "$GITHUB_OUTPUT"
-          echo "base_ref=$BASE_REF" >> "$GITHUB_OUTPUT"
-          echo "issue_number=$ISSUE_NUMBER" >> "$GITHUB_OUTPUT"
+          {
+            echo "head_ref=$HEAD_REF"
+            echo "head_sha=$HEAD_SHA"
+            echo "base_ref=$BASE_REF"
+            echo "issue_number=$ISSUE_NUMBER"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Check for a dedicated PR token
         id: pr_token
@@ -702,9 +704,11 @@ jobs:
           STATUS=$(node -p "JSON.parse(require('node:fs').readFileSync('$RUNNER_TEMP/report.json', 'utf8')).status")
           INDEFENSIBLE=$(node -p "JSON.parse(require('node:fs').readFileSync('$RUNNER_TEMP/report.json', 'utf8')).totals.indefensible")
           PR_FINDINGS=$(node -p "JSON.parse(require('node:fs').readFileSync('$RUNNER_TEMP/report.json', 'utf8')).pr_findings.length")
-          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
-          echo "indefensible=$INDEFENSIBLE" >> "$GITHUB_OUTPUT"
-          echo "pr_findings=$PR_FINDINGS" >> "$GITHUB_OUTPUT"
+          {
+            echo "status=$STATUS"
+            echo "indefensible=$INDEFENSIBLE"
+            echo "pr_findings=$PR_FINDINGS"
+          } >> "$GITHUB_OUTPUT"
           if [ "$STATUS" = "complete" ] && [ "$INDEFENSIBLE" = "0" ] && [ "$PR_FINDINGS" = "0" ]; then
             echo "defensible=true" >> "$GITHUB_OUTPUT"
           else
@@ -815,6 +819,14 @@ jobs:
               fi
             fi
 
+            # Two distinct checks by design, not a typo of one another in the elif below:
+            # REVIEW_OK is the independent reviewer's verdict (set via the `env:` block above,
+            # from steps.report.outputs.defensible); REVISE_OK is set earlier in this script from
+            # the comment-triggered revise outcome, when one ran. shellcheck's SC2153 only sees
+            # REVISE_OK assigned inside this script and flags REVIEW_OK as a possible misspelling
+            # of it, which is a false positive here. The directive must sit in front of this whole
+            # if/elif/else compound command, not the elif branch itself.
+            # shellcheck disable=SC2153
             if [ "$GATES_FAILED" = "true" ]; then
               {
                 echo ""
