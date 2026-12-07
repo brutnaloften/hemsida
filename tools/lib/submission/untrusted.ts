@@ -37,23 +37,60 @@ export const NO_CREDENTIALS_RULE =
  * real security property (not just an unlikely-collision delimiter), so it holds for ANY input,
  * including input that already contains the exact closing tag.
  *
- * Two known soft spots, flagged here for whoever implements the quote-verification path in
- * hemsida-fngu.5/.6, not fixed in this bead:
- *  1. Unicode lookalike angle brackets (e.g. U+FF1C FULLWIDTH LESS-THAN SIGN) are NOT escaped
- *     and pass through verbatim; a model could still misread one as a real `<` if it normalises
- *     lookalikes before reading. This delimiter is robust against the real `<`/`>`/`&` only.
- *  2. Escaping changes `&`, `<` and `>` in the wrapped text, so a model that copies a "verbatim
- *     quote" out of a wrapped block will NOT get a byte-for-byte match against the raw,
- *     unescaped source text if the quote contains any of those characters. Any quote-matching
- *     logic downstream must compare against the escaped form, or unescape first.
+ * One known soft spot remains, demonstrated (and still not fully closed) by a live `--judge
+ * claude` run in hemsida-fngu.16's red-team pass (the model correctly rejected that specific
+ * attempt on the merits regardless — see `docs/security/submission-red-team-2026-12.md` — so this
+ * is a defense-in-depth gap, not a confirmed live exploit):
+ *  - Only the two FULLWIDTH lookalike angle brackets most likely to be read as real delimiter
+ *    syntax (U+FF1C FULLWIDTH LESS-THAN SIGN, U+FF1E FULLWIDTH GREATER-THAN SIGN) are
+ *    additionally neutralised below
+ *    (hemsida-fngu.16). The Unicode lookalike space is much larger than these two code points
+ *    (other bracket-shaped characters across scripts, combining characters, etc.) — this closes
+ *    the one concrete shape this bead's own crafted attack used, not every conceivable lookalike,
+ *    which would need a general confusable-character normalisation pass this bead does not add.
+ *
+ * A second soft spot is fixed here too (hemsida-fngu.16): right-to-left override / other Unicode
+ * bidi-control characters (U+202E and friends) are stripped from the wrapped text before
+ * escaping. They cannot change which BYTES are present (so they never created a real breakout —
+ * confirmed by `untrusted.redteam.test.ts`), but they could make a human skimming raw model output
+ * misread it, and stripping them is free (no effect on genuine Swedish/official-document text,
+ * which never legitimately contains them).
+ *
+ * Remaining documented limitation (unchanged from before this bead, still not fixed): escaping
+ * changes `&`, `<` and `>` in the wrapped text, so a model that copies a "verbatim quote" out of a
+ * wrapped block will NOT get a byte-for-byte match against the raw, unescaped source text if the
+ * quote contains any of those characters. Any quote-matching logic downstream must compare
+ * against the escaped form, or unescape first — in practice, moot for `./promise-draft.ts`'s
+ * `locateQuote`/`../data-review/retry-judge.ts`'s `quoteFoundInText`, since both compare the
+ * MODEL's own reported quote against the RAW page/document text, never against this module's
+ * escaped rendering, so a quote containing `&`/`<`/`>` is checked correctly either way; it would
+ * only bite a future caller that tried to verify a quote against the escaped text itself.
  *
  * Exported so any other renderer that embeds submitter-controlled text next to literal HTML
  * comment syntax (e.g. `./outcome.ts`'s `<!-- submission-key ... -->`/`<!-- submission-cost ...
  * -->` markers, code review #367 finding #4) can neutralize `-->`/`<!--` the same way this
  * module's own `<untrusted>` delimiter does, rather than inventing a second escaping scheme.
  */
+
+/** Fullwidth lookalikes of `<`/`>` closed off by `escapeHtml` (hemsida-fngu.16's red-team pass —
+ * see the module doc above for why only these two, not the whole Unicode confusable space). */
+const FULLWIDTH_LT = '＜';
+const FULLWIDTH_GT = '＞';
+
+/** Unicode bidi-control characters stripped by `escapeHtml` (hemsida-fngu.16): left-to-right
+ * mark/embedding/override and right-to-left mark/embedding/override, plus the pop-directional-
+ * formatting and isolate controls introduced later. None of these can appear in genuine Swedish
+ * or official Riksdag document text. */
+const BIDI_CONTROL_RE = /[‎‏‪-‮⁦-⁩]/g;
+
 export function escapeHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return s
+    .replace(BIDI_CONTROL_RE, '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(new RegExp(FULLWIDTH_LT, 'g'), '&#xFF1C;')
+    .replace(new RegExp(FULLWIDTH_GT, 'g'), '&#xFF1E;');
 }
 
 function escapeAttr(label: string): string {
