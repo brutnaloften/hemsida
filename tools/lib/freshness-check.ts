@@ -62,6 +62,24 @@ export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
 }
 
+/**
+ * A max-age dataset with a `closeAfter` date becomes a permanently final snapshot once one
+ * fetch's `fetchedAt` is on/after that date -- never stale again regardless of `today` (see
+ * `checkFreshness` below). Exposed separately so other tools (e.g. `ingest-diff-summary.ts`,
+ * which has no "is this dataset still live" check of its own) can reuse this one notion of
+ * "closed" instead of re-deriving it from `today`/age, which `checkFreshness` needs but this
+ * check does not.
+ */
+export function isClosed(rule: Rule, entry: { fetchedAt: string } | undefined): boolean {
+  return (
+    rule.kind === 'max-age' &&
+    rule.closeAfter !== undefined &&
+    entry !== undefined &&
+    isValidDate(entry.fetchedAt) &&
+    entry.fetchedAt >= rule.closeAfter
+  );
+}
+
 export function checkFreshness(
   manifest: FreshnessManifest,
   today: string,
@@ -75,8 +93,8 @@ export function checkFreshness(
       continue;
     }
     if (rule.kind === 'max-age') {
-      if (entry && rule.closeAfter && entry.fetchedAt >= rule.closeAfter) {
-        verdicts.push({ id, stale: false, reason: `final snapshot taken ${entry.fetchedAt}` });
+      if (isClosed(rule, entry)) {
+        verdicts.push({ id, stale: false, reason: `final snapshot taken ${entry!.fetchedAt}` });
       } else if (!entry) {
         verdicts.push({ id, stale: true, reason: 'never ingested (no manifest entry)' });
       } else {

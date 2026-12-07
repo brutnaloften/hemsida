@@ -12,6 +12,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
+import { isClosed, type Rule } from './freshness-check.ts';
 
 export type DatasetId = 'budget' | 'macro' | 'riksdag-2022-2026';
 
@@ -116,6 +117,58 @@ export function diffRecord(
     .filter((k) => k in n && JSON.stringify(o[k]) !== JSON.stringify(n[k]))
     .sort();
   return { added, removed, changed };
+}
+
+export interface WatermarkChange {
+  /** Whether the diff is worth a PR. */
+  changed: boolean;
+  /** One-line explanation, for the PR header. */
+  reason: string;
+}
+
+/**
+ * Decides whether `src/data/freshness.json`'s watermark for one dataset moved enough to be worth
+ * a PR, reconciling the two different freshness notions a dataset can have (`docs/riksdag-
+ * linking.md` is the long version; `tools/lib/freshness-check.ts` is the source of truth for
+ * both):
+ *
+ *  - "did new document periods appear" -- `latestPeriod` advancing. This is the only check that
+ *    makes sense for an *annual* dataset (budget, macro, statistics), and is also right for a
+ *    *max-age* dataset that is still within its staleness window (it may yet get new periods).
+ *  - "is this dataset still within its staleness window at all" -- a *max-age* dataset with a
+ *    `closeAfter` date is a permanently final snapshot once one fetch lands on/after that date
+ *    (`isClosed` in `freshness-check.ts`): `checkFreshness` never flags it stale again, no matter
+ *    what `latestPeriod` says. Without this check, a stray late-dated document could still tick
+ *    `latestPeriod` forward on a closed dataset and open a no-op "review" PR for a term that will
+ *    never get new evidence again -- or, read the other way, a genuine but unnoticed watermark
+ *    move could get silently swallowed by the ordinary "unchanged" skip message with no signal
+ *    that the real reason is "this dataset is done forever", not "nothing happened this week".
+ *
+ * `rule` is generic: it applies to any max-age+closeAfter dataset, including a future one with no
+ * code of its own here (e.g. `riksdag-2026-2030`, once `tools/lib/freshness-check.ts` gets a rule
+ * for it) -- this function never special-cases a dataset id.
+ */
+export function computeWatermarkChange(
+  previousPeriod: string | undefined,
+  newEntry: { fetchedAt: string; latestPeriod?: string } | undefined,
+  rule: Rule | undefined,
+): WatermarkChange {
+  if (rule && isClosed(rule, newEntry)) {
+    return {
+      changed: false,
+      reason:
+        `dataset is permanently closed (final snapshot fetched ${newEntry!.fetchedAt}, ` +
+        `on/after closeAfter ${(rule as { closeAfter?: string }).closeAfter}): nothing to do.`,
+    };
+  }
+  const latestPeriod = newEntry?.latestPeriod;
+  const changed = previousPeriod !== latestPeriod && latestPeriod !== undefined;
+  return {
+    changed,
+    reason: changed
+      ? `latestPeriod advanced ${previousPeriod ?? '(none)'} -> ${latestPeriod}.`
+      : `latestPeriod unchanged (${latestPeriod ?? previousPeriod ?? '(none)'}): nothing new upstream, skipping the PR.`,
+  };
 }
 
 /** New entries in `newYears` not present in `oldYears`. */

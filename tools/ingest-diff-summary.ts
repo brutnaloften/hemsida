@@ -11,9 +11,13 @@
  * `--base-ref` is the ref to diff the working tree against (default `HEAD`, i.e. "what the ingest
  * tool just changed" -- there is no need for `origin/main` here, unlike riksdag-incremental.ts's
  * verdict-history diff, since this always runs on a fresh checkout of main with nothing committed
- * yet). The only skip rule (matching the skill's own "latestPeriod did not advance" rule) is: if
+ * yet). The skip rule (`computeWatermarkChange` in `tools/lib/ingest-refresh.ts`) combines two
+ * freshness notions: by default (matching the skill's own "latestPeriod did not advance" rule), if
  * `src/data/freshness.json`'s `latestPeriod` for this dataset is unchanged, no PR is worth opening,
- * even if some other file happened to change (e.g. the fetchedAt date bump always writes something).
+ * even if some other file happened to change (e.g. the fetchedAt date bump always writes
+ * something) -- but for a max-age dataset (`tools/lib/freshness-check.ts`'s `RULES`) that is
+ * already permanently closed (one fetch on/after its rule's `closeAfter`), no PR is worth opening
+ * either, regardless of what `latestPeriod` says: that dataset will never get new evidence again.
  *
  * Writes `changed`, `previous_period` and `latest_period` to `$GITHUB_OUTPUT` (or prints them to
  * stderr when that is unset, for a local run), and the markdown summary to `--out` (or stdout).
@@ -22,6 +26,7 @@ import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
+  computeWatermarkChange,
   DATASETS,
   type DatasetId,
   readJsonAtRef,
@@ -30,6 +35,7 @@ import {
   summarizeMacro,
   summarizeRiksdag,
 } from './lib/ingest-refresh.ts';
+import { RULES } from './lib/freshness-check.ts';
 
 const root = resolve(import.meta.dirname, '..');
 
@@ -56,12 +62,22 @@ const oldManifest = readJsonAtRef(root, baseRef, freshnessPath) as
   | { datasets?: Record<string, { latestPeriod?: string }> }
   | undefined;
 const newManifest = readJsonFile(resolve(root, freshnessPath)) as
-  | { datasets?: Record<string, { latestPeriod?: string }> }
+  | { datasets?: Record<string, { fetchedAt: string; latestPeriod?: string }> }
   | undefined;
 
 const previousPeriod = oldManifest?.datasets?.[config.freshnessId]?.latestPeriod;
-const latestPeriod = newManifest?.datasets?.[config.freshnessId]?.latestPeriod;
-const changed = previousPeriod !== latestPeriod && latestPeriod !== undefined;
+const newEntry = newManifest?.datasets?.[config.freshnessId];
+const latestPeriod = newEntry?.latestPeriod;
+// Reconciles the latestPeriod-based "new periods appeared" check with the max-age/closeAfter-
+// based "is this dataset still within its staleness window at all" check from
+// tools/lib/freshness-check.ts (see computeWatermarkChange's own comment) -- generic over any
+// dataset's rule, so a future max-age dataset (riksdag-2026-2030) gets the same closed-dataset
+// handling for free once it has a rule there.
+const { changed, reason: watermarkReason } = computeWatermarkChange(
+  previousPeriod,
+  newEntry,
+  RULES[config.freshnessId],
+);
 
 let summary: { markdown: string; suspicious: boolean };
 if (dataset === 'budget') {
@@ -81,11 +97,7 @@ function readTextFileSafe(path: string): string {
   }
 }
 
-const header = changed
-  ? `latestPeriod advanced ${previousPeriod ?? '(none)'} -> ${latestPeriod}.`
-  : `latestPeriod unchanged (${latestPeriod ?? previousPeriod ?? '(none)'}): nothing new upstream, skipping the PR.`;
-
-const markdown = `${header}\n\n${summary.markdown}${summary.suspicious ? '\n\n:warning: one or more lines above are flagged suspicious -- check them before merging.' : ''}`;
+const markdown = `${watermarkReason}\n\n${summary.markdown}${summary.suspicious ? '\n\n:warning: one or more lines above are flagged suspicious -- check them before merging.' : ''}`;
 
 if (values.out) {
   writeFileSync(resolve(values.out), markdown + '\n');
