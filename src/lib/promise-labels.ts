@@ -1,4 +1,10 @@
-import type { PROMISE_TYPES, PARTIES, EVIDENCE_KINDS, VERDICTS } from '@/schema/promise';
+import type {
+  PROMISE_TYPES,
+  PARTIES,
+  EVIDENCE_KINDS,
+  VERDICTS,
+  EvidenceFigure,
+} from '@/schema/promise';
 
 type Party = (typeof PARTIES)[number];
 type PromiseType = (typeof PROMISE_TYPES)[number];
@@ -41,6 +47,14 @@ export const EVIDENCE_KIND_LABELS: Record<EvidenceKind, string> = {
 export function partyName(code: string): string {
   return PARTY_NAMES[code as Party] ?? code;
 }
+
+/** Swedish labels for who is speaking in an evidence figure's quote. */
+export const SPEAKER_ROLE_LABELS: Record<EvidenceFigure['speaker']['role'], string> = {
+  government: 'Regeringen',
+  committee: 'Utskottet',
+  reservation: 'Reservation',
+  statement: 'Särskilt yttrande',
+};
 
 /** One-sentence Swedish explanation per verdict value, shown on om-metoden. */
 export const VERDICT_DESCRIPTIONS: Record<(typeof VERDICTS)[number], string> = {
