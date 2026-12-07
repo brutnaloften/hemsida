@@ -414,7 +414,10 @@ describe('runReview', () => {
       }
       expect(report.files.filter((f) => f.decision === 'defensible')).toHaveLength(1);
       expect(report.spend.cap_usd).toBeDefined();
-      expect(report.spend.spent_usd).toBeLessThanOrEqual(report.spend.cap_usd!);
+      // The 2nd call's real $0.20 is still recorded via `recordRegardless` (hemsida-50gr) even
+      // though `Budget.record` threw for it — the ledger must reflect the real $0.40 billed, not
+      // silently cap itself at the $0.30 budget.
+      expect(report.spend.spent_usd).toBeCloseTo(0.4);
     },
   );
 });

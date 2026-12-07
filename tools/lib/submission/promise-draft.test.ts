@@ -371,6 +371,28 @@ describe('draftNewPromise', () => {
     expect(called).toBe(false);
   });
 
+  it('records the real over-cap cost via recordRegardless (not silently dropped) when the judge succeeds but its real cost overruns Budget.record (hemsida-50gr)', async () => {
+    const budget = createBudget(5);
+    const base = createFakePromiseDraftJudge();
+    const overCostJudge = {
+      kind: 'fake',
+      judge: async (i: Parameters<ReturnType<typeof createFakePromiseDraftJudge>['judge']>[0]) => {
+        const result = await base.judge(i);
+        // Far above the $5 cap (plus the default $0.05 tolerance), so `budget.record` throws.
+        return { ...result, cost_usd: 100 };
+      },
+    };
+    const outcome = await draftNewPromise(baseInput(), { ...deps(), budget, judge: overCostJudge });
+    expect(outcome.kind).toBe('budget_exceeded');
+    const summary = budget.summary();
+    // The real cost is recorded regardless of the throw, so `spent_usd` reflects it rather than
+    // silently under-reporting the money that was actually spent.
+    expect(summary.spent_usd).toBe(100);
+    expect(summary.entries.some((e) => e.step === 'promise-draft' && e.cost_usd === 100)).toBe(
+      true,
+    );
+  });
+
   it('never includes any id collision: the derived id avoids existingIds', async () => {
     const located = locateQuote(pagesWith(LONG_QUOTE, 2), LONG_QUOTE);
     if (!located.ok) throw new Error('expected fixture quote to locate');

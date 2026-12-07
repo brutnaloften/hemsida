@@ -458,14 +458,12 @@ async function runEvidenceFlow(
       } catch {
         // `Budget.record` throws when the real cost overshot what this call was given beyond its
         // own tolerance — a real overspend, not legitimate accounting. The call was still real
-        // money, though: force-record it anyway (an effectively unlimited tolerance, so this
-        // second call cannot itself throw) so total spend/the `submission-cost` marker never
-        // under-reports it (code review #367, non-blocking finding #3) — only THEN report the
-        // budget outcome, rather than letting it crash the orchestrator.
-        deps.budget.record(
+        // money, though: record it anyway via `recordRegardless` (hemsida-50gr) so total spend/the
+        // `submission-cost` marker never under-reports it (code review #367, non-blocking finding
+        // #3) — only THEN report the budget outcome, rather than letting it crash the orchestrator.
+        deps.budget.recordRegardless(
           `submission-evidence-candidate:${dokId}`,
           candidateOutcome.cost_usd,
-          Number.POSITIVE_INFINITY,
         );
         return {
           ...base,

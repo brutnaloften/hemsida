@@ -430,6 +430,9 @@ export async function judgeOne(file: PreparedFile, opts: JudgeOneOptions): Promi
     try {
       opts.budget.record(`review:${file.path}`, costUsd, estimate);
     } catch (budgetErr) {
+      // The call was already billed: record the real cost anyway (hemsida-50gr) so
+      // `summary().spent_usd` reflects it even though this file is reverted to unjudged.
+      opts.budget.recordRegardless(`review:${file.path}`, costUsd);
       return {
         kind: 'unjudged',
         reason: `budget_exceeded: ${budgetErr instanceof Error ? budgetErr.message : String(budgetErr)}`,
@@ -444,9 +447,11 @@ export async function judgeOne(file: PreparedFile, opts: JudgeOneOptions): Promi
         opts.budget.record(`review:${file.path}`, costUsd, estimate);
       } catch (budgetErr) {
         // The judge call itself failed AND the (known) cost it still billed could not be charged:
+        // record the real cost anyway (hemsida-50gr) so the ledger does not under-report it, then
         // report the budget failure, not the judge's own message — a caller tracking this ledger
         // (e.g. `runRetries`) needs to know the ledger is effectively dead for every later file,
         // which `reason === 'budget_exceeded'`-prefixed is exactly how it recognizes that case.
+        opts.budget.recordRegardless(`review:${file.path}`, costUsd);
         return {
           kind: 'unjudged',
           reason: `budget_exceeded: ${budgetErr instanceof Error ? budgetErr.message : String(budgetErr)}`,

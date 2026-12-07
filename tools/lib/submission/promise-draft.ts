@@ -436,10 +436,31 @@ export async function draftNewPromise(
   } catch (err) {
     // Still record the real billed cost even when the call itself failed (contrast hemsida-oc1c).
     const cost_usd = err instanceof StructuredJudgeError ? err.cost_usd : undefined;
-    if (cost_usd !== undefined) deps.budget.record('promise-draft', cost_usd);
+    if (cost_usd !== undefined) {
+      try {
+        deps.budget.record('promise-draft', cost_usd);
+      } catch {
+        // `record` throws if this cost lands too far over what was left (an overspend) — the
+        // call was already billed either way, so the real cost is still recorded (hemsida-50gr)
+        // via `recordRegardless` instead of letting it silently vanish from `summary().spent_usd`.
+        // `err` (the judge failure) is the real error here, not the budget bookkeeping, so it is
+        // rethrown unchanged below rather than replaced by a `budget_exceeded` outcome.
+        deps.budget.recordRegardless('promise-draft', cost_usd);
+      }
+    }
     throw err;
   }
-  if (result.cost_usd !== undefined) deps.budget.record('promise-draft', result.cost_usd);
+  if (result.cost_usd !== undefined) {
+    try {
+      deps.budget.record('promise-draft', result.cost_usd);
+    } catch {
+      // Unlike the catch above, the judge call itself succeeded here: an overspend on recording
+      // its real cost is the only failure, so it is recorded regardless (hemsida-50gr) and
+      // reported as `budget_exceeded`, the same outcome the pre-send estimate check above returns.
+      deps.budget.recordRegardless('promise-draft', result.cost_usd);
+      return { kind: 'budget_exceeded', estimated_usd: estimate, remaining_usd: remaining };
+    }
+  }
 
   const { output } = result;
   if (output.confidence !== 'high' || !output.quote_confirms_position) {

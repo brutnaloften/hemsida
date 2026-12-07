@@ -184,10 +184,9 @@ async function main(): Promise<void> {
         overallBudget.record(`case:${c.id}`, result.costUsd);
       } catch {
         // The real spend overshot the admission reservation by more than its tolerance (a case
-        // can legitimately cost more than `ADMISSION_RESERVE_USD`) -- force-record it anyway so
-        // the ledger never under-reports real spend, same pattern `./lib/submission/run.ts` uses
-        // for its own shared budget.
-        overallBudget.record(`case:${c.id}`, result.costUsd, Number.POSITIVE_INFINITY);
+        // can legitimately cost more than `ADMISSION_RESERVE_USD`) -- record the real cost anyway
+        // (hemsida-50gr) so the ledger never under-reports real spend.
+        overallBudget.recordRegardless(`case:${c.id}`, result.costUsd);
       }
       if (overallBudget.remaining() <= 0) budgetExceeded = true;
       const score = scoreCase(result, judgeKind);

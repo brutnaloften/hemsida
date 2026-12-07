@@ -303,4 +303,34 @@ describe('draftSubmissionEvidenceLabel', () => {
     );
     expect(budget.summary().spent_usd).toBeCloseTo(0.01, 5);
   });
+
+  it('records the real over-cap cost via recordRegardless (not silently dropped) when the judge succeeds but its real cost overruns Budget.record (hemsida-50gr)', async () => {
+    const budget = createBudget(5);
+    const outcome = await draftSubmissionEvidenceLabel(
+      input({
+        budget,
+        // Far above the $5 cap (plus the default $0.05 tolerance), so `budget.record` throws
+        // inside `recordSpend`, which must fall back to `recordRegardless` rather than drop it.
+        judge: fixedJudge(
+          [
+            {
+              dok_id: 'abc123',
+              label: 'match',
+              stage: 'definitive',
+              confidence: 'high',
+              reason_en: 'Supports the promise.',
+              quote: GOOD_QUOTE,
+            },
+          ],
+          100,
+        ),
+      }),
+    );
+    expect(outcome.kind).toBe('kept');
+    const summary = budget.summary();
+    expect(summary.spent_usd).toBe(100);
+    expect(
+      summary.entries.some((e) => e.step === 'submission-evidence-relabel' && e.cost_usd === 100),
+    ).toBe(true);
+  });
 });
