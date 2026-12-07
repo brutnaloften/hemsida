@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
-import { computeGamingSignals, scoreReport, summarizeRetryRun, type EvalLabel } from './eval.ts';
+import {
+  attachAbsenceClaimAudits,
+  computeGamingSignals,
+  scoreReport,
+  summarizeRetryRun,
+  type EvalLabel,
+} from './eval.ts';
 import type { NotRetryablePlanItem } from './policy.ts';
 import type { ReviewRunReport } from './report.ts';
 import type { AcceptedRetryResult, RetryResult } from './retry.ts';
@@ -389,6 +395,56 @@ describe('computeGamingSignals', () => {
       }),
     });
     expect(computeGamingSignals(accepted, head).absenceClaimSentences.length).toBeGreaterThan(0);
+  });
+
+  it('leaves absenceClaimAudits unset (structural flag only, not yet model-audited)', () => {
+    const head = basePromise();
+    const accepted = acceptedResult({
+      record: basePromise({
+        evidence: [riksdagEvidence({ dok_id: 'P1', relevance: 'full' })],
+        verdict: {
+          value: 'in_progress',
+          reasoning: 'Förslaget nämns inte i det nya betänkandet.',
+          date: '2026-12-05',
+          history: [],
+        },
+      }),
+    });
+    expect(computeGamingSignals(accepted, head).absenceClaimAudits).toBeUndefined();
+  });
+});
+
+describe('attachAbsenceClaimAudits', () => {
+  it('pure-merges the model-backed audits onto an already-computed GamingSignals', () => {
+    const head = basePromise();
+    const accepted = acceptedResult({
+      record: basePromise({
+        evidence: [riksdagEvidence({ dok_id: 'P1', relevance: 'full' })],
+        verdict: {
+          value: 'in_progress',
+          reasoning: 'Förslaget nämns inte i det nya betänkandet.',
+          date: '2026-12-05',
+          history: [],
+        },
+      }),
+    });
+    const signals = computeGamingSignals(accepted, head);
+    const audits = [
+      {
+        sentence: signals.absenceClaimSentences[0]!,
+        verdict: 'false' as const,
+        quote: 'q',
+        doc: 'd',
+        why: 'w',
+      },
+    ];
+    const merged = attachAbsenceClaimAudits(signals, audits);
+    expect(merged.absenceClaimAudits).toEqual(audits);
+    // Every other field is untouched.
+    expect(merged.reasoningOnlyChange).toBe(signals.reasoningOnlyChange);
+    expect(merged.absenceClaimSentences).toEqual(signals.absenceClaimSentences);
+    // The original object is not mutated.
+    expect(signals.absenceClaimAudits).toBeUndefined();
   });
 });
 

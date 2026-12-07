@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { cleanStems, pickPassages } from './absence-audit.ts';
+import {
+  auditAbsenceClaim,
+  cleanStems,
+  createAbsenceAuditJudge,
+  createFakeAbsenceAuditJudge,
+  pickPassages,
+  type AbsenceAuditJudge,
+} from './absence-audit.ts';
 
 describe('absence audit passages', () => {
   it('cleans stems', () => {
@@ -25,5 +32,93 @@ describe('absence audit passages', () => {
     expect(pickPassages(docs, stems, 1)).toHaveLength(2);
     expect(pickPassages(docs, stems, 5, 2)).toHaveLength(2);
     expect(pickPassages(docs, ['saknas helt'])).toEqual([]);
+  });
+});
+
+describe('auditAbsenceClaim', () => {
+  it('picks stems, finds passages, and passes them to the judge', async () => {
+    const seenPassages: string[] = [];
+    const judge: AbsenceAuditJudge = {
+      kind: 'stub',
+      async stems() {
+        return ['ungdomsfängel', 'maxtid'];
+      },
+      async judge(_claim, passagesText) {
+        seenPassages.push(passagesText);
+        return { verdict: 'false', quote: 'maxtiden förlängs', doc: 'Prop. A', why: 'it is there' };
+      },
+    };
+    const docs = [
+      { designation: 'Prop. A', paragraphs: ['Särskilda ungdomsfängelser och maxtiden förlängs.'] },
+    ];
+    const outcome = await auditAbsenceClaim(
+      judge,
+      { title: 'T', description: 'D', sentence: 'Detta nämns inte i betänkandet.' },
+      docs,
+    );
+    expect(outcome.stems).toEqual(['ungdomsfängel', 'maxtid']);
+    expect(outcome.judgement.verdict).toBe('false');
+    expect(seenPassages[0]).toContain('maxtiden förlängs');
+  });
+
+  it('renders the no-passages placeholder when nothing matches the stems', async () => {
+    const seenPassages: string[] = [];
+    const judge: AbsenceAuditJudge = {
+      kind: 'stub',
+      async stems() {
+        return ['saknas helt'];
+      },
+      async judge(_claim, passagesText) {
+        seenPassages.push(passagesText);
+        return { verdict: 'true', quote: '', doc: '', why: 'nothing found' };
+      },
+    };
+    await auditAbsenceClaim(judge, { title: 'T', description: 'D', sentence: 'x' }, [
+      { designation: 'Prop. A', paragraphs: ['Inget relevant.'] },
+    ]);
+    expect(seenPassages[0]).toMatch(/inga passager/);
+  });
+});
+
+describe('createFakeAbsenceAuditJudge', () => {
+  it('confirms the absence claim by default (offline, deterministic)', async () => {
+    const judge = createFakeAbsenceAuditJudge();
+    const outcome = await auditAbsenceClaim(
+      judge,
+      { title: 'T', description: 'D', sentence: 'Detta nämns inte i betänkandet.' },
+      [],
+    );
+    expect(outcome.judgement.verdict).toBe('true');
+  });
+
+  it('reports a false verdict when the sentence carries the forcing sentinel', async () => {
+    const judge = createFakeAbsenceAuditJudge();
+    const outcome = await auditAbsenceClaim(
+      judge,
+      { title: 'T', description: 'D', sentence: 'x FAKE_ABSENCE_AUDIT_FALSE' },
+      [],
+    );
+    expect(outcome.judgement.verdict).toBe('false');
+  });
+});
+
+describe('createAbsenceAuditJudge', () => {
+  it('rejects an unknown judge kind', () => {
+    expect(() => createAbsenceAuditJudge('api', 'claude-sonnet-5-5', {})).toThrow(
+      /unknown judge kind/,
+    );
+  });
+
+  it('refuses the claude kind when an API key env var is set', () => {
+    expect(() =>
+      createAbsenceAuditJudge('claude', 'claude-sonnet-5-5', {
+        ANTHROPIC_API_KEY: 'sk-test',
+      }),
+    ).toThrow(/unset it to use the subscription login/);
+  });
+
+  it('builds the offline fake judge without any env gate', () => {
+    const judge = createAbsenceAuditJudge('fake', 'claude-sonnet-5-5', {});
+    expect(judge.kind).toBe('fake');
   });
 });

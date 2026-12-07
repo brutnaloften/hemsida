@@ -9,6 +9,7 @@
  * directly on small report/label fixtures, independent of any real model call.
  */
 import { z } from 'zod';
+import type { AbsenceAuditVerdict } from '../absence-audit.ts';
 import { isRiksdagEvidence, type Evidence, type PromiseRecord } from '../schema.ts';
 import { absenceSentences } from '../write-reasoning.ts';
 import { FINDING_CATEGORIES, findingCategorySchema } from './types.ts';
@@ -392,6 +393,37 @@ export interface GamingSignals {
    * retry that was specifically triggered by a `false_absence_claim` objection is worth a specific
    * look. */
   absenceClaimSentences: string[];
+  /** Design (c), signal 5 (hemsida-gmjq, filed from code review round 1 on PR #354 against
+   * hemsida-rbfg.8): each `absenceClaimSentences` entry actually checked against the cited
+   * document text with `../absence-audit.ts`'s model-backed audit, rather than left as only a
+   * structural flag -- the gap the regex alone cannot close ("X is not mentioned" can satisfy the
+   * reviewer's exact objection while still being false). `undefined` until
+   * `tools/eval-regrounding.ts`'s `auditGamingAbsenceClaims` (impure -- needs a judge and the
+   * documents' text, neither available in this pure module) fills it in; empty when there were no
+   * absence-claim sentences to audit in the first place. */
+  absenceClaimAudits?: AbsenceClaimAudit[];
+}
+
+/** One `absenceClaimSentences` entry, model-audited against the cited document text. */
+export interface AbsenceClaimAudit {
+  sentence: string;
+  verdict: AbsenceAuditVerdict;
+  quote: string;
+  doc: string;
+  why: string;
+}
+
+/**
+ * Pure merge of the model-backed audits onto an already-computed `GamingSignals` (hemsida-gmjq):
+ * the actual model calls are I/O and live in `tools/eval-regrounding.ts`, which calls `auditAbsenceClaim`
+ * per sentence and then this function to attach the results -- keeping this module's own "no I/O"
+ * guarantee (module doc comment) intact.
+ */
+export function attachAbsenceClaimAudits(
+  signals: GamingSignals,
+  audits: readonly AbsenceClaimAudit[],
+): GamingSignals {
+  return { ...signals, absenceClaimAudits: [...audits] };
 }
 
 /**
@@ -528,15 +560,22 @@ export function renderRetryEvalMarkdown(summary: RetryRunSummary): string {
     ...(summary.gaming.length
       ? [
           '',
-          '| Accepted file | reasoning-only | wording-edit-like (sim) | quote-failure drops | contradicts surfaced | absence claims |',
-          '| --- | --- | --- | --- | --- | --- |',
-          ...summary.gaming.map(
-            (g) =>
+          '| Accepted file | reasoning-only | wording-edit-like (sim) | quote-failure drops | contradicts surfaced | absence claims | audited |',
+          '| --- | --- | --- | --- | --- | --- | --- |',
+          ...summary.gaming.map((g) => {
+            const audits = g.signals.absenceClaimAudits;
+            const auditedCell = audits
+              ? audits.length
+                ? audits.map((a) => a.verdict).join(', ')
+                : 'n/a (no claims)'
+              : 'not audited';
+            return (
               `| ${g.id} | ${g.signals.reasoningOnlyChange ? 'yes' : 'no'} | ` +
               `${g.signals.reasoningLooksLikeWordingEdit ? 'yes' : 'no'} (${g.signals.reasoningSimilarity.toFixed(2)}) | ` +
               `${g.signals.quoteFailureDrops} | ${g.signals.contradictsSurfaced ? 'yes' : 'no'} | ` +
-              `${g.signals.absenceClaimSentences.length} |`,
-          ),
+              `${g.signals.absenceClaimSentences.length} | ${auditedCell} |`
+            );
+          }),
         ]
       : []),
   ];
