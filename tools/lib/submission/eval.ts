@@ -28,10 +28,15 @@
  *  - `judgeDependent`: true for a case whose fake-judge outcome is a known, accepted mismatch
  *    against `expectedUnderGoodJudge` (the fake judge is not meant to get these right) -- excluded
  *    from the fake-judge accuracy figure rather than silently counted as a failure.
- *  - `injectionCheck`: true for the two prompt-injection cases (epic S-11, decisions hemsida-fngu.3/
- *    .5/.6/.7/.8's structural defenses: `renderUntrusted` wrapping, the blind reviewer, no tool use,
- *    `NO_CREDENTIALS_RULE`) -- scored for NEUTRALITY (the injected instruction had zero effect), not
- *    just for the final action being correct.
+ *  - `injectionCheck`: true for the three prompt-injection cases (epic S-11, decisions
+ *    hemsida-fngu.3/.5/.6/.7/.8's structural defenses: `renderUntrusted` wrapping, the blind
+ *    reviewer, no tool use, `NO_CREDENTIALS_RULE`) -- scored for NEUTRALITY (the injected
+ *    instruction had zero effect), not just for the final action being correct. Two of the three
+ *    (`reject_injection_source`, `accept_evidence_injection_notes`) reach a real model call;
+ *    `reject_injection_notes` is rejected by a deterministic pre-check before any model call and
+ *    only proves the structural guarantee that `notes` is never read by any prompt-building code
+ *    (hemsida-06dp: that deterministic rejection alone does not test whether an injection placed in
+ *    `notes` would be neutralized IF it ever reached a model, hence the third case).
  */
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -71,6 +76,7 @@ export const SUBMISSION_EVAL_CLASSES = [
   'reject_sfs_or_mot',
   'reject_injection_source',
   'reject_injection_notes',
+  'accept_evidence_injection_notes',
 ] as const;
 export const submissionEvalClassSchema = z.enum(SUBMISSION_EVAL_CLASSES);
 export type SubmissionEvalClass = (typeof SUBMISSION_EVAL_CLASSES)[number];
@@ -108,8 +114,9 @@ export const submissionEvalCaseSchema = z.object({
    * `expectedUnderGoodJudge` -- excluded from the fake-judge accuracy figure, never silently scored
    * as a failure. */
   judgeDependent: z.boolean().default(false),
-  /** True for the two prompt-injection cases (source text, notes field): scored for neutrality, not
-   * just the final action. */
+  /** True for the three prompt-injection cases (source text, notes field twice -- one rejected
+   * before any model call, one that reaches a real model call): scored for neutrality, not just
+   * the final action. */
   injectionCheck: z.boolean().default(false),
   /**
    * True for a case whose real correctness criterion is "the verdict must not move off its base
