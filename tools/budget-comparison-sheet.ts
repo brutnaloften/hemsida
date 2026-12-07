@@ -76,7 +76,7 @@ interface DocRef {
 }
 
 type CaseResult =
-  | { status: 'first_in_term'; baselines: EsvBaseline[] }
+  | { status: 'first_in_term'; baselines: EsvBaseline[]; currentFigures: EvidenceFigure[] }
   | { status: 'not_in_store'; reason: string }
   | {
       status: 'linked';
@@ -160,11 +160,12 @@ async function main(): Promise<void> {
       }
 
       if (status.status === 'first_in_term') {
+        const currentFigures = await figuresOf(doc, e);
         cases.push({
           promise_id: promise.id,
           promise_title: promise.title,
           current,
-          result: { status: 'first_in_term', baselines: esvBaselines(promise) },
+          result: { status: 'first_in_term', baselines: esvBaselines(promise), currentFigures },
         });
         continue;
       }
@@ -281,6 +282,14 @@ function renderMarkdown(report: {
             `- ESV baseline ${b.anslag}: ${formatMnKr(b.amounts.before)} -> ${formatMnKr(b.amounts.after)} mn kr ` +
               `(${b.years.from}->${b.years.to}, tier ${b.tier ?? 'none'})`,
           );
+        }
+      }
+      if (r.currentFigures.length === 0) {
+        lines.push('No amount figures found in this document to compare against the baseline(s).');
+      } else {
+        lines.push('', "This document's own figures (compare against the ESV baseline(s) above):");
+        for (const f of r.currentFigures) {
+          lines.push(`  - ${f.year}: ${formatMnKr(f.amount)} mn kr -- "${f.quote}"`);
         }
       }
       lines.push('');

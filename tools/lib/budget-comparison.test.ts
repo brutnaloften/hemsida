@@ -10,34 +10,40 @@ import {
 import { findPassages, type StoreDoc } from './eval-brief.ts';
 import { annotateParagraphs, parseRiksdagText } from './riksdag-text.ts';
 import { HC01SOU1_AMOUNT_PARAGRAPH, HD01SOU1_TEXT } from './riksdag-text.fixtures.ts';
+import { evidenceSchema } from './schema.ts';
 import type { PromiseRecord } from './schema.ts';
 
+// `beteckning` is bare, as the real store (tools/lib/riksdag-ingest.ts, `StoredDocument`) has it --
+// never pre-formatted like `Bet. <rm>:<beteckning>`. A fixture that fakes the formatted form here
+// hides a real bug: see `proposeEvidence`'s dedicated test below.
 const HD01SoU1: StoreDoc = {
   dok_id: 'HD01SoU1',
   doktyp: 'bet',
   rm: '2025/26',
-  beteckning: 'Bet. 2025/26:SoU1',
+  beteckning: 'SoU1',
   titel: 'Utgiftsområde 9 Hälsovård, sjukvård och social omsorg',
   datum: '2025-12-01',
   organ: 'SoU',
+  url: 'https://data.riksdagen.se/dokument/HD01SoU1.html',
 };
 
 const HC01SoU1: StoreDoc = {
   dok_id: 'HC01SoU1',
   doktyp: 'bet',
   rm: '2024/25',
-  beteckning: 'Bet. 2024/25:SoU1',
+  beteckning: 'SoU1',
   titel: 'Utgiftsområde 9 Hälsovård, sjukvård och social omsorg',
   datum: '2024-12-01',
   organ: 'SoU',
+  url: 'https://data.riksdagen.se/dokument/HC01SoU1.html',
 };
 
 const HB01SoU1: StoreDoc = {
   ...HC01SoU1,
   dok_id: 'HB01SoU1',
   rm: '2023/24',
-  beteckning: 'Bet. 2023/24:SoU1',
   datum: '2023-12-01',
+  url: 'https://data.riksdagen.se/dokument/HB01SoU1.html',
 };
 
 describe('lookupPriorYear', () => {
@@ -169,11 +175,37 @@ describe('proposeEvidence', () => {
     expect(proposal).toMatchObject({
       kind: 'bet',
       dok_id: 'HC01SoU1',
+      // HC01SoU1.beteckning above is the bare 'SoU1', as the real store has it: this must come out
+      // as the full display designation, not the bare beteckning (the bug this regression test
+      // guards against -- a fixture that pre-formats beteckning would hide it).
       designation: 'Bet. 2024/25:SoU1',
+      title: 'Utgiftsområde 9 Hälsovård, sjukvård och social omsorg',
+      url: 'https://data.riksdagen.se/dokument/HC01SoU1.html',
       relevance: 'partial',
     });
     expect(proposal.figures).toEqual(figures);
     expect(proposal.note).toContain('utkast');
+    expect(proposal.note).not.toMatch(/tools\/|hemsida-|Figures/);
+
+    // Shaped like `riksdagEvidenceSchema`: a pasted-in proposal must actually validate.
+    expect(() => evidenceSchema.parse(proposal)).not.toThrow();
+  });
+
+  it('builds the designation from rm/beteckning for a prop, not the bare beteckning', () => {
+    const prop: StoreDoc = {
+      dok_id: 'HC03SoU1',
+      doktyp: 'prop',
+      rm: '2024/25',
+      beteckning: '1',
+      titel: 'Budgetpropositionen för 2025 Utgiftsområde 9',
+      datum: '2024-09-20',
+      organ: '',
+      url: 'https://data.riksdagen.se/dokument/HC03SoU1.html',
+    };
+    const proposal = proposeEvidence(prop, []);
+    expect(proposal.kind).toBe('prop');
+    expect(proposal.designation).toBe('Prop. 2024/25:1');
+    expect(() => evidenceSchema.parse(proposal)).not.toThrow();
   });
 });
 

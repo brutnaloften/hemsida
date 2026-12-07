@@ -351,6 +351,7 @@ export interface StoreDoc {
   titel: string;
   datum: string;
   organ: string;
+  url: string;
 }
 
 /** "2025/26" -> "2024/25"; a single year "2025" -> "2024"; otherwise null. */

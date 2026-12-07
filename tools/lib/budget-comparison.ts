@@ -19,18 +19,10 @@
  */
 import { PARTIES } from './schema.ts';
 import type { Evidence, EvidenceFigure, PromiseRecord, RiksdagEvidence } from './schema.ts';
+import { designationOf } from './apply-links.ts';
 
 type Party = (typeof PARTIES)[number];
-import {
-  distinctiveTerms,
-  deriveTerms,
-  findPassages,
-  findPriorYear,
-  isBudgetDocument,
-  type BriefPromise,
-  type Passage,
-  type StoreDoc,
-} from './eval-brief.ts';
+import { findPriorYear, isBudgetDocument, type Passage, type StoreDoc } from './eval-brief.ts';
 
 /** True for evidence of a kind that can carry budget `figures` (bet or prop). */
 export function isFigureBearingEvidence(
@@ -76,11 +68,17 @@ function firstParty(parties: string | undefined): { party?: Party } {
  */
 export function figuresFromPassages(passages: readonly Passage[]): EvidenceFigure[] {
   const out: EvidenceFigure[] = [];
+  const seen = new Set<string>();
   for (const p of passages) {
     const speaker = speakerFromLabel(p.speaker);
     if (!speaker) continue;
     for (const a of p.amounts) {
       if (a.year === null) continue;
+      // Two passages (or a passage matched by more than one term) can yield the exact same
+      // (amount, year, quote): the same sentence counted twice, not two distinct intentions.
+      const key = `${a.year}|${a.kronor}|${p.text}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
       out.push({
         year: a.year,
         amount: a.kronor / 1e6,
@@ -196,23 +194,28 @@ export interface ProposedEvidence {
   figures: EvidenceFigure[];
 }
 
-/** A draft evidence entry for the gap-filler case, shaped like `riksdagEvidenceSchema`. */
+/**
+ * A draft evidence entry for the gap-filler case, shaped like `riksdagEvidenceSchema`. `designation`,
+ * `title` and `url` are built the same way `evidenceFor` builds them for ordinary link-applied
+ * evidence (`designationOf`, `titel.trim()`, the store's own `url`), so a pasted-in entry matches
+ * the real `Bet. <rm>:<beteckning>`/`Prop. <rm>:<beteckning>` shape instead of the bare `beteckning`.
+ */
 export function proposeEvidence(doc: StoreDoc, figures: EvidenceFigure[]): ProposedEvidence {
   return {
     kind: doc.doktyp === 'prop' ? 'prop' : 'bet',
     dok_id: doc.dok_id,
-    designation: doc.beteckning,
-    title: doc.titel,
+    designation: designationOf(doc),
+    title: doc.titel.trim(),
     date: doc.datum,
-    url: `https://data.riksdagen.se/dokument/${doc.dok_id}.html`,
+    url: doc.url,
     relevance: 'partial',
     note:
-      'Föreslaget av tools/budget-comparison-sheet.ts (hemsida-4np.15): föregångare i tiden till ' +
-      'en redan länkad budgetpost, inte en kandidat sökningen hittade. Figures är utkast och ' +
-      'behöver granskas innan de läggs till löftet.',
+      'Föreslagen av ett automatiskt verktyg: detta är föregångaren i tiden till en redan länkad ' +
+      'budgetpost, som inte hittades av kandidatsökningen. Beloppen är utkast och behöver granskas ' +
+      'innan de läggs till löftet.',
     figures,
   };
 }
 
-export { deriveTerms, distinctiveTerms, findPassages, isBudgetDocument };
-export type { BriefPromise, Passage, StoreDoc };
+export { isBudgetDocument };
+export type { Passage, StoreDoc };
