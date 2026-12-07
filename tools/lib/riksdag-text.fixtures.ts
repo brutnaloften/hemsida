@@ -47,6 +47,98 @@ export const SOU_PDF_TOC = `<STYLE>.p1{}</STYLE>
 <DIV id="page_6"><P class="p3 ft3">3 Konsekvenser</P><P class="p4 ft4">Förslaget kostar 10 miljoner kronor.</P></DIV>
 <DIV id="page_7"><P class="p4 ft4">Direktivets text.</P></DIV>`;
 
+/**
+ * Real ToC page (page_2) of prop. 2023/24:138 (dok_id HB03138), verbatim from
+ * data.riksdagen.se/dokument/HB03138.text, with page_1 trimmed to its title line. Most
+ * rows carry no `#page_N` link at all (hemsida-4pr); only rows 4 and 5 happen to link to
+ * page_5. The page still qualifies as a ToC page via those links (6 `#page_N` occurrences,
+ * at/above `TOC_PAGE_LINKS`), so `extractToc` must read the unlinked rows' trailing page
+ * number as their target rather than skip them.
+ */
+export const HB03138_TOC = `<DIV id="page_1"><P class="p0 ft0">Regeringens proposition 2023/24:138</P></DIV>
+<DIV id="page_2">
+
+
+<P class="p11 ft8"><SPAN class="ft7">Prop. 2023/24:138 </SPAN>Innehållsförteckning</P>
+<TABLE cellpadding=0 cellspacing=0 class="t1">
+<TR>
+	<TD class="tr3 td4"><P class="p3 ft3">1</P></TD>
+	<TD colspan=2 class="tr3 td5"><P class="p12 ft3">Förslag till riksdagsbeslut .................................................................</P></TD>
+	<TD class="tr3 td6"><P class="p13 ft3">3</P></TD>
+</TR>
+<TR>
+	<TD class="tr4 td4"><P class="p3 ft3">2</P></TD>
+	<TD colspan=2 class="tr4 td5"><P class="p12 ft9">Ärendet och dess beredning ..............................................................</P></TD>
+	<TD class="tr4 td6"><P class="p13 ft3">4</P></TD>
+</TR>
+<TR>
+	<TD class="tr5 td4"><P class="p3 ft3">3</P></TD>
+	<TD colspan=2 class="tr5 td5"><P class="p12 ft3">Bakgrund...........................................................................................</P></TD>
+	<TD class="tr5 td6"><P class="p13 ft3">4</P></TD>
+</TR>
+<TR>
+	<TD class="tr5 td4"><P class="p3 ft3"><A href="#page_5">4</A></P></TD>
+	<TD colspan=2 class="tr5 td5"><P class="p12 ft3"><A href="#page_5">Utvecklingen i Republiken Chile......................................................</A></P></TD>
+	<TD class="tr5 td6"><P class="p13 ft3"><A href="#page_5">5</A></P></TD>
+</TR>
+<TR>
+	<TD class="tr5 td4"><P class="p3 ft3"><A href="#page_5">5</A></P></TD>
+	<TD colspan=2 class="tr5 td5"><P class="p12 ft3"><A href="#page_5">Sverige och Republiken Chile...........................................................</A></P></TD>
+	<TD class="tr5 td6"><P class="p13 ft3"><A href="#page_5">5</A></P></TD>
+</TR>
+<TR>
+	<TD class="tr5 td4"><P class="p3 ft3">6</P></TD>
+	<TD colspan=2 class="tr5 td5"><P class="p12 ft3">Ramavtalets innehåll.........................................................................</P></TD>
+	<TD class="tr5 td6"><P class="p13 ft3">6</P></TD>
+</TR>
+<TR>
+	<TD class="tr5 td4"><P class="p3 ft3">7</P></TD>
+	<TD colspan=2 class="tr5 td5"><P class="p12 ft3">Godkännande av avtalet....................................................................</P></TD>
+	<TD class="tr5 td6"><P class="p13 ft3">8</P></TD>
+</TR>
+<TR>
+	<TD class="tr6 td4"><P class="p3 ft3">8</P></TD>
+	<TD colspan=2 class="tr6 td5"><P class="p12 ft3">Konsekvenser....................................................................................</P></TD>
+	<TD class="tr6 td6"><P class="p13 ft3">9</P></TD>
+</TR>
+<TR>
+	<TD class="tr7 td4"><P class="p3 ft2">&nbsp;</P></TD>
+	<TD class="tr7 td7"><P class="p12 ft3">8.1</P></TD>
+	<TD class="tr7 td8"><P class="p14 ft9">Konsekvenser för statens budget........................................</P></TD>
+	<TD class="tr7 td6"><P class="p13 ft3">9</P></TD>
+</TR>
+<TR>
+	<TD class="tr8 td4"><P class="p3 ft2">&nbsp;</P></TD>
+	<TD class="tr8 td7"><P class="p12 ft3">8.2</P></TD>
+	<TD class="tr8 td8"><P class="p14 ft3">Övriga konsekvenser ..........................................................</P></TD>
+	<TD class="tr8 td6"><P class="p13 ft3">9</P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr9 td9"><P class="p3 ft3">Bilaga</P></TD>
+	<TD class="tr9 td8"><P class="p3 ft3">Avancerat ramavtal mellan Europeiska unionen och</P></TD>
+	<TD class="tr9 td6"><P class="p3 ft2">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD class="tr10 td4"><P class="p3 ft2">&nbsp;</P></TD>
+	<TD class="tr10 td7"><P class="p3 ft2">&nbsp;</P></TD>
+	<TD class="tr10 td8"><P class="p3 ft3">dess medlemsstater, å ena sidan, och Republiken Chile,</P></TD>
+	<TD class="tr10 td6"><P class="p3 ft2">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD class="tr8 td4"><P class="p3 ft2">&nbsp;</P></TD>
+	<TD class="tr8 td7"><P class="p3 ft2">&nbsp;</P></TD>
+	<TD class="tr8 td8"><P class="p3 ft3">å andra sidan ..........................................................................</P></TD>
+	<TD class="tr8 td6"><P class="p13 ft3">10</P></TD>
+</TR>
+<TR>
+	<TD colspan=3 class="tr4 td10"><P class="p3 ft3">Utdrag ur protokoll vid regeringssammanträde den 8 maj 2024.........</P></TD>
+	<TD class="tr4 td6"><P class="p13 ft3">2168</P></TD>
+</TR>
+</TABLE>
+<P class="p15 ft3">2</P>
+</DIV>
+<DIV id="page_2168"><P class="p3 ft3">Utdrag ur protokoll vid regeringssammanträde den 8 maj 2024.</P></DIV>`;
+
 /** Condensed PDF-to-HTML document with no ToC links at all. */
 export const SOU_PDF_NO_TOC = `<DIV id="page_1">
 <P class="p1 ft1">Sammanfattning</P><P class="p2 ft2">Vi föreslår en ändring i lagen.</P>
@@ -55,3 +147,155 @@ export const SOU_PDF_NO_TOC = `<DIV id="page_1">
 <P class="p2 ft2">3 miljoner kronor avsätts, vilket motsvarar ungefär en procent.</P>
 <P class="p1 ft1">3 Förslag</P><P class="p2 ft2">Vi föreslår en höjning.</P>
 </DIV>`;
+
+/**
+ * Verbatim excerpt of the real ToC page of a multi-volume SOU (hemsida-4pr review round 2,
+ * modelled on HAB370d2 and HCB398d2): "Referenser" and "Bilaga 1/2" are linked to their real
+ * page_N divs (303, 347, 367), but their printed numbers (975, 1019, 1039) continue a running
+ * page count from an earlier volume of the same SOU and do not match those targets at all.
+ * "17.8"/"17.9"/"17.10" are real sub-entries (skipped, as always). "Särskilda yttranden",
+ * "Bilagor", "Bilaga 3/4/5" and "Attention" (the English name of an actual appended report)
+ * have no #page_N link and must not be guessed from their own printed numbers once the
+ * mismatch above is seen, since those numbers belong to the wrong volume. Trailing
+ * `page_1100`/`page_2000` divs (not part of the real ToC page) are appended so the
+ * out-of-range check does not, by itself, already reject every unlinked row here (the
+ * fixture's only real `<DIV id="page_N">` elements were otherwise page_1 and page_2): the
+ * cross-check above must be the thing doing the rejecting, not an incidental low max page.
+ */
+export const MULTI_VOLUME_SOU_TOC = `<DIV id="page_1"><P class="p0 ft0">SOU 2022:70, del 2</P></DIV>
+<DIV id="page_2">
+<TABLE cellpadding=0 cellspacing=0 class="t42">
+<TR>
+	<TD colspan=2 class="tr10 td61"><P class="p54 ft12"><A href="#page_273">17.8 Förslaget till förordning om ändring i</A></P></TD>
+	<TD class="tr10 td62"><P class="p9 ft14">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr12 td61"><P class="p55 ft10"><A href="#page_273">förundersökningskungörelsen (1947:948)..........................</A></P></TD>
+	<TD class="tr12 td62"><P class="p13 ft12"><A href="#page_273">946</A></P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr13 td61"><P class="p54 ft12"><A href="#page_278">17.9 Förslaget till förordning om ändring i förordningen</A></P></TD>
+	<TD class="tr13 td62"><P class="p9 ft14">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr6 td61"><P class="p55 ft10"><A href="#page_278">(2015:743) med instruktion för Åklagarmyndigheten.......</A></P></TD>
+	<TD class="tr6 td62"><P class="p13 ft12"><A href="#page_278">950</A></P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr4 td61"><P class="p54 ft12"><A href="#page_279">17.10 Förslaget till förordning om ändring i förordningen</A></P></TD>
+	<TD class="tr4 td62"><P class="p9 ft14">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr6 td61"><P class="p55 ft12"><A href="#page_279">(2021:995) om länsstyrelsernas regionala arbete mot</A></P></TD>
+	<TD class="tr6 td62"><P class="p9 ft14">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr6 td61"><P class="p55 ft4"><A href="#page_279">mäns våld mot kvinnor.........................................................</A></P></TD>
+	<TD class="tr6 td62"><P class="p13 ft12"><A href="#page_279">951</A></P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr2 td61"><P class="p54 ft9">Särskilda yttranden ..........................................................</P></TD>
+	<TD class="tr2 td62"><P class="p13 ft9">953</P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr1 td61"><P class="p54 ft9"><A href="#page_303">Referenser.......................................................................</A></P></TD>
+	<TD class="tr1 td62"><P class="p13 ft9"><A href="#page_303">975</A></P></TD>
+</TR>
+<TR>
+	<TD class="tr1 td59"><P class="p54 ft9">Bilagor</P></TD>
+	<TD class="tr1 td63"><P class="p9 ft14">&nbsp;</P></TD>
+	<TD class="tr1 td62"><P class="p9 ft14">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD class="tr7 td59"><P class="p54 ft12">Bilaga 1</P></TD>
+	<TD class="tr7 td63"><P class="p9 ft4"><A href="#page_347">Kommittédirektiv 2021:29...............................................</A></P></TD>
+	<TD class="tr7 td62"><P class="p10 ft10"><A href="#page_347">1019</A></P></TD>
+</TR>
+<TR>
+	<TD class="tr7 td59"><P class="p54 ft12">Bilaga 2</P></TD>
+	<TD class="tr7 td63"><P class="p9 ft4"><A href="#page_367">Kommittédirektiv 2022:17...............................................</A></P></TD>
+	<TD class="tr7 td62"><P class="p10 ft10"><A href="#page_367">1039</A></P></TD>
+</TR>
+<TR>
+	<TD class="tr7 td59"><P class="p54 ft12">Bilaga 3</P></TD>
+	<TD class="tr7 td63"><P class="p9 ft4">Rapport om barns röster från Bris ..................................</P></TD>
+	<TD class="tr7 td62"><P class="p10 ft10">1041</P></TD>
+</TR>
+<TR>
+	<TD class="tr7 td59"><P class="p54 ft12">Bilaga 4</P></TD>
+	<TD class="tr7 td63"><P class="p9 ft12">Rapport om barns röster från Riksförbundet</P></TD>
+	<TD class="tr7 td62"><P class="p9 ft14">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD class="tr3 td59"><P class="p9 ft14">&nbsp;</P></TD>
+	<TD class="tr3 td63"><P class="p9 ft4">Attention ...........................................................................</P></TD>
+	<TD class="tr3 td62"><P class="p10 ft10">1063</P></TD>
+</TR>
+<TR>
+	<TD class="tr7 td59"><P class="p54 ft12">Bilaga 5</P></TD>
+	<TD class="tr7 td63"><P class="p9 ft4">Rapport om barns röster från Ecpat ...............................</P></TD>
+	<TD class="tr7 td62"><P class="p10 ft10">1077</P></TD>
+</TR>
+</TABLE></DIV>
+<DIV id="page_1100"></DIV>
+<DIV id="page_2000"></DIV>`;
+
+/**
+ * Real reactor data table from HAB419 (an IAEA country report embedded as a prop annex),
+ * condensed to two rows. Its page (12 in the real document) has 5 ordinary cross-reference
+ * #page_N links in its body text, enough to make tocSpans mistake it for the start of a ToC
+ * run; the table rows then end in short numbers ("... BWR Forsmarks 1971 1980") just like a
+ * real unlinked ToC row. Before hemsida-4pr review round 2 added the dot-leader check, these
+ * were read as bogus ToC entries ("Forsmark 1 2928 984 BWR Forsmarks" at page 1980).
+ * Trailing `page_1100`/`page_2000` divs are appended so the out-of-range check does not,
+ * by itself, already reject the table's trailing numbers (1980, 1981) regardless of the
+ * dot-leader check below: the fixture's only real `<DIV id="page_N">` elements were
+ * otherwise page_1 and page_2.
+ */
+export const REACTOR_TABLE_FALSE_TOC = `<DIV id="page_1"><P>title</P></DIV>
+<DIV id="page_2">
+<P><A href="#page_14">ref1</A> <A href="#page_14">ref2</A> <A href="#page_14">ref3</A> <A href="#page_66">ref4</A> <A href="#page_66">ref5</A></P>
+<P class="p15"><SPAN>Table 1: </SPAN>Main data for nuclear power installations in Sweden.</P>
+<TABLE><TR>
+	<TD></TD>
+	<TD><P>Forsmark 1</P></TD>
+	<TD><P>2928</P></TD>
+	<TD><P>984</P></TD>
+	<TD><P>BWR</P></TD>
+	<TD><P>Forsmarks</P></TD>
+	<TD><P>1971</P></TD>
+	<TD><P>1980</P></TD>
+</TR>
+<TR>
+	<TD></TD>
+	<TD><P>Forsmark 2</P></TD>
+	<TD><P>3253</P></TD>
+	<TD><P>1120</P></TD>
+	<TD><P>BWR</P></TD>
+	<TD><P>Kraftgrupp AB</P></TD>
+	<TD><P>1975</P></TD>
+	<TD><P>1981</P></TD>
+</TR>
+</TABLE>
+</DIV>
+<DIV id="page_1100"></DIV>
+<DIV id="page_2000"></DIV>`;
+
+/**
+ * Minimal ToC isolating the out-of-range check alone (hemsida-4pr review round 3): five
+ * linked rows (consistent targets, so the cross-check's allowUnlinked stays true) plus one
+ * unlinked row with real dot leaders and a trailing printed number (500) far past the
+ * document's only real page ("page_3"). Only the out-of-range check rejects this row; the
+ * cross-check and dot-leader check both pass it.
+ */
+export const OUT_OF_RANGE_TOC = `<DIV id="page_1">
+<TABLE>
+<TR><TD><A href="#page_3">1 Inledning</A></TD></TR>
+<TR><TD><A href="#page_3">2 Bakgrund</A></TD></TR>
+<TR><TD><A href="#page_3">3 Metod</A></TD></TR>
+<TR><TD><A href="#page_3">4 Syfte</A></TD></TR>
+<TR><TD><A href="#page_3">5 Nulägesbeskrivning</A></TD></TR>
+<TR><TD>6 Avslutning ....................................................</TD><TD>500</TD></TR>
+</TABLE>
+</DIV>
+<DIV id="page_3"></DIV>`;

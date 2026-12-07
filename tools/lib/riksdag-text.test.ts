@@ -10,7 +10,15 @@ import {
   parseRiksdagText,
   trailingParties,
 } from './riksdag-text.ts';
-import { HD01SOU1_TEXT, SOU_PDF_NO_TOC, SOU_PDF_TOC } from './riksdag-text.fixtures.ts';
+import {
+  HB03138_TOC,
+  HD01SOU1_TEXT,
+  MULTI_VOLUME_SOU_TOC,
+  OUT_OF_RANGE_TOC,
+  REACTOR_TABLE_FALSE_TOC,
+  SOU_PDF_NO_TOC,
+  SOU_PDF_TOC,
+} from './riksdag-text.fixtures.ts';
 
 describe('decodeEntities', () => {
   it('decodes numeric, hex and named entities', () => {
@@ -322,6 +330,86 @@ describe('PDF-to-HTML sections (SOU, Ds, prop)', () => {
     expect(sec('Uppdraget beskrivs')).toBe('2 Utredningens uppdrag och arbete');
     expect(sec('Förslaget kostar')).toBe('3 Konsekvenser');
     expect(sec('Direktivets')).toBe('Bilaga 1 Direktiv');
+  });
+
+  it('reads unlinked ToC rows (trailing page number as target), real prop HB03138', () => {
+    // Most rows of this real ToC page carry no #page_N link at all; only two (rows
+    // "4" and "5") happen to link to page_5, which is enough for the page to be
+    // recognised as a ToC page in the first place (hemsida-4pr). A trailing
+    // "page_2168" div is appended to the fixture (not part of the real ToC page text)
+    // so the real document's own page range includes it, since extractToc now rejects
+    // an unlinked row's printed page number past the highest real page_N (hemsida-4pr
+    // review round 2).
+    expect(extractToc(HB03138_TOC)).toEqual([
+      { number: '1', title: 'Förslag till riksdagsbeslut', page: 3 },
+      { number: '2', title: 'Ärendet och dess beredning', page: 4 },
+      { number: '3', title: 'Bakgrund', page: 4 },
+      { number: '4', title: 'Utvecklingen i Republiken Chile', page: 5 },
+      { number: '5', title: 'Sverige och Republiken Chile', page: 5 },
+      { number: '6', title: 'Ramavtalets innehåll', page: 6 },
+      { number: '7', title: 'Godkännande av avtalet', page: 8 },
+      { number: '8', title: 'Konsekvenser', page: 9 },
+      {
+        number: null,
+        // The real row's year ("...8 maj 2024.........") loses "2024" here: stripLeaders'
+        // trailing-digit strip (meant for a page number glued to the title with no dot
+        // leader) also eats a trailing year once the real page-number cell has already
+        // been removed. Pre-existing stripLeaders behaviour, out of scope for hemsida-4pr;
+        // left as an accepted gap rather than silently asserting it as correct.
+        title: 'Utdrag ur protokoll vid regeringssammanträde den 8 maj',
+        page: 2168,
+      },
+    ]);
+  });
+
+  it(
+    'skips unlinked rows entirely once a linked row proves printed numbers are offset ' +
+      '(multi-volume SOU), real excerpt from HCB398/HAB370-style volume 2 ToC',
+    () => {
+      // "Referenser" and "Bilaga 1/2" are linked (#page_303, #page_347, #page_367) but their
+      // PRINTED numbers (975, 1019, 1039) continue a running count from an earlier volume and
+      // do not match their own targets. That mismatch means this document's unlinked rows'
+      // printed numbers ("Särskilda yttranden ... 953", the unlinked "Bilaga 3/4/5" rows,
+      // "Attention ... 1063") cannot be trusted at all, so they must be skipped rather than
+      // guessed (hemsida-4pr review round 2: lost sections in multi-volume SOUs).
+      expect(extractToc(MULTI_VOLUME_SOU_TOC)).toEqual([
+        { number: null, title: 'Referenser', page: 303 },
+        { number: null, title: 'Bilaga 1 Kommittédirektiv 2021:29', page: 347 },
+        { number: null, title: 'Bilaga 2 Kommittédirektiv 2022:17', page: 367 },
+      ]);
+    },
+  );
+
+  it('does not misread a data table as a ToC (no dot leaders), real excerpt from HAB419', () => {
+    // A reactor data table ("Forsmark 1  2928  984  BWR  Forsmarks  1971  1980") happens to
+    // sit on a page the heuristic in tocSpans mistakes for the start of a ToC run (the page
+    // has 5+ ordinary cross-reference #page_N links in its body text). Its rows end in short
+    // numbers just like a real ToC row, but have no dot leaders between "title" and number,
+    // so they must not be read as unlinked ToC rows (hemsida-4pr review round 2).
+    expect(extractToc(REACTOR_TABLE_FALSE_TOC)).toEqual([]);
+  });
+
+  it('rejects an unlinked row whose printed page exceeds the document’s real pages (hemsida-4pr review round 3)', () => {
+    // Five linked rows all target page_3 (consistent, so the cross-check's allowUnlinked
+    // stays true) and the unlinked sixth row has real dot leaders, so only the out-of-range
+    // check (page 500 past the document's real max, page_3) can reject it.
+    expect(extractToc(OUT_OF_RANGE_TOC)).toEqual([
+      { number: '1', title: 'Inledning', page: 3 },
+      { number: '2', title: 'Bakgrund', page: 3 },
+      { number: '3', title: 'Metod', page: 3 },
+      { number: '4', title: 'Syfte', page: 3 },
+      { number: '5', title: 'Nulägesbeskrivning', page: 3 },
+    ]);
+  });
+
+  it('still reads a fully-linked ToC unchanged (regression for hemsida-4pr)', () => {
+    expect(extractToc(SOU_PDF_TOC)).toEqual([
+      { number: null, title: 'Sammanfattning', page: 3 },
+      { number: '1', title: 'Författningsförslag', page: 4 },
+      { number: '2', title: 'Utredningens uppdrag och arbete', page: 5 },
+      { number: '3', title: 'Konsekvenser', page: 6 },
+      { number: null, title: 'Bilaga 1 Direktiv', page: 7 },
+    ]);
   });
 
   it('falls back to numbered and known headings without a ToC', () => {
