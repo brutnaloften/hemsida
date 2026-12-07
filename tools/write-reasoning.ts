@@ -159,6 +159,8 @@ async function run(): Promise<void> {
     nonLegislative: boolean;
     manifesto: boolean;
     evidence: string;
+    /** See `ReasoningJobFlags.souVerifiedFromDir`. */
+    souVerifiedFromDir: boolean;
   }
   const REASONED_VERDICTS: readonly string[] = ['in_progress', 'fulfilled', 'partially_fulfilled'];
   const today = new Date().toISOString().slice(0, 10);
@@ -189,11 +191,8 @@ async function run(): Promise<void> {
         judgementBy.get(`${p.id}:${e.dok_id}`)?.reason ??
         (e.kind === 'bet' ? 'Riksdagens beslut om en proposition som hör till löftet.' : ''),
     }));
-    const { manifesto, inquiry, nonLegislative, noAbsenceClaims, coverage } = reasoningJobFlags(
-      p,
-      p.verdict.value,
-      items,
-    );
+    const { manifesto, inquiry, nonLegislative, noAbsenceClaims, coverage, souVerifiedFromDir } =
+      reasoningJobFlags(p, p.verdict.value, items);
     if (
       p.verdict.value !== 'in_progress' &&
       !items.some((i) => i.kind === (p.type === 'inquiry' ? 'dir' : 'sfs'))
@@ -225,6 +224,7 @@ async function run(): Promise<void> {
       evidence: pinEvidenceHash(p, items),
       nonLegislative,
       coverage,
+      souVerifiedFromDir,
     });
   }
   const cachePath = (k: string) => resolve(cacheDir, `${k}.json`);
@@ -241,6 +241,7 @@ async function run(): Promise<void> {
       job.coverage,
       job.inquiry,
       job.nonLegislative,
+      job.souVerifiedFromDir,
     );
     if (problems.length > 0) throw new Error(`pinned text rejected: ${problems.join(', ')}`);
     pins[values.pin] = { key: job.key, reasoning: values.text, evidence: job.evidence };
@@ -265,6 +266,7 @@ async function run(): Promise<void> {
         job.coverage,
         job.inquiry,
         job.nonLegislative,
+        job.souVerifiedFromDir,
       );
       if (problems.length > 0) {
         console.warn(`pin for ${id} not carried over: ${problems.join(', ')}`);
@@ -286,6 +288,7 @@ async function run(): Promise<void> {
       job.coverage,
       job.inquiry,
       job.nonLegislative,
+      job.souVerifiedFromDir,
     );
     if (problems.length > 0) throw new Error(`pin for ${id} rejected: ${problems.join(', ')}`);
     writeJsonAtomic(cachePath(job.key), { reasoning: pin.reasoning });
@@ -345,6 +348,7 @@ async function run(): Promise<void> {
     coverage: j.coverage,
     inquiry: j.inquiry,
     nonLegislative: j.nonLegislative,
+    souVerifiedFromDir: j.souVerifiedFromDir,
   }));
   const summary = await runReasoningJobs(reasoningJobs, {
     judge: reasoningJudge,

@@ -17,6 +17,7 @@ import {
   absenceSentences,
   REASONING_TEMPLATE_VERSION,
   reasoningInstructions,
+  reasoningJobFlags,
   reasoningKey,
   reasoningProblems,
   reasoningSchema,
@@ -432,8 +433,7 @@ describe('write-reasoning', () => {
     });
 
     it('rejects law claims and absence claims in an inquiry text', () => {
-      const ok =
-        'Regeringen tillsatte i maj 2023 en utredning om X. Utredningen lämnade sitt betänkande i juni 2025.';
+      const ok = 'Regeringen tillsatte i maj 2023 en utredning om X.';
       expect(reasoningProblems(ok, [], false, undefined, true)).toEqual([]);
       // Saying what the inquiry was asked to propose is fine.
       expect(
@@ -455,6 +455,73 @@ describe('write-reasoning', () => {
       ]) {
         expect(reasoningProblems(`${ok} ${bad}`, [], false, undefined, true), bad).not.toEqual([]);
       }
+    });
+
+    // hemsida-qgc: PR #226 review caught the writer claiming "the inquiry appointed by the linked
+    // directive delivered the linked SOU" when that is only sometimes true — a real example is
+    // val2022-m-utreda-straffmyndighetsalder-ungdomsfangelse, whose SOU 2023:44 actually comes from
+    // Dir. 2021:99, not the Dir. 2023:112 linked to that promise. The writer has no cross-reference
+    // data to tell the two cases apart (reasoningJobFlags always reports `souVerifiedFromDir: false`
+    // until such verification exists), so the default must be the safe one: never credit a betänkande
+    // to "the" directive's inquiry unless a caller explicitly marks the link verified.
+    describe('crediting a betänkande (SOU) to the directive’s inquiry (hemsida-qgc)', () => {
+      it('rejects the causal claim by default (the not-actually-linked case)', () => {
+        // The exact framing PR #226 had to hand-pin away: real-world wording for the
+        // val2022-m-utreda-straffmyndighetsalder-ungdomsfangelse case, where SOU 2023:44 is from a
+        // different, earlier directive (Dir. 2021:99) than the one linked to the promise
+        // (Dir. 2023:112).
+        const unverified =
+          'Regeringen tillsatte i juli 2023 en utredning om X genom ett direktiv. Utredningen lämnade sitt betänkande i november 2023.';
+        expect(reasoningProblems(unverified, [], false, undefined, true)).toContain(
+          'credits the betänkande (SOU) to the directive’s inquiry without a verified link',
+        );
+        // Other phrasings of the same causal claim are rejected too.
+        for (const bad of [
+          'Utredningen har lämnat sitt betänkande i november 2023.',
+          'Utredningen överlämnade sitt betänkande i november 2023.',
+        ]) {
+          expect(
+            reasoningProblems(
+              `Regeringen tillsatte i juli 2023 en utredning om X. ${bad}`,
+              [],
+              false,
+              undefined,
+              true,
+            ),
+            bad,
+          ).not.toEqual([]);
+        }
+        // The safe framing this bead's instructions now ask for — an indefinite, unattributed
+        // event — is accepted.
+        const safe =
+          'Regeringen tillsatte i juli 2023 en utredning om X genom ett direktiv. En statlig utredning lämnade i november 2023 ett betänkande om samma ämne.';
+        expect(reasoningProblems(safe, [], false, undefined, true)).toEqual([]);
+      });
+
+      it('accepts the causal claim once a caller marks the link verified (the genuinely-linked case)', () => {
+        const linked =
+          'Regeringen tillsatte i juli 2023 en utredning om X genom ett direktiv. Utredningen lämnade sitt betänkande i november 2023.';
+        expect(reasoningProblems(linked, [], false, undefined, true, false, true)).toEqual([]);
+      });
+
+      it('reasoningJobFlags always reports the link as unverified (no cross-reference data exists yet)', () => {
+        const dirItem: ReasoningItem = { ...dir, kind: 'dir' };
+        const flags = reasoningJobFlags(
+          { source: { id: 'tidoavtalet' }, type: 'inquiry' },
+          'fulfilled',
+          [dirItem],
+        );
+        expect(flags.souVerifiedFromDir).toBe(false);
+      });
+
+      it('the hand-pinned text for val2022-m-utreda-straffmyndighetsalder-ungdomsfangelse already passes (it omits the SOU rather than crediting it)', () => {
+        // tools/reasoning-pins.json's text for this promise: it names the directive but never
+        // mentions the SOU at all, which is the other safe option this bead's fix allows
+        // ("omit the causal claim about the SOU's origin entirely"). No change to the pin is needed.
+        const pinned =
+          'Regeringen tillsatte en utredning genom ett direktiv den 6 juli 2023. Utredaren fick i uppdrag att överväga och vid behov föreslå en sänkt straffmyndighetsålder, samt att se över skärpta påföljder för unga och en större roll för Kriminalvården. Direktivet täcker den del av löftet som gäller straffmyndighetsåldern.';
+        expect(reasoningProblems(pinned, [], false, undefined, true)).toEqual([]);
+      });
     });
   });
 

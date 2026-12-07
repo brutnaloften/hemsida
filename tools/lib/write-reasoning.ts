@@ -95,10 +95,10 @@ En lag (SFS) som hör till löftet är beslutad och träder i kraft ett senare d
 const INQUIRY_INSTRUCTIONS: Record<string, string> = {
   fulfilled: `
 
-Löftet gäller att tillsätta en utredning och bedömningen är satt till uppfyllt: regeringen har tillsatt utredningen genom ett kommittédirektiv med det angivna datumet, och direktivet tillsätter den utredning som löftet gäller. Skriv att regeringen tillsatte utredningen genom ett direktiv den <datum> och vad utredningen fick i uppdrag att göra. Om ett betänkande (SOU) finns bland dokumenten, nämn att utredningen har lämnat sitt betänkande och datumet, men säg inte att det ledde till lag eller beslut. Skriv ingenting om lagar, lagstiftning, ikraftträdande eller riksdagsbeslut. Skriv inte vad som inte finns eller inte nämns ("nämns inte", "saknas", "ingår inte"): beskriv bara vad direktivet säger.`,
+Löftet gäller att tillsätta en utredning och bedömningen är satt till uppfyllt: regeringen har tillsatt utredningen genom ett kommittédirektiv med det angivna datumet, och direktivet tillsätter den utredning som löftet gäller. Skriv att regeringen tillsatte utredningen genom ett direktiv den <datum> och vad utredningen fick i uppdrag att göra. Om ett betänkande (SOU) finns bland dokumenten, nämn det som en egen händelse med sitt eget datum (till exempel "En statlig utredning lämnade i <datum> ett betänkande om ..."): skriv inte att det är just den utredning som tillsattes genom direktivet som lämnade betänkandet, och skriv inte att direktivet ledde fram till betänkandet. Ett betänkande i dokumenten kan komma från en annan, tidigare utredning. Säg inte att betänkandet ledde till lag eller beslut. Skriv ingenting om lagar, lagstiftning, ikraftträdande eller riksdagsbeslut. Skriv inte vad som inte finns eller inte nämns ("nämns inte", "saknas", "ingår inte"): beskriv bara vad direktivet säger.`,
   partially_fulfilled: `
 
-Löftet gäller att tillsätta en utredning och bedömningen är satt till delvis uppfyllt: regeringen har tillsatt en utredning genom ett kommittédirektiv med det angivna datumet, men direktivet täcker bara en del av det som löftet gäller. Skriv att regeringen tillsatte utredningen genom ett direktiv den <datum> och vad utredningen fick i uppdrag att göra. Om ett betänkande (SOU) finns bland dokumenten, nämn att utredningen har lämnat sitt betänkande och datumet. Skriv ingenting om lagar, lagstiftning, ikraftträdande eller riksdagsbeslut. Skriv inte vad som inte finns eller inte nämns ("nämns inte", "saknas", "ingår inte"): beskriv bara vad direktivet säger.`,
+Löftet gäller att tillsätta en utredning och bedömningen är satt till delvis uppfyllt: regeringen har tillsatt en utredning genom ett kommittédirektiv med det angivna datumet, men direktivet täcker bara en del av det som löftet gäller. Skriv att regeringen tillsatte utredningen genom ett direktiv den <datum> och vad utredningen fick i uppdrag att göra. Om ett betänkande (SOU) finns bland dokumenten, nämn det som en egen händelse med sitt eget datum (till exempel "En statlig utredning lämnade i <datum> ett betänkande om ..."): skriv inte att det är just den utredning som tillsattes genom direktivet som lämnade betänkandet, och skriv inte att direktivet ledde fram till betänkandet. Ett betänkande i dokumenten kan komma från en annan, tidigare utredning. Skriv ingenting om lagar, lagstiftning, ikraftträdande eller riksdagsbeslut. Skriv inte vad som inte finns eller inte nämns ("nämns inte", "saknas", "ingår inte"): beskriv bara vad direktivet säger.`,
 };
 
 /**
@@ -107,7 +107,7 @@ Löftet gäller att tillsätta en utredning och bedömningen är satt till delvi
  */
 const SUPPLEMENTARY_INSTRUCTIONS = `
 
-Löftet gäller en utredning och bedömningen är satt till uppfyllt (eller delvis uppfyllt): regeringen har genom ett tilläggsdirektiv med det angivna datumet gett en redan tillsatt utredning ett nytt, ändrat eller utökat uppdrag (eller en ändrad tidsplan) som motsvarar löftet. Skriv att regeringen den <datum> beslutade om ett tilläggsdirektiv till utredningen och vad det innebar. Skriv aldrig att regeringen tillsatte utredningen: den fanns redan. Om ett betänkande (SOU) finns bland dokumenten, nämn att utredningen har lämnat sitt betänkande, men säg inte att det ledde till lag eller beslut. Skriv ingenting om lagar, lagstiftning, ikraftträdande eller riksdagsbeslut. Skriv inte vad som inte finns eller inte nämns ("nämns inte", "saknas", "ingår inte").`;
+Löftet gäller en utredning och bedömningen är satt till uppfyllt (eller delvis uppfyllt): regeringen har genom ett tilläggsdirektiv med det angivna datumet gett en redan tillsatt utredning ett nytt, ändrat eller utökat uppdrag (eller en ändrad tidsplan) som motsvarar löftet. Skriv att regeringen den <datum> beslutade om ett tilläggsdirektiv till utredningen och vad det innebar. Skriv aldrig att regeringen tillsatte utredningen: den fanns redan. Om ett betänkande (SOU) finns bland dokumenten, nämn det som en egen händelse med sitt eget datum: skriv inte att det är just denna utredning som lämnade betänkandet, och skriv inte att direktivet ledde fram till betänkandet. Ett betänkande i dokumenten kan komma från en annan, tidigare utredning. Säg inte att betänkandet ledde till lag eller beslut. Skriv ingenting om lagar, lagstiftning, ikraftträdande eller riksdagsbeslut. Skriv inte vad som inte finns eller inte nämns ("nämns inte", "saknas", "ingår inte").`;
 
 /**
  * Added for an in_progress promise that is not a law promise (budget, other_action, outcome, vague)
@@ -259,6 +259,14 @@ export interface ReasoningJobFlags {
   nonLegislative: boolean;
   noAbsenceClaims: boolean;
   coverage: 'unconfirmed_full' | 'partial' | undefined;
+  /**
+   * Whether a betänkande (SOU) among the evidence has actually been verified to come from the
+   * inquiry the linked directive appointed (matching committee designation, or the directive's own
+   * text naming it), rather than merely being linked to the same promise (hemsida-qgc). There is no
+   * such cross-reference data available yet (see that bead's follow-up), so this is always `false`;
+   * the writer then always describes any SOU as a separate, unattributed event.
+   */
+  souVerifiedFromDir: boolean;
 }
 
 export function reasoningJobFlags(
@@ -278,7 +286,14 @@ export function reasoningJobFlags(
       : value === 'in_progress' && items.some((i) => i.kind === 'sfs' && i.relevance === 'full')
         ? 'unconfirmed_full'
         : undefined;
-  return { manifesto, inquiry, nonLegislative, noAbsenceClaims, coverage };
+  return {
+    manifesto,
+    inquiry,
+    nonLegislative,
+    noAbsenceClaims,
+    coverage,
+    souVerifiedFromDir: false,
+  };
 }
 
 const KIND_SV: Record<string, string> = {
@@ -424,6 +439,22 @@ const NO_DECISION_NOUN = /\b(inte|ej)\s+(något|ett)\s+beslut|\binget\s+beslut/i
 const STILL_PENDING_CLAIM =
   /\b(?:bereds|pågår|utreds|övervägs|bearbetas)\s+(?:fortfarande|alltjämt|ännu)\b|\b(?:fortfarande|alltjämt)\s+(?:under\s+beredning|(?:bereds|pågår|utreds|övervägs))\b|\bpågående\s+(?:beredning|utredning)\b/i;
 
+/**
+ * An inquiry text crediting a betänkande (SOU) in the evidence to "the inquiry" the directive just
+ * appointed — a definite, possessive construction ("utredningen ... lämnade sitt betänkande") that
+ * implies it is the SAME inquiry's output. It is only sometimes true: the SOU may belong to a
+ * different, earlier inquiry (hemsida-qgc: val2022-m-utreda-straffmyndighetsalder-ungdomsfangelse's
+ * SOU 2023:44 is from Dir. 2021:99, not the Dir. 2023:112 linked to that promise). The writer has no
+ * way to verify which inquiry actually produced a given SOU (no committee-designation or
+ * directive-text cross-reference is available yet, see hemsida-qgc's follow-up), so this claim is
+ * rejected unless the caller explicitly marks the link as verified.
+ */
+// No leading `\b` on the verb group: `\b` is ASCII-word-aware in JS without the `u`/Unicode-property
+// form, so it never matches before an initial "ö" (as in "överlämnade") — `utredningen\b` already
+// anchors the left side, and a trailing `\b` is safe since every alternative ends in an ASCII letter.
+const SOU_CREDITED_TO_DIRECTIVES_INQUIRY =
+  /\butredningen\b[^.!?]{0,80}(lämnade|har\s+lämnat|hade\s+lämnat|överlämnade|har\s+överlämnat|hade\s+överlämnat)\b[^.!?]{0,40}\bbetänkande/i;
+
 const IN_FORCE_CLAIM =
   /\btr[äa]dde\s+i\s+kraft|\b(?:har|hade)\s+(?:nu\s+)?trätt\s+i\s+kraft|\bträtt\s+i\s+kraft|\bgäller\s+(?:sedan|från)|\bgäller\s+nu|\bär\s+i\s+kraft|\bi\s+kraft\s+sedan|\bbörjade\s+gälla/i;
 /** "Framgår inte att lagen har trätt i kraft" is not a claim that it did. */
@@ -490,6 +521,7 @@ export function reasoningProblems(
   coverage?: 'unconfirmed_full' | 'partial',
   inquiry = false,
   nonLegislative = false,
+  souVerifiedFromDir = false,
 ): string[] {
   const problems: string[] = [];
   // No text may claim absence (hemsida-6vh); manifesto texts used a narrower rule until hemsida-9ql.
@@ -503,6 +535,12 @@ export function reasoningProblems(
       )
     )
       problems.push('talks about a law or a Riksdag decision in an inquiry text');
+    // hemsida-qgc: crediting a betänkande (SOU) to "the inquiry" the directive appointed is only
+    // sometimes true; without a verified link, say so with an indefinite "en utredning" instead.
+    if (!souVerifiedFromDir && SOU_CREDITED_TO_DIRECTIVES_INQUIRY.test(text))
+      problems.push(
+        'credits the betänkande (SOU) to the directive’s inquiry without a verified link',
+      );
   }
   if (/anteckning|lagtextutdrag|textutdrag/i.test(text)) problems.push('uses an internal term');
   if (/visade\s+lagtext|avkortad|avkortat|brottskatalog-urval|citatet\s+är/i.test(text))
@@ -564,7 +602,7 @@ export function isReasoningCached(
   cachedText: string | undefined,
   job: Pick<
     ReasoningJob,
-    'designations' | 'lawInForce' | 'coverage' | 'inquiry' | 'nonLegislative'
+    'designations' | 'lawInForce' | 'coverage' | 'inquiry' | 'nonLegislative' | 'souVerifiedFromDir'
   >,
 ): boolean {
   return (
@@ -576,6 +614,7 @@ export function isReasoningCached(
       job.coverage,
       job.inquiry,
       job.nonLegislative,
+      job.souVerifiedFromDir,
     ).length === 0
   );
 }
@@ -813,6 +852,8 @@ export interface ReasoningJob {
   coverage?: 'unconfirmed_full' | 'partial' | undefined;
   inquiry: boolean;
   nonLegislative: boolean;
+  /** See `ReasoningJobFlags.souVerifiedFromDir`; defaults to `false` when omitted. */
+  souVerifiedFromDir?: boolean;
 }
 
 export interface ReasoningRunSummary {
@@ -923,6 +964,7 @@ export async function runReasoningJobs(
             job.coverage,
             job.inquiry,
             job.nonLegislative,
+            job.souVerifiedFromDir,
           );
           if (problems.length === 0) {
             opts.writeCache(job.key, result.reasoning);
