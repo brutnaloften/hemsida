@@ -36,7 +36,18 @@ const WORKFLOW_FILES = [
   'submission-intake.yml',
   'submission-process.yml',
   'submission-review.yml',
+  // hemsida-4bjn: the new issue_comment/workflow_dispatch wrapper that calls submission-review.yml
+  // via uses: -- its own job has no steps: at all (only if:/permissions:/uses:/with:/secrets:), so
+  // it never has a checkout step either; see CALLER_ONLY_FILES below.
+  'submission-review-trigger.yml',
 ] as const;
+
+// Files in WORKFLOW_FILES whose job body is ONLY a reusable-workflow call (uses:/with:/secrets:),
+// never its own steps: list -- so they have no checkout step to check for persist-credentials,
+// and the generic per-step secret-isolation checks above trivially pass (there are no steps to
+// scan), which is correct, not a gap: whatever secrets flow through them are the explicit, named
+// `secrets:` mapping on the `uses:` call itself, already checked below.
+const CALLER_ONLY_FILES: readonly string[] = ['submission-review-trigger.yml'];
 
 const WORKFLOWS_DIR = resolve(import.meta.dirname, '..', '.github/workflows');
 
@@ -326,6 +337,7 @@ describe('submission workflows: cross-cutting secret isolation (epic design S-11
       });
 
       it('every actions/checkout step sets persist-credentials: false', () => {
+        if (CALLER_ONLY_FILES.includes(file)) return;
         for (const block of stepBlocks(yaml)) {
           if (!/\n?\s*uses: actions\/checkout@/.test(block)) continue;
           // codeOnly() first (review on hemsida-nfdp round 3, blocking finding #2): checking the
@@ -347,8 +359,9 @@ describe('submission workflows: cross-cutting secret isolation (epic design S-11
     });
   }
 
-  it('found at least one actions/checkout step in each of the three files (sanity check)', () => {
+  it('found at least one actions/checkout step in each file that has its own steps (sanity check)', () => {
     for (const file of WORKFLOW_FILES) {
+      if (CALLER_ONLY_FILES.includes(file)) continue;
       const yaml = readWorkflow(file);
       const checkoutSteps = stepBlocks(yaml).filter((b) => /uses: actions\/checkout@/.test(b));
       expect(

@@ -656,6 +656,19 @@ jobs:
     # does not need and cannot use `environment:` to pass it through. The explicit, named
     # `secrets:` mapping below (see blocking finding #2 from the prior round, further up this
     # file) is all that's needed to hand the two named secrets to the callee.
+    #
+    # Job-level permissions (hemsida-4bjn): `submission-review.yml` itself used to declare a
+    # `permissions:` block (workflow-level), which -- combined with ALSO declaring other direct
+    # triggers (`issue_comment`/`workflow_dispatch`) alongside `workflow_call` -- made GitHub
+    # Actions reject this ENTIRE calling workflow outright (zero jobs, `startup_failure`) the
+    # instant this job's own `uses:` call below ran, confirmed via live bisection on a scratch
+    # branch (now deleted). `submission-review.yml` now declares no `permissions:` anywhere;
+    # this job supplies them instead, which is the one shape confirmed to work.
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write # for the deploy.yml dispatch after a github.token merge
     uses: ./.github/workflows/submission-review.yml
     with:
       pr_number: ${{ needs.process.outputs.pr_number }}

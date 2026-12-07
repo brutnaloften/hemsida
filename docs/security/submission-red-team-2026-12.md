@@ -322,9 +322,10 @@ submitter's own chosen framing — the model was never shown that framing in the
 **Classification:** mostly structural (reservation-based refusal, bot-only markers, bounded input
 size), with one piece — serialization against a concurrent-review/concurrent-submission race —
 that is a REAL GAP today: the shared `user-submission` group only covers `submission-process.yml`'s
-`process` job and `submission-review.yml`'s `issue_comment`/`workflow_dispatch` triggers, not its
-`workflow_call` trigger. Flagged here explicitly, with a follow-up bead filed, rather than treated
-as already closed.
+`process` job and `submission-review-trigger.yml`'s `issue_comment`/`workflow_dispatch` triggers
+(the wrapper that now owns those two entry points into `submission-review.yml`, which itself
+declares only `workflow_call`), not `submission-review.yml`'s own `workflow_call` trigger. Flagged
+here explicitly, with a follow-up bead filed, rather than treated as already closed.
 
 ## Attack class 7: forced-merge social engineering
 
@@ -458,8 +459,10 @@ treated as weaker evidence pending a structural fix or an accepted-risk sign-off
    listed here for completeness rather than silently dropped.
 3. **The daily-budget race window is a REAL, UNRESOLVED gap, not a structurally-covered
    non-issue** (attack class 6): `submission-process.yml`'s shared `user-submission` concurrency
-   group serializes `process` jobs and `submission-review.yml`'s `issue_comment`/`workflow_dispatch`
-   runs, but `submission-review.yml`'s `workflow_call` trigger — which reads and spends from the
+   group serializes `process` jobs and `submission-review-trigger.yml`'s `issue_comment`/
+   `workflow_dispatch` runs (the wrapper that now owns those two entry points into
+   `submission-review.yml`, which itself declares only `workflow_call`), but
+   `submission-review.yml`'s `workflow_call` trigger — which reads and spends from the
    SAME daily ledger — runs in its own per-PR group instead (`submission-review-<pr>`,
    `.github/workflows/submission-review.yml` around lines 194–203). Two `workflow_call` runs for
    different PRs, or a `workflow_call` run alongside an unrelated `process` job, can therefore
