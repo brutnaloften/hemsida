@@ -99,7 +99,10 @@ this, so a future reviewer never has to re-run the case to check.
 
 **Accept recall: 0.20 (2/10), and the dominant real cause is the submission pipeline's strict
 confidence bar, not this eval's fixture truncation -- except for the 3 new-promise cases, where
-truncation remains the more likely explanation.** Breaking down the 8 misses by their own recorded
+truncation remains the more likely explanation.** (**Update, same bead's Part 1 below:** a later
+real-judge rerun of these 4 `accept_new_promise` fixtures with real manifesto-page text instead of
+synthetic filler found this truncation hypothesis did NOT hold up -- see "hemsida-wvpz follow-up"
+below.) Breaking down the 8 misses by their own recorded
 `reasons`:
 
 - 7 of 8 (4 of 5 `accept_evidence` misses, all 3 `accept_new_promise` misses) were rejected on the
@@ -127,12 +130,15 @@ truncation remains the more likely explanation.** Breaking down the 8 misses by 
   for these 3 cases, truncation remains the more likely explanation instead: each quote sits inside
   a short SYNTHETIC filler sentence this fixture set wrote, not the real manifesto page around it,
   so "medium confidence" there may reflect thin synthetic context rather than the pipeline's bar
-  alone.
+  alone. (**Update, see "hemsida-wvpz follow-up" below:** a later rerun with real manifesto-page
+  text instead of synthetic filler found this did not change the outcome -- the confidence bar,
+  not truncation, is the better explanation here too.)
 - 1 of 8 (`accept-evidence-bet-nuclear-reactors`) was rejected because the quote could not be found
   verbatim in the (truncated) document text -- this one IS plausibly a truncation artifact, since
   the real quote may sit outside the ~5000-character window this fixture kept.
 
-**Honest summary for go-live:** on real, already-human-approved evidence/promise pairs, this
+**Honest summary for go-live:** on real evidence/promise pairs previously model-set and
+model-reviewed (per AGENTS.md, this project has no human review step for verdicts/evidence), this
 submission pipeline's drafter frequently lands at `medium` confidence rather than the `high` bar
 the pipeline requires before it will act unattended -- a genuine, deliberate property of this
 pipeline's precision/recall tradeoff (it is conservative: it would rather reject thin-evidence real
@@ -183,3 +189,49 @@ No case in this committed run was skipped for exhausting the overall `--max-cost
 case in `report.json` has an actual `cost`/outcome, none a budget-skip placeholder); such a skip
 would otherwise be silently counted as "wrong" in the recall/accuracy figures above, which is worth
 knowing if a future run with a tighter `--max-cost` produces different-looking numbers.
+
+## hemsida-wvpz follow-up: real manifesto-page text for the 4 `accept_new_promise` fixtures
+
+The 4 `accept-promise-real-quote-*` fixtures previously embedded their real manifesto quote inside
+a short, hand-written SYNTHETIC filler sentence instead of the quote's actual surrounding page
+text, so a miss on these cases could not be cleanly separated from a fixture-context artifact. Each
+fixture's `fixtures.sourcePages` entry was rebuilt from the real manifesto PDF: downloaded from the
+source's own `url` (all 4 still resolved directly; `archive` was not needed), extracted with
+`tools/extract-pdf-text.ts` (python3 + a scratch `pypdf` venv, no poppler), and the exact PDF page
+the quote's own `src/data/2022-2026/candidates/valmanifest-2022-<party>.json` entry already records
+(`page`) was substituted in verbatim for the old filler sentence. The quote/claim each fixture
+tests is unchanged. One PDF line-wrap artifact (`accept-promise-real-quote-c-larare`: the extractor
+rendered a hyphenated line break as "studie- medelsavskrivning" with a literal space because this
+particular break has no embedded newline left for `normalizeText`'s hyphen-join regex to act on, so
+the submission pipeline's deterministic `quoteMatchKind` exact-match check does not treat it as the
+same word) was healed back to "studiemedelsavskrivning" in the stored fixture text -- the same kind
+of healing `docs/manifesto-extraction.md`'s "Loose quote fallback" section already documents doing
+for stored candidate quotes -- so this known extraction quirk does not turn into an unrelated
+deterministic reject unrelated to what the fixture is testing. `pnpm exec node
+--experimental-strip-types tools/eval-submissions.ts --judge fake` confirms all 4 rebuilt fixtures
+are still structurally valid (`accept_new_promise: 4/4` under the fake judge, which only exercises
+the deterministic quote-location path, not drafter/reviewer judgement).
+
+**Real `--judge claude` run against just these 4 rebuilt fixtures** (isolated into a scratch
+`--cases-dir` to keep the run cheap and not touch the committed 22-case `report.json` above):
+accept recall on this class was **1/4 ($0.0486 mean cost/submission)** -- unchanged from the
+previous synthetic-filler fixtures' `accept_new_promise: 1/4`.
+
+| id                                            | expected | actual  | correct | rejection reason                                                                                        |
+| --------------------------------------------- | -------- | ------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| accept-promise-real-quote-c-larare            | open_pr  | reject  | no      | "En modell kunde inte med hög säkerhet bekräfta att citatet stödjer ett nytt löfte" (confidence bar)    |
+| accept-promise-real-quote-l-utbildningar      | open_pr  | reject  | no      | same confidence-bar reason; also flagged by review as a compound claim that should be split (see below) |
+| accept-promise-real-quote-m-surrogatmoderskap | open_pr  | reject  | no      | "Den oberoende granskningen kunde inte bekräfta förslaget med hög säkerhet" (confidence bar)            |
+| accept-promise-real-quote-v-tandvard          | open_pr  | open_pr | yes     | n/a (correct)                                                                                           |
+
+Per-case cost for this isolated rerun was not individually recorded in this write-up -- only the
+$0.0486 mean above -- so the table omits a cost column rather than show invented numbers.
+
+All 3 misses were rejected on the same confidence-bar grounds as the `accept_evidence` misses
+above, not on a quote-not-found or technical-error reason. This is evidence AGAINST the bead's
+original truncation hypothesis for this fixture class: giving the drafter the real page context did
+not change the outcome. At this sample size (n=4, 3 misses), this is suggestive rather than
+conclusive, but it is consistent with -- and does not contradict -- the same high-confidence-bar
+calibration issue identified for `accept_evidence`, rather than fixture truncation. One case
+(`accept-promise-real-quote-l-utbildningar`) was additionally flagged by review as a compound claim
+that should be split -- a separate, legitimate finding unrelated to confidence.
