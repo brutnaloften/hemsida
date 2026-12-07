@@ -65,6 +65,9 @@ function acceptedResult(overrides: Partial<AcceptedRetryResult> = {}): AcceptedR
     dropped: [],
     original_findings: [],
     spend_usd: 0.1,
+    relabel_cost_usd: 0.02,
+    reasoning_cost_usd: 0.03,
+    review_cost_usd: 0.05,
     ...overrides,
   };
 }

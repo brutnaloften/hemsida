@@ -706,6 +706,9 @@ async function runRetryIntegration(opts: RetryIntegrationOptions): Promise<Retry
         original_findings:
           preparedById.get(item.id)?.firstPassFindings.filter((f) => f.severity === 'hard') ?? [],
         spend_usd: 0,
+        relabel_cost_usd: 0,
+        reasoning_cost_usd: 0,
+        review_cost_usd: 0,
       }));
       retrySpend = { cap_usd: opts.retryMaxCostUsd, spent_usd: 0 };
     } else {
