@@ -389,6 +389,98 @@ is the evidence the go-live decision (`hemsida-fngu.15`) needs — it makes zero
 either judge kind (every case freezes its own document/page text), and `--judge claude` runs
 locally through the subscription login, never billed per token, never in CI.
 
+## 9. Confidence calibration spot-check (`hemsida-wvpz`, Part 2)
+
+**This section reports a calibration signal only. It does not recommend, and does not itself
+change, `evidence-draft.ts`'s `MIN_SUBMISSION_CONFIDENCE = 'high'` constant or any other
+acceptance threshold — that is a product/go-live decision for a human (`hemsida-fngu.15`).**
+
+### What was investigated
+
+`tools/submission-eval/report.md`'s real `--judge claude` run found `accept_evidence` recall at
+0.20, with 4 of the 5 misses rejected for landing at `medium` confidence rather than the pipeline's
+`high` bar, and two of those manually re-run and found to be a genuine model judgement, not a
+fixture-truncation artifact. The open question this section answers: on REAL, previously
+model-set and model-reviewed evidence pairs already committed to `src/data/2022-2026/promises/`
+(not the 6 synthetic fixture cases), how often does an honest drafter judgement — the exact same
+`createRelabelJudge('claude', ...)` call and prompt `tools/lib/submission/evidence-draft.ts` uses,
+run standalone against one promise and one already-fetched official document — land at `medium`
+rather than `high`?
+
+Per AGENTS.md, there is no human review step for verdicts/evidence on this project: every label in
+`src/data/2022-2026/promises/*.json` was set by an earlier model pass and checked by an independent
+model reviewer, never by a human. The sample below is therefore **previously model-set and
+model-reviewed** evidence, not a human-approved ground truth — and, as the Result section below
+shows, 3 of the 14 judged pairs disagreed with their own recorded label when re-judged in isolation,
+which is itself evidence that this sample is not a fully reliable baseline to calibrate against.
+
+### Method
+
+A scratch script (not committed) sampled 16 `(promise, document)` pairs at random from every
+`src/data/2022-2026/promises/*.json` evidence entry with `kind` in `dir`/`sou`/`prop`/`bet` and
+`relevance` in `full`/`partial` (i.e. evidence a prior model pass already kept and that counts
+toward a verdict today) — not cherry-picked for strength. For each pair it fetched the document's real text
+from `data.riksdagen.se` via `tools/lib/riksdag-text.ts`'s `createTextFetcher` (the same public,
+unauthenticated `.text` endpoint the ordinary pipeline uses) and called the real relabel judge with
+the real `buildSubmissionEvidenceSystemPrompt`/`buildSubmissionEvidenceUserMessage` — i.e. the exact
+prompt and code path a user submission of that same document against that same promise would go
+through today, just without the submission orchestrator's surrounding budget/outcome plumbing.
+
+14 of 16 pairs produced a judgement; 2 (`HD03193`, `HC01TU5`) failed with "prompt is too long" —
+each of those happened to be a very large document, and the failure is explained by the scratch
+script reusing one long-lived judge/session across all 16 calls (so accumulated conversation length
+compounded), not by anything in the production pipeline, which runs one document at a time; it is
+noted here as a method limitation, not pipeline evidence.
+
+### Result
+
+Of the 14 judged pairs, 11 came back `match`/`partial` (i.e. the kind of label the submission
+pipeline would try to keep) and 3 came back `no_match` (the standalone judge, seeing only this one
+document and the promise text — not the fuller context/reasoning that originally established the
+relevance — disagreed with the previously model-set, model-reviewed label; a separate, real signal
+about single-document judging in isolation, not a confidence question, and out of scope for this
+spot-check, but also a reason this 14/16 sample is not a clean ground truth to calibrate against:
+roughly 3 in 14 (21%) of the labels it is being compared to did not hold up under independent
+re-judgement):
+
+| confidence | count (of the 11 `match`/`partial` pairs) |
+| ---------- | ----------------------------------------- |
+| high       | 1 (9%)                                    |
+| medium     | 9 (82%)                                   |
+| low        | 1 (9%)                                    |
+
+**In this sample, roughly 9 in 10 real, previously model-set and model-reviewed evidence pairs that
+the standalone judge still agreed are `match`/`partial` would land at `medium` confidence, not the
+`high` bar `MIN_SUBMISSION_CONFIDENCE` currently requires before the unattended submission pipeline
+will act.** This is consistent with the `tools/submission-eval/report.md` finding on the 6 fixture
+cases (4 of 5 `accept_evidence` misses were exactly this) and suggests the pattern generalises
+beyond the fixture set: at `n=11` (a modest spot-check, not a large-sample estimate, drawn from a
+baseline that itself disagreed with 3/14 of its own labels under re-judgement) the `high`-confidence
+floor looks like a plausible major reason this pipeline would reject evidence pairs a prior model
+pass judged good, though the 3/14 disagreement rate means this sample cannot cleanly separate "the
+threshold is too strict" from "the prior label was itself questionable" — this is a calibration
+signal, not a validated conclusion.
+
+A second, separate observation from the same run: real government-bill/betänkande document text is
+often much longer than the fixture set's cached snippets, and per-call cost scaled with it (from
+$0.05 up to $3.22 for the longest documents in this sample — note this run used the eval harness's
+own budget, not `SUBMISSION_MAX_COST_USD_DEFAULT` ($2 in `tools/lib/submission/eval.ts`), so the
+$3.22 figure is not itself a claim about what production would spend) — a real cost-budget
+consideration for `SUBMISSION_MAX_COST_USD` independent of the confidence question, also left for
+the human decision
+rather than acted on here.
+
+### Raw data
+
+The per-pair output (promise id, document id, original committed relevance, the standalone judge's
+label/confidence, and cost for each of the 16 sampled pairs) was not persisted anywhere a reader
+can check today: the sampling/judging script was a scratch script, run once and not committed, and
+its output was not saved to a file or pasted into the PR — only the aggregate table above (11
+judged pairs by confidence) made it into this doc and the PR description. Reproducing the per-pair
+detail would need a fresh run of the same method against the current `src/data/2022-2026/promises/`
+tree (which has since changed), so it would not reproduce byte-for-byte the original 16-pair
+sample.
+
 ## Out of scope (for now)
 
 Same as the original design doc: a custom web UI/backend for submissions, rate limiting beyond the

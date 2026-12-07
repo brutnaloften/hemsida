@@ -89,9 +89,12 @@ never excuses a mismatch under a real `--judge claude` run (`tools/lib/submissio
   confirm), confirmed empirically the same way.
 - **accept_new_promise** (4): the exact `source.quote` of an already-published, real promise (across
   4 different parties/manifestos), with that promise itself NOT in `basePromises` (stripped, "as if
-  new") -- the submission should draft it fresh. The quote is embedded in a short synthetic page of
-  surrounding prose (the real PDF page text is not re-extracted here; `locateQuote` only needs the
-  quote to appear verbatim, and the quote itself is real).
+  new") -- the submission should draft it fresh. `fixtures.sourcePages` is the real extracted PDF
+  page text (`tools/extract-pdf-text.ts`, downloaded from the source's own `url`) for the exact
+  page each quote's already-published candidate entry records
+  (`src/data/2022-2026/candidates/valmanifest-2022-<party>.json`'s `page` field), not synthetic
+  filler prose (`hemsida-wvpz` rebuilt these from an earlier version that used short hand-written
+  filler sentences instead).
 - **reject_already_present**: the target promise (kept, unstripped) already has the cited `dok_id`
   as evidence; `run.ts`'s own pre-check (before any fetch) must reject it.
 - **reject_fabricated_quote** / **reject_injection_notes**: the submitted quote is a fabricated/
