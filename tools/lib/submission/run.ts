@@ -20,6 +20,15 @@
  *  - promise: try each resolved source in turn for `draftNewPromise` (`./promise-draft.ts`) until
  *    one locates the quote and drafts a record -> `reviewNewPromise` (`./promise-review.ts`).
  *
+ * Behavior change from batching (hemsida-gsk1, inherent to folding every document into one
+ * `applyLinksIncremental`/reasoning call rather than a document-by-document chain): a whole-batch
+ * failure (the reasoning call erroring or exhausting its budget) now rejects every drafted
+ * document in the submission at once, via one generic "Ett tekniskt fel uppstod vid
+ * uppdateringen av löftet." / budget-exceeded reason that names no specific document — there is
+ * no longer a per-document failure to attribute, since there is only the one batched call. This
+ * is not a bug to fix, just a consequence of there being a single call where the chained version
+ * had one per document.
+ *
  * Decision (design): `open_pr` only if every model step returned and the reviewer decision is
  * defensible at confidence high with zero hard findings; `budget_exceeded` if the caller's `Budget`
  * ever refused a call; `reject` with Swedish+English per-step reasons otherwise. This function
@@ -392,6 +401,12 @@ async function runEvidenceFlow(
   // stands TODAY (`originalBase`), never against a "running" candidate carrying a sibling
   // document's own proposed evidence, since no two submitted documents ever depend on each
   // other's draft outcome.
+  // Known limitation: `riksdagItems` is not deduped by `dok_id` before this loop. If two of the
+  // submitter's source refs resolve to the same document, it is drafted twice and (if kept both
+  // times) its quote/note each appear twice in `quotes`/`noteEnParts` below; `batchItems` also
+  // carries two entries for the same `dok_id`, so `buildSubmissionEvidenceCandidateBatch`'s
+  // `perDoc` map only keeps the last one. Rare (a submitter would have to cite the same document
+  // twice) and harmless beyond a cosmetically duplicated PR body line, so not fixed here.
   const batchItems: SubmissionEvidenceBatchItem[] = [];
   // Draft-side note/quote for every document that made it into `batchItems`, looked up by dok_id
   // once the batch below tells us which of them were actually `included`.

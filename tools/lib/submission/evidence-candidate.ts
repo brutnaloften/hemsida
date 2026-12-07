@@ -255,6 +255,11 @@ export async function buildSubmissionEvidenceCandidateBatch(
   });
   if (pending.length === 0) return { cost_usd: 0, perDoc };
 
+  // Declared above the try so a failure AFTER the reasoning call has already spent real money
+  // (e.g. `promiseSchema.parse` throwing below) still reports the real spend to the caller's
+  // shared budget/ledger instead of silently dropping it (code review #367 finding #1's
+  // contract, re-pinned here by code review on PR #398 finding #1).
+  let costUsd = 0;
   try {
     const textByDokId: Record<string, string> = {};
     for (const item of pending) textByDokId[item.doc.dok_id] = item.text;
@@ -307,7 +312,6 @@ export async function buildSubmissionEvidenceCandidateBatch(
     const designations = applied.evidence.filter(isRiksdagEvidence).map((e) => e.designation);
 
     let reasoning = applied.verdict.reasoning;
-    let costUsd = 0;
     if (applied.verdict.value !== 'unassessed') {
       const reasoningItems = reasoningItemsFor(applied.evidence, noteByDokId);
       const job = reasoningJobFor(base, applied.verdict.value, reasoningItems, designations, today);
@@ -340,7 +344,7 @@ export async function buildSubmissionEvidenceCandidateBatch(
     return { cost_usd: costUsd, perDoc, record };
   } catch (err) {
     return {
-      cost_usd: 0,
+      cost_usd: costUsd,
       perDoc,
       failed: { reason: `unexpected error: ${err instanceof Error ? err.message : String(err)}` },
     };
@@ -369,6 +373,14 @@ export async function buildSubmissionEvidenceCandidate(
     return { kind: 'failed', reason: batch.failed.reason, cost_usd: batch.cost_usd };
 
   const docOutcome = batch.perDoc.get(doc.dok_id);
+  // Behavior change from batching (hemsida-gsk1, code review on PR #398): the single-pair path
+  // used to report `{ kind: 'candidate' }` even when the document never actually went into
+  // `record`'s evidence; `buildSubmissionEvidenceCandidateBatch`'s `perDoc` now always has an
+  // entry per submitted document, so `!docOutcome` should not happen for this one-document batch
+  // in practice, but is folded into the `already_present` no-change reason defensively rather
+  // than treated as a candidate — arguably more correct (a caller should never see `candidate`
+  // for a document that is not actually in the resulting evidence), kept for parity with the
+  // batch path rather than special-cased back to the old behavior.
   if (!docOutcome || docOutcome.kind === 'already_present') {
     return { kind: 'no_change', reason: 'already_present' };
   }
