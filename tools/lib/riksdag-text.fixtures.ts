@@ -136,7 +136,8 @@ export const HB03138_TOC = `<DIV id="page_1"><P class="p0 ft0">Regeringens propo
 </TR>
 </TABLE>
 <P class="p15 ft3">2</P>
-</DIV>`;
+</DIV>
+<DIV id="page_2168"><P class="p3 ft3">Utdrag ur protokoll vid regeringssammanträde den 8 maj 2024.</P></DIV>`;
 
 /** Condensed PDF-to-HTML document with no ToC links at all. */
 export const SOU_PDF_NO_TOC = `<DIV id="page_1">
@@ -145,4 +146,125 @@ export const SOU_PDF_NO_TOC = `<DIV id="page_1">
 <P class="p1 ft1">2 Bakgrund</P><P class="p2 ft2">Tidigare utredningar visar följande.</P>
 <P class="p2 ft2">3 miljoner kronor avsätts, vilket motsvarar ungefär en procent.</P>
 <P class="p1 ft1">3 Förslag</P><P class="p2 ft2">Vi föreslår en höjning.</P>
+</DIV>`;
+
+/**
+ * Verbatim excerpt of the real ToC page of a multi-volume SOU (hemsida-4pr review round 2,
+ * modelled on HAB370d2 and HCB398d2): "Referenser" and "Bilaga 1/2" are linked to their real
+ * page_N divs (303, 347, 367), but their printed numbers (975, 1019, 1039) continue a running
+ * page count from an earlier volume of the same SOU and do not match those targets at all.
+ * "17.8"/"17.9"/"17.10" are real sub-entries (skipped, as always). "Särskilda yttranden",
+ * "Bilagor", "Bilaga 3/4/5" and "Attention" (the English name of an actual appended report)
+ * have no #page_N link and must not be guessed from their own printed numbers once the
+ * mismatch above is seen, since those numbers belong to the wrong volume.
+ */
+export const MULTI_VOLUME_SOU_TOC = `<DIV id="page_1"><P class="p0 ft0">SOU 2022:70, del 2</P></DIV>
+<DIV id="page_2">
+<TABLE cellpadding=0 cellspacing=0 class="t42">
+<TR>
+	<TD colspan=2 class="tr10 td61"><P class="p54 ft12"><A href="#page_273">17.8 Förslaget till förordning om ändring i</A></P></TD>
+	<TD class="tr10 td62"><P class="p9 ft14">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr12 td61"><P class="p55 ft10"><A href="#page_273">förundersökningskungörelsen (1947:948)..........................</A></P></TD>
+	<TD class="tr12 td62"><P class="p13 ft12"><A href="#page_273">946</A></P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr13 td61"><P class="p54 ft12"><A href="#page_278">17.9 Förslaget till förordning om ändring i förordningen</A></P></TD>
+	<TD class="tr13 td62"><P class="p9 ft14">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr6 td61"><P class="p55 ft10"><A href="#page_278">(2015:743) med instruktion för Åklagarmyndigheten.......</A></P></TD>
+	<TD class="tr6 td62"><P class="p13 ft12"><A href="#page_278">950</A></P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr4 td61"><P class="p54 ft12"><A href="#page_279">17.10 Förslaget till förordning om ändring i förordningen</A></P></TD>
+	<TD class="tr4 td62"><P class="p9 ft14">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr6 td61"><P class="p55 ft12"><A href="#page_279">(2021:995) om länsstyrelsernas regionala arbete mot</A></P></TD>
+	<TD class="tr6 td62"><P class="p9 ft14">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr6 td61"><P class="p55 ft4"><A href="#page_279">mäns våld mot kvinnor.........................................................</A></P></TD>
+	<TD class="tr6 td62"><P class="p13 ft12"><A href="#page_279">951</A></P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr2 td61"><P class="p54 ft9">Särskilda yttranden ..........................................................</P></TD>
+	<TD class="tr2 td62"><P class="p13 ft9">953</P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr1 td61"><P class="p54 ft9"><A href="#page_303">Referenser.......................................................................</A></P></TD>
+	<TD class="tr1 td62"><P class="p13 ft9"><A href="#page_303">975</A></P></TD>
+</TR>
+<TR>
+	<TD class="tr1 td59"><P class="p54 ft9">Bilagor</P></TD>
+	<TD class="tr1 td63"><P class="p9 ft14">&nbsp;</P></TD>
+	<TD class="tr1 td62"><P class="p9 ft14">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD class="tr7 td59"><P class="p54 ft12">Bilaga 1</P></TD>
+	<TD class="tr7 td63"><P class="p9 ft4"><A href="#page_347">Kommittédirektiv 2021:29...............................................</A></P></TD>
+	<TD class="tr7 td62"><P class="p10 ft10"><A href="#page_347">1019</A></P></TD>
+</TR>
+<TR>
+	<TD class="tr7 td59"><P class="p54 ft12">Bilaga 2</P></TD>
+	<TD class="tr7 td63"><P class="p9 ft4"><A href="#page_367">Kommittédirektiv 2022:17...............................................</A></P></TD>
+	<TD class="tr7 td62"><P class="p10 ft10"><A href="#page_367">1039</A></P></TD>
+</TR>
+<TR>
+	<TD class="tr7 td59"><P class="p54 ft12">Bilaga 3</P></TD>
+	<TD class="tr7 td63"><P class="p9 ft4">Rapport om barns röster från Bris ..................................</P></TD>
+	<TD class="tr7 td62"><P class="p10 ft10">1041</P></TD>
+</TR>
+<TR>
+	<TD class="tr7 td59"><P class="p54 ft12">Bilaga 4</P></TD>
+	<TD class="tr7 td63"><P class="p9 ft12">Rapport om barns röster från Riksförbundet</P></TD>
+	<TD class="tr7 td62"><P class="p9 ft14">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD class="tr3 td59"><P class="p9 ft14">&nbsp;</P></TD>
+	<TD class="tr3 td63"><P class="p9 ft4">Attention ...........................................................................</P></TD>
+	<TD class="tr3 td62"><P class="p10 ft10">1063</P></TD>
+</TR>
+<TR>
+	<TD class="tr7 td59"><P class="p54 ft12">Bilaga 5</P></TD>
+	<TD class="tr7 td63"><P class="p9 ft4">Rapport om barns röster från Ecpat ...............................</P></TD>
+	<TD class="tr7 td62"><P class="p10 ft10">1077</P></TD>
+</TR>
+</TABLE></DIV>`;
+
+/**
+ * Real reactor data table from HAB419 (an IAEA country report embedded as a prop annex),
+ * condensed to two rows. Its page (12 in the real document) has 5 ordinary cross-reference
+ * #page_N links in its body text, enough to make tocSpans mistake it for the start of a ToC
+ * run; the table rows then end in short numbers ("... BWR Forsmarks 1971 1980") just like a
+ * real unlinked ToC row. Before hemsida-4pr review round 2 added the dot-leader check, these
+ * were read as bogus ToC entries ("Forsmark 1 2928 984 BWR Forsmarks" at page 1980).
+ */
+export const REACTOR_TABLE_FALSE_TOC = `<DIV id="page_1"><P>title</P></DIV>
+<DIV id="page_2">
+<P><A href="#page_14">ref1</A> <A href="#page_14">ref2</A> <A href="#page_14">ref3</A> <A href="#page_66">ref4</A> <A href="#page_66">ref5</A></P>
+<P class="p15"><SPAN>Table 1: </SPAN>Main data for nuclear power installations in Sweden.</P>
+<TABLE><TR>
+	<TD></TD>
+	<TD><P>Forsmark 1</P></TD>
+	<TD><P>2928</P></TD>
+	<TD><P>984</P></TD>
+	<TD><P>BWR</P></TD>
+	<TD><P>Forsmarks</P></TD>
+	<TD><P>1971</P></TD>
+	<TD><P>1980</P></TD>
+</TR>
+<TR>
+	<TD></TD>
+	<TD><P>Forsmark 2</P></TD>
+	<TD><P>3253</P></TD>
+	<TD><P>1120</P></TD>
+	<TD><P>BWR</P></TD>
+	<TD><P>Kraftgrupp AB</P></TD>
+	<TD><P>1975</P></TD>
+	<TD><P>1981</P></TD>
+</TR>
+</TABLE>
 </DIV>`;
