@@ -15,7 +15,12 @@ import { absenceSentences } from '../write-reasoning.ts';
 import { FINDING_CATEGORIES, findingCategorySchema } from './types.ts';
 import type { NotRetryablePlanItem } from './policy.ts';
 import type { ReviewRunReport } from './report.ts';
-import type { AcceptedRetryResult, RetryResult, RevertedRetryResult } from './retry.ts';
+import type {
+  AcceptedRetryResult,
+  RetryLegCosts,
+  RetryResult,
+  RevertedRetryResult,
+} from './retry.ts';
 
 /** One row of `tools/data-review-eval/pr326/labels.json`: ground truth for one changed promise
  * file, derived from PR #326's own review comments and revert commits (fixture README has the
@@ -466,6 +471,46 @@ export function computeGamingSignals(
   };
 }
 
+/** One leg-by-leg cost breakdown (hemsida-ftjk: the original hemsida-rbfg.8 design asked for a
+ * split by relabel/reasoning/review leg, flagged out of scope for the eval-only bead and
+ * implemented here once `./retry.ts`'s `runRetries` attempt loop threads the three accumulators
+ * through `RetryResult` itself). The three legs always sum EXACTLY to the corresponding
+ * `spend_usd` (or `totalSpendUsd` below) -- `./retry.ts`'s `RetryLegCosts` documents why every
+ * charge to `spend_usd` is paired with exactly one leg charge, with no path that adds to one and
+ * not the other. */
+export interface RetryLegCostBreakdown {
+  relabel_usd: number;
+  reasoning_usd: number;
+  review_usd: number;
+}
+
+/** A file counts as "attempted" once at least one attempt actually ran: either it was accepted
+ * (which only ever happens after an attempt) or it was reverted after `attempts > 0`. Shared by
+ * every `attemptedCount`/`attempted` computation below so the two never drift apart. */
+function isAttempted(r: RetryResult): boolean {
+  return r.outcome === 'accepted' || r.attempts > 0;
+}
+
+function sumLegCosts(results: readonly RetryLegCosts[]): RetryLegCostBreakdown {
+  return results.reduce(
+    (acc, r) => ({
+      relabel_usd: acc.relabel_usd + r.relabel_cost_usd,
+      reasoning_usd: acc.reasoning_usd + r.reasoning_cost_usd,
+      review_usd: acc.review_usd + r.review_cost_usd,
+    }),
+    { relabel_usd: 0, reasoning_usd: 0, review_usd: 0 },
+  );
+}
+
+function divideLegCosts(totals: RetryLegCostBreakdown, by: number): RetryLegCostBreakdown {
+  if (by === 0) return { relabel_usd: 0, reasoning_usd: 0, review_usd: 0 };
+  return {
+    relabel_usd: totals.relabel_usd / by,
+    reasoning_usd: totals.reasoning_usd / by,
+    review_usd: totals.review_usd / by,
+  };
+}
+
 export interface RetryRunSummary {
   /** Flagged files the first pass's revert plan listed, before `planRetries` partitions them
    * (eligible + not-eligible always sum to this). */
@@ -484,6 +529,17 @@ export interface RetryRunSummary {
    * actually attempted (every eligible file reverted for "retry budget exhausted" before attempt
    * 1, or there were no eligible files at all). */
   spendPerAttemptedFileUsd: number;
+  /** `totalSpendUsd`, split by leg across every result this run produced (attempted or not --
+   * matching `totalSpendUsd`'s own denominator). */
+  costByLeg: RetryLegCostBreakdown;
+  /** `costByLeg` divided by the attempted-file count (same denominator as
+   * `spendPerAttemptedFileUsd`) -- 0 per leg when nothing was attempted. */
+  costByLegPerAttemptedFileUsd: RetryLegCostBreakdown;
+  /** `costByLeg` restricted to ACCEPTED files only, divided by the accepted-file count -- 0 per
+   * leg when nothing was accepted. The number that answers "what does an accepted candidate
+   * actually cost, leg by leg", as distinct from the per-attempted-file average above, which also
+   * carries every reverted file's spend. */
+  costByLegPerAcceptedFileUsd: RetryLegCostBreakdown;
   gaming: { id: string; signals: GamingSignals }[];
 }
 
@@ -506,18 +562,21 @@ export function summarizeRetryRun(opts: {
   for (const r of accepted) acceptedByAttempt[r.attempt] = (acceptedByAttempt[r.attempt] ?? 0) + 1;
 
   const totalSpendUsd = opts.results.reduce((sum, r) => sum + r.spend_usd, 0);
-  const attemptedCount = opts.results.filter(
-    (r) => r.outcome === 'accepted' || r.attempts > 0,
-  ).length;
   // (`AcceptedRetryResult` has no `attempts` field — only the single `attempt` that succeeded —
-  // so `r.outcome === 'accepted'` must short-circuit before `r.attempts` is ever read above; a
-  // discriminated-union member access on the wrong arm would be a type error, not a runtime one,
-  // which is exactly what keeps this safe without an extra cast.)
+  // so `r.outcome === 'accepted'` must short-circuit before `r.attempts` is ever read in
+  // `isAttempted`; a discriminated-union member access on the wrong arm would be a type error, not
+  // a runtime one, which is exactly what keeps this safe without an extra cast.)
+  const attempted = opts.results.filter(isAttempted);
+  const attemptedCount = attempted.length;
 
   const gaming = accepted.flatMap((r) => {
     const head = opts.headById.get(r.id);
     return head ? [{ id: r.id, signals: computeGamingSignals(r, head) }] : [];
   });
+
+  const costByLeg = sumLegCosts(opts.results);
+  const costByLegPerAttemptedFileUsd = divideLegCosts(sumLegCosts(attempted), attemptedCount);
+  const costByLegPerAcceptedFileUsd = divideLegCosts(sumLegCosts(accepted), accepted.length);
 
   return {
     totalFlagged: opts.notRetryable.length + opts.results.length,
@@ -533,6 +592,9 @@ export function summarizeRetryRun(opts: {
     })),
     totalSpendUsd,
     spendPerAttemptedFileUsd: attemptedCount === 0 ? 0 : totalSpendUsd / attemptedCount,
+    costByLeg,
+    costByLegPerAttemptedFileUsd,
+    costByLegPerAcceptedFileUsd,
     gaming,
   };
 }
@@ -557,6 +619,12 @@ export function renderRetryEvalMarkdown(summary: RetryRunSummary): string {
         : ''),
     `- Spend: $${summary.totalSpendUsd.toFixed(4)} total, ` +
       `$${summary.spendPerAttemptedFileUsd.toFixed(4)}/attempted file`,
+    '',
+    '| Leg | Total | Per attempted file | Per accepted file |',
+    '| --- | --- | --- | --- |',
+    `| Relabel | $${summary.costByLeg.relabel_usd.toFixed(4)} | $${summary.costByLegPerAttemptedFileUsd.relabel_usd.toFixed(4)} | $${summary.costByLegPerAcceptedFileUsd.relabel_usd.toFixed(4)} |`,
+    `| Reasoning | $${summary.costByLeg.reasoning_usd.toFixed(4)} | $${summary.costByLegPerAttemptedFileUsd.reasoning_usd.toFixed(4)} | $${summary.costByLegPerAcceptedFileUsd.reasoning_usd.toFixed(4)} |`,
+    `| Review | $${summary.costByLeg.review_usd.toFixed(4)} | $${summary.costByLegPerAttemptedFileUsd.review_usd.toFixed(4)} | $${summary.costByLegPerAcceptedFileUsd.review_usd.toFixed(4)} |`,
     ...(summary.gaming.length
       ? [
           '',

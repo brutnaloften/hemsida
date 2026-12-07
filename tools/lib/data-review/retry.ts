@@ -74,7 +74,29 @@ export interface PreparedRetryFile {
   firstPassFindings: readonly Finding[];
 }
 
-export interface AcceptedRetryResult {
+/** Per-leg cost breakdown fields shared by both outcomes (hemsida-ftjk, flagged as out-of-scope
+ * follow-up on PR #354's round 1: `spend_usd` alone cannot tell apart a file whose spend went
+ * mostly to the relabel call from one that spent it on review retries). The three legs always sum
+ * EXACTLY to `spend_usd`: every place that adds to `spend` (`tryCharge`'s success and overrun
+ * branches, and the blind-review delta) adds the same amount to exactly one of the three leg
+ * accumulators in the same statement, including the retry-budget-overrun case (PR #402 round 1:
+ * an overrun charge is still counted in both `spend_usd` and its leg, which is a deliberate
+ * behavior change from before this bead -- an overrun used to be left out of `spend_usd`
+ * entirely). */
+export interface RetryLegCosts {
+  /** Every `retry-relabel:*` charge across all attempts on this file (`./retry-judge.ts`'s
+   * `RelabelJudge.relabel`, including a billed error's reported `cost_usd`). 0 on a cache hit. */
+  relabel_cost_usd: number;
+  /** Every `retry-reasoning:*` charge across all attempts (`./retry-candidate.ts`'s
+   * `buildCandidate`, which itself may retry the reasoning writer internally -- this is its own
+   * total `cost_usd` per attempt, not a further breakdown of ITS retries). */
+  reasoning_cost_usd: number;
+  /** Every blind `reviewCandidate` call's real budget delta across all attempts (`./run.ts`), a
+   * cache hit included as its real (zero) delta. */
+  review_cost_usd: number;
+}
+
+export interface AcceptedRetryResult extends RetryLegCosts {
   id: string;
   path: string;
   outcome: 'accepted';
@@ -87,7 +109,7 @@ export interface AcceptedRetryResult {
   spend_usd: number;
 }
 
-export interface RevertedRetryResult {
+export interface RevertedRetryResult extends RetryLegCosts {
   id: string;
   path: string;
   outcome: 'reverted';
@@ -447,18 +469,33 @@ async function runRetryForFile(
         reason: `invalid maxRetries (${maxRetries}): must be a positive integer`,
         original_findings: firstPassFindings,
         spend_usd: 0,
+        relabel_cost_usd: 0,
+        reasoning_cost_usd: 0,
+        review_cost_usd: 0,
       },
     };
   }
 
   let spend = 0;
+  let relabelSpend = 0;
+  let reasoningSpend = 0;
+  let reviewSpend = 0;
   /** Records real spend against the shared retry budget; returns `false` instead of letting
    * `Budget.record`'s own overspend guard throw (code review round 2: a real cost far above its
    * own pre-send estimate — e.g. a reasoning call billed at $0.30 against a $0.5 cap's small
    * remaining slice — could still exceed `record`'s tolerance and throw, which would crash this
    * whole `runRetries` call instead of reverting the one file whose spend overran). Every call
-   * site below must check the return value and bail via `budgetExhaustedResult`. */
-  function tryCharge(step: string, costUsd: number, estimateUsd: number): boolean {
+   * site below must check the return value and bail via `budgetExhaustedResult`. `leg` is which
+   * of the three cost-breakdown accumulators (hemsida-ftjk) this particular charge belongs to --
+   * `tryCharge` is only ever called for the relabel and reasoning legs; the review leg's own
+   * spend is read off the budget's real delta around `reviewCandidate` instead (that call charges
+   * the budget itself), not through this function. */
+  function tryCharge(
+    step: string,
+    costUsd: number,
+    estimateUsd: number,
+    leg: 'relabel' | 'reasoning',
+  ): boolean {
     try {
       opts.retryBudget.record(step, costUsd, estimateUsd);
     } catch (err) {
@@ -470,8 +507,13 @@ async function runRetryForFile(
         `${path}: retry budget overran while charging ${step}: ` +
           (err instanceof Error ? err.message : String(err)),
       );
+      if (leg === 'relabel') relabelSpend += costUsd;
+      else reasoningSpend += costUsd;
+      spend += costUsd;
       return false;
     }
+    if (leg === 'relabel') relabelSpend += costUsd;
+    else reasoningSpend += costUsd;
     spend += costUsd;
     return true;
   }
@@ -486,6 +528,9 @@ async function runRetryForFile(
         reason: 'retry budget exhausted',
         original_findings: firstPassFindings,
         spend_usd: spend,
+        relabel_cost_usd: relabelSpend,
+        reasoning_cost_usd: reasoningSpend,
+        review_cost_usd: reviewSpend,
         ...(lastReview ? { last_review: lastReview } : {}),
       },
     };
@@ -553,6 +598,9 @@ async function runRetryForFile(
           reason: 'retry budget exhausted',
           original_findings: firstPassFindings,
           spend_usd: spend,
+          relabel_cost_usd: relabelSpend,
+          reasoning_cost_usd: reasoningSpend,
+          review_cost_usd: reviewSpend,
           ...(lastReview ? { last_review: lastReview } : {}),
         },
       };
@@ -581,7 +629,14 @@ async function runRetryForFile(
         const relabelCostUsd =
           raw.cost_usd ??
           estimateRelabelCostUsd(relabelSystemPrompt, relabelInput, opts.relabelModel);
-        if (!tryCharge(`retry-relabel:${item.id}:attempt${attempt}`, relabelCostUsd, estimate)) {
+        if (
+          !tryCharge(
+            `retry-relabel:${item.id}:attempt${attempt}`,
+            relabelCostUsd,
+            estimate,
+            'relabel',
+          )
+        ) {
           return budgetExhaustedResult(attempt);
         }
         if (cacheKey) opts.relabelCache!.put(cacheKey, toRelabelCacheEntry(raw));
@@ -589,7 +644,10 @@ async function runRetryForFile(
     } catch (err) {
       const cost =
         err instanceof RelabelJudgementError && err.cost_usd !== undefined ? err.cost_usd : 0;
-      if (cost > 0 && !tryCharge(`retry-relabel:${item.id}:attempt${attempt}`, cost, estimate)) {
+      if (
+        cost > 0 &&
+        !tryCharge(`retry-relabel:${item.id}:attempt${attempt}`, cost, estimate, 'relabel')
+      ) {
         return budgetExhaustedResult(attempt);
       }
       const message = err instanceof Error ? err.message : String(err);
@@ -603,6 +661,9 @@ async function runRetryForFile(
           reason: `relabel error: ${message}`,
           original_findings: firstPassFindings,
           spend_usd: spend,
+          relabel_cost_usd: relabelSpend,
+          reasoning_cost_usd: reasoningSpend,
+          review_cost_usd: reviewSpend,
           ...(lastReview ? { last_review: lastReview } : {}),
         },
       };
@@ -639,7 +700,14 @@ async function runRetryForFile(
     });
 
     if (outcome.kind === 'candidate' || outcome.kind === 'failed') {
-      if (!tryCharge(`retry-reasoning:${item.id}:attempt${attempt}`, outcome.cost_usd, estimate)) {
+      if (
+        !tryCharge(
+          `retry-reasoning:${item.id}:attempt${attempt}`,
+          outcome.cost_usd,
+          estimate,
+          'reasoning',
+        )
+      ) {
         return budgetExhaustedResult(attempt);
       }
     }
@@ -662,6 +730,9 @@ async function runRetryForFile(
             : `candidate build failed: ${outcome.reason}`,
           original_findings: firstPassFindings,
           spend_usd: spend,
+          relabel_cost_usd: relabelSpend,
+          reasoning_cost_usd: reasoningSpend,
+          review_cost_usd: reviewSpend,
           ...(lastReview ? { last_review: lastReview } : {}),
         },
       };
@@ -677,6 +748,9 @@ async function runRetryForFile(
           reason: 're-grounded candidate is identical to base (no new candidate to review)',
           original_findings: firstPassFindings,
           spend_usd: spend,
+          relabel_cost_usd: relabelSpend,
+          reasoning_cost_usd: reasoningSpend,
+          review_cost_usd: reviewSpend,
           ...(lastReview ? { last_review: lastReview } : {}),
         },
       };
@@ -695,6 +769,9 @@ async function runRetryForFile(
           reason: 're-grounded candidate is identical to the already-flagged head',
           original_findings: firstPassFindings,
           spend_usd: spend,
+          relabel_cost_usd: relabelSpend,
+          reasoning_cost_usd: reasoningSpend,
+          review_cost_usd: reviewSpend,
           ...(lastReview ? { last_review: lastReview } : {}),
         },
       };
@@ -721,6 +798,9 @@ async function runRetryForFile(
           reason: `re-grounded reasoning leaked retry context (${leak}); treated as a failed attempt`,
           original_findings: firstPassFindings,
           spend_usd: spend,
+          relabel_cost_usd: relabelSpend,
+          reasoning_cost_usd: reasoningSpend,
+          review_cost_usd: reviewSpend,
           ...(lastReview ? { last_review: lastReview } : {}),
         },
       };
@@ -746,7 +826,9 @@ async function runRetryForFile(
     // an error that still carries a known cost); reading the real delta off the budget itself,
     // rather than `review.cost_usd` (only ever set for a freshly-judged, non-error outcome), keeps
     // this file's reported `spend_usd` accurate for a cache hit, a judged call AND a billed error.
-    spend += beforeReview - opts.retryBudget.remaining();
+    const reviewDelta = beforeReview - opts.retryBudget.remaining();
+    spend += reviewDelta;
+    reviewSpend += reviewDelta;
     lastReview = review;
 
     if (review.decision === 'unjudged') {
@@ -771,6 +853,9 @@ async function runRetryForFile(
             : `blind review was unjudged: ${review.error ?? 'unknown reason'}`,
           original_findings: firstPassFindings,
           spend_usd: spend,
+          relabel_cost_usd: relabelSpend,
+          reasoning_cost_usd: reasoningSpend,
+          review_cost_usd: reviewSpend,
           last_review: review,
         },
       };
@@ -792,6 +877,9 @@ async function runRetryForFile(
           dropped: outcome.dropped,
           original_findings: firstPassFindings,
           spend_usd: spend,
+          relabel_cost_usd: relabelSpend,
+          reasoning_cost_usd: reasoningSpend,
+          review_cost_usd: reviewSpend,
         },
       };
     }
@@ -807,6 +895,9 @@ async function runRetryForFile(
           reason: leadReviewReason(review),
           original_findings: firstPassFindings,
           spend_usd: spend,
+          relabel_cost_usd: relabelSpend,
+          reasoning_cost_usd: reasoningSpend,
+          review_cost_usd: reviewSpend,
           last_review: review,
         },
       };
@@ -833,6 +924,9 @@ async function runRetryForFile(
       reason: 'retry loop ended without a decision (internal error)',
       original_findings: firstPassFindings,
       spend_usd: spend,
+      relabel_cost_usd: relabelSpend,
+      reasoning_cost_usd: reasoningSpend,
+      review_cost_usd: reviewSpend,
       ...(lastReview ? { last_review: lastReview } : {}),
     },
   };
@@ -862,6 +956,9 @@ export async function runRetries(opts: RunRetriesOptions): Promise<RetryResult[]
         reason: 'retry budget exhausted',
         original_findings: prepared?.firstPassFindings.filter((f) => f.severity === 'hard') ?? [],
         spend_usd: 0,
+        relabel_cost_usd: 0,
+        reasoning_cost_usd: 0,
+        review_cost_usd: 0,
       });
       continue;
     }
@@ -874,6 +971,9 @@ export async function runRetries(opts: RunRetriesOptions): Promise<RetryResult[]
         reason: `internal error: no prepared base/head for ${item.id}`,
         original_findings: [],
         spend_usd: 0,
+        relabel_cost_usd: 0,
+        reasoning_cost_usd: 0,
+        review_cost_usd: 0,
       });
       continue;
     }
