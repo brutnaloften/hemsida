@@ -85,7 +85,7 @@ export interface TocEntry {
   /** Section number ("3"), or null for unnumbered rows like Sammanfattning. */
   number: string | null;
   title: string;
-  /** PDF page the row links to (`#page_N`). */
+  /** PDF page the row links to (`#page_N`), or, for an unlinked row, its printed page number. */
   page: number;
 }
 
@@ -142,12 +142,6 @@ function stripLeaders(s: string): string {
     .trim();
 }
 
-/**
- * Top-level entries of the table of contents of a PDF-to-HTML document (SOU, Ds, prop,
- * skr): rows with a `#page_N` link and a bare number ("3"), plus unnumbered rows that
- * link to a new page (Sammanfattning, Författningsförslag, Referenser, Bilaga). Sub-entries
- * ("3.1") and wrapped continuation lines are skipped. Returns [] when there is no ToC.
- */
 /** Highest real `<DIV id="page_N">` in the document; an unlinked row's printed number must not exceed it. */
 function maxRealPage(html: string): number {
   let max = 0;
@@ -155,11 +149,24 @@ function maxRealPage(html: string): number {
   return max;
 }
 
-/** A PDF ToC fills the gap between title and page number with dot leaders ("......" or ". . ."). */
+/**
+ * A PDF ToC fills the gap between title and page number with dot leaders ("......" or ". . .").
+ * Only the "..." run is actually checked for: `stripLeaders` does not strip a spaced ". . ."
+ * leader, so a row using that style still has its trailing text rejected later as not looking
+ * like a page number, even though this check alone would have accepted it.
+ */
 function hasDotLeader(cells: string[]): boolean {
   return /\.{3,}/.test(cells.join('').replace(/\s+/g, ''));
 }
 
+/**
+ * Top-level entries of the table of contents of a PDF-to-HTML document (SOU, Ds, prop,
+ * skr): rows with a `#page_N` link and a bare number ("3"), plus unnumbered rows that
+ * link to a new page (Sammanfattning, Författningsförslag, Referenser, Bilaga). Also covers
+ * unlinked rows (no `#page_N` anchor, just a printed page number after dot leaders), subject
+ * to the out-of-range, cross-check and dot-leader guards below. Sub-entries ("3.1") and
+ * wrapped continuation lines are skipped. Returns [] when there is no ToC.
+ */
 export function extractToc(raw: string): TocEntry[] {
   const html = toHtml(raw);
   const { pages, spans } = tocSpans(html);

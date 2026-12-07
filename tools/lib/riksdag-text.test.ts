@@ -14,6 +14,7 @@ import {
   HB03138_TOC,
   HD01SOU1_TEXT,
   MULTI_VOLUME_SOU_TOC,
+  OUT_OF_RANGE_TOC,
   REACTOR_TABLE_FALSE_TOC,
   SOU_PDF_NO_TOC,
   SOU_PDF_TOC,
@@ -386,6 +387,19 @@ describe('PDF-to-HTML sections (SOU, Ds, prop)', () => {
     // numbers just like a real ToC row, but have no dot leaders between "title" and number,
     // so they must not be read as unlinked ToC rows (hemsida-4pr review round 2).
     expect(extractToc(REACTOR_TABLE_FALSE_TOC)).toEqual([]);
+  });
+
+  it('rejects an unlinked row whose printed page exceeds the document’s real pages (hemsida-4pr review round 3)', () => {
+    // Five linked rows all target page_3 (consistent, so the cross-check's allowUnlinked
+    // stays true) and the unlinked sixth row has real dot leaders, so only the out-of-range
+    // check (page 500 past the document's real max, page_3) can reject it.
+    expect(extractToc(OUT_OF_RANGE_TOC)).toEqual([
+      { number: '1', title: 'Inledning', page: 3 },
+      { number: '2', title: 'Bakgrund', page: 3 },
+      { number: '3', title: 'Metod', page: 3 },
+      { number: '4', title: 'Syfte', page: 3 },
+      { number: '5', title: 'Nulägesbeskrivning', page: 3 },
+    ]);
   });
 
   it('still reads a fully-linked ToC unchanged (regression for hemsida-4pr)', () => {

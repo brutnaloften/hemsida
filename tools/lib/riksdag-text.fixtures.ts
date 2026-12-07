@@ -156,7 +156,11 @@ export const SOU_PDF_NO_TOC = `<DIV id="page_1">
  * "17.8"/"17.9"/"17.10" are real sub-entries (skipped, as always). "Särskilda yttranden",
  * "Bilagor", "Bilaga 3/4/5" and "Attention" (the English name of an actual appended report)
  * have no #page_N link and must not be guessed from their own printed numbers once the
- * mismatch above is seen, since those numbers belong to the wrong volume.
+ * mismatch above is seen, since those numbers belong to the wrong volume. Trailing
+ * `page_1100`/`page_2000` divs (not part of the real ToC page) are appended so the
+ * out-of-range check does not, by itself, already reject every unlinked row here (the
+ * fixture's only real `<DIV id="page_N">` elements were otherwise page_1 and page_2): the
+ * cross-check above must be the thing doing the rejecting, not an incidental low max page.
  */
 export const MULTI_VOLUME_SOU_TOC = `<DIV id="page_1"><P class="p0 ft0">SOU 2022:70, del 2</P></DIV>
 <DIV id="page_2">
@@ -232,7 +236,9 @@ export const MULTI_VOLUME_SOU_TOC = `<DIV id="page_1"><P class="p0 ft0">SOU 2022
 	<TD class="tr7 td63"><P class="p9 ft4">Rapport om barns röster från Ecpat ...............................</P></TD>
 	<TD class="tr7 td62"><P class="p10 ft10">1077</P></TD>
 </TR>
-</TABLE></DIV>`;
+</TABLE></DIV>
+<DIV id="page_1100"></DIV>
+<DIV id="page_2000"></DIV>`;
 
 /**
  * Real reactor data table from HAB419 (an IAEA country report embedded as a prop annex),
@@ -241,6 +247,10 @@ export const MULTI_VOLUME_SOU_TOC = `<DIV id="page_1"><P class="p0 ft0">SOU 2022
  * run; the table rows then end in short numbers ("... BWR Forsmarks 1971 1980") just like a
  * real unlinked ToC row. Before hemsida-4pr review round 2 added the dot-leader check, these
  * were read as bogus ToC entries ("Forsmark 1 2928 984 BWR Forsmarks" at page 1980).
+ * Trailing `page_1100`/`page_2000` divs are appended so the out-of-range check does not,
+ * by itself, already reject the table's trailing numbers (1980, 1981) regardless of the
+ * dot-leader check below: the fixture's only real `<DIV id="page_N">` elements were
+ * otherwise page_1 and page_2.
  */
 export const REACTOR_TABLE_FALSE_TOC = `<DIV id="page_1"><P>title</P></DIV>
 <DIV id="page_2">
@@ -267,4 +277,25 @@ export const REACTOR_TABLE_FALSE_TOC = `<DIV id="page_1"><P>title</P></DIV>
 	<TD><P>1981</P></TD>
 </TR>
 </TABLE>
-</DIV>`;
+</DIV>
+<DIV id="page_1100"></DIV>
+<DIV id="page_2000"></DIV>`;
+
+/**
+ * Minimal ToC isolating the out-of-range check alone (hemsida-4pr review round 3): five
+ * linked rows (consistent targets, so the cross-check's allowUnlinked stays true) plus one
+ * unlinked row with real dot leaders and a trailing printed number (500) far past the
+ * document's only real page ("page_3"). Only the out-of-range check rejects this row; the
+ * cross-check and dot-leader check both pass it.
+ */
+export const OUT_OF_RANGE_TOC = `<DIV id="page_1">
+<TABLE>
+<TR><TD><A href="#page_3">1 Inledning</A></TD></TR>
+<TR><TD><A href="#page_3">2 Bakgrund</A></TD></TR>
+<TR><TD><A href="#page_3">3 Metod</A></TD></TR>
+<TR><TD><A href="#page_3">4 Syfte</A></TD></TR>
+<TR><TD><A href="#page_3">5 Nulägesbeskrivning</A></TD></TR>
+<TR><TD>6 Avslutning ....................................................</TD><TD>500</TD></TR>
+</TABLE>
+</DIV>
+<DIV id="page_3"></DIV>`;
