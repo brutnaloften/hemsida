@@ -46,6 +46,15 @@ export interface Budget {
    * would make `summary().spent_usd` under-report true spend) and would otherwise have reached for
    * a try/catch around `record` that force-records with an infinite tolerance — use this instead of
    * that pattern.
+   *
+   * Caveat for a catch block around `record` that calls this unconditionally with whatever cost it
+   * caught (hemsida-50gr code review, minor note 1): `record` can also throw for that SAME invalid
+   * `costUsd`, not only for an overspend, and this function re-throws for exactly that reason too —
+   * such a catch block would then let that throw escape, which matters for a caller documented as
+   * never throwing (e.g. `judgeOne`/`tryCharge`/`recordSpend`). In practice `costUsd` here is always
+   * a finite sum of real token-based pricing, so this is believed unreachable; a caller that wants to
+   * be fully defensive against it should check `Number.isFinite(costUsd) && costUsd >= 0` itself
+   * before calling this, and treat an invalid cost as $0 rather than let either throw propagate.
    */
   recordRegardless(step: string, costUsd: number): void;
   /** A snapshot of every recorded step, for a final report. */
@@ -60,6 +69,19 @@ export interface Budget {
  * rather than rely on this default, which exists only so `record` has something sensible without one.
  */
 const DEFAULT_REQUEST_ESTIMATE_USD = 0.05;
+
+/**
+ * Shared validation for `record` and `recordRegardless`: both reject the same non-finite/negative
+ * `costUsd` the same way, so this is the one place that check is written rather than two copies
+ * that could drift apart.
+ */
+function assertValidCost(step: string, costUsd: number): void {
+  if (!Number.isFinite(costUsd) || costUsd < 0) {
+    throw new Error(
+      `run-budget: step "${step}" reported a cost of ${costUsd}, which is not a non-negative number`,
+    );
+  }
+}
 
 /**
  * `capUsd` must be strictly positive: a zero or negative cap would let the first `record` call throw
@@ -77,11 +99,7 @@ export function createBudget(
   return {
     remaining: () => capUsd - spent,
     record(step, costUsd, requestEstimateUsd = defaultRequestEstimateUsd) {
-      if (!Number.isFinite(costUsd) || costUsd < 0) {
-        throw new Error(
-          `run-budget: step "${step}" reported a cost of ${costUsd}, which is not a non-negative number`,
-        );
-      }
+      assertValidCost(step, costUsd);
       const given = capUsd - spent;
       if (costUsd > given + requestEstimateUsd) {
         throw new Error(
@@ -94,11 +112,7 @@ export function createBudget(
       entries.push({ step, given_usd: given, cost_usd: costUsd });
     },
     recordRegardless(step, costUsd) {
-      if (!Number.isFinite(costUsd) || costUsd < 0) {
-        throw new Error(
-          `run-budget: step "${step}" reported a cost of ${costUsd}, which is not a non-negative number`,
-        );
-      }
+      assertValidCost(step, costUsd);
       const given = capUsd - spent;
       spent += costUsd;
       entries.push({ step, given_usd: given, cost_usd: costUsd });

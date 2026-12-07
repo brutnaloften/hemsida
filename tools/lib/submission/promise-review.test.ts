@@ -371,6 +371,32 @@ describe('reviewNewPromise', () => {
     expect(called).toBe(false);
   });
 
+  it('records the real over-cap cost via recordRegardless (not silently dropped) when the judge succeeds but its real cost overruns Budget.record (hemsida-50gr)', async () => {
+    const budget = createBudget(5);
+    const base = createFakePromiseReviewJudge();
+    const overCostJudge = {
+      kind: 'fake',
+      judge: async (i: { instructions: string; context: PromiseReviewContext }) => {
+        const result = await base.judge(i);
+        // Far above the $5 cap (plus the default $0.05 tolerance), so `budget.record` throws.
+        return { ...result, cost_usd: 100 };
+      },
+    };
+    const outcome = await reviewNewPromise(baseInput(), {
+      ...deps(),
+      budget,
+      judge: overCostJudge,
+    });
+    expect(outcome.kind).toBe('budget_exceeded');
+    const summary = budget.summary();
+    // The real cost is recorded regardless of the throw, so `spent_usd` reflects it rather than
+    // silently under-reporting the money that was actually spent.
+    expect(summary.spent_usd).toBe(100);
+    expect(summary.entries.some((e) => e.step === 'promise-review' && e.cost_usd === 100)).toBe(
+      true,
+    );
+  });
+
   // Blocking finding #1 (PR #366 review): `reviewNewPromise` must not copy `input.candidate` by
   // reference into the judge's context — any extra field a caller happens to put on the candidate
   // object (submitter notes, drafter confidence/reasoning, a "this came from a submission" flag)
