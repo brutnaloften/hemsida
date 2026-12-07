@@ -46,6 +46,7 @@ import {
 import { slugify } from '../common.ts';
 import {
   idPrefix,
+  looseKey,
   looseMatchSpan,
   normalizeText,
   quoteMatchKind,
@@ -91,7 +92,11 @@ export interface LocateQuoteMatch {
   nearEnd: boolean;
   /** True when this page only matched via the loose (hyphen/space-insensitive) fallback, not the
    * primary exact check — see this file's top comment, "Design point 1". Exact matches (even on
-   * other pages) are always preferred; this is only ever true when no page matched exactly. */
+   * other pages) are always preferred; this is only ever true when no page matched exactly.
+   * Currently informational only: no caller branches on it. (The duplicate/rejected-quote checks
+   * below don't need it either — they compare on `looseKey` regardless of how `quote` was
+   * located, which already covers the loose-match case this field would flag.) A future caller
+   * wanting extra scrutiny specifically on a loose-only match can still read it here. */
   loose: boolean;
 }
 
@@ -176,22 +181,31 @@ export function locateQuote(pages: readonly string[], quote: string): LocateQuot
 
 // ---- pre-checks (S-9) ----
 
-/** Normalised-compare a quote against every existing promise's `source.quote` in the (caller-
- * filtered-to-term) list. Returns the matching promise's id, or undefined.
+/** Compares a quote against every existing promise's `source.quote` in the (caller-filtered-to-
+ * term) list, using `looseKey` (hyphen/space-insensitive) rather than plain `normalizeText`.
+ * Returns the matching promise's id, or undefined.
+ *
+ * `looseKey`, not `normalizeText`, on purpose: `locateQuote`'s loose fallback can return the
+ * PAGE's own unhealed line-wrap artifact (e.g. "studie- medelsavskrivning") for a quote whose
+ * already-stored form (from an earlier, healed submission or a hand-written entry) is the clean
+ * spelling ("studiemedelsavskrivning") — or vice versa. Those two strings differ under
+ * `normalizeText` but collapse to the same `looseKey`, so comparing on `looseKey` still catches
+ * the duplicate (hemsida-wylq); comparing on `normalizeText` alone would let a resubmission of an
+ * already-published quote slip past this check and reach the paid model calls.
  *
  * Known limitation: this (and `findRejectedQuote` below, via `rejectedQuoteKey`'s hash of the
- * same normalised string) requires an EXACT match after normalisation. A quote that is a slightly
- * longer or shorter selection of the same passage -- one extra sentence, a dropped leading word --
- * normalises to a different string and so slips past both checks, even though it is substantively
- * the same already-known-or-rejected passage. Not fixed here; whichever bead first writes
- * sentinel rows for rejected quotes in earnest should document this convention/limitation in
- * `docs/data-model.md`. */
+ * same `looseKey` string) still requires the collapsed quote to match in full. A quote that is a
+ * slightly longer or shorter selection of the same passage -- one extra sentence, a dropped
+ * leading word -- collapses to a different string and so slips past both checks, even though it
+ * is substantively the same already-known-or-rejected passage. Not fixed here; whichever bead
+ * first writes sentinel rows for rejected quotes in earnest should document this convention/
+ * limitation in `docs/data-model.md`. */
 export function findDuplicateSourceQuote(
   existingPromises: readonly { id: string; source: { quote?: string } }[],
   quote: string,
 ): string | undefined {
-  const norm = normalizeText(quote);
-  return existingPromises.find((p) => p.source.quote && normalizeText(p.source.quote) === norm)?.id;
+  const key = looseKey(quote);
+  return existingPromises.find((p) => p.source.quote && looseKey(p.source.quote) === key)?.id;
 }
 
 /**
@@ -208,10 +222,13 @@ export function findDuplicateSourceQuote(
  */
 export const REJECTED_NEW_PROMISE_SENTINEL = 'new-promise-quote';
 
-/** Deterministic key for one (source, page, quote) rejection, matched against normalised to
- * ignore incidental whitespace/casing differences the same way `quoteMatchKind` does. */
+/** Deterministic key for one (source, page, quote) rejection, hashed on `looseKey` (not plain
+ * `normalizeText`) so it ignores incidental whitespace/casing differences the same way
+ * `quoteMatchKind` does, AND the same unhealed-vs-healed line-wrap artifact difference
+ * `findDuplicateSourceQuote` above has to account for -- otherwise a quote rejected once in one
+ * form (healed or not) would not be recognised when resubmitted in the other. */
 export function rejectedQuoteKey(sourceId: string, page: number, quote: string): string {
-  const hash = createHash('sha256').update(normalizeText(quote)).digest('hex').slice(0, 16);
+  const hash = createHash('sha256').update(looseKey(quote)).digest('hex').slice(0, 16);
   return `${sourceId}:p${page}:${hash}`;
 }
 

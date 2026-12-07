@@ -174,6 +174,30 @@ describe('findDuplicateSourceQuote', () => {
     const existing = [{ id: 'val2022-m-existing', source: { quote: 'something else entirely' } }];
     expect(findDuplicateSourceQuote(existing, LONG_QUOTE)).toBeUndefined();
   });
+
+  // hemsida-wylq: a located quote can be the PAGE's own unhealed line-wrap artifact (via the
+  // loose fallback in `locateQuote`), while an already-published promise's stored quote for the
+  // SAME underlying passage may be in healed form (or vice versa). The two differ under
+  // `normalizeText` alone -- see `src/data/2022-2026/promises/
+  // val2022-c-studiemedelsavskrivning-for-fler-behoriga-larare.json`, whose stored quote is the
+  // healed "studiemedelsavskrivning" for a page that actually reads "studie- medelsavskrivning".
+  // The duplicate check must still catch this, or a resubmission of an already-covered quote
+  // reaches the paid model calls.
+  it('catches a duplicate when the located quote is unhealed and the stored quote is healed (hemsida-wylq)', () => {
+    const unhealedLocatedQuote =
+      'Med hjälp av fler vägar in i läraryrket och studie- medelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const healedStoredQuote =
+      'Med hjälp av fler vägar in i läraryrket och studiemedelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const existing = [
+      {
+        id: 'val2022-c-studiemedelsavskrivning-for-fler-behoriga-larare',
+        source: { quote: healedStoredQuote },
+      },
+    ];
+    expect(findDuplicateSourceQuote(existing, unhealedLocatedQuote)).toBe(
+      'val2022-c-studiemedelsavskrivning-for-fler-behoriga-larare',
+    );
+  });
 });
 
 describe('rejectedQuoteKey / findRejectedQuote', () => {
@@ -198,6 +222,22 @@ describe('rejectedQuoteKey / findRejectedQuote', () => {
   it('does not match a normal matcher-rejection entry for an unrelated promise', () => {
     const entry = rejectedCandidateSchema.parse({ promise_id: 'val2022-m-other', dok_id: 'HA123' });
     expect(findRejectedQuote([entry], SOURCE.id, 2, LONG_QUOTE)).toBeUndefined();
+  });
+
+  // hemsida-wylq: the key must match across the same unhealed/healed difference a resubmission
+  // can hit (see `findDuplicateSourceQuote`'s regression test above).
+  it('matches a prior rejection keyed on the healed form when re-submitted unhealed', () => {
+    const unhealed =
+      'Med hjälp av fler vägar in i läraryrket och studie- medelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const healed =
+      'Med hjälp av fler vägar in i läraryrket och studiemedelsavskrivning kan vi rekrytera fler behöriga lärare i hela landet.';
+    const entry = rejectedCandidateSchema.parse({
+      promise_id: REJECTED_NEW_PROMISE_SENTINEL,
+      dok_id: rejectedQuoteKey(SOURCE.id, 1, healed),
+      reason: 'redan inlämnat',
+    });
+    const found = findRejectedQuote([entry], SOURCE.id, 1, unhealed);
+    expect(found?.reason).toBe('redan inlämnat');
   });
 });
 

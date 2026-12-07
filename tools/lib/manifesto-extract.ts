@@ -162,8 +162,16 @@ export function normalizeText(s: string, softHyphen: 'join' | 'hyphen' = 'join')
     .trim();
 }
 
-/** Strip every hyphen and space: the fallback when a real hyphen was split by a line break. */
-function loose(s: string): string {
+/**
+ * Strip every hyphen and space from the normalised text: the fallback comparison when a real
+ * hyphen was split by a line break (`quoteMatchKind`'s `'loose'` tier), and also the right
+ * comparison key for "is this substantively the same quote" elsewhere (e.g. duplicate-quote and
+ * rejected-quote checks in `tools/lib/submission/promise-draft.ts`), since a quote located via the
+ * loose fallback keeps the page's own unhealed hyphen/line-wrap artifact while an already-stored
+ * quote for the same underlying text may be in healed (or differently split) form; comparing with
+ * `normalizeText` alone would miss that they are the same passage (hemsida-wylq).
+ */
+export function looseKey(s: string): string {
   return normalizeText(s).replace(/[-\s]/g, '');
 }
 
@@ -177,7 +185,7 @@ export function quoteMatchKind(pageText: string, quote: string): 'exact' | 'loos
   for (const mode of ['join', 'hyphen'] as const) {
     if (normalizeText(pageText, mode).includes(normalizeText(quote, mode))) return 'exact';
   }
-  return loose(pageText).includes(loose(quote)) ? 'loose' : 'none';
+  return looseKey(pageText).includes(looseKey(quote)) ? 'loose' : 'none';
 }
 
 /**
