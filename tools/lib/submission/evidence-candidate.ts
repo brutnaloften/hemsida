@@ -178,37 +178,97 @@ function pairFromLabel(
   };
 }
 
+/** One already-verified document/label pair to fold into a batched candidate (see
+ * `buildSubmissionEvidenceCandidateBatch`). */
+export interface SubmissionEvidenceBatchItem {
+  doc: StoreDocument;
+  text: string;
+  label: SubmissionEvidenceLabel;
+}
+
+export interface BuildSubmissionEvidenceCandidateBatchInput {
+  /** The promise as it stands today. */
+  base: PromiseRecord;
+  /** Every kept/contradicting document of ONE submission, judged together (hemsida-gsk1): fed to a
+   * single `applyLinksIncremental` call so a planning-evidence entry one document's own label would
+   * add can never trip `applyLinks`'s "curated by someone" guard against a sibling document in the
+   * SAME submission the way a sequential chain of single-pair calls could (code review #367,
+   * finding #2) — the guard only ever sees `base.evidence`, never anything a document in this same
+   * batch proposes. */
+  items: readonly SubmissionEvidenceBatchItem[];
+  history: VerdictHistoryFile;
+  today: string;
+  reasoningJudge: ReasoningJudge;
+  term: string;
+  /** Caps `runReasoningJobs`'s own real spend on the one reasoning call this batch may make (same
+   * contract `BuildSubmissionEvidenceCandidateInput.maxCostUsd` has). */
+  maxCostUsd?: number;
+}
+
+/** Per-document result once the batch has been judged: `already_present` is this module's own
+ * cheap pre-check (mirrors the single-document path), `included` means the document ended up in
+ * the resulting `record`'s evidence, and `no_change` carries the reason it did not — either
+ * `explainApplyLinksNoChange`'s reason for the batch as a whole (the promise itself was
+ * ineligible, uniformly for every pending document), or `'no_actual_change'` when the batched call
+ * did change the promise but `applyLinks`'s own rules (e.g. a betänkande that only rejects
+ * motions) dropped this particular document from the result. */
+export type SubmissionEvidenceDocOutcome =
+  | { kind: 'already_present' }
+  | { kind: 'included' }
+  | { kind: 'no_change'; reason: ApplyLinksNoChangeReason };
+
+export interface SubmissionEvidenceCandidateBatchOutcome {
+  /** Present once anything in the batch actually changed the promise. */
+  record?: PromiseRecord;
+  cost_usd: number;
+  perDoc: ReadonlyMap<string, SubmissionEvidenceDocOutcome>;
+  /** An unexpected error (a bug here, never an expected runtime outcome) or a reasoning-budget
+   * exhaustion that affects the WHOLE batch — there is only one `applyLinksIncremental`/reasoning
+   * call to fail. */
+  failed?: { reason: string };
+}
+
 /**
- * Turns one already-verified evidence label into a candidate promise file. Pure except for the
- * single reasoning-judge call it makes through `reasoningJudge`; never touches git or any review
- * step. Any thrown error (a bug in this module, never an expected runtime outcome) is turned into
- * `{ kind: 'failed', ... }` by the top-level try/catch, never a crash.
+ * Turns every kept/contradicting document of one submission into ONE candidate promise file with
+ * a single `applyLinksIncremental` call (hemsida-gsk1). Pure except for the single reasoning-judge
+ * call it makes through `reasoningJudge`; never touches git or any review step.
  */
-export async function buildSubmissionEvidenceCandidate(
-  input: BuildSubmissionEvidenceCandidateInput,
-): Promise<SubmissionEvidenceCandidateOutcome> {
-  const { base, doc, text, label, history, today, reasoningJudge, term, maxCostUsd } = input;
+export async function buildSubmissionEvidenceCandidateBatch(
+  input: BuildSubmissionEvidenceCandidateBatchInput,
+): Promise<SubmissionEvidenceCandidateBatchOutcome> {
+  const { base, items, history, today, reasoningJudge, term, maxCostUsd } = input;
+  const perDoc = new Map<string, SubmissionEvidenceDocOutcome>();
   if (base.term !== term) {
-    return { kind: 'failed', reason: `term mismatch: expected ${term}`, cost_usd: 0 };
+    return { cost_usd: 0, perDoc, failed: { reason: `term mismatch: expected ${term}` } };
   }
 
   // A document already on the promise is never re-added through a submission (acceptance
   // criterion 1): `applyLinksIncremental`'s own baseline synthesis would otherwise re-judge it
   // alongside the submitted pair, which is not what "already present" should do.
-  const alreadyPresent = base.evidence
-    .filter(isRiksdagEvidence)
-    .some((e) => e.dok_id === doc.dok_id);
-  if (alreadyPresent) return { kind: 'no_change', reason: 'already_present' };
+  const existingDokIds = new Set(base.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id));
+  const pending = items.filter((item) => {
+    if (existingDokIds.has(item.doc.dok_id)) {
+      perDoc.set(item.doc.dok_id, { kind: 'already_present' });
+      return false;
+    }
+    return true;
+  });
+  if (pending.length === 0) return { cost_usd: 0, perDoc };
 
+  // Declared above the try so a failure AFTER the reasoning call has already spent real money
+  // (e.g. `promiseSchema.parse` throwing below) still reports the real spend to the caller's
+  // shared budget/ledger instead of silently dropping it (code review #367 finding #1's
+  // contract, re-pinned here by code review on PR #398 finding #1).
   let costUsd = 0;
   try {
-    const textByDokId: Record<string, string> = { [doc.dok_id]: text };
+    const textByDokId: Record<string, string> = {};
+    for (const item of pending) textByDokId[item.doc.dok_id] = item.text;
     const baseDocs = buildDocsMap(base, base, textByDokId);
     const docs = new Map(baseDocs);
-    docs.set(doc.dok_id, doc);
+    for (const item of pending) docs.set(item.doc.dok_id, item.doc);
     const { decidedBy, decidedBets } = buildDecidedByAndBets(docs, textByDokId);
 
-    const pair = pairFromLabel(base.id, doc, label);
+    const pairs = pending.map((item) => pairFromLabel(base.id, item.doc, item.label));
 
     const rejected = blockedDokIds(history, base.id, {
       currentlyDecidedOf: (dokId) => {
@@ -219,7 +279,7 @@ export async function buildSubmissionEvidenceCandidate(
 
     const applied = applyLinksIncremental(
       base,
-      [pair],
+      pairs,
       docs,
       today,
       decidedBy,
@@ -230,18 +290,31 @@ export async function buildSubmissionEvidenceCandidate(
       decidedBets,
     );
     if (!applied) {
-      return { kind: 'no_change', reason: explainApplyLinksNoChange(base, undefined, rejected) };
+      const reason = explainApplyLinksNoChange(base, undefined, rejected);
+      for (const item of pending) perDoc.set(item.doc.dok_id, { kind: 'no_change', reason });
+      return { cost_usd: 0, perDoc };
     }
 
-    const noteByDokId = new Map([
-      [doc.dok_id, label.kind === 'kept' ? label.label.note_en : label.label.reason],
-    ]);
+    const includedDokIds = new Set(applied.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id));
+    const noteByDokId = new Map<string, string>();
+    for (const item of pending) {
+      const dokId = item.doc.dok_id;
+      if (includedDokIds.has(dokId)) {
+        perDoc.set(dokId, { kind: 'included' });
+        noteByDokId.set(
+          dokId,
+          item.label.kind === 'kept' ? item.label.label.note_en : item.label.label.reason,
+        );
+      } else {
+        perDoc.set(dokId, { kind: 'no_change', reason: 'no_actual_change' });
+      }
+    }
     const designations = applied.evidence.filter(isRiksdagEvidence).map((e) => e.designation);
 
     let reasoning = applied.verdict.reasoning;
     if (applied.verdict.value !== 'unassessed') {
-      const items = reasoningItemsFor(applied.evidence, noteByDokId);
-      const job = reasoningJobFor(base, applied.verdict.value, items, designations, today);
+      const reasoningItems = reasoningItemsFor(applied.evidence, noteByDokId);
+      const job = reasoningJobFor(base, applied.verdict.value, reasoningItems, designations, today);
       let written: string | undefined;
       const summary = await runReasoningJobs([job], {
         judge: reasoningJudge,
@@ -257,7 +330,7 @@ export async function buildSubmissionEvidenceCandidate(
           summary.status === 'budget_exceeded'
             ? `reasoning budget exhausted: ${summary.error ?? 'no detail'}`
             : 'reasoning validator exhausted';
-        return { kind: 'failed', reason, cost_usd: costUsd };
+        return { cost_usd: costUsd, perDoc, failed: { reason } };
       }
       reasoning = written;
     }
@@ -268,12 +341,52 @@ export async function buildSubmissionEvidenceCandidate(
       verdict: { ...applied.verdict, reasoning },
     }) as PromiseRecord;
 
-    return { kind: 'candidate', record, cost_usd: costUsd };
+    return { cost_usd: costUsd, perDoc, record };
   } catch (err) {
     return {
-      kind: 'failed',
-      reason: `unexpected error: ${err instanceof Error ? err.message : String(err)}`,
       cost_usd: costUsd,
+      perDoc,
+      failed: { reason: `unexpected error: ${err instanceof Error ? err.message : String(err)}` },
     };
   }
+}
+
+/**
+ * Turns one already-verified evidence label into a candidate promise file. A thin single-document
+ * wrapper around `buildSubmissionEvidenceCandidateBatch` (hemsida-gsk1) kept for callers/tests that
+ * only ever have one document; never touches git or any review step.
+ */
+export async function buildSubmissionEvidenceCandidate(
+  input: BuildSubmissionEvidenceCandidateInput,
+): Promise<SubmissionEvidenceCandidateOutcome> {
+  const { base, doc, text, label, history, today, reasoningJudge, term, maxCostUsd } = input;
+  const batch = await buildSubmissionEvidenceCandidateBatch({
+    base,
+    items: [{ doc, text, label }],
+    history,
+    today,
+    reasoningJudge,
+    term,
+    maxCostUsd,
+  });
+  if (batch.failed)
+    return { kind: 'failed', reason: batch.failed.reason, cost_usd: batch.cost_usd };
+
+  const docOutcome = batch.perDoc.get(doc.dok_id);
+  // Behavior change from batching (hemsida-gsk1, code review on PR #398): the single-pair path
+  // used to report `{ kind: 'candidate' }` even when the document never actually went into
+  // `record`'s evidence; `buildSubmissionEvidenceCandidateBatch`'s `perDoc` now always has an
+  // entry per submitted document, so `!docOutcome` should not happen for this one-document batch
+  // in practice, but is folded into the `already_present` no-change reason defensively rather
+  // than treated as a candidate — arguably more correct (a caller should never see `candidate`
+  // for a document that is not actually in the resulting evidence), kept for parity with the
+  // batch path rather than special-cased back to the old behavior.
+  if (!docOutcome || docOutcome.kind === 'already_present') {
+    return { kind: 'no_change', reason: 'already_present' };
+  }
+  if (docOutcome.kind === 'no_change') {
+    return { kind: 'no_change', reason: docOutcome.reason };
+  }
+  // 'included': `batch.record` is always set once anything is included.
+  return { kind: 'candidate', record: batch.record!, cost_usd: batch.cost_usd };
 }

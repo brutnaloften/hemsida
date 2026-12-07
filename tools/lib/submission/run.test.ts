@@ -430,14 +430,17 @@ describe('processSubmission', () => {
       deps,
     );
     const entries = budget.summary().entries;
-    const p1Candidate = entries.find((e) => e.step === 'submission-evidence-candidate:PR01');
-    const p2Candidate = entries.find((e) => e.step === 'submission-evidence-candidate:PR02');
-    // Before the fix (code review #367 finding #1), NEITHER of these entries existed at all: the
-    // reasoning call's own real cost was never recorded against the shared budget.
-    expect(p1Candidate).toBeDefined();
-    expect(p2Candidate).toBeDefined();
-    expect(p1Candidate!.cost_usd).toBeGreaterThan(0);
-    expect(p2Candidate!.cost_usd).toBeGreaterThan(0);
+    // Each document's own drafting (relabel) call is still billed separately...
+    const relabelEntries = entries.filter((e) => e.step === 'submission-evidence-relabel');
+    expect(relabelEntries.length).toBe(2);
+    for (const e of relabelEntries) expect(e.cost_usd).toBeGreaterThan(0);
+    // ...but both kept documents are folded into ONE batched candidate call (hemsida-gsk1), billed
+    // as a single ledger entry covering both dok_ids.
+    const batchCandidate = entries.find(
+      (e) => e.step === 'submission-evidence-candidate:PR01,PR02',
+    );
+    expect(batchCandidate).toBeDefined();
+    expect(batchCandidate!.cost_usd).toBeGreaterThan(0);
     // The ledger's own total is exactly the sum of every entry it recorded (not just the last
     // call's cost overwriting everything before it).
     const total = entries.reduce((sum, e) => sum + e.cost_usd, 0);
@@ -446,7 +449,7 @@ describe('processSubmission', () => {
     expect(outcome.spend.spent_usd).toBeGreaterThan(0);
   });
 
-  it('exceeding the cap partway through the second document yields budget_exceeded, not an overspend', async () => {
+  it('exceeding the cap partway through drafting the second document yields budget_exceeded, not an overspend', async () => {
     const fixtures: FakeSourceFixtures = {
       riksdagDocuments: {
         PR01: {
@@ -483,30 +486,33 @@ describe('processSubmission', () => {
       return d;
     }
 
-    // Calibration run with an abundant budget: find exactly how much the FIRST document's own
-    // chain cost (its relabel call plus its reasoning call), by cutting the ledger off right after
-    // the `submission-evidence-candidate:PR01` entry.
+    // Calibration run with an abundant budget: drafting (`draftSubmissionEvidenceLabel`) is still
+    // independent per document (hemsida-gsk1's batching only changes the FOLDING step, after every
+    // document is already drafted), so find exactly how much document 1's own drafting call cost
+    // by cutting the ledger off right after the FIRST `submission-evidence-relabel` entry.
     const abundantBudget = createBudget(10);
     await processSubmission(
       { issueNumber: 14, issueBody: body },
       fakeFixtureDeps(freshDir(), fixtures, { budget: abundantBudget }),
     );
     const entries = abundantBudget.summary().entries;
-    const p1Index = entries.findIndex((e) => e.step === 'submission-evidence-candidate:PR01');
+    const p1Index = entries.findIndex((e) => e.step === 'submission-evidence-relabel');
     expect(p1Index).toBeGreaterThanOrEqual(0);
     const doc1Total = entries.slice(0, p1Index + 1).reduce((sum, e) => sum + e.cost_usd, 0);
     expect(doc1Total).toBeGreaterThan(0);
 
     // A fresh run, same fixtures, same starting promise, with JUST enough budget for document 1's
-    // own real spend plus a sliver too little for document 2's very next call.
+    // own real drafting spend plus a sliver too little for document 2's very next drafting call
+    // (`draftSubmissionEvidenceLabel`'s own pre-send estimate check refuses that call outright, so
+    // this never even reaches the batched folding step).
     const cappedBudget = createBudget(doc1Total + 0.000001);
     const outcome = await processSubmission(
       { issueNumber: 15, issueBody: body },
       fakeFixtureDeps(freshDir(), fixtures, { budget: cappedBudget }),
     );
     expect(outcome.action).toBe('budget_exceeded');
-    // Document 1's real spend WAS recorded before the abort (the fix for finding #1) — this is
-    // not a generic "never spent anything" abort.
+    // Document 1's real spend WAS recorded before the abort — this is not a generic "never spent
+    // anything" abort.
     expect(cappedBudget.summary().spent_usd).toBeGreaterThan(0);
     expect(cappedBudget.summary().spent_usd).toBeCloseTo(doc1Total, 6);
     // And the ledger never recorded more than its own cap allowed (no silent overspend).
@@ -514,17 +520,21 @@ describe('processSubmission', () => {
   });
 
   it(
-    'a second kept document silently eligible for the "curated by someone" guard is reported ' +
-      'explicitly, never silently dropped (known chaining gap, code review #367 finding #2)',
+    'two kept documents that a sequential chain would mishandle (one leaving planning evidence ' +
+      'that would trip the "curated by someone" guard against the other) are BOTH kept once ' +
+      'judged together in one batched call (hemsida-gsk1, fixes code review #367 finding #2)',
     async () => {
       const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
       tmpDirs.push(dir);
       writeTerm(dir);
       // `type: 'outcome'` promises never gain `assessedBy: 'ai'` from planning evidence alone
-      // (`../apply-links.ts`'s `hasPlanning` is always false for them), so after the FIRST
-      // document is kept, the promise reads as "unassessed with hand-curated planning evidence" —
-      // exactly the case `../apply-links.ts`'s "curated by someone" guard exists for, and exactly
-      // what silently dropped the SECOND document before this fix.
+      // (`../apply-links.ts`'s `hasPlanning` is always false for them), so once ANY document is
+      // kept the promise reads as "unassessed with hand-curated planning evidence" — exactly the
+      // case `../apply-links.ts`'s "curated by someone" guard exists for. A sequential chain of
+      // single-pair calls (the pre-fix design) would commit document 1 first and then see that
+      // guard trip against document 2; the batched call (hemsida-gsk1) judges both together
+      // against the ORIGINAL base instead, so the guard never sees document 1's own evidence when
+      // it evaluates document 2.
       writeBasePromise(dir, 'val2026-c-outcome', { type: 'outcome' });
       const fixtures: FakeSourceFixtures = {
         riksdagDocuments: {
@@ -553,22 +563,17 @@ describe('processSubmission', () => {
         { issueNumber: 15, issueBody: EVIDENCE_BODY_MULTI('val2026-c-outcome', ['PR01', 'PR02']) },
         deps,
       );
-      // The never-silent part of the fix: PR02 not landing is now an explicit reason, not a mystery.
-      expect(outcome.reasons.join(' ')).toMatch(/PR02/);
-      expect(outcome.reasons.join(' ')).toMatch(/lades inte till som belägg/);
-      // Document 1 was still kept: this is a partial, reported gap, not a total failure. Assert
-      // the outcome kind directly (code review #367, non-blocking finding #1) — a regression that
-      // changes `action` away from `open_pr` must fail this test, not silently skip the assertions
-      // on what got written.
       expect(outcome.action).toBe('open_pr');
       const written = JSON.parse(readFileSync(resolve(dir, outcome.files[0]!), 'utf8'));
       const dokIds = (written.evidence as Array<{ dok_id?: string }>)
         .map((e) => e.dok_id)
         .filter((id): id is string => !!id);
+      // Both documents are kept now — the exact silent-drop scenario the bead describes no longer
+      // drops the second document.
       expect(dokIds).toContain('PR01');
-      // Document PR02 known gap: not yet included (see the follow-up bead hemsida-gsk1 for the
-      // batched redesign that would fix this for real).
-      expect(dokIds).not.toContain('PR02');
+      expect(dokIds).toContain('PR02');
+      // No "no_change"/dropped reason reported for either document.
+      expect(outcome.reasons.join(' ')).not.toMatch(/lades inte till som belägg/);
     },
   );
 
