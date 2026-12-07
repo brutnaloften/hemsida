@@ -135,8 +135,13 @@ describe('riksdag-incremental.yml', () => {
   // hemsida-xkzc: share this run's new score-cache entries as a GitHub Release delta
   // (docs/cache-sharing.md), so the next run — in CI or locally — doesn't pay to re-score them.
   describe('score-cache delta publish (hemsida-xkzc)', () => {
+    // The step is now the LAST step in the job (moved after "Save recovery caches", hemsida-xkzc
+    // review round 2), so the lookahead must also stop at a dedent all the way to the next job key
+    // (2-space indent, e.g. "  review:") — not just at the next step or a 4-space dedent — or it
+    // swallows that job's own leading comment block (which happens to mention "pr_number") into the
+    // captured step text.
     const stepMatch = yaml.match(
-      /- name: Publish score-cache delta[\s\S]*?(?=\n {6}- name:|\n {4}- name:|\n {4}\S)/,
+      /- name: Publish score-cache delta[\s\S]*?(?=\n {6}- name:|\n {1,4}\S)/,
     );
 
     it('has a Publish score-cache delta step after the pipeline step, gated on its own success', () => {
@@ -146,6 +151,26 @@ describe('riksdag-incremental.yml', () => {
       const pipelineIdx = yaml.indexOf('Run incremental Riksdag pipeline');
       const publishIdx = yaml.indexOf('Publish score-cache delta');
       expect(publishIdx).toBeGreaterThan(pipelineIdx);
+    });
+
+    it('is also gated on !inputs.dry_run, so a dry-run dispatch never publishes a real release', () => {
+      const step = stepMatch![0];
+      expect(step).toMatch(/if:\s*steps\.pipeline\.outcome == 'success' && !inputs\.dry_run/);
+    });
+
+    it('runs after "Save recovery caches", so a slow/stuck publish can never block it', () => {
+      const saveIdx = yaml.indexOf('Save recovery caches');
+      const publishIdx = yaml.indexOf('Publish score-cache delta');
+      expect(saveIdx).toBeGreaterThan(0);
+      expect(publishIdx).toBeGreaterThan(saveIdx);
+    });
+
+    it('has its own short timeout-minutes, well under the job total', () => {
+      const step = stepMatch![0];
+      const stepTimeoutMatch = step.match(/timeout-minutes:\s*(\d+)/);
+      expect(stepTimeoutMatch).not.toBeNull();
+      const jobTimeout = Number(yaml.match(/\n {4}timeout-minutes:\s*(\d+)/)![1]);
+      expect(Number(stepTimeoutMatch![1])).toBeLessThan(jobTimeout);
     });
 
     it('never fails the job (continue-on-error), so it can never block the review job', () => {
@@ -173,6 +198,11 @@ describe('riksdag-incremental.yml', () => {
     it('swallows the expected no-op ("nothing new") case instead of failing the step on it', () => {
       const step = stepMatch![0];
       expect(step).toMatch(/nothing new since/);
+    });
+
+    it('swallows the expected no-op ("no .json files", e.g. a cache dir that does not exist yet)', () => {
+      const step = stepMatch![0];
+      expect(step).toMatch(/has no \\\.json files/);
     });
   });
 });

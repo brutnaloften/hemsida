@@ -123,6 +123,12 @@ describe('files and coverage', () => {
     for (const f of ['b.xml', 'a.xml', 'c.json', 'd.xml.tmp']) writeFileSync(resolve(d, f), 'x');
     expect(listCacheFiles(d, '.xml')).toEqual(['a.xml', 'b.xml']);
   });
+  it('treats a cache dir that does not exist at all as empty, not an ENOENT crash', () => {
+    // hemsida-xkzc review: a totally fresh checkout (no cache-restore hit yet) has no
+    // tools/out/score-cache at all; this must hit the same "has no .json files" no-op as an
+    // existing-but-empty directory, not throw a raw ENOENT that the workflow's grep doesn't match.
+    expect(listCacheFiles(resolve(tmp(), 'does-not-exist'), '.json')).toEqual([]);
+  });
   it('computes what a delta must hold', () => {
     expect(missingFrom(['a', 'b', 'c'], new Set(['a', 'c']))).toEqual(['b']);
   });
