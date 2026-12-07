@@ -83,16 +83,21 @@ describe('eval-data-review.ts --judge fake', () => {
     const evalResult = JSON.parse(
       readFileSync(join(outDir, 'claude-haiku-5-5-fake.eval.json'), 'utf8'),
     ) as EvalResultJson;
-    // 55 labelled files; the fake judge only ever re-reports a HARD preflight finding, so it
-    // misses every `attention`-only category (continuing_budget_line, budget_direction_contradicts,
-    // unit_error, false_absence_claim, evidence_mismatch) UNLESS the current `promiseSchema` itself
-    // already rejects the file outright (27 of the 55 do -- see the fixture README). Net effect:
-    // still 31/32 indefensible files caught, entirely via preflight hard findings plus schema
-    // rejections, with zero model judgement involved.
-    expect(evalResult.totalFiles).toBe(55);
-    expect(evalResult.indefensibleExpected).toBe(32);
+    // 58 labelled files (55 from PR #326 itself, plus 3 CONSTRUCTED evidence_mismatch cases added
+    // by hemsida-2kxr -- see the fixture README's "hemsida-2kxr" section); the fake judge only ever
+    // re-reports a HARD preflight finding, so it misses every `attention`-only category
+    // (continuing_budget_line, budget_direction_contradicts, unit_error, false_absence_claim,
+    // evidence_mismatch) UNLESS the current `promiseSchema` itself already rejects the file outright
+    // (27 of the 58 do -- unchanged by hemsida-2kxr, whose 3 new files deliberately do NOT trip the
+    // schema, so they reach the judge instead -- see the fixture README). Net effect: still
+    // 31/35 indefensible files caught, entirely via preflight hard findings plus schema rejections,
+    // with zero model judgement involved; the 4 now-missed evidence_mismatch files (the original
+    // real one plus hemsida-2kxr's 3 constructed ones) are exactly what widens the judge-decided
+    // slice this bead exists to grow.
+    expect(evalResult.totalFiles).toBe(58);
+    expect(evalResult.indefensibleExpected).toBe(35);
     expect(evalResult.indefensibleCaught).toBe(31);
-    expect(evalResult.overallRecall).toBeCloseTo(31 / 32);
+    expect(evalResult.overallRecall).toBeCloseTo(31 / 35);
     expect(evalResult.schemaRejectedIds.length).toBe(27);
     expect(evalResult.falsePositiveCount).toBe(4);
     expect(evalResult.escalate).toBe(true);

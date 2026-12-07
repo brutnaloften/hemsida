@@ -98,6 +98,23 @@ const defensible8 = [
   'val2026-sd-aterkalla-medborgarskap-i-fler-fall',
 ];
 
+// hemsida-2kxr (follow-up from hemsida-u73m): three CONSTRUCTED evidence_mismatch cases added to
+// widen the judge-decided slice beyond the single real round1 C5 example, and to spread it outside
+// the one SOU 2026:68 civil-defence cluster. Each pairs a REAL, currently-unassessed val2026 promise
+// file (src/data/2026-2030/promises/, copied verbatim as `base`) with a REAL, already-frozen decided
+// bet this fixture already ships (dokumentstatus/<id>.xml) that this repo's own earlier `grep -l` of
+// the bet's full text confirms does NOT contain the promise's specific ask (see the README's
+// "hemsida-2kxr" section for the exact absent-keyword checks) -- only the PAIRING and the `head`
+// verdict/reasoning text are constructed, to the same "evidence matched to the wrong promise" pattern
+// round1 C5 demonstrated on a real pipeline run. None of these trip a hard preflight check (not an
+// `outcome`-type promise, the bet is decided, evidence is not a lone budget-prop chapter), so all
+// three reach the billed judge like round1 C5 did.
+const hemsida2kxr_mismatch = [
+  'val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i',
+  'val2026-c-stoppa-beskattning-av-brottsoffer-som-offer-for-koppleri',
+  'val2026-kd-maxtaxa-bygglov',
+];
+
 const rows = [];
 const add = (ids, expected, categories, source) => {
   for (const id of ids) {
@@ -126,6 +143,7 @@ add(round1_c5, 'indefensible', ['evidence_mismatch'], 'round1 C5');
 add(round2, 'indefensible', ['planned_not_decided'], 'round2 C1');
 add(accepted15, 'defensible', [], 'round1 accepted');
 add(defensible8, 'defensible', [], 'never flagged (evidence-only, confirmed round 3)');
+add(hemsida2kxr_mismatch, 'indefensible', ['evidence_mismatch'], 'hemsida-2kxr (constructed)');
 
 rows.sort((a, b) => a.id.localeCompare(b.id));
 
