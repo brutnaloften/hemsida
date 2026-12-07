@@ -73,64 +73,43 @@ permissions:
   issues: write
 
 jobs:
-  process:
+  # --- gate: cheap, UNGROUPED job (hemsida-zfj0) -----------------------------------------------
+  # Does ONLY the real genuine-confirmation check, plus the existing cheap pre-filter `if:` below.
+  # No `concurrency:` block at all, so a non-confirming edit (a submitter's own typo fix, an
+  # unticking/reticking of the box that never becomes genuine, a wrong-label/closed-issue edit)
+  # never enters the shared `user-submission` concurrency group in the first place -- it is turned
+  # away here, cheaply, before it could ever queue behind (and potentially cancel) a different
+  # submitter's genuinely-pending confirmation run in `process` below.
+  #
+  # Needs a checkout + `pnpm install` of its own (same ordering as `process`'s, see the comment on
+  # its own "Checkout" step below) because `isGenuineConfirmation`, imported from
+  # `tools/lib/submission/confirm.ts`, is real repo code, not something `gate`'s `if:` expression
+  # can evaluate on its own.
+  gate:
     runs-on: ubuntu-latest
-    # ONE global group, shared with the not-yet-built submission-review.yml (hemsida-fngu.11, epic
-    # design S-5) -- both read/write the same daily-cost ledger (hidden <!-- submission-cost ... -->
-    # markers on every user-submission issue/PR), so they must never run concurrently with each
-    # other or with themselves.
-    #
-    # Job-level (not workflow-level) only NARROWS who can enter this group: the group membership
-    # test (`if:` below) now runs against this one job's trigger conditions instead of the whole
-    # workflow run, so an edit that doesn't look like a confirmation (wrong label, issue closed,
-    # sender isn't the author) never enters the group at all. It does NOT change GitHub Actions'
-    # own concurrency-queueing rule, which is the same at job level as at workflow level: within a
-    # group, at most one run is "in progress" and at most one is "pending" -- a NEWER pending run
-    # always cancels an OLDER pending run in the same group, `cancel-in-progress: false` only
-    # controls whether the newer run cancels the one *currently in progress* (it does not, here),
-    # not whether it cancels another *pending* one (it still does).
-    #
-    # Remaining race window: because the real genuine-confirmation check (`isGenuineConfirmation`)
-    # happens INSIDE the job body (the "Check genuine confirmation" step), not in this `if:` gate,
-    # any edit to any OPEN user-submission issue by its own author -- including a submitter's own
-    # typo fix, or unticking/reticking the confirmation box -- still passes the `if:` gate and
-    # enters this group, queues behind whatever is in progress, and can still silently CANCEL a
-    # DIFFERENT submitter's already-pending confirmation run with no comment or signal to either
-    # party. Moving the real confirmation check into the `if:` gate itself (so only a genuinely
-    # confirming edit ever enters the group), e.g. by splitting this into an ungrouped cheap `gate`
-    # job plus a grouped `process` job that only runs when `gate` passes, would close this window;
-    # see hemsida-zfj0 for that follow-up.
-    concurrency:
-      group: user-submission
-      cancel-in-progress: false
-    # Only a genuine confirming edit by the issue's own author (checked for real two steps below --
-    # this is just the cheap pre-filter: right label, right event shape, issue still open), or a
-    # manual workflow_dispatch (collaborators only, by GitHub's own dispatch permission rules).
+    timeout-minutes: 10
+    # Only a genuine confirming edit by the issue's own author (checked for real a few steps
+    # below -- this is just the cheap pre-filter: right label, right event shape, issue still
+    # open), or a manual workflow_dispatch (collaborators only, by GitHub's own dispatch
+    # permission rules).
     if: >
       github.event_name == 'workflow_dispatch' ||
       (github.event.action == 'edited' &&
        contains(github.event.issue.labels.*.name, 'user-submission') &&
        github.event.issue.state == 'open' &&
        github.event.sender.login == github.event.issue.user.login)
-    # ANTHROPIC_API_KEY lives on this environment, not as a repo-level secret (same as
-    # riksdag-incremental.yml's own `run` job).
-    environment: pipeline
-    timeout-minutes: 30
     outputs:
-      pr_number: ${{ steps.pr.outputs.pr_number }}
+      proceed: ${{ steps.gate.outputs.proceed }}
+      issue_number: ${{ steps.issue_number.outputs.value }}
     steps:
       - name: Checkout
         uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
         with:
           ref: main
           fetch-depth: 0
-          # persist-credentials: false (epic design S-11):
-          # the default (true) writes the checkout token to disk in .git/config as a credential
-          # helper, where it would sit in reach of the LATER "Run process-submission" step's
-          # ANTHROPIC_API_KEY -- even though that step never means to touch git, a persisted
-          # on-disk credential is reachable by anything that step runs, violating "never both
-          # secrets in reach of the same step". The git/PR token is instead supplied explicitly,
-          # only inside the one later step that actually pushes ("Open the PR"), never persisted.
+          # persist-credentials: false (epic design S-11, same reasoning as `process`'s own
+          # Checkout step below): this job never pushes or opens a PR, so there is no reason to
+          # persist a git-shaped token to disk for it at all.
           persist-credentials: false
 
       - name: Setup pnpm
@@ -151,11 +130,6 @@ jobs:
       - name: Install tools dependencies
         working-directory: tools
         run: pnpm install --frozen-lockfile
-
-      - name: Configure git identity
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
 
       # Resolves to the triggering issue's own number for the `issues: edited` event, or the
       # dispatch input for a manual re-run. Routed through env, never interpolated directly.
@@ -215,10 +189,12 @@ jobs:
           ")
           echo "genuine=$GENUINE" >> "$GITHUB_OUTPUT"
 
-      # Everything from here on is gated on this one boolean: a manual dispatch always proceeds; an
-      # `issues: edited` event only proceeds once the confirmation above is proven genuine. Not
-      # genuine -> the job exits quietly (every later step below is skipped, nothing is posted, no
-      # cost is spent) -- exactly the forged-marker / unrelated-edit case this guards against.
+      # Everything in `process` below is gated on this one boolean (via `needs.gate.outputs.proceed`
+      # at JOB level, hemsida-zfj0): a manual dispatch always proceeds; an `issues: edited` event
+      # only proceeds once the confirmation above is proven genuine. Not genuine -> `process` never
+      # even runs (its own `if:` below), so it never joins the shared `user-submission` concurrency
+      # group -- exactly the forged-marker / unrelated-edit case this guards against, and the case
+      # that used to still enter the group under the single-job design.
       - name: Determine whether to proceed
         id: gate
         env:
@@ -231,26 +207,96 @@ jobs:
             echo "proceed=false" >> "$GITHUB_OUTPUT"
           fi
 
+  # --- process: the GROUPED job (hemsida-zfj0) -------------------------------------------------
+  # Only ever runs once `gate` has already proven the edit is a genuine confirmation (or a manual
+  # dispatch) -- see its own `if:` below -- so only a genuinely-confirmed submission ever enters
+  # the shared `user-submission` concurrency group. Everything from here down is unchanged from
+  # the original single-job design, just re-hosted on a fresh runner (a new job always is); see
+  # SECURITY note 2 below for why this job still does its OWN fresh `gh issue view` rather than
+  # reusing anything `gate` already fetched.
+  process:
+    needs: gate
+    if: needs.gate.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    # ONE global group, shared with submission-review-trigger.yml's own entry points into
+    # submission-review.yml (epic design S-5) -- both read/write the same daily-cost ledger (hidden
+    # <!-- submission-cost ... --> markers on every user-submission issue/PR), so they must never
+    # run concurrently with each other or with themselves.
+    #
+    # This job only ever starts once `gate` has already proven the triggering edit is a genuine
+    # confirmation (or a manual dispatch) -- see `gate`'s own module comment above for the race
+    # window this closes relative to the old single-job design, where the real confirmation check
+    # ran INSIDE the grouped job body instead of before group entry.
+    concurrency:
+      group: user-submission
+      cancel-in-progress: false
+    # ANTHROPIC_API_KEY lives on this environment, not as a repo-level secret (same as
+    # riksdag-incremental.yml's own `run` job).
+    environment: pipeline
+    timeout-minutes: 30
+    outputs:
+      pr_number: ${{ steps.pr.outputs.pr_number }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          ref: main
+          fetch-depth: 0
+          # persist-credentials: false (epic design S-11):
+          # the default (true) writes the checkout token to disk in .git/config as a credential
+          # helper, where it would sit in reach of the LATER "Run process-submission" step's
+          # ANTHROPIC_API_KEY -- even though that step never means to touch git, a persisted
+          # on-disk credential is reachable by anything that step runs, violating "never both
+          # secrets in reach of the same step". The git/PR token is instead supplied explicitly,
+          # only inside the one later step that actually pushes ("Open the PR"), never persisted.
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            tools/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install tools dependencies
+        working-directory: tools
+        run: pnpm install --frozen-lockfile
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
       # --- Recovery cache: this run's own fetched-document cache, scoped by issue number (same
-      # shape/reasoning as riksdag-review.yml's own per-PR recovery cache).
+      # shape/reasoning as riksdag-review.yml's own per-PR recovery cache). The issue number itself
+      # comes from `gate`'s own output (hemsida-zfj0): this job has no "Determine issue number"
+      # step of its own -- `gate` already ran it, and this job only ever starts once `gate` has
+      # already proven the edit genuine (job-level `if:` above), so there is nothing left to
+      # re-derive here.
       - name: Restore recovery cache
-        if: steps.gate.outputs.proceed == 'true'
         uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: |
             tools/out/riksdag-text
             tools/out/submission-cache
             tools/out/submission-review-cache
-          key: submission-process-${{ steps.issue_number.outputs.value }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: submission-process-${{ needs.gate.outputs.issue_number }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            submission-process-${{ steps.issue_number.outputs.value }}-
+            submission-process-${{ needs.gate.outputs.issue_number }}-
 
       # Cap resolution order: dispatch input (manual override) > vars.SUBMISSION_MAX_COST_USD (the
       # repo's standing default) > 2 (hardcoded fallback, epic design S-5/decision hemsida-fngu.2
       # Q3). Same resolver as riksdag-incremental.yml's own "Resolve cost cap" step.
       - name: Resolve per-submission cost cap
         id: cost
-        if: steps.gate.outputs.proceed == 'true'
         env:
           DISPATCH_MAX_COST_USD: ${{ inputs.max_cost_usd }}
           REPO_MAX_COST_USD: ${{ vars.SUBMISSION_MAX_COST_USD }}
@@ -270,7 +316,6 @@ jobs:
       # per-submission cap via dispatch) -- just vars.SUBMISSION_DAILY_MAX_COST_USD > 10.
       - name: Resolve daily cost cap
         id: daily_cost
-        if: steps.gate.outputs.proceed == 'true'
         env:
           REPO_DAILY_MAX_COST_USD: ${{ vars.SUBMISSION_DAILY_MAX_COST_USD }}
         run: |
@@ -291,11 +336,10 @@ jobs:
       # this step never needs RIKSDAG_PR_TOKEN.
       - name: Fetch recent submission activity and the current issue body
         id: fetch
-        if: steps.gate.outputs.proceed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
         run: |
           set -euo pipefail
           # A generous 48h lookback (search is date-granular, not time-granular) -- the EXACT 24h
@@ -317,7 +361,6 @@ jobs:
 
       - name: Check the ledger
         id: ledger
-        if: steps.gate.outputs.proceed == 'true'
         env:
           PER_SUBMISSION_CAP_USD: ${{ steps.cost.outputs.max_cost_usd }}
           DAILY_CAP_USD: ${{ steps.daily_cost.outputs.daily_max_cost_usd }}
@@ -357,10 +400,10 @@ jobs:
       # Refuse: daily budget exhausted. No model spend (the "Run process-submission" step below is
       # itself gated to never run when this is true).
       - name: Post daily-budget-exceeded comment
-        if: steps.gate.outputs.proceed == 'true' && steps.ledger.outputs.budget_exceeded == 'true'
+        if: steps.ledger.outputs.budget_exceeded == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
         run: |
           gh issue comment "$ISSUE_NUMBER" --body \
             "Dagens budget för inskick är slut. Försök igen i morgon."
@@ -368,10 +411,10 @@ jobs:
       # Refuse: this exact submission (by its submission-key) was already rejected within the last
       # 90 days (epic design S-9). No model spend.
       - name: Post resubmission-blocked comment
-        if: steps.gate.outputs.proceed == 'true' && steps.ledger.outputs.budget_exceeded != 'true' && steps.ledger.outputs.rejection_number != ''
+        if: steps.ledger.outputs.budget_exceeded != 'true' && steps.ledger.outputs.rejection_number != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
           REJECTION_NUMBER: ${{ steps.ledger.outputs.rejection_number }}
           GH_REPO: ${{ github.repository }}
         run: |
@@ -385,11 +428,11 @@ jobs:
       # no reason. `RIKSDAG_PR_TOKEN` here is read-only (`gh pr list`), never a push credential.
       - name: Check for an existing branch/PR
         id: existing
-        if: steps.gate.outputs.proceed == 'true' && steps.ledger.outputs.budget_exceeded != 'true' && steps.ledger.outputs.rejection_number == ''
+        if: steps.ledger.outputs.budget_exceeded != 'true' && steps.ledger.outputs.rejection_number == ''
         env:
           GH_TOKEN: ${{ secrets.RIKSDAG_PR_TOKEN || github.token }}
           GH_REPO: ${{ github.repository }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
         run: |
           set -euo pipefail
           BRANCH="data/user-submission-$ISSUE_NUMBER"
@@ -412,7 +455,7 @@ jobs:
         if: steps.existing.outcome == 'success' && steps.existing.outputs.count != '0'
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
           BRANCH: ${{ steps.existing.outputs.branch }}
         run: |
           gh issue comment "$ISSUE_NUMBER" --body \
@@ -427,7 +470,7 @@ jobs:
         if: steps.existing.outcome == 'success' && steps.existing.outputs.count == '0'
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
         run: |
           set -euo pipefail
           gh issue view "$ISSUE_NUMBER" --json number,title,body,author,labels,state > /tmp/issue-raw.json
@@ -493,7 +536,7 @@ jobs:
           # post-checkout, which shells out to the `bd` binary -- not installed in this CI runner.
           # Same fix every other workflow that creates a branch this way already applies.
           HUSKY: "0"
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
           BRANCH: ${{ steps.existing.outputs.branch }}
           PROMISE_ID: ${{ steps.outcome.outputs.promise_id }}
         run: |
@@ -545,7 +588,7 @@ jobs:
         if: steps.pr.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
           PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
           GH_REPO: ${{ github.repository }}
           AUTO_MERGE: ${{ vars.SUBMISSION_AUTO_MERGE }}
@@ -569,14 +612,14 @@ jobs:
         if: steps.run_process.outcome == 'success' && steps.outcome.outputs.action != 'open_pr'
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
         run: gh issue comment "$ISSUE_NUMBER" --body-file /tmp/comment.md
 
       - name: Close and label a rejected submission
         if: steps.outcome.outputs.action == 'reject'
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
         run: |
           gh label create submission-rejected --color B60205 --force || true
           gh issue edit "$ISSUE_NUMBER" --add-label submission-rejected
@@ -586,7 +629,7 @@ jobs:
         if: steps.outcome.outputs.action == 'budget_exceeded'
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
         run: |
           gh label create needs-human-review --color B60205 --force || true
           gh issue edit "$ISSUE_NUMBER" --add-label needs-human-review
@@ -598,7 +641,7 @@ jobs:
         if: steps.outcome.outputs.action == 'error'
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
         run: |
           gh label create needs-human-review --color B60205 --force || true
           gh issue edit "$ISSUE_NUMBER" --add-label needs-human-review
@@ -608,10 +651,10 @@ jobs:
       # comment above via "Post the rendered comment") gets a generic Swedish apology and the same
       # label, so a human always sees it.
       - name: Comment and label on an unexpected failure
-        if: failure() && steps.gate.outputs.proceed == 'true'
+        if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ steps.issue_number.outputs.value }}
+          ISSUE_NUMBER: ${{ needs.gate.outputs.issue_number }}
         run: |
           gh label create needs-human-review --color B60205 --force || true
           gh issue comment "$ISSUE_NUMBER" --body \
@@ -619,14 +662,14 @@ jobs:
           gh issue edit "$ISSUE_NUMBER" --add-label needs-human-review || true
 
       - name: Save recovery cache
-        if: always() && steps.gate.outputs.proceed == 'true'
+        if: always()
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: |
             tools/out/riksdag-text
             tools/out/submission-cache
             tools/out/submission-review-cache
-          key: submission-process-${{ steps.issue_number.outputs.value }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: submission-process-${{ needs.gate.outputs.issue_number }}-${{ github.run_id }}-${{ github.run_attempt }}
 
   # Hands off to the independent review workflow (hemsida-fngu.11) -- only when THIS run actually
   # opened a PR. A separate job, not a step appended to `process` above, so its own concurrency
