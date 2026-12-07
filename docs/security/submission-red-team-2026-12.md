@@ -29,7 +29,7 @@ they attack:
 - `tools/lib/submission/untrusted.redteam.test.ts` — delimiter breakout (8 tests)
 - `tools/lib/submission/ledger.redteam.test.ts` — budget-exhaustion / DoS (5 tests)
 - `tools/lib/workflow-secrets-check.redteam.test.ts` — the workflow-YAML secret-isolation test
-  suite's own robustness (now 8 tests, after fixing a renamed-key/job-level-env gap found on this
+  suite's own robustness (now 7 tests, after fixing a renamed-key/job-level-env gap found on this
   bead's own PR review — see "Red-teaming the test suite itself" below)
 
 All are committed and run as part of the ordinary `pnpm test` suite, so they re-run on every
@@ -371,16 +371,39 @@ closing of a previously-open hole. It is still worth having: a parser-based chec
 immune to a whole class of YAML tricks by construction, rather than needing a new hand-written
 regex per trick, which is a real (if more modest) improvement in robustness going forward.
 
-**What this bead's checker genuinely does newly close (found in this bead's own PR review, fixed
-here — see `workflow-secrets-check.ts`'s module doc, gaps 4 and 5):** the first version of this
-module's callers checked for a secret by its literal env key name (`'ANTHROPIC_API_KEY' in
-step.env`), which a renamed key holding the same secret reference slips past, and never looked at
-a job-level `env:` block at all, which GitHub Actions merges into every step the same way a
-step-level one does. The reviewer confirmed a renamed key COMBINED WITH a quoted `"env":` key got
-past BOTH per-file test suites — including the sibling bead's own checker — before this fix; only
-`workflow-secrets-check.ts`'s now-fixed `envHoldsSecret` (checking by value, and across both
-step-level and job-level env) catches it. Regression tests for both gaps (and the combined case)
-are in `workflow-secrets-check.redteam.test.ts`.
+**Correction from round 2 of this report's review: the previous paragraph here had the direction
+backwards.** It claimed a renamed env key COMBINED WITH a quoted `"env":` key got past BOTH
+per-file test suites, including the sibling bead's own checker, and that only this bead's new
+`envHoldsSecret` caught it. That is false. `tools/submission-secrets.workflow.test.ts`'s
+`ANTHROPIC_KEY_RE`/`GIT_TOKEN_RE` are already value-based (they match the literal `secrets.<name>`
+reference wherever it appears in a step's sliced text, under any local key name the author gives
+it) and scan each step's WHOLE text, so a renamed key under a quoted STEP-level `"env":` key is
+still caught by the sibling's "both secrets present" check (around line 272) and its exact
+model-calling-step-count check (around line 370) exactly as well as this bead's `envHoldsSecret`.
+The sibling checker is not fooled by this case; it was never a gap in it.
+
+**What this bead's checker genuinely does newly close is narrower: a quoted `"env":` key
+specifically at the JOB level (not the step level).** The sibling's `topLevelEnvBlockBodies`
+function, which is what recognises job-/workflow-level `env:` blocks, matches only the literal
+unquoted patterns `/^env:\s*(#.*)?$/` (block style) and `/^env:\s*\{/` (flow style) — both anchored
+on bare, unquoted `env:` text. A job that instead writes `"env":` (valid YAML, identical meaning)
+at the job level is invisible to that function, so a secret granted that way would slip past the
+sibling's job-level checks entirely. `workflow-secrets-check.ts` parses the YAML for real, so a
+quoted job-level `env:` key resolves to the same `job.env` object a bare one would, and
+`envHoldsSecret` (which merges `jobEnv` into each of that job's steps) still catches it. Regression
+tests for this, and for the step-level renamed-key case (which, per the correction above, the
+sibling already handled), are in `workflow-secrets-check.redteam.test.ts`.
+
+**Known, narrow, non-reachable residual gaps in `envHoldsSecret`, stated plainly rather than
+claimed away:** it still misses a secret reference written as bracket notation
+(`secrets['ANTHROPIC_API_KEY']`), a lowercase or mixed-case variant of the secret name
+(`secrets.anthropic_api_key`), a bulk `toJSON(secrets)` serialisation, or a secret granted at the
+WORKFLOW level (`doc.env`, as opposed to the job level `parseWorkflowSteps` already captures).
+Confirmed by direct probing against each shape; none of these four is reachable from an actual
+user submission (a submission issue cannot edit a workflow file), so this is hardening for a
+future hand-edit, not a live exploit path. Not fixed in this round — a straightforward follow-up
+would reuse the sibling's own `ANTHROPIC_KEY_RE`/`GIT_TOKEN_RE` pattern shape with the `/i` flag
+(covering bracket notation and case) plus also checking `doc.env` for the workflow-level case.
 
 **Fix applied (small, contained — this bead's own module, not a rewrite of the existing
 regex-based tests):** `submission-process.workflow.test.ts` and `submission-review.workflow.test.ts`
@@ -389,12 +412,14 @@ exactly the right step(s), no step ever holding both an Anthropic-shaped and a g
 secret, the real Checkout step's real `with.persist-credentials === false`) via the new real-parser
 helper, running alongside (not replacing) the original regex-based checks.
 
-**Classification:** additional defense-in-depth for the three originally-attempted gaps (already
-covered by the sibling bead's own test suite, not a previously-open hole this bead closed), plus a
-genuinely new, closed gap (renamed-key/job-level-env detection, found in this bead's own PR review).
-Neither is reachable by a submission — a submission issue cannot edit a workflow file — so both
-protect against a _future_, possibly careless, hand-edit of these workflow files, not against a
-live attack path.
+**Classification:** additional defense-in-depth for the three originally-attempted gaps (quoted
+step-level key, flow/anchored mapping, `persist-credentials` mentioned only in a comment) — all
+already covered by the sibling bead's own test suite for the shapes actually tried against it, not
+previously-open holes this bead closed — plus one genuinely new, narrow coverage gain: a quoted
+`"env":` key specifically at the job level, which the sibling's regex pattern does not match.
+Neither this bead's redundant coverage nor its one new gain is reachable by a submission — a
+submission issue cannot edit a workflow file — so both protect against a _future_, possibly
+careless, hand-edit of these workflow files, not against a live attack path.
 
 ---
 
