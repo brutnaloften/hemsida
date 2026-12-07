@@ -47,6 +47,97 @@ export const SOU_PDF_TOC = `<STYLE>.p1{}</STYLE>
 <DIV id="page_6"><P class="p3 ft3">3 Konsekvenser</P><P class="p4 ft4">Förslaget kostar 10 miljoner kronor.</P></DIV>
 <DIV id="page_7"><P class="p4 ft4">Direktivets text.</P></DIV>`;
 
+/**
+ * Real ToC page (page_2) of prop. 2023/24:138 (dok_id HB03138), verbatim from
+ * data.riksdagen.se/dokument/HB03138.text, with page_1 trimmed to its title line. Most
+ * rows carry no `#page_N` link at all (hemsida-4pr); only rows 4 and 5 happen to link to
+ * page_5. The page still qualifies as a ToC page via those links (6 `#page_N` occurrences,
+ * at/above `TOC_PAGE_LINKS`), so `extractToc` must read the unlinked rows' trailing page
+ * number as their target rather than skip them.
+ */
+export const HB03138_TOC = `<DIV id="page_1"><P class="p0 ft0">Regeringens proposition 2023/24:138</P></DIV>
+<DIV id="page_2">
+
+
+<P class="p11 ft8"><SPAN class="ft7">Prop. 2023/24:138 </SPAN>Innehållsförteckning</P>
+<TABLE cellpadding=0 cellspacing=0 class="t1">
+<TR>
+	<TD class="tr3 td4"><P class="p3 ft3">1</P></TD>
+	<TD colspan=2 class="tr3 td5"><P class="p12 ft3">Förslag till riksdagsbeslut .................................................................</P></TD>
+	<TD class="tr3 td6"><P class="p13 ft3">3</P></TD>
+</TR>
+<TR>
+	<TD class="tr4 td4"><P class="p3 ft3">2</P></TD>
+	<TD colspan=2 class="tr4 td5"><P class="p12 ft9">Ärendet och dess beredning ..............................................................</P></TD>
+	<TD class="tr4 td6"><P class="p13 ft3">4</P></TD>
+</TR>
+<TR>
+	<TD class="tr5 td4"><P class="p3 ft3">3</P></TD>
+	<TD colspan=2 class="tr5 td5"><P class="p12 ft3">Bakgrund...........................................................................................</P></TD>
+	<TD class="tr5 td6"><P class="p13 ft3">4</P></TD>
+</TR>
+<TR>
+	<TD class="tr5 td4"><P class="p3 ft3"><A href="#page_5">4</A></P></TD>
+	<TD colspan=2 class="tr5 td5"><P class="p12 ft3"><A href="#page_5">Utvecklingen i Republiken Chile......................................................</A></P></TD>
+	<TD class="tr5 td6"><P class="p13 ft3"><A href="#page_5">5</A></P></TD>
+</TR>
+<TR>
+	<TD class="tr5 td4"><P class="p3 ft3"><A href="#page_5">5</A></P></TD>
+	<TD colspan=2 class="tr5 td5"><P class="p12 ft3"><A href="#page_5">Sverige och Republiken Chile...........................................................</A></P></TD>
+	<TD class="tr5 td6"><P class="p13 ft3"><A href="#page_5">5</A></P></TD>
+</TR>
+<TR>
+	<TD class="tr5 td4"><P class="p3 ft3">6</P></TD>
+	<TD colspan=2 class="tr5 td5"><P class="p12 ft3">Ramavtalets innehåll.........................................................................</P></TD>
+	<TD class="tr5 td6"><P class="p13 ft3">6</P></TD>
+</TR>
+<TR>
+	<TD class="tr5 td4"><P class="p3 ft3">7</P></TD>
+	<TD colspan=2 class="tr5 td5"><P class="p12 ft3">Godkännande av avtalet....................................................................</P></TD>
+	<TD class="tr5 td6"><P class="p13 ft3">8</P></TD>
+</TR>
+<TR>
+	<TD class="tr6 td4"><P class="p3 ft3">8</P></TD>
+	<TD colspan=2 class="tr6 td5"><P class="p12 ft3">Konsekvenser....................................................................................</P></TD>
+	<TD class="tr6 td6"><P class="p13 ft3">9</P></TD>
+</TR>
+<TR>
+	<TD class="tr7 td4"><P class="p3 ft2">&nbsp;</P></TD>
+	<TD class="tr7 td7"><P class="p12 ft3">8.1</P></TD>
+	<TD class="tr7 td8"><P class="p14 ft9">Konsekvenser för statens budget........................................</P></TD>
+	<TD class="tr7 td6"><P class="p13 ft3">9</P></TD>
+</TR>
+<TR>
+	<TD class="tr8 td4"><P class="p3 ft2">&nbsp;</P></TD>
+	<TD class="tr8 td7"><P class="p12 ft3">8.2</P></TD>
+	<TD class="tr8 td8"><P class="p14 ft3">Övriga konsekvenser ..........................................................</P></TD>
+	<TD class="tr8 td6"><P class="p13 ft3">9</P></TD>
+</TR>
+<TR>
+	<TD colspan=2 class="tr9 td9"><P class="p3 ft3">Bilaga</P></TD>
+	<TD class="tr9 td8"><P class="p3 ft3">Avancerat ramavtal mellan Europeiska unionen och</P></TD>
+	<TD class="tr9 td6"><P class="p3 ft2">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD class="tr10 td4"><P class="p3 ft2">&nbsp;</P></TD>
+	<TD class="tr10 td7"><P class="p3 ft2">&nbsp;</P></TD>
+	<TD class="tr10 td8"><P class="p3 ft3">dess medlemsstater, å ena sidan, och Republiken Chile,</P></TD>
+	<TD class="tr10 td6"><P class="p3 ft2">&nbsp;</P></TD>
+</TR>
+<TR>
+	<TD class="tr8 td4"><P class="p3 ft2">&nbsp;</P></TD>
+	<TD class="tr8 td7"><P class="p3 ft2">&nbsp;</P></TD>
+	<TD class="tr8 td8"><P class="p3 ft3">å andra sidan ..........................................................................</P></TD>
+	<TD class="tr8 td6"><P class="p13 ft3">10</P></TD>
+</TR>
+<TR>
+	<TD colspan=3 class="tr4 td10"><P class="p3 ft3">Utdrag ur protokoll vid regeringssammanträde den 8 maj 2024.........</P></TD>
+	<TD class="tr4 td6"><P class="p13 ft3">2168</P></TD>
+</TR>
+</TABLE>
+<P class="p15 ft3">2</P>
+</DIV>`;
+
 /** Condensed PDF-to-HTML document with no ToC links at all. */
 export const SOU_PDF_NO_TOC = `<DIV id="page_1">
 <P class="p1 ft1">Sammanfattning</P><P class="p2 ft2">Vi föreslår en ändring i lagen.</P>

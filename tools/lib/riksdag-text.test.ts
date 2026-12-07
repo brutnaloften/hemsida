@@ -10,7 +10,12 @@ import {
   parseRiksdagText,
   trailingParties,
 } from './riksdag-text.ts';
-import { HD01SOU1_TEXT, SOU_PDF_NO_TOC, SOU_PDF_TOC } from './riksdag-text.fixtures.ts';
+import {
+  HB03138_TOC,
+  HD01SOU1_TEXT,
+  SOU_PDF_NO_TOC,
+  SOU_PDF_TOC,
+} from './riksdag-text.fixtures.ts';
 
 describe('decodeEntities', () => {
   it('decodes numeric, hex and named entities', () => {
@@ -322,6 +327,37 @@ describe('PDF-to-HTML sections (SOU, Ds, prop)', () => {
     expect(sec('Uppdraget beskrivs')).toBe('2 Utredningens uppdrag och arbete');
     expect(sec('Förslaget kostar')).toBe('3 Konsekvenser');
     expect(sec('Direktivets')).toBe('Bilaga 1 Direktiv');
+  });
+
+  it('reads unlinked ToC rows (trailing page number as target), real prop HB03138', () => {
+    // Most rows of this real ToC page carry no #page_N link at all; only two (rows
+    // "4" and "5") happen to link to page_5, which is enough for the page to be
+    // recognised as a ToC page in the first place (hemsida-4pr).
+    expect(extractToc(HB03138_TOC)).toEqual([
+      { number: '1', title: 'Förslag till riksdagsbeslut', page: 3 },
+      { number: '2', title: 'Ärendet och dess beredning', page: 4 },
+      { number: '3', title: 'Bakgrund', page: 4 },
+      { number: '4', title: 'Utvecklingen i Republiken Chile', page: 5 },
+      { number: '5', title: 'Sverige och Republiken Chile', page: 5 },
+      { number: '6', title: 'Ramavtalets innehåll', page: 6 },
+      { number: '7', title: 'Godkännande av avtalet', page: 8 },
+      { number: '8', title: 'Konsekvenser', page: 9 },
+      {
+        number: null,
+        title: 'Utdrag ur protokoll vid regeringssammanträde den 8 maj',
+        page: 2168,
+      },
+    ]);
+  });
+
+  it('still reads a fully-linked ToC unchanged (regression for hemsida-4pr)', () => {
+    expect(extractToc(SOU_PDF_TOC)).toEqual([
+      { number: null, title: 'Sammanfattning', page: 3 },
+      { number: '1', title: 'Författningsförslag', page: 4 },
+      { number: '2', title: 'Utredningens uppdrag och arbete', page: 5 },
+      { number: '3', title: 'Konsekvenser', page: 6 },
+      { number: null, title: 'Bilaga 1 Direktiv', page: 7 },
+    ]);
   });
 
   it('falls back to numbered and known headings without a ToC', () => {

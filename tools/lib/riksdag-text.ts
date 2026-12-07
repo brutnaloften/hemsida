@@ -152,9 +152,8 @@ export function extractToc(raw: string): TocEntry[] {
   const html = toHtml(raw);
   const { pages, spans } = tocSpans(html);
   if (pages.size === 0) return [];
-  // Rows: table rows, or anchored paragraphs outside tables.
-  const rowRe =
-    /<tr[\s>][\s\S]*?<\/tr>|<p[\s>](?:(?!<\/p>)[\s\S])*?href="#page_\d+"[\s\S]*?<\/p>/gi;
+  // Rows: table rows, or paragraphs outside tables (linked or not).
+  const rowRe = /<tr[\s>][\s\S]*?<\/tr>|<p[\s>](?:(?!<\/p>)[\s\S])*?<\/p>/gi;
   const entries: TocEntry[] = [];
   let lastTarget = -1;
   let lastWasTop = false;
@@ -162,17 +161,33 @@ export function extractToc(raw: string): TocEntry[] {
     const row = r[0];
     if (!spans.some(([a, b]) => r!.index >= a && r!.index < b)) continue;
     const target = /href="#page_(\d+)"/i.exec(row);
-    if (!target) {
-      lastWasTop = false;
-      continue;
-    }
-    const page = Number(target[1]);
     const cells =
       row.startsWith('<TR') || row.startsWith('<tr')
         ? [...row.matchAll(/<t[dh][\s>][\s\S]*?<\/t[dh]>/gi)].map((c) => plain(c[0]))
         : [plain(row)];
-    const nonEmpty = cells.filter((c) => c !== '');
-    if (nonEmpty.length === 0) continue;
+    let nonEmpty = cells.filter((c) => c !== '');
+    if (nonEmpty.length === 0) {
+      lastWasTop = false;
+      continue;
+    }
+    let page: number;
+    if (target) {
+      page = Number(target[1]);
+    } else {
+      // No #page_N anchor: the trailing cell is the row's page number, as plain text
+      // ("1 Förslag till riksdagsbeslut ... 3"). Without one there is no target at all.
+      const last = nonEmpty[nonEmpty.length - 1]!;
+      if (!/^\d{1,4}$/.test(last)) {
+        lastWasTop = false;
+        continue;
+      }
+      page = Number(last);
+      nonEmpty = nonEmpty.slice(0, -1);
+      if (nonEmpty.length === 0) {
+        lastWasTop = false;
+        continue;
+      }
+    }
     let number: string | null = null;
     let rest = nonEmpty;
     if (/^\d{1,2}$/.test(nonEmpty[0]!) && nonEmpty.length > 1) {
