@@ -285,13 +285,26 @@ describe('submission-process.yml', () => {
     expect(triggerJob).toContain("needs.process.outputs.pr_number != ''");
     expect(triggerJob).toContain('uses: ./.github/workflows/submission-review.yml');
     expect(triggerJob).toContain('pr_number: ${{ needs.process.outputs.pr_number }}');
-    // hemsida-fngu.11's real implementation needs ANTHROPIC_API_KEY/RIKSDAG_PR_TOKEN inside
-    // submission-review.yml -- a reusable workflow call gets NO secrets at all unless the caller
-    // passes them (same pattern riksdag-incremental.yml uses for its own riksdag-review.yml
-    // call). This does not violate step-level least-privilege (epic design S-11):
+    // Explicit secrets, never `secrets: inherit` (review on hemsida-nfdp, blocking finding #2):
+    // a reusable workflow call gets NO secrets at all unless the caller passes them, and naming
+    // exactly the two secrets submission-review.yml's own `workflow_call.secrets:` declares
+    // (ANTHROPIC_API_KEY, RIKSDAG_PR_TOKEN) means a future repoint of this `uses:` to an
+    // unreviewed workflow can never silently inherit every secret in the repo --
+    // `tools/submission-secrets.workflow.test.ts` bans `secrets: inherit` outright across this
+    // trio. This does not violate step-level least-privilege (epic design S-11):
     // submission-review.yml itself still grants each secret only to the specific steps that need
-    // it, never at job level.
-    expect(triggerJob).toMatch(/secrets:\s*inherit/);
+    // it, never at job level. The job does NOT declare `environment: pipeline` itself (review
+    // round 3, blocking finding #1): GitHub rejects `environment:` on a job whose body is only a
+    // reusable-workflow call (`uses:`/`with:`/`secrets:`), and the CALLED workflow's own `review`
+    // job already declares that environment and reads the environment-scoped
+    // `ANTHROPIC_API_KEY` there when it runs -- the caller doesn't need it to pass the value
+    // through.
+    expect(triggerJob).not.toMatch(/secrets:\s*inherit/);
+    expect(triggerJob).not.toMatch(/^\s*environment:/m);
+    expect(triggerJob).toMatch(
+      /secrets:\s*\n\s*ANTHROPIC_API_KEY:\s*\$\{\{\s*secrets\.ANTHROPIC_API_KEY\s*\}\}/,
+    );
+    expect(triggerJob).toMatch(/RIKSDAG_PR_TOKEN:\s*\$\{\{\s*secrets\.RIKSDAG_PR_TOKEN\s*\}\}/);
   });
 
   it('checkout does not persist credentials, and the push step supplies its own token explicitly and masks the derived auth header', () => {

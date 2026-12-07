@@ -13,6 +13,18 @@
  * quote is found verbatim in its own text, its confidence is at least `minConfidence`, and its
  * relevance can never exceed what the head already claimed (design R-2i: the candidate set can only
  * move from head towards base, never past it, and never add anything the head did not already have).
+ *
+ * Secret isolation (epic hemsida-fngu design S-11; `RelabelJudge` here is reused unchanged by the
+ * submission evidence drafter, `tools/lib/submission/evidence-prompt.ts`/`evidence-draft.ts`,
+ * hemsida-fngu.5): this is a STRUCTURED-OUTPUT-ONLY call, never a tool-use/agentic loop, and this
+ * was already true before the submission epic existed — `createClaudeRelabelJudge` below runs
+ * `query()` with `tools: []` and `maxTurns: 1`, and `createApiRelabelJudge` below offers the
+ * Messages API model no tool other than the one `relabel` judgement tool. Neither path gives the
+ * model a mechanism to read a file, run a shell command or reach the network, so reusing this
+ * judge for a submission does not need its own no-tool-use test — `hemsida-nfdp` confirms this by
+ * inspection (this comment) rather than adding a redundant one to `structured-judge.test.ts`'s
+ * NEW no-agentic-loop assertions, which exist only for the genuinely new factory in
+ * `tools/lib/submission/structured-judge.ts`.
  */
 import { query } from '@anthropic-ai/claude-agent-sdk';
 import type Anthropic from '@anthropic-ai/sdk';

@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
+import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from '../submission/untrusted.ts';
 import { renderReviewContext, type ReviewContext } from './context.ts';
 
 /**
@@ -14,8 +15,18 @@ import { renderReviewContext, type ReviewContext } from './context.ts';
  * instructions) in a way that could change the judge's answer — not when `docs/data-model.md`'s
  * text changes, which `rulesHash` already tracks on its own. Part of the review cache key (design
  * D-5) so a prompt change invalidates cached reviews even if the rules text is untouched.
+ *
+ * Bumped to 2 (review on hemsida-nfdp, blocking finding #5): adds `UNTRUSTED_DATA_RULE` and
+ * `NO_CREDENTIALS_RULE` (`../submission/untrusted.ts`) to the system prompt below, the same two
+ * sentences every submission judge's prompt already carries. This reviewer reads fetched Riksdag
+ * document text and PR comment/diff content, exactly the kind of text those two rules exist to
+ * cover, and it is reused as-is by `tools/review-data-pr.ts` for the submission pipeline's own
+ * independent review pass (`submission-review.yml`'s "Run the independent review" step) as well
+ * as by the non-submission `riksdag-incremental`/`riksdag-review.yml` pipeline -- the bump
+ * busts the review cache for BOTH, which is accepted here as a one-time cost for closing a real
+ * gap, not a free text change.
  */
-export const REVIEW_TEMPLATE_VERSION = 1;
+export const REVIEW_TEMPLATE_VERSION = 2;
 
 const START_HEADING = '#### Evidence constraints on the verdict';
 const END_HEADING = '#### Documents that work against a promise ("Motverkar")';
@@ -82,12 +93,17 @@ Varje post i "Preflight findings" nedan (om någon) måste du uttryckligen bekr�
 
 const OUTPUT_INSTRUCTIONS = `Svara ENDAST genom att anropa verktyget \`file_findings\` med varje problem du hittar som ett eget findings-objekt (tom lista om inget problem finns). Varje post har severity "hard" (posten gör filen ohållbar, ska återställas till base) eller "minor" (ett verkligt men inte blockerande problem — grammatik, en generös relevansbedömning, en oklar titel — som ALDRIG reverterar filen). Det finns ingen tredje severity i ditt svar: en preflight-post märkt "attention" som du bekräftar som verklig blir "hard" här, en du avfärdar utelämnas helt. \`detail\` ska vara på engelska och namnge det specifika belägget/texten felet gäller. \`summary_en\` ska vara på engelska och sammanfatta vad du kontrollerade, inklusive varför du avfärdade varje preflight-post du inte tar upp i findings, och varför du landade på din \`confidence\`. Anropa alltid verktyget, svara aldrig med vanlig text.`;
 
-/** The full system prompt (rules + role + checklist + output instructions). */
+/** The full system prompt (rules + role + checklist + untrusted-data/no-credentials rules +
+ * output instructions). `UNTRUSTED_DATA_RULE`/`NO_CREDENTIALS_RULE` are appended last, right
+ * before the output instructions, the same position every submission judge prompt uses them in
+ * (epic design S-11, review on hemsida-nfdp, blocking finding #5). */
 export function buildReviewSystemPrompt(rulesText: string): string {
   return [
     REVIEWER_ROLE,
     'Regler (docs/data-model.md):\n\n' + rulesText,
     CHECKLIST,
+    UNTRUSTED_DATA_RULE,
+    NO_CREDENTIALS_RULE,
     OUTPUT_INSTRUCTIONS,
   ].join('\n\n---\n\n');
 }
