@@ -206,6 +206,10 @@ A comment trigger re-runs `tools/process-submission.ts --revise` first (threadin
 into the **drafter only**, never the reviewer — same untrusted-data handling as fetched document
 text), commits any resulting change, then runs the independent review pass again on the new head.
 
+Both the comment trigger and a manual re-review go through `submission-review-trigger.yml`, a
+small wrapper workflow that owns the `issue_comment`/`workflow_dispatch` entry points and then
+calls `submission-review.yml` (which declares only `workflow_call`) via `uses:`.
+
 ### Cost controls
 
 Two independent caps, both checked **before** any model-calling step:
@@ -317,8 +321,11 @@ A human (or a session acting on this doc) reading an escalated `user-submission`
 3. **Decide:** merge by hand (`gh pr merge <n> --squash --delete-branch`) if the comment's own
    findings show everything is in fact fine and only shadow mode (not a real problem) caused the
    "would have merged" wording; ask for a fresh review pass
-   (`gh workflow run submission-review.yml -f pr_number=<n>`) if something was fixed since; or
-   close the PR/issue if the submission genuinely cannot be defended. Never hand-edit a flagged
+   (`gh workflow run submission-review-trigger.yml -f pr_number=<n>`, optionally also
+   `-f max_cost_usd=<usd>` to override the per-run budget) if something was fixed since —
+   `submission-review.yml` itself has no `workflow_dispatch` trigger, only `workflow_call`, so it
+   cannot be dispatched directly; or close the PR/issue if the submission genuinely cannot be
+   defended. Never hand-edit a flagged
    file to make it pass — that is the same "polishing" `AGENTS.md`'s data-change rules already
    forbid for the riksdag-incremental pipeline; a submission that can't be defended should be
    rejected, not patched.

@@ -22,14 +22,18 @@ name: Submission review trigger
 # security boundary (PR open/not-a-fork/base-main/head-branch-shape) still lives inside
 # `submission-review.yml`'s own "Validate the PR" step, run again there for defense in depth.
 #
-# Event-context propagation (hemsida-4bjn; VERIFY live, not just by this comment's say-so):
-# GitHub Actions propagates the ORIGINATING event's own `github.event_name`/`github.event.issue.*`/
-# `github.event.comment.*` through a `workflow_call` invocation unchanged, so
-# `submission-review.yml`'s own job `if:`/`concurrency:`/step conditions that key on
-# `github.event_name == 'issue_comment'`/`'workflow_dispatch'` see THIS file's real triggering
-# event, exactly as if `submission-review.yml` had been triggered directly. `pr_number` is still
-# passed as an explicit input below rather than relying on that propagation for the one piece of
-# data that actually needs validating.
+# Event-context propagation (hemsida-4bjn): GitHub Actions propagates the ORIGINATING event's own
+# `github.event_name`/`github.event.issue.*`/`github.event.comment.*` through a `workflow_call`
+# invocation unchanged (per GitHub's documented behaviour), so `submission-review.yml`'s own job
+# `if:`/`concurrency:`/step conditions that key on `github.event_name == 'issue_comment'`/
+# `'workflow_dispatch'` should see THIS file's real triggering event, exactly as if
+# `submission-review.yml` had been triggered directly. This has NOT been confirmed by an actual
+# live comment-triggered dispatch: the live-dispatch check done for this split used a `push`
+# trigger with `called` forced to `true`, which never exercised this `called: false`/
+# `issue_comment` routing path. The first real comment-triggered run after this merges should be
+# checked to confirm the propagation holds in practice. `pr_number` is still passed as an explicit
+# input below rather than relying on that propagation for the one piece of data that actually
+# needs validating.
 on:
   issue_comment:
     types: [created]

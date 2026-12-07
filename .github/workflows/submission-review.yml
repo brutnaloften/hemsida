@@ -26,9 +26,14 @@ name: Submission review
 #       GitHub Actions propagates the ORIGINATING event's own context (`github.event_name`,
 #       `github.event.issue.*`, `github.event.comment.*`) through a `workflow_call` invocation
 #       unchanged, so this job's own `if:`/`concurrency:`/step conditions below that key on
-#       `github.event_name == 'issue_comment'`/`'workflow_dispatch'` still see the WRAPPER's real
-#       triggering event, exactly as if this file had been triggered directly (confirmed via a
-#       real dispatch, not just by this comment's say-so). Decision hemsida-fngu.2 Q2's FINAL
+#       `github.event_name == 'issue_comment'`/`'workflow_dispatch'` should still see the
+#       WRAPPER's real triggering event, exactly as if this file had been triggered directly. This
+#       relies on DOCUMENTED GitHub Actions behaviour (event context propagating unchanged through
+#       a `workflow_call` invocation), not on an actual live test of this specific routing path:
+#       the live-dispatch check done for this split used a `push` trigger with `called` forced to
+#       `true`, which never exercised the `called: false`/`issue_comment` path at all. The first
+#       real comment-triggered run after this merges should be checked to confirm this holds in
+#       practice. Decision hemsida-fngu.2 Q2's FINAL
 #       answer (see the bd comment history on that bead) is "keep anyone" for the comment-trigger
 #       identity check — the architect's tighter "submitter or collaborator-only" recommendation
 #       was proposed, then explicitly declined by Andreas, who chose to accept the budget-abuse
