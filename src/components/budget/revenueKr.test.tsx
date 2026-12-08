@@ -50,10 +50,10 @@ async function render(el: ReactElement) {
   await act(async () => r.render(el));
   return r;
 }
-// The accessible name now starts with the tile's own visible value (P7, hemsida-o86), with the
-// node name as context right after; match on that instead of a leading name.
+// The accessible name starts with the tile's own visible name, then its value, space-separated
+// (P7, hemsida-o86) — match on that leading "name " prefix.
 const label = (name: string) =>
-  host.querySelector(`a[aria-label*=": ${name},"]`)?.getAttribute('aria-label') ?? '';
+  host.querySelector(`a[aria-label^="${name} "]`)?.getAttribute('aria-label') ?? '';
 const noop = () => {};
 const common = {
   crumbs: [],
@@ -143,10 +143,13 @@ describe('revenue boxes in kr mode', () => {
     expect(label('Skatter, netto')).toContain('Din del:');
     expect(label('Statens verksamhet')).not.toContain('Din del');
     expect(label('Rikets styrelse')).toContain('Din del:');
-    const saldo = [...host.querySelectorAll('[aria-label]')].find((e) =>
-      e.getAttribute('aria-label')?.startsWith(balance.saldo.name),
+    // The saldo box is a plain (non-link) tile, so it has `title`, not `aria-label` — select on
+    // `title`, which it shares with the link boxes (the same accessible-name string, P7).
+    const saldo = [...host.querySelectorAll('[title]')].find((e) =>
+      e.getAttribute('title')?.startsWith(balance.saldo.name),
     );
-    expect(saldo?.getAttribute('aria-label') ?? '').not.toContain('Din del');
+    expect(saldo).toBeDefined();
+    expect(saldo?.getAttribute('title') ?? '').not.toContain('Din del');
     await act(async () => r.unmount());
   });
 
@@ -171,7 +174,7 @@ describe('revenue boxes in kr mode', () => {
     }
   });
 
-  it("tile accessible name starts with the tile's own visible text (axe label-content-name-mismatch, hemsida-o86)", async () => {
+  it("tile accessible name starts with the tile's own full visible text, name and value space-separated exactly as rendered (axe label-content-name-mismatch, hemsida-o86)", async () => {
     const spending: BudgetNode = {
       id: 'root:utgifter',
       name: 'Utgifter',
@@ -194,16 +197,30 @@ describe('revenue boxes in kr mode', () => {
       spending,
       revenue,
     );
-    // Every box with a title has an accessible name (title/aria-label are the same string, P7);
-    // its own visible value text (the tabular-nums span) must come first in that name.
-    const assertBoxesStartWithTheirValue = () => {
+    // Every box with a title has an accessible name (title/aria-label are the same string, P7).
+    // Read the actual rendered text of the content block (the aria-hidden span that holds the
+    // name and value spans) rather than re-deriving it, so a regression that drops the space
+    // between the name and value spans (the axe-reported bug) makes this fail: the accessible
+    // name must start with exactly that rendered text, space included, followed by ":".
+    const assertBoxesStartWithTheirVisibleText = () => {
       const boxes = [...host.querySelectorAll('[title]')];
       expect(boxes.length).toBeGreaterThan(0);
+      let checked = 0;
       for (const box of boxes) {
-        const visibleValue = box.querySelector('.tabular-nums')?.textContent ?? '';
-        expect(visibleValue).not.toBe('');
-        expect(box.getAttribute('title')?.startsWith(visibleValue)).toBe(true);
+        const contentEl = box.querySelector('[aria-hidden="true"]');
+        const visibleText = contentEl?.textContent ?? '';
+        if (visibleText === '') continue; // tiny tiles render no label at all
+        checked += 1;
+        const title = box.getAttribute('title') ?? '';
+        expect(title.startsWith(`${visibleText}:`)).toBe(true);
+        // Non-saldo tiles show a name span: the visible text must start with it followed by a
+        // real space, not glued directly to the value (the exact bug axe flagged).
+        const nameEl = contentEl?.querySelector('.font-semibold');
+        if (nameEl?.textContent) {
+          expect(visibleText.startsWith(`${nameEl.textContent} `)).toBe(true);
+        }
       }
+      expect(checked).toBeGreaterThan(0);
     };
 
     let r = await render(
@@ -215,7 +232,7 @@ describe('revenue boxes in kr mode', () => {
         personal={personal(true)}
       />,
     );
-    assertBoxesStartWithTheirValue();
+    assertBoxesStartWithTheirVisibleText();
     await act(async () => r.unmount());
 
     r = await render(
@@ -229,7 +246,7 @@ describe('revenue boxes in kr mode', () => {
         personal={personal(true)}
       />,
     );
-    assertBoxesStartWithTheirValue();
+    assertBoxesStartWithTheirVisibleText();
     await act(async () => r.unmount());
   });
 

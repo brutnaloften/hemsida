@@ -74,15 +74,13 @@ function columnBoxes(
         : part !== null
           ? formatPart(part)
           : formatPercent(share);
-    // (P7) The accessible name must start with the tile's own visible text (the value), so a
-    // screen reader's announcement matches what the tile shows, with the rest as added context.
+    // (P7) The accessible name must start with the tile's own visible text (name, then value,
+    // space-separated — Treemap.tsx adds that prefix centrally), with the rest as added context.
     return {
       value,
-      aria: `${value}: ${
-        n.kind === 'saldo'
-          ? `${percentWords}, ${formatAmountWords(v)}`
-          : `${n.name}, ${percentWords}, ${formatAmountWords(v)}`
-      }${part !== null ? `. Din del: ${krWords(part)} ${unit}` : ''}${
+      context: `${percentWords}, ${formatAmountWords(v)}${
+        part !== null ? `. Din del: ${krWords(part)} ${unit}` : ''
+      }${
         n.kind === 'other'
           ? `. ${OTHER_EXPLANATION[n.name === LABELS.ovrigaMinskar ? 'minskar' : 'utgift']}`
           : ''

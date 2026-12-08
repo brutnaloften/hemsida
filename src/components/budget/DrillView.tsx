@@ -81,18 +81,19 @@ export function DrillView({
     () =>
       makeBoxes(split.boxes, layoutNodes(split.boxes), FRAME_ASPECT, LABEL_WIDTH, (n) => {
         const share = shareOf(n.value ?? 0, split.base);
-        const context = `${n.name}, ${formatPercentWords(share)} av ${node.name}, ${formatAmountWords(n.value ?? 0)}`;
+        const context = `${formatPercentWords(share)} av ${node.name}, ${formatAmountWords(n.value ?? 0)}`;
         const part = partFor(n);
-        // (P7) The accessible name must start with the tile's own visible text (the value), so a
-        // screen reader's announcement matches what the tile shows, with the rest as added context.
+        // (P7) The accessible name must start with the tile's own visible text (name, then
+        // value, space-separated — Treemap.tsx adds that prefix centrally), with the rest as
+        // added context.
         if (part === null) {
           const value = formatPercent(share);
-          return { value, aria: `${value}: ${context}`, link: true };
+          return { value, context, link: true };
         }
         const value = formatPart(part);
         return {
           value,
-          aria: `${value}: ${context}. Din del: ${krWords(part)} ${periodLabel(personal?.period ?? 'year')}`,
+          context: `${context}. Din del: ${krWords(part)} ${periodLabel(personal?.period ?? 'year')}`,
           link: true,
         };
       }),
