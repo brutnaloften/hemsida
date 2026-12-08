@@ -139,15 +139,32 @@ const FUTURE_LAW_NOTE =
  * Appended only when the whole Riksdag register for this term has been searched AND linked through a
  * known date (hemsida-5n3): the one case where "no decision has been found" becomes a true,
  * defensible claim, the same principle already applied to the `no_evidence` verdict value
- * (`docs/data-model.md`, "Rules for setting a verdict from evidence"). The CLI (`tools/write-
- * reasoning.ts`) derives `date` from the `riksdag-<term>` entry in `src/data/freshness.json`: that
- * watermark only ever advances once ingestion AND link-pairs/judge-sfs have fully judged everything
- * up to it (`docs/riksdag-linking.md`, "Why the next run sees the same window"), so its presence is
- * itself the completeness proof, not merely a "data was fetched" timestamp. Deliberately an explicit
+ * (`docs/data-model.md`, "Rules for setting a verdict from evidence"). `date` here is never read from
+ * `src/data/freshness.json`'s ingest watermark — that watermark advances on ingestion alone and is
+ * not itself a completeness proof (code review round 1, hemsida-5n3: PR #319 bootstrapped
+ * `riksdag-2026-2030`'s watermark from an ingest-only run, "rather than running any scoring/judging
+ * against it"). Instead `date` comes from the dedicated, separately-written marker
+ * (`tools/lib/reasoning-completeness.ts`, `src/data/<term>/reasoning-completeness.json`): `tools/
+ * write-reasoning.ts` either takes it explicitly via `--complete-through` (how `tools/riksdag-
+ * incremental.ts` calls it) or falls back to loading that marker file from disk. The marker itself
+ * only ever advances in lockstep with the freshness watermark, one run at a time
+ * (`canAdvanceCompleteness`'s exact-match requirement against the prior watermark), and is seeded for
+ * a term for the first time as a deliberate, one-time, by-hand action, not by any automated run
+ * (`docs/riksdag-linking.md`, "Seeding the reasoning-completeness marker"). Deliberately an explicit
  * override of the "aldrig" ("never") wording in the base instructions above, worded narrowly (tied to
  * "riksdagens register", not a bare absence claim) so `reasoningProblems`'s carve-out (gated on the
- * same `complete` flag) can recognise it without reopening the ban on every other absence claim.
+ * same `completeThrough` date, matched against the exact licensed phrasing) can recognise it without
+ * reopening the ban on every other absence claim.
  */
+// Minor finding, code review round 2: `reasoningProblems`'s `foundInRegisterThrough` only matches
+// the literal ISO `completeThrough` string (e.g. "2026-09-30"), never a Swedish long-form date like
+// "30 september 2026". That is safe because the worked example below embeds the real, already-
+// interpolated ISO string in the licensed sentence it shows the model ("till exempel ... fram till
+// den ${date}."), not a placeholder for the model to reformat itself — unlike the generic "<datum>"
+// placeholders used elsewhere in this file for document dates the model converts to Swedish prose on
+// its own. The model reliably echoes the example's literal digits back (this is what the validator's
+// own tests confirm), so the ISO form is what the pipeline actually produces here, never a
+// long-form date.
 function completenessInstructions(date: string): string {
   return `\n\nUndantag från regeln ovan: hela riksdagens register för den här mandatperioden är genomsökt och länkat fram till och med ${date}. Om inget av de dokument du ser visar ett beslut, och det inte finns något annat dokument om löftet i registret, får du i det här fallet skriva att inget beslut har hittats i riksdagens register, och nämna det datumet (till exempel "Inget beslut har hittats i riksdagens register fram till den ${date}."). I alla andra fall gäller regeln ovan: skriv aldrig att inga beslut finns.`;
 }
@@ -599,12 +616,19 @@ export function absenceSentences(text: string): string[] {
  * `completeThrough` (hemsida-5n3) must mirror the date the job's own `reasoningInstructions` call
  * was given, if any: only then does a sentence naming "riksdagens register" count as an allowed
  * claim that no decision was found, alongside the existing "about the listed documents" carve-out —
- * and even then, only a sentence using the exact "hittats ... riksdagens register" phrasing the
- * prompt's own exception text promises AND naming that exact date (code review round 1: a sentence
- * that names "riksdagens register" without "hittats", or with "hittats" but no date, must still be
- * rejected — the carve-out is for the specific sentence the prompt licensed, not for any mention of
- * the register). Defaults to `undefined`, so every existing caller (and every cached text written
- * before this parameter existed) keeps the exact same, stricter behaviour.
+ * and even then, only a sentence that IS, in its entirety (code review round 2: not merely contains
+ * somewhere), the exact construction the prompt's own exception text licenses — "inget beslut har
+ * hittats i riksdagens register (fram) till (och med) den <completeThrough date>", optionally followed
+ * by closing punctuation and nothing else. `foundInRegisterThrough` anchors the match to the whole
+ * sentence (`^...$`) specifically so a sentence that rides an extra, unlicensed clause alongside the
+ * licensed one — a negated "inte ... hittats", a second false claim after the date ("... och inget
+ * beslut kommer"), or an unrelated claim tacked on ("... och regeringen har övergett löftet") — fails
+ * the anchor and falls through to `NO_DECISION_NOUN`/`NOT_DECIDED_CLAIM` below exactly as an ordinary
+ * unlicensed "no decision" sentence would. Code review round 1: a sentence that names "riksdagens
+ * register" without "hittats", or with "hittats" but no date, must still be rejected — the carve-out
+ * is for the specific sentence the prompt licensed, not for any mention of the register. Defaults to
+ * `undefined`, so every existing caller (and every cached text written before this parameter existed)
+ * keeps the exact same, stricter behaviour.
  */
 export function reasoningProblems(
   text: string,
@@ -665,16 +689,25 @@ export function reasoningProblems(
   // The model only sees linked documents, so it cannot know that nothing else was decided or proposed.
   // A sentence that is explicitly about the listed documents may say they show no decision; once the
   // whole register is searched and linked through a known date (hemsida-5n3), a sentence that instead
-  // uses the EXACT phrasing the prompt's own exception licenses — "hittats ... riksdagens register",
-  // naming that date — is allowed to say the same thing about it. Anything looser (no "hittats", or
-  // "hittats" with no date) still falls through to the rejection below.
+  // IS, in its entirety, the EXACT construction the prompt's own exception licenses — not merely a
+  // sentence that mentions "riksdagens register", "hittats" and the date somewhere — is allowed to say
+  // the same thing about it. Anchoring to the whole sentence (rather than testing presence of the
+  // three tokens anywhere in it, code review round 2) is what rejects a sentence that smuggles in an
+  // extra, unlicensed clause alongside the licensed one: a negation ("... inte har hittats ..."), a
+  // second false claim riding along after the date, or an unrelated claim tacked on with "och". Any of
+  // those leave content outside the anchored match, so the sentence falls through to the ordinary
+  // NO_DECISION_NOUN/NOT_DECIDED_CLAIM rejection below just like any other unlicensed "no decision"
+  // sentence.
   const aboutListedDocuments = /\bdokument(en|et)?\b/i;
-  const aboutCompleteRegister = /riksdagens?\s+register/i;
-  const foundInRegisterThrough = (sentence: string): boolean =>
-    completeThrough !== undefined &&
-    aboutCompleteRegister.test(sentence) &&
-    /\bhittat[s]?\b/i.test(sentence) &&
-    sentence.includes(completeThrough);
+  const foundInRegisterThrough = (sentence: string): boolean => {
+    if (completeThrough === undefined) return false;
+    const escapedDate = completeThrough.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const licensedSentence = new RegExp(
+      `^\\s*inget\\s+beslut\\s+har\\s+hittats\\s+i\\s+riksdagens\\s+register\\s+(?:fram\\s+)?till\\s+(?:och\\s+med\\s+)?den\\s+${escapedDate}\\s*[.!?]?\\s*$`,
+      'i',
+    );
+    return licensedSentence.test(sentence);
+  };
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {
     // "har ännu inte trätt i kraft" is how a decided law that starts later is described.
     const claim = sentence

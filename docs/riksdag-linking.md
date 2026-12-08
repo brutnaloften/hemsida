@@ -113,6 +113,16 @@ A run can be cut off mid-way — the cost cap trips inside link-pairs, judge-sfs
 
 **Scope.** Recovery covers the three judging steps with model calls: link-pairs, judge-sfs, write-reasoning. `apply-links` (steps 6 and 8) has no model calls and is deterministic and cheap, so it simply reruns from scratch every time; scoring (step 4) was already resumable before this bead, via `tools/lib/resume.ts`'s per-item skip-on-transient-error pattern and `score.ts`'s own cache.
 
+### Seeding the reasoning-completeness marker (`hemsida-5n3`)
+
+`src/data/<term>/reasoning-completeness.json` (`tools/lib/reasoning-completeness.ts`) is what lets a promise's reasoning say "inget beslut har hittats i riksdagens register" — the only case where a flat "no decision has been found" claim is true and defensible (same principle as `no_evidence`, "Rules for setting a verdict from evidence" in `docs/data-model.md`). It is never written by an automated run until it already exists for a term: `canAdvanceCompleteness` requires the marker to already equal the watermark a run started from, so a term that has never had this marker explicitly seeded simply never gets the exception, no matter how many incremental runs pass — nothing bridges that gap on its own. There is no tool that performs the first seeding; it is a deliberate, one-time, by-hand action:
+
+1. Confirm the WHOLE register for that term has actually been searched and linked through some date — not merely ingested (an ingest-only bootstrap watermark, like `riksdag-2026-2030`'s from PR #319, does NOT qualify) — by whatever means established that (e.g. a backfill like `hemsida-msh`, or a full run of steps 4–8 above with no outstanding `incomplete`/`budget_exceeded` candidates left).
+2. Write `src/data/<term>/reasoning-completeness.json` with `{ "completeThrough": "<that date>" }` (`writeCompleteThrough`, or by hand — the schema is a strict single-field object) and commit it.
+3. From then on, `riksdag-incremental.ts` advances it itself, automatically, in lockstep with the freshness watermark, one run at a time — no further manual step is needed unless the marker ever falls behind (see `canAdvanceCompleteness`'s own doc comment for when that can happen and why it is never silently bridged).
+
+**Every marker advance invalidates every cached reasoning text for that term, and existing pins carrying a register-completeness claim do not carry over.** The completeness date is part of `reasoningInstructions`' output, which is part of `reasoningKey`'s cache key, so a run that advances the marker gives EVERY promise in that term a different key than before, cached or not — the old entries are simply never hit again, not corrupted. A pin (`pinStatus`/`pinEvidenceHash`) that locked in a "no decision has been found in riksdagens register through `<old date>`" sentence is pinned to THAT text; once the marker moves, the live prompt would produce a different (newer-dated) licensed sentence, so the pin no longer matches and is treated like any other stale pin instead of silently carrying the old date forward. This is an accepted tradeoff — the alternative is a stale date sitting in a "completed" claim — not a bug.
+
 ## CI: automated data review and merge (epic `hemsida-bss6`)
 
 Getting a `riksdag-incremental` PR (above) from opened to merged used to require an interactive

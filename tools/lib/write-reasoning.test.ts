@@ -158,6 +158,34 @@ describe('write-reasoning', () => {
       }
     });
 
+    // Code review round 2 (Important finding 1): the carve-out matched any sentence that merely
+    // CONTAINED "riksdagens register", "hittat(s)" and the date, even when the licensed phrase was
+    // negated, or rode alongside an extra, unlicensed claim. The anchored, whole-sentence regex must
+    // reject all three.
+    it('rejects a negated "inte ... hittats" sentence even though it still names the register, "hittats" and the date (Important finding 1, round 2)', () => {
+      const negated = `${base} Inget beslut finns, vilket inte har hittats i riksdagens register ${date}.`;
+      expect(
+        reasoningProblems(negated, [], false, undefined, false, false, false, date),
+        negated,
+      ).toContain('claims there is no decision');
+    });
+
+    it('rejects the licensed claim when a second false claim rides along after the date (Important finding 1, round 2)', () => {
+      const ridesAlong = `${base} Inget beslut har hittats i riksdagens register fram till den ${date} och inget beslut kommer.`;
+      expect(
+        reasoningProblems(ridesAlong, [], false, undefined, false, false, false, date),
+        ridesAlong,
+      ).toContain('claims there is no decision');
+    });
+
+    it('rejects the licensed claim when an unrelated claim is tacked on with "och" (Important finding 1, round 2)', () => {
+      const tackedOn = `${base} Inget beslut har hittats i riksdagens register fram till den ${date} och regeringen har övergett löftet.`;
+      expect(
+        reasoningProblems(tackedOn, [], false, undefined, false, false, false, date),
+        tackedOn,
+      ).toContain('claims there is no decision');
+    });
+
     it('appends the completeness instructions only when completeThrough is given', () => {
       const withoutDate = reasoningInstructions([item]);
       const withDate = reasoningInstructions(

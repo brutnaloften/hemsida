@@ -896,6 +896,13 @@ describe('riksdag-incremental.ts --fake: completeness marker wiring (hemsida-5n3
     ).toThrow();
   });
 
+  // Minor finding, code review round 2: under `--fake` the freshness watermark never advances
+  // either way, so this test alone cannot distinguish a correct hold-back gate from a broken one
+  // that always skips the write — it would pass either way. The real test of the `watermarkAdvanced
+  // &&` gate (tools/riksdag-incremental.ts:875) is `shouldAdvanceCompleteness`'s own unit tests in
+  // `tools/lib/reasoning-completeness.test.ts`, which exercise `watermarkAdvanced` at both values
+  // directly. This test still has value: it confirms the already-seeded marker survives a partial run
+  // unmodified end to end, which is a real (if narrower) property.
   it('a held-back (partial) run leaves an already-seeded marker untouched on disk', () => {
     const { term, promiseId, watermark, docDate } = TERM_FIXTURES[0]!;
     const root = setup({ term, promiseId, watermark, docDate });

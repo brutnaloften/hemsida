@@ -120,9 +120,9 @@ import { z } from 'zod';
 import { changedPathsAt, gitAt, parseNameList } from './lib/pr.ts';
 import { defaultManifestPath, loadManifest } from './lib/freshness.ts';
 import {
-  canAdvanceCompleteness,
   defaultCompletenessPath,
   loadCompleteThrough,
+  shouldAdvanceCompleteness,
   writeCompleteThrough,
 } from './lib/reasoning-completeness.ts';
 import { createBudget, stepSummarySchema, type StepSummary } from './lib/run-budget.ts';
@@ -866,15 +866,17 @@ try {
   // hemsida-5n3 (code review round 1 rework): advance the dedicated completeness marker ONLY now
   // that this run's own hold-back/revert decision is final, and only in lockstep with a REAL,
   // surviving watermark advance (`watermarkAdvanced`) — never from a bare, possibly-reverted ingest
-  // advance. `canAdvanceCompleteness` additionally requires the marker to already have been exactly
-  // caught up with the watermark THIS run started from (`previous.latestPeriod`): a term that was
-  // never seeded, or whose marker has fallen behind for any reason, simply never advances
+  // advance. `shouldAdvanceCompleteness` additionally requires the marker to already have been
+  // exactly caught up with the watermark THIS run started from (`previous.latestPeriod`): a term that
+  // was never seeded, or whose marker has fallen behind for any reason, simply never advances
   // automatically. The write happens before `allChanged` below, so a genuine advance is committed
-  // in the same PR as everything else this run touched under `src/data`.
+  // in the same PR as everything else this run touched under `src/data`. `shouldAdvanceCompleteness`
+  // is a pure function tested directly in `tools/lib/reasoning-completeness.test.ts` (code review
+  // round 2, minor finding): the `--fake` end-to-end CLI test below cannot exercise the
+  // `watermarkAdvanced` gate itself, since the watermark never advances under `--fake` either way.
   if (
-    watermarkAdvanced &&
     after &&
-    canAdvanceCompleteness(previousCompleteThrough, previous.latestPeriod)
+    shouldAdvanceCompleteness(watermarkAdvanced, previousCompleteThrough, previous.latestPeriod)
   ) {
     writeCompleteThrough(completenessPath, after.latestPeriod);
   }

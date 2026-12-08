@@ -6,6 +6,7 @@ import {
   canAdvanceCompleteness,
   defaultCompletenessPath,
   loadCompleteThrough,
+  shouldAdvanceCompleteness,
   writeCompleteThrough,
 } from './reasoning-completeness.ts';
 
@@ -61,5 +62,21 @@ describe('canAdvanceCompleteness', () => {
 
   it('allows the advance only when the marker exactly matches the watermark this run started from', () => {
     expect(canAdvanceCompleteness('2026-09-30', '2026-09-30')).toBe(true);
+  });
+});
+
+describe('shouldAdvanceCompleteness', () => {
+  // Minor finding, code review round 2: the end-to-end `--fake` CLI test for "a held-back run leaves
+  // the marker untouched" cannot tell a correct implementation from a broken one, because the
+  // watermark never advances under `--fake` either way. This is the real test of the `watermarkAdvanced
+  // &&` gate at tools/riksdag-incremental.ts:875, exercised directly instead of through the CLI.
+  it('refuses to advance when the watermark did not actually advance, even with a caught-up marker', () => {
+    expect(shouldAdvanceCompleteness(false, '2026-09-30', '2026-09-30')).toBe(false);
+  });
+
+  it('advances only when the watermark advanced AND the marker was caught up with where this run started', () => {
+    expect(shouldAdvanceCompleteness(true, '2026-09-30', '2026-09-30')).toBe(true);
+    expect(shouldAdvanceCompleteness(true, undefined, '2026-09-30')).toBe(false);
+    expect(shouldAdvanceCompleteness(true, '2026-01-01', '2026-09-30')).toBe(false);
   });
 });

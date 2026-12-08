@@ -52,6 +52,16 @@ export function loadCompleteThrough(path: string): string | undefined {
   return parsed.data.completeThrough;
 }
 
+/**
+ * Minor finding, code review round 2: the caller always passes a riksdag ingest watermark
+ * (`freshness.ts`'s `latestPeriod`), whose schema allows `YYYY` or `YYYY-MM` as well as a full date —
+ * `reasoningCompletenessSchema.parse` below would throw mid-pipeline (after the hold-back revert) if
+ * that ever happened here. Riksdag ingest always writes a full `YYYY-MM-DD` in practice (reviewer
+ * judged the looser forms theoretical for this caller), so this is left as the schema's own Zod error
+ * rather than a bespoke guard; if a future ingest source legitimately writes a coarser period, add a
+ * guard here with a clearer message pointing at that mismatch instead of widening this file's own
+ * `isoDate`.
+ */
 export function writeCompleteThrough(path: string, completeThrough: string): void {
   writeJsonAtomic(path, reasoningCompletenessSchema.parse({ completeThrough }));
 }
@@ -71,4 +81,20 @@ export function canAdvanceCompleteness(
   previousWatermark: string,
 ): boolean {
   return previousCompleteThrough !== undefined && previousCompleteThrough === previousWatermark;
+}
+
+/**
+ * The full gate `tools/riksdag-incremental.ts` applies before writing a new marker value, pulled out
+ * as a pure function so it can be unit-tested directly (code review round 2, minor finding): the
+ * `--fake` end-to-end CLI test for "a held-back run leaves the marker untouched" cannot distinguish a
+ * correct implementation from a broken one, because under `--fake` the freshness watermark never
+ * advances either way, so `watermarkAdvanced` is always false regardless of the hold-back check. This
+ * function's own `watermarkAdvanced` parameter can be tested directly instead, at both values.
+ */
+export function shouldAdvanceCompleteness(
+  watermarkAdvanced: boolean,
+  previousCompleteThrough: string | undefined,
+  previousWatermark: string,
+): boolean {
+  return watermarkAdvanced && canAdvanceCompleteness(previousCompleteThrough, previousWatermark);
 }
