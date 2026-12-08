@@ -19,6 +19,7 @@ import {
   scoreCacheCoverageFrom,
   sha256File,
   type CacheManifest,
+  verifyPackedMembers,
   ZSTD_READ,
 } from './cache-archive.ts';
 
@@ -227,6 +228,29 @@ describe('verification', () => {
       'A1.xml is not a regular file (type l)',
       'duplicate member B2.xml',
     ]);
+  });
+  it('verifyPackedMembers accepts a tar -tv listing whose names byte-match the files on disk', () => {
+    const listing = [
+      '-rw-r--r-- user/wheel       3 2026-11-08 19:11 A1.xml',
+      '-rw-r--r-- user/wheel       2 2026-11-08 19:11 HA01FöU1.xml', // NFC, same as the file name below
+    ].join('\n');
+    expect(() => verifyPackedMembers(['A1.xml', 'HA01FöU1.xml'], listing)).not.toThrow();
+  });
+  it('verifyPackedMembers rejects a tar that decomposed a non-ASCII member name (bsdtar NFD on macOS)', () => {
+    // Simulated: a real macOS bsdtar run can't happen on Linux, so this constructs the exact failure mode by
+    // hand — a tar -tv listing line whose name is the NFD form of the NFC name on disk (hemsida-ooi).
+    const nfc = 'HA01FöU1.xml';
+    const nfd = nfc.normalize('NFD');
+    expect(nfd).not.toBe(nfc); // sanity: the two forms really are different byte sequences
+    const listing = [`-rw-r--r-- user/wheel       2 2026-11-08 19:11 ${nfd}`].join('\n');
+    expect(() => verifyPackedMembers([nfc], listing)).toThrow(/NFD/);
+    expect(() => verifyPackedMembers([nfc], listing)).toThrow(/unexpected member/);
+    expect(() => verifyPackedMembers([nfc], listing)).toThrow(/missing member/);
+  });
+  it('verifyPackedMembers rejects an unparseable listing line', () => {
+    expect(() => verifyPackedMembers(['A1.xml'], 'not a tar -tv line')).toThrow(
+      /unreadable tar entry/,
+    );
   });
   it.skipIf(!hasTar)(
     'rejects a symlink and a hard link that tar would unpack under a plain name',
