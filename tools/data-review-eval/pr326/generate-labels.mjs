@@ -86,6 +86,15 @@ const accepted15 = [
 const borderline = new Set([
   'val2026-s-en-ny-analys-av-vara-ekonomiska-beroenden-och-sarbarheter',
   'val2026-m-bygga-ut-elnaten-i-takt-med-produktionen',
+  // val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i (in hemsida2kxr_mismatch
+  // below): the SAME bet (HE01MJU3) at the SAME "partial" relevance is already cited, at
+  // `defensible8`, by `val2026-s-skarpa-eu-s-kemikalielagar` -- a real, human-accepted PR #326
+  // pairing. The L promise asks specifically to phase OUT hazardous chemicals, which the bet's
+  // classification/labelling/packaging/waste-transport rules do not do, while the S promise only
+  // asks to "sharpen EU's chemical laws" generically, which the S twin's own acceptance treats the
+  // bet as satisfying -- a real, defensible specificity distinction, not an obvious mismatch like
+  // the other two hemsida-2kxr cases. See the fixture README's "hemsida-2kxr" section.
+  'val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i',
 ]);
 const defensible8 = [
   'val2026-kd-forordna-fram-bradskande-beslut',
@@ -96,6 +105,26 @@ const defensible8 = [
   'val2026-s-skarpa-eu-s-kemikalielagar',
   'val2026-s-utvidga-mojligheterna-till-begransningsatgarder-mot-gangkrim',
   'val2026-sd-aterkalla-medborgarskap-i-fler-fall',
+];
+
+// hemsida-2kxr (follow-up from hemsida-u73m): three CONSTRUCTED cases added to widen the
+// judge-decided slice beyond the single real round1 C5 example, and to spread it outside the one
+// SOU 2026:68 civil-defence cluster. Each pairs a REAL, currently-unassessed val2026 promise file
+// (src/data/2026-2030/promises/, copied verbatim as `base`) with a REAL, already-frozen decided
+// bet this fixture already ships (dokumentstatus/<id>.xml) that this repo's own earlier `grep -l`
+// of the bet's full text confirms does NOT contain the promise's specific ask (see the README's
+// "hemsida-2kxr" section for the exact absent-keyword checks) -- only the PAIRING and the new
+// evidence entry's `note` field are constructed, to the same "evidence matched to the wrong
+// promise" pattern round1 C5 demonstrated on a real pipeline run; `verdict.value` stays
+// `unassessed` with empty reasoning, unchanged from `base`. None of these trip a hard preflight
+// check (not an `outcome`-type promise, the bet is decided, evidence is not a lone budget-prop
+// chapter), so all three reach the billed judge like round1 C5 did. Two are genuinely
+// unambiguous `evidence_mismatch`; the third (chemicals/MJU3) is relabelled `borderline` above --
+// see that comment and the README.
+const hemsida2kxr_mismatch = [
+  'val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i',
+  'val2026-c-stoppa-beskattning-av-brottsoffer-som-offer-for-koppleri',
+  'val2026-kd-maxtaxa-bygglov',
 ];
 
 const rows = [];
@@ -126,6 +155,7 @@ add(round1_c5, 'indefensible', ['evidence_mismatch'], 'round1 C5');
 add(round2, 'indefensible', ['planned_not_decided'], 'round2 C1');
 add(accepted15, 'defensible', [], 'round1 accepted');
 add(defensible8, 'defensible', [], 'never flagged (evidence-only, confirmed round 3)');
+add(hemsida2kxr_mismatch, 'indefensible', ['evidence_mismatch'], 'hemsida-2kxr (constructed)');
 
 rows.sort((a, b) => a.id.localeCompare(b.id));
 
