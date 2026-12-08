@@ -17,9 +17,10 @@
   "committee": "NU",
   "keywords": ["förnybara drivmedel", "biodrivmedel", "fossilfritt", "drivmedelspriser"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-04",
+    "value": "not_assessable",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gavs av ett oppositionsparti. Officiell statistik mäter vad regeringen och riksdagen har åstadkommit, inte vad partiet utlovade, och kan därför inte användas för att bedöma partiet. Partiet har inte själv gjort något som går att pröva mot löftet, till exempel lagt en egen motion om det. Löftet är därför inte bedömbart.",
+    "date": "2026-12-08",
     "history": [
       {
         "value": "unassessed",
@@ -31,6 +32,11 @@
         "reasoning": "Riksdagen beslutade i november 2023 att sänka reduktionsplikten till 6 procent för 2024–2026. Det motverkar löftet eftersom det minskar drivkraften att investera i produktion av biodrivmedel. En utredning föreslog i december 2023 ett mål om 90 procent inhemsk produktion av förnybara drivmedel till 2040, med intäktsgarantier. Riksdagen beslutade i maj 2025 att höja reduktionsplikten för bensin och diesel till 10 procent, vilket stödjer efterfrågan på förnybara drivmedel.",
         "date": "2026-11-15",
         "assessedBy": "ai"
+      },
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-04"
       }
     ]
   },
