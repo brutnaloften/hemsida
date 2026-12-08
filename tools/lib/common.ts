@@ -21,14 +21,23 @@ export const COMMITTEES = [
 ] as const;
 
 export function slugify(s: string): string {
-  return s
+  const full = s
     .toLowerCase()
     .replace(/å|ä/g, 'a')
     .replace(/ö/g, 'o')
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 60)
-    .replace(/-+$/g, '');
+    .replace(/^-+|-+$/g, '');
+
+  if (full.length <= 60) {
+    return full;
+  }
+
+  // Cut at the last word boundary (hyphen) at or before the 60-char limit,
+  // so truncation never leaves a partial-word stub at the end of the slug.
+  const truncated = full.slice(0, 60);
+  const lastHyphen = truncated.lastIndexOf('-');
+  const trimmed = lastHyphen > 0 ? truncated.slice(0, lastHyphen) : truncated;
+  return trimmed.replace(/-+$/g, '');
 }
