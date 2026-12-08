@@ -62,7 +62,7 @@ const current = items.find((i) => i.current);
         </ul>
       )
     }
-    <details class:list={['relative', dropdownOnly ? '' : 'sm:hidden']}>
+    <details class:list={['relative min-w-0', dropdownOnly ? '' : 'sm:hidden']}>
       <summary
         class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md bg-background px-4 py-1 ring-1 ring-foreground"
       >
