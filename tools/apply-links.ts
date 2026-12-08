@@ -317,7 +317,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   if (values.incremental && !pairs.some((p) => p.proposed && p.label !== 'no_match')) continue;
   const raw = loadJson(resolve(dir, file));
   const promise = promiseSchema.parse(raw);
-  const applied = values.incremental
+  let applied = values.incremental
     ? applyLinksIncremental(
         promise,
         pairs,
@@ -344,7 +344,29 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   if (!applied) continue;
   if (!values['allow-downgrade'] && isDowngrade(promise.verdict.value, applied.verdict.value)) {
     kept.push(`${id}: ${promise.verdict.value} -> ${applied.verdict.value}`);
-    continue;
+    // The guard protects only the VERDICT from regressing: a run recomputing from partial input (SFS
+    // store drift, a missing judgement) must not demote a fulfilled / partially_fulfilled promise.
+    // Before hemsida-jbi5 that also meant `continue`-ing past the whole promise, so any genuinely NEW
+    // document this run found for it (a dir/sou/ds/prop/bet it had no evidence for before) was
+    // discarded along with the rejected downgrade, potentially forever. `applied.evidence` cannot be
+    // used wholesale here instead -- it was recomputed from the SAME partial input that caused the
+    // downgrade, so it can be missing the very evidence (e.g. the sfs law) the KEPT verdict needs,
+    // which would fail `checkVerdictEvidence` below. So merge additively: keep every existing Riksdag
+    // evidence entry exactly as committed (the kept verdict's own basis, untouched), and add only the
+    // dok_ids this run proposes that are not already there. An existing entry's relevance/confidence is
+    // never changed by this path -- only brand new documents are added -- which keeps the "never
+    // downgrade" guarantee for evidence too, not just the verdict.
+    const existingRiksdag = promise.evidence.filter(isRiksdagEvidence);
+    const existingIds = new Set(existingRiksdag.map((e) => e.dok_id));
+    const newRiksdag = applied.evidence
+      .filter(isRiksdagEvidence)
+      .filter((e) => !existingIds.has(e.dok_id));
+    if (newRiksdag.length === 0) continue;
+    const mergedRiksdag = [...existingRiksdag, ...newRiksdag].sort(
+      (a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id),
+    );
+    const otherEvidence = promise.evidence.filter((e) => !isRiksdagEvidence(e));
+    applied = { evidence: [...otherEvidence, ...mergedRiksdag], verdict: promise.verdict };
   }
   const verdict = rebaseVerdict(applied.verdict, baseVerdict(file), values.today!);
   const next = promiseSchema.parse({ ...(raw as object), ...applied, verdict });

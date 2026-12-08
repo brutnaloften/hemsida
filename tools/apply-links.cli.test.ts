@@ -118,7 +118,7 @@ function setup() {
   const verdict = () => (JSON.parse(readFileSync(file, 'utf8')) as typeof base).verdict.value;
   const results = (name: string, label: 'full' | 'none') =>
     write(`${name}.json`, { results: [judgement(label)] });
-  return { run, verdict, results, root };
+  return { run, verdict, results, root, file };
 }
 
 describe('apply-links CLI', () => {
@@ -129,6 +129,57 @@ describe('apply-links CLI', () => {
     expect(t.verdict()).toBe('fulfilled');
     t.run([none], '--allow-downgrade');
     expect(t.verdict()).toBe('in_progress');
+  });
+
+  it("keeps a downgrade-blocked verdict but still merges this run's new evidence (hemsida-jbi5)", () => {
+    const t = setup();
+    // A second document (a kommittédirektiv unrelated to the SFS step) that this run newly proposes
+    // for the promise: it must show up in evidence even though the sfs judgement below ('none') would
+    // otherwise downgrade the verdict from fulfilled to in_progress and the guard keeps it fulfilled.
+    const dir: StoreDocument = {
+      dok_id: 'D1',
+      doktyp: 'dir',
+      rm: '2025/26',
+      beteckning: '42',
+      titel: 'Ett kommittédirektiv',
+      datum: '2026-05-01',
+      url: 'https://data.riksdagen.se/dokument/D1.html',
+    };
+    writeFileSync(
+      join(t.root, 'tools/out/riksdag-store/2022-2026.json'),
+      JSON.stringify({
+        version: 1,
+        term: '2022-2026',
+        cursors: {},
+        next_seq: 3,
+        documents: { P1: prop, D1: dir },
+      }),
+    );
+    writeFileSync(
+      join(t.root, 'tools/out/link-runs/r1/results.json'),
+      JSON.stringify([
+        {
+          promise_id: 'tido-x',
+          document_id: 'P1',
+          judgement: { label: 'match', stage: 'preparatory', confidence: 'high', reason: 'r' },
+          proposed: true,
+        },
+        {
+          promise_id: 'tido-x',
+          document_id: 'D1',
+          judgement: { label: 'match', stage: 'preparatory', confidence: 'high', reason: 'd' },
+          proposed: true,
+        },
+      ]),
+    );
+    const none = t.results('none-run', 'none');
+    t.run([none]);
+    // The downgrade guard keeps the verdict at its current value.
+    expect(t.verdict()).toBe('fulfilled');
+    // But the new document from this run is still merged into the evidence, not discarded along
+    // with the (correctly rejected) downgrade.
+    const after = JSON.parse(readFileSync(t.file, 'utf8')) as typeof base;
+    expect(after.evidence.map((e) => (e as { dok_id?: string }).dok_id)).toContain('D1');
   });
 
   it('merges comma separated --sfs-run files, the later judgement replacing the earlier', () => {
