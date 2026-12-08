@@ -336,11 +336,17 @@ export function parseTarListing(output: string): { entries: TarEntry[]; unparsed
 }
 
 /**
- * The archive must hold exactly the manifest's files, each once and each a regular file. Names alone are not
- * enough: a symlink or hard link member called `a.xml` would be unpacked as a link to anything on the machine.
+ * The archive must hold exactly `files`, each once and each a regular file. Names alone are not enough: a
+ * symlink or hard link member called `a.xml` would be unpacked as a link to anything on the machine. Names are
+ * compared byte-for-byte (no Unicode normalization): that is what catches bsdtar on macOS silently storing a
+ * non-ASCII member name decomposed (NFD) even though the file on disk, and so `files`, is composed (NFC) — see
+ * `verifyPackedMembers` below, which runs this same check right after `pack` writes the archive.
  */
-export function memberProblems(m: CacheManifest, entries: readonly TarEntry[]): string[] {
-  const want = new Set(m.files);
+export function memberNameProblems(
+  files: readonly string[],
+  entries: readonly TarEntry[],
+): string[] {
+  const want = new Set(files);
   const seen = new Set<string>();
   const problems: string[] = [];
   for (const e of entries) {
@@ -351,6 +357,35 @@ export function memberProblems(m: CacheManifest, entries: readonly TarEntry[]): 
   }
   for (const f of want) if (!seen.has(f)) problems.push(`missing member ${f}`);
   return problems;
+}
+
+/** The archive must hold exactly the manifest's files, each once and each a regular file (see `memberNameProblems`). */
+export function memberProblems(m: CacheManifest, entries: readonly TarEntry[]): string[] {
+  return memberNameProblems(m.files, entries);
+}
+
+/**
+ * Pack-time safety net for hemsida-ooi: bsdtar (macOS) stores a non-ASCII member name decomposed (NFD) even when
+ * the file on disk is composed (NFC), so a `riksdag-text` archive packed on a Mac can hold members like
+ * `HA01FöU1.xml` (NFD) while `files` (and so the manifest) lists the NFC form — `fetch` then fails verification
+ * on Linux, where NFC and NFD are distinct byte sequences. Every `pack` reads back the archive it just wrote with
+ * the same listing/parsing path `fetch` uses and fails loudly, before the manifest is written or the archive is
+ * published, if any member's name does not byte-match `files`. On a non-Unicode-decomposing tar (GNU tar, or
+ * bsdtar with only ASCII names) this is a no-op; the message calls out NFD specifically because that is the
+ * known cause, but it fires on any name mismatch.
+ */
+export function verifyPackedMembers(files: readonly string[], listing: string): void {
+  const { entries, unparsed } = parseTarListing(listing);
+  const problems = [
+    ...unparsed.map((l) => `unreadable tar entry: ${l}`),
+    ...memberNameProblems(files, entries),
+  ];
+  if (problems.length)
+    throw new Error(
+      `pack wrote an archive whose member names do not match the files on disk — likely a tar that stores ` +
+        `non-ASCII names decomposed (NFD), e.g. bsdtar on macOS, while the files (and manifest) are composed ` +
+        `(NFC): ${problems.slice(0, 5).join('; ')}`,
+    );
 }
 
 /** Manifests from the oldest full snapshot to `tip`, following `base`. Throws on a missing link or a cycle. */

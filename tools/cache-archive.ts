@@ -46,6 +46,7 @@ import {
   linkCacheCoverageFrom,
   scoreCacheCoverageFrom,
   sha256File,
+  verifyPackedMembers,
   ZSTD_READ,
 } from './lib/cache-archive.ts';
 import { writeJsonAtomic } from './lib/json.ts';
@@ -177,6 +178,12 @@ async function pack(name: CacheName): Promise<string> {
     listFile,
   ]);
   rmSync(listFile);
+  // hemsida-ooi: catch bsdtar (macOS) silently decomposing (NFD) a non-ASCII member name before the manifest
+  // is written or the archive published, rather than letting a later `fetch` fail on another OS.
+  verifyPackedMembers(
+    files,
+    run('tar', ['--use-compress-program', ZSTD_READ, '-tvf', archivePath]),
+  );
 
   const manifest = parseCacheManifest({
     version: 1,
