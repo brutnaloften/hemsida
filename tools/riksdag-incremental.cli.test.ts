@@ -840,6 +840,92 @@ describe('riksdag-incremental.ts --fake: freshness.json is reverted only when li
   });
 });
 
+// hemsida-5n3 (code review round 1 rework): the dedicated completeness marker
+// (`src/data/<term>/reasoning-completeness.json`, `tools/lib/reasoning-completeness.ts`). The
+// decision logic for WHEN the marker may advance (`canAdvanceCompleteness`) is unit tested directly
+// in `tools/lib/reasoning-completeness.test.ts` — a genuine watermark advance cannot be produced by
+// a single `--fake` run (`ingest-riksdag.ts`, the only thing that ever moves `latestPeriod`, is
+// skipped under `--fake`, so `after.latestPeriod` always equals `previous.latestPeriod` here). What
+// CAN be exercised end to end through the real script is the ORDERING fix itself (Critical finding
+// 2): that write-reasoning (step 9) is invoked with the value read from disk at the TOP of the run
+// (step 3), before this run's own hold-back/revert decision — proven by asserting on the actual
+// `write-reasoning.ts` invocation line this script prints (`run()`'s `$ node ...` echo, inherited
+// through to this test's captured output) — and that no marker is ever conjured out of nothing when
+// none was ever seeded (Critical finding 1).
+describe('riksdag-incremental.ts --fake: completeness marker wiring (hemsida-5n3)', () => {
+  const SEEDED_COMPLETE_THROUGH = '2026-07-01';
+
+  function seedCompleteness(root: string, term: string, completeThrough: string): void {
+    const path = join(root, `src/data/${term}/reasoning-completeness.json`);
+    writeFileSync(path, JSON.stringify({ completeThrough }));
+  }
+
+  it('passes --complete-through to write-reasoning with the PRE-run marker value when one was already seeded', () => {
+    const { term, promiseId, watermark, docDate } = TERM_FIXTURES[0]!;
+    const root = setup({ term, promiseId, watermark, docDate });
+    seedCompleteness(root, term, SEEDED_COMPLETE_THROUGH);
+
+    const result = runPipeline(root, term, ['--max-cost', '5']);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toMatch(
+      new RegExp(`write-reasoning\\.ts.*--complete-through ${SEEDED_COMPLETE_THROUGH}`),
+    );
+  });
+
+  it('never passes --complete-through, and never creates a marker, when none was ever seeded for this term', () => {
+    const { term, promiseId, watermark, docDate } = TERM_FIXTURES[0]!;
+    const root = setup({ term, promiseId, watermark, docDate });
+
+    const result = runPipeline(root, term, ['--max-cost', '5']);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).not.toContain('--complete-through');
+
+    const dataBranch = git(
+      root,
+      'branch',
+      '--list',
+      'data/riksdag-incremental-*',
+      '--format=%(refname:short)',
+    );
+    expect(dataBranch).not.toBe('');
+    // No marker was ever created on disk or committed: a term that was never seeded gets no
+    // completeness claim conjured out of a bare, ingest-only watermark (Critical finding 1).
+    expect(existsSync(join(root, `src/data/${term}/reasoning-completeness.json`))).toBe(false);
+    expect(() =>
+      git(root, 'show', `${dataBranch}:src/data/${term}/reasoning-completeness.json`),
+    ).toThrow();
+  });
+
+  // Minor finding, code review round 2: under `--fake` the freshness watermark never advances
+  // either way, so this test alone cannot distinguish a correct hold-back gate from a broken one
+  // that always skips the write — it would pass either way. The real test of the `watermarkAdvanced
+  // &&` gate (tools/riksdag-incremental.ts:875) is `shouldAdvanceCompleteness`'s own unit tests in
+  // `tools/lib/reasoning-completeness.test.ts`, which exercise `watermarkAdvanced` at both values
+  // directly. This test still has value: it confirms the already-seeded marker survives a partial run
+  // unmodified end to end, which is a real (if narrower) property.
+  it('a held-back (partial) run leaves an already-seeded marker untouched on disk', () => {
+    const { term, promiseId, watermark, docDate } = TERM_FIXTURES[0]!;
+    const root = setup({ term, promiseId, watermark, docDate });
+    seedCompleteness(root, term, SEEDED_COMPLETE_THROUGH);
+
+    // Same cap as the "judge-sfs capped" fetchedAt test above: a genuine partial, held-back run.
+    const result = runPipeline(root, term, ['--max-cost', '0.005']);
+    expect(result.status, result.output).toBe(0);
+    const dataBranch = git(
+      root,
+      'branch',
+      '--list',
+      'data/riksdag-incremental-*',
+      '--format=%(refname:short)',
+    );
+    expect(dataBranch).not.toBe('');
+    const completeness = JSON.parse(
+      git(root, 'show', `${dataBranch}:src/data/${term}/reasoning-completeness.json`),
+    ) as { completeThrough: string };
+    expect(completeness.completeThrough).toBe(SEEDED_COMPLETE_THROUGH);
+  });
+});
+
 // hemsida-hmf2 (code review round 1, issue 4): an UNCOMMITTED `incomplete` run (nothing was gained)
 // must still exit 1 — only `budget_exceeded` (and a COMMITTED `incomplete`, tested above) exit 0.
 describe('riksdag-incremental.ts --fake: an uncommitted incomplete run exits 1, not 0', () => {

@@ -44,6 +44,15 @@ describe('staging guard', () => {
     expect(() => assertStagingGuard(paths)).not.toThrow();
   });
 
+  // hemsida-5n3 (code review round 1 rework): the dedicated completeness marker this pipeline's
+  // own hold-back-aware advance writes (tools/lib/reasoning-completeness.ts) must be stageable too,
+  // or a genuine advance would trip this allow-list and abort the whole run.
+  it('accepts a term reasoning-completeness.json', () => {
+    const paths = ['src/data/2026-2030/reasoning-completeness.json'];
+    expect(disallowedStagingPaths(paths)).toEqual([]);
+    expect(() => assertStagingGuard(paths)).not.toThrow();
+  });
+
   it('rejects a verdict-history.json path missing the term directory', () => {
     const paths = ['src/data/verdict-history.json'];
     expect(disallowedStagingPaths(paths)).toEqual(paths);

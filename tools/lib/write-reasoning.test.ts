@@ -116,6 +116,111 @@ describe('write-reasoning', () => {
     }
   });
 
+  describe('completeness (hemsida-5n3)', () => {
+    const base = 'Regeringen lade i mars 2026 fram ett förslag om aktivitetskrav.';
+    const date = '2026-09-30';
+    const registerClaim = `${base} Inget beslut har hittats i riksdagens register fram till den ${date}.`;
+    const flatClaim = `${base} Inget beslut har fattats i frågan.`;
+    // Code review round 1 (Important finding 1): each of these names "riksdagens register" but is
+    // looser than the exact phrasing the prompt's own exception licenses, so none may pass even
+    // with a `completeThrough` date in hand.
+    const noFattatsNoDate = `${base} Inget beslut har fattats, enligt riksdagens register.`;
+    const noFattatsHasAbandoned = `${base} Inget beslut finns i riksdagens register och regeringen har övergett löftet.`;
+    const hittatsNoDate = `${base} Inget beslut har hittats i riksdagens register.`;
+
+    it('still rejects a "no decision" claim when completeThrough is undefined (unchanged behavior)', () => {
+      expect(reasoningProblems(registerClaim, [])).toContain('claims there is no decision');
+      expect(
+        reasoningProblems(registerClaim, [], false, undefined, false, false, false, undefined),
+      ).toContain('claims there is no decision');
+      // Not naming "riksdagens register" never gets a pass, complete or not.
+      expect(
+        reasoningProblems(flatClaim, [], false, undefined, false, false, false, date),
+      ).toContain('claims there is no decision');
+    });
+
+    it('allows the register-anchored claim only once completeThrough is given and matches', () => {
+      expect(
+        reasoningProblems(registerClaim, [], false, undefined, false, false, false, date),
+      ).toEqual([]);
+      // A completeThrough for a DIFFERENT date never licenses this sentence's own date.
+      expect(
+        reasoningProblems(registerClaim, [], false, undefined, false, false, false, '2026-01-01'),
+      ).toContain('claims there is no decision');
+    });
+
+    it('rejects a register claim that is missing "hittats", or "hittats" with no date, even with completeThrough (Important finding 1)', () => {
+      for (const sentence of [noFattatsNoDate, noFattatsHasAbandoned, hittatsNoDate]) {
+        expect(
+          reasoningProblems(sentence, [], false, undefined, false, false, false, date),
+          sentence,
+        ).toContain('claims there is no decision');
+      }
+    });
+
+    // Code review round 2 (Important finding 1): the carve-out matched any sentence that merely
+    // CONTAINED "riksdagens register", "hittat(s)" and the date, even when the licensed phrase was
+    // negated, or rode alongside an extra, unlicensed claim. The anchored, whole-sentence regex must
+    // reject all three.
+    it('rejects a negated "inte ... hittats" sentence even though it still names the register, "hittats" and the date (Important finding 1, round 2)', () => {
+      const negated = `${base} Inget beslut finns, vilket inte har hittats i riksdagens register ${date}.`;
+      expect(
+        reasoningProblems(negated, [], false, undefined, false, false, false, date),
+        negated,
+      ).toContain('claims there is no decision');
+    });
+
+    it('rejects the licensed claim when a second false claim rides along after the date (Important finding 1, round 2)', () => {
+      const ridesAlong = `${base} Inget beslut har hittats i riksdagens register fram till den ${date} och inget beslut kommer.`;
+      expect(
+        reasoningProblems(ridesAlong, [], false, undefined, false, false, false, date),
+        ridesAlong,
+      ).toContain('claims there is no decision');
+    });
+
+    it('rejects the licensed claim when an unrelated claim is tacked on with "och" (Important finding 1, round 2)', () => {
+      const tackedOn = `${base} Inget beslut har hittats i riksdagens register fram till den ${date} och regeringen har övergett löftet.`;
+      expect(
+        reasoningProblems(tackedOn, [], false, undefined, false, false, false, date),
+        tackedOn,
+      ).toContain('claims there is no decision');
+    });
+
+    it('appends the completeness instructions only when completeThrough is given', () => {
+      const withoutDate = reasoningInstructions([item]);
+      const withDate = reasoningInstructions(
+        [item],
+        'in_progress',
+        '2026-11-11',
+        undefined,
+        false,
+        '2026-09-30',
+      );
+      expect(withoutDate).not.toContain('Undantag från regeln ovan');
+      expect(withDate).toContain('Undantag från regeln ovan');
+      expect(withDate).toContain('2026-09-30');
+      // Omitting it keeps the output byte-identical to before this parameter existed.
+      expect(reasoningInstructions([item], 'in_progress', '2026-11-11')).toBe(
+        reasoningInstructions([item], 'in_progress', '2026-11-11', undefined, false, undefined),
+      );
+    });
+
+    it('gives a run with completeThrough its own reasoningKey, distinct from one without', () => {
+      const base = reasoningInstructions([item]);
+      const complete = reasoningInstructions(
+        [item],
+        'in_progress',
+        '2026-11-11',
+        undefined,
+        false,
+        '2026-09-30',
+      );
+      expect(reasoningKey('claude', 'a', 'p', complete)).not.toBe(
+        reasoningKey('claude', 'a', 'p', base),
+      );
+    });
+  });
+
   it('rejects designations, AI mentions and completeness caveats', () => {
     const ok =
       'Regeringen lade i mars 2026 fram ett förslag om aktivitetskrav för försörjningsstöd.';

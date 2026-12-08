@@ -119,6 +119,12 @@ import { parseArgs } from 'node:util';
 import { z } from 'zod';
 import { changedPathsAt, gitAt, parseNameList } from './lib/pr.ts';
 import { defaultManifestPath, loadManifest } from './lib/freshness.ts';
+import {
+  defaultCompletenessPath,
+  loadCompleteThrough,
+  shouldAdvanceCompleteness,
+  writeCompleteThrough,
+} from './lib/reasoning-completeness.ts';
 import { createBudget, stepSummarySchema, type StepSummary } from './lib/run-budget.ts';
 import {
   aggregateStatus,
@@ -415,6 +421,13 @@ if (!previous) {
   );
 }
 const since = windowStart(previous.latestPeriod);
+// hemsida-5n3 (code review round 1 rework): the dedicated completeness marker, separate from the
+// freshness watermark above — see tools/lib/reasoning-completeness.ts for why. Read here, BEFORE
+// this run's own write-reasoning call (step 9) and BEFORE the hold-back/revert check below that
+// alone decides whether THIS run's own new advance gets to extend it: write-reasoning must only ever
+// see a value a PRIOR run already validated, never this run's own, not-yet-validated one.
+const completenessPath = defaultCompletenessPath(root, term);
+const previousCompleteThrough = loadCompleteThrough(completenessPath);
 console.error(`Previous watermark: ${previous.latestPeriod}; scoring documents dated >= ${since}.`);
 
 // --- 4. Ingest, fetch text, score (Jev), link scores to candidates. See #311. --------------------
@@ -786,6 +799,9 @@ try {
         reasoningSummaryPath,
         '--skipped-out',
         reasoningSkippedPath,
+        // hemsida-5n3: the value a PRIOR run already validated (never this run's own, not-yet-held-
+        // back-checked advance) — see the `previousCompleteThrough` read above, step 3.
+        ...(previousCompleteThrough ? ['--complete-through', previousCompleteThrough] : []),
         '--root',
         root,
       ],
@@ -838,6 +854,33 @@ try {
     }
   }
 
+  // `after`/`watermarkAdvanced` are computed HERE, right after the hold-back revert above decided
+  // whether to roll `freshness.json` back — so both reflect this run's REAL, surviving watermark,
+  // never a partial run's optimistic advance (moved up from below the candidates-revert/staging-
+  // guard section, which has no bearing on either).
+  const after = loadManifest(manifestPath).datasets[freshnessId];
+  // A partial run's freshness.json was already reverted above, so this is always false for one — only
+  // a fully `complete` run may ever move `latestPeriod` forward.
+  const watermarkAdvanced = Boolean(after && after.latestPeriod !== previous.latestPeriod);
+
+  // hemsida-5n3 (code review round 1 rework): advance the dedicated completeness marker ONLY now
+  // that this run's own hold-back/revert decision is final, and only in lockstep with a REAL,
+  // surviving watermark advance (`watermarkAdvanced`) — never from a bare, possibly-reverted ingest
+  // advance. `shouldAdvanceCompleteness` additionally requires the marker to already have been
+  // exactly caught up with the watermark THIS run started from (`previous.latestPeriod`): a term that
+  // was never seeded, or whose marker has fallen behind for any reason, simply never advances
+  // automatically. The write happens before `allChanged` below, so a genuine advance is committed
+  // in the same PR as everything else this run touched under `src/data`. `shouldAdvanceCompleteness`
+  // is a pure function tested directly in `tools/lib/reasoning-completeness.test.ts` (code review
+  // round 2, minor finding): the `--fake` end-to-end CLI test below cannot exercise the
+  // `watermarkAdvanced` gate itself, since the watermark never advances under `--fake` either way.
+  if (
+    after &&
+    shouldAdvanceCompleteness(watermarkAdvanced, previousCompleteThrough, previous.latestPeriod)
+  ) {
+    writeCompleteThrough(completenessPath, after.latestPeriod);
+  }
+
   // --- 10. Revert candidates, then the staging guard: the single most important correctness check. ---
   // Two separate git operations, because a candidate file link-scores just created for a promise with
   // no earlier candidates is UNTRACKED — `git checkout --` only restores a tracked file's committed
@@ -873,10 +916,6 @@ try {
   // grows and the site's Riksdag freshness date goes stale forever on every quiet run — so PR #311's
   // gating is "a promise changed OR the watermark period itself advanced", not "a promise changed".
   const promiseChanges = allChanged.filter((p) => p.includes('/promises/'));
-  const after = loadManifest(manifestPath).datasets[freshnessId];
-  // A partial run's freshness.json was already reverted above, so this is always false for one — only
-  // a fully `complete` run may ever move `latestPeriod` forward.
-  const watermarkAdvanced = Boolean(after && after.latestPeriod !== previous.latestPeriod);
 
   if (!shouldOpenPr({ promiseChanged: promiseChanges.length > 0, watermarkAdvanced })) {
     // A capped/incomplete step that produced literally nothing usable (acceptance criterion 8): same
