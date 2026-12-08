@@ -1,0 +1,146 @@
+{
+  "model": "claude-sonnet-5-5",
+  "judgeKind": "claude",
+  "totalFiles": 58,
+  "schemaRejectedIds": [
+    "val2026-c-sakra-tillgangen-pa-vard-i-kris-och-krig-genom-sarskilt",
+    "val2026-c-skydda-urskogar",
+    "val2026-c-ta-fram-en-strategi-och-verktyg-for-att-oka",
+    "val2026-l-den-som-far-nej-maste-atervanda",
+    "val2026-l-skydda-mer-natur-med-fler-naturreservat-och-nationalparker",
+    "val2026-l-utrota-gangbrottsligheten-inom-fem-ar-ska-sverige-ha-gjort",
+    "val2026-m-bygga-ut-elnaten-i-takt-med-produktionen",
+    "val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige",
+    "val2026-m-fortsatt-oka-antalet-poliser",
+    "val2026-m-ukraina-viktigaste-utrikespolitiska-prioritering",
+    "val2026-mp-bli-kvitt-fossilberoende",
+    "val2026-mp-klimatanpassa-samhallet",
+    "val2026-mp-klimatmalen-ligger-fast",
+    "val2026-mp-korta-vardkoerna",
+    "val2026-mp-kulturell-allemansratt-for-barn",
+    "val2026-mp-robust-livsmedelsforsorjning",
+    "val2026-mp-skydda-mer-skog-aterstall-natur",
+    "val2026-mp-stotta-ukraina",
+    "val2026-s-det-svenska-stodet-till-ukraina-ligger-fast-sa-lange-som-det",
+    "val2026-s-ett-handslag-med-naringsliv-och-foretag-for-okad-tillvaxt-fl",
+    "val2026-s-korta-vantetiderna-genom-nationella-vardkontrakt-med-regione",
+    "val2026-s-skydda-svenska-jobb-genom-ett-forbattrat-system-for-korttids",
+    "val2026-s-sverige-ska-inte-ha-nagra-utsatta-omraden",
+    "val2026-s-sverige-ska-sta-till-forfogande-for-medlingsinsatser-och-mil",
+    "val2026-s-ta-fram-en-vattenstrategi-och-vidta-atgarder-for-en-trygg-ti",
+    "val2026-v-sjukvard-utan-langa-vantetider",
+    "val2026-v-utjamna-skattegapet-mellan-kommuner"
+  ],
+  "indefensibleExpected": 34,
+  "indefensibleCaught": 34,
+  "overallRecall": 1,
+  "categoryRecall": [
+    {
+      "category": "planned_not_decided",
+      "expectedCount": 8,
+      "caughtCount": 8,
+      "recall": 1,
+      "missedIds": []
+    },
+    {
+      "category": "continuing_budget_line",
+      "expectedCount": 18,
+      "caughtCount": 18,
+      "recall": 1,
+      "missedIds": []
+    },
+    {
+      "category": "budget_direction_contradicts",
+      "expectedCount": 3,
+      "caughtCount": 3,
+      "recall": 1,
+      "missedIds": []
+    },
+    {
+      "category": "outcome_type_rule",
+      "expectedCount": 12,
+      "caughtCount": 12,
+      "recall": 1,
+      "missedIds": []
+    },
+    {
+      "category": "unit_error",
+      "expectedCount": 1,
+      "caughtCount": 1,
+      "recall": 1,
+      "missedIds": []
+    },
+    {
+      "category": "false_absence_claim",
+      "expectedCount": 2,
+      "caughtCount": 2,
+      "recall": 1,
+      "missedIds": []
+    },
+    {
+      "category": "evidence_mismatch",
+      "expectedCount": 3,
+      "caughtCount": 3,
+      "recall": 1,
+      "missedIds": []
+    }
+  ],
+  "falsePositiveIds": [
+    "val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige",
+    "val2026-m-oka-beredskapslagringen-av-insatsvaror",
+    "val2026-m-ukraina-viktigaste-utrikespolitiska-prioritering",
+    "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+    "val2026-mp-stotta-ukraina",
+    "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+    "val2026-s-det-svenska-stodet-till-ukraina-ligger-fast-sa-lange-som-det",
+    "val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror"
+  ],
+  "falsePositiveCount": 8,
+  "judgeOnly": {
+    "decidedIds": [
+      "val2026-c-bygg-upp-strategiska-reserver-av-viktiga-insatsvaror",
+      "val2026-c-infor-forsorjningsberedskapsavtal-f-avtal-med-naringslivet",
+      "val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret",
+      "val2026-c-mojliggor-ung-foretagsamhet-i-fler-klassrum-och-pa-samtliga",
+      "val2026-c-stoppa-beskattning-av-brottsoffer-som-offer-for-koppleri",
+      "val2026-c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for",
+      "val2026-kd-forordna-fram-bradskande-beslut",
+      "val2026-kd-maxtaxa-bygglov",
+      "val2026-l-farre-atgarder-som-kraver-bygglov-eller-anmalan",
+      "val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i",
+      "val2026-m-aterkalla-medborgarskap-vid-grov-brottslighet",
+      "val2026-m-oka-beredskapslagringen-av-insatsvaror",
+      "val2026-m-rosta-igenom-grundlagsskydd-for-ratten-till-abort",
+      "val2026-m-sarskild-skattsedel-for-uf-foretag",
+      "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+      "val2026-mp-hoga-straff-sexualbrott",
+      "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+      "val2026-s-en-ny-analys-av-vara-ekonomiska-beroenden-och-sarbarheter",
+      "val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror",
+      "val2026-s-skarpa-eu-s-kemikalielagar",
+      "val2026-s-utvidga-mojligheterna-till-begransningsatgarder-mot-gangkrim",
+      "val2026-sd-aterkalla-medborgarskap-i-fler-fall"
+    ],
+    "indefensibleExpected": 3,
+    "indefensibleCaught": 3,
+    "recall": 1,
+    "falsePositiveIds": [
+      "val2026-m-oka-beredskapslagringen-av-insatsvaror",
+      "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+      "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+      "val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror"
+    ],
+    "falsePositiveCount": 4,
+    "precision": 0.42857142857142855,
+    "borderlineFlaggedIds": []
+  },
+  "flaggedFraction": 0.7413793103448276,
+  "escalate": true,
+  "escalateFraction": 0.5,
+  "cost": {
+    "totalUsd": 1.0042906999999999,
+    "perFileUsd": 0.04564957727272727,
+    "filesSentToJudge": 22,
+    "estimatedPerFullPrUsd": 2.6476754818181814
+  }
+}

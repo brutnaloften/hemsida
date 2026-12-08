@@ -1,0 +1,37 @@
+{
+  "id": "val2026-kd-maxtaxa-bygglov",
+  "term": "2026-2030",
+  "title": "Maxtaxa för kommunala avgifter för bygglov",
+  "description": "Inför en maxtaxa för kommunala avgifter för bygglov.",
+  "source": {
+    "id": "valmanifest-2026-kd",
+    "page": 4,
+    "quote": "Maxtaxa för kommunala avgifter för bygglov"
+  },
+  "parties": ["KD"],
+  "roles": {
+    "KD": "government"
+  },
+  "type": "legislative",
+  "area": "Bostäder och samhällsbyggnad",
+  "committee": "CU",
+  "keywords": ["bygglov", "maxtaxa", "kommunala avgifter", "plan- och bygglagen"],
+  "verdict": {
+    "value": "unassessed",
+    "reasoning": "",
+    "date": "2026-11-25",
+    "history": []
+  },
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HE01CU3",
+      "designation": "Bet. 2026/27:CU3",
+      "title": "Några förtydliganden och justeringar i de nya reglerna om bygglov",
+      "date": "2026-11-19",
+      "url": "https://data.riksdagen.se/dokument/HE01CU3.html",
+      "relevance": "partial",
+      "note": "Riksdagen antog den 19 november 2026 regeringens förslag till ändringar i plan- och bygglagen som förtydligar och justerar de nya reglerna om bygglov, vilket bedöms minska de kommunala avgifterna för bygglov i linje med löftet om en maxtaxa."
+    }
+  ]
+}

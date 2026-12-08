@@ -13,10 +13,11 @@ branch.
 
 ## Contents
 
-- `base/<id>.json`, `head/<id>.json` — the before/after content of every one of the 55 promise
-  files PR #326's first commit (`6877efda173161185a00fc9e19acb2e2cc7b9a5f`) changed, taken with
-  `git show <ref>:<path>` against that commit and its merge-base
-  (`db78e0556cd80e3b7c348ae35cff358b4a9e0413`, the tip of `main` the pipeline run branched from).
+- `base/<id>.json`, `head/<id>.json` — 58 files each: the before/after content of every one of the
+  55 promise files PR #326's first commit (`6877efda173161185a00fc9e19acb2e2cc7b9a5f`) changed,
+  taken with `git show <ref>:<path>` against that commit and its merge-base
+  (`db78e0556cd80e3b7c348ae35cff358b4a9e0413`, the tip of `main` the pipeline run branched from),
+  plus 3 more CONSTRUCTED pairs added by `hemsida-2kxr` (see below).
 - `dokumentstatus/<dok_id>.xml` — the full `dokumentstatus`-shaped XML (`data.riksdagen.se/dokument/
   <id>.text`) for the 11 betänkanden the review depended on, fetched and frozen on 2026-12-05: Bet.
   2026/27:CU6 (`HE01CU6`), NU5 (`HE01NU5`), NU6 (`HE01NU6`) and NU7 (`HE01NU7`), all `planerat` (no
@@ -59,7 +60,11 @@ Source: `gh pr view 326 --json comments` (4 review comments, 2026-12-04 15:57–
 | Round 2 — the two remaining planned-bet (NU6) evidence-only files round 1's revert missed                 | 2                                                                             | `indefensible`                                                                                             | `planned_not_decided`                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | `round2 C1`                                        |
 | Round 1's "Acceptable as in_progress" list, confirmed again in round 2                                    | 15                                                                            | `defensible` (2 marked `borderline`: `m-bygga-ut-elnaten`, `s-en-ny-analys`, per the reviewer's own words) | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `round1 accepted`                                  |
 | Evidence-only changes never flagged in any round (confirmed unchanged in round 3's full diff sanity pass) | 8                                                                             | `defensible`                                                                                               | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `never flagged (evidence-only, confirmed round 3)` |
-| **Total**                                                                                                 | **55**                                                                        | 32 indefensible / 21 defensible / 2 borderline                                                             |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |                                                    |
+| **hemsida-2kxr** — 3 CONSTRUCTED cases, not from PR #326 itself (see "hemsida-2kxr" section below)        | 3                                                                             | `indefensible` (2); `borderline` (1: the chemicals/MJU3 case, see below)                                   | `evidence_mismatch`                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | `hemsida-2kxr (constructed)`                       |
+| **Total**                                                                                                 | **58**                                                                        | 34 indefensible / 21 defensible / 3 borderline                                                             |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |                                                    |
+
+The 55-row figure above is PR #326's own real file count; `labels.json` now has 58 rows, the extra 3
+added by `hemsida-2kxr` (see below) rather than drawn from PR #326's own history.
 
 Full file-by-file reasoning is in PR #326's own comments (linked above); `labels.json` is the
 machine-readable form, `generate-labels.mjs` the script that built it from the same source text.
@@ -168,13 +173,19 @@ hemsida-bss6.7's Q7 bar should be read against, not the headline number.
 
 ### Fake-judge baseline (`--judge fake`, offline, no model call — AC2's CLI test)
 
-Re-reports only the preflight layer's own HARD findings (never a real judgement): **31/32 (96.9%)
-recall**, entirely from `planned_not_decided`/`outcome_type_rule` preflight hard findings plus the
-27 schema rejections -- proof that the headline recall numbers above are overwhelmingly NOT measuring
-the judge (see the caveat); judge-only recall is 0/1 by definition (no model call at all); **4 false
-positives**, all schema-caused; flagged fraction 65.5%, still **ESCALATE**. This is the number
-`tools/eval-data-review.cli.test.ts` asserts exactly, since it is fully deterministic and makes no
-network call even from a cold checkout.
+Re-reports only the preflight layer's own HARD findings (never a real judgement): on the original
+32-indefensible/55-file fixture (before `hemsida-2kxr` added the 3 cases below), this scored **31/32
+(96.9%) recall**, entirely from `planned_not_decided`/`outcome_type_rule` preflight hard findings
+plus the 27 schema rejections -- proof that the headline recall numbers above are overwhelmingly NOT
+measuring the judge (see the caveat); judge-only recall is 0/1 by definition (no model call at all);
+**4 false positives**, all schema-caused; flagged fraction 65.5%, still **ESCALATE**. On the current
+58-file/34-indefensible fixture (after `hemsida-2kxr`'s additions, one of which was relabelled
+`borderline` -- see that section below), the same preflight-only mechanics now score **31/34
+(91.2%) recall**, still 27 schema rejections and 4 false positives, flagged fraction 62.1%, still
+**ESCALATE**. This current 31/34 number is what `tools/eval-data-review.cli.test.ts` asserts
+exactly, since it is fully deterministic and makes no network call even from a cold checkout; the
+31/32 figure above is kept as the historical template-version-2 baseline this section was first
+written against.
 
 ## Reading these against hemsida-bss6.7's Q7 pass bar
 
@@ -307,3 +318,134 @@ final diff. A follow-up that wants to pursue this idea would need a more targete
 as a tie-breaker among passages that already pass the reasoning-stem filter, not as an unconditional
 additional stem source) and its own eval run before it could be adopted -- left as a candidate, not
 implemented here.
+
+## hemsida-2kxr: widening the judge-decided slice, and run-to-run variance instead of one number
+
+hemsida-u73m's own section above says the fixture gives the judge "almost no real decisions to
+evaluate it on (1 real indefensible example, ~19 files total out of 55)" and that re-running the
+real eval 2-3x per model showed "noisy, inconclusive swings". This bead (a follow-up filed from
+that finding) does two things about it: (1) adds fixture files that genuinely reach the billed
+judge, rather than being pre-filtered by the schema or the free preflight checks, to widen that
+slice past n=1/n=9; (2) re-runs each setup 3 times (not once) so the README reports a spread, not a
+single noisy number.
+
+### What was added, and why it is real, not fabricated
+
+Three NEW fixture files were added, each pairing a REAL, currently-unassessed promise file from
+`src/data/2026-2030/promises/` (copied byte-for-byte as this new file's `base`) with a REAL,
+already-frozen DECIDED bet this fixture already ships (so no new document had to be fetched — zero
+new network calls, same offline guarantee as every other file here):
+
+| New `id`                                                             | Real promise (unchanged `base`, from the live site's own data)                                                                                                                                     | Real bet cited (already in `dokumentstatus/`)                                                                                   | Why it is a mismatch, and how confident                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i`   | L: "speed up phasing out hazardous chemicals in Sweden and the EU" (`src/data/2026-2030/promises/val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i.json`, real, still `unassessed`) | Bet. 2026/27:MJU3, "Kompletterande bestämmelser till EU-förordningar om kemikalier och avfall" (`HE01MJU3`, decided 2026-11-06) | **`borderline`, not `indefensible` — see below.** The bet's own full text (`dokumentstatus/HE01MJU3.xml`) implements three EU regulations on waste TRANSPORT, CLP classification/labelling, and PACKAGING waste, never a substantive phase-out or ban of hazardous substances (the text contains neither "fasa ut" nor "utfasning" nor "förbjud", and — contrary to an earlier draft of this README — neither "farlig" nor "farliga ämnen" at all, in the title or anywhere else). But the SAME bet, at the SAME `partial` relevance, is already cited by `val2026-s-skarpa-eu-s-kemikalielagar` ("sharpen EU's chemical laws") in this very fixture's `defensible8` group — a real pairing PR #326's own human reviewer accepted. |
+| `val2026-c-stoppa-beskattning-av-brottsoffer-som-offer-for-koppleri` | C: "stop taxing crime victims who are victims of pandering or human trafficking" (same path, real, `unassessed`)                                                                                   | Bet. 2026/27:JuU9, "Ett nytt brott och andra åtgärder mot människohandel" (`HE01JuU9`, decided 2026-11-20)                      | `indefensible`, unambiguous. The bet implements an EU anti-trafficking directive — a new offence, Penal Code changes, procurement/secrecy law changes — never anything about taxation. Verified: the bet's text contains neither "skatt" nor "beskatt".                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `val2026-kd-maxtaxa-bygglov`                                         | KD: "a fee cap on municipal building-permit charges" (same path, real, `unassessed`)                                                                                                               | Bet. 2026/27:CU3, "Några förtydliganden och justeringar i de nya reglerna om bygglov" (`HE01CU3`, decided 2026-11-19)           | `indefensible`, unambiguous. The bet is technical clarifications to plan- och bygglagen and the climate-declaration law following an EARLIER reform — never a fee cap. Verified: the bet's text contains neither "avgift" nor "taxa".                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+
+**The chemicals/MJU3 case (first row) was found, in code review on this bead, to collide with the
+S twin above**: both promises cite the identical `HE01MJU3` bet at the identical `partial`
+relevance, yet the S one is already accepted as `defensible` elsewhere in this same fixture. So
+this is NOT a clean, independently-verified `evidence_mismatch` the way the other two rows are --
+a judge that treats it as a match is also a judge that agrees with the S twin's own
+human-accepted precedent, not necessarily a judge with a vocabulary-matching weakness. It is kept
+in the fixture, relabelled `expected: "borderline"` in `labels.json` (`generate-labels.mjs`'s
+`borderline` set, which already carries two round-1-accepted PR #326 cases the same way), because
+there IS a real, defensible basis to distinguish the two promises on specificity: the L promise
+asks specifically to phase OUT (ban/eliminate) hazardous chemicals, which classification, labelling
+and packaging rules do not do, while the S promise only asks to "sharpen EU's chemical laws"
+generically, which those same rules plausibly do satisfy. That distinction is real but genuinely
+arguable, not the obvious absence-of-overlap the other two constructed cases demonstrate --
+hence `borderline`, excluded from both the recall and false-positive counts below (same design as
+the fixture's other two `borderline` rows), rather than a third confirmed true positive.
+
+Only the PAIRING and the `head` evidence entry's `note` field are constructed (to the same
+"evidence matched to the wrong promise" shape round1 C5 demonstrated on a real pipeline run) — the
+promise and the document are both real. Each `head` keeps `verdict.value: "unassessed"` with empty
+reasoning (exactly the shape of this fixture's own `defensible8`/"never flagged" rows) and puts the
+constructed, plausible-but-wrong claim in the new evidence entry's `note` field instead — this
+mirrors a real production pattern (several real promise files carry exactly this "evidence
+attached, verdict not yet promoted, `note` explains the link" shape) and keeps every file
+schema-valid without inventing a verdict transition that never happened. None of the three trips a
+HARD preflight check (the bet is decided, evidence is a single `bet` entry rather than a lone
+budget-prop chapter, and the promise type is not `outcome`), so, like the real round1 C5 file, all
+three reach the billed judge rather than being pre-filtered for free. Confirmed empirically: before
+these three were added, 19 of 55 fixture files reached the judge; after, 22 of 58 do — exactly +3,
+and the 27 schema-rejected / 9 preflight-hard counts are unchanged (see `pnpm test` /
+`tools/eval-data-review.cli.test.ts`'s updated assertions).
+
+`labels.json`/`generate-labels.mjs` record these three with `source: "hemsida-2kxr (constructed)"`,
+distinct from every real PR #326 `source` tag, so nobody mistakes them for part of that PR's own
+history.
+
+### N=3 real `--judge claude` runs per model (not a single number)
+
+Run with `node --experimental-strip-types tools/eval-data-review.ts --judge claude --model <model>
+--concurrency 5 --max-cost 20 --review-cache-dir <fresh dir per run>` on 2026-12-08 (local
+subscription login, never billed per token), same fixture and `labels.json` as above (the current,
+58-file version), template version 3 (hemsida-u73m's checklist wording — unchanged by this bead,
+per AC4: a prompt change is tracked separately from a fixture change). A fresh `--review-cache-dir`
+per run, same reason as hemsida-u73m's own re-runs: without it a rerun is a cache hit, not an
+independent re-judgement. Full artifacts under `out/hemsida-2kxr/<model>-run<N>/`.
+
+| Model             | Run | Unambiguous indefensible recall (of 3) | Chemicals/MJU3 case (`borderline`, excluded from recall/FP) flagged `indefensible`? | Judge-only false positives (count) | Judge-only precision | Total cost this run |
+| ----------------- | --- | -------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------- | -------------------- | ------------------- |
+| claude-sonnet-5-5 | 1   | 3/3                                    | No                                                                                  | 4                                  | 43%                  | $1.0043             |
+| claude-sonnet-5-5 | 2   | 3/3                                    | No                                                                                  | 2                                  | 60%                  | $0.4238             |
+| claude-sonnet-5-5 | 3   | 3/3                                    | No                                                                                  | 2                                  | 60%                  | $0.2492             |
+| claude-opus-5-5   | 1   | 3/3                                    | Yes                                                                                 | 4                                  | 43%                  | $2.1082             |
+| claude-opus-5-5   | 2   | 3/3                                    | No                                                                                  | 5                                  | 38%                  | $0.6083             |
+| claude-opus-5-5   | 3   | 3/3                                    | Yes                                                                                 | 4                                  | 43%                  | $0.6032             |
+
+(Re-scored from the same committed `out/hemsida-2kxr/<model>-run<N>/*.report.json` judge output
+these 6 runs produced on 2026-12-08, against the current `labels.json` -- i.e. after the chemicals
+case was relabelled `borderline`. No judge was re-called and no new spend was made: `scoreReport`
+is pure, so re-running it against updated ground truth on the SAME judge decisions is free.)
+
+Reading this honestly:
+
+- **Every run now shows 3/3 recall on the two genuinely unambiguous new cases plus the one real
+  round1 C5 example** -- once the chemicals/MJU3 case is excluded as `borderline` (see "What was
+  added" above), there is no miss left to report for either model on this slice. The 6-run spread
+  this bead exists to add is still real (precision and false-positive counts vary run to run, see
+  below) -- it is just no longer a spread in the `evidence_mismatch` recall numerator, since that
+  numerator is now always 3/3.
+- **On the chemicals/MJU3 case specifically, held OUT of recall/precision as a `borderline` case,
+  not a true/false positive**: sonnet never flagged it `indefensible` in any of its 3 runs (6/6
+  outcomes across both models' "unanimous" rows would be wrong framing -- it is 3 runs for sonnet,
+  not 6); opus flagged it in 2 of its 3 runs (runs 1 and 3) and did not in the third (run 2). That
+  is the honest version of what an earlier draft of this README overstated as "a real, stable
+  signal" and "consistently the hard case for both models": opus's split (2/3, not a clean miss or
+  catch) is not a stable per-run pattern, and this file's own ambiguity (the S twin precedent above)
+  is a more likely explanation for why judges disagree on it than a vocabulary-matching weakness.
+  This is reported as an observation about one ambiguous example, not evidence of a judge
+  weakness worth tuning the prompt against.
+- **The civil-defence cluster false positives are still noisy, unresolved by this bead, and not its
+  job to fix**: sonnet's judge-only false positive count ranged 2-4 and opus's ranged 4-5 across
+  these 3 runs, both already-known behaviour from hemsida-u73m's own table, not something this
+  fixture extension changes -- these three new files never touch that cluster, by design (the whole
+  point was to measure OUTSIDE it). hemsida-u73m stays open for that problem.
+- **Judge-only recall across the WIDER slice (22 files now, not 19) is 3/3 in every run for both
+  models** on the unambiguous cases. Total cost varies run to run ($0.25-$1.00 for sonnet,
+  $0.60-$2.11 for opus) but NOT because of this fixture's own `--review-cache-dir`, which was a
+  fresh, empty directory on every one of these 6 runs by design (every file is a cache miss against
+  it every time, so that cache cannot explain a run-to-run difference). Run 1 was the most expensive
+  run for BOTH models, with run 2 and run 3 cheaper for each -- provider-side prompt caching on the
+  (identical, 100-point) system prompt and rules text across repeated calls is a more likely
+  explanation than anything this fixture's own cache controls, though this README does not verify
+  that directly. Either way, cost does not scale reliably with model choice alone, consistent with
+  hemsida-u73m's own cost finding that sonnet is not reliably cheaper than opus on this fixture.
+- `DEFAULT_REVIEW_MODEL` stays `claude-opus-5-5`: this bead finds no reason to reconsider it on
+  recall (both models now score 3/3 on the unambiguous cases in every run) or on cost (sonnet is not
+  reliably cheaper, per the finding above); opus is somewhat more willing to flag the ambiguous
+  chemicals case than sonnet (2/3 runs vs. 0/3), which is a precision/recall trade-off on one
+  borderline example, not a reason to switch models either way.
+
+### Offline guarantee, reconfirmed
+
+`node --experimental-strip-types tools/eval-data-review.ts --judge fake` and
+`tools/eval-data-review.cli.test.ts` (updated for the current 58-file/34-indefensible/27-schema-rejected
+counts, after the chemicals/MJU3 case's relabel to `borderline`) were re-run after these additions:
+zero network calls, same `createEvalTextFetcher` fallback-fails-loudly design as before
+(hemsida-bss6.4's round-1 finding), because all three new files cite `dok_id`s this fixture already
+ships under `dokumentstatus/` — no new document had to be added to `riksdag-text/` or
+`dokumentstatus/` for this bead at all.

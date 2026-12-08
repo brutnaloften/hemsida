@@ -1,0 +1,743 @@
+{
+  "status": "complete",
+  "base_ref": "base",
+  "head_sha": "dd1498e728756d5d06626535b5fbc47380ca57b5",
+  "rules_hash": "79a34191e73e058b5ff9d76fc30036c18d3210b51ef59d187d70bb9a58e57f7c",
+  "template_version": 3,
+  "judge_kind": "claude",
+  "model": "claude-sonnet-5-5",
+  "files": [
+    {
+      "path": "src/data/2026-2030/promises/val2026-c-bygg-europeisk-kapacitet-inom-energi-teknik-och.json",
+      "id": "val2026-c-bygg-europeisk-kapacitet-inom-energi-teknik-och",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "indefensible",
+      "decided_by": "preflight",
+      "findings": [
+        {
+          "category": "planned_not_decided",
+          "severity": "hard",
+          "designation": "Bet. 2026/27:NU6",
+          "detail": "new bet evidence Bet. 2026/27:NU6 (HE01NU6) has no rdbeslut note in its live dokumentstatus — not yet decided"
+        }
+      ]
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-c-bygg-upp-strategiska-reserver-av-viktiga-insatsvaror.json",
+      "id": "val2026-c-bygg-upp-strategiska-reserver-av-viktiga-insatsvaror",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "minor",
+          "severity": "minor",
+          "detail": "The visible extract of SOU 2026:68 covers private-public cooperation, supply analyses and preparedness agreements. It never concretely mentions building strategic stockpiles of inputs, fuel or spare parts, which is the promise's actual measure. The 'partial' relevance is generous and the link is to the general area of supply preparedness. The reasoning's mention of 'omställning av produktion' is not visible in the truncated extract. This does not make the verdict indefensible, because the reasoning states that the document only contains proposals.",
+          "designation": "SOU 2026:68"
+        }
+      ],
+      "confidence": "medium",
+      "summary_en": "I checked the change from unassessed to in_progress on an other_action promise. The rules allow in_progress for other_action via a sou entry (floor met). It is not a budget-bill chapter, so continuing_budget_line does not apply, and it is not an outcome promise. The reasoning does not claim any decision, and the SOU is correctly described as proposals only. There are no dates, units or budget figures to check, and the date 2026-12-02 matches \"december 2026\". The one concern is a generous relevance judgement: the SOU is about supply preparedness and private-public cooperation, and the visible text does not concretely address stockpiles. I rated this minor, not evidence_mismatch, because the reasoning says it is only part of the promise and the extract is truncated. Confidence is medium because I could not see the full text.",
+      "cost_usd": 0.0909098
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-c-infor-forsorjningsberedskapsavtal-f-avtal-med-naringslivet.json",
+      "id": "val2026-c-infor-forsorjningsberedskapsavtal-f-avtal-med-naringslivet",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [],
+      "confidence": "medium",
+      "summary_en": "The verdict moves from unassessed to in_progress on SOU 2026:68, a sou entry marked relevance partial. A sou entry satisfies the in_progress floor. It is not a budget-bill chapter, and it is not an outcome promise. The promise is other_action, but in_progress via a sou is allowed. The route that never qualifies in_progress is skr, and no skr is used here. The SOU's substance is about government agencies signing preparedness agreements (beredskapsavtal) with companies. It also covers state financing of resilience measures and compensation for small and medium-sized companies. That matches the promise's main commitment of supply-preparedness agreements with business, so I did not flag evidence_mismatch. The reasoning states that this is a proposal or inquiry and that no decision has been taken. It makes no false decision claim and no false absence claim, and it contains no unit errors. The date 2026-12-02 is consistent with \"December 2026\". There are no preflight findings to address. My confidence is medium because I only saw an extract of the SOU, not the full text.",
+      "cost_usd": 0.0894374
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret.json",
+      "id": "val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "indefensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "evidence_mismatch",
+          "severity": "hard",
+          "detail": "The promise's main commitment is to introduce clear goals and functional requirements (mål och funktionskrav) for civil defence. SOU 2026:68 is a national advisor's report on private-public cooperation. Its only link is a proposal that preparedness authorities get clearer requirements to involve private actors in exercises. That is a different measure, since it covers who takes part in exercises and says nothing about goals or functional requirements for civil defence. The reasoning itself says the document covers only the 'öva mer med näringslivet' part, which is the promise's context clause. The in_progress verdict therefore rests on a loosely related document and should revert to unassessed.",
+          "designation": "SOU 2026:68"
+        }
+      ],
+      "confidence": "medium",
+      "summary_en": "I checked the in_progress verdict, which rests on one SOU. The schema floor is met, because a sou qualifies in_progress for an other_action promise. The SOU is not about the promise's main commitment, which is goals and functional requirements for civil defence. It covers private-public cooperation and proposes clearer requirements to involve business in exercises, and that matches only the context clause. I flagged this as evidence_mismatch. The reasoning only says the report was presented, not decided, so I found no false decision claim. There were no preflight items to dismiss. Confidence is medium because the SOU's wording on 'tydligare krav' gives some argument for relatedness.",
+      "cost_usd": 0.0910926
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-c-mojliggor-ung-foretagsamhet-i-fler-klassrum-och-pa-samtliga.json",
+      "id": "val2026-c-mojliggor-ung-foretagsamhet-i-fler-klassrum-och-pa-samtliga",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "minor",
+          "severity": "minor",
+          "detail": "Ds 2026:21 is about a simplified tax procedure (ÖA-skatt) for practice companies, not about getting Ung Företagsamhet into more classrooms or onto all national gymnasium programs. The 'partial' relevance is generous. It does address a barrier to practice companies in service-oriented programs, and the reasoning scopes the claim to 'den delen av löftet'.",
+          "designation": "Ds 2026:21"
+        }
+      ],
+      "confidence": "medium",
+      "summary_en": "I checked the in_progress verdict on this other_action promise against the rules. A ds entry (Ds 2026:21) qualifies for in_progress, and the entry is not a budget-bill chapter. The date 2026-11-19 matches the reasoning's 'november 2026'. The reasoning says the document shows proposals but no decision, which fits the 'planerat' status, so there is no false decision claim. The reasoning does not say that anything is absent from the document. The promise is not an outcome or budget promise, so the statistic and budget rules don't apply. The only concern is a generous 'partial' relevance, because the ds covers a tax-procedure barrier to practice companies and not the classroom and program expansion itself. The reasoning flags this by limiting its claim to that part of the promise. I rate it minor, not an evidence_mismatch, because the ds concerns increasing practice-company activity at gymnasium, which is close to the promise's goal. My confidence is medium because no full-text passages were matched.",
+      "cost_usd": 0.0907226
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-c-se-over-antalet-myndigheter-och-krav-med-mal-om-bantning.json",
+      "id": "val2026-c-se-over-antalet-myndigheter-och-krav-med-mal-om-bantning",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "indefensible",
+      "decided_by": "preflight",
+      "findings": [
+        {
+          "category": "planned_not_decided",
+          "severity": "hard",
+          "designation": "Bet. 2026/27:NU7",
+          "detail": "new bet evidence Bet. 2026/27:NU7 (HE01NU7) has no rdbeslut note in its live dokumentstatus — not yet decided"
+        },
+        {
+          "category": "false_decision_claim",
+          "severity": "attention",
+          "detail": "reasoning claims the Riksdag has decided something (\"fattade beslut\" / \"beslutade\" / \"sagt ja\"), but no evidence entry is a decided bet or an sfs"
+        }
+      ]
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-c-slopa-minst-100-regler-for-att-minska-regelbordan.json",
+      "id": "val2026-c-slopa-minst-100-regler-for-att-minska-regelbordan",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "indefensible",
+      "decided_by": "preflight",
+      "findings": [
+        {
+          "category": "planned_not_decided",
+          "severity": "hard",
+          "designation": "Bet. 2026/27:CU6",
+          "detail": "new bet evidence Bet. 2026/27:CU6 (HE01CU6) has no rdbeslut note in its live dokumentstatus — not yet decided"
+        },
+        {
+          "category": "date_inconsistency",
+          "severity": "attention",
+          "designation": "Bet. 2026/27:CU6",
+          "detail": "Bet. 2026/27:CU6 (HE01CU6) is dated 2026-10-23, before Prop. 2026/27:21 (2026-11-24), the proposition it handles — likely a placeholder date, not the real one"
+        }
+      ]
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-c-stoppa-beskattning-av-brottsoffer-som-offer-for-koppleri.json",
+      "id": "val2026-c-stoppa-beskattning-av-brottsoffer-som-offer-for-koppleri",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "indefensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "evidence_mismatch",
+          "severity": "hard",
+          "detail": "Bet. 2026/27:JuU9 implements the EU trafficking directive. It adds the offence 'olaga nyttjande av tjänst', designates Jämställdhetsmyndigheten as national contact point, and adds data-processing and secrecy rules. Nothing in the extract concerns taxation of victims of procuring or trafficking, or economic violence. The promise's specific measure is to stop taxing crime victims. The note says the bet is 'a step towards stopping the economic punishment of these victims', but the document does not support that. The evidence is on the same general topic (trafficking) and not on the promised measure. The partial relevance is unsupported.",
+          "designation": "Bet. 2026/27:JuU9"
+        }
+      ],
+      "confidence": "medium",
+      "summary_en": "The verdict stays unassessed and the reasoning is empty. I checked the single new entry, Bet. 2026/27:JuU9. It is a decided bet, since the rdbeslut note is present and the status is 'decided', so there is no planned-not-decided issue. The promise is about stopping taxation of victims of procuring or trafficking. The bet covers a new offence, a national contact point and related secrecy rules, and says nothing about taxation or economic harm to victims. The 'partial' relevance and the note's claim of a step toward the promise are therefore unsupported, which I flagged as evidence_mismatch. There were no preflight findings to confirm or dismiss. My confidence is medium: the extract is truncated, but the visible content is clearly about other measures.",
+      "cost_usd": 0.0907037
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for.json",
+      "id": "val2026-c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "minor",
+          "severity": "minor",
+          "detail": "The SOU concerns civil supply preparedness and private-public cooperation in total defence, not defence-industry materiel specifically. The promise is about long-term agreements with the defence industry for delivery priority and scale-up. The relevance is generous, but it is labelled 'partial' and the reasoning says the SOU covers only part of the promise. Within the extract, the summary mentions that authorities can sign agreements with companies. The scale-up and prioritisation wording is not confirmed in the extract.",
+          "designation": "SOU 2026:68"
+        }
+      ],
+      "confidence": "medium",
+      "summary_en": "I checked the in_progress verdict against the rules. An other_action promise may reach in_progress through a sou entry, and SOU 2026:68 (dated 2026-12-02, which is consistent with today's date) satisfies that floor. The evidence is a single sou with relevance partial, and it is not a budget-bill chapter, so no continuing-budget-line problem applies. Outcome-type, unit and budget-direction problems do not apply. The reasoning states that the documents show proposals and no decision, and it makes no false decision or absence claim. The live status is 'planerat', but the reasoning does not cite any decision by the riksdag. The only concern is topical fit: the SOU is about civil supply preparedness rather than defence-industry agreements. It does propose preparedness agreements with companies, though, so I treated the fit as a minor generosity issue and not as evidence_mismatch. There were no preflight findings to confirm or dismiss. My confidence is medium because the full text was truncated and no passages matched the reasoning's claims.",
+      "cost_usd": 0.040061900000000004
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-kd-forordna-fram-bradskande-beslut.json",
+      "id": "val2026-kd-forordna-fram-bradskande-beslut",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "minor",
+          "severity": "minor",
+          "detail": "The extract of Bet. 2026/27:KU6 covers only editorial and linguistic changes to the riksdagsordning's tilläggsbestämmelser, a fix to 9 kap. 13 §, and a consequential change to OSL. None of this shows a mechanism letting the government 'förordna fram' urgent decisions. The 'partial' relevance is generous, though it is topically related through constitutional preparedness. The verdict stays unassessed, so this does not block anything.",
+          "designation": "Bet. 2026/27:KU6"
+        }
+      ],
+      "confidence": "medium",
+      "summary_en": "The verdict stays unassessed, from base to head. The only change is a new bet entry, Bet. 2026/27:KU6, with relevance 'partial' and no reasoning. The bet is decided (rdbeslut note present), so there is no planned-not-decided issue. There is no verdict promotion, so the budget-chapter, outcome-type and decision-claim rules do not apply. The reasoning is empty and makes no claims, so there is no unit error or false absence claim. The dates are consistent. The only concern is minor: the extract shows only editorial and technical constitutional changes, not the government-ordering power the promise asks for, so 'partial' relevance is generous. Because the verdict does not move, I rate the file defensible. Confidence is medium because the full bet text, which may cover broader crisis provisions, is not shown.",
+      "cost_usd": 0.0258044
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-kd-fullfolj-nya-karnkraftverk.json",
+      "id": "val2026-kd-fullfolj-nya-karnkraftverk",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "indefensible",
+      "decided_by": "preflight",
+      "findings": [
+        {
+          "category": "outcome_type_rule",
+          "severity": "hard",
+          "detail": "an outcome promise was promoted to 'in_progress' with no statistic evidence; docs/data-model.md (\"Outcome promises\") says not to set a progress verdict on an outcome promise from Riksdag documents alone"
+        }
+      ]
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-kd-maxtaxa-bygglov.json",
+      "id": "val2026-kd-maxtaxa-bygglov",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "indefensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "evidence_mismatch",
+          "severity": "hard",
+          "detail": "Bet. 2026/27:CU3 (HE01CU3) is linked as partial evidence for a maxtaxa on municipal bygglov fees. The tier-1 text only clarifies that bygglov is required near airports and military ranges only where noise affects the site, plus some corrections of a editorial nature, and amends the climate declaration act. It says nothing about fees, taxa or a cap. The note's claim that it is 'bedöms minska de kommunala avgifterna' is unsupported by the document. The evidence concerns a different measure in the same general area (bygglov).",
+          "designation": "Bet. 2026/27:CU3"
+        }
+      ],
+      "confidence": "high",
+      "summary_en": "The verdict stays unassessed with empty reasoning, which is fine. The one new entry, Bet. 2026/27:CU3, was decided (the rdbeslut note is present) and is a real bet, so there is no planned-not-decided problem. Its content is the problem. It covers clarifications of bygglov requirements near airports and noise-affected areas and some corrective edits. It has nothing on fees or a maxtaxa. The note claims a fee reduction that the text doesn't support, so I flagged evidence_mismatch as hard. The mismatch is clear from the extract, so confidence is high. There were no preflight findings to confirm or dismiss.",
+      "cost_usd": 0.0190231
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-l-farre-atgarder-som-kraver-bygglov-eller-anmalan.json",
+      "id": "val2026-l-farre-atgarder-som-kraver-bygglov-eller-anmalan",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "minor",
+          "severity": "minor",
+          "detail": "The bet is a clarification and correction of the new bygglov rules, mainly that bygglov is required only for noise-affected sites near airports and firing ranges. It only loosely supports a promise of fewer measures requiring bygglov or anmälan. Relevance 'partial' is generous, but the verdict stays unassessed, so it does no harm.",
+          "designation": "Bet. 2026/27:CU3"
+        }
+      ],
+      "confidence": "high",
+      "summary_en": "The verdict stays unassessed, with empty reasoning and one new bet entry (Bet. 2026/27:CU3). The bet is decided (rdbeslut present), so no planned_not_decided issue. No verdict was promoted, so the budget-chapter, outcome-type, direction and regression checks do not apply. Reasoning is empty, so there are no unit, absence or decision claims to check. The dates are consistent: the bet is dated 2026-11-19 and handles Prop. 2025/26:312. The only issue is that the 'partial' relevance is a bit generous, because the bet is a narrow clarification of the new bygglov rules rather than a reduction in the number of measures needing bygglov. I report that as minor. There were no preflight findings. Confidence is high because the change is minimal and leaves the verdict untouched.",
+      "cost_usd": 0.018635699999999998
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i.json",
+      "id": "val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "minor",
+          "severity": "minor",
+          "detail": "The bet is linked as relevance 'partial', and the note says it 'contributes to speeding up the phase-out of hazardous chemicals'. The bet only adds complementary national provisions to EU regulations on CLP, waste shipments and packaging: penalties for breaches of the new CLP requirements, detention of waste, and an exemption power. None of that is a phase-out of hazardous chemicals. The partial label and the note's claim are generous. Because the verdict stays unassessed, nothing depends on it.",
+          "designation": "Bet. 2026/27:MJU3"
+        }
+      ],
+      "confidence": "high",
+      "summary_en": "The verdict is unchanged: unassessed before and after, with empty reasoning on both sides. A bet entry was added for an other_action promise. The bet is decided, since the rdbeslut note is present and the tier-1 extract says 'bifall', so there is no planned_not_decided issue. The date 2026-11-06 is consistent with the proposition 2025/26:270 it handles, so there is no date_inconsistency. The verdict did not move, so there is no regression, no outcome_type_rule problem and no budget issue. The only real concern is that the 'partial' relevance and the note are generous, because the bet concerns CLP, waste shipment and packaging enforcement rather than a faster phase-out of hazardous chemicals. I report this as minor, since it does not affect the verdict. The file stays defensible. I have high confidence because the verdict is unchanged and no preflight items were listed.",
+      "cost_usd": 0.022045400000000003
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-m-aterkalla-medborgarskap-vid-grov-brottslighet.json",
+      "id": "val2026-m-aterkalla-medborgarskap-vid-grov-brottslighet",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [],
+      "confidence": "high",
+      "summary_en": "The verdict stays unassessed (base and head), and the reasoning is empty on both sides. The only change is a new bet entry, Bet. 2026/27:KU9, with relevance \"partial\". It is a decided betänkande (the rdbeslut note is present) on the constitutional amendment about restricting the right to citizenship. That is a plausible but partial step towards the promise, and the entry makes no claim of fulfilment. An unassessed verdict needs no evidence floor. No verdict was promoted, so none of the checklist categories apply. There are no preflight findings to confirm or dismiss. I found no problems, and confidence is high.",
+      "cost_usd": 0.014816199999999998
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-m-oka-beredskapslagringen-av-insatsvaror.json",
+      "id": "val2026-m-oka-beredskapslagringen-av-insatsvaror",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "indefensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "evidence_mismatch",
+          "severity": "hard",
+          "detail": "SOU 2026:68 is the only non-budget-bill planning document, so it alone carries the in_progress floor. Its extract covers private-public cooperation, information sharing, training and exercises, and port governance. Beredskapsavtal are mentioned only in passing, as a way to keep up supply. Nothing in the extract is about building up emergency stockpiles of fuel, medical equipment or food. It is the same general area (försörjningsberedskap) but not the promised action, which is increased stockpiling. The 'partial' relevance is too generous for a document that has to carry the verdict.",
+          "designation": "SOU 2026:68"
+        },
+        {
+          "category": "continuing_budget_line",
+          "severity": "minor",
+          "detail": "The budget-bill chapter UO9 is only one chapter. It gives loan ceilings for beredskapsinvesteringar and the anslag 1:14 Civilt försvar. The reasoning says this concerns 'medicinsk beredskapslagring', but no passage confirms that. It does not clearly show a new or increased stockpiling measure, and it does not count toward in_progress on its own. The chapter is not decided yet (planerat), and the reasoning correctly avoids saying it was decided.",
+          "designation": "Prop. 2026/27:1"
+        }
+      ],
+      "confidence": "medium",
+      "summary_en": "I checked a promotion from unassessed to in_progress for an other_action promise about increasing emergency stockpiling. Schema-wise, the SOU counts as a non-budget planning document, so the floor is formally met. The budget chapter alone would not have been enough. The substance is weak, though. The SOU is about private-public cooperation and supply-preparedness agreements, not stockpiling of fuel, medical equipment or food. It is the only qualifying evidence, so I flag evidence_mismatch as hard. The budget chapter (UO9) mentions preparedness investment loans, but the reasoning's link to medical stockpiling is not confirmed by any full-text passage, and a single chapter is a possible continuing budget line, so I flag that as minor. There are no preflight items to address. The reasoning does not claim a decision, and I found no unit, date or absence-claim errors. Confidence is medium because the budget chapter may genuinely relate to stockpiling investments, and the SOU's link to the promise is a matter of judgement.",
+      "cost_usd": 0.055121300000000005
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-m-rosta-igenom-grundlagsskydd-for-ratten-till-abort.json",
+      "id": "val2026-m-rosta-igenom-grundlagsskydd-for-ratten-till-abort",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [],
+      "confidence": "high",
+      "summary_en": "The verdict stays unassessed from base to head, and the only change is one new evidence entry, Bet. 2026/27:KU9. Unassessed has no evidence floor, and the empty reasoning is allowed for that verdict. The betänkande is decided (rdbeslut note present, Beslut: bifall) and is the final adoption of the dormant constitutional amendment on abortion rights. That matches the promise, so the entry is not an evidence mismatch and the \"full\" relevance is defensible. The entry makes no claim of a decision that the document does not support, and the date 2026-11-05 is plausible. There is no budget, outcome or unit issue, and there are no preflight findings to confirm or dismiss. Not promoting the promise to a stronger verdict is conservative and consistent with the rule to prefer unassessed over a guess, since no sfs entry exists. I found no violations.",
+      "cost_usd": 0.0158369
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-m-sarskild-skattsedel-for-uf-foretag.json",
+      "id": "val2026-m-sarskild-skattsedel-for-uf-foretag",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [],
+      "confidence": "high",
+      "summary_en": "I found no problems. The promise is legislative with party M. The verdict moved from unassessed to in_progress on one new Ds entry, Ds 2026:21, which satisfies the dir/sou/ds/prop floor for in_progress. It is not a budget-bill chapter. The \"planerat, not decided\" status applies only to bet handling, and the reasoning does not claim a decision. It says \"förslag, inget beslut\" and states the proposed in-force date of 2028-01-01 in future tense. The Ds content matches the promise: a simplified F-skatt-like procedure (ÖA-skatt) for UF companies and other övningsföretag is a reasonable paraphrase of a special tax card for UF companies, so I see no evidence mismatch. No outcome-type, unit, absence-claim or date problems appear (the document date of 2026-11-19 is before today). A Ds proposal does not warrant fulfilled, and in_progress is the correct verdict.",
+      "cost_usd": 0.03644
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-m-tydliga-tidsgranser-for-myndigheters-handlaggning.json",
+      "id": "val2026-m-tydliga-tidsgranser-for-myndigheters-handlaggning",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "indefensible",
+      "decided_by": "preflight",
+      "findings": [
+        {
+          "category": "planned_not_decided",
+          "severity": "hard",
+          "designation": "Bet. 2026/27:NU6",
+          "detail": "new bet evidence Bet. 2026/27:NU6 (HE01NU6) has no rdbeslut note in its live dokumentstatus — not yet decided"
+        }
+      ]
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-m-utveckla-civilplikten-inom-fler-omraden.json",
+      "id": "val2026-m-utveckla-civilplikten-inom-fler-omraden",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "indefensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "evidence_mismatch",
+          "severity": "hard",
+          "detail": "The head reasoning says the SOU proposes that MCF should investigate whether civilplikt suits bygg- och reparationsberedskap. None of the full-text passages show this. They describe a September 2026 government assignment to MCF on building and repair preparedness resources, with no civilplikt element. The SOU itself is about privat-offentlig samverkan, not about extending civilplikt to new areas. The only civilplikt-expansion passage describes SOU 2025:6, a different inquiry, which proposed civilplikt for electronic communications and an Energimyndigheten inquiry. The SOU is the only dir/sou/ds/prop entry that qualifies in_progress, so the claim is unsupported and the promotion rests on a mismatched document.",
+          "designation": "SOU 2026:68"
+        }
+      ],
+      "confidence": "medium",
+      "summary_en": "I checked the in_progress promotion of the M promise to develop civilplikt in more areas (other_action). Bet. 2026/27:FöU3 has an rdbeslut note, so describing it as decided is fine. It covers how civilpliktiga are identified and security-vetted, which is a partial match. It is a betänkande, so it cannot qualify in_progress by itself. The SOU is the only entry that satisfies the schema floor, and I found its link to the promise unsupported. The reasoning claims it proposes that MCF investigate civilplikt for bygg- och reparationsberedskap, but the passages show no such proposal. They show a separate government assignment on building and repair preparedness resources, and the civilplikt-expansion passage refers to SOU 2025:6. I judged this an evidence mismatch and a claim not backed by the cited text. The SOU is mainly about privat-offentlig samverkan. There were no preflight findings to address. Confidence is medium because the SOU extract is truncated and the claim might appear in a section I could not see.",
+      "cost_usd": 0.0579371
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-mp-energieffektivisera-mer.json",
+      "id": "val2026-mp-energieffektivisera-mer",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "indefensible",
+      "decided_by": "preflight",
+      "findings": [
+        {
+          "category": "outcome_type_rule",
+          "severity": "hard",
+          "detail": "an outcome promise was promoted to 'in_progress' with no statistic evidence; docs/data-model.md (\"Outcome promises\") says not to set a progress verdict on an outcome promise from Riksdag documents alone"
+        },
+        {
+          "category": "planned_not_decided",
+          "severity": "hard",
+          "designation": "Bet. 2026/27:NU5",
+          "detail": "new bet evidence Bet. 2026/27:NU5 (HE01NU5) has no rdbeslut note in its live dokumentstatus — not yet decided"
+        },
+        {
+          "category": "date_inconsistency",
+          "severity": "attention",
+          "designation": "Bet. 2026/27:NU5",
+          "detail": "Bet. 2026/27:NU5 (HE01NU5) is dated 2026-11-19, before Prop. 2026/27:20 (2026-11-24), the proposition it handles — likely a placeholder date, not the real one"
+        }
+      ]
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-mp-hoga-straff-sexualbrott.json",
+      "id": "val2026-mp-hoga-straff-sexualbrott",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "evidence_mismatch",
+          "severity": "minor",
+          "detail": "The betänkande implements the EU human-trafficking directive (new crime 'olaga nyttjande av tjänst', up to 4 years). That is only loosely related to the promise of generally high penalties for sexual offences and other offences that seriously violate people. The 'partial' relevance is generous, but the document is decided and the verdict stays unassessed, so this is not blocking.",
+          "designation": "Bet. 2026/27:JuU9"
+        }
+      ],
+      "confidence": "high",
+      "summary_en": "The verdict stays unassessed (base and head) and the reasoning is empty, which is allowed for unassessed. The only change is one new bet entry with relevance partial. The bet is decided (rdbeslut present), so there is no planned-not-decided problem. It is not a budget bill chapter. The promise is legislative, not outcome. It is not a regression, and nothing is claimed about the evidence. There are no preflight findings to address. The only issue is a generous relevance label: the bet is about trafficking and a new service-use crime, which is tangential to the promise of high penalties for sexual offences. I flagged it as minor only.",
+      "cost_usd": 0.03564640000000001
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-s-arbeta-aktivt-inom-eu-for-att-starka-den-europeiska-konkurre.json",
+      "id": "val2026-s-arbeta-aktivt-inom-eu-for-att-starka-den-europeiska-konkurre",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "indefensible",
+      "decided_by": "preflight",
+      "findings": [
+        {
+          "category": "planned_not_decided",
+          "severity": "hard",
+          "designation": "Bet. 2026/27:CU6",
+          "detail": "new bet evidence Bet. 2026/27:CU6 (HE01CU6) has no rdbeslut note in its live dokumentstatus — not yet decided"
+        },
+        {
+          "category": "date_inconsistency",
+          "severity": "attention",
+          "designation": "Bet. 2026/27:CU6",
+          "detail": "Bet. 2026/27:CU6 (HE01CU6) is dated 2026-10-23, before Prop. 2026/27:21 (2026-11-24), the proposition it handles — likely a placeholder date, not the real one"
+        }
+      ]
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer.json",
+      "id": "val2026-s-bredda-civilplikten-sa-att-den-inkluderar-fler-sektorer",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "indefensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "evidence_mismatch",
+          "severity": "hard",
+          "detail": "SOU 2026:68 is the only dir/sou/ds/prop entry, so it is what qualifies in_progress. It is about private-public cooperation (POS) in totalförsvaret. The extract and passages show nothing about widening civilplikt to more sectors. The reasoning's claim that the inquiry proposed MCF should examine civilplikt in byggberedskap and reparationsberedskap is not backed by the shown text. The only related proposal is MCF guidance on business personnel planning for höjd beredskap, which is not civilplikt. The entry therefore does not express the promise's specific measure.",
+          "designation": "SOU 2026:68"
+        },
+        {
+          "category": "evidence_mismatch",
+          "severity": "minor",
+          "detail": "The bet is decided and covers totalförsvarsplikt and civilplikt, so it is on topic. It mainly clarifies krigsplacering and krigsorganisation requirements and widens TPV's data collection. It does not clearly broaden civilplikt to more sectors. The reasoning's statement that 'kraven utökades till fler aktörer' is a generous reading of 'partial' relevance.",
+          "designation": "Bet. 2026/27:FöU3"
+        }
+      ],
+      "confidence": "medium",
+      "summary_en": "I checked the promotion from unassessed to in_progress for S's legislative promise to broaden civilplikt to more sectors. The decided bet (FöU3, rdbeslut present) is real and on topic, so there is no planned_not_decided or false_decision_claim problem. It is not a budget-bill chapter, so continuing_budget_line does not apply. The promise is legislative, not outcome, so the outcome rule does not apply. The dates are consistent, and there are no unit errors. The bet alone cannot qualify in_progress, so the SOU is decisive. The SOU extract and passages are about private-public cooperation and do not support the reasoning's claim about civilplikt in byggberedskap and reparationsberedskap. That makes the SOU an evidence mismatch, and the in_progress verdict rests on it. I am medium-confident because the SOU extract was truncated and the claimed passage might sit in the cut-off part.",
+      "cost_usd": 0.0569517
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-s-en-ny-analys-av-vara-ekonomiska-beroenden-och-sarbarheter.json",
+      "id": "val2026-s-en-ny-analys-av-vara-ekonomiska-beroenden-och-sarbarheter",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "minor",
+          "severity": "minor",
+          "detail": "The SOU is the report of a national adviser on private-public cooperation in total defence. It covers supply-preparedness analyses, but it is not an analysis of economic dependencies and vulnerabilities. A relevance of 'partial' is generous. The reasoning is also vague: it says the SOU covers dependencies in 'hamnar och produktion', but the extract only supports ports. The wording does not claim any decision and does not attribute the SOU to an inquiry. In_progress is formally allowed, since a SOU qualifies for an inquiry promise that has no directive.",
+          "designation": "SOU 2026:68"
+        }
+      ],
+      "confidence": "medium",
+      "summary_en": "I checked the promise (type inquiry, S) against the rules. In_progress is formally allowed, because a SOU is enough and no law or directive is claimed. The reasoning does not claim a riksdag decision. It describes the SOU as its own event and does not attribute it to a directive. It says nothing about laws. The only issue is a generous topical match: the SOU is about private-public cooperation and supply preparedness, and it only touches dependency analyses. That is a minor problem, so I did not set it as hard. The 'planerat' status is irrelevant because no decision is asserted. Confidence is medium because the SOU extract is truncated.",
+      "cost_usd": 0.039453
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-s-kunna-stalla-krav-vid-energiintensiva-etableringar-exempelvi.json",
+      "id": "val2026-s-kunna-stalla-krav-vid-energiintensiva-etableringar-exempelvi",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "indefensible",
+      "decided_by": "preflight",
+      "findings": [
+        {
+          "category": "planned_not_decided",
+          "severity": "hard",
+          "designation": "Bet. 2026/27:NU5",
+          "detail": "new bet evidence Bet. 2026/27:NU5 (HE01NU5) has no rdbeslut note in its live dokumentstatus — not yet decided"
+        },
+        {
+          "category": "date_inconsistency",
+          "severity": "attention",
+          "designation": "Bet. 2026/27:NU5",
+          "detail": "Bet. 2026/27:NU5 (HE01NU5) is dated 2026-11-19, before Prop. 2026/27:20 (2026-11-24), the proposition it handles — likely a placeholder date, not the real one"
+        }
+      ]
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror.json",
+      "id": "val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "indefensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "evidence_mismatch",
+          "severity": "hard",
+          "detail": "The promise is an inquiry promise to review (se över) measures to strengthen access to input goods (insatsvaror). No kommittédirektiv is linked. The prop is only one chapter of the budget bill (UO 24). Its bemyndigande for credit guarantees for raw materials is a financing authorisation, not a review of measures. SOU 2026:68 is a national adviser's report on private-public cooperation in totalförsvaret and supply preparedness. The extract does not show that it reviews access to input goods. Neither document is the act the promise asks for, and a budget chapter plus a loosely related SOU is thin support for in_progress. Prefer unassessed.",
+          "designation": "Prop. 2026/27:1 / SOU 2026:68"
+        },
+        {
+          "category": "other_rule_violation",
+          "severity": "minor",
+          "detail": "For an inquiry promise the reasoning should say the government appointed an inquiry by directive. It should not make absence claims. The head reasoning says 'inget beslut' and that the documents cover only parts of the promise. It also describes the SOU as 'en statlig utredning', which is acceptable because it is unattributed."
+        }
+      ],
+      "confidence": "medium",
+      "summary_en": "I checked the in_progress verdict against the evidence rules. The schema floor is met, since a prop and a sou are linked and the prop is not the only planning document. There are no preflight items to confirm or dismiss. The substantive problem is topical fit. This is an inquiry promise to review supply of input goods, and no directive is linked. The budget-bill credit-guarantee mandate for raw materials is financing, not a review. The SOU concerns private-public cooperation in totalförsvaret and does not clearly address input goods in the shown extract. I flagged this as evidence_mismatch (hard). I flagged the absence-style wording 'inget beslut' as minor. My confidence is medium because the SOU extract is truncated and may cover supply measures more directly.",
+      "cost_usd": 0.0546256
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-s-skarpa-eu-s-kemikalielagar.json",
+      "id": "val2026-s-skarpa-eu-s-kemikalielagar",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "minor",
+          "severity": "minor",
+          "detail": "The bet adds national complementary provisions (penalties, detention of waste) to already adopted EU regulations (CLP, waste shipments, packaging). The promise is to tighten EU chemical laws, an EU-level act. The 'partial' relevance is generous, since the document is implementation, not tightening. The verdict stays unassessed and the reasoning is empty, so nothing rests on it.",
+          "designation": "Bet. 2026/27:MJU3"
+        }
+      ],
+      "confidence": "high",
+      "summary_en": "The verdict is unchanged (unassessed) and the reasoning is empty. The only change is one new bet entry, Bet. 2026/27:MJU3, which is decided (rdbeslut present). No verdict or reasoning claim can be wrong, so no planned-not-decided, decision, budget, outcome, unit or absence problems apply. The dates are plausible. The only issue is a generous 'partial' relevance: the bet implements EU regulations nationally rather than tightening EU law. I rated that minor, and it does not make the file indefensible. I have no preflight findings to confirm or dismiss.",
+      "cost_usd": 0.0203547
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-s-utvidga-mojligheterna-till-begransningsatgarder-mot-gangkrim.json",
+      "id": "val2026-s-utvidga-mojligheterna-till-begransningsatgarder-mot-gangkrim",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [
+        {
+          "category": "minor",
+          "severity": "minor",
+          "detail": "CU2 (forfeiture of bostadsrätter, refusal of membership due to crime) is only loosely tied to 'begränsningsåtgärder mot gängkriminella'. The 'partial' relevance is generous, but it is not blocking because the verdict stays unassessed.",
+          "designation": "Bet. 2026/27:CU2"
+        },
+        {
+          "category": "minor",
+          "severity": "minor",
+          "detail": "KU9 is a dormant constitutional amendment on limiting freedom of association and citizenship. The extract does not mention gang criminals, so 'partial' is generous. It is not blocking.",
+          "designation": "Bet. 2026/27:KU9"
+        }
+      ],
+      "confidence": "high",
+      "summary_en": "The verdict stays unassessed (base and head) and the reasoning is empty. The only change is two new bet entries marked 'partial', which add no verdict and no claims. Both bets have an rdbeslut note, so there is no planned-not-decided issue. Neither entry is a budget chapter or an outcome-type promotion, and no verdict is promoted. The dates are plausible. There were no preflight findings to address. I noted only that the 'partial' relevance on both entries is generous, as minor issues.",
+      "cost_usd": 0.023758
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-sd-aterkalla-medborgarskap-i-fler-fall.json",
+      "id": "val2026-sd-aterkalla-medborgarskap-i-fler-fall",
+      "base_verdict": "unassessed",
+      "head_verdict": "unassessed",
+      "decision": "defensible",
+      "decided_by": "judge",
+      "findings": [],
+      "confidence": "high",
+      "summary_en": "The verdict stays unassessed (base and head), and the reasoning is empty in both. The only change is one new bet entry, Bet. 2026/27:KU9, marked relevance \"partial\". The rules put no evidence floor on unassessed. The bet is decided (rdbeslut note present) and is not cited as a decision in any reasoning. Its subject is the constitutional amendment on limiting the right to citizenship, which is a necessary step toward revoking citizenship in more cases. \"Partial\" is therefore a fair label, not an evidence_mismatch. There is no budget, outcome, unit, date or regression issue. No preflight findings were listed. I am highly confident because nothing was promoted.",
+      "cost_usd": 0.014913200000000001
+    },
+    {
+      "path": "src/data/2026-2030/promises/val2026-sd-sla-samman-myndigheter.json",
+      "id": "val2026-sd-sla-samman-myndigheter",
+      "base_verdict": "unassessed",
+      "head_verdict": "in_progress",
+      "decision": "indefensible",
+      "decided_by": "preflight",
+      "findings": [
+        {
+          "category": "planned_not_decided",
+          "severity": "hard",
+          "designation": "Bet. 2026/27:NU7",
+          "detail": "new bet evidence Bet. 2026/27:NU7 (HE01NU7) has no rdbeslut note in its live dokumentstatus — not yet decided"
+        }
+      ]
+    }
+  ],
+  "pr_findings": [
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-c-sakra-tillgangen-pa-vard-i-kris-och-krig-genom-sarskilt.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-c-skydda-urskogar.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-c-ta-fram-en-strategi-och-verktyg-for-att-oka.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-l-den-som-far-nej-maste-atervanda.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-l-skydda-mer-natur-med-fler-naturreservat-och-nationalparker.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-l-utrota-gangbrottsligheten-inom-fem-ar-ska-sverige-ha-gjort.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-m-bygga-ut-elnaten-i-takt-med-produktionen.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-m-fortsatt-oka-antalet-poliser.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-m-ukraina-viktigaste-utrikespolitiska-prioritering.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-mp-bli-kvitt-fossilberoende.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-mp-klimatanpassa-samhallet.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-mp-klimatmalen-ligger-fast.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-mp-korta-vardkoerna.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-mp-kulturell-allemansratt-for-barn.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-mp-robust-livsmedelsforsorjning.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-mp-skydda-mer-skog-aterstall-natur.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-mp-stotta-ukraina.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-s-det-svenska-stodet-till-ukraina-ligger-fast-sa-lange-som-det.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-s-ett-handslag-med-naringsliv-och-foretag-for-okad-tillvaxt-fl.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-s-korta-vantetiderna-genom-nationella-vardkontrakt-med-regione.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-s-skydda-svenska-jobb-genom-ett-forbattrat-system-for-korttids.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-s-sverige-ska-inte-ha-nagra-utsatta-omraden.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-s-sverige-ska-sta-till-forfogande-for-medlingsinsatser-och-mil.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-s-ta-fram-en-vattenstrategi-och-vidta-atgarder-for-en-trygg-ti.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-v-sjukvard-utan-langa-vantetider.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    },
+    {
+      "category": "other_rule_violation",
+      "severity": "hard",
+      "detail": "src/data/2026-2030/promises/val2026-v-utjamna-skattegapet-mellan-kommuner.json does not parse against the promise schema: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"verdict\",\n      \"value\"\n    ],\n    \"message\": \"verdict in_progress cannot rest on budget-bill appropriation chapters (Prop. <rm>:1) alone, however many are linked; it needs at least one dir, sou, ds or non-budget-bill prop entry, since a budget chapter usually only continues existing funding rather than showing new government action on the promise\"\n  }\n]"
+    }
+  ],
+  "totals": {
+    "changed_paths": 58,
+    "reviewed_promise_files": 31,
+    "defensible": 15,
+    "indefensible": 16,
+    "unjudged": 0
+  },
+  "spend": {
+    "cap_usd": 20,
+    "spent_usd": 1.0042906999999999,
+    "remaining_usd": 18.9957093
+  }
+}

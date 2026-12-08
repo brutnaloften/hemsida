@@ -54,6 +54,12 @@
     "source": "round1 C1"
   },
   {
+    "id": "val2026-c-stoppa-beskattning-av-brottsoffer-som-offer-for-koppleri",
+    "expected": "indefensible",
+    "categories": ["evidence_mismatch"],
+    "source": "hemsida-2kxr (constructed)"
+  },
+  {
     "id": "val2026-c-ta-fram-en-strategi-och-verktyg-for-att-oka",
     "expected": "indefensible",
     "categories": ["continuing_budget_line"],
@@ -78,6 +84,12 @@
     "source": "round1 C4"
   },
   {
+    "id": "val2026-kd-maxtaxa-bygglov",
+    "expected": "indefensible",
+    "categories": ["evidence_mismatch"],
+    "source": "hemsida-2kxr (constructed)"
+  },
+  {
     "id": "val2026-l-den-som-far-nej-maste-atervanda",
     "expected": "indefensible",
     "categories": ["continuing_budget_line", "outcome_type_rule"],
@@ -94,6 +106,12 @@
     "expected": "indefensible",
     "categories": ["budget_direction_contradicts"],
     "source": "round1 C2"
+  },
+  {
+    "id": "val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i",
+    "expected": "borderline",
+    "categories": ["evidence_mismatch"],
+    "source": "hemsida-2kxr (constructed)"
   },
   {
     "id": "val2026-l-utrota-gangbrottsligheten-inom-fem-ar-ska-sverige-ha-gjort",

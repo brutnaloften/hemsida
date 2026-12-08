@@ -1,7 +1,7 @@
 {
   "model": "claude-haiku-5-5",
   "judgeKind": "fake",
-  "totalFiles": 55,
+  "totalFiles": 58,
   "schemaRejectedIds": [
     "val2026-c-sakra-tillgangen-pa-vard-i-kris-och-krig-genom-sarskilt",
     "val2026-c-skydda-urskogar",
@@ -31,9 +31,9 @@
     "val2026-v-sjukvard-utan-langa-vantetider",
     "val2026-v-utjamna-skattegapet-mellan-kommuner"
   ],
-  "indefensibleExpected": 32,
+  "indefensibleExpected": 34,
   "indefensibleCaught": 31,
-  "overallRecall": 0.96875,
+  "overallRecall": 0.9117647058823529,
   "categoryRecall": [
     {
       "category": "planned_not_decided",
@@ -79,10 +79,14 @@
     },
     {
       "category": "evidence_mismatch",
-      "expectedCount": 1,
+      "expectedCount": 3,
       "caughtCount": 0,
       "recall": 0,
-      "missedIds": ["val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret"]
+      "missedIds": [
+        "val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret",
+        "val2026-c-stoppa-beskattning-av-brottsoffer-som-offer-for-koppleri",
+        "val2026-kd-maxtaxa-bygglov"
+      ]
     }
   ],
   "falsePositiveIds": [
@@ -98,9 +102,12 @@
       "val2026-c-infor-forsorjningsberedskapsavtal-f-avtal-med-naringslivet",
       "val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret",
       "val2026-c-mojliggor-ung-foretagsamhet-i-fler-klassrum-och-pa-samtliga",
+      "val2026-c-stoppa-beskattning-av-brottsoffer-som-offer-for-koppleri",
       "val2026-c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for",
       "val2026-kd-forordna-fram-bradskande-beslut",
+      "val2026-kd-maxtaxa-bygglov",
       "val2026-l-farre-atgarder-som-kraver-bygglov-eller-anmalan",
+      "val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i",
       "val2026-m-aterkalla-medborgarskap-vid-grov-brottslighet",
       "val2026-m-oka-beredskapslagringen-av-insatsvaror",
       "val2026-m-rosta-igenom-grundlagsskydd-for-ratten-till-abort",
@@ -114,7 +121,7 @@
       "val2026-s-utvidga-mojligheterna-till-begransningsatgarder-mot-gangkrim",
       "val2026-sd-aterkalla-medborgarskap-i-fler-fall"
     ],
-    "indefensibleExpected": 1,
+    "indefensibleExpected": 3,
     "indefensibleCaught": 0,
     "recall": 0,
     "falsePositiveIds": [],
@@ -122,13 +129,13 @@
     "precision": 1,
     "borderlineFlaggedIds": []
   },
-  "flaggedFraction": 0.6545454545454545,
+  "flaggedFraction": 0.6206896551724138,
   "escalate": true,
   "escalateFraction": 0.5,
   "cost": {
-    "totalUsd": 0.04914156666666667,
-    "perFileUsd": 0.0025863982456140354,
-    "filesSentToJudge": 19,
-    "estimatedPerFullPrUsd": 0.14225190350877195
+    "totalUsd": 0.058440533333333336,
+    "perFileUsd": 0.002656387878787879,
+    "filesSentToJudge": 22,
+    "estimatedPerFullPrUsd": 0.154070496969697
   }
 }
