@@ -15,6 +15,7 @@ import {
   pinEvidenceHash,
   pinStatus,
   absenceSentences,
+  REASONING_MAX_OUTPUT_TOKENS,
   REASONING_TEMPLATE_VERSION,
   reasoningInstructions,
   reasoningJobFlags,
@@ -1159,6 +1160,64 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
     expect(cache.get('a')).toBe(okText);
     expect(cache.get('b')).toBe(okText);
   });
+
+  it('estimateReasoningCostUsd assumes the full max_tokens worth of output, not a short-output guess (hemsida-8b2j)', () => {
+    const a = job('a');
+    // Exact expected value for the fallback $3/$15-per-MTok pricing (a.model is unpriced), rather
+    // than only a lower bound: catches both a regression to a smaller output-token count AND any
+    // change to the 1.5x safety buffer or the input-token formula.
+    const expected =
+      1.5 *
+      (((a.prompt.length + a.instructions.length) / 3) * (3 / 1e6) +
+        REASONING_MAX_OUTPUT_TOKENS * (15 / 1e6));
+    expect(estimateReasoningCostUsd(a.model, a.prompt, a.instructions)).toBeCloseTo(expected, 10);
+  });
+
+  it(
+    'under concurrency, several truncated (max_tokens) responses in flight at once still cannot push ' +
+      'real spend past --max-cost (hemsida-8b2j; the motivating probe: concurrency 4, $0.10 cap, ' +
+      '$0.1299 actually spent over 8 calls)',
+    async () => {
+      const a = job('a');
+      // Deliberately computed WITHOUT calling `estimateReasoningCostUsd` (the function under test):
+      // this is what a real truncated (max_tokens) API response actually costs — straight token
+      // pricing at the fallback $3/$15-per-MTok rate, no safety buffer — independent of whatever the
+      // estimate currently reserves. If the estimate under-reserves (e.g. the old 400-token guess),
+      // this realistic cost exceeds what was reserved per in-flight job and the cap trips too late.
+      const realisticTruncatedCost =
+        ((a.prompt.length + a.instructions.length) / 3) * 3e-6 +
+        REASONING_MAX_OUTPUT_TOKENS * 15e-6;
+      const jobs = Array.from({ length: 8 }, (_, i) => job(`j${i}`));
+      let calls = 0;
+      let inFlight = 0;
+      let maxObservedInFlight = 0;
+      const judge = {
+        kind: 'api',
+        write: async () => {
+          calls++;
+          inFlight++;
+          maxObservedInFlight = Math.max(maxObservedInFlight, inFlight);
+          // Yield so all 4 concurrent workers actually overlap before any of them resolves.
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          inFlight--;
+          return { reasoning: okText, cost_usd: realisticTruncatedCost };
+        },
+      };
+      // Room for a handful of realistic-cost truncated calls before the cap should trip.
+      const cap = realisticTruncatedCost * 4.5;
+      const summary = await runReasoningJobs(jobs, {
+        judge,
+        concurrency: 4,
+        maxCostUsd: cap,
+        writeCache: () => {},
+      });
+      // Confirms the 4 workers really did overlap (otherwise this wouldn't exercise concurrency).
+      expect(maxObservedInFlight).toBeGreaterThan(1);
+      expect(summary.status).toBe('budget_exceeded');
+      expect(calls).toBeLessThanOrEqual(4);
+      expect(summary.cost_usd).toBeLessThanOrEqual(cap);
+    },
+  );
 });
 
 // Recovery (hemsida-4np.21.9): an interrupted write-reasoning run is picked up by the next
