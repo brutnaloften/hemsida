@@ -136,11 +136,46 @@ const FUTURE_LAW_NOTE =
   ' En annan lag är beslutad och träder i kraft senare; formuleringen "träder i kraft" gäller bara den lagen och du får inte skriva att den gäller.';
 
 /**
+ * Appended only when the whole Riksdag register for this term has been searched AND linked through a
+ * known date (hemsida-5n3): the one case where "no decision has been found" becomes a true,
+ * defensible claim, the same principle already applied to the `no_evidence` verdict value
+ * (`docs/data-model.md`, "Rules for setting a verdict from evidence"). The CLI (`tools/write-
+ * reasoning.ts`) derives `date` from the `riksdag-<term>` entry in `src/data/freshness.json`: that
+ * watermark only ever advances once ingestion AND link-pairs/judge-sfs have fully judged everything
+ * up to it (`docs/riksdag-linking.md`, "Why the next run sees the same window"), so its presence is
+ * itself the completeness proof, not merely a "data was fetched" timestamp. Deliberately an explicit
+ * override of the "aldrig" ("never") wording in the base instructions above, worded narrowly (tied to
+ * "riksdagens register", not a bare absence claim) so `reasoningProblems`'s carve-out (gated on the
+ * same `complete` flag) can recognise it without reopening the ban on every other absence claim.
+ */
+function completenessInstructions(date: string): string {
+  return `\n\nUndantag från regeln ovan: hela riksdagens register för den här mandatperioden är genomsökt och länkat fram till och med ${date}. Om inget av de dokument du ser visar ett beslut, och det inte finns något annat dokument om löftet i registret, får du i det här fallet skriva att inget beslut har hittats i riksdagens register, och nämna det datumet (till exempel "Inget beslut har hittats i riksdagens register fram till den ${date}."). I alla andra fall gäller regeln ovan: skriv aldrig att inga beslut finns.`;
+}
+
+/**
  * The system prompt for a promise: the base instructions plus the extra rules when needed. A law in
  * An issued law (SFS entry) is what makes fulfilled / partially_fulfilled, in force or not: a law
  * whose in-force date is still ahead gets future-tense instructions; for in_progress it adds a note.
+ *
+ * `completeThrough` (hemsida-5n3, non-submission call path only — see `submissionReasoningInstructions`'s
+ * own doc comment for why the two paths stay separate) appends `completenessInstructions` above; left
+ * `undefined` the output is byte-identical to before this parameter existed.
  */
 export function reasoningInstructions(
+  items: readonly ReasoningItem[],
+  verdict: string = 'in_progress',
+  today: string = todayIso(),
+  type?: string,
+  noAbsenceClaims = false,
+  completeThrough?: string,
+): string {
+  return (
+    reasoningInstructionsCore(items, verdict, today, type, noAbsenceClaims) +
+    (completeThrough ? completenessInstructions(completeThrough) : '')
+  );
+}
+
+function reasoningInstructionsCore(
   items: readonly ReasoningItem[],
   verdict: string = 'in_progress',
   today: string = todayIso(),
@@ -560,6 +595,12 @@ export function absenceSentences(text: string): string[] {
  * Rejects text that name-drops documents or breaks the rules the prompt sets. `lawInForce` says that
  * an SFS item with an in-force date on or before today is among the evidence; only then may the text
  * say that something is or became in force.
+ *
+ * `completeRegister` (hemsida-5n3) must mirror whether the job's own `reasoningInstructions` call was
+ * given a `completeThrough` date: only then does a sentence naming "riksdagens register" count as an
+ * allowed claim that no decision was found, alongside the existing "about the listed documents"
+ * carve-out. Defaults to `false`, so every existing caller (and every cached text written before this
+ * parameter existed) keeps the exact same, stricter behaviour.
  */
 export function reasoningProblems(
   text: string,
@@ -569,6 +610,7 @@ export function reasoningProblems(
   inquiry = false,
   nonLegislative = false,
   souVerifiedFromDir = false,
+  completeRegister = false,
 ): string[] {
   const problems: string[] = [];
   // No text may claim absence (hemsida-6vh); manifesto texts used a narrower rule until hemsida-9ql.
@@ -617,8 +659,11 @@ export function reasoningProblems(
   if (/fler dokument|kan finnas/i.test(text)) problems.push('adds a completeness caveat');
   if (STILL_PENDING_CLAIM.test(text)) problems.push('claims something is still being prepared');
   // The model only sees linked documents, so it cannot know that nothing else was decided or proposed.
-  // A sentence that is explicitly about the listed documents may say they show no decision.
+  // A sentence that is explicitly about the listed documents may say they show no decision; once the
+  // whole register is searched and linked through a known date (hemsida-5n3), a sentence that instead
+  // names the register itself is allowed to say the same thing about it.
   const aboutListedDocuments = /\bdokument(en|et)?\b/i;
+  const aboutCompleteRegister = /riksdagens?\s+register/i;
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {
     // "har ännu inte trätt i kraft" is how a decided law that starts later is described.
     const claim = sentence
@@ -628,7 +673,11 @@ export function reasoningProblems(
       problems.push('claims something was not decided or proposed');
       break;
     }
-    if (NO_DECISION_NOUN.test(sentence) && !aboutListedDocuments.test(sentence)) {
+    if (
+      NO_DECISION_NOUN.test(sentence) &&
+      !aboutListedDocuments.test(sentence) &&
+      !(completeRegister && aboutCompleteRegister.test(sentence))
+    ) {
       problems.push('claims there is no decision');
       break;
     }
@@ -649,7 +698,13 @@ export function isReasoningCached(
   cachedText: string | undefined,
   job: Pick<
     ReasoningJob,
-    'designations' | 'lawInForce' | 'coverage' | 'inquiry' | 'nonLegislative' | 'souVerifiedFromDir'
+    | 'designations'
+    | 'lawInForce'
+    | 'coverage'
+    | 'inquiry'
+    | 'nonLegislative'
+    | 'souVerifiedFromDir'
+    | 'completeRegister'
   >,
 ): boolean {
   return (
@@ -662,6 +717,7 @@ export function isReasoningCached(
       job.inquiry,
       job.nonLegislative,
       job.souVerifiedFromDir,
+      job.completeRegister,
     ).length === 0
   );
 }
@@ -901,6 +957,12 @@ export interface ReasoningJob {
   nonLegislative: boolean;
   /** See `ReasoningJobFlags.souVerifiedFromDir`; defaults to `false` when omitted. */
   souVerifiedFromDir?: boolean;
+  /**
+   * Mirrors whether this job's `instructions` carry `completenessInstructions` (hemsida-5n3): must be
+   * `true` only when the prompt was actually built with a `completeThrough` date, or the validator
+   * would accept a claim the instructions never licensed. Defaults to `false` when omitted.
+   */
+  completeRegister?: boolean;
 }
 
 export interface ReasoningRunSummary {
@@ -1012,6 +1074,7 @@ export async function runReasoningJobs(
             job.inquiry,
             job.nonLegislative,
             job.souVerifiedFromDir,
+            job.completeRegister,
           );
           if (problems.length === 0) {
             opts.writeCache(job.key, result.reasoning);

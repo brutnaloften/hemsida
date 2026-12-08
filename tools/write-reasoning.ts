@@ -55,6 +55,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { z } from 'zod';
+import { defaultManifestPath, loadManifest } from './lib/freshness.ts';
 import { loadJson, writeJson, writeJsonAtomic } from './lib/json.ts';
 import { isRiksdagEvidence, promiseSchema } from './lib/schema.ts';
 import { type StepSummary, writeStepSummary } from './lib/run-budget.ts';
@@ -144,6 +145,15 @@ async function run(): Promise<void> {
   mkdirSync(cacheDir, { recursive: true });
   const dir = resolve(root, 'src/data', values.term!, 'promises');
 
+  // hemsida-5n3: the `riksdag-<term>` freshness watermark only ever advances once ingestion AND
+  // link-pairs/judge-sfs have fully judged everything through it (docs/riksdag-linking.md, "Why the
+  // next run sees the same window"), so its presence proves the whole register is searched and
+  // linked through that date — the one case where "no decision has been found" is a defensible claim,
+  // the same principle `no_evidence` already relies on (docs/data-model.md). Only this (non-
+  // submission) CLI ever computes this; the user-submission path never claims completeness.
+  const completeThrough = loadManifest(defaultManifestPath(root)).datasets[`riksdag-${values.term}`]
+    ?.latestPeriod;
+
   interface Job {
     file: string;
     raw: object;
@@ -161,6 +171,8 @@ async function run(): Promise<void> {
     evidence: string;
     /** See `ReasoningJobFlags.souVerifiedFromDir`. */
     souVerifiedFromDir: boolean;
+    /** Whether `instructions` carries `completenessInstructions` (hemsida-5n3); see `completeThrough`. */
+    completeRegister: boolean;
   }
   const REASONED_VERDICTS: readonly string[] = ['in_progress', 'fulfilled', 'partially_fulfilled'];
   const today = new Date().toISOString().slice(0, 10);
@@ -210,6 +222,7 @@ async function run(): Promise<void> {
       today,
       p.type,
       noAbsenceClaims,
+      completeThrough,
     );
     jobs.push({
       file,
@@ -225,6 +238,7 @@ async function run(): Promise<void> {
       nonLegislative,
       coverage,
       souVerifiedFromDir,
+      completeRegister: completeThrough !== undefined,
     });
   }
   const cachePath = (k: string) => resolve(cacheDir, `${k}.json`);
@@ -242,6 +256,7 @@ async function run(): Promise<void> {
       job.inquiry,
       job.nonLegislative,
       job.souVerifiedFromDir,
+      job.completeRegister,
     );
     if (problems.length > 0) throw new Error(`pinned text rejected: ${problems.join(', ')}`);
     pins[values.pin] = { key: job.key, reasoning: values.text, evidence: job.evidence };
@@ -267,6 +282,7 @@ async function run(): Promise<void> {
         job.inquiry,
         job.nonLegislative,
         job.souVerifiedFromDir,
+        job.completeRegister,
       );
       if (problems.length > 0) {
         console.warn(`pin for ${id} not carried over: ${problems.join(', ')}`);
@@ -289,6 +305,7 @@ async function run(): Promise<void> {
       job.inquiry,
       job.nonLegislative,
       job.souVerifiedFromDir,
+      job.completeRegister,
     );
     if (problems.length > 0) throw new Error(`pin for ${id} rejected: ${problems.join(', ')}`);
     writeJsonAtomic(cachePath(job.key), { reasoning: pin.reasoning });
@@ -349,6 +366,7 @@ async function run(): Promise<void> {
     inquiry: j.inquiry,
     nonLegislative: j.nonLegislative,
     souVerifiedFromDir: j.souVerifiedFromDir,
+    completeRegister: j.completeRegister,
   }));
   const summary = await runReasoningJobs(reasoningJobs, {
     judge: reasoningJudge,

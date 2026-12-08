@@ -116,6 +116,63 @@ describe('write-reasoning', () => {
     }
   });
 
+  describe('completeness (hemsida-5n3)', () => {
+    const base = 'Regeringen lade i mars 2026 fram ett förslag om aktivitetskrav.';
+    const registerClaim = `${base} Inget beslut har hittats i riksdagens register fram till den 2026-09-30.`;
+    const flatClaim = `${base} Inget beslut har fattats i frågan.`;
+
+    it('still rejects a "no decision" claim when completeness is false or omitted (unchanged behavior)', () => {
+      expect(reasoningProblems(registerClaim, [])).toContain('claims there is no decision');
+      expect(reasoningProblems(registerClaim, [], false, undefined, false, false, false)).toContain(
+        'claims there is no decision',
+      );
+      // Not naming "riksdagens register" never gets a pass, complete or not.
+      expect(
+        reasoningProblems(flatClaim, [], false, undefined, false, false, false, true),
+      ).toContain('claims there is no decision');
+    });
+
+    it('allows the register-anchored claim only once completeRegister is true', () => {
+      expect(
+        reasoningProblems(registerClaim, [], false, undefined, false, false, false, true),
+      ).toEqual([]);
+    });
+
+    it('appends the completeness instructions only when completeThrough is given', () => {
+      const withoutDate = reasoningInstructions([item]);
+      const withDate = reasoningInstructions(
+        [item],
+        'in_progress',
+        '2026-11-11',
+        undefined,
+        false,
+        '2026-09-30',
+      );
+      expect(withoutDate).not.toContain('Undantag från regeln ovan');
+      expect(withDate).toContain('Undantag från regeln ovan');
+      expect(withDate).toContain('2026-09-30');
+      // Omitting it keeps the output byte-identical to before this parameter existed.
+      expect(reasoningInstructions([item], 'in_progress', '2026-11-11')).toBe(
+        reasoningInstructions([item], 'in_progress', '2026-11-11', undefined, false, undefined),
+      );
+    });
+
+    it('gives a run with completeThrough its own reasoningKey, distinct from one without', () => {
+      const base = reasoningInstructions([item]);
+      const complete = reasoningInstructions(
+        [item],
+        'in_progress',
+        '2026-11-11',
+        undefined,
+        false,
+        '2026-09-30',
+      );
+      expect(reasoningKey('claude', 'a', 'p', complete)).not.toBe(
+        reasoningKey('claude', 'a', 'p', base),
+      );
+    });
+  });
+
   it('rejects designations, AI mentions and completeness caveats', () => {
     const ok =
       'Regeringen lade i mars 2026 fram ett förslag om aktivitetskrav för försörjningsstöd.';
