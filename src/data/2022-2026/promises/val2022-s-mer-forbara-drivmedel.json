@@ -17,9 +17,10 @@
   "committee": "NU",
   "keywords": ["förnybara drivmedel", "biodrivmedel", "fossilfritt", "drivmedelspriser"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-04",
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gavs av ett oppositionsparti och gäller en produktionsnivå som partiet inte styrde. En motion från S-ledamöter (Mot. 2023/24:2761, Anna-Caren Sätherberg) föreslog en ny inblandningsmodell (\"Sverigebränslet\") med en stabil bashalt av biodrivmedel i diesel och bensin från 2024, i linje med bioekonomiutredningens förslag om statliga intäktsgarantier för att stimulera den inhemska produktionen av förnybara drivmedel; riksdagen avslog motionen och sänkte i stället reduktionsplikten (Bet. 2023/24:MJU5). S upprepade kravet i en reservation till Bet. 2024/25:MJU17, med stöd av motionerna 2024/25:3109, 3126 och 3368: \"För att stärka den inhemska produktionen av förnybara biodrivmedel behöver kraven\" vara förutsägbara och stabila över tid, med samma Sverigebränsle-modell; riksdagen avslog även denna reservation.",
+    "date": "2026-12-08",
     "history": [
       {
         "value": "unassessed",
@@ -31,6 +32,17 @@
         "reasoning": "Riksdagen beslutade i november 2023 att sänka reduktionsplikten till 6 procent för 2024–2026. Det motverkar löftet eftersom det minskar drivkraften att investera i produktion av biodrivmedel. En utredning föreslog i december 2023 ett mål om 90 procent inhemsk produktion av förnybara drivmedel till 2040, med intäktsgarantier. Riksdagen beslutade i maj 2025 att höja reduktionsplikten för bensin och diesel till 10 procent, vilket stödjer efterfrågan på förnybara drivmedel.",
         "date": "2026-11-15",
         "assessedBy": "ai"
+      },
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-04"
+      },
+      {
+        "value": "not_assessable",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gavs av ett oppositionsparti. Officiell statistik mäter vad regeringen och riksdagen har åstadkommit, inte vad partiet utlovade, och kan därför inte användas för att bedöma partiet. Partiet har inte själv gjort något som går att pröva mot löftet, till exempel lagt en egen motion om det. Löftet är därför inte bedömbart.",
+        "date": "2026-12-08"
       }
     ]
   },
@@ -64,6 +76,46 @@
       "url": "https://data.riksdagen.se/dokument/HC01MJU17.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "mot",
+      "dok_id": "HB022761",
+      "designation": "Mot. 2023/24:2761",
+      "title": "med anledning av prop. 2023/24:28 Sänkning av reduktionsplikten för bensin och diesel",
+      "date": "2023-11-01",
+      "url": "https://data.riksdagen.se/dokument/HB022761.html",
+      "relevance": "partial",
+      "note": "S-motion (Anna-Caren Sätherberg) som föreslår inblandningsmodellen \"Sverigebränslet\" med en stabil bashalt av biodrivmedel och statligt stöd för att stimulera den inhemska produktionen. Avslogs i Bet. 2023/24:MJU5."
+    },
+    {
+      "kind": "mot",
+      "dok_id": "HC023109",
+      "designation": "Mot. 2024/25:3109",
+      "title": "Utgiftsområde 20 Klimat, miljö och natur",
+      "date": "2024-10-04",
+      "url": "https://data.riksdagen.se/dokument/HC023109.html",
+      "relevance": "partial",
+      "note": "S-motion (Anna-Caren Sätherberg m.fl.), yrkande 27, underlag för S-reservationen (punkt 2) i Bet. 2024/25:MJU17 om en ny inblandningsmodell för att stärka den inhemska produktionen av förnybara biodrivmedel. Reservationen avslogs."
+    },
+    {
+      "kind": "mot",
+      "dok_id": "HC023126",
+      "designation": "Mot. 2024/25:3126",
+      "title": "Transportpolitik som bygger ett starkt och rättvist samhälle",
+      "date": "2024-10-04",
+      "url": "https://data.riksdagen.se/dokument/HC023126.html",
+      "relevance": "partial",
+      "note": "S-motion (Gunilla Svantorp m.fl.), yrkande 80, underlag för S-reservationen (punkt 2) i Bet. 2024/25:MJU17 om en ny inblandningsmodell för att stärka den inhemska produktionen av förnybara biodrivmedel. Reservationen avslogs."
+    },
+    {
+      "kind": "mot",
+      "dok_id": "HC023368",
+      "designation": "Mot. 2024/25:3368",
+      "title": "med anledning av prop. 2024/25:131 Nya regler för datacenter och hållbara bränslen samt en ny reduktionsplikt",
+      "date": "2025-04-02",
+      "url": "https://data.riksdagen.se/dokument/HC023368.html",
+      "relevance": "partial",
+      "note": "S-motion (Anna-Caren Sätherberg m.fl.), yrkande 1, underlag för S-reservationen (punkt 2) i Bet. 2024/25:MJU17 om en ny inblandningsmodell för att stärka den inhemska produktionen av förnybara biodrivmedel. Reservationen avslogs."
     }
   ]
 }
