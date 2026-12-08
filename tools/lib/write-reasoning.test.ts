@@ -118,24 +118,44 @@ describe('write-reasoning', () => {
 
   describe('completeness (hemsida-5n3)', () => {
     const base = 'Regeringen lade i mars 2026 fram ett förslag om aktivitetskrav.';
-    const registerClaim = `${base} Inget beslut har hittats i riksdagens register fram till den 2026-09-30.`;
+    const date = '2026-09-30';
+    const registerClaim = `${base} Inget beslut har hittats i riksdagens register fram till den ${date}.`;
     const flatClaim = `${base} Inget beslut har fattats i frågan.`;
+    // Code review round 1 (Important finding 1): each of these names "riksdagens register" but is
+    // looser than the exact phrasing the prompt's own exception licenses, so none may pass even
+    // with a `completeThrough` date in hand.
+    const noFattatsNoDate = `${base} Inget beslut har fattats, enligt riksdagens register.`;
+    const noFattatsHasAbandoned = `${base} Inget beslut finns i riksdagens register och regeringen har övergett löftet.`;
+    const hittatsNoDate = `${base} Inget beslut har hittats i riksdagens register.`;
 
-    it('still rejects a "no decision" claim when completeness is false or omitted (unchanged behavior)', () => {
+    it('still rejects a "no decision" claim when completeThrough is undefined (unchanged behavior)', () => {
       expect(reasoningProblems(registerClaim, [])).toContain('claims there is no decision');
-      expect(reasoningProblems(registerClaim, [], false, undefined, false, false, false)).toContain(
-        'claims there is no decision',
-      );
+      expect(
+        reasoningProblems(registerClaim, [], false, undefined, false, false, false, undefined),
+      ).toContain('claims there is no decision');
       // Not naming "riksdagens register" never gets a pass, complete or not.
       expect(
-        reasoningProblems(flatClaim, [], false, undefined, false, false, false, true),
+        reasoningProblems(flatClaim, [], false, undefined, false, false, false, date),
       ).toContain('claims there is no decision');
     });
 
-    it('allows the register-anchored claim only once completeRegister is true', () => {
+    it('allows the register-anchored claim only once completeThrough is given and matches', () => {
       expect(
-        reasoningProblems(registerClaim, [], false, undefined, false, false, false, true),
+        reasoningProblems(registerClaim, [], false, undefined, false, false, false, date),
       ).toEqual([]);
+      // A completeThrough for a DIFFERENT date never licenses this sentence's own date.
+      expect(
+        reasoningProblems(registerClaim, [], false, undefined, false, false, false, '2026-01-01'),
+      ).toContain('claims there is no decision');
+    });
+
+    it('rejects a register claim that is missing "hittats", or "hittats" with no date, even with completeThrough (Important finding 1)', () => {
+      for (const sentence of [noFattatsNoDate, noFattatsHasAbandoned, hittatsNoDate]) {
+        expect(
+          reasoningProblems(sentence, [], false, undefined, false, false, false, date),
+          sentence,
+        ).toContain('claims there is no decision');
+      }
     });
 
     it('appends the completeness instructions only when completeThrough is given', () => {

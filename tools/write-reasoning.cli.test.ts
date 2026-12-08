@@ -297,3 +297,131 @@ describe('write-reasoning.ts CLI --skipped-out', () => {
     expect(ok.verdict.reasoning).toContain('Regeringen har arbetat vidare');
   });
 });
+
+// hemsida-5n3 (code review round 1 rework): the full CLI path from the dedicated completeness
+// marker file (or an explicit --complete-through) through to the `completeThrough` value
+// `reasoningProblems` actually enforces — proven via `--pin --dry-run`, which validates the given
+// text against the job's own `completeThrough` before the dry-run return (no judge is ever
+// constructed, so this never risks a real request). `--root` isolates everything from the real repo.
+describe('write-reasoning.ts CLI --complete-through / completeness marker', () => {
+  const term = '2022-2026';
+  const PROMISE_ID = 'tido-complete-through-cli';
+  const DATE = '2026-09-30';
+  const registerClaim =
+    'Regeringen lade i mars 2026 fram ett förslag om aktivitetskrav. ' +
+    `Inget beslut har hittats i riksdagens register fram till den ${DATE}.`;
+
+  function setupScratchRoot(): { scratchRoot: string; runName: string } {
+    const scratchRoot = mkdtempSync(join(tmpdir(), 'write-reasoning-complete-through-'));
+    cleanups.push(() => rmSync(scratchRoot, { recursive: true, force: true }));
+    const runName = `cli-test-${randomUUID()}`;
+    mkdirSync(join(scratchRoot, 'tools/out/link-runs', runName), { recursive: true });
+    writeFileSync(join(scratchRoot, 'tools/out/link-runs', runName, 'results.json'), '[]');
+    const promisesDir = join(scratchRoot, 'src/data', term, 'promises');
+    mkdirSync(promisesDir, { recursive: true });
+    writeFileSync(
+      join(promisesDir, `${PROMISE_ID}.json`),
+      JSON.stringify({
+        id: PROMISE_ID,
+        term,
+        title: 'Ett löfte',
+        description: 'Ett löfte som används för att pröva --complete-through.',
+        source: { id: 'tidoavtalet' },
+        parties: ['M'],
+        roles: { M: 'government' },
+        type: 'legislative',
+        area: 'Arbetsmarknad',
+        verdict: {
+          value: 'in_progress',
+          assessedBy: 'ai',
+          reasoning: 'placeholder',
+          date: '2026-06-01',
+        },
+        evidence: [
+          {
+            kind: 'prop',
+            dok_id: `${PROMISE_ID}-DOC`,
+            designation: 'Prop. 2026/27:9',
+            title: 'En proposition',
+            date: '2026-05-01',
+            url: `https://data.riksdagen.se/dokument/${PROMISE_ID}-DOC.html`,
+            relevance: 'full',
+            note: null,
+          },
+        ],
+      }),
+    );
+    return { scratchRoot, runName };
+  }
+
+  function pin(scratchRoot: string, runName: string, extraArgs: string[]) {
+    return run([
+      '--run',
+      runName,
+      '--term',
+      term,
+      '--only',
+      PROMISE_ID,
+      '--root',
+      scratchRoot,
+      '--pin',
+      PROMISE_ID,
+      '--text',
+      registerClaim,
+      '--dry-run',
+      ...extraArgs,
+    ]);
+  }
+
+  it('rejects the register claim when neither a marker file nor --complete-through exists', () => {
+    const { scratchRoot, runName } = setupScratchRoot();
+    const result = pin(scratchRoot, runName, []);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/pinned text rejected: claims there is no decision/);
+  });
+
+  it('accepts the register claim once --complete-through matches the date in the text', () => {
+    const { scratchRoot, runName } = setupScratchRoot();
+    const result = pin(scratchRoot, runName, ['--complete-through', DATE]);
+    expect(result.status, result.stdout + result.stderr).toBe(0);
+  });
+
+  it('rejects the register claim when --complete-through names a DIFFERENT date', () => {
+    const { scratchRoot, runName } = setupScratchRoot();
+    const result = pin(scratchRoot, runName, ['--complete-through', '2026-01-01']);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/pinned text rejected: claims there is no decision/);
+  });
+
+  it('falls back to the dedicated marker file on disk when --complete-through is omitted', () => {
+    const { scratchRoot, runName } = setupScratchRoot();
+    writeFileSync(
+      join(scratchRoot, 'src/data', term, 'reasoning-completeness.json'),
+      JSON.stringify({ completeThrough: DATE }),
+    );
+    const result = pin(scratchRoot, runName, []);
+    expect(result.status, result.stdout + result.stderr).toBe(0);
+  });
+
+  it('never falls back to the ingest-only freshness watermark, even when it carries the same date', () => {
+    const { scratchRoot, runName } = setupScratchRoot();
+    // A bare ingest-only advance (Critical finding 1): freshness.json alone must never license the
+    // claim, no matter what date it carries — only the dedicated marker file or --complete-through may.
+    mkdirSync(join(scratchRoot, 'src/data'), { recursive: true });
+    writeFileSync(
+      join(scratchRoot, 'src/data/freshness.json'),
+      JSON.stringify({
+        datasets: {
+          [`riksdag-${term}`]: {
+            source: 'https://data.riksdagen.se/',
+            fetchedAt: DATE,
+            latestPeriod: DATE,
+          },
+        },
+      }),
+    );
+    const result = pin(scratchRoot, runName, []);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/pinned text rejected: claims there is no decision/);
+  });
+});

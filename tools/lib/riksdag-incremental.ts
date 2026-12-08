@@ -27,6 +27,11 @@ const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
   // never writes this path itself, but a revert commit (which re-runs this same staging guard) must
   // be allowed to stage it alongside the promise files it restores.
   /^src\/data\/\d{4}-\d{4}\/verdict-history\.json$/,
+  // hemsida-5n3 (code review round 1 rework): the dedicated completeness marker
+  // (`tools/lib/reasoning-completeness.ts`), separate from `freshness.json` on purpose — see that
+  // file's own doc comment. Only this pipeline, and only after its own hold-back/revert check,
+  // ever advances it.
+  /^src\/data\/\d{4}-\d{4}\/reasoning-completeness\.json$/,
 ];
 
 /** The subset of `paths` that is NOT one of the two allowed shapes above. */

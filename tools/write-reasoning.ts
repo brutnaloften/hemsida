@@ -4,7 +4,7 @@
  *     [--id-prefix tido-] [--only <promise-id>] [--ids-file touched.json] [--model claude-sonnet-5-5]
  *     [--judge claude|api|fake] [--ci-api-billing] [--max-cost 15] [--concurrency 4] [--summary-out <file>]
  *     [--limit n] [--dry-run] [--pin <promise-id> --text <hand-written reasoning>] [--repin-stale]
- *     [--root <dir>]
+ *     [--root <dir>] [--complete-through <date>]
  * --root overrides where `tools/out/link-runs`, `tools/out/reasoning-cache`,
  * `src/data/<term>/promises` and `tools/reasoning-pins.json` are all read/written from (default: this
  * repo), for a caller that needs them fully isolated from the real tree (hemsida-hmf2, mirroring
@@ -49,14 +49,24 @@
  * (tools/lib/run-budget.ts's StepSummary), always (try/finally), so a shared CI run-budget ledger can
  * read real spend regardless of how the run ended. --ci-api-billing requires an explicit --max-cost (no
  * default), so CI can never silently fall back to an unlimited run.
+ * --complete-through <date> (hemsida-5n3, code review round 1 rework) lets a reasoning text say "no
+ * decision has been found in riksdagens register" through that date — the one case where an absence
+ * claim becomes defensible (docs/data-model.md). It is NEVER derived from the ingest-only
+ * `riksdag-<term>` freshness watermark (`src/data/freshness.json`): that watermark advances the
+ * moment ingestion alone finishes, with no guarantee that link-pairs/judge-sfs ever judged anything
+ * through it. The caller (tools/riksdag-incremental.ts) passes this flag explicitly, with the value
+ * its OWN hold-back/revert check already validated as of the PREVIOUS run (never this run's own,
+ * not-yet-validated advance — see that script's step 9 vs. its hold-back check ordering). Omitting
+ * the flag falls back to the dedicated marker file on disk, `tools/lib/reasoning-completeness.ts`'s
+ * `src/data/<term>/reasoning-completeness.json` — still never `freshness.json`.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { z } from 'zod';
-import { defaultManifestPath, loadManifest } from './lib/freshness.ts';
 import { loadJson, writeJson, writeJsonAtomic } from './lib/json.ts';
+import { defaultCompletenessPath, loadCompleteThrough } from './lib/reasoning-completeness.ts';
 import { isRiksdagEvidence, promiseSchema } from './lib/schema.ts';
 import { type StepSummary, writeStepSummary } from './lib/run-budget.ts';
 import {
@@ -98,6 +108,7 @@ const { values } = parseArgs({
     'summary-out': { type: 'string' },
     'skipped-out': { type: 'string' },
     root: { type: 'string' },
+    'complete-through': { type: 'string' },
   },
 });
 // hemsida-hmf2: where `tools/out/link-runs/<run>/results.json`, `tools/out/reasoning-cache`,
@@ -145,14 +156,17 @@ async function run(): Promise<void> {
   mkdirSync(cacheDir, { recursive: true });
   const dir = resolve(root, 'src/data', values.term!, 'promises');
 
-  // hemsida-5n3: the `riksdag-<term>` freshness watermark only ever advances once ingestion AND
-  // link-pairs/judge-sfs have fully judged everything through it (docs/riksdag-linking.md, "Why the
-  // next run sees the same window"), so its presence proves the whole register is searched and
-  // linked through that date — the one case where "no decision has been found" is a defensible claim,
-  // the same principle `no_evidence` already relies on (docs/data-model.md). Only this (non-
+  // hemsida-5n3 (code review round 1 rework): NEVER the bare `riksdag-<term>` freshness watermark —
+  // `ingest-riksdag.ts` advances that the moment ingestion alone finishes, with no guarantee
+  // link-pairs/judge-sfs ever judged anything through it (a bare bootstrap run can set it from
+  // ingestion alone). `--complete-through` (passed by `tools/riksdag-incremental.ts`, with a value
+  // its own hold-back/revert check already validated as of the PREVIOUS run) is the one case where
+  // "no decision has been found" is a defensible claim, the same principle `no_evidence` already
+  // relies on (docs/data-model.md). Falls back to the dedicated marker file on disk when the flag is
+  // omitted (a standalone/manual invocation) — still never `freshness.json`. Only this (non-
   // submission) CLI ever computes this; the user-submission path never claims completeness.
-  const completeThrough = loadManifest(defaultManifestPath(root)).datasets[`riksdag-${values.term}`]
-    ?.latestPeriod;
+  const completeThrough =
+    values['complete-through'] ?? loadCompleteThrough(defaultCompletenessPath(root, values.term!));
 
   interface Job {
     file: string;
@@ -171,8 +185,8 @@ async function run(): Promise<void> {
     evidence: string;
     /** See `ReasoningJobFlags.souVerifiedFromDir`. */
     souVerifiedFromDir: boolean;
-    /** Whether `instructions` carries `completenessInstructions` (hemsida-5n3); see `completeThrough`. */
-    completeRegister: boolean;
+    /** The exact date `instructions` was built with via `completenessInstructions`, if any (hemsida-5n3). */
+    completeThrough: string | undefined;
   }
   const REASONED_VERDICTS: readonly string[] = ['in_progress', 'fulfilled', 'partially_fulfilled'];
   const today = new Date().toISOString().slice(0, 10);
@@ -238,7 +252,7 @@ async function run(): Promise<void> {
       nonLegislative,
       coverage,
       souVerifiedFromDir,
-      completeRegister: completeThrough !== undefined,
+      completeThrough,
     });
   }
   const cachePath = (k: string) => resolve(cacheDir, `${k}.json`);
@@ -256,7 +270,7 @@ async function run(): Promise<void> {
       job.inquiry,
       job.nonLegislative,
       job.souVerifiedFromDir,
-      job.completeRegister,
+      job.completeThrough,
     );
     if (problems.length > 0) throw new Error(`pinned text rejected: ${problems.join(', ')}`);
     pins[values.pin] = { key: job.key, reasoning: values.text, evidence: job.evidence };
@@ -282,7 +296,7 @@ async function run(): Promise<void> {
         job.inquiry,
         job.nonLegislative,
         job.souVerifiedFromDir,
-        job.completeRegister,
+        job.completeThrough,
       );
       if (problems.length > 0) {
         console.warn(`pin for ${id} not carried over: ${problems.join(', ')}`);
@@ -305,7 +319,7 @@ async function run(): Promise<void> {
       job.inquiry,
       job.nonLegislative,
       job.souVerifiedFromDir,
-      job.completeRegister,
+      job.completeThrough,
     );
     if (problems.length > 0) throw new Error(`pin for ${id} rejected: ${problems.join(', ')}`);
     writeJsonAtomic(cachePath(job.key), { reasoning: pin.reasoning });
@@ -366,7 +380,7 @@ async function run(): Promise<void> {
     inquiry: j.inquiry,
     nonLegislative: j.nonLegislative,
     souVerifiedFromDir: j.souVerifiedFromDir,
-    completeRegister: j.completeRegister,
+    completeThrough: j.completeThrough,
   }));
   const summary = await runReasoningJobs(reasoningJobs, {
     judge: reasoningJudge,

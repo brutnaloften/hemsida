@@ -596,11 +596,15 @@ export function absenceSentences(text: string): string[] {
  * an SFS item with an in-force date on or before today is among the evidence; only then may the text
  * say that something is or became in force.
  *
- * `completeRegister` (hemsida-5n3) must mirror whether the job's own `reasoningInstructions` call was
- * given a `completeThrough` date: only then does a sentence naming "riksdagens register" count as an
- * allowed claim that no decision was found, alongside the existing "about the listed documents"
- * carve-out. Defaults to `false`, so every existing caller (and every cached text written before this
- * parameter existed) keeps the exact same, stricter behaviour.
+ * `completeThrough` (hemsida-5n3) must mirror the date the job's own `reasoningInstructions` call
+ * was given, if any: only then does a sentence naming "riksdagens register" count as an allowed
+ * claim that no decision was found, alongside the existing "about the listed documents" carve-out —
+ * and even then, only a sentence using the exact "hittats ... riksdagens register" phrasing the
+ * prompt's own exception text promises AND naming that exact date (code review round 1: a sentence
+ * that names "riksdagens register" without "hittats", or with "hittats" but no date, must still be
+ * rejected — the carve-out is for the specific sentence the prompt licensed, not for any mention of
+ * the register). Defaults to `undefined`, so every existing caller (and every cached text written
+ * before this parameter existed) keeps the exact same, stricter behaviour.
  */
 export function reasoningProblems(
   text: string,
@@ -610,7 +614,7 @@ export function reasoningProblems(
   inquiry = false,
   nonLegislative = false,
   souVerifiedFromDir = false,
-  completeRegister = false,
+  completeThrough?: string,
 ): string[] {
   const problems: string[] = [];
   // No text may claim absence (hemsida-6vh); manifesto texts used a narrower rule until hemsida-9ql.
@@ -661,9 +665,16 @@ export function reasoningProblems(
   // The model only sees linked documents, so it cannot know that nothing else was decided or proposed.
   // A sentence that is explicitly about the listed documents may say they show no decision; once the
   // whole register is searched and linked through a known date (hemsida-5n3), a sentence that instead
-  // names the register itself is allowed to say the same thing about it.
+  // uses the EXACT phrasing the prompt's own exception licenses — "hittats ... riksdagens register",
+  // naming that date — is allowed to say the same thing about it. Anything looser (no "hittats", or
+  // "hittats" with no date) still falls through to the rejection below.
   const aboutListedDocuments = /\bdokument(en|et)?\b/i;
   const aboutCompleteRegister = /riksdagens?\s+register/i;
+  const foundInRegisterThrough = (sentence: string): boolean =>
+    completeThrough !== undefined &&
+    aboutCompleteRegister.test(sentence) &&
+    /\bhittat[s]?\b/i.test(sentence) &&
+    sentence.includes(completeThrough);
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {
     // "har ännu inte trätt i kraft" is how a decided law that starts later is described.
     const claim = sentence
@@ -676,7 +687,7 @@ export function reasoningProblems(
     if (
       NO_DECISION_NOUN.test(sentence) &&
       !aboutListedDocuments.test(sentence) &&
-      !(completeRegister && aboutCompleteRegister.test(sentence))
+      !foundInRegisterThrough(sentence)
     ) {
       problems.push('claims there is no decision');
       break;
@@ -704,7 +715,7 @@ export function isReasoningCached(
     | 'inquiry'
     | 'nonLegislative'
     | 'souVerifiedFromDir'
-    | 'completeRegister'
+    | 'completeThrough'
   >,
 ): boolean {
   return (
@@ -717,7 +728,7 @@ export function isReasoningCached(
       job.inquiry,
       job.nonLegislative,
       job.souVerifiedFromDir,
-      job.completeRegister,
+      job.completeThrough,
     ).length === 0
   );
 }
@@ -958,11 +969,11 @@ export interface ReasoningJob {
   /** See `ReasoningJobFlags.souVerifiedFromDir`; defaults to `false` when omitted. */
   souVerifiedFromDir?: boolean;
   /**
-   * Mirrors whether this job's `instructions` carry `completenessInstructions` (hemsida-5n3): must be
-   * `true` only when the prompt was actually built with a `completeThrough` date, or the validator
-   * would accept a claim the instructions never licensed. Defaults to `false` when omitted.
+   * Must be the EXACT date this job's own `instructions` were built with (via
+   * `reasoningInstructions`'s `completeThrough` parameter), if any, or the validator would accept a
+   * claim the instructions never licensed. Defaults to `undefined` when omitted.
    */
-  completeRegister?: boolean;
+  completeThrough?: string;
 }
 
 export interface ReasoningRunSummary {
@@ -1074,7 +1085,7 @@ export async function runReasoningJobs(
             job.inquiry,
             job.nonLegislative,
             job.souVerifiedFromDir,
-            job.completeRegister,
+            job.completeThrough,
           );
           if (problems.length === 0) {
             opts.writeCache(job.key, result.reasoning);
