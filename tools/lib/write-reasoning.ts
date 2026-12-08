@@ -15,6 +15,15 @@ import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './submission/untrusted
 
 export const REASONING_TEMPLATE_VERSION = 'v3';
 
+/**
+ * `max_tokens` the `api` judge sends on every request (`createApiReasoningJudge` below). A truncated
+ * response (the model hits this cap) is billed for the FULL `max_tokens` worth of output tokens, not
+ * whatever a "normal" reply would have used — so this is also the output-token count
+ * `estimateReasoningCostUsd`'s worst-case estimate must assume (hemsida-8b2j). Exported so both stay
+ * in sync: if this ever changes, the estimate changes with it rather than silently under-reserving.
+ */
+export const REASONING_MAX_OUTPUT_TOKENS = 1024;
+
 export const REASONING_INSTRUCTIONS = `Du skriver motiveringen till en bedömning på en svensk granskningssajt som följer upp politiska löften. Läsaren är en vanlig medborgare utan förkunskaper.
 
 Du får ett löfte och de dokument från riksdagens register som hör till det: typ, datum, titel, hur mycket av löftet dokumentet täcker (hela eller delar) och en kort, engelsk anteckning om vad dokumentet innehåller. Bedömningen är redan satt (pågår: åtgärden är under beredning eller beslutad, men ingen författning är kopplad till löftet). Din uppgift är bara att motivera den.
@@ -879,7 +888,7 @@ export function createApiReasoningJudge(model: string, client?: Anthropic): Reas
     async write(prompt, instructions) {
       const response = await (client ??= createClient()).messages.create({
         model,
-        max_tokens: 1024,
+        max_tokens: REASONING_MAX_OUTPUT_TOKENS,
         system: `${instructions}\n\nAlways call the \`reasoning\` tool with your answer; never reply with plain text.`,
         tools: [
           {
@@ -967,6 +976,15 @@ export function createReasoningJudge(
  * at all, so for it this estimate also stands in for actual spend in `runReasoningJobs` below —
  * otherwise `--max-cost` would never accumulate anything on that path and could only ever trip on a
  * single job whose own estimate exceeds the whole cap.
+ *
+ * Output tokens are sized at `REASONING_MAX_OUTPUT_TOKENS` — the WORST case, i.e. the full
+ * `max_tokens` the `api` judge actually sends, not a short/typical-output guess (hemsida-8b2j). A
+ * truncated response is billed for all of `max_tokens`, so a short-output estimate under-reserves:
+ * `runReasoningJobs`'s `inflight` reservation (estimate in, real/estimated cost out) is sized on this
+ * value for every in-flight request, so several concurrent truncated responses can never together push
+ * real spend past `--max-cost` before the guard sees it. The previous 400-token guess reflected a
+ * typical (non-truncated) response and left a gap `--max-cost` could not see under concurrency (the
+ * motivating probe: concurrency 4, $0.10 cap, $0.1299 actually spent over 8 calls).
  */
 export function estimateReasoningCostUsd(
   model: string,
@@ -985,7 +1003,7 @@ export function estimateReasoningCostUsd(
   return (
     1.5 *
     (((prompt.length + instructions.length) / 3) * (inputPerMTok / 1e6) +
-      400 * (outputPerMTok / 1e6))
+      REASONING_MAX_OUTPUT_TOKENS * (outputPerMTok / 1e6))
   );
 }
 

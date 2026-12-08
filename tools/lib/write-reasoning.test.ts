@@ -15,6 +15,7 @@ import {
   pinEvidenceHash,
   pinStatus,
   absenceSentences,
+  REASONING_MAX_OUTPUT_TOKENS,
   REASONING_TEMPLATE_VERSION,
   reasoningInstructions,
   reasoningJobFlags,
@@ -1159,6 +1160,56 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
     expect(cache.get('a')).toBe(okText);
     expect(cache.get('b')).toBe(okText);
   });
+
+  it('estimateReasoningCostUsd assumes the full max_tokens worth of output, not a short-output guess (hemsida-8b2j)', () => {
+    const a = job('a');
+    const worstCaseOutputOnly = REASONING_MAX_OUTPUT_TOKENS * (15 / 1e6); // fallback $15/MTok output
+    expect(estimateReasoningCostUsd(a.model, a.prompt, a.instructions)).toBeGreaterThanOrEqual(
+      1.5 * worstCaseOutputOnly,
+    );
+  });
+
+  it(
+    'under concurrency, several truncated (max_tokens) responses in flight at once still cannot push ' +
+      'real spend past --max-cost (hemsida-8b2j; the motivating probe: concurrency 4, $0.10 cap, ' +
+      '$0.1299 actually spent over 8 calls)',
+    async () => {
+      const a = job('a');
+      // The pre-send estimate is sized on the worst case (REASONING_MAX_OUTPUT_TOKENS), so using it
+      // as the stub's real cost simulates every response hitting max_tokens (truncated) — the exact
+      // scenario the bead's probe hit: a short-output estimate would have reserved less than this.
+      const worstCaseCost = estimateReasoningCostUsd(a.model, a.prompt, a.instructions);
+      const jobs = Array.from({ length: 8 }, (_, i) => job(`j${i}`));
+      let calls = 0;
+      let inFlight = 0;
+      let maxObservedInFlight = 0;
+      const judge = {
+        kind: 'api',
+        write: async () => {
+          calls++;
+          inFlight++;
+          maxObservedInFlight = Math.max(maxObservedInFlight, inFlight);
+          // Yield so all 4 concurrent workers actually overlap before any of them resolves.
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          inFlight--;
+          return { reasoning: okText, cost_usd: worstCaseCost };
+        },
+      };
+      // Room for exactly 4 full-cost calls in flight at once, not a 5th.
+      const cap = worstCaseCost * 4.5;
+      const summary = await runReasoningJobs(jobs, {
+        judge,
+        concurrency: 4,
+        maxCostUsd: cap,
+        writeCache: () => {},
+      });
+      // Confirms the 4 workers really did overlap (otherwise this wouldn't exercise concurrency).
+      expect(maxObservedInFlight).toBeGreaterThan(1);
+      expect(summary.status).toBe('budget_exceeded');
+      expect(calls).toBeLessThanOrEqual(4);
+      expect(summary.cost_usd).toBeLessThanOrEqual(cap);
+    },
+  );
 });
 
 // Recovery (hemsida-4np.21.9): an interrupted write-reasoning run is picked up by the next
