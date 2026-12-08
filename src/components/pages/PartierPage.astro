@@ -28,6 +28,7 @@ const roles = rolesPresent(rows);
 const FILTER_LABELS = { government: 'Regering', support: 'Stödparti', opposition: 'Opposition' } as const;
 const hasUnassessed = rows.some((r) => r.verdicts.unassessed > 0);
 const hasExpired = rows.some((r) => r.verdicts.expired > 0);
+const hasNotAssessable = rows.some((r) => r.verdicts.not_assessable > 0);
 const complete = rows.length > 0 && !hasUnassessed;
 const pct = (n: number, total: number) => `${(n / total) * 100}%`;
 ---
@@ -41,7 +42,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
     <h1 class="font-serif text-3xl font-bold tracking-tight md:text-4xl">Partier</h1>
     <p class="mt-3 max-w-2xl text-muted-foreground">
       Jämför partierna i samma mått. Ett löfte som flera partier står bakom räknas för varje parti.{' '}
-      {hasUnassessed && <>&quot;Inte bedömt&quot; betyder inte att ett löfte är infriat eller brutet, bara att ingen har bedömt det ännu.{' '}</>}{hasExpired && <>&quot;Löpt ut&quot; betyder att perioden tog slut utan avgörande bedömning, inte att löftet har svikits.</>}
+      {hasUnassessed && <>&quot;Inte bedömt&quot; betyder inte att ett löfte är infriat eller brutet, bara att ingen har bedömt det ännu.{' '}</>}{hasExpired && <>&quot;Löpt ut&quot; betyder att perioden tog slut utan avgörande bedömning, inte att löftet har svikits.{' '}</>}{hasNotAssessable && <><strong>Ej bedömbart</strong> gäller löften som är för vaga för att kunna bedömas. De räknas inte som bedömda.</>}
     </p>
 
     {rows.length === 0 && <p class="mt-8">Löften för perioden samlas in.</p>}
