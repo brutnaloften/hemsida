@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { addDecisions, isBetDecided, isUndecidedBet, propsHandledBy } from './decided-by.ts';
+import {
+  addDecisions,
+  isAbandonedUndecidedBet,
+  isBetDecided,
+  isUndecidedBet,
+  MAX_UNDECIDED_BET_AGE_DAYS,
+  propsHandledBy,
+} from './decided-by.ts';
 
 const ref = (type: string, docType: string, id: string) =>
   `<referens><referenstyp>${type}</referenstyp><ref_dok_id>${id}</ref_dok_id><ref_dok_typ>${docType}</ref_dok_typ></referens>`;
@@ -84,5 +91,36 @@ describe('isUndecidedBet', () => {
 
   it('is false for a non-bet document, decided or not', () => {
     expect(isUndecidedBet(bet('').replace('<doktyp>bet', '<doktyp>prop'))).toBe(false);
+  });
+});
+
+describe('isAbandonedUndecidedBet', () => {
+  const now = new Date('2026-12-08T00:00:00Z');
+  const dayMs = 24 * 60 * 60 * 1000;
+
+  it('is false just under the age cutoff', () => {
+    const datum = new Date(now.getTime() - (MAX_UNDECIDED_BET_AGE_DAYS * dayMs - dayMs))
+      .toISOString()
+      .slice(0, 10);
+    expect(isAbandonedUndecidedBet(datum, now)).toBe(false);
+  });
+
+  it('is true just over the age cutoff', () => {
+    const datum = new Date(now.getTime() - (MAX_UNDECIDED_BET_AGE_DAYS * dayMs + dayMs))
+      .toISOString()
+      .slice(0, 10);
+    expect(isAbandonedUndecidedBet(datum, now)).toBe(true);
+  });
+
+  it('is false for a recently published bet', () => {
+    expect(isAbandonedUndecidedBet('2026-11-01', now)).toBe(false);
+  });
+
+  it('is false for a missing datum rather than risk giving up on a real bet', () => {
+    expect(isAbandonedUndecidedBet('', now)).toBe(false);
+  });
+
+  it('is false for an unparsable datum', () => {
+    expect(isAbandonedUndecidedBet('not-a-date', now)).toBe(false);
   });
 });

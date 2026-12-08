@@ -6,7 +6,11 @@
  * Sequential at 1 request per second (see createTextFetcher); documents already in the cache are not fetched
  * again -- EXCEPT a betänkande not yet known to have a recorded decision (`isUndecidedBet`, hemsida-ber9),
  * which is refetched every run until the decision is recorded (then, like any other document, cached
- * forever: a decision is permanent). An interrupted run resumes where it stopped. Writes one stats row per
+ * forever: a decision is permanent) OR until it is older than `MAX_UNDECIDED_BET_AGE_DAYS`
+ * (`isAbandonedUndecidedBet`, hemsida-yyut), at which point it is treated as abandoned and stops being
+ * refetched -- without this cutoff, a bet whose vote never actually happens stays undecided and gets
+ * refetched forever, so the refetched set does not reliably shrink over time even though a DECIDED bet
+ * always drops out of it for good. An interrupted run resumes where it stopped. Writes one stats row per
  * document (raw bytes, plain-text characters, estimated tokens at 3 characters per token) so the cost of
  * reading the corpus can be estimated. Nothing but the stats file is derived from the text, and none of it
  * is committed.
@@ -15,7 +19,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { isUndecidedBet } from './lib/decided-by.ts';
+import { isAbandonedUndecidedBet, isUndecidedBet } from './lib/decided-by.ts';
 import { createTextFetcher, parseRiksdagText } from './lib/riksdag-text.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,16 +35,18 @@ const { values } = parseArgs({
 });
 const storePath = values.store ?? resolve(root, 'tools/out/riksdag-store', `${values.term}.json`);
 const store = JSON.parse(readFileSync(storePath, 'utf8')) as {
-  documents: Record<string, { dok_id: string; doktyp: string }>;
+  documents: Record<string, { dok_id: string; doktyp: string; datum?: string }>;
 };
 const types = new Set(values.types!.split(','));
 let docs = Object.values(store.documents).filter((d) => types.has(d.doktyp));
 if (values.limit) docs = docs.slice(0, Number(values.limit));
+const datumByDokId = new Map(docs.map((d) => [d.dok_id, d.datum ?? '']));
 
 const CHARS_PER_TOKEN = 3;
 const fetchText = createTextFetcher({
   cacheDir: resolve(values.cache!),
-  refetchIf: (_dokId, cachedXml) => isUndecidedBet(cachedXml),
+  refetchIf: (dokId, cachedXml) =>
+    isUndecidedBet(cachedXml) && !isAbandonedUndecidedBet(datumByDokId.get(dokId) ?? ''),
 });
 interface Row {
   dok_id: string;

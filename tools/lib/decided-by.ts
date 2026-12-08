@@ -68,3 +68,32 @@ export function isUndecidedBet(xml: string): boolean {
   if (!/<doktyp>bet<\/doktyp>/.test(xml.slice(0, closeIdx))) return false;
   return !isBetDecided(xml);
 }
+
+/**
+ * Age beyond which a still-undecided bet (`isUndecidedBet`) is treated as abandoned rather than
+ * refetched forever (hemsida-yyut, follow-up from hemsida-ber9): the refetched-forever set grows
+ * by roughly 6 bets per riksmöte and never shrinks on its own, since some undecided bets are never
+ * actually voted on (withdrawn, superseded, or simply left to die when a riksmöte ends) and so
+ * never get an `rdbeslut` to stop refetching them -- e.g. HA01KU10 has been `planerat` since 2022.
+ * A bet is normally decided within the riksmöte it is published in, or occasionally the next one
+ * -- a matter of weeks to a few months, never years. 730 days (two years, several riksmöten of
+ * margin beyond that) is generous enough that no bet seen in this project's data has ever taken
+ * anywhere near this long to get its eventual decision, while still bounding the refetch set's
+ * growth instead of letting it accumulate indefinitely.
+ */
+export const MAX_UNDECIDED_BET_AGE_DAYS = 730;
+
+/**
+ * Whether a bet's own publication date (`datum` on its store entry, `tools/lib/riksdag-ingest.ts`)
+ * is old enough (`MAX_UNDECIDED_BET_AGE_DAYS`) that it should stop being refetched even while still
+ * undecided -- i.e. treated as abandoned rather than merely pending. A missing or unparsable
+ * `datum` is never treated as abandoned (refetch rather than risk silently giving up on a real,
+ * still-pending bet over a data gap).
+ */
+export function isAbandonedUndecidedBet(datum: string, now: Date = new Date()): boolean {
+  if (!datum) return false;
+  const published = new Date(datum).getTime();
+  if (Number.isNaN(published)) return false;
+  const ageMs = now.getTime() - published;
+  return ageMs > MAX_UNDECIDED_BET_AGE_DAYS * 24 * 60 * 60 * 1000;
+}
