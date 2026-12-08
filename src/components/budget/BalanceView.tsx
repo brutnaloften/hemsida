@@ -68,14 +68,17 @@ function columnBoxes(
     const plain = n.kind === 'saldo' || n.kind === 'other';
     // The saldo box shows nothing personal, to avoid implying "your share of the debt".
     const part = n.kind !== 'saldo' ? partFor(n, base) : null;
+    const value =
+      n.kind === 'saldo'
+        ? `${n.name} ${formatMdkr(v)}`
+        : part !== null
+          ? formatPart(part)
+          : formatPercent(share);
+    // (P7) The accessible name must start with the tile's own visible text (name, then value,
+    // space-separated — Treemap.tsx adds that prefix centrally), with the rest as added context.
     return {
-      value:
-        n.kind === 'saldo'
-          ? `${n.name} ${formatMdkr(v)}`
-          : part !== null
-            ? formatPart(part)
-            : formatPercent(share),
-      aria: `${n.name}: ${percentWords}, ${formatAmountWords(v)}${
+      value,
+      context: `${percentWords}, ${formatAmountWords(v)}${
         part !== null ? `. Din del: ${krWords(part)} ${unit}` : ''
       }${
         n.kind === 'other'
