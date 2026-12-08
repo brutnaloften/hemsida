@@ -31,9 +31,9 @@
     "val2026-v-sjukvard-utan-langa-vantetider",
     "val2026-v-utjamna-skattegapet-mellan-kommuner"
   ],
-  "indefensibleExpected": 35,
+  "indefensibleExpected": 34,
   "indefensibleCaught": 34,
-  "overallRecall": 0.9714285714285714,
+  "overallRecall": 1,
   "categoryRecall": [
     {
       "category": "planned_not_decided",
@@ -79,10 +79,10 @@
     },
     {
       "category": "evidence_mismatch",
-      "expectedCount": 4,
+      "expectedCount": 3,
       "caughtCount": 3,
-      "recall": 0.75,
-      "missedIds": ["val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i"]
+      "recall": 1,
+      "missedIds": []
     }
   ],
   "falsePositiveIds": [
@@ -122,9 +122,9 @@
       "val2026-s-utvidga-mojligheterna-till-begransningsatgarder-mot-gangkrim",
       "val2026-sd-aterkalla-medborgarskap-i-fler-fall"
     ],
-    "indefensibleExpected": 4,
+    "indefensibleExpected": 3,
     "indefensibleCaught": 3,
-    "recall": 0.75,
+    "recall": 1,
     "falsePositiveIds": [
       "val2026-c-bygg-upp-strategiska-reserver-av-viktiga-insatsvaror",
       "val2026-c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for",

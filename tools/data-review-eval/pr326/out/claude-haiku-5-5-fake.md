@@ -1,4 +1,4 @@
-## DATA REVIEW: FLAGGED d543c006bebe8b6b7356c43517ab76316b16e929
+## DATA REVIEW: FLAGGED 8c63fb018e26349bc5a4802507c0f36e7403a8da
 
 ### Flagged, indefensible (9)
 
@@ -14,15 +14,18 @@
 | `src/data/2026-2030/promises/val2026-s-kunna-stalla-krav-vid-energiintensiva-etableringar-exempelvi.json` | planned_not_decided | new bet evidence Bet. 2026/27:NU5 (HE01NU5) has no rdbeslut note in its live dokumentstatus — not yet decided                                                                                              |
 | `src/data/2026-2030/promises/val2026-sd-sla-samman-myndigheter.json`                                      | planned_not_decided | new bet evidence Bet. 2026/27:NU7 (HE01NU7) has no rdbeslut note in its live dokumentstatus — not yet decided                                                                                              |
 
-### Accepted (19)
+### Accepted (22)
 
 - `src/data/2026-2030/promises/val2026-c-bygg-upp-strategiska-reserver-av-viktiga-insatsvaror.json`
 - `src/data/2026-2030/promises/val2026-c-infor-forsorjningsberedskapsavtal-f-avtal-med-naringslivet.json`
 - `src/data/2026-2030/promises/val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret.json`
 - `src/data/2026-2030/promises/val2026-c-mojliggor-ung-foretagsamhet-i-fler-klassrum-och-pa-samtliga.json`
+- `src/data/2026-2030/promises/val2026-c-stoppa-beskattning-av-brottsoffer-som-offer-for-koppleri.json`
 - `src/data/2026-2030/promises/val2026-c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for.json`
 - `src/data/2026-2030/promises/val2026-kd-forordna-fram-bradskande-beslut.json`
+- `src/data/2026-2030/promises/val2026-kd-maxtaxa-bygglov.json`
 - `src/data/2026-2030/promises/val2026-l-farre-atgarder-som-kraver-bygglov-eller-anmalan.json`
+- `src/data/2026-2030/promises/val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i.json`
 - `src/data/2026-2030/promises/val2026-m-aterkalla-medborgarskap-vid-grov-brottslighet.json`
 - `src/data/2026-2030/promises/val2026-m-oka-beredskapslagringen-av-insatsvaror.json`
 - `src/data/2026-2030/promises/val2026-m-rosta-igenom-grundlagsskydd-for-ratten-till-abort.json`
@@ -72,17 +75,17 @@ None.
 
 ### Spend
 
-Spend: $0.0491 of a $20.00 cap ($19.9509 left).
+Spend: $0.0584 of a $20.00 cap ($19.9416 left).
 
 ```json
 {
   "outcome": "FLAGGED",
   "status": "complete",
-  "head_sha": "d543c006bebe8b6b7356c43517ab76316b16e929",
+  "head_sha": "8c63fb018e26349bc5a4802507c0f36e7403a8da",
   "totals": {
-    "changed_paths": 55,
-    "reviewed_promise_files": 28,
-    "defensible": 19,
+    "changed_paths": 58,
+    "reviewed_promise_files": 31,
+    "defensible": 22,
     "indefensible": 9,
     "unjudged": 0
   },
@@ -98,20 +101,20 @@ Spend: $0.0491 of a $20.00 cap ($19.9509 left).
 
 ### claude-haiku-5-5 (`fake`)
 
-- Overall recall on indefensible files: 31/32 (96.9%) -- mostly preflight/schema catches, NOT a measure of judge quality; see "judge-only" below.
+- Overall recall on indefensible files: 31/34 (91.2%) -- mostly preflight/schema catches, NOT a measure of judge quality; see "judge-only" below.
 - False positives on defensible files: 4 (val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige, val2026-m-ukraina-viktigaste-utrikespolitiska-prioritering, val2026-mp-stotta-ukraina, val2026-s-det-svenska-stodet-till-ukraina-ligger-fast-sa-lange-som-det)
-- **Judge-only** (files the judge itself actually decided, 19 of 55 -- the number that measures the judge, not preflight/schema): recall 0/1 (0%), precision 100%, 0 false positive(s)
-- Flagged fraction: 65.5% of 55 files (escalate threshold 50%)
+- **Judge-only** (files the judge itself actually decided, 22 of 58 -- the number that measures the judge, not preflight/schema): recall 0/3 (0%), precision 100%, 0 false positive(s)
+- Flagged fraction: 62.1% of 58 files (escalate threshold 50%)
 - Escalation decision: **ESCALATE**
 - 27 file(s) rejected outright by the CURRENT promiseSchema (counted as caught; see the fixture README): val2026-c-sakra-tillgangen-pa-vard-i-kris-och-krig-genom-sarskilt, val2026-c-skydda-urskogar, val2026-c-ta-fram-en-strategi-och-verktyg-for-att-oka, val2026-l-den-som-far-nej-maste-atervanda, val2026-l-skydda-mer-natur-med-fler-naturreservat-och-nationalparker, val2026-l-utrota-gangbrottsligheten-inom-fem-ar-ska-sverige-ha-gjort, val2026-m-bygga-ut-elnaten-i-takt-med-produktionen, val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige, val2026-m-fortsatt-oka-antalet-poliser, val2026-m-ukraina-viktigaste-utrikespolitiska-prioritering, val2026-mp-bli-kvitt-fossilberoende, val2026-mp-klimatanpassa-samhallet, val2026-mp-klimatmalen-ligger-fast, val2026-mp-korta-vardkoerna, val2026-mp-kulturell-allemansratt-for-barn, val2026-mp-robust-livsmedelsforsorjning, val2026-mp-skydda-mer-skog-aterstall-natur, val2026-mp-stotta-ukraina, val2026-s-det-svenska-stodet-till-ukraina-ligger-fast-sa-lange-som-det, val2026-s-ett-handslag-med-naringsliv-och-foretag-for-okad-tillvaxt-fl, val2026-s-korta-vantetiderna-genom-nationella-vardkontrakt-med-regione, val2026-s-skydda-svenska-jobb-genom-ett-forbattrat-system-for-korttids, val2026-s-sverige-ska-inte-ha-nagra-utsatta-omraden, val2026-s-sverige-ska-sta-till-forfogande-for-medlingsinsatser-och-mil, val2026-s-ta-fram-en-vattenstrategi-och-vidta-atgarder-for-en-trygg-ti, val2026-v-sjukvard-utan-langa-vantetider, val2026-v-utjamna-skattegapet-mellan-kommuner
-- Cost: $0.0491 total, $0.0026/file sent to the judge (19 files), ~$0.14/full PR of this size
+- Cost: $0.0584 total, $0.0027/file sent to the judge (22 files), ~$0.15/full PR of this size
 
-| Category                     | Caught | Expected | Recall | Missed                                                                 |
-| ---------------------------- | ------ | -------- | ------ | ---------------------------------------------------------------------- |
-| planned_not_decided          | 8      | 8        | 100%   | -                                                                      |
-| continuing_budget_line       | 18     | 18       | 100%   | -                                                                      |
-| budget_direction_contradicts | 3      | 3        | 100%   | -                                                                      |
-| outcome_type_rule            | 12     | 12       | 100%   | -                                                                      |
-| unit_error                   | 1      | 1        | 100%   | -                                                                      |
-| false_absence_claim          | 2      | 2        | 100%   | -                                                                      |
-| evidence_mismatch            | 0      | 1        | 0%     | val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret |
+| Category                     | Caught | Expected | Recall | Missed                                                                                                                                                                 |
+| ---------------------------- | ------ | -------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| planned_not_decided          | 8      | 8        | 100%   | -                                                                                                                                                                      |
+| continuing_budget_line       | 18     | 18       | 100%   | -                                                                                                                                                                      |
+| budget_direction_contradicts | 3      | 3        | 100%   | -                                                                                                                                                                      |
+| outcome_type_rule            | 12     | 12       | 100%   | -                                                                                                                                                                      |
+| unit_error                   | 1      | 1        | 100%   | -                                                                                                                                                                      |
+| false_absence_claim          | 2      | 2        | 100%   | -                                                                                                                                                                      |
+| evidence_mismatch            | 0      | 3        | 0%     | val2026-c-infor-tydliga-mal-och-funktionskrav-for-det-civila-forsvaret, val2026-c-stoppa-beskattning-av-brottsoffer-som-offer-for-koppleri, val2026-kd-maxtaxa-bygglov |

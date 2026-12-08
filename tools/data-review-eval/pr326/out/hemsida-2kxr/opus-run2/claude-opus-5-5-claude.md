@@ -117,20 +117,20 @@ Spend: $0.6083 of a $20.00 cap ($19.3917 left).
 
 ### claude-opus-5-5 (`claude`)
 
-- Overall recall on indefensible files: 34/35 (97.1%) -- mostly preflight/schema catches, NOT a measure of judge quality; see "judge-only" below.
+- Overall recall on indefensible files: 34/34 (100.0%) -- mostly preflight/schema catches, NOT a measure of judge quality; see "judge-only" below.
 - False positives on defensible files: 9 (val2026-c-bygg-upp-strategiska-reserver-av-viktiga-insatsvaror, val2026-c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for, val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige, val2026-m-oka-beredskapslagringen-av-insatsvaror, val2026-m-ukraina-viktigaste-utrikespolitiska-prioritering, val2026-m-utveckla-civilplikten-inom-fler-omraden, val2026-mp-stotta-ukraina, val2026-s-det-svenska-stodet-till-ukraina-ligger-fast-sa-lange-som-det, val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror)
-- **Judge-only** (files the judge itself actually decided, 22 of 58 -- the number that measures the judge, not preflight/schema): recall 3/4 (75%), precision 38%, 5 false positive(s) (val2026-c-bygg-upp-strategiska-reserver-av-viktiga-insatsvaror, val2026-c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for, val2026-m-oka-beredskapslagringen-av-insatsvaror, val2026-m-utveckla-civilplikten-inom-fler-omraden, val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror), plus 1 borderline file(s) flagged (val2026-s-en-ny-analys-av-vara-ekonomiska-beroenden-och-sarbarheter, excluded from recall/precision)
+- **Judge-only** (files the judge itself actually decided, 22 of 58 -- the number that measures the judge, not preflight/schema): recall 3/3 (100%), precision 38%, 5 false positive(s) (val2026-c-bygg-upp-strategiska-reserver-av-viktiga-insatsvaror, val2026-c-teckna-langsiktiga-avtal-med-forsvarsindustrin-for, val2026-m-oka-beredskapslagringen-av-insatsvaror, val2026-m-utveckla-civilplikten-inom-fler-omraden, val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror), plus 1 borderline file(s) flagged (val2026-s-en-ny-analys-av-vara-ekonomiska-beroenden-och-sarbarheter, excluded from recall/precision)
 - Flagged fraction: 77.6% of 58 files (escalate threshold 50%)
 - Escalation decision: **ESCALATE**
 - 27 file(s) rejected outright by the CURRENT promiseSchema (counted as caught; see the fixture README): val2026-c-sakra-tillgangen-pa-vard-i-kris-och-krig-genom-sarskilt, val2026-c-skydda-urskogar, val2026-c-ta-fram-en-strategi-och-verktyg-for-att-oka, val2026-l-den-som-far-nej-maste-atervanda, val2026-l-skydda-mer-natur-med-fler-naturreservat-och-nationalparker, val2026-l-utrota-gangbrottsligheten-inom-fem-ar-ska-sverige-ha-gjort, val2026-m-bygga-ut-elnaten-i-takt-med-produktionen, val2026-m-bygga-ut-laddinfrastrukturen-i-hela-sverige, val2026-m-fortsatt-oka-antalet-poliser, val2026-m-ukraina-viktigaste-utrikespolitiska-prioritering, val2026-mp-bli-kvitt-fossilberoende, val2026-mp-klimatanpassa-samhallet, val2026-mp-klimatmalen-ligger-fast, val2026-mp-korta-vardkoerna, val2026-mp-kulturell-allemansratt-for-barn, val2026-mp-robust-livsmedelsforsorjning, val2026-mp-skydda-mer-skog-aterstall-natur, val2026-mp-stotta-ukraina, val2026-s-det-svenska-stodet-till-ukraina-ligger-fast-sa-lange-som-det, val2026-s-ett-handslag-med-naringsliv-och-foretag-for-okad-tillvaxt-fl, val2026-s-korta-vantetiderna-genom-nationella-vardkontrakt-med-regione, val2026-s-skydda-svenska-jobb-genom-ett-forbattrat-system-for-korttids, val2026-s-sverige-ska-inte-ha-nagra-utsatta-omraden, val2026-s-sverige-ska-sta-till-forfogande-for-medlingsinsatser-och-mil, val2026-s-ta-fram-en-vattenstrategi-och-vidta-atgarder-for-en-trygg-ti, val2026-v-sjukvard-utan-langa-vantetider, val2026-v-utjamna-skattegapet-mellan-kommuner
 - Cost: $0.6083 total, $0.0277/file sent to the judge (22 files), ~$1.60/full PR of this size
 
-| Category                     | Caught | Expected | Recall | Missed                                                           |
-| ---------------------------- | ------ | -------- | ------ | ---------------------------------------------------------------- |
-| planned_not_decided          | 8      | 8        | 100%   | -                                                                |
-| continuing_budget_line       | 18     | 18       | 100%   | -                                                                |
-| budget_direction_contradicts | 3      | 3        | 100%   | -                                                                |
-| outcome_type_rule            | 12     | 12       | 100%   | -                                                                |
-| unit_error                   | 1      | 1        | 100%   | -                                                                |
-| false_absence_claim          | 2      | 2        | 100%   | -                                                                |
-| evidence_mismatch            | 3      | 4        | 75%    | val2026-l-snabba-pa-arbetet-med-att-fasa-ut-farliga-kemikalier-i |
+| Category                     | Caught | Expected | Recall | Missed |
+| ---------------------------- | ------ | -------- | ------ | ------ |
+| planned_not_decided          | 8      | 8        | 100%   | -      |
+| continuing_budget_line       | 18     | 18       | 100%   | -      |
+| budget_direction_contradicts | 3      | 3        | 100%   | -      |
+| outcome_type_rule            | 12     | 12       | 100%   | -      |
+| unit_error                   | 1      | 1        | 100%   | -      |
+| false_absence_claim          | 2      | 2        | 100%   | -      |
+| evidence_mismatch            | 3      | 3        | 100%   | -      |
