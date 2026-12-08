@@ -1163,10 +1163,14 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
 
   it('estimateReasoningCostUsd assumes the full max_tokens worth of output, not a short-output guess (hemsida-8b2j)', () => {
     const a = job('a');
-    const worstCaseOutputOnly = REASONING_MAX_OUTPUT_TOKENS * (15 / 1e6); // fallback $15/MTok output
-    expect(estimateReasoningCostUsd(a.model, a.prompt, a.instructions)).toBeGreaterThanOrEqual(
-      1.5 * worstCaseOutputOnly,
-    );
+    // Exact expected value for the fallback $3/$15-per-MTok pricing (a.model is unpriced), rather
+    // than only a lower bound: catches both a regression to a smaller output-token count AND any
+    // change to the 1.5x safety buffer or the input-token formula.
+    const expected =
+      1.5 *
+      (((a.prompt.length + a.instructions.length) / 3) * (3 / 1e6) +
+        REASONING_MAX_OUTPUT_TOKENS * (15 / 1e6));
+    expect(estimateReasoningCostUsd(a.model, a.prompt, a.instructions)).toBeCloseTo(expected, 10);
   });
 
   it(
@@ -1175,10 +1179,14 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
       '$0.1299 actually spent over 8 calls)',
     async () => {
       const a = job('a');
-      // The pre-send estimate is sized on the worst case (REASONING_MAX_OUTPUT_TOKENS), so using it
-      // as the stub's real cost simulates every response hitting max_tokens (truncated) — the exact
-      // scenario the bead's probe hit: a short-output estimate would have reserved less than this.
-      const worstCaseCost = estimateReasoningCostUsd(a.model, a.prompt, a.instructions);
+      // Deliberately computed WITHOUT calling `estimateReasoningCostUsd` (the function under test):
+      // this is what a real truncated (max_tokens) API response actually costs — straight token
+      // pricing at the fallback $3/$15-per-MTok rate, no safety buffer — independent of whatever the
+      // estimate currently reserves. If the estimate under-reserves (e.g. the old 400-token guess),
+      // this realistic cost exceeds what was reserved per in-flight job and the cap trips too late.
+      const realisticTruncatedCost =
+        ((a.prompt.length + a.instructions.length) / 3) * 3e-6 +
+        REASONING_MAX_OUTPUT_TOKENS * 15e-6;
       const jobs = Array.from({ length: 8 }, (_, i) => job(`j${i}`));
       let calls = 0;
       let inFlight = 0;
@@ -1192,11 +1200,11 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
           // Yield so all 4 concurrent workers actually overlap before any of them resolves.
           await new Promise((resolve) => setTimeout(resolve, 0));
           inFlight--;
-          return { reasoning: okText, cost_usd: worstCaseCost };
+          return { reasoning: okText, cost_usd: realisticTruncatedCost };
         },
       };
-      // Room for exactly 4 full-cost calls in flight at once, not a 5th.
-      const cap = worstCaseCost * 4.5;
+      // Room for a handful of realistic-cost truncated calls before the cap should trip.
+      const cap = realisticTruncatedCost * 4.5;
       const summary = await runReasoningJobs(jobs, {
         judge,
         concurrency: 4,
