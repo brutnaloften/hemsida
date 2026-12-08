@@ -11,6 +11,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { isBetDecided, isUndecidedBet } from './decided-by.ts';
 import { RIKSDAG_BASE_URL } from './riksdag.ts';
 
 export interface RawParagraph {
@@ -604,10 +605,13 @@ export interface FetchTextOptions {
    * decision is the one case that does change over time (`tools/lib/decided-by.ts`'s
    * `isUndecidedBet`, hemsida-ber9) — callers that care pass that in, and once a document is no
    * longer flagged it is cached forever again, same as any other document. A refetch that fails
-   * (network error, 404, exhausted 429/5xx retries) or returns a body that does not end in
+   * (network error, 404, exhausted 429/5xx retries), returns a body that does not end in
    * `</dokumentstatus>` (truncated -- `</dokument>` alone is NOT the end of the document: the
    * `dokaktivitet`, `dokuppgift` and `dokreferens` sections, which carry `rdbeslut` and the
-   * `referens` blocks `propsHandledBy` reads, all come after it) falls back to the existing
+   * `referens` blocks `propsHandledBy` reads, all come after it), or is not recognisable as a bet
+   * document at all (`isBetDecided`/`isUndecidedBet` both false, e.g. a complete-but-empty
+   * `<dokumentstatus></dokumentstatus>` response -- hemsida-iqds; a future `refetchIf` on a
+   * non-bet document type would need its own completeness check here) falls back to the existing
    * cached copy instead of wiping or corrupting it; the next refetch attempt, on a later run,
    * starts from that same good copy.
    */
@@ -684,7 +688,25 @@ export function createTextFetcher(
         // decision and stop asking). The real end-of-document tag, `</dokumentstatus>`, cannot
         // appear earlier: embedded HTML in the body is entity-escaped, so nothing inside the
         // document can fake it.
-        if (fallback !== undefined && !text.trimEnd().endsWith('</dokumentstatus>')) {
+        //
+        // The `endsWith` check alone is not enough: a response that is complete but EMPTY (e.g.
+        // `<dokumentstatus></dokumentstatus>`, no `<dokument>` at all) also ends in
+        // `</dokumentstatus>`, so it would otherwise pass and overwrite a good cached copy -- and,
+        // once written, never get refetched again, since `isUndecidedBet` sees no `<dokument>` and
+        // returns false too (hemsida-iqds, found in code review; not observed live since the real
+        // API returns an HTML 404 for unknown ids, but worth closing defensively). Requiring
+        // `isBetDecided` or `isUndecidedBet` to recognise the document as a `bet` (decided or not)
+        // rejects that case as incomplete.
+        //
+        // This completeness check only applies to a refetch of an already-cached document
+        // (`fallback !== undefined`); a first-time, uncached fetch has no such check at all, so a
+        // first fetch of an already-decided bet that is cut short is cached permanently without its
+        // propositions -- a real, separate gap a future bead should address.
+        if (
+          fallback !== undefined &&
+          (!text.trimEnd().endsWith('</dokumentstatus>') ||
+            !(isBetDecided(text) || isUndecidedBet(text)))
+        ) {
           return fallback || null;
         }
         mkdirSync(dirname(file), { recursive: true });
