@@ -68,16 +68,21 @@ function columnBoxes(
     const plain = n.kind === 'saldo' || n.kind === 'other';
     // The saldo box shows nothing personal, to avoid implying "your share of the debt".
     const part = n.kind !== 'saldo' ? partFor(n, base) : null;
+    const value =
+      n.kind === 'saldo'
+        ? `${n.name} ${formatMdkr(v)}`
+        : part !== null
+          ? formatPart(part)
+          : formatPercent(share);
+    // (P7) The accessible name must start with the tile's own visible text (the value), so a
+    // screen reader's announcement matches what the tile shows, with the rest as added context.
     return {
-      value:
+      value,
+      aria: `${value}: ${
         n.kind === 'saldo'
-          ? `${n.name} ${formatMdkr(v)}`
-          : part !== null
-            ? formatPart(part)
-            : formatPercent(share),
-      aria: `${n.name}: ${percentWords}, ${formatAmountWords(v)}${
-        part !== null ? `. Din del: ${krWords(part)} ${unit}` : ''
-      }${
+          ? `${percentWords}, ${formatAmountWords(v)}`
+          : `${n.name}, ${percentWords}, ${formatAmountWords(v)}`
+      }${part !== null ? `. Din del: ${krWords(part)} ${unit}` : ''}${
         n.kind === 'other'
           ? `. ${OTHER_EXPLANATION[n.name === LABELS.ovrigaMinskar ? 'minskar' : 'utgift']}`
           : ''

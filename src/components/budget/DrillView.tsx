@@ -81,12 +81,18 @@ export function DrillView({
     () =>
       makeBoxes(split.boxes, layoutNodes(split.boxes), FRAME_ASPECT, LABEL_WIDTH, (n) => {
         const share = shareOf(n.value ?? 0, split.base);
-        const words = `${n.name}: ${formatPercentWords(share)} av ${node.name}, ${formatAmountWords(n.value ?? 0)}`;
+        const context = `${n.name}, ${formatPercentWords(share)} av ${node.name}, ${formatAmountWords(n.value ?? 0)}`;
         const part = partFor(n);
-        if (part === null) return { value: formatPercent(share), aria: words, link: true };
+        // (P7) The accessible name must start with the tile's own visible text (the value), so a
+        // screen reader's announcement matches what the tile shows, with the rest as added context.
+        if (part === null) {
+          const value = formatPercent(share);
+          return { value, aria: `${value}: ${context}`, link: true };
+        }
+        const value = formatPart(part);
         return {
-          value: formatPart(part),
-          aria: `${words}. Din del: ${krWords(part)} ${periodLabel(personal?.period ?? 'year')}`,
+          value,
+          aria: `${value}: ${context}. Din del: ${krWords(part)} ${periodLabel(personal?.period ?? 'year')}`,
           link: true,
         };
       }),
