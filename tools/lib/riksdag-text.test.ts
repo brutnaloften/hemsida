@@ -167,7 +167,8 @@ describe('createTextFetcher', () => {
       fetch: (async (url: string) => {
         calls.push(url);
         return ok(
-          '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id><rdbeslut/></dokument></dokumentstatus>',
+          '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id><doktyp>bet</doktyp></dokument>' +
+            '<dokuppgift><uppgift><kod>rdbeslut</kod><text>beslut</text></uppgift></dokuppgift></dokumentstatus>',
         );
       }) as unknown as typeof fetch,
       refetchIf: (dokId, cachedXml) => {
@@ -179,7 +180,8 @@ describe('createTextFetcher', () => {
     });
     writeFileSync(join(dir, 'HB01UU1.xml'), '<planned/>');
     const decided =
-      '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id><rdbeslut/></dokument></dokumentstatus>';
+      '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id><doktyp>bet</doktyp></dokument>' +
+      '<dokuppgift><uppgift><kod>rdbeslut</kod><text>beslut</text></uppgift></dokuppgift></dokumentstatus>';
     expect(await fetcher('HB01UU1')).toBe(decided);
     expect(calls).toEqual(['https://data.riksdagen.se/dokument/HB01UU1.text']);
     expect(refetchIfCalls).toBe(1);
@@ -221,9 +223,11 @@ describe('createTextFetcher', () => {
 
   it('writes a refetch result that looks like a real document, even over the old cache', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'rt-'));
-    const good = '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id></dokument></dokumentstatus>';
+    const good =
+      '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id><doktyp>bet</doktyp></dokument></dokumentstatus>';
     const decided =
-      '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id><rdbeslut/></dokument></dokumentstatus>';
+      '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id><doktyp>bet</doktyp></dokument>' +
+      '<dokuppgift><uppgift><kod>rdbeslut</kod><text>beslut</text></uppgift></dokuppgift></dokumentstatus>';
     writeFileSync(join(dir, 'HB01UU1.xml'), good);
     const fetcher = createTextFetcher({
       cacheDir: dir,
@@ -299,6 +303,49 @@ describe('createTextFetcher', () => {
       cacheDir: dir,
       sleep: async () => undefined,
       fetch: (async () => ok(truncated)) as unknown as typeof fetch,
+      refetchIf: () => true,
+    });
+    expect(await fetcher('HB01UU1')).toBe(good);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(good);
+  });
+
+  it('keeps the good cached copy when a refetch response body stream fails mid-read', async () => {
+    // `res.text()` can itself reject (e.g. the connection drops after headers) -- this must fall
+    // back the same way as a response that fails the completeness check, not throw out of a
+    // refetch that found an otherwise-good cached copy.
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const good = '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id></dokument></dokumentstatus>';
+    writeFileSync(join(dir, 'HB01UU1.xml'), good);
+    const fetcher = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async () =>
+        ({
+          ok: true,
+          status: 200,
+          text: () => Promise.reject(new Error('stream reset')),
+        }) as unknown as Response) as unknown as typeof fetch,
+      refetchIf: () => true,
+    });
+    expect(await fetcher('HB01UU1')).toBe(good);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(good);
+  });
+
+  it('rejects a refetch that is complete but empty, and keeps the good cached copy (hemsida-iqds)', async () => {
+    // `<dokumentstatus></dokumentstatus>` ends in `</dokumentstatus>` (so the old `endsWith` check
+    // alone would accept it) but has no `<dokument>` at all, so it must still be rejected: were it
+    // written to the cache, `isUndecidedBet` would see no `<dokument>` and return false, so this
+    // bet would never be refetched again.
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const good =
+      '<dokumentstatus><dokument><dok_id>HB01UU1</dok_id><doktyp>bet</doktyp></dokument></dokumentstatus>';
+    const empty = '<dokumentstatus></dokumentstatus>';
+    expect(empty.trimEnd().endsWith('</dokumentstatus>')).toBe(true);
+    writeFileSync(join(dir, 'HB01UU1.xml'), good);
+    const fetcher = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async () => ok(empty)) as unknown as typeof fetch,
       refetchIf: () => true,
     });
     expect(await fetcher('HB01UU1')).toBe(good);
