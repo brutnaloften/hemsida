@@ -36,8 +36,12 @@ export function slugify(s: string): string {
 
   // Cut at the last word boundary (hyphen) at or before the 60-char limit,
   // so truncation never leaves a partial-word stub at the end of the slug.
-  const truncated = full.slice(0, 60);
-  const lastHyphen = truncated.lastIndexOf('-');
-  const trimmed = lastHyphen > 0 ? truncated.slice(0, lastHyphen) : truncated;
-  return trimmed.replace(/-+$/g, '');
+  // Search the FULL string with 60 as the starting position (inclusive), not
+  // a pre-sliced 60-char prefix: a hyphen can legitimately sit AT index 60
+  // (a word ending exactly at the limit), and slicing first would miss it,
+  // backing off to the previous hyphen and dropping a whole extra word.
+  const lastHyphen = full.lastIndexOf('-', 60);
+  // Slicing up to (but excluding) the hyphen's own index means the result
+  // never ends in a hyphen either way, so there's nothing left to strip here.
+  return lastHyphen > 0 ? full.slice(0, lastHyphen) : full.slice(0, 60);
 }
