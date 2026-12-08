@@ -12,6 +12,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
+import { hasCloseAfter, isClosed, type Rule } from './freshness-check.ts';
 
 export type DatasetId = 'budget' | 'macro' | 'riksdag-2022-2026';
 
@@ -116,6 +117,81 @@ export function diffRecord(
     .filter((k) => k in n && JSON.stringify(o[k]) !== JSON.stringify(n[k]))
     .sort();
   return { added, removed, changed };
+}
+
+export interface WatermarkChange {
+  /** Whether the diff is worth a PR. */
+  changed: boolean;
+  /** One-line explanation, for the PR header. */
+  reason: string;
+}
+
+/**
+ * Decides whether `src/data/freshness.json`'s watermark for one dataset moved enough to be worth
+ * a PR, reconciling the two different freshness notions a dataset can have (`docs/riksdag-
+ * linking.md`, "Dataset freshness and closing a term", is the long version; `tools/lib/freshness-
+ * check.ts` is the source of truth for both notions here):
+ *
+ *  - "did new document periods appear" -- `latestPeriod` advancing. This is the only check that
+ *    makes sense for an *annual* dataset (budget, macro, statistics), and is also right for a
+ *    *max-age* dataset that is still within its staleness window (it may yet get new periods).
+ *  - "is this dataset still within its staleness window at all" -- a *max-age* dataset with a
+ *    `closeAfter` date is a permanently final snapshot once one fetch lands on/after that date
+ *    (`isClosed` in `freshness-check.ts`): `checkFreshness` never flags it stale again, no matter
+ *    what `latestPeriod` says.
+ *
+ * This needs BOTH the old (base-ref) and new (just-fetched) manifest entries, not just the new
+ * one, because the ingest tool stamps `fetchedAt` with today's date on every run -- so checking
+ * `isClosed` only on `newEntry` would say "closed" on every run from `closeAfter` onward,
+ * including the very first one, which is exactly the run that needs to produce the final,
+ * reviewable PR. The three-way rule:
+ *
+ *  1. `oldEntry` was ALREADY closed (its own `fetchedAt` already on/after `closeAfter`, before
+ *     this run) -- stays closed forever, nothing to do.
+ *  2. `oldEntry` was NOT yet closed but `newEntry` now IS -- this run's fetch is the one-time
+ *     crossing event: open a "final snapshot" PR even if `latestPeriod` itself didn't move,
+ *     since this is the commit that needs to be reviewed and land on `main`.
+ *  3. Neither is closed (or `rule` has no `closeAfter` at all, e.g. an annual dataset) -- fall
+ *     back to the plain `latestPeriod`-advanced check.
+ *
+ * `rule` is generic: it applies to any max-age+closeAfter dataset, including a future one with no
+ * code of its own here (e.g. `riksdag-2026-2030`, once `tools/lib/freshness-check.ts` gets a rule
+ * for it) -- this function never special-cases a dataset id.
+ */
+export function computeWatermarkChange(
+  oldEntry: { fetchedAt: string; latestPeriod?: string } | undefined,
+  newEntry: { fetchedAt: string; latestPeriod?: string } | undefined,
+  rule: Rule | undefined,
+): WatermarkChange {
+  const previousPeriod = oldEntry?.latestPeriod;
+  const latestPeriod = newEntry?.latestPeriod;
+
+  if (hasCloseAfter(rule)) {
+    if (oldEntry && isClosed(rule, oldEntry)) {
+      return {
+        changed: false,
+        reason:
+          `dataset is permanently closed (final snapshot fetched ${oldEntry.fetchedAt}, ` +
+          `on/after closeAfter ${rule.closeAfter}): nothing to do.`,
+      };
+    }
+    if (newEntry && isClosed(rule, newEntry)) {
+      return {
+        changed: true,
+        reason:
+          `dataset crosses its closeAfter date this run (fetched ${newEntry.fetchedAt}, ` +
+          `on/after closeAfter ${rule.closeAfter}): final snapshot -- opening a PR to close it out.`,
+      };
+    }
+  }
+
+  const changed = previousPeriod !== latestPeriod && latestPeriod !== undefined;
+  return {
+    changed,
+    reason: changed
+      ? `latestPeriod advanced ${previousPeriod ?? '(none)'} -> ${latestPeriod}.`
+      : `latestPeriod unchanged (${latestPeriod ?? previousPeriod ?? '(none)'}): nothing new upstream, skipping the PR.`,
+  };
 }
 
 /** New entries in `newYears` not present in `oldYears`. */

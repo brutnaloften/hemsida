@@ -7,16 +7,21 @@
  *   node --experimental-strip-types tools/audit-absence-claims.ts [--term 2022-2026] [--id-prefix tido-]
  *     [--only <promise-id>] [--model claude-sonnet-5-5] [--concurrency 4] [--out <results.json>] [--dry-run]
  * Runs through the local Claude Code login (Agent SDK); refuses an API key like the other claude tools.
- * Results are cached in tools/out/absence-audit by hash of model, claim and passages.
+ * Results are cached in tools/out/absence-audit by a hash of model, claim identity, the cited
+ * documents' own text (so a document refresh busts the cache) and the prompt/passage-selection
+ * template version in lib/absence-audit.ts (so an edit to those prompts busts it too).
  */
-import { query } from '@anthropic-ai/claude-agent-sdk';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { loadJson, writeJson, writeJsonAtomic } from './lib/json.ts';
-import { cleanStems, pickPassages } from './lib/absence-audit.ts';
+import {
+  ABSENCE_AUDIT_TEMPLATE_VERSION,
+  auditAbsenceClaim,
+  createClaudeAbsenceAuditJudge,
+} from './lib/absence-audit.ts';
 import { parseRiksdagText } from './lib/riksdag-text.ts';
 import { isRiksdagEvidence, promiseSchema } from './lib/schema.ts';
 import { absenceSentences } from './lib/write-reasoning.ts';
@@ -77,28 +82,7 @@ for (const file of readdirSync(dir)
 console.log(`${claims.length} absence claims in ${new Set(claims.map((c) => c.id)).size} promises`);
 if (values['dry-run']) process.exit(0);
 
-async function ask<T>(system: string, prompt: string, schema: Record<string, unknown>): Promise<T> {
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    for await (const message of query({
-      prompt,
-      options: {
-        model: values.model!,
-        settingSources: [],
-        tools: [],
-        maxTurns: 1,
-        thinking: { type: 'disabled' },
-        systemPrompt: system,
-        outputFormat: { type: 'json_schema', schema },
-      },
-    })) {
-      if (message.type !== 'result') continue;
-      if (message.subtype === 'success' && !message.is_error && message.structured_output)
-        return message.structured_output as T;
-      break;
-    }
-  }
-  throw new Error('claude: no structured output');
-}
+const judge = createClaudeAbsenceAuditJudge(values.model!);
 
 const paragraphCache = new Map<string, string[]>();
 function paragraphs(dokId: string): string[] {
@@ -115,30 +99,6 @@ function paragraphs(dokId: string): string[] {
   return ps;
 }
 
-const STEM_SYSTEM = `Du får ett löfte och en mening ur en motivering som påstår att något "nämns inte" i löftets dokument. Ange 4 till 10 korta svenska söksträngar (små bokstäver, ordstammar utan ändelser, till exempel "ungdomsfängel", "maxtid", "sluten ungdomsvård", "små modulära") som skulle träffa en passage som behandlar just det som påstås saknas. Inkludera böjningsformer och synonymer som stammar. Svara som JSON.`;
-const STEM_SCHEMA = {
-  type: 'object',
-  properties: { stems: { type: 'array', items: { type: 'string' } } },
-  required: ['stems'],
-  additionalProperties: false,
-};
-const JUDGE_SYSTEM = `Du granskar ett påstående om vad som saknas i ett antal riksdagsdokument. Du får ett löfte, en mening som påstår att något "nämns inte" / "saknas" / "framgår inte" i dokumenten, och de passager ur dokumentens fulltext som bäst matchar ämnet. Avgör:
-- "false": minst en passage behandlar i sak det som påstås saknas (förslag, bedömning, beslut eller uppdrag om just det). Då är påståendet falskt.
-- "true": passagerna visar inget i sak om det som påstås saknas (bara slumpträffar eller allmänna omnämnanden).
-- "borderline": ämnet berörs men bara i förbigående, eller bara delvis, eller det är oklart om det motsvarar det som påstås saknas.
-Sök i passagerna efter just det som meningen säger saknas. Läs noga, citera den passage som avgör. Svara som JSON med verdict, quote (kort ordagrant citat från passagen, tomt vid "true"), doc (beteckning, tomt vid "true") och why (en mening på engelska).`;
-const JUDGE_SCHEMA = {
-  type: 'object',
-  properties: {
-    verdict: { type: 'string', enum: ['false', 'true', 'borderline'] },
-    quote: { type: 'string' },
-    doc: { type: 'string' },
-    why: { type: 'string' },
-  },
-  required: ['verdict', 'quote', 'doc', 'why'],
-  additionalProperties: false,
-};
-
 interface Result {
   id: string;
   verdict: string;
@@ -148,31 +108,42 @@ interface Result {
 }
 
 async function audit(c: Claim): Promise<Result> {
-  const { stems } = await ask<{ stems: string[] }>(
-    STEM_SYSTEM,
-    `Löfte: ${c.title}\n${c.description}\n\nMening: ${c.sentence}`,
-    STEM_SCHEMA,
-  );
-  const lower = cleanStems(stems);
-  const top = pickPassages(
-    c.docs.map((d) => ({ designation: d.designation, paragraphs: paragraphs(d.dok_id) })),
-    lower,
-  );
-  const passages = top.length
-    ? top.map((h, n) => `[${n + 1}] ${h.designation}: ${h.text.slice(0, 900)}`).join('\n\n')
-    : '(inga passager i de angivna dokumenten innehåller söksträngarna)';
-  const prompt = `Löfte: ${c.title}\n${c.description}\n\nPåstående: ${c.sentence}\n\nPassager:\n${passages}`;
+  // Cached by the claim's own identity (model, title/description, sentence, cited docs) plus a
+  // hash of each cited document's own paragraph text and the prompt/passage-selection template
+  // version, rather than by the fully-rendered prompt: the rendered prompt embeds the passages
+  // the model's own stems call picks, so keying on it directly would miss the cache on every run
+  // (the stems call is deliberately not re-run on a cache hit). Hashing the document text and
+  // template version instead means a riksdag-text refresh or an edit to the stems/judge prompts
+  // or pickPassages/renderPassages in lib/absence-audit.ts (which must bump
+  // ABSENCE_AUDIT_TEMPLATE_VERSION) busts this cache instead of silently serving a stale verdict.
+  const docFingerprints = c.docs.map((d) => ({
+    dok_id: d.dok_id,
+    textHash: createHash('sha256').update(paragraphs(d.dok_id).join('\n')).digest('hex'),
+  }));
   const key = createHash('sha256')
-    .update(JSON.stringify([values.model, JUDGE_SYSTEM, prompt]))
+    .update(
+      JSON.stringify([
+        ABSENCE_AUDIT_TEMPLATE_VERSION,
+        values.model,
+        c.title,
+        c.description,
+        c.sentence,
+        docFingerprints,
+      ]),
+    )
     .digest('hex');
   const cachePath = resolve(cacheDir, `${key}.json`);
   if (existsSync(cachePath)) return JSON.parse(readFileSync(cachePath, 'utf8')) as Result;
-  const judgement = await ask<Result['judgement']>(JUDGE_SYSTEM, prompt, JUDGE_SCHEMA);
+  const { stems, judgement } = await auditAbsenceClaim(
+    judge,
+    c,
+    c.docs.map((d) => ({ designation: d.designation, paragraphs: paragraphs(d.dok_id) })),
+  );
   const result: Result = {
     id: c.id,
     verdict: c.verdict,
     sentence: c.sentence,
-    stems: lower,
+    stems,
     judgement,
   };
   writeJsonAtomic(cachePath, result);

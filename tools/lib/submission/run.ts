@@ -7,18 +7,27 @@
  * Flow (design doc section 2-3, epic S-3, S-4, S-9): parse the issue body (`./issue.ts`) -> cheap,
  * no-spend pre-checks (S-9) -> `resolveSources` (hemsida-fngu.4) -> branch on submission type:
  *  - evidence: for each resolved Riksdag document (already capped at `MAX_SOURCE_REFS` by
- *    `./types.ts`), run the drafter (`./evidence-draft.ts`) and, for a kept/contradicting label,
- *    fold it into a running candidate (`./evidence-candidate.ts`, chained call to call so every
- *    kept document ends up on ONE final candidate record) -> `reviewCandidate`
- *    (`../data-review/run.ts`, the EXISTING riksdag-review reviewer, unchanged). KNOWN GAP (code
- *    review on PR #367, finding #2): this chaining is NOT equivalent to one batched call across
- *    every kept document — a second document can be silently eligible for
- *    `../apply-links.ts`'s "curated by someone" guard once the first call's candidate carries
- *    planning evidence, which drops it from the final record. That drop is now reported as an
- *    explicit, per-reason sentence (never silent, never one guessed cause), but is not yet fixed
- *    by a real batched call; see the follow-up bead hemsida-gsk1 for the larger redesign.
+ *    `./types.ts`), run the drafter (`./evidence-draft.ts`) independently (its judgement is per
+ *    document, against the promise as it stands today, and never depends on any other document in
+ *    the same submission); then fold EVERY kept/contradicting label into ONE candidate with a
+ *    single batched call (`./evidence-candidate.ts`'s `buildSubmissionEvidenceCandidateBatch`,
+ *    hemsida-gsk1) -> `reviewCandidate` (`../data-review/run.ts`, the EXISTING riksdag-review
+ *    reviewer, unchanged). Batching this way (rather than chaining single-pair calls through a
+ *    "running" candidate, code review on PR #367, finding #2) is what keeps a planning-evidence
+ *    entry one document's own label would add from tripping `../apply-links.ts`'s "curated by
+ *    someone" guard against a SIBLING document in the same submission: the guard only ever sees
+ *    `base.evidence`, never anything proposed within the same batched call.
  *  - promise: try each resolved source in turn for `draftNewPromise` (`./promise-draft.ts`) until
  *    one locates the quote and drafts a record -> `reviewNewPromise` (`./promise-review.ts`).
+ *
+ * Behavior change from batching (hemsida-gsk1, inherent to folding every document into one
+ * `applyLinksIncremental`/reasoning call rather than a document-by-document chain): a whole-batch
+ * failure (the reasoning call erroring or exhausting its budget) now rejects every drafted
+ * document in the submission at once, via one generic "Ett tekniskt fel uppstod vid
+ * uppdateringen av löftet." / budget-exceeded reason that names no specific document — there is
+ * no longer a per-document failure to attribute, since there is only the one batched call. This
+ * is not a bug to fix, just a consequence of there being a single call where the chained version
+ * had one per document.
  *
  * Decision (design): `open_pr` only if every model step returned and the reviewer decision is
  * defensible at confidence high with zero hard findings; `budget_exceeded` if the caller's `Budget`
@@ -48,7 +57,7 @@ import { loadVerdictRules } from '../data-review/prompt.ts';
 import type { RelabelJudge } from '../data-review/retry-judge.ts';
 import type { Budget } from '../run-budget.ts';
 import { isRiksdagEvidence, promiseSchema, type PromiseRecord } from '../schema.ts';
-import { normalizeText } from '../manifesto-extract.ts';
+import { looseKey } from '../manifesto-extract.ts';
 import {
   rejectedCandidatesFileSchema,
   type RejectedCandidate,
@@ -63,7 +72,8 @@ import {
 } from './sources.ts';
 import type { Submission } from './types.ts';
 import {
-  buildSubmissionEvidenceCandidate,
+  buildSubmissionEvidenceCandidateBatch,
+  type SubmissionEvidenceBatchItem,
   type SubmissionEvidenceLabel,
   type SubmissionEvidenceNoChangeReason,
 } from './evidence-candidate.ts';
@@ -378,24 +388,39 @@ async function runEvidenceFlow(
   let running: PromiseRecord = originalBase;
   let anyKept = false;
   // Verbatim quote(s)/English note(s) for only the documents that actually ended up in `running`
-  // (`candidateOutcome.kind === 'candidate'` below) — the PR body's "what grounds this" (code
-  // review #367, blocking finding #1), never a translation of `reasons`.
+  // (reported `included` by the batch below) — the PR body's "what grounds this" (code review
+  // #367, blocking finding #1), never a translation of `reasons`.
   const quotes: string[] = [];
   const noteEnParts: string[] = [];
 
   const riksdagItems = resolved.items.filter(
     (i): i is Extract<ResolvedItem, { kind: 'riksdag' }> => i.kind === 'riksdag',
   );
+
+  // Drafting (hemsida-gsk1): independent per document — each is judged against the promise as it
+  // stands TODAY (`originalBase`), never against a "running" candidate carrying a sibling
+  // document's own proposed evidence, since no two submitted documents ever depend on each
+  // other's draft outcome.
+  // Known limitation: `riksdagItems` is not deduped by `dok_id` before this loop. If two of the
+  // submitter's source refs resolve to the same document, it is drafted twice and (if kept both
+  // times) its quote/note each appear twice in `quotes`/`noteEnParts` below; `batchItems` also
+  // carries two entries for the same `dok_id`, so `buildSubmissionEvidenceCandidateBatch`'s
+  // `perDoc` map only keeps the last one. Rare (a submitter would have to cite the same document
+  // twice) and harmless beyond a cosmetically duplicated PR body line, so not fixed here.
+  const batchItems: SubmissionEvidenceBatchItem[] = [];
+  // Draft-side note/quote for every document that made it into `batchItems`, looked up by dok_id
+  // once the batch below tells us which of them were actually `included`.
+  const draftByDokId = new Map<string, { quote: string; noteEn: string | undefined }>();
   for (const item of riksdagItems) {
     const dokId = item.doc.dok_id;
 
     const draftOutcome = await draftSubmissionEvidenceLabel({
       promise: {
-        id: running.id,
-        title: running.title,
-        description: running.description,
-        type: running.type,
-        baseVerdict: running.verdict.value,
+        id: originalBase.id,
+        title: originalBase.title,
+        description: originalBase.description,
+        type: originalBase.type,
+        baseVerdict: originalBase.verdict.value,
       },
       doc: item.doc,
       text: item.text,
@@ -433,11 +458,21 @@ async function runEvidenceFlow(
         ? { kind: 'kept', label: draftOutcome.label }
         : { kind: 'contradicts', label: draftOutcome.label };
 
-    const candidateOutcome = await buildSubmissionEvidenceCandidate({
-      base: running,
-      doc: item.doc,
-      text: item.text,
-      label,
+    batchItems.push({ doc: item.doc, text: item.text, label });
+    draftByDokId.set(dokId, {
+      quote: draftOutcome.quote,
+      noteEn: draftOutcome.kind === 'kept' ? draftOutcome.label.note_en : draftOutcome.label.reason,
+    });
+  }
+
+  // Folding (hemsida-gsk1): every kept/contradicting document goes into ONE batched
+  // `applyLinksIncremental` call, instead of a chain of single-pair calls threaded through a
+  // "running" candidate — see this module's own doc comment and `./evidence-candidate.ts`'s
+  // `buildSubmissionEvidenceCandidateBatch` for why that chaining could silently drop a document.
+  if (batchItems.length > 0) {
+    const batchOutcome = await buildSubmissionEvidenceCandidateBatch({
+      base: originalBase,
+      items: batchItems,
       history,
       today: deps.today,
       reasoningJudge: deps.reasoningJudge,
@@ -445,71 +480,62 @@ async function runEvidenceFlow(
       maxCostUsd: deps.budget.remaining(),
     });
 
-    // Both `candidate` and `failed` outcomes report the real cost of the one reasoning call this
-    // step may have made (`cost_usd`, possibly 0 when it never reached the reasoning step at all);
-    // `no_change` never spends anything. Recording it against the SHARED budget immediately, right
-    // here, is what makes the next document's own `maxCostUsd: deps.budget.remaining()` reflect
-    // real spend so far — leaving this unrecorded (code review #367 finding #1) let every chained
-    // document spend up to the ENTIRE remaining cap, with no accounting for it in `spend.spent_usd`
-    // or the `submission-cost` marker other workflows read back.
-    if (candidateOutcome.kind === 'candidate' || candidateOutcome.kind === 'failed') {
+    const batchDokIds = batchItems.map((i) => i.doc.dok_id);
+    const budgetStep = `submission-evidence-candidate:${batchDokIds.join(',')}`;
+
+    // The batch's `cost_usd` is the real cost of the ONE reasoning call it may have made
+    // (possibly 0 when it never reached that step at all, e.g. every document was already
+    // present or the batch left the verdict `unassessed`); recorded against the shared budget
+    // once for the whole batch, same contract the old per-document accounting had.
+    if (batchOutcome.record || batchOutcome.failed) {
       try {
-        deps.budget.record(`submission-evidence-candidate:${dokId}`, candidateOutcome.cost_usd);
+        deps.budget.record(budgetStep, batchOutcome.cost_usd);
       } catch {
-        // `Budget.record` throws when the real cost overshot what this call was given beyond its
-        // own tolerance — a real overspend, not legitimate accounting. The call was still real
-        // money, though: record it anyway via `recordRegardless` (hemsida-50gr) so total spend/the
-        // `submission-cost` marker never under-reports it (code review #367, non-blocking finding
-        // #3) — only THEN report the budget outcome, rather than letting it crash the orchestrator.
-        deps.budget.recordRegardless(
-          `submission-evidence-candidate:${dokId}`,
-          candidateOutcome.cost_usd,
-        );
+        // A real overspend, not legitimate accounting — the call was still real money, so record
+        // it anyway via `recordRegardless` (hemsida-50gr) before reporting the budget outcome.
+        deps.budget.recordRegardless(budgetStep, batchOutcome.cost_usd);
         return {
           ...base,
           action: 'budget_exceeded',
-          reasons: [
-            ...reasons,
-            `Kostnadsgränsen nåddes vid uppdateringen av löftet för dokument ${dokId}.`,
-          ],
+          reasons: [...reasons, 'Kostnadsgränsen nåddes vid uppdateringen av löftet.'],
           spend: spendOf(deps),
         };
       }
     }
 
-    if (candidateOutcome.kind === 'candidate') {
-      running = candidateOutcome.record;
-      anyKept = true;
-      if (draftOutcome.quote) quotes.push(draftOutcome.quote);
-      const noteEn =
-        draftOutcome.kind === 'kept' ? draftOutcome.label.note_en : draftOutcome.label.reason;
-      if (noteEn) noteEnParts.push(noteEn);
-    } else if (candidateOutcome.kind === 'failed') {
+    if (batchOutcome.failed) {
       // A reasoning call that itself ran out of its own `maxCostUsd` reports this exact prefix
-      // (`buildSubmissionEvidenceCandidate`'s own `summary.status === 'budget_exceeded'` branch):
-      // surface it as a real `budget_exceeded` outcome, not a generic "tekniskt fel" (code review
-      // #367 finding #1).
-      if (candidateOutcome.reason.startsWith('reasoning budget exhausted')) {
+      // (`buildSubmissionEvidenceCandidateBatch`'s own `summary.status === 'budget_exceeded'`
+      // branch): surface it as a real `budget_exceeded` outcome, not a generic "tekniskt fel".
+      if (batchOutcome.failed.reason.startsWith('reasoning budget exhausted')) {
         return {
           ...base,
           action: 'budget_exceeded',
-          reasons: [
-            ...reasons,
-            `Kostnadsgränsen nåddes vid uppdateringen av löftet för dokument ${dokId}.`,
-          ],
+          reasons: [...reasons, 'Kostnadsgränsen nåddes vid uppdateringen av löftet.'],
           spend: spendOf(deps),
         };
       }
-      reasons.push(`Ett tekniskt fel uppstod vid uppdateringen av löftet för dokument ${dokId}.`);
+      reasons.push('Ett tekniskt fel uppstod vid uppdateringen av löftet.');
     } else {
-      // `no_change`: `applyLinksIncremental` decided this document changes nothing, for one of
-      // several genuinely different reasons (`SubmissionEvidenceNoChangeReason`) — reported
-      // accurately per-reason, never collapsed into one guessed cause (code review #367, blocking
-      // finding #2). Explicit, never silent: a visitor whose document is dropped this way must see
-      // that it was considered, even though a fully batched call across every kept document (not
-      // yet built, see the follow-up bead hemsida-gsk1) might have kept it in the
-      // `curated_planning_evidence` case specifically.
-      reasons.push(noChangeReasonSv(dokId, candidateOutcome.reason));
+      if (batchOutcome.record) running = batchOutcome.record;
+      for (const dokId of batchDokIds) {
+        const docOutcome = batchOutcome.perDoc.get(dokId);
+        if (docOutcome?.kind === 'included') {
+          anyKept = true;
+          const drafted = draftByDokId.get(dokId);
+          if (drafted?.quote) quotes.push(drafted.quote);
+          if (drafted?.noteEn) noteEnParts.push(drafted.noteEn);
+        } else {
+          // `no_change`/`already_present`: `applyLinksIncremental` decided this document changes
+          // nothing, for one of several genuinely different reasons
+          // (`SubmissionEvidenceNoChangeReason`) — reported accurately per-reason, never collapsed
+          // into one guessed cause (code review #367, blocking finding #2). Explicit, never
+          // silent: a visitor whose document is dropped this way must see that it was considered.
+          const reason: SubmissionEvidenceNoChangeReason =
+            docOutcome?.kind === 'no_change' ? docOutcome.reason : 'already_present';
+          reasons.push(noChangeReasonSv(dokId, reason));
+        }
+      }
     }
   }
 
@@ -655,11 +681,22 @@ async function runPromiseFlow(
   // slugify to. An unchanged redraft reports `no_change` (same id, same content); a changed one
   // reports `revised` (same id, different content) — see `./process-submission.ts`'s own
   // `git status --porcelain` fix for that detection — but either way there is exactly one file.
+  //
+  // The quote comparison below uses `looseKey`, not plain `normalizeText`, for the same reason
+  // `findDuplicateSourceQuote`/`rejectedQuoteKey` do (`./promise-draft.ts`): round 1 may have
+  // located the submitted quote on the page via the loose (hyphen/line-wrap) fallback, in which
+  // case the record this PR wrote keeps the page's own unhealed text while a later revise's
+  // visitor-submitted quote may be healed (or vice versa). A strict `normalizeText` comparison
+  // would then fail to find the PR's own record here, leaving it in `existingOfTerm` -- where the
+  // now loose-key-aware `findDuplicateSourceQuote` would flag the revise's quote as a duplicate of
+  // the PR's own record and reject every revise on such a PR. The safety argument above still
+  // holds with `looseKey`: round 1 already passed the same loose duplicate check, so a match here
+  // can still only be this PR's own record.
   const revise = input.prComment !== undefined;
-  const submittedQuoteNorm = normalizeText(submission.quote);
+  const submittedQuoteLoose = looseKey(submission.quote);
   const selfRecord = revise
     ? existingOfTermRaw.find(
-        (p) => p.record.source.quote && normalizeText(p.record.source.quote) === submittedQuoteNorm,
+        (p) => p.record.source.quote && looseKey(p.record.source.quote) === submittedQuoteLoose,
       )
     : undefined;
   const existingOfTerm = selfRecord

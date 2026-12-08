@@ -85,7 +85,7 @@ export interface TocEntry {
   /** Section number ("3"), or null for unnumbered rows like Sammanfattning. */
   number: string | null;
   title: string;
-  /** PDF page the row links to (`#page_N`). */
+  /** PDF page the row links to (`#page_N`), or, for an unlinked row, its printed page number. */
   page: number;
 }
 
@@ -142,37 +142,104 @@ function stripLeaders(s: string): string {
     .trim();
 }
 
+/** Highest real `<DIV id="page_N">` in the document; an unlinked row's printed number must not exceed it. */
+function maxRealPage(html: string): number {
+  let max = 0;
+  for (const m of html.matchAll(/<DIV id="page_(\d+)"/gi)) max = Math.max(max, Number(m[1]));
+  return max;
+}
+
+/**
+ * A PDF ToC fills the gap between title and page number with dot leaders ("......" or ". . .").
+ * Only the "..." run is actually checked for: `stripLeaders` does not strip a spaced ". . ."
+ * leader, so a row using that style still has its trailing text rejected later as not looking
+ * like a page number, even though this check alone would have accepted it.
+ */
+function hasDotLeader(cells: string[]): boolean {
+  return /\.{3,}/.test(cells.join('').replace(/\s+/g, ''));
+}
+
 /**
  * Top-level entries of the table of contents of a PDF-to-HTML document (SOU, Ds, prop,
  * skr): rows with a `#page_N` link and a bare number ("3"), plus unnumbered rows that
- * link to a new page (Sammanfattning, Författningsförslag, Referenser, Bilaga). Sub-entries
- * ("3.1") and wrapped continuation lines are skipped. Returns [] when there is no ToC.
+ * link to a new page (Sammanfattning, Författningsförslag, Referenser, Bilaga). Also covers
+ * unlinked rows (no `#page_N` anchor, just a printed page number after dot leaders), subject
+ * to the out-of-range, cross-check and dot-leader guards below. Sub-entries ("3.1") and
+ * wrapped continuation lines are skipped. Returns [] when there is no ToC.
  */
 export function extractToc(raw: string): TocEntry[] {
   const html = toHtml(raw);
   const { pages, spans } = tocSpans(html);
   if (pages.size === 0) return [];
+  const maxPage = maxRealPage(html);
   // Rows: table rows, or anchored paragraphs outside tables.
   const rowRe =
     /<tr[\s>][\s\S]*?<\/tr>|<p[\s>](?:(?!<\/p>)[\s\S])*?href="#page_\d+"[\s\S]*?<\/p>/gi;
+  const rows = [...html.matchAll(rowRe)].filter((m) =>
+    spans.some(([a, b]) => m.index! >= a && m.index! < b),
+  );
+  const cellsOf = (row: string): string[] =>
+    row.startsWith('<TR') || row.startsWith('<tr')
+      ? [...row.matchAll(/<t[dh][\s>][\s\S]*?<\/t[dh]>/gi)].map((c) => plain(c[0]))
+      : [plain(row)];
+  // A multi-volume document (SOU part 2, 3, ...) prints page numbers that continue from an
+  // earlier volume, so an unlinked row's own printed number is not this volume's page_N. Detect
+  // that by comparing a LINKED row's printed number against its real target; any mismatch means
+  // printed numbers in this document cannot be trusted, so unlinked rows are skipped entirely
+  // rather than risk a wrong target (hemsida-4pr).
+  let allowUnlinked = true;
+  for (const r of rows) {
+    const row = r[0];
+    const target = /href="#page_(\d+)"/i.exec(row);
+    if (!target) continue;
+    const nonEmpty = cellsOf(row).filter((c) => c !== '');
+    const last = nonEmpty[nonEmpty.length - 1];
+    if (last !== undefined && /^\d{1,4}$/.test(last) && Number(last) !== Number(target[1])) {
+      allowUnlinked = false;
+      break;
+    }
+  }
   const entries: TocEntry[] = [];
   let lastTarget = -1;
   let lastWasTop = false;
-  for (let r = rowRe.exec(html); r !== null; r = rowRe.exec(html)) {
+  for (const r of rows) {
     const row = r[0];
-    if (!spans.some(([a, b]) => r!.index >= a && r!.index < b)) continue;
     const target = /href="#page_(\d+)"/i.exec(row);
-    if (!target) {
+    const cells = cellsOf(row);
+    let nonEmpty = cells.filter((c) => c !== '');
+    if (nonEmpty.length === 0) {
       lastWasTop = false;
       continue;
     }
-    const page = Number(target[1]);
-    const cells =
-      row.startsWith('<TR') || row.startsWith('<tr')
-        ? [...row.matchAll(/<t[dh][\s>][\s\S]*?<\/t[dh]>/gi)].map((c) => plain(c[0]))
-        : [plain(row)];
-    const nonEmpty = cells.filter((c) => c !== '');
-    if (nonEmpty.length === 0) continue;
+    let page: number;
+    if (target) {
+      page = Number(target[1]);
+    } else {
+      // No #page_N anchor: the trailing cell is the row's page number, as plain text
+      // ("1 Förslag till riksdagsbeslut ... 3"). Only accepted when the printed numbers in
+      // this document are trustworthy (see allowUnlinked above) and the row actually looks
+      // like a ToC row (dot leaders between title and number) rather than, say, a data table
+      // row that happens to end in a short number.
+      if (!allowUnlinked || !hasDotLeader(nonEmpty)) {
+        lastWasTop = false;
+        continue;
+      }
+      const last = nonEmpty[nonEmpty.length - 1]!;
+      if (!/^\d{1,4}$/.test(last)) {
+        lastWasTop = false;
+        continue;
+      }
+      page = Number(last);
+      if (page > maxPage) {
+        lastWasTop = false;
+        continue;
+      }
+      nonEmpty = nonEmpty.slice(0, -1);
+      if (nonEmpty.length === 0) {
+        lastWasTop = false;
+        continue;
+      }
+    }
     let number: string | null = null;
     let rest = nonEmpty;
     if (/^\d{1,2}$/.test(nonEmpty[0]!) && nonEmpty.length > 1) {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { BudgetEvidence } from '@/schema/promise';
-import { formatBudgetChange } from '@/lib/budget-evidence';
+import type { BudgetEvidence, EvidenceFigure } from '@/schema/promise';
+import { formatBudgetChange, formatFigureAmount } from '@/lib/budget-evidence';
 
 const base: BudgetEvidence = {
   kind: 'budget',
@@ -21,5 +21,19 @@ describe('formatBudgetChange', () => {
   it('formats a decrease with a minus sign', () => {
     const c = formatBudgetChange({ ...base, amounts: { before: 200, after: 150 } });
     expect(c.delta).toBe('−50 mn kr, nominellt');
+  });
+});
+
+describe('formatFigureAmount', () => {
+  it('formats a stated-intention figure amount in mn kr', () => {
+    const figure: EvidenceFigure = {
+      year: 2026,
+      amount: 12.5,
+      scope: 'Tillsyn',
+      tier: 'intention',
+      speaker: { role: 'government', party: 'M' },
+      quote: 'Regeringen bedömer att 12,5 miljoner kronor bör avsättas.',
+    };
+    expect(formatFigureAmount(figure)).toBe('12,5 mn kr');
   });
 });

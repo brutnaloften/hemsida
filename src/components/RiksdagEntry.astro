@@ -1,12 +1,14 @@
 ---
 import type { RiksdagEvidence } from '@/schema/promise';
-import { EVIDENCE_KIND_LABELS } from '@/lib/promise-labels';
+import { EVIDENCE_KIND_LABELS, SPEAKER_ROLE_LABELS, partyName } from '@/lib/promise-labels';
+import { formatFigureAmount } from '@/lib/budget-evidence';
 
 interface Props {
   entry: RiksdagEvidence;
 }
 const { entry: e } = Astro.props;
 const link = 'underline underline-offset-2';
+const figures = e.figures ?? [];
 ---
 
 <div>
@@ -29,4 +31,34 @@ const link = 'underline underline-offset-2';
     &ndash; {e.title}
   </p>
   {e.note && <p class="text-sm">{e.note}</p>}
+  {
+    figures.length > 0 && (
+      <details class="mt-2 border border-border p-3 text-sm">
+        <summary class="cursor-pointer font-medium">
+          Belopp som nämns i texten ({figures.length})
+        </summary>
+        <p class="mt-2 text-xs text-muted-foreground">
+          Det här är belopp som sägs skulle avsättas enligt texten – ett uttalat syfte, inte en
+          bindande budgetpost och inte vad som faktiskt betalats ut. De påverkar inte bedömningen
+          av löftet.
+        </p>
+        <ul class="mt-2 space-y-3">
+          {figures.map((f) => (
+            <li class="border-t border-border pt-2 first:border-t-0 first:pt-0">
+              <p class="font-medium">
+                {f.year} &middot; {formatFigureAmount(f)} &middot; {f.scope}
+              </p>
+              <p class="mt-0.5 text-xs text-muted-foreground">
+                {SPEAKER_ROLE_LABELS[f.speaker.role]}
+                {f.speaker.party && `, ${partyName(f.speaker.party)}`}
+              </p>
+              <blockquote class="mt-1 border-l-2 border-foreground/40 pl-2 italic">
+                &rdquo;{f.quote}&rdquo;
+              </blockquote>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )
+  }
 </div>

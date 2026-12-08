@@ -5,7 +5,7 @@
  * what a snapshot claims), file listing, coverage, delta and verification logic. Docs: docs/cache-sharing.md.
  */
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod/v4';
 import { formatIssues } from './json.ts';
@@ -129,8 +129,13 @@ export function latestTag(tags: readonly string[], name: CacheName): string | un
     .at(-1)?.t;
 }
 
-/** Sorted names of the cache entries (flat files with the cache's extension) in `dir`. */
+/**
+ * Sorted names of the cache entries (flat files with the cache's extension) in `dir`. A `dir` that
+ * does not exist at all (e.g. a totally fresh checkout with no cache-restore hit yet) is treated the
+ * same as an existing-but-empty one — `[]`, not an ENOENT crash — since both mean "nothing to pack".
+ */
 export function listCacheFiles(dir: string, ext: string): string[] {
+  if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((f) => f.endsWith(ext) && !f.endsWith('.tmp') && statSync(resolve(dir, f)).isFile())
     .sort();

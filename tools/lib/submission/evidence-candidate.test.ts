@@ -1,12 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { applyLinksIncremental, type JudgedPair, type StoreDocument } from '../apply-links.ts';
 import { EMPTY_HISTORY } from '../data-review/history.ts';
 import type { KeptRelabelDocument, DroppedRelabelDocument } from '../data-review/types.ts';
 import { isRiksdagEvidence, promiseSchema, type PromiseRecord } from '../schema.ts';
 import { createFakeReasoningJudge, type ReasoningJudge } from '../write-reasoning.ts';
+import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './untrusted.ts';
 import {
   buildSubmissionEvidenceCandidate,
+  buildSubmissionEvidenceCandidateBatch,
+  type BuildSubmissionEvidenceCandidateBatchInput,
   type BuildSubmissionEvidenceCandidateInput,
+  type SubmissionEvidenceBatchItem,
 } from './evidence-candidate.ts';
 
 const TODAY = '2026-12-05';
@@ -75,6 +79,20 @@ function input(
 
 function riksdagIds(p: PromiseRecord): string[] {
   return p.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id);
+}
+
+function batchInput(
+  overrides: Partial<BuildSubmissionEvidenceCandidateBatchInput> = {},
+): BuildSubmissionEvidenceCandidateBatchInput {
+  return {
+    base: basePromise(),
+    items: [],
+    history: EMPTY_HISTORY,
+    today: TODAY,
+    reasoningJudge: reasoningJudge(),
+    term: TERM,
+    ...overrides,
+  };
 }
 
 describe('buildSubmissionEvidenceCandidate', () => {
@@ -211,5 +229,163 @@ describe('buildSubmissionEvidenceCandidate', () => {
   it('fails cleanly (never throws) on a term mismatch', async () => {
     const outcome = await buildSubmissionEvidenceCandidate(input({ term: '2022-2026' }));
     expect(outcome.kind).toBe('failed');
+  });
+
+  it('hemsida-oy0c: the reasoning system prompt carries UNTRUSTED_DATA_RULE/NO_CREDENTIALS_RULE, and the promise title/description reach the user prompt only wrapped with renderUntrusted', async () => {
+    let seenInstructions = '';
+    let seenPrompt = '';
+    const capturingJudge: ReasoningJudge = {
+      kind: 'fake',
+      async write(prompt, instructions) {
+        seenPrompt = prompt;
+        seenInstructions = instructions;
+        return (await createFakeReasoningJudge().write(prompt, instructions)) as {
+          reasoning: string;
+        };
+      },
+    };
+    const theInput = input({ reasoningJudge: capturingJudge });
+    const outcome = await buildSubmissionEvidenceCandidate(theInput);
+    expect(outcome.kind).toBe('candidate');
+
+    expect(seenInstructions).toContain(UNTRUSTED_DATA_RULE);
+    expect(seenInstructions).toContain(NO_CREDENTIALS_RULE);
+
+    // The promise title/description must reach the prompt only inside renderUntrusted()'s
+    // <untrusted ...> delimiter, exactly as every other submission judge prompt wraps user-facing
+    // text (evidence-prompt.ts, promise-prompt.ts).
+    expect(seenPrompt).toContain(
+      `<untrusted label="submitted promise title">\n${theInput.base.title}\n</untrusted>`,
+    );
+    expect(seenPrompt).toContain(
+      `<untrusted label="submitted promise description">\n${theInput.base.description}\n</untrusted>`,
+    );
+  });
+
+  // Code review on PR #398, blocking finding #1: a failure AFTER the reasoning call has already
+  // spent real money (here, `promiseSchema.parse` throwing on the resulting record) must still
+  // report that real cost, not 0 — the exact contract code review #367 finding #1 established.
+  it('reports the real spend when promiseSchema.parse throws after the reasoning call already spent money', async () => {
+    const spendingJudge: ReasoningJudge = {
+      kind: 'fake',
+      async write() {
+        return {
+          reasoning:
+            'Regeringen har arbetat vidare med frågan under den aktuella perioden. Detta är obekräftat så här dags.',
+          cost_usd: 1.5,
+        };
+      },
+    };
+    const theInput = input({ reasoningJudge: spendingJudge });
+    const parseSpy = vi.spyOn(promiseSchema, 'parse').mockImplementationOnce(() => {
+      throw new Error('simulated downstream failure after the reasoning call spent money');
+    });
+    try {
+      const outcome = await buildSubmissionEvidenceCandidate(theInput);
+      expect(outcome.kind).toBe('failed');
+      if (outcome.kind !== 'failed') throw new Error('expected failed');
+      expect(outcome.cost_usd).toBe(1.5);
+    } finally {
+      parseSpy.mockRestore();
+    }
+  });
+});
+
+describe('buildSubmissionEvidenceCandidateBatch', () => {
+  it('a batch mixing a document already present on the promise with a new one: the present one is reported already_present and the new one is included', async () => {
+    const existing = basePromise({
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P0',
+          designation: 'Prop. 2026/27:5',
+          title: 'Tidigare förslag',
+          date: '2026-05-01',
+          url: 'https://data.riksdagen.se/dokument/P0.html',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'En proposition visar att åtgärden pågår.',
+        date: TODAY,
+        history: [],
+      },
+    });
+    const items: SubmissionEvidenceBatchItem[] = [
+      {
+        doc: prop({ dok_id: 'P0' }),
+        text: 'Text för P0.',
+        label: { kind: 'kept', label: keptLabel({ dok_id: 'P0' }) },
+      },
+      {
+        doc: prop({ dok_id: 'P1' }),
+        text: 'Riksdagen föreslår åtgärder för fler bostäder i hela landet enligt propositionen.',
+        label: { kind: 'kept', label: keptLabel({ dok_id: 'P1' }) },
+      },
+    ];
+    const outcome = await buildSubmissionEvidenceCandidateBatch(
+      batchInput({ base: existing, items }),
+    );
+    expect(outcome.perDoc.get('P0')).toEqual({ kind: 'already_present' });
+    expect(outcome.perDoc.get('P1')).toEqual({ kind: 'included' });
+    expect(outcome.record).toBeDefined();
+    expect(riksdagIds(outcome.record!)).toContain('P1');
+  });
+
+  it('a batch where the call drops one submitted document from the result: that document is reported no_change (no_actual_change), the other is included', async () => {
+    const items: SubmissionEvidenceBatchItem[] = [
+      {
+        doc: prop({ dok_id: 'P1' }),
+        text: 'Riksdagen föreslår åtgärder för fler bostäder i hela landet enligt propositionen.',
+        label: { kind: 'kept', label: keptLabel({ dok_id: 'P1' }) },
+      },
+      {
+        // `stage: 'background'` is excluded from evidence by applyLinksIncremental's own rules
+        // (tools/lib/apply-links.ts) even though the batch as a whole still changes the promise
+        // because of P1 above — exactly the "call returns a record but drops one submitted
+        // document" case.
+        doc: prop({ dok_id: 'P2', beteckning: '13' }),
+        text: 'Ett annat dokument som bara nämns i förbigående.',
+        label: { kind: 'kept', label: keptLabel({ dok_id: 'P2', stage: 'background' }) },
+      },
+    ];
+    const outcome = await buildSubmissionEvidenceCandidateBatch(batchInput({ items }));
+    expect(outcome.perDoc.get('P1')).toEqual({ kind: 'included' });
+    expect(outcome.perDoc.get('P2')).toEqual({ kind: 'no_change', reason: 'no_actual_change' });
+    expect(outcome.record).toBeDefined();
+    expect(riksdagIds(outcome.record!)).toEqual(['P1']);
+  });
+
+  it('a batch on an ineligible promise (the call returns nothing at all): every document in the batch gets the same reason', async () => {
+    const existing = basePromise({
+      verdict: {
+        value: 'expired',
+        assessedBy: 'ai',
+        reasoning: 'Löftesperioden är slut.',
+        date: TODAY,
+        history: [],
+      },
+    });
+    const items: SubmissionEvidenceBatchItem[] = [
+      {
+        doc: prop({ dok_id: 'P1' }),
+        text: 'Riksdagen föreslår åtgärder för fler bostäder i hela landet enligt propositionen.',
+        label: { kind: 'kept', label: keptLabel({ dok_id: 'P1' }) },
+      },
+      {
+        doc: prop({ dok_id: 'P2', beteckning: '13' }),
+        text: 'Ett annat dokument.',
+        label: { kind: 'kept', label: keptLabel({ dok_id: 'P2' }) },
+      },
+    ];
+    const outcome = await buildSubmissionEvidenceCandidateBatch(
+      batchInput({ base: existing, items }),
+    );
+    expect(outcome.record).toBeUndefined();
+    expect(outcome.perDoc.get('P1')).toEqual({ kind: 'no_change', reason: 'expired' });
+    expect(outcome.perDoc.get('P2')).toEqual({ kind: 'no_change', reason: 'expired' });
   });
 });

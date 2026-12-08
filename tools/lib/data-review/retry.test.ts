@@ -278,6 +278,14 @@ describe('runRetries', () => {
     expect(accepted.record.verdict.value).toBe('in_progress');
     expect(accepted.spend_usd).toBeGreaterThan(0);
     expect(accepted.dropped.some((d) => d.dok_id === 'S1')).toBe(true);
+    // Per-leg cost breakdown (hemsida-ftjk): every leg this single, successful attempt actually
+    // used is individually charged, and the three legs sum to the file's own total spend.
+    expect(accepted.relabel_cost_usd).toBeGreaterThan(0);
+    expect(accepted.reasoning_cost_usd).toBeGreaterThan(0);
+    expect(accepted.review_cost_usd).toBeGreaterThan(0);
+    expect(
+      accepted.relabel_cost_usd + accepted.reasoning_cost_usd + accepted.review_cost_usd,
+    ).toBeCloseTo(accepted.spend_usd, 6);
   });
 
   it('rejects attempt 1, accepts attempt 2, and attempt 2 is given both objections', async () => {
@@ -328,6 +336,21 @@ describe('runRetries', () => {
         designation: undefined,
       },
     ]);
+    // Two attempts ran: the relabel/reasoning legs must reflect BOTH attempts' charges (not just
+    // the one that was finally accepted), while the review leg covers both blind reviews too.
+    expect(accepted.relabel_cost_usd).toBeGreaterThan(0);
+    expect(accepted.reasoning_cost_usd).toBeGreaterThan(0);
+    expect(accepted.review_cost_usd).toBeGreaterThan(0);
+    expect(
+      accepted.relabel_cost_usd + accepted.reasoning_cost_usd + accepted.review_cost_usd,
+    ).toBeCloseTo(accepted.spend_usd, 6);
+    // Pin the accumulation itself, not just internal consistency: `sequentialRelabelJudge`'s mock
+    // bills a fixed $0.01 per call regardless of attempt, and `inputs.length` above already proved
+    // two relabel calls happened. A bug where the leg (and the total) only reflected the LAST
+    // attempt's cost instead of accumulating across attempts would still pass every assertion
+    // above (both legs still > 0, legs still sum to whatever `spend_usd` turned out to be) but
+    // would report ~$0.01 here instead of ~$0.02.
+    expect(accepted.relabel_cost_usd).toBeCloseTo(0.01 * inputs.length, 6);
   });
 
   it('reverts after the last attempt when every attempt is rejected', async () => {
@@ -455,6 +478,11 @@ describe('runRetries', () => {
     expect(reverted.reason).toMatch(/relabel error: boom/);
     expect(reverted.spend_usd).toBeCloseTo(0.02, 6);
     expect(budget.summary().spent_usd).toBeCloseTo(0.02, 6);
+    // The whole charge is a relabel cost (the attempt never reached the reasoning or review
+    // step), so the breakdown must attribute it entirely to that one leg.
+    expect(reverted.relabel_cost_usd).toBeCloseTo(0.02, 6);
+    expect(reverted.reasoning_cost_usd).toBe(0);
+    expect(reverted.review_cost_usd).toBe(0);
   });
 
   it('reverts without throwing when buildCandidate itself fails (term mismatch)', async () => {
@@ -692,6 +720,12 @@ describe('runRetries budget', () => {
     const reverted = revertedOf(results);
     expect(reverted.reason).toBe('retry budget exhausted');
     expect(budget.summary().spent_usd).toBeGreaterThanOrEqual(100);
+    // The overrun is charged to BOTH the file's own `spend_usd` and its `reasoning_cost_usd` leg
+    // (PR #402 round 1: before this bead, an overrun on the relabel/reasoning legs was left out of
+    // `spend_usd` entirely -- the per-leg accounting change here also made `spend_usd` itself
+    // include it, which the three-legs-sum-exactly-to-`spend_usd` invariant above now relies on).
+    expect(reverted.spend_usd).toBeGreaterThanOrEqual(100);
+    expect(reverted.reasoning_cost_usd).toBeGreaterThanOrEqual(100);
   });
 
   it('never throws when a billed REVIEW error carries an absurd cost_usd (code review round 3, minor a, run.ts judgeOne)', async () => {
@@ -721,6 +755,10 @@ describe('runRetries budget', () => {
     const reverted = revertedOf(results);
     expect(reverted.reason).toBe('retry budget exhausted');
     expect(budget.summary().spent_usd).toBeGreaterThanOrEqual(100);
+    // Same disclosure as the reasoning-overrun test above, but for the review leg: the overrun is
+    // charged to both `spend_usd` and `review_cost_usd`.
+    expect(reverted.spend_usd).toBeGreaterThanOrEqual(100);
+    expect(reverted.review_cost_usd).toBeGreaterThanOrEqual(100);
   });
 });
 

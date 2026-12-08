@@ -34,13 +34,13 @@ jobs:
           chmod +x actionlint
 
       - name: Lint GitHub Actions workflows
-        # -shellcheck= disables actionlint's bundled shellcheck pass: it flags pre-existing shell
-        # style issues in `run:` scripts across several workflow files, unrelated to workflow
-        # YAML/schema validity (the class of bug this step exists to catch -- confirmed that
-        # disabling shellcheck still catches the `environment:` -on-a-reusable-workflow-call
-        # error this step was added for). Fixing those shell-style findings is out of scope here;
-        # follow-up filed as hemsida-pgbw if shellcheck coverage is wanted later.
-        run: /tmp/actionlint -color -shellcheck=
+        # actionlint's bundled shellcheck pass runs too now (hemsida-pgbw): it needs the
+        # `shellcheck` binary on PATH, which GitHub's ubuntu-latest runner image ships
+        # preinstalled, so no extra setup step is needed here. The pre-existing style/info
+        # findings it used to flag across several workflow files' `run:` scripts were fixed (or,
+        # for one confirmed false positive, given a documented `# shellcheck disable=` comment
+        # explaining why) rather than suppressed wholesale.
+        run: /tmp/actionlint -color
 
       - name: Setup pnpm
         uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0

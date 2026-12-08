@@ -162,9 +162,24 @@ export function normalizeText(s: string, softHyphen: 'join' | 'hyphen' = 'join')
     .trim();
 }
 
-/** Strip every hyphen and space: the fallback when a real hyphen was split by a line break. */
-function loose(s: string): string {
-  return normalizeText(s).replace(/[-\s]/g, '');
+/**
+ * Strip every hyphen and space from the normalised text: the fallback comparison when a real
+ * hyphen was split by a line break (`quoteMatchKind`'s `'loose'` tier), and also the right
+ * comparison key for "is this substantively the same quote" elsewhere (e.g. duplicate-quote and
+ * rejected-quote checks in `tools/lib/submission/promise-draft.ts`), since a quote located via the
+ * loose fallback keeps the page's own unhealed hyphen/line-wrap artifact while an already-stored
+ * quote for the same underlying text may be in healed (or differently split) form; comparing with
+ * `normalizeText` alone would miss that they are the same passage (hemsida-wylq).
+ */
+const LOOSE_STRIP_RE = /[-\s]/g;
+
+/** Characters `looseKey` and `looseMatchSpan` both ignore: hyphens and whitespace. */
+function isLooseStripped(ch: string): boolean {
+  return /[-\s]/.test(ch);
+}
+
+export function looseKey(s: string): string {
+  return normalizeText(s).replace(LOOSE_STRIP_RE, '');
 }
 
 /**
@@ -177,7 +192,42 @@ export function quoteMatchKind(pageText: string, quote: string): 'exact' | 'loos
   for (const mode of ['join', 'hyphen'] as const) {
     if (normalizeText(pageText, mode).includes(normalizeText(quote, mode))) return 'exact';
   }
-  return loose(pageText).includes(loose(quote)) ? 'loose' : 'none';
+  return looseKey(pageText).includes(looseKey(quote)) ? 'loose' : 'none';
+}
+
+/**
+ * The span of `pageText` (as indices into `normalizeText(pageText, mode)`) that a `'loose'` match
+ * (hyphens and spaces ignored entirely) corresponds to, or `null` when no such span exists for
+ * that `mode`. This exists so a caller that needs to slice the matched text back out of the page
+ * (not just learn that a match exists, the way `quoteMatchKind` does) can do so even when the
+ * match is loose-only, e.g. a real hyphen split by a line break that whitespace-collapsing turned
+ * into a visible `"word- word"` artifact (`docs/manifesto-extraction.md`, "Loose quote fallback").
+ * The returned span is sliced from the PAGE text, never reconstructed from `quote` — same
+ * provenance rule as the exact-match path.
+ */
+export function looseMatchSpan(
+  pageText: string,
+  quote: string,
+  mode: 'join' | 'hyphen' = 'join',
+): { start: number; end: number } | null {
+  const normPage = normalizeText(pageText, mode);
+  const normQuote = normalizeText(quote, mode);
+  const looseQuote = normQuote.replace(LOOSE_STRIP_RE, '');
+  if (looseQuote === '') return null;
+  // Map each character kept by `looseKey`'s stripping rule back to its index in `normPage`.
+  const keptIndices: number[] = [];
+  let loosePage = '';
+  for (let i = 0; i < normPage.length; i++) {
+    const ch = normPage[i]!;
+    if (isLooseStripped(ch)) continue;
+    keptIndices.push(i);
+    loosePage += ch;
+  }
+  const looseIdx = loosePage.indexOf(looseQuote);
+  if (looseIdx < 0) return null;
+  const start = keptIndices[looseIdx]!;
+  const end = keptIndices[looseIdx + looseQuote.length - 1]! + 1;
+  return { start, end };
 }
 
 /**

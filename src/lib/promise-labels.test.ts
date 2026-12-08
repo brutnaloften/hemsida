@@ -3,6 +3,7 @@ import { EVIDENCE_KINDS, PARTIES, PROMISE_TYPES, VERDICTS } from '@/schema/promi
 import {
   EVIDENCE_KIND_LABELS,
   PARTY_NAMES,
+  SPEAKER_ROLE_LABELS,
   TYPE_LABELS,
   VERDICT_DESCRIPTIONS,
 } from '@/lib/promise-labels';
@@ -17,6 +18,12 @@ describe('promise labels', () => {
   ] as const)('%s cover every schema value', (_name, keys, map) => {
     for (const key of keys) {
       expect((map as Record<string, string>)[key]).toBeTruthy();
+    }
+  });
+
+  it('speaker role labels cover every evidence-figure speaker role', () => {
+    for (const role of ['government', 'committee', 'reservation', 'statement'] as const) {
+      expect(SPEAKER_ROLE_LABELS[role]).toBeTruthy();
     }
   });
 

@@ -55,11 +55,12 @@ describe('submission-process.yml', () => {
     expect(onBlock).toMatch(/max_cost_usd:/);
   });
 
-  it('gates the process job on the user-submission label, open state, and sender == issue author (or a manual dispatch)', () => {
-    const jobsBlock = yaml.slice(
-      yaml.indexOf('\njobs:\n  process:'),
-      yaml.indexOf('\n  trigger_review:'),
-    );
+  it('gates the gate job on the user-submission label, open state, and sender == issue author (or a manual dispatch)', () => {
+    // hemsida-zfj0: the real genuine-confirmation check now lives in the ungrouped `gate` job,
+    // not inside the grouped `process` job body -- this cheap pre-filter `if:` is evaluated
+    // before `gate` even starts, so a wrong-label/closed-issue/wrong-sender edit never gets far
+    // enough to run the confirmation check at all, let alone enter the concurrency group.
+    const jobsBlock = yaml.slice(yaml.indexOf('\n  gate:'), yaml.indexOf('\n  process:'));
     expect(jobsBlock).toContain("github.event_name == 'workflow_dispatch'");
     expect(jobsBlock).toMatch(
       /contains\(github\.event\.issue\.labels\.\*\.name,\s*'user-submission'\)/,
@@ -68,18 +69,34 @@ describe('submission-process.yml', () => {
     expect(jobsBlock).toContain('github.event.sender.login == github.event.issue.user.login');
   });
 
-  it("has the single concurrency group user-submission (shared with submission-review.yml), at JOB level so the group membership test runs against this job's own trigger condition", () => {
-    // Job-level (not workflow-level) concurrency only narrows WHO enters the group: the `if:`
-    // gate is evaluated per job, so an edit that fails this job's own trigger condition never
-    // joins the group. It does NOT change GitHub Actions' queueing rule itself -- a newer pending
-    // run in a group still cancels an older pending run in the same group whether the
-    // `concurrency:` block sits at workflow level or job level. See the comment above the
-    // `concurrency:` block in the workflow for the race window this does and does not close.
-    expect(yaml).not.toMatch(/\nconcurrency:\s*\n\s*group:\s*user-submission/);
-    const jobsBlock = yaml.slice(yaml.indexOf('\njobs:'), yaml.indexOf('\n  trigger_review:'));
-    expect(jobsBlock).toMatch(
+  it('splits the single process job into an UNGROUPED gate job (cheap pre-filter + the real genuine-confirmation check) and a GROUPED process job that only runs once gate passes (hemsida-zfj0)', () => {
+    // The `gate` job has NO concurrency: block at all -- a non-confirming edit (a typo fix, an
+    // unticking/reticking that never becomes genuine) is turned away here, cheaply, before it
+    // could ever enter the shared group and potentially cancel a different submitter's
+    // genuinely-pending confirmation run (the race window this bead closes).
+    const gateBlock = yaml.slice(yaml.indexOf('\n  gate:'), yaml.indexOf('\n  process:'));
+    expect(gateBlock).not.toMatch(/\n {4}concurrency:/);
+    expect(gateBlock).toContain('isGenuineConfirmation');
+
+    // The `process` job is the ONLY job carrying the shared `user-submission` concurrency group,
+    // depends on `gate`, and only runs once `gate` has decided to proceed (a genuine confirmation,
+    // or a manual workflow_dispatch) -- so only a genuinely-confirmed submission ever joins the
+    // group.
+    const processBlock = yaml.slice(
+      yaml.indexOf('\n  process:'),
+      yaml.indexOf('\n  trigger_review:'),
+    );
+    expect(processBlock).toMatch(
       /\n {4}concurrency:\s*\n\s*group:\s*user-submission\s*\n\s*cancel-in-progress:\s*false/,
     );
+    expect(processBlock).toMatch(/\n {4}needs:\s*gate\b/);
+    expect(processBlock).toMatch(/\n {4}if:\s*needs\.gate\.outputs\.proceed\s*==\s*'true'/);
+    // The real confirmation check must NOT also live inside `process` -- it belongs exclusively
+    // to `gate`, which is the whole point of the split.
+    expect(processBlock).not.toContain('isGenuineConfirmation');
+
+    // No workflow-level (or any job other than `process`) concurrency group named user-submission.
+    expect(yaml).not.toMatch(/\nconcurrency:\s*\n\s*group:\s*user-submission/);
   });
 
   it('never interpolates ${{ github.event.* }} free text directly inside a run: step body', () => {
@@ -114,19 +131,29 @@ describe('submission-process.yml', () => {
     expect(step).not.toContain('RIKSDAG_PR_TOKEN');
   });
 
-  it('gates every later step on a single proceed decision, true for workflow_dispatch or a genuine confirmation', () => {
+  it('decides a single proceed output in the gate job, true for workflow_dispatch or a genuine confirmation, and gates the whole process job on it (hemsida-zfj0)', () => {
     const step = stepBlock('Determine whether to proceed');
     expect(step).toContain('EVENT_NAME');
     expect(step).toContain('GENUINE');
     expect(step).toMatch(/workflow_dispatch/);
-    // Every step after the gate must reference it (spot-check a handful spanning the whole job).
-    for (const name of [
-      'Resolve per-submission cost cap',
-      'Fetch recent submission activity and the current issue body',
-      'Check the ledger',
-    ]) {
-      expect(stepBlock(name)).toContain("steps.gate.outputs.proceed == 'true'");
-    }
+
+    // `gate` exposes it as a job output ...
+    const gateBlock = yaml.slice(yaml.indexOf('\n  gate:'), yaml.indexOf('\n  process:'));
+    expect(gateBlock).toMatch(
+      /outputs:\s*\n\s*proceed:\s*\$\{\{\s*steps\.gate\.outputs\.proceed\s*\}\}/,
+    );
+
+    // ... and `process` (the whole job, at job level -- not any individual step inside it) is
+    // gated on that one output, so a false `proceed` means `process` never even starts and never
+    // joins the shared concurrency group.
+    const processBlock = yaml.slice(
+      yaml.indexOf('\n  process:'),
+      yaml.indexOf('\n  trigger_review:'),
+    );
+    expect(processBlock).toMatch(/\n {4}if:\s*needs\.gate\.outputs\.proceed\s*==\s*'true'/);
+    // No step inside `process` should ALSO re-check `steps.gate.outputs.proceed` -- that step id
+    // doesn't even exist in this job; the job-level `if:` above is the only gate now.
+    expect(processBlock).not.toContain('steps.gate.outputs.proceed');
   });
 
   it('strips the confirmation block before building issue.json, so the bot-appended text can never fold into the parsed notes field', () => {
@@ -157,12 +184,16 @@ describe('submission-process.yml', () => {
     expect(step).toContain("steps.ledger.outputs.budget_exceeded == 'true'");
     expect(step).toMatch(/budget.*slut|slut.*budget/i);
     expect(step).not.toContain('ANTHROPIC_API_KEY');
+    // The issue number comes from the `gate` job's own output now (hemsida-zfj0) -- this job has
+    // no "Determine issue number" step of its own any more.
+    expect(step).toContain('needs.gate.outputs.issue_number');
   });
 
   it('refuses (no model spend) a resubmission matching an active 90-day rejection', () => {
     const step = stepBlock('Post resubmission-blocked comment');
     expect(step).toContain("steps.ledger.outputs.rejection_number != ''");
     expect(step).not.toContain('ANTHROPIC_API_KEY');
+    expect(step).toContain('needs.gate.outputs.issue_number');
   });
 
   it('runs process-submission.ts with --judge api --ci-api-billing and the resolved per-submission cap', () => {
@@ -312,10 +343,38 @@ describe('submission-process.yml', () => {
     expect(triggerJob).toMatch(/RIKSDAG_PR_TOKEN:\s*\$\{\{\s*secrets\.RIKSDAG_PR_TOKEN\s*\}\}/);
   });
 
-  it('checkout does not persist credentials, and the push step supplies its own token explicitly and masks the derived auth header', () => {
-    const checkoutStep = stepBlock('Checkout');
-    expect(checkoutStep).toMatch(/persist-credentials:\s*false/);
-    expect(checkoutStep).not.toMatch(/\n {10}token:/);
+  // hemsida-4bjn: submission-review.yml itself no longer declares permissions: anywhere (doing
+  // so while ALSO declaring other direct triggers alongside workflow_call made GitHub Actions
+  // reject this entire calling workflow outright, zero jobs, startup_failure, confirmed via live
+  // bisection) -- the trigger_review job that actually calls it via uses: now supplies the
+  // permissions instead, at JOB level (the shape confirmed to work).
+  it('grants contents/pull-requests/issues/actions write at JOB level on trigger_review (hemsida-4bjn: submission-review.yml itself must declare none)', () => {
+    const triggerJobIdx = yaml.indexOf('\n  trigger_review:');
+    const triggerJob = yaml.slice(triggerJobIdx);
+    const permBlockMatch = /\n {4}permissions:\n((?:(?: {6,}.*)?\n)*)/.exec(triggerJob);
+    expect(
+      permBlockMatch,
+      'trigger_review should have its own job-level permissions: block',
+    ).not.toBeNull();
+    const permBlock = permBlockMatch![0];
+    expect(permBlock).toMatch(/contents:\s*write/);
+    expect(permBlock).toMatch(/pull-requests:\s*write/);
+    expect(permBlock).toMatch(/issues:\s*write/);
+    expect(permBlock).toMatch(/actions:\s*write/);
+  });
+
+  it('both Checkout steps (gate and process) do not persist credentials, and the push step supplies its own token explicitly and masks the derived auth header', () => {
+    // hemsida-zfj0: `gate` now has its own Checkout step too (it needs the repo code to import
+    // `tools/lib/submission/confirm.ts`), so this must hold for BOTH jobs' Checkout steps, not
+    // just the first one found in the file.
+    const checkoutSteps = [
+      ...yaml.matchAll(/- name: Checkout\n([\s\S]*?)(?=\n {6}- name:|\n {4}[a-z]|\n*$)/g),
+    ].map((m) => m[0]);
+    expect(checkoutSteps.length).toBe(2);
+    for (const checkoutStep of checkoutSteps) {
+      expect(checkoutStep).toMatch(/persist-credentials:\s*false/);
+      expect(checkoutStep).not.toMatch(/\n {10}token:/);
+    }
 
     const pushStep = stepBlock('Open the PR');
     expect(pushStep).toContain('PUSH_TOKEN');
@@ -403,11 +462,26 @@ describe('submission-process.yml', () => {
       }
     });
 
-    it("the Checkout step's real with: block sets persist-credentials: false (strict boolean)", () => {
-      const checkout = parseWorkflowSteps(yaml).find((s) => s.name === 'Checkout');
-      expect(checkout).toBeDefined();
-      expect(checkout!.with['persist-credentials']).toBe(false);
-      expect(checkout!.with['token']).toBeUndefined();
+    it("every Checkout step's real with: block sets persist-credentials: false (strict boolean) -- both gate and process (hemsida-zfj0)", () => {
+      const checkouts = parseWorkflowSteps(yaml).filter((s) => s.name === 'Checkout');
+      expect(checkouts.map((s) => s.jobId).sort()).toEqual(['gate', 'process']);
+      for (const checkout of checkouts) {
+        expect(checkout.with['persist-credentials']).toBe(false);
+        expect(checkout.with['token']).toBeUndefined();
+      }
+    });
+
+    it('ANTHROPIC_API_KEY-granting step belongs to the process job, not gate (hemsida-zfj0: gate needs no secrets at all)', () => {
+      const steps = parseWorkflowSteps(yaml);
+      const withKey = steps.filter((s) => envHoldsSecret(s, 'ANTHROPIC_API_KEY'));
+      expect(withKey.map((s) => s.jobId)).toEqual(['process']);
+
+      const gateSteps = steps.filter((s) => s.jobId === 'gate');
+      expect(gateSteps.length).toBeGreaterThan(0);
+      for (const step of gateSteps) {
+        expect(envHoldsSecret(step, 'ANTHROPIC_API_KEY')).toBe(false);
+        expect(envHoldsSecret(step, 'RIKSDAG_PR_TOKEN')).toBe(false);
+      }
     });
   });
 });

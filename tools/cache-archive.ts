@@ -117,6 +117,9 @@ function remoteManifest(tag: string): CacheManifest {
 async function pack(name: CacheName): Promise<string> {
   const { dir, ext } = CACHES[name];
   const cacheDir = resolve(root, dir);
+  // listCacheFiles treats a cacheDir that does not exist at all the same as an existing-but-empty
+  // one (both -> []), so a fresh checkout with no cache-restore hit yet hits this same no-op message
+  // instead of crashing on ENOENT.
   const all = listCacheFiles(cacheDir, ext);
   if (!all.length) throw new Error(`${cacheDir} has no ${ext} files`);
 

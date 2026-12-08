@@ -22,9 +22,11 @@ import {
   reasoningProblems,
   reasoningSchema,
   runReasoningJobs,
+  submissionReasoningInstructions,
   type ReasoningItem,
   type ReasoningJob,
 } from './write-reasoning.ts';
+import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './submission/untrusted.ts';
 
 const item: ReasoningItem = {
   kind: 'prop',
@@ -160,6 +162,9 @@ describe('write-reasoning', () => {
       'Frågan pågår fortfarande.',
       'Resten är fortfarande under beredning.',
       'Det pågår en utredning.'.replace('Det pågår en', 'Det finns en pågående'),
+      // hemsida-x1zo: a leading `\b` is ASCII-only in JS, so it never matched right before a word
+      // starting with "ö" like "övervägs".
+      'Frågan övervägs fortfarande.',
     ])
       expect(reasoningProblems(`${ok} ${bad}`, [], true), bad).toContain(
         'claims something is still being prepared',
@@ -188,6 +193,45 @@ describe('write-reasoning', () => {
     expect(reasoningKey('k', 'a', 'p', reasoningInstructions([against]))).not.toBe(
       reasoningKey('k', 'a', 'p'),
     );
+  });
+
+  describe('submissionReasoningInstructions (hemsida-oy0c)', () => {
+    const lawItem = { ...item, kind: 'sfs', relevance: 'full' as const };
+    const dirItem = { ...item, kind: 'dir' as const };
+
+    it('leaves the non-submission reasoningInstructions() output byte-identical', () => {
+      // The whole point of a separate wrapper rather than changing reasoningInstructions() itself:
+      // the non-submission riksdag-incremental call path (tools/write-reasoning.ts, retry-candidate.ts,
+      // retry.ts) must keep producing the exact same text, since it feeds REASONING_TEMPLATE_VERSION /
+      // reasoningKey(), the reasoning-cache key for the entire corpus.
+      for (const [items, verdict, today, type, noAbsenceClaims] of [
+        [[item], 'in_progress', '2026-11-11', undefined, false],
+        [[item, lawItem], 'fulfilled', '2026-11-11', undefined, false],
+        [[dirItem], 'in_progress', '2026-11-11', 'budget', true],
+        [[dirItem], 'fulfilled', '2026-11-11', 'inquiry', false],
+      ] as const) {
+        const before = reasoningInstructions(items, verdict, today, type, noAbsenceClaims);
+        expect(reasoningInstructions(items, verdict, today, type, noAbsenceClaims)).toBe(before);
+      }
+      expect(reasoningInstructions([item])).not.toContain(UNTRUSTED_DATA_RULE);
+      expect(reasoningInstructions([item])).not.toContain(NO_CREDENTIALS_RULE);
+    });
+
+    it('appends UNTRUSTED_DATA_RULE and NO_CREDENTIALS_RULE on top of the base instructions', () => {
+      const base = reasoningInstructions([item], 'in_progress', '2026-11-11');
+      const submission = submissionReasoningInstructions([item], 'in_progress', '2026-11-11');
+      expect(submission).toContain(base);
+      expect(submission).toContain(UNTRUSTED_DATA_RULE);
+      expect(submission).toContain(NO_CREDENTIALS_RULE);
+    });
+
+    it('gives the submission path its own reasoningKey, distinct from the non-submission one', () => {
+      const base = reasoningInstructions([item], 'in_progress', '2026-11-11');
+      const submission = submissionReasoningInstructions([item], 'in_progress', '2026-11-11');
+      expect(reasoningKey('claude', 'a', 'p', submission)).not.toBe(
+        reasoningKey('claude', 'a', 'p', base),
+      );
+    });
   });
 
   describe('laws (SFS)', () => {

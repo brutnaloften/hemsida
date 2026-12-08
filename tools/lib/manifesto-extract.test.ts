@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   EXTRACTION_RULES,
   addRawCandidates,
+  looseMatchSpan,
   midWordCut,
   normalizeText,
   quoteMatchKind,
@@ -162,6 +163,26 @@ describe('quoteMatchKind', () => {
       'loose',
     );
     expect(quoteMatchKind('abc', 'xyz')).toBe('none');
+  });
+});
+
+describe('looseMatchSpan', () => {
+  it('finds the span of a real hyphen split by a line break, collapsed to "word- word"', () => {
+    // No newline survives (whitespace is already collapsed before this runs), so this is NOT the
+    // soft-hyphen join path below -- only the loose fallback catches it.
+    const page = 'Med studie- medelsavskrivning kan vi rekrytera fler lärare.';
+    const span = looseMatchSpan(page, 'studiemedelsavskrivning');
+    expect(span).not.toBeNull();
+    if (span) expect(page.slice(span.start, span.end)).toBe('studie- medelsavskrivning');
+  });
+
+  it('returns null when the words themselves differ, not just hyphens/spaces', () => {
+    const page = 'Med studie- medelsavskrivning kan vi rekrytera fler lärare.';
+    expect(looseMatchSpan(page, 'studiemedelsavdrag')).toBeNull();
+  });
+
+  it('returns null for an empty quote', () => {
+    expect(looseMatchSpan('något', '   ')).toBeNull();
   });
 });
 

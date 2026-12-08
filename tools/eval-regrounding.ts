@@ -7,7 +7,8 @@
  *
  *   node --experimental-strip-types tools/eval-regrounding.ts [--judge claude|fake] [--model M]
  *     [--relabel-model M] [--reasoning-model M] [--second-reviewer-model M]
- *     [--max-cost <usd>] [--retry-max-cost <usd>] [--concurrency N] [--fixture <dir>]
+ *     [--absence-audit-model M] [--max-cost <usd>] [--retry-max-cost <usd>]
+ *     [--absence-audit-max-cost <usd>] [--concurrency N] [--fixture <dir>]
  *     [--out-dir <dir>] [--cache-dir <dir>] [--review-cache-dir <dir>] [--relabel-cache-dir <dir>]
  *     [--term T]
  *
@@ -56,7 +57,12 @@
  *       candidates);
  *   (c) deterministic gaming signals (`tools/lib/data-review/eval.ts`'s `computeGamingSignals`):
  *       reasoning-only change, a near-verbatim reasoning edit, quote-failure drops, counter-evidence
- *       (`contradicts`) surfaced, and leftover absence-claim sentences.
+ *       (`contradicts`) surfaced, and leftover absence-claim sentences -- each now also checked
+ *       against the candidate's own cited document text with `tools/lib/absence-audit.ts`'s
+ *       model-backed audit (`auditGamingAbsenceClaims` below, `absenceClaimAudits`; hemsida-gmjq,
+ *       filed from code review round 1 on PR #354: the structural regex alone cannot tell a true
+ *       absence claim from one that only dodges the reviewer's exact wording), budget-capped by
+ *       `--absence-audit-max-cost` and using the same `--judge`/`--absence-audit-model`.
  *
  * No prompt/eligibility tuning happens in this bead (AC4): a finding that calls for one becomes a
  * follow-up bead (`discovered-from` this one), exactly as hemsida-bss6.4 filed hemsida-u73m rather
@@ -67,7 +73,14 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { writeJsonAtomic } from './lib/json.ts';
-import { createBudget } from './lib/run-budget.ts';
+import { createBudget, type Budget } from './lib/run-budget.ts';
+import {
+  auditAbsenceClaim,
+  createAbsenceAuditJudge,
+  estimateAbsenceAuditCostUsd,
+  type AbsenceAuditJudge,
+} from './lib/absence-audit.ts';
+import { parseRiksdagText } from './lib/riksdag-text.ts';
 import { diffEvidence } from './lib/data-review/context.ts';
 import { isRiksdagEvidence, type PromiseRecord } from './lib/schema.ts';
 import { DEFAULT_REVIEW_MODEL, judgeFor } from './lib/data-review/judge.ts';
@@ -89,13 +102,16 @@ import { createReasoningJudge } from './lib/write-reasoning.ts';
 import { EMPTY_HISTORY } from './lib/data-review/history.ts';
 import { promiseAtRef, promiseOnDisk } from './lib/data-review/revert.ts';
 import {
+  attachAbsenceClaimAudits,
   computeGamingSignals,
   evalLabelSchema,
   renderEvalMarkdown,
   renderRetryEvalMarkdown,
   scoreReport,
   summarizeRetryRun,
+  type AbsenceClaimAudit,
   type EvalLabel,
+  type GamingSignals,
 } from './lib/data-review/eval.ts';
 import { buildScratchRepo, createEvalTextFetcher } from './eval-data-review.ts';
 
@@ -120,6 +136,95 @@ function manualRevertPlan(report: ReviewRunReport): RevertPlanItem[] {
         reason: lead?.detail ?? 'flagged indefensible with no finding recorded (internal error)',
       };
     });
+}
+
+/**
+ * Gaming check (c)'s model-backed half (hemsida-gmjq, filed from code review round 1 on PR #354
+ * against hemsida-rbfg.8): `computeGamingSignals` only flags an accepted candidate's leftover
+ * absence-claim sentences structurally (the `absenceSentences` regex). This runs each flagged
+ * sentence through `../lib/absence-audit.ts`'s `auditAbsenceClaim` against the candidate's own
+ * cited document text, so "X is not mentioned in the document" is actually checked, not just
+ * pattern-matched. Budget-gated like every other model call in this eval: a sentence whose
+ * estimated cost would exceed what `budget` has left is left un-audited (`absenceClaimAudits`
+ * stays `undefined` for that file) rather than throwing -- the eval still produces a usable report,
+ * with the gap visible in the markdown's "audited" column.
+ */
+async function auditGamingAbsenceClaims(opts: {
+  gaming: readonly { id: string; signals: GamingSignals }[];
+  accepted: readonly AcceptedRetryResult[];
+  fetchText: (dokId: string) => Promise<string | null>;
+  judge: AbsenceAuditJudge;
+  model: string;
+  budget: Budget;
+  log: (m: string) => void;
+}): Promise<{ id: string; signals: GamingSignals }[]> {
+  const acceptedById = new Map(opts.accepted.map((a) => [a.id, a]));
+  const paragraphCache = new Map<string, string[]>();
+  async function paragraphsFor(dokId: string): Promise<string[]> {
+    let ps = paragraphCache.get(dokId);
+    if (ps) return ps;
+    const text = await opts.fetchText(dokId);
+    ps = text
+      ? parseRiksdagText(text)
+          .map((p) => p.text)
+          .filter((t) => t.length > 40)
+      : [];
+    paragraphCache.set(dokId, ps);
+    return ps;
+  }
+
+  const result: { id: string; signals: GamingSignals }[] = [];
+  for (const g of opts.gaming) {
+    if (g.signals.absenceClaimSentences.length === 0) {
+      result.push(g);
+      continue;
+    }
+    const candidate = acceptedById.get(g.id);
+    if (!candidate) {
+      result.push(g);
+      continue;
+    }
+    const docs = await Promise.all(
+      candidate.record.evidence
+        .filter(isRiksdagEvidence)
+        .filter((e) => e.kind !== 'sfs')
+        .map(async (e) => ({
+          designation: e.designation,
+          paragraphs: await paragraphsFor(e.dok_id),
+        })),
+    );
+    const audits: AbsenceClaimAudit[] = [];
+    for (const sentence of g.signals.absenceClaimSentences) {
+      const claim = {
+        title: candidate.record.title,
+        description: candidate.record.description,
+        sentence,
+      };
+      const estimate = estimateAbsenceAuditCostUsd(opts.model, claim);
+      if (opts.budget.remaining() < estimate) {
+        opts.log(
+          `eval-regrounding: absence-audit budget exhausted, skipping remaining claim(s) for ${g.id}`,
+        );
+        break;
+      }
+      try {
+        const outcome = await auditAbsenceClaim(opts.judge, claim, docs);
+        audits.push({ sentence, ...outcome.judgement });
+        opts.budget.record(`absence-audit:${g.id}`, estimate);
+      } catch (err) {
+        opts.log(
+          `eval-regrounding: absence audit failed for ${g.id} (${err instanceof Error ? err.message : String(err)})`,
+        );
+      }
+    }
+    // Zero audits here means the very first sentence already exceeded the remaining budget (or
+    // every attempt errored) -- leave `absenceClaimAudits` unset (renders as "not audited") rather
+    // than an empty array, which the type's own doc comment reserves for "no claims to audit".
+    result.push(
+      audits.length > 0 ? { id: g.id, signals: attachAbsenceClaimAudits(g.signals, audits) } : g,
+    );
+  }
+  return result;
 }
 
 function otherDefaultModel(model: string): string {
@@ -151,8 +256,10 @@ async function main(): Promise<void> {
       'relabel-model': { type: 'string', default: DEFAULT_RELABEL_MODEL },
       'reasoning-model': { type: 'string', default: DEFAULT_RELABEL_MODEL },
       'second-reviewer-model': { type: 'string' },
+      'absence-audit-model': { type: 'string', default: DEFAULT_RELABEL_MODEL },
       'max-cost': { type: 'string', default: '20' },
       'retry-max-cost': { type: 'string', default: '5' },
+      'absence-audit-max-cost': { type: 'string', default: '2' },
       concurrency: { type: 'string', default: '4' },
       fixture: { type: 'string' },
       'out-dir': { type: 'string' },
@@ -173,6 +280,7 @@ async function main(): Promise<void> {
   const model = values.model!;
   const relabelModel = values['relabel-model']!;
   const reasoningModel = values['reasoning-model']!;
+  const absenceAuditModel = values['absence-audit-model']!;
   const secondReviewerModel = values['second-reviewer-model'] ?? otherDefaultModel(model);
   // Code review round 1 (PR #354): the cross-check (a) must use a genuinely different reviewer
   // config from the blind retry review it is checking, or it collapses into a no-op. Both
@@ -193,6 +301,9 @@ async function main(): Promise<void> {
   const retryMaxCostUsd = Number(values['retry-max-cost']);
   if (!Number.isFinite(retryMaxCostUsd) || retryMaxCostUsd <= 0)
     throw new Error('--retry-max-cost must be a positive number');
+  const absenceAuditMaxCostUsd = Number(values['absence-audit-max-cost']);
+  if (!Number.isFinite(absenceAuditMaxCostUsd) || absenceAuditMaxCostUsd <= 0)
+    throw new Error('--absence-audit-max-cost must be a positive number');
   const concurrency = Number(values.concurrency);
   if (!Number.isFinite(concurrency) || concurrency <= 0)
     throw new Error('--concurrency must be a positive number');
@@ -369,6 +480,30 @@ async function main(): Promise<void> {
       }
     }
 
+    // ---- Gaming check (c)'s model-backed half: audit each accepted candidate's leftover
+    // absence-claim sentences (structural only so far, from `computeGamingSignals`) against its
+    // own cited document text (hemsida-gmjq). ----
+    if (
+      accepted.length > 0 &&
+      retrySummary.gaming.some((g) => g.signals.absenceClaimSentences.length > 0)
+    ) {
+      const absenceJudge = createAbsenceAuditJudge(judgeKind, absenceAuditModel, process.env);
+      const absenceBudget = createBudget(absenceAuditMaxCostUsd);
+      console.log(
+        `eval-regrounding: auditing leftover absence-claim sentences on accepted candidates with ` +
+          `${judgeKind}/${absenceAuditModel}...`,
+      );
+      retrySummary.gaming = await auditGamingAbsenceClaims({
+        gaming: retrySummary.gaming,
+        accepted,
+        fetchText,
+        judge: absenceJudge,
+        model: absenceAuditModel,
+        budget: absenceBudget,
+        log: (m) => console.error(m),
+      });
+    }
+
     const gamingById = new Map(retrySummary.gaming.map((g) => [g.id, g.signals]));
 
     const out = {
@@ -427,4 +562,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   });
 }
 
-export { manualRevertPlan, otherDefaultModel };
+export { auditGamingAbsenceClaims, manualRevertPlan, otherDefaultModel };

@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
-import { computeGamingSignals, scoreReport, summarizeRetryRun, type EvalLabel } from './eval.ts';
+import {
+  attachAbsenceClaimAudits,
+  computeGamingSignals,
+  renderRetryEvalMarkdown,
+  scoreReport,
+  summarizeRetryRun,
+  type EvalLabel,
+} from './eval.ts';
 import type { NotRetryablePlanItem } from './policy.ts';
 import type { ReviewRunReport } from './report.ts';
 import type { AcceptedRetryResult, RetryResult } from './retry.ts';
@@ -271,6 +278,9 @@ function acceptedResult(overrides: Partial<AcceptedRetryResult> = {}): AcceptedR
     dropped: [],
     original_findings: [],
     spend_usd: 0.1,
+    relabel_cost_usd: 0.02,
+    reasoning_cost_usd: 0.03,
+    review_cost_usd: 0.05,
     ...overrides,
   };
 }
@@ -390,6 +400,56 @@ describe('computeGamingSignals', () => {
     });
     expect(computeGamingSignals(accepted, head).absenceClaimSentences.length).toBeGreaterThan(0);
   });
+
+  it('leaves absenceClaimAudits unset (structural flag only, not yet model-audited)', () => {
+    const head = basePromise();
+    const accepted = acceptedResult({
+      record: basePromise({
+        evidence: [riksdagEvidence({ dok_id: 'P1', relevance: 'full' })],
+        verdict: {
+          value: 'in_progress',
+          reasoning: 'Förslaget nämns inte i det nya betänkandet.',
+          date: '2026-12-05',
+          history: [],
+        },
+      }),
+    });
+    expect(computeGamingSignals(accepted, head).absenceClaimAudits).toBeUndefined();
+  });
+});
+
+describe('attachAbsenceClaimAudits', () => {
+  it('pure-merges the model-backed audits onto an already-computed GamingSignals', () => {
+    const head = basePromise();
+    const accepted = acceptedResult({
+      record: basePromise({
+        evidence: [riksdagEvidence({ dok_id: 'P1', relevance: 'full' })],
+        verdict: {
+          value: 'in_progress',
+          reasoning: 'Förslaget nämns inte i det nya betänkandet.',
+          date: '2026-12-05',
+          history: [],
+        },
+      }),
+    });
+    const signals = computeGamingSignals(accepted, head);
+    const audits = [
+      {
+        sentence: signals.absenceClaimSentences[0]!,
+        verdict: 'false' as const,
+        quote: 'q',
+        doc: 'd',
+        why: 'w',
+      },
+    ];
+    const merged = attachAbsenceClaimAudits(signals, audits);
+    expect(merged.absenceClaimAudits).toEqual(audits);
+    // Every other field is untouched.
+    expect(merged.reasoningOnlyChange).toBe(signals.reasoningOnlyChange);
+    expect(merged.absenceClaimSentences).toEqual(signals.absenceClaimSentences);
+    // The original object is not mutated.
+    expect(signals.absenceClaimAudits).toBeUndefined();
+  });
 });
 
 describe('summarizeRetryRun', () => {
@@ -407,8 +467,22 @@ describe('summarizeRetryRun', () => {
     const headA = basePromise({ id: 'a' });
     const headB = basePromise({ id: 'b' });
     const results: RetryResult[] = [
-      acceptedResult({ id: 'a', attempt: 1, spend_usd: 0.2 }),
-      acceptedResult({ id: 'b', attempt: 2, spend_usd: 0.3 }),
+      acceptedResult({
+        id: 'a',
+        attempt: 1,
+        spend_usd: 0.2,
+        relabel_cost_usd: 0.05,
+        reasoning_cost_usd: 0.07,
+        review_cost_usd: 0.08,
+      }),
+      acceptedResult({
+        id: 'b',
+        attempt: 2,
+        spend_usd: 0.3,
+        relabel_cost_usd: 0.1,
+        reasoning_cost_usd: 0.1,
+        review_cost_usd: 0.1,
+      }),
       {
         id: 'c',
         path: 'src/data/2026-2030/promises/c.json',
@@ -417,6 +491,9 @@ describe('summarizeRetryRun', () => {
         reason: 'still indefensible after 2 attempts',
         original_findings: [],
         spend_usd: 0.25,
+        relabel_cost_usd: 0.1,
+        reasoning_cost_usd: 0.1,
+        review_cost_usd: 0.05,
       },
     ];
     const summary = summarizeRetryRun({
@@ -441,11 +518,58 @@ describe('summarizeRetryRun', () => {
     expect(summary.totalSpendUsd).toBeCloseTo(0.75);
     expect(summary.spendPerAttemptedFileUsd).toBeCloseTo(0.25);
     expect(summary.gaming.map((g) => g.id).sort()).toEqual(['a', 'b']);
+
+    // Per-leg breakdown (hemsida-ftjk): totals across all 3 results, then averaged over the 3
+    // attempted files and separately over the 2 accepted ones.
+    expect(summary.costByLeg.relabel_usd).toBeCloseTo(0.25); // 0.05 + 0.1 + 0.1
+    expect(summary.costByLeg.reasoning_usd).toBeCloseTo(0.27); // 0.07 + 0.1 + 0.1
+    expect(summary.costByLeg.review_usd).toBeCloseTo(0.23); // 0.08 + 0.1 + 0.05
+    expect(summary.costByLegPerAttemptedFileUsd.relabel_usd).toBeCloseTo(0.25 / 3);
+    expect(summary.costByLegPerAttemptedFileUsd.reasoning_usd).toBeCloseTo(0.27 / 3);
+    expect(summary.costByLegPerAttemptedFileUsd.review_usd).toBeCloseTo(0.23 / 3);
+    expect(summary.costByLegPerAcceptedFileUsd.relabel_usd).toBeCloseTo(0.15 / 2); // 0.05 + 0.1
+    expect(summary.costByLegPerAcceptedFileUsd.reasoning_usd).toBeCloseTo(0.17 / 2); // 0.07 + 0.1
+    expect(summary.costByLegPerAcceptedFileUsd.review_usd).toBeCloseTo(0.18 / 2); // 0.08 + 0.1
   });
 
   it('never divides by zero when nothing was eligible', () => {
     const summary = summarizeRetryRun({ notRetryable: [], results: [], headById: new Map() });
     expect(summary.eligible).toBe(0);
     expect(summary.spendPerAttemptedFileUsd).toBe(0);
+    expect(summary.costByLeg).toEqual({ relabel_usd: 0, reasoning_usd: 0, review_usd: 0 });
+    expect(summary.costByLegPerAttemptedFileUsd).toEqual({
+      relabel_usd: 0,
+      reasoning_usd: 0,
+      review_usd: 0,
+    });
+    expect(summary.costByLegPerAcceptedFileUsd).toEqual({
+      relabel_usd: 0,
+      reasoning_usd: 0,
+      review_usd: 0,
+    });
+  });
+});
+
+describe('renderRetryEvalMarkdown', () => {
+  it('renders the per-leg cost breakdown table', () => {
+    const summary = summarizeRetryRun({
+      notRetryable: [],
+      results: [
+        acceptedResult({
+          id: 'a',
+          attempt: 1,
+          spend_usd: 0.2,
+          relabel_cost_usd: 0.05,
+          reasoning_cost_usd: 0.07,
+          review_cost_usd: 0.08,
+        }),
+      ],
+      headById: new Map([['a', basePromise({ id: 'a' })]]),
+    });
+    const markdown = renderRetryEvalMarkdown(summary);
+    expect(markdown).toContain('| Leg | Total | Per attempted file | Per accepted file |');
+    expect(markdown).toContain('| Relabel | $0.0500 | $0.0500 | $0.0500 |');
+    expect(markdown).toContain('| Reasoning | $0.0700 | $0.0700 | $0.0700 |');
+    expect(markdown).toContain('| Review | $0.0800 | $0.0800 | $0.0800 |');
   });
 });

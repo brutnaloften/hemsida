@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billing.ts';
 import { createClient } from './claude.ts';
+import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './submission/untrusted.ts';
 
 export const REASONING_TEMPLATE_VERSION = 'v3';
 
@@ -217,6 +218,36 @@ export function reasoningInstructions(
     if (laws.some((i) => i.relevance === 'full')) out += UNCONFIRMED_FULL_NOTE;
   }
   return out;
+}
+
+/**
+ * Variant of `reasoningInstructions()` for the user-submission caller ONLY
+ * (`tools/lib/submission/evidence-candidate.ts`, hemsida-oy0c; PR #371 review of hemsida-nfdp,
+ * blocking finding #5): appends `UNTRUSTED_DATA_RULE` and `NO_CREDENTIALS_RULE`
+ * (`./submission/untrusted.ts`), the same two sentences every other submission-judge prompt
+ * carries (`evidence-prompt.ts`, `promise-prompt.ts`, `promise-review-prompt.ts`,
+ * `data-review/prompt.ts`).
+ *
+ * Deliberately NOT folded into `reasoningInstructions()` itself: that function's output is also the
+ * system prompt for the non-submission `riksdag-incremental` pipeline's reasoning for every
+ * promise, and it feeds `REASONING_TEMPLATE_VERSION` / `templateVersion()` into `reasoningKey()`,
+ * the reasoning-cache key used across the entire corpus (thousands of cached promise texts under
+ * `tools/out/reasoning-cache` plus `tools/reasoning-pins.json`). Changing that shared text would
+ * bust the whole cache and force a costly full re-run of every promise's reasoning, not just the
+ * submission path's — a much bigger blast radius than the one-time review-cache bust already
+ * accepted for `data-review/prompt.ts` in that PR, and not something to bundle into a narrow
+ * security-hardening fix. This wrapper changes nothing about the non-submission call path (proven
+ * byte-identical in `write-reasoning.test.ts`), and the submission path naturally gets its own
+ * cache key because `reasoningKey()` hashes the instructions text verbatim.
+ */
+export function submissionReasoningInstructions(
+  items: readonly ReasoningItem[],
+  verdict: string = 'in_progress',
+  today: string = todayIso(),
+  type?: string,
+  noAbsenceClaims = false,
+): string {
+  return `${reasoningInstructions(items, verdict, today, type, noAbsenceClaims)}\n\n${UNTRUSTED_DATA_RULE} ${NO_CREDENTIALS_RULE}`;
 }
 
 function todayIso(): string {
@@ -435,9 +466,18 @@ const MANDATE_CLAUSE =
   /(^|[,;]\s+)((?:men|och)\s+)?((?:utredning(?:en|arna)?|utredare(?:n)?|utredarna|kommitté(?:n|erna)?|uppdraget|direktivet)\s+ska\s+(?:ännu\s+)?(?:ta\s+ställning|behandla|besluta)\b)/gi;
 const NO_DECISION_NOUN = /\b(inte|ej)\s+(något|ett)\s+beslut|\binget\s+beslut/i;
 
-/** The writer only sees linked documents, so it cannot know that something is still being prepared. */
+/**
+ * The writer only sees linked documents, so it cannot know that something is still being prepared.
+ *
+ * Same ASCII-`\b` gap as SOU_CREDITED_TO_DIRECTIVES_INQUIRY (hemsida-x1zo): a leading `\b` is
+ * ASCII-word-aware in JS without the `u`/Unicode-property form, so it never matches right before a
+ * word starting with a Swedish letter like "ö" ("övervägs" — e.g. "Frågan övervägs fortfarande.").
+ * Replaced every leading `\b` here with a Unicode-aware `(?<!\p{L})` lookbehind and added the `u`
+ * flag; the trailing `\b`s are left as-is since every alternative they follow ends in an ASCII
+ * letter.
+ */
 const STILL_PENDING_CLAIM =
-  /\b(?:bereds|pågår|utreds|övervägs|bearbetas)\s+(?:fortfarande|alltjämt|ännu)\b|\b(?:fortfarande|alltjämt)\s+(?:under\s+beredning|(?:bereds|pågår|utreds|övervägs))\b|\bpågående\s+(?:beredning|utredning)\b/i;
+  /(?<!\p{L})(?:bereds|pågår|utreds|övervägs|bearbetas)\s+(?:fortfarande|alltjämt|ännu)\b|(?<!\p{L})(?:fortfarande|alltjämt)\s+(?:under\s+beredning|(?:bereds|pågår|utreds|övervägs))\b|(?<!\p{L})pågående\s+(?:beredning|utredning)\b/iu;
 
 /**
  * An inquiry text crediting a betänkande (SOU) in the evidence to "the inquiry" the directive just
