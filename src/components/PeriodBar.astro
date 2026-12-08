@@ -66,8 +66,8 @@ const current = items.find((i) => i.current);
       <summary
         class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md bg-background px-4 py-1 ring-1 ring-foreground"
       >
-        <span class="font-mono text-sm font-medium">{current?.id ?? term}</span>
-        <span class="text-xs text-muted-foreground">{current?.subtitle}</span>
+        <span class="shrink-0 whitespace-nowrap font-mono text-sm font-medium">{current?.id ?? term}</span>
+        <span class="min-w-0 truncate text-xs text-muted-foreground">{current?.subtitle}</span>
         <span aria-hidden="true">&#9662;</span>
       </summary>
       <ul class="absolute left-0 top-full z-40 mt-1 min-w-56 rounded-md border bg-background p-1 shadow-md">

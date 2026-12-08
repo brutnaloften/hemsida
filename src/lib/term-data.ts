@@ -11,7 +11,13 @@ export async function getTerms(): Promise<(Term & TermInfo)[]> {
   const byTerm = new Map<string, { verdict: { value: VerdictValue } }[]>();
   for (const e of await getCollection('promises')) {
     const t = termOfFilePath(e.filePath ?? '');
-    if (t) byTerm.set(t, [...(byTerm.get(t) ?? []), e.data]);
+    if (!t) continue;
+    let list = byTerm.get(t);
+    if (!list) {
+      list = [];
+      byTerm.set(t, list);
+    }
+    list.push(e.data);
   }
   return sortTerms((await getCollection('terms')).map((e) => e.data)).map((t) => ({
     ...t,
