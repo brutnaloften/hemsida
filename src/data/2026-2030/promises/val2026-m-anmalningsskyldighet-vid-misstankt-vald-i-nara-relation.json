@@ -17,10 +17,28 @@
   "committee": "JuU",
   "keywords": ["anmälningsskyldighet", "våld i nära relation", "orosanmälan"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i september 2026 direktiv till en utredning om förstärkta åtgärder mot mäns våld mot kvinnor. Utredningen ska ta ställning till om myndigheter och yrkesgrupper ska vara skyldiga att anmäla oro för vuxna våldsutsatta eller våldsutövare till socialtjänsten. Det gäller en del av löftet: anmälan till socialtjänsten.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1113",
+      "designation": "Dir. 2026:113",
+      "title": "Kvinnofrid - förstärkta åtgärder mot mäns våld mot kvinnor",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1113.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

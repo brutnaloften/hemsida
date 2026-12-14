@@ -17,10 +17,28 @@
   "committee": "UbU",
   "keywords": ["skolpeng", "skolfinansiering", "kommunala skolor", "behov"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i oktober 2026 förslag för en mer likvärdig resursfördelning i gymnasieskolan. Den vill att en riksprislista som varierar efter elevernas studieförutsättningar ska vara vägledande för ersättningen, och att undantag från principen om bidrag på lika villkor ska kunna göras vid särskilda skäl, bland annat med hänsyn till kommunernas skyldighet att erbjuda utbildning. Förslagen gäller gymnasieskolan och täcker därmed en del av löftet.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB365",
+      "designation": "SOU 2026:65",
+      "title": "Verktyg för en mer likvärdig resursfördelning",
+      "date": "2026-10-29",
+      "url": "https://data.riksdagen.se/dokument/HEB365.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }
