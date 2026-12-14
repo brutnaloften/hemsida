@@ -5,6 +5,7 @@ import LofterList from '../LofterList';
 import { AREAS } from '@/schema/areas';
 import { PARTY_NAMES, TYPE_LABELS } from '@/lib/promise-labels';
 import { getTerms } from '@/lib/term-data';
+import { suggestPromiseUrl } from '@/lib/promise-page';
 import { partyRole, termOfFilePath, termPagePath } from '@/lib/terms';
 import { isAgreement, promisePath } from '@/lib/timeline';
 import { VERDICT_LABELS } from '@/schema/promise';
@@ -72,6 +73,18 @@ const areas = AREAS.filter((a) => promises.some((p) => p.area === a));
 >
   <div class="container mx-auto px-4 py-8 md:px-6 md:py-12">
     <h1 class="text-2xl font-bold tracking-tight md:text-4xl">Löften</h1>
+    <p class="mt-2 text-sm text-muted-foreground">
+      Saknas ett löfte?{' '}
+      <a
+        href={suggestPromiseUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline underline-offset-2 hover:text-foreground"
+      >
+        Föreslå ett löfte
+      </a>
+      {' '}(<a href={`${base}om-metoden#skicka-in`} class="underline underline-offset-2 hover:text-foreground">så går det till</a>).
+    </p>
     {
       promises.length === 0 ? (
         <div class="mt-6">

@@ -409,7 +409,7 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
         <section>
           <h2 class={sideTitle}>Saknas något?</h2>
           <p class="mt-2 text-sm text-muted-foreground">
-            Känner du till ett dokument som hör till löftet men inte finns med?
+            Känner du till ett riksdagsdokument som hör till löftet men inte finns med?
           </p>
           <a
             href={suggestSourceUrl(promise)}
@@ -419,6 +419,12 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
           >
             Föreslå en källa
           </a>
+          <p class="mt-2 text-xs text-muted-foreground">
+            Du behöver ett GitHub-konto och bekräftar inskicket genom att kryssa i en ruta i ärendet.
+            Bara riksdagsdokument räknas som belägg. Inskicket kontrolleras automatiskt och du får svar
+            i ärendet.{' '}
+            <a href={`${base}om-metoden#skicka-in`} class={link}>Så går det till</a>
+          </p>
         </section>
 
         {
