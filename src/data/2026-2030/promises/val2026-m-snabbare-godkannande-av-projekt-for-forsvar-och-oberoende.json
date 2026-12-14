@@ -17,10 +17,28 @@
   "committee": "MJU",
   "keywords": ["tillståndsprövning", "regeringen", "försvarsförmåga", "miljöprövning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att undersöka hur miljöbalkens regler kan anpassas för försvaret och försvarsindustrin, bland annat för att möjliggöra snabbare prövningar. Uppdraget gäller den del av löftet som rör försvarsförmågan och är ett utredningsdirektiv.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1110",
+      "designation": "Dir. 2026:110",
+      "title": "Miljöbalken och försvaret",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1110.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

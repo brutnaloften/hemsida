@@ -17,10 +17,28 @@
   "committee": "SoU",
   "keywords": ["kvalitetskrav", "utförare", "upphandling", "välfärdsföretag"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i oktober 2026 tillståndskrav, prövning av ägare och ledning samt regional kontroll och uppföljning av privata vårdgivare, och att regionerna ska kunna sänka ersättningen vid kvalitetsbrister. Förslagen gäller hälso- och sjukvården, alltså en del av löftet. Dokumentet visar förslag, inget beslut.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB361",
+      "designation": "SOU 2026:61",
+      "title": "Stärkt patientsäkerhet och ökad motståndskraft",
+      "date": "2026-10-09",
+      "url": "https://data.riksdagen.se/dokument/HEB361.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,28 @@
   "committee": "SfU",
   "keywords": ["missbruk", "arbetskraftsinvandring", "luckor", "arbetstillstånd"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att föreslå åtgärder mot illegal arbetskraft i hela entreprenadkedjan, så att fler led kan hållas ansvariga. Uppdraget gäller en del av löftet: missbruk genom illegal arbetskraft i långa kedjor av underentreprenörer. Det är ett utredningsdirektiv.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1114",
+      "designation": "Dir. 2026:114",
+      "title": "Straffrättsliga åtgärder mot användande av illegal arbetskraft",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1114.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

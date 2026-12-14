@@ -17,10 +17,28 @@
   "committee": "JuU",
   "keywords": ["vapenregler", "jägare", "sportskyttar", "vapenlagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i september 2026 ett utredningsuppdrag om ytterligare förenklingar av vapenreglerna för legala vapenägare, däribland jägare och sportskyttar. Uppdraget gäller bland annat jägare utan svensk jägarexamen, enklare vapenbyten och regler om förvaring. Dokumenten visar ett utredningsdirektiv, inget lagförslag.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1106",
+      "designation": "Dir. 2026:106",
+      "title": "Ytterligare förenklingar för legala vapenägare",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1106.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

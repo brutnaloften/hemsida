@@ -17,10 +17,28 @@
   "committee": "AU",
   "keywords": ["fallskärm", "avgångsvederlag", "offentlig sektor"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att föreslå nya avgångsvillkor för myndighetschefer. I uppdraget ingår att ta bort inkomstgarantin och i stället ge ett avgångsvederlag i högst två år. Det är ett utredningsdirektiv som gäller en del av löftet, nämligen myndighetschefer.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1115",
+      "designation": "Dir. 2026:115",
+      "title": "Ändamålsenliga och tydliga avgångsvillkor för myndighetschefer",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1115.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

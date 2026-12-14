@@ -17,10 +17,38 @@
   "committee": "JuU",
   "keywords": ["offentliga stöd", "bidrag", "kriminella aktörer", "antidemokratiska aktörer"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att föreslå bättre kontroll av statsbidraget till yrkeshögskolan, med ägar- och ledningsprövning och fler sanktioner, bland annat mot oseriösa och kriminella aktörer. I oktober 2026 föreslog en statlig utredning tillstånd och ägar- och ledningsprövning inom hälso- och sjukvården. Dokumenten gäller bara dessa två områden.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1121",
+      "designation": "Dir. 2026:121",
+      "title": "Bättre insyn och kontroll i yrkeshögskolan",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1121.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB361",
+      "designation": "SOU 2026:61",
+      "title": "Stärkt patientsäkerhet och ökad motståndskraft",
+      "date": "2026-10-09",
+      "url": "https://data.riksdagen.se/dokument/HEB361.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

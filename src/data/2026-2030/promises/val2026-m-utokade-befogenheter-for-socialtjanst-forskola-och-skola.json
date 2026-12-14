@@ -17,10 +17,38 @@
   "committee": "SoU",
   "keywords": ["socialtjänst", "sekretess", "samverkan", "barn som far illa"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att analysera och föreslå bättre samarbete och informationsutbyte mellan bland annat skola och socialtjänst för att förhindra våldsdåd i skolmiljöer. Samma månad kom en promemoria om stärkt samverkan mellan socialtjänst, barn- och ungdomspsykiatri och skola. Dokumenten rör samverkan, som är en del av löftet.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1105",
+      "designation": "Dir. 2026:105",
+      "title": "Åtgärder för att förebygga och förhindra allvarliga våldsdåd i skolmiljöer",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1105.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "HEB418",
+      "designation": "Ds 2026:18",
+      "title": "Slutredovisning av tilläggsuppdraget om stärkt samverkan mellan socialtjänst och barn- och ungdomspsykiatri i brottsförebyggande syfte",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB418.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

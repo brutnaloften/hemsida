@@ -17,10 +17,28 @@
   "committee": "UbU",
   "keywords": ["skolpeng", "småskolor", "gleshet", "skolnedläggning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från oktober 2026 om resursfördelning till gymnasieskolan föreslår villkorade belopp som kan användas för skolor i gles bebyggelse. Utredningen prövade också en skolpengsnorm med justering för gleshet, men avvisar en bindande norm. Dokumentet gäller bara gymnasieskolan, alltså en del av löftet om skolpeng som tar hänsyn till gleshet och små elevunderlag.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB365",
+      "designation": "SOU 2026:65",
+      "title": "Verktyg för en mer likvärdig resursfördelning",
+      "date": "2026-10-29",
+      "url": "https://data.riksdagen.se/dokument/HEB365.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

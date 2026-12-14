@@ -17,10 +17,28 @@
   "committee": "KrU",
   "keywords": ["public service", "marknät", "totalförsvar", "Teracom"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i oktober 2026 förslag om marknäten för radio och tv, som förvaltas av det statliga bolaget Teracom. Utredningen bedömer att det bör övervägas att ändra bolagets uppdrag och lyfter marknätens betydelse för totalförsvaret. Den tar också upp att tv-sändningarna i marknätet kan avvecklas. Förslagen gäller marknätsdelen av löftet. Dokumentet visar förslag, inget beslut.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB364",
+      "designation": "SOU 2026:64",
+      "title": "En modell för marknäten",
+      "date": "2026-10-13",
+      "url": "https://data.riksdagen.se/dokument/HEB364.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

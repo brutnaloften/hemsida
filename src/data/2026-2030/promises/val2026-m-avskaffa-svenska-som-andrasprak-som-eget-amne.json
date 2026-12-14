@@ -17,10 +17,28 @@
   "committee": "UbU",
   "keywords": ["svenska som andraspråk", "språkundervisning", "modersmål", "grundskola"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att föreslå en ny indelning eller en sammanslagning av svenska och svenska som andraspråk. Vid en sammanslagning ska det finnas en särskild kursplan i grundläggande svenska. Utredningen prövar alltså löftet, men en ny indelning med två ämnen är också ett möjligt utfall.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1107",
+      "designation": "Dir. 2026:107",
+      "title": "En översyn av svenskämnenas indelning",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1107.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

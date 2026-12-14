@@ -17,10 +17,28 @@
   "committee": "KU",
   "keywords": ["akademisk frihet", "grundlag", "regeringsformen", "universitet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning presenterade i september 2026 förslag på ändringar i högskolelagen och högskoleförordningen för att stärka den akademiska friheten. Dokumentet visar förslag, inget beslut. Det rör en del av löftet: utredningen föreslår att en framtida utredning ser över hur friheten kan skrivas in i grundlagen.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB357",
+      "designation": "SOU 2026:57",
+      "title": "Akademisk frihet",
+      "date": "2026-09-11",
+      "url": "https://data.riksdagen.se/dokument/HEB357.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

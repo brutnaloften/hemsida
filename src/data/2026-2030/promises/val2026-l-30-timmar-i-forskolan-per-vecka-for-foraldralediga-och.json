@@ -17,10 +17,28 @@
   "committee": "UbU",
   "keywords": ["förskola", "föräldraledig", "arbetssökande", "30 timmar", "allmän förskola"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En departementspromemoria i september 2026 föreslår att barn till föräldrar som omfattas av aktivitetskrav enligt socialtjänstlagen ska få förskola i den omfattning som behövs, med 30 timmar i veckan som utgångspunkt, i alla kommuner. Förslaget gäller den del av löftet som rör föräldrar med aktivitetskrav. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "HEB419",
+      "designation": "Ds 2026:19",
+      "title": "Utökad tillsyn över barn vars föräldrar omfattas av aktivitetskrav enligt socialtjänstlagen",
+      "date": "2026-09-07",
+      "url": "https://data.riksdagen.se/dokument/HEB419.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

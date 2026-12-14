@@ -17,10 +17,28 @@
   "committee": "SoU",
   "keywords": ["luftburen sjukvård", "ambulanshelikopter", "statligt ansvar", "akutsjukvård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i september 2026 ett nationellt nät av helikopterflygplatser för samhällsviktig luftfart, bland annat vid sjukhus, och ett statligt bidrag som Trafikverket ska hantera. Förslaget gäller en del av löftet, nämligen platserna där helikoptrarna kan landa. Dokumentet visar förslag, inget beslut.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB360",
+      "designation": "SOU 2026:60",
+      "title": "Sveriges flygplatser i en förändrad omvärld",
+      "date": "2026-09-30",
+      "url": "https://data.riksdagen.se/dokument/HEB360.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }
