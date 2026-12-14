@@ -17,10 +17,28 @@
   "committee": "MJU",
   "keywords": ["miljöbalken", "miljöprövning", "tillväxt", "tillstånd"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning presenterades i december 2026 med förslag om ändringar i miljöbalken. Förslagen gäller vattenmiljökrav i Natura 2000-områden, som enligt utredningen inte ska gå längre än vad EU-rätten kräver. Det är en avgränsad del av löftet om att balansera miljöskydd mot tillväxt, bostäder, energi och infrastruktur. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB371",
+      "designation": "SOU 2026:71",
+      "title": "Ändamålsenliga vattenmiljökrav i Natura 2000-områden",
+      "date": "2026-12-09",
+      "url": "https://data.riksdagen.se/dokument/HEB371.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }
