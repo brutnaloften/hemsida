@@ -17,10 +17,28 @@
   "committee": "NU",
   "keywords": ["överimplementering", "EU-regler", "ENKL", "regelbörda"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från december 2026 lade fram förslag om att ändra hur Sverige genomför vattendirektivets krav för Natura 2000-områden, så att kraven inte går längre än vad EU-rätten kräver. Utredningen gäller ett enskilt område där svenska regler granskats mot EU-kraven. Dokumentet visar förslag, inget beslut, och rör alltså en del av löftet om att myndigheter ska granska överimplementering.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB371",
+      "designation": "SOU 2026:71",
+      "title": "Ändamålsenliga vattenmiljökrav i Natura 2000-områden",
+      "date": "2026-12-09",
+      "url": "https://data.riksdagen.se/dokument/HEB371.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }
