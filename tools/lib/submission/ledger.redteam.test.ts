@@ -1,8 +1,7 @@
 /**
  * Red-team pass (hemsida-fngu.16, attack class 6: budget-exhaustion / DoS) against
- * `./ledger.ts`'s daily-cap check, and documentation of a REAL, CURRENTLY UNRESOLVED residual
- * risk in the WORKFLOW itself (not this module) against a many-rapid-submissions/many-concurrent-
- * reviews race.
+ * `./ledger.ts`'s daily-cap check, and documentation of why the many-rapid-submissions/
+ * many-concurrent-reviews race is closed in the WORKFLOWS, not in this module.
  *
  * Attempted:
  *  1. A submitter posting FORGED `<!-- submission-cost usd=... -->` markers on their own issue, to
@@ -22,20 +21,12 @@
  *     own (confirmed below: `exceedsDailyCap` genuinely says "proceed" for every one of N
  *     identical simultaneous reads).
  *
- *     **CORRECTION from an earlier version of this comment: this is NOT fully mitigated by the
- *     workflow YAML today.** `submission-process.yml`'s own `concurrency: { group:
- *     user-submission, cancel-in-progress: false }` does serialize every `process` job
- *     repo-wide. But `submission-review.yml` reads and spends from the EXACT SAME ledger, and its
- *     `workflow_call`-triggered runs do NOT join that shared group -- they get their own per-PR
- *     group (`submission-review-<pr>`) instead (`.github/workflows/submission-review.yml`, its
- *     own `concurrency:` block). So two `workflow_call` review runs for DIFFERENT PRs -- or a
- *     `workflow_call` run alongside an unrelated `process` job -- CAN run concurrently and race
- *     this exact ledger for real. This is a genuine, currently unresolved gap, not a
- *     structurally-covered non-issue; see `docs/security/submission-red-team-2026-12.md`'s attack
- *     class 6 section and `hemsida-wb9e` (follow-up bead filed for a fix). A future change
- *     that further weakened the shared group would still not be caught by `ledger.test.ts` alone
- *     -- that part of the original claim stands -- but the race itself is real today, not merely
- *     hypothetical.
+ *     **The workflows are what prevent it (hemsida-wb9e):** every job that reads and spends from
+ *     this ledger (`submission-process.yml`'s `process`, `submission-review.yml`'s `review`,
+ *     however it is invoked) shares the `user-submission` concurrency group with `queue: max`, so
+ *     only one is ever between its ledger read and its cost marker.
+ *     `tools/submission-concurrency.workflow.test.ts` asserts that; `ledger.test.ts` alone would
+ *     not catch a change that weakened it.
  */
 import { describe, expect, it } from 'vitest';
 import { exceedsDailyCap, sumRecentCost, type LedgerItemLike } from './ledger.ts';
@@ -85,7 +76,7 @@ describe('red-team: budget-exhaustion / DoS (attack class 6)', () => {
     expect(exceedsDailyCap(8, 2, 10)).toBe(false);
   });
 
-  it('DEMONSTRATED GAP (a REAL, currently unmitigated race across submission-review.yml workflow_call runs -- see this file\'s module doc): N simultaneous reads of the same stale ledger each independently decide "proceed"', () => {
+  it('relies on workflow serialization (hemsida-wb9e): N simultaneous reads of the same stale ledger each independently decide "proceed"', () => {
     // Simulates N submissions all computed from the SAME `items` snapshot (as if they were
     // processed in parallel, each having fetched the ledger before any of them posted its own
     // cost marker back) -- every one of them sees the same `spentUsd` and so every one of them
@@ -100,12 +91,8 @@ describe('red-team: budget-exhaustion / DoS (attack class 6)', () => {
       exceedsDailyCap(spentUsd, perSubmissionCapUsd, dailyCapUsd),
     );
     // Every single one of the 5 "simultaneous" checks says "do not refuse" against the identical
-    // stale snapshot -- this module's pure math has no way to see the others. GitHub Actions'
-    // own `concurrency.group` serializes `submission-process.yml`'s `process` job, but
-    // `submission-review.yml`'s `workflow_call` runs (which read/spend the SAME ledger) do NOT
-    // join that group -- they get their own per-PR group instead -- so this race is REAL and
-    // CURRENTLY UNMITIGATED across those runs; see this file's own module doc and
-    // `docs/security/submission-red-team-2026-12.md`'s attack class 6 section.
+    // stale snapshot -- this module's pure math has no way to see the others, which is why every
+    // ledger-reading job must share one concurrency group (see this file's module doc).
     expect(decisions.every((refuse) => refuse === false)).toBe(true);
   });
 });

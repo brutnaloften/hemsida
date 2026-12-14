@@ -80,9 +80,8 @@ describe('submission-review-trigger.yml', () => {
       /pr_number:\s*\$\{\{\s*github\.event_name == 'workflow_dispatch' && inputs\.pr_number \|\| github\.event\.issue\.number\s*\}\}/,
     );
     // called: false (never the default true) -- this is what submission-review.yml's own job
-    // if:/concurrency: use to route an issue_comment/workflow_dispatch-triggered run to the
-    // SHARED user-submission group, never the per-PR group reserved for submission-process.yml's
-    // own first-review call.
+    // if: uses to tell an issue_comment/workflow_dispatch-triggered run apart from
+    // submission-process.yml's own first-review call.
     expect(block).toMatch(/called:\s*false/);
     expect(block).toMatch(/max_cost_usd:\s*\$\{\{\s*inputs\.max_cost_usd\s*\}\}/);
   });

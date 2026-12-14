@@ -255,15 +255,7 @@ function jobIfExpr(): string {
   return yaml.slice(ifIdx + 'if: >'.length, runsOnIdx);
 }
 
-/** The review job's own `concurrency.group` expression, unwrapped from its `${{ ... }}`. */
-function concurrencyGroupExpr(): string {
-  const block = reviewJobConcurrencyBlock();
-  const m = /\$\{\{([\s\S]*?)\}\}/.exec(block);
-  expect(m, 'concurrency.group should be a ${{ ... }} expression').not.toBeNull();
-  return m![1]!;
-}
-
-describe("submission-review.yml job `if:`/`concurrency.group` evaluated under the three real trigger shapes (review on this bead's PR, round 3, blocking finding #1)", () => {
+describe("submission-review.yml job `if:` evaluated under the three real trigger shapes (review on this bead's PR, round 3, blocking finding #1)", () => {
   // `workflow_call`: `github.event_name` is the CALLER's own triggering event
   // (`submission-process.yml` fires on `issues`), never the literal string `'workflow_call'` --
   // that is exactly the bug this round's review found (the job `if:`/`concurrency.group` used to
@@ -330,22 +322,6 @@ describe("submission-review.yml job `if:`/`concurrency.group` evaluated under th
       ).toBe(false);
     });
   });
-
-  describe('concurrency.group', () => {
-    it('resolves to the per-PR group for a real workflow_call invocation, never the shared group', () => {
-      expect(evalGhExpr(concurrencyGroupExpr(), workflowCallCtx)).toBe('submission-review-42');
-    });
-
-    it('resolves to the shared user-submission group for issue_comment and workflow_dispatch', () => {
-      expect(
-        evalGhExpr(
-          concurrencyGroupExpr(),
-          issueCommentCtx({ labelled: true, isPr: true, botAuthor: false }),
-        ),
-      ).toBe('user-submission');
-      expect(evalGhExpr(concurrencyGroupExpr(), workflowDispatchCtx)).toBe('user-submission');
-    });
-  });
 });
 
 describe('submission-review.yml', () => {
@@ -395,20 +371,15 @@ describe('submission-review.yml', () => {
   // failure mode the sibling PR #368's broken fork-filter test had. There is now a genuine job-
   // level `concurrency:` block; this test extracts exactly that block (never the whole file) and
   // checks its real group expression.
-  it('has a job-level concurrency block on `review`: per-PR for workflow_call, the shared user-submission group otherwise (review, blocking finding #4/#5)', () => {
+  it('has a job-level concurrency block on `review`: always the shared user-submission group, queueing (hemsida-wb9e)', () => {
     const block = reviewJobConcurrencyBlock();
+    expect(block).toMatch(/^ {6}group:\s*user-submission\s*$/m);
     expect(block).toMatch(/cancel-in-progress:\s*false/);
-    // Review on this bead's PR, round 3 (blocking finding #1): `github.event_name ==
-    // 'workflow_call'` NEVER matches on the real `workflow_call` path (see the `called` input's
-    // own comment in the YAML) -- the per-PR branch keys on `inputs.called` instead.
-    expect(block).not.toContain("github.event_name == 'workflow_call'");
-    expect(block).toContain('inputs.called == true');
-    expect(block).toMatch(/format\('submission-review-\{0\}',\s*inputs\.pr_number\)/);
-    expect(block).toContain("|| 'user-submission'");
+    expect(block).toMatch(/queue:\s*max/);
   });
 
-  it('never joins the global user-submission group at workflow level (that would deadlock the submission-process.yml caller for workflow_call)', () => {
-    expect(yaml).not.toMatch(/\nconcurrency:\s*\n\s*group:\s*user-submission/);
+  it('never joins the user-submission group at workflow level', () => {
+    expect(yaml).not.toMatch(/\nconcurrency:/);
   });
 
   // Review on this bead's PR (blocking finding #5): the earlier version ran a SEPARATE `gate` job

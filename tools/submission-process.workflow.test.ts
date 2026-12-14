@@ -87,7 +87,7 @@ describe('submission-process.yml', () => {
       yaml.indexOf('\n  trigger_review:'),
     );
     expect(processBlock).toMatch(
-      /\n {4}concurrency:\s*\n\s*group:\s*user-submission\s*\n\s*cancel-in-progress:\s*false/,
+      /\n {4}concurrency:\s*\n\s*group:\s*user-submission\s*\n\s*cancel-in-progress:\s*false\s*\n\s*queue:\s*max/,
     );
     expect(processBlock).toMatch(/\n {4}needs:\s*gate\b/);
     expect(processBlock).toMatch(/\n {4}if:\s*needs\.gate\.outputs\.proceed\s*==\s*'true'/);

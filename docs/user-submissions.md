@@ -256,12 +256,19 @@ run). Before spending anything, both `submission-process.yml` and `submission-re
 3. Refuse (Swedish "dagens budget för inskick/granskningar är slut, försök igen i morgon" comment,
    no model spend) if `spent + thisRun'sWorstCaseCost > SUBMISSION_DAILY_MAX_COST_USD`.
 
-Both workflows share **one** GitHub Actions concurrency group, `user-submission`, for every
-trigger except the first, `workflow_call`-triggered review pass (which gets its own per-PR group
-to avoid deadlocking its caller — a called reusable workflow sharing its caller's own concurrency
-group can never finish, because the caller's job doesn't finish "running" until the callee does).
-This means the ledger read, a run's own spend, and the comment that updates the ledger for the
-_next_ run to read never race each other.
+Every job that reads the ledger shares **one** GitHub Actions concurrency group,
+`user-submission`: `submission-process.yml`'s `process` job and `submission-review.yml`'s `review`
+job, however it is invoked (including the first, `workflow_call`-triggered pass). Each holds it for
+its whole duration, so the ledger read, a run's own spend and the comment that updates the ledger
+for the _next_ run never race each other (`hemsida-wb9e`). This cannot deadlock the reusable
+workflow's caller because no caller holds the group while calling: `trigger_review` `needs:
+process`, so the group is already released. Both use `queue: max`, so up to 100 runs wait in order
+instead of a newer pending run cancelling the older one.
+
+The cap still depends on the markers being there to read. It can be overspent if a run spends and
+then fails to post its marker (a cancelled or timed-out job, a failed push or `gh` call), or if
+GitHub's search index has not yet picked up an issue or PR that was just created or labelled when
+the next run lists recent activity.
 
 ### The 90-day resubmission memory (decision `hemsida-fngu.1`/epic design S-9)
 
