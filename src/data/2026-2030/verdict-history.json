@@ -587,6 +587,23 @@
       "categories": ["planned_not_decided"],
       "pr_number": 326,
       "active": true
+    },
+    {
+      "id": "val2026-c-sakra-att-myndigheter-granskar-att-eu-regler-inte-tillampas",
+      "date": "2026-12-14",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HEB371",
+          "designation": "SOU 2026:71"
+        }
+      ],
+      "reason": "SOU 2026:71 (HEB371, 'Ändamålsenliga vattenmiljökrav i Natura 2000-områden') is a one-area inquiry proposing how Sweden should implement Article 4.1 c of the Water Framework Directive so it does not go beyond EU requirements. The promise is something else: an institutional commitment that ENKL and other authorities should monitor and review, on an ongoing basis, that EU rules are not applied more far-reachingly than necessary. The SOU gives no authority a review or monitoring task. It is a single fix to one rule set and only shares the general 'no gold-plating' theme. Calling it 'a part of the promise' and using it to promote the promise from unassessed to in_progress is a topic-only match. The verdict should stay unassessed.",
+      "categories": ["evidence_mismatch", "minor"],
+      "pr_number": 424,
+      "active": true
     }
   ]
 }
