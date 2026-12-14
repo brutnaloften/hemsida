@@ -17,10 +17,38 @@
   "committee": "AU",
   "keywords": ["arbetslivskriminalitet", "arbetstillstånd", "upphandling", "fusk"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i september 2026 ett nytt brott, olaga nyttjande av tjänst, och ändringar i upphandlingslagarna så att den som dömts för brottet kan uteslutas från upphandlingar. Riksdagen sa ja till förslaget i november 2026. Det gäller den del av löftet som rör uteslutning från upphandlingar, och bara vid detta brott.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HD03313",
+      "designation": "Prop. 2025/26:313",
+      "title": "Ett nytt brott och andra åtgärder mot människohandel",
+      "date": "2026-09-24",
+      "url": "https://data.riksdagen.se/dokument/HD03313.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HE01JuU9",
+      "designation": "Bet. 2026/27:JuU9",
+      "title": "Ett nytt brott och andra åtgärder mot människohandel",
+      "date": "2026-11-20",
+      "url": "https://data.riksdagen.se/dokument/HE01JuU9.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

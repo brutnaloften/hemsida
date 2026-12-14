@@ -17,12 +17,39 @@
   "committee": "JuU",
   "keywords": ["sexualbrott", "straffskalor", "straff", "brottsoffer"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i september 2026 direktiv till en utredning om skyddet mot våldtäkt och sexuella övergrepp och om straffskalorna för fridskränkning, olaga förföljelse och hedersförtryck. Samma månad lade regeringen fram ett förslag om ett nytt brott för den som utnyttjar offer för människohandel, med upp till fyra års fängelse. Riksdagen beslutade om förslaget i november 2026.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1113",
+      "designation": "Dir. 2026:113",
+      "title": "Kvinnofrid - förstärkta åtgärder mot mäns våld mot kvinnor",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1113.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03313",
+      "designation": "Prop. 2025/26:313",
+      "title": "Ett nytt brott och andra åtgärder mot människohandel",
+      "date": "2026-09-24",
+      "url": "https://data.riksdagen.se/dokument/HD03313.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "HE01JuU9",

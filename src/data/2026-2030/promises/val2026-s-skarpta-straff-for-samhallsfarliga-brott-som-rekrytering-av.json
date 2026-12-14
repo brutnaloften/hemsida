@@ -17,10 +17,28 @@
   "committee": "JuU",
   "keywords": ["straffskärpning", "rekrytering", "av", "barn", "kriminella", "nätverk"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att överväga om straffskalorna för grov kvinnofridskränkning, grov fridskränkning, olaga förföljelse och hedersförtryck ska ändras, samt att överväga ett särskilt brott för kvinnomord. Dokumentet gäller bara delen om kvinnofridskränkning.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1113",
+      "designation": "Dir. 2026:113",
+      "title": "Kvinnofrid - förstärkta åtgärder mot mäns våld mot kvinnor",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1113.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

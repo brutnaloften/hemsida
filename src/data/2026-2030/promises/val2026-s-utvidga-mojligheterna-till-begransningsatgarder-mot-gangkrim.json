@@ -17,12 +17,29 @@
   "committee": "JuU",
   "keywords": ["begränsningsåtgärder", "gängkriminella"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i september 2026 husrannsakan för att kunna delge förbud och ett bredare straffansvar för att hindra den elektroniska övervakningen av preventiva vistelseförbud. Riksdagen har i november 2026 också slutligt antagit en grundlagsändring som gör det möjligt att i lag begränsa föreningsfriheten för brottsliga sammanslutningar, och sagt ja till nya regler om förverkande av bostadsrätt vid brott. Varje dokument gäller en del av löftet.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB362",
+      "designation": "SOU 2026:62",
+      "title": "Preventiva vistelseförbud",
+      "date": "2026-09-30",
+      "url": "https://data.riksdagen.se/dokument/HEB362.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "HE01KU9",

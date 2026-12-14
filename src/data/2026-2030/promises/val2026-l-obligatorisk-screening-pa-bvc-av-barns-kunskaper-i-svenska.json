@@ -17,10 +17,28 @@
   "committee": "SoU",
   "keywords": ["BVC", "screening", "svenska språket", "barnhälsovård", "språkutveckling"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen presenterade i september 2026 en promemoria med förslag till en ny lag. Regionerna ska inom barnhälsovården identifiera barn med annat modersmål som behöver stöd i svenska före skolstart och informera kommunen så att stöd kan sättas in. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "HEB417",
+      "designation": "Ds 2026:17",
+      "title": "Identifiering av barn i behov av stöd för att utveckla sina färdigheter i svenska språket",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB417.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

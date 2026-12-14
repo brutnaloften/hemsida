@@ -17,10 +17,28 @@
   "committee": "SfU",
   "keywords": ["läkarintyg", "offentliga", "förmåner", "välfärdsbrott"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i oktober 2026 ett betänkande som bland annat tar upp oriktiga läkarintyg. Utredningen föreslår att kraven på noggrannhet och omsorg när intyg utfärdas ska gälla all hälso- och sjukvårdspersonal och att vårdgivarnas skyldighet att anmäla till IVO utvidgas. Det rör en del av löftet om att se över läkares intygsskrivande.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB361",
+      "designation": "SOU 2026:61",
+      "title": "Stärkt patientsäkerhet och ökad motståndskraft",
+      "date": "2026-10-09",
+      "url": "https://data.riksdagen.se/dokument/HEB361.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

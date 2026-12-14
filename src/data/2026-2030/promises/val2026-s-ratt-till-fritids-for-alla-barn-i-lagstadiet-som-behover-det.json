@@ -17,10 +17,28 @@
   "committee": "UbU",
   "keywords": ["fritids", "lågstadiet", "läxläsning", "rätt", "till", "fritids"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "I en departementspromemoria från september 2026 föreslås en ändring i skollagen. Barn upp till 13 år vars föräldrar har aktivitetskrav enligt socialtjänstlagen ska erbjudas fritidshem i den omfattning de behöver. Förslaget gäller bara den gruppen av lågstadiebarnen. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "HEB419",
+      "designation": "Ds 2026:19",
+      "title": "Utökad tillsyn över barn vars föräldrar omfattas av aktivitetskrav enligt socialtjänstlagen",
+      "date": "2026-09-07",
+      "url": "https://data.riksdagen.se/dokument/HEB419.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,38 @@
   "committee": "SoU",
   "keywords": ["barnskyddsteam", "samverkan", "socialtjänst", "polis"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att analysera och föreslå bättre samarbete och informationsutbyte mellan skola, socialtjänst, polis och vård för att förebygga våldsdåd i skolmiljöer. Samma månad kom en promemoria med förslag om att utveckla samverkan mellan skola, socialtjänst, polis och fritid genom att även ta med regionen. Dokumenten gäller delar av löftet.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1105",
+      "designation": "Dir. 2026:105",
+      "title": "Åtgärder för att förebygga och förhindra allvarliga våldsdåd i skolmiljöer",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1105.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "HEB418",
+      "designation": "Ds 2026:18",
+      "title": "Slutredovisning av tilläggsuppdraget om stärkt samverkan mellan socialtjänst och barn- och ungdomspsykiatri i brottsförebyggande syfte",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB418.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

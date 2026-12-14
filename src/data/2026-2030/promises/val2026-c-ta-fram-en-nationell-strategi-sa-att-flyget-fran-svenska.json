@@ -17,10 +17,28 @@
   "committee": "TU",
   "keywords": ["fossilfritt flyg", "nationell strategi", "flygplatser", "utsläpp"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning om flygplatsernas ägande och roll i en förändrad omvärld lades fram i september 2026. Den innehåller ett förslag om ett uppdrag att ta fram en plan för produktion och försörjningsberedskap av fossilfritt flygbränsle. Det gäller en del av löftet om fossilfritt flyg, medan resten av utredningen handlar om ägande, försvar och tillgång. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB360",
+      "designation": "SOU 2026:60",
+      "title": "Sveriges flygplatser i en förändrad omvärld",
+      "date": "2026-09-30",
+      "url": "https://data.riksdagen.se/dokument/HEB360.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

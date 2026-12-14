@@ -17,10 +17,38 @@
   "committee": "CU",
   "keywords": ["byggregler", "bostadsbyggande", "plan- och bygglagen", "regelförenkling"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i september 2026 fram en proposition som förtydligar och justerar de nya bygglovsreglerna, bland annat undantagen för komplementbostadshus och en extra bostad i småhus. Riksdagen fattade beslut om propositionen i november 2026. Dokumenten gäller bara en del av löftet: just dessa bygglovsregler.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HD03312",
+      "designation": "Prop. 2025/26:312",
+      "title": "Några förtydliganden och justeringar i de nya reglerna om bygglov",
+      "date": "2026-09-08",
+      "url": "https://data.riksdagen.se/dokument/HD03312.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HE01CU3",
+      "designation": "Bet. 2026/27:CU3",
+      "title": "Några förtydliganden och justeringar i de nya reglerna om bygglov",
+      "date": "2026-11-19",
+      "url": "https://data.riksdagen.se/dokument/HE01CU3.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

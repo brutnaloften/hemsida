@@ -17,10 +17,38 @@
   "committee": "UU",
   "keywords": ["europeisk kapacitet", "beroenden", "energi", "livsmedelsförsörjning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att se över hur koncessionsprövningen enligt minerallagen kan förbättras och hållas samman. Riksdagen beslutade i oktober 2026 att regeringen får göra ekonomiska åtaganden för beräkningskraft inom en europeisk satsning på stora beräkningsanläggningar. Dokumenten gäller bara delar av löftet: mineraler och beräkningskapacitet.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1120",
+      "designation": "Dir. 2026:120",
+      "title": "En effektiv och ändamålsenlig koncessionsprövning enligt minerallagen",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1120.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HE01FiU12",
+      "designation": "Bet. 2026/27:FiU12",
+      "title": "Ändring i statens budget för 2026 – Bemyndigande om ekonomiska åtaganden för beräkningskraft",
+      "date": "2026-10-20",
+      "url": "https://data.riksdagen.se/dokument/HE01FiU12.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,28 @@
   "committee": "UbU",
   "keywords": ["reglering", "likvärdighet", "skolan", "statlig skola"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning presenterade i oktober 2026 förslag om en mer likvärdig resursfördelning i gymnasieskolan. Den föreslår statligt styrda åtgärder, bland annat en differentierad riksprislista och obligatoriskt samråd i samverkansområden. Utredningen avvisar en bindande skolpengsnorm. Dokumenten visar förslag, inget beslut, och gäller bara en del av löftet: resursfördelningen i gymnasieskolan.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB365",
+      "designation": "SOU 2026:65",
+      "title": "Verktyg för en mer likvärdig resursfördelning",
+      "date": "2026-10-29",
+      "url": "https://data.riksdagen.se/dokument/HEB365.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

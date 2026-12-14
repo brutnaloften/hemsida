@@ -17,10 +17,28 @@
   "committee": "KU",
   "keywords": ["åldersgräns", "sociala medier", "barn"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i oktober 2026 tilläggsdirektiv till utredningen om en åldersgräns på sociala medier. Direktivet förlänger utredningens tid för redovisning till den 31 december 2026. Dokumenten gäller utredningsarbetet och visar inget förslag om själva åldersgränsen.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1123",
+      "designation": "Dir. 2026:123",
+      "title": "Tilläggsdirektiv till Utredningen om en åldersgräns på sociala medier (S 2025:11)",
+      "date": "2026-10-22",
+      "url": "https://data.riksdagen.se/dokument/HEB1123.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,38 @@
   "committee": "FöU",
   "keywords": ["Nato", "europeiskt försvar", "hybridhot", "cyberkrigföring"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i oktober 2026 fram ett förslag om att svenska styrkor ska bidra till Natos avskräckning och försvar under 2027, bland annat i Lettland och Finland samt med marin- och luftförsvar. Riksdagen beslutade i november 2026 om förslaget. Dokumenten gäller den militära delen av löftet, att stärka Natos försvar av Europa.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE036",
+      "designation": "Prop. 2026/27:6",
+      "title": "Svenskt bidrag till Natos avskräckning och försvar under 2027",
+      "date": "2026-10-13",
+      "url": "https://data.riksdagen.se/dokument/HE036.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HE01UFöU1",
+      "designation": "Bet. 2026/27:UFöU1",
+      "title": "Svenskt bidrag till Natos avskräckning och försvar under 2027",
+      "date": "2026-11-25",
+      "url": "https://data.riksdagen.se/dokument/HE01UFöU1.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

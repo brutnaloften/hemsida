@@ -25,7 +25,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att analysera och föreslå hur skola, socialtjänst, sjukvård, polis och civilsamhälle kan samarbeta för att tidigt upptäcka riskfaktorer för allvarligt skolvåld. Samma månad kom en promemoria med förslag om att stärka samverkan mellan skola, socialtjänst, polis och fritid, med region och barn- och ungdomspsykiatri som tillägg. Det handlar om ett utredningsuppdrag och förslag, inte om beslutade åtgärder.",
+    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att analysera och föreslå hur skola, socialtjänst, sjukvård, polis och civilsamhälle kan samverka för att tidigt upptäcka riskfaktorer för våld i skolmiljöer. Samma månad kom en departementspromemoria med förslag om stärkt samverkan, där regionen och barn- och ungdomspsykiatrin tas med. I oktober 2026 föreslog en utredning bättre förebyggande arbete och informationsutbyte kring barn i utsatta miljöer.",
     "date": "2026-12-14",
     "history": [
       {
@@ -54,6 +54,16 @@
       "date": "2026-09-03",
       "url": "https://data.riksdagen.se/dokument/HEB418.html",
       "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB353",
+      "designation": "SOU 2026:53",
+      "title": "Parallella samhällsstrukturer",
+      "date": "2026-10-07",
+      "url": "https://data.riksdagen.se/dokument/HEB353.html",
+      "relevance": "partial",
       "note": null
     }
   ]

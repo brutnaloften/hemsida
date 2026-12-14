@@ -17,10 +17,28 @@
   "committee": "SoU",
   "keywords": ["vinst", "välfärdsföretag", "kvalitetskrav", "vinstuttag"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i oktober 2026 fram förslag om tillstånd för privata vårdgivare, prövning av ägare och ledning samt regional kontroll och uppföljning. Den föreslår också att regionerna ska kunna sänka ersättningen om kvalitetskraven inte uppfylls. Dokumenten visar förslag, inget beslut, och gäller bara vården.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB361",
+      "designation": "SOU 2026:61",
+      "title": "Stärkt patientsäkerhet och ökad motståndskraft",
+      "date": "2026-10-09",
+      "url": "https://data.riksdagen.se/dokument/HEB361.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

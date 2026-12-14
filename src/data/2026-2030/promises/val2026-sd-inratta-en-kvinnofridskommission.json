@@ -17,10 +17,28 @@
   "committee": "SoU",
   "keywords": ["kvinnofrid", "våld i nära relationer", "kommission"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2026 en särskild utredare i uppdrag att se över skyddsnätet mot mäns våld mot kvinnor och föreslå ändringar. Uppdraget gäller samma ämne som löftet, men är en enmansutredning och ingen kommission. Det hör därför bara till en del av löftet om att skydda kvinnor som lever under hot.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1113",
+      "designation": "Dir. 2026:113",
+      "title": "Kvinnofrid - förstärkta åtgärder mot mäns våld mot kvinnor",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1113.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,28 @@
   "committee": "JuU",
   "keywords": ["näringsförbud", "välfärdsbrott", "oseriösa aktörer", "brott"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i september 2026 ett direktiv till en utredning om straffrättsliga åtgärder mot användning av illegal arbetskraft. Utredningen ska bland annat överväga att näringsförbud kan meddelas för den som använder illegal arbetskraft, även utan en brottsdom. Det gäller en del av löftet: näringsförbud vid illegal arbetskraft i entreprenadkedjor.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1114",
+      "designation": "Dir. 2026:114",
+      "title": "Straffrättsliga åtgärder mot användande av illegal arbetskraft",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1114.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

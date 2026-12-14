@@ -17,10 +17,28 @@
   "committee": "NU",
   "keywords": ["biodrivmedel", "upphandling", "reduktionsplikt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från 30 september 2026 om flygplatser föreslår en nationell kommission för hållbart flygbränsle. Kommissionen ska ta fram en handlingsplan för att göra Sverige till en ledande producent av hållbara flygbränslen och elektrobränslen. Dokumentet visar ett förslag, inget beslut, och gäller en del av löftet: flygbränsle.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB360",
+      "designation": "SOU 2026:60",
+      "title": "Sveriges flygplatser i en förändrad omvärld",
+      "date": "2026-09-30",
+      "url": "https://data.riksdagen.se/dokument/HEB360.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

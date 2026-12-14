@@ -17,10 +17,28 @@
   "committee": "JuU",
   "keywords": ["polisen", "nätet", "värvning av minderåriga", "mordbeställningar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att analysera om det behövs fler åtgärder mot att innehåll som rekryterar till eller glorifierar våldsdåd sprids på nätet, till exempel förelägganden om att ta bort det. Uppdraget gäller våldsdåd i skolmiljöer och därmed en del av löftet. Det är ett utredningsdirektiv.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1105",
+      "designation": "Dir. 2026:105",
+      "title": "Åtgärder för att förebygga och förhindra allvarliga våldsdåd i skolmiljöer",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1105.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }
