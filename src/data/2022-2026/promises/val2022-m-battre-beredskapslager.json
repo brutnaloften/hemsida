@@ -17,10 +17,17 @@
   "committee": "FöU",
   "keywords": ["beredskapslager", "läkemedel", "sjukvårdsmateriel", "försörjningsberedskap"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i januari 2023 fram en proposition om hälso- och sjukvårdens försörjningsberedskap, med bland annat en lagerhållningsskyldighet för öppenvårdsapotek, och riksdagen biföll den i april 2023. I mars 2026 följde en proposition om beredskapslager i livsmedelskedjan, som riksdagen behandlade i maj 2026. Besluten gäller beredskapslager för läkemedel, sjukvårdsmateriel och livsmedel och täcker en del av löftet om bättre beredskapslager.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-10-29"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,46 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01SoU11",
+      "designation": "Bet. 2022/23:SoU11",
+      "title": "Vissa frågor om hälso- och sjukvårdens försörjningsberedskap",
+      "date": "2023-04-04",
+      "url": "https://data.riksdagen.se/dokument/HA01SoU11.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01MJU25",
+      "designation": "Bet. 2025/26:MJU25",
+      "title": "Beredskapslager i livsmedelskedjan",
+      "date": "2026-05-19",
+      "url": "https://data.riksdagen.se/dokument/HD01MJU25.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HA0345",
+      "designation": "Prop. 2022/23:45",
+      "title": "Vissa frågor om hälso- och sjukvårdens försörjningsberedskap",
+      "date": "2023-01-24",
+      "url": "https://data.riksdagen.se/dokument/HA0345.html",
+      "relevance": "partial",
+      "note": "Föreslår lagerhållningsskyldighet för öppenvårdsapotek och förtydligar att vården ska ha de sjukvårdsprodukter och den utrustning som behövs."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03205",
+      "designation": "Prop. 2025/26:205",
+      "title": "Beredskapslager i livsmedelskedjan",
+      "date": "2026-03-20",
+      "url": "https://data.riksdagen.se/dokument/HD03205.html",
+      "relevance": "partial",
+      "note": "Gäller beredskapslager i livsmedelskedjan."
     }
   ]
 }

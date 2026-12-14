@@ -17,10 +17,18 @@
   "committee": "UbU",
   "keywords": ["skolakut", "statlig", "skola", "tillsyn", "huvudman"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Betänkandet gäller trygghet och studiero i skolan: tydligare ansvar för huvudmän och rektorer, mobilfri skola och nya skolregler. Löftet gällde statliga skolakuter som tar över skolor som inte fungerar, vilket är något annat. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller trygghet och studiero i skolan: tydligare ansvar för huvudmän och rektorer, mobilfri skola och nya skolregler. Löftet gällde statliga skolakuter som tar över skolor som inte fungerar, vilket är något annat. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU22",
+      "designation": "Bet. 2025/26:UbU22",
+      "title": "Bättre förutsättningar för trygghet och studiero i skolan",
+      "date": "2026-05-22",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU22.html",
+      "relevance": "partial",
       "note": null
     }
   ]

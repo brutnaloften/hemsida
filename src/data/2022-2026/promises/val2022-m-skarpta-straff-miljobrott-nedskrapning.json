@@ -17,10 +17,18 @@
   "committee": "JuU",
   "keywords": ["miljöbrott", "nedskräpning", "straff", "ordningsvakter", "böter"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Betänkandet gäller en ny straffbestämmelse för otillåten fartygsåtervinning, med böter eller fängelse i högst två år. Löftet gällde skärpta straff för miljöbrott och nedskräpning i allmänhet, och betänkandet gäller ett enskilt nytt brott. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller en ny straffbestämmelse för otillåten fartygsåtervinning, med böter eller fängelse i högst två år. Löftet gällde skärpta straff för miljöbrott och nedskräpning i allmänhet, och betänkandet gäller ett enskilt nytt brott. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01MJU3",
+      "designation": "Bet. 2022/23:MJU3",
+      "title": "En särskild straffbestämmelse för otillåten fartygsåtervinning",
+      "date": "2022-12-02",
+      "url": "https://data.riksdagen.se/dokument/HA01MJU3.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -26,10 +26,89 @@
     "barn"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "En promemoria i januari 2025 föreslog en ny lag som låter socialnämnden besluta om insatser för barn, unga och vårdnadshavare utan samtycke. Regeringen lade i juni 2026 fram en proposition om det och riksdagen biföll den i augusti 2026. Lagen som genomför löftet är beslutad och träder i kraft den 2 januari 2027. Den ger socialnämnden befogenhet att besluta om insatser och särskilda villkor, med vite.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En promemoria i januari 2025 föreslog en ny lag som låter socialnämnden besluta om insatser för barn, unga och vårdnadshavare utan samtycke. Regeringen lade i juni 2026 fram en proposition om det, och riksdagen biföll den i augusti 2026. Lagen är beslutad och träder i kraft 2 januari 2027. Den verkar täcka löftet, men det är obekräftat.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "HCB430",
+      "designation": "Ds 2024:30",
+      "title": "En lag om insatser inom socialtjänsten till vårdnadshavare, barn och unga när samtycke saknas",
+      "date": "2025-01-01",
+      "url": "https://data.riksdagen.se/dokument/HCB430.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03295",
+      "designation": "Prop. 2025/26:295",
+      "title": "Förebyggande insatser inom socialtjänsten till skydd för barn och unga vid bristande medverkan",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03295.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU39",
+      "designation": "Bet. 2025/26:SoU39",
+      "title": "Förebyggande insatser inom socialtjänsten till skydd för barn och unga vid bristande medverkan",
+      "date": "2026-08-07",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU39.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "abstain",
+        "M": "yes",
+        "MP": "no",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "ff7e4529-2a51-48c6-880d-d1f3c5a94a6e"
+      }
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU41",
+      "designation": "Bet. 2025/26:JuU41",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2026-08-12",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU41.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1637",
+      "designation": "SFS 2026:1637",
+      "title": "Lag (2026:1637) om insatser inom socialtjänsten när samtycke saknas",
+      "date": "2027-01-02",
+      "url": "https://svenskforfattningssamling.se/doc/20261637.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

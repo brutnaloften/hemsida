@@ -17,10 +17,18 @@
   "committee": "NU",
   "keywords": ["frihandelsavtal", "handelsavtal", "EU", "handel"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att Sverige verkar för fler frihandelsavtal mellan EU och omvärlden. Sådana avtal förhandlas av EU-kommissionen. Regeringen bestämmer Sveriges hållning i förhandlingar i EU och andra internationella organ.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att Sverige verkar för fler frihandelsavtal mellan EU och omvärlden. Sådana avtal förhandlas av EU-kommissionen. Regeringen bestämmer Sveriges hållning i förhandlingar i EU och andra internationella organ. Löftet kan därför inte bedömas.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01UU17",
+      "designation": "Bet. 2023/24:UU17",
+      "title": "Partnerskapsavtal mellan Europeiska unionen och dess medlemsstater och medlemmarna i Organisationen för stater i Afrika, Karibien och Stillahavsområdet",
+      "date": "2024-05-17",
+      "url": "https://data.riksdagen.se/dokument/HB01UU17.html",
+      "relevance": "partial",
       "note": null
     }
   ]

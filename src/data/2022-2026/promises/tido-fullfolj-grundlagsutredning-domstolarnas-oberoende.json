@@ -1,0 +1,59 @@
+{
+  "id": "tido-fullfolj-grundlagsutredning-domstolarnas-oberoende",
+  "term": "2022-2026",
+  "title": "Fullfölj den pågående grundlagsutredningen om domstolarnas oberoende",
+  "description": "Den pågående grundlagsutredningen om bland annat domstolarnas oberoende ska fullföljas utifrån gällande direktiv.",
+  "source": {
+    "id": "tidoavtalet",
+    "page": 62,
+    "quote": "Den pågående grundlagsutredningen om bl.a. domstolarnas oberoende ska fullföljas utifrån gällande direktiv."
+  },
+  "parties": ["M", "KD", "L", "SD"],
+  "roles": {
+    "M": "government",
+    "KD": "government",
+    "L": "government",
+    "SD": "support"
+  },
+  "type": "inquiry",
+  "area": "Rättsstat och demokrati",
+  "committee": "KU",
+  "keywords": [
+    "abort",
+    "aborträtt",
+    "regeringsformen",
+    "grundlagsutredning",
+    "domstolarnas oberoende"
+  ],
+  "verdict": {
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Grundlagskommittén lämnade i mars 2023 sitt slutbetänkande om ett förstärkt skydd för demokratin och domstolarnas oberoende. Det innehåller förslag om en domstolsstyrelse, hur domare utses och pensionsåldern för domare. Dokumentet visar förslag, inget beslut, och täcker hela löftet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Grundlagskommittén lämnade i mars 2023 sitt slutbetänkande om ett förstärkt skydd för demokratin och domstolarnas oberoende. Det innehåller förslag om en domstolsstyrelse, hur domare utses och pensionsåldern för domare. Dokumentet visar förslag, inget beslut, och täcker hela löftet.",
+        "date": "2026-11-11"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HBB312",
+      "designation": "SOU 2023:12",
+      "title": "Förstärkt skydd för demokratin och domstolarnas oberoende ",
+      "date": "2023-03-20",
+      "url": "https://data.riksdagen.se/dokument/HBB312.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
+}

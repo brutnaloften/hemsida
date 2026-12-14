@@ -17,10 +17,18 @@
   "committee": "MJU",
   "keywords": ["industrifiske", "fiskekvoter", "fiske", "havsmiljö", "trålfiske"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "reasoning": "Betänkandet gäller förbud mot bottentrålning i marina skyddade områden. Det är en begränsning av en fiskemetod i skyddade områden, medan löftet gällde industrifisket som helhet. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller förbud mot bottentrålning i marina skyddade områden. Det är en begränsning av en fiskemetod i skyddade områden, medan löftet gällde industrifisket som helhet. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2022-08-08"
+      }
+    ],
+    "assessedBy": "ai"
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01MJU13",
+      "designation": "Bet. 2024/25:MJU13",
+      "title": "Förbud mot bottentrålning i marina skyddade områden",
+      "date": "2025-03-20",
+      "url": "https://data.riksdagen.se/dokument/HC01MJU13.html",
+      "relevance": "partial",
       "note": null
     }
   ]

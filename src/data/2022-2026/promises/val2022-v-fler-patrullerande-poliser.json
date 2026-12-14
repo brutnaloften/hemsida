@@ -17,10 +17,29 @@
   "committee": "JuU",
   "keywords": ["poliser", "polisnärvaro", "närpolis", "patrullerande poliser"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gavs av ett oppositionsparti och gäller ett utfall i samhället som partiet inte styrde. En motion från V-ledamöter (Mot. 2022/23:244, Gudrun Nordborg) om polisen föreslår att Polismyndigheten får i uppdrag att stärka det lokala polisarbetet och att en polisberedning tillsätts. Motionen gäller lokalt polisarbete och polisens verksamhet i stort, medan löftet gäller fler patrullerande poliser.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gavs av ett oppositionsparti och gäller ett utfall i samhället som partiet inte styrde. Statistik kan inte visa att partiet uppfyllde det, och bedömningen vilar på partiets egna handlingar. En motion från V-ledamöter (Mot. 2022/23:244, Gudrun Nordborg) om polisen föreslår att Polismyndigheten får i uppdrag att stärka det lokala polisarbetet och att en polisberedning tillsätts. Motionen gäller lokalt polisarbete och polisens verksamhet i stort, medan löftet gäller fler patrullerande poliser.",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HB01JuU1",
+      "designation": "Bet. 2023/24:JuU1",
+      "title": "Utgiftsområde 4 Rättsväsendet",
+      "date": "2023-11-30",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU1.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

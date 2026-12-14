@@ -20,10 +20,29 @@
   "committee": "SoU",
   "keywords": ["kvinnors hälsa", "forskning", "kvinnosjukdomar", "jämställd vård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet är att medel för forskning om kvinnors sjukdomar och hälsa ökas. Anslagsnamnen i ESV:s budgetdata motsvarar andra ändamål än forskning om kvinnors hälsa, så inget enskilt anslag utgör en jämförelse för löftet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet är: Medel för forskning om kvinnors sjukdomar och hälsa ökas. Anslagsnamnen i ESV:s budgetdata motsvarar inte det ändamålet, så inget anslag att jämföra utfallet för kan pekas ut. Utan en sådan jämförelse kan löftet inte bedömas och lämnas obedömt.",
+        "date": "2026-11-24"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HC01UbU15",
+      "designation": "Bet. 2024/25:UbU15",
+      "title": "Forskning och innovation för framtid, nyfikenhet och nytta",
+      "date": "2025-05-21",
+      "url": "https://data.riksdagen.se/dokument/HC01UbU15.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

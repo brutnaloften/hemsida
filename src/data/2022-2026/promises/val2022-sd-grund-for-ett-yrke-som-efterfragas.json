@@ -12,15 +12,23 @@
   "roles": {
     "SD": "support"
   },
-  "type": "other_action",
+  "type": "outcome",
   "area": "Skola och utbildning",
   "committee": "UbU",
   "keywords": ["yrkesutbildning", "gymnasieskola", "arbetsmarknad"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att alla ska få grunden till ett yrke som efterfrågas på arbetsmarknaden. Ett betänkande om bättre förutsättningar för yrkesutbildning är från maj 2026 och visar en åtgärd. Löftets mål är öppet, och en uppföljning förutsätter ett mått på hur stor andel som får yrkesgrunden.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att alla ska få grunden till ett yrke som efterfrågas på arbetsmarknaden. Ett betänkande om bättre förutsättningar för yrkesutbildning (Bet. 2025/26:UbU27) är från maj 2026. Betänkandet visar en åtgärd. Löftets mål är öppet, och för att avgöra det krävs ett mått på hur stor andel som får yrkesgrunden. Löftet kan inte avgöras.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +38,16 @@
       "promises": ["tido-gymnasial-yrkesskola"],
       "outcome": "included",
       "note": "Avtalet inför en gymnasial yrkesskola i samverkan med näringslivet."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU27",
+      "designation": "Bet. 2025/26:UbU27",
+      "title": "Bättre förutsättningar för yrkesutbildning",
+      "date": "2026-05-22",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU27.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

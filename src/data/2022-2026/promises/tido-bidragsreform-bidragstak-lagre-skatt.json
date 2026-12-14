@@ -26,10 +26,34 @@
     "bidragsberoende"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i februari 2025 fram ett förslag på en modell för bidragstak. Enligt förslaget ska försörjningsstödet begränsas till 80 procent av disponibel inkomst vid en lön på 22 000 kronor. Utredningen täcker bara en del av löftet, och dokumenten visar förslag, inget beslut. Utredningen rekommenderar att taket införs efter individualisering.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lade i februari 2025 fram ett förslag på en modell för bidragstak. Enligt förslaget ska försörjningsstödet begränsas till 80 procent av disponibel inkomst vid en lön på 22 000 kronor. Utredningen täcker bara en del av löftet, och dokumenten visar förslag, inget beslut. Utredningen rekommenderar att taket införs efter individualisering.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HDB315",
+      "designation": "SOU 2025:15",
+      "title": "Stärkta drivkrafter och möjligheter för biståndsmottagare",
+      "date": "2025-02-26",
+      "url": "https://data.riksdagen.se/dokument/HDB315.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

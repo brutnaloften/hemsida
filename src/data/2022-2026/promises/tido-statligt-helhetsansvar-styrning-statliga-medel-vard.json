@@ -26,10 +26,29 @@
     "styrning"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller hur staten styr och följer upp statliga medel till sjukvården. Det sker genom regeringens överenskommelser med regionerna och uppdrag till myndigheter.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller hur staten styr och följer upp statliga medel till sjukvården. Det sker genom regeringens överenskommelser med regionerna och uppdrag till myndigheter.",
+        "date": "2026-11-24"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU1",
+      "designation": "Bet. 2025/26:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2025-12-03",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU1.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

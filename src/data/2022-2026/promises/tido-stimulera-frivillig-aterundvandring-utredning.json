@@ -26,10 +26,44 @@
     "incitament"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 26 oktober 2023. Den fick i uppdrag att kartlägga insatser för återvandring i Sverige och jämförbara länder som Danmark, föreslå ekonomiska incitament och stöd samt lämna lagförslag. Löftet angav att utredningen skulle tillsättas våren 2023, så direktivet kom senare än utlovat. En statlig utredning lämnade den 13 augusti 2024 ett betänkande om samma ämne.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i oktober 2023 en utredare i uppdrag att kartlägga insatser för återvandring i Sverige och andra länder, föreslå ekonomiska incitament och stöd samt lagstiftning. Utredningen redovisade i augusti 2024 sitt betänkande med kartläggning av bland annat Danmark, Norge och Tyskland. Den avråder från stora ekonomiska incitament. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1151",
+      "designation": "Dir. 2023:151",
+      "title": "Översyn av incitamentsstrukturerna för frivillig återvandring",
+      "date": "2023-10-26",
+      "url": "https://data.riksdagen.se/dokument/HBB1151.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB353",
+      "designation": "SOU 2024:53",
+      "title": "Stöd till invandrares utvandring",
+      "date": "2024-08-13",
+      "url": "https://data.riksdagen.se/dokument/HCB353.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

@@ -12,15 +12,23 @@
   "roles": {
     "KD": "government"
   },
-  "type": "other_action",
+  "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",
   "keywords": ["ensamhet", "äldresamtal", "isolering", "äldreomsorg"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "reasoning": "Löftet gäller att äldres ofrivilliga ensamhet ska brytas genom äldresamtal i alla kommuner, gemenskapsfrämjande insatser och digitala hjälpmedel.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-10-29"
+      }
+    ],
+    "assessedBy": "ai"
   },
   "evidence": [
     {

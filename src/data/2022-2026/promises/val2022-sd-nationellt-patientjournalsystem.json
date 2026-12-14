@@ -12,15 +12,23 @@
   "roles": {
     "SD": "support"
   },
-  "type": "other_action",
+  "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",
   "keywords": ["patientjournal", "digitalisering", "vård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller ett nationellt patientjournalsystem.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {

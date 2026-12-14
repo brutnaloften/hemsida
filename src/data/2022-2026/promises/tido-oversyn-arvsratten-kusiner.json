@@ -20,10 +20,44 @@
   "committee": "CU",
   "keywords": ["arvsrätt", "arvsrätt för kusiner", "ärvdabalken", "arv"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 29 februari 2024. Utredaren fick i uppdrag att göra en bred översyn av reglerna om arv och testamente och att ta ställning till arvsrätt för kusiner. En statlig utredning lämnade den 29 augusti 2025 ett betänkande om samma ämne.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2024 en utredare i uppdrag att göra en bred översyn av arvs- och testamentsreglerna, med ett uttryckligt ställningstagande till arvsrätt för kusiner. Utredningen lade i augusti 2025 fram sitt betänkande. Den föreslår att arvsrätt för kusiner inte införs. Dokumenten visar utredning och förslag, inget beslut om lagändring.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HCB128",
+      "designation": "Dir. 2024:28",
+      "title": "En arvs- och testamentsrätt i tiden",
+      "date": "2024-02-29",
+      "url": "https://data.riksdagen.se/dokument/HCB128.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB391",
+      "designation": "SOU 2025:91",
+      "title": "Nya regler om arv och testamente",
+      "date": "2025-08-29",
+      "url": "https://data.riksdagen.se/dokument/HDB391.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

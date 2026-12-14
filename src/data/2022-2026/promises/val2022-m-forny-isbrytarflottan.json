@@ -17,10 +17,18 @@
   "committee": "TU",
   "keywords": ["isbrytare", "sjöfart", "Norrland", "industri", "transporter"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Anslaget 1:1 Utveckling av statens transportinfrastruktur får användas till investeringar i isbrytarflottan, men det rymmer även väg, järnväg och farleder, och ESV anger utfallet som en summa för hela anslaget.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Anslaget 1:1 Utveckling av statens transportinfrastruktur får användas till investeringar i isbrytarflottan, men det rymmer även väg, järnväg och farleder, och ESV anger utfallet som en summa. Pengarna till nya isbrytare kan därför inte skiljas ut, och löftet lämnas obedömt.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +38,16 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01TU1",
+      "designation": "Bet. 2024/25:TU1",
+      "title": "Utgiftsområde 22 Kommunikationer",
+      "date": "2024-12-04",
+      "url": "https://data.riksdagen.se/dokument/HC01TU1.html",
+      "relevance": "partial",
+      "note": "Anslaget 1:1 Utveckling av statens transportinfrastruktur får användas till bland annat investeringar i isbrytarflottan."
     }
   ]
 }

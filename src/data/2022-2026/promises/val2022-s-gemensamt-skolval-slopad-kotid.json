@@ -17,10 +17,18 @@
   "committee": "UbU",
   "keywords": ["skolval", "kötid", "skolinformation", "likvärdighet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-01",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller ett gemensamt skolval, slopad kötid och oberoende skolinformation, så att alla elever får samma möjlighet att välja skola.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": []
 }

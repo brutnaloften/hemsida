@@ -17,10 +17,18 @@
   "committee": "SkU",
   "keywords": ["elskatt", "elpris", "stötdämpare", "energiskatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "reasoning": "Löftet gäller en stötdämpare i elskatten som sänker skatten när elpriserna stiger. Överenskommelsen innehåller ett högkostnadsskydd för el.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Överenskommelsen innehåller ett högkostnadsskydd för el men ingen stötdämpare i elskatten. Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-10-29"
+      }
+    ],
+    "assessedBy": "ai"
   },
   "evidence": [
     {

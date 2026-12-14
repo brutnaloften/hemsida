@@ -25,10 +25,38 @@
     "tredje land"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i februari 2025 fram ett lagförslag om internationell verkställighet i brottmål. Det innebär att fängelsestraff i fler fall kan överföras till och från stater utanför EU och Norden, till exempel för utvisade personer. Riksdagen fattade beslut om förslaget i maj 2025. Båda dokumenten täcker hela löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HC03104",
+      "designation": "Prop. 2024/25:104",
+      "title": "Internationell verkställighet i brottmål",
+      "date": "2025-02-25",
+      "url": "https://data.riksdagen.se/dokument/HC03104.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU28",
+      "designation": "Bet. 2024/25:JuU28",
+      "title": "Internationell verkställighet i brottmål",
+      "date": "2025-05-14",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU28.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,18 @@
   "committee": "MJU",
   "keywords": ["giftiga ämnen", "kemikalier", "barnprodukter"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att giftiga ämnen fasas ut omgående, särskilt ur produkter för barn.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": []
 }

@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2022-kd-kemisk-kastrering-vid-villkorlig-frigivning",
+  "searched_at": "2026-11-12",
+  "window": {
+    "from": "2022-09-01",
+    "tom": "2026-09-30"
+  },
+  "queries": [
+    "keyword:kemisk kastrering",
+    "keyword:villkorlig frigivning",
+    "keyword:sexualbrott",
+    "all-keywords",
+    "committee:JuU",
+    "widen:kastrering|läkemedelsbehandling sexualbrott|villkorlig frigivning"
+  ],
+  "candidates": [
+    {
+      "dok_id": "HAB1136",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "136",
+      "datum": "2022-11-24",
+      "titel": "Tilläggsdirektiv till Utredningen om åtgärder mot kontroller av flickors och kvinnors sexualitet (Ju 2021:16)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HAB1136.html",
+      "found_by": ["widen:kastrering|läkemedelsbehandling sexualbrott|villkorlig frigivning"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB355",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "55",
+      "datum": "2022-10-28",
+      "titel": "Granskning av arbetet med att försöka uppnå frigivning av Dawit Isaak och Gui Minhai ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB355.html",
+      "found_by": ["widen:kastrering|läkemedelsbehandling sexualbrott|villkorlig frigivning"],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01SoU35",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "SoU35",
+      "datum": "2026-06-02",
+      "titel": "Receptfria läkemedel med krav på särskild rådgivning",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU35.html",
+      "found_by": ["widen:kastrering|läkemedelsbehandling sexualbrott|villkorlig frigivning"],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01MJU26",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "MJU26",
+      "datum": "2026-05-19",
+      "titel": "Föreskrifter om förbud mot användning och innehav av vissa läkemedel för djur",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/HD01MJU26.html",
+      "found_by": ["widen:kastrering|läkemedelsbehandling sexualbrott|villkorlig frigivning"],
+      "score": 10
+    },
+    {
+      "dok_id": "HD03247",
+      "doktyp": "prop",
+      "rm": "2025/26",
+      "beteckning": "247",
+      "datum": "2026-04-28",
+      "titel": "Receptfria läkemedel med krav på särskild rådgivning",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HD03247.html",
+      "found_by": ["widen:kastrering|läkemedelsbehandling sexualbrott|villkorlig frigivning"],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01JuU42",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "JuU42",
+      "datum": "2026-06-11",
+      "titel": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
+      "found_by": ["keyword:sexualbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "HD01JuU30",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "JuU30",
+      "datum": "2026-05-05",
+      "titel": "Frihetsberövande påföljder för barn och unga",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU30.html",
+      "found_by": ["keyword:villkorlig frigivning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HD01JuU8",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "JuU8",
+      "datum": "2025-11-28",
+      "titel": "Skärpta regler för villkorlig frigivning",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU8.html",
+      "found_by": ["keyword:villkorlig frigivning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HD0334",
+      "doktyp": "prop",
+      "rm": "2025/26",
+      "beteckning": "34",
+      "datum": "2025-10-16",
+      "titel": "Skärpta regler för villkorlig frigivning",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HD0334.html",
+      "found_by": ["keyword:villkorlig frigivning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HC01JuU10",
+      "doktyp": "bet",
+      "rm": "2024/25",
+      "beteckning": "JuU10",
+      "datum": "2025-04-23",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU10.html",
+      "found_by": ["keyword:sexualbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "HB01JuU17",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "JuU17",
+      "datum": "2024-04-17",
+      "titel": "Kriminalvårdsfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU17.html",
+      "found_by": ["keyword:villkorlig frigivning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HB01JuU20",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "JuU20",
+      "datum": "2024-04-17",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU20.html",
+      "found_by": ["keyword:sexualbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "HA01JuU13",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "JuU13",
+      "datum": "2023-04-13",
+      "titel": "Kriminalvårdsfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU13.html",
+      "found_by": ["keyword:villkorlig frigivning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HA01JuU14",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "JuU14",
+      "datum": "2023-04-13",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU14.html",
+      "found_by": ["keyword:sexualbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "HA01JuU11",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "JuU11",
+      "datum": "2023-03-09",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU11.html",
+      "found_by": ["keyword:sexualbrott"],
+      "score": 1
+    }
+  ]
+}

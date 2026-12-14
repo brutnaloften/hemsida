@@ -12,9 +12,106 @@
     "keyword:Energimyndigheten",
     "keyword:offentlig verksamhet",
     "all-keywords",
-    "committee:NU"
+    "committee:NU",
+    "score:tido-corpus-claude-v1-shard-1-of-20",
+    "score:tido-corpus-claude-v1-shard-2-of-20",
+    "score:tido-corpus-claude-v1-shard-3-of-20",
+    "score:tido-corpus-claude-v1-shard-6-of-20",
+    "score:tido-corpus-claude-v1-shard-8-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-10-of-20",
+    "score:tido-corpus-claude-v1-shard-11-of-20",
+    "score:tido-corpus-claude-v1-shard-14-of-20",
+    "score:tido-corpus-claude-v1-shard-15-of-20",
+    "score:tido-corpus-claude-v1-shard-16-of-20",
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "widen:minskad elanvändning|elanvändning offentlig sektor|elbesparing|Energimyndigheten elförbrukning|statliga myndigheter el"
   ],
   "candidates": [
+    {
+      "dok_id": "HCB162",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "62",
+      "datum": "2024-06-27",
+      "titel": "Tilläggsdirektiv till Kommittén om översyn av nivån på målet för den offentliga sektorns finansiella sparande (Fi 2023:10)",
+      "organ": "Fi-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB162.html",
+      "found_by": [
+        "widen:minskad elanvändning|elanvändning offentlig sektor|elbesparing|Energimyndigheten elförbrukning|statliga myndigheter el"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1162",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "162",
+      "datum": "2023-11-30",
+      "titel": "Översyn av nivån på målet för den offentliga sektorns finansiella sparande",
+      "organ": "Fi-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1162.html",
+      "found_by": [
+        "widen:minskad elanvändning|elanvändning offentlig sektor|elbesparing|Energimyndigheten elförbrukning|statliga myndigheter el"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB1116",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "116",
+      "datum": "2026-09-03",
+      "titel": "En analys av tillämpningen av offentlighetsprincipen vid myndigheters användning av artificiell intelligens",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB1116.html",
+      "found_by": [
+        "widen:minskad elanvändning|elanvändning offentlig sektor|elbesparing|Energimyndigheten elförbrukning|statliga myndigheter el"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB116",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "16",
+      "datum": "2023-02-02",
+      "titel": "Tilläggsdirektiv till Utredningen om åtgärder för att minska offentliganställdas utsatthet (Ju 2022:02)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB116.html",
+      "found_by": [
+        "widen:minskad elanvändning|elanvändning offentlig sektor|elbesparing|Energimyndigheten elförbrukning|statliga myndigheter el"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HA01FiU25",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "FiU25",
+      "datum": "2023-03-21",
+      "titel": "Statlig förvaltning och statistikfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/HA01FiU25.html",
+      "found_by": [
+        "widen:minskad elanvändning|elanvändning offentlig sektor|elbesparing|Energimyndigheten elförbrukning|statliga myndigheter el"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01TU18",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "TU18",
+      "datum": "2026-05-28",
+      "titel": "Interoperabilitet vid datadelning inom den offentliga förvaltningen",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/HD01TU18.html",
+      "found_by": [
+        "widen:minskad elanvändning|elanvändning offentlig sektor|elbesparing|Energimyndigheten elförbrukning|statliga myndigheter el"
+      ],
+      "score": 10
+    },
     {
       "dok_id": "HA01NU9",
       "doktyp": "bet",
@@ -25,7 +122,8 @@
       "organ": "NU",
       "url": "https://data.riksdagen.se/dokument/HA01NU9.html",
       "found_by": ["keyword:elförbrukning", "all-keywords", "committee:NU"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.05
     },
     {
       "dok_id": "HA01NU3",
@@ -37,7 +135,8 @@
       "organ": "NU",
       "url": "https://data.riksdagen.se/dokument/HA01NU3.html",
       "found_by": ["keyword:elbesparing", "all-keywords", "committee:NU"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.5
     },
     {
       "dok_id": "HD031",
@@ -49,7 +148,8 @@
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD031.html",
       "found_by": ["keyword:elförbrukning", "keyword:Energimyndigheten"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HC03150",
@@ -61,7 +161,8 @@
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HC03150.html",
       "found_by": ["keyword:elförbrukning", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.05
     },
     {
       "dok_id": "HC01NU11",
@@ -73,7 +174,8 @@
       "organ": "NU",
       "url": "https://data.riksdagen.se/dokument/HC01NU11.html",
       "found_by": ["keyword:elförbrukning", "committee:NU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD01JuU40",
@@ -85,7 +187,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU40.html",
       "found_by": ["keyword:offentlig verksamhet"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD01MJU24",
@@ -97,7 +200,8 @@
       "organ": "MJU",
       "url": "https://data.riksdagen.se/dokument/HD01MJU24.html",
       "found_by": ["keyword:myndigheter"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HEB333",
@@ -109,7 +213,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB333.html",
       "found_by": ["all-keywords"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.05
     },
     {
       "dok_id": "HEB410",
@@ -121,7 +226,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB410.html",
       "found_by": ["keyword:offentlig verksamhet"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD01MJU22",
@@ -133,7 +239,8 @@
       "organ": "MJU",
       "url": "https://data.riksdagen.se/dokument/HD01MJU22.html",
       "found_by": ["keyword:Energimyndigheten"],
-      "score": 1
+      "score": 1,
+      "relevance": 0
     },
     {
       "dok_id": "HD01MJU25",
@@ -145,7 +252,8 @@
       "organ": "MJU",
       "url": "https://data.riksdagen.se/dokument/HD01MJU25.html",
       "found_by": ["keyword:myndigheter"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.01
     },
     {
       "dok_id": "HD01MJU20",
@@ -157,7 +265,8 @@
       "organ": "MJU",
       "url": "https://data.riksdagen.se/dokument/HD01MJU20.html",
       "found_by": ["keyword:Energimyndigheten"],
-      "score": 1
+      "score": 1,
+      "relevance": 0
     },
     {
       "dok_id": "HD03238",
@@ -169,7 +278,8 @@
       "organ": "Klimat- och näringslivsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03238.html",
       "found_by": ["keyword:myndigheter"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD03240",
@@ -181,7 +291,8 @@
       "organ": "Klimat- och näringslivsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03240.html",
       "found_by": ["keyword:elförbrukning"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.15
     },
     {
       "dok_id": "HD0398",
@@ -193,7 +304,47 @@
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD0398.html",
       "found_by": ["keyword:elförbrukning"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.05
+    },
+    {
+      "dok_id": "HB031d22",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "1",
+      "datum": "2023-09-20",
+      "titel": "Budgetpropositionen för 2024 - Utgiftsområde 21 Energi",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HB031d22.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-9-of-20"],
+      "score": 1,
+      "relevance": 0.55
+    },
+    {
+      "dok_id": "HA01NU17",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "NU17",
+      "datum": "2023-05-25",
+      "titel": "Kompletterande bestämmelser till EU:s gaslagringsförordning",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/HA01NU17.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-14-of-20"],
+      "score": 1,
+      "relevance": 0.9
+    },
+    {
+      "dok_id": "HA031d22",
+      "doktyp": "prop",
+      "rm": "2022/23",
+      "beteckning": "1",
+      "datum": "2022-11-08",
+      "titel": "Budgetpropositionen för 2023 - Utgiftsområde 21 Energi",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HA031d22.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-14-of-20"],
+      "score": 1,
+      "relevance": 0.8
     }
   ]
 }

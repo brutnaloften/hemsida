@@ -12,15 +12,28 @@
   "roles": {
     "L": "government"
   },
-  "type": "other_action",
+  "type": "budget",
   "area": "Migration och integration",
   "committee": "SoU",
   "keywords": ["hedersbrott", "brottsoffer", "stöd", "skyddat boende", "hedersförtryck"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillförde i budgeten för 2024 ett treårigt tillskott till anslaget 3:1 Särskilda jämställdhetsåtgärder för arbetet mot bland annat hedersrelaterat våld och förtryck (betänkande 2023/24:AU1). Anslaget gick nominellt från ett utfall på 489 mn kr 2022 till 535 mn kr 2025 (+9,5 procent, i fasta priser -2,6 procent). 2025 överfördes medel till Jämställdhetsmyndighetens anslag 3:2 (betänkande 2024/25:AU1); räknas båda anslagen ihop gick utfallet från 565 till 703 mn kr (+24,4 procent). Anslagen avser hela jämställdhetsarbetet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      },
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen tillförde i budgeten för 2024 ett treårigt tillskott till anslaget 3:1 Särskilda jämställdhetsåtgärder för arbetet mot bland annat hedersrelaterat våld och förtryck (betänkande 2023/24:AU1). Anslaget gick nominellt från ett utfall på 489 mn kr 2022 till 535 mn kr 2025 (+9,5 procent, i fasta priser -2,6 procent). 2025 överfördes medel till Jämställdhetsmyndighetens anslag 3:2 (betänkande 2024/25:AU1); räknas båda anslagen ihop gick utfallet från 565 till 703 mn kr (+24,4 procent). Anslagen avser hela jämställdhetsarbetet.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -33,6 +46,26 @@
       ],
       "outcome": "included",
       "note": "Avtalet vill förbättra stödet till utsatta för hedersförtryck."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SoU6",
+      "designation": "Bet. 2023/24:SoU6",
+      "title": "Stärkta rättigheter för barn och vuxna i skyddat boende",
+      "date": "2024-02-08",
+      "url": "https://data.riksdagen.se/dokument/HB01SoU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01AU1",
+      "designation": "Bet. 2023/24:AU1",
+      "title": "Utgiftsområde 13 Integration och jämställdhet",
+      "date": "2023-12-08",
+      "url": "https://data.riksdagen.se/dokument/HB01AU1.html",
+      "relevance": "partial",
+      "note": "Anslaget 3:1 Särskilda jämställdhetsåtgärder ökas till följd av ett treårigt tillskott till arbetet mot bland annat hedersrelaterat våld och förtryck."
     }
   ]
 }

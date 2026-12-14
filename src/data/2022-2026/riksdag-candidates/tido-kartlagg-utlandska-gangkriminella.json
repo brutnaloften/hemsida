@@ -11,9 +11,136 @@
     "keyword:kartläggning",
     "keyword:utvisning",
     "all-keywords",
-    "committee:JuU"
+    "committee:JuU",
+    "score:tido-corpus-claude-v1-shard-3-of-20",
+    "score:tido-corpus-claude-v1-shard-4-of-20",
+    "score:tido-corpus-claude-v1-shard-5-of-20",
+    "score:tido-corpus-claude-v1-shard-6-of-20",
+    "score:tido-corpus-claude-v1-shard-7-of-20",
+    "score:tido-corpus-claude-v1-shard-8-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-11-of-20",
+    "score:tido-corpus-claude-v1-shard-13-of-20",
+    "score:tido-corpus-claude-v1-shard-14-of-20",
+    "score:tido-corpus-claude-v1-shard-16-of-20",
+    "score:tido-corpus-claude-v1-shard-17-of-20",
+    "score:tido-corpus-claude-v1-shard-18-of-20",
+    "score:tido-corpus-claude-v1-shard-19-of-20",
+    "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella"
   ],
   "candidates": [
+    {
+      "dok_id": "HD01SfU33",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "SfU33",
+      "datum": "2026-06-11",
+      "titel": "Skärpta regler om utvisning på grund av brott",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU33.html",
+      "found_by": [
+        "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HD03235",
+      "doktyp": "prop",
+      "rm": "2025/26",
+      "beteckning": "235",
+      "datum": "2026-04-01",
+      "titel": "Skärpta regler om utvisning på grund av brott",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HD03235.html",
+      "found_by": [
+        "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB142",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "42",
+      "datum": "2024-05-02",
+      "titel": "Skärpt regelverk om utvisning på grund av brott",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB142.html",
+      "found_by": [
+        "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01CU4",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "CU4",
+      "datum": "2025-11-14",
+      "titel": "Utvidgade möjligheter att meddela näringsförbud på grund av brott",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/HD01CU4.html",
+      "found_by": [
+        "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HC03201",
+      "doktyp": "prop",
+      "rm": "2024/25",
+      "beteckning": "201",
+      "datum": "2025-08-26",
+      "titel": "Utvidgade möjligheter att meddela näringsförbud på grund av brott",
+      "organ": "Klimat- och näringslivsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HC03201.html",
+      "found_by": [
+        "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB435",
+      "doktyp": "ds",
+      "rm": "2024",
+      "beteckning": "35",
+      "datum": "2025-01-01",
+      "titel": "Ett utvidgat näringsförbud på grund av brott ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HCB435.html",
+      "found_by": [
+        "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HDB151",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "51",
+      "datum": "2025-05-22",
+      "titel": "Återkallelse av medborgarskap i vissa fall",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB151.html",
+      "found_by": [
+        "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HA01JuU8",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "JuU8",
+      "datum": "2023-05-03",
+      "titel": "Skärpta straff för brott i kriminella nätverk",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU8.html",
+      "found_by": [
+        "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella"
+      ],
+      "score": 10
+    },
     {
       "dok_id": "HD01JuU11",
       "doktyp": "bet",
@@ -24,7 +151,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU11.html",
       "found_by": ["keyword:gängkriminella", "committee:JuU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HDB354",
@@ -36,7 +164,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB354.html",
       "found_by": ["keyword:utländska medborgare", "keyword:utvisning"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.05
     },
     {
       "dok_id": "HB01JuU29",
@@ -48,7 +177,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HB01JuU29.html",
       "found_by": ["all-keywords", "committee:JuU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HA01JuU16",
@@ -60,7 +190,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HA01JuU16.html",
       "found_by": ["all-keywords", "committee:JuU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.03
     },
     {
       "dok_id": "HA01JuU1",
@@ -72,7 +203,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HA01JuU1.html",
       "found_by": ["all-keywords", "committee:JuU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.02
     },
     {
       "dok_id": "HEB194",
@@ -84,7 +216,8 @@
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HEB194.html",
       "found_by": ["keyword:gängkriminella"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD01SfU37",
@@ -96,7 +229,8 @@
       "organ": "SfU",
       "url": "https://data.riksdagen.se/dokument/HD01SfU37.html",
       "found_by": ["keyword:utvisning"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HEB167",
@@ -108,7 +242,8 @@
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HEB167.html",
       "found_by": ["keyword:gängkriminella"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.1
     },
     {
       "dok_id": "HD03295",
@@ -120,7 +255,8 @@
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03295.html",
       "found_by": ["all-keywords"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD03301",
@@ -132,7 +268,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03301.html",
       "found_by": ["keyword:utländska medborgare"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD03274",
@@ -144,7 +281,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03274.html",
       "found_by": ["keyword:gängkriminella"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.2
     },
     {
       "dok_id": "HD03290",
@@ -156,7 +294,8 @@
       "organ": "Utrikesdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03290.html",
       "found_by": ["keyword:kartläggning"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD01JuU45",
@@ -168,7 +307,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU45.html",
       "found_by": ["keyword:utvisning"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD01JuU44",
@@ -180,7 +320,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU44.html",
       "found_by": ["keyword:kartläggning"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.01
     },
     {
       "dok_id": "HD01FiU45",
@@ -192,7 +333,60 @@
       "organ": "FiU",
       "url": "https://data.riksdagen.se/dokument/HD01FiU45.html",
       "found_by": ["keyword:kartläggning"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
+    },
+    {
+      "dok_id": "HDB3114",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "114",
+      "datum": "2025-12-03",
+      "titel": "Skärpningar i lagen om särskild kontroll av vissa utlänningar och utlänningslagen",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB3114.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.8
+    },
+    {
+      "dok_id": "HEB313",
+      "doktyp": "sou",
+      "rm": "2026",
+      "beteckning": "13",
+      "datum": "2026-02-17",
+      "titel": "Straffansvar för deltagande i och samröre med kriminella sammanslutningar",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HEB313.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-14-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HEB321",
+      "doktyp": "sou",
+      "rm": "2026",
+      "beteckning": "21",
+      "datum": "2026-03-18",
+      "titel": "Återkallelse av svenskt medborgarskap",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HEB321.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-18-of-20"],
+      "score": 1,
+      "relevance": 0.8
+    },
+    {
+      "dok_id": "HDB311",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "11",
+      "datum": "2025-01-28",
+      "titel": "Straffbarhetsåldern",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB311.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-19-of-20"],
+      "score": 1,
+      "relevance": 0.9
     }
   ]
 }

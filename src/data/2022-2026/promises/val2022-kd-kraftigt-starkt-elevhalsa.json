@@ -17,10 +17,23 @@
   "committee": "UbU",
   "keywords": ["elevhälsa", "barn- och ungdomshälsovård", "skola", "ungas hälsa"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i april 2025 förslag om stöd och särskilt stöd i skolan, bland annat stödundervisning, tester och tydligare utredningsregler. Utredningen gäller den del av löftet som handlar om stöd till eleverna. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lämnade i april 2025 förslag om stöd och särskilt stöd i skolan, bland annat stödundervisning, tester och tydligare utredningsregler. Utredningen gäller den del av löftet som handlar om stöd till eleverna. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-11-12"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +43,16 @@
       "promises": ["tido-reform-elevhalsan-elevhalsogaranti"],
       "outcome": "included",
       "note": "Avtalet reformerar elevhälsan och inför en elevhälsogaranti, men nämner inte en sammanhållen barn- och ungdomshälsovård."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB344",
+      "designation": "SOU 2025:44",
+      "title": "Förbättrat stöd i skolan",
+      "date": "2025-04-10",
+      "url": "https://data.riksdagen.se/dokument/HDB344.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

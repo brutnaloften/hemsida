@@ -12,15 +12,23 @@
   "roles": {
     "SD": "support"
   },
-  "type": "other_action",
+  "type": "outcome",
   "area": "Migration och integration",
   "committee": "SfU",
   "keywords": ["skuggsamhället", "illegal migration", "gränskontroller", "utvisningar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller fler kontroller och fler utvisningar för att bekämpa skuggsamhället och illegal migration, med nivån öppen. Antalet kontroller och utvisningar 2022 och senare finns hos Polismyndigheten och Migrationsverket.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller fler kontroller och fler utvisningar för att bekämpa skuggsamhället och illegal migration. Löftet anger ingen nivå. För att avgöra det krävs antalet kontroller och utvisningar 2022 och senare från Polismyndigheten och Migrationsverket. Löftet kan inte avgöras ännu.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {

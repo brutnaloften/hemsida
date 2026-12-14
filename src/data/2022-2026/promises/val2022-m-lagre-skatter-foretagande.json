@@ -12,15 +12,23 @@
   "roles": {
     "M": "government"
   },
-  "type": "budget",
+  "type": "legislative",
   "area": "Näringsliv och företagande",
   "committee": "SkU",
   "keywords": ["företagsskatt", "entreprenörskap", "investeringar", "forskning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller lägre skatter på företagande, för att stärka drivkrafterna för investeringar, forskning och entreprenörskap. Överenskommelsen säger att bolags- och kapitalskatterna ska vara konkurrenskraftiga.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Överenskommelsen säger att bolags- och kapitalskatterna ska vara konkurrenskraftiga. Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {

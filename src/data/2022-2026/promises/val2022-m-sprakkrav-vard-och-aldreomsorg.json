@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["språkkrav", "äldreomsorg", "vårdpersonal", "svenska"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i mars 2023 en utredare i uppdrag att föreslå språkkrav för personal i äldreomsorgen, bland annat undersköterskor och vårdbiträden. Riksdagen beslutade i mars 2026 om ett språkkrav i socialtjänstlagen för äldreomsorgens personal, som ska gälla från 1 juli 2026. Arbetsgivare ska arbeta för att personalen når språknivån. Dokumenten gäller äldreomsorgen, den del av löftet som rör vård.",
+    "date": "2026-11-15",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-10-29"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["tido-sprakkrav-aldreomsorg"],
       "outcome": "weakened",
       "note": "Avtalet innebär bara en utredning av språkkrav och gäller enbart äldreomsorgen, inte vården."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB144",
+      "designation": "Dir. 2023:44",
+      "title": "Språkkrav för personal i äldreomsorgen",
+      "date": "2023-03-30",
+      "url": "https://data.riksdagen.se/dokument/HBB144.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU26",
+      "designation": "Bet. 2025/26:SoU26",
+      "title": "Ett språkkrav inom äldreomsorgen",
+      "date": "2026-03-19",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU26.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

@@ -20,10 +20,44 @@
   "committee": "SoU",
   "keywords": ["digital infrastruktur", "hälsodata", "e-hälsa", "vårdkedjan", "journalsystem"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i maj 2024 nationella lösningar för att dela hälsodata mellan vårdgivare, med krav och delningsskyldighet. Den täcker en del av löftet. I januari 2026 lämnade den nationella samordnaren sin slutrapport om en nationell digital infrastruktur som ska ersätta och komplettera regionernas. Dokumenten visar utredningar, inget beslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i maj 2024 nationella lösningar för att dela hälsodata mellan vårdgivare, med krav och delningsskyldighet. Den täcker en del av löftet. I januari 2026 lämnade den nationella samordnaren sin slutrapport om en nationell digital infrastruktur som ska ersätta och komplettera regionernas. Dokumenten visar utredningar, inget beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HCB333",
+      "designation": "SOU 2024:33",
+      "title": "Delad hälsodata - dubbel nytta ",
+      "date": "2024-05-07",
+      "url": "https://data.riksdagen.se/dokument/HCB333.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB36",
+      "designation": "SOU 2026:6",
+      "title": "En nationell digital infrastruktur i hälso- och sjukvården ",
+      "date": "2026-01-20",
+      "url": "https://data.riksdagen.se/dokument/HEB36.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

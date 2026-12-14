@@ -11,9 +11,106 @@
     "keyword:lönesubvention",
     "keyword:anställningskostnader",
     "all-keywords",
-    "committee:AU"
+    "committee:AU",
+    "score:tido-corpus-claude-v1-shard-3-of-20",
+    "score:tido-corpus-claude-v1-shard-4-of-20",
+    "score:tido-corpus-claude-v1-shard-6-of-20",
+    "score:tido-corpus-claude-v1-shard-7-of-20",
+    "score:tido-corpus-claude-v1-shard-8-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-11-of-20",
+    "score:tido-corpus-claude-v1-shard-12-of-20",
+    "score:tido-corpus-claude-v1-shard-16-of-20",
+    "score:tido-corpus-claude-v1-shard-17-of-20",
+    "score:tido-corpus-claude-v1-shard-19-of-20",
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "widen:nystartsjobb|instegsjobb|anställningsstöd|långtidsarbetslösa|lönesubvention|arbetsgivaravgift långtidsarbetslösa"
   ],
   "candidates": [
+    {
+      "dok_id": "HB01AU10",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "AU10",
+      "datum": "2024-06-03",
+      "titel": "Riksrevisionens rapport om kontrollen av subventionerade anställningar",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/HB01AU10.html",
+      "found_by": [
+        "widen:nystartsjobb|instegsjobb|anställningsstöd|långtidsarbetslösa|lönesubvention|arbetsgivaravgift långtidsarbetslösa"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HC0325",
+      "doktyp": "prop",
+      "rm": "2024/25",
+      "beteckning": "25",
+      "datum": "2024-10-03",
+      "titel": "Utvidgat växa-stöd – nedsättning av arbetsgivaravgifterna för upp till två anställda",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HC0325.html",
+      "found_by": [
+        "widen:nystartsjobb|instegsjobb|anställningsstöd|långtidsarbetslösa|lönesubvention|arbetsgivaravgift långtidsarbetslösa"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB385",
+      "doktyp": "sou",
+      "rm": "2023",
+      "beteckning": "85",
+      "datum": "2023-12-13",
+      "titel": "Långtidsutredningen 2023 - Finanspolitisk konjunkturstabilisering ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HBB385.html",
+      "found_by": [
+        "widen:nystartsjobb|instegsjobb|anställningsstöd|långtidsarbetslösa|lönesubvention|arbetsgivaravgift långtidsarbetslösa"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HC01AU2",
+      "doktyp": "bet",
+      "rm": "2024/25",
+      "beteckning": "AU2",
+      "datum": "2024-12-05",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/HC01AU2.html",
+      "found_by": [
+        "widen:nystartsjobb|instegsjobb|anställningsstöd|långtidsarbetslösa|lönesubvention|arbetsgivaravgift långtidsarbetslösa"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01AU4",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "AU4",
+      "datum": "2025-10-23",
+      "titel": "Regler om avstängning av statligt anställda",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/HD01AU4.html",
+      "found_by": [
+        "widen:nystartsjobb|instegsjobb|anställningsstöd|långtidsarbetslösa|lönesubvention|arbetsgivaravgift långtidsarbetslösa"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01JuU22",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "JuU22",
+      "datum": "2026-01-23",
+      "titel": "Utökade registerkontroller vid anställning i kommun",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU22.html",
+      "found_by": [
+        "widen:nystartsjobb|instegsjobb|anställningsstöd|långtidsarbetslösa|lönesubvention|arbetsgivaravgift långtidsarbetslösa"
+      ],
+      "score": 10
+    },
     {
       "dok_id": "HD01AU9",
       "doktyp": "bet",
@@ -27,9 +124,11 @@
         "keyword:långtidsarbetslösa",
         "keyword:anställningsstöd",
         "all-keywords",
-        "committee:AU"
+        "committee:AU",
+        "score:tido-corpus-claude-v1-shard-20-of-20"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.85
     },
     {
       "dok_id": "HB01AU3",
@@ -44,9 +143,11 @@
         "keyword:anställningsstöd",
         "keyword:anställningskostnader",
         "all-keywords",
-        "committee:AU"
+        "committee:AU",
+        "score:tido-corpus-claude-v1-shard-3-of-20"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.9
     },
     {
       "dok_id": "HB0382",
@@ -57,8 +158,14 @@
       "titel": "Riksrevisionens rapport om kontrollen av subventionerade anställningar",
       "organ": "Arbetsmarknadsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HB0382.html",
-      "found_by": ["keyword:anställningsstöd", "keyword:lönesubvention", "all-keywords"],
-      "score": 3
+      "found_by": [
+        "keyword:anställningsstöd",
+        "keyword:lönesubvention",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-17-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.75
     },
     {
       "dok_id": "HA01AU9",
@@ -69,8 +176,14 @@
       "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
       "organ": "AU",
       "url": "https://data.riksdagen.se/dokument/HA01AU9.html",
-      "found_by": ["keyword:anställningskostnader", "all-keywords", "committee:AU"],
-      "score": 3
+      "found_by": [
+        "keyword:anställningskostnader",
+        "all-keywords",
+        "committee:AU",
+        "score:tido-corpus-claude-v1-shard-6-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.95
     },
     {
       "dok_id": "HD031",
@@ -82,7 +195,8 @@
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD031.html",
       "found_by": ["keyword:långtidsarbetslösa", "keyword:anställningskostnader"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.4
     },
     {
       "dok_id": "HDB329",
@@ -94,7 +208,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB329.html",
       "found_by": ["keyword:lönesubvention", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.3
     },
     {
       "dok_id": "HCB429",
@@ -106,7 +221,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HCB429.html",
       "found_by": ["keyword:lönesubvention", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.35
     },
     {
       "dok_id": "HCB316",
@@ -118,7 +234,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HCB316.html",
       "found_by": ["keyword:lönesubvention", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.2
     },
     {
       "dok_id": "HBB324",
@@ -130,7 +247,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HBB324.html",
       "found_by": ["keyword:lönesubvention", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.4
     },
     {
       "dok_id": "HBB37",
@@ -142,7 +260,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HBB37.html",
       "found_by": ["keyword:lönesubvention", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.2
     },
     {
       "dok_id": "HEB188",
@@ -154,7 +273,8 @@
       "organ": "A-dep",
       "url": "https://data.riksdagen.se/dokument/HEB188.html",
       "found_by": ["keyword:långtidsarbetslösa"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.5
     },
     {
       "dok_id": "HD03100",
@@ -165,8 +285,9 @@
       "titel": "2026 års ekonomiska vårproposition",
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03100.html",
-      "found_by": ["keyword:långtidsarbetslösa"],
-      "score": 1
+      "found_by": ["keyword:långtidsarbetslösa", "score:tido-corpus-claude-v1-shard-3-of-20"],
+      "score": 1,
+      "relevance": 0.8
     },
     {
       "dok_id": "HD03101",
@@ -178,7 +299,8 @@
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03101.html",
       "found_by": ["keyword:anställningsstöd"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.2
     },
     {
       "dok_id": "HD03201",
@@ -190,7 +312,8 @@
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03201.html",
       "found_by": ["keyword:långtidsarbetslösa"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.05
     },
     {
       "dok_id": "HD03175",
@@ -202,7 +325,151 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03175.html",
       "found_by": ["keyword:anställningsstöd"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
+    },
+    {
+      "dok_id": "HB01JuU31",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "JuU31",
+      "datum": "2024-05-31",
+      "titel": "Barriärer mot brott - en socialpreventiv strategi mot kriminella nätverk och annan brottslighet",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU31.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-3-of-20"],
+      "score": 1,
+      "relevance": 0.9
+    },
+    {
+      "dok_id": "HB0368",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "68",
+      "datum": "2024-03-14",
+      "titel": "Barriärer mot brott – en socialpreventiv strategi mot kriminella nätverk och annan brottslighet",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HB0368.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.9
+    },
+    {
+      "dok_id": "HC03100",
+      "doktyp": "prop",
+      "rm": "2024/25",
+      "beteckning": "100",
+      "datum": "2025-04-15",
+      "titel": "2025 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HC03100.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.55
+    },
+    {
+      "dok_id": "HD01FiU20",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "FiU20",
+      "datum": "2026-06-04",
+      "titel": "Riktlinjer för den ekonomiska politiken och budgetpolitiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/HD01FiU20.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-6-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HA03100",
+      "doktyp": "prop",
+      "rm": "2022/23",
+      "beteckning": "100",
+      "datum": "2023-04-17",
+      "titel": "2023 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HA03100.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.9
+    },
+    {
+      "dok_id": "HB01AU7",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "AU7",
+      "datum": "2024-05-08",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/HB01AU7.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.65
+    },
+    {
+      "dok_id": "HB01FiU20",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "FiU20",
+      "datum": "2024-06-13",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/HB01FiU20.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HB03100",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "100",
+      "datum": "2024-04-15",
+      "titel": "2024 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HB03100.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HB031",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "1",
+      "datum": "2023-09-20",
+      "titel": "Budgetpropositionen för 2024",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HB031.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-9-of-20"],
+      "score": 1,
+      "relevance": 0.7
+    },
+    {
+      "dok_id": "HA031d15",
+      "doktyp": "prop",
+      "rm": "2022/23",
+      "beteckning": "1",
+      "datum": "2022-11-08",
+      "titel": "Budgetpropositionen för 2023 - Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HA031d15.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-11-of-20"],
+      "score": 1,
+      "relevance": 0.55
+    },
+    {
+      "dok_id": "HD01FiU1",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "FiU1",
+      "datum": "2025-11-21",
+      "titel": "Statens budget 2026 - Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/HD01FiU1.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-17-of-20"],
+      "score": 1,
+      "relevance": 0.95
     }
   ]
 }

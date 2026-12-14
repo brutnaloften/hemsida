@@ -17,10 +17,18 @@
   "committee": "JuU",
   "keywords": ["kemisk kastrering", "villkorlig frigivning", "sexualbrott"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "reasoning": "Löftet gäller att kemisk kastrering blir ett villkor för villkorlig frigivning vid sexualbrott.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-10-29"
+      }
+    ],
+    "assessedBy": "ai"
   },
   "evidence": [
     {

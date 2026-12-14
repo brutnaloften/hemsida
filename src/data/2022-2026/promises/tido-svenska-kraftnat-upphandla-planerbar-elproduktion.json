@@ -26,10 +26,34 @@
     "regleringsbrev"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lades fram i april 2025. Den behandlar Svenska kraftnäts systemansvar och elsystemets driftsäkerhet, en strategisk reserv och stöd till fossilfri flexibilitet. Dokumentet visar utredningens förslag, inget beslut, och täcker bara en del av löftet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lades fram i april 2025. Den behandlar Svenska kraftnäts systemansvar och elsystemets driftsäkerhet, en strategisk reserv och stöd till fossilfri flexibilitet. Dokumentet visar utredningens förslag, inget beslut, och täcker bara en del av löftet.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HDB347",
+      "designation": "SOU 2025:47",
+      "title": "Spänning i tillvaron",
+      "date": "2025-04-25",
+      "url": "https://data.riksdagen.se/dokument/HDB347.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

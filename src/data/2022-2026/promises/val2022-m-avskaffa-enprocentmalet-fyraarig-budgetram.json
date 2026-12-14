@@ -17,10 +17,18 @@
   "committee": "UU",
   "keywords": ["enprocentmålet", "biståndsram", "budgetram", "bistånd", "resultatfokus"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen godkände i december 2024 en flerårig biståndsram som inte är knuten till BNI, och enprocentsmålet används därmed inte längre. Beslutet gäller anslagen i budgeten och är inte en lag, och löftet gällde dessutom en fyraårig budgetram. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen godkände i december 2024 en flerårig biståndsram som inte är knuten till BNI, och enprocentsmålet används därmed inte längre. Beslutet gäller anslagen i budgeten och är inte en lag, och löftet gällde dessutom en fyraårig budgetram. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +38,16 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01UU2",
+      "designation": "Bet. 2024/25:UU2",
+      "title": "Utgiftsområde 7 Internationellt bistånd",
+      "date": "2024-12-10",
+      "url": "https://data.riksdagen.se/dokument/HC01UU2.html",
+      "relevance": "partial",
+      "note": "Utskottet godkänner en flerårig biståndsram som inte är knuten till BNI, vilket innebär att enprocentsmålet inte längre används."
     }
   ]
 }

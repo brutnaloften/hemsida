@@ -17,10 +17,18 @@
   "committee": "NU",
   "keywords": ["biodrivmedel", "tillverkning", "drivmedel", "omställning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet är att tillverkningen av biodrivmedel ska främjas genom satsningar. Anslagsnamnen i ESV:s budgetdata motsvarar andra ändamål än tillverkning av biodrivmedel, så inget enskilt anslag utgör en jämförelse för löftet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet är: Tillverkningen av biodrivmedel ska främjas genom satsningar. Anslagsnamnen i ESV:s budgetdata motsvarar inte det ändamålet, så inget anslag att jämföra utfallet för kan pekas ut. Utan en sådan jämförelse kan löftet inte bedömas och lämnas obedömt.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01MJU17",
+      "designation": "Bet. 2024/25:MJU17",
+      "title": "Nya regler för datacenter och hållbara bränslen samt en ny reduktionsplikt",
+      "date": "2025-05-15",
+      "url": "https://data.riksdagen.se/dokument/HC01MJU17.html",
+      "relevance": "partial",
       "note": null
     }
   ]

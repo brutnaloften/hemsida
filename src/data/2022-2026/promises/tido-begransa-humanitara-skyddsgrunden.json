@@ -26,10 +26,60 @@
     "utlänningslagen"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i september 2023 fram en proposition som begränsar uppehållstillstånd av humanitära skäl. Bestämmelsen om särskilt ömmande omständigheter tas bort, och barn får i stället uppehållstillstånd vid synnerligen ömmande omständigheter. Det är samma ändring som riksdagens socialförsäkringsutskott föreslog 2021. Riksdagen biföll propositionen i oktober 2023, och lagändringen trädde i kraft den 1 december 2023.",
+    "date": "2026-11-23",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i september 2023 fram en proposition som begränsar möjligheterna till uppehållstillstånd av humanitära skäl. Den gällde också skärpta villkor för anhöriginvandring. Riksdagen biföll förslaget i oktober 2023. En lag om ändring i utlänningslagen trädde i kraft den 1 december 2023. Dokumenten täcker hela löftet.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i september 2023 fram en proposition som begränsar uppehållstillstånd av humanitära skäl, och riksdagen biföll den i oktober 2023. Ändringen i utlänningslagen trädde i kraft den 1 december 2023. Lagen täcker en del av löftet.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HB0318",
+      "designation": "Prop. 2023/24:18",
+      "title": "Vissa skärpta villkor för anhöriginvandring och begränsade möjligheter till uppehållstillstånd av humanitära skäl",
+      "date": "2023-09-26",
+      "url": "https://data.riksdagen.se/dokument/HB0318.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SfU5",
+      "designation": "Bet. 2023/24:SfU5",
+      "title": "Vissa skärpta villkor för anhöriginvandring och begränsade möjligheter till uppehållstillstånd av humanitära skäl",
+      "date": "2023-10-30",
+      "url": "https://data.riksdagen.se/dokument/HB01SfU5.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-652",
+      "designation": "SFS 2023:652",
+      "title": "Lag (2023:652) om ändring i utlänningslagen (2005:716)",
+      "date": "2023-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023652.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

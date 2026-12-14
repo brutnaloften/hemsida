@@ -17,10 +17,29 @@
   "committee": "SoU",
   "keywords": ["hjälpmedel", "högkostnadsskydd"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att hjälpmedel ska ingå i högkostnadsskyddet. Regeringen föreslog i mars 2025 ett uppdaterat högkostnadsskydd för läkemedel. Förslaget gäller läkemedel, medan löftet gäller hjälpmedel.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i mars 2025 ett uppdaterat högkostnadsskydd för läkemedel. Förslaget gäller läkemedel, medan löftet gäller hjälpmedel, och därför kan det inte ligga till grund för en bedömning.",
+        "date": "2026-11-24"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HC03144",
+      "designation": "Prop. 2024/25:144",
+      "title": "Uppdaterat högkostnadsskydd för läkemedel",
+      "date": "2025-03-17",
+      "url": "https://data.riksdagen.se/dokument/HC03144.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

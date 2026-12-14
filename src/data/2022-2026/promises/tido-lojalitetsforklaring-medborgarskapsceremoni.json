@@ -25,10 +25,44 @@
     "medborgarskap"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte en utredning genom ett direktiv den 7 september 2023. Den fick i uppdrag att ta ställning till ett obligatoriskt ceremoniellt inslag som slutpunkt för att bli medborgare, till exempel ett medborgarskapssamtal eller en lojalitetsförklaring. En statlig utredning lämnade den 14 januari 2025 ett betänkande om samma ämne. Betänkandet motverkar löftet: utredningen anser att inget sådant ska krävas och att ceremonier inte ska ha lojalitetsförklaring, ed eller medborgarskapssamtal.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i september 2023 en utredning i uppdrag att pröva ett obligatoriskt avslutande moment för medborgarskap, till exempel lojalitetsförklaring eller medborgarskapssamtal. Utredningen lämnade i januari 2025 sitt betänkande. Det motverkar löftet genom att föreslå att inget sådant krav ska införas och att ceremonier inte ska innehålla lojalitetsförklaring, ed eller samtal.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1129",
+      "designation": "Dir. 2023:129",
+      "title": "Skärpta krav för att förvärva svenskt medborgarskap",
+      "date": "2023-09-07",
+      "url": "https://data.riksdagen.se/dokument/HBB1129.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB31",
+      "designation": "SOU 2025:1",
+      "title": "Skärpta krav för svenskt medborgarskap",
+      "date": "2025-01-14",
+      "url": "https://data.riksdagen.se/dokument/HDB31.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

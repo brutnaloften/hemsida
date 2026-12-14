@@ -17,10 +17,40 @@
   "committee": "TU",
   "keywords": ["laddplatser", "elbilar", "laddinfrastruktur", "parkering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gavs av ett oppositionsparti och gäller ett utfall i samhället som partiet inte styrde. En motion från C-ledamöter (Mot. 2024/25:2954, Muharrem Demirok) föreslår att laddinfrastrukturen byggs ut med incitament för hemmet, bostadsrättsföreningar, arbetsplatser, parkeringsplatser och vägar.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      },
+      {
+        "value": "not_assessable",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gavs av ett oppositionsparti. Officiell statistik mäter vad regeringen och riksdagen har åstadkommit, inte vad partiet utlovade, och kan därför inte användas för att bedöma partiet. Partiet har inte själv gjort något som går att pröva mot löftet, till exempel lagt en egen motion om det. Löftet är därför inte bedömbart.",
+        "date": "2026-11-25"
+      },
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gavs av ett oppositionsparti och gäller ett utfall i samhället som partiet inte styrde. Statistik kan inte visa att partiet uppfyllde det, och bedömningen vilar på partiets egna handlingar. En motion från C-ledamöter (Mot. 2024/25:2954, Muharrem Demirok) föreslår att laddinfrastrukturen byggs ut med incitament för hemmet, bostadsrättsföreningar, arbetsplatser, parkeringsplatser och vägar.",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HA01NU3",
+      "designation": "Bet. 2022/23:NU3",
+      "title": "Utgiftsområde 21 Energi",
+      "date": "2022-12-13",
+      "url": "https://data.riksdagen.se/dokument/HA01NU3.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

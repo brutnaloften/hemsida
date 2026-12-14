@@ -17,17 +17,25 @@
   "committee": "SoU",
   "keywords": ["föräldrastöd", "föräldrastödsprogram", "familj", "barn"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Överenskommelsen bygger ut föräldrastödsprogram med målet att de ska finnas i alla kommuner. Enligt utskottets betänkande om budgetens utgiftsområde 9 ökar anslaget 4:1 till Myndigheten för familjerätt och föräldraskapsstöd med 5 mn kr för 2025, som en tidsbegränsad insats 2025–2028. Summan är liten och tillfällig, och anslagsuppgifterna visar pengar medan antalet kommuner med föräldrastödsprogram är ett annat mått.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Överenskommelsen bygger ut föräldrastödsprogram med målet att de ska finnas i alla kommuner. Enligt utskottets betänkande om budgetens utgiftsområde 9 ökar anslaget 4:1 till Myndigheten för familjerätt och föräldraskapsstöd med 5 mn kr för 2025, som en tidsbegränsad insats 2025–2028. Summan är liten och tillfällig, och antalet kommuner med föräldrastödsprogram framgår av ingen anslagsuppgift. Löftet lämnas obedömt.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
       "kind": "agreement",
       "source": "tidoavtalet",
       "date": "2022-10-14",
-      "promises": ["tido-foraldrastodsprogram-alla-kommuner-fritidskort"],
+      "promises": ["tido-foraldrastod-alla-kommuner"],
       "outcome": "included",
       "note": "Avtalet bygger ut föräldrastödsprogram med målet att det ska finnas i alla kommuner."
     }

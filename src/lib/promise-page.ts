@@ -2,25 +2,34 @@
  * Pure helpers for the promise page: the "Vad har hänt?" timeline steps, the sidebar links and the
  * vote table. No Astro or React imports so they can be unit-tested with fixtures.
  */
+import { partyRole } from './terms';
+import type { Term } from '@/schema/term';
 import {
   PARTIES,
+  ROLES,
   agreementName,
   isRiksdagEvidence,
   type AgreementEvidence,
   type BudgetEvidence,
+  type StatisticEvidence,
   type Evidence,
   type PromiseRecord,
   type RiksdagEvidence,
   type Source,
   type VoteValue,
 } from '@/schema/promise';
+import { REPO_URL, SUBMISSION_TYPE_OPTIONS, submissionUrl } from '@/lib/repo';
 
-/** Riksdag pipeline stages in order. `sou` and `ds` share one stage; `mot` sits outside it. */
+/**
+ * Riksdag pipeline stages in order. `sou` and `ds` share one stage, a `skr` (regeringsskrivelse,
+ * the government's own paper to the Riksdag) sits in the `prop` stage; `mot` sits outside it.
+ */
 export const PIPELINE_STAGES = ['dir', 'utredning', 'prop', 'bet', 'sfs'] as const;
 export type PipelineStage = (typeof PIPELINE_STAGES)[number];
 
 export function stageOf(kind: RiksdagEvidence['kind']): PipelineStage | 'mot' {
   if (kind === 'sou' || kind === 'ds') return 'utredning';
+  if (kind === 'skr') return 'prop';
   return kind;
 }
 
@@ -45,6 +54,7 @@ export type TimelineStep =
   | { type: 'agreement'; evidence: AgreementEvidence }
   | { type: 'document'; stage: PipelineStage | 'mot'; evidence: RiksdagEvidence }
   | { type: 'budget'; evidence: BudgetEvidence }
+  | { type: 'statistic'; evidence: StatisticEvidence }
   | { type: 'missing'; stage: PipelineStage; label: string };
 
 function promiseLabel(source: Source | undefined): string {
@@ -82,7 +92,9 @@ export function buildTimelineSteps(
   const docs = promise.evidence.filter(isRiksdagEvidence).sort(byDate);
   for (const stage of PIPELINE_STAGES) {
     const inStage = docs.filter((d) => stageOf(d.kind) === stage);
-    if (inStage.length === 0) steps.push({ type: 'missing', stage, label: MISSING_LABELS[stage] });
+    // A document that works against the promise is shown but does not fill the stage.
+    if (inStage.every((d) => d.relevance === 'contradicts'))
+      steps.push({ type: 'missing', stage, label: MISSING_LABELS[stage] });
     for (const evidence of inStage) steps.push({ type: 'document', stage, evidence });
   }
 
@@ -99,25 +111,34 @@ export function buildTimelineSteps(
         date: evidence.date,
         step: { type: 'budget', evidence } as TimelineStep,
       })),
+    ...promise.evidence
+      .filter((e): e is StatisticEvidence => e.kind === 'statistic')
+      .map((evidence) => ({
+        date: evidence.date,
+        step: { type: 'statistic', evidence } as TimelineStep,
+      })),
   ].sort(byDate);
   for (const t of tail) steps.push(t.step);
   return steps;
 }
 
-const REPO = 'https://github.com/brutnaloften/hemsida';
-
-/** Prefilled GitHub issue for "Föreslå en källa". */
+/** The submission form, prefilled for "Föreslå en källa" (new evidence on this promise). */
 export function suggestSourceUrl(promise: Pick<PromiseRecord, 'id' | 'title'>): string {
-  const params = new URLSearchParams({
-    title: `Källa till löftet: ${promise.title}`,
-    body: `Löfte: ${promise.id}\n\nLänk till dokument (riksdagen.se eller data.riksdagen.se):\n\nVarför hör det till löftet:\n`,
+  return submissionUrl({
+    submission_type: SUBMISSION_TYPE_OPTIONS.evidence,
+    promise: promise.id,
+    title: `Inskick: belägg för ${promise.title}`,
   });
-  return `${REPO}/issues/new?${params.toString()}`;
+}
+
+/** The submission form, prefilled for "Föreslå ett löfte". */
+export function suggestPromiseUrl(): string {
+  return submissionUrl({ submission_type: SUBMISSION_TYPE_OPTIONS.promise });
 }
 
 /** GitHub history of the promise file: every assessment change is a commit there. */
 export function historyUrl(term: string | undefined, id: string): string | undefined {
-  return term ? `${REPO}/commits/main/src/data/${term}/promises/${id}.json` : undefined;
+  return term ? `${REPO_URL}/commits/main/src/data/${term}/promises/${id}.json` : undefined;
 }
 
 interface Linkable {
@@ -157,14 +178,42 @@ export const VOTE_LABELS: Record<VoteValue, string> = {
   absent: 'Frånvarande',
 };
 
-/** Vote rows in fixed party order; parties without a recorded vote are left out. */
-export function voteRows(votes: Partial<Record<(typeof PARTIES)[number], VoteValue>>): {
+/** Text symbol per vote so colour is never the only signal. */
+export const VOTE_SYMBOLS: Record<VoteValue, string> = {
+  yes: '✓',
+  no: '✗',
+  abstain: '–',
+  absent: '○',
+};
+
+/** Swedish count line over the recorded votes, e.g. "Ja: 4 partier, Nej: 3 partier"; empty when none. */
+export function voteSummary(votes: Partial<Record<(typeof PARTIES)[number], VoteValue>>): string {
+  const rows = voteRows(votes);
+  return (['yes', 'no', 'abstain', 'absent'] as const)
+    .map((v) => ({ v, n: rows.filter((r) => r.vote === v).length }))
+    .filter(({ n }) => n > 0)
+    .map(({ v, n }) => `${VOTE_LABELS[v]}: ${n} ${n === 1 ? 'parti' : 'partier'}`)
+    .join(', ');
+}
+
+/**
+ * Vote rows in fixed party order; parties without a recorded vote are left out. `role` is the
+ * party's role in the term record (not the promise's own `roles`, which only cover its parties);
+ * undefined while the term's roles are pending.
+ */
+export function voteRows(
+  votes: Partial<Record<(typeof PARTIES)[number], VoteValue>>,
+  term?: Pick<Term, 'roles'>,
+): {
   party: (typeof PARTIES)[number];
   vote: VoteValue;
   label: string;
+  role: (typeof ROLES)[number] | undefined;
 }[] {
   return PARTIES.flatMap((party) => {
     const vote = votes[party];
-    return vote ? [{ party, vote, label: VOTE_LABELS[vote] }] : [];
+    return vote
+      ? [{ party, vote, label: VOTE_LABELS[vote], role: term ? partyRole(term, party) : undefined }]
+      : [];
   });
 }

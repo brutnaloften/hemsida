@@ -20,10 +20,58 @@
   "committee": "JuU",
   "keywords": ["obligatorisk häktning", "häktning", "rättegångsbalken", "fängelse"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att föreslå att häktning ska bli huvudregel vid allvarliga brott i fler fall. Utredningen föreslog i juni 2025 att regeln skulle gälla fler brott. Riksdagen beslutade i juni 2026 att utvidga den till fler brott samt till försök och förberedelse till brott med minst fyra års fängelse. Dokumenten täcker bara en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1115",
+      "designation": "Dir. 2023:115",
+      "title": "En översyn av straffskalorna samt ett reformerat och mer rättvist påföljdssystem",
+      "date": "2023-07-20",
+      "url": "https://data.riksdagen.se/dokument/HBB1115.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB366",
+      "designation": "SOU 2025:66",
+      "title": "En straffreform",
+      "date": "2025-06-09",
+      "url": "https://data.riksdagen.se/dokument/HDB366.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB366d4",
+      "designation": "SOU 2025:66",
+      "title": "En straffreform, del 4",
+      "date": "2025-06-09",
+      "url": "https://data.riksdagen.se/dokument/HDB366d4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU42",
+      "designation": "Bet. 2025/26:JuU42",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

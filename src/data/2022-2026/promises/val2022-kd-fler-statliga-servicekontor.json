@@ -12,15 +12,28 @@
   "roles": {
     "KD": "government"
   },
-  "type": "other_action",
+  "type": "budget",
   "area": "Omsorg och socialtjänst",
   "committee": "FiU",
   "keywords": ["servicekontor", "samhällsservice", "landsbygd", "myndigheter"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Statens servicecenter driver servicekontoren (anslaget 1:15). Antalet kontor växte från 130 vid utgången av 2022 till 138 vid utgången av 2023. I budgeten för 2024 skrev regeringen att den för närvarande inte går vidare med förfrågningar om nya servicekontor på specifika orter (betänkande 2023/24:FiU2). I budgeten för 2025 minskade regeringen anslaget med 50 mn kr och avser minska det med 100 mn kr 2026 och 150 mn kr 2027 (betänkande 2024/25:FiU2). Betänkande 2025/26:FiU2 nämner avvecklingen av servicekontor; myndigheten bedömde preliminärt att 35 kontor behöver avvecklas 2025–2027.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-10-29"
+      },
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Statens servicecenter driver servicekontoren (anslaget 1:15). Antalet kontor växte från 130 vid utgången av 2022 till 138 vid utgången av 2023. I budgeten för 2024 skrev regeringen att den för närvarande inte går vidare med förfrågningar om nya servicekontor på specifika orter (betänkande 2023/24:FiU2). I budgeten för 2025 minskade regeringen anslaget med 50 mn kr och avser minska det med 100 mn kr 2026 och 150 mn kr 2027 (betänkande 2024/25:FiU2). Betänkande 2025/26:FiU2 nämner avvecklingen av servicekontor; myndigheten bedömde preliminärt att 35 kontor behöver avvecklas 2025–2027.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +43,36 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01FiU2",
+      "designation": "Bet. 2023/24:FiU2",
+      "title": "Utgiftsområde 2 Samhällsekonomi och finansförvaltning",
+      "date": "2023-12-14",
+      "url": "https://data.riksdagen.se/dokument/HB01FiU2.html",
+      "relevance": "contradicts",
+      "note": "130 servicekontor vid utgången av 2022, varav elva öppnades det året. Regeringen bedömer att verksamheten vid servicekontoren behöver stabiliseras och har därför för närvarande inte för avsikt att gå vidare med förfrågningar om nya servicekontor på specifika orter."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01FiU2",
+      "designation": "Bet. 2024/25:FiU2",
+      "title": "Utgiftsområde 2 Samhällsekonomi och finansförvaltning",
+      "date": "2024-12-13",
+      "url": "https://data.riksdagen.se/dokument/HC01FiU2.html",
+      "relevance": "contradicts",
+      "note": "138 servicekontor vid utgången av 2023. Anslaget 1:15 minskas med 50 mn kr 2025 (planerat 100 mn kr 2026 och 150 mn kr 2027) så att Statens servicecenter i högre grad själv bestämmer var kontoren ska finnas."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01FiU2",
+      "designation": "Bet. 2025/26:FiU2",
+      "title": "Utgiftsområde 2 Samhällsekonomi och finansförvaltning",
+      "date": "2025-12-11",
+      "url": "https://data.riksdagen.se/dokument/HD01FiU2.html",
+      "relevance": "contradicts",
+      "note": "Statens servicecenter bedömde i januari 2025 preliminärt att besparingen innebär att 35 servicekontor behöver avvecklas under 2025-2027."
     }
   ]
 }

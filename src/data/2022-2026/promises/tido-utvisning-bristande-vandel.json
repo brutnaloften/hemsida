@@ -26,10 +26,38 @@
     "kriminell klan"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i april 2025 fram förslag om att återinföra ett vandelskrav i utlänningslagen, med vidare grunder för att neka eller återkalla uppehållstillstånd och för avvisning. Riksdagen biföll i juni 2026 ett betänkande om skärpta vandelskrav för uppehållstillstånd. Båda dokumenten täcker bara en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HDB333",
+      "designation": "SOU 2025:33",
+      "title": "Skärpta och tydligare krav på vandel för uppehållstillstånd",
+      "date": "2025-04-01",
+      "url": "https://data.riksdagen.se/dokument/HDB333.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU36",
+      "designation": "Bet. 2025/26:SfU36",
+      "title": "Skärpta och tydligare krav på vandel för uppehållstillstånd",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU36.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

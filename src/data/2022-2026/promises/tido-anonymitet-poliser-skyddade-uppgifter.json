@@ -26,10 +26,124 @@
     "hot och våld"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i april 2024 om regler som låter Polismyndighetens anställda som arbetar mot grov organiserad brottslighet använda en annan uppgift än sitt namn i beslut och handlingar, med sekretess för uppgiften. Reglerna trädde i kraft 30 april 2024 och är tidsbegränsade till 30 april 2029. Från 2 juli 2025 finns även en regel i förvaltningslagen som gör det möjligt att utelämna beslutsfattarens namn i underrättelser om beslut, och starkare sekretess för polisstudenter och för uppgifter i personaladministrativ verksamhet. Lagarna täcker en del av löftet.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2023 en utredning i uppdrag att föreslå minskad exponering av offentliganställdas namn och starkare skydd för uppgifter om dem och anhöriga. Riksdagen beslutade i april 2024 att vissa polisanställda kan få en annan beteckning än namn, och i maj 2025 om ett starkare skydd för offentliganställda. Skyddade uppgifter för poliser och deras familjer nämns inte i dokumenten.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB116",
+      "designation": "Dir. 2023:16",
+      "title": "Tilläggsdirektiv till Utredningen om åtgärder för att minska offentliganställdas utsatthet (Ju 2022:02)",
+      "date": "2023-02-02",
+      "url": "https://data.riksdagen.se/dokument/HBB116.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB31",
+      "designation": "SOU 2024:1",
+      "title": "Ett starkare skydd för offentliganställda  mot våld, hot och trakasserier",
+      "date": "2024-01-12",
+      "url": "https://data.riksdagen.se/dokument/HCB31.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB03102",
+      "designation": "Prop. 2023/24:102",
+      "title": "Stärkt skydd för vissa polisanställda",
+      "date": "2024-03-19",
+      "url": "https://data.riksdagen.se/dokument/HB03102.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01JuU28",
+      "designation": "Bet. 2023/24:JuU28",
+      "title": "Stärkt skydd för vissa polisanställda",
+      "date": "2024-04-23",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU28.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-223",
+      "designation": "SFS 2024:223",
+      "title": "Lag (2024:223) om ändring i polislagen (1984:387)",
+      "date": "2024-04-30",
+      "url": "https://svenskforfattningssamling.se/doc/2024223.html",
+      "relevance": "partial",
+      "note": "Lagen omfattar bara polisanställda, inte beslutsfattare vid andra myndigheter eller andra utsatta yrkeskategorier, och ger inga skyddade uppgifter (t.ex. folkbokföring) för familjen; sekretessen ligger i en annan lag och möjligheten är tidsbegränsad och villkorad."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-225",
+      "designation": "SFS 2024:225",
+      "title": "Lag (2024:225) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "date": "2024-04-30",
+      "url": "https://svenskforfattningssamling.se/doc/2024225.html",
+      "relevance": "partial",
+      "note": "Lagen omfattar bara anställda vid Polismyndigheten, inte beslutsfattare vid andra myndigheter eller andra utsatta yrkeskategorier, och ger inga skyddade uppgifter för familjen."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03141",
+      "designation": "Prop. 2024/25:141",
+      "title": "Ett starkare skydd för offentliganställda mot våld, hot och trakasserier m.m.",
+      "date": "2025-03-18",
+      "url": "https://data.riksdagen.se/dokument/HC03141.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU29",
+      "designation": "Bet. 2024/25:JuU29",
+      "title": "Ett starkare skydd för offentliganställda mot våld, hot och trakasserier m.m.",
+      "date": "2025-05-14",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU29.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-581",
+      "designation": "SFS 2025:581",
+      "title": "Lag (2025:581) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "date": "2025-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/2025581.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller ingen ökad anonymisering av beslutsfattare i Polis och andra myndigheter i offentliga handlingar, och inga skyddade uppgifter för poliser och andra utsatta yrkeskategorier samt deras familjer i allmänhet."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-582",
+      "designation": "SFS 2025:582",
+      "title": "Lag (2025:582) om ändring i förvaltningslagen (2017:900)",
+      "date": "2025-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/2025582.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte anonymisering av uppgifter i offentliga handlingar i övrigt eller skyddade uppgifter för poliser och andra utsatta yrkeskategorier och deras familjer."
+    }
+  ]
 }

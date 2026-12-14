@@ -22,10 +22,17 @@
     "europeiska åklagarmyndigheten"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2024 fram ett förslag om att Sverige ska delta i Europeiska åklagarmyndigheten, och riksdagen beslutade i maj 2024 att godkänna det och de följdändringar som hör till. Beslutet gäller deltagandet i EU:s gemensamma åklagarmyndighet, en del av EU:s brottsbekämpning. Löftet om att delta fullt ut i brottsbekämpningen är bredare.",
+    "date": "2026-11-15",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,26 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB0387",
+      "designation": "Prop. 2023/24:87",
+      "title": "Sveriges deltagande i Europeiska åklagarmyndigheten",
+      "date": "2024-03-12",
+      "url": "https://data.riksdagen.se/dokument/HB0387.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01JuU27",
+      "designation": "Bet. 2023/24:JuU27",
+      "title": "Sveriges deltagande i Europeiska åklagarmyndigheten",
+      "date": "2024-05-23",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU27.html",
+      "relevance": "full",
       "note": null
     }
   ]

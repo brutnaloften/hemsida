@@ -17,10 +17,39 @@
   "committee": "MJU",
   "keywords": ["fossilfri", "nettonollutsläpp", "2045", "klimatmål"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-01",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gavs av ett oppositionsparti och gäller ett utfall i samhället som partiet inte styrde. En motion från S- och C-ledamöter (Mot. 2023/24:2853, Fredrik Olovsson) behandlar energipolitikens inriktning, säger att Sverige kan bli världens första fossilfria välfärdsland, kräver mer fossilfri el och föreslår att regeringen återkommer med nya bedömningar och förslag.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gavs av ett oppositionsparti och gäller ett utfall i samhället som partiet inte styrde. Statistik kan inte visa att partiet uppfyllde det, och bedömningen vilar på partiets egna handlingar. En motion från S- och C-ledamöter (Mot. 2023/24:2853, Fredrik Olovsson) behandlar energipolitikens inriktning, säger att Sverige kan bli världens första fossilfria välfärdsland, kräver mer fossilfri el och föreslår att regeringen återkommer med nya bedömningar och förslag.",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HB01MJU15",
+      "designation": "Bet. 2023/24:MJU15",
+      "title": "Regeringens klimathandlingsplan – hela vägen till nettonoll",
+      "date": "2024-05-06",
+      "url": "https://data.riksdagen.se/dokument/HB01MJU15.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01NU14",
+      "designation": "Bet. 2023/24:NU14",
+      "title": "Energipolitikens långsiktiga inriktning",
+      "date": "2024-05-20",
+      "url": "https://data.riksdagen.se/dokument/HB01NU14.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

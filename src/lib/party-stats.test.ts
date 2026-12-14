@@ -3,8 +3,13 @@ import type { AgreementOutcome, Evidence } from '@/schema/promise';
 import {
   agreementOutcomeCounts,
   assessedCount,
+  isTermComplete,
+  outcomeBreakdownText,
+  verdictBarSegments,
   promisesForParty,
+  verdictAriaLabel,
   verdictCounts,
+  verdictSummaryText,
   type PartyPromise,
 } from '@/lib/party-stats';
 
@@ -20,11 +25,12 @@ const all = [
   p('b', ['L'], 'fulfilled', 'Skola'),
   p('c', ['L'], 'broken', 'Skola'),
   p('d', ['L'], 'not_assessable'),
+  p('e', ['L'], 'expired'),
 ];
 
 describe('party-stats', () => {
   it('counts joint promises for every party', () => {
-    expect(promisesForParty(all, 'L')).toHaveLength(4);
+    expect(promisesForParty(all, 'L')).toHaveLength(5);
     expect(promisesForParty(all, 'SD')).toHaveLength(1);
     expect(promisesForParty(all, 'S')).toHaveLength(0);
   });
@@ -36,6 +42,7 @@ describe('party-stats', () => {
     expect(c.broken).toBe(1);
     expect(c.in_progress).toBe(0);
     expect(c.not_assessable).toBe(1);
+    expect(c.expired).toBe(1);
     expect(assessedCount(all)).toBe(2);
   });
 });
@@ -80,5 +87,55 @@ describe('agreementOutcomeCounts', () => {
     expect(counts.weakened).toBe(1);
     expect(counts.included).toBe(0);
     expect(total).toBe(1);
+  });
+});
+
+describe('verdict count texts', () => {
+  const c = (o: Record<string, number>) =>
+    ({ ...verdictCounts([]), ...o }) as ReturnType<typeof verdictCounts>;
+  it('leads with the outcome and the expiry sentence when the term is complete', () => {
+    const counts = c({ expired: 3 });
+    expect(isTermComplete(counts)).toBe(true);
+    expect(verdictSummaryText(3, counts)).toBe(
+      'Alla 3 löften har granskats. 3 löpte ut utan avgörande bedömning när mandatperioden tog slut.',
+    );
+    expect(verdictAriaLabel(3, counts)).toBe('Alla 3 löften granskade: 3 löpte ut');
+  });
+  it('lists outcomes in bar order for a complete term', () => {
+    const counts = c({ fulfilled: 2, in_progress: 1, broken: 1, expired: 4 });
+    expect(verdictSummaryText(8, counts)).toBe(
+      'Alla 8 löften har granskats: 2 uppfyllda, 1 pågår, 1 brutet. 4 löpte ut utan avgörande bedömning när mandatperioden tog slut.',
+    );
+  });
+  it('keeps the unjudged framing when unassessed promises remain', () => {
+    const counts = c({ unassessed: 2 });
+    expect(isTermComplete(counts)).toBe(false);
+    expect(verdictSummaryText(2, counts)).toContain('2 löften är ännu inte bedömda');
+    expect(verdictSummaryText(2, counts)).not.toContain('Alla');
+    expect(verdictAriaLabel(2, counts)).toBe('2 löften: 2 inte bedömda');
+  });
+  it('mentions not assessable promises in summary and aria label', () => {
+    const counts = c({ fulfilled: 1, not_assessable: 2 });
+    expect(verdictAriaLabel(3, counts)).toBe('Alla 3 löften granskade: 1 uppfyllt, 2 ej bedömbara');
+    expect(verdictSummaryText(3, counts)).toBe(
+      'Alla 3 löften har granskats: 1 uppfyllt, 2 ej bedömbara.',
+    );
+  });
+  it('uses singular and thousands separators', () => {
+    expect(outcomeBreakdownText(c({ fulfilled: 1, broken: 1, expired: 1 }))).toBe(
+      '1 uppfyllt, 1 brutet, 1 löpte ut',
+    );
+    expect(outcomeBreakdownText(c({ expired: 1234 }))).toBe(
+      `${(1234).toLocaleString('sv-SE')} löpte ut`,
+    );
+  });
+  it('an empty set is not complete', () => {
+    expect(isTermComplete(c({}))).toBe(false);
+  });
+  it('leaves zero-count segments out of the bar', () => {
+    expect(verdictBarSegments(c({ expired: 2, fulfilled: 1 }))).toEqual([
+      { verdict: 'fulfilled', n: 1 },
+      { verdict: 'expired', n: 2 },
+    ]);
   });
 });

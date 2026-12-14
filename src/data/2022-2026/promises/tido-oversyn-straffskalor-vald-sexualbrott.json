@@ -20,10 +20,133 @@
   "committee": "JuU",
   "keywords": ["straffskalor", "straffmätning", "sexualbrott", "våldsbrott", "livstid"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i juni 2025 en bred översyn av straffskalor och straffmätning. Regeringen föreslog i april 2026 skärpta straffskalor och livstid för upprepade grova våld- och sexualbrott, och riksdagen beslutade om det i juni 2026. Ändringar i brottsbalken och fyra straffrättsliga lagar trädde i kraft 1 augusti 2026 och täcker skärpta straffskalor, en del av löftet. Riksdagen beslutade i augusti 2026 om ett nytt påföljdssystem, som hör till översynen av påföljder och straffmätning.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HDB366",
+      "designation": "SOU 2025:66",
+      "title": "En straffreform",
+      "date": "2025-06-09",
+      "url": "https://data.riksdagen.se/dokument/HDB366.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03218",
+      "designation": "Prop. 2025/26:218",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-04-09",
+      "url": "https://data.riksdagen.se/dokument/HD03218.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU42",
+      "designation": "Bet. 2025/26:JuU42",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "abstain",
+        "M": "yes",
+        "MP": "no",
+        "L": "yes",
+        "KD": "yes",
+        "V": "yes"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "3915e3f4-b02a-4dd8-9995-04712821f513"
+      }
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03297",
+      "designation": "Prop. 2025/26:297",
+      "title": "Ett nytt straffrättsligt påföljdssystem",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03297.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1318",
+      "designation": "SFS 2026:1318",
+      "title": "Lag (2026:1318) om ändring i brottsbalken",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261318.html",
+      "relevance": "partial",
+      "note": "Texten visar inte tydligt skärpning för angrepp mot poliser eller brott mot rättsstatens fundament, och det är oklart hur långt skärpningen av sexualbrotten går; översynen av påföljdssystemet visas inte heller."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1320",
+      "designation": "SFS 2026:1320",
+      "title": "Lag (2026:1320) om ändring i skattebrottslagen (1971:69)",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261320.html",
+      "relevance": "partial",
+      "note": "Skärpningarna för våldsbrott, sexualbrott (livstid), angrepp mot poliser och brott mot rättsstatens fundament samt översynen av påföljder och straffmätning ingår inte i denna lag."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1321",
+      "designation": "SFS 2026:1321",
+      "title": "Lag (2026:1321) om ändring i lagen (2000:1225) om straff för smuggling",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261321.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte straffen för våldsbrott, sexualbrott (livstid för de grövsta), angrepp mot poliser eller brott mot rättsstatens fundament, och inte någon översyn av påföljder eller straffmätningssystemet."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1323",
+      "designation": "SFS 2026:1323",
+      "title": "Lag (2026:1323) om ändring i lagen (2014:307) om straff för penningtvättsbrott",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261323.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte våldsbrott, sexualbrott, livstid för de grövsta, angrepp mot poliser eller brott mot rättsstatens fundament, och inte någon översyn av påföljder eller straffmätningssystemet."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1324",
+      "designation": "SFS 2026:1324",
+      "title": "Lag (2026:1324) om ändring i lagen (2016:1307) om straff för marknadsmissbruk på värdepappersmarknaden",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261324.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte våldsbrott, sexualbrott, angrepp mot poliser eller livstid för de grövsta brotten, och inte översynen av påföljder eller straffmätningssystemet."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU48",
+      "designation": "Bet. 2025/26:JuU48",
+      "title": "Ett nytt straffrättsligt påföljdssystem",
+      "date": "2026-08-12",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU48.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

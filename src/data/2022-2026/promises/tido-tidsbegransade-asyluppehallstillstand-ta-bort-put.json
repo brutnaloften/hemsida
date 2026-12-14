@@ -26,10 +26,89 @@
     "asyl"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Utredningar presenterade i april och september 2025 förslag om att ta bort permanenta uppehållstillstånd. Regeringen lade i april 2026 fram en proposition, och riksdagen biföll den i juni 2026. En lag om ändring i utlänningslagen trädde i kraft den 12 juli 2026. Lagen täcker en del av löftet: att permanenta uppehållstillstånd utmönstras.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i april 2025 att permanent uppehållstillstånd tas bort för flyktingar och andra skyddsgrupper. I september 2025 kom ett förslag om att ersätta redan beviljade permanenta tillstånd med tidsbegränsade. Regeringen lade fram en proposition i april 2026 och riksdagen biföll den i juni 2026. Ett nytt system utifrån skyddsstatus nämns inte i dokumenten.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HDB331",
+      "designation": "SOU 2025:31",
+      "title": "Utmönstring av permanent uppehållstillstånd och vissa anpassningar till miniminivån enligt EU:s migrations- och asylpakt",
+      "date": "2025-04-09",
+      "url": "https://data.riksdagen.se/dokument/HDB331.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB399",
+      "designation": "SOU 2025:99",
+      "title": "Ändring av permanent uppehållstillstånd för vissa utlänningar",
+      "date": "2025-09-26",
+      "url": "https://data.riksdagen.se/dokument/HDB399.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03262",
+      "designation": "Prop. 2025/26:262",
+      "title": "Utmönstring av permanent uppehållstillstånd och anpassning av svensk rätt till EU:s migrations- och asylpakt",
+      "date": "2026-04-30",
+      "url": "https://data.riksdagen.se/dokument/HD03262.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU30",
+      "designation": "Bet. 2025/26:SfU30",
+      "title": "Utmönstring av permanent uppehållstillstånd och anpassning av svensk rätt till EU:s migrations- och asylpakt",
+      "date": "2026-06-04",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU30.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "no",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Utmönstring av permanent uppehållstillstånd och anpassning av svensk rätt till EU:s migrations- och asylpakt",
+        "votering_id": "c536a86a-5c0e-4012-b544-eccf4921ba5a"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1142",
+      "designation": "SFS 2026:1142",
+      "title": "Lag (2026:1142) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-07-12",
+      "url": "https://svenskforfattningssamling.se/doc/20261142.html",
+      "relevance": "partial",
+      "note": "Texten visar inte att ett nytt system utgår från skyddsstatus eller att alla asylrelaterade tillstånd uttryckligen blir tidsbegränsade. Utmönstringen gäller bara \"vissa\" grupper, och den skedde inte senast våren 2024."
+    }
+  ]
 }

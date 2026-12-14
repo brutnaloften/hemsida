@@ -17,10 +17,40 @@
   "committee": "NU",
   "keywords": ["elproduktion", "utsläppsfri el", "elnät", "TWh"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gavs av ett oppositionsparti och gäller ett utfall i samhället som partiet inte styrde. En motion från C-ledamöter (Mot. 2022/23:1123, Elisabeth Thand Ringqvist) föreslår ett mål om att fördubbla Sveriges produktion av utsläppsfri el till 2030.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      },
+      {
+        "value": "not_assessable",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gavs av ett oppositionsparti. Officiell statistik mäter vad regeringen och riksdagen har åstadkommit, inte vad partiet utlovade, och kan därför inte användas för att bedöma partiet. Partiet har inte själv gjort något som går att pröva mot löftet, till exempel lagt en egen motion om det. Löftet är därför inte bedömbart.",
+        "date": "2026-11-25"
+      },
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gavs av ett oppositionsparti och gäller ett utfall i samhället som partiet inte styrde. Statistik kan inte visa att partiet uppfyllde det, och bedömningen vilar på partiets egna handlingar. En motion från C-ledamöter (Mot. 2022/23:1123, Elisabeth Thand Ringqvist) föreslår ett mål om att fördubbla Sveriges produktion av utsläppsfri el till 2030.",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HA01FiU21",
+      "designation": "Bet. 2022/23:FiU21",
+      "title": "Vårändringsbudget för 2023",
+      "date": "2023-06-15",
+      "url": "https://data.riksdagen.se/dokument/HA01FiU21.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -35,8 +35,8 @@ export interface RunOptions {
   onProgress?: (done: number, total: number) => void;
 }
 export interface RunSummary {
-  /** `complete` also covers runs that skipped requests; see `skipped`. */
-  status: 'complete' | 'budget_exceeded' | 'failed';
+  /** `incomplete`: finished, but some requests were skipped; see `skipped`. */
+  status: 'complete' | 'incomplete' | 'budget_exceeded' | 'failed';
   error?: string;
   total: number;
   cached: number;
@@ -136,6 +136,7 @@ export async function runPlan(plan: Plan, opts: RunOptions): Promise<RunSummary>
   await Promise.all(Array.from({ length: n }, () => worker()));
   summary.remaining = todo.length - summary.sent;
   if (summary.skipped > 0 && summary.status === 'complete') {
+    summary.status = 'incomplete';
     summary.error = `${summary.skipped} request(s) skipped (error_max_turns); re-run to retry them.`;
   }
   return summary;

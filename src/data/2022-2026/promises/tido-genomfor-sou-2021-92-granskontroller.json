@@ -20,10 +20,169 @@
   "committee": "SfU",
   "keywords": ["SOU 2021:92", "utlänningskontroll", "gränsområden", "bevakning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2023 fram förslag om utökade polisiära befogenheter i gränsnära områden, och riksdagen beslutade om det i juni 2023. Lagar om bland annat polisiära befogenheter, utlänningslagen och kamerabevakning trädde i kraft 1 augusti 2023. Ändringar i utlänningslagen följde 1 januari 2024 och 13 juli 2026. Lagarna täcker en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i april 2023 utökade polisiära befogenheter i gränsnära områden, och riksdagen beslutade om det i juni 2023. Hösten 2023 följde förslag och riksdagsbeslut om kroppsvisitation och beslag av id-handlingar vid inre utlänningskontroll. Ett förslag från april 2026 om skärpta kontrollregler och ett riksdagsbeslut i juni 2026 täcker bara en del av löftet.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HA03109",
+      "designation": "Prop. 2022/23:109",
+      "title": "Utökade polisiära befogenheter i gränsnära områden",
+      "date": "2023-04-25",
+      "url": "https://data.riksdagen.se/dokument/HA03109.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU26",
+      "designation": "Bet. 2022/23:JuU26",
+      "title": "Utökade polisiära befogenheter i gränsnära områden",
+      "date": "2023-06-13",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU26.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "abstain",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Utökade polisiära befogenheter i gränsnära områden",
+        "votering_id": "cb0f2b65-d56d-49ee-891c-2c2d8d7e869b"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-474",
+      "designation": "SFS 2023:474",
+      "title": "Lag (2023:474) om polisiära befogenheter i gränsnära områden",
+      "date": "2023-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023474.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-476",
+      "designation": "SFS 2023:476",
+      "title": "Lag (2023:476) om ändring i utlänningslagen (2005:716)",
+      "date": "2023-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023476.html",
+      "relevance": "partial",
+      "note": "Befogenheterna för bevakning, kamerabevakning och brottsförebyggande ingripanden ligger i andra lagar i propositionen (särskild lag om polisiära befogenheter, kamerabevakningslagen m.fl.), inte i denna lag."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-477",
+      "designation": "SFS 2023:477",
+      "title": "Lag (2023:477) om ändring i kamerabevakningslagen (2018:1200)",
+      "date": "2023-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023477.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte själva inre utlänningskontrollerna och de utökade polisiära befogenheterna, som finns i andra lagar i propositionen, och inte övriga förslag i SOU 2021:92."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB0312",
+      "designation": "Prop. 2023/24:12",
+      "title": "Effektivare verktyg vid inre utlänningskontroll",
+      "date": "2023-09-19",
+      "url": "https://data.riksdagen.se/dokument/HB0312.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SfU6",
+      "designation": "Bet. 2023/24:SfU6",
+      "title": "Effektivare verktyg vid inre utlänningskontroll",
+      "date": "2023-11-16",
+      "url": "https://data.riksdagen.se/dokument/HB01SfU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-735",
+      "designation": "SFS 2023:735",
+      "title": "Lag (2023:735) om ändring i utlänningslagen (2005:716)",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023735.html",
+      "relevance": "partial",
+      "note": "Övriga förslag i SOU 2021:92 om effektivare bevakning och andra åtgärder i gränsområden ingår inte i denna lag."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03263",
+      "designation": "Prop. 2025/26:263",
+      "title": "Stärkt återvändandeverksamhet",
+      "date": "2026-04-30",
+      "url": "https://data.riksdagen.se/dokument/HD03263.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU32",
+      "designation": "Bet. 2025/26:SfU32",
+      "title": "Stärkt återvändandeverksamhet",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU32.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1337",
+      "designation": "SFS 2026:1337",
+      "title": "Lag (2026:1337) om ändring i rättegångsbalken",
+      "date": "2026-07-13",
+      "url": "https://svenskforfattningssamling.se/doc/20261337.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte övriga delar av SOU 2021:92, till exempel bevakning och inre utlänningskontroller i gränsområden, som ligger i andra lagar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1339",
+      "designation": "SFS 2026:1339",
+      "title": "Lag (2026:1339) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-07-13",
+      "url": "https://svenskforfattningssamling.se/doc/20261339.html",
+      "relevance": "partial",
+      "note": "Texten visar inte att alla förslag i SOU 2021:92 genomförs, särskilt inte förslagen om effektivare bevakning; lagen är en del av ett bredare återvändandepaket."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1342",
+      "designation": "SFS 2026:1342",
+      "title": "Lag (2026:1342) om ändring i lagen (2022:700) om särskild kontroll av vissa utlänningar",
+      "date": "2026-07-13",
+      "url": "https://svenskforfattningssamling.se/doc/20261342.html",
+      "relevance": "partial",
+      "note": "Övriga delar av SOU 2021:92, som effektivare bevakning och inre utlänningskontroller i gränsområden, genomförs inte i denna lag."
+    }
+  ]
 }

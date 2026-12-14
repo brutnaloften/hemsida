@@ -12,15 +12,28 @@
   "roles": {
     "KD": "government"
   },
-  "type": "other_action",
+  "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",
   "keywords": ["primärvård", "landsbygd", "vårdcentraler"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "I budgeten för 2024 används 3 000 mn kr per år inom anslaget 1:6 Bidrag till folkhälsa och sjukvård för att stödja utvecklingen mot en nära vård, och anslaget ökades med 43 mn kr för 2024 (betänkande 2023/24:SoU1). För 2025 ökas anslaget med 544 mn kr, och sammantaget avsätts 3 844 mn kr för god och nära vård (betänkande 2024/25:SoU1). För 2026 minskas anslaget med 155 mn kr när den förstärkta satsningen trappas ned (betänkande 2025/26:SoU1). Det är avsatta belopp i en samlingspost, vars utfall gick från 32 000 mn kr 2022 till 10 798 mn kr 2025, eftersom 2022 hade stora engångsbelopp.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-10-29"
+      },
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "I budgeten för 2024 används 3 000 mn kr per år inom anslaget 1:6 Bidrag till folkhälsa och sjukvård för att stödja utvecklingen mot en nära vård, och anslaget ökades med 43 mn kr för 2024 (betänkande 2023/24:SoU1). För 2025 ökas anslaget med 544 mn kr, och sammantaget avsätts 3 844 mn kr för god och nära vård (betänkande 2024/25:SoU1). För 2026 minskas anslaget med 155 mn kr när den förstärkta satsningen trappas ned (betänkande 2025/26:SoU1). Det är avsatta belopp i en samlingspost, vars utfall gick från 32 000 mn kr 2022 till 10 798 mn kr 2025, eftersom 2022 hade stora engångsbelopp.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +43,46 @@
       "promises": ["tido-utbyggd-primarvard-tio-ar"],
       "outcome": "included",
       "note": "Avtalet innebär en omfattande utbyggnad av primärvården under tio år."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU23",
+      "designation": "Bet. 2025/26:SoU23",
+      "title": "Nästa steg för en god och nära vård",
+      "date": "2026-02-06",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU23.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SoU1",
+      "designation": "Bet. 2023/24:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2023-12-06",
+      "url": "https://data.riksdagen.se/dokument/HB01SoU1.html",
+      "relevance": "partial",
+      "note": "Anslaget 1:6 ökas med 43 mn kr för 2024 för en förstärkt satsning på en utbyggd primärvård; 3 000 mn kr per år används för att stödja utvecklingen mot en nära och tillgänglig vård med fokus på primärvården."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01SoU1",
+      "designation": "Bet. 2024/25:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2024-12-04",
+      "url": "https://data.riksdagen.se/dokument/HC01SoU1.html",
+      "relevance": "partial",
+      "note": "Anslaget 1:6 ökas med 544 mn kr för 2025 för utbyggd primärvård; sammantaget avsätts 3 844 mn kr 2025 för insatser inom god och nära vård."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU1",
+      "designation": "Bet. 2025/26:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2025-12-03",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU1.html",
+      "relevance": "partial",
+      "note": "Anslaget 1:6 minskas med 155 mn kr för 2026 när den förstärkta satsningen på en utbyggd primärvård minskar enligt tidigare besked."
     }
   ]
 }

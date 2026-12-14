@@ -20,10 +20,74 @@
   "committee": "JuU",
   "keywords": ["ungdomsfängelse", "sluten ungdomsvård", "SiS", "Kriminalvården", "ungdomshem"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "En utredning föreslog i november 2023 att Kriminalvården ska verkställa straff för unga. Regeringen lade i februari 2026 fram en proposition om att flytta verkställigheten från SiS till Kriminalvården, där barn placeras i särskilda ungdomsenheter inom fängelse. Riksdagen beslutade i maj 2026, och ändringar i brottsbalken och fängelselagen trädde i kraft 1 juli 2026. Det täcker en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i november 2023 att Kriminalvården ska verkställa fängelse för unga under 18 i särskilda enheter i stället för SiS. Regeringen lade i februari 2026 fram en proposition om att flytta verkställigheten till Kriminalvården, och riksdagen fattade beslut i maj 2026. Särskilda ungdomsfängelser, längre maxtid och överflyttning till vanlig anstalt vid 18 år nämns inte i dokumenten.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HBB344",
+      "designation": "SOU 2023:44",
+      "title": "En översyn av regleringen om frihetsberövande påföljder för unga",
+      "date": "2023-11-08",
+      "url": "https://data.riksdagen.se/dokument/HBB344.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03132",
+      "designation": "Prop. 2025/26:132",
+      "title": "Frihetsberövande påföljder för barn och unga",
+      "date": "2026-02-19",
+      "url": "https://data.riksdagen.se/dokument/HD03132.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU30",
+      "designation": "Bet. 2025/26:JuU30",
+      "title": "Frihetsberövande påföljder för barn och unga",
+      "date": "2026-05-05",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-516",
+      "designation": "SFS 2026:516",
+      "title": "Lag (2026:516) om ändring i brottsbalken",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026516.html",
+      "relevance": "partial",
+      "note": "Själva inrättandet av särskilda ungdomsfängelser/avdelningar under Kriminalvården, förlängd maximal strafftid och överflyttning vid 18 år ligger i andra lagar eller syns inte i denna lag."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-530",
+      "designation": "SFS 2026:530",
+      "title": "Lag (2026:530) om ändring i fängelselagen (2010:610)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026530.html",
+      "relevance": "partial",
+      "note": "Lagen inrättar inte själv särskilda ungdomsfängelser som egen anstaltstyp, ersätter inte formellt SiS-hemmen, förlänger inte maxtiden och ändrar inte påföljdssystemet; överflyttning vid 18 år framgår inte tydligt här."
+    }
+  ]
 }

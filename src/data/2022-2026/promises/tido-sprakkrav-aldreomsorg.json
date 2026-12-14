@@ -26,10 +26,48 @@
     "kompetensförsörjning"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från januari 2025 föreslog ett språkkrav i socialtjänstlagen för personal i äldreomsorgen, tillsammans med stödinsatser för att personalen ska nå kravet. Regeringen lade i januari 2026 fram ett förslag om en språkkunskapsplikt i socialtjänstlagen. Riksdagen fattade beslut om förslaget i mars 2026. Propositionen och beslutet täcker en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HCB378",
+      "designation": "SOU 2024:78",
+      "title": "Ett språkkrav för språkutveckling ",
+      "date": "2025-01-01",
+      "url": "https://data.riksdagen.se/dokument/HCB378.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0393",
+      "designation": "Prop. 2025/26:93",
+      "title": "Ett språkkrav inom äldreomsorgen",
+      "date": "2026-01-20",
+      "url": "https://data.riksdagen.se/dokument/HD0393.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU26",
+      "designation": "Bet. 2025/26:SoU26",
+      "title": "Ett språkkrav inom äldreomsorgen",
+      "date": "2026-03-19",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU26.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

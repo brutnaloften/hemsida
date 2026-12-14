@@ -20,10 +20,109 @@
   "committee": "KU",
   "keywords": ["kamerabevakning", "kamerabevakningslagen", "polisen", "tillstånd", "kommuner"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i april 2024 att tillståndskravet för kamerabevakning slopas och att polisens möjligheter utökas. Regeringen lade fram ett förslag i januari 2025 och riksdagen biföll det i mars 2025. Ändringarna trädde i kraft 1 april 2025 i kamerabevakningslagen, polisens personuppgiftslag och lagen om kommuners brottsförebyggande arbete: tillståndskravet tas bort för kommuner och regioner och brottsbekämpande myndigheter får kamerabevaka på fler platser.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i april 2024 att kommuner och andra slipper tillstånd för kamerabevakning och att polisens möjligheter utökas. Regeringen lade i januari 2025 fram ett förslag om färre tillstånd och bevakning på fler platser, och riksdagen godkände ändringarna i mars 2025. Kommunernas utökade rätt, sänkta krav på polisen och polisens utökade uppdrag på längre sikt nämns inte i detalj i dokumenten.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HCB327",
+      "designation": "SOU 2024:27",
+      "title": "Kamerabevakning i offentlig verksamhet - lättnader och utökade möjligheter",
+      "date": "2024-04-17",
+      "url": "https://data.riksdagen.se/dokument/HCB327.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "HCB411",
+      "designation": "Ds 2024:11",
+      "title": "Förbättrade möjligheter för polisen att använda kamerabevakning",
+      "date": "2024-06-04",
+      "url": "https://data.riksdagen.se/dokument/HCB411.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC0393",
+      "designation": "Prop. 2024/25:93",
+      "title": "Kamerabevakning i brottsbekämpning och annan offentlig verksamhet – utökade möjligheter och ett enklare förfarande",
+      "date": "2025-01-28",
+      "url": "https://data.riksdagen.se/dokument/HC0393.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU27",
+      "designation": "Bet. 2024/25:JuU27",
+      "title": "Kamerabevakning i brottsbekämpning och annan offentlig verksamhet – utökade möjligheter och ett enklare förfarande",
+      "date": "2025-03-11",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU27.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag m.m.",
+        "votering_id": "21a3fba4-b272-4884-90fb-903a43990aaa"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-220",
+      "designation": "SFS 2025:220",
+      "title": "Lag (2025:220) om ändring i kamerabevakningslagen (2018:1200)",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025220.html",
+      "relevance": "partial",
+      "note": "Texten visar inte att kommunernas rätt utan tillstånd utökas särskilt, att kraven på polisen sänks i alla avseenden eller att polisens uppdrag utökas på längre sikt."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-221",
+      "designation": "SFS 2025:221",
+      "title": "Lag (2025:221) om ändring i lagen (2018:1693) om polisens behandling av personuppgifter inom brottsdatalagens område",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025221.html",
+      "relevance": "partial",
+      "note": "Själva utvidgningen av kamerabevakningen (borttaget tillståndskrav, fler platser, kommunernas utökade rätt) och sänkta krav på polisen finns i kamerabevakningslagen, inte i denna lag."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-223",
+      "designation": "SFS 2025:223",
+      "title": "Lag (2025:223) om ändring i lagen (2023:196) om kommuners ansvar för brottsförebyggande arbete",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025223.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte sänkta krav på polisen, utökat polisuppdrag eller borttagande av tillståndskrav; dessa finns i andra lagar i propositionen. Den ändrar inte heller kamerabevakningslagen själv."
+    }
+  ]
 }

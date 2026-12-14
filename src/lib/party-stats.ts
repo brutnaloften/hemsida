@@ -32,11 +32,27 @@ export function verdictCounts(
   return counts;
 }
 
-/** Promises with a real verdict: everything except `unassessed` and `not_assessable`. */
+/** Promises with a real verdict: everything except `unassessed`, `not_assessable` and `expired` (the term ended without a verdict). */
 export function assessedCount(promises: readonly Pick<PartyPromise, 'verdict'>[]): number {
   return promises.filter(
-    (p) => p.verdict.value !== 'unassessed' && p.verdict.value !== 'not_assessable',
+    (p) =>
+      p.verdict.value !== 'unassessed' &&
+      p.verdict.value !== 'not_assessable' &&
+      p.verdict.value !== 'expired',
   ).length;
+}
+
+/**
+ * Agreement points a party stands behind: promises whose own source is the agreement and that
+ * list the party. `assessed` counts those with a real verdict.
+ */
+export function agreementPointStats(
+  promises: readonly (Pick<PartyPromise, 'verdict' | 'parties'> & { source: { id: string } })[],
+  agreementId: string,
+  party: string,
+): { points: number; assessed: number } {
+  const mine = promises.filter((p) => p.source.id === agreementId && p.parties.includes(party));
+  return { points: mine.length, assessed: assessedCount(mine) };
 }
 
 /**
@@ -62,4 +78,80 @@ export function agreementOutcomeCounts(promises: readonly { evidence: readonly E
     total++;
   }
   return { counts, total };
+}
+
+type Counts = Record<VerdictValue, number>;
+
+/** Display order for the bar and the texts: delivered first, then open, failed, neutral, unjudged. */
+export const BAR_ORDER = [
+  'fulfilled',
+  'partially_fulfilled',
+  'in_progress',
+  'no_evidence',
+  'unfulfilled',
+  'abandoned',
+  'broken',
+  'not_assessable',
+  'expired',
+  'unassessed',
+] as const satisfies readonly VerdictValue[];
+
+/** Outcome phrase as [singular, plural]; "löfte" is neuter, so one promise is "uppfyllt". */
+const OUTCOME_PHRASES: Record<VerdictValue, readonly [string, string]> = {
+  fulfilled: ['uppfyllt', 'uppfyllda'],
+  partially_fulfilled: ['delvis uppfyllt', 'delvis uppfyllda'],
+  in_progress: ['pågår', 'pågår'],
+  no_evidence: ['utan funna belägg', 'utan funna belägg'],
+  unfulfilled: ['ej uppfyllt', 'ej uppfyllda'],
+  abandoned: ['övergivet', 'övergivna'],
+  broken: ['brutet', 'brutna'],
+  not_assessable: ['ej bedömbart', 'ej bedömbara'],
+  expired: ['löpte ut', 'löpte ut'],
+  unassessed: ['inte bedömt', 'inte bedömda'],
+};
+
+/**
+ * The term is complete for a set of promises when it has promises and none is `unassessed`. Data
+ * driven, so a term that still has unjudged promises keeps the "inte bedömda" framing.
+ */
+export function isTermComplete(counts: Counts): boolean {
+  return counts.unassessed === 0 && VERDICTS.some((v) => counts[v] > 0);
+}
+
+/** Bar segments in display order; zero counts are left out so no segment renders at 0% width. */
+export function verdictBarSegments(counts: Counts): { verdict: VerdictValue; n: number }[] {
+  return BAR_ORDER.filter((v) => counts[v] > 0).map((v) => ({ verdict: v, n: counts[v] }));
+}
+
+/** "5 uppfyllda, 3 pågår, 2 inte bedömda": outcome phrases in bar order, zero counts left out. */
+export function outcomeBreakdownText(counts: Counts, skip: readonly VerdictValue[] = []): string {
+  return BAR_ORDER.filter((v) => counts[v] > 0 && !skip.includes(v))
+    .map(
+      (v) => `${counts[v].toLocaleString('sv-SE')} ${OUTCOME_PHRASES[v][counts[v] === 1 ? 0 : 1]}`,
+    )
+    .join(', ');
+}
+
+/** Summary sentence under the verdict bar; leads with the outcome, zero counts are left out. */
+export function verdictSummaryText(total: number, counts: Counts): string {
+  const parts = outcomeBreakdownText(counts, ['unassessed', 'expired']);
+  const lead = isTermComplete(counts)
+    ? `Alla ${total} löften har granskats${parts ? `: ${parts}` : ''}.`
+    : `${total} löften${parts ? `: ${parts}` : ''}.`;
+  return [
+    lead,
+    counts.expired > 0
+      ? `${counts.expired} löpte ut utan avgörande bedömning när mandatperioden tog slut.`
+      : '',
+    counts.unassessed > 0 ? `${counts.unassessed} löften är ännu inte bedömda av någon.` : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
+/** Screen-reader label for the verdict bar; zero counts are left out. */
+export function verdictAriaLabel(total: number, counts: Counts): string {
+  const lead = isTermComplete(counts) ? `Alla ${total} löften granskade` : `${total} löften`;
+  const parts = outcomeBreakdownText(counts);
+  return parts ? `${lead}: ${parts}` : lead;
 }

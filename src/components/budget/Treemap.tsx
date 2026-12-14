@@ -30,6 +30,14 @@ export type Layouts = Record<Frame, Placed[]>;
 export type FrameWidths = Record<Frame, number>;
 
 /**
+ * What a caller knows about one box: its value line, link-ness, and the extra context to append
+ * after the name/value in its accessible name. `context` never repeats the visible name or value
+ * text itself — `makeBoxes` prepends those centrally so the accessible name always starts with
+ * exactly what the tile shows (P7).
+ */
+export type BoxDescription = Pick<Box, 'value' | 'link'> & { context: string };
+
+/**
  * Boxes in size order (the order of the portrait layout), with label tiers from the pixel size the
  * rects have in a container `widths[frame]` wide and `aspect[frame]` (width / height) in shape.
  */
@@ -38,7 +46,7 @@ export function makeBoxes(
   layouts: Layouts,
   aspect: Record<Frame, number>,
   widths: FrameWidths,
-  describe: (node: BudgetNode) => Pick<Box, 'value' | 'aria' | 'link'>,
+  describe: (node: BudgetNode) => BoxDescription,
 ): Box[] {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const rectOf = (frame: Frame, id: string): Rect =>
@@ -49,10 +57,20 @@ export function makeBoxes(
     const rects = { portrait: rectOf('portrait', id), landscape: rectOf('landscape', id) };
     const tier = (frame: Frame) =>
       labelTier(rects[frame].w * widths[frame], (rects[frame].h * widths[frame]) / aspect[frame]);
+    const { value, link, context } = describe(node);
+    // Saldo tiles show no name, visibly or in the accessible name (P7); every other tile's
+    // accessible name starts with its visible "name value" text, space-separated, exactly as
+    // rendered below, so the name and value stay readable as separate words either way.
+    const aria =
+      node.kind === 'saldo'
+        ? `${value}: ${context}`
+        : `${node.shortName ?? node.name} ${value}: ${context}`;
     return [
       {
         node,
-        ...describe(node),
+        value,
+        aria,
+        link,
         rects,
         tiny: (['portrait', 'landscape'] as const).some(
           (f) => Math.min(rects[f].w * widths[f], (rects[f].h * widths[f]) / aspect[f]) < 2,
@@ -144,14 +162,19 @@ export function Treemap({ label, boxes, side, aspect, onOpen }: TreemapProps) {
             )}
           >
             {node.kind !== 'saldo' && (
-              <span
-                className={cn(
-                  'font-semibold break-words sm:text-sm',
-                  nameClass(tiers.portrait, tiers.landscape),
-                )}
-              >
-                {node.shortName ?? node.name}
-              </span>
+              <>
+                <span
+                  className={cn(
+                    'font-semibold break-words sm:text-sm',
+                    nameClass(tiers.portrait, tiers.landscape),
+                  )}
+                >
+                  {node.shortName ?? node.name}
+                </span>
+                {/* A real space, so the rendered text itself separates name from value (axe
+                    label-content-name-mismatch): two sibling block spans have no text-node gap
+                    between them otherwise. */}{' '}
+              </>
             )}
             <span
               className={cn(

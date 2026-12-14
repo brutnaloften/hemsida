@@ -1,0 +1,2656 @@
+import { describe, expect, it } from 'vitest';
+import { isRiksdagEvidence, promiseSchema } from './schema.ts';
+import {
+  applyLinks,
+  applyLinksIncremental,
+  designationOf,
+  evidenceFor,
+  mergeRunPairs,
+  mergeSfsJudgementsNeverLower,
+  isDowngrade,
+  rebaseVerdict,
+  selectedId,
+  sfsJudgements,
+  synthesizeBaselinePairs,
+  synthesizeBaselineSfs,
+  type JudgedPair,
+  type SfsInput,
+  type SfsLabel,
+  type StoreDocument,
+} from './apply-links.ts';
+
+const base = promiseSchema.parse({
+  id: 'tido-x',
+  term: '2022-2026',
+  title: 'X',
+  description: 'X',
+  source: { id: 'tidoavtalet' },
+  parties: ['M'],
+  roles: { M: 'government' },
+  type: 'legislative',
+  area: 'Arbetsmarknad',
+  verdict: { value: 'unassessed', reasoning: '', date: '2022-10-14' },
+});
+
+const doc = (dok_id: string, doktyp: string, datum: string, beteckning = '1'): StoreDocument => ({
+  dok_id,
+  doktyp,
+  rm: '2025/26',
+  beteckning,
+  titel: `Titel ${dok_id}`,
+  datum,
+  url: `https://data.riksdagen.se/dokument/${dok_id}.html`,
+});
+const docs = new Map([
+  ['P1', doc('P1', 'prop', '2026-03-17', '207')],
+  ['B1', doc('B1', 'bet', '2026-05-01', 'SoU18')],
+  ['S1', doc('S1', 'sou', '2025-01-10', '1')],
+  ['S2', doc('S2', 'sou', '2026-06-01', '2')],
+]);
+const pair = (document_id: string, over: Partial<JudgedPair> = {}): JudgedPair => ({
+  promise_id: 'tido-x',
+  document_id,
+  label: 'match',
+  stage: 'preparatory',
+  confidence: 'high',
+  proposed: true,
+  ...over,
+});
+
+describe('mergeRunPairs', () => {
+  const pair = (
+    promise_id: string,
+    document_id: string,
+    label: JudgedPair['label'],
+  ): JudgedPair => ({
+    promise_id,
+    document_id,
+    label,
+    stage: 'definitive',
+    confidence: 'medium',
+    proposed: label === 'match',
+  });
+
+  it('lets a later run replace an earlier one per promise, keeping the rest', () => {
+    const main = [pair('a', 'D1', 'match'), pair('a', 'D2', 'partial'), pair('b', 'D3', 'match')];
+    const split = [pair('a', 'D1', 'partial'), pair('c', 'D4', 'match')];
+    const merged = mergeRunPairs([main, split]);
+    expect(merged.get('a')?.map((p) => `${p.document_id}:${p.label}`)).toEqual(['D1:partial']);
+    expect(merged.get('b')?.length).toBe(1);
+    expect(merged.get('c')?.length).toBe(1);
+  });
+
+  it('is order dependent: the last run wins', () => {
+    const one = [pair('a', 'D1', 'match')];
+    const two = [pair('a', 'D1', 'partial')];
+    expect(mergeRunPairs([one, two]).get('a')?.[0].label).toBe('partial');
+    expect(mergeRunPairs([two, one]).get('a')?.[0].label).toBe('match');
+  });
+});
+
+describe('applyLinks', () => {
+  it('never recomputes an expired verdict, even an AI one', () => {
+    const expired = {
+      ...base,
+      verdict: {
+        value: 'expired' as const,
+        reasoning: 'Mandatperioden tog slut.',
+        date: '2026-11-25',
+        assessedBy: 'ai' as const,
+        history: [],
+      },
+    };
+    expect(applyLinks(expired, [pair('P1')], docs, '2026-11-26')).toBeNull();
+  });
+
+  describe('rejection list', () => {
+    const unassessed = base;
+    const rejected = new Set(['P1', 'B1']);
+
+    it('never turns a rejected document into evidence, so the promise stays unassessed', () => {
+      expect(
+        applyLinks(
+          unassessed,
+          [pair('P1'), pair('B1', { stage: 'definitive' })],
+          docs,
+          '2026-11-10',
+          new Map(),
+          undefined,
+          rejected,
+        ),
+      ).toBeNull();
+    });
+
+    it('skips the rejected deciding betänkande but keeps other evidence', () => {
+      const decided = new Map([['P1', ['B1']]]);
+      const r = applyLinks(
+        unassessed,
+        [pair('P1'), pair('S1')],
+        docs,
+        '2026-11-10',
+        decided,
+        undefined,
+        new Set(['B1']),
+      )!;
+      expect(r.evidence.map((e) => (e as { dok_id: string }).dok_id)).toEqual(['S1', 'P1']);
+    });
+
+    it('drops rejected evidence that is already on an AI-assessed promise, back to unassessed', () => {
+      const first = applyLinks(unassessed, [pair('P1')], docs, '2026-11-10')!;
+      const promise = promiseSchema.parse({ ...unassessed, ...first });
+      const r = applyLinks(
+        promise,
+        [pair('P1')],
+        docs,
+        '2026-11-11',
+        new Map(),
+        undefined,
+        new Set(['P1']),
+      )!;
+      expect(r.evidence).toHaveLength(0);
+      expect(r.verdict.value).toBe('unassessed');
+    });
+
+    it('removes rejected evidence from a hand-curated unassessed promise without adding it back', () => {
+      const withEvidence = promiseSchema.parse({
+        ...unassessed,
+        evidence: applyLinks(unassessed, [pair('B1', { stage: 'definitive' })], docs, '2026-11-10')!
+          .evidence,
+      });
+      const r = applyLinks(
+        withEvidence,
+        [pair('B1', { stage: 'definitive' })],
+        docs,
+        '2026-11-11',
+        new Map(),
+        undefined,
+        new Set(['B1']),
+      )!;
+      expect(r.evidence).toHaveLength(0);
+    });
+  });
+
+  it('formats designations', () => {
+    expect(designationOf(docs.get('P1')!)).toBe('Prop. 2025/26:207');
+    expect(designationOf(docs.get('B1')!)).toBe('Bet. 2025/26:SoU18');
+  });
+
+  it('adds evidence and sets in_progress when a prop is among it, passing the schema', () => {
+    const r = applyLinks(
+      base,
+      [pair('B1', { stage: 'definitive' }), pair('P1')],
+      docs,
+      '2026-11-10',
+    )!;
+    expect(r.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+    expect(r.verdict.value).toBe('in_progress');
+    expect(r.verdict.assessedBy).toBe('ai');
+    expect(r.verdict.reasoning).not.toContain('AI-modell');
+    expect(r.verdict.history).toHaveLength(1);
+    expect(r.verdict.reasoning).toContain('Prop. 2025/26:207');
+    expect(r.verdict.reasoning).toContain('Bet. 2025/26:SoU18');
+    expect(promiseSchema.safeParse({ ...base, ...r }).success).toBe(true);
+  });
+
+  describe('a lone budget-bill chapter (hemsida-1ds7)', () => {
+    // Default beteckning is '1' (isBudgetProp): that year's annual budget bill, not a stand-alone
+    // proposition. The fixture does not distinguish a continuing from a cut appropriation (neither
+    // is new government action); the point is that the judge's topical match/partial label is not
+    // enough on its own either way.
+    const budgetBill = doc('BB1', 'prop', '2026-09-20');
+    const withBudgetBill = new Map(docs).set('BB1', budgetBill);
+
+    it('never promotes an ordinary promise to in_progress on its own, but still becomes evidence', () => {
+      const r = applyLinks(base, [pair('BB1')], withBudgetBill, '2026-11-10')!;
+      expect(r.evidence.map((e) => e.kind)).toEqual(['prop']);
+      expect(r.verdict.value).toBe('unassessed');
+      expect(promiseSchema.safeParse({ ...base, ...r }).success).toBe(true);
+    });
+
+    it('promotes to in_progress once another supporting planning document is linked alongside it', () => {
+      const r = applyLinks(base, [pair('BB1'), pair('S1')], withBudgetBill, '2026-11-10')!;
+      expect(r.verdict.value).toBe('in_progress');
+      expect(r.evidence.map((e) => e.kind).sort()).toEqual(['prop', 'sou']);
+    });
+
+    it('does NOT freeze a promise left unassessed with only the chapter: a later real document still promotes it (code-reviewer round 4)', () => {
+      // Run 1: only the budget-bill chapter. applyLinks leaves it unassessed (not AI-tagged, since
+      // this path never ran the reasoning/verdict-writing step) with the chapter as evidence.
+      const run1 = applyLinks(base, [pair('BB1')], withBudgetBill, '2026-11-10')!;
+      expect(run1.verdict.value).toBe('unassessed');
+      const committed = promiseSchema.parse({ ...base, ...run1 });
+      // Run 2, against the now-committed promise: a real SOU arrives alongside the chapter. Before
+      // the round-4 fix, the "unassessed with a dir/sou/ds/prop already attached" guard mistook the
+      // chapter for hand-curated evidence and returned null here, freezing the promise forever.
+      const run2 = applyLinks(committed, [pair('S1')], withBudgetBill, '2026-11-20');
+      expect(run2).not.toBeNull();
+      expect(run2!.verdict.value).toBe('in_progress');
+      expect(run2!.evidence.map((e) => e.kind).sort()).toEqual(['prop', 'sou']);
+    });
+
+    it('never promotes an outcome-type promise to in_progress either, even with a real dir or prop', () => {
+      const outcome = { ...base, type: 'outcome' as const };
+      const lone = applyLinks(outcome, [pair('BB1')], withBudgetBill, '2026-11-10')!;
+      expect(lone.verdict.value).toBe('unassessed');
+      // Unlike an ordinary promise, a second, non-budget-bill planning document still does not
+      // promote it: outcome promises are judged on a measured result, never on Riksdag documents
+      // alone (docs/data-model.md, "Outcome promises").
+      const withSou = applyLinks(outcome, [pair('BB1'), pair('S1')], withBudgetBill, '2026-11-10')!;
+      expect(withSou.verdict.value).toBe('unassessed');
+      expect(withSou.evidence.map((e) => e.kind).sort()).toEqual(['prop', 'sou']);
+    });
+
+    it('never promotes on two chapters of the SAME budget bill either (code-reviewer round 1)', () => {
+      // Every utgiftsområde chapter of a bill shares designation Prop. <rm>:1 but is its own
+      // document/evidence entry; two of them must not add up to "more than a lone chapter".
+      const chapter2 = doc('BB2', 'prop', '2026-09-20');
+      const withTwoChapters = new Map(withBudgetBill).set('BB2', chapter2);
+      const r = applyLinks(base, [pair('BB1'), pair('BB2')], withTwoChapters, '2026-11-10')!;
+      expect(r.verdict.value).toBe('unassessed');
+      expect(r.evidence.map((e) => e.kind)).toEqual(['prop', 'prop']);
+    });
+
+    it('rejects in_progress at the schema level if ever written with only the budget-bill chapter as evidence', () => {
+      const invalid = {
+        ...base,
+        evidence: [evidenceFor(pair('BB1'), budgetBill)],
+        verdict: { value: 'in_progress', reasoning: 'Fel.', date: '2026-11-10' },
+      };
+      expect(promiseSchema.safeParse(invalid).success).toBe(false);
+    });
+  });
+
+  it('adds the betänkande that decided a linked proposition, with the proposition relevance', () => {
+    const r = applyLinks(
+      base,
+      [pair('P1', { label: 'partial' })],
+      docs,
+      '2026-11-10',
+      new Map([['P1', ['B1', 'MISSING']]]),
+    )!;
+    expect(r.evidence.map((e) => [e.kind, (e as { relevance: string }).relevance])).toEqual([
+      ['prop', 'partial'],
+      ['bet', 'partial'],
+    ]);
+    expect(r.verdict.reasoning).toContain('Riksdagen har även fattat beslut i Bet. 2025/26:SoU18');
+    // Not added when the proposition itself is not linked.
+    const none = applyLinks(base, [pair('B1')], docs, '2026-11-10', new Map([['P1', ['B1']]]));
+    expect(none?.verdict.value ?? 'unassessed').toBe('unassessed');
+  });
+
+  it('leaves a betänkande not confirmed as decided out of evidence entirely (hemsida-itie)', () => {
+    // A bet with stage "definitive" (e.g. the judge's own classification, or the forced stage on
+    // a deciding bet) is excluded from evidence[] altogether -- not merely kept with the
+    // "Riksdagen har fattat beslut" sentence withheld -- until `decidedBets` confirms it from the
+    // bet's own recorded decision fields. A bet-only sentence gate is not enough: write-reasoning
+    // defaults any `bet` evidence item with no judgement this run to stage "definitive" and labels
+    // it "(beslut)", so the only way to stop the false claim is to never let the undecided document
+    // become evidence (review round 2).
+    const notDecided = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      docs,
+      '2026-11-10',
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      new Set(), // decidedBets: nothing confirmed decided
+    )!;
+    expect(notDecided.evidence.map((e) => e.kind)).toEqual(['prop']);
+    expect(notDecided.evidence.some((e) => (e as { dok_id?: string }).dok_id === 'B1')).toBe(false);
+    expect(notDecided.verdict.reasoning).not.toContain('Riksdagen har');
+    expect(notDecided.verdict.reasoning).not.toContain('fattat beslut');
+    expect(notDecided.verdict.reasoning).not.toContain('SoU18');
+
+    const decided = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      docs,
+      '2026-11-10',
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      new Set(['B1']),
+    )!;
+    expect(decided.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+    expect(decided.verdict.reasoning).toContain(
+      'Riksdagen har även fattat beslut i Bet. 2025/26:SoU18',
+    );
+  });
+
+  it('excludes an undecided bet staged "preparatory" too, not only "definitive" (hemsida-itie round 3)', () => {
+    // A `preparatory` stage is the judge's own label for a planned bet with no vote outcome yet,
+    // so it is exactly as capable of being undecided as a `definitive` one; the exclusion must not
+    // be scoped to `stage === 'definitive'` only.
+    const notDecided = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'preparatory' })],
+      docs,
+      '2026-11-10',
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      new Set(), // decidedBets: nothing confirmed decided
+    )!;
+    expect(notDecided.evidence.map((e) => e.kind)).toEqual(['prop']);
+    expect(notDecided.evidence.some((e) => (e as { dok_id?: string }).dok_id === 'B1')).toBe(false);
+
+    const decided = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'preparatory' })],
+      docs,
+      '2026-11-10',
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      new Set(['B1']),
+    )!;
+    expect(decided.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+  });
+
+  it('also excludes an undecided deciding betänkande added via decidedBy', () => {
+    const notDecided = applyLinks(
+      base,
+      [pair('P1', { label: 'partial' })],
+      docs,
+      '2026-11-10',
+      new Map([['P1', ['B1']]]),
+      undefined,
+      new Set(),
+      [],
+      new Set(), // decidedBets: B1 not confirmed decided
+    )!;
+    expect(notDecided.evidence.map((e) => e.kind)).toEqual(['prop']);
+
+    const decided = applyLinks(
+      base,
+      [pair('P1', { label: 'partial' })],
+      docs,
+      '2026-11-10',
+      new Map([['P1', ['B1']]]),
+      undefined,
+      new Set(),
+      [],
+      new Set(['B1']),
+    )!;
+    expect(decided.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+  });
+
+  it('does not add deciding bets for budget propositions or bills with many of them', () => {
+    const budget = doc('P0', 'prop', '2024-09-20', '1');
+    const all = new Map(docs).set('P0', budget);
+    for (const n of ['B2', 'B3', 'B4', 'B5', 'B6']) all.set(n, doc(n, 'bet', '2024-12-01', n));
+    const r = applyLinks(base, [pair('P0')], all, '2026-11-10', new Map([['P0', ['B2']]]))!;
+    expect(r.evidence.map((e) => e.kind)).toEqual(['prop']);
+    const many = applyLinks(
+      base,
+      [pair('P1')],
+      all,
+      '2026-11-10',
+      new Map([['P1', ['B2', 'B3', 'B4', 'B5', 'B6']]]),
+    )!;
+    expect(many.evidence.map((e) => e.kind)).toEqual(['prop']);
+  });
+
+  it('keeps evidence of an AI verdict that no judgement in the run mentions', () => {
+    const first = applyLinks(
+      base,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      docs,
+      '2026-11-09',
+    )!;
+    const rerun = applyLinks(
+      { ...base, ...first },
+      [pair('P1', { label: 'partial' })],
+      docs,
+      '2026-11-10',
+    )!;
+    expect(rerun.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+  });
+
+  it('drops background pairs and skrivelser', () => {
+    const skr = {
+      ...doc('S1', 'prop', '2026-01-01', '9'),
+      text: 'X Regeringens skrivelse 2025/26:9',
+    };
+    const d2 = new Map(docs).set('S1', skr);
+    expect(
+      applyLinks(base, [pair('P1', { stage: 'background' }), pair('S1')], d2, '2026-11-10'),
+    ).toBeNull();
+  });
+
+  it('uses singular wording for one document', () => {
+    const r = applyLinks(base, [pair('P1')], docs, '2026-11-10')!;
+    expect(r.verdict.reasoning).toContain('Ett dokument i riksdagens register');
+    expect(r.verdict.reasoning).toContain('Dokumentet behandlar hela löftet.');
+  });
+
+  it('keeps unassessed when only a betänkande is evidence', () => {
+    const r = applyLinks(base, [pair('B1', { label: 'partial' })], docs, '2026-11-10')!;
+    expect(r.verdict.value).toBe('unassessed');
+    expect(r.evidence).toHaveLength(1);
+  });
+
+  it('ignores unproposed and unknown pairs', () => {
+    expect(
+      applyLinks(base, [pair('P1', { proposed: false }), pair('ZZ')], docs, '2026-11-10'),
+    ).toBeNull();
+  });
+
+  it('recomputes an AI-set verdict from newer judgements and keeps its history', () => {
+    const first = applyLinks(base, [pair('P1')], docs, '2026-11-10')!;
+    const earlier = { ...base, ...first } as typeof base;
+    const second = applyLinks(
+      earlier,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      docs,
+      '2026-11-12',
+    )!;
+    expect(second.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+    expect(second.verdict.history).toHaveLength(1);
+    expect(second.verdict.date).toBe('2026-11-12');
+    const gone = applyLinks(
+      earlier,
+      [pair('P1', { label: 'no_match', proposed: false }), pair('B1', { label: 'partial' })],
+      docs,
+      '2026-11-12',
+    )!;
+    expect(gone.verdict.value).toBe('unassessed');
+    expect(gone.verdict.assessedBy).toBeUndefined();
+    expect(gone.evidence.map((e) => e.kind)).toEqual(['bet']);
+    // The earlier AI verdict is kept in history when the value changes.
+    expect(gone.verdict.history).toHaveLength(2);
+    expect(gone.verdict.history.at(-1)).toMatchObject({ value: 'in_progress', assessedBy: 'ai' });
+  });
+
+  it('falls back to unassessed when an AI verdict has no proposed pairs left', () => {
+    const first = applyLinks(base, [pair('P1')], docs, '2026-11-10')!;
+    const earlier = { ...base, ...first } as typeof base;
+    const gone = applyLinks(
+      earlier,
+      [pair('P1', { label: 'no_match', proposed: false })],
+      docs,
+      '2026-11-12',
+    )!;
+    expect(gone.verdict.value).toBe('unassessed');
+    expect(gone.evidence).toHaveLength(0);
+    expect(gone.verdict.history.at(-1)).toMatchObject({ value: 'in_progress' });
+  });
+
+  it('returns null when a rerun changes nothing', () => {
+    const first = applyLinks(base, [pair('P1')], docs, '2026-11-10')!;
+    const earlier = { ...base, ...first } as typeof base;
+    expect(applyLinks(earlier, [pair('P1')], docs, '2026-11-12')).toBeNull();
+  });
+
+  it('merges new planning documents into an unassessed promise that only had a betänkande', () => {
+    const betOnly = applyLinks(base, [pair('B1', { label: 'partial' })], docs, '2026-11-10')!;
+    const earlier = { ...base, ...betOnly } as typeof base;
+    expect(earlier.verdict.value).toBe('unassessed');
+    const later = applyLinks(
+      earlier,
+      [pair('B1', { label: 'partial' }), pair('P1')],
+      docs,
+      '2026-11-12',
+    )!;
+    expect(later.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+    expect(later.verdict.value).toBe('in_progress');
+    expect(later.verdict.history).toHaveLength(1);
+  });
+
+  it('keeps agreement evidence on a rerun and leaves a human-set verdict alone', () => {
+    const agreement = {
+      kind: 'agreement' as const,
+      source: 'tidoavtalet',
+      date: '2022-10-14',
+      promises: ['tido-x'],
+      outcome: 'included' as const,
+      note: null,
+    };
+    const first = applyLinks({ ...base, evidence: [agreement] }, [pair('P1')], docs, '2026-11-10')!;
+    const earlier = { ...base, ...first } as typeof base;
+    const again = applyLinks(
+      earlier,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      docs,
+      '2026-11-12',
+    )!;
+    expect(again.evidence.map((e) => e.kind)).toEqual(['agreement', 'prop', 'bet']);
+    const human = { ...earlier, verdict: { ...earlier.verdict, assessedBy: 'human' as const } };
+    expect(applyLinks(human, [pair('P1')], docs, '2026-11-12')).toBeNull();
+  });
+
+  it('leaves promises with an existing verdict or Riksdag evidence alone', () => {
+    const decided = { ...base, verdict: { ...base.verdict, value: 'broken' as const } };
+    expect(applyLinks(decided, [pair('P1')], docs, '2026-11-10')).toBeNull();
+    const first = applyLinks(base, [pair('P1')], docs, '2026-11-10')!;
+    const again = { ...base, evidence: first.evidence };
+    expect(applyLinks(again, [pair('P1')], docs, '2026-11-10')).toBeNull();
+  });
+
+  it('never touches budget promises, whatever their verdict', () => {
+    const budget = { ...base, type: 'budget' as const };
+    expect(applyLinks(budget, [pair('P1')], docs, '2026-11-10')).toBeNull();
+    const ai = {
+      ...budget,
+      verdict: { ...base.verdict, value: 'in_progress' as const, assessedBy: 'ai' as const },
+    };
+    expect(applyLinks(ai, [pair('P1')], docs, '2026-11-10')).toBeNull();
+  });
+
+  it('keeps a delivered AI verdict on a type whose law or directive evidence it does not read', () => {
+    const delivered = {
+      ...base,
+      type: 'other_action' as const,
+      verdict: {
+        ...base.verdict,
+        value: 'fulfilled' as const,
+        assessedBy: 'ai' as const,
+        reasoning: 'x',
+      },
+    };
+    const sfs = { laws: {}, byProp: {}, judgements: new Map() } as SfsInput;
+    expect(applyLinks(delivered, [pair('P1')], docs, '2026-11-10', new Map(), sfs)).toBeNull();
+    expect(applyLinks(delivered, [pair('P1')], docs, '2026-11-10')).toBeNull();
+  });
+
+  describe('contradicts', () => {
+    const against = (id: string, over: Partial<JudgedPair> = {}) =>
+      pair(id, { label: 'contradicts', ...over });
+
+    it('adds a contradicting document next to planning evidence without counting it', () => {
+      const r = applyLinks(base, [pair('P1'), against('S1')], docs, '2026-11-10')!;
+      expect(r.evidence.map((e) => [e.kind, (e as { relevance: string }).relevance])).toEqual([
+        ['sou', 'contradicts'],
+        ['prop', 'full'],
+      ]);
+      expect(r.verdict.value).toBe('in_progress');
+      expect(r.verdict.reasoning).toContain('motverkar löftet');
+      expect(promiseSchema.safeParse({ ...base, ...r }).success).toBe(true);
+    });
+
+    it('does not use a contradicting dir/sou/ds/prop as the planning that sets in_progress', () => {
+      // Only a contradicting document: shown as evidence, the promise stays unassessed.
+      const only = applyLinks(base, [against('S1')], docs, '2026-11-10')!;
+      expect(only.verdict.value).toBe('unassessed');
+      expect(only.evidence.map((e) => [e.kind, (e as { relevance: string }).relevance])).toEqual([
+        ['sou', 'contradicts'],
+      ]);
+      expect(promiseSchema.safeParse({ ...base, ...only }).success).toBe(true);
+      // Bet is full evidence but no planning, so there is still no verdict.
+      const r = applyLinks(base, [pair('B1'), against('S1')], docs, '2026-11-10')!;
+      expect(r.verdict.value).toBe('unassessed');
+      expect(r.evidence.map((e) => e.kind)).toEqual(['sou', 'bet']);
+    });
+
+    it('skips a betänkande that only rejects motions, keeps one that adopts a measure', () => {
+      const rejects = against('B1', {
+        stage: 'definitive',
+        reason: 'The adopted betänkande rejects motions on VAT rates and keeps VAT uniform.',
+      });
+      const r1 = applyLinks(base, [pair('P1'), rejects], docs, '2026-11-10')!;
+      expect(r1.evidence.map((e) => e.kind)).toEqual(['prop']);
+      const adopts = against('B1', {
+        stage: 'definitive',
+        reason: 'The adopted betänkande approves a bill that cuts the subsidy and rejects motions.',
+      });
+      const r2 = applyLinks(base, [pair('P1'), adopts], docs, '2026-11-10')!;
+      expect(r2.evidence.map((e) => e.kind)).toEqual(['prop', 'bet']);
+    });
+
+    it('removes an earlier contradicts entry for a betänkande that only rejects motions', () => {
+      const earlier = applyLinks(
+        base,
+        [pair('S1'), against('B1', { stage: 'definitive' })],
+        docs,
+        '2026-11-10',
+      )!;
+      const promise = promiseSchema.parse({ ...base, ...earlier });
+      expect(promise.evidence.map((e) => e.kind)).toContain('bet');
+      const rejects = against('B1', {
+        stage: 'definitive',
+        reason: 'The adopted betänkande rejects motions on VAT rates.',
+      });
+      const r = applyLinks(promise, [pair('S1'), rejects], docs, '2026-11-10')!;
+      expect(r.evidence.some((e) => e.kind === 'bet')).toBe(false);
+    });
+
+    it('removes the last Riksdag entry instead of returning no change', () => {
+      const earlier = applyLinks(
+        base,
+        [against('B1', { stage: 'definitive' })],
+        docs,
+        '2026-11-10',
+      )!;
+      const promise = promiseSchema.parse({ ...base, ...earlier });
+      expect(promise.evidence.map((e) => e.kind)).toEqual(['bet']);
+      const rejects = against('B1', {
+        stage: 'definitive',
+        reason: 'The adopted betänkande rejects motions on VAT rates.',
+      });
+      const r = applyLinks(promise, [rejects], docs, '2026-11-10');
+      expect(r).not.toBeNull();
+      expect(r!.evidence).toEqual([]);
+    });
+
+    it('keeps a passed bill whose summary says the Riksdag said yes, whatever the reason says', () => {
+      const nato = {
+        ...doc('B1', 'bet', '2026-05-01', 'FöU14'),
+        text: 'Förbättrade förutsättningar för operativt militärt samarbete (FöU14) Riksdagen sa ja till regeringens förslag',
+      };
+      const judged = against('B1', {
+        stage: 'definitive',
+        reason:
+          'The adopted betänkande approves laws deepening military cooperation and rejects the opposing motions, so it works against the promise.',
+      });
+      const r = applyLinks(base, [judged], new Map([['B1', nato]]), '2026-11-10')!;
+      expect(r.evidence.map((e) => (e as { relevance: string }).relevance)).toEqual([
+        'contradicts',
+      ]);
+      // Same reason, but the summary is a plain rejection of motions: dropped.
+      const nej = {
+        ...nato,
+        text: 'Nej till motioner om försvaret (FöU1) Riksdagen sa nej till förslag i motioner',
+      };
+      expect(applyLinks(base, [judged], new Map([['B1', nej]]), '2026-11-10')).toBeNull();
+    });
+
+    it('lets the reason decide when the summary has both a yes and a no, and drops a skrivelse', () => {
+      const mixed = {
+        ...doc('B1', 'bet', '2026-05-01', 'TU11'),
+        text: 'Luftfartssamarbetet ska fortsätta (TU11) Riksdagen sa ja till regeringens förslag om samarbetet. Riksdagen sa nej till cirka 60 motioner.',
+      };
+      const rejecting = against('B1', {
+        stage: 'definitive',
+        reason: 'The adopted betänkande rejects motions on aviation climate measures.',
+      });
+      expect(applyLinks(base, [rejecting], new Map([['B1', mixed]]), '2026-11-10')).toBeNull();
+      const adopting = against('B1', {
+        stage: 'definitive',
+        reason: 'The adopted betänkande approves a bill that cuts the subsidy.',
+      });
+      expect(applyLinks(base, [adopting], new Map([['B1', mixed]]), '2026-11-10')).not.toBeNull();
+      const skr = {
+        ...doc('B1', 'bet', '2026-05-01', 'MJU8'),
+        text: 'Skrivelse om reduktionsplikten har behandlats (MJU8) Riksdagen har behandlat en skrivelse',
+      };
+      const endorses = against('B1', {
+        stage: 'definitive',
+        reason: 'The adopted betänkande endorses the sharp cut in the reduktionsplikt.',
+      });
+      expect(applyLinks(base, [endorses], new Map([['B1', skr]]), '2026-11-10')).toBeNull();
+    });
+
+    it('removes an existing contradicts entry for a hand-checked override pair, and reads "säger ja" as yes', () => {
+      const earlier = applyLinks(
+        base,
+        [against('B1', { stage: 'definitive' })],
+        docs,
+        '2026-11-10',
+      )!;
+      const promise = promiseSchema.parse({ ...base, ...earlier });
+      expect(promise.evidence.map((e) => e.kind)).toEqual(['bet']);
+      const r = applyLinks(
+        promise,
+        [against('B1', { stage: 'definitive', notContradiction: true })],
+        docs,
+        '2026-11-10',
+      )!;
+      expect(r.evidence).toEqual([]);
+      const said = {
+        ...doc('B1', 'bet', '2026-05-01', 'NU15'),
+        text: 'Elnät (NU15) Det anser riksdagen som säger ja till regeringens förslag. Riksdagen sa nej till motioner.',
+      };
+      // Both a yes and a no: the reason decides (here it adopts a measure, so it stays).
+      const kept = against('B1', {
+        stage: 'definitive',
+        reason: 'The adopted betänkande approves a law exempting power lines.',
+      });
+      expect(applyLinks(base, [kept], new Map([['B1', said]]), '2026-11-10')).not.toBeNull();
+    });
+
+    it('drops a contradicts judgement the judge itself calls beside the point', () => {
+      const off = against('S1', {
+        reason: 'It restricts hunters and does nothing to give mountain hunting equal terms.',
+      });
+      expect(
+        applyLinks(base, [pair('P1'), off], docs, '2026-11-10')!.evidence.map((e) => e.kind),
+      ).toEqual(['prop']);
+    });
+
+    it('skips background contradicts and unproposed pairs', () => {
+      const r = applyLinks(
+        base,
+        [pair('P1'), against('S1', { stage: 'background' })],
+        docs,
+        '2026-11-10',
+      )!;
+      expect(r.evidence.map((e) => e.kind)).toEqual(['prop']);
+    });
+
+    it('falls an AI verdict back to unassessed when only a contradicting document remains', () => {
+      const first = applyLinks(base, [pair('P1'), against('S1')], docs, '2026-11-10')!;
+      const promise = promiseSchema.parse({ ...base, ...first });
+      const r = applyLinks(
+        promise,
+        [pair('P1', { label: 'no_match' }), against('S1')],
+        docs,
+        '2026-11-11',
+      )!;
+      expect(r.verdict.value).toBe('unassessed');
+      expect(r.evidence.map((e) => e.kind)).toEqual(['sou']);
+    });
+
+    it('is idempotent on a rerun', () => {
+      const pairs = [pair('P1'), against('S1')];
+      const first = applyLinks(base, pairs, docs, '2026-11-10')!;
+      const promise = promiseSchema.parse({ ...base, ...first });
+      expect(applyLinks(promise, pairs, docs, '2026-11-11')).toBeNull();
+    });
+  });
+});
+
+describe('applyLinks with SFS', () => {
+  const sdocs = new Map([
+    ...docs,
+    ['P2', doc('P2', 'prop', '2025-09-01', '50')],
+    ['PB', { ...doc('PB', 'prop', '2025-09-20', '1'), titel: 'Budgetpropositionen för 2026' }],
+  ]);
+  const today = '2026-11-10';
+  const laws = {
+    'sfs-2026-100': { sfs: '2026:100', title: 'Lag (2026:100) om X', ikraft: '2026-07-01' },
+    'sfs-2026-101': { sfs: '2026:101', title: 'Lag (2026:101) om Y', ikraft: '2026-07-01' },
+    'sfs-2027-5': { sfs: '2027:5', title: 'Lag (2027:5) om Z', ikraft: '2027-01-01' },
+    'sfs-2026-200': { sfs: '2026:200', title: 'Lag (2026:200) om W', ikraft: null },
+  };
+  const sfsFor = (
+    byProp: Record<string, string[]>,
+    labels: Record<string, [SfsLabel, 'high' | 'medium' | 'low']>,
+    overrides: Record<string, { label: SfsLabel; reason: string; missing_sv?: string }> = {},
+  ): SfsInput => ({
+    laws,
+    byProp,
+    judgements: sfsJudgements(
+      Object.entries(labels).map(([key, [label, confidence]]) => ({
+        id: `tido-x::${key}`,
+        label,
+        confidence,
+        missing_sv: label === 'full' ? '' : 'Reglerna gäller bara en del.',
+      })),
+      overrides,
+    ),
+  });
+  const run = (sfs: SfsInput, pairs = [pair('P1')], promise: typeof base = base, d = today) =>
+    applyLinks(promise, pairs, sdocs, d, new Map(), sfs);
+  const sfsOf = (r: NonNullable<ReturnType<typeof run>>) =>
+    r.evidence.filter((e) => e.kind === 'sfs') as { dok_id: string; date: string }[];
+  const valid = (r: NonNullable<ReturnType<typeof run>>, p = base) =>
+    expect(promiseSchema.safeParse({ ...p, ...r }).success).toBe(true);
+
+  it('lets an override replace the note about what the law leaves out', () => {
+    const r = run(
+      sfsFor(
+        { P1: ['sfs-2026-100'] },
+        { 'sfs-2026-100': ['partial', 'low'] },
+        { 'tido-x::sfs-2026-100': { label: 'partial', reason: 'r', missing_sv: 'Ny anteckning.' } },
+      ),
+    )!;
+    expect((r.evidence.find((e) => e.kind === 'sfs') as { note: string }).note).toBe(
+      'Ny anteckning.',
+    );
+  });
+
+  it('sets fulfilled for a law judged full at high confidence that is in force', () => {
+    const r = run(sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] }))!;
+    expect(r.verdict.value).toBe('fulfilled');
+    expect(r.verdict.assessedBy).toBe('ai');
+    expect(r.evidence.find((e) => e.kind === 'sfs')).toEqual({
+      kind: 'sfs',
+      dok_id: 'sfs-2026-100',
+      designation: 'SFS 2026:100',
+      title: 'Lag (2026:100) om X',
+      date: '2026-07-01',
+      url: 'https://svenskforfattningssamling.se/doc/2026100.html',
+      relevance: 'full',
+      note: null,
+    });
+    expect(r.verdict.reasoning).toContain('SFS 2026:100');
+    expect(r.verdict.reasoning).toContain('2026-07-01');
+    expect(r.verdict.reasoning).not.toContain('Ingen SFS-författning');
+    valid(r);
+  });
+
+  it('keeps in_progress for a full below high confidence, with the sfs entry and neutral reasoning', () => {
+    const r = run(sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'medium'] }))!;
+    expect(r.verdict.value).toBe('in_progress');
+    expect((r.evidence.find((e) => e.kind === 'sfs') as { relevance: string }).relevance).toBe(
+      'full',
+    );
+    expect(r.verdict.reasoning).not.toContain('bara en del');
+    expect(r.verdict.reasoning).toContain('trädde i kraft 2026-07-01');
+    valid(r);
+  });
+
+  it('a linked dir/sou/ds newer than the newest enacted proposition keeps in_progress', () => {
+    const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['partial', 'high'] });
+    const r = run(sfs, [pair('P1'), pair('S2')])!;
+    expect(r.verdict.value).toBe('in_progress');
+    expect(r.verdict.reasoning).toContain('SOU 2025/26:2');
+    // An older inquiry (before the proposition) does not.
+    expect(run(sfs, [pair('P1'), pair('S1')])!.verdict.value).toBe('partially_fulfilled');
+  });
+
+  it('a law judged weaker blocks fulfilled', () => {
+    const r = run(
+      sfsFor(
+        { P1: ['sfs-2026-100', 'sfs-2026-101'] },
+        { 'sfs-2026-100': ['full', 'high'], 'sfs-2026-101': ['weaker', 'high'] },
+      ),
+    )!;
+    expect(r.verdict.value).toBe('partially_fulfilled');
+    expect(r.verdict.reasoning).toContain('Lagarna genomför bara en del');
+  });
+
+  it('a future law on the same proposition does not block fulfilled', () => {
+    const r = run(
+      sfsFor(
+        { P1: ['sfs-2026-100', 'sfs-2027-5'] },
+        { 'sfs-2026-100': ['full', 'high'], 'sfs-2027-5': ['partial', 'high'] },
+      ),
+    )!;
+    expect(r.verdict.value).toBe('fulfilled');
+    expect(sfsOf(r)).toHaveLength(2);
+    valid(r);
+  });
+
+  it('an undated judged law on the same proposition blocks fulfilled', () => {
+    const r = run(
+      sfsFor(
+        { P1: ['sfs-2026-100', 'sfs-2026-200'] },
+        { 'sfs-2026-100': ['full', 'high'], 'sfs-2026-200': ['partial', 'high'] },
+      ),
+    )!;
+    expect(r.verdict.value).toBe('partially_fulfilled');
+  });
+
+  it('sets partially_fulfilled for a partial law in force, with the gap in note and reasoning', () => {
+    const r = run(sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['partial', 'high'] }))!;
+    expect(r.verdict.value).toBe('partially_fulfilled');
+    const e = r.evidence.find((x) => x.kind === 'sfs') as { relevance: string; note: string };
+    expect(e.relevance).toBe('partial');
+    expect(e.note).toBe('Reglerna gäller bara en del.');
+    expect(r.verdict.reasoning).toContain('Reglerna gäller bara en del.');
+    valid(r);
+  });
+
+  it('treats a weaker law as partial evidence', () => {
+    const r = run(sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['weaker', 'high'] }))!;
+    expect(r.verdict.value).toBe('partially_fulfilled');
+    expect((r.evidence.find((x) => x.kind === 'sfs') as { relevance: string }).relevance).toBe(
+      'partial',
+    );
+  });
+
+  it('stays in_progress while another linked proposition has no law in force', () => {
+    const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+    const r = run(sfs, [pair('P1'), pair('P2')])!;
+    expect(r.verdict.value).toBe('in_progress');
+    expect(sfsOf(r)).toHaveLength(1);
+    expect(r.verdict.reasoning).toContain('Prop. 2025/26:50');
+    valid(r);
+  });
+
+  it('never writes a rejected law, and the promise then stays without law evidence', () => {
+    const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+    const r = applyLinks(
+      base,
+      [pair('P1')],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(['sfs-2026-100']),
+    )!;
+    expect(sfsOf(r)).toHaveLength(0);
+    expect(r.verdict.value).toBe('in_progress');
+  });
+
+  it('ignores a budget proposition without laws when looking for pending propositions', () => {
+    const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+    expect(run(sfs, [pair('P1'), pair('PB')])!.verdict.value).toBe('fulfilled');
+  });
+
+  it('a budget document whose only law is judged none neither decides nor hides a pending directive', () => {
+    const d = new Map(sdocs).set('PU', {
+      ...doc('PU', 'prop', '2026-09-20', '1'),
+      titel: 'Budgetpropositionen för 2026 - Utgiftsområde 10',
+    });
+    const withDir = new Map(d).set('S3', doc('S3', 'dir', '2026-06-01', '9'));
+    const sfs = sfsFor(
+      { P1: ['sfs-2026-100'], PU: ['sfs-2026-101'] },
+      { 'sfs-2026-100': ['full', 'high'], 'sfs-2026-101': ['none', 'high'] },
+    );
+    // PU is dated after P1; if it counted as decided, the directive (2026-06-01) would no longer be later.
+    const r = applyLinks(
+      base,
+      [pair('P1'), pair('PU'), pair('S3')],
+      withDir,
+      today,
+      new Map(),
+      sfs,
+    )!;
+    expect(r.verdict.value).toBe('in_progress');
+  });
+
+  it('a budget proposition with a judged law is evidence for fulfilled', () => {
+    const sfs = sfsFor({ PB: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+    const r = run(sfs, [pair('PB')])!;
+    expect(r.verdict.value).toBe('fulfilled');
+    expect(sfsOf(r).map((e) => e.dok_id)).toEqual(['sfs-2026-100']);
+  });
+
+  describe('a budget-bill chapter whose law step still lands on in_progress (hemsida-1ds7, round 3)', () => {
+    // `deliversLaw` makes PB (a budget-bill chapter) satisfy `hasPlanning` on its own once it
+    // delivers a law, but `sfsOutcome` can still return `in_progress` for that same law (full below
+    // high confidence, or no in-force date yet) -- with no OTHER dir/sou/ds/prop backing it, the
+    // schema's budget-bill rule rejects a bare in_progress like that. Both cases must fall back to
+    // unassessed instead of producing a verdict `promiseSchema` throws on.
+
+    it('falls back to unassessed for a full law below high confidence', () => {
+      const sfs = sfsFor({ PB: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'medium'] });
+      const r = run(sfs, [pair('PB')])!;
+      expect(r.verdict.value).toBe('unassessed');
+      expect(sfsOf(r).map((e) => e.dok_id)).toEqual(['sfs-2026-100']);
+      valid(r);
+    });
+
+    it('falls back to unassessed for a law with no in-force date yet', () => {
+      const sfs = sfsFor({ PB: ['sfs-2026-200'] }, { 'sfs-2026-200': ['full', 'high'] });
+      const r = run(sfs, [pair('PB')])!;
+      expect(r.verdict.value).toBe('unassessed');
+      expect(sfsOf(r)).toHaveLength(0);
+      valid(r);
+    });
+
+    it('still reaches in_progress when a real, non-budget-bill prop backs it too', () => {
+      const sfs = sfsFor({ PB: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'medium'] });
+      const r = run(sfs, [pair('PB'), pair('P1')])!;
+      expect(r.verdict.value).toBe('in_progress');
+      valid(r);
+    });
+  });
+
+  it('counts a proposition whose only law was judged none as having a law in force', () => {
+    const sfs = sfsFor(
+      { P1: ['sfs-2026-100'], P2: ['sfs-2026-101'] },
+      { 'sfs-2026-100': ['full', 'high'], 'sfs-2026-101': ['none', 'high'] },
+    );
+    const r = run(sfs, [pair('P1'), pair('P2')])!;
+    expect(r.verdict.value).toBe('fulfilled');
+    expect(sfsOf(r).map((e) => e.dok_id)).toEqual(['sfs-2026-100']);
+  });
+
+  it('a law with a future in-force date counts as fulfilled and names the date in future tense', () => {
+    const r = run(sfsFor({ P1: ['sfs-2027-5'] }, { 'sfs-2027-5': ['full', 'high'] }))!;
+    expect(r.verdict.value).toBe('fulfilled');
+    expect(sfsOf(r)[0]!.date).toBe('2027-01-01');
+    expect(r.verdict.reasoning).toContain('träder i kraft 2027-01-01');
+    expect(r.verdict.reasoning).not.toContain('trädde i kraft');
+    valid(r);
+  });
+
+  it('the verdict does not depend on today relative to the in-force date', () => {
+    const sfs = sfsFor({ P1: ['sfs-2027-5'] }, { 'sfs-2027-5': ['full', 'high'] });
+    expect(run(sfs, [pair('P1')], base, '2027-01-01')!.verdict.value).toBe('fulfilled');
+    expect(run(sfs, [pair('P1')], base, '2026-12-31')!.verdict.value).toBe('fulfilled');
+  });
+
+  it('adds no sfs entry for a law without in-force date and stays in_progress', () => {
+    const r = run(sfsFor({ P1: ['sfs-2026-200'] }, { 'sfs-2026-200': ['full', 'high'] }))!;
+    expect(r.verdict.value).toBe('in_progress');
+    expect(sfsOf(r)).toHaveLength(0);
+    expect(r.verdict.reasoning).toContain('Ingen SFS-författning');
+  });
+
+  it('laws on two propositions, one still in the future, both count', () => {
+    const sfs = sfsFor(
+      { P1: ['sfs-2026-100'], P2: ['sfs-2027-5'] },
+      { 'sfs-2026-100': ['full', 'high'], 'sfs-2027-5': ['full', 'high'] },
+    );
+    const r = run(sfs, [pair('P1'), pair('P2')])!;
+    expect(r.verdict.value).toBe('fulfilled');
+    expect(sfsOf(r)).toHaveLength(2);
+  });
+
+  it('a future law keeps in_progress when it is only a medium-confidence full', () => {
+    const r = run(sfsFor({ P1: ['sfs-2027-5'] }, { 'sfs-2027-5': ['full', 'medium'] }))!;
+    expect(r.verdict.value).toBe('in_progress');
+    expect(sfsOf(r)).toHaveLength(1);
+  });
+
+  it('adds no sfs evidence for coverage none or a missing judgement', () => {
+    const sfs = sfsFor(
+      { P1: ['sfs-2026-100', 'sfs-2026-101'] },
+      { 'sfs-2026-100': ['none', 'high'] },
+    );
+    const r = run(sfs)!;
+    expect(r.verdict.value).toBe('in_progress');
+    expect(sfsOf(r)).toHaveLength(0);
+  });
+
+  it('does not handle sfs for non-legislative promises', () => {
+    const budgetPromise = promiseSchema.parse({ ...base, type: 'other_action' });
+    const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+    const r = run(sfs, [pair('P1')], budgetPromise)!;
+    expect(r.verdict.value).toBe('in_progress');
+    expect(sfsOf(r)).toHaveLength(0);
+    // The missing-law placeholder only makes sense for a law promise.
+    expect(r.verdict.reasoning).not.toContain('SFS-författning');
+  });
+
+  it('only uses laws reached through linked propositions', () => {
+    const sfs = sfsFor({ P2: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+    const r = run(sfs)!;
+    expect(r.verdict.value).toBe('in_progress');
+    expect(sfsOf(r)).toHaveLength(0);
+  });
+
+  it('overrides replace the judge label before the rules run', () => {
+    const labels: Record<string, [SfsLabel, 'high']> = { 'sfs-2026-100': ['full', 'high'] };
+    const byProp = { P1: ['sfs-2026-100'] };
+    const none = run(
+      sfsFor(byProp, labels, { 'tido-x::sfs-2026-100': { label: 'none', reason: 'wrong' } }),
+    )!;
+    expect(none.verdict.value).toBe('in_progress');
+    expect(sfsOf(none)).toHaveLength(0);
+    const partial = run(
+      sfsFor(byProp, labels, { 'tido-x::sfs-2026-100': { label: 'partial', reason: 'part' } }),
+    )!;
+    expect(partial.verdict.value).toBe('partially_fulfilled');
+  });
+
+  it('is idempotent and keeps earlier verdicts in history when the value changes', () => {
+    const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+    const first = run(sfs)!;
+    const promise = promiseSchema.parse({ ...base, ...first });
+    expect(run(sfs, [pair('P1')], promise, '2026-11-12')).toBeNull();
+    // An override downgrades it: the fulfilled verdict goes to history.
+    const down = run(
+      sfsFor(
+        { P1: ['sfs-2026-100'] },
+        { 'sfs-2026-100': ['full', 'high'] },
+        {
+          'tido-x::sfs-2026-100': { label: 'partial', reason: 'r' },
+        },
+      ),
+      [pair('P1')],
+      promise,
+      '2026-11-12',
+    )!;
+    expect(down.verdict.value).toBe('partially_fulfilled');
+    expect(down.verdict.history.map((h) => h.value)).toEqual(['unassessed', 'fulfilled']);
+    // A law that is no longer judged is dropped again.
+    const dropped = run(sfsFor({ P1: ['sfs-2026-100'] }, {}), [pair('P1')], promise, '2026-11-12')!;
+    expect(dropped.verdict.value).toBe('in_progress');
+    expect(sfsOf(dropped)).toHaveLength(0);
+  });
+
+  it('leaves hand-set verdicts alone', () => {
+    const hand = promiseSchema.parse({
+      ...base,
+      evidence: [evidenceFor(pair('P1'), sdocs.get('P1')!)],
+      verdict: { value: 'in_progress', reasoning: 'Handskriven bedömning.', date: '2026-01-01' },
+    });
+    const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+    expect(run(sfs, [pair('P1')], hand)).toBeNull();
+  });
+
+  it('without sfs input nothing changes and existing sfs evidence stays', () => {
+    const first = run(sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] }))!;
+    const promise = promiseSchema.parse({ ...base, ...first });
+    expect(applyLinks(promise, [pair('P1')], sdocs, today)).toBeNull();
+    expect(promise.verdict.value).toBe('fulfilled');
+  });
+});
+
+describe('applyLinks for inquiry promises', () => {
+  const inquiry = promiseSchema.parse({ ...base, type: 'inquiry' });
+  const idocs = new Map([
+    ['D1', doc('D1', 'dir', '2023-05-01', '40')],
+    ['S9', doc('S9', 'sou', '2025-06-01', '9')],
+    ['P1', doc('P1', 'prop', '2026-03-17', '207')],
+  ]);
+  const today = '2026-11-12';
+  const run = (pairs: JudgedPair[], promise = inquiry) => applyLinks(promise, pairs, idocs, today)!;
+
+  it('is fulfilled by a directive judged match at high confidence, without any law', () => {
+    const r = run([pair('D1')]);
+    expect(r.verdict.value).toBe('fulfilled');
+    expect(r.verdict.reasoning).toContain('Dir. 2025/26:40');
+    expect(r.verdict.reasoning).not.toMatch(/lag/i);
+    expect(r.evidence.some((e) => e.kind === 'sfs')).toBe(false);
+    expect(promiseSchema.safeParse({ ...inquiry, ...r }).success).toBe(true);
+  });
+
+  it('a later SOU is shown as evidence and does not block fulfilled', () => {
+    const r = run([pair('D1'), pair('S9')]);
+    expect(r.evidence.map((e) => e.kind)).toEqual(['dir', 'sou']);
+    expect(r.verdict.value).toBe('fulfilled');
+    expect(r.verdict.reasoning).toContain('SOU 2025/26:9');
+    expect(promiseSchema.safeParse({ ...inquiry, ...r }).success).toBe(true);
+  });
+
+  it('is partially_fulfilled for a partial directive and in_progress for a medium one', () => {
+    expect(run([pair('D1', { label: 'partial' })]).verdict.value).toBe('partially_fulfilled');
+    expect(run([pair('D1', { confidence: 'medium' })]).verdict.value).toBe('in_progress');
+  });
+
+  it('words a supplementary directive as a changed assignment, not an appointment', () => {
+    const tdocs = new Map(idocs);
+    tdocs.set('D2', {
+      ...doc('D2', 'dir', '2023-02-16', '26'),
+      titel: 'Tilläggsdirektiv till Utredningen om X',
+    });
+    const r = applyLinks(inquiry, [pair('D2')], tdocs, today)!;
+    expect(r.verdict.value).toBe('fulfilled');
+    expect(r.verdict.reasoning).toContain('ett ändrat uppdrag');
+    expect(r.verdict.reasoning).not.toContain('har tillsatt utredningen');
+  });
+
+  it('stays in_progress without a directive (SOU only)', () => {
+    const r = run([pair('S9')]);
+    expect(r.verdict.value).toBe('in_progress');
+    expect(promiseSchema.safeParse({ ...inquiry, ...r }).success).toBe(true);
+  });
+
+  it('a rerun without sfs input recomputes and then settles', () => {
+    const first = run([pair('D1')]);
+    const promise = promiseSchema.parse({ ...inquiry, ...first });
+    expect(applyLinks(promise, [pair('D1')], idocs, today)).toBeNull();
+    const down = applyLinks(promise, [pair('D1', { confidence: 'medium' })], idocs, today)!;
+    expect(down.verdict.value).toBe('in_progress');
+  });
+
+  it('a legislative promise with only a directive stays in_progress', () => {
+    expect(run([pair('D1')], base).verdict.value).toBe('in_progress');
+  });
+});
+
+describe('rebaseVerdict', () => {
+  const v = (value: string, date: string, history: unknown[] = []) =>
+    ({
+      value,
+      assessedBy: 'ai',
+      reasoning: `r-${value}`,
+      date,
+      history,
+    }) as never as typeof base.verdict;
+  const baseV = v('unassessed', '2022-10-14');
+
+  it('leaves the whole block as on base when the value is unchanged', () => {
+    const next = v('unassessed', '2026-11-20', [
+      { value: 'in_progress', reasoning: 'x', date: 'd' },
+    ]);
+    expect(rebaseVerdict(next, baseV, '2026-11-24')).toEqual(baseV);
+  });
+
+  it('records only the base verdict in history when the value changes', () => {
+    const next = v('in_progress', '2026-11-20', [{ value: 'fake', reasoning: 'x', date: 'd' }]);
+    const out = rebaseVerdict(next, baseV, '2026-11-24');
+    expect(out.date).toBe('2026-11-24');
+    expect(out.history.map((h) => h.value)).toEqual(['unassessed']);
+  });
+
+  it('takes value, reasoning and assessedBy from the new verdict and appends base to a non-empty history', () => {
+    const older = { value: 'unassessed', reasoning: 'old', date: '2022-01-01' };
+    const published = { ...v('in_progress', '2026-11-01', [older]), assessedBy: undefined };
+    const next = {
+      ...v('fulfilled', '2026-11-20', [{ value: 'fake', reasoning: 'x', date: 'd' }]),
+      reasoning: 'new reasoning',
+    };
+    const out = rebaseVerdict(next, published as never, '2026-11-24');
+    expect(out.value).toBe('fulfilled');
+    expect(out.reasoning).toBe('new reasoning');
+    expect(out.assessedBy).toBe('ai');
+    expect(out.date).toBe('2026-11-24');
+    expect(out.history).toEqual([
+      older,
+      { value: 'in_progress', reasoning: 'r-in_progress', date: '2026-11-01' },
+    ]);
+  });
+
+  it('keeps the computed verdict when the promise is not on base', () => {
+    const next = v('in_progress', '2026-11-20');
+    expect(rebaseVerdict(next, null, '2026-11-24')).toBe(next);
+  });
+});
+
+describe('isDowngrade', () => {
+  it('flags only a lowered fulfilled / partially_fulfilled verdict', () => {
+    expect(isDowngrade('fulfilled', 'in_progress')).toBe(true);
+    expect(isDowngrade('fulfilled', 'partially_fulfilled')).toBe(true);
+    expect(isDowngrade('partially_fulfilled', 'unassessed')).toBe(true);
+    expect(isDowngrade('partially_fulfilled', 'fulfilled')).toBe(false);
+    expect(isDowngrade('fulfilled', 'fulfilled')).toBe(false);
+    expect(isDowngrade('in_progress', 'unassessed')).toBe(false);
+  });
+});
+
+describe('selectedId', () => {
+  it('applies --ids and --exclude', () => {
+    expect(selectedId('a', new Set(), new Set())).toBe(true);
+    expect(selectedId('a', new Set(['b']), new Set())).toBe(false);
+    expect(selectedId('a', new Set(['a']), new Set(['a']))).toBe(false);
+    expect(selectedId('a', new Set(), new Set(['b']))).toBe(true);
+  });
+});
+
+describe('mergeSfsJudgementsNeverLower', () => {
+  const j = (
+    label: SfsLabel,
+    confidence: 'high' | 'medium' | 'low',
+    missing_sv = '',
+  ): { label: SfsLabel; confidence: 'high' | 'medium' | 'low'; missing_sv: string } => ({
+    label,
+    confidence,
+    missing_sv,
+  });
+
+  it('keeps a law judged only in the baseline or only incoming as is', () => {
+    const merged = mergeSfsJudgementsNeverLower(
+      new Map([['a', j('full', 'high')]]),
+      new Map([['b', j('partial', 'medium')]]),
+    );
+    expect(merged.get('a')).toEqual(j('full', 'high'));
+    expect(merged.get('b')).toEqual(j('partial', 'medium'));
+  });
+
+  it('never lowers the label or the confidence for a law judged in both', () => {
+    expect(
+      mergeSfsJudgementsNeverLower(
+        new Map([['a', j('full', 'high')]]),
+        new Map([['a', j('none', 'high')]]),
+      ).get('a'),
+    ).toEqual(j('full', 'high'));
+    expect(
+      mergeSfsJudgementsNeverLower(
+        new Map([['a', j('full', 'high')]]),
+        new Map([['a', j('full', 'low')]]),
+      ).get('a'),
+    ).toEqual(j('full', 'high'));
+  });
+
+  it('takes the incoming judgement when it is better', () => {
+    expect(
+      mergeSfsJudgementsNeverLower(
+        new Map([['a', j('partial', 'medium', 'gammal')]]),
+        new Map([['a', j('full', 'high', 'ny')]]),
+      ).get('a'),
+    ).toEqual(j('full', 'high', 'ny'));
+  });
+
+  it('never mixes the label of one judgement with the confidence of the other (hemsida-4np.21.4 review: bug 1)', () => {
+    // A committed `full`/`medium` plus an incoming `none`/`high`: the whole incoming judgement is
+    // worse (lower label), so the committed one wins intact — never `full`/`high`, which would
+    // fabricate a confirmation nobody made.
+    expect(
+      mergeSfsJudgementsNeverLower(
+        new Map([['a', j('full', 'medium')]]),
+        new Map([['a', j('none', 'high')]]),
+      ).get('a'),
+    ).toEqual(j('full', 'medium'));
+    // Same for an incoming `partial`/`high`: still a lower label than the committed `full`, so the
+    // committed `full`/`medium` wins intact, not `full`/`high`.
+    expect(
+      mergeSfsJudgementsNeverLower(
+        new Map([['a', j('full', 'medium')]]),
+        new Map([['a', j('partial', 'high')]]),
+      ).get('a'),
+    ).toEqual(j('full', 'medium'));
+  });
+});
+
+describe('synthesizeBaselinePairs', () => {
+  it('maps relevance back to a judged label and stage from doktyp', () => {
+    const inProgress = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'partial',
+          note: null,
+        },
+        {
+          kind: 'bet',
+          dok_id: 'B1',
+          designation: 'Bet. 2025/26:SoU18',
+          title: 'T',
+          date: '2026-05-01',
+          url: 'https://x/B1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const pairs = synthesizeBaselinePairs(inProgress, docs, 'low');
+    expect(pairs.find((p) => p.document_id === 'P1')).toMatchObject({
+      label: 'partial',
+      stage: 'preparatory',
+      confidence: 'low',
+      proposed: true,
+    });
+    expect(pairs.find((p) => p.document_id === 'B1')).toMatchObject({
+      label: 'match',
+      stage: 'definitive',
+      confidence: 'low',
+    });
+  });
+
+  it('never synthesizes a pair for a hand-curated skr entry (real-data sanity check)', () => {
+    // A `skr` entry is added by hand for an other_action promise (a regeringsskrivelse); the store
+    // files the underlying document under doktyp `prop`, and `applyLinks`'s own `isSkrivelse` check
+    // excludes it from ever becoming a pair there. Synthesizing a pair for it anyway would mark the
+    // document "judged this run", get filtered out by that same exclusion, and permanently drop
+    // committed evidence `applyLinks` was never going to touch — found via a real dry run against
+    // actual promise data (val2022-m-nationell-strategi-mot-sjalvmord / HC0377).
+    const skrDoc = new Map([
+      [
+        'SKR1',
+        { ...doc('SKR1', 'prop', '2025-01-10', '77'), text: 'Regeringens skrivelse 2025/26:77' },
+      ],
+    ]);
+    const withSkr = promiseSchema.parse({
+      ...base,
+      type: 'other_action',
+      evidence: [
+        {
+          kind: 'skr',
+          dok_id: 'SKR1',
+          designation: 'Skr. 2025/26:77',
+          title: 'T',
+          date: '2025-01-10',
+          url: 'https://x/SKR1',
+          relevance: 'partial',
+          note: null,
+        },
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselinePairs(withSkr, skrDoc, 'low')).toEqual([]);
+  });
+
+  it('skips evidence whose document is not in the store (applyLinks keeps it as unjudged)', () => {
+    const withGhost = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'GHOST',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-01-01',
+          url: 'https://x/g',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselinePairs(withGhost, docs, 'low')).toEqual([]);
+  });
+
+  it('synthesizes a high-confidence directive pair when the inquiry promise is already fulfilled', () => {
+    const idocs = new Map([['D1', doc('D1', 'dir', '2023-05-01', '40')]]);
+    const fulfilled = promiseSchema.parse({
+      ...base,
+      type: 'inquiry',
+      evidence: [
+        {
+          kind: 'dir',
+          dok_id: 'D1',
+          designation: 'Dir. 2025/26:40',
+          title: 'T',
+          date: '2023-05-01',
+          url: 'https://x/D1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    // The run's own threshold is low, but the synthesized baseline must stay high: a fulfilled
+    // inquiry needs a high-confidence directive match to stay fulfilled (see applyInquiry).
+    expect(synthesizeBaselinePairs(fulfilled, idocs, 'low')[0]).toMatchObject({
+      label: 'match',
+      confidence: 'high',
+    });
+  });
+
+  it('only gives high confidence to the directive whose relevance matches the recorded verdict (hemsida-4np.21.4 review: bug 3)', () => {
+    // partially_fulfilled, via a `partial`-relevance directive (D2, high in the original judgement).
+    // D1 is a separate, `full`-relevance directive that was only ever medium confidence (unconfirmed,
+    // so it did NOT drive the verdict): it must stay at the run's threshold, not jump to high just
+    // because the promise happens to be partially_fulfilled.
+    const idocs = new Map([
+      ['D1', doc('D1', 'dir', '2023-05-01', '40')],
+      ['D2', doc('D2', 'dir', '2024-01-10', '12')],
+    ]);
+    const partiallyFulfilled = promiseSchema.parse({
+      ...base,
+      type: 'inquiry',
+      evidence: [
+        {
+          kind: 'dir',
+          dok_id: 'D1',
+          designation: 'Dir. 2025/26:40',
+          title: 'T',
+          date: '2023-05-01',
+          url: 'https://x/D1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'dir',
+          dok_id: 'D2',
+          designation: 'Dir. 2025/26:12',
+          title: 'T',
+          date: '2024-01-10',
+          url: 'https://x/D2',
+          relevance: 'partial',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'partially_fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const pairs = synthesizeBaselinePairs(partiallyFulfilled, idocs, 'low');
+    expect(pairs.find((p) => p.document_id === 'D1')).toMatchObject({
+      label: 'match',
+      confidence: 'low',
+    });
+    expect(pairs.find((p) => p.document_id === 'D2')).toMatchObject({
+      label: 'partial',
+      confidence: 'high',
+    });
+  });
+
+  it('never gives high confidence outside an inquiry promise, whatever the verdict', () => {
+    const legislativeFulfilled = promiseSchema.parse({
+      ...base,
+      type: 'legislative',
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselinePairs(legislativeFulfilled, docs, 'low')[0]).toMatchObject({
+      label: 'match',
+      confidence: 'low',
+    });
+  });
+});
+
+describe('synthesizeBaselineSfs', () => {
+  const sfsEvidence = (relevance: 'full' | 'partial', note: string | null = null) => ({
+    kind: 'sfs' as const,
+    dok_id: 'sfs-2026-100',
+    designation: 'SFS 2026:100',
+    title: 'Lag (2026:100) om X',
+    date: '2026-07-01',
+    url: 'https://x',
+    relevance,
+    note,
+  });
+
+  const propEvidence = {
+    kind: 'prop' as const,
+    dok_id: 'P1',
+    designation: 'Prop. 2025/26:207',
+    title: 'T',
+    date: '2026-03-17',
+    url: 'https://x/P1',
+    relevance: 'full' as const,
+    note: null,
+  };
+
+  it('gives a full law high confidence only when the verdict is fulfilled, not partially_fulfilled', () => {
+    const inProgress = promiseSchema.parse({
+      ...base,
+      evidence: [propEvidence, sfsEvidence('full')],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselineSfs(inProgress).get('tido-x::sfs-2026-100')).toEqual({
+      label: 'full',
+      confidence: 'medium',
+      missing_sv: '',
+    });
+
+    const fulfilled = promiseSchema.parse({
+      ...inProgress,
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselineSfs(fulfilled).get('tido-x::sfs-2026-100')?.confidence).toBe('high');
+
+    // partially_fulfilled can be reached by a DIFFERENT law (a sibling weaker/undated one, or this
+    // law simply being non-full elsewhere): a full-relevance law here must not be assumed to be the
+    // one that earned it, so it stays medium (hemsida-4np.21.4 review: bug 2).
+    const partiallyFulfilled = promiseSchema.parse({
+      ...inProgress,
+      verdict: {
+        value: 'partially_fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselineSfs(partiallyFulfilled).get('tido-x::sfs-2026-100')?.confidence).toBe(
+      'medium',
+    );
+  });
+
+  it('carries the note over for a non-full law, synthesized as the more conservative "weaker"', () => {
+    const partial = promiseSchema.parse({
+      ...base,
+      evidence: [sfsEvidence('partial', 'Saknar en del.')],
+      verdict: {
+        value: 'partially_fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    // The evidence schema does not keep the partial/weaker distinction; `weaker` is the safe guess
+    // (it only ever adds blocking of `fulfilled`, never removes it).
+    expect(synthesizeBaselineSfs(partial).get('tido-x::sfs-2026-100')).toEqual({
+      label: 'weaker',
+      confidence: 'medium',
+      missing_sv: 'Saknar en del.',
+    });
+  });
+
+  it('synthesizes a non-full law as partial, not weaker, on an already-fulfilled promise (round 2 review: bug 1)', () => {
+    // `weaker` blocks `fulfilled` (sfsOutcome's `blocked`), so a `weaker` law could never have
+    // coexisted with a committed `fulfilled` verdict in the first place; guessing `weaker` here would
+    // wrongly recompute the promise down to partially_fulfilled.
+    const fulfilledWithNonFullLaw = promiseSchema.parse({
+      ...base,
+      evidence: [sfsEvidence('partial', 'En annan lag täcker resten.')],
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(synthesizeBaselineSfs(fulfilledWithNonFullLaw).get('tido-x::sfs-2026-100')).toEqual({
+      label: 'partial',
+      confidence: 'medium',
+      missing_sv: 'En annan lag täcker resten.',
+    });
+  });
+});
+
+describe('applyLinksIncremental', () => {
+  const sdocs = new Map([...docs, ['P2', doc('P2', 'prop', '2026-04-01', '300')]]);
+  const laws = {
+    'sfs-2026-100': { sfs: '2026:100', title: 'Lag (2026:100) om X', ikraft: '2026-07-01' },
+  };
+  const today = '2026-11-10';
+
+  it('does NOT freeze a promise left unassessed with only a budget-bill chapter (code-reviewer round 4)', () => {
+    const withBudgetBill = new Map(sdocs).set('BB1', doc('BB1', 'prop', '2026-09-20'));
+    // Run 1: an incremental run that only finds the budget-bill chapter. Leaves it unassessed with
+    // the chapter as evidence, same as applyLinks directly.
+    const run1 = applyLinksIncremental(base, [pair('BB1')], withBudgetBill, '2026-11-10')!;
+    expect(run1.verdict.value).toBe('unassessed');
+    const committed = promiseSchema.parse({ ...base, ...run1 });
+    // Run 2: a later incremental run finds a real, non-budget-bill prop alongside it. Before the
+    // round-4 fix, the chapter alone made the "unassessed with evidence already attached" guard
+    // mistake this for hand-curated and return null here forever.
+    const run2 = applyLinksIncremental(committed, [pair('P2')], withBudgetBill, '2026-11-20');
+    expect(run2).not.toBeNull();
+    expect(run2!.verdict.value).toBe('in_progress');
+    expect(
+      run2!.evidence
+        .filter(isRiksdagEvidence)
+        .map((e) => e.dok_id)
+        .sort(),
+    ).toEqual(['BB1', 'P2']);
+  });
+
+  it('adds a new pair while keeping all previously committed evidence', () => {
+    const committed = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const r = applyLinksIncremental(
+      committed,
+      [pair('P2')],
+      sdocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    )!;
+    const ids = r.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id);
+    expect(ids).toEqual(expect.arrayContaining(['P1', 'P2']));
+    expect(ids).toHaveLength(2);
+  });
+
+  it('is a no-op when fed only the pairs already reflected in the committed evidence', () => {
+    const committed = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    expect(
+      applyLinksIncremental(
+        committed,
+        [pair('P1')],
+        sdocs,
+        today,
+        new Map(),
+        undefined,
+        new Set(),
+        [],
+        'low',
+      ),
+    ).toBeNull();
+  });
+
+  it('is idempotent: applying the same new pair twice changes nothing the second time', () => {
+    const committed = promiseSchema.parse({
+      ...base,
+      evidence: [],
+      verdict: { value: 'unassessed', reasoning: '', date: '2026-10-01' },
+    });
+    const first = applyLinksIncremental(
+      committed,
+      [pair('P1')],
+      sdocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    )!;
+    const next = promiseSchema.parse({ ...committed, ...first });
+    expect(
+      applyLinksIncremental(
+        next,
+        [pair('P1')],
+        sdocs,
+        today,
+        new Map(),
+        undefined,
+        new Set(),
+        [],
+        'low',
+      ),
+    ).toBeNull();
+  });
+
+  it('never lowers an ai fulfilled verdict when this run only has an sfs "none" judgement for the law', () => {
+    const fulfilled = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    // This run re-judged the law as "none" (e.g. a stale/incomplete partial run) and also adds one
+    // unrelated new document pair (a bet, not a new proposition, so it never becomes pending work),
+    // so the promise is in scope for this run.
+    const sfs: SfsInput = {
+      laws,
+      byProp: { P1: ['sfs-2026-100'] },
+      judgements: sfsJudgements([
+        { id: 'tido-x::sfs-2026-100', label: 'none', confidence: 'high', missing_sv: '' },
+      ]),
+    };
+    const r = applyLinksIncremental(
+      fulfilled,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r).not.toBeNull();
+    expect(r!.verdict.value).toBe('fulfilled');
+    expect(r!.evidence.some((e) => e.kind === 'sfs' && e.dok_id === 'sfs-2026-100')).toBe(true);
+  });
+
+  it('promotes a new high-confidence full law on an in_progress promise with no other pending work', () => {
+    const inProgress = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const sfs: SfsInput = {
+      laws,
+      byProp: { P1: ['sfs-2026-100'] },
+      judgements: sfsJudgements([
+        { id: 'tido-x::sfs-2026-100', label: 'full', confidence: 'high', missing_sv: '' },
+      ]),
+    };
+    const r = applyLinksIncremental(
+      inProgress,
+      [pair('P1')],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    )!;
+    expect(r.verdict.value).toBe('fulfilled');
+  });
+
+  it('does not promote an existing medium-confidence sfs full to fulfilled on its own', () => {
+    const inProgress = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const sfs: SfsInput = {
+      laws,
+      byProp: { P1: ['sfs-2026-100'] },
+      // This run only touches an unrelated document; it never re-judges sfs-2026-100.
+      judgements: sfsJudgements([]),
+    };
+    const r = applyLinksIncremental(
+      inProgress,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r).not.toBeNull();
+    expect(r!.verdict.value).toBe('in_progress');
+  });
+
+  it('never promotes partially_fulfilled to fulfilled from an unconfirmed full law (hemsida-4np.21.4 review: bug 2)', () => {
+    // partially_fulfilled because of a weaker law, PLUS a separate full law that was never
+    // confirmed at high confidence (it did not drive the verdict). An unrelated new pair this run
+    // must not let the full law's synthesized confidence jump to high.
+    const laws2 = {
+      ...laws,
+      'sfs-2026-101': { sfs: '2026:101', title: 'Lag (2026:101) om Y', ikraft: '2026-07-01' },
+    };
+    const partiallyFulfilled = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-101',
+          designation: 'SFS 2026:101',
+          title: 'Lag (2026:101) om Y',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'partial',
+          note: 'Reglerna gäller bara en del.',
+        },
+      ],
+      verdict: {
+        value: 'partially_fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const sfs: SfsInput = {
+      laws: laws2,
+      byProp: { P1: ['sfs-2026-100', 'sfs-2026-101'] },
+      // This run only touches an unrelated document; it never re-judges either law.
+      judgements: sfsJudgements([]),
+    };
+    const r = applyLinksIncremental(
+      partiallyFulfilled,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r).not.toBeNull();
+    expect(r!.verdict.value).toBe('partially_fulfilled');
+  });
+
+  it('never promotes a partially_fulfilled inquiry to fulfilled from an unconfirmed full directive (hemsida-4np.21.4 review: bug 3)', () => {
+    const idocs = new Map([
+      ...sdocs,
+      ['D1', doc('D1', 'dir', '2023-05-01', '40')],
+      ['D2', doc('D2', 'dir', '2024-01-10', '12')],
+    ]);
+    // partially_fulfilled via D2, a `partial`-relevance directive (judged high originally). D1 is a
+    // separate `full`-relevance directive that was only ever medium confidence (unconfirmed).
+    const partiallyFulfilledInquiry = promiseSchema.parse({
+      ...base,
+      type: 'inquiry',
+      evidence: [
+        {
+          kind: 'dir',
+          dok_id: 'D1',
+          designation: 'Dir. 2025/26:40',
+          title: 'T',
+          date: '2023-05-01',
+          url: 'https://x/D1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'dir',
+          dok_id: 'D2',
+          designation: 'Dir. 2025/26:12',
+          title: 'T',
+          date: '2024-01-10',
+          url: 'https://x/D2',
+          relevance: 'partial',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'partially_fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const r = applyLinksIncremental(
+      partiallyFulfilledInquiry,
+      // This run only touches an unrelated document; it never re-judges D1 or D2.
+      [pair('B1', { stage: 'definitive' })],
+      idocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r).not.toBeNull();
+    expect(r!.verdict.value).toBe('partially_fulfilled');
+  });
+
+  it('never drops a hand-curated skr entry when an unrelated pair touches the promise (real-data sanity check)', () => {
+    const skrDocs = new Map([
+      ...sdocs,
+      [
+        'SKR1',
+        { ...doc('SKR1', 'prop', '2025-01-10', '77'), text: 'Regeringens skrivelse 2025/26:77' },
+      ],
+    ]);
+    const withSkr = promiseSchema.parse({
+      ...base,
+      type: 'other_action',
+      evidence: [
+        {
+          kind: 'skr',
+          dok_id: 'SKR1',
+          designation: 'Skr. 2025/26:77',
+          title: 'T',
+          date: '2025-01-10',
+          url: 'https://x/SKR1',
+          relevance: 'partial',
+          note: null,
+        },
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const r = applyLinksIncremental(
+      withSkr,
+      // This run touches an unrelated new document (P2); it never re-judges SKR1 or P1.
+      [pair('P1'), pair('P2')],
+      skrDocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r).not.toBeNull();
+    expect(r!.evidence.some((e) => isRiksdagEvidence(e) && e.dok_id === 'SKR1')).toBe(true);
+  });
+
+  it('never wipes note, votes or vote_point on an untouched committed entry (round 3 review: bug 1)', () => {
+    const committed = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'partial',
+          note: 'Bara en del av löftet.',
+        },
+        {
+          kind: 'bet',
+          dok_id: 'B1',
+          designation: 'Bet. 2025/26:SoU18',
+          title: 'T',
+          date: '2026-05-01',
+          url: 'https://x/B1',
+          relevance: 'full',
+          note: null,
+          votes: { M: 'yes', S: 'no' },
+          vote_point: { punkt: '1', rubrik: 'Löftet', votering_id: 'V1' },
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const r = applyLinksIncremental(
+      committed,
+      // This run touches an unrelated new document; it never re-judges P1 or B1.
+      [pair('P2')],
+      sdocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    )!;
+    expect(r).not.toBeNull();
+    const p1 = r.evidence.find((e) => isRiksdagEvidence(e) && e.dok_id === 'P1') as any;
+    const b1 = r.evidence.find((e) => isRiksdagEvidence(e) && e.dok_id === 'B1') as any;
+    expect(p1.note).toBe('Bara en del av löftet.');
+    expect(b1.votes).toEqual({ M: 'yes', S: 'no' });
+    expect(b1.vote_point).toEqual({ punkt: '1', rubrik: 'Löftet', votering_id: 'V1' });
+  });
+
+  it('drops the stale note when a relevance raise makes it contradict the new relevance (round 4 review: bug 1)', () => {
+    // Real-data case (val2022-m-nationell-strategi-mot-sjalvmord / HC01SoU7): the committed note
+    // says the document only partially covers the promise ("...ryms bara delvis"); this run's own
+    // judge now rates the SAME document a full match. Keeping the old note next to the new `full`
+    // relevance would read self-contradictory.
+    const committed = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'bet',
+          dok_id: 'B1',
+          designation: 'Bet. 2025/26:SoU18',
+          title: 'T',
+          date: '2026-05-01',
+          url: 'https://x/B1',
+          relevance: 'partial',
+          note: 'Löftets fokus ryms bara delvis.',
+          votes: { M: 'yes', S: 'no' },
+        },
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const r = applyLinksIncremental(
+      committed,
+      // This run re-judges B1 as a full match (a raise from the committed partial).
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      sdocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    )!;
+    expect(r).not.toBeNull();
+    const b1 = r.evidence.find((e) => isRiksdagEvidence(e) && e.dok_id === 'B1') as any;
+    expect(b1.relevance).toBe('full');
+    expect(b1.note).toBeNull();
+    // votes are never recomputed by applyLinks at all, so they still carry over on a raise.
+    expect(b1.votes).toEqual({ M: 'yes', S: 'no' });
+  });
+
+  it('never promotes a law to fulfilled while leaving a stale "leaves out" note on it (round 4 review: bug 1)', () => {
+    // Real-data case (tido-arbetstillstand-krav-sjukforsakring / sfs-2026-295): a committed partial
+    // sfs law gets a full/high judgement this run, promoting the verdict to fulfilled; the note must
+    // not still describe what the (now fully-covering) law leaves out.
+    const committed = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'partial',
+          note: 'Lagen täcker inte sjukförsäkringskravet.',
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const sfs: SfsInput = {
+      laws,
+      byProp: { P1: ['sfs-2026-100'] },
+      judgements: sfsJudgements([
+        { id: 'tido-x::sfs-2026-100', label: 'full', confidence: 'high', missing_sv: '' },
+      ]),
+    };
+    const r = applyLinksIncremental(
+      committed,
+      [pair('P1')],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    )!;
+    expect(r).not.toBeNull();
+    expect(r.verdict.value).toBe('fulfilled');
+    const law = r.evidence.find((e) => isRiksdagEvidence(e) && e.dok_id === 'sfs-2026-100') as any;
+    expect(law.relevance).toBe('full');
+    expect(law.note).toBeNull();
+  });
+
+  it("drops a hand-curated skr entry this run itself proposes a pair for (applyLinks's own isSkrivelse filter still applies) only if actually rejected, otherwise keeps it (round 3 review: bug 2)", () => {
+    const skrDocs = new Map([
+      ...sdocs,
+      [
+        'SKR1',
+        { ...doc('SKR1', 'prop', '2025-01-10', '77'), text: 'Regeringens skrivelse 2025/26:77' },
+      ],
+    ]);
+    const withSkr = promiseSchema.parse({
+      ...base,
+      type: 'other_action',
+      evidence: [
+        {
+          kind: 'skr',
+          dok_id: 'SKR1',
+          designation: 'Skr. 2025/26:77',
+          title: 'T',
+          date: '2025-01-10',
+          url: 'https://x/SKR1',
+          relevance: 'partial',
+          note: null,
+        },
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'in_progress',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    // This run's OWN judge (not synthesis) proposes a real pair for SKR1 — applyLinks's own
+    // isSkrivelse check still drops it from its result, same as without --incremental. P2 is a
+    // genuinely new, unrelated document, so the promise actually changes this run.
+    const r = applyLinksIncremental(
+      withSkr,
+      [pair('P1'), pair('SKR1'), pair('P2')],
+      skrDocs,
+      today,
+      new Map(),
+      undefined,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r).not.toBeNull();
+    expect(r!.evidence.some((e) => isRiksdagEvidence(e) && e.dok_id === 'SKR1')).toBe(true);
+  });
+
+  it('is idempotent even when applyLinks itself thinks something changed (round 3 review: bug 3)', () => {
+    // A fulfilled promise with two laws; this run's SFS store no longer links sfs-2026-101 to P1
+    // (so applyLinks's own internal sameSfs comparison would say the sfs evidence changed), but the
+    // reconciled result is byte-identical to what is committed — a rerun must not report a change.
+    const laws2 = {
+      ...laws,
+      'sfs-2026-101': { sfs: '2026:101', title: 'Lag (2026:101) om Y', ikraft: '2026-07-01' },
+    };
+    const fulfilled = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-101',
+          designation: 'SFS 2026:101',
+          title: 'Lag (2026:101) om Y',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const sfs: SfsInput = {
+      laws: laws2,
+      byProp: { P1: ['sfs-2026-101'] }, // the store no longer links sfs-2026-100 to P1
+      judgements: sfsJudgements([]),
+    };
+    const rawPairs = [pair('P1'), pair('B1', { stage: 'definitive' })];
+    const first = applyLinksIncremental(
+      fulfilled,
+      rawPairs,
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(first).not.toBeNull();
+    // Commit the first result (as the CLI would write it to the promise file), then rerun with the
+    // SAME inputs: nothing new this time, so it must report no change.
+    const committed = promiseSchema.parse({ ...fulfilled, ...first });
+    const second = applyLinksIncremental(
+      committed,
+      rawPairs,
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(second).toBeNull();
+  });
+
+  it('never demotes a fulfilled promise with a non-full committed law (round 2 review: bug 1)', () => {
+    // sfs-2026-101 is `partial`-relevance, so it cannot have been the law that earned `fulfilled`
+    // (that needs a full-relevance, high-confidence law): sfs-2026-100.
+    const laws2 = {
+      ...laws,
+      'sfs-2026-101': { sfs: '2026:101', title: 'Lag (2026:101) om Y', ikraft: '2026-07-01' },
+    };
+    const fulfilled = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-101',
+          designation: 'SFS 2026:101',
+          title: 'Lag (2026:101) om Y',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'partial',
+          note: 'Reglerna gäller bara en del.',
+        },
+      ],
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const sfs: SfsInput = {
+      laws: laws2,
+      byProp: { P1: ['sfs-2026-100', 'sfs-2026-101'] },
+      // This run never re-judges either law; it only touches an unrelated document.
+      judgements: sfsJudgements([]),
+    };
+    const r = applyLinksIncremental(
+      fulfilled,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r).not.toBeNull();
+    expect(r!.verdict.value).toBe('fulfilled');
+  });
+
+  it('carries a committed sfs entry through even when this run no longer links its law (round 2 review: bug 2)', () => {
+    // Two full/high laws, both committed. This run's SFS store only links sfs-2026-101 to P1
+    // anymore (the register changed, or this run's store slice doesn't cover sfs-2026-100) — not a
+    // rejection, not a worse judgement, just absent from `byProp`. Law 101 alone still justifies
+    // `fulfilled`, so the verdict value doesn't change, but `sfsOutcome` never visits law 100 at
+    // all, and applyLinks rebuilds `sfs` evidence only from the laws it visited: law 100 would
+    // otherwise vanish from the evidence.
+    const laws2 = {
+      ...laws,
+      'sfs-2026-101': { sfs: '2026:101', title: 'Lag (2026:101) om Y', ikraft: '2026-07-01' },
+    };
+    const fulfilled = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'P1',
+          designation: 'Prop. 2025/26:207',
+          title: 'T',
+          date: '2026-03-17',
+          url: 'https://x/P1',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-100',
+          designation: 'SFS 2026:100',
+          title: 'Lag (2026:100) om X',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+        {
+          kind: 'sfs',
+          dok_id: 'sfs-2026-101',
+          designation: 'SFS 2026:101',
+          title: 'Lag (2026:101) om Y',
+          date: '2026-07-01',
+          url: 'https://x',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+      verdict: {
+        value: 'fulfilled',
+        assessedBy: 'ai',
+        reasoning: 'r',
+        date: '2026-10-01',
+        history: [],
+      },
+    });
+    const sfs: SfsInput = {
+      laws: laws2,
+      byProp: { P1: ['sfs-2026-101'] },
+      judgements: sfsJudgements([]),
+    };
+    const r = applyLinksIncremental(
+      fulfilled,
+      [pair('P1'), pair('B1', { stage: 'definitive' })],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(),
+      [],
+      'low',
+    );
+    expect(r).not.toBeNull();
+    expect(r!.verdict.value).toBe('fulfilled');
+    expect(r!.evidence.some((e) => isRiksdagEvidence(e) && e.dok_id === 'sfs-2026-100')).toBe(true);
+    expect(r!.evidence.some((e) => isRiksdagEvidence(e) && e.dok_id === 'sfs-2026-101')).toBe(true);
+  });
+
+  it('leaves a non-ai verdict completely untouched', () => {
+    const handSet = promiseSchema.parse({
+      ...base,
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'OLD',
+          designation: 'Prop. 2024/25:207',
+          title: 'Hand curated',
+          date: '2025-01-01',
+          url: 'https://x/OLD',
+          relevance: 'partial',
+          note: null,
+        },
+      ],
+      verdict: { value: 'in_progress', reasoning: 'Hand review.', date: '2026-01-01' },
+    });
+    expect(
+      applyLinksIncremental(
+        handSet,
+        [pair('P1')],
+        sdocs,
+        today,
+        new Map(),
+        undefined,
+        new Set(),
+        [],
+        'low',
+      ),
+    ).toBeNull();
+  });
+});

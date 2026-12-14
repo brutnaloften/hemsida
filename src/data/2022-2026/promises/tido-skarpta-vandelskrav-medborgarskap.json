@@ -20,10 +20,64 @@
   "committee": "SfU",
   "keywords": ["hederlig vandel", "medborgarskap", "vandelsprövning", "brottslighet i EU"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 7 september 2023. Utredaren fick i uppdrag att föreslå ett skärpt krav på hederligt levnadssätt för medborgarskap och att överväga att tydliggöra att prövningen omfattar brott utomlands, särskilt inom EU. En statlig utredning lämnade den 14 januari 2025 ett betänkande om samma ämne.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i september 2023 en utredning i uppdrag att föreslå skärpta krav på hederligt levnadssätt. Utredningen föreslog i januari 2025 bland annat ett strängare krav och att brott utomlands vägs in. Regeringen lade i mars 2026 fram ett lagförslag och riksdagen fattade beslut i april 2026. Kontroll av tidigare brott i hela EU nämns inte i dokumenten.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1129",
+      "designation": "Dir. 2023:129",
+      "title": "Skärpta krav för att förvärva svenskt medborgarskap",
+      "date": "2023-09-07",
+      "url": "https://data.riksdagen.se/dokument/HBB1129.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB31",
+      "designation": "SOU 2025:1",
+      "title": "Skärpta krav för svenskt medborgarskap",
+      "date": "2025-01-14",
+      "url": "https://data.riksdagen.se/dokument/HDB31.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03175",
+      "designation": "Prop. 2025/26:175",
+      "title": "Skärpta krav för svenskt medborgarskap",
+      "date": "2026-03-12",
+      "url": "https://data.riksdagen.se/dokument/HD03175.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU28",
+      "designation": "Bet. 2025/26:SfU28",
+      "title": "Skärpta krav för svenskt medborgarskap",
+      "date": "2026-04-28",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU28.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

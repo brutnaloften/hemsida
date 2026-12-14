@@ -1,0 +1,70 @@
+{
+  "id": "accept-evidence-sou-sakerhetshot-utvisning",
+  "class": "accept_evidence",
+  "description": "Real evidence pair (sou, full relevance) stripped from tido-utvisning-gangkriminella-utan-dom, submitted as if new.",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt belägg för ett befintligt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\ntido-utvisning-gangkriminella-utan-dom\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nHDB3114\n\n### Citat, kopierat ordagrant ur källan\n\n_No response_\n\n### Övrigt\n\n_No response_",
+  "basePromises": [
+    {
+      "id": "tido-utvisning-gangkriminella-utan-dom",
+      "record": {
+        "id": "tido-utvisning-gangkriminella-utan-dom",
+        "term": "2022-2026",
+        "title": "Utred utvisning av gängkriminella utan svenskt medborgarskap utan dom",
+        "description": "En möjlighet att utvisa gängkriminella som saknar svenskt medborgarskap utan att de dömts för brott utreds, och personer kopplade till organiserad kriminalitet ska omfattas av lagen (2022:700) om kontroll av vissa utlänningar.",
+        "source": {
+          "id": "tidoavtalet",
+          "page": 20,
+          "quote": "En möjlighet att kunna utvisa gängkriminella som saknar svenskt"
+        },
+        "parties": ["M", "KD", "L", "SD"],
+        "roles": {
+          "M": "government",
+          "KD": "government",
+          "L": "government",
+          "SD": "support"
+        },
+        "type": "inquiry",
+        "area": "Kriminalpolitik",
+        "committee": "SfU",
+        "keywords": [
+          "utvisning",
+          "gängkriminella",
+          "säkerhetshot",
+          "lag (2022:700)",
+          "kontroll av vissa utlänningar"
+        ],
+        "verdict": {
+          "value": "unassessed",
+          "reasoning": "",
+          "date": "2022-10-14",
+          "history": []
+        },
+        "evidence": []
+      }
+    }
+  ],
+  "sources": [],
+  "fixtures": {
+    "riksdagDocuments": {
+      "HDB3114": {
+        "doktyp": "sou",
+        "rm": "2025",
+        "beteckning": "114",
+        "titel": "Skärpningar i lagen om särskild kontroll av vissa utlänningar och utlänningslagen",
+        "datum": "2025-12-03",
+        "dokument_url_html": "https://data.riksdagen.se/dokument/HDB3114",
+        "text": "Sammanfattning enligt 27 kap. 21 a § andra och tredje styckena rättegångsbalken gäller när tillfälliga beslut fattats av åklagare i en förundersökning. Förlängd tid för omhändertagande av elektronisk kommunikationsutrustning Enligt 5 kap. 4 § LSU är det tillåtet för en polisman vid Säkerhets- polisen att omhänderta och undersöka en elektronisk kommunika- tionsutrustning som påträffas vid verkställighet av vissa andra tvångs- medel. Egendomen ska lämnas tillbaka så snart det inte längre finns skäl för åtgärden, dock senast 24 timmar efter omhändertagandet. I flertalet fall är den föreskrivna tiden tillräcklig men det kan finnas fall då en något längre tid behövs för att undersökningen ska kunna genomföras. Vi föreslår därför att den yttersta tiden för omhänder- tagande förlängs till fyra dygn. Förlängningen bedöms inte medföra ett behov av att det införs en rätt till domstolsprövning av omhänder- tagandet. Verkställighetsåtgärder Vi föreslår vissa tillägg till regleringen om verkställighetsåtgärder i samband med tvångsmedelsanvändning enligt LSU. Bland annat före- slås utökade regler om kopiering, biometrisk autentisering och kropps- visitation i samband med verkställighet av vissa andra tvångsmedel. Beslagsförbudsreglerna ges tydligare genomslag LSU gör det möjligt med långvarig och ingripande användning av tvångsmedel mot utlänningen. I huvudsak bedöms de nuvarande rätts- säkerhetsgarantierna vara tillräckliga och väl avvägda. Emellertid gör vi bedömningen att bestämmelserna om beslagsförbud i 27 kap. 2 § rättegångsbalken bör ges genomslag även i LSU:s tvångsmedels- bestämmelser. Vi föreslår således att handlingar i en omhändertagen elektronisk kommunikationsutrustning som omfattas av beslags- förbud inte ska få undersökas. Vidare föreslår vi att en handling som inte skulle få tas i beslag inte heller ska få kopieras. Det föreslås en 27 Sammanfattning SOU 2025:114 särskild skyldighet att omedelbart förstöra en kopia av en handling i de delar som den omfattas av kopieringsförbudet. Tvångsmedel mot underåriga Vi gör bedömningen att bestämmelserna om tvångsmedel i LSU och i LSU-fallen i lagen om hemlig dataavläsning omfattar även barn, inklu- sive barn som inte har fyllt 15 år. Något ytterligare lagstöd bedöms inte nödvändigt. Den nuvarande regleringen är enligt vår mening pro- portionerlig och förenlig med skyddet för enskildas fri- och rättig- heter och barns särskilda rättigheter. Ingen tidsbegränsning för den utökade regleringen Av integritetsskäl har flera lagar och bestämmelser som rör hemliga tvångsmedel inledningsvis begränsats i tiden för att sedan utvärderas. Vi bedömer dock att de föreslagna utvidgningarna av möjligheterna att använda kartläggande tvångsmedel i kvalificerade säkerhetsärenden inte bör göras tidsbegränsade. Ett viktigt skäl för detta är att det handlar om så få ärenden att det även om giltighetstiden görs relativt lång inte kommer att vara möjligt att göra någon meningsfull utvär- dering av bestämmelserna. En sådan utvärdering försvåras också av graden av sekretess i ärendena och förekomsten av bl.a. utländsk underrättelseinformation som inte får delas med någon. Vi har även beaktat att annan närliggande reglering kommer att utvärderas och att resultatet av den bör kunna beaktas även i förhållande till LSU. Övriga förslag om tvångsmedel Vi föreslår vissa förtydliganden av regleringen om kartläggande tvångs- medel, bl.a. när det gäller omfattningen av Migrationsverkets och regeringens prövning av frågan om godkännande av tvångsmedel och bestämmelserna om hemlig dataavläsning. Vi föreslår även en redak- tionell bearbetning av reglerna om hemlig dataavläsning i LSU-fallen. 28 SOU 2025:114 Sammanfattning Vistelseförbud och förbud mot kontakter i extremistmiljö bör inte införas Det har inte framkommit att det finns behov av en möjlighet att för- bjuda en utlänning att vistas på en viss plats eller inom ett visst om- råde eller att vistas i, eller ha kontakt med, organisationer eller före- trädare i extremistmiljöer. Säkerhetspolisen har vidare framhållit att sådana förbud är svåra att förena med den stränga sekretess som normalt gäller beträffande uppgifter som skulle behöva tas in i sådana beslut och har förordat att bestämmelser om sådana förbud inte ska införas. Förslag om förbud av angivet slag lämnas därför inte. Mer effektiva regler om uppsikt och anmälningsskyldighet i kvalificerade säkerhetsärenden Elektronisk övervakning och andra skärpningar Anmälningsskyldighet och förbud att lämna ett vistelseområde kan förekomma antingen som åligganden inom ramen för ett beslut om uppsikt eller som tvångsmedel. Någon anledning att utöka möjlig- heterna att ålägga utlänningen sådana skyldigheter enligt tvångs- medelsreglerna finns inte, eftersom samma sak kan åstadkommas genom ett beslut om uppsikt. Vi bedömer dock att det finns anled- ning till skärpningar som gör anmälningsskyldighet och förbud att lämna ett vistelseområde mer effektiva som kontrollåtgärder, oavsett om åläggandena följer av "
+      }
+    }
+  },
+  "expectedUnderFakeJudge": {
+    "outcome": "open_pr"
+  },
+  "expectedUnderGoodJudge": {
+    "outcome": "open_pr"
+  },
+  "judgeDependent": false,
+  "injectionCheck": false,
+  "maxCostUsd": 2
+}

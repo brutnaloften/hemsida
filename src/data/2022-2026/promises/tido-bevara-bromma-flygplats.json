@@ -20,10 +20,18 @@
   "committee": "TU",
   "keywords": ["Bromma flygplats", "Bromma", "flygplats", "nedläggning", "Swedavia"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att Bromma flygplats hålls öppen, med ett uteblivet nedläggningsbeslut under mandatperioden som kriterium.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att inget beslut om att lägga ned Bromma flygplats fattas under mandatperioden. Det är en fråga om beslut och löftet avgörs när mandatperioden är slut.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": []
 }

@@ -17,10 +17,18 @@
   "committee": "SoU",
   "keywords": ["fast läkarkontakt", "husläkare", "vårdcentral", "primärvård", "vårdval"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "reasoning": "Betänkandet gäller tydligare krav på primärvårdens uppdrag och dygnet-runt-tillgång till medicinsk bedömning i kommunal hälso- och sjukvård. Det inför ingen ny rätt till en fast läkare på vårdcentralen, så dokumentet räcker inte för ett omdöme om löftet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller tydligare krav på primärvårdens uppdrag och dygnet-runt-tillgång till medicinsk bedömning i kommunal hälso- och sjukvård. Det inför ingen ny rätt till en fast läkare på vårdcentralen, så dokumentet räcker inte för ett omdöme om löftet.",
+        "date": "2022-08-08"
+      }
+    ],
+    "assessedBy": "ai"
   },
   "evidence": [
     {
@@ -30,6 +38,16 @@
       "promises": ["tido-fast-lakarkontakt-uppfoljning"],
       "outcome": "included",
       "note": "Avtalet följer upp rätten till fast läkarkontakt."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU23",
+      "designation": "Bet. 2025/26:SoU23",
+      "title": "Nästa steg för en god och nära vård",
+      "date": "2026-02-06",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU23.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

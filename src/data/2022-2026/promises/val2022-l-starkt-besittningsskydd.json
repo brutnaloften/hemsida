@@ -17,10 +17,18 @@
   "committee": "CU",
   "keywords": ["besittningsskydd", "hyresrätt", "hyreslagen", "hyresgäster"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Betänkandet gäller mer flexibla presumtionshyror i nyproducerade lägenheter. Löftet gällde ett starkt besittningsskydd tillsammans med fri hyressättning i nybyggda hyresrätter, och betänkandet handlar om hyressättningen. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller mer flexibla presumtionshyror i nyproducerade lägenheter. Löftet gällde ett starkt besittningsskydd tillsammans med fri hyressättning i nybyggda hyresrätter, och betänkandet handlar om hyressättningen. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU5",
+      "designation": "Bet. 2025/26:CU5",
+      "title": "En förbättrad modell för presumtionshyra",
+      "date": "2025-11-14",
+      "url": "https://data.riksdagen.se/dokument/HD01CU5.html",
+      "relevance": "partial",
       "note": null
     }
   ]

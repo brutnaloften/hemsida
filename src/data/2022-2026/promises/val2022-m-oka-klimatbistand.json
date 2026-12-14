@@ -17,10 +17,18 @@
   "committee": "UU",
   "keywords": ["klimatbistånd", "bistånd", "utsläpp", "internationellt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att klimatbiståndets andel av biståndet ska öka. Anslaget 1:1 Biståndsverksamhet var 44 231 mn kr 2022 och 43 476 mn kr 2025 (−1,7 procent). ESV:s anslagsdata anger summan för hela biståndsverksamheten, så klimatbiståndets andel ryms i en större summa.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att klimatbiståndets andel av biståndet ska öka. Anslaget 1:1 Biståndsverksamhet var 44 231 mn kr 2022 och 43 476 mn kr 2025 (−1,7 procent). ESV:s anslagsdata anger bara summan för hela biståndsverksamheten, så klimatbiståndets andel kan inte räknas ut. Löftet lämnas obedömt.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +38,28 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01UU2",
+      "designation": "Bet. 2023/24:UU2",
+      "title": "Utgiftsområde 7 Internationellt bistånd",
+      "date": "2023-12-11",
+      "url": "https://data.riksdagen.se/dokument/HB01UU2.html",
+      "relevance": "partial",
+      "note": null,
+      "figures": [
+        {
+          "year": 2024,
+          "amount": 460,
+          "scope": "Kapitaltillskott till Swedfund specifikt för ökade klimatinvesteringar",
+          "tier": "intention",
+          "speaker": {
+            "role": "government"
+          },
+          "quote": "Därutöver föreslås ytterligare kapitaltillskott till Swedfund på 460 miljoner kronor specifikt för ökade klimatinvesteringar (punkt 3 i propositionen)."
+        }
+      ]
     }
   ]
 }

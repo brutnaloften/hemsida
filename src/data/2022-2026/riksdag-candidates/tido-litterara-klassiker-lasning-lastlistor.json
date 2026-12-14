@@ -12,7 +12,23 @@
     "keyword:läsförståelse",
     "keyword:kursplaner",
     "all-keywords",
-    "committee:UbU"
+    "committee:UbU",
+    "score:tido-corpus-claude-v1-shard-1-of-20",
+    "score:tido-corpus-claude-v1-shard-2-of-20",
+    "score:tido-corpus-claude-v1-shard-3-of-20",
+    "score:tido-corpus-claude-v1-shard-4-of-20",
+    "score:tido-corpus-claude-v1-shard-5-of-20",
+    "score:tido-corpus-claude-v1-shard-7-of-20",
+    "score:tido-corpus-claude-v1-shard-8-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-10-of-20",
+    "score:tido-corpus-claude-v1-shard-12-of-20",
+    "score:tido-corpus-claude-v1-shard-13-of-20",
+    "score:tido-corpus-claude-v1-shard-14-of-20",
+    "score:tido-corpus-claude-v1-shard-15-of-20",
+    "score:tido-corpus-claude-v1-shard-16-of-20",
+    "score:tido-corpus-claude-v1-shard-19-of-20",
+    "score:tido-corpus-claude-v1-shard-20-of-20"
   ],
   "candidates": [
     {
@@ -25,7 +41,8 @@
       "organ": "Utbildningsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03195.html",
       "found_by": ["keyword:läsning", "keyword:läsförståelse", "keyword:kursplaner"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.15
     },
     {
       "dok_id": "HD03194",
@@ -36,8 +53,14 @@
       "titel": "Nya läroplaner – för en stark kunskapsskola",
       "organ": "Utbildningsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03194.html",
-      "found_by": ["keyword:läsning", "keyword:läsförståelse", "keyword:kursplaner"],
-      "score": 3
+      "found_by": [
+        "keyword:läsning",
+        "keyword:läsförståelse",
+        "keyword:kursplaner",
+        "score:tido-corpus-claude-v1-shard-5-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.55
     },
     {
       "dok_id": "HC031d17",
@@ -48,8 +71,14 @@
       "titel": "Budgetpropositionen för 2025 - Utgiftsområde 16 Utbildning och universitetsforskning",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HC031d17.html",
-      "found_by": ["keyword:läslistor", "keyword:läsförståelse", "all-keywords"],
-      "score": 3
+      "found_by": [
+        "keyword:läslistor",
+        "keyword:läsförståelse",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-16-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.6
     },
     {
       "dok_id": "HB01UbU10",
@@ -61,7 +90,8 @@
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HB01UbU10.html",
       "found_by": ["keyword:läslistor", "all-keywords", "committee:UbU"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.4
     },
     {
       "dok_id": "HD01UbU23",
@@ -73,7 +103,8 @@
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HD01UbU23.html",
       "found_by": ["keyword:kursplaner", "committee:UbU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.45
     },
     {
       "dok_id": "HD03196",
@@ -85,7 +116,8 @@
       "organ": "Utbildningsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03196.html",
       "found_by": ["keyword:läsning", "keyword:kursplaner"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.35
     },
     {
       "dok_id": "HD03166",
@@ -97,7 +129,8 @@
       "organ": "Utbildningsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03166.html",
       "found_by": ["keyword:läsförståelse", "keyword:kursplaner"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.05
     },
     {
       "dok_id": "HC01KrU7",
@@ -109,7 +142,8 @@
       "organ": "KrU",
       "url": "https://data.riksdagen.se/dokument/HC01KrU7.html",
       "found_by": ["keyword:läslistor", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.5
     },
     {
       "dok_id": "HC03143",
@@ -121,7 +155,8 @@
       "organ": "Utbildningsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HC03143.html",
       "found_by": ["keyword:läsförståelse", "keyword:kursplaner"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HDB319",
@@ -132,8 +167,13 @@
       "titel": "Kunskap för alla ",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB319.html",
-      "found_by": ["keyword:läslistor", "all-keywords"],
-      "score": 2
+      "found_by": [
+        "keyword:läslistor",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-1-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.6
     },
     {
       "dok_id": "HC01UbU1",
@@ -144,8 +184,9 @@
       "titel": "Utgiftsområde 16 Utbildning och universitetsforskning",
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HC01UbU1.html",
-      "found_by": ["all-keywords", "committee:UbU"],
-      "score": 2
+      "found_by": ["all-keywords", "committee:UbU", "score:tido-corpus-claude-v1-shard-3-of-20"],
+      "score": 2,
+      "relevance": 0.85
     },
     {
       "dok_id": "HC031d18",
@@ -156,8 +197,13 @@
       "titel": "Budgetpropositionen för 2025 - Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HC031d18.html",
-      "found_by": ["keyword:läslistor", "all-keywords"],
-      "score": 2
+      "found_by": [
+        "keyword:läslistor",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-2-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.8
     },
     {
       "dok_id": "HB03164",
@@ -169,7 +215,8 @@
       "organ": "Utbildningsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HB03164.html",
       "found_by": ["keyword:läsning", "keyword:läsförståelse"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.2
     },
     {
       "dok_id": "HB01KrU8",
@@ -180,8 +227,13 @@
       "titel": "Kultur och fritid för barn och unga",
       "organ": "KrU",
       "url": "https://data.riksdagen.se/dokument/HB01KrU8.html",
-      "found_by": ["keyword:läslistor", "all-keywords"],
-      "score": 2
+      "found_by": [
+        "keyword:läslistor",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-7-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.55
     },
     {
       "dok_id": "HB01UbU1",
@@ -192,8 +244,156 @@
       "titel": "Utgiftsområde 16 Utbildning och universitetsforskning",
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HB01UbU1.html",
-      "found_by": ["keyword:läslistor", "committee:UbU"],
-      "score": 2
+      "found_by": [
+        "keyword:läslistor",
+        "committee:UbU",
+        "score:tido-corpus-claude-v1-shard-5-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.9
+    },
+    {
+      "dok_id": "HC03103",
+      "doktyp": "prop",
+      "rm": "2024/25",
+      "beteckning": "103",
+      "datum": "2025-03-18",
+      "titel": "Kommittéberättelse – kommittéernas verksamhet under 2024",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HC03103.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.7
+    },
+    {
+      "dok_id": "HDB3117",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "117",
+      "datum": "2025-12-10",
+      "titel": "Fondandelsbolag - för en mer konkurrenskraftig fondmarknad",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB3117.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.55
+    },
+    {
+      "dok_id": "HC01KrU1",
+      "doktyp": "bet",
+      "rm": "2024/25",
+      "beteckning": "KrU1",
+      "datum": "2024-11-29",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/HC01KrU1.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-5-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HA01KrU8",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "KrU8",
+      "datum": "2023-05-08",
+      "titel": "Kultur för alla",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/HA01KrU8.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-7-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HB031d17",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "1",
+      "datum": "2023-09-20",
+      "titel": "Budgetpropositionen för 2024 - Utgiftsområde 16 Utbildning och universitetsforskning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HB031d17.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HDB339",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "39",
+      "datum": "2025-04-09",
+      "titel": "Digital teknik på lika villkor ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB339.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-9-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HB01KrU10",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "KrU10",
+      "datum": "2024-04-18",
+      "titel": "Kultur för alla",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/HB01KrU10.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-10-of-20"],
+      "score": 1,
+      "relevance": 0.75
+    },
+    {
+      "dok_id": "HDB3120",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "120",
+      "datum": "2025-12-15",
+      "titel": "Effektivare organisering och genomförande av statlig väg och järnväg",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB3120.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-10-of-20"],
+      "score": 1,
+      "relevance": 0.7
+    },
+    {
+      "dok_id": "HB01KrU1",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "KrU1",
+      "datum": "2023-12-01",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/HB01KrU1.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-10-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HB031d18",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "1",
+      "datum": "2023-09-20",
+      "titel": "Budgetpropositionen för 2024 - Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HB031d18.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-12-of-20"],
+      "score": 1,
+      "relevance": 0.9
+    },
+    {
+      "dok_id": "HDB358",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "58",
+      "datum": "2025-06-02",
+      "titel": "En stärkt hästnäring",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB358.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-13-of-20"],
+      "score": 1,
+      "relevance": 0.6
     }
   ]
 }

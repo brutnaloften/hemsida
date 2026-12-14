@@ -17,10 +17,18 @@
   "committee": "CU",
   "keywords": ["trygga utemiljöer", "belysning", "trygghet", "stadsplanering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet är att trygga utemiljöer ska prioriteras, där en viktig del är att lysa upp obelysta platser. Anslagsnamnen i ESV:s budgetdata motsvarar andra ändamål än belysning av utemiljöer, så inget enskilt anslag utgör en jämförelse för löftet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet är: Satsa på trygga utemiljöer, där en viktig del är att lysa upp obelysta platser. Anslagsnamnen i ESV:s budgetdata motsvarar inte det ändamålet, så inget anslag att jämföra utfallet för kan pekas ut. Utan en sådan jämförelse kan löftet inte bedömas och lämnas obedömt.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU36",
+      "designation": "Bet. 2025/26:CU36",
+      "title": "Lag om avgift för områdessamverkan",
+      "date": "2026-05-21",
+      "url": "https://data.riksdagen.se/dokument/HD01CU36.html",
+      "relevance": "partial",
       "note": null
     }
   ]

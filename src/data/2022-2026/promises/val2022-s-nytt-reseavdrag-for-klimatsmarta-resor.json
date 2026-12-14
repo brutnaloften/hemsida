@@ -17,10 +17,29 @@
   "committee": "SkU",
   "keywords": ["reseavdrag", "pendling", "klimatsmart resande", "landsbygd"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-01",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller ett nytt reseavdrag som även omfattar klimatsmarta resor. Regeringen föreslog i november 2022 att det befintliga reseavdraget behålls med vissa förstärkningar för arbetsresor, tjänsteresor och hemresor, vilket ersätter den nya modellen för arbetsresor som var tänkt att börja gälla vid årsskiftet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i november 2022 att det befintliga reseavdraget behålls med vissa förstärkningar för arbetsresor, tjänsteresor och hemresor, vilket ersätter den nya modellen för arbetsresor som var tänkt att börja gälla vid årsskiftet. Förslaget går åt motsatt håll mot löftet om ett nytt reseavdrag, och därför kan det inte ligga till grund för en bedömning.",
+        "date": "2026-11-24"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HA0318",
+      "designation": "Prop. 2022/23:18",
+      "title": "Bibehållet reseavdrag med vissa förstärkningar för arbetsresor, tjänsteresor och hemresor",
+      "date": "2022-11-15",
+      "url": "https://data.riksdagen.se/dokument/HA0318.html",
+      "relevance": "contradicts",
+      "note": "Propositionen behåller det befintliga reseavdraget och inför inte den nya modellen för arbetsresor som skulle ha trätt i kraft vid årsskiftet."
+    }
+  ]
 }

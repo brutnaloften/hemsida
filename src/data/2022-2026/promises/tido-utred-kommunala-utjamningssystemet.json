@@ -20,10 +20,44 @@
   "committee": "FiU",
   "keywords": ["kommunalt utjämningssystem", "högskattekommuner", "kommunalekonomi", "utjämning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Utjämningskommittén lämnade i juli 2024 sitt betänkande \"Nätt och jämnt\", en bred översyn av det kommunalekonomiska utjämningssystemet. Det innehåller även en analys av orsakerna till höga skattesatser och förslag på åtgärder mot dem. Dokumenten visar ett utredningsbetänkande, inget beslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Utjämningskommittén lämnade i juli 2024 sitt betänkande \"Nätt och jämnt\", en bred översyn av det kommunalekonomiska utjämningssystemet. Det innehåller även en analys av orsakerna till höga skattesatser och förslag på åtgärder mot dem. Dokumenten visar ett utredningsbetänkande, inget beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HCB350",
+      "designation": "SOU 2024:50",
+      "title": "Nätt och jämnt",
+      "date": "2024-07-05",
+      "url": "https://data.riksdagen.se/dokument/HCB350.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB350d2",
+      "designation": "SOU 2024:50",
+      "title": "Nätt och jämnt, del 2",
+      "date": "2024-07-05",
+      "url": "https://data.riksdagen.se/dokument/HCB350d2.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

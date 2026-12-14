@@ -26,10 +26,44 @@
     "sjukvård"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i oktober 2025 utredningen om behovsstyrd vård i uppdrag att föreslå nationella principer för ersättningar och avgifter i vården, byggda på behovsprincipen. Utredningen redovisade i juni 2026 sina bedömningar. Där föreslås bland annat att staten och regionerna inrättar en gemensam funktion för att utveckla principerna. Betänkandet täcker en del av löftet och rör digital vård utanför regionen samt avgifter i primärvård och för hjälpmedel.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i oktober 2025 utredningen om behovsstyrd vård i uppdrag att föreslå nationella principer för ersättningar och avgifter i vården, byggda på behovsprincipen. Utredningen redovisade i juni 2026 sina bedömningar. Där föreslås bland annat att staten och regionerna inrättar en gemensam funktion för att utveckla principerna. Betänkandet täcker en del av löftet och rör digital vård utanför regionen samt avgifter i primärvård och för hjälpmedel.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HDB194",
+      "designation": "Dir. 2025:94",
+      "title": "Tilläggsdirektiv till utredningen Behovsstyrd vård (S 2024:05)",
+      "date": "2025-10-23",
+      "url": "https://data.riksdagen.se/dokument/HDB194.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB338",
+      "designation": "SOU 2026:38",
+      "title": "Behovsstyrd vård",
+      "date": "2026-06-17",
+      "url": "https://data.riksdagen.se/dokument/HEB338.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

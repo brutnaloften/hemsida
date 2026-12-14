@@ -11,12 +11,15 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { isBetDecided, isUndecidedBet } from './decided-by.ts';
 import { RIKSDAG_BASE_URL } from './riksdag.ts';
 
 export interface RawParagraph {
   text: string;
   /** True for headings (h1-h6 or a heading paragraph class). */
   heading: boolean;
+  /** PDF page (`<DIV id="page_N">`) the paragraph sits on, for PDF-to-HTML documents. */
+  page?: number;
 }
 
 export type SpeakerKind =
@@ -71,20 +74,368 @@ const BLOCK_TAGS = new Set(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'tr',
 const HEADING_CLASS = /^R\d$|rubrik|^Heading/i;
 const DROP_CLASS = /^(TOC\d*|Mellanrum)$/i;
 
-/** Turn the `.text` response (or plain HTML) into paragraphs, dropping the table of contents. */
-export function parseRiksdagText(raw: string): RawParagraph[] {
+function toHtml(raw: string): string {
   let html = raw;
   const m = /<html>([\s\S]*)<\/html>/.exec(raw);
   if (m) html = decodeEntities(m[1]!);
-  html = html.replace(/<(style|script)[\s\S]*?<\/\1>/gi, '');
+  return html.replace(/<(style|script)[\s\S]*?<\/\1>/gi, '');
+}
 
+/** One top-level table-of-contents row: a numbered section or a named unnumbered one. */
+export interface TocEntry {
+  /** Section number ("3"), or null for unnumbered rows like Sammanfattning. */
+  number: string | null;
+  title: string;
+  /** PDF page the row links to (`#page_N`), or, for an unlinked row, its printed page number. */
+  page: number;
+}
+
+/** A page with this many ToC links starts the ToC; body pages hold at most a few cross-references. */
+export const TOC_PAGE_LINKS = 5;
+/** A page after the first ToC page still belongs to the ToC with this many links (the last page is short). */
+const TOC_CONTINUE_LINKS = 3;
+
+/** The ToC run must start on one of the first pages. */
+const TOC_MAX_START_PAGE = 20;
+
+/** `#page_N` links on a page, ignoring links to the page itself (footnote markers). */
+export function pageLinkCount(pageHtml: string, page: number): number {
+  let n = 0;
+  for (const m of pageHtml.matchAll(/href="#page_(\d+)"/gi)) if (Number(m[1]) !== page) n++;
+  return n;
+}
+
+/**
+ * The leading run of table-of-contents pages, with their offsets in `html`. Only the leading run
+ * counts: later pages with several links are body pages (cross-references), not ToC.
+ */
+function tocSpans(html: string): { pages: Set<number>; spans: [number, number][] } {
+  const pages = new Set<number>();
+  const spans: [number, number][] = [];
+  const re = /<DIV id="page_(\d+)"[^>]*>/gi;
+  const marks = [...html.matchAll(re)].map((m) => ({ page: Number(m[1]), at: m.index }));
+  let inRun = false;
+  for (let i = 0; i < marks.length; i++) {
+    const mk = marks[i]!;
+    const end = marks[i + 1]?.at ?? html.length;
+    const n = pageLinkCount(html.slice(mk.at, end), mk.page);
+    // The ToC sits at the front: a run cannot start deep into the document.
+    if (!inRun && mk.page > TOC_MAX_START_PAGE) break;
+    if (inRun ? n < TOC_CONTINUE_LINKS : n < TOC_PAGE_LINKS) {
+      if (inRun) break;
+      continue;
+    }
+    inRun = true;
+    pages.add(mk.page);
+    spans.push([mk.at, end]);
+  }
+  return { pages, spans };
+}
+
+function plain(s: string): string {
+  return cleanText(s.replace(/<[^>]*>/g, ' '));
+}
+
+function stripLeaders(s: string): string {
+  return s
+    .replace(/\s*\.{3,}.*$/, '')
+    .replace(/\s+\d{1,4}$/, '')
+    .trim();
+}
+
+/** Highest real `<DIV id="page_N">` in the document; an unlinked row's printed number must not exceed it. */
+function maxRealPage(html: string): number {
+  let max = 0;
+  for (const m of html.matchAll(/<DIV id="page_(\d+)"/gi)) max = Math.max(max, Number(m[1]));
+  return max;
+}
+
+/**
+ * A PDF ToC fills the gap between title and page number with dot leaders ("......" or ". . .").
+ * Only the "..." run is actually checked for: `stripLeaders` does not strip a spaced ". . ."
+ * leader, so a row using that style still has its trailing text rejected later as not looking
+ * like a page number, even though this check alone would have accepted it.
+ */
+function hasDotLeader(cells: string[]): boolean {
+  return /\.{3,}/.test(cells.join('').replace(/\s+/g, ''));
+}
+
+/**
+ * Top-level entries of the table of contents of a PDF-to-HTML document (SOU, Ds, prop,
+ * skr): rows with a `#page_N` link and a bare number ("3"), plus unnumbered rows that
+ * link to a new page (Sammanfattning, Författningsförslag, Referenser, Bilaga). Also covers
+ * unlinked rows (no `#page_N` anchor, just a printed page number after dot leaders), subject
+ * to the out-of-range, cross-check and dot-leader guards below. Sub-entries ("3.1") and
+ * wrapped continuation lines are skipped. Returns [] when there is no ToC.
+ */
+export function extractToc(raw: string): TocEntry[] {
+  const html = toHtml(raw);
+  const { pages, spans } = tocSpans(html);
+  if (pages.size === 0) return [];
+  const maxPage = maxRealPage(html);
+  // Rows: table rows, or anchored paragraphs outside tables.
+  const rowRe =
+    /<tr[\s>][\s\S]*?<\/tr>|<p[\s>](?:(?!<\/p>)[\s\S])*?href="#page_\d+"[\s\S]*?<\/p>/gi;
+  const rows = [...html.matchAll(rowRe)].filter((m) =>
+    spans.some(([a, b]) => m.index! >= a && m.index! < b),
+  );
+  const cellsOf = (row: string): string[] =>
+    row.startsWith('<TR') || row.startsWith('<tr')
+      ? [...row.matchAll(/<t[dh][\s>][\s\S]*?<\/t[dh]>/gi)].map((c) => plain(c[0]))
+      : [plain(row)];
+  // A multi-volume document (SOU part 2, 3, ...) prints page numbers that continue from an
+  // earlier volume, so an unlinked row's own printed number is not this volume's page_N. Detect
+  // that by comparing a LINKED row's printed number against its real target; any mismatch means
+  // printed numbers in this document cannot be trusted, so unlinked rows are skipped entirely
+  // rather than risk a wrong target (hemsida-4pr).
+  let allowUnlinked = true;
+  for (const r of rows) {
+    const row = r[0];
+    const target = /href="#page_(\d+)"/i.exec(row);
+    if (!target) continue;
+    const nonEmpty = cellsOf(row).filter((c) => c !== '');
+    const last = nonEmpty[nonEmpty.length - 1];
+    if (last !== undefined && /^\d{1,4}$/.test(last) && Number(last) !== Number(target[1])) {
+      allowUnlinked = false;
+      break;
+    }
+  }
+  const entries: TocEntry[] = [];
+  let lastTarget = -1;
+  let lastWasTop = false;
+  for (const r of rows) {
+    const row = r[0];
+    const target = /href="#page_(\d+)"/i.exec(row);
+    const cells = cellsOf(row);
+    let nonEmpty = cells.filter((c) => c !== '');
+    if (nonEmpty.length === 0) {
+      lastWasTop = false;
+      continue;
+    }
+    let page: number;
+    if (target) {
+      page = Number(target[1]);
+    } else {
+      // No #page_N anchor: the trailing cell is the row's page number, as plain text
+      // ("1 Förslag till riksdagsbeslut ... 3"). Only accepted when the printed numbers in
+      // this document are trustworthy (see allowUnlinked above) and the row actually looks
+      // like a ToC row (dot leaders between title and number) rather than, say, a data table
+      // row that happens to end in a short number.
+      if (!allowUnlinked || !hasDotLeader(nonEmpty)) {
+        lastWasTop = false;
+        continue;
+      }
+      const last = nonEmpty[nonEmpty.length - 1]!;
+      if (!/^\d{1,4}$/.test(last)) {
+        lastWasTop = false;
+        continue;
+      }
+      page = Number(last);
+      if (page > maxPage) {
+        lastWasTop = false;
+        continue;
+      }
+      nonEmpty = nonEmpty.slice(0, -1);
+      if (nonEmpty.length === 0) {
+        lastWasTop = false;
+        continue;
+      }
+    }
+    let number: string | null = null;
+    let rest = nonEmpty;
+    if (/^\d{1,2}$/.test(nonEmpty[0]!) && nonEmpty.length > 1) {
+      number = nonEmpty[0]!;
+      rest = nonEmpty.slice(1);
+    } else if (nonEmpty.length === 1) {
+      const m = /^(\d{1,2})\s*([A-ZÅÄÖa-zåäö].*)$/.exec(nonEmpty[0]!);
+      if (m) {
+        number = m[1]!;
+        rest = [m[2]!];
+      }
+    }
+    if (/^\d+\.\d/.test(nonEmpty[0]!)) {
+      lastTarget = page;
+      lastWasTop = false;
+      continue;
+    }
+    let title = stripLeaders(rest.join(' '));
+    if (number === null) {
+      const m = /^(\d{1,2})\s+(\S.*)$/.exec(title);
+      if (m) {
+        number = m[1]!;
+        title = m[2]!;
+      }
+    }
+    // Law-text sections ("2 b §"), body sentences and lowercase continuations are not sections.
+    const isContinuation = number === null && page === lastTarget;
+    if (
+      title.length > 160 ||
+      /§|[.,;:]$/.test(title) ||
+      (!isContinuation && !/^[A-ZÅÄÖ]/.test(title))
+    ) {
+      lastWasTop = false;
+      continue;
+    }
+    const prev = entries[entries.length - 1];
+    if (prev && page < prev.page) {
+      lastWasTop = false;
+      continue;
+    }
+    if (number !== null) {
+      if (title) entries.push({ number, title, page });
+      lastTarget = page;
+      lastWasTop = true;
+    } else if (page === lastTarget) {
+      // Wrapped continuation of the previous row.
+      if (lastWasTop && title && !/^\d+$/.test(title)) {
+        const e = entries[entries.length - 1]!;
+        e.title = `${e.title} ${title}`;
+      }
+    } else {
+      // A new unnumbered target after a numbered sub-tree.
+      if (title && !/^\d+$/.test(title)) {
+        entries.push({ number: null, title, page });
+        lastWasTop = true;
+      } else lastWasTop = false;
+      lastTarget = page;
+    }
+  }
+  return entries;
+}
+
+const UNNUMBERED_HEADING =
+  /^(Sammanfattning|Summary|Författningsförslag|Förslag till riksdagsbeslut|Referenser|Källförteckning|Bilaga \d+|Bilagor)\b/;
+/** Footnote lines ("1 Jfr ...") look like numbered headings but are not. */
+const FOOTNOTE_START =
+  /^\d{1,2} (Jfr|Se|Prop|SOU|Ds|Bet|Dir|SFS|Not|Lag|Förordning|A\.a|Ibid|Dnr|Skr|Rskr|Mot|Kommittédirektiv|EU|Europaparlamentets)\b/;
+
+/**
+ * Fallback for documents without a parseable ToC: top-level headings are short
+ * paragraphs that start with the next running number ("3 Utredningens uppdrag") or are
+ * a known unnumbered name (Sammanfattning, Författningsförslag, Bilaga N). Numbers must
+ * run 1, 2, 3, ... so page headers and list items do not match.
+ */
+export function guessHeadings(paras: RawParagraph[]): Set<number> {
+  const hits = new Set<number>();
+  const seen = new Set<string>();
+  let next = 1;
+  paras.forEach((p, i) => {
+    const t = p.text;
+    if (t.length > 100 || /[.:;,]$/.test(t)) return;
+    // Unlinked ToC lines end in a page number ("1 Inledning 9"); they must not use up a number.
+    if (/\s\d{1,4}$/.test(t) && !/^Bilaga \d+$/.test(t)) return;
+    if (UNNUMBERED_HEADING.test(t) && t.length <= 60) {
+      // Repeated "Bilaga 1" page headers: only the first occurrence is the section start.
+      const key = norm(t);
+      if (!seen.has(key)) hits.add(i);
+      seen.add(key);
+      return;
+    }
+    if (FOOTNOTE_START.test(t)) return;
+    const m = /^(\d{1,2})(?!\d)\s*([A-ZÅÄÖ][^.]*)$/.exec(t);
+    if (m && Number(m[1]) === next) {
+      hits.add(i);
+      next++;
+    }
+  });
+  // A lone numbered hit is more likely a coincidence than a structure.
+  const numbered = [...hits].filter((i) => /^\d/.test(paras[i]!.text));
+  if (numbered.length < 2) for (const i of numbered) hits.delete(i);
+  // A guess that puts most of the text under one heading is wrong (the real headings were missed);
+  // no headings are better than a misleading one.
+  const total = paras.reduce((n, p) => n + p.text.length, 0);
+  const starts = [...hits].sort((a, b) => a - b);
+  let biggest =
+    starts.length > 0 ? paras.slice(0, starts[0]).reduce((n, p) => n + p.text.length, 0) : total;
+  starts.forEach((st, k) => {
+    const end = starts[k + 1] ?? paras.length;
+    biggest = Math.max(
+      biggest,
+      paras.slice(st, end).reduce((n, p) => n + p.text.length, 0),
+    );
+  });
+  if (total > 0 && biggest / total > 0.7) return new Set();
+  return hits;
+}
+
+/** Drop a running page header ("Prop. 2023/24:64 ") and a leading section number ("3", "3.1", glued or not). */
+export function stripNumberAndHeader(text: string): string {
+  return text
+    .replace(/^(Prop|Skr)\. \d{4}\/\d{2}:\d+\s*/, '')
+    .replace(/^\d{1,2}(?!\d)(\.\d+)*\s*/, '');
+}
+
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+/**
+ * Mark top-level sections in a document whose headings carry no heading markup. Existing
+ * paragraphs that match a ToC entry (or the fallback guess) become headings; a ToC entry
+ * with no matching paragraph gets a synthetic heading at its first page.
+ */
+export function applyTocSections(paras: RawParagraph[], toc: TocEntry[]): RawParagraph[] {
+  if (paras.filter((p) => p.heading).length >= 3) return paras;
+  if (toc.length < 2) {
+    const guessed = guessHeadings(paras);
+    return paras.map((p, i) => (guessed.has(i) ? { ...p, heading: true } : p));
+  }
+  const out = paras.map((p) => ({ ...p }));
+  const inserts: { at: number; para: RawParagraph }[] = [];
+  let from = 0;
+  for (const e of toc) {
+    const key = norm(e.title).slice(0, 25);
+    const label = e.number ? `${e.number} ${e.title}` : e.title;
+    let first = -1;
+    let match = -1;
+    for (let i = from; i < out.length; i++) {
+      const pg = out[i]!.page ?? 0;
+      if (pg < e.page) continue;
+      if (first < 0) first = i;
+      if (pg > e.page) break;
+      const body = norm(stripNumberAndHeader(out[i]!.text));
+      if (key.length > 3 && body.startsWith(key) && out[i]!.text.length < 160) {
+        match = i;
+        break;
+      }
+    }
+    if (match >= 0) {
+      out[match]!.heading = true;
+      from = match + 1;
+    } else if (first >= 0) {
+      const at = Math.max(first, from);
+      inserts.push({ at, para: { text: label, heading: true, page: out[first]!.page } });
+      from = at;
+    }
+  }
+  for (const { at, para } of inserts.sort((a, b) => b.at - a.at)) out.splice(at, 0, para);
+  return out;
+}
+
+/** Turn the `.text` response (or plain HTML) into paragraphs, dropping the table of contents. */
+export function parseRiksdagText(raw: string): RawParagraph[] {
+  const html = toHtml(raw);
+  const { pages } = tocSpans(html);
+  const out = parseBlocks(html, pages);
+  // Only PDF conversions (page divs) lack heading markup; real HTML documents keep their own.
+  if (!/<DIV id="page_\d+"/i.test(html)) return out;
+  return applyTocSections(out, pages.size > 0 ? extractToc(raw) : []);
+}
+
+function parseBlocks(html: string, toc: Set<number>): RawParagraph[] {
   const out: RawParagraph[] = [];
   let buf = '';
   let heading = false;
   let drop = false;
+  let page: number | undefined;
   const flush = () => {
     const text = cleanText(buf.replace(/<[^>]*>/g, ''));
-    if (text && !drop && !/^\d+\.$/.test(text)) out.push({ text, heading });
+    const onToc = page !== undefined && toc.has(page);
+    if (text && !drop && !onToc && !/^\d+\.$/.test(text)) {
+      out.push(page === undefined ? { text, heading } : { text, heading, page });
+    }
     buf = '';
   };
 
@@ -104,6 +455,8 @@ export function parseRiksdagText(raw: string): RawParagraph[] {
       drop = false;
       continue;
     }
+    const pg = name === 'div' ? /\bid="page_(\d+)"/i.exec(t[3]!) : null;
+    if (pg) page = Number(pg[1]);
     const cls = /class="([^"]*)"/.exec(t[3]!)?.[1] ?? '';
     heading = /^h[1-6]$/.test(name) || HEADING_CLASS.test(cls);
     drop = DROP_CLASS.test(cls);
@@ -244,12 +597,32 @@ export interface FetchTextOptions {
   minIntervalMs?: number;
   userAgent?: string;
   baseUrl?: string;
+  /**
+   * Called with a document's already-cached XML before it is used from the cache; a `true`
+   * bypasses the cache and refetches from data.riksdagen.se instead (still subject to the same
+   * rate limit and retry behaviour as an uncached fetch). For most documents the cached text
+   * never changes, so this is normally omitted; a betänkande not yet known to have a recorded
+   * decision is the one case that does change over time (`tools/lib/decided-by.ts`'s
+   * `isUndecidedBet`, hemsida-ber9) — callers that care pass that in, and once a document is no
+   * longer flagged it is cached forever again, same as any other document. A refetch that fails
+   * (network error, 404, exhausted 429/5xx retries), returns a body that does not end in
+   * `</dokumentstatus>` (truncated -- `</dokument>` alone is NOT the end of the document: the
+   * `dokaktivitet`, `dokuppgift` and `dokreferens` sections, which carry `rdbeslut` and the
+   * `referens` blocks `propsHandledBy` reads, all come after it), or is not recognisable as a bet
+   * document at all (`isBetDecided`/`isUndecidedBet` both false, e.g. a complete-but-empty
+   * `<dokumentstatus></dokumentstatus>` response -- hemsida-iqds; a future `refetchIf` on a
+   * non-bet document type would need its own completeness check here) falls back to the existing
+   * cached copy instead of wiping or corrupting it; the next refetch attempt, on a later run,
+   * starts from that same good copy.
+   */
+  refetchIf?: (dokId: string, cachedXml: string) => boolean;
 }
 
 /**
  * Fetches `<dok_id>.text` into the cache (gitignored `tools/out/riksdag-text/`) unless
- * already there. Requests are spaced `minIntervalMs` apart (default 1000), retried on
- * 429/5xx. Returns the raw response, or null when the document has no text (404/empty).
+ * already there (or `refetchIf` says the cached copy is stale). Requests are spaced
+ * `minIntervalMs` apart (default 1000), retried on 429/5xx. Returns the raw response, or null
+ * when the document has no text (404/empty).
  */
 export function createTextFetcher(
   options: FetchTextOptions,
@@ -264,7 +637,16 @@ export function createTextFetcher(
   return async (dokId) => {
     if (!/^[\p{L}\p{N}_-]+$/u.test(dokId)) throw new Error(`Bad dok_id: ${dokId}`);
     const file = resolve(options.cacheDir, `${dokId}.xml`);
-    if (existsSync(file)) return readFileSync(file, 'utf8') || null;
+    // Set only when refetchIf asked for a refetch of an existing, good cache entry: a refetch
+    // that fails or comes back broken falls back to this instead of wiping or erroring out, so a
+    // transient hiccup refetching one already-cached document never loses or corrupts it (it is
+    // simply tried again on a later run, when refetchIf asks again).
+    let fallback: string | undefined;
+    if (existsSync(file)) {
+      const cached = readFileSync(file, 'utf8');
+      if (!options.refetchIf?.(dokId, cached)) return cached || null;
+      fallback = cached;
+    }
 
     let delay = 1000;
     for (let attempt = 0; ; attempt++) {
@@ -277,24 +659,71 @@ export function createTextFetcher(
           headers: { 'User-Agent': ua },
         });
       } catch (err) {
-        if (attempt >= 2) throw err;
+        if (attempt >= 2) {
+          if (fallback !== undefined) return fallback || null;
+          throw err;
+        }
         await sleep(delay);
         delay *= 2;
         continue;
       }
       if (res.ok) {
-        const text = await res.text();
+        let text: string;
+        try {
+          text = await res.text();
+        } catch (err) {
+          // A body-stream failure mid-read (e.g. the connection drops after headers) is exactly
+          // the kind of truncation the completeness check below exists for; fall back the same
+          // way instead of throwing out of a refetch that found an otherwise-good cached copy.
+          if (fallback !== undefined) return fallback || null;
+          throw err;
+        }
+        // A refetch's response must be a complete document -- NOT just contain `</dokument>`,
+        // which is only the end of the <dokument> section; `dokaktivitet`, `dokuppgift` (which
+        // carries `rdbeslut`) and `dokreferens` (which carries the `referens` blocks
+        // `propsHandledBy` reads) all come after it, so a cut anywhere past `</dokument>` could
+        // still pass that check while dropping real content -- confirmed live: a response
+        // truncated inside `dokreferens`, after `rdbeslut`, would read as decided but with zero
+        // props, and (once written) never get refetched again (`isUndecidedBet` would see the
+        // decision and stop asking). The real end-of-document tag, `</dokumentstatus>`, cannot
+        // appear earlier: embedded HTML in the body is entity-escaped, so nothing inside the
+        // document can fake it.
+        //
+        // The `endsWith` check alone is not enough: a response that is complete but EMPTY (e.g.
+        // `<dokumentstatus></dokumentstatus>`, no `<dokument>` at all) also ends in
+        // `</dokumentstatus>`, so it would otherwise pass and overwrite a good cached copy -- and,
+        // once written, never get refetched again, since `isUndecidedBet` sees no `<dokument>` and
+        // returns false too (hemsida-iqds, found in code review; not observed live since the real
+        // API returns an HTML 404 for unknown ids, but worth closing defensively). Requiring
+        // `isBetDecided` or `isUndecidedBet` to recognise the document as a `bet` (decided or not)
+        // rejects that case as incomplete.
+        //
+        // This completeness check only applies to a refetch of an already-cached document
+        // (`fallback !== undefined`); a first-time, uncached fetch has no such check at all, so a
+        // first fetch of an already-decided bet that is cut short is cached permanently without its
+        // propositions -- a real, separate gap a future bead should address.
+        if (
+          fallback !== undefined &&
+          (!text.trimEnd().endsWith('</dokumentstatus>') ||
+            !(isBetDecided(text) || isUndecidedBet(text)))
+        ) {
+          return fallback || null;
+        }
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, text);
         return text.trim() === '' ? null : text;
       }
       await res.body?.cancel().catch(() => undefined);
-      if (res.status === 404) return null;
+      if (res.status === 404) {
+        if (fallback !== undefined) return fallback || null;
+        return null;
+      }
       if (attempt < 2 && (res.status === 429 || res.status >= 500)) {
         await sleep(delay);
         delay *= 2;
         continue;
       }
+      if (fallback !== undefined) return fallback || null;
       throw new Error(`HTTP ${res.status} for ${dokId}.text`);
     }
   };

@@ -26,10 +26,101 @@
     "platssamverkan"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Efter ett utredningsuppdrag 2023 och ett förslag i januari 2025 lade regeringen i mars 2026 fram en proposition, och riksdagen beslutade i maj 2026. Lagen om avgift för områdessamverkan trädde i kraft 1 augusti 2026 och låter en godkänd huvudman ta ut en avgift av fastighetsägare i ett område. Avgiften kräver kvalificerad majoritet och godkänd huvudman, och en- och tvåbostadshus undantas.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2023 en utredning i uppdrag att föreslå författningsstöd för obligatoriskt samarbete mellan kommuner och fastighetsägare i bostadsområden. Utredningen föreslog i januari 2025 en ny lag om obligatorisk avgift för områdessamverkan (BID). Regeringen lade i mars 2026 fram ett lagförslag och riksdagen fattade beslut i maj 2026. Hela löftet täcks, men dokumenten visar ingen kopplad författning.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Efter ett utredningsuppdrag 2023 och ett förslag i januari 2025 lade regeringen i mars 2026 fram en proposition, och riksdagen beslutade i maj 2026. Lagen om avgift för områdessamverkan trädde i kraft 1 augusti 2026 och låter fastighetsägare dela på kostnaderna för långsiktigt områdesarbete. Samverkan blir dock inte ett obligatoriskt gemensamt ansvar för alla fastighetsägare: den kräver kvalificerad majoritet och bygger på frivilligt initiativ.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Efter ett utredningsuppdrag 2023 och ett förslag i januari 2025 lade regeringen i mars 2026 fram en proposition, och riksdagen beslutade i maj 2026. Lagen om avgift för områdessamverkan trädde i kraft 1 augusti 2026 och låter en godkänd huvudman ta ut en obligatorisk avgift av alla berörda fastighetsägare för långsiktigt områdesarbete. Avgiften kräver ett godkännande med kvalificerad majoritet, så att lagen fullt ut motsvarar löftet är ännu inte bekräftat.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB199",
+      "designation": "Dir. 2023:99",
+      "title": "Åtgärder för stärkt trygghet i den byggda miljön",
+      "date": "2023-06-22",
+      "url": "https://data.riksdagen.se/dokument/HBB199.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB35",
+      "designation": "SOU 2025:5",
+      "title": "Avgift för områdessamverkan",
+      "date": "2025-01-17",
+      "url": "https://data.riksdagen.se/dokument/HDB35.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03157",
+      "designation": "Prop. 2025/26:157",
+      "title": "Lag om avgift för områdessamverkan",
+      "date": "2026-03-10",
+      "url": "https://data.riksdagen.se/dokument/HD03157.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU36",
+      "designation": "Bet. 2025/26:CU36",
+      "title": "Lag om avgift för områdessamverkan",
+      "date": "2026-05-21",
+      "url": "https://data.riksdagen.se/dokument/HD01CU36.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "no",
+        "SD": "yes",
+        "C": "no",
+        "M": "yes",
+        "MP": "no",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Lag om avgift för områdessamverkan",
+        "votering_id": "d56a80c0-3e2a-471c-b094-07e4b1ff6f22"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-955",
+      "designation": "SFS 2026:955",
+      "title": "Lag (2026:955) om avgift för områdessamverkan",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026955.html",
+      "relevance": "partial",
+      "note": "Ansvaret är inte obligatoriskt för alla fastighetsägare på det sätt löftet anger: det krävs en kvalificerad majoritet (två tredjedelar), en- och tvåbostadshus undantas, och lagen gäller inte ett gemensamt ansvar med det offentliga."
+    }
+  ]
 }

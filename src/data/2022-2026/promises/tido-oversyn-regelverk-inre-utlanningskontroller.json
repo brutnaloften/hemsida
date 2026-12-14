@@ -30,10 +30,84 @@
     "kvantifierbart mål"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav den 30 augusti 2023 utredningen om stärkt återvändandeverksamhet tilläggsdirektiv att se över regelverket för inre utlänningskontroller, bland annat grunderna för kontrollerna, omhändertagande och genomsökning av digitala medier och användning av dna-analyser. En statlig utredning lämnade den 26 november 2024 ett betänkande om samma ämne. Direktivet täcker en del av det som löftet gäller. Löftet bedöms därför som delvis uppfyllt.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav den 30 augusti 2023 utredningen om stärkt återvändandeverksamhet tilläggsdirektiv att se över regelverket för inre utlänningskontroller, bland annat grunderna för kontrollerna, omhändertagande och genomsökning av digitala medier och användning av dna-analyser. Utredningen lämnade sitt betänkande den 26 november 2024. Direktivet täcker en del av det som löftet gäller.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1126",
+      "designation": "Dir. 2023:126",
+      "title": "Tilläggsdirektiv till Utredningen om stärkt återvändandeverksamhet (Ju 2022:12)",
+      "date": "2023-08-30",
+      "url": "https://data.riksdagen.se/dokument/HBB1126.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB0312",
+      "designation": "Prop. 2023/24:12",
+      "title": "Effektivare verktyg vid inre utlänningskontroll",
+      "date": "2023-09-19",
+      "url": "https://data.riksdagen.se/dokument/HB0312.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SfU6",
+      "designation": "Bet. 2023/24:SfU6",
+      "title": "Effektivare verktyg vid inre utlänningskontroll",
+      "date": "2023-11-16",
+      "url": "https://data.riksdagen.se/dokument/HB01SfU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB380",
+      "designation": "SOU 2024:80",
+      "title": "Vissa åtgärder för stärkt återvändandeverksamhet och utlänningskontroll ",
+      "date": "2024-11-26",
+      "url": "https://data.riksdagen.se/dokument/HCB380.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03263",
+      "designation": "Prop. 2025/26:263",
+      "title": "Stärkt återvändandeverksamhet",
+      "date": "2026-04-30",
+      "url": "https://data.riksdagen.se/dokument/HD03263.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU32",
+      "designation": "Bet. 2025/26:SfU32",
+      "title": "Stärkt återvändandeverksamhet",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU32.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

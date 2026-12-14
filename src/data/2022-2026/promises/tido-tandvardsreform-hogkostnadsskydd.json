@@ -20,10 +20,54 @@
   "committee": "SoU",
   "keywords": ["tandvård", "högkostnadsskydd", "tandvårdsreform", "munhälsa", "äldre"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade den 5 oktober 2023 om ett tilläggsdirektiv till en redan tillsatt utredning. Utredaren fick i uppdrag att föreslå hur tandvårdens högkostnadsskydd kan förstärkas så att det liknar det i övrig vård, med prioritet för äldre med sämst munhälsa. Regeringen lade i oktober 2025 fram en proposition om ett förstärkt högkostnadsskydd, och riksdagen fattade beslut i november 2025. De täcker en del av löftet.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i oktober 2023 en utredare i uppdrag att föreslå hur tandvårdens högkostnadsskydd kan likna det i övrig vård, med prioritet för äldre med sämst munhälsa. I oktober 2025 lades en proposition om en ny särskild tandvårdsersättning och en prioriteringsprincip fram, och riksdagen fattade beslut i november 2025. Äldre med sämst munhälsa nämns inte särskilt i propositionen.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1138",
+      "designation": "Dir. 2023:138",
+      "title": "Tilläggsdirektiv till Utredningen om stärkt stöd till tandvård för våldsutsatta och ökad kontroll över tandvårdssektorn (S 2022:12)",
+      "date": "2023-10-05",
+      "url": "https://data.riksdagen.se/dokument/HBB1138.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0327",
+      "designation": "Prop. 2025/26:27",
+      "title": "Ett förstärkt högkostnadsskydd för tandvård",
+      "date": "2025-10-02",
+      "url": "https://data.riksdagen.se/dokument/HD0327.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU10",
+      "designation": "Bet. 2025/26:SoU10",
+      "title": "Ett förstärkt högkostnadsskydd för tandvård",
+      "date": "2025-11-27",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU10.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

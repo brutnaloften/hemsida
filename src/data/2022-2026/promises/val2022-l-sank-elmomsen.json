@@ -17,10 +17,18 @@
   "committee": "SkU",
   "keywords": ["elmoms", "moms på el", "elpriser", "mervärdesskatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "reasoning": "Betänkandet gäller sänkt energiskatt på bensin och diesel och ett tillfälligt el- och gasprisstöd till hushållen för januari och februari 2026. Löftet gällde sänkt moms på el, vilket är något annat än ett stöd. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller sänkt energiskatt på bensin och diesel och ett tillfälligt el- och gasprisstöd till hushållen för januari och februari 2026. Löftet gällde sänkt moms på el, vilket är något annat än ett stöd. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2022-08-08"
+      }
+    ],
+    "assessedBy": "ai"
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01FiU48",
+      "designation": "Bet. 2025/26:FiU48",
+      "title": "Extra ändringsbudget för 2026 – Sänkt skatt på drivmedel samt el- och gasprisstöd",
+      "date": "2026-04-21",
+      "url": "https://data.riksdagen.se/dokument/HD01FiU48.html",
+      "relevance": "partial",
       "note": null
     }
   ]

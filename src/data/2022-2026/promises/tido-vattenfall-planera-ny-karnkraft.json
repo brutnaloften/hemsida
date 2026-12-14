@@ -20,10 +20,34 @@
   "committee": "NU",
   "keywords": ["Vattenfall", "ny kärnkraft", "Ringhals", "ägarstyrning", "statsrådsgrupp"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att Vattenfall ska planera ny kärnkraft. Staten styr sitt bolag genom ägaranvisningar och beslut på bolagsstämman.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att Vattenfall ska planera ny kärnkraft. Staten styr sitt bolag genom ägaranvisningar och beslut på bolagsstämman.",
+        "date": "2026-11-24"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HB01NU5",
+      "designation": "Bet. 2023/24:NU5",
+      "title": "Ny kärnkraft i Sverige",
+      "date": "2023-11-23",
+      "url": "https://data.riksdagen.se/dokument/HB01NU5.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

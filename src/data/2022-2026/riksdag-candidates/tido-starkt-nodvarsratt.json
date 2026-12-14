@@ -11,7 +11,18 @@
     "keyword:brottsbalken",
     "keyword:angrepp i hemmet",
     "all-keywords",
-    "committee:JuU"
+    "committee:JuU",
+    "score:tido-corpus-claude-v1-shard-1-of-20",
+    "score:tido-corpus-claude-v1-shard-2-of-20",
+    "score:tido-corpus-claude-v1-shard-4-of-20",
+    "score:tido-corpus-claude-v1-shard-5-of-20",
+    "score:tido-corpus-claude-v1-shard-7-of-20",
+    "score:tido-corpus-claude-v1-shard-10-of-20",
+    "score:tido-corpus-claude-v1-shard-14-of-20",
+    "score:tido-corpus-claude-v1-shard-15-of-20",
+    "score:tido-corpus-claude-v1-shard-16-of-20",
+    "score:tido-corpus-claude-v1-shard-17-of-20",
+    "score:tido-corpus-claude-v1-shard-18-of-20"
   ],
   "candidates": [
     {
@@ -23,8 +34,14 @@
       "titel": "Preventiva vistelseförbud",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB362.html",
-      "found_by": ["keyword:nödvärn", "keyword:nödvärnsrätt", "all-keywords"],
-      "score": 3
+      "found_by": [
+        "keyword:nödvärn",
+        "keyword:nödvärnsrätt",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-15-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.9
     },
     {
       "dok_id": "HEB348",
@@ -35,8 +52,14 @@
       "titel": "Tillträdesförbud - Delbetänkande av Utredningen om nödvärn, tillträdesförbud och preventiva vistelseförbud",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB348.html",
-      "found_by": ["keyword:nödvärn", "keyword:nödvärnsrätt", "all-keywords"],
-      "score": 3
+      "found_by": [
+        "keyword:nödvärn",
+        "keyword:nödvärnsrätt",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-10-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.95
     },
     {
       "dok_id": "HDB182",
@@ -47,8 +70,14 @@
       "titel": "En starkare nödvärnsrätt och ett effektivare tillträdesförbud",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HDB182.html",
-      "found_by": ["keyword:nödvärn", "keyword:nödvärnsrätt", "all-keywords"],
-      "score": 3
+      "found_by": [
+        "keyword:nödvärn",
+        "keyword:nödvärnsrätt",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-2-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.97
     },
     {
       "dok_id": "HC03186",
@@ -60,7 +89,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HC03186.html",
       "found_by": ["keyword:nödvärn", "keyword:nödvärnsrätt", "all-keywords"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.15
     },
     {
       "dok_id": "HA01JuU10",
@@ -72,7 +102,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HA01JuU10.html",
       "found_by": ["keyword:nödvärnsrätt", "all-keywords", "committee:JuU"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.35
     },
     {
       "dok_id": "HD01JuU11",
@@ -83,8 +114,13 @@
       "titel": "Straffrättsliga frågor",
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU11.html",
-      "found_by": ["keyword:nödvärnsrätt", "committee:JuU"],
-      "score": 2
+      "found_by": [
+        "keyword:nödvärnsrätt",
+        "committee:JuU",
+        "score:tido-corpus-claude-v1-shard-14-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.9
     },
     {
       "dok_id": "HDB394",
@@ -96,7 +132,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB394.html",
       "found_by": ["keyword:nödvärnsrätt", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HD01JuU5",
@@ -108,7 +145,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU5.html",
       "found_by": ["keyword:nödvärn", "committee:JuU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.25
     },
     {
       "dok_id": "HDB357",
@@ -120,7 +158,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB357.html",
       "found_by": ["keyword:nödvärnsrätt", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HEB352d2",
@@ -132,7 +171,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB352d2.html",
       "found_by": ["all-keywords"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.08
     },
     {
       "dok_id": "HD01JuU41",
@@ -144,7 +184,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU41.html",
       "found_by": ["committee:JuU"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD03297",
@@ -156,7 +197,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03297.html",
       "found_by": ["keyword:brottsbalken"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD03293",
@@ -168,7 +210,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03293.html",
       "found_by": ["keyword:brottsbalken"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HEB161",
@@ -179,8 +222,9 @@
       "titel": "Tilläggsdirektiv till Utredningen om nödvärn, tillträdesförbud och preventiva vistelseförbud (Ju 2025:18)",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HEB161.html",
-      "found_by": ["keyword:nödvärn"],
-      "score": 1
+      "found_by": ["keyword:nödvärn", "score:tido-corpus-claude-v1-shard-7-of-20"],
+      "score": 1,
+      "relevance": 0.92
     },
     {
       "dok_id": "HD01JuU40",
@@ -192,7 +236,47 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU40.html",
       "found_by": ["keyword:brottsbalken"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
+    },
+    {
+      "dok_id": "HD03103",
+      "doktyp": "prop",
+      "rm": "2025/26",
+      "beteckning": "103",
+      "datum": "2026-03-17",
+      "titel": "Kommittéberättelse – kommittéernas verksamhet under 2025",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HD03103.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-16-of-20"],
+      "score": 1,
+      "relevance": 0.95
+    },
+    {
+      "dok_id": "HBB425",
+      "doktyp": "ds",
+      "rm": "2023",
+      "beteckning": "25",
+      "datum": "2023-09-05",
+      "titel": "Polisens rätt att skjuta - En ny reglering om laga befogenhet att använda skjutvapen ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HBB425.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-16-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HA01JuU11",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "JuU11",
+      "datum": "2023-03-09",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU11.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-17-of-20"],
+      "score": 1,
+      "relevance": 0.85
     }
   ]
 }

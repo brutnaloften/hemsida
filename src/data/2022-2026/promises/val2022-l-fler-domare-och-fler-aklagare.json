@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["domare", "åklagare", "domstolar", "rättsväsendet", "resurser"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Åklagarmyndighetens anslag ökade nominellt från ett utfall på 2 007 mn kr 2022 till 2 810 mn kr 2025 (+40,0 procent, i fasta priser +24,6 procent) och Sveriges Domstolars från 6 769 till 8 165 mn kr (+20,6 procent, i fasta priser +7,3 procent). Regeringen skrev i budgeten för 2024 att fler åklagare behövs och ökade åklagaranslaget med 50 mn kr, och domstolsanslaget ökades 2025 med 250 mn kr. Anslagen mäter pengar, och hur många åklagare och domare det blivit framgår av andra uppgifter. Därför delvis uppfyllt.",
+    "date": "2026-11-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,204 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU1",
+      "designation": "Bet. 2022/23:JuU1",
+      "title": "Utgiftsområde 4 Rättsväsendet",
+      "date": "2022-12-13",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU1.html",
+      "relevance": "partial",
+      "note": null,
+      "figures": [
+        {
+          "year": 2023,
+          "amount": 160,
+          "scope": "Ökning av anslaget 1:3 Åklagarmyndigheten för att möta grova och svårutredda brott",
+          "tier": "intention",
+          "speaker": {
+            "role": "government"
+          },
+          "quote": "För att Åklagarmyndigheten ska kunna möta omfattningen av grova och svårutredda brott som är särskilt resurskrävande samt omhänderta straffskärpningar föreslår regeringen att anslaget ökas med 160 000 000 kronor 2023."
+        },
+        {
+          "year": 2024,
+          "amount": 242,
+          "scope": "Beräknad ökning av anslaget 1:3 Åklagarmyndigheten",
+          "tier": "intention",
+          "speaker": {
+            "role": "government"
+          },
+          "quote": "För 2024 beräknas anslaget öka med 242 000 000 kronor, och fr.o.m. 2025 med 315 000 000 kronor."
+        },
+        {
+          "year": 2025,
+          "amount": 315,
+          "scope": "Beräknad ökning av anslaget 1:3 Åklagarmyndigheten (fr.o.m. 2025)",
+          "tier": "intention",
+          "speaker": {
+            "role": "government"
+          },
+          "quote": "För 2024 beräknas anslaget öka med 242 000 000 kronor, och fr.o.m. 2025 med 315 000 000 kronor."
+        }
+      ]
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU1",
+      "designation": "Bet. 2024/25:JuU1",
+      "title": "Utgiftsområde 4 Rättsväsendet",
+      "date": "2024-11-29",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU1.html",
+      "relevance": "partial",
+      "note": null,
+      "figures": [
+        {
+          "year": 2025,
+          "amount": 250,
+          "scope": "Ökning av anslaget 1:5 Sveriges Domstolar för att hantera inflödet av mål och ärenden",
+          "tier": "intention",
+          "speaker": {
+            "role": "government"
+          },
+          "quote": "I propositionen anför regeringen att anslaget beräknas öka med 250 000 000 kronor för 2025 för att stärka domstolarnas verksamhet att hantera inflödet av mål och ärenden med bibehållen rättssäkerhet och vidta säkerhetshöjande åtgärder."
+        },
+        {
+          "year": 2026,
+          "amount": 300,
+          "scope": "Beräknad ökning av anslaget 1:5 Sveriges Domstolar",
+          "tier": "intention",
+          "speaker": {
+            "role": "government"
+          },
+          "quote": "Anslaget beräknas öka med 300 000 000 kronor för 2026 och fr.o.m. 2027 beräknas anslaget öka med 500 000 000 kronor."
+        },
+        {
+          "year": 2027,
+          "amount": 500,
+          "scope": "Beräknad ökning av anslaget 1:5 Sveriges Domstolar (fr.o.m. 2027)",
+          "tier": "intention",
+          "speaker": {
+            "role": "government"
+          },
+          "quote": "Anslaget beräknas öka med 300 000 000 kronor för 2026 och fr.o.m. 2027 beräknas anslaget öka med 500 000 000 kronor."
+        },
+        {
+          "year": 2026,
+          "amount": 50,
+          "scope": "Beräknad ökning av anslaget 1:3 Åklagarmyndigheten, eftersom antalet medarbetare behöver fortsätta att öka",
+          "tier": "intention",
+          "speaker": {
+            "role": "government"
+          },
+          "quote": "I propositionen anför regeringen att antalet medarbetare behöver fortsätta att öka för att bekämpa den allvarliga brottsligheten och samtidigt ha möjlighet att fokusera på vardagsbrottsligheten. Anslaget beräknas öka med 50 000 000 kronor 2026 och 100 000 000 kronor fr.o.m. 2027."
+        },
+        {
+          "year": 2027,
+          "amount": 100,
+          "scope": "Beräknad ökning av anslaget 1:3 Åklagarmyndigheten (fr.o.m. 2027), eftersom antalet medarbetare behöver fortsätta att öka",
+          "tier": "intention",
+          "speaker": {
+            "role": "government"
+          },
+          "quote": "I propositionen anför regeringen att antalet medarbetare behöver fortsätta att öka för att bekämpa den allvarliga brottsligheten och samtidigt ha möjlighet att fokusera på vardagsbrottsligheten. Anslaget beräknas öka med 50 000 000 kronor 2026 och 100 000 000 kronor fr.o.m. 2027."
+        }
+      ]
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01JuU1",
+      "designation": "Bet. 2023/24:JuU1",
+      "title": "Utgiftsområde 4 Rättsväsendet",
+      "date": "2023-11-30",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU1.html",
+      "relevance": "partial",
+      "note": "Regeringen skriver att antalet medarbetare behöver fortsätta öka och att fler åklagare behövs, och ökar anslaget 1:3 Åklagarmyndigheten med 50 mn kr från 2024."
+    },
+    {
+      "kind": "budget",
+      "anslag": {
+        "kod": "0401003",
+        "namn": "Åklagarmyndigheten",
+        "release": 2025
+      },
+      "years": {
+        "from": 2022,
+        "to": 2025
+      },
+      "amounts": {
+        "before": 2073.2,
+        "after": 2788.5
+      },
+      "tier": "ceiling",
+      "baselineNote": "Jämförelse mot det anvisade beloppet 2022. Nominellt anvisat belopp (budget plus ändringsbudgetar) 2 073 mn kr 2022 och 2 789 mn kr 2025, ändring 715 mn kr (+34,5 %). I fasta priser +19,7 % (sammanhang, avgör inte bedömningen). Anvisat belopp 2023 var 2 303 mn kr och 2024 2 633 mn kr.",
+      "date": "2024-11-29",
+      "relevance": "partial",
+      "note": "Anslaget 1:3 Åklagarmyndigheten finansierar åklagarväsendet; ökningen följer regeringens satsningar på fler medarbetare och åklagare."
+    },
+    {
+      "kind": "budget",
+      "anslag": {
+        "kod": "0401003",
+        "namn": "Åklagarmyndigheten",
+        "release": 2025
+      },
+      "years": {
+        "from": 2022,
+        "to": 2025
+      },
+      "amounts": {
+        "before": 2006.8,
+        "after": 2809.9
+      },
+      "tier": "outcome",
+      "baselineNote": "Jämförelse mot utfallet 2022, året före den första budgeten under mandatperioden. Nominellt utfall 2 007 mn kr 2022 och 2 810 mn kr 2025, ändring 803 mn kr (+40,0 %). I fasta priser +24,6 % (sammanhang, avgör inte bedömningen). Utfallet var 2 263 mn kr 2023 och 2 588 mn kr 2024.",
+      "date": "2025-12-31",
+      "relevance": "partial",
+      "note": "Utfallet steg i takt med anvisningarna. Anslaget visar pengar, inte hur många åklagare som tillkommit."
+    },
+    {
+      "kind": "budget",
+      "anslag": {
+        "kod": "0401005",
+        "namn": "Sveriges Domstolar",
+        "release": 2025
+      },
+      "years": {
+        "from": 2022,
+        "to": 2025
+      },
+      "amounts": {
+        "before": 6683.7,
+        "after": 8176.9
+      },
+      "tier": "ceiling",
+      "baselineNote": "Jämförelse mot det anvisade beloppet 2022. Nominellt anvisat belopp (budget plus ändringsbudgetar) 6 684 mn kr 2022 och 8 177 mn kr 2025, ändring 1 493 mn kr (+22,3 %). I fasta priser +8,9 % (sammanhang, avgör inte bedömningen). Anvisat belopp 2023 var 7 051 mn kr och 2024 7 959 mn kr.",
+      "date": "2024-11-29",
+      "relevance": "partial",
+      "note": "Anslaget 1:5 Sveriges Domstolar finansierar domstolarnas verksamhet, och regeringen ökade det för att hantera inflödet av mål."
+    },
+    {
+      "kind": "budget",
+      "anslag": {
+        "kod": "0401005",
+        "namn": "Sveriges Domstolar",
+        "release": 2025
+      },
+      "years": {
+        "from": 2022,
+        "to": 2025
+      },
+      "amounts": {
+        "before": 6768.9,
+        "after": 8165.4
+      },
+      "tier": "outcome",
+      "baselineNote": "Jämförelse mot utfallet 2022, året före den första budgeten under mandatperioden. Nominellt utfall 6 769 mn kr 2022 och 8 165 mn kr 2025, ändring 1 397 mn kr (+20,6 %). I fasta priser +7,3 % (sammanhang, avgör inte bedömningen). Utfallet var 7 364 mn kr 2023 och 7 708 mn kr 2024.",
+      "date": "2025-12-31",
+      "relevance": "partial",
+      "note": "Utfallet steg i takt med anvisningarna. Anslaget visar pengar, inte hur många domare som tillkommit."
     }
   ]
 }

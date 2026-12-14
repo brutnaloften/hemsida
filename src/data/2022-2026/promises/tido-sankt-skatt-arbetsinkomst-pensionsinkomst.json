@@ -20,10 +20,88 @@
   "committee": "SkU",
   "keywords": ["skattesänkning", "jobbskatteavdrag", "pensionärsskatt", "arbetsinkomst", "skatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i september 2023 en starkare skattereduktion för arbete och lägre skatt för pensionärer genom ett högre grundavdrag. Riksdagen fattade budgetbeslut i november 2023. Nya budgetförslag följde 2024 och 2025, och i oktober 2025 föreslog regeringen sänkt skatt på arbetsinkomster, pension och sjukersättning. Riksdagen fattade budgetbeslut i november 2025.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HB0313",
+      "designation": "Prop. 2023/24:13",
+      "title": "Vissa förslag om sänkt skatt på arbetsinkomster och pension",
+      "date": "2023-09-28",
+      "url": "https://data.riksdagen.se/dokument/HB0313.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01FiU1",
+      "designation": "Bet. 2023/24:FiU1",
+      "title": "Statens budget 2024 - Rambeslutet",
+      "date": "2023-11-24",
+      "url": "https://data.riksdagen.se/dokument/HB01FiU1.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC031",
+      "designation": "Prop. 2024/25:1",
+      "title": "Budgetpropositionen för 2025",
+      "date": "2024-09-19",
+      "url": "https://data.riksdagen.se/dokument/HC031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD031",
+      "designation": "Prop. 2025/26:1",
+      "title": "Budgetpropositionen för 2026",
+      "date": "2025-09-22",
+      "url": "https://data.riksdagen.se/dokument/HD031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD031d2",
+      "designation": "Prop. 2025/26:1",
+      "title": "Budgetpropositionen för 2026 - Finansplanen ",
+      "date": "2025-09-22",
+      "url": "https://data.riksdagen.se/dokument/HD031d2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0332",
+      "designation": "Prop. 2025/26:32",
+      "title": "Sänkt skatt på arbetsinkomster, pension och sjuk- och aktivitetsersättning",
+      "date": "2025-10-16",
+      "url": "https://data.riksdagen.se/dokument/HD0332.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01FiU1",
+      "designation": "Bet. 2025/26:FiU1",
+      "title": "Statens budget 2026 - Rambeslutet",
+      "date": "2025-11-21",
+      "url": "https://data.riksdagen.se/dokument/HD01FiU1.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

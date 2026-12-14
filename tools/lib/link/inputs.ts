@@ -74,6 +74,10 @@ export function candidatePairs(
     minRelevance?: number;
     maxPerPromise?: number;
     labels?: ReadonlyMap<string, LinkPair>;
+    /** Only candidates whose `found_by` includes this string. */
+    foundBy?: string;
+    /** Only candidates for documents dated on/after this date (YYYY-MM-DD). */
+    documentsSince?: string;
   },
 ): LinkPair[] {
   const out: LinkPair[] = [];
@@ -82,6 +86,8 @@ export function candidatePairs(
     const picked = f.candidates
       .filter((c) => (CANDIDATE_DOKTYPER as readonly string[]).includes(c.doktyp))
       .filter((c) => opts.minRelevance === undefined || (c.relevance ?? -1) >= opts.minRelevance)
+      .filter((c) => opts.foundBy === undefined || c.found_by.includes(opts.foundBy))
+      .filter((c) => opts.documentsSince === undefined || c.datum >= opts.documentsSince)
       .sort(
         (a, b) =>
           (b.relevance ?? -1) - (a.relevance ?? -1) ||
@@ -116,6 +122,9 @@ export function loadLinkInputs(
     limit?: number;
     /** Test seam for reading a cached document's raw text. */
     readText?: (path: string) => string;
+    /** Where to resolve `src/data/<term>/promises` and `riksdag-candidates` from, when different
+     * from `root` (hemsida-4np.21.8). */
+    promisesRoot?: string;
   } = {},
 ): LinkInputs {
   const readText = opts.readText ?? ((path: string) => readFileSync(path, 'utf8'));
@@ -129,7 +138,7 @@ export function loadLinkInputs(
   if (pairCfg.kind === 'eval-pairs') {
     pairs = evalPairs(evalFile!, id_prefix);
   } else {
-    const dir = resolve(root, 'src/data', term, 'riksdag-candidates');
+    const dir = resolve(opts.promisesRoot ?? root, 'src/data', term, 'riksdag-candidates');
     const files = readdirSync(dir)
       .filter((f) => f.endsWith('.json'))
       .sort()
@@ -142,12 +151,16 @@ export function loadLinkInputs(
       minRelevance: pairCfg.min_relevance,
       maxPerPromise: pairCfg.max_per_promise,
       labels,
+      foundBy: pairCfg.found_by,
+      documentsSince: pairCfg.documents_since,
     });
   }
+  const only = config.inputs.promises.ids ? new Set(config.inputs.promises.ids) : undefined;
+  if (only) pairs = pairs.filter((p) => only.has(p.promise_id));
   pairs.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   if (opts.limit !== undefined) pairs = pairs.slice(0, opts.limit);
 
-  const promiseDir = resolve(root, 'src/data', term, 'promises');
+  const promiseDir = resolve(opts.promisesRoot ?? root, 'src/data', term, 'promises');
   const promises = new Map<string, LinkPromise>();
   for (const id of new Set(pairs.map((p) => p.promise_id))) {
     const file = resolve(promiseDir, `${id}.json`);

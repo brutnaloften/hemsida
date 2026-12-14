@@ -20,10 +20,54 @@
   "committee": "KrU",
   "keywords": ["utländsk finansiering", "trossamfund", "islamism", "extremism", "civilsamhället"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte en utredning genom ett direktiv den 28 maj 2025. Den fick i uppdrag att föreslå regler som förbjuder eller motverkar utländsk finansiering av trossamfund och organisationer kopplade till islamism och extremism, med sanktioner och tillsyn. En statlig utredning lämnade den 23 juni 2026 ett betänkande i två delar.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i maj 2025 en utredare i uppdrag att föreslå regler mot utländsk finansiering av trossamfund och andra organisationer med antidemokratiska syften. I juni 2026 lade utredningen fram två delbetänkanden med förslag om granskning, tillsynsmyndighet, sanktioner och straffansvar. Dokumenten visar förslag, inget beslut. Att stoppa offentliga medel till föreningar med islamistiska eller separatistiska kopplingar nämns inte i dokumenten.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HDB152",
+      "designation": "Dir. 2025:52",
+      "title": "Ett regelverk för att motverka utländsk finansiering av verksamheter med antidemokratiska syften",
+      "date": "2025-05-28",
+      "url": "https://data.riksdagen.se/dokument/HDB152.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB342",
+      "designation": "SOU 2026:42",
+      "title": "Ett nytt regelverk för granskning av utländsk finansiering av trossamfund och andra verksamheter, del 1",
+      "date": "2026-06-23",
+      "url": "https://data.riksdagen.se/dokument/HEB342.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB342d2",
+      "designation": "SOU 2026:42",
+      "title": "Ett nytt regelverk för granskning av utländsk finansiering av trossamfund och andra verksamheter, del 2",
+      "date": "2026-06-23",
+      "url": "https://data.riksdagen.se/dokument/HEB342d2.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

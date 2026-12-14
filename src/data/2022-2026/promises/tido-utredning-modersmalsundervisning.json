@@ -26,10 +26,44 @@
     "kunskapsutveckling"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 14 december 2023. Utredningen fick i uppdrag att se över modersmålsundervisningen så att den inte påverkar integrationen eller elevernas svenskkunskaper negativt, med hänsyn till de nationella minoritetsspråkens särställning. En statlig utredning lämnade den 31 januari 2025 ett betänkande om samma ämne.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i december 2023 en utredare i uppdrag att se över modersmålsundervisningen, med hänsyn till nationella minoritetsspråk. I januari 2025 lämnade utredningen sitt slutbetänkande. Där bedöms modersmålsundervisning inte ha någon negativ effekt på integration eller elevers kunskaper i svenska. Dokumenten visar utredning men inget beslut om ändringar.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1175",
+      "designation": "Dir. 2023:175",
+      "title": "Införande av grundläggande svenska och översyn av modersmåls-undervisningen",
+      "date": "2023-12-14",
+      "url": "https://data.riksdagen.se/dokument/HBB1175.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB39",
+      "designation": "SOU 2025:9",
+      "title": "På språklig grund",
+      "date": "2025-01-31",
+      "url": "https://data.riksdagen.se/dokument/HDB39.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

@@ -12,7 +12,17 @@
     "keyword:socialtjänst",
     "keyword:unga",
     "all-keywords",
-    "committee:SoU"
+    "committee:SoU",
+    "score:tido-corpus-claude-v1-shard-2-of-20",
+    "score:tido-corpus-claude-v1-shard-3-of-20",
+    "score:tido-corpus-claude-v1-shard-4-of-20",
+    "score:tido-corpus-claude-v1-shard-8-of-20",
+    "score:tido-corpus-claude-v1-shard-10-of-20",
+    "score:tido-corpus-claude-v1-shard-12-of-20",
+    "score:tido-corpus-claude-v1-shard-14-of-20",
+    "score:tido-corpus-claude-v1-shard-16-of-20",
+    "score:tido-corpus-claude-v1-shard-18-of-20",
+    "score:tido-corpus-claude-v1-shard-20-of-20"
   ],
   "candidates": [
     {
@@ -25,7 +35,8 @@
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HC01SoU20.html",
       "found_by": ["keyword:socialtjänst", "all-keywords", "committee:SoU"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.25
     },
     {
       "dok_id": "HC0389",
@@ -36,8 +47,14 @@
       "titel": "En förebyggande socialtjänstlag – för ökade rättigheter, skyldigheter och möjligheter",
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HC0389.html",
-      "found_by": ["keyword:socialsekreterare", "keyword:samlokalisering", "all-keywords"],
-      "score": 3
+      "found_by": [
+        "keyword:socialsekreterare",
+        "keyword:samlokalisering",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-2-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.6
     },
     {
       "dok_id": "HD03295",
@@ -49,7 +66,8 @@
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03295.html",
       "found_by": ["keyword:socialsekreterare", "keyword:socialtjänst"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.2
     },
     {
       "dok_id": "HEB334",
@@ -61,7 +79,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB334.html",
       "found_by": ["keyword:polisstation", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.2
     },
     {
       "dok_id": "HD01SoU19",
@@ -73,7 +92,8 @@
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HD01SoU19.html",
       "found_by": ["keyword:socialtjänst", "keyword:unga"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HDB361",
@@ -85,7 +105,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB361.html",
       "found_by": ["keyword:polisstation", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.2
     },
     {
       "dok_id": "HC01JuU15",
@@ -97,7 +118,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HC01JuU15.html",
       "found_by": ["keyword:polisstation", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.2
     },
     {
       "dok_id": "HA01SoU17",
@@ -108,8 +130,9 @@
       "titel": "Barn och unga inom socialtjänsten",
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HA01SoU17.html",
-      "found_by": ["all-keywords", "committee:SoU"],
-      "score": 2
+      "found_by": ["all-keywords", "committee:SoU", "score:tido-corpus-claude-v1-shard-12-of-20"],
+      "score": 2,
+      "relevance": 0.92
     },
     {
       "dok_id": "HD01JuU41",
@@ -121,7 +144,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU41.html",
       "found_by": ["keyword:unga"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD01SoU38",
@@ -133,7 +157,8 @@
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HD01SoU38.html",
       "found_by": ["keyword:unga"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD01SoU39",
@@ -145,7 +170,8 @@
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HD01SoU39.html",
       "found_by": ["keyword:unga"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.05
     },
     {
       "dok_id": "HD03294",
@@ -157,7 +183,8 @@
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03294.html",
       "found_by": ["keyword:socialsekreterare"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.05
     },
     {
       "dok_id": "HD03289",
@@ -169,7 +196,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03289.html",
       "found_by": ["keyword:unga"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HEB49",
@@ -181,7 +209,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB49.html",
       "found_by": ["keyword:samlokalisering"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.08
     },
     {
       "dok_id": "HD01JuU30",
@@ -193,7 +222,21 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU30.html",
       "found_by": ["keyword:unga"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
+    },
+    {
+      "dok_id": "HB0368",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "68",
+      "datum": "2024-03-14",
+      "titel": "Barriärer mot brott – en socialpreventiv strategi mot kriminella nätverk och annan brottslighet",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HB0368.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.6
     }
   ]
 }

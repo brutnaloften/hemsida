@@ -8,7 +8,7 @@ import { AREAS } from '@/schema/areas';
 import { agreementName } from '@/schema/promise';
 import type { AgreementOutcome, Evidence, PromiseRecord } from '@/schema/promise';
 import type { Term } from '@/schema/term';
-import { agreementOutcomeCounts } from '@/lib/party-stats';
+import { agreementOutcomeCounts, agreementPointStats } from '@/lib/party-stats';
 import { manifestoOnly } from '@/lib/manifesto';
 import { isAgreement } from '@/lib/timeline';
 
@@ -32,6 +32,16 @@ export interface PartyAgreement {
   counts: Record<AgreementOutcome, number>;
   /** Manifesto promises with an entry for this agreement. */
   total: number;
+  /** The agreement's own points that list the party, and how many are assessed. */
+  points: number;
+  pointsAssessed: number;
+  /**
+   * True once any term promise (any party) has this agreement as its source, i.e. the
+   * `[term]/overenskommelse/[agreement]` page will actually be built (see
+   * `termAgreementPaths`/`hasAgreementPoints`). Link to the agreement page only when this is
+   * true, since Astro never generates the route otherwise.
+   */
+  pageExists: boolean;
 }
 
 export interface PartyPageModel<T extends PartyPagePromise> {
@@ -77,7 +87,17 @@ export function buildPartyModel<T extends PartyPagePromise>(
     const forAgreement = manifesto.map((p) => ({
       evidence: p.evidence.filter((e) => isAgreement(e) && e.source === id),
     }));
-    return [{ source, name: agreementName(source), ...agreementOutcomeCounts(forAgreement) }];
+    const pts = agreementPointStats(mine, id, party);
+    return [
+      {
+        source,
+        name: agreementName(source),
+        ...agreementOutcomeCounts(forAgreement),
+        points: pts.points,
+        pointsAssessed: pts.assessed,
+        pageExists: promises.some((p) => p.source.id === id),
+      },
+    ];
   });
 
   const manifestoSources = [...new Set(manifesto.map((p) => p.source.id))]
@@ -93,6 +113,7 @@ export interface PartyRow {
   area: string;
   href: string;
   verdict: PromiseRecord['verdict']['value'];
+  assessedBy?: 'ai' | 'human';
   /** Page in the source document. */
   page?: number;
   /** Outcome in the (first) agreement the party stands behind. */

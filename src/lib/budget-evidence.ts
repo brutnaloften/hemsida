@@ -1,6 +1,11 @@
-import type { BudgetEvidence } from '@/schema/promise';
+import type { BudgetEvidence, EvidenceFigure } from '@/schema/promise';
 
 const mn = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 1 });
+
+/** Swedish display string for a stated-intention figure's amount; mn kr, nominal. */
+export function formatFigureAmount(f: EvidenceFigure): string {
+  return `${mn.format(f.amount)} mn kr`;
+}
 
 /** Swedish display strings for a budget evidence entry; amounts are mn kr, nominal. */
 export function formatBudgetChange(e: BudgetEvidence): {

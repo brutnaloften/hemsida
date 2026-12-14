@@ -17,10 +17,18 @@
   "committee": "SfU",
   "keywords": ["graviditetspenning", "pappadagar", "föräldrapenning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2023 om anslagen för utgiftsområdet för ekonomisk trygghet för familjer och barn för 2024. Beslutet gäller utgiftsområdet i sin helhet, och löftet gäller graviditetspenning och fler pappadagar, så för en bedömning behövs ett beslut om just de förmånerna.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i december 2023 om anslagen för utgiftsområdet för ekonomisk trygghet för familjer och barn för 2024. Beslutet gäller utgiftsområdet i sin helhet, och löftet gäller graviditetspenning och fler pappadagar, så för en bedömning behövs ett beslut om just de förmånerna.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SfU3",
+      "designation": "Bet. 2023/24:SfU3",
+      "title": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "date": "2023-12-07",
+      "url": "https://data.riksdagen.se/dokument/HB01SfU3.html",
+      "relevance": "partial",
       "note": null
     }
   ]

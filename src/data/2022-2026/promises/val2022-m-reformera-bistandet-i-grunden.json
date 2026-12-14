@@ -17,10 +17,18 @@
   "committee": "UU",
   "keywords": ["bistånd", "biståndsreform", "utrikespolitik", "utgiftsområde 7"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Betänkandena gäller hur anslagen inom utgiftsområdet internationellt bistånd fördelas i budgeten för 2024, 2025 och 2026. Löftet gällde att reformera biståndet i grunden, vilket är en bredare fråga än hur anslagen fördelas. Dokumenten kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandena gäller hur anslagen inom utgiftsområdet internationellt bistånd fördelas i budgeten för 2024, 2025 och 2026. Löftet gällde att reformera biståndet i grunden, vilket är en bredare fråga än hur anslagen fördelas. Dokumenten kan därför inte ligga till grund för ett omdöme.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +38,36 @@
       "promises": ["tido-bistand-verktyg-mot-irreguljar-migration"],
       "outcome": "weakened",
       "note": "Avtalet reformerar biståndet endast genom att fokusera det på att motverka irreguljär migration."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01UU2",
+      "designation": "Bet. 2023/24:UU2",
+      "title": "Utgiftsområde 7 Internationellt bistånd",
+      "date": "2023-12-11",
+      "url": "https://data.riksdagen.se/dokument/HB01UU2.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01UU2",
+      "designation": "Bet. 2024/25:UU2",
+      "title": "Utgiftsområde 7 Internationellt bistånd",
+      "date": "2024-12-10",
+      "url": "https://data.riksdagen.se/dokument/HC01UU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UU2",
+      "designation": "Bet. 2025/26:UU2",
+      "title": "Utgiftsområde 7 Internationellt bistånd",
+      "date": "2025-12-08",
+      "url": "https://data.riksdagen.se/dokument/HD01UU2.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

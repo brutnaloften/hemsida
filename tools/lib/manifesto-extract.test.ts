@@ -6,10 +6,12 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   EXTRACTION_RULES,
   addRawCandidates,
+  looseMatchSpan,
   midWordCut,
   normalizeText,
   quoteMatchKind,
   quoteMatches,
+  rolesFor,
   splitPages,
   toManifestoEntry,
   validateCandidates,
@@ -161,6 +163,26 @@ describe('quoteMatchKind', () => {
       'loose',
     );
     expect(quoteMatchKind('abc', 'xyz')).toBe('none');
+  });
+});
+
+describe('looseMatchSpan', () => {
+  it('finds the span of a real hyphen split by a line break, collapsed to "word- word"', () => {
+    // No newline survives (whitespace is already collapsed before this runs), so this is NOT the
+    // soft-hyphen join path below -- only the loose fallback catches it.
+    const page = 'Med studie- medelsavskrivning kan vi rekrytera fler lärare.';
+    const span = looseMatchSpan(page, 'studiemedelsavskrivning');
+    expect(span).not.toBeNull();
+    if (span) expect(page.slice(span.start, span.end)).toBe('studie- medelsavskrivning');
+  });
+
+  it('returns null when the words themselves differ, not just hyphens/spaces', () => {
+    const page = 'Med studie- medelsavskrivning kan vi rekrytera fler lärare.';
+    expect(looseMatchSpan(page, 'studiemedelsavdrag')).toBeNull();
+  });
+
+  it('returns null for an empty quote', () => {
+    expect(looseMatchSpan('något', '   ')).toBeNull();
   });
 });
 
@@ -444,5 +466,25 @@ describe('add-manifesto-candidates CLI', () => {
       { encoding: 'utf8' },
     );
     expect(validated).toMatch(/1 candidates, 0 with links, 0 errors/);
+  });
+});
+
+describe('rolesFor', () => {
+  it('maps 2022-2026 parties to roles, defaulting to opposition', () => {
+    expect(rolesFor('2022-2026', ['M', 'SD', 'S'])).toEqual({
+      M: 'government',
+      SD: 'support',
+      S: 'opposition',
+    });
+  });
+  it('maps 2026-2030 parties to roles (M/C/KD/L government, no support party)', () => {
+    expect(rolesFor('2026-2030', ['M', 'C', 'S'])).toEqual({
+      M: 'government',
+      C: 'government',
+      S: 'opposition',
+    });
+  });
+  it('throws for an unknown term', () => {
+    expect(() => rolesFor('2030-2034', ['M'])).toThrow(/TERM_ROLES/);
   });
 });

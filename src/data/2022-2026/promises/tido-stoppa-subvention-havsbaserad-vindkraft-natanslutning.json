@@ -26,10 +26,39 @@
     "vindkraft"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "reasoning": "Betänkandena om elmarknadsfrågor behandlar en skrivelse om Riksrevisionens rapport om elsystemet och säger nej till motioner. Dokumenten innehåller inget beslut om att stoppa elnätskollektivets finansiering av elnätsanslutningar för havsbaserad vindkraft, så de räcker inte för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandena om elmarknadsfrågor behandlar en skrivelse om Riksrevisionens rapport om elsystemet och säger nej till motioner. Dokumenten innehåller inget beslut om att stoppa elnätskollektivets finansiering av elnätsanslutningar för havsbaserad vindkraft, så de räcker inte för ett omdöme.",
+        "date": "2022-10-14"
+      }
+    ],
+    "assessedBy": "ai"
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HB01NU9",
+      "designation": "Bet. 2023/24:NU9",
+      "title": "Elmarknadsfrågor",
+      "date": "2024-03-26",
+      "url": "https://data.riksdagen.se/dokument/HB01NU9.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01NU12",
+      "designation": "Bet. 2024/25:NU12",
+      "title": "Elmarknadsfrågor",
+      "date": "2025-03-06",
+      "url": "https://data.riksdagen.se/dokument/HC01NU12.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

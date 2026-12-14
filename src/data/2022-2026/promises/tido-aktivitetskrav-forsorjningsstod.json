@@ -26,10 +26,93 @@
     "bidragsberoende"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En promemoria i november 2024 föreslog aktivitetskrav för vuxna med försörjningsstöd. Regeringen lade i mars 2026 fram en proposition och riksdagen biföll den i maj 2026. En lag som kräver aktivitet efter tre sammanhängande månader med försörjningsstöd trädde i kraft 1 juli 2026, och en andra lag börjar gälla 1 juli 2028. De två lagarna täcker en del av löftet. En promemoria i september 2026 föreslår dessutom utökad tillsyn över barn till föräldrar som omfattas av kravet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "HCB429",
+      "designation": "Ds 2024:29",
+      "title": "Aktivitetskrav inom försörjningsstödet - för arbete, egenförsörjning och nationell likformighet",
+      "date": "2024-11-25",
+      "url": "https://data.riksdagen.se/dokument/HCB429.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03207",
+      "designation": "Prop. 2025/26:207",
+      "title": "Aktivitetskrav för mottagare av försörjningsstöd",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03207.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU29",
+      "designation": "Bet. 2025/26:SoU29",
+      "title": "Aktivitetskrav för mottagare av försörjningsstöd",
+      "date": "2026-05-20",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU29.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "bba9e10f-b8d9-4154-bd17-dc180f205e90"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-730",
+      "designation": "SFS 2026:730",
+      "title": "Lag (2026:730) om ändring i socialtjänstlagen (2025:400)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026730.html",
+      "relevance": "partial",
+      "note": "Kravet gäller inte alla som uppbär försörjningsstöd av arbetsmarknadsskäl: det finns en tremånadersgräns och flera undantag. Texten visar heller inget om att fullt bidrag villkoras (minskat bidrag) eller om särskilda samhällsnyttiga insatser."
+    },
+    {
+      "kind": "ds",
+      "dok_id": "HEB419",
+      "designation": "Ds 2026:19",
+      "title": "Utökad tillsyn över barn vars föräldrar omfattas av aktivitetskrav enligt socialtjänstlagen",
+      "date": "2026-09-07",
+      "url": "https://data.riksdagen.se/dokument/HEB419.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-733",
+      "designation": "SFS 2026:733",
+      "title": "Lag (2026:733) om ändring i socialtjänstlagen (2025:400)",
+      "date": "2028-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026733.html",
+      "relevance": "partial",
+      "note": "Själva aktivitetskravet (skyldighet för socialnämnden att kräva deltagande, samhällsnyttiga insatser och kopplingen till fullt bidrag) finns i den andra lagen i propositionen, inte i denna lag."
+    }
+  ]
 }

@@ -17,10 +17,23 @@
   "committee": "SfU",
   "keywords": ["återvandring", "frivillig", "utanförskap"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i oktober 2023 en utredare i uppdrag att se över hur frivillig återvandring kan stimuleras, bland annat med ekonomiska incitament, information och praktiskt stöd. Utredningen lämnade i augusti 2024 förslag om stöd till invandrares utvandring genom bidrag. I juni 2025 gav regeringen en nationell samordnare i uppdrag att informera, föra dialog med kommuner och uppmuntra till frivillig återvandring.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i oktober 2023 en utredare i uppdrag att se över hur frivillig återvandring kan stimuleras, bland annat med ekonomiska incitament, information och praktiskt stöd. Utredningen lämnade i augusti 2024 förslag om stöd till invandrares utvandring genom bidrag. I juni 2025 gav regeringen en nationell samordnare i uppdrag att informera, föra dialog med kommuner och uppmuntra till frivillig återvandring.",
+        "date": "2026-11-15"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +43,36 @@
       "promises": ["tido-stimulera-frivillig-aterundvandring-utredning"],
       "outcome": "weakened",
       "note": "Avtalet anger att en utredning tillsätts kring hur återvandring kraftigt kan stimuleras."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB1151",
+      "designation": "Dir. 2023:151",
+      "title": "Översyn av incitamentsstrukturerna för frivillig återvandring",
+      "date": "2023-10-26",
+      "url": "https://data.riksdagen.se/dokument/HBB1151.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB353",
+      "designation": "SOU 2024:53",
+      "title": "Stöd till invandrares utvandring",
+      "date": "2024-08-13",
+      "url": "https://data.riksdagen.se/dokument/HCB353.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HDB156",
+      "designation": "Dir. 2025:56",
+      "title": "Nationell samordnare för arbetet med frivillig återvandring",
+      "date": "2025-06-05",
+      "url": "https://data.riksdagen.se/dokument/HDB156.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

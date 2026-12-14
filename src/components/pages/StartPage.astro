@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { PartyChip } from '@/components/ui/party-chip';
+import VerdictBar from '@/components/VerdictBar.astro';
+import { isTermComplete, outcomeBreakdownText } from '@/lib/party-stats';
 import { getDefaultTerm } from '@/lib/term-data';
 import { partyName } from '@/lib/promise-labels';
 import { termOfFilePath, termPagePath } from '@/lib/terms';
@@ -30,11 +32,17 @@ const promises = (await getCollection('promises'))
 const model = buildStartModel(termRecord, sources, promises);
 const { keyNumbers: k } = model;
 const hasData = promises.length > 0;
+// Data driven: complete once no promise in the term is left unassessed.
+const complete = isTermComplete(k.verdicts);
+// No agreement points to mention while the term's roles (and so its agreements) are pending.
+const countScope = model.rolesPending
+  ? 'vallöften och utfästelser under mandatperioden.'
+  : 'vallöften, punkter i överenskommelser och utfästelser under mandatperioden.';
 const latestTerm = await getDefaultTerm();
 const keyList = [
-  { n: k.promises, label: 'löften' },
+  { n: k.promises, label: 'löften totalt' },
   { n: k.parties, label: 'partier' },
-  { n: k.assessed, label: 'bedömda hittills' },
+  { n: k.assessed, label: complete ? 'med tydligt utfall' : 'bedömda mot Riksdagens dokument' },
   { n: k.riksdagDocuments, label: 'riksdagsdokument kopplade' },
 ];
 ---
@@ -42,7 +50,7 @@ const keyList = [
 <Layout period={{ kind: 'start', term }}>
   <!-- Hero -->
   <section class="border-b">
-    <div class="container mx-auto grid gap-8 px-4 py-10 md:px-6 md:py-16 lg:grid-cols-[1fr_320px] lg:gap-16">
+    <div class="container mx-auto grid grid-cols-1 gap-8 px-4 py-10 md:px-6 md:py-16 lg:grid-cols-[1fr_320px] lg:gap-16">
       <div>
         <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
           Mandatperioden <span class="font-mono">{term}</span> · valet {electionYear(term)}
@@ -98,7 +106,18 @@ const keyList = [
   }
 
   <!-- Government formation and agreement -->
-  <section class="container mx-auto grid gap-6 px-4 py-10 md:px-6 md:grid-cols-2" aria-labelledby="regering-rubrik">
+  {model.rolesPending ? (
+  <section class="container mx-auto px-4 py-10 md:px-6" aria-labelledby="regering-rubrik">
+    <div class="rounded-lg border p-5">
+      <h2 id="regering-rubrik" class="font-serif text-xl font-semibold">Regeringen är inte bildad</h2>
+      <p class="mt-3 text-muted-foreground">
+        Valet har hållits, men ingen regering har bildats ännu. Partiernas roller och eventuella
+        överenskommelser visas när regeringsfrågan är avgjord.
+      </p>
+    </div>
+  </section>
+  ) : (
+  <section class="container mx-auto grid grid-cols-1 gap-6 px-4 py-10 md:px-6 md:grid-cols-2" aria-labelledby="regering-rubrik">
     <div class="rounded-lg border p-5">
       <h2 id="regering-rubrik" class="font-serif text-xl font-semibold">Så styrdes landet {term}</h2>
       <dl class="mt-4 space-y-3">
@@ -142,17 +161,9 @@ const keyList = [
           </ul>
         )
       }
-      {
-        model.agreements.length > 0 && (
-          <p class="mt-4 text-sm text-muted-foreground">
-            {model.agreements.length === 1
-              ? 'Överenskommelsen är belägg, inte bedömning: den visar vad texten gjorde med ett löfte, inte om löftet hålls.'
-              : 'Överenskommelserna är belägg, inte bedömning: de visar vad texterna gjorde med ett löfte, inte om löftet hålls.'}
-          </p>
-        )
-      }
     </div>
   </section>
+  )}
 
   {hasData && (
   <>
@@ -163,8 +174,16 @@ const keyList = [
         Var vi står just nu
       </h2>
       <p class="mt-2 max-w-3xl">
-        {num(k.assessed)} av {num(k.promises)} löften är bedömda. <strong>Inte bedömt</strong> säger ingenting om
-        huruvida ett löfte hålls. Det betyder bara att ingen har bedömt det ännu.
+        {complete
+          ? `Alla ${num(k.promises)} löften har granskats${k.verdicts.expired > 0 ? `; ${num(k.verdicts.expired)} löpte ut utan avgörande bedömning` : ''}. `
+          : `${num(k.assessed)} av ${num(k.promises)} löften är bedömda mot Riksdagens dokument. `}
+        Siffran gäller alla löften under perioden:{' '}
+        {countScope}{' '}
+        {!complete && <><strong>Inte bedömt</strong> säger ingenting om
+        huruvida ett löfte hålls. Det betyder bara att ingen har bedömt det ännu.{' '}</>}{' '}
+        {k.verdicts.expired > 0 && <><strong>Löpt ut</strong> betyder att mandatperioden tog slut utan att löftet fick en
+        avgörande bedömning, inte att det har svikits.{' '}</>}
+        {k.verdicts.not_assessable > 0 && <><strong>Ej bedömbart</strong> gäller löften som är för vaga för att kunna bedömas. De räknas inte som bedömda.{' '}</>}
         <a href={`${base}om-metoden`} class="underline underline-offset-2">Så arbetar vi</a>
       </p>
     </div>
@@ -179,8 +198,8 @@ const keyList = [
     {
       model.cardGroups.map((g) => (
         <div class="mt-6">
-          <h3 class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">{g.label}</h3>
-          <ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {g.role && <h3 class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">{g.label}</h3>}
+          <ul class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {g.cards.map((c) => (
               <li class="rounded-lg border">
                 <a href={path('party', c.party)} class="flex min-h-11 flex-col gap-3 p-4 outline-offset-2 hover:bg-muted focus-visible:outline focus-visible:outline-2">
@@ -189,18 +208,16 @@ const keyList = [
                     <span class="font-semibold">{partyName(c.party)}</span>
                   </span>
                   <span class="text-sm text-muted-foreground">
-                    {c.promises > 0 ? `${num(c.promises)} löften` : 'Inga löften insamlade'}
-                    {c.promises > 0 && ` · ${num(c.assessed)} bedömda`}
+                    {c.promises > 0 ? `${num(c.promises)} vallöften: ${outcomeBreakdownText(c.verdicts)}` : 'Inga vallöften insamlade'}
                   </span>
-                  {c.promises > 0 && (
-                    <span
-                      class="flex h-2.5 overflow-hidden rounded-full border border-dashed border-muted-foreground/60"
-                      role="img"
-                      aria-label={`${num(c.assessed)} av ${num(c.promises)} löften bedömda`}
-                    >
-                      <span class="bg-foreground/70" style={`width:${(c.assessed / c.promises) * 100}%`} />
-                    </span>
-                  )}
+                  {c.promises > 0 && <VerdictBar counts={c.verdicts} total={c.promises} decorative />}
+                  {c.agreementPoints
+                    .filter((s) => s.points > 0)
+                    .map((s) => (
+                      <span class="text-sm text-muted-foreground">
+                        {s.agreement.name}: {num(s.points)} punkter, {num(s.assessed)} {complete ? 'med tydligt utfall' : 'bedömda mot Riksdagens dokument'}
+                      </span>
+                    ))}
                   {c.agreementSplits
                     .filter((s) => s.total > 0)
                     .map((s) => (
@@ -224,13 +241,13 @@ const keyList = [
   <section class="border-t bg-muted" aria-labelledby="steg-rubrik">
     <div class="container mx-auto px-4 py-10 md:px-6">
       <h2 id="steg-rubrik" class="font-serif text-2xl font-semibold">Från löfte till lag</h2>
-      <ol class:list={['mt-6 grid gap-4 sm:grid-cols-2', model.agreements.length > 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
+      <ol class:list={['mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2', model.agreements.length > 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
         {
           [
             { title: 'Löftet', text: 'Partiet lovar något i sitt valmanifest.' },
             { title: 'Överenskommelsen', agreementStep: true, note: 'när det finns', text: 'Regeringsunderlaget kan skriva ned vad som gäller i en överenskommelse.' },
             { title: 'Riksdagen', text: 'Direktiv, utredningar, propositioner, betänkanden och lagar.' },
-            { title: 'Bedömningen', text: 'Vi bedömer löftet mot beläggen och motiverar bedömningen.' },
+            { title: 'Bedömningen', text: 'En AI-modell bedömer löftet mot beläggen och motiverar bedömningen.' },
           ]
             .filter((s) => model.agreements.length > 0 || !s.agreementStep)
             .map((s, i) => (

@@ -1,0 +1,59 @@
+{
+  "id": "tido-typgodkannande",
+  "term": "2022-2026",
+  "title": "Snabbspår för typgodkännande av reaktorer från jämförbara länder",
+  "description": "Uppdrag ges att ta fram ett snabbspår för att acceptera typgodkännande av reaktorer, system och komponenter från jämförbara länder, samt arbeta för typgodkännande på europeisk nivå.",
+  "source": {
+    "id": "tidoavtalet",
+    "page": 15,
+    "quote": "Uppdrag ges att ta fram ett snabbspår för att acceptera typgodkännande av reaktorer, system och komponenter från länder jämförbara med Sverige"
+  },
+  "parties": ["M", "KD", "L", "SD"],
+  "roles": {
+    "M": "government",
+    "KD": "government",
+    "L": "government",
+    "SD": "support"
+  },
+  "type": "other_action",
+  "area": "Energi",
+  "committee": "MJU",
+  "keywords": [
+    "tillståndsprocess",
+    "snabbspår",
+    "kärnkraft",
+    "Strålsäkerhetsmyndigheten",
+    "miljöbalken",
+    "ansökningsavgift",
+    "typgodkännande",
+    "kärnkraftreaktorer",
+    "mark- och miljödomstolar",
+    "tillståndsprövning"
+  ],
+  "verdict": {
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i mars 2026 i en proposition till riksdagen att förhandsbesked införs i prövningen av kärntekniska anläggningar, och bedömer det som mer ändamålsenligt än typgodkännande. Ett snabbspår för typgodkännande kräver en lagändring som riksdagen beslutar om.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i mars 2026 i en proposition till riksdagen att förhandsbesked införs i prövningen av kärntekniska anläggningar, och bedömer det som mer ändamålsenligt än typgodkännande. Ett snabbspår för typgodkännande kräver en lagändring som riksdagen beslutar om.",
+        "date": "2026-11-24"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HD03171",
+      "designation": "Prop. 2025/26:171",
+      "title": "En mer ändamålsenlig prövning av kärntekniska anläggningar",
+      "date": "2026-03-10",
+      "url": "https://data.riksdagen.se/dokument/HD03171.html",
+      "relevance": "contradicts",
+      "note": "Föreslår förhandsbesked i prövningen av kärntekniska anläggningar i stället för typgodkännande."
+    }
+  ]
+}

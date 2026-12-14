@@ -17,10 +17,44 @@
   "committee": "CU",
   "keywords": ["reparation", "lagkrav", "hållbar konsumtion"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i februari 2025 en utredare i uppdrag att föreslå hur två EU-direktiv om reparation och hållbar konsumtion ska genomföras, bland annat tillverkares reparationsskyldighet och information om reparerbarhet. Det gäller bara en del av löftet. Ett riksdagsbeslut i februari 2023 motverkar löftet genom att höja momsen på vissa reparationer från 6 till 12 procent.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2025 en utredare i uppdrag att föreslå hur två EU-direktiv om reparation och hållbar konsumtion ska genomföras, bland annat tillverkares reparationsskyldighet och information om reparerbarhet. Det gäller bara en del av löftet. Ett riksdagsbeslut i februari 2023 motverkar löftet genom att höja momsen på vissa reparationer från 6 till 12 procent.",
+        "date": "2026-11-15"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HA01SkU7",
+      "designation": "Bet. 2022/23:SkU7",
+      "title": "Höjd mervärdesskatt på vissa reparationer",
+      "date": "2023-02-16",
+      "url": "https://data.riksdagen.se/dokument/HA01SkU7.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HDB113",
+      "designation": "Dir. 2025:13",
+      "title": "Genomförande av två EU-direktiv för att främja en mer hållbar konsumtion",
+      "date": "2025-02-20",
+      "url": "https://data.riksdagen.se/dokument/HDB113.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

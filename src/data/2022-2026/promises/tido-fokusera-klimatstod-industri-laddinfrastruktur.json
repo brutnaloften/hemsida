@@ -1,12 +1,12 @@
 {
   "id": "tido-fokusera-klimatstod-industri-laddinfrastruktur",
   "term": "2022-2026",
-  "title": "Fokusera klimatstöd på industrins omställning och laddinfrastruktur",
-  "description": "Budgeten ses över i relevanta delar för att fokusera medel på stöd med störst påverkan på utsläppsminskningar, det vill säga industrins omställning och laddinfrastruktur, och ett program för internationella klimatinvesteringar enligt Parisavtalets artikel sex utvecklas.",
+  "title": "Fokusera klimatstödet på industrins omställning och laddinfrastruktur",
+  "description": "Budgeten ses över i relevanta delar för att fokusera medlen på de stöd som har störst påverkan på utsläppsminskningen: industrins omställning och laddinfrastrukturen.",
   "source": {
     "id": "tidoavtalet",
     "page": 17,
-    "quote": "Budgeten ses över i relevanta delar i syfte att fokusera medlen till de stöd som har"
+    "quote": "Budgeten ses över i relevanta delar i syfte att fokusera medlen till de stöd som har störst påverkan på de centrala utmaningarna för att minska utsläppen av växthusgaser: industrins omställning – såväl befintliga verksamheter som banbrytande tekniker – samt laddinfrastrukturen för att möjliggöra transporternas elektrifiering."
   },
   "parties": ["M", "KD", "L", "SD"],
   "roles": {
@@ -26,10 +26,58 @@
     "klimatinvesteringar"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2022 om budgeten för miljö- och naturvård, med mer pengar till Industriklivet och Klimatklivet (laddinfrastruktur). Ett beslut i december 2023 pekade ut Industriklivet och laddning för tunga fordon. Regeringen föreslog i april 2025 att drygt 2,1 miljarder kronor flyttas till Industriklivet, och riksdagen beslutade om vårändringsbudgeten i juni 2025. De två sista dokumenten täcker bara en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HA01MJU1",
+      "designation": "Bet. 2022/23:MJU1",
+      "title": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "date": "2022-12-15",
+      "url": "https://data.riksdagen.se/dokument/HA01MJU1.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01MJU1",
+      "designation": "Bet. 2023/24:MJU1",
+      "title": "Utgiftsområde 20 Klimat, miljö och natur",
+      "date": "2023-12-11",
+      "url": "https://data.riksdagen.se/dokument/HB01MJU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC0399",
+      "designation": "Prop. 2024/25:99",
+      "title": "Vårändringsbudget för 2025",
+      "date": "2025-04-15",
+      "url": "https://data.riksdagen.se/dokument/HC0399.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01FiU21",
+      "designation": "Bet. 2024/25:FiU21",
+      "title": "Vårändringsbudget för 2025",
+      "date": "2025-06-05",
+      "url": "https://data.riksdagen.se/dokument/HC01FiU21.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

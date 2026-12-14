@@ -20,10 +20,144 @@
   "committee": "JuU",
   "keywords": ["preventiva tvångsmedel", "kriminella nätverk", "Ju 2021:15", "hemliga tvångsmedel"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Utredningen föreslog i oktober 2022 och oktober 2023 utökade preventiva tvångsmedel mot kriminella nätverk. Riksdagen beslutade 2023 och 2024 om ändringar, och de första lagarna trädde i kraft 1 oktober 2023 och 1 september 2024. De ger preventiva tvångsmedel mot allvarlig brottslighet i kriminella grupper, men bara för vissa uppräknade brott, och löftet om tilläggsdirektiv till utredningen har ersatts av lagstiftning. En ytterligare ändring träder i kraft i oktober 2028.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i oktober 2022 att preventiva tvångsmedel ska kunna användas mer mot allvarlig brottslighet i kriminella nätverk, och en andra utredning följde i oktober 2023. Regeringen lade fram förslag om hemliga tvångsmedel i juni 2023 och om preventiva tvångsmedel i april 2024. Riksdagen fattade beslut i september 2023 och juni 2024. Dessa täcker delar av löftet; tilläggsdirektivet till utredningen nämns inte i dokumenten.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HAB352",
+      "designation": "SOU 2022:52",
+      "title": "Utökade möjligheter att använda preventiva tvångsmedel",
+      "date": "2022-10-25",
+      "url": "https://data.riksdagen.se/dokument/HAB352.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HA03126",
+      "designation": "Prop. 2022/23:126",
+      "title": "Hemliga tvångsmedel – effektiva verktyg för att förhindra och utreda allvarliga brott",
+      "date": "2023-06-01",
+      "url": "https://data.riksdagen.se/dokument/HA03126.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU31",
+      "designation": "Bet. 2022/23:JuU31",
+      "title": "Hemliga tvångsmedel - effektiva verktyg för att förhindra och utreda allvarliga brott",
+      "date": "2023-09-07",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU31.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-537",
+      "designation": "SFS 2023:537",
+      "title": "Lag (2023:537) om ändring i lagen (2007:979) om åtgärder för att förhindra vissa särskilt allvarliga brott",
+      "date": "2023-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023537.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HBB360",
+      "designation": "SOU 2023:60",
+      "title": "Utökade möjligheter att använda preventiva tvångsmedel 2",
+      "date": "2023-10-13",
+      "url": "https://data.riksdagen.se/dokument/HBB360.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB03117",
+      "designation": "Prop. 2023/24:117",
+      "title": "Preventiva tvångsmedel för att förebygga och förhindra allvarliga brott",
+      "date": "2024-04-03",
+      "url": "https://data.riksdagen.se/dokument/HB03117.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01JuU24",
+      "designation": "Bet. 2023/24:JuU24",
+      "title": "Preventiva tvångsmedel för att förebygga och förhindra allvarliga brott",
+      "date": "2024-06-11",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU24.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-560",
+      "designation": "SFS 2024:560",
+      "title": "Lag (2024:560) om ändring i lagen (2007:979) om åtgärder för att förhindra vissa särskilt allvarliga brott",
+      "date": "2024-09-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024560.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte uttryckligen tilläggsdirektiv till utredningen Ju 2021:15 och riktar sig inte specifikt mot brottslig verksamhet i kriminella nätverk; den gäller bara vissa särskilt allvarliga brott."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-564",
+      "designation": "SFS 2024:564",
+      "title": "Lag (2024:564) om ändring i lagen (2012:278) om inhämtning av uppgifter om elektronisk kommunikation i de brottsbekämpande myndigheternas underrättelseverksamhet",
+      "date": "2024-09-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024564.html",
+      "relevance": "partial",
+      "note": "Lagen omfattar bara ett av flera preventiva tvångsmedel (inhämtning av elektronisk kommunikation); övriga tvångsmedel och själva tilläggsdirektivet till utredningen genomförs i andra lagar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-566",
+      "designation": "SFS 2024:566",
+      "title": "Lag (2024:566) om ändring i lagen (2020:62) om hemlig dataavläsning",
+      "date": "2024-09-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024566.html",
+      "relevance": "partial",
+      "note": "Lagen omfattar bara hemlig dataavläsning, inte övriga preventiva tvångsmedel. Den ger inte heller uttryckligen tilläggsdirektiv till utredningen eller särskilt fokus på kriminella nätverk."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-567",
+      "designation": "SFS 2024:567",
+      "title": "Lag (2024:567) om ändring i lagen (2022:700) om särskild kontroll av vissa utlänningar",
+      "date": "2024-09-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024567.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte preventiva tvångsmedel mot brottslig verksamhet i kriminella nätverk i allmänhet, och inte själva tilläggsdirektivet till utredningen; den gäller bara utlänningar med säkerhetsaspekter."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-562",
+      "designation": "SFS 2024:562",
+      "title": "Lag (2024:562) om ändring i lagen (2007:979) om åtgärder för att förhindra vissa särskilt allvarliga brott",
+      "date": "2028-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024562.html",
+      "relevance": "partial",
+      "note": "Texten visar inte att tvångsmedel utökas specifikt för att förhindra och upptäcka brottslig verksamhet i kriminella nätverk, och lagen är en senare ikraftträdande version (2028) som inte själv är tilläggsdirektivet."
+    }
+  ]
 }

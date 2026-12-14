@@ -12,7 +12,18 @@
     "keyword:integration",
     "keyword:HBTQ",
     "all-keywords",
-    "committee:SfU"
+    "committee:SfU",
+    "score:tido-corpus-claude-v1-shard-4-of-20",
+    "score:tido-corpus-claude-v1-shard-5-of-20",
+    "score:tido-corpus-claude-v1-shard-6-of-20",
+    "score:tido-corpus-claude-v1-shard-7-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-12-of-20",
+    "score:tido-corpus-claude-v1-shard-13-of-20",
+    "score:tido-corpus-claude-v1-shard-16-of-20",
+    "score:tido-corpus-claude-v1-shard-18-of-20",
+    "score:tido-corpus-claude-v1-shard-19-of-20",
+    "score:tido-corpus-claude-v1-shard-20-of-20"
   ],
   "candidates": [
     {
@@ -30,7 +41,8 @@
         "keyword:urvalskriterier",
         "all-keywords"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.45
     },
     {
       "dok_id": "HD01SfU16",
@@ -41,8 +53,14 @@
       "titel": "Migrationsfrågor",
       "organ": "SfU",
       "url": "https://data.riksdagen.se/dokument/HD01SfU16.html",
-      "found_by": ["keyword:kvotflyktingar", "all-keywords", "committee:SfU"],
-      "score": 3
+      "found_by": [
+        "keyword:kvotflyktingar",
+        "all-keywords",
+        "committee:SfU",
+        "score:tido-corpus-claude-v1-shard-18-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.85
     },
     {
       "dok_id": "HD01AU1",
@@ -54,7 +72,8 @@
       "organ": "AU",
       "url": "https://data.riksdagen.se/dokument/HD01AU1.html",
       "found_by": ["keyword:kvotflyktingar", "keyword:integration"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.05
     },
     {
       "dok_id": "HC01SfU18",
@@ -66,7 +85,8 @@
       "organ": "SfU",
       "url": "https://data.riksdagen.se/dokument/HC01SfU18.html",
       "found_by": ["all-keywords", "committee:SfU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.3
     },
     {
       "dok_id": "HC01AU1",
@@ -78,7 +98,8 @@
       "organ": "AU",
       "url": "https://data.riksdagen.se/dokument/HC01AU1.html",
       "found_by": ["keyword:kvotflyktingar", "keyword:integration"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.05
     },
     {
       "dok_id": "HB01SfU14",
@@ -90,7 +111,8 @@
       "organ": "SfU",
       "url": "https://data.riksdagen.se/dokument/HB01SfU14.html",
       "found_by": ["all-keywords", "committee:SfU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.15
     },
     {
       "dok_id": "HA01SfU15",
@@ -102,7 +124,8 @@
       "organ": "SfU",
       "url": "https://data.riksdagen.se/dokument/HA01SfU15.html",
       "found_by": ["all-keywords", "committee:SfU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.15
     },
     {
       "dok_id": "HA01SfU4",
@@ -114,7 +137,8 @@
       "organ": "SfU",
       "url": "https://data.riksdagen.se/dokument/HA01SfU4.html",
       "found_by": ["all-keywords", "committee:SfU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD03308",
@@ -126,7 +150,8 @@
       "organ": "Arbetsmarknadsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03308.html",
       "found_by": ["keyword:HBTQ"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD03301",
@@ -138,7 +163,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03301.html",
       "found_by": ["keyword:UNHCR"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HEB153",
@@ -150,7 +176,8 @@
       "organ": "A-dep",
       "url": "https://data.riksdagen.se/dokument/HEB153.html",
       "found_by": ["keyword:integration"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD03266",
@@ -162,7 +189,8 @@
       "organ": "Arbetsmarknadsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03266.html",
       "found_by": ["keyword:HBTQ"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD03265",
@@ -174,7 +202,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03265.html",
       "found_by": ["keyword:UNHCR"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD03233",
@@ -186,7 +215,8 @@
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03233.html",
       "found_by": ["keyword:urvalskriterier"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD03229",
@@ -198,7 +228,21 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03229.html",
       "found_by": ["keyword:UNHCR"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
+    },
+    {
+      "dok_id": "HA031d9",
+      "doktyp": "prop",
+      "rm": "2022/23",
+      "beteckning": "1",
+      "datum": "2022-11-08",
+      "titel": "Budgetpropositionen för 2023 - Utgiftsområde 8 Migration",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HA031d9.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-5-of-20"],
+      "score": 1,
+      "relevance": 0.95
     }
   ]
 }

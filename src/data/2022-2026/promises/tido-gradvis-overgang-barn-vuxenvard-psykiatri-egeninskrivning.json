@@ -15,7 +15,7 @@
     "L": "government",
     "SD": "support"
   },
-  "type": "other_action",
+  "type": "legislative",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",
   "keywords": [
@@ -26,10 +26,18 @@
     "patientens önskemål"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att övergången från barn- till vuxenvård vid 18 år ska kunna ske gradvis och att långvariga patienter i psykiatrin efter samråd med vårdpersonal själva ska kunna välja att skriva in sig när de behöver en vårdplats.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": []
 }

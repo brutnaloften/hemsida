@@ -20,10 +20,70 @@
   "committee": "UbU",
   "keywords": ["vinstutdelning", "friskolor", "nya ägare", "vinstuttag", "aktiebolag"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i april 2025 fram förslag om ett femårigt förbud mot vinstutdelning efter att en ny skola startats eller bytt ägare. Regeringen föreslog i juni 2026 ett förbud mot värdeöverföringar vid nyetablering och ägarbyte, och riksdagen biföll förslaget i augusti 2026. Lagen som genomför löftet är beslutad och träder i kraft den 1 juli 2027.",
+    "date": "2026-11-23",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i april 2025 ett förbud mot vinstutdelning efter att en friskola startats eller bytt ägare. Regeringen lade i juni 2026 fram ett förslag om förbud mot värdeöverföringar vid nyetablering och ägarbyte, och riksdagen biföll det i augusti 2026. Ändringen i skollagen är beslutad och träder i kraft 1 juli 2027. Dokumenten visar inte exakt hur långt förbudet gäller.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i april 2025 ett femårigt förbud mot vinstutdelning efter nystart eller ägarbyte av en friskola. Regeringen lade i juni 2026 fram ett förslag om förbud mot värdeöverföringar, och riksdagen beslutade i augusti 2026 om ändringar i skollagen. Lagen träder i kraft 1 juli 2027 och täcker en del av löftet.",
+        "date": "2026-11-12"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HDB337",
+      "designation": "SOU 2025:37",
+      "title": "Skärpta villkor för friskolesektorn",
+      "date": "2025-04-08",
+      "url": "https://data.riksdagen.se/dokument/HDB337.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03292",
+      "designation": "Prop. 2025/26:292",
+      "title": "Skärpta villkor för friskolesektorn",
+      "date": "2026-06-25",
+      "url": "https://data.riksdagen.se/dokument/HD03292.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU30",
+      "designation": "Bet. 2025/26:UbU30",
+      "title": "Skärpta villkor för friskolesektorn",
+      "date": "2026-08-12",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU30.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1634",
+      "designation": "SFS 2026:1634",
+      "title": "Lag (2026:1634) om ändring i skollagen (2010:800)",
+      "date": "2027-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261634.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

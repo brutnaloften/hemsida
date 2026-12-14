@@ -25,10 +25,34 @@
     "religionsfrihet"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lades fram i juli 2023. Den undersökte om straffrättsligt skydd mot försök att ändra HBTQ-personers sexuella läggning behöver stärkas, bland annat genom lagändringar. Utredningen täcker hela löftet om att utreda behovet av ett förbud mot omvändelseterapi.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lades fram i juli 2023. Den undersökte om straffrättsligt skydd mot försök att ändra HBTQ-personers sexuella läggning behöver stärkas, bland annat genom lagändringar. Utredningen täcker hela löftet om att utreda behovet av ett förbud mot omvändelseterapi.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HBB337",
+      "designation": "SOU 2023:37",
+      "title": "Förstärkt skydd för den personliga integriteten - Behovet av åtgärder mot oskuldskontroller, oskuldsintyg och oskuldsingrepp samt omvändelseförsök",
+      "date": "2023-07-05",
+      "url": "https://data.riksdagen.se/dokument/HBB337.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

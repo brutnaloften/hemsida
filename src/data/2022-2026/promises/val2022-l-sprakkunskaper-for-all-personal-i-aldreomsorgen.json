@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["språkkrav", "äldreomsorg", "personal", "svenska", "socialtjänstlagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i mars 2023 en utredare i uppdrag att föreslå språkkrav för undersköterskor, vårdbiträden och annan äldreomsorgspersonal, med stöd till befintlig personal. Riksdagen biföll i mars 2026 en ändring i socialtjänstlagen. Den innebär att utförare av äldreomsorg ska arbeta för att personalen har relevanta kunskaper i svenska, med nivån B2 som ska anges i förordning.",
+    "date": "2026-11-15",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["tido-sprakkrav-aldreomsorg"],
       "outcome": "weakened",
       "note": "Avtalet utreder hur ett språkkrav för personal i äldreomsorgen kan genomföras, inte ett infört krav."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB144",
+      "designation": "Dir. 2023:44",
+      "title": "Språkkrav för personal i äldreomsorgen",
+      "date": "2023-03-30",
+      "url": "https://data.riksdagen.se/dokument/HBB144.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU26",
+      "designation": "Bet. 2025/26:SoU26",
+      "title": "Ett språkkrav inom äldreomsorgen",
+      "date": "2026-03-19",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU26.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

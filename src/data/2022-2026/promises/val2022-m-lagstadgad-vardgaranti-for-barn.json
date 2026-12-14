@@ -17,10 +17,18 @@
   "committee": "SoU",
   "keywords": ["vårdgaranti", "barn och unga", "psykisk ohälsa", "BUP", "30 dagar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller en ny lagstadgad vårdgaranti för barn som mår psykiskt dåligt: hjälp och stöd inom högst 30 dagar och därefter behandling inom ytterligare högst 30 dagar.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {

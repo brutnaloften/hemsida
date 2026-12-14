@@ -12,15 +12,23 @@
   "roles": {
     "MP": "opposition"
   },
-  "type": "budget",
+  "type": "legislative",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",
   "keywords": ["sjukersättning", "aktivitetsersättning", "lägsta nivå"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att den lägsta nivån i sjuk- och aktivitetsersättningarna höjs.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": []
 }

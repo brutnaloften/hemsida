@@ -17,10 +17,49 @@
   "committee": "JuU",
   "keywords": ["visitationszoner", "preventiv avlyssning", "omvänd bevisbörda", "anonyma vittnen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet är ett besked om hur Centerpartiet ska ställa sig till flera förslag. Centerpartiet reserverade sig i november 2024 mot lagen om anonyma vittnen, vilket stämmer med löftet. Löftet omfattar också visitationszoner, preventiv avlyssning och andra frågor.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet är ett besked om hur Centerpartiet ska ställa sig till flera förslag. Centerpartiet reserverade sig i november 2024 mot lagen om anonyma vittnen, vilket stämmer med löftet. Löftet gäller också visitationszoner, preventiv avlyssning och andra frågor, och därför kan det inte bedömas som helhet.",
+        "date": "2026-11-24"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HAB1141",
+      "designation": "Dir. 2022:141",
+      "title": "Anonyma vittnen",
+      "date": "2022-12-19",
+      "url": "https://data.riksdagen.se/dokument/HAB1141.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HBB367",
+      "designation": "SOU 2023:67",
+      "title": "Anonyma vittnen",
+      "date": "2023-10-30",
+      "url": "https://data.riksdagen.se/dokument/HBB367.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU6",
+      "designation": "Bet. 2024/25:JuU6",
+      "title": "Anonyma vittnen",
+      "date": "2024-11-21",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU6.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

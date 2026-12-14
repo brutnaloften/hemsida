@@ -17,10 +17,54 @@
   "committee": "NU",
   "keywords": ["vindkraft", "havsbaserad vindkraft", "kommunal återbäring"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i maj 2023 en utredare i uppdrag att se över en ordnad prövning av havsbaserad vindkraft, bland annat ensamrätt, anvisningssystem och en smidigare tillståndsprocess. Uppdraget utökades i mars 2024. I december 2024 lade utredningen fram förslag om ett auktions- och koncessionssystem och förenklad prövning med hänsyn till havsintressen. Dokumenten visar förslag, inget beslut, och gäller den snabbare utbyggnaden.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i maj 2023 en utredare i uppdrag att se över en ordnad prövning av havsbaserad vindkraft, bland annat ensamrätt, anvisningssystem och en smidigare tillståndsprocess. Uppdraget utökades i mars 2024. I december 2024 lade utredningen fram förslag om ett auktions- och koncessionssystem och förenklad prövning med hänsyn till havsintressen. Dokumenten visar förslag, inget beslut, och gäller den snabbare utbyggnaden.",
+        "date": "2026-11-15"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB161",
+      "designation": "Dir. 2023:61",
+      "title": "En ordnad prövning av havsbaserad vindkraft",
+      "date": "2023-05-04",
+      "url": "https://data.riksdagen.se/dokument/HBB161.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HCB133",
+      "designation": "Dir. 2024:33",
+      "title": "Tilläggsdirektiv till Utredningen om havsbaserad vindkraft (KN 2023:01)",
+      "date": "2024-03-27",
+      "url": "https://data.riksdagen.se/dokument/HCB133.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB389",
+      "designation": "SOU 2024:89",
+      "title": "Vindkraft i havet",
+      "date": "2024-12-16",
+      "url": "https://data.riksdagen.se/dokument/HCB389.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

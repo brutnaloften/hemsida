@@ -20,10 +20,34 @@
   "committee": "AU",
   "keywords": ["ansvarsfördelning", "långtidsarbetslösa", "kommunerna", "Arbetsförmedlingen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lades fram i februari 2025 under titeln \"Stärkta drivkrafter och möjligheter för biståndsmottagare\". Utredningen hade i uppdrag, bland annat genom ett tilläggsdirektiv från 2023, att klargöra och analysera ansvarsfördelningen mellan staten och kommunerna för långtidsarbetslösa. Det är en del av en bredare utredning om försörjningsstöd, så dokumentet täcker bara en del av löftet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lades fram i februari 2025 under titeln \"Stärkta drivkrafter och möjligheter för biståndsmottagare\". Utredningen hade i uppdrag, bland annat genom ett tilläggsdirektiv från 2023, att klargöra och analysera ansvarsfördelningen mellan staten och kommunerna för långtidsarbetslösa. Det är en del av en bredare utredning om försörjningsstöd, så dokumentet täcker bara en del av löftet.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HDB315",
+      "designation": "SOU 2025:15",
+      "title": "Stärkta drivkrafter och möjligheter för biståndsmottagare",
+      "date": "2025-02-26",
+      "url": "https://data.riksdagen.se/dokument/HDB315.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

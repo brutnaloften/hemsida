@@ -26,10 +26,109 @@
     "vård som inte kan anstå"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i oktober 2023 tilläggsdirektiv till en utredning om tandvård, och utredningen Tiotandvård lade fram förslag 2024. Riksdagen beslutade i augusti 2026 om nya regler om skyldighet att betala för tandvård för vissa utlänningar, och lagändringarna träder i kraft 2 januari 2027.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i oktober 2023 en utredare i uppdrag att se över hur särreglerna kan tas bort. Utredningen föreslog i oktober 2024 att de bara delvis tas bort. Riksdagen beslutade i augusti 2026 om nya regler där avgiften följer betalningsförmågan, och rätten till tandvård som inte kan anstå ändras inte. Lagändringarna träder i kraft 2 januari 2027.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1138",
+      "designation": "Dir. 2023:138",
+      "title": "Tilläggsdirektiv till Utredningen om stärkt stöd till tandvård för våldsutsatta och ökad kontroll över tandvårdssektorn (S 2022:12)",
+      "date": "2023-10-05",
+      "url": "https://data.riksdagen.se/dokument/HBB1138.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB370",
+      "designation": "SOU 2024:70",
+      "title": "Tiotandvård",
+      "date": "2024-10-25",
+      "url": "https://data.riksdagen.se/dokument/HCB370.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU4",
+      "designation": "Bet. 2025/26:SfU4",
+      "title": "Utgiftsområde 8 Migration",
+      "date": "2025-11-27",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03300",
+      "designation": "Prop. 2025/26:300",
+      "title": "Skyldighet att betala för tandvård – nya regler för vissa utlänningar",
+      "date": "2026-06-25",
+      "url": "https://data.riksdagen.se/dokument/HD03300.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU40",
+      "designation": "Bet. 2025/26:SoU40",
+      "title": "Skyldighet att betala för tandvård – nya regler för vissa utlänningar",
+      "date": "2026-08-07",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU40.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "no",
+        "M": "yes",
+        "MP": "no",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "453e9a58-e5cc-48aa-9274-6736a40054b7"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1550",
+      "designation": "SFS 2026:1550",
+      "title": "Lag (2026:1550) om ändring i lagen (2008:344) om hälso- och sjukvård åt asylsökande m.fl.",
+      "date": "2027-01-02",
+      "url": "https://svenskforfattningssamling.se/doc/20261550.html",
+      "relevance": "partial",
+      "note": "Lagen tar inte bort de ekonomiska särreglerna för asylsökande. Avgiftsfriheten för personer utan inkomst eller tillgångar och för under 18-åringar finns kvar. Reglerna för personer utan uppehållstillstånd, som 50-kronorsgränsen, ändras i andra lagar i propositionen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1552",
+      "designation": "SFS 2026:1552",
+      "title": "Lag (2026:1552) om ändring i socialtjänstlagen (2025:400)",
+      "date": "2027-01-02",
+      "url": "https://svenskforfattningssamling.se/doc/20261552.html",
+      "relevance": "partial",
+      "note": "Själva avskaffandet av de ekonomiska särreglerna för tandvårdsavgifter (50-kronorsgränsen och avgiftsreglerna för asylsökande) ligger i andra lagar i propositionen, inte i denna lag."
+    }
+  ]
 }

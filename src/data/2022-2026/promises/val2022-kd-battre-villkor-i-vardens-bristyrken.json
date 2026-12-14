@@ -12,15 +12,23 @@
   "roles": {
     "KD": "government"
   },
-  "type": "other_action",
+  "type": "outcome",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",
   "keywords": ["bristyrken", "hyrpersonal", "arbetsvillkor", "vård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet har två delar: bättre villkor i vårdens bristyrken och mindre behov av inhyrd personal. Villkor har inget enskilt mått. Den andra delen följs genom andelen inhyrd personal 2022 och senare, till exempel från Socialstyrelsen eller Sveriges Kommuner och Regioner.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet har två delar: bättre villkor i vårdens bristyrken och mindre behov av inhyrd personal. Villkor har inget enskilt mått. För den andra delen krävs andelen inhyrd personal 2022 och senare, till exempel från Socialstyrelsen eller Sveriges Kommuner och Regioner. Löftet kan inte avgöras.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {

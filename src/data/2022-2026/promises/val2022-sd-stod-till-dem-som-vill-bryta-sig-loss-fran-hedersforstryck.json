@@ -12,15 +12,28 @@
   "roles": {
     "SD": "support"
   },
-  "type": "other_action",
+  "type": "budget",
   "area": "Kriminalpolitik",
   "committee": "SoU",
   "keywords": ["hedersförtryck", "stöd", "kvinnojourer"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillförde i budgeten för 2024 ett treårigt tillskott till anslaget 3:1 Särskilda jämställdhetsåtgärder för arbetet mot bland annat hedersrelaterat våld och förtryck (betänkande 2023/24:AU1). Anslaget gick nominellt från ett utfall på 489 mn kr 2022 till 535 mn kr 2025 (+9,5 procent, i fasta priser -2,6 procent). 2025 överfördes medel till Jämställdhetsmyndighetens anslag 3:2 (betänkande 2024/25:AU1); räknas båda anslagen ihop gick utfallet från 565 till 703 mn kr (+24,4 procent). Anslagen avser hela jämställdhetsarbetet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      },
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen tillförde i budgeten för 2024 ett treårigt tillskott till anslaget 3:1 Särskilda jämställdhetsåtgärder för arbetet mot bland annat hedersrelaterat våld och förtryck (betänkande 2023/24:AU1). Anslaget gick nominellt från ett utfall på 489 mn kr 2022 till 535 mn kr 2025 (+9,5 procent, i fasta priser -2,6 procent). 2025 överfördes medel till Jämställdhetsmyndighetens anslag 3:2 (betänkande 2024/25:AU1); räknas båda anslagen ihop gick utfallet från 565 till 703 mn kr (+24,4 procent). Anslagen avser hela jämställdhetsarbetet.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +43,26 @@
       "promises": ["tido-skarpt-hedersforstryck-lagstiftning"],
       "outcome": "weakened",
       "note": "Avtalet anger att stödet till utsatta för hedersrelaterat förtryck förbättras."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01AU13",
+      "designation": "Bet. 2025/26:AU13",
+      "title": "Frihet från våld, förtryck och utnyttjande – En nationell strategi mot mäns våld mot kvinnor, våld i nära relationer, utnyttjande i prostitution och människohandel samt hedersrelaterat våld och förtryck",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01AU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01AU1",
+      "designation": "Bet. 2023/24:AU1",
+      "title": "Utgiftsområde 13 Integration och jämställdhet",
+      "date": "2023-12-08",
+      "url": "https://data.riksdagen.se/dokument/HB01AU1.html",
+      "relevance": "partial",
+      "note": "Anslaget 3:1 Särskilda jämställdhetsåtgärder ökas till följd av ett treårigt tillskott till arbetet mot bland annat hedersrelaterat våld och förtryck."
     }
   ]
 }

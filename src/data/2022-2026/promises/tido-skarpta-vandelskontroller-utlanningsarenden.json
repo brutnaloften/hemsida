@@ -20,10 +20,48 @@
   "committee": "SfU",
   "keywords": ["vandel", "vandelskontroller", "Migrationsverket", "tillståndsärenden", "levnad"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i april 2025 skärpta och tydligare vandelskrav för uppehållstillstånd i utlänningslagen. Regeringen lade i april 2026 fram en proposition med samma inriktning, och riksdagen fattade beslut i frågan i juni 2026. Dokumenten täcker bara en del av löftet, nämligen de stärkta vandelskraven.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HDB333",
+      "designation": "SOU 2025:33",
+      "title": "Skärpta och tydligare krav på vandel för uppehållstillstånd",
+      "date": "2025-04-01",
+      "url": "https://data.riksdagen.se/dokument/HDB333.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03264",
+      "designation": "Prop. 2025/26:264",
+      "title": "Skärpta och tydligare krav på vandel för uppehållstillstånd",
+      "date": "2026-04-30",
+      "url": "https://data.riksdagen.se/dokument/HD03264.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU36",
+      "designation": "Bet. 2025/26:SfU36",
+      "title": "Skärpta och tydligare krav på vandel för uppehållstillstånd",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU36.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

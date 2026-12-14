@@ -17,10 +17,23 @@
   "committee": "KU",
   "keywords": ["sekretess", "informationsutbyte", "myndighetssamverkan", "brottsbekämpning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav den 26 januari 2023 en utredare tilläggsdirektiv att föreslå en ny huvudregel i sekretesslagstiftningen om informationsutbyte med brottsbekämpande myndigheter och att ta bort begränsningar för elektroniskt utbyte. Direktivet gäller delen av löftet som handlar om att myndigheter ska kunna dela uppgifter för att förebygga och klara upp brott, och täcker en del av löftet om en total översyn. Löftet bedöms därför som delvis uppfyllt.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav den 26 januari 2023 en utredare tilläggsdirektiv att föreslå en ny huvudregel i sekretesslagstiftningen om informationsutbyte med brottsbekämpande myndigheter och att ta bort begränsningar för elektroniskt utbyte. Direktivet gäller delen av löftet som handlar om att myndigheter ska kunna dela uppgifter för att förebygga och klara upp brott, och täcker en del av löftet om en total översyn.",
+        "date": "2026-11-15"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +43,26 @@
       "promises": ["tido-sekretess-huvudregel-informationsdelning-brottsbekampning"],
       "outcome": "included",
       "note": "Avtalet inför en ny huvudregel i sekretesslagstiftningen om att all relevant information ska delas med brottsbekämpande myndigheter."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB111",
+      "designation": "Dir. 2023:11",
+      "title": "Tilläggsdirektiv till Utredningen om förbättrade möjligheter att utbyta information med brottsbekämpande myndigheter (Ju 2022:03)",
+      "date": "2023-01-26",
+      "url": "https://data.riksdagen.se/dokument/HBB111.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU9",
+      "designation": "Bet. 2024/25:JuU9",
+      "title": "Ökat informationsflöde till brottsbekämpningen",
+      "date": "2025-02-21",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU9.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

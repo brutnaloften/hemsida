@@ -12,15 +12,23 @@
   "roles": {
     "C": "opposition"
   },
-  "type": "budget",
+  "type": "legislative",
   "area": "Ekonomi och skatter",
   "committee": "SkU",
   "keywords": ["jordbruksavdrag", "biodrivmedelspremie", "lantbruk", "skattesänkning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller ett kraftfullt jordbruksavdrag och en biodrivmedelspremie, tillsammans med regelförenklingar och skattesänkningar för ett mer konkurrenskraftigt jordbruk.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": []
 }

@@ -26,10 +26,94 @@
     "undantag"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i september 2023 fram ett förslag om att begränsa undantagen från försörjningskravet för alternativt skyddsbehövande. Riksdagen biföll det i oktober 2023 och en lagändring trädde i kraft den 1 december 2023. En ny lagändring om skärpta villkor för anhöriginvandring trädde i kraft den 1 oktober 2026. Lagarna täcker en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i september 2023 att undantagen från försörjningskravet begränsas för alternativt skyddsbehövande, och riksdagen biföll ändringar i oktober 2023 som gör att kravet gäller i fler fall. En utredning i september 2025 och en proposition i juni 2026 föreslog fler skärpningar, och riksdagen beslutade i augusti 2026. Dokumenten tar inte uttryckligen upp vidarebosatta.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HB0318",
+      "designation": "Prop. 2023/24:18",
+      "title": "Vissa skärpta villkor för anhöriginvandring och begränsade möjligheter till uppehållstillstånd av humanitära skäl",
+      "date": "2023-09-26",
+      "url": "https://data.riksdagen.se/dokument/HB0318.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SfU5",
+      "designation": "Bet. 2023/24:SfU5",
+      "title": "Vissa skärpta villkor för anhöriginvandring och begränsade möjligheter till uppehållstillstånd av humanitära skäl",
+      "date": "2023-10-30",
+      "url": "https://data.riksdagen.se/dokument/HB01SfU5.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-652",
+      "designation": "SFS 2023:652",
+      "title": "Lag (2023:652) om ändring i utlänningslagen (2005:716)",
+      "date": "2023-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023652.html",
+      "relevance": "partial",
+      "note": "Texten visar inte att undantagen begränsas i allmänhet eller för vidarebosatta."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB395",
+      "designation": "SOU 2025:95",
+      "title": "Skärpta villkor för anhöriginvandring",
+      "date": "2025-09-05",
+      "url": "https://data.riksdagen.se/dokument/HDB395.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03301",
+      "designation": "Prop. 2025/26:301",
+      "title": "Skärpta villkor för anhöriginvandring",
+      "date": "2026-06-25",
+      "url": "https://data.riksdagen.se/dokument/HD03301.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU37",
+      "designation": "Bet. 2025/26:SfU37",
+      "title": "Skärpta villkor för anhöriginvandring",
+      "date": "2026-08-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU37.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1686",
+      "designation": "SFS 2026:1686",
+      "title": "Lag (2026:1686) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261686.html",
+      "relevance": "partial",
+      "note": "Texten visar inte uttryckligen hur undantagen begränsas för alternativt skyddsbehövande, i allmänhet och för vidarebosatta."
+    }
+  ]
 }

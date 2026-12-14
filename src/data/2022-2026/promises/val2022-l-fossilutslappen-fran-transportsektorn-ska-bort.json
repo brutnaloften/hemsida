@@ -25,8 +25,20 @@
   "verdict": {
     "value": "unassessed",
     "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att föreslå åtgärder som snabbar på elektrifieringen av transportsektorn. Uppdraget gäller en del av löftet: att undanröja hinder för elektrifieringen, främst för laddinfrastruktur. Dokumentet visar ett uppdrag, inget beslut.",
+        "date": "2026-11-12",
+        "assessedBy": "ai"
+      }
+    ]
   },
   "evidence": [
     {
@@ -36,6 +48,36 @@
       "promises": ["tido-utbyggd-laddinfrastruktur"],
       "outcome": "weakened",
       "note": "Avtalet satsar på laddinfrastruktur för elektrifiering av transporter, men har inget mål om att fossilutsläppen från transportsektorn ska bort; det finns också mål om lägre drivmedelspriser."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB180",
+      "designation": "Dir. 2023:80",
+      "title": "Undanröja hinder för elektrifieringen av transportsektorn",
+      "date": "2023-06-15",
+      "url": "https://data.riksdagen.se/dokument/HBB180.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "statistic",
+      "series": "scb-vaxthusgaser-inrikes-transporter",
+      "baseline": {
+        "period": "2022",
+        "v": 13950.8
+      },
+      "latest": {
+        "period": "2024",
+        "v": 16847.9
+      },
+      "target": {
+        "type": "threshold",
+        "op": "lte",
+        "value": 0
+      },
+      "relevance": "full",
+      "date": "2025-12-16",
+      "note": "Utsläppen från inrikes transporter, exklusive internationell bunkring. Senaste året är 2024, så jämförelsen gäller 2022 till 2024. Ökningen 2024 följer av att reduktionsplikten sänktes i januari 2024, enligt Naturvårdsverket."
     }
   ]
 }

@@ -20,10 +20,89 @@
   "committee": "SfU",
   "keywords": ["hemvisttid", "medborgarskap", "åtta år", "medborgarskapslagen", "naturalisering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2023 en utredare i uppdrag att föreslå längre hemvisttid, och utredningen föreslog i januari 2025 åtta år som utgångspunkt. Regeringens proposition nämner åtta år, och riksdagen beslutade i april 2026 om skärpta krav. En ändring i medborgarskapslagen trädde i kraft 6 juni 2026. Hur stor del av löftet ändringen täcker är obekräftat.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i september 2023 en utredare i uppdrag att föreslå längre hemvisttid, och i januari 2025 föreslogs åtta år. Riksdagen biföll i april 2026 regeringens förslag om skärpta krav, och en ändring av medborgarskapslagen trädde i kraft 6 juni 2026. Åttaårsgränsen nämns inte i de beslutade dokumenten, så resten av löftet bereds fortfarande.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1129",
+      "designation": "Dir. 2023:129",
+      "title": "Skärpta krav för att förvärva svenskt medborgarskap",
+      "date": "2023-09-07",
+      "url": "https://data.riksdagen.se/dokument/HBB1129.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB31",
+      "designation": "SOU 2025:1",
+      "title": "Skärpta krav för svenskt medborgarskap",
+      "date": "2025-01-14",
+      "url": "https://data.riksdagen.se/dokument/HDB31.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03175",
+      "designation": "Prop. 2025/26:175",
+      "title": "Skärpta krav för svenskt medborgarskap",
+      "date": "2026-03-12",
+      "url": "https://data.riksdagen.se/dokument/HD03175.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU28",
+      "designation": "Bet. 2025/26:SfU28",
+      "title": "Skärpta krav för svenskt medborgarskap",
+      "date": "2026-04-28",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU28.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "no",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Skärpta krav för svenskt medborgarskap",
+        "votering_id": "8028aded-ee53-4864-b693-cae43b61bb4f"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-447",
+      "designation": "SFS 2026:447",
+      "title": "Lag (2026:447) om ändring i lagen (2001:82) om svenskt medborgarskap",
+      "date": "2026-06-06",
+      "url": "https://svenskforfattningssamling.se/doc/2026447.html",
+      "relevance": "partial",
+      "note": "Det synliga lagtextutdraget visar inte om åttaårsgränsen för hemvisttid ingår i lagen, så hur stor del av löftet lagen täcker är obekräftat."
+    }
+  ]
 }

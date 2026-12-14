@@ -17,6 +17,36 @@ jobs:
       - name: Checkout
         uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
 
+      # Validates every .github/workflows/*.yml file's syntax (review on hemsida-nfdp round 3,
+      # blocking finding #1): nothing else in this job checks that a workflow file is even
+      # parseable by GitHub Actions. A round-1 fix added `environment:` to a job whose body is
+      # only a reusable-workflow call, which GitHub rejects outright ("Invalid workflow file") --
+      # that broke the ENTIRE submission-process.yml file in a real push-triggered run, and
+      # nothing here caught it. The binary is pinned by version + sha256 so this step cannot
+      # silently start running different code.
+      - name: Download actionlint
+        run: |
+          set -euo pipefail
+          cd /tmp
+          curl -sSLO https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz
+          echo "023070a287cd8cccd71515fedc843f1985bf96c436b7effaecce67290e7e0757  actionlint_1.7.7_linux_amd64.tar.gz" | sha256sum -c -
+          tar -xzf actionlint_1.7.7_linux_amd64.tar.gz actionlint
+          chmod +x actionlint
+
+      - name: Lint GitHub Actions workflows
+        # actionlint's bundled shellcheck pass runs too now (hemsida-pgbw): it needs the
+        # `shellcheck` binary on PATH, which GitHub's ubuntu-latest runner image ships
+        # preinstalled, so no extra setup step is needed here. The pre-existing style/info
+        # findings it used to flag across several workflow files' `run:` scripts were fixed (or,
+        # for one confirmed false positive, given a documented `# shellcheck disable=` comment
+        # explaining why) rather than suppressed wholesale.
+        #
+        # The one `-ignore`: `concurrency.queue` is valid GitHub Actions syntax (used by the two
+        # submission workflows, hemsida-wb9e) that no actionlint release knows yet
+        # (rhysd/actionlint#654). `tools/submission-concurrency.workflow.test.ts` asserts its
+        # value. Drop the flag once the pinned actionlint accepts the key.
+        run: /tmp/actionlint -color -ignore 'unexpected key "queue" for "concurrency" section'
+
       - name: Setup pnpm
         uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
 

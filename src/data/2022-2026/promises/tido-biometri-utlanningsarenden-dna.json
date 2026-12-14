@@ -30,10 +30,94 @@
     "myndighetsdelning"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Utredningen föreslog i november 2024 bredare insamling och lagring av fingeravtryck och bilder, lägre åldersgräns (från 14 till 6 år) och vidare användning av Migrationsverkets register. Regeringen lade i april 2026 fram en proposition och riksdagen beslutade i juni 2026. Ändringar i flera lagar trädde i kraft 13 juli 2026. Dokumenten täcker bara en del av löftet: fingeravtryck och bilder.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i november 2024 bredare insamling och lagring av fingeravtryck och bilder, lägre åldersgräns (från 14 till 6 år) och vidare användning av Migrationsverkets register samt kontroll mot identitetshandlingar eller register. Regeringen lade i april 2026 fram en proposition om mer användning av fingeravtryck och foton, och riksdagen beslutade i juni 2026 om den. DNA, en central databas och tilläggsdirektivet nämns inte i dokumenten.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HCB380",
+      "designation": "SOU 2024:80",
+      "title": "Vissa åtgärder för stärkt återvändandeverksamhet och utlänningskontroll",
+      "date": "2024-11-26",
+      "url": "https://data.riksdagen.se/dokument/HCB380.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03263",
+      "designation": "Prop. 2025/26:263",
+      "title": "Stärkt återvändandeverksamhet",
+      "date": "2026-04-30",
+      "url": "https://data.riksdagen.se/dokument/HD03263.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU32",
+      "designation": "Bet. 2025/26:SfU32",
+      "title": "Stärkt återvändandeverksamhet",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU32.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1338",
+      "designation": "SFS 2026:1338",
+      "title": "Lag (2026:1338) om ändring i lagen (2001:82) om svenskt medborgarskap",
+      "date": "2026-07-13",
+      "url": "https://svenskforfattningssamling.se/doc/20261338.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte insamling och sparande av DNA eller bredare biometri i sökbara register, sänkt åldersgräns generellt, utökat delande av register mellan myndigheter eller kontroll vid myndighetskontakter i allmänhet. Den gäller bara medborgarskapsärenden, och uppgifterna ska förstöras efter kontrollen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1339",
+      "designation": "SFS 2026:1339",
+      "title": "Lag (2026:1339) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-07-13",
+      "url": "https://svenskforfattningssamling.se/doc/20261339.html",
+      "relevance": "partial",
+      "note": "Texten visar inte insamling av DNA, sänkt åldersgräns för inhämtning, sökbara biometriska register eller delning mellan myndigheter. Tilläggsdirektivet till utredningen ingår inte heller."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1340",
+      "designation": "SFS 2026:1340",
+      "title": "Lag (2026:1340) om ändring i utlänningsdatalagen (2016:27)",
+      "date": "2026-07-13",
+      "url": "https://svenskforfattningssamling.se/doc/20261340.html",
+      "relevance": "partial",
+      "note": "Insamling av DNA, sänkt åldersgräns för inhämtning, bredare delning mellan myndigheter och kontroll mot identitetshandlingar eller en central databas framgår inte. Löftet gäller också tilläggsdirektiv till en utredning, vilket lagen inte är."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1341",
+      "designation": "SFS 2026:1341",
+      "title": "Lag (2026:1341) om ändring i lagen (2018:1693) om polisens behandling av personuppgifter inom brottsdatalagens område",
+      "date": "2026-07-13",
+      "url": "https://svenskforfattningssamling.se/doc/20261341.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte insamling och lagring av DNA eller andra biometriska uppgifter i högre grad, sänkt åldersgräns, eller en generell kontroll mot identitetshandlingar eller en central databas vid myndighetskontakt. Den är heller inte ett tilläggsdirektiv."
+    }
+  ]
 }

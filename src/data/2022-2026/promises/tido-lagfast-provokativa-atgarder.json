@@ -20,10 +20,44 @@
   "committee": "JuU",
   "keywords": ["provokativa åtgärder", "sexualbrott på internet", "brottsbekämpning", "polisen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i maj 2024 en utredare i uppdrag att föreslå en lagreglering av provokation och bedöma när provokativa åtgärder är möjliga och lämpliga, bland annat vid sexualbrott på internet. I november 2025 lade utredningen fram ett förslag till en lag om särskilda provokativa åtgärder i förundersökningar, bland annat vid sexualbrott mot barn. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i maj 2024 en utredare i uppdrag att föreslå en lagreglering av provokation och bedöma när provokativa åtgärder är möjliga och lämpliga, bland annat vid sexualbrott på internet. I november 2025 lade utredningen fram ett förslag till en lag om särskilda provokativa åtgärder i förundersökningar, bland annat vid sexualbrott mot barn. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HCB144",
+      "designation": "Dir. 2024:44",
+      "title": "Stärkt brottsbekämpning genom lagreglering av provokation",
+      "date": "2024-05-02",
+      "url": "https://data.riksdagen.se/dokument/HCB144.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB3109",
+      "designation": "SOU 2025:109",
+      "title": "Särskilda provokativa åtgärder ",
+      "date": "2025-11-04",
+      "url": "https://data.riksdagen.se/dokument/HDB3109.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

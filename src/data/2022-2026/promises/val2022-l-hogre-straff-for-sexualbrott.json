@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["sexualbrott", "straff", "straffskärpning", "våldtäkt", "brottsbalken"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i april 2026 höjda straff för de grövsta sexualbrotten. Högsta straff för grov våldtäkt och grov våldtäkt mot barn höjs från tio till tolv års fängelse, och minimistraffet för kontakt för att träffa ett barn i sexuellt syfte höjs. Livstids fängelse kan dessutom dömas ut som gemensamt straff vid upprepade allvarliga våldsbrott och sexualbrott. Riksdagen biföll förslaget i juni 2026 och lagändringen gäller från den 1 augusti 2026.",
+    "date": "2026-11-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,56 @@
       "promises": ["tido-oversyn-straffskalor-vald-sexualbrott"],
       "outcome": "included",
       "note": "Avtalet skärper straffen för sexualbrott och ska överväga livstid för de grövsta."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03218",
+      "designation": "Prop. 2025/26:218",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-04-09",
+      "url": "https://data.riksdagen.se/dokument/HD03218.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU30",
+      "designation": "Bet. 2024/25:JuU30",
+      "title": "Skärpt syn på sexuella kränkningar, bedrägerier mot äldre och brott med kön som hatbrottsmotiv",
+      "date": "2025-05-14",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU42",
+      "designation": "Bet. 2025/26:JuU42",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU48",
+      "designation": "Bet. 2025/26:JuU48",
+      "title": "Ett nytt straffrättsligt påföljdssystem",
+      "date": "2026-08-12",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU48.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1318",
+      "designation": "SFS 2026:1318",
+      "title": "Lag (2026:1318) om ändring i brottsbalken",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261318.html",
+      "relevance": "partial",
+      "note": "Höjer maxstraffet för grov våldtäkt och grov våldtäkt mot barn till tolv år och inför livstid som gemensamt straff vid flera grova brott. Höjer även vissa lägsta straff från böter till fängelse."
     }
   ]
 }

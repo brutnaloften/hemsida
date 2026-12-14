@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { AgreementBadge } from '@/components/ui/agreement-badge';
 import { Input } from '@/components/ui/input';
+import { AiTag } from '@/components/ui/ai-tag';
 import { VerdictBadge } from '@/components/ui/verdict-badge';
 import {
   filterPartyRows,
@@ -107,7 +108,7 @@ export default function PartyList({ rows, areas, agreement }: Props) {
   const shownCount = groups.reduce((n, g) => n + g.rows.length, 0);
 
   return (
-    <div className="grid gap-8 md:grid-cols-[16rem_1fr]">
+    <div className="grid grid-cols-1 gap-8 md:grid-cols-[16rem_minmax(0,1fr)]">
       <form
         role="search"
         aria-label="Filtrera partiets löften"
@@ -201,6 +202,7 @@ export default function PartyList({ rows, areas, agreement }: Props) {
                         <AgreementBadge outcome={r.outcome} source={agreement} />
                       )}
                       <VerdictBadge verdict={r.verdict} />
+                      {r.assessedBy === 'ai' && <AiTag />}
                     </span>
                   </a>
                 </li>

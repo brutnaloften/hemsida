@@ -17,10 +17,72 @@
   "committee": "TU",
   "keywords": ["kollektivtrafik", "biljettpriser", "unga", "pensionärer"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Miljöpartiet föreslog i sin budgetmotion för 2025 ett nytt anslag, Investeringsstöd för kollektivtrafik, på 5 000 mn kr och ett nytt anslag, Sverigekort, på 11 000 mn kr för lokal och regional kollektivtrafik i hela landet för 499 kr i månaden för vuxna och 250 kr för ungdomar, studenter och pensionärer. Det täcker både utbyggnad och lägre priser, särskilt för unga och pensionärer, som löftet säger. Riksdagen avslog motionens alternativa anslagsförslag (Bet. 2024/25:TU1), så förslaget är partiets eget agerande, inte ett beslut.",
+    "date": "2026-11-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "mot",
+      "dok_id": "HC023064",
+      "designation": "Mot. 2024/25:3064",
+      "title": "Utgiftsområde 22 Kommunikationer",
+      "date": "2024-10-04",
+      "url": "https://data.riksdagen.se/dokument/HC023064.html",
+      "relevance": "full",
+      "note": "Miljöpartiets budgetmotion för utgiftsområde 22, redovisad i Bet. 2024/25:TU1."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01TU1",
+      "designation": "Bet. 2024/25:TU1",
+      "title": "Utgiftsområde 22 Kommunikationer",
+      "date": "2024-12-04",
+      "url": "https://data.riksdagen.se/dokument/HC01TU1.html",
+      "relevance": "partial",
+      "note": null,
+      "figures": [
+        {
+          "year": 2025,
+          "amount": 11000,
+          "scope": "Nytt anslag Sverigekort – billigare och enklare kollektivtrafik",
+          "tier": "intention",
+          "speaker": {
+            "role": "statement",
+            "party": "MP"
+          },
+          "quote": "Vi vill därför att ett Sverigekort ska införas som ger möjlighet till resor med lokal och regional kollektivtrafik i hela landet för 499 kronor per månad för vuxna och 250 kronor per månad för ungdomar, studenter och pensionärer. För detta ändamål föreslår vi att det ska införas ett nytt anslag, Sverigekort – billigare och enklare kollektivtrafik, och att detta anvisas 11 miljarder kronor för 2025."
+        },
+        {
+          "year": 2025,
+          "amount": 5000,
+          "scope": "Nytt anslag Investeringsstöd kollektivtrafik",
+          "tier": "intention",
+          "speaker": {
+            "role": "statement",
+            "party": "MP"
+          },
+          "quote": "anser vi även att det ska införas ett nytt anslag, Investeringsstöd kollektivtrafik, och att detta anvisas 5 miljarder kronor för 2025."
+        }
+      ]
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01FiU47",
+      "designation": "Bet. 2025/26:FiU47",
+      "title": "Extra ändringsbudget för 2026 – Stöd till Ukraina samt stöd till hushåll och andra åtgärder med anledning av kriget i Mellanöstern",
+      "date": "2026-06-16",
+      "url": "https://data.riksdagen.se/dokument/HD01FiU47.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

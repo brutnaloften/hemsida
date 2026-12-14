@@ -20,10 +20,44 @@
   "committee": "SfU",
   "keywords": ["EES-medborgare", "registrering", "uppehållsrätt", "tre månader", "fri rörlighet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 23 januari 2025. Utredaren fick i uppdrag att föreslå hur registrering av EES-medborgare som vistas i Sverige mer än tre månader återinförs, med författningsförslag. En statlig utredning lämnade den 28 januari 2026 ett betänkande om samma ämne, med Migrationsverket som ansvarig myndighet samt sanktioner och kontroll.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i januari 2025 en särskild utredare i uppdrag att föreslå hur registrering av EES-medborgare som vistas i Sverige över tre månader ska återinföras. Utredningen lämnade i januari 2026 sitt betänkande med förslag om lagstiftning, där Migrationsverket ansvarar och sanktioner och kontroll ingår. Dokumenten visar förslag men inget beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HDB14",
+      "designation": "Dir. 2025:4",
+      "title": "Registrering av EES-medborgare",
+      "date": "2025-01-23",
+      "url": "https://data.riksdagen.se/dokument/HDB14.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB39",
+      "designation": "SOU 2026:9",
+      "title": "Registrering av EES-medborgare",
+      "date": "2026-01-28",
+      "url": "https://data.riksdagen.se/dokument/HEB39.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

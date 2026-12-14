@@ -17,19 +17,42 @@
   "committee": "JuU",
   "keywords": ["straffmyndighetsålder", "ungdomskriminalitet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att överväga en lägre straffmyndighetsålder och, om det är lämpligt, lägga fram de lagförslag som behövs. Uppdraget ingår i ett bredare arbete om skärpta regler för unga lagöverträdare. Dokumentet är ett utredningsdirektiv och visar inget beslut om att sänka åldern.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att överväga en lägre straffmyndighetsålder och, om det är lämpligt, lägga fram de lagförslag som behövs. Uppdraget ingår i ett bredare arbete om skärpta regler för unga lagöverträdare. Dokumentet är ett utredningsdirektiv och visar inget beslut om att sänka åldern.",
+        "date": "2026-11-12"
+      }
+    ]
   },
   "evidence": [
     {
       "kind": "agreement",
       "source": "tidoavtalet",
       "date": "2022-10-14",
-      "promises": ["tido-ta-bort-straffreduktion-18-20-utred-straffrabatt-under-18"],
+      "promises": ["tido-utred-straffrabatt-under-18"],
       "outcome": "weakened",
       "note": "Avtalet anger att en utredning ska se över straffrabatten för under 18 år och samtidigt överväga en sänkning av straffmyndighetsåldern."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB1112",
+      "designation": "Dir. 2023:112",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2023-07-06",
+      "url": "https://data.riksdagen.se/dokument/HBB1112.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

@@ -26,10 +26,54 @@
     "Polismyndigheten"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i maj 2024 ett brett förslag till ny vapenlag, där straffreglerna delas upp mellan lagliga vapeninnehavare och illegala vapen. I maj 2025 föreslog en annan utredning en ny nationell myndighet för viltförvaltning, med en flytt av vapenlicensprövningen från Polismyndigheten som alternativ. Dokumenten visar förslag, inget beslut, och täcker bara en del av löftet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lämnade i maj 2024 ett brett förslag till ny vapenlag, där straffreglerna delas upp mellan lagliga vapeninnehavare och illegala vapen. I maj 2025 föreslog en annan utredning en ny nationell myndighet för viltförvaltning, med en flytt av vapenlicensprövningen från Polismyndigheten som alternativ. Dokumenten visar förslag, inget beslut, och täcker bara en del av löftet.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HCB331",
+      "designation": "SOU 2024:31",
+      "title": "En ändamålsenlig vapenlagstiftning",
+      "date": "2024-05-13",
+      "url": "https://data.riksdagen.se/dokument/HCB331.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB331d2",
+      "designation": "SOU 2024:31",
+      "title": "En ändamålsenlig vapenlagstiftning, del 2",
+      "date": "2024-05-13",
+      "url": "https://data.riksdagen.se/dokument/HCB331d2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB350",
+      "designation": "SOU 2025:50",
+      "title": "En ny nationell myndighet för viltförvaltning",
+      "date": "2025-05-08",
+      "url": "https://data.riksdagen.se/dokument/HDB350.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

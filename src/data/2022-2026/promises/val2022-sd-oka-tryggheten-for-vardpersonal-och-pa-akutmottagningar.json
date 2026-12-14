@@ -12,15 +12,23 @@
   "roles": {
     "SD": "support"
   },
-  "type": "other_action",
+  "type": "outcome",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",
   "keywords": ["akutmottagningar", "hot och våld", "vårdpersonal"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller ökad trygghet för vårdpersonal och på akutmottagningar. Ett betänkande om ett starkare skydd för offentliganställda mot våld, hot och trakasserier är från maj 2025 och visar en åtgärd. Tryggheten kan följas med ett mått, till exempel antalet hot- och våldsincidenter, som löftet lämnar öppet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller ökad trygghet för vårdpersonal och på akutmottagningar. Ett betänkande om ett starkare skydd för offentliganställda mot våld, hot och trakasserier (Bet. 2024/25:JuU29) är från maj 2025. Betänkandet visar en åtgärd. För att avgöra om tryggheten har ökat krävs ett mått, till exempel antalet hot- och våldsincidenter, som löftet lämnar öppet. Löftet kan inte avgöras.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU29",
+      "designation": "Bet. 2024/25:JuU29",
+      "title": "Ett starkare skydd för offentliganställda mot våld, hot och trakasserier m.m.",
+      "date": "2025-05-14",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU29.html",
+      "relevance": "partial",
       "note": null
     }
   ]

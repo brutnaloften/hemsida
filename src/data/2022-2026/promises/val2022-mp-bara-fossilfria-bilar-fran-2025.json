@@ -17,10 +17,18 @@
   "committee": "TU",
   "keywords": ["fossilfria bilar", "2025", "nybilsförsäljning", "elbilar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att den som behöver bil har råd med ett klimatsmart alternativ och att endast fossilfria bilar säljs från 2025.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": []
 }

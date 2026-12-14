@@ -12,15 +12,79 @@
   "roles": {
     "MP": "opposition"
   },
-  "type": "other_action",
+  "type": "legislative",
   "area": "Jordbruk, skog och djur",
   "committee": "MJU",
   "keywords": ["skogsbruk", "hyggesfritt", "skog"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Utredningar i december 2024 och augusti 2025 om ett tydligt regelverk för aktivt skogsbruk föregick regeringens proposition i april 2026. Riksdagen biföll propositionen i juni 2026 med lagtekniska anpassningar (betänkande 2025/26:MJU29). Lagändringen innebär att samrådsplikten enligt miljöbalken ska gälla skogsbruksåtgärder endast om regeringen föreskriver det. Miljöpartiet yrkade avslag på propositionen i en egen reservation och röstade för den (punkt 1). I den följande voteringen om lagändringarna (punkt 2), där utskottets förslag stod mot Vänsterpartiets reservation, avstod 14 av Miljöpartiets 18 ledamöter och 4 röstade ja.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Utredningar i december 2024 och augusti 2025 om ett tydligt regelverk för aktivt skogsbruk föregick regeringens proposition i april 2026. Riksdagen biföll propositionen i juni 2026 med lagtekniska anpassningar (betänkande 2025/26:MJU29). Lagändringen innebär att samrådsplikten enligt miljöbalken ska gälla skogsbruksåtgärder endast om regeringen föreskriver det. Miljöpartiet reserverade sig och yrkade avslag på propositionen.",
+        "date": "2026-11-24"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HCB391",
+      "designation": "SOU 2024:91",
+      "title": "Ett tydligt regelverk för aktivt skogsbruk",
+      "date": "2024-12-19",
+      "url": "https://data.riksdagen.se/dokument/HCB391.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB393",
+      "designation": "SOU 2025:93",
+      "title": "En robust skogspolitik för aktivt skogsbruk, del 1",
+      "date": "2025-08-28",
+      "url": "https://data.riksdagen.se/dokument/HDB393.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03242",
+      "designation": "Prop. 2025/26:242",
+      "title": "Ett tydligt regelverk för aktivt skogsbruk",
+      "date": "2026-04-16",
+      "url": "https://data.riksdagen.se/dokument/HD03242.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01MJU29",
+      "designation": "Bet. 2025/26:MJU29",
+      "title": "Ett tydligt regelverk för aktivt skogsbruk",
+      "date": "2026-06-09",
+      "url": "https://data.riksdagen.se/dokument/HD01MJU29.html",
+      "relevance": "contradicts",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "abstain",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "2",
+        "rubrik": "Ett tydligt regelverk för aktivt skogsbruk",
+        "votering_id": "e465c640-7553-46fe-9231-10fc860ecdec"
+      }
+    }
+  ]
 }

@@ -17,10 +17,18 @@
   "committee": "UFöU",
   "keywords": ["norra Europa", "Nato", "Norden", "Baltikum", "säkerhetssamarbete"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att verka för fördjupat samarbete i norra Europa. Det är utrikespolitik som förs av regeringen i förhandlingar och möten.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att verka för fördjupat samarbete i norra Europa. Det är utrikespolitik som förs av regeringen i förhandlingar och möten.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU34",
+      "designation": "Bet. 2025/26:JuU34",
+      "title": "Nordisk verkställighet i brottmål",
+      "date": "2026-05-07",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU34.html",
+      "relevance": "partial",
       "note": null
     }
   ]

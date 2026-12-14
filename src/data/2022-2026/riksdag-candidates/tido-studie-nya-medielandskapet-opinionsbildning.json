@@ -12,9 +12,136 @@
     "keyword:transparens",
     "keyword:yttrandefrihet",
     "all-keywords",
-    "committee:KU"
+    "committee:KU",
+    "score:tido-corpus-claude-v1-shard-2-of-20",
+    "score:tido-corpus-claude-v1-shard-3-of-20",
+    "score:tido-corpus-claude-v1-shard-4-of-20",
+    "score:tido-corpus-claude-v1-shard-5-of-20",
+    "score:tido-corpus-claude-v1-shard-6-of-20",
+    "score:tido-corpus-claude-v1-shard-8-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-10-of-20",
+    "score:tido-corpus-claude-v1-shard-11-of-20",
+    "score:tido-corpus-claude-v1-shard-12-of-20",
+    "score:tido-corpus-claude-v1-shard-15-of-20",
+    "score:tido-corpus-claude-v1-shard-16-of-20",
+    "score:tido-corpus-claude-v1-shard-17-of-20",
+    "score:tido-corpus-claude-v1-shard-18-of-20",
+    "widen:medielandskapet opinionsbildning|nya medielandskapet|journalistik medier demokrati"
   ],
   "candidates": [
+    {
+      "dok_id": "HDB3116",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "116",
+      "datum": "2025-12-15",
+      "titel": "Distribution av radio och tv i det nya medielandskapet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB3116.html",
+      "found_by": [
+        "widen:medielandskapet opinionsbildning|nya medielandskapet|journalistik medier demokrati"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HA01JuU27",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "JuU27",
+      "datum": "2023-06-14",
+      "titel": "Skärpt syn på brott mot journalister och vissa andra samhällsnyttiga funktioner",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU27.html",
+      "found_by": [
+        "widen:medielandskapet opinionsbildning|nya medielandskapet|journalistik medier demokrati"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB174",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "74",
+      "datum": "2024-08-29",
+      "titel": "Distribution av radio- och tv-program i ett nytt medielandskap",
+      "organ": "Ku-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB174.html",
+      "found_by": [
+        "widen:medielandskapet opinionsbildning|nya medielandskapet|journalistik medier demokrati"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HA03106",
+      "doktyp": "prop",
+      "rm": "2022/23",
+      "beteckning": "106",
+      "datum": "2023-04-25",
+      "titel": "Skärpt syn på brott mot journalister och vissa andra samhällsnyttiga funktioner",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HA03106.html",
+      "found_by": [
+        "widen:medielandskapet opinionsbildning|nya medielandskapet|journalistik medier demokrati"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01KU32",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "KU32",
+      "datum": "2026-04-17",
+      "titel": "Tillgänglighetskrav för vissa medier",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/HD01KU32.html",
+      "found_by": [
+        "widen:medielandskapet opinionsbildning|nya medielandskapet|journalistik medier demokrati"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01KU12",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "KU12",
+      "datum": "2025-11-07",
+      "titel": "Kompletterande bestämmelser till EU:s mediefrihetsförordning",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/HD01KU12.html",
+      "found_by": [
+        "widen:medielandskapet opinionsbildning|nya medielandskapet|journalistik medier demokrati"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HE01KrU1",
+      "doktyp": "bet",
+      "rm": "2026/27",
+      "beteckning": "KrU1",
+      "datum": "2026-09-21",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/HE01KrU1.html",
+      "found_by": [
+        "widen:medielandskapet opinionsbildning|nya medielandskapet|journalistik medier demokrati"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HD0359",
+      "doktyp": "prop",
+      "rm": "2025/26",
+      "beteckning": "59",
+      "datum": "2025-12-02",
+      "titel": "Tillgänglighetskrav för vissa medier",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HD0359.html",
+      "found_by": [
+        "widen:medielandskapet opinionsbildning|nya medielandskapet|journalistik medier demokrati"
+      ],
+      "score": 10
+    },
     {
       "dok_id": "HD01KU18",
       "doktyp": "bet",
@@ -32,7 +159,8 @@
         "all-keywords",
         "committee:KU"
       ],
-      "score": 6
+      "score": 6,
+      "relevance": 0.35
     },
     {
       "dok_id": "HC01KU24",
@@ -49,7 +177,8 @@
         "all-keywords",
         "committee:KU"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.45
     },
     {
       "dok_id": "HB01KU9",
@@ -66,7 +195,8 @@
         "all-keywords",
         "committee:KU"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.35
     },
     {
       "dok_id": "HA01KU27",
@@ -81,9 +211,11 @@
         "keyword:sociala plattformar",
         "keyword:yttrandefrihet",
         "all-keywords",
-        "committee:KU"
+        "committee:KU",
+        "score:tido-corpus-claude-v1-shard-18-of-20"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.6
     },
     {
       "dok_id": "HB01KU20",
@@ -95,7 +227,8 @@
       "organ": "KU",
       "url": "https://data.riksdagen.se/dokument/HB01KU20.html",
       "found_by": ["all-keywords", "committee:KU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.08
     },
     {
       "dok_id": "HCB334",
@@ -107,7 +240,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HCB334.html",
       "found_by": ["keyword:medielandskapet", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.45
     },
     {
       "dok_id": "HB01KU3",
@@ -119,7 +253,8 @@
       "organ": "KU",
       "url": "https://data.riksdagen.se/dokument/HB01KU3.html",
       "found_by": ["keyword:medielandskapet", "committee:KU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HB031d2",
@@ -130,8 +265,13 @@
       "titel": "Budgetpropositionen för 2024 - Utgiftsområde 1 Rikets styrelse",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HB031d2.html",
-      "found_by": ["keyword:sociala plattformar", "all-keywords"],
-      "score": 2
+      "found_by": [
+        "keyword:sociala plattformar",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-4-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.95
     },
     {
       "dok_id": "HEB191",
@@ -143,7 +283,8 @@
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HEB191.html",
       "found_by": ["keyword:yttrandefrihet"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.08
     },
     {
       "dok_id": "HD03287",
@@ -155,7 +296,8 @@
       "organ": "Kulturdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03287.html",
       "found_by": ["keyword:medielandskapet"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.05
     },
     {
       "dok_id": "HD01KU20",
@@ -167,7 +309,8 @@
       "organ": "KU",
       "url": "https://data.riksdagen.se/dokument/HD01KU20.html",
       "found_by": ["keyword:opinionsbildning"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD01UU17",
@@ -179,7 +322,8 @@
       "organ": "UU",
       "url": "https://data.riksdagen.se/dokument/HD01UU17.html",
       "found_by": ["keyword:transparens"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.01
     },
     {
       "dok_id": "HD03258",
@@ -191,7 +335,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03258.html",
       "found_by": ["keyword:opinionsbildning"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.3
     },
     {
       "dok_id": "HD01KU29",
@@ -203,7 +348,8 @@
       "organ": "KU",
       "url": "https://data.riksdagen.se/dokument/HD01KU29.html",
       "found_by": ["keyword:opinionsbildning"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.08
     },
     {
       "dok_id": "HD03103",
@@ -215,7 +361,73 @@
       "organ": "Statsrådsberedningen",
       "url": "https://data.riksdagen.se/dokument/HD03103.html",
       "found_by": ["keyword:medielandskapet"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.5
+    },
+    {
+      "dok_id": "HDB3117",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "117",
+      "datum": "2025-12-10",
+      "titel": "Fondandelsbolag - för en mer konkurrenskraftig fondmarknad",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB3117.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.8
+    },
+    {
+      "dok_id": "HC03103",
+      "doktyp": "prop",
+      "rm": "2024/25",
+      "beteckning": "103",
+      "datum": "2025-03-18",
+      "titel": "Kommittéberättelse – kommittéernas verksamhet under 2024",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HC03103.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HBB339",
+      "doktyp": "sou",
+      "rm": "2023",
+      "beteckning": "39",
+      "datum": "2023-06-30",
+      "titel": "En inre marknad för digitala tjänster - kompletteringar och ändringar i svensk rätt",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HBB339.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HDB3120",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "120",
+      "datum": "2025-12-15",
+      "titel": "Effektivare organisering och genomförande av statlig väg och järnväg",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB3120.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-10-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HDB3124",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "124",
+      "datum": "2026-01-01",
+      "titel": "Åtgärder för en mer hållbar konsumtion ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB3124.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-11-of-20"],
+      "score": 1,
+      "relevance": 0.8
     }
   ]
 }

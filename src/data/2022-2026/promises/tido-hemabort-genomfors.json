@@ -20,10 +20,58 @@
   "committee": "SoU",
   "keywords": ["hemabort", "abort", "medicinsk abort", "kvinnors hälsa"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att föreslå hur medicinsk abort kan göras hemma. Utredningen föreslog i februari 2025 att kravet på att första dosen tas på en vårdinrättning tas bort. I maj 2026 lade regeringen fram en proposition om detta, och riksdagen fattade beslut den 25 november 2026. Dokumenten täcker hela löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB189",
+      "designation": "Dir. 2023:89",
+      "title": "Förändringar i abortlagstiftningen",
+      "date": "2023-06-15",
+      "url": "https://data.riksdagen.se/dokument/HBB189.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB310",
+      "designation": "SOU 2025:10",
+      "title": "En förändrad abortlag",
+      "date": "2025-02-04",
+      "url": "https://data.riksdagen.se/dokument/HDB310.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03271",
+      "designation": "Prop. 2025/26:271",
+      "title": "En förändrad abortlag",
+      "date": "2026-05-26",
+      "url": "https://data.riksdagen.se/dokument/HD03271.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HE01SoU3",
+      "designation": "Bet. 2026/27:SoU3",
+      "title": "En förändrad abortlag",
+      "date": "2026-11-25",
+      "url": "https://data.riksdagen.se/dokument/HE01SoU3.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

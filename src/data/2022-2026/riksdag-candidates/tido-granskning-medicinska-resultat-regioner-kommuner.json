@@ -12,9 +12,107 @@
     "keyword:medicinska resultat",
     "keyword:tillsyn",
     "all-keywords",
-    "committee:SoU"
+    "committee:SoU",
+    "score:tido-corpus-claude-v1-shard-2-of-20",
+    "score:tido-corpus-claude-v1-shard-3-of-20",
+    "score:tido-corpus-claude-v1-shard-5-of-20",
+    "score:tido-corpus-claude-v1-shard-6-of-20",
+    "score:tido-corpus-claude-v1-shard-7-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-10-of-20",
+    "score:tido-corpus-claude-v1-shard-11-of-20",
+    "score:tido-corpus-claude-v1-shard-12-of-20",
+    "score:tido-corpus-claude-v1-shard-14-of-20",
+    "score:tido-corpus-claude-v1-shard-15-of-20",
+    "score:tido-corpus-claude-v1-shard-19-of-20",
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "widen:Myndigheten för vård- och omsorgsanalys|granska regioners verksamhet|tillsyn över regioner|medicinska resultat|Inspektionen för vård och omsorg tillsyn regioner"
   ],
   "candidates": [
+    {
+      "dok_id": "HC01SoU3",
+      "doktyp": "bet",
+      "rm": "2024/25",
+      "beteckning": "SoU3",
+      "datum": "2024-10-28",
+      "titel": "En registerlag för Myndigheten för vård- och omsorgsanalys",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/HC01SoU3.html",
+      "found_by": [
+        "widen:Myndigheten för vård- och omsorgsanalys|granska regioners verksamhet|tillsyn över regioner|medicinska resultat|Inspektionen för vård och omsorg tillsyn regioner"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HB03147",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "147",
+      "datum": "2024-05-28",
+      "titel": "En registerlag för Myndigheten för vård- och omsorgsanalys",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HB03147.html",
+      "found_by": [
+        "widen:Myndigheten för vård- och omsorgsanalys|granska regioners verksamhet|tillsyn över regioner|medicinska resultat|Inspektionen för vård och omsorg tillsyn regioner"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB410",
+      "doktyp": "ds",
+      "rm": "2023",
+      "beteckning": "10",
+      "datum": "2023-04-25",
+      "titel": "En registerlag för Myndigheten för vård- och omsorgsanalys",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HBB410.html",
+      "found_by": [
+        "widen:Myndigheten för vård- och omsorgsanalys|granska regioners verksamhet|tillsyn över regioner|medicinska resultat|Inspektionen för vård och omsorg tillsyn regioner"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01SoU3",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "SoU3",
+      "datum": "2025-10-01",
+      "titel": "Riksrevisionens rapport om tillsynen över medicintekniska produkter",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU3.html",
+      "found_by": [
+        "widen:Myndigheten för vård- och omsorgsanalys|granska regioners verksamhet|tillsyn över regioner|medicinska resultat|Inspektionen för vård och omsorg tillsyn regioner"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01SoU8",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "SoU8",
+      "datum": "2025-11-14",
+      "titel": "Skarpare verktyg till Inspektionen för vård och omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU8.html",
+      "found_by": [
+        "widen:Myndigheten för vård- och omsorgsanalys|granska regioners verksamhet|tillsyn över regioner|medicinska resultat|Inspektionen för vård och omsorg tillsyn regioner"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HA01SoU6",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "SoU6",
+      "datum": "2023-02-09",
+      "titel": "Riksrevisionens rapport om statens tillsyn över apotek och partihandel med läkemedel",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/HA01SoU6.html",
+      "found_by": [
+        "widen:Myndigheten för vård- och omsorgsanalys|granska regioners verksamhet|tillsyn över regioner|medicinska resultat|Inspektionen för vård och omsorg tillsyn regioner"
+      ],
+      "score": 10
+    },
     {
       "dok_id": "HC01SoU16",
       "doktyp": "bet",
@@ -25,7 +123,8 @@
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HC01SoU16.html",
       "found_by": ["keyword:vårdanalys", "all-keywords", "committee:SoU"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.5
     },
     {
       "dok_id": "HC01SoU22",
@@ -37,7 +136,8 @@
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HC01SoU22.html",
       "found_by": ["keyword:vårdanalys", "all-keywords", "committee:SoU"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.2
     },
     {
       "dok_id": "HEB338",
@@ -49,7 +149,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB338.html",
       "found_by": ["keyword:vårdanalys", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.3
     },
     {
       "dok_id": "HD01SoU1",
@@ -61,7 +162,8 @@
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HD01SoU1.html",
       "found_by": ["keyword:medicinska resultat", "committee:SoU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.15
     },
     {
       "dok_id": "HDB396",
@@ -73,7 +175,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB396.html",
       "found_by": ["keyword:vårdanalys", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.35
     },
     {
       "dok_id": "HDB362d2",
@@ -84,8 +187,13 @@
       "titel": "Ansvaret för hälso- och sjukvården, del 2",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB362d2.html",
-      "found_by": ["keyword:medicinska resultat", "all-keywords"],
-      "score": 2
+      "found_by": [
+        "keyword:medicinska resultat",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-7-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.55
     },
     {
       "dok_id": "HC01SoU1",
@@ -96,8 +204,13 @@
       "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HC01SoU1.html",
-      "found_by": ["keyword:medicinska resultat", "committee:SoU"],
-      "score": 2
+      "found_by": [
+        "keyword:medicinska resultat",
+        "committee:SoU",
+        "score:tido-corpus-claude-v1-shard-9-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.6
     },
     {
       "dok_id": "HA01SoU17",
@@ -109,7 +222,8 @@
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HA01SoU17.html",
       "found_by": ["keyword:vårdanalys", "committee:SoU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.3
     },
     {
       "dok_id": "HA01SoU12",
@@ -120,8 +234,13 @@
       "titel": "Hälso- och sjukvårdens organisation",
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HA01SoU12.html",
-      "found_by": ["keyword:medicinska resultat", "committee:SoU"],
-      "score": 2
+      "found_by": [
+        "keyword:medicinska resultat",
+        "committee:SoU",
+        "score:tido-corpus-claude-v1-shard-2-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.9
     },
     {
       "dok_id": "HA01SoU14",
@@ -133,7 +252,8 @@
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HA01SoU14.html",
       "found_by": ["all-keywords", "committee:SoU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HD03305",
@@ -145,7 +265,8 @@
       "organ": "Klimat- och näringslivsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03305.html",
       "found_by": ["keyword:tillsyn"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD03294",
@@ -157,7 +278,8 @@
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03294.html",
       "found_by": ["keyword:vårdanalys"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.08
     },
     {
       "dok_id": "HD03288",
@@ -169,7 +291,8 @@
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03288.html",
       "found_by": ["keyword:IVO"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.08
     },
     {
       "dok_id": "HD01KU20",
@@ -181,7 +304,8 @@
       "organ": "KU",
       "url": "https://data.riksdagen.se/dokument/HD01KU20.html",
       "found_by": ["keyword:granskning"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD01SoU28",
@@ -193,7 +317,47 @@
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HD01SoU28.html",
       "found_by": ["keyword:IVO"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.15
+    },
+    {
+      "dok_id": "HC031d10",
+      "doktyp": "prop",
+      "rm": "2024/25",
+      "beteckning": "1",
+      "datum": "2024-09-19",
+      "titel": "Budgetpropositionen för 2025 - Utgiftsområde 9 Hälsovård, sjukvård och social  omsorg",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HC031d10.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-5-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HA01SoU22",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "SoU22",
+      "datum": "2023-03-13",
+      "titel": "Äldreomsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/HA01SoU22.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-12-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HA01FiU26",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "FiU26",
+      "datum": "2023-04-04",
+      "titel": "Kommunala frågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/HA01FiU26.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-14-of-20"],
+      "score": 1,
+      "relevance": 0.9
     }
   ]
 }

@@ -12,9 +12,104 @@
     "keyword:vårdplats",
     "keyword:patientens önskemål",
     "all-keywords",
-    "committee:SoU"
+    "committee:SoU",
+    "score:tido-corpus-claude-v1-shard-2-of-20",
+    "score:tido-corpus-claude-v1-shard-3-of-20",
+    "score:tido-corpus-claude-v1-shard-5-of-20",
+    "score:tido-corpus-claude-v1-shard-6-of-20",
+    "score:tido-corpus-claude-v1-shard-8-of-20",
+    "score:tido-corpus-claude-v1-shard-10-of-20",
+    "score:tido-corpus-claude-v1-shard-11-of-20",
+    "score:tido-corpus-claude-v1-shard-14-of-20",
+    "score:tido-corpus-claude-v1-shard-15-of-20",
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "widen:övergång från barn- till vuxenpsykiatri|egeninskrivning|självinskrivning|patienten själv skriva in sig|gradvis övergång vuxenvård"
   ],
   "candidates": [
+    {
+      "dok_id": "HDB141",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "41",
+      "datum": "2025-04-16",
+      "titel": "Insatser för att stärka patientsäkerheten och motverka välfärdsbrottslighet inom hälso- och sjukvården",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB141.html",
+      "found_by": [
+        "widen:övergång från barn- till vuxenpsykiatri|egeninskrivning|självinskrivning|patienten själv skriva in sig|gradvis övergång vuxenvård"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HDB363",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "63",
+      "datum": "2025-06-05",
+      "titel": "Stärkt patientsäkerhet genom rätt kompetens - utifrån hälso- och sjukvårdens och tandvårdens behov ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB363.html",
+      "found_by": [
+        "widen:övergång från barn- till vuxenpsykiatri|egeninskrivning|självinskrivning|patienten själv skriva in sig|gradvis övergång vuxenvård"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HA01SoU25",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "SoU25",
+      "datum": "2023-05-30",
+      "titel": "Estetiska produkter – en övergångsbestämmelse",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/HA01SoU25.html",
+      "found_by": [
+        "widen:övergång från barn- till vuxenpsykiatri|egeninskrivning|självinskrivning|patienten själv skriva in sig|gradvis övergång vuxenvård"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HC01AU3",
+      "doktyp": "bet",
+      "rm": "2024/25",
+      "beteckning": "AU3",
+      "datum": "2024-10-17",
+      "titel": "Riksrevisionens rapport om kortutbildade arbetssökandes övergång till reguljär utbildning",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/HC01AU3.html",
+      "found_by": [
+        "widen:övergång från barn- till vuxenpsykiatri|egeninskrivning|självinskrivning|patienten själv skriva in sig|gradvis övergång vuxenvård"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HB03165",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "165",
+      "datum": "2024-09-03",
+      "titel": "Riksrevisionens rapport om kortutbildade arbetssökandes övergång till reguljär utbildning",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HB03165.html",
+      "found_by": [
+        "widen:övergång från barn- till vuxenpsykiatri|egeninskrivning|självinskrivning|patienten själv skriva in sig|gradvis övergång vuxenvård"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB345",
+      "doktyp": "sou",
+      "rm": "2023",
+      "beteckning": "45",
+      "datum": "2023-08-28",
+      "titel": "Övergångsrestriktioner - ökat förtroende för offentlig verksamhet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HBB345.html",
+      "found_by": [
+        "widen:övergång från barn- till vuxenpsykiatri|egeninskrivning|självinskrivning|patienten själv skriva in sig|gradvis övergång vuxenvård"
+      ],
+      "score": 10
+    },
     {
       "dok_id": "HD01SoU16",
       "doktyp": "bet",
@@ -24,8 +119,15 @@
       "titel": "Hälso- och sjukvårdens organisation",
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HD01SoU16.html",
-      "found_by": ["keyword:psykiatri", "keyword:vårdplats", "all-keywords", "committee:SoU"],
-      "score": 4
+      "found_by": [
+        "keyword:psykiatri",
+        "keyword:vårdplats",
+        "all-keywords",
+        "committee:SoU",
+        "score:tido-corpus-claude-v1-shard-10-of-20"
+      ],
+      "score": 4,
+      "relevance": 0.6
     },
     {
       "dok_id": "HA01SoU12",
@@ -40,9 +142,11 @@
         "keyword:vårdplats",
         "keyword:patientens önskemål",
         "all-keywords",
-        "committee:SoU"
+        "committee:SoU",
+        "score:tido-corpus-claude-v1-shard-2-of-20"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.95
     },
     {
       "dok_id": "HEB338",
@@ -53,8 +157,14 @@
       "titel": "Behovsstyrd vård",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB338.html",
-      "found_by": ["keyword:vårdplats", "keyword:patientens önskemål", "all-keywords"],
-      "score": 3
+      "found_by": [
+        "keyword:vårdplats",
+        "keyword:patientens önskemål",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-10-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.55
     },
     {
       "dok_id": "HD031d11",
@@ -65,8 +175,14 @@
       "titel": "Budgetpropositionen för 2026 - Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HD031d11.html",
-      "found_by": ["keyword:psykiatri", "keyword:vårdplats", "all-keywords"],
-      "score": 3
+      "found_by": [
+        "keyword:psykiatri",
+        "keyword:vårdplats",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-2-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.75
     },
     {
       "dok_id": "HB01SoU14",
@@ -77,8 +193,14 @@
       "titel": "Hälso- och sjukvårdens organisation",
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HB01SoU14.html",
-      "found_by": ["keyword:vårdplats", "all-keywords", "committee:SoU"],
-      "score": 3
+      "found_by": [
+        "keyword:vårdplats",
+        "all-keywords",
+        "committee:SoU",
+        "score:tido-corpus-claude-v1-shard-6-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.98
     },
     {
       "dok_id": "HD01SoU1",
@@ -90,7 +212,8 @@
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HD01SoU1.html",
       "found_by": ["keyword:psykiatri", "committee:SoU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.05
     },
     {
       "dok_id": "HDB384",
@@ -102,7 +225,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB384.html",
       "found_by": ["keyword:vårdplats", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.2
     },
     {
       "dok_id": "HDB310",
@@ -114,7 +238,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB310.html",
       "found_by": ["keyword:vårdplats", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.02
     },
     {
       "dok_id": "HC031d10",
@@ -126,7 +251,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HC031d10.html",
       "found_by": ["keyword:vårdplats", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HD03271",
@@ -138,7 +264,8 @@
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03271.html",
       "found_by": ["keyword:vårdplats"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD03251",
@@ -150,7 +277,8 @@
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03251.html",
       "found_by": ["keyword:psykiatri"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.1
     },
     {
       "dok_id": "HD03101",
@@ -162,7 +290,8 @@
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03101.html",
       "found_by": ["keyword:psykiatri"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD01SoU14",
@@ -174,7 +303,8 @@
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HD01SoU14.html",
       "found_by": ["committee:SoU"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.05
     },
     {
       "dok_id": "HD0319",
@@ -186,7 +316,8 @@
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD0319.html",
       "found_by": ["keyword:psykiatri"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.15
     },
     {
       "dok_id": "HC01SoU16",
@@ -197,8 +328,9 @@
       "titel": "Hälso- och sjukvårdens organisation",
       "organ": "SoU",
       "url": "https://data.riksdagen.se/dokument/HC01SoU16.html",
-      "found_by": ["committee:SoU"],
-      "score": 1
+      "found_by": ["committee:SoU", "score:tido-corpus-claude-v1-shard-10-of-20"],
+      "score": 1,
+      "relevance": 0.8
     }
   ]
 }

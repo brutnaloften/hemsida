@@ -26,10 +26,38 @@
     "identitetskontroller"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2023 fram ett förslag om utökade polisiära befogenheter i gränsnära områden, bland annat kontroller på flygplatser, i hamnar och på järnvägsstationer. Riksdagen biföll förslaget i juni 2023, med utökade befogenheter som kroppsvisitation och kontroll av utlänningars rätt att vistas i landet. Dokumenten täcker bara en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HA03109",
+      "designation": "Prop. 2022/23:109",
+      "title": "Utökade polisiära befogenheter i gränsnära områden",
+      "date": "2023-04-25",
+      "url": "https://data.riksdagen.se/dokument/HA03109.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU26",
+      "designation": "Bet. 2022/23:JuU26",
+      "title": "Utökade polisiära befogenheter i gränsnära områden",
+      "date": "2023-06-13",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU26.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

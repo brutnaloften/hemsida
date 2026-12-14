@@ -17,10 +17,23 @@
   "committee": "UbU",
   "keywords": ["ordning", "stök", "lärare", "rektor", "utsatta områden"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i november 2023 en särskild utredare i uppdrag att stärka rektorns och lärarens ansvar och befogenheter. Uppdraget gäller bland annat ordningsregler, utvisning ur klassrummet, minskad dokumentation, omplaceringar och avstängningar. Det berör verktyg för lärare och rektorer att hantera stök, för skolor i allmänhet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i november 2023 en särskild utredare i uppdrag att stärka rektorns och lärarens ansvar och befogenheter. Uppdraget gäller bland annat ordningsregler, utvisning ur klassrummet, minskad dokumentation, omplaceringar och avstängningar. Det berör verktyg för lärare och rektorer att hantera stök, för skolor i allmänhet.",
+        "date": "2026-11-12"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +47,16 @@
       ],
       "outcome": "included",
       "note": "Avtalet stärker rektors och lärares befogenheter och inför konsekvenstrappa för ordningsregler, för alla skolor."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB1154",
+      "designation": "Dir. 2023:154",
+      "title": "Varaktigt förbättrad trygghet och studiero i skolan",
+      "date": "2023-11-02",
+      "url": "https://data.riksdagen.se/dokument/HBB1154.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

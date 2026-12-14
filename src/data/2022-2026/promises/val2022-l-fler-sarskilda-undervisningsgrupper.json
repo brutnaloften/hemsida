@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["särskild undervisningsgrupp", "studiero", "skolan", "stöd", "ordning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i november 2023 en utredare i uppdrag att föreslå fler tillfälliga placeringar utanför klassrummet eller skolan och bättre villkor för akutskolor för störande elever. Riksdagen beslutade i maj 2026 om ändringar som rör bland annat akutskolor på entreprenad och ökad användning av utvisning ur klassrummet. Dessa steg gäller att ta elever ur klassrummet, en del av löftet.",
+    "date": "2026-11-15",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["tido-fler-speciallarare-sarskilda-undervisningsgrupper"],
       "outcome": "included",
       "note": "Avtalet vill att fler elever får undervisning i särskilda undervisningsgrupper."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB1154",
+      "designation": "Dir. 2023:154",
+      "title": "Varaktigt förbättrad trygghet och studiero i skolan",
+      "date": "2023-11-02",
+      "url": "https://data.riksdagen.se/dokument/HBB1154.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU22",
+      "designation": "Bet. 2025/26:UbU22",
+      "title": "Bättre förutsättningar för trygghet och studiero i skolan",
+      "date": "2026-05-22",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU22.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

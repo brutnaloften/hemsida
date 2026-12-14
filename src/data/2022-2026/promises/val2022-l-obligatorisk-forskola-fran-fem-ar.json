@@ -17,10 +17,23 @@
   "committee": "UbU",
   "keywords": ["förskola", "obligatorisk", "femåringar", "skollagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i november 2024 en utredare i uppdrag att föreslå en obligatorisk språkförskola för barn med bristande kunskaper i svenska från tre års ålder. Dokumentet visar ett utredningsuppdrag, inget beslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i november 2024 en utredare i uppdrag att föreslå en obligatorisk språkförskola för barn med bristande kunskaper i svenska från tre års ålder. Dokumentet visar ett utredningsuppdrag, inget beslut.",
+        "date": "2026-11-12"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +42,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HCB1113",
+      "designation": "Dir. 2024:113",
+      "title": "En likvärdig förskola av god kvalitet med obligatorisk språkförskola",
+      "date": "2024-11-21",
+      "url": "https://data.riksdagen.se/dokument/HCB1113.html",
+      "relevance": "partial",
       "note": null
     }
   ]

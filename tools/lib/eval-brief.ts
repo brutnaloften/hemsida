@@ -109,11 +109,35 @@ const UNIT: Record<string, number> = {
 const MAX_YEAR_DISTANCE = 40;
 
 /**
+ * A list-clause boundary inside a sentence: a comma followed by whitespace (never a decimal
+ * comma, which by {@link AMOUNT_RE} has no surrounding space, e.g. "1,5 miljoner"), or "och" /
+ * "samt" used to join items of a list ("...700 000 000 kronor för 2024 och 800 000 000 kronor
+ * för 2025..."). Each such clause states its own amount-year pair, so a year on the far side of
+ * a boundary from a given amount belongs to a different clause and must not be attached to it,
+ * even when it would otherwise be the nearest year in the sentence (see {@link yearOfAmount}).
+ */
+const CLAUSE_BOUNDARY = /,\s+|\s(?:och|samt)\s+/giu;
+
+/** True when a clause boundary lies strictly between the two sentence offsets. */
+function crossesClauseBoundary(sentence: string, a: number, b: number): boolean {
+  const lo = Math.min(a, b);
+  const hi = Math.max(a, b);
+  for (const m of sentence.matchAll(CLAUSE_BOUNDARY)) {
+    if (m.index > lo && m.index < hi) return true;
+  }
+  return false;
+}
+
+/**
  * A year that the sentence ties to the money: after a preposition ("för 2026", "under 2023",
  * "år 2025", "budgetåret 2026"), as "2026 års", or directly after the amount ("kronor 2023").
  * Ranges ("2026–2046"), riksmöten ("2024/25") and references ("2025:50") never count, and a
- * year that is only somewhere in the sentence ("infördes 2022") is not attached. When several
- * qualify, the one nearest the amount wins.
+ * year that is only somewhere in the sentence ("infördes 2022") is not attached. A year
+ * separated from the amount by a list-clause boundary (see {@link CLAUSE_BOUNDARY}) belongs to
+ * a neighbouring clause's own amount and is never attached, even when it is textually nearer
+ * than the year inside the amount's own clause (e.g. "700 000 000 kronor för 2024 och
+ * 800 000 000 kronor för 2025" must not attach 2024, the nearer year across the "och", to the
+ * second amount). When several qualify, the one nearest the amount wins.
  * A preposition-year must be within MAX_YEAR_DISTANCE characters of the amount.
  */
 export function yearOfAmount(sentence: string, at: number, length: number): number | null {
@@ -130,6 +154,7 @@ export function yearOfAmount(sentence: string, at: number, length: number): numb
     for (const m of sentence.matchAll(re)) {
       const y = Number(m[1]);
       const pos = m.index + m[0].lastIndexOf(m[1]!);
+      if (crossesClauseBoundary(sentence, at, pos)) continue;
       const dist = pos < at ? at - (pos + 4) : pos - (at + length);
       if (dist <= MAX_YEAR_DISTANCE) tied.push({ year: y, dist });
     }
@@ -316,14 +341,20 @@ export function findPassages(
   }
   return [...picked]
     .sort((a, b) => a.p.index - b.p.index)
-    .map(({ p, matched, at, amountAt }) => ({
-      section: p.section,
-      anslag: p.anslag,
-      speaker: p.speaker.label,
-      text: sentenceExcerpt(p.text, amountAt ?? at),
-      matched_terms: matched,
-      amounts: parseAmounts(p.text),
-    }));
+    .map(({ p, matched, at, amountAt }) => {
+      // Parse amounts from the SAME text shown as the quote (not the full, possibly much longer,
+      // paragraph): `amounts` must never cite a figure the displayed `text` does not itself
+      // contain (a real-data finding, hemsida-wzb2).
+      const text = sentenceExcerpt(p.text, amountAt ?? at);
+      return {
+        section: p.section,
+        anslag: p.anslag,
+        speaker: p.speaker.label,
+        text,
+        matched_terms: matched,
+        amounts: parseAmounts(text),
+      };
+    });
 }
 
 /** Offset of a distinctive term that has a kronor amount in its sentence or the next one. */
@@ -351,6 +382,7 @@ export interface StoreDoc {
   titel: string;
   datum: string;
   organ: string;
+  url: string;
 }
 
 /** "2025/26" -> "2024/25"; a single year "2025" -> "2024"; otherwise null. */

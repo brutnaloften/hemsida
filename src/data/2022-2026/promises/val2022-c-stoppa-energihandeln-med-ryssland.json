@@ -17,10 +17,18 @@
   "committee": "NU",
   "keywords": ["Ryssland", "energihandel", "fossila bränslen", "sanktioner"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet har två delar. Sanktioner mot Ryssland beslutas av EU:s råd, där regeringen företräder Sverige, och en utfasning av fossila bränslen sker genom lagar, skatter och andra beslut som riksdagen fattar.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet har två delar. Sanktioner mot Ryssland beslutas av EU:s råd, där regeringen företräder Sverige, och en utfasning av fossila bränslen sker genom lagar, skatter och andra beslut som riksdagen fattar. Löftet lämnas obedömt.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": []
 }

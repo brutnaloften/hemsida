@@ -1,14 +1,16 @@
-import type { AgreementOutcome, Evidence, Source } from '@/schema/promise';
+import { type AgreementOutcome, type Evidence, type Source } from '@/schema/promise';
 import type { Term } from '@/schema/term';
 import {
   agreementOutcomeCounts,
+  agreementPointStats,
   assessedCount,
+  outcomeBreakdownText,
   promisesForParty,
   verdictCounts,
   type PartyPromise,
 } from '@/lib/party-stats';
 import { manifestoOnly } from '@/lib/manifesto';
-import type { Role } from '@/lib/terms';
+import { termParties, type Role } from '@/lib/terms';
 
 const ROLE_ORDER: Role[] = ['government', 'support', 'opposition'];
 
@@ -23,11 +25,15 @@ export interface AgreementCell {
   stands: boolean;
   counts: Record<AgreementOutcome, number>;
   total: number;
+  /** The agreement's own points that list the party, and how many of them are assessed. */
+  points: number;
+  pointsAssessed: number;
 }
 
 export interface PartierRow {
   party: string;
-  role: Role;
+  /** Undefined while the term's roles are pending. */
+  role: Role | undefined;
   promiseCount: number;
   assessed: number;
   verdicts: ReturnType<typeof verdictCounts>;
@@ -40,7 +46,7 @@ export interface PartierRow {
  * Agreements are the term's `agreements` that resolve to a source; unknown ids are skipped.
  */
 export function buildPartierRows(
-  term: Pick<Term, 'roles' | 'agreements'>,
+  term: Pick<Term, 'roles' | 'agreements'> & { rolesPending?: boolean | undefined },
   promises: readonly TablePromise[],
   sources: readonly Pick<Source, 'id' | 'parties' | 'kind'>[],
 ): PartierRow[] {
@@ -48,7 +54,7 @@ export function buildPartierRows(
     .map((id) => sources.find((s) => s.id === id))
     .filter((s): s is NonNullable<typeof s> => s !== undefined);
   const rows: PartierRow[] = [];
-  for (const [party, role] of Object.entries(term.roles) as [string, Role][]) {
+  for (const { party, role } of termParties({ rolesPending: false, ...term }, promises)) {
     // Only manifesto promises count: agreement points and mid-term pledges are not "vallöften".
     const own = promisesForParty(manifestoOnly(promises, sources), party);
     rows.push({
@@ -60,6 +66,10 @@ export function buildPartierRows(
       agreements: agreements.map((a) => ({
         agreementId: a.id,
         stands: (a.parties as readonly string[]).includes(party),
+        ...(() => {
+          const s = agreementPointStats(promises, a.id, party);
+          return { points: s.points, pointsAssessed: s.assessed };
+        })(),
         ...agreementOutcomeCounts(
           own.map((p) => ({
             evidence: p.evidence.filter((e) => e.kind !== 'agreement' || e.source === a.id),
@@ -69,10 +79,18 @@ export function buildPartierRows(
     });
   }
   // Array.prototype.sort is stable, so the term record's order holds within a role.
-  return rows.sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
+  return rows.sort((a, b) => rank(a.role) - rank(b.role));
 }
+
+const rank = (r: Role | undefined) => (r ? ROLE_ORDER.indexOf(r) : ROLE_ORDER.length);
 
 /** Roles present in the rows, in display order, for the filter chips. */
 export function rolesPresent(rows: readonly PartierRow[]): Role[] {
   return ROLE_ORDER.filter((r) => rows.some((row) => row.role === r));
+}
+
+/** Status text for the Partier table: the same outcome phrases and order as the bar and the Start cards. */
+export function partyStatusText(row: Pick<PartierRow, 'promiseCount' | 'verdicts'>): string {
+  if (row.promiseCount === 0) return 'Inga löften insamlade';
+  return outcomeBreakdownText(row.verdicts) || 'Inte bedömt ännu';
 }

@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["straffskärpning", "vapenbrott", "våldtäkt", "utpressning", "brottsbalken"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade 2023 om skärpta straff för brott i kriminella nätverk och för allvarliga vapenbrott. Under 2025 och 2026 följde beslut om skärpt syn på sexuella kränkningar och om skärpta straffskalor för nästan 50 brott. En utredning från 2024 föreslår skärpta straff för förberedelse och stämpling.",
+    "date": "2026-11-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      }
+    ]
   },
   "evidence": [
     {
@@ -33,6 +40,66 @@
       ],
       "outcome": "included",
       "note": "Avtalet skärper straffen för våldsbrott och sexualbrott samt för gängrelaterade brott som vapenbrott och utpressning."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU8",
+      "designation": "Bet. 2022/23:JuU8",
+      "title": "Skärpta straff för brott i kriminella nätverk",
+      "date": "2023-05-03",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU27",
+      "designation": "Bet. 2022/23:JuU27",
+      "title": "Skärpt syn på brott mot journalister och vissa andra samhällsnyttiga funktioner",
+      "date": "2023-06-14",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU27.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01JuU4",
+      "designation": "Bet. 2023/24:JuU4",
+      "title": "Skjutvapen och explosiva varor – skärpta straff för de allvarligare brotten",
+      "date": "2023-12-07",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB355",
+      "designation": "SOU 2024:55",
+      "title": "En översyn av 23 kap. brottsbalken",
+      "date": "2024-09-24",
+      "url": "https://data.riksdagen.se/dokument/HCB355.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU30",
+      "designation": "Bet. 2024/25:JuU30",
+      "title": "Skärpt syn på sexuella kränkningar, bedrägerier mot äldre och brott med kön som hatbrottsmotiv",
+      "date": "2025-05-14",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU42",
+      "designation": "Bet. 2025/26:JuU42",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

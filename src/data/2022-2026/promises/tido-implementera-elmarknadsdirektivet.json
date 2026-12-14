@@ -20,10 +20,120 @@
   "committee": "NU",
   "keywords": ["elmarknadsdirektivet", "implementering", "ellagen", "ansvarsfördelning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i februari 2023 fram ett förslag om leverans av el och aggregeringstjänster, och riksdagen biföll det i april 2023. Riksdagen beslutade i juni 2026 om en ny elmarknadslag som genomför det reviderade elmarknadsdirektivet och tydliggör rollerna mellan elsystemets aktörer. Lagen träder i kraft den 1 januari 2027.",
+    "date": "2026-11-23",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i april 2023 om regler för leverans av el och aggregeringstjänster, och ändringen i ellagen trädde i kraft 1 juni 2023. Efter ett utredningsförslag i april 2025 beslutade riksdagen i juni 2026 om nya lagar om elsystemet, bland annat en elmarknadslag som tydliggör systemansvar och balansansvar och träder i kraft 1 januari 2027.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i februari 2023 fram ett förslag om att genomföra delar av elmarknadsdirektivet, om leverans av el och aggregeringstjänster. Riksdagen biföll det i april 2023, och ändringarna i ellagen trädde i kraft den 1 juni 2023. Den lagen täcker en del av löftet. Riksdagen beslutade i juni 2026 om en ny elmarknadslag, som träder i kraft den 1 januari 2027.",
+        "date": "2026-11-12"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HA0359",
+      "designation": "Prop. 2022/23:59",
+      "title": "Genomförande av elmarknadsdirektivet när det gäller leverans av el och aggregeringstjänster",
+      "date": "2023-02-14",
+      "url": "https://data.riksdagen.se/dokument/HA0359.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01NU9",
+      "designation": "Bet. 2022/23:NU9",
+      "title": "Genomförande av elmarknadsdirektivet när det gäller leverans av el och aggregeringstjänster",
+      "date": "2023-04-21",
+      "url": "https://data.riksdagen.se/dokument/HA01NU9.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-238",
+      "designation": "SFS 2023:238",
+      "title": "Lag (2023:238) om ändring i ellagen (1997:857)",
+      "date": "2023-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023238.html",
+      "relevance": "partial",
+      "note": "Texten visar inte att hela direktivet är genomfört eller att ansvarsfördelningen mellan elsystemets aktörer tydliggörs fullt ut; vissa delar ligger i föreskrifter eller andra lagar."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB347",
+      "designation": "SOU 2025:47",
+      "title": "Spänning i tillvaron",
+      "date": "2025-04-25",
+      "url": "https://data.riksdagen.se/dokument/HDB347.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03240",
+      "designation": "Prop. 2025/26:240",
+      "title": "Nya lagar om elsystemet",
+      "date": "2026-04-14",
+      "url": "https://data.riksdagen.se/dokument/HD03240.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01NU25",
+      "designation": "Bet. 2025/26:NU25",
+      "title": "Nya lagar om elsystemet",
+      "date": "2026-06-08",
+      "url": "https://data.riksdagen.se/dokument/HD01NU25.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1281",
+      "designation": "SFS 2026:1281",
+      "title": "Elmarknadslag (2026:1281)",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261281.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1283",
+      "designation": "SFS 2026:1283",
+      "title": "Lag (2026:1283) om elektriska ledningar",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261283.html",
+      "relevance": "partial",
+      "note": "Huvuddelen av genomförandet av elmarknadsdirektivet och förtydligandet av ansvarsfördelningen mellan elsystemets aktörer ligger i elmarknadslagen, inte i den här lagen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1291",
+      "designation": "SFS 2026:1291",
+      "title": "Lag (2026:1291) om ändring i lagen (2011:710) om certifiering av transmissionsnätsföretag för el",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261291.html",
+      "relevance": "partial",
+      "note": "Den huvudsakliga implementeringen av elmarknadsdirektivet och tydliggörandet av ansvarsfördelningen mellan elsystemets aktörer ligger i elmarknadslagen och andra lagar, inte i denna lag."
+    }
+  ]
 }

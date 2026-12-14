@@ -17,10 +17,18 @@
   "committee": "JuU",
   "keywords": ["EU", "terrorism", "hybridhot", "islamism"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att det europeiska samarbetet mot islamistiska organisationer, hybridhot och terrorism förstärks. Det är en svensk hållning i EU-samarbetet som regeringen för fram.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att det europeiska samarbetet mot islamistiska organisationer, hybridhot och terrorism förstärks. Det är en svensk hållning i EU-samarbetet som regeringen för fram. Löftet kan därför inte bedömas.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,26 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU24",
+      "designation": "Bet. 2022/23:JuU24",
+      "title": "Effektivare åtgärder mot spridning av terrorisminnehåll online",
+      "date": "2023-05-11",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU24.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01UU10",
+      "designation": "Bet. 2023/24:UU10",
+      "title": "Verksamheten i Europeiska unionen under 2023",
+      "date": "2024-05-13",
+      "url": "https://data.riksdagen.se/dokument/HB01UU10.html",
+      "relevance": "partial",
       "note": null
     }
   ]

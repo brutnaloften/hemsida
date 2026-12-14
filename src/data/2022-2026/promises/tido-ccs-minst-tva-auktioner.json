@@ -22,8 +22,51 @@
   "verdict": {
     "value": "unassessed",
     "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "reasoning": "Regeringen föreslog i budgeten för 2023 pengar till stöd för bio-CCS med omvända auktioner, och riksdagen beslutade om det i december 2022. Där anges ambitionen om minst två auktioner under mandatperioden. I maj 2024 godkände riksdagen klimathandlingsplanen, som stöder auktioner och ökade volymer om det är kostnadseffektivt. Dokumenten täcker bara delar av löftet.",
+        "date": "2026-11-11",
+        "assessedBy": "ai"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HA031d21",
+      "designation": "Prop. 2022/23:1",
+      "title": "Budgetpropositionen för 2023 - Utgiftsområde 20 Allmän miljö- och naturvård",
+      "date": "2022-11-08",
+      "url": "https://data.riksdagen.se/dokument/HA031d21.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01MJU1",
+      "designation": "Bet. 2022/23:MJU1",
+      "title": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "date": "2022-12-15",
+      "url": "https://data.riksdagen.se/dokument/HA01MJU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01MJU15",
+      "designation": "Bet. 2023/24:MJU15",
+      "title": "Regeringens klimathandlingsplan – hela vägen till nettonoll",
+      "date": "2024-05-06",
+      "url": "https://data.riksdagen.se/dokument/HB01MJU15.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

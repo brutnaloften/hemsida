@@ -20,10 +20,54 @@
   "committee": "SfU",
   "keywords": ["felaktiga utbetalningar", "kartläggning", "kommuner", "regioner", "välfärdsbrott"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 11 maj 2023. En särskild utredare fick i uppdrag att kartlägga omfattningen av felaktiga utbetalningar från kommuner och regioner, till exempel till privatpersoner, privata utförare och som föreningsbidrag. En statlig utredning lämnade den 20 februari 2025 ett betänkande om samma ämne. Kartläggningen gjordes genom en enkät till alla kommuner och regioner.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i maj 2023 en utredare i uppdrag att kartlägga felaktiga utbetalningar från kommuner och regioner. I februari 2025 redovisade utredningen en enkät till alla kommuner och regioner om bland annat välfärdsutbetalningar, skolpeng och föreningsbidrag. I juli 2026 kom ett nytt direktiv om behovet av att behandla personuppgifter, vilket bara delvis rör löftet.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB163",
+      "designation": "Dir. 2023:63",
+      "title": "Kommunal anslutning till Utbetalningsmyndighetens verksamhet",
+      "date": "2023-05-11",
+      "url": "https://data.riksdagen.se/dokument/HBB163.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB320",
+      "designation": "SOU 2025:20",
+      "title": "Kommunal anslutning till Utbetalningsmyndighetens verksamhet",
+      "date": "2025-02-20",
+      "url": "https://data.riksdagen.se/dokument/HDB320.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HEB170",
+      "designation": "Dir. 2026:70",
+      "title": "Förbättrade möjligheter att behandla personuppgifter för att motverka felaktiga utbetalningar och missbruk av myndigheters processer",
+      "date": "2026-07-09",
+      "url": "https://data.riksdagen.se/dokument/HEB170.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

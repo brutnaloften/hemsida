@@ -17,10 +17,18 @@
   "committee": "SkU",
   "keywords": ["skatt på låga löner", "jobbskatteavdrag", "1 000 kronor", "inkomstskatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "reasoning": "Överenskommelsen har lägre skatt för låg- och medelinkomsttagare under mandatperioden men anger inget belopp på 1 000 kronor i månaden. Betänkandet gäller budgetens ramar och beskriver ingen skattesänkning med det beloppet för de lägsta lönerna. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Överenskommelsen har lägre skatt för låg- och medelinkomsttagare under mandatperioden men anger inget belopp på 1 000 kronor i månaden. Betänkandet gäller budgetens ramar och beskriver ingen skattesänkning med det beloppet för de lägsta lönerna. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2022-08-08"
+      }
+    ],
+    "assessedBy": "ai"
   },
   "evidence": [
     {
@@ -33,6 +41,16 @@
       ],
       "outcome": "weakened",
       "note": "Avtalet har lägre skatt för låg- och medelinkomsttagare under mandatperioden, men anger inget belopp på 1 000 kronor i månaden."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01FiU1",
+      "designation": "Bet. 2024/25:FiU1",
+      "title": "Statens budget 2025 – Rambeslutet",
+      "date": "2024-11-22",
+      "url": "https://data.riksdagen.se/dokument/HC01FiU1.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

@@ -1,0 +1,79 @@
+{
+  "id": "tido-bevistalan-under-15",
+  "term": "2022-2026",
+  "title": "Använd bevistalan mot barn under 15 år i fler fall",
+  "description": "Bevistalan mot barn under 15 år ska användas i fler fall.",
+  "source": {
+    "id": "tidoavtalet",
+    "page": 28,
+    "quote": "Bevistalan mot barn under 15 år ska användas i fler fall."
+  },
+  "parties": ["M", "KD", "L", "SD"],
+  "roles": {
+    "M": "government",
+    "KD": "government",
+    "L": "government",
+    "SD": "support"
+  },
+  "type": "legislative",
+  "area": "Kriminalpolitik",
+  "committee": "JuU",
+  "keywords": [
+    "ungdomskriminalitetsnämnder",
+    "bevistalan",
+    "barn under 15 år",
+    "dansk modell",
+    "gängmiljöer"
+  ],
+  "verdict": {
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2023 fram ett förslag om att bevistalan mot barn under 15 år ska kunna användas i fler fall. Riksdagen beslutade i maj 2023 i enlighet med förslaget. Lagen som genomför löftet trädde i kraft den 1 juli 2023 och innebär att bevistalan mot barn under 15 år kan användas i fler fall.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2023 fram ett förslag om att bevistalan mot barn under 15 år ska kunna användas i fler fall. Riksdagen beslutade i maj 2023 i frågan, och en ändring i lagen om särskilda bestämmelser för unga lagöverträdare trädde i kraft 1 juli 2023. Lagen verkar täcka löftet, men det är obekräftat.",
+        "date": "2026-11-11"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HA0378",
+      "designation": "Prop. 2022/23:78",
+      "title": "Förbättrade åtgärder när barn misstänks för brott",
+      "date": "2023-03-14",
+      "url": "https://data.riksdagen.se/dokument/HA0378.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU21",
+      "designation": "Bet. 2022/23:JuU21",
+      "title": "Förbättrade åtgärder när barn misstänks för brott",
+      "date": "2023-05-11",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU21.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-312",
+      "designation": "SFS 2023:312",
+      "title": "Lag (2023:312) om ändring i lagen (1964:167) med särskilda bestämmelser om unga lagöverträdare",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023312.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
+}

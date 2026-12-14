@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["vistelseförbud", "kontaktförbud", "dömda", "utsatta områden", "kriminella"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2023 fram ett förslag om preventiva vistelseförbud, alltså förbud mot att vistas i bestämda områden för personer som främjar brottslighet. Riksdagen fattade beslut om förslaget i januari 2024. Båda stegen gäller löftet om att pröva vistelseförbud som ett sätt att motverka kriminalitet i utsatta områden.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,41 @@
       "promises": ["tido-vistelseforbud"],
       "outcome": "included",
       "note": "Avtalet inför vistelseförbud enligt dansk modell, bl.a. för gängrelaterade och hedersrelaterade brott, i stället för att bara pröva det."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB0357",
+      "designation": "Prop. 2023/24:57",
+      "title": "Preventiva vistelseförbud",
+      "date": "2023-12-21",
+      "url": "https://data.riksdagen.se/dokument/HB0357.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01JuU12",
+      "designation": "Bet. 2023/24:JuU12",
+      "title": "Preventiva vistelseförbud",
+      "date": "2024-01-23",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU12.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "83367492-f8f8-419d-89f0-ff08fd6957f5"
+      }
     }
   ]
 }

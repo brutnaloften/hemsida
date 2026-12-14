@@ -20,10 +20,84 @@
   "committee": "JuU",
   "keywords": ["osjälvständiga brottsformer", "medhjälp", "anstiftan", "stämpling", "förberedelse"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte en utredning i juni 2023, och den föreslog i september 2024 ändringar i reglerna om de osjälvständiga brottsformerna. I november 2025 kom en proposition om utvidgat straffansvar för försök, förberedelse och stämpling, och riksdagen beslutade i februari 2026. Två ändringar i brottsbalken trädde i kraft 1 april och 1 juli 2026 och täcker en del av löftet: försök, förberedelse och stämpling.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att se över och modernisera reglerna om bland annat försök, medhjälp och anstiftan. Utredningen lade i september 2024 fram förslag. I november 2025 kom en proposition om utvidgat straffansvar för försök, förberedelse och stämpling, och riksdagen beslutade om den i februari 2026. Det täcker en del av löftet; medhjälp, anstiftan och underlåtenhet att avslöja brott nämns inte i dem.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB185",
+      "designation": "Dir. 2023:85",
+      "title": "En översyn av de osjälvständiga brottsformerna",
+      "date": "2023-06-15",
+      "url": "https://data.riksdagen.se/dokument/HBB185.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB355",
+      "designation": "SOU 2024:55",
+      "title": "En översyn av 23 kap. brottsbalken",
+      "date": "2024-09-24",
+      "url": "https://data.riksdagen.se/dokument/HCB355.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0349",
+      "designation": "Prop. 2025/26:49",
+      "title": "Ett utvidgat straffansvar för försök, förberedelse och stämpling till brott",
+      "date": "2025-11-18",
+      "url": "https://data.riksdagen.se/dokument/HD0349.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU19",
+      "designation": "Bet. 2025/26:JuU19",
+      "title": "Ett utvidgat straffansvar för försök, förberedelse och stämpling till brott",
+      "date": "2026-02-20",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU19.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-93",
+      "designation": "SFS 2026:93",
+      "title": "Lag (2026:93) om ändring i brottsbalken",
+      "date": "2026-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/202693.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte ändringar av förberedelse, stämpling, medhjälp, anstiftan eller underlåtenhet att avslöja och förhindra brott."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-94",
+      "designation": "SFS 2026:94",
+      "title": "Lag (2026:94) om ändring i brottsbalken",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/202694.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte medhjälp, anstiftan eller underlåtenhet att avslöja och förhindra brott, och försöksansvaret ändras i en annan lag."
+    }
+  ]
 }

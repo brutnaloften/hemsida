@@ -17,10 +17,38 @@
   "committee": "MJU",
   "keywords": ["miljöbalken", "tillståndsprocess", "miljöprövning", "gröna investeringar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att förkorta och förenkla tillståndsprocesserna enligt miljöbalken. Uppdraget gäller snabbare tillstånd och ändringar i miljöbalken, och är en del av löftet.",
+    "date": "2026-11-23",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB178",
+      "designation": "Dir. 2023:78",
+      "title": "Förenklade och förkortade tillståndsprocesser enligt miljöbalken",
+      "date": "2023-06-08",
+      "url": "https://data.riksdagen.se/dokument/HBB178.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01NU15",
+      "designation": "Bet. 2023/24:NU15",
+      "title": "En tydligare process för tillståndsprövning av elnät",
+      "date": "2024-05-16",
+      "url": "https://data.riksdagen.se/dokument/HB01NU15.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

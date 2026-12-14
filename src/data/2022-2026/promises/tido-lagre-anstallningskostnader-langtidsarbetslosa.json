@@ -15,15 +15,23 @@
     "L": "government",
     "SD": "support"
   },
-  "type": "budget",
+  "type": "legislative",
   "area": "Arbetsmarknad",
   "committee": "AU",
   "keywords": ["långtidsarbetslösa", "anställningsstöd", "lönesubvention", "anställningskostnader"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller lägre anställningskostnader för arbetsgivare som anställer långtidsarbetslösa.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": []
 }

@@ -17,17 +17,25 @@
   "committee": "SoU",
   "keywords": ["barn", "kriminella klaner", "omhändertagande", "LVU"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller fler omhändertaganden av barn som växer upp i kriminella klaner. Tidöavtalet tar upp att LVU ska användas oftare och att utökade möjligheter att omhänderta barn nära organiserad brottslighet ska utredas.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller fler omhändertaganden av barn som växer upp i kriminella klaner. Barn registreras inte efter klantillhörighet, så ingen statistik kan visa utvecklingen för gruppen. Löftet kan inte avgöras.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
       "kind": "agreement",
       "source": "tidoavtalet",
       "date": "2022-10-14",
-      "promises": ["tido-lvu-oftare-och-aklagare-omhandertagande"],
+      "promises": ["tido-lvu-anvands-oftare", "tido-utred-lvu-utokade-omhandertaganden"],
       "outcome": "included",
       "note": null
     }

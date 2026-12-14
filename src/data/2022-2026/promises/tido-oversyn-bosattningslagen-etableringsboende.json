@@ -26,10 +26,89 @@
     "kommunmottagande"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "En utredning föreslog i april 2025 en ny lag, och regeringen lade i mars 2026 fram en proposition om bosättning. Riksdagen beslutade i juni 2026 om en ny lag om bosättning för vissa nyanlända, som träder i kraft 1 januari 2027. Lagen behåller kommunernas skyldighet att ta emot anvisade och ersätter inte anvisningssystemet med en annan modell.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2024 en utredning i uppdrag att ersätta bosättningslagen med ett system med större kommunalt inflytande. Utredningen föreslog i april 2025 en ny lag med bostadssituation som fördelningsfaktor och etableringsboende i 36 månader. Regeringen lade fram en proposition i mars 2026 och riksdagen beslutade i juni 2026. Lagen träder i kraft 1 januari 2027 och täcker en del av löftet.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HCB122",
+      "designation": "Dir. 2024:22",
+      "title": "Ett nytt system för bosättning för vissa nyanlända",
+      "date": "2024-02-15",
+      "url": "https://data.riksdagen.se/dokument/HCB122.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB335",
+      "designation": "SOU 2025:35",
+      "title": "Etableringsboendelagen",
+      "date": "2025-04-02",
+      "url": "https://data.riksdagen.se/dokument/HDB335.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03215",
+      "designation": "Prop. 2025/26:215",
+      "title": "Tidsbegränsat boende för vissa nyanlända invandrare – en ny lag om bosättning",
+      "date": "2026-03-31",
+      "url": "https://data.riksdagen.se/dokument/HD03215.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01AU14",
+      "designation": "Bet. 2025/26:AU14",
+      "title": "Tidsbegränsat boende för vissa nyanlända invandrare – en ny lag om bosättning",
+      "date": "2026-06-04",
+      "url": "https://data.riksdagen.se/dokument/HD01AU14.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "no",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "abstain",
+        "L": "yes",
+        "KD": "yes",
+        "V": "abstain"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "062e0cab-d202-4fc9-b97f-3c25b1ed16ec"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1326",
+      "designation": "SFS 2026:1326",
+      "title": "Lag (2026:1326) om bosättning för vissa nyanlända invandrare",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261326.html",
+      "relevance": "partial",
+      "note": "Lagen avskaffar inte anvisningssystemet utan behåller kommunernas skyldighet att ta emot anvisade; ingen ersättning av lagen med en helt annan modell, och en nationell modell för etableringsboende framgår inte fullt ut."
+    }
+  ]
 }

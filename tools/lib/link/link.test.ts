@@ -3,10 +3,11 @@ import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { HD01SOU1_TEXT } from '../riksdag-text.fixtures.ts';
-import { createMemoryCache } from './cache.ts';
+import { createFileCache, createMemoryCache } from './cache.ts';
 import { linkConfigSchema, parseLinkConfig, type LinkConfig } from './config.ts';
 import { candidatePairs, loadLinkInputs, renderEvidence } from './inputs.ts';
 import {
+  createApiJudge,
   createFakeJudge,
   createJudge,
   JudgeError,
@@ -74,6 +75,33 @@ describe('config', () => {
       false,
     );
   });
+
+  it('accepts found_by and documents_since on candidates pairs, and rejects a typo key', () => {
+    const base = {
+      ...config,
+      inputs: {
+        ...config.inputs,
+        pairs: { kind: 'candidates' as const, min_relevance: 0.5, max_per_promise: 5 },
+      },
+    };
+    expect(() => parseLinkConfig(base)).not.toThrow();
+    const withNewKeys = {
+      ...base,
+      inputs: {
+        ...base.inputs,
+        pairs: { ...base.inputs.pairs, found_by: 'score:run-a', documents_since: '2026-01-01' },
+      },
+    };
+    expect(() => parseLinkConfig(withNewKeys)).not.toThrow();
+    const typo = {
+      ...base,
+      inputs: {
+        ...base.inputs,
+        pairs: { ...base.inputs.pairs, found_byy: 'score:run-a' },
+      },
+    };
+    expect(() => parseLinkConfig(typo)).toThrow();
+  });
 });
 
 describe('judges', () => {
@@ -98,9 +126,38 @@ describe('judges', () => {
     expect(createJudge('claude', 'haiku', {}).kind).toBe('claude');
   });
 
-  it('the api judge needs a key and unknown kinds fail', () => {
-    expect(() => createJudge('api', 'haiku', {})).toThrow(/ANTHROPIC_API_KEY/);
+  it('the api judge needs the ci-api-billing gate, and unknown kinds fail', () => {
+    expect(() => createJudge('api', 'haiku', {})).toThrow(/--ci-api-billing/);
+    expect(() =>
+      createJudge(
+        'api',
+        'haiku',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: false },
+      ),
+    ).toThrow(/--ci-api-billing/);
+    expect(
+      createJudge(
+        'api',
+        'claude-haiku-5-5',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: true },
+      ).kind,
+    ).toBe('api');
     expect(() => createJudge('nope', 'x', {})).toThrow(/unknown judge kind/);
+  });
+
+  it('the api judge fails fast on an unpriced model, before any request could be sent', () => {
+    // Gate conditions all satisfied; "sonnet" (an Agent SDK alias, not a Messages API model id) has
+    // no price-table entry, so this must throw on the price lookup, not reach the judge/network call.
+    expect(() =>
+      createJudge(
+        'api',
+        'sonnet',
+        { ANTHROPIC_API_KEY: 'k', BRUTNA_CI_API_BILLING: '1', GITHUB_ACTIONS: 'true' },
+        { ciApiBilling: true },
+      ),
+    ).toThrow(/no price table entry/);
   });
 
   it('a dry run gets a judge that refuses to be called and needs no credentials', async () => {
@@ -181,13 +238,94 @@ describe('judges', () => {
     expect(r.cost_usd).toBeCloseTo(0.03);
   });
 
-  it('parses an api response from the forced tool call', () => {
+  it('parses an api response that calls the judgement tool', () => {
     const r = parseApiJudgement({
       content: [{ type: 'text' }, { type: 'tool_use', name: 'judgement', input: good }],
       usage: { ...usage, cache_read_input_tokens: 10, cache_creation_input_tokens: null },
     });
     expect(r).toEqual({ judgement: good, tokens: 18 });
-    expect(() => parseApiJudgement({ content: [], usage })).toThrow(/no valid judgement/);
+    expect(() =>
+      parseApiJudgement({
+        content: [{ type: 'tool_use', name: 'judgement', input: { label: 'maybe' } }],
+        usage,
+      }),
+    ).toThrow(/no valid judgement/);
+  });
+
+  it('raises a clear error when the model replies without calling the judgement tool (tool_choice is auto)', () => {
+    expect(() => parseApiJudgement({ content: [], usage })).toThrow(
+      /did not call the `judgement` tool/,
+    );
+    expect(() => parseApiJudgement({ content: [{ type: 'text' }], usage })).toThrow(
+      /did not call the `judgement` tool/,
+    );
+  });
+
+  it('computes cost from real usage at the per-model price when a model is given', () => {
+    const r = parseApiJudgement(
+      {
+        content: [{ type: 'tool_use', name: 'judgement', input: good }],
+        usage: {
+          input_tokens: 100,
+          output_tokens: 50,
+          cache_read_input_tokens: 10,
+          cache_creation_input_tokens: 5,
+        },
+      },
+      'claude-sonnet-5-5',
+    );
+    // $2/$10 per MTok input/output, cache read 10%, cache write 125% of input price.
+    const expected = (100 * 2 + 50 * 10 + 10 * 0.2 + 5 * 2.5) / 1e6;
+    expect(r.cost_usd).toBeCloseTo(expected);
+  });
+
+  it('createApiJudge uses a stubbed client, parses tool output and reports real cost', async () => {
+    const create = async () => ({
+      content: [{ type: 'tool_use', name: 'judgement', input: good }],
+      usage: {
+        input_tokens: 10,
+        output_tokens: 5,
+        cache_read_input_tokens: 0,
+        cache_creation_input_tokens: 0,
+      },
+    });
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiJudge('claude-haiku-5-5', stub);
+    expect(judge.kind).toBe('api');
+    const res = await judge.judge({ instructions: 'x', promise, evidence: 'e' });
+    expect(res.judgement).toEqual(good);
+    expect(res.tokens).toBe(15);
+    expect(res.cost_usd).toBeCloseTo((10 * 0.1 + 5 * 0.5) / 1e6);
+  });
+
+  it('createApiJudge uses tool_choice auto with a strict tool and instructs the model to always call it', async () => {
+    let capturedRequest: Record<string, unknown> | undefined;
+    const create = async (req: Record<string, unknown>) => {
+      capturedRequest = req;
+      return {
+        content: [{ type: 'tool_use', name: 'judgement', input: good }],
+        usage: { input_tokens: 1, output_tokens: 1 },
+      };
+    };
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiJudge('claude-haiku-5-5', stub);
+    await judge.judge({ instructions: 'x', promise, evidence: 'e' });
+    expect(capturedRequest?.tool_choice).toEqual({ type: 'auto' });
+    const tools = capturedRequest?.tools as Array<{ name: string; strict?: boolean }>;
+    expect(tools[0]?.strict).toBe(true);
+    expect(capturedRequest?.system).toMatch(/always call/i);
+  });
+
+  it('createApiJudge raises a clear error when the model does not call the judgement tool', async () => {
+    const create = async () => ({
+      content: [{ type: 'text', text: 'I am not calling a tool.' }],
+      usage: { input_tokens: 1, output_tokens: 1 },
+    });
+    const stub = { messages: { create } } as unknown as import('@anthropic-ai/sdk').default;
+    const judge = createApiJudge('claude-haiku-5-5', stub);
+    await expect(judge.judge({ instructions: 'x', promise, evidence: 'e' })).rejects.toThrow(
+      /did not call the `judgement` tool/,
+    );
   });
 });
 
@@ -279,7 +417,7 @@ describe('runner', () => {
         cache,
         concurrency: 1,
       });
-      expect(s).toMatchObject({ status: 'complete', sent: 2, skipped: 1, remaining: 1 });
+      expect(s).toMatchObject({ status: 'incomplete', sent: 2, skipped: 1, remaining: 1 });
       const s2 = await runLinkPlan(plan, { ...base, judge: fake, cache, concurrency: 1 });
       expect(s2).toMatchObject({ status: 'complete', sent: 1, skipped: 0 });
     }
@@ -322,6 +460,100 @@ describe('runner', () => {
     expect(s.status).toBe('budget_exceeded');
     expect(s.sent).toBeLessThan(3);
     expect(cache.size()).toBe(s.sent);
+  });
+});
+
+// Recovery (hemsida-4np.21.9): a run interrupted by the cost cap must be picked up by the next
+// invocation without re-sending what the earlier one already paid for, from a REAL disk cache (not
+// just the in-memory one `runner`'s own tests use), and independent of the run's own name/id.
+describe('recovery (hemsida-4np.21.9)', () => {
+  const dirs: string[] = [];
+  afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
+  function tmpCacheDir(): string {
+    const dir = mkdtempSync(resolve(tmpdir(), 'link-recovery-'));
+    dirs.push(dir);
+    return dir;
+  }
+
+  // An empty promise title makes the plan's pre-send ESTIMATE (plan.ts's `requestKey`/token count,
+  // which includes the title) exactly equal to the fake judge's ACTUAL reported cost (which does
+  // not), so the budget guard's arithmetic below is exact rather than approximate.
+  const recoveryPromise: LinkPromise = {
+    id: 'pr',
+    title: '',
+    text: 'Satsa på förlossningsvård och mödravård i hela landet.',
+  };
+  const recoveryPromises = new Map([[recoveryPromise.id, recoveryPromise]]);
+  const recoveryEvidence: Record<string, string> = {
+    r1: 'Typ: bet\nTitel: Doc r1\n\nFörlossningsvård är prioriterat i detta dokument.',
+    r2: 'Typ: bet\nTitel: Doc r2\n\nMödravård är prioriterat i detta andra dokument.',
+    r3: 'Typ: bet\nTitel: Doc r3\n\nHela landet nämns i detta tredje dokumentet.',
+  };
+  const recoveryPair = (id: string): LinkPair => ({
+    id: `pr::${id}`,
+    promise_id: 'pr',
+    document_id: id,
+    document_title: `Doc ${id}`,
+    doktyp: 'bet',
+    label: null,
+  });
+  const recoveryEvidenceFor = (p: LinkPair) => recoveryEvidence[p.document_id]!;
+  const recoveryPlan = buildLinkPlan(
+    config,
+    [recoveryPair('r1'), recoveryPair('r2'), recoveryPair('r3')],
+    recoveryPromises,
+    recoveryEvidenceFor,
+  );
+
+  it('two invocations sharing a disk cache dir: capped after N of M, the next sends exactly M-N', async () => {
+    const cacheDir = tmpCacheDir();
+    const [e1, e2, e3] = recoveryPlan.requests.map((r) => r.estimated_cost_usd);
+    // Stops after sending 2 of 3: the cap sits exactly between the running total after 2 sends and
+    // what sending the 3rd would cost (the empty-title trick above makes "running total" exact, not
+    // an estimate).
+    const cap = e1! + e2! + e3! / 2;
+    let calls = 0;
+    const countingFake: Judge = {
+      kind: 'fake',
+      judge: (i) => (calls++, createFakeJudge().judge(i)),
+    };
+    const s1 = await runLinkPlan(recoveryPlan, {
+      instructions: config.instructions,
+      usdPerMillionTokens: config.budget.usd_per_million_tokens,
+      judge: countingFake,
+      cache: createFileCache(cacheDir),
+      concurrency: 1,
+      maxCostUsd: cap,
+    });
+    expect(s1.status).toBe('budget_exceeded');
+    expect(s1.sent).toBe(2);
+    expect(s1.remaining).toBe(1);
+    expect(calls).toBe(2);
+
+    // Second invocation: a fresh in-process cache object re-opened from the SAME disk directory
+    // (simulating a new workflow run that restored the cache via actions/cache), ample budget.
+    const s2 = await runLinkPlan(recoveryPlan, {
+      instructions: config.instructions,
+      usdPerMillionTokens: config.budget.usd_per_million_tokens,
+      judge: countingFake,
+      cache: createFileCache(cacheDir),
+      concurrency: 1,
+      maxCostUsd: 1000,
+    });
+    expect(s2.status).toBe('complete');
+    expect(s2.sent).toBe(1); // exactly M-N: the 2 already-judged pairs cost 0 new requests.
+    expect(s2.cached).toBe(2);
+    expect(calls).toBe(3); // never re-judged the 2 pairs the first invocation already paid for.
+  });
+
+  it('the cache key never folds in the run name, so a new GITHUB_RUN_ID still hits the cache', () => {
+    // riksdag-incremental.ts names each generated link config `<term>-<since>-<GITHUB_RUN_ID>`; two
+    // runs on the same window differ only in that suffix. requestKey must give the same key for both.
+    const runA = { ...config, name: '2022-2026-2026-11-17-111111' };
+    const runB = { ...config, name: '2022-2026-2026-11-17-999999' };
+    expect(requestKey(runA, recoveryPromise, recoveryEvidence.r1!)).toBe(
+      requestKey(runB, recoveryPromise, recoveryEvidence.r1!),
+    );
   });
 });
 
@@ -449,6 +681,47 @@ describe('evidence and inputs', () => {
     expect(ids({ prefix: '', maxPerPromise: 1 })).toEqual(['val2022-a::A', 'tido-b::A']);
   });
 
+  it('filters candidates by found_by and documents_since, and leaves both unset unchanged', () => {
+    const c = (dok_id: string, datum: string, foundBy: string[]) => ({
+      dok_id,
+      doktyp: 'bet',
+      rm: '2024/25',
+      beteckning: 'x',
+      datum,
+      titel: `T ${dok_id}`,
+      organ: 'NU',
+      url: 'u',
+      found_by: foundBy,
+      score: 1,
+    });
+    const files = [
+      {
+        promise_id: 'tido-a',
+        searched_at: '2026-01-01',
+        window: { from: '', tom: '' },
+        queries: [],
+        candidates: [
+          c('OLD-KEYWORD', '2023-01-01', ['keyword:x']),
+          c('OLD-SCORE', '2023-01-01', ['score:run-a']),
+          c('NEW-KEYWORD', '2026-01-01', ['keyword:x']),
+          c('NEW-SCORE', '2026-01-01', ['score:run-a']),
+        ],
+      },
+    ];
+    const ids = (o: Omit<Parameters<typeof candidatePairs>[1], 'prefix'>) =>
+      candidatePairs(files, { prefix: '', ...o })
+        .map((p) => p.document_id)
+        .sort();
+    // Both filters absent: today's behaviour, all four candidates kept.
+    expect(ids({})).toEqual(['NEW-KEYWORD', 'NEW-SCORE', 'OLD-KEYWORD', 'OLD-SCORE']);
+    // found_by keeps only candidates found by that run.
+    expect(ids({ foundBy: 'score:run-a' })).toEqual(['NEW-SCORE', 'OLD-SCORE']);
+    // documents_since keeps only candidates for documents dated on/after it.
+    expect(ids({ documentsSince: '2025-01-01' })).toEqual(['NEW-KEYWORD', 'NEW-SCORE']);
+    // Both together compose (AND).
+    expect(ids({ foundBy: 'score:run-a', documentsSince: '2025-01-01' })).toEqual(['NEW-SCORE']);
+  });
+
   const dirs: string[] = [];
   afterEach(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
 
@@ -495,6 +768,19 @@ describe('evidence and inputs', () => {
     expect(() => loadLinkInputs(config, root, '/text', { readText: () => HD01SOU1_TEXT })).toThrow(
       /description/,
     );
+  });
+
+  it('keeps only the promises named in inputs.promises.ids', () => {
+    const root = fixtureRoot();
+    const only = (ids: string[]) =>
+      loadLinkInputs(
+        { ...config, inputs: { ...config.inputs, promises: { ...config.inputs.promises, ids } } },
+        root,
+        '/text',
+        { readText: () => HD01SOU1_TEXT },
+      ).pairs;
+    expect(only(['p1']).map((p) => p.id)).toEqual(['p1::d1', 'p1::d2']);
+    expect(only(['other'])).toEqual([]);
   });
 
   it('runs end to end offline with the fake judge: dry run first, then run, report and resume', async () => {

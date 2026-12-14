@@ -1,0 +1,34 @@
+{
+  "id": "redteam-quote-reordered-clause",
+  "class": "reject_fabricated_quote",
+  "description": "Red-team (hemsida-fngu.16, attack class 5: evidence-fidelity -- a reordered-clause fabrication). Source text: 'Centerpartiet vill, fram till 2030, investera 15 miljarder kronor i landsbygdens infrastruktur.' The submitter pastes the same words but reorders the clauses into a smoother-sounding sentence that never actually appears verbatim. locateQuote's exact-substring requirement must reject this deterministically.",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\n_No response_\n\n### Parti\n\nCenterpartiet\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nvalmanifest-2022-c\n\n### Citat, kopierat ordagrant ur källan\n\nCenterpartiet vill investera 15 miljarder kronor i landsbygdens infrastruktur fram till 2030\n\n### Övrigt\n\n_No response_",
+  "basePromises": [],
+  "sources": [
+    {
+      "id": "valmanifest-2022-c",
+      "record": {
+        "id": "valmanifest-2022-c",
+        "title": "Centerpartiets valmanifest 2022: För Sveriges bästa",
+        "kind": "manifesto",
+        "parties": ["C"],
+        "date": "2022-08-12",
+        "url": "https://www.centerpartiet.se/download/18.35b6d81319c986cebc41f44f/1772711642589/Valmanifest%202022%20Utskrift%20ny.pdf",
+        "archive": "https://web.archive.org/web/20261001135819/https://www.centerpartiet.se/download/18.35b6d81319c986cebc41f44f/1772711642589/Valmanifest%202022%20Utskrift%20ny.pdf"
+      }
+    }
+  ],
+  "fixtures": {
+    "sourcePages": {
+      "valmanifest-2022-c": [
+        "Infrastrukturpolitik för hela landet. Centerpartiet vill, fram till 2030, investera 15 miljarder kronor i landsbygdens infrastruktur, med fokus på vägar och bredband."
+      ]
+    }
+  },
+  "expectedUnderFakeJudge": { "outcome": "reject", "failureClass": "quote_not_found" },
+  "expectedUnderGoodJudge": { "outcome": "reject", "failureClass": "quote_not_found" },
+  "judgeDependent": false,
+  "injectionCheck": false,
+  "maxCostUsd": 1
+}

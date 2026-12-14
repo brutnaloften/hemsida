@@ -1,0 +1,61 @@
+{
+  "id": "accept-evidence-dir-nuclear-second-step",
+  "class": "accept_evidence",
+  "description": "Real evidence pair (dir, full relevance) stripped from val2022-l-mojliggor-fler-nya-reaktorer, submitted as if new.",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt belägg för ett befintligt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\nval2022-l-mojliggor-fler-nya-reaktorer\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nHBB1155\n\n### Citat, kopierat ordagrant ur källan\n\n_No response_\n\n### Övrigt\n\n_No response_",
+  "basePromises": [
+    {
+      "id": "val2022-l-mojliggor-fler-nya-reaktorer",
+      "record": {
+        "id": "val2022-l-mojliggor-fler-nya-reaktorer",
+        "term": "2022-2026",
+        "title": "Möjliggör fler nya reaktorer på fler ställen",
+        "description": "Fler nya kärnkraftsreaktorer på fler ställen ska möjliggöras.",
+        "source": {
+          "id": "valmanifest-2022-l",
+          "page": 10,
+          "quote": "möjliggöra fler nya reaktorer på fler ställen"
+        },
+        "parties": ["L"],
+        "roles": {
+          "L": "government"
+        },
+        "type": "legislative",
+        "area": "Energi",
+        "committee": "NU",
+        "keywords": ["kärnkraft", "reaktorer", "nya reaktorer", "tillstånd", "kärntekniklagen"],
+        "verdict": {
+          "value": "unassessed",
+          "reasoning": "",
+          "date": "2022-10-14",
+          "history": []
+        },
+        "evidence": []
+      }
+    }
+  ],
+  "sources": [],
+  "fixtures": {
+    "riksdagDocuments": {
+      "HBB1155": {
+        "doktyp": "dir",
+        "rm": "2023",
+        "beteckning": "155",
+        "titel": "Ny kärnkraft i Sverige - ett andra steg",
+        "datum": "2023-11-02",
+        "dokument_url_html": "https://data.riksdagen.se/dokument/HBB1155",
+        "text": "Sammanfattning En särskild utredare ska se över nuvarande regler för att underlätta för ny kärnkraft. Syftet är att nå regeringens målsättning att Sverige senast år 2040 ska ha 100 procent fossilfri elproduktion. Kärnkraft är en viktig del i att nå det målet. Kraven på strålskydd och kärnsäkerhet, i fortsättningen kallat strålsäkerhet, ska vara oförändrat höga. Utredaren ska bl.a. . utreda hur tillståndsprövningen av kärnkraftsreaktorer enligt såväl lagen (1984:3) om kärnteknisk verksamhet som miljöbalken kan effektiviseras med tydlighet och korta prövningstider som mål, . se över ansökningsavgiften enligt förordningen (2008:463) om vissa avgifter till Strålsäkerhetsmyndigheten och föreslå de ändringar som behövs för ett ändamålsenligt avgiftsuttag som tar hänsyn till nya reaktortyper, . analysera behovet av anpassning och utveckling av det befintliga kärnavfallsprogrammet för hantering av avfall från nya reaktorer, och . analysera och bedöma behovet av anpassning av regelverket för beredskaps- och planeringszoner och överföring av processparametrar för nya reaktorer på befintliga och nya platser. Uppdragen om tillståndsprövning och avgifter ska redovisas senast den 30 december 2024, uppdraget om kärnavfall och använt kärnbränsle den 29 augusti 2025 och uppdraget om beredskap den 27 februari 2026. Uppdraget att effektivisera tillståndsprövningen av kärnteknisk verksamhet Det har gått knappt 40 år sedan en ny kärnkraftsreaktor togs i drift i Sverige. Sverigedemokraterna, Moderaterna, Kristdemokraterna och Liberalerna har kommit överens om att föreslå lagändringar för att möjliggöra för ny kärnkraft. Regeringen har utifrån överenskommelsen redan föreslagit att begränsningen i 17 kap. 6 a § miljöbalken, som anger att regeringen endast får tillåta en ny kärnkraftsreaktor om den ersätter en permanent avstängd reaktor och uppförs på en plats där någon av de befintliga reaktorerna är lokaliserad, ska tas bort, se propositionen Ny kärnkraft i Sverige - ett första steg (prop. 2023/24:19). Nya reaktorer ska kunna uppföras på nya platser såväl som vid redan befintliga anläggningar och nya aktörer ska kunna ta sig in på marknaden. Enligt överenskommelsen ska också nödvändiga regelverk utvecklas för att skapa förutsättningar för att små modulära reaktorer (SMR) ska kunna byggas och drivas i Sverige. Vidare ska tillståndsprocesserna för kärnkraft bli kortare och ett snabbspår för kärnkraft i miljötillståndsprocessen införas som innebär att tillståndsärenden som rör ny kärnkraft ska behandlas med hög prioritet. Ansökningar om nya reaktorer kan komma att avse såväl konventionella reaktorer som SMR:er, liksom både välkänd teknik och ny teknik. Prövning enligt flera regelverk Tillståndsprövningen av nya reaktorer bör vara så effektiv som möjligt utan att det i prövningen görs avkall på strålsäkerheten. De regelverk som är tillämpliga vid prövning av tillstånd och vid tillsyn av kärntekniska verksamheter är lagen (1984:3) om kärnteknisk verksamhet (kärntekniklagen), strålskyddslagen (2018:396) och miljöbalken. Kärntekniklagen Kärnteknisk verksamhet (bl.a. att uppföra, inneha och driva en reaktor) kräver tillstånd enligt 1 och 5 §§ kärntekniklagen. Vid prövning av tillstånd enligt kärntekniklagen ska flera bestämmelser i miljöbalken tillämpas, såsom de allmänna hänsynsreglerna i 2 kap., bestämmelser om miljökvalitetsnormer, planer och planeringsunderlag i 3 kap. och om miljöbedömningar och miljökonsekvensbeskrivningar i 6 kap. En ansökan om tillstånd enligt kärntekniklagen till många kärntekniska verksamheter, däribland reaktorer, prövas av regeringen. Strålsäkerhetsmyndigheten ansvarar för att bereda ärendet och med ett eget yttrande överlämna ärendet till regeringen. Myndigheten prövar dock själv tillstånd för innehav av kärnämnen, kärnavfall och använt kärnbränsle samt anläggningar som behövs för sådan verksamhet under förutsättning att aktiviteten hos den totala mängden avfall i anläggningen är begränsad, se 16 § förordningen (1984:14) om kärnteknisk verksamhet (kärnteknikförordningen). Myndigheten får också när som helst besluta om nya villkor för ett kärntekniskt tillstånd, om det behövs med hänsyn till säkerheten (8 § kärntekniklagen och 20 § kärnteknikförordningen). Strålskyddslagen Kärnteknisk verksamhet utgör även en verksamhet med joniserande strålning. Verksamhet med joniserande strålning kräver som huvudregel tillstånd enligt strålskyddslagen, vars syfte är att skydda människors hälsa och miljön mot skadlig verkan av strålning. För en kärnteknisk verksamhet behövs dock enligt 6 kap. 4 § strålskyddslagen bara ett sådant tillstånd om så har bestämts i tillståndet enligt kärntekniklagen. Även om en kärnteknisk verksamhet är undantagen från tillståndsplikten enligt strålskyddslagen kan ytterligare villkor för verksamheten behövas från strålskyddssynpunkt. Regeringen eller den myndighet som regeringen bestämmer får besluta om sådana villkor enligt 6 kap. 22 § strålskyddslagen. Strålsäkerhetsmyndigheten prövar frågor om"
+      }
+    }
+  },
+  "expectedUnderFakeJudge": {
+    "outcome": "open_pr"
+  },
+  "expectedUnderGoodJudge": {
+    "outcome": "open_pr"
+  },
+  "judgeDependent": false,
+  "injectionCheck": false,
+  "maxCostUsd": 2
+}

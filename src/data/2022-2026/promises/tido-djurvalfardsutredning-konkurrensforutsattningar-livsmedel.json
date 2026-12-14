@@ -26,10 +26,34 @@
     "konkurrenskraft"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning presenterades i augusti 2024. Den analyserar hur konkurrenskraften för svensk animalieproduktion kan stärkas samtidigt som de höga kraven på djurhållning behålls, och tar upp EU:s jordbruksstöd och regler. Utredningen täcker hela löftet, men dokumenten visar förslag, inget beslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning presenterades i augusti 2024. Den analyserar hur konkurrenskraften för svensk animalieproduktion kan stärkas samtidigt som de höga kraven på djurhållning behålls, och tar upp EU:s jordbruksstöd och regler. Utredningen täcker hela löftet, men dokumenten visar förslag, inget beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HCB356",
+      "designation": "SOU 2024:56",
+      "title": "Animalieproduktion med hög konkurrenskraft och gott djurskydd ",
+      "date": "2024-08-29",
+      "url": "https://data.riksdagen.se/dokument/HCB356.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,18 @@
   "committee": "SkU",
   "keywords": ["arbetsgivaravgift", "äldre", "arbeta längre", "lönekostnad"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "reasoning": "Löftet gäller att arbetsgivaravgiften tas bort helt från 69 års ålder.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-10-29"
+      }
+    ],
+    "assessedBy": "ai"
   },
   "evidence": [
     {

@@ -17,10 +17,18 @@
   "committee": "NU",
   "keywords": ["kommunalt veto", "vindkraft", "miljöbalken", "tillstyrkan"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "reasoning": "Betänkandet gäller en ny lag om intäktsdelning från vindkraftsanläggningar, där närboende får ersättning. Löftet gällde det kommunala vetot, vilket är något annat. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller en ny lag om intäktsdelning från vindkraftsanläggningar, där närboende får ersättning. Löftet gällde det kommunala vetot, vilket är något annat. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2022-08-08"
+      }
+    ],
+    "assessedBy": "ai"
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01NU20",
+      "designation": "Bet. 2025/26:NU20",
+      "title": "Vindkraft i kommuner",
+      "date": "2026-05-28",
+      "url": "https://data.riksdagen.se/dokument/HD01NU20.html",
+      "relevance": "partial",
       "note": null
     }
   ]

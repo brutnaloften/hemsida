@@ -12,15 +12,23 @@
   "roles": {
     "SD": "support"
   },
-  "type": "other_action",
+  "type": "inquiry",
   "area": "Omsorg och socialtjänst",
   "committee": "SoU",
   "keywords": ["assistansersättning", "schablonbelopp", "LSS"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller en ny beräkningsmodell för schablonbeloppet för assistansersättningen. Ett direktiv från maj 2026 gäller i stället hur rätten till personlig assistans bedöms, ett annat ämne än beräkningen av schablonbeloppet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller en ny beräkningsmodell för schablonbeloppet för assistansersättningen. Ett direktiv från maj 2026 gäller i stället hur rätten till personlig assistans bedöms, ett annat ämne än beräkningen av schablonbeloppet. Löftet kan därför inte bedömas.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SoU13",
+      "designation": "Bet. 2023/24:SoU13",
+      "title": "Stöd till personer med funktionsnedsättning",
+      "date": "2024-06-05",
+      "url": "https://data.riksdagen.se/dokument/HB01SoU13.html",
+      "relevance": "partial",
       "note": null
     }
   ]

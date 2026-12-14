@@ -12,15 +12,23 @@
   "roles": {
     "SD": "support"
   },
-  "type": "other_action",
+  "type": "outcome",
   "area": "Arbetsmarknad",
   "committee": "AU",
   "keywords": ["arbetsmarknadsutbildning", "omställning", "efterfrågade utbildningar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att utbildningen anpassas efter de behov som finns på arbetsmarknaden. Löftets mål är öppet, och en uppföljning förutsätter ett mått på hur väl utbildningen stämmer överens med arbetsmarknadens behov.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att utbildningen anpassas efter de behov som finns på arbetsmarknaden. Löftets mål är öppet, och för att avgöra det krävs ett mått på hur väl utbildningen stämmer överens med arbetsmarknadens behov. Löftet kan inte avgöras.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {

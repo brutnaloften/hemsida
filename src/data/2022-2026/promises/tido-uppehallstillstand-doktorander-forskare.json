@@ -26,10 +26,58 @@
     "arbetskraftsinvandring"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i februari 2024 särskilda regler för forskare och doktorander, bland annat undantag från lönekravet. En promemoria i januari 2025 föreslog kortare tid till permanent uppehållstillstånd för dem. Regeringen lade i februari 2026 fram en proposition om det, och riksdagen fattade beslut i april 2026. Dokumenten täcker hela löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HCB315",
+      "designation": "SOU 2024:15",
+      "title": "Nya regler för arbetskraftsinvandring m.m.",
+      "date": "2024-02-15",
+      "url": "https://data.riksdagen.se/dokument/HCB315.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "HCB431",
+      "designation": "Ds 2024:31",
+      "title": "Bättre migrationsrättsliga regler för forskare och studenter ",
+      "date": "2025-01-01",
+      "url": "https://data.riksdagen.se/dokument/HCB431.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03146",
+      "designation": "Prop. 2025/26:146",
+      "title": "Bättre migrationsrättsliga regler för forskare och doktorander samt åtgärder för att motverka missbruk av uppehållstillstånd för studier",
+      "date": "2026-02-24",
+      "url": "https://data.riksdagen.se/dokument/HD03146.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU23",
+      "designation": "Bet. 2025/26:SfU23",
+      "title": "Bättre migrationsrättsliga regler för forskare och doktorander samt åtgärder för att motverka missbruk av uppehållstillstånd för studier",
+      "date": "2026-04-23",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU23.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

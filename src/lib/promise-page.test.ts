@@ -1,12 +1,18 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Evidence, Source } from '@/schema/promise';
 import { buildReverseIndex } from '@/lib/agreement-index';
+import { SUBMISSION_TEMPLATE } from '@/lib/repo';
 import {
   buildTimelineSteps,
   historyUrl,
   relatedFromOtherParties,
+  suggestPromiseUrl,
   suggestSourceUrl,
   voteRows,
+  voteSummary,
+  VOTE_SYMBOLS,
+  VOTE_LABELS,
 } from '@/lib/promise-page';
 
 const manifesto: Source = {
@@ -59,6 +65,19 @@ describe('buildTimelineSteps', () => {
       'promise',
       'missing:dir',
       'missing:utredning',
+      'missing:prop',
+      'missing:bet',
+      'missing:sfs',
+    ]);
+  });
+
+  it('shows a contradicting document without letting it fill its stage', () => {
+    const against = { ...doc('sou', '2025-01-01'), relevance: 'contradicts' } as Evidence;
+    expect(types([against])).toEqual([
+      'promise',
+      'missing:dir',
+      'missing:utredning',
+      'document:utredning',
       'missing:prop',
       'missing:bet',
       'missing:sfs',
@@ -123,12 +142,44 @@ describe('buildTimelineSteps', () => {
   });
 });
 
-describe('suggestSourceUrl and historyUrl', () => {
-  it('prefills an issue and encodes a long title', () => {
-    const url = new URL(suggestSourceUrl({ id: 'm-x', title: 'Ett mycket långt löfte & mer?' }));
-    expect(url.pathname).toBe('/brutnaloften/hemsida/issues/new');
-    expect(url.searchParams.get('title')).toContain('Ett mycket långt löfte & mer?');
-    expect(url.searchParams.get('body')).toContain('m-x');
+describe('suggestSourceUrl, suggestPromiseUrl and historyUrl', () => {
+  const title = 'Ett mycket långt löfte & mer?';
+  const evidence = new URL(suggestSourceUrl({ id: 'm-x', title }));
+  const promise = new URL(suggestPromiseUrl());
+
+  it('opens the submission form prefilled for evidence on the promise', () => {
+    expect(evidence.pathname).toBe('/brutnaloften/hemsida/issues/new');
+    expect(Object.fromEntries(evidence.searchParams)).toEqual({
+      template: SUBMISSION_TEMPLATE,
+      submission_type: 'Nytt belägg för ett befintligt löfte',
+      promise: 'm-x',
+      title: `Inskick: belägg för ${title}`,
+    });
+    expect(evidence.search).not.toContain(' ');
+    expect(evidence.search).toContain('%26+mer%3F');
+  });
+  it('opens the submission form prefilled for a new promise', () => {
+    expect(promise.pathname).toBe('/brutnaloften/hemsida/issues/new');
+    expect(Object.fromEntries(promise.searchParams)).toEqual({
+      template: SUBMISSION_TEMPLATE,
+      submission_type: 'Nytt löfte',
+    });
+  });
+  it('only prefills field ids and options that the issue form has', () => {
+    const yaml = readFileSync(
+      new URL(`../../.github/ISSUE_TEMPLATE/${SUBMISSION_TEMPLATE}`, import.meta.url),
+      'utf8',
+    );
+    // One block per form element, so an option is looked up in its own dropdown.
+    const blocks = yaml.split(/^  - type: /m);
+    for (const url of [evidence, promise]) {
+      for (const [key, value] of url.searchParams) {
+        if (key === 'template' || key === 'title') continue;
+        const block = blocks.find((b) => b.split('\n').includes(`    id: ${key}`));
+        expect(block, `field id ${key}`).toBeDefined();
+        if (key === 'submission_type') expect(block?.split('\n')).toContain(`        - ${value}`);
+      }
+    }
   });
   it('links the promise file history when the term is known', () => {
     expect(historyUrl('2022-2026', 'm-x')).toMatch(/src\/data\/2022-2026\/promises\/m-x\.json$/);
@@ -169,9 +220,33 @@ describe('basedOn via buildReverseIndex', () => {
 describe('voteRows', () => {
   it('lists recorded parties in party order with Swedish labels', () => {
     expect(voteRows({ V: 'no', S: 'abstain' })).toEqual([
-      { party: 'S', vote: 'abstain', label: 'Avstår' },
-      { party: 'V', vote: 'no', label: 'Nej' },
+      { party: 'S', vote: 'abstain', label: 'Avstår', role: undefined },
+      { party: 'V', vote: 'no', label: 'Nej', role: undefined },
     ]);
     expect(voteRows({})).toEqual([]);
+  });
+  it('takes roles from the term record, for every voting party', () => {
+    const term = { roles: { S: 'opposition', M: 'government', SD: 'support' } } as const;
+    expect(voteRows({ S: 'no', M: 'yes', SD: 'yes' }, term).map((r) => [r.party, r.role])).toEqual([
+      ['S', 'opposition'],
+      ['M', 'government'],
+      ['SD', 'support'],
+    ]);
+  });
+  it('gives no role while the term roles are pending', () => {
+    expect(voteRows({ S: 'no' }, { roles: {} })[0]?.role).toBeUndefined();
+  });
+});
+
+describe('voteSummary', () => {
+  it('counts parties per vote in Swedish and skips empty groups', () => {
+    expect(voteSummary({ M: 'yes', SD: 'yes', S: 'no' })).toBe('Ja: 2 partier, Nej: 1 parti');
+    expect(voteSummary({ V: 'absent' })).toBe('Frånvarande: 1 parti');
+    expect(voteSummary({})).toBe('');
+  });
+
+  it('gives every vote its own symbol and word (colour is never the only signal)', () => {
+    expect(new Set(Object.values(VOTE_SYMBOLS)).size).toBe(4);
+    expect(new Set(Object.values(VOTE_LABELS)).size).toBe(4);
   });
 });

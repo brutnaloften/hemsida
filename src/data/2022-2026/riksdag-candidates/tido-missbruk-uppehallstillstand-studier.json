@@ -12,7 +12,22 @@
     "keyword:arbetstillstånd",
     "keyword:spårbyte",
     "all-keywords",
-    "committee:SfU"
+    "committee:SfU",
+    "score:tido-corpus-claude-v1-shard-2-of-20",
+    "score:tido-corpus-claude-v1-shard-3-of-20",
+    "score:tido-corpus-claude-v1-shard-4-of-20",
+    "score:tido-corpus-claude-v1-shard-5-of-20",
+    "score:tido-corpus-claude-v1-shard-6-of-20",
+    "score:tido-corpus-claude-v1-shard-7-of-20",
+    "score:tido-corpus-claude-v1-shard-8-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-10-of-20",
+    "score:tido-corpus-claude-v1-shard-11-of-20",
+    "score:tido-corpus-claude-v1-shard-13-of-20",
+    "score:tido-corpus-claude-v1-shard-15-of-20",
+    "score:tido-corpus-claude-v1-shard-16-of-20",
+    "score:tido-corpus-claude-v1-shard-17-of-20",
+    "score:tido-corpus-claude-v1-shard-18-of-20"
   ],
   "candidates": [
     {
@@ -28,9 +43,11 @@
         "keyword:missbruk",
         "keyword:uppehållstillstånd för studier",
         "all-keywords",
-        "committee:SfU"
+        "committee:SfU",
+        "score:tido-corpus-claude-v1-shard-7-of-20"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.95
     },
     {
       "dok_id": "HD0387",
@@ -42,7 +59,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD0387.html",
       "found_by": ["keyword:arbetstillstånd", "keyword:spårbyte", "all-keywords"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.3
     },
     {
       "dok_id": "HC01SfU17",
@@ -54,7 +72,8 @@
       "organ": "SfU",
       "url": "https://data.riksdagen.se/dokument/HC01SfU17.html",
       "found_by": ["keyword:arbetstillstånd", "keyword:spårbyte", "committee:SfU"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.05
     },
     {
       "dok_id": "HB03121",
@@ -65,8 +84,14 @@
       "titel": "Riksrevisionens rapport om systemet för återkallelser av uppehållstillstånd",
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HB03121.html",
-      "found_by": ["keyword:uppehållstillstånd för studier", "keyword:spårbyte", "all-keywords"],
-      "score": 3
+      "found_by": [
+        "keyword:uppehållstillstånd för studier",
+        "keyword:spårbyte",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-15-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.9
     },
     {
       "dok_id": "HB01SfU11",
@@ -77,8 +102,14 @@
       "titel": "Arbetskraftsinvandring",
       "organ": "SfU",
       "url": "https://data.riksdagen.se/dokument/HB01SfU11.html",
-      "found_by": ["keyword:arbetstillstånd", "all-keywords", "committee:SfU"],
-      "score": 3
+      "found_by": [
+        "keyword:arbetstillstånd",
+        "all-keywords",
+        "committee:SfU",
+        "score:tido-corpus-claude-v1-shard-9-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.85
     },
     {
       "dok_id": "HD03284",
@@ -90,7 +121,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03284.html",
       "found_by": ["keyword:missbruk", "keyword:arbetstillstånd"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HD03262",
@@ -102,7 +134,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03262.html",
       "found_by": ["keyword:spårbyte", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.05
     },
     {
       "dok_id": "HD01SfU12",
@@ -114,7 +147,8 @@
       "organ": "SfU",
       "url": "https://data.riksdagen.se/dokument/HD01SfU12.html",
       "found_by": ["keyword:arbetstillstånd", "committee:SfU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.5
     },
     {
       "dok_id": "HD03146",
@@ -125,8 +159,13 @@
       "titel": "Bättre migrationsrättsliga regler för forskare och doktorander samt åtgärder för att motverka missbruk av uppehållstillstånd för studier",
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03146.html",
-      "found_by": ["keyword:missbruk", "keyword:uppehållstillstånd för studier"],
-      "score": 2
+      "found_by": [
+        "keyword:missbruk",
+        "keyword:uppehållstillstånd för studier",
+        "score:tido-corpus-claude-v1-shard-11-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.97
     },
     {
       "dok_id": "HD01SfU15",
@@ -138,7 +177,8 @@
       "organ": "SfU",
       "url": "https://data.riksdagen.se/dokument/HD01SfU15.html",
       "found_by": ["keyword:spårbyte", "committee:SfU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.05
     },
     {
       "dok_id": "HDB333",
@@ -150,7 +190,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB333.html",
       "found_by": ["keyword:uppehållstillstånd för studier", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.4
     },
     {
       "dok_id": "HC03117",
@@ -161,8 +202,13 @@
       "titel": "Riksrevisionens rapport om tredjelandsstudenter i högskolan",
       "organ": "Utbildningsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HC03117.html",
-      "found_by": ["keyword:uppehållstillstånd för studier", "all-keywords"],
-      "score": 2
+      "found_by": [
+        "keyword:uppehållstillstånd för studier",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-6-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.92
     },
     {
       "dok_id": "HC0392",
@@ -174,7 +220,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HC0392.html",
       "found_by": ["keyword:spårbyte", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.25
     },
     {
       "dok_id": "HCB315",
@@ -186,7 +233,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HCB315.html",
       "found_by": ["keyword:uppehållstillstånd för studier", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.35
     },
     {
       "dok_id": "HA01SfU13",
@@ -198,7 +246,151 @@
       "organ": "SfU",
       "url": "https://data.riksdagen.se/dokument/HA01SfU13.html",
       "found_by": ["keyword:spårbyte", "committee:SfU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.05
+    },
+    {
+      "dok_id": "HCB431",
+      "doktyp": "ds",
+      "rm": "2024",
+      "beteckning": "31",
+      "datum": "2025-01-01",
+      "titel": "Bättre migrationsrättsliga regler för forskare och studenter ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HCB431.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-2-of-20"],
+      "score": 1,
+      "relevance": 0.97
+    },
+    {
+      "dok_id": "HBB38",
+      "doktyp": "sou",
+      "rm": "2023",
+      "beteckning": "8",
+      "datum": "2023-02-21",
+      "titel": "Arbetslivskriminalitet - arbetet i Sverige, en bedömning av omfattningen, lärdomar från Danmark och Finland ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HBB38.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-2-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HC03103",
+      "doktyp": "prop",
+      "rm": "2024/25",
+      "beteckning": "103",
+      "datum": "2025-03-18",
+      "titel": "Kommittéberättelse – kommittéernas verksamhet under 2024",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HC03103.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HC01UbU19",
+      "doktyp": "bet",
+      "rm": "2024/25",
+      "beteckning": "UbU19",
+      "datum": "2025-06-09",
+      "titel": "Riksrevisionens rapport om tredjelandsstudenter i högskolan",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/HC01UbU19.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-5-of-20"],
+      "score": 1,
+      "relevance": 0.75
+    },
+    {
+      "dok_id": "HC031d9",
+      "doktyp": "prop",
+      "rm": "2024/25",
+      "beteckning": "1",
+      "datum": "2024-09-19",
+      "titel": "Budgetpropositionen för 2025 - Utgiftsområde 8 Migration",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HC031d9.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-6-of-20"],
+      "score": 1,
+      "relevance": 0.75
+    },
+    {
+      "dok_id": "HA01SfU17",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "SfU17",
+      "datum": "2023-04-27",
+      "titel": "Arbetskraftsinvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/HA01SfU17.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-7-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HA01NU9",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "NU9",
+      "datum": "2023-04-21",
+      "titel": "Genomförande av elmarknadsdirektivet när det gäller leverans av el och aggregeringstjänster",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/HA01NU9.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HDB395",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "95",
+      "datum": "2025-09-05",
+      "titel": "Skärpta villkor för anhöriginvandring",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB395.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-9-of-20"],
+      "score": 1,
+      "relevance": 0.9
+    },
+    {
+      "dok_id": "HEB170",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "70",
+      "datum": "2026-07-09",
+      "titel": "Förbättrade möjligheter att behandla personuppgifter för att motverka felaktiga utbetalningar och missbruk av myndigheters processer",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB170.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-16-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HB01SfU17",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "SfU17",
+      "datum": "2024-05-23",
+      "titel": "Riksrevisionens rapport om systemet för återkallelser av uppehållstillstånd",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/HB01SfU17.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-18-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HD01SfU16",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "SfU16",
+      "datum": "2026-04-09",
+      "titel": "Migrationsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU16.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-18-of-20"],
+      "score": 1,
+      "relevance": 0.85
     }
   ]
 }

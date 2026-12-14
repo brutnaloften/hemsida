@@ -20,10 +20,79 @@
   "committee": "SfU",
   "keywords": ["egenförsörjning", "medborgarskap", "försörjningskrav", "medborgarskapslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i januari 2025 ett krav på egenförsörjning för svenskt medborgarskap. Regeringen lade i mars 2026 fram en proposition där ett försörjningskrav införs vid ansökan om medborgarskap, och riksdagen beslutade i april 2026. Lagen som genomför löftet trädde i kraft den 6 juni 2026. Den gör försörjning till ett villkor för medborgarskap.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i januari 2025 ett krav på egenförsörjning för att få svenskt medborgarskap. Regeringen lade i mars 2026 fram en proposition med ett försörjningskrav, och riksdagen fattade beslut i april 2026. En ändring i medborgarskapslagen trädde i kraft den 6 juni 2026. Lagen verkar täcka löftet, men det är obekräftat.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HDB31",
+      "designation": "SOU 2025:1",
+      "title": "Skärpta krav för svenskt medborgarskap",
+      "date": "2025-01-14",
+      "url": "https://data.riksdagen.se/dokument/HDB31.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03175",
+      "designation": "Prop. 2025/26:175",
+      "title": "Skärpta krav för svenskt medborgarskap",
+      "date": "2026-03-12",
+      "url": "https://data.riksdagen.se/dokument/HD03175.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU28",
+      "designation": "Bet. 2025/26:SfU28",
+      "title": "Skärpta krav för svenskt medborgarskap",
+      "date": "2026-04-28",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU28.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "no",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Skärpta krav för svenskt medborgarskap",
+        "votering_id": "8028aded-ee53-4864-b693-cae43b61bb4f"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-447",
+      "designation": "SFS 2026:447",
+      "title": "Lag (2026:447) om ändring i lagen (2001:82) om svenskt medborgarskap",
+      "date": "2026-06-06",
+      "url": "https://svenskforfattningssamling.se/doc/2026447.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

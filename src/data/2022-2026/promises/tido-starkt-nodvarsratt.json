@@ -20,10 +20,44 @@
   "committee": "JuU",
   "keywords": ["nödvärn", "nödvärnsrätt", "brottsbalken", "angrepp i hemmet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 11 september 2025. Utredaren fick i uppdrag att se över nödvärnsrätten och lämna förslag till en starkare nödvärnsrätt för den som angrips i sitt hem, nära sin familj eller är underlägsen i antal eller storlek. Ett tilläggsdirektiv den 25 juni 2026 rör tidsfristen för en annan del av uppdraget.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i september 2025 en utredare i uppdrag att se över nödvärnsrätten och föreslå en starkare nödvärnsrätt för den som angrips i sitt hem, nära sin familj eller är underlägsen i antal eller storlek. I juni 2026 kom tilläggsdirektiv som gäller tiden för en annan del, vistelseförbud. Dokumenten visar utredning, inget förslag till lagändring.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HDB182",
+      "designation": "Dir. 2025:82",
+      "title": "En starkare nödvärnsrätt och ett effektivare tillträdesförbud",
+      "date": "2025-09-11",
+      "url": "https://data.riksdagen.se/dokument/HDB182.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HEB161",
+      "designation": "Dir. 2026:61",
+      "title": "Tilläggsdirektiv till Utredningen om nödvärn, tillträdesförbud och preventiva vistelseförbud (Ju 2025:18)",
+      "date": "2026-06-25",
+      "url": "https://data.riksdagen.se/dokument/HEB161.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

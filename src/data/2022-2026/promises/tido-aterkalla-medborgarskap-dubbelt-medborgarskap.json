@@ -25,10 +25,68 @@
     "oriktiga uppgifter"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i januari 2025 en grundlagsändring om återkallelse av medborgarskap för personer med dubbelt medborgarskap. Regeringen gav i maj 2025 en utredare i uppdrag att ta fram förslaget, föreslog i december 2025 en grundlagsändring och fick utredningens betänkande i mars 2026. Riksdagen antog ändringen som vilande i maj 2026. Den täcker en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HDB32",
+      "designation": "SOU 2025:2",
+      "title": "Några frågor om grundläggande fri- och rättigheter ",
+      "date": "2025-01-15",
+      "url": "https://data.riksdagen.se/dokument/HDB32.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HDB151",
+      "designation": "Dir. 2025:51",
+      "title": "Återkallelse av medborgarskap i vissa fall",
+      "date": "2025-05-22",
+      "url": "https://data.riksdagen.se/dokument/HDB151.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0378",
+      "designation": "Prop. 2025/26:78",
+      "title": "En grundlagsskyddad aborträtt samt utökade möjligheter att begränsa föreningsfriheten och rätten till medborgarskap",
+      "date": "2025-12-05",
+      "url": "https://data.riksdagen.se/dokument/HD0378.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB321",
+      "designation": "SOU 2026:21",
+      "title": "Återkallelse av svenskt medborgarskap",
+      "date": "2026-03-18",
+      "url": "https://data.riksdagen.se/dokument/HEB321.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01KU34",
+      "designation": "Bet. 2025/26:KU34",
+      "title": "En grundlagsskyddad aborträtt samt utökade möjligheter att begränsa föreningsfriheten och rätten till medborgarskap",
+      "date": "2026-05-11",
+      "url": "https://data.riksdagen.se/dokument/HD01KU34.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

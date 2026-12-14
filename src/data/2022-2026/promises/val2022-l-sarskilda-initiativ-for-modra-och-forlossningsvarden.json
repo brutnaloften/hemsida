@@ -12,15 +12,28 @@
   "roles": {
     "L": "government"
   },
-  "type": "other_action",
+  "type": "budget",
   "area": "Hälso- och sjukvård",
   "committee": "SoU",
   "keywords": ["förlossningsvård", "mödravård", "förlossning", "barnmorskor", "jämlik vård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen anför i budgeten för 2023 att det behövs satsningar på förlossningsvården, inklusive mödrahälsovården och eftervården, och att en nationell förlossningsplan ska tas fram (betänkande 2022/23:SoU1). För 2024 avsattes 1 600 mn kr till förlossningsvård och kvinnors hälsa, med motsvarande belopp för 2025 (betänkande 2024/25:SoU1); det är avsatta belopp enligt betänkandena. De ligger i anslaget 1:6 Bidrag till folkhälsa och sjukvård, en samlingspost som gick från ett utfall på 32 000 mn kr 2022 till 10 798 mn kr 2025, eftersom 2022 hade stora engångsbelopp.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      },
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen anför i budgeten för 2023 att det behövs satsningar på förlossningsvården, inklusive mödrahälsovården och eftervården, och att en nationell förlossningsplan ska tas fram (betänkande 2022/23:SoU1). För 2024 avsattes 1 600 mn kr till förlossningsvård och kvinnors hälsa, med motsvarande belopp för 2025 (betänkande 2024/25:SoU1); det är avsatta belopp enligt betänkandena. De ligger i anslaget 1:6 Bidrag till folkhälsa och sjukvård, en samlingspost som gick från ett utfall på 32 000 mn kr 2022 till 10 798 mn kr 2025, eftersom 2022 hade stora engångsbelopp.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +43,26 @@
       "promises": ["tido-nationell-forlossningsplan"],
       "outcome": "included",
       "note": "Avtalet har en nationell förlossningsplan för att stärka förlossningsvården i hela landet."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01SoU1",
+      "designation": "Bet. 2022/23:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2022-12-13",
+      "url": "https://data.riksdagen.se/dokument/HA01SoU1.html",
+      "relevance": "partial",
+      "note": "Regeringen: satsningar på förlossningsvården, en nationell förlossningsplan och barnmorsketeam före, under och efter förlossningen."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01SoU1",
+      "designation": "Bet. 2024/25:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2024-12-04",
+      "url": "https://data.riksdagen.se/dokument/HC01SoU1.html",
+      "relevance": "partial",
+      "note": "För 2024 avsattes 1 600 mn kr för förlossningsvård och kvinnors hälsa; motsvarande belopp avsätts för 2025."
     }
   ]
 }

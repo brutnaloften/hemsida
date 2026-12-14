@@ -2,12 +2,13 @@
  * Judge interface of the linker (hemsida-4np.5). A judge reads one promise and the evidence text of one
  * document and answers with a relevance label, a document stage, a confidence and a reason. Add a provider by
  * implementing `Judge` and registering it in `createJudge`. Nothing here sets a verdict: judgements are
- * proposals for human review.
+ * proposals that feed the evidence step.
  */
 import { query } from '@anthropic-ai/claude-agent-sdk';
 import type Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { evalLabelSchema, evalStageSchema } from '../../../src/schema/eval.ts';
+import { assertCiApiBilling, costUsdFromUsage, priceForModel } from '../api-billing.ts';
 import { createClient, isTransientApiError } from '../claude.ts';
 import { CLAUDE_MAX_TURNS, type ClaudeResult } from '../score/scorer.ts';
 import { confidenceSchema } from './config.ts';
@@ -152,35 +153,52 @@ export function createClaudeJudge(model: string): Judge {
   };
 }
 
-/** Pull the judgement out of a Messages API response that was forced to call the `judgement` tool. */
-export function parseApiJudgement(message: {
-  content: Array<{ type: string; name?: string; input?: unknown }>;
-  usage: {
-    input_tokens: number;
-    output_tokens: number;
-    cache_read_input_tokens?: number | null;
-    cache_creation_input_tokens?: number | null;
-  };
-}): JudgeResult {
+/**
+ * Pull the judgement out of a Messages API response. `tool_choice` is `auto` (forcing a tool call is no
+ * longer supported on current models), so the model is not guaranteed to call `judgement` — the prompt
+ * instructs it to, but a response with no matching `tool_use` block is possible and must fail clearly
+ * rather than parse `undefined` into a confusing zod error.
+ */
+export function parseApiJudgement(
+  message: {
+    content: Array<{ type: string; name?: string; input?: unknown }>;
+    usage: {
+      input_tokens: number;
+      output_tokens: number;
+      cache_read_input_tokens?: number | null;
+      cache_creation_input_tokens?: number | null;
+    };
+  },
+  model?: string,
+): JudgeResult {
   const block = message.content.find((b) => b.type === 'tool_use' && b.name === 'judgement');
-  const parsed = judgementSchema.safeParse(block?.input);
+  if (!block) {
+    throw new Error(
+      'api: the model did not call the `judgement` tool (no matching tool_use block in the response)',
+    );
+  }
+  const parsed = judgementSchema.safeParse(block.input);
   if (!parsed.success) {
     throw new Error(`api: no valid judgement in the response: ${parsed.error.message}`);
   }
   const u = message.usage;
+  const tokens =
+    u.input_tokens +
+    u.output_tokens +
+    (u.cache_read_input_tokens ?? 0) +
+    (u.cache_creation_input_tokens ?? 0);
   return {
     judgement: parsed.data,
-    tokens:
-      u.input_tokens +
-      u.output_tokens +
-      (u.cache_read_input_tokens ?? 0) +
-      (u.cache_creation_input_tokens ?? 0),
+    tokens,
+    ...(model === undefined ? {} : { cost_usd: costUsdFromUsage(model, u) }),
   };
 }
 
 /**
- * Billed Messages API (needs ANTHROPIC_API_KEY). The promise goes in its own cached block ahead of the
- * document evidence, so judging many documents against one promise reuses the prompt prefix.
+ * Billed Messages API (needs ANTHROPIC_API_KEY, gated behind `assertCiApiBilling`). The promise goes in
+ * its own cached block ahead of the document evidence, so judging many documents against one promise
+ * reuses the prompt prefix. Cost is computed from the response's real token usage at the per-model
+ * price table in `api-billing.ts`, not the link config's flat `usd_per_million_tokens`.
  */
 export function createApiJudge(model: string, client?: Anthropic): Judge {
   return {
@@ -189,15 +207,16 @@ export function createApiJudge(model: string, client?: Anthropic): Judge {
       const response = await (client ??= createClient()).messages.create({
         model,
         max_tokens: 1024,
-        system: input.instructions,
+        system: `${input.instructions}\n\nAlways call the \`judgement\` tool with your answer; never reply with plain text.`,
         tools: [
           {
             name: 'judgement',
             description: 'Record the judgement of this promise/document pair.',
             input_schema: JUDGEMENT_JSON_SCHEMA as unknown as Anthropic.Tool.InputSchema,
+            strict: true,
           },
         ],
-        tool_choice: { type: 'tool', name: 'judgement' },
+        tool_choice: { type: 'auto' },
         messages: [
           {
             role: 'user',
@@ -212,7 +231,7 @@ export function createApiJudge(model: string, client?: Anthropic): Judge {
           },
         ],
       });
-      return parseApiJudgement(response);
+      return parseApiJudgement(response, model);
     },
   };
 }
@@ -251,6 +270,7 @@ export function createJudge(
   kind: string,
   model: string,
   env: Record<string, string | undefined> = process.env,
+  opts: { ciApiBilling?: boolean } = {},
 ): Judge {
   if (kind === 'fake') return createFakeJudge();
   if (kind === 'claude') {
@@ -263,8 +283,10 @@ export function createJudge(
     return createClaudeJudge(model);
   }
   if (kind === 'api') {
-    if (!env.ANTHROPIC_API_KEY)
-      throw new Error('the api judge needs ANTHROPIC_API_KEY (billed per token)');
+    assertCiApiBilling({ flag: opts.ciApiBilling ?? false, env });
+    // Fail fast on an unpriced model before any request is sent, so the budget guard never counts
+    // a real request whose cost we could not have charged against --max-cost.
+    priceForModel(model);
     return createApiJudge(model);
   }
   throw new Error(`unknown judge kind: ${kind}`);
@@ -276,8 +298,9 @@ export function judgeFor(
   model: string,
   dryRun: boolean,
   env: Record<string, string | undefined> = process.env,
+  opts: { ciApiBilling?: boolean } = {},
 ): Judge {
-  if (!dryRun) return createJudge(kind, model, env);
+  if (!dryRun) return createJudge(kind, model, env, opts);
   return {
     kind,
     judge: async () => {

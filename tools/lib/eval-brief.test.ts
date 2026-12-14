@@ -148,6 +148,7 @@ describe('previousRm and findPriorYear', () => {
     titel: 'Utgiftsområde 9 Hälsovård, sjukvård och social omsorg',
     datum: '2025-12-03',
     organ: 'SoU',
+    url: 'https://data.riksdagen.se/dokument/HD01SoU1.html',
     ...over,
   });
   const prior = doc({ dok_id: 'HC01SoU1', rm: '2024/25', datum: '2024-12-04' });

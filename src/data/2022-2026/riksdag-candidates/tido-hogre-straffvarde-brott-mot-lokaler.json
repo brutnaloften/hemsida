@@ -12,9 +12,107 @@
     "keyword:skolor",
     "keyword:angrepp mot lokaler",
     "all-keywords",
-    "committee:JuU"
+    "committee:JuU",
+    "score:tido-corpus-claude-v1-shard-1-of-20",
+    "score:tido-corpus-claude-v1-shard-2-of-20",
+    "score:tido-corpus-claude-v1-shard-3-of-20",
+    "score:tido-corpus-claude-v1-shard-5-of-20",
+    "score:tido-corpus-claude-v1-shard-8-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-11-of-20",
+    "score:tido-corpus-claude-v1-shard-12-of-20",
+    "score:tido-corpus-claude-v1-shard-13-of-20",
+    "score:tido-corpus-claude-v1-shard-14-of-20",
+    "score:tido-corpus-claude-v1-shard-15-of-20",
+    "score:tido-corpus-claude-v1-shard-17-of-20",
+    "score:tido-corpus-claude-v1-shard-18-of-20",
+    "widen:straffvärde|angrepp mot lokaler|brott mot verksamhet|socialtjänstens lokaler|försvårande omständighet brott mot skola|avhopparverksamhet"
   ],
   "candidates": [
+    {
+      "dok_id": "HEB173",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "73",
+      "datum": "2026-07-09",
+      "titel": "Tilläggsdirektiv till Utredningen om förtydligat ansvar för stöd till avhoppare och förstärkt kontroll av externa aktörer som bedriver avhopparverksamhet (S 2025:06)",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB173.html",
+      "found_by": [
+        "widen:straffvärde|angrepp mot lokaler|brott mot verksamhet|socialtjänstens lokaler|försvårande omständighet brott mot skola|avhopparverksamhet"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HDB153",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "53",
+      "datum": "2025-05-28",
+      "titel": "Förtydligat ansvar för stöd till avhoppare och förstärkt kontroll av externa aktörer som bedriver avhopparverksamhet",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB153.html",
+      "found_by": [
+        "widen:straffvärde|angrepp mot lokaler|brott mot verksamhet|socialtjänstens lokaler|försvårande omständighet brott mot skola|avhopparverksamhet"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01CU6",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "CU6",
+      "datum": "2025-11-20",
+      "titel": "Ett mer heltäckande straffansvar vid angrepp på företagshemligheter",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/HD01CU6.html",
+      "found_by": [
+        "widen:straffvärde|angrepp mot lokaler|brott mot verksamhet|socialtjänstens lokaler|försvårande omständighet brott mot skola|avhopparverksamhet"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HC03208",
+      "doktyp": "prop",
+      "rm": "2024/25",
+      "beteckning": "208",
+      "datum": "2025-09-08",
+      "titel": "Ett mer heltäckande straffansvar vid angrepp på företagshemligheter",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HC03208.html",
+      "found_by": [
+        "widen:straffvärde|angrepp mot lokaler|brott mot verksamhet|socialtjänstens lokaler|försvårande omständighet brott mot skola|avhopparverksamhet"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01JuU19",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "JuU19",
+      "datum": "2026-02-20",
+      "titel": "Ett utvidgat straffansvar för försök, förberedelse och stämpling till brott",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU19.html",
+      "found_by": [
+        "widen:straffvärde|angrepp mot lokaler|brott mot verksamhet|socialtjänstens lokaler|försvårande omständighet brott mot skola|avhopparverksamhet"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HA01JuU8",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "JuU8",
+      "datum": "2023-05-03",
+      "titel": "Skärpta straff för brott i kriminella nätverk",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU8.html",
+      "found_by": [
+        "widen:straffvärde|angrepp mot lokaler|brott mot verksamhet|socialtjänstens lokaler|försvårande omständighet brott mot skola|avhopparverksamhet"
+      ],
+      "score": 10
+    },
     {
       "dok_id": "HA01JuU11",
       "doktyp": "bet",
@@ -25,7 +123,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HA01JuU11.html",
       "found_by": ["keyword:SOU 2022:2", "all-keywords", "committee:JuU"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.25
     },
     {
       "dok_id": "HD0375",
@@ -37,7 +136,8 @@
       "organ": "Statsrådsberedningen",
       "url": "https://data.riksdagen.se/dokument/HD0375.html",
       "found_by": ["keyword:SOU 2022:2", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.25
     },
     {
       "dok_id": "HDB387",
@@ -49,7 +149,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB387.html",
       "found_by": ["keyword:SOU 2022:2", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HCB31",
@@ -61,7 +162,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HCB31.html",
       "found_by": ["keyword:SOU 2022:2", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HBB380",
@@ -73,7 +175,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HBB380.html",
       "found_by": ["keyword:SOU 2022:2", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.04
     },
     {
       "dok_id": "HA03106",
@@ -85,7 +188,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HA03106.html",
       "found_by": ["keyword:SOU 2022:2", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.35
     },
     {
       "dok_id": "HA0386",
@@ -97,7 +201,8 @@
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HA0386.html",
       "found_by": ["keyword:SOU 2022:2", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.15
     },
     {
       "dok_id": "HEB357",
@@ -109,7 +214,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB357.html",
       "found_by": ["keyword:SOU 2022:2"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD01UbU30",
@@ -121,7 +227,8 @@
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HD01UbU30.html",
       "found_by": ["keyword:skolor"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD01JuU41",
@@ -133,7 +240,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU41.html",
       "found_by": ["committee:JuU"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
     },
     {
       "dok_id": "HD03297",
@@ -145,7 +253,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03297.html",
       "found_by": ["keyword:straffvärde"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.35
     },
     {
       "dok_id": "HD03293",
@@ -157,7 +266,8 @@
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03293.html",
       "found_by": ["keyword:straffvärde"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.05
     },
     {
       "dok_id": "HD01JuU42",
@@ -169,7 +279,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
       "found_by": ["committee:JuU"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.3
     },
     {
       "dok_id": "HD01UbU27",
@@ -181,7 +292,8 @@
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HD01UbU27.html",
       "found_by": ["keyword:skolor"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD01UbU21",
@@ -193,7 +305,34 @@
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HD01UbU21.html",
       "found_by": ["keyword:skolor"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.03
+    },
+    {
+      "dok_id": "HB0375",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "75",
+      "datum": "2024-03-19",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2023",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HB0375.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.55
+    },
+    {
+      "dok_id": "HA03103",
+      "doktyp": "prop",
+      "rm": "2022/23",
+      "beteckning": "103",
+      "datum": "2023-03-14",
+      "titel": "Kommittéberättelse – kommittéernas verksamhet under 2022",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HA03103.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-9-of-20"],
+      "score": 1,
+      "relevance": 0.55
     }
   ]
 }

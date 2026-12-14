@@ -12,15 +12,22 @@
   "roles": {
     "M": "government"
   },
-  "type": "other_action",
+  "type": "budget",
   "area": "Skola och utbildning",
   "committee": "UbU",
   "keywords": ["lovskola", "skola", "stödinsatser", "kunskapsutveckling"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog 100 mn kr extra för 2023 inom anslaget 1:5 Utveckling av skolväsendet och annan pedagogisk verksamhet, bland annat för lovskola till elever i lägre årskurser (Bet. 2022/23:UbU1). Utfallet redovisas för hela anslaget, som rymmer många satsningar: nominellt 4 513 mn kr 2022, 3 307 mn kr 2023 och 5 237 mn kr 2025. Beloppet för lovskola efter 2023 går därför att följa först i andra uppgifter, och löftet bedöms som pågående.",
+    "date": "2026-11-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-10-29"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,68 @@
       "promises": ["tido-utokad-studietid-lovskola-lexhjalp"],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU24",
+      "designation": "Bet. 2025/26:UbU24",
+      "title": "Förbättrat stöd i skolan",
+      "date": "2026-05-29",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU24.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01UbU1",
+      "designation": "Bet. 2022/23:UbU1",
+      "title": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "date": "2022-12-14",
+      "url": "https://data.riksdagen.se/dokument/HA01UbU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "budget",
+      "anslag": {
+        "kod": "1601005",
+        "namn": "Utveckling av skolväsendet och annan pedagogisk verksamhet",
+        "release": 2025
+      },
+      "years": {
+        "from": 2022,
+        "to": 2025
+      },
+      "amounts": {
+        "before": 4653.7,
+        "after": 6501.9
+      },
+      "tier": "ceiling",
+      "baselineNote": "Jämförelse mot det anvisade beloppet 2022. Nominellt anvisat belopp (budget plus ändringsbudgetar) 4 654 mn kr 2022 och 6 502 mn kr 2025, ändring 1 848 mn kr (+39,7 %). I fasta priser +24,3 % (sammanhang, avgör inte bedömningen). Anvisat belopp 2023 var 3 879 mn kr, 16,7 % lägre än 2022; 2025 innehåller 407 mn kr i ändringsbudget.",
+      "date": "2024-12-04",
+      "relevance": "partial",
+      "note": "Anslaget 1:5 är en samlingspost; regeringens enda angivna belopp för lovskola är 100 mn kr för 2023 (Bet. 2022/23:UbU1)."
+    },
+    {
+      "kind": "budget",
+      "anslag": {
+        "kod": "1601005",
+        "namn": "Utveckling av skolväsendet och annan pedagogisk verksamhet",
+        "release": 2025
+      },
+      "years": {
+        "from": 2022,
+        "to": 2025
+      },
+      "amounts": {
+        "before": 4512.6,
+        "after": 5236.5
+      },
+      "tier": "outcome",
+      "baselineNote": "Jämförelse mot utfallet 2022, året före den första budgeten under mandatperioden. Nominellt utfall 4 513 mn kr 2022 och 5 237 mn kr 2025, ändring 724 mn kr (+16,0 %). I fasta priser +3,3 % (sammanhang, avgör inte bedömningen). Utfallet 2023 var 3 307 mn kr, 26,7 % lägre än 2022.",
+      "date": "2025-12-31",
+      "relevance": "partial",
+      "note": "Utfallet 2023 var 3 307 mn kr, lägre än 2022. Anslaget visar inte vad som gick till lovskola."
     }
   ]
 }

@@ -26,10 +26,74 @@
     "Kriminalvården"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i juni 2023 en utredning i uppdrag att se över rätten till permission. Regeringen lade i mars 2026 fram ett förslag om att beteende och kopplingar till gäng ska vägas in vid permission, och riksdagen beslutade om det i maj 2026. Ändringen i fängelselagen trädde i kraft 2 juli 2026 och täcker en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2023 tilläggsdirektiv om att inskränka permission för brottsaktiva i kriminella nätverk, begränsa obevakade permissioner och stärka brottsoffrets perspektiv. Utredningen föreslog i juli 2024 begränsningar för medlemmar i kriminella grupper. Regeringen lade i mars 2026 fram ett förslag om att gängkoppling ska beaktas, och riksdagen beslutade i maj 2026. Allmänt permissionsförbud, brottsofferhänsyn och obevakad permission nämns inte i dokumenten.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB174",
+      "designation": "Dir. 2023:74",
+      "title": "Tilläggsdirektiv till Utredningen om ett förstärkt samhällsskydd och en minskad risk för återfall i brott (Ju 2022:10)",
+      "date": "2023-06-01",
+      "url": "https://data.riksdagen.se/dokument/HBB174.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB348",
+      "designation": "SOU 2024:48",
+      "title": "Ett ändamålsenligt samhällsskydd Volym 1",
+      "date": "2024-07-05",
+      "url": "https://data.riksdagen.se/dokument/HCB348.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03181",
+      "designation": "Prop. 2025/26:181",
+      "title": "Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03181.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU38",
+      "designation": "Bet. 2025/26:JuU38",
+      "title": "Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott",
+      "date": "2026-05-27",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU38.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-927",
+      "designation": "SFS 2026:927",
+      "title": "Lag (2026:927) om ändring i fängelselagen (2010:610)",
+      "date": "2026-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/2026927.html",
+      "relevance": "partial",
+      "note": "Ingen huvudregel om att permission aldrig ges till aktiva gängkriminella, inget uttryckligt hänsynstagande till brottsoffret och ingen inskränkning av obevakade permissioner framgår av texten."
+    }
+  ]
 }

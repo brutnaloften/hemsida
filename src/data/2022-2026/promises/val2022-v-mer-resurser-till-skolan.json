@@ -17,10 +17,44 @@
   "committee": "UbU",
   "keywords": ["skolresurser", "elevhälsa", "specialpedagoger", "skolfinansiering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i mars 2024 en utredare i uppdrag att stärka elevhälsan, förbättra det särskilda stödet och föreslå en elevhälsogaranti. I juni 2025 kom ett tilläggsdirektiv som bland annat tar upp samarbete med hälso- och sjukvården och socialtjänsten. Dokumenten gäller elevhälsa, socialt stöd och specialpedagoger, en del av löftet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i mars 2024 en utredare i uppdrag att stärka elevhälsan, förbättra det särskilda stödet och föreslå en elevhälsogaranti. I juni 2025 kom ett tilläggsdirektiv som bland annat tar upp samarbete med hälso- och sjukvården och socialtjänsten. Dokumenten gäller elevhälsa, socialt stöd och specialpedagoger, en del av löftet.",
+        "date": "2026-11-15"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HCB130",
+      "designation": "Dir. 2024:30",
+      "title": "En förbättrad elevhälsa",
+      "date": "2024-03-07",
+      "url": "https://data.riksdagen.se/dokument/HCB130.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HDB162",
+      "designation": "Dir. 2025:62",
+      "title": "Tilläggsdirektiv till Utredningen om en förbättrad elevhälsa (U 2024:01)",
+      "date": "2025-06-12",
+      "url": "https://data.riksdagen.se/dokument/HDB162.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

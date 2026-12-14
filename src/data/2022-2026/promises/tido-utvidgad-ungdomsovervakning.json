@@ -20,10 +20,48 @@
   "committee": "JuU",
   "keywords": ["ungdomsövervakning", "påföljd", "unga", "kroppsvisitation", "husrannsakan"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i november 2023 tilläggsdirektiv som förkortade utredningstiden för skärpt ungdomsövervakning. En utredning föreslog i juli 2024 en ny påföljd, utvidgad ungdomsövervakning, med elektronisk övervakning och mer kontroll av Kriminalvården. I april 2026 lade regeringen fram ett lagförslag om skärpta regler för unga lagöverträdare. Dokumenten täcker bara en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1156",
+      "designation": "Dir. 2023:156",
+      "title": "Tilläggsdirektiv till Utredningen om skärpta regler för unga lagöverträdare (Ju 2023:13)",
+      "date": "2023-11-09",
+      "url": "https://data.riksdagen.se/dokument/HBB1156.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB339",
+      "designation": "SOU 2024:39",
+      "title": "Skärpta regler om ungdomsövervakning  och straffreduktion för unga",
+      "date": "2024-07-05",
+      "url": "https://data.riksdagen.se/dokument/HCB339.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03246",
+      "designation": "Prop. 2025/26:246",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2026-04-16",
+      "url": "https://data.riksdagen.se/dokument/HD03246.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

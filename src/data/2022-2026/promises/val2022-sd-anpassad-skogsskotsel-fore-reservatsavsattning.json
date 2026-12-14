@@ -17,10 +17,18 @@
   "committee": "MJU",
   "keywords": ["skogsskötsel", "reservat", "naturvård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att anpassad skogsskötsel prioriteras före avsättning av reservat. Naturreservat bildas genom beslut av länsstyrelser och kommuner enligt miljöbalken.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att anpassad skogsskötsel prioriteras före avsättning av reservat. Naturreservat bildas genom beslut av länsstyrelser och kommuner enligt miljöbalken. Löftet kan därför inte bedömas.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {

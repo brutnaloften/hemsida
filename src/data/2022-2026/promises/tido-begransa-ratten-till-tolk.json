@@ -20,10 +20,44 @@
   "committee": "KU",
   "keywords": ["tolk", "tolkavgift", "offentligt finansierad tolk", "nyanlända", "tolkförmedling"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i februari 2025 en utredning i uppdrag att se över hur rätten till offentligt finansierad tolk kan begränsas, bland annat genom en avgift. I mars 2026 föreslog utredningen en tolkavgift på 400 kronor för den som varit folkbokförd i Sverige i minst sex år. Dokumenten täcker bara en del av löftet och visar förslag, inget beslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2025 en utredning i uppdrag att se över hur rätten till offentligt finansierad tolk kan begränsas, bland annat genom en avgift. I mars 2026 föreslog utredningen en tolkavgift på 400 kronor för den som varit folkbokförd i Sverige i minst sex år. Dokumenten täcker bara en del av löftet och visar förslag, inget beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HDB116",
+      "designation": "Dir. 2025:16",
+      "title": "En översyn av vissa tolkfrågor",
+      "date": "2025-02-27",
+      "url": "https://data.riksdagen.se/dokument/HDB116.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB323",
+      "designation": "SOU 2026:23",
+      "title": "Tolkavgift och förbud mot barntolkning",
+      "date": "2026-03-31",
+      "url": "https://data.riksdagen.se/dokument/HEB323.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

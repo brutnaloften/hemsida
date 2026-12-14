@@ -10,6 +10,8 @@ interface Props {
   description?: string;
   /** Absolute canonical URL, for pages that are reachable under more than one path. */
   canonical?: string;
+  /** Term of the page when it has no period bar (e.g. a promise); the nav links follow it. */
+  term?: string;
   /** Renders the period bar under the header; set on term-dependent pages only. */
   period?: { kind: PageKind; term: string; param?: string; subtitles?: Record<string, string> };
 }
@@ -17,6 +19,7 @@ interface Props {
 const {
   canonical,
   period,
+  term,
   title = 'Brutna Löften',
   description = 'En databas som spårar och analyserar politiska löften i Sverige. Se vilka politiker som lever upp till sina ord.',
 } = Astro.props;
@@ -43,6 +46,16 @@ const {
     <link rel="icon" href="favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
+    {
+      import.meta.env.PROD && (
+        <script
+          defer
+          src="https://analytics.xn--brutnalften-xfb.se/script.js"
+          data-website-id="3a917c21-b4e1-4aa1-aa98-0e90c94705f0"
+          data-domains="xn--brutnalften-xfb.se"
+        />
+      )
+    }
     <script is:inline>
       const stored = localStorage.getItem("theme");
       const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -53,12 +66,32 @@ const {
   </head>
   <body>
     <div class="flex flex-col min-h-screen">
-      <Navbar />
+      <Navbar term={period?.term ?? term} />
       {period && <PeriodBar {...period} />}
       <main class="flex-1">
         <slot />
       </main>
       <Footer />
     </div>
+    <script>
+      // AI-tag popups sit under their tag (absolute, left-aligned). When one opens, shift it sideways
+      // so it stays inside the viewport with a 16px gutter, wherever the tag is. The tags are rendered
+      // without React hydration, so this is a delegated listener.
+      const GUTTER = 16;
+      const place = (e: Event) => {
+        const tag = (e.target as Element | null)?.closest?.(".ai-tag");
+        const popup = tag?.lastElementChild as HTMLElement | null;
+        if (!popup) return;
+        popup.style.left = "";
+        const r = popup.getBoundingClientRect();
+        const vw = document.documentElement.clientWidth;
+        let dx = 0;
+        if (r.right > vw - GUTTER) dx = vw - GUTTER - r.right;
+        if (r.left + dx < GUTTER) dx = GUTTER - r.left;
+        if (dx) popup.style.left = `${Math.round(dx)}px`;
+      };
+      document.addEventListener("mouseover", place);
+      document.addEventListener("focusin", place);
+    </script>
   </body>
 </html>

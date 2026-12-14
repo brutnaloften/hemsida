@@ -40,7 +40,7 @@ const valid = {
     },
     {
       kind: 'sfs',
-      dok_id: 'SFS2023-300',
+      dok_id: 'sfs-2023-300',
       designation: 'SFS 2023:300',
       title: 'Lag om skärpta straff',
       date: '2023-06-01',
@@ -63,6 +63,33 @@ describe('promiseSchema', () => {
     expect(p.evidence[0]!.note).toBeNull();
   });
 
+  it('accepts assessedBy ai or human on a verdict and its history, and rejects other values', () => {
+    const verdict = (assessedBy: string) => ({
+      ...valid,
+      verdict: {
+        value: 'in_progress',
+        assessedBy,
+        reasoning: 'Prop. 1',
+        date: '2026-01-01',
+        history: [{ value: 'unassessed', assessedBy, reasoning: '', date: '2022-10-14' }],
+      },
+      evidence: [
+        {
+          kind: 'prop',
+          dok_id: 'X1',
+          designation: 'Prop. 1',
+          title: 'T',
+          date: '2026-01-01',
+          url: 'https://data.riksdagen.se/dokument/X1.html',
+          relevance: 'full',
+        },
+      ],
+    });
+    expect(promiseSchema.safeParse(verdict('ai')).success).toBe(true);
+    expect(promiseSchema.safeParse(verdict('human')).success).toBe(true);
+    expect(promiseSchema.safeParse(verdict('robot')).success).toBe(false);
+  });
+
   it('rejects unknown verdict values', () => {
     const bad = { ...valid, verdict: { ...valid.verdict, value: 'Uppfyllt' } };
     expect(promiseSchema.safeParse(bad).success).toBe(false);
@@ -83,6 +110,19 @@ describe('promiseSchema', () => {
     expect(promiseSchema.safeParse({ ...valid, parties: ['X'] }).success).toBe(false);
     const ev = [{ ...valid.evidence[0], kind: 'news' }];
     expect(promiseSchema.safeParse({ ...valid, evidence: ev }).success).toBe(false);
+  });
+
+  it('accepts vote_point only on bet evidence with votes', () => {
+    const vp = { punkt: '1', rubrik: 'Regeringens lagförslag', votering_id: 'abc' };
+    const bet = { ...valid.evidence[0], kind: 'bet' };
+    const ok = {
+      ...valid,
+      verdict: unassessed,
+      evidence: [{ ...bet, votes: { M: 'yes' }, vote_point: vp }],
+    };
+    expect(promiseSchema.safeParse(ok).success).toBe(true);
+    const alone = { ...valid, verdict: unassessed, evidence: [{ ...bet, vote_point: vp }] };
+    expect(promiseSchema.safeParse(alone).success).toBe(false);
   });
 
   it('rejects votes on non-bet evidence', () => {
@@ -123,6 +163,11 @@ describe('promiseSchema', () => {
     it('accepts figures on bet and prop', () => {
       expect(promiseSchema.safeParse(withFigures('bet', [figure, figure2024])).success).toBe(true);
       expect(promiseSchema.safeParse(withFigures('prop', [figure])).success).toBe(true);
+    });
+
+    it('accepts the statement role for an opposition särskilt yttrande', () => {
+      const f = { ...figure, speaker: { role: 'statement', party: 'V' } };
+      expect(promiseSchema.safeParse(withFigures('bet', [f])).success).toBe(true);
     });
 
     it('rejects figures on other kinds', () => {
@@ -262,11 +307,140 @@ describe('promiseSchema', () => {
     });
   });
 
+  describe('budget verdict rule', () => {
+    const outcome = {
+      kind: 'budget',
+      anslag: { kod: '0901011', namn: 'Exempelanslag', release: 2025 },
+      years: { from: 2022, to: 2025 },
+      amounts: { before: 1000, after: 1500.5 },
+      tier: 'outcome',
+      baselineNote: '2022 är basår.',
+      date: '2025-09-22',
+      relevance: 'full',
+    };
+    const prop = { ...valid.evidence[0]! };
+    const bet = { ...prop, kind: 'bet', dok_id: 'HAB1', designation: 'Bet. 2022/23:FiU1' };
+    const make = (value: string, evidence: unknown[], extra: object = {}) => ({
+      ...valid,
+      type: 'budget',
+      ...extra,
+      verdict: { value, reasoning: 'Anslaget ökade nominellt.', date: '2025-10-01' },
+      evidence,
+    });
+    const ok = (p: unknown) => promiseSchema.safeParse(p).success;
+
+    it('lets an outcome entry plus a prop or bet carry fulfilled and partially_fulfilled', () => {
+      for (const v of ['fulfilled', 'partially_fulfilled', 'in_progress']) {
+        expect(ok(make(v, [outcome, prop])), v).toBe(true);
+        expect(ok(make(v, [outcome, bet])), v).toBe(true);
+      }
+    });
+
+    it('requires the anchoring prop or bet', () => {
+      for (const v of ['fulfilled', 'partially_fulfilled', 'in_progress']) {
+        expect(ok(make(v, [outcome])), v).toBe(false);
+      }
+    });
+
+    it('lets a ceiling entry carry in_progress only', () => {
+      const ceiling = { ...outcome, tier: 'ceiling' };
+      expect(ok(make('in_progress', [ceiling, bet]))).toBe(true);
+      expect(ok(make('partially_fulfilled', [ceiling, prop]))).toBe(false);
+      expect(ok(make('fulfilled', [ceiling, prop]))).toBe(false);
+    });
+
+    it('never qualifies from an entry without a tier', () => {
+      const { tier: _t, ...untiered } = outcome;
+      expect(ok(make('partially_fulfilled', [untiered, prop]))).toBe(false);
+      expect(ok(make('in_progress', [untiered, bet]))).toBe(false);
+    });
+
+    it('needs relevance full on an outcome entry for fulfilled, not for partially_fulfilled', () => {
+      const partial = { ...outcome, relevance: 'partial' };
+      expect(ok(make('fulfilled', [partial, prop]))).toBe(false);
+      expect(ok(make('partially_fulfilled', [partial, prop]))).toBe(true);
+    });
+
+    it('does not apply to opposition-only promises', () => {
+      const opp = { parties: ['S'], roles: { S: 'opposition' } };
+      for (const v of ['fulfilled', 'partially_fulfilled', 'in_progress']) {
+        expect(ok(make(v, [outcome, bet], opp)), v).toBe(false);
+      }
+      const mixed = { parties: ['S', 'SD'], roles: { SD: 'support' } };
+      expect(ok(make('fulfilled', [outcome, bet], mixed))).toBe(true);
+    });
+
+    it("lets an opposition-only budget promise be judged on the party's own motion", () => {
+      const opp = { parties: ['S'], roles: { S: 'opposition' } };
+      const mot = { ...prop, kind: 'mot', dok_id: 'HC023125', designation: 'Mot. 2024/25:3125' };
+      const motPartial = { ...mot, relevance: 'partial' };
+      for (const v of ['in_progress', 'partially_fulfilled', 'fulfilled']) {
+        expect(ok(make(v, [mot], opp)), v).toBe(true);
+      }
+      expect(ok(make('in_progress', [motPartial], opp))).toBe(true);
+      expect(ok(make('partially_fulfilled', [motPartial], opp))).toBe(true);
+      expect(ok(make('fulfilled', [motPartial], opp))).toBe(false);
+      expect(ok(make('partially_fulfilled', [{ ...mot, relevance: 'contradicts' }], opp))).toBe(
+        false,
+      );
+      // a government or mixed promise gets nothing from a motion
+      expect(ok(make('partially_fulfilled', [mot]))).toBe(false);
+      expect(
+        ok(
+          make('partially_fulfilled', [mot], {
+            parties: ['S', 'SD'],
+            roles: { S: 'opposition', SD: 'support' },
+          }),
+        ),
+      ).toBe(false);
+      // a party with no recorded role is not opposition
+      expect(
+        ok(make('partially_fulfilled', [mot], { parties: ['S', 'M'], roles: { S: 'opposition' } })),
+      ).toBe(false);
+    });
+
+    const cited = (p: ReturnType<typeof make>) => ({
+      ...p,
+      verdict: { ...p.verdict, reasoning: 'Mot. 2024/25:3125 avvisar pengarna.' },
+    });
+
+    it('needs a contradicting own motion for broken on an opposition-only budget promise', () => {
+      const opp = { parties: ['S'], roles: { S: 'opposition' } };
+      const mot = { ...prop, kind: 'mot', dok_id: 'HC023125', designation: 'Mot. 2024/25:3125' };
+      const against = { ...mot, relevance: 'contradicts' };
+      expect(ok(cited(make('broken', [against], opp)))).toBe(true);
+      // the reasoning must cite the motion
+      expect(ok(make('broken', [against], opp))).toBe(false);
+      // nothing weaker: a supporting motion, a vote or a cited document is not enough
+      expect(ok(cited(make('broken', [mot], opp)))).toBe(false);
+      expect(ok(cited(make('broken', [{ ...bet, votes: { S: 'no' } }], opp)))).toBe(false);
+      expect(ok(cited(make('broken', [], opp)))).toBe(false);
+      // government budget promises are unchanged
+      expect(ok(cited(make('broken', [against])))).toBe(false);
+    });
+
+    it('does not change broken for a non-budget opposition promise', () => {
+      const opp = { parties: ['S'], roles: { S: 'opposition' }, type: 'other_action' };
+      const mot = { ...prop, kind: 'mot', dok_id: 'HC023125', designation: 'Mot. 2024/25:3125' };
+      expect(ok(cited(make('broken', [{ ...mot, relevance: 'contradicts' }], opp)))).toBe(false);
+      expect(ok(cited(make('broken', [mot], opp)))).toBe(true);
+    });
+
+    it('does not apply to other promise types', () => {
+      expect(ok(make('fulfilled', [outcome, prop], { type: 'outcome' }))).toBe(false);
+    });
+
+    it('still accepts the law path and rejects an empty baselineNote', () => {
+      expect(ok(make('fulfilled', [prop, valid.evidence[1]]))).toBe(true);
+      expect(ok(make('unassessed', [{ ...outcome, baselineNote: '' }]))).toBe(false);
+    });
+  });
+
   describe('verdict-evidence constraints', () => {
     const ev = (kind: string, extra: object = {}) => ({
       kind,
-      dok_id: `D-${kind}`,
-      designation: `Beteckning ${kind}`,
+      dok_id: kind === 'sfs' ? 'sfs-2023-300' : `D-${kind}`,
+      designation: kind === 'sfs' ? 'SFS 2023:300' : `Beteckning ${kind}`,
       title: 'Titel',
       date: '2023-03-02',
       url: 'https://data.riksdagen.se/dokument/x',
@@ -295,9 +469,25 @@ describe('promiseSchema', () => {
     it('needs no evidence for unassessed, not_assessable and the other free verdicts', () => {
       expect(ok(make('unassessed', '', []))).toBe(true);
       expect(ok(make('not_assessable', 'För vagt.', []))).toBe(true);
-      for (const v of ['partially_fulfilled', 'unfulfilled', 'abandoned']) {
+      for (const v of ['unfulfilled', 'abandoned']) {
         expect(ok(make(v, 'Motivering.', [])), v).toBe(true);
       }
+    });
+
+    it('expired needs reasoning and assessedBy ai, but no evidence', () => {
+      const exp = (reasoning: string, assessedBy?: string) => ({
+        ...make('expired', reasoning, []),
+        verdict: {
+          value: 'expired',
+          reasoning,
+          date: '2026-11-25',
+          ...(assessedBy ? { assessedBy } : {}),
+        },
+      });
+      expect(ok(exp('Mandatperioden tog slut.', 'ai'))).toBe(true);
+      expect(ok(exp('', 'ai'))).toBe(false);
+      expect(ok(exp('Mandatperioden tog slut.'))).toBe(false);
+      expect(ok(exp('Mandatperioden tog slut.', 'human'))).toBe(false);
     });
 
     it.each(['dir', 'sou', 'ds', 'prop'])('in_progress is allowed with %s evidence', (kind) => {
@@ -306,10 +496,118 @@ describe('promiseSchema', () => {
 
     it('in_progress is rejected without dir/sou/ds/prop evidence', () => {
       expect(ok(make('in_progress', 'Pågår.', []))).toBe(false);
-      for (const kind of ['bet', 'sfs', 'mot']) {
+      for (const kind of ['bet', 'sfs', 'mot', 'skr']) {
         expect(ok(make('in_progress', 'Pågår.', [ev(kind)])), kind).toBe(false);
       }
       expect(messages(make('in_progress', 'Pågår.', []))[0]).toContain('in_progress requires');
+    });
+
+    it('rejects in_progress resting solely on a lone annual budget-bill chapter (hemsida-1ds7)', () => {
+      // A `Prop. <rm>:1` chapter is that year's budget bill: most such chapters only continue
+      // funding that was already there, so one alone is never enough for in_progress.
+      const budgetBill = ev('prop', { designation: 'Prop. 2026/27:1' });
+      expect(ok(make('in_progress', 'Pågår.', [budgetBill]))).toBe(false);
+      // Next to another supporting planning document it is fine again.
+      expect(ok(make('in_progress', 'Pågår.', [budgetBill, { ...ev('sou'), dok_id: 'D2' }]))).toBe(
+        true,
+      );
+      // A `budget`-type promise is unaffected by this new rule: its own rule (the budget verdict
+      // rule) anchors `in_progress` on exactly this kind of proposition, and a lone prop entry
+      // already satisfied the general in_progress check before this bead.
+      expect(ok(make('in_progress', 'Pågår.', [budgetBill], { type: 'budget' }))).toBe(true);
+    });
+
+    it('rejects in_progress resting on several chapters of the SAME budget bill (code-reviewer round 1)', () => {
+      // Every utgiftsområde chapter of a budget bill shares the designation Prop. <rm>:1 but is its
+      // own dok_id/evidence entry: counting entries (rather than whether a non-budget-bill entry
+      // exists) would wrongly let two chapters of the same bill qualify in_progress on their own.
+      const chapter1 = ev('prop', { designation: 'Prop. 2026/27:1', dok_id: 'UO6' });
+      const chapter2 = ev('prop', { designation: 'Prop. 2026/27:1', dok_id: 'UO24' });
+      expect(ok(make('in_progress', 'Pågår.', [chapter1, chapter2]))).toBe(false);
+      // Nor does one chapter plus an unrelated bet/mot/sfs entry (none of those are dir/sou/ds/prop).
+      expect(ok(make('in_progress', 'Pågår.', [chapter1, { ...ev('bet'), dok_id: 'B1' }]))).toBe(
+        false,
+      );
+      // A real, non-budget-bill dir/sou/ds/prop alongside it is enough again, whichever kind it is.
+      expect(
+        ok(make('in_progress', 'Pågår.', [chapter1, chapter2, { ...ev('sou'), dok_id: 'D2' }])),
+      ).toBe(true);
+      expect(
+        ok(
+          make('in_progress', 'Pågår.', [
+            chapter1,
+            chapter2,
+            { ...ev('prop'), designation: 'Prop. 2026/27:42', dok_id: 'D3' },
+          ]),
+        ),
+      ).toBe(true);
+      // Pin the regex boundary: Prop. <rm>:10 is a different proposition, not the budget bill's
+      // chapter 1 with a trailing digit, so it counts as a real prop on its own.
+      expect(
+        ok(
+          make('in_progress', 'Pågår.', [
+            { ...ev('prop'), designation: 'Prop. 2026/27:10', dok_id: 'D4' },
+          ]),
+        ),
+      ).toBe(true);
+    });
+
+    it('never lets a lone budget-bill chapter promote an outcome promise either', () => {
+      const budgetBill = ev('prop', { designation: 'Prop. 2026/27:1' });
+      const outcome = { type: 'outcome' };
+      expect(ok(make('in_progress', 'Pågår.', [budgetBill], outcome))).toBe(false);
+      // The schema itself does not special-case `outcome` for the general in_progress check (that
+      // carve-out lives in apply-links.ts's `hasPlanning`, not here, to avoid invalidating already-
+      // committed outcome promises this rule predates): a real planning document still passes the
+      // schema on its own for an outcome promise, even though apply-links would never produce it.
+      expect(ok(make('in_progress', 'Pågår.', [ev('sou')], outcome))).toBe(true);
+    });
+
+    it('accepts relevance contradicts but never counts it toward a verdict', () => {
+      const against = (kind: string) => ev(kind, { relevance: 'contradicts' });
+      expect(ok(make('unassessed', '', [against('prop')]))).toBe(true);
+      // A contradicting prop does not qualify in_progress, a full one next to it does.
+      expect(ok(make('in_progress', 'Pågår.', [against('prop')]))).toBe(false);
+      expect(
+        ok(make('in_progress', 'Pågår.', [against('prop'), { ...ev('sou'), dok_id: 'D2' }])),
+      ).toBe(true);
+      expect(ok(make('fulfilled', 'Klart.', [against('sfs')]))).toBe(false);
+      // Nor does it document a broken promise, even when the reasoning cites it.
+      expect(ok(make('broken', 'Beteckning prop motverkar.', [against('prop')]))).toBe(false);
+    });
+
+    describe('other_action fulfilled through bet or skr', () => {
+      const act = { type: 'other_action' };
+      it.each(['bet', 'skr'])('accepts fulfilled on a full %s entry', (kind) => {
+        expect(ok(make('fulfilled', 'Klart.', [ev(kind)], act))).toBe(true);
+      });
+      it('rejects partial relevance, contradicts and partially_fulfilled', () => {
+        for (const kind of ['bet', 'skr']) {
+          expect(ok(make('fulfilled', 'Klart.', [ev(kind, { relevance: 'partial' })], act))).toBe(
+            false,
+          );
+          expect(
+            ok(make('fulfilled', 'Klart.', [ev(kind, { relevance: 'contradicts' })], act)),
+          ).toBe(false);
+          expect(ok(make('partially_fulfilled', 'Delvis.', [ev(kind)], act))).toBe(false);
+        }
+      });
+      it('rejects other kinds and other promise types', () => {
+        for (const kind of ['dir', 'sou', 'ds', 'prop', 'mot']) {
+          expect(ok(make('fulfilled', 'Klart.', [ev(kind)], act)), kind).toBe(false);
+        }
+        for (const type of ['legislative', 'inquiry', 'vague', 'budget']) {
+          for (const kind of ['bet', 'skr']) {
+            expect(ok(make('fulfilled', 'Klart.', [ev(kind)], { type })), `${type} ${kind}`).toBe(
+              false,
+            );
+          }
+        }
+      });
+      it('keeps sfs working and does not let skr qualify in_progress', () => {
+        expect(ok(make('fulfilled', 'Lag.', [ev('sfs')], act))).toBe(true);
+        expect(ok(make('in_progress', 'Pågår.', [ev('skr')], act))).toBe(false);
+      });
     });
 
     it('fulfilled needs sfs evidence', () => {
@@ -318,6 +616,58 @@ describe('promiseSchema', () => {
         expect(ok(make('fulfilled', 'Klart.', [ev(kind)])), kind).toBe(false);
       }
       expect(ok(make('fulfilled', 'Klart.', []))).toBe(false);
+    });
+
+    it('fulfilled and partially_fulfilled need an sfs entry, in force or not yet', () => {
+      for (const v of ['fulfilled', 'partially_fulfilled']) {
+        expect(ok(make(v, 'Lag i kraft.', [ev('sfs', { date: '2024-01-01' })])), v).toBe(true);
+        expect(ok(make(v, 'Motivering.', [])), v).toBe(false);
+        expect(ok(make(v, 'Motivering.', [ev('prop')])), v).toBe(false);
+        // verdict.date is 2024-01-01; an issued law taking effect later still counts.
+        expect(ok(make(v, 'Motivering.', [ev('sfs', { date: '2024-01-02' })])), v).toBe(true);
+        // A contradicting law does not.
+        const against = make(v, 'Motivering.', [ev('sfs', { relevance: 'contradicts' })]);
+        expect(ok(against), v).toBe(false);
+        expect(messages(against)[0]).toContain('kind sfs');
+      }
+    });
+
+    it('an inquiry promise is fulfilled by its directive, not by a law', () => {
+      const inquiry = { type: 'inquiry' };
+      for (const v of ['fulfilled', 'partially_fulfilled']) {
+        expect(ok(make(v, 'Direktivet finns.', [ev('dir')], inquiry)), v).toBe(true);
+        // A later SOU next to the directive is only shown.
+        expect(
+          ok(make(v, 'Direktivet finns.', [ev('dir'), { ...ev('sou'), dok_id: 'D2' }], inquiry)),
+          v,
+        ).toBe(true);
+        // No directive: an SOU, a law or nothing is not enough.
+        for (const kind of ['sou', 'ds', 'prop', 'sfs']) {
+          expect(ok(make(v, 'Klart.', [ev(kind)], inquiry)), `${v} ${kind}`).toBe(false);
+        }
+        expect(ok(make(v, 'Klart.', [ev('dir', { relevance: 'contradicts' })], inquiry)), v).toBe(
+          false,
+        );
+        expect(messages(make(v, 'Klart.', [], inquiry))[0]).toContain('kind dir');
+      }
+      // Other types keep needing a law; a directive alone does not fulfil them.
+      expect(ok(make('fulfilled', 'Klart.', [ev('dir')], { type: 'legislative' }))).toBe(false);
+    });
+
+    it('does not check history entries against the evidence', () => {
+      const p = make('in_progress', 'Pågår.', [ev('prop')]);
+      const history = [{ value: 'partially_fulfilled', reasoning: 'Äldre.', date: '2023-01-01' }];
+      expect(ok({ ...p, verdict: { ...p.verdict, history } })).toBe(true);
+    });
+
+    it('validates the sfs dok_id format and that the designation matches it', () => {
+      const good = make('fulfilled', 'Klart.', [ev('sfs')]);
+      expect(ok(good)).toBe(true);
+      const bad = (extra: object) => make('unassessed', '', [ev('sfs', extra)]);
+      expect(ok(bad({ dok_id: 'sfs-2025-625', designation: 'SFS 2025:625' }))).toBe(true);
+      expect(ok(bad({ dok_id: 'sfs-2025-625', designation: 'SFS 2025:62' }))).toBe(false);
+      expect(ok(bad({ dok_id: 'SFS2025-625', designation: 'SFS 2025:625' }))).toBe(false);
+      expect(ok(bad({ dok_id: 'sfs-25-625', designation: 'SFS 25:625' }))).toBe(false);
     });
 
     it('agreement evidence alone never allows in_progress, fulfilled or broken', () => {

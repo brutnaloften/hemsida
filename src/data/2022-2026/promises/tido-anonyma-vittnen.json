@@ -20,10 +20,84 @@
   "committee": "JuU",
   "keywords": ["anonyma vittnen", "kronvittne", "vittnesskydd", "straffreduktion"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte i december 2022 en utredning som även fick analysera kronvittnessystemet och frågan om domstolen ska bindas av åklagarens yrkande om lägre straff. Utredningen föreslog i oktober 2023 en lag om anonyma vittnen i brottmål, och riksdagen beslutade om lagen i november 2024. Lagen som genomför löftet trädde i kraft den 1 januari 2025.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i december 2022 en utredning i uppdrag att föreslå anonyma vittnen och analysera kronvittnessystemet. Riksdagen beslutade i november 2024 om en lag om anonyma vittnen, som trädde i kraft 1 januari 2025. Lagen verkar täcka löftet, men det är obekräftat. Utredningen från juli 2024 kom fram till att domstolen inte kan bindas av åklagarens yrkande.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HAB1141",
+      "designation": "Dir. 2022:141",
+      "title": "Anonyma vittnen",
+      "date": "2022-12-19",
+      "url": "https://data.riksdagen.se/dokument/HAB1141.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HBB367",
+      "designation": "SOU 2023:67",
+      "title": "Anonyma vittnen",
+      "date": "2023-10-30",
+      "url": "https://data.riksdagen.se/dokument/HBB367.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB351",
+      "designation": "SOU 2024:51",
+      "title": "En mer rättssäker och effektiv domstolsprocess",
+      "date": "2024-07-05",
+      "url": "https://data.riksdagen.se/dokument/HCB351.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC0320",
+      "designation": "Prop. 2024/25:20",
+      "title": "Anonyma vittnen",
+      "date": "2024-10-01",
+      "url": "https://data.riksdagen.se/dokument/HC0320.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU6",
+      "designation": "Bet. 2024/25:JuU6",
+      "title": "Anonyma vittnen",
+      "date": "2024-11-21",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-1180",
+      "designation": "SFS 2024:1180",
+      "title": "Lag (2024:1180) om anonyma vittnen i brottmål",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20241180.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

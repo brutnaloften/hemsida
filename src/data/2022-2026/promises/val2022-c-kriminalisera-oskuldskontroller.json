@@ -17,10 +17,64 @@
   "committee": "JuU",
   "keywords": ["oskuldskontroll", "hedersförtryck", "kriminalisering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i juni 2025 fram ett förslag om att kriminalisera oskuldskontroller, oskuldsintyg och oskuldsingrepp. Riksdagen biföll förslaget i oktober 2025. Två lagändringar, en i brottsbalken och en i lagen om förbud mot könsstympning av kvinnor, trädde i kraft den 1 december 2025. Dokumenten anger att lagarna täcker en del av löftet.",
+    "date": "2026-11-15",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i juni 2025 fram ett förslag om att göra oskuldskontroller till brott. Förslaget gäller även oskuldsintyg och oskuldsingrepp. Riksdagen fattade beslut om förslaget i oktober 2025. Dokumenten gäller kriminaliseringen av oskuldskontroller, men ingen lagtext är kopplad till löftet.",
+        "date": "2026-11-12"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HC03189",
+      "designation": "Prop. 2024/25:189",
+      "title": "Kriminalisering av oskuldskontroller, oskuldsintyg och oskuldsingrepp",
+      "date": "2025-06-17",
+      "url": "https://data.riksdagen.se/dokument/HC03189.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU3",
+      "designation": "Bet. 2025/26:JuU3",
+      "title": "Kriminalisering av oskuldskontroller, oskuldsintyg och oskuldsingrepp",
+      "date": "2025-10-17",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU3.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1010",
+      "designation": "SFS 2025:1010",
+      "title": "Lag (2025:1010) om ändring i lagen (1982:316) med förbud mot könsstympning av kvinnor",
+      "date": "2025-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251010.html",
+      "relevance": "partial",
+      "note": "Själva oskuldskontrollen (undersökning av könsorgan) kriminaliseras i brottsbalken, inte i denna lag, och kontrollerande beteende ingår inte."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-962",
+      "designation": "SFS 2025:962",
+      "title": "Lag (2025:962) om ändring i brottsbalken",
+      "date": "2025-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025962.html",
+      "relevance": "partial",
+      "note": "Kriminalisering av kontrollerande beteende i allmänhet, som löftet också nämner, genomförs inte av den här lagen."
+    }
+  ]
 }

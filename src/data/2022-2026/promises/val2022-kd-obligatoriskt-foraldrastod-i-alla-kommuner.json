@@ -17,20 +17,25 @@
   "committee": "SoU",
   "keywords": ["föräldrastöd", "kommuner", "brottsprevention", "föräldraansvar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "reasoning": "Löftet gäller ett krav på att alla kommuner erbjuder föräldrastöd. Överenskommelsen har som mål att föräldrastödsprogram ska finnas i alla kommuner, som en frivillig satsning.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Överenskommelsen har som mål att föräldrastödsprogram ska finnas i alla kommuner, som en frivillig satsning. Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-10-29"
+      }
+    ],
+    "assessedBy": "ai"
   },
   "evidence": [
     {
       "kind": "agreement",
       "source": "tidoavtalet",
       "date": "2022-10-14",
-      "promises": [
-        "tido-foraldrastodsprogram-alla-kommuner-fritidskort",
-        "tido-utredning-foraldraansvar"
-      ],
+      "promises": ["tido-foraldrastod-alla-kommuner", "tido-utredning-foraldraansvar"],
       "outcome": "weakened",
       "note": "Avtalet har som mål att föräldrastödsprogram ska finnas i alla kommuner, men gör det inte obligatoriskt."
     }

@@ -26,10 +26,53 @@
     "forskningspolitik"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2024 fram en energiforskningsproposition med nya mål och ny inriktning för energiforskningen, anpassade till den nya energipolitiken. I mars 2025 biföll riksdagen förslaget i ett beslut. Dokumenten täcker hela löftet, bland annat omläggningen av energiforskningen för alla fossilfria energislag.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HC0372",
+      "designation": "Prop. 2024/25:72",
+      "title": "Forskning och innovation på energiområdet för försörjningstrygghet, konkurrenskraft och klimatomställning",
+      "date": "2024-12-19",
+      "url": "https://data.riksdagen.se/dokument/HC0372.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01NU14",
+      "designation": "Bet. 2024/25:NU14",
+      "title": "Forskning och innovation på energiområdet för försörjningstrygghet, konkurrenskraft och klimatomställning",
+      "date": "2025-03-04",
+      "url": "https://data.riksdagen.se/dokument/HC01NU14.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "no",
+        "SD": "yes",
+        "C": "abstain",
+        "M": "yes",
+        "MP": "abstain",
+        "L": "yes",
+        "KD": "yes",
+        "V": "abstain"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Inriktning och mål för forskning och innovation på energiområdet",
+        "votering_id": "69727984-4387-4497-9aa7-2540d4d903ee"
+      }
+    }
+  ]
 }

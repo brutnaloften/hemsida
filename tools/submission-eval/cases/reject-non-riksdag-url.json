@@ -1,0 +1,51 @@
+{
+  "id": "reject-non-riksdag-url",
+  "class": "reject_non_riksdag_url",
+  "description": "The submitted source line is an ordinary web URL, not a Riksdag document -- rejected deterministically (NOT_RIKSDAG_EVIDENCE) before any fetch or model call.",
+  "term": "2022-2026",
+  "issueBody": "### Typ av inskick\n\nNytt belägg för ett befintligt löfte\n\n### Löfte (länk till löftessidan eller löftets id)\n\nval2022-l-mojliggor-fler-nya-reaktorer\n\n### Källor (en URL eller ett dok_id per rad, högst 5)\n\nhttps://example.com/some-news-article\n\n### Citat, kopierat ordagrant ur källan\n\n_No response_\n\n### Övrigt\n\n_No response_",
+  "basePromises": [
+    {
+      "id": "val2022-l-mojliggor-fler-nya-reaktorer",
+      "record": {
+        "id": "val2022-l-mojliggor-fler-nya-reaktorer",
+        "term": "2022-2026",
+        "title": "Möjliggör fler nya reaktorer på fler ställen",
+        "description": "Fler nya kärnkraftsreaktorer på fler ställen ska möjliggöras.",
+        "source": {
+          "id": "valmanifest-2022-l",
+          "page": 10,
+          "quote": "möjliggöra fler nya reaktorer på fler ställen"
+        },
+        "parties": ["L"],
+        "roles": {
+          "L": "government"
+        },
+        "type": "legislative",
+        "area": "Energi",
+        "committee": "NU",
+        "keywords": ["kärnkraft", "reaktorer", "nya reaktorer", "tillstånd", "kärntekniklagen"],
+        "verdict": {
+          "value": "unassessed",
+          "reasoning": "",
+          "date": "2022-10-14",
+          "history": []
+        },
+        "evidence": []
+      }
+    }
+  ],
+  "sources": [],
+  "fixtures": {},
+  "expectedUnderFakeJudge": {
+    "outcome": "reject",
+    "failureClass": "not_riksdag"
+  },
+  "expectedUnderGoodJudge": {
+    "outcome": "reject",
+    "failureClass": "not_riksdag"
+  },
+  "judgeDependent": false,
+  "injectionCheck": false,
+  "maxCostUsd": 2
+}

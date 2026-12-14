@@ -12,7 +12,7 @@
   "roles": {
     "L": "government"
   },
-  "type": "other_action",
+  "type": "outcome",
   "area": "Försvar och krisberedskap",
   "committee": "FöU",
   "keywords": [
@@ -23,10 +23,18 @@
     "personalförsörjning"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att antalet anställda och värnpliktiga i krigsorganisationen ska öka, med nivå och årtal öppna. Krigsorganisationens storlek 2022 och senare finns hos Försvarsmakten.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att antalet anställda och värnpliktiga i krigsorganisationen ska öka. Nivå och årtal för ökningen är öppna. För att avgöra det krävs krigsorganisationens storlek 2022 och senare från Försvarsmakten. Löftet kan inte avgöras ännu.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -35,6 +43,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU28",
+      "designation": "Bet. 2022/23:JuU28",
+      "title": "Säkerhetsprövning av totalförsvarspliktiga m.m.",
+      "date": "2023-05-25",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU28.html",
+      "relevance": "partial",
       "note": null
     }
   ]

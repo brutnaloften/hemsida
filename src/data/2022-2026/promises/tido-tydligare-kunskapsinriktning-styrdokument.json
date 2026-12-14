@@ -20,10 +20,94 @@
   "committee": "UbU",
   "keywords": ["läroplan", "kursplaner", "kunskapsinriktning", "ämneskunskaper", "styrdokument"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2026 fram ett förslag om nya, mer kunskapsinriktade läroplaner, och riksdagen biföll det i maj 2026. Två beslutade ändringar i skollagen träder i kraft den 1 respektive 2 juli 2028. De täcker en del av löftet.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i december 2023 en utredare i uppdrag att föreslå en tydligare kunskapsinriktning i läroplanerna, och utredningen la fram sitt förslag i februari 2025. Regeringen föreslog nya läroplaner i mars 2026 och riksdagen biföll förslaget i maj 2026, med fokus på läsning, skrivning och räkning. Två lagändringar i skollagen är beslutade och träder i kraft 1 och 2 juli 2028. Barns kognitiva utveckling nämns inte uttryckligen i riksdagens beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1173",
+      "designation": "Dir. 2023:173",
+      "title": "En tydligare kunskapsinriktning i läroplanerna",
+      "date": "2023-12-14",
+      "url": "https://data.riksdagen.se/dokument/HBB1173.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB319",
+      "designation": "SOU 2025:19",
+      "title": "Kunskap för alla",
+      "date": "2025-02-26",
+      "url": "https://data.riksdagen.se/dokument/HDB319.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03194",
+      "designation": "Prop. 2025/26:194",
+      "title": "Nya läroplaner – för en stark kunskapsskola",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03194.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU23",
+      "designation": "Bet. 2025/26:UbU23",
+      "title": "Nya läroplaner – för en stark kunskapsskola",
+      "date": "2026-05-28",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU23.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU26",
+      "designation": "Bet. 2025/26:UbU26",
+      "title": "Ett likvärdigt betygssystem",
+      "date": "2026-06-03",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU26.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1242",
+      "designation": "SFS 2026:1242",
+      "title": "Lag (2026:1242) om ändring i skollagen (2010:800)",
+      "date": "2028-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261242.html",
+      "relevance": "partial",
+      "note": "Lagen reformerar inte själva styrdokumenten (läroplaner, kursplaner, ämnesplaner) i detalj, och texten visar inte uttryckligen att gymnasieskolans ämnesplaner omfattas eller att reformen utgår från barns kognitiva utveckling."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1243",
+      "designation": "SFS 2026:1243",
+      "title": "Lag (2026:1243) om ändring i skollagen (2010:800)",
+      "date": "2028-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/20261243.html",
+      "relevance": "partial",
+      "note": "Själva omarbetningen av läroplaner, kursplaner och ämnesplaner görs i förordningar och föreskrifter, inte i denna lag, och lagen styr inte uttryckligen mot barns kognitiva utveckling eller ämnesplanerna för gymnasiet i alla delar."
+    }
+  ]
 }

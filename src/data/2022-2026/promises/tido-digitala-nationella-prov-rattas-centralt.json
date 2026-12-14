@@ -26,10 +26,34 @@
     "tidiga kunskapskontroller"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i februari 2025 ett nytt nationellt provsystem med digitala slutprov som rättas centralt och är jämförbara över tid. Förslaget innebär ett stegvis införande från vårterminen 2028. Dokumentet visar ett utredningsförslag, inget beslut, och täcker bara en del av löftet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i februari 2025 ett nytt nationellt provsystem med digitala slutprov som rättas centralt och är jämförbara över tid. Förslaget innebär ett stegvis införande från vårterminen 2028. Dokumentet visar ett utredningsförslag, inget beslut, och täcker bara en del av löftet.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HDB318",
+      "designation": "SOU 2025:18",
+      "title": "Ett likvärdigt betygssystem",
+      "date": "2025-02-19",
+      "url": "https://data.riksdagen.se/dokument/HDB318.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

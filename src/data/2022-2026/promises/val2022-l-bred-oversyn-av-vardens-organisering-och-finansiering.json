@@ -17,10 +17,23 @@
   "committee": "SoU",
   "keywords": ["översyn", "sjukvårdens organisering", "finansiering", "regioner", "utredning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte en utredning genom ett direktiv den 1 juni 2023 med uppdrag att ta fram ett beslutsunderlag om ett helt eller delvis statligt huvudmannaskap för hälso- och sjukvården. Uppdraget omfattar både organisering och finansiering, bland annat resursfördelning, och gäller den regionfinansierade vården. Direktivet täcker en del av löftet om en bred översyn. Löftet bedöms därför som delvis uppfyllt.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen tillsatte en utredning genom ett direktiv den 1 juni 2023 med uppdrag att ta fram ett beslutsunderlag om ett helt eller delvis statligt huvudmannaskap för hälso- och sjukvården. Uppdraget omfattar både organisering och finansiering, bland annat resursfördelning, och gäller den regionfinansierade vården. Direktivet täcker en del av löftet om en bred översyn.",
+        "date": "2026-11-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +47,16 @@
       ],
       "outcome": "included",
       "note": "Avtalet utreder statligt huvudmannaskap, inför nationella principer för ersättning och avgifter och ger staten helhetsansvar för statliga medel."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB173",
+      "designation": "Dir. 2023:73",
+      "title": "Ett helt eller delvis statligt huvudmannaskap för hälso- och sjukvården",
+      "date": "2023-06-01",
+      "url": "https://data.riksdagen.se/dokument/HBB173.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

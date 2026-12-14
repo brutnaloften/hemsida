@@ -26,10 +26,68 @@
     "brottsbalken"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En utredning föreslog i januari 2023 hårdare straff för flera brott samtidigt. I juni 2025 föreslog en ny utredning att fler brott ska få större genomslag, med full effekt för brott mot liv och hälsa. Regeringen lade i juni 2026 fram en proposition om detta, och riksdagen fattade beslut i augusti 2026. Dokumenten täcker en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HBB31",
+      "designation": "SOU 2023:1",
+      "title": "Skärpta straff för flerfaldig brottslighet",
+      "date": "2023-01-25",
+      "url": "https://data.riksdagen.se/dokument/HBB31.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB366",
+      "designation": "SOU 2025:66",
+      "title": "En straffreform",
+      "date": "2025-06-09",
+      "url": "https://data.riksdagen.se/dokument/HDB366.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB366d3",
+      "designation": "SOU 2025:66",
+      "title": "En straffreform, del 3",
+      "date": "2025-06-09",
+      "url": "https://data.riksdagen.se/dokument/HDB366d3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03297",
+      "designation": "Prop. 2025/26:297",
+      "title": "Ett nytt straffrättsligt påföljdssystem",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03297.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU48",
+      "designation": "Bet. 2025/26:JuU48",
+      "title": "Ett nytt straffrättsligt påföljdssystem",
+      "date": "2026-08-12",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU48.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,18 @@
   "committee": "MJU",
   "keywords": ["skogsägare", "äganderätt", "formellt skydd", "frivillighet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Betänkandet gäller rätt till ersättning för skogs- och markägare när artskyddet begränsar markanvändningen. Löftet gällde att formellt skydd av skog ska ske genom frivillighet, vilket är något annat än ersättning vid artskydd. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller rätt till ersättning för skogs- och markägare när artskyddet begränsar markanvändningen. Löftet gällde att formellt skydd av skog ska ske genom frivillighet, vilket är något annat än ersättning vid artskydd. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01MJU28",
+      "designation": "Bet. 2025/26:MJU28",
+      "title": "Ersättning vid rådighetsinskränkningar till följd av artskyddet",
+      "date": "2026-06-09",
+      "url": "https://data.riksdagen.se/dokument/HD01MJU28.html",
+      "relevance": "partial",
       "note": null
     }
   ]

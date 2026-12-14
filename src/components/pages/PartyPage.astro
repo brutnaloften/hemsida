@@ -28,6 +28,7 @@ const all = (await getCollection('promises'))
   .filter((e) => termOfFilePath(e.filePath ?? '') === term)
   .map((e) => e.data);
 const model = buildPartyModel(termRecord, party, sources, all);
+const complete = model.manifesto.length > 0 && model.manifesto.every((p) => p.verdict.value !== 'unassessed');
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 // The agreement the party stands behind in this term, read from the term record (zero or one in practice).
@@ -42,6 +43,7 @@ const toRow =
       area: p.area,
       href: `${base}${promisePath(p.id)}`,
       verdict: p.verdict.value,
+      ...(p.verdict.assessedBy && { assessedBy: p.verdict.assessedBy }),
       ...(p.source.page !== undefined && { page: p.source.page }),
       ...(outcome && { outcome }),
       other,
@@ -66,7 +68,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
 
 <Layout
   title={`${name} — Brutna Löften`}
-  description={`Löften från ${name} och hur långt de bedömts.`}
+  description={complete ? `Löften från ${name} och hur det gick för dem.` : `Löften från ${name} och hur långt de bedömts.`}
   period={{ kind: 'party', term, param: party, subtitles }}
 >
   <div class="container mx-auto px-4 py-8 md:px-6 md:py-12">
@@ -74,8 +76,8 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
       >&larr; Alla partier</a
     >
     <div class="mt-4 flex items-center gap-4">
-      <PartyChip party={party} role={roleKey ?? 'opposition'} size="header" />
-      <div>
+      <PartyChip party={party} role={roleKey} size="header" />
+      <div class="min-w-0">
         <h1 class="text-2xl font-bold tracking-tight md:text-4xl">{name}</h1>
         {role && <p class="mt-1 text-muted-foreground">{role} {term}</p>}
         {
@@ -116,9 +118,9 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
         </section>
       ) : (
         <>
-          <div class={`mt-8 grid gap-6 ${agreement ? 'md:grid-cols-2' : ''}`}>
+          <div class={`mt-8 grid grid-cols-1 gap-6 ${agreement ? 'md:grid-cols-2' : ''}`}>
             <section class="rounded-md border p-4">
-              <h2 class="text-lg font-semibold">Vallöften och bedömningar</h2>
+              <h2 class="text-lg font-semibold">{complete ? 'Vallöften och utfall' : 'Vallöften och bedömningar'}</h2>
               <div class="mt-3">
                 {model.manifesto.length > 0 ? (
                   <VerdictCounts promises={model.manifesto.map((p) => ({ verdict: { value: p.verdict.value } }))} />
@@ -133,8 +135,17 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
             {agreement && (
               <section class="rounded-md border p-4">
                 <h2 class="text-lg font-semibold">
-                  <a href={`${base}${termPagePath('agreement', term, agreement.source.id)}`} class="underline underline-offset-2">{agreement.name}</a>
+                  {agreement.pageExists ? (
+                    <a href={`${base}${termPagePath('agreement', term, agreement.source.id)}`} class="underline underline-offset-2">{agreement.name}</a>
+                  ) : (
+                    agreement.name
+                  )}
                 </h2>
+                {agreement.points > 0 && (
+                  <p class="mt-2 text-sm text-muted-foreground">
+                    {agreement.points} punkter, {agreement.pointsAssessed} {complete ? 'med tydligt utfall' : 'bedömda mot Riksdagens dokument'}
+                  </p>
+                )}
                 <div class="mt-3">
                   {agreement.total > 0 ? (
                     <PartyOutcomeCounts counts={agreement.counts} total={agreement.total} source={agreement.source} />
@@ -147,7 +158,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
               </section>
             )}
           </div>
-          {!agreement && (
+          {!agreement && !termRecord.rolesPending && (
             <p class="mt-4 text-sm text-muted-foreground">
               Partiet står inte bakom någon skriftlig överenskommelse under {term}.
             </p>

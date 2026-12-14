@@ -20,10 +20,41 @@
   "committee": "SoU",
   "keywords": ["cancervård", "barncancer", "rehabilitering", "eftervård", "cancerrehabilitering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen ökade anslaget 1:6 med 500 mn kr 2024 och 2025 för en ambitionshöjning inom cancervården och barncancervården, utöver 500 mn kr per år sedan tidigare, och tillför ytterligare 500 mn kr 2026 så att 1 500 mn kr anvisas för en bättre cancervård. Anslaget 1:6 Bidrag till folkhälsa och sjukvård gick från ett utfall på 32 000 mn kr 2022 till 10 798 mn kr 2025 (−66,3 procent), bland annat för att vårdplatsmedlen flyttades till anslaget 1:11, så summan återspeglar fler förändringar än cancersatsningen.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen ökade anslaget 1:6 med 500 mn kr 2024 och 2025 för en ambitionshöjning inom cancervården och barncancervården, utöver 500 mn kr per år sedan tidigare, och tillför ytterligare 500 mn kr 2026 så att 1 500 mn kr anvisas för en bättre cancervård. Anslaget 1:6 Bidrag till folkhälsa och sjukvård gick från ett utfall på 32 000 mn kr 2022 till 10 798 mn kr 2025 (−66,3 procent), bland annat för att vårdplatsmedlen flyttades till anslaget 1:11, så summan kan inte läsas som cancersatsningen. Löftet lämnas obedömt.",
+        "date": "2026-11-24"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU1",
+      "designation": "Bet. 2025/26:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2025-12-03",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU1.html",
+      "relevance": "partial",
+      "note": null,
+      "figures": [
+        {
+          "year": 2026,
+          "amount": 500,
+          "scope": "Ytterligare medel för en bättre cancervård, sammantaget 1 500 mn kr (ökning av anslaget)",
+          "tier": "intention",
+          "speaker": {
+            "role": "government"
+          },
+          "quote": "För 2026 tillförs ytterligare 500 000 000 kronor så att det sammantaget anvisas 1 500 000 000 kronor för en bättre cancervård."
+        }
+      ]
+    }
+  ]
 }

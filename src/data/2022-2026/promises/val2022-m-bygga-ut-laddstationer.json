@@ -12,15 +12,22 @@
   "roles": {
     "M": "government"
   },
-  "type": "other_action",
+  "type": "budget",
   "area": "Klimat och miljö",
   "committee": "TU",
   "keywords": ["laddstolpar", "laddstationer", "elbilar", "laddinfrastruktur"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Anslaget 1:8 Laddinfrastruktur betalar stöd till publika laddstationer, laddning på allmän platsmark och laddning för tunga transporter. Riksdagen anvisade nominellt 600 mn kr 2022 och 930 mn kr 2025 (Bet. 2024/25:NU3), men utfallet, det som betalades ut, var 555 mn kr 2022 och 269 mn kr 2025, alltså lägre än utgångsläget. Eftersom utbetalningarna sjönk bekräftar budgetdata ingen utbyggnad, och antalet byggda laddstationer ingår i andra uppgifter än ESV:s. Därför bedöms löftet som pågående.",
+    "date": "2026-11-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-10-29"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,88 @@
       "promises": ["tido-utbyggd-laddinfrastruktur"],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01NU3",
+      "designation": "Bet. 2022/23:NU3",
+      "title": "Utgiftsområde 21 Energi",
+      "date": "2022-12-13",
+      "url": "https://data.riksdagen.se/dokument/HA01NU3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01NU3",
+      "designation": "Bet. 2023/24:NU3",
+      "title": "Utgiftsområde 21 Energi",
+      "date": "2023-12-08",
+      "url": "https://data.riksdagen.se/dokument/HB01NU3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01MJU1",
+      "designation": "Bet. 2023/24:MJU1",
+      "title": "Utgiftsområde 20 Klimat, miljö och natur",
+      "date": "2023-12-11",
+      "url": "https://data.riksdagen.se/dokument/HB01MJU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01NU3",
+      "designation": "Bet. 2024/25:NU3",
+      "title": "Utgiftsområde 21 Energi",
+      "date": "2024-12-09",
+      "url": "https://data.riksdagen.se/dokument/HC01NU3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "budget",
+      "anslag": {
+        "kod": "2101008",
+        "namn": "Laddinfrastruktur",
+        "release": 2025
+      },
+      "years": {
+        "from": 2022,
+        "to": 2025
+      },
+      "amounts": {
+        "before": 600,
+        "after": 930
+      },
+      "tier": "ceiling",
+      "baselineNote": "Jämförelse mot det anvisade beloppet 2022. Nominellt anvisat belopp 600 mn kr 2022 och 930 mn kr 2025, ändring 330 mn kr (+55,0 %). I fasta priser +37,9 % (sammanhang, avgör inte bedömningen). Anvisat belopp 2023 var 1 090 mn kr och 2024 995 mn kr.",
+      "date": "2024-12-09",
+      "relevance": "partial",
+      "note": "Riksdagen anvisade 930 mn kr för 2025 (Bet. 2024/25:NU3). Anslaget gäller stöd till publika laddstationer och laddning för tunga transporter."
+    },
+    {
+      "kind": "budget",
+      "anslag": {
+        "kod": "2101008",
+        "namn": "Laddinfrastruktur",
+        "release": 2025
+      },
+      "years": {
+        "from": 2022,
+        "to": 2025
+      },
+      "amounts": {
+        "before": 554.9,
+        "after": 269
+      },
+      "tier": "outcome",
+      "baselineNote": "Jämförelse mot utfallet 2022, året före den första budgeten under mandatperioden. Nominellt utfall 555 mn kr 2022 och 269 mn kr 2025, ändring -286 mn kr (-51,5 %). I fasta priser -56,9 % (sammanhang, avgör inte bedömningen).",
+      "date": "2025-12-31",
+      "relevance": "partial",
+      "note": "Utfallet föll under baslinjen: 914 mn kr 2023, 119 mn kr 2024 och 269 mn kr 2025, mot ett anvisat belopp på 1 090, 995 och 930 mn kr. Klimatklivet (anslaget 1:16), som också kan finansiera laddstationer, minskade från 2 498 till 1 608 mn kr i utfall."
     }
   ]
 }

@@ -12,9 +12,192 @@
     "keyword:hedersrelaterade brott",
     "keyword:våld i nära relation",
     "all-keywords",
-    "committee:JuU"
+    "committee:JuU",
+    "score:tido-corpus-claude-v1-shard-2-of-20",
+    "score:tido-corpus-claude-v1-shard-3-of-20",
+    "score:tido-corpus-claude-v1-shard-4-of-20",
+    "score:tido-corpus-claude-v1-shard-5-of-20",
+    "score:tido-corpus-claude-v1-shard-6-of-20",
+    "score:tido-corpus-claude-v1-shard-7-of-20",
+    "score:tido-corpus-claude-v1-shard-8-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-10-of-20",
+    "score:tido-corpus-claude-v1-shard-12-of-20",
+    "score:tido-corpus-claude-v1-shard-13-of-20",
+    "score:tido-corpus-claude-v1-shard-14-of-20",
+    "score:tido-corpus-claude-v1-shard-15-of-20",
+    "score:tido-corpus-claude-v1-shard-16-of-20",
+    "score:tido-corpus-claude-v1-shard-17-of-20",
+    "score:tido-corpus-claude-v1-shard-18-of-20",
+    "score:tido-corpus-claude-v1-shard-19-of-20",
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "widen:preventiva vistelseförbud|vistelseförbud på allmän plats"
   ],
   "candidates": [
+    {
+      "dok_id": "HEB362",
+      "doktyp": "sou",
+      "rm": "2026",
+      "beteckning": "62",
+      "datum": "2026-09-30",
+      "titel": "Preventiva vistelseförbud",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HEB362.html",
+      "found_by": [
+        "keyword:vistelseförbud",
+        "score:tido-corpus-claude-v1-shard-15-of-20",
+        "widen:preventiva vistelseförbud"
+      ],
+      "score": 20,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HB01JuU12",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "JuU12",
+      "datum": "2024-01-23",
+      "titel": "Preventiva vistelseförbud",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU12.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-2-of-20", "widen:preventiva vistelseförbud"],
+      "score": 20,
+      "relevance": 0.9
+    },
+    {
+      "dok_id": "HB0357",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "57",
+      "datum": "2023-12-21",
+      "titel": "Preventiva vistelseförbud",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HB0357.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-5-of-20", "widen:preventiva vistelseförbud"],
+      "score": 20,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HBB417",
+      "doktyp": "ds",
+      "rm": "2023",
+      "beteckning": "17",
+      "datum": "2023-06-30",
+      "titel": "Vistelseförbud på allmän plats och vissa andra platser",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HBB417.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-17-of-20", "widen:preventiva vistelseförbud"],
+      "score": 20,
+      "relevance": 0.9
+    },
+    {
+      "dok_id": "HEB161",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "61",
+      "datum": "2026-06-25",
+      "titel": "Tilläggsdirektiv till Utredningen om nödvärn, tillträdesförbud och preventiva vistelseförbud (Ju 2025:18)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB161.html",
+      "found_by": ["widen:preventiva vistelseförbud|vistelseförbud på allmän plats"],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01JuU2",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "JuU2",
+      "datum": "2025-09-16",
+      "titel": "Hemliga och preventiva tvångsmedel när barn under 15 år begår brott",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU2.html",
+      "found_by": ["widen:preventiva vistelseförbud|vistelseförbud på allmän plats"],
+      "score": 10
+    },
+    {
+      "dok_id": "HB01JuU24",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "JuU24",
+      "datum": "2024-06-11",
+      "titel": "Preventiva tvångsmedel för att förebygga och förhindra allvarliga brott",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU24.html",
+      "found_by": ["widen:preventiva vistelseförbud|vistelseförbud på allmän plats"],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01JuU38",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "JuU38",
+      "datum": "2026-05-27",
+      "titel": "Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU38.html",
+      "found_by": ["widen:preventiva vistelseförbud|vistelseförbud på allmän plats"],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01AU13",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "AU13",
+      "datum": "2026-06-11",
+      "titel": "Frihet från våld, förtryck och utnyttjande – En nationell strategi mot mäns våld mot kvinnor, våld i nära relationer, utnyttjande i prostitution och människohandel samt hedersrelaterat våld och förtryck",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/HD01AU13.html",
+      "found_by": ["widen:vistelseförbud|kontaktförbud|gängkriminalitet"],
+      "score": 10
+    },
+    {
+      "dok_id": "HD03245",
+      "doktyp": "prop",
+      "rm": "2025/26",
+      "beteckning": "245",
+      "datum": "2026-04-14",
+      "titel": "Frihet från våld, förtryck och utnyttjande – En nationell strategi mot mäns våld mot kvinnor, våld i nära relationer, utnyttjande i prostitution och människohandel samt hedersrelaterat våld och förtryck",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HD03245.html",
+      "found_by": ["widen:vistelseförbud|kontaktförbud|gängkriminalitet"],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01JuU30",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "JuU30",
+      "datum": "2026-05-05",
+      "titel": "Frihetsberövande påföljder för barn och unga",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU30.html",
+      "found_by": ["widen:vistelseförbud|kontaktförbud|gängkriminalitet"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB167",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "67",
+      "datum": "2026-07-02",
+      "titel": "Riktade insatser mot kriminella organisationer - En särlagstiftning för gängkriminella",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB167.html",
+      "found_by": ["widen:vistelseförbud|kontaktförbud|gängkriminalitet"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB194",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "94",
+      "datum": "2026-08-20",
+      "titel": "Tilläggsdirektiv till utredningen om riktade insatser mot kriminella organisationer - en särlagstiftning för gängkriminella (Ju 2026:11)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB194.html",
+      "found_by": ["widen:vistelseförbud|kontaktförbud|gängkriminalitet"],
+      "score": 10
+    },
     {
       "dok_id": "HB01JuU18",
       "doktyp": "bet",
@@ -25,7 +208,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HB01JuU18.html",
       "found_by": ["keyword:hedersrelaterade brott", "all-keywords", "committee:JuU"],
-      "score": 3
+      "score": 3,
+      "relevance": 0.35
     },
     {
       "dok_id": "HA01SoU18",
@@ -39,9 +223,11 @@
       "found_by": [
         "keyword:hedersrelaterade brott",
         "keyword:våld i nära relation",
-        "all-keywords"
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-15-of-20"
       ],
-      "score": 3
+      "score": 3,
+      "relevance": 0.97
     },
     {
       "dok_id": "HD01JuU16",
@@ -53,7 +239,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU16.html",
       "found_by": ["keyword:gängkriminalitet", "committee:JuU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.3
     },
     {
       "dok_id": "HDB328",
@@ -65,7 +252,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB328.html",
       "found_by": ["keyword:hedersrelaterade brott", "keyword:våld i nära relation"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.15
     },
     {
       "dok_id": "HC0369",
@@ -77,7 +265,8 @@
       "organ": "Arbetsmarknadsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HC0369.html",
       "found_by": ["keyword:hedersrelaterade brott", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.45
     },
     {
       "dok_id": "HCB321",
@@ -89,7 +278,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HCB321.html",
       "found_by": ["keyword:hedersrelaterade brott", "keyword:våld i nära relation"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HA01JuU14",
@@ -101,7 +291,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HA01JuU14.html",
       "found_by": ["keyword:våld i nära relation", "committee:JuU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.5
     },
     {
       "dok_id": "HA01JuU13",
@@ -112,8 +303,9 @@
       "titel": "Kriminalvårdsfrågor",
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HA01JuU13.html",
-      "found_by": ["all-keywords", "committee:JuU"],
-      "score": 2
+      "found_by": ["all-keywords", "committee:JuU", "score:tido-corpus-claude-v1-shard-2-of-20"],
+      "score": 2,
+      "relevance": 0.97
     },
     {
       "dok_id": "HA0375",
@@ -124,8 +316,13 @@
       "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2022",
       "organ": "Statsrådsberedningen",
       "url": "https://data.riksdagen.se/dokument/HA0375.html",
-      "found_by": ["keyword:hedersrelaterade brott", "all-keywords"],
-      "score": 2
+      "found_by": [
+        "keyword:hedersrelaterade brott",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-4-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.75
     },
     {
       "dok_id": "HA01JuU11",
@@ -136,8 +333,9 @@
       "titel": "Straffrättsliga frågor",
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HA01JuU11.html",
-      "found_by": ["all-keywords", "committee:JuU"],
-      "score": 2
+      "found_by": ["all-keywords", "committee:JuU", "score:tido-corpus-claude-v1-shard-17-of-20"],
+      "score": 2,
+      "relevance": 0.97
     },
     {
       "dok_id": "HA01JuU1",
@@ -148,20 +346,9 @@
       "titel": "Utgiftsområde 4 Rättsväsendet",
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HA01JuU1.html",
-      "found_by": ["all-keywords", "committee:JuU"],
-      "score": 2
-    },
-    {
-      "dok_id": "HEB362",
-      "doktyp": "sou",
-      "rm": "2026",
-      "beteckning": "62",
-      "datum": "2026-09-30",
-      "titel": "Preventiva vistelseförbud",
-      "organ": "",
-      "url": "https://data.riksdagen.se/dokument/HEB362.html",
-      "found_by": ["keyword:vistelseförbud"],
-      "score": 1
+      "found_by": ["all-keywords", "committee:JuU", "score:tido-corpus-claude-v1-shard-14-of-20"],
+      "score": 2,
+      "relevance": 0.95
     },
     {
       "dok_id": "HEB351",
@@ -173,7 +360,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB351.html",
       "found_by": ["keyword:hedersrelaterade brott"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.1
     },
     {
       "dok_id": "HD01JuU41",
@@ -185,7 +373,8 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU41.html",
       "found_by": ["keyword:gängkriminalitet"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.15
     },
     {
       "dok_id": "HEB348",
@@ -196,8 +385,269 @@
       "titel": "Tillträdesförbud - Delbetänkande av Utredningen om nödvärn, tillträdesförbud och preventiva vistelseförbud",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB348.html",
-      "found_by": ["keyword:vistelseförbud"],
-      "score": 1
+      "found_by": ["keyword:vistelseförbud", "score:tido-corpus-claude-v1-shard-10-of-20"],
+      "score": 1,
+      "relevance": 0.7
+    },
+    {
+      "dok_id": "HCB430",
+      "doktyp": "ds",
+      "rm": "2024",
+      "beteckning": "30",
+      "datum": "2025-01-01",
+      "titel": "En lag om insatser inom socialtjänsten till vårdnadshavare, barn och unga när samtycke saknas ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HCB430.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-3-of-20"],
+      "score": 1,
+      "relevance": 0.7
+    },
+    {
+      "dok_id": "HA031d5",
+      "doktyp": "prop",
+      "rm": "2022/23",
+      "beteckning": "1",
+      "datum": "2022-11-08",
+      "titel": "Budgetpropositionen för 2023 - Utgiftsområde 4 Rättsväsendet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HA031d5.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.97
+    },
+    {
+      "dok_id": "HC0375",
+      "doktyp": "prop",
+      "rm": "2024/25",
+      "beteckning": "75",
+      "datum": "2025-03-18",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2024",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HC0375.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HBB174",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "74",
+      "datum": "2023-06-01",
+      "titel": "Tilläggsdirektiv till Utredningen om ett förstärkt samhällsskydd och en minskad risk för återfall i brott (Ju 2022:10)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB174.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-5-of-20"],
+      "score": 1,
+      "relevance": 0.95
+    },
+    {
+      "dok_id": "HD03181",
+      "doktyp": "prop",
+      "rm": "2025/26",
+      "beteckning": "181",
+      "datum": "2026-03-17",
+      "titel": "Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HD03181.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-6-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HCB348",
+      "doktyp": "sou",
+      "rm": "2024",
+      "beteckning": "48",
+      "datum": "2024-07-05",
+      "titel": "Ett ändamålsenligt samhällsskydd Volym 1",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HCB348.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.95
+    },
+    {
+      "dok_id": "HB0375",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "75",
+      "datum": "2024-03-19",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2023",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HB0375.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.9
+    },
+    {
+      "dok_id": "HDB366d2",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "66",
+      "datum": "2025-06-09",
+      "titel": "En straffreform, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB366d2.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HDB3114",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "114",
+      "datum": "2025-12-03",
+      "titel": "Skärpningar i lagen om särskild kontroll av vissa utlänningar och utlänningslagen",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB3114.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.55
+    },
+    {
+      "dok_id": "HDB366d3",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "66",
+      "datum": "2025-06-09",
+      "titel": "En straffreform, del 3",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB366d3.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-9-of-20"],
+      "score": 1,
+      "relevance": 0.95
+    },
+    {
+      "dok_id": "HD01KU20d3",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "KU20",
+      "datum": "2026-01-01",
+      "titel": "Granskningsbetänkande - del 3",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/HD01KU20d3.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-9-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HC01JuU14",
+      "doktyp": "bet",
+      "rm": "2024/25",
+      "beteckning": "JuU14",
+      "datum": "2025-04-23",
+      "titel": "Kriminalvårdsfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU14.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-12-of-20"],
+      "score": 1,
+      "relevance": 0.97
+    },
+    {
+      "dok_id": "HD0375",
+      "doktyp": "prop",
+      "rm": "2025/26",
+      "beteckning": "75",
+      "datum": "2026-03-17",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2025",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HD0375.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-12-of-20"],
+      "score": 1,
+      "relevance": 0.92
+    },
+    {
+      "dok_id": "HD01JuU12",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "JuU12",
+      "datum": "2026-03-20",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU12.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-12-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HCB348d2",
+      "doktyp": "sou",
+      "rm": "2024",
+      "beteckning": "48",
+      "datum": "2024-07-05",
+      "titel": "Ett ändamålsenligt samhällsskydd Volym 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HCB348d2.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-13-of-20"],
+      "score": 1,
+      "relevance": 0.95
+    },
+    {
+      "dok_id": "HB01JuU17",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "JuU17",
+      "datum": "2024-04-17",
+      "titel": "Kriminalvårdsfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU17.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-14-of-20"],
+      "score": 1,
+      "relevance": 0.95
+    },
+    {
+      "dok_id": "HCB339",
+      "doktyp": "sou",
+      "rm": "2024",
+      "beteckning": "39",
+      "datum": "2024-07-05",
+      "titel": "Skärpta regler om ungdomsövervakning  och straffreduktion för unga",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HCB339.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-14-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HB01KU20",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "KU20",
+      "datum": "2024-05-31",
+      "titel": "Granskningsbetänkande",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/HB01KU20.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-15-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HC031",
+      "doktyp": "prop",
+      "rm": "2024/25",
+      "beteckning": "1",
+      "datum": "2024-09-19",
+      "titel": "Budgetpropositionen för 2025",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HC031.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-19-of-20"],
+      "score": 1,
+      "relevance": 0.8
+    },
+    {
+      "dok_id": "HA031",
+      "doktyp": "prop",
+      "rm": "2022/23",
+      "beteckning": "1",
+      "datum": "2022-11-08",
+      "titel": "Budgetpropositionen för 2023",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HA031.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-20-of-20"],
+      "score": 1,
+      "relevance": 0.97
     }
   ]
 }

@@ -17,10 +17,18 @@
   "committee": "SoU",
   "keywords": ["vårdgaranti", "cancer", "cancerpatienter", "vårdgivare", "ersättning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller en förstärkt vårdgaranti för cancerpatienter: om vården inte kan ges inom angivna tidsgränser ska patienten ha rätt att vända sig till en annan vårdgivare och få ersättning för merkostnaderna.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {

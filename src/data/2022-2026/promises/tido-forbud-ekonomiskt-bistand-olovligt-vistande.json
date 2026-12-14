@@ -26,10 +26,74 @@
     "socialtjänstlagen"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2026 fram ett förslag om reformerat försörjningsstöd, och riksdagen beslutade i maj 2026. En lagändring i socialtjänstlagen är beslutad och träder i kraft 1 januari 2027. Lagen begränsar rätten till ekonomiskt bistånd för den som vistas olovligt i landet till det som behövs i akuta situationer, vilket är närmare löftet än dagens regler.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i september 2024 en utredning i uppdrag att föreslå ett förbud mot ekonomiskt bistånd till personer som vistas olovligt i landet, med undantag för nödsituationer. Utredningen lämnade sitt betänkande i februari 2025. I mars 2026 föreslog regeringen en lagändring, och riksdagen fattade beslut i maj 2026. Lagen träder i kraft 1 januari 2027. Nödbistånd och civilsamhällets stöd nämns inte i de senare dokumenten.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HCB190",
+      "designation": "Dir. 2024:90",
+      "title": "Tilläggsdirektiv till Utredningen om drivkrafter och möjligheter i försörjningsstödet (S 2022:16)",
+      "date": "2024-09-26",
+      "url": "https://data.riksdagen.se/dokument/HCB190.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB315",
+      "designation": "SOU 2025:15",
+      "title": "Stärkta drivkrafter och möjligheter för biståndsmottagare",
+      "date": "2025-02-26",
+      "url": "https://data.riksdagen.se/dokument/HDB315.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03201",
+      "designation": "Prop. 2025/26:201",
+      "title": "Reformerat försörjningsstöd – bidragstak och ökade möjligheter till arbete",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03201.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU30",
+      "designation": "Bet. 2025/26:SoU30",
+      "title": "Reformerat försörjningsstöd – bidragstak och ökade möjligheter till arbete",
+      "date": "2026-05-20",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-897",
+      "designation": "SFS 2026:897",
+      "title": "Lag (2026:897) om ändring i socialtjänstlagen (2025:400)",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026897.html",
+      "relevance": "partial",
+      "note": "Lagen inför inget fullständigt förbud mot bistånd. Den lämnar kvar rätt till bistånd i akuta situationer, och texten säger inget om att civilsamhället inte hindras."
+    }
+  ]
 }

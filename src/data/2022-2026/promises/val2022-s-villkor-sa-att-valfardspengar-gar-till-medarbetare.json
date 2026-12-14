@@ -12,15 +12,23 @@
   "roles": {
     "S": "opposition"
   },
-  "type": "other_action",
+  "type": "legislative",
   "area": "Omsorg och socialtjänst",
   "committee": "FiU",
   "keywords": ["statsbidrag", "villkor", "välfärdens medarbetare", "byråkrati"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-01",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att det ställs villkor som ser till att pengarna till välfärden går till medarbetarna i stället för till mer byråkrati.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": []
 }

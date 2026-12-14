@@ -17,10 +17,18 @@
   "committee": "SkU",
   "keywords": ["fastighetsskatt", "ränteavdrag", "bostad", "skatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Propositionen trappar av ränteavdraget för lån utan säkerhet. Ränteavdraget för lån med säkerhet i bostad ligger kvar, och löftet gäller fastighetsskatt och ränteavdrag för bostadslån. Avtrappningen gäller alltså en annan typ av lån, och därför kan den inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Propositionen trappar av ränteavdraget för lån utan säkerhet. Ränteavdraget för lån med säkerhet i bostad ligger kvar, och löftet gäller fastighetsskatt och ränteavdrag för bostadslån. Avtrappningen gäller alltså en annan typ av lån, och därför kan den inte ligga till grund för ett omdöme.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +38,16 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC0326",
+      "designation": "Prop. 2024/25:26",
+      "title": "Avtrappat ränteavdrag för lån utan säkerhet",
+      "date": "2024-10-03",
+      "url": "https://data.riksdagen.se/dokument/HC0326.html",
+      "relevance": "contradicts",
+      "note": "Propositionen trappar av ränteavdraget för lån utan säkerhet; ränteavdraget för bolån berörs inte."
     }
   ]
 }

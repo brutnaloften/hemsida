@@ -26,10 +26,44 @@
     "arbetslivskriminalitet"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i januari 2023 tilläggsdirektiv till utredningen om informationsutbyte med brottsbekämpande myndigheter. Utredaren fick i uppdrag att föreslå en ny huvudregel i sekretesslagstiftningen. I november 2023 lade utredningen fram sin rapport med förslag om en ny huvudregel, främst genom en ny lag med uppgiftsskyldigheter. Båda dokumenten täcker hela löftet och visar förslag, inget beslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i januari 2023 tilläggsdirektiv till utredningen om informationsutbyte med brottsbekämpande myndigheter. Utredaren fick i uppdrag att föreslå en ny huvudregel i sekretesslagstiftningen. I november 2023 lade utredningen fram sin rapport med förslag om en ny huvudregel, främst genom en ny lag med uppgiftsskyldigheter. Båda dokumenten täcker hela löftet och visar förslag, inget beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB111",
+      "designation": "Dir. 2023:11",
+      "title": "Tilläggsdirektiv till Utredningen om förbättrade möjligheter att utbyta information med brottsbekämpande myndigheter (Ju 2022:03)",
+      "date": "2023-01-26",
+      "url": "https://data.riksdagen.se/dokument/HBB111.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HBB369",
+      "designation": "SOU 2023:69",
+      "title": "Ökat informationsflöde till brottsbekämpningen, En ny huvudregel ",
+      "date": "2023-11-01",
+      "url": "https://data.riksdagen.se/dokument/HBB369.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

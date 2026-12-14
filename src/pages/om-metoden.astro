@@ -9,6 +9,8 @@ import {
 } from "../schema/promise";
 
 import { VERDICT_DESCRIPTIONS as verdictDescriptions } from "../lib/promise-labels";
+import { suggestPromiseUrl } from "../lib/promise-page";
+import { REPO_URL } from "../lib/repo";
 
 const tido = (await getCollection("sources")).map((e) => e.data).find((s) => s.id === "tidoavtalet");
 if (!tido) throw new Error("source tidoavtalet not found");
@@ -71,6 +73,13 @@ const stages = [
         referenser till dokumenten, alltså dokument-ID, beteckning, titel, datum och länk, inte kopior av
         innehållet. Varje dokument markeras som att det rör hela löftet eller bara en del av det.
       </p>
+      <p>
+        Ett dokument kan också motverka löftet, till exempel ett förslag som går åt motsatt håll eller
+        försvårar det löftet gäller. Det visas i tidslinjen med etiketten &quot;Motverkar&quot;. Ett sådant
+        dokument räknas inte som ett steg framåt, fyller inte något steg i kedjan nedan och kan aldrig
+        ensamt ge en bedömning. Det gör aldrig löftet &quot;Brutet&quot; av sig självt, och ett löfte där det
+        bara finns sådana dokument står kvar som &quot;Inte bedömt&quot;.
+      </p>
       <p>Dokumenten ordnas i en tidslinje längs lagstiftningskedjan:</p>
       <ol class="space-y-2">
         {
@@ -104,18 +113,23 @@ const stages = [
         Om avtalet behandlar löftet pekar manifestlöftet ut de löften i avtalet som motsvarar det.
         Dokumenten från riksdagen kopieras inte över: tidslinjen visas i stället via det länkade
         Tidölöftet. För löften som saknas i avtalet finns inget länkat Tidölöfte och därmed ingen
-        tidslinje. De flesta manifestlöften är ännu inte bedömda. De som var för vaga för att bedömas
-        markerades som &quot;Ej bedömbart&quot; vid inläsningen. Etiketterna kan innehålla fel, och de som
-        upptäcks rättas via en pull request.
+        tidslinje. Manifestlöften som saknar egen bedömning visas som &quot;Inte bedömt&quot; så länge
+        perioden pågår och som &quot;Löpt ut&quot; när den har tagit slut. De som var för vaga för att
+        bedömas markerades som &quot;Ej bedömbart&quot; vid inläsningen. Etiketterna kan innehålla fel.
       </p>
     </section>
 
     <section class="space-y-3">
       <h2 class="text-xl font-semibold">Bevis och bedömning</h2>
       <p>
-        Bevisen och bedömningen hålls isär. Dokumenten i tidslinjen är fakta som delvis kan hittas
-        automatiskt. Bedömningen, alltså hur långt löftet har uppfyllts, åtföljs av en skriftlig
-        motivering som hänvisar till dokumenten. Motivering krävs för alla bedömningar utom
+        Bevisen och bedömningen hålls isär. Dokumenten i tidslinjen är officiella handlingar, men vilka av
+        dem som hör till löftet väljs av en AI-modell (Claude). Bedömningen, alltså hur långt löftet
+        har uppfyllts, görs också av Claude. En bedömning som är gjord av AI har taggen AI intill
+        sig; håll muspekaren över taggen för en varning. Varken urvalet eller bedömningen granskas av
+        en människa före publicering. I stället kontrolleras varje nytt urval och varje ny bedömning
+        av en separat AI-granskning mot dokumenten innan de publiceras, och det som granskningen
+        bedömer inte går att försvara tas bort. Bedömningen åtföljs av en skriftlig motivering som hänvisar
+        till dokumenten. Motivering krävs för alla bedömningar utom
         &quot;Inte bedömt&quot;. För &quot;Inga belägg funna&quot; ska motiveringen ange när och vad vi sökte efter. Tidigare bedömningar sparas så att det går att se hur bilden har förändrats.
       </p>
       <h3 class="text-lg font-medium pt-2">Bedömningsskalan</h3>
@@ -130,8 +144,14 @@ const stages = [
         }
       </dl>
       <p>
-        När mandatperioden är slut går kvarvarande löften som står som &quot;Inga belägg funna&quot; eller
-        &quot;Pågår&quot; över till &quot;Ej uppfyllt&quot; i en särskild avslutande genomgång.
+        När mandatperioden är slut görs en avslutande genomgång efter fasta regler. Löften som då saknar
+        bedömning (&quot;Inte bedömt&quot;) och löften där det bara finns en utredning men ingen lag
+        märks &quot;Löpt ut&quot;. Det betyder att perioden tog slut, inte att löftet har svikits. Löften
+        med en lag, ett beslut eller en statistikserie behåller den bedömning som beläggen stöder.
+        Löften som fortfarande pågår står kvar som &quot;Pågår&quot; med sin motivering. &quot;Ej
+        uppfyllt&quot; och &quot;Övergivet&quot; sätts aldrig av genomgången. De sätts bara i en enskild
+        bedömning, när en bestämd åtgärd skulle ha gjorts under perioden och tydligt uteblev, eller när
+        löftet uttryckligen har släppts, och motiveringen anger vilken åtgärd eller återkallelse det gäller.
       </p>
     </section>
 
@@ -139,12 +159,45 @@ const stages = [
       <h2 class="text-xl font-semibold">Öppen och granskningsbar data</h2>
       <p>
         All data ligger som filer i ett öppet versionshanterat arkiv på GitHub, en fil per löfte. Varje
-        ändring av en bedömning görs som en pull request som kan granskas, vilket ger en offentlig
+        ändring av en bedömning görs som en pull request som går att granska i efterhand, vilket ger en offentlig
         historik över hur och varför bedömningarna har ändrats.
       </p>
       <p>
-        Om ett dokument har föreslagits som relevant för ett löfte men avvisats vid granskning sparas det
+        Om ett dokument har föreslagits som relevant för ett löfte men avvisats sparas det
         som ett avvisat förslag, så att samma dokument inte föreslås igen.
+      </p>
+    </section>
+
+    <section id="skicka-in" class="space-y-3 scroll-mt-20">
+      <h2 class="text-xl font-semibold">Skicka in belägg eller löften</h2>
+      <p>
+        Du kan föreslå ett nytt belägg för ett löfte, via knappen &quot;Föreslå en källa&quot; på
+        löftets sida, eller{" "}
+        <a href={suggestPromiseUrl()} class="underline underline-offset-4 hover:text-foreground"
+          >föreslå ett löfte</a
+        > som vi har missat. Du behöver ett GitHub-konto, och det du skriver i ärendet är offentligt.
+      </p>
+      <ol class="list-decimal space-y-2 pl-5">
+        <li>Du fyller i formuläret, som öppnar ett ärende på GitHub.</li>
+        <li>
+          Du bekräftar inskicket genom att kryssa i rutan som läggs till i ärendet. Först då börjar
+          granskningen.
+        </li>
+        <li>
+          Inskicket granskas automatiskt av två oberoende AI-modeller: en tar fram förslaget och en
+          annan kontrollerar det mot källan.
+        </li>
+        <li>
+          Godkänns det blir det en pull request, alltså ett ändringsförslag. Det publiceras på sajten
+          först när förslaget har slagits samman.
+        </li>
+      </ol>
+      <p>
+        Bara dokument från riksdagen (direktiv, utredningar, propositioner och betänkanden) kan skickas
+        in som belägg. Ett nytt löfte måste gälla den pågående mandatperioden och styrkas med ett
+        ordagrant citat ur en källa som redan är registrerad för perioden. Ingenting publiceras utan ett
+        citat som går att hitta i källan. Ett nytt löfte läggs in som &quot;Inte bedömt&quot;. Avvisas
+        ett inskick får du en förklaring i ärendet.
       </p>
     </section>
 
@@ -153,7 +206,7 @@ const stages = [
       <p>
         Hittar du ett fel i ett löfte, en källhänvisning eller en bedömning kan du öppna ett ärende i
         <a
-          href="https://github.com/brutnaloften/hemsida/issues"
+          href={`${REPO_URL}/issues`}
           class="underline underline-offset-4 hover:text-foreground">projektets arkiv på GitHub</a
         >.
       </p>

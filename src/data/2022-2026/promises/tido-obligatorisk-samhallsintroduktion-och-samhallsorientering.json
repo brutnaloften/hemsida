@@ -30,10 +30,44 @@
     "kommuner"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i december 2023 en utredare i uppdrag att göra samhällsorienteringen obligatorisk, koppla den till ersättningar som etableringsersättning och låta den avslutas med ett skriftligt prov. I maj 2025 lade utredningen fram förslag om en nationell kursplan, ett nationellt prov och obligatorisk samhällsorientering kopplad till stöd. Dokumenten täcker bara en del av löftet och visar förslag, inget beslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i december 2023 en utredare i uppdrag att göra samhällsorienteringen obligatorisk, koppla den till ersättningar som etableringsersättning och låta den avslutas med ett skriftligt prov. I maj 2025 lade utredningen fram förslag om en nationell kursplan, ett nationellt prov och obligatorisk samhällsorientering kopplad till stöd. Dokumenten täcker bara en del av löftet och visar förslag, inget beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1169",
+      "designation": "Dir. 2023:169",
+      "title": "En förbättrad samhällsorientering för nyanlända",
+      "date": "2023-12-14",
+      "url": "https://data.riksdagen.se/dokument/HBB1169.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB355",
+      "designation": "SOU 2025:55",
+      "title": "En reformerad samhällsorientering för bättre integration",
+      "date": "2025-05-08",
+      "url": "https://data.riksdagen.se/dokument/HDB355.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

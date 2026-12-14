@@ -17,10 +17,18 @@
   "committee": "FöU",
   "keywords": ["försvarsindustri", "Nato", "teknologi", "försvarsmateriel"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att svensk teknologi och försvarsindustri kommer hela Nato till del. Det sker genom regeringens arbete i Nato och genom exportbeslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att svensk teknologi och försvarsindustri kommer hela Nato till del. Det sker genom regeringens arbete i Nato och genom exportbeslut.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,26 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01FöU3",
+      "designation": "Bet. 2025/26:FöU3",
+      "title": "Försvarsindustristrategi för ett starkare Sverige – innovation, produktion och samarbete",
+      "date": "2025-10-15",
+      "url": "https://data.riksdagen.se/dokument/HD01FöU3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01FöU14",
+      "designation": "Bet. 2025/26:FöU14",
+      "title": "Förbättrade förutsättningar för operativt militärt samarbete",
+      "date": "2026-06-10",
+      "url": "https://data.riksdagen.se/dokument/HD01FöU14.html",
+      "relevance": "partial",
       "note": null
     }
   ]

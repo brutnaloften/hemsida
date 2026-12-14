@@ -12,15 +12,34 @@
   "roles": {
     "MP": "opposition"
   },
-  "type": "budget",
+  "type": "legislative",
   "area": "Skola och utbildning",
   "committee": "UbU",
   "keywords": ["studiestöd", "a-kassa", "sjukförsäkring", "studenter"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2025 om anslagen för studiestöd för 2026 enligt regeringens förslag. Beslutet gäller utgiftsområdet i sin helhet, och löftet gäller höjt studiestöd och bättre a-kassa och sjukförsäkring för studenter, så för en bedömning behövs ett beslut om just de nivåerna.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i december 2025 om anslagen för studiestöd för 2026 enligt regeringens förslag. Beslutet gäller utgiftsområdet i sin helhet, och löftet gäller höjt studiestöd och bättre a-kassa och sjukförsäkring för studenter, så för en bedömning behövs ett beslut om just de nivåerna.",
+        "date": "2026-11-24"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU2",
+      "designation": "Bet. 2025/26:UbU2",
+      "title": "Utgiftsområde 15 Studiestöd",
+      "date": "2025-12-03",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU2.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

@@ -26,10 +26,44 @@
     "kontroll av vissa utlänningar"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 23 maj 2024. Utredaren fick i uppdrag att föreslå att utlänningar som deltar i eller har koppling till kriminella nätverk ska kunna utvisas utan fällande dom, och att utreda om lagen om särskild kontroll av vissa utlänningar ska utvidgas eller ersättas av motsvarande regler. En statlig utredning lämnade den 3 december 2025 ett betänkande om samma ämne.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i maj 2024 en utredare i uppdrag att föreslå att utlänningar som deltar i eller har koppling till kriminella nätverk kan utvisas utan dom, och att lagen om särskild kontroll av vissa utlänningar utvidgas eller ersätts. I december 2025 lämnade utredningen förslag om en ny kategori, polisiära utlänningsärenden, med kontroll- och tvångsåtgärder. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HCB149",
+      "designation": "Dir. 2024:49",
+      "title": "Stärkt skydd mot utlänningar som utgör kvalificerade säkerhetshot eller som har koppling till kriminella nätverk",
+      "date": "2024-05-23",
+      "url": "https://data.riksdagen.se/dokument/HCB149.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB3114",
+      "designation": "SOU 2025:114",
+      "title": "Skärpningar i lagen om särskild kontroll av vissa utlänningar och utlänningslagen",
+      "date": "2025-12-03",
+      "url": "https://data.riksdagen.se/dokument/HDB3114.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

@@ -12,9 +12,117 @@
     "keyword:stipendier",
     "keyword:kulturutövare",
     "all-keywords",
-    "committee:KrU"
+    "committee:KrU",
+    "score:tido-corpus-claude-v1-shard-2-of-20",
+    "score:tido-corpus-claude-v1-shard-4-of-20",
+    "score:tido-corpus-claude-v1-shard-7-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-10-of-20",
+    "score:tido-corpus-claude-v1-shard-12-of-20",
+    "score:tido-corpus-claude-v1-shard-15-of-20",
+    "score:tido-corpus-claude-v1-shard-16-of-20",
+    "score:tido-corpus-claude-v1-shard-18-of-20",
+    "score:tido-corpus-claude-v1-shard-19-of-20",
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "widen:arbetsstipendier|konstnärspolitik|Konstnärsnämnden|stöd till konstnärer"
   ],
   "candidates": [
+    {
+      "dok_id": "HD01UU5",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "UU5",
+      "datum": "2025-12-04",
+      "titel": "Kommissionens arbetsprogram 2026",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/HD01UU5.html",
+      "found_by": ["widen:arbetsstipendier|konstnärspolitik|Konstnärsnämnden|stöd till konstnärer"],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01AU6",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "AU6",
+      "datum": "2026-03-10",
+      "titel": "Riksrevisionens rapport om Arbetsförmedlingens stöd till personer med funktionsnedsättning, m.m.",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/HD01AU6.html",
+      "found_by": ["widen:arbetsstipendier|konstnärspolitik|Konstnärsnämnden|stöd till konstnärer"],
+      "score": 10
+    },
+    {
+      "dok_id": "HA01KU40",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "KU40",
+      "datum": "2023-06-15",
+      "titel": "Utredning om stödet till den politiska beslutsprocessen och ledamotskapet i riksdagen",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/HA01KU40.html",
+      "found_by": ["widen:arbetsstipendier|konstnärspolitik|Konstnärsnämnden|stöd till konstnärer"],
+      "score": 10
+    },
+    {
+      "dok_id": "HB01AU11",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "AU11",
+      "datum": "2024-06-13",
+      "titel": "Subsidiaritetsprövning av kommissionens förslag till direktiv om stärkta arbetsvillkor för praktikanter",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/HB01AU11.html",
+      "found_by": ["widen:arbetsstipendier|konstnärspolitik|Konstnärsnämnden|stöd till konstnärer"],
+      "score": 10
+    },
+    {
+      "dok_id": "HD01KU19",
+      "doktyp": "bet",
+      "rm": "2025/26",
+      "beteckning": "KU19",
+      "datum": "2026-01-30",
+      "titel": "Riksdagens arbetsformer",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/HD01KU19.html",
+      "found_by": ["widen:arbetsstipendier|konstnärspolitik|Konstnärsnämnden|stöd till konstnärer"],
+      "score": 10
+    },
+    {
+      "dok_id": "HB01KU14",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "KU14",
+      "datum": "2024-04-12",
+      "titel": "Riksdagens arbetsformer",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/HB01KU14.html",
+      "found_by": ["widen:arbetsstipendier|konstnärspolitik|Konstnärsnämnden|stöd till konstnärer"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB379",
+      "doktyp": "sou",
+      "rm": "2023",
+      "beteckning": "79",
+      "datum": "2023-11-22",
+      "titel": "Arbetsrätten under krig och krigsfara ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HBB379.html",
+      "found_by": ["widen:arbetsstipendier|konstnärspolitik|Konstnärsnämnden|stöd till konstnärer"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB121",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "21",
+      "datum": "2023-02-09",
+      "titel": "Tilläggsdirektiv till Arbetsskadeutredningen (S 2021:11)",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB121.html",
+      "found_by": ["widen:arbetsstipendier|konstnärspolitik|Konstnärsnämnden|stöd till konstnärer"],
+      "score": 10
+    },
     {
       "dok_id": "HD01KrU1",
       "doktyp": "bet",
@@ -30,7 +138,8 @@
         "all-keywords",
         "committee:KrU"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.3
     },
     {
       "dok_id": "H903283",
@@ -47,7 +156,8 @@
         "keyword:stipendier",
         "all-keywords"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.15
     },
     {
       "dok_id": "HD031d19",
@@ -58,8 +168,14 @@
       "titel": "Budgetpropositionen för 2026 - Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HD031d19.html",
-      "found_by": ["keyword:arbetsstipendier", "keyword:kulturskapare", "keyword:stipendier"],
-      "score": 3
+      "found_by": [
+        "keyword:arbetsstipendier",
+        "keyword:kulturskapare",
+        "keyword:stipendier",
+        "score:tido-corpus-claude-v1-shard-19-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.75
     },
     {
       "dok_id": "HC01KrU6",
@@ -70,8 +186,13 @@
       "titel": "Tillgång till kultur och kulturskaparnas villkor",
       "organ": "KrU",
       "url": "https://data.riksdagen.se/dokument/HC01KrU6.html",
-      "found_by": ["keyword:kulturskapare", "keyword:kulturutövare"],
-      "score": 2
+      "found_by": [
+        "keyword:kulturskapare",
+        "keyword:kulturutövare",
+        "score:tido-corpus-claude-v1-shard-4-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.8
     },
     {
       "dok_id": "HC0315",
@@ -83,7 +204,8 @@
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HC0315.html",
       "found_by": ["keyword:konstnärsstöd", "keyword:stipendier"],
-      "score": 2
+      "score": 2,
+      "relevance": 0
     },
     {
       "dok_id": "HC031d18",
@@ -95,7 +217,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HC031d18.html",
       "found_by": ["keyword:arbetsstipendier", "keyword:kulturskapare"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.4
     },
     {
       "dok_id": "HBB358",
@@ -107,7 +230,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HBB358.html",
       "found_by": ["keyword:arbetsstipendier", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.2
     },
     {
       "dok_id": "HD03299",
@@ -119,7 +243,8 @@
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03299.html",
       "found_by": ["keyword:kulturutövare"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.1
     },
     {
       "dok_id": "HD03287",
@@ -131,7 +256,8 @@
       "organ": "Kulturdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03287.html",
       "found_by": ["keyword:stipendier"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.45
     },
     {
       "dok_id": "HD0398",
@@ -143,7 +269,8 @@
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD0398.html",
       "found_by": ["keyword:stipendier"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD01SfU18",
@@ -155,7 +282,8 @@
       "organ": "SfU",
       "url": "https://data.riksdagen.se/dokument/HD01SfU18.html",
       "found_by": ["keyword:kulturutövare"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.25
     },
     {
       "dok_id": "HD01KrU10",
@@ -167,7 +295,8 @@
       "organ": "KrU",
       "url": "https://data.riksdagen.se/dokument/HD01KrU10.html",
       "found_by": ["keyword:kulturskapare"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.08
     },
     {
       "dok_id": "HD03158",
@@ -179,7 +308,8 @@
       "organ": "Landsbygds- och infrastrukturdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03158.html",
       "found_by": ["keyword:kulturskapare"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.2
     },
     {
       "dok_id": "HD01UbU12",
@@ -191,7 +321,8 @@
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HD01UbU12.html",
       "found_by": ["keyword:kulturutövare"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.08
     },
     {
       "dok_id": "HD03170",
@@ -203,7 +334,47 @@
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03170.html",
       "found_by": ["keyword:stipendier"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
+    },
+    {
+      "dok_id": "HA01KrU8",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "KrU8",
+      "datum": "2023-05-08",
+      "titel": "Kultur för alla",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/HA01KrU8.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-7-of-20"],
+      "score": 1,
+      "relevance": 0.55
+    },
+    {
+      "dok_id": "HA031d18",
+      "doktyp": "prop",
+      "rm": "2022/23",
+      "beteckning": "1",
+      "datum": "2022-11-08",
+      "titel": "Budgetpropositionen för 2023 - Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HA031d18.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-10-of-20"],
+      "score": 1,
+      "relevance": 0.8
+    },
+    {
+      "dok_id": "HB031d18",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "1",
+      "datum": "2023-09-20",
+      "titel": "Budgetpropositionen för 2024 - Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HB031d18.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-12-of-20"],
+      "score": 1,
+      "relevance": 0.6
     }
   ]
 }

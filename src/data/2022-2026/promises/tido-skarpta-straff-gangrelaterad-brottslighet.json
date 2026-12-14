@@ -26,10 +26,149 @@
     "Gängbrottsutredningen"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i januari 2023 skärpta straff för bland annat olaga hot, rån och utpressning, och riksdagen beslutade om det i maj 2023. Ändringar i brottsbalken trädde i kraft 1 juli 2023. Riksdagen beslutade i juni 2026 om dubbla straff för brott i kriminella nätverk och skärpta straffskalor, och nya lagändringar trädde i kraft 1 augusti 2026. Lagarna täcker en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i januari 2023 högre straff för olaga hot, rån och utpressning, och riksdagen fattade beslut i maj 2023. En statlig utredning från juni 2025 föreslog en ny straffskärpningsregel för brott i kriminella nätverk och högre minimistraff för bedrägeri och ocker. I april 2026 föreslog regeringen dubbla straff för sådana brott och skärpta straffskalor, och riksdagen fattade beslut i juni 2026.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HA0353",
+      "designation": "Prop. 2022/23:53",
+      "title": "Skärpta straff för brott i kriminella nätverk",
+      "date": "2023-01-31",
+      "url": "https://data.riksdagen.se/dokument/HA0353.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU8",
+      "designation": "Bet. 2022/23:JuU8",
+      "title": "Skärpta straff för brott i kriminella nätverk",
+      "date": "2023-05-03",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-257",
+      "designation": "SFS 2023:257",
+      "title": "Lag (2023:257) om ändring i brottsbalken",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023257.html",
+      "relevance": "partial",
+      "note": "Straffskärpningar för vapenbrott, övergrepp i rättssak, bedrägeri och ocker framgår inte av texten."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-258",
+      "designation": "SFS 2023:258",
+      "title": "Lag (2023:258) om ändring i narkotikastrafflagen (1968:64)",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023258.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte de brott som löftet nämner, som vapenbrott, övergrepp i rättssak, utpressning, bedrägeri, ocker, rån och olaga hot. Dessa regleras i andra lagar."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB366",
+      "designation": "SOU 2025:66",
+      "title": "En straffreform",
+      "date": "2025-06-09",
+      "url": "https://data.riksdagen.se/dokument/HDB366.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03218",
+      "designation": "Prop. 2025/26:218",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-04-09",
+      "url": "https://data.riksdagen.se/dokument/HD03218.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU42",
+      "designation": "Bet. 2025/26:JuU42",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "abstain",
+        "M": "yes",
+        "MP": "no",
+        "L": "yes",
+        "KD": "yes",
+        "V": "yes"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "3915e3f4-b02a-4dd8-9995-04712821f513"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1318",
+      "designation": "SFS 2026:1318",
+      "title": "Lag (2026:1318) om ändring i brottsbalken",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261318.html",
+      "relevance": "partial",
+      "note": "Lagen är en generell straffskärpning och inte avgränsad till gängbrottslighet; texten visar inte tydligt att alla uppräknade brott (vapenbrott, övergrepp i rättssak, utpressning, bedrägeri, ocker, rån, olaga hot) skärps, och vapenbrott ligger i annan lag."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1320",
+      "designation": "SFS 2026:1320",
+      "title": "Lag (2026:1320) om ändring i skattebrottslagen (1971:69)",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261320.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte de brott som löftet pekar ut (vapenbrott, övergrepp i rättssak, utpressning, bedrägeri, ocker, rån, olaga hot) och bygger inte på Gängbrottsutredningen; skattebrott är inte typiskt gängbrott."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1321",
+      "designation": "SFS 2026:1321",
+      "title": "Lag (2026:1321) om ändring i lagen (2000:1225) om straff för smuggling",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261321.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte skärpta straff för de andra gängrelaterade brotten i löftet (vapenbrott, övergrepp i rättssak, utpressning, bedrägeri, ocker, rån, olaga hot). Den rör bara smugglingsbrott, som inte nämns uttryckligen i löftet."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1323",
+      "designation": "SFS 2026:1323",
+      "title": "Lag (2026:1323) om ändring i lagen (2014:307) om straff för penningtvättsbrott",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261323.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte de uttryckligen nämnda brotten (vapenbrott, övergrepp i rättssak, utpressning, bedrägeri, ocker, rån, olaga hot) och är ingen särskild gängbrottsåtgärd."
+    }
+  ]
 }

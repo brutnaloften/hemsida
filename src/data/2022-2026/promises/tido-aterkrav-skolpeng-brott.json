@@ -20,10 +20,74 @@
   "committee": "UbU",
   "keywords": ["skolpeng", "återkrav", "friskolor", "ekonomisk brottslighet", "huvudman"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att föreslå återkrav av skolpeng, och utredningen lade fram förslag i april 2025. Riksdagen beslutade i augusti 2026 om en lag som gör fristående huvudmän skyldiga att betala tillbaka bidrag som använts i brott, och som ger kommunen rätt att kräva tillbaka dem. Lagen träder i kraft den 1 juli 2027. Skyldigheten följer av hur pengarna använts, oavsett om en företrädare har dömts, så löftet är delvis genomfört.",
+    "date": "2026-11-23",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att föreslå återkrav av skolpeng vid allvarlig brottslighet eller felaktig användning. Utredningen föreslog i april 2025 återkrav vid felaktig utbetalning eller brott. Riksdagen beslutade i augusti 2026 om en återbetalningsplikt, och lagen träder i kraft 1 juli 2027. Dokumenten nämner inte tydligt dömda företrädare eller användning till annat än skolverksamhet.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1109",
+      "designation": "Dir. 2023:109",
+      "title": "Tilläggsdirektiv till Utredningen om vinst i skolan (U 2022:08)",
+      "date": "2023-07-06",
+      "url": "https://data.riksdagen.se/dokument/HBB1109.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB337",
+      "designation": "SOU 2025:37",
+      "title": "Skärpta villkor för friskolesektorn",
+      "date": "2025-04-08",
+      "url": "https://data.riksdagen.se/dokument/HDB337.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03292",
+      "designation": "Prop. 2025/26:292",
+      "title": "Skärpta villkor för friskolesektorn",
+      "date": "2026-06-25",
+      "url": "https://data.riksdagen.se/dokument/HD03292.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU30",
+      "designation": "Bet. 2025/26:UbU30",
+      "title": "Skärpta villkor för friskolesektorn",
+      "date": "2026-08-12",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1634",
+      "designation": "SFS 2026:1634",
+      "title": "Lag (2026:1634) om ändring i skollagen (2010:800)",
+      "date": "2027-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261634.html",
+      "relevance": "partial",
+      "note": "Återbetalningsskyldigheten gäller bidrag som använts i brott (brott med strängare straff än böter), bidrag på felaktig grund och tilläggsbelopp som inte använts till stödåtgärderna, och kommunen får kräva tillbaka beloppet. Den knyts till hur pengarna använts och inte till att en företrädare dömts."
+    }
+  ]
 }

@@ -12,7 +12,18 @@
     "keyword:försöksverksamhet",
     "keyword:högpresterande elever",
     "all-keywords",
-    "committee:UbU"
+    "committee:UbU",
+    "score:tido-corpus-claude-v1-shard-1-of-20",
+    "score:tido-corpus-claude-v1-shard-5-of-20",
+    "score:tido-corpus-claude-v1-shard-6-of-20",
+    "score:tido-corpus-claude-v1-shard-7-of-20",
+    "score:tido-corpus-claude-v1-shard-8-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-11-of-20",
+    "score:tido-corpus-claude-v1-shard-12-of-20",
+    "score:tido-corpus-claude-v1-shard-15-of-20",
+    "score:tido-corpus-claude-v1-shard-19-of-20",
+    "score:tido-corpus-claude-v1-shard-20-of-20"
   ],
   "candidates": [
     {
@@ -30,9 +41,11 @@
         "keyword:riksrekryterande",
         "keyword:högpresterande elever",
         "all-keywords",
-        "committee:UbU"
+        "committee:UbU",
+        "score:tido-corpus-claude-v1-shard-19-of-20"
       ],
-      "score": 6
+      "score": 6,
+      "relevance": 0.95
     },
     {
       "dok_id": "HC01UbU11",
@@ -48,9 +61,11 @@
         "keyword:spetsklasser",
         "keyword:riksrekryterande",
         "all-keywords",
-        "committee:UbU"
+        "committee:UbU",
+        "score:tido-corpus-claude-v1-shard-6-of-20"
       ],
-      "score": 5
+      "score": 5,
+      "relevance": 0.8
     },
     {
       "dok_id": "HB0379",
@@ -66,9 +81,11 @@
         "keyword:spetsklasser",
         "keyword:riksrekryterande",
         "keyword:högpresterande elever",
-        "all-keywords"
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-11-of-20"
       ],
-      "score": 5
+      "score": 5,
+      "relevance": 0.95
     },
     {
       "dok_id": "HDB318",
@@ -85,7 +102,8 @@
         "keyword:högpresterande elever",
         "all-keywords"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.35
     },
     {
       "dok_id": "HA01UbU7",
@@ -100,9 +118,11 @@
         "keyword:spetsutbildning",
         "keyword:spetsklasser",
         "all-keywords",
-        "committee:UbU"
+        "committee:UbU",
+        "score:tido-corpus-claude-v1-shard-11-of-20"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.85
     },
     {
       "dok_id": "HA01UbU8",
@@ -117,9 +137,11 @@
         "keyword:spetsklasser",
         "keyword:högpresterande elever",
         "all-keywords",
-        "committee:UbU"
+        "committee:UbU",
+        "score:tido-corpus-claude-v1-shard-12-of-20"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.9
     },
     {
       "dok_id": "HA01UbU1",
@@ -134,9 +156,11 @@
         "keyword:spetsklasser",
         "keyword:högpresterande elever",
         "all-keywords",
-        "committee:UbU"
+        "committee:UbU",
+        "score:tido-corpus-claude-v1-shard-19-of-20"
       ],
-      "score": 4
+      "score": 4,
+      "relevance": 0.9
     },
     {
       "dok_id": "HEB413",
@@ -150,9 +174,11 @@
       "found_by": [
         "keyword:spetsutbildning",
         "keyword:riksrekryterande",
-        "keyword:försöksverksamhet"
+        "keyword:försöksverksamhet",
+        "score:tido-corpus-claude-v1-shard-19-of-20"
       ],
-      "score": 3
+      "score": 3,
+      "relevance": 0.6
     },
     {
       "dok_id": "HB01UbU1",
@@ -163,8 +189,14 @@
       "titel": "Utgiftsområde 16 Utbildning och universitetsforskning",
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HB01UbU1.html",
-      "found_by": ["keyword:spetsklasser", "all-keywords", "committee:UbU"],
-      "score": 3
+      "found_by": [
+        "keyword:spetsklasser",
+        "all-keywords",
+        "committee:UbU",
+        "score:tido-corpus-claude-v1-shard-5-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.6
     },
     {
       "dok_id": "HD01UbU10",
@@ -176,7 +208,8 @@
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HD01UbU10.html",
       "found_by": ["keyword:riksrekryterande", "committee:UbU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.15
     },
     {
       "dok_id": "HD01UbU9",
@@ -187,8 +220,13 @@
       "titel": "Lärare och elever",
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HD01UbU9.html",
-      "found_by": ["keyword:spetsutbildning", "committee:UbU"],
-      "score": 2
+      "found_by": [
+        "keyword:spetsutbildning",
+        "committee:UbU",
+        "score:tido-corpus-claude-v1-shard-15-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.7
     },
     {
       "dok_id": "HD031d18",
@@ -199,8 +237,13 @@
       "titel": "Budgetpropositionen för 2026 - Utgiftsområde 16 Utbildning och universitetsforskning",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HD031d18.html",
-      "found_by": ["keyword:spetsutbildning", "keyword:riksrekryterande"],
-      "score": 2
+      "found_by": [
+        "keyword:spetsutbildning",
+        "keyword:riksrekryterande",
+        "score:tido-corpus-claude-v1-shard-1-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.9
     },
     {
       "dok_id": "HC01UbU12",
@@ -212,7 +255,8 @@
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HC01UbU12.html",
       "found_by": ["keyword:riksrekryterande", "committee:UbU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HA031d17",
@@ -223,8 +267,13 @@
       "titel": "Budgetpropositionen för 2023 - Utgiftsområde 16 Utbildning och universitetsforskning",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HA031d17.html",
-      "found_by": ["keyword:spetsklasser", "all-keywords"],
-      "score": 2
+      "found_by": [
+        "keyword:spetsklasser",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-7-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.9
     },
     {
       "dok_id": "HA031",
@@ -235,8 +284,39 @@
       "titel": "Budgetpropositionen för 2023",
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HA031.html",
-      "found_by": ["keyword:spetsklasser", "all-keywords"],
-      "score": 2
+      "found_by": [
+        "keyword:spetsklasser",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-20-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.95
+    },
+    {
+      "dok_id": "HA03100",
+      "doktyp": "prop",
+      "rm": "2022/23",
+      "beteckning": "100",
+      "datum": "2023-04-17",
+      "titel": "2023 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HA03100.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HA01FiU20",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "FiU20",
+      "datum": "2023-06-15",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/HA01FiU20.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-12-of-20"],
+      "score": 1,
+      "relevance": 0.6
     }
   ]
 }

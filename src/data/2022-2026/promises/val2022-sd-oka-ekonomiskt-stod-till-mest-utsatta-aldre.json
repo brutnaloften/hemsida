@@ -12,15 +12,23 @@
   "roles": {
     "SD": "support"
   },
-  "type": "budget",
+  "type": "legislative",
   "area": "Socialförsäkring och pensioner",
   "committee": "SfU",
   "keywords": ["garantipension", "bostadstillägg", "utsatta äldre"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2022 och december 2023 om anslagen för utgiftsområdet för ekonomisk trygghet vid ålderdom. Besluten gäller utgiftsområdet i sin helhet, och löftet gäller ökat stöd till de mest utsatta äldre, så för en bedömning behövs ett beslut om just det stödet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i december 2022 och december 2023 om anslagen för utgiftsområdet för ekonomisk trygghet vid ålderdom. Besluten gäller utgiftsområdet i sin helhet, och löftet gäller ökat stöd till de mest utsatta äldre, så för en bedömning behövs ett beslut om just det stödet.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +38,26 @@
       "promises": ["tido-forslag-starka-pensionarernas-ekonomi"],
       "outcome": "weakened",
       "note": "Avtalet anger att förslag ska tas fram på hur pensionärernas ekonomi kan stärkas."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01SfU2",
+      "designation": "Bet. 2022/23:SfU2",
+      "title": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+      "date": "2022-12-13",
+      "url": "https://data.riksdagen.se/dokument/HA01SfU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SfU2",
+      "designation": "Bet. 2023/24:SfU2",
+      "title": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+      "date": "2023-12-04",
+      "url": "https://data.riksdagen.se/dokument/HB01SfU2.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

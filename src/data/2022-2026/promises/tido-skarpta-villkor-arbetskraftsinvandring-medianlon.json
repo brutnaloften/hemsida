@@ -26,10 +26,74 @@
     "försörjningskrav"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Utredningen föreslog i februari 2024 att arbetstillstånd ska kräva en lön på minst medianlönen. Regeringen lade i december 2025 fram ett förslag om lönekrav för arbetstillstånd, med undantag för vissa yrken. Riksdagen beslutade i mars 2026, och en ändring i utlänningslagen trädde i kraft den 1 juni 2026. Ändringen täcker en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2023 utredningen i uppdrag att föreslå att arbetstillstånd normalt kräver en lön motsvarande medianlönen. Utredningen föreslog i februari 2024 ett lönekrav på minst medianlön, med undantag för bristyrken. Regeringen föreslog i december 2025 ett lönekrav med vissa undantag, och riksdagen fattade beslut i mars 2026. Att gränsen är just medianlönen framgår inte av de två sista dokumenten.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB125",
+      "designation": "Dir. 2023:25",
+      "title": "Tilläggsdirektiv till Utredningen om en behovsprövad arbetskraftsinvandring (Ju 2022:11)",
+      "date": "2023-02-16",
+      "url": "https://data.riksdagen.se/dokument/HBB125.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB315",
+      "designation": "SOU 2024:15",
+      "title": "Nya regler för arbetskraftsinvandring m.m.",
+      "date": "2024-02-15",
+      "url": "https://data.riksdagen.se/dokument/HCB315.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0387",
+      "designation": "Prop. 2025/26:87",
+      "title": "Nya regler för arbetskraftsinvandring",
+      "date": "2025-12-16",
+      "url": "https://data.riksdagen.se/dokument/HD0387.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU12",
+      "designation": "Bet. 2025/26:SfU12",
+      "title": "Nya regler för arbetskraftsinvandring",
+      "date": "2026-03-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU12.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-295",
+      "designation": "SFS 2026:295",
+      "title": "Lag (2026:295) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026295.html",
+      "relevance": "partial",
+      "note": "Texten visar inte att lönekravet är satt till medianlön i normalfallet, och vissa yrkesgrupper kan undantas, så löftet om medianlön som villkor genomförs inte fullt ut."
+    }
+  ]
 }

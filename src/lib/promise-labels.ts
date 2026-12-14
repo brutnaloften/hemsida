@@ -1,4 +1,10 @@
-import type { PROMISE_TYPES, PARTIES, EVIDENCE_KINDS, VERDICTS } from '@/schema/promise';
+import type {
+  PROMISE_TYPES,
+  PARTIES,
+  EVIDENCE_KINDS,
+  VERDICTS,
+  EvidenceFigure,
+} from '@/schema/promise';
 
 type Party = (typeof PARTIES)[number];
 type PromiseType = (typeof PROMISE_TYPES)[number];
@@ -35,11 +41,20 @@ export const EVIDENCE_KIND_LABELS: Record<EvidenceKind, string> = {
   bet: 'Betänkande',
   sfs: 'Lag (SFS)',
   mot: 'Motion',
+  skr: 'Skrivelse',
 };
 
 export function partyName(code: string): string {
   return PARTY_NAMES[code as Party] ?? code;
 }
+
+/** Swedish labels for who is speaking in an evidence figure's quote. */
+export const SPEAKER_ROLE_LABELS: Record<EvidenceFigure['speaker']['role'], string> = {
+  government: 'Regeringen',
+  committee: 'Utskottet',
+  reservation: 'Reservation',
+  statement: 'Särskilt yttrande',
+};
 
 /** One-sentence Swedish explanation per verdict value, shown on om-metoden. */
 export const VERDICT_DESCRIPTIONS: Record<(typeof VERDICTS)[number], string> = {
@@ -47,12 +62,16 @@ export const VERDICT_DESCRIPTIONS: Record<(typeof VERDICTS)[number], string> = {
   no_evidence:
     'Vi har sökt i riksdagens dokument och inte hittat något som visar att arbetet har påbörjats. Motiveringen anger när och vad vi sökte efter.',
   in_progress:
-    'Arbetet pågår, till exempel i form av en utredning, ett förslag eller en proposition, men är ännu inte beslutat eller i kraft.',
-  fulfilled: 'Löftet har genomförts som det formulerades.',
+    'Arbetet pågår, till exempel i form av en utredning, ett förslag eller en proposition, men ingen beslutad lag finns ännu.',
+  fulfilled:
+    'Löftet har genomförts som det formulerades. En beslutad lag räknas, även om den träder i kraft först senare. För löften om en utredning räcker det att utredningen har tillsatts genom ett direktiv; ett senare betänkande visas som underlag men ändrar inte bedömningen.',
   partially_fulfilled:
-    'Löftet har genomförts, men i väsentligt snävare eller svagare form än utlovat, eller bara till vissa delar.',
-  unfulfilled: 'Mandatperioden gick ut utan att löftet hade genomförts.',
+    'Löftet har genomförts, men i väsentligt snävare eller svagare form än utlovat, eller bara till vissa delar. En beslutad lag räknas, även om den träder i kraft först senare.',
+  unfulfilled:
+    'En bestämd åtgärd skulle ha genomförts under mandatperioden men gjordes tydligt inte.',
   abandoned: 'De partier som gav löftet har uttryckligen släppt det.',
   broken: 'Partierna har gjort tvärtemot löftet eller röstat emot det.',
   not_assessable: 'Löftet är för vagt för att kunna bedömas.',
+  expired:
+    'Mandatperioden löpte ut utan att det gick att göra en avgörande bedömning. Det säger inte att löftet har svikits.',
 };

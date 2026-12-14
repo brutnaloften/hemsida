@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildPartierRows, rolesPresent } from './partier-table';
+import { buildPartierRows, partyStatusText, rolesPresent } from './partier-table';
 
 const term = {
   roles: { S: 'opposition', M: 'government', SD: 'support', KD: 'government' },
@@ -27,7 +27,7 @@ const promises = [
   mk('1', ['M'], 'unassessed', 'included'),
   mk('2', ['M'], 'fulfilled', 'weakened'),
   mk('3', ['S'], 'unassessed', undefined, 'valmanifest-2022-s'),
-  mk('tido-1', ['M', 'KD', 'SD'], 'unassessed', 'included', 'tidoavtalet'),
+  mk('tido-1', ['M', 'KD', 'SD'], 'in_progress', 'included', 'tidoavtalet'),
   mk('4', ['M'], 'unassessed', 'contradicted', 'valmanifest-2022-m', 'other'),
 ] as never;
 const sources = [
@@ -57,11 +57,51 @@ describe('buildPartierRows', () => {
     expect(m.agreements[0].counts.contradicted).toBe(0);
     expect(m.agreements[0].stands).toBe(true);
   });
+  it('counts the agreement own points and how many are assessed', () => {
+    const m = rows[0].agreements[0];
+    expect(m).toMatchObject({ points: 0, pointsAssessed: 0 }); // 'avt' has no points of its own
+    const t = buildPartierRows(
+      { ...(term as object), agreements: ['tidoavtalet'] } as never,
+      promises,
+      sources,
+    );
+    expect(t[0].agreements[0]).toMatchObject({ points: 1, pointsAssessed: 1 });
+    expect(t.find((r) => r.party === 'S')?.agreements[0]).toMatchObject({ points: 0 });
+  });
   it('marks parties outside the agreement', () => {
     expect(rows[3].agreements[0].stands).toBe(false);
   });
   it('has no agreement cells without agreements', () => {
     const r = buildPartierRows({ ...(term as object), agreements: [] } as never, promises, sources);
     expect(r[0].agreements).toEqual([]);
+  });
+});
+
+describe('partyStatusText', () => {
+  const v = (o: Partial<Record<string, number>>) =>
+    ({ unassessed: 0, not_assessable: 0, expired: 0, ...o }) as never;
+  it('handles no promises', () => {
+    expect(partyStatusText({ promiseCount: 0, verdicts: v({}) })).toBe('Inga löften insamlade');
+  });
+  it('shows only expired when nothing else is set', () => {
+    expect(partyStatusText({ promiseCount: 5, verdicts: v({ expired: 5 }) })).toBe('5 löpte ut');
+  });
+  it('shows only not assessable', () => {
+    expect(partyStatusText({ promiseCount: 2, verdicts: v({ not_assessable: 2 }) })).toBe(
+      '2 ej bedömbara',
+    );
+  });
+  it('hides a zero unassessed and lists assessed first', () => {
+    const t = partyStatusText({
+      promiseCount: 4,
+      verdicts: v({ fulfilled: 1, in_progress: 1, expired: 2 }),
+    });
+    expect(t).toBe('1 uppfyllt, 1 pågår, 2 löpte ut');
+    expect(t).not.toContain('inte bedömt');
+  });
+  it('shows unassessed when present', () => {
+    expect(partyStatusText({ promiseCount: 3, verdicts: v({ unassessed: 3 }) })).toBe(
+      '3 inte bedömda',
+    );
   });
 });

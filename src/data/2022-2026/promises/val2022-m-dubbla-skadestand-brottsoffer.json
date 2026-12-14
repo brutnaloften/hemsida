@@ -17,10 +17,18 @@
   "committee": "JuU",
   "keywords": ["skadestånd", "brottsoffer", "ersättning", "brottsofferperspektiv"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Betänkandet gäller enklare ersättningsregler för brottsoffer: brottsskadeersättning direkt från Brottsoffermyndigheten, skärpt skadeståndsansvar för vårdnadshavare och lättare frivillig betalning. Löftet gällde att dubbla skadestånden till brottsoffer, vilket är något annat än hur ersättningen handläggs. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller enklare ersättningsregler för brottsoffer: brottsskadeersättning direkt från Brottsoffermyndigheten, skärpt skadeståndsansvar för vårdnadshavare och lättare frivillig betalning. Löftet gällde att dubbla skadestånden till brottsoffer, vilket är något annat än hur ersättningen handläggs. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU38",
+      "designation": "Bet. 2025/26:CU38",
+      "title": "Ersättningsregler med brottsoffret i fokus",
+      "date": "2026-05-26",
+      "url": "https://data.riksdagen.se/dokument/HD01CU38.html",
+      "relevance": "partial",
       "note": null
     }
   ]

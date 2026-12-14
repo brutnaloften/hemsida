@@ -17,10 +17,39 @@
   "committee": "SoU",
   "keywords": ["våldsutsatta", "boendelösning", "skyddat boende", "socialtjänstlagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i februari 2024 om stärkta rättigheter för barn och vuxna i skyddat boende, bland annat en lag om placering av barn i skyddat boende, och i maj 2025 om en ny socialtjänstlag. Lagarna gäller skyddat boende och socialtjänstens uppdrag i stort, medan löftet gäller en rätt till en långsiktig boendelösning för den som vill lämna våldsutsatthet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i februari 2024 om stärkta rättigheter för barn och vuxna i skyddat boende, bland annat en lag om placering av barn i skyddat boende, och i maj 2025 om en ny socialtjänstlag. Lagarna gäller skyddat boende och socialtjänstens uppdrag i stort, medan löftet gäller en rätt till en långsiktig boendelösning för den som vill lämna våldsutsatthet, och därför kan vi inte bedöma löftet utifrån dem.",
+        "date": "2026-11-24"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HB01SoU6",
+      "designation": "Bet. 2023/24:SoU6",
+      "title": "Stärkta rättigheter för barn och vuxna i skyddat boende",
+      "date": "2024-02-08",
+      "url": "https://data.riksdagen.se/dokument/HB01SoU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01SoU23",
+      "designation": "Bet. 2024/25:SoU23",
+      "title": "En förebyggande socialtjänstlag – för ökade rättigheter, skyldigheter och möjligheter",
+      "date": "2025-05-20",
+      "url": "https://data.riksdagen.se/dokument/HC01SoU23.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["avhopparprogram", "mentorskap", "föreningsliv", "gängkriminalitet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i maj 2025 om kommittédirektiv till en utredning om stödet till avhoppare från organiserad brottslighet, och riksdagen biföll i juni 2025 ett statligt fritidskort för barns fritidsaktiviteter. Dokumenten gäller avhopparverksamhet och barns fritidsaktiviteter, och de täcker en del av löftet.",
+    "date": "2026-11-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-10-29"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HDB153",
+      "designation": "Dir. 2025:53",
+      "title": "Förtydligat ansvar för stöd till avhoppare och förstärkt kontroll av externa aktörer som bedriver avhopparverksamhet",
+      "date": "2025-05-28",
+      "url": "https://data.riksdagen.se/dokument/HDB153.html",
+      "relevance": "partial",
+      "note": "Utredaren ska kartlägga kommunernas avhopparverksamheter, ta ställning till om kommunernas ansvar för stöd till avhoppare ska regleras särskilt i socialtjänstlagen och se över kontrollen av externa aktörer."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01SoU29",
+      "designation": "Bet. 2024/25:SoU29",
+      "title": "Ett fritidskort för barn och unga – en aktiv och meningsfull fritid i gemenskap med andra",
+      "date": "2025-06-11",
+      "url": "https://data.riksdagen.se/dokument/HC01SoU29.html",
+      "relevance": "partial",
       "note": null
     }
   ]

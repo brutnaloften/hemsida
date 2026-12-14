@@ -26,10 +26,48 @@
     "rehabiliteringskedjan"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2022 fram en budgetproposition med pengar till sjukpenning, rehabilitering och sjukskrivningsprocessen. Riksdagen beslutade i december 2022 om anslagen och att fokus ska ligga på rehabilitering och tydliga avstämningstillfällen. En statlig utredning från augusti 2023 föreslår åtgärder för sjukskrivning och återgång i arbete. Dokumenten täcker bara en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HA031d11",
+      "designation": "Prop. 2022/23:1",
+      "title": "Budgetpropositionen för 2023 - Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "date": "2022-11-08",
+      "url": "https://data.riksdagen.se/dokument/HA031d11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01SfU1",
+      "designation": "Bet. 2022/23:SfU1",
+      "title": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "date": "2022-12-13",
+      "url": "https://data.riksdagen.se/dokument/HA01SfU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HBB348",
+      "designation": "SOU 2023:48",
+      "title": "Rätt förutsättningar för sjukskrivning",
+      "date": "2023-08-31",
+      "url": "https://data.riksdagen.se/dokument/HBB348.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

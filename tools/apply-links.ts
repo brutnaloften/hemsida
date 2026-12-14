@@ -1,0 +1,429 @@
+/**
+ * Write evidence and verdicts from a judged link run (step 8 of docs/riksdag-linking.md).
+ *   node --experimental-strip-types tools/apply-links.ts --run <name>[,<name>...] [--term 2022-2026]
+ *     (several runs, comma separated: for a promise judged in more than one, the later run replaces
+ *      the earlier, so give the main run first and a split re-link last)
+ *     [--id-prefix tido-] [--today YYYY-MM-DD] [--dry-run]
+ *     [--ids a,b] [--exclude c,d]   (only / never these promise ids, e.g. to protect hand-set verdicts)
+ *     [--base-ref origin/main]      (verdict history and date are computed against this ref; falls
+ *                                    back to HEAD with a message when it does not resolve)
+ *     [--sfs-store tools/out/sfs-store/<term>.json --sfs-run <name | path to results.json>[,<...>]
+ *      (several judge runs, comma separated, earliest first: a later run's judgement of the same
+ *       promise/law replaces the earlier one)
+ *      [--sfs-overrides tools/sfs-overrides.json]]
+ *     [--incremental [--touched-out <file>]]
+ * Budget promises are never touched, and a fulfilled / partially_fulfilled verdict is only recomputed
+ * for legislative promises (with SFS input) and inquiry promises; elsewhere it is kept.
+ * A run that would lower a fulfilled / partially_fulfilled verdict keeps it and lists it, unless
+ * --allow-downgrade is given (runs only cover part of a term, so a missing judgement is not proof).
+ * --incremental: for use in CI, where only this run's judgements exist (earlier link-runs and
+ * sfs-judge-runs are local, gitignored artifacts not available there). The promise file's own
+ * committed evidence is treated as an already-judged baseline, so a run that only covers part of a
+ * term adds to that baseline instead of recomputing from (and so only reflecting) itself: existing
+ * evidence is never removed, and never downgraded in confidence or relevance (see
+ * tools/lib/apply-links.ts, `applyLinksIncremental`). Only promises with at least one pair in the
+ * given runs are touched; every other promise's file is left byte-identical. Mutually exclusive with
+ * --allow-downgrade (a plain error, since the point of --incremental is that nothing is ever lowered).
+ * --touched-out <file>: with --incremental, write the ids of every promise this run actually changed
+ * to <file> as a JSON array (for a later CI step that re-writes reasoning for just those promises).
+ * Without --sfs-store and --sfs-run no SFS evidence is written and no fulfilled verdict is set.
+ * Rules and limits: tools/lib/apply-links.ts. Run `pnpm fmt` afterwards.
+ */
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import {
+  applyLinks,
+  applyLinksIncremental,
+  isDowngrade,
+  mergeRunPairs,
+  mergeSfsResults,
+  rebaseVerdict,
+  selectedId,
+  sfsJudgements,
+  type JudgedPair,
+  type SfsInput,
+  type SfsOverride,
+  type StoreDocument,
+} from './lib/apply-links.ts';
+import { dirOverridesSchema } from './lib/dir-overrides.ts';
+import { blockedDokIds, loadVerdictHistory } from './lib/data-review/history.ts';
+import { CONFIDENCES } from './lib/link/config.ts';
+import { addDecisions, isBetDecided } from './lib/decided-by.ts';
+import { SFS_JUDGE_TEMPLATE_VERSION, SFS_RECHECK_TEMPLATE_VERSION } from './lib/sfs-judge.ts';
+import { loadJson, writeJson } from './lib/json.ts';
+import { defaultStorePath } from './lib/riksdag-ingest.ts';
+import { isRiksdagEvidence, promiseSchema, verdictSchema } from './lib/schema.ts';
+import { rejectedCandidatesFileSchema } from '../src/schema/rejected.ts';
+
+const { values } = parseArgs({
+  options: {
+    // Repository root; only the end-to-end test points it at a temporary tree.
+    root: { type: 'string', default: resolve(dirname(fileURLToPath(import.meta.url)), '..') },
+    run: { type: 'string' },
+    term: { type: 'string', default: '2022-2026' },
+    'id-prefix': { type: 'string', default: '' },
+    today: { type: 'string', default: new Date().toISOString().slice(0, 10) },
+    'dry-run': { type: 'boolean', default: false },
+    list: { type: 'boolean', default: false },
+    ids: { type: 'string' },
+    exclude: { type: 'string' },
+    'allow-downgrade': { type: 'boolean', default: false },
+    'base-ref': { type: 'string', default: 'origin/main' },
+    'sfs-store': { type: 'string' },
+    'sfs-run': { type: 'string' },
+    'sfs-overrides': { type: 'string' },
+    incremental: { type: 'boolean', default: false },
+    'touched-out': { type: 'string' },
+  },
+});
+const root = resolve(values.root!);
+if (!values.run) throw new Error('usage: apply-links.ts --run <name> [--dry-run]');
+if (values.incremental && values['allow-downgrade']) {
+  throw new Error('--incremental and --allow-downgrade are mutually exclusive');
+}
+if (values['touched-out'] && !values.incremental) {
+  throw new Error('--touched-out only makes sense with --incremental');
+}
+
+type ResultRow = {
+  promise_id: string;
+  document_id: string;
+  judgement: Omit<JudgedPair, 'promise_id' | 'document_id' | 'proposed'> & { reason?: string };
+  proposed: boolean;
+};
+// Several runs may be given, comma separated (the main run, then a re-link of split promises). For a
+// promise judged in more than one run the LATER run replaces the earlier one completely, so applying
+// them one after another with separate invocations no longer flip-flops.
+// Judge `contradicts` labels checked by hand and found off topic: not written, and removed if an earlier run wrote them (reasons in the file).
+const contradictsOverrides = loadJson(resolve(root, 'tools/contradicts-overrides.json')) as Record<
+  string,
+  string
+>;
+const runPairs: JudgedPair[][] = [];
+// --incremental: the confidence of the baseline pairs synthesized from committed evidence (see
+// applyLinksIncremental) is the LOWEST min_confidence threshold across all given runs — the most
+// conservative choice when several are given (CI gives exactly one).
+let incrementalMinConfidence: (typeof CONFIDENCES)[number] = 'high';
+for (const run of values.run.split(',')) {
+  const results = loadJson(resolve(root, 'tools/out/link-runs', run, 'results.json')) as
+    | ResultRow[]
+    | { results?: ResultRow[] };
+  // `proposed` in results.json only covers the config's accept_labels (match, partial). A `contradicts`
+  // judgement is shown as "Motverkar" evidence next to other evidence, at the same minimum confidence.
+  const manifest = loadJson(resolve(root, 'tools/out/link-runs', run, 'manifest.json')) as {
+    config: { thresholds: { min_confidence: (typeof CONFIDENCES)[number] } };
+  };
+  if (
+    CONFIDENCES.indexOf(manifest.config.thresholds.min_confidence) <
+    CONFIDENCES.indexOf(incrementalMinConfidence)
+  ) {
+    incrementalMinConfidence = manifest.config.thresholds.min_confidence;
+  }
+  const minConfidence = CONFIDENCES.indexOf(manifest.config.thresholds.min_confidence);
+  const rows = Array.isArray(results) ? results : (results.results ?? []);
+  runPairs.push(
+    rows.map((r) => ({
+      promise_id: r.promise_id,
+      document_id: r.document_id,
+      label: r.judgement.label,
+      notContradiction: !!contradictsOverrides[`${r.promise_id}::${r.document_id}`],
+      stage: r.judgement.stage,
+      confidence: r.judgement.confidence,
+      reason: r.judgement.reason,
+      proposed:
+        r.proposed ||
+        (r.judgement.label === 'contradicts' &&
+          CONFIDENCES.indexOf(r.judgement.confidence) >= minConfidence),
+    })),
+  );
+}
+const pairsBy = mergeRunPairs(runPairs);
+
+const store = loadJson(defaultStorePath(root, values.term!)) as {
+  documents: Record<string, StoreDocument>;
+};
+const docs = new Map(
+  Object.values(store.documents).map((d) => [d.dok_id, { ...d, text: d.text?.slice(0, 600) }]),
+);
+
+// prop -> deciding betänkanden, from the betänkanden's own references in the fetched XML. Also,
+// which of those betänkanden have an actual recorded decision (hemsida-itie): the "Riksdagen har
+// fattat beslut" claim must not be made for a betänkande that is still only planned.
+const decidedBy = new Map<string, string[]>();
+const decidedBets = new Set<string>();
+// Tri-state, unlike `decidedBets` above: present (true OR false) only when this bet's XML was
+// actually fetched; ABSENT means "unknown", never collapsed to `false` (hemsida-bss6.9 review round
+// 1 -- a missing/not-yet-fetched cache must never be read as "confirmed not decided", or a
+// verdict-history entry correctly recorded as `decided_at_rejection: true` would wrongly look
+// expired just because this particular run's cache happens to be empty).
+const betDecidedKnown = new Map<string, boolean>();
+const textDir = resolve(root, 'tools/out/riksdag-text');
+for (const d of Object.values(store.documents)) {
+  if (d.doktyp !== 'bet') continue;
+  try {
+    const xml = readFileSync(resolve(textDir, `${d.dok_id}.xml`), 'utf-8');
+    addDecisions(decidedBy, d.dok_id, xml);
+    const decided = isBetDecided(xml);
+    betDecidedKnown.set(d.dok_id, decided);
+    if (decided) decidedBets.add(d.dok_id);
+  } catch (e) {
+    // no fetched XML for this document: no decision link from it, and its live status stays
+    // UNKNOWN in `betDecidedKnown` (not set at all -- see that map's own comment).
+    if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
+  }
+}
+
+// Verdict history (hemsida-bss6.9): a reviewer-revert entry means one or more (promise, dok_id)
+// pairs were already proposed and rejected TOGETHER (whole-entry expiry, `blockedDokIds`'s own doc
+// comment). Every dok_id still blocked is merged below into the SAME `rejected` set
+// `rejected-candidates.json` already feeds `applyLinks`/`applyLinksIncremental` with --
+// `rejected.has(...)` already gates every path that can add evidence: a judged pair directly, a
+// proposition's deciding bet via `decidedBy`, and an SFS law via `sfs.byProp`/`deliversLaw` (see
+// `tools/lib/apply-links.ts`) -- so a history-blocked document can never slip back in through any
+// of those paths, not just a direct judged pair.
+const verdictHistory = loadVerdictHistory(root, values.term!);
+function currentlyDecidedOf(dokId: string): boolean | undefined {
+  return betDecidedKnown.get(dokId);
+}
+
+// SFS: laws reached through propositions plus the judge's coverage per (promise, law).
+let sfs: SfsInput | undefined;
+if (!!values['sfs-store'] !== !!values['sfs-run']) {
+  throw new Error('--sfs-store and --sfs-run go together');
+}
+if (values['sfs-store']) {
+  const sfsStore = loadJson(resolve(values['sfs-store'])) as SfsInput;
+  // Several runs, comma separated, earliest first: a later run's judgement of the same
+  // (promise, law) replaces the earlier one.
+  const sfsResults = mergeSfsResults(
+    values['sfs-run']!.split(',')
+      .map((r) => r.trim())
+      .filter(Boolean)
+      .map((runArg) => {
+        const runPath = runArg.endsWith('.json')
+          ? resolve(runArg)
+          : resolve(root, 'tools/out/sfs-judge-runs', runArg, 'results.json');
+        return (loadJson(runPath) as { results: Parameters<typeof sfsJudgements>[0] }).results;
+      }),
+  );
+  const overrides = loadJson(
+    values['sfs-overrides']
+      ? resolve(values['sfs-overrides'])
+      : resolve(root, 'tools/sfs-overrides.json'),
+  ) as Record<string, SfsOverride>;
+  const stale = (sfsResults as readonly { label: string; template_version?: string }[]).filter(
+    (r) =>
+      (r.label === 'full' || r.label === 'partial') &&
+      r.template_version !== SFS_JUDGE_TEMPLATE_VERSION &&
+      r.template_version !== SFS_RECHECK_TEMPLATE_VERSION,
+  );
+  if (stale.length > 0) {
+    console.warn(
+      `warning: ${stale.length} full/partial judgements come from an older template version`,
+    );
+  }
+  sfs = {
+    laws: sfsStore.laws,
+    byProp: sfsStore.byProp,
+    judgements: sfsJudgements(sfsResults, overrides),
+  };
+}
+
+// Committed rejection list (src/data/<term>/rejected-candidates.json, shared with the candidate search):
+// pairs reviewed and rejected, or hand-removed from a promise, never become evidence again.
+const rejectedFile = resolve(root, 'src/data', values.term!, 'rejected-candidates.json');
+const rejectedBy = new Map<string, Set<string>>();
+for (const row of existsSync(rejectedFile)
+  ? rejectedCandidatesFileSchema.parse(loadJson(rejectedFile))
+  : []) {
+  if (!rejectedBy.has(row.promise_id)) rejectedBy.set(row.promise_id, new Set());
+  rejectedBy.get(row.promise_id)!.add(row.dok_id);
+}
+// Merge in every dok_id the verdict history still blocks (hemsida-bss6.9 AC2/AC3): same `rejected`
+// set as above, so every path in `tools/lib/apply-links.ts` that can add evidence respects it.
+for (const id of new Set(verdictHistory.entries.map((e) => e.id))) {
+  const blocked = blockedDokIds(verdictHistory, id, { currentlyDecidedOf });
+  if (blocked.size === 0) continue;
+  const set = rejectedBy.get(id) ?? new Set<string>();
+  for (const dokId of blocked) set.add(dokId);
+  rejectedBy.set(id, set);
+}
+
+// Hand-confirmed directives for inquiry promises (docs/sfs-verdict-review.md, "Hand-confirmed directives").
+const dirOverridesFile = resolve(root, 'tools/dir-overrides.json');
+const dirOverrides = existsSync(dirOverridesFile)
+  ? dirOverridesSchema.parse(loadJson(dirOverridesFile))
+  : [];
+
+const dir = resolve(root, 'src/data', values.term!, 'promises');
+const csv = (v?: string) => new Set((v ?? '').split(',').filter(Boolean));
+const only = csv(values.ids);
+const exclude = csv(values.exclude);
+const knownIds = new Set(readdirSync(dir).map((f) => f.replace(/\.json$/, '')));
+for (const [flag, ids] of [
+  ['--ids', only],
+  ['--exclude', exclude],
+] as const) {
+  const unknown = [...ids].filter((id) => !knownIds.has(id));
+  if (unknown.length > 0) {
+    console.warn(`warning: ${flag} names unknown promise ids: ${unknown.join(', ')}`);
+  }
+}
+
+// Verdict history and date are computed against the base ref, not the working tree.
+const git = (...args: string[]) =>
+  execFileSync('git', args, { cwd: root, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] });
+let baseRef = values['base-ref']!;
+try {
+  git('rev-parse', '--verify', `${baseRef}^{commit}`);
+} catch {
+  console.warn(`warning: base ref ${baseRef} not found, using HEAD for verdict history`);
+  baseRef = 'HEAD';
+}
+const baseVerdict = (file: string) => {
+  let text: string;
+  try {
+    text = git('show', `${baseRef}:src/data/${values.term}/promises/${file}`);
+  } catch {
+    return null; // not on the base (new promise)
+  }
+  try {
+    // Only the verdict block matters; the rest of the file may not match today's schema.
+    return verdictSchema.parse((JSON.parse(text) as { verdict?: unknown }).verdict);
+  } catch (e) {
+    console.warn(
+      `warning: ${file} on ${baseRef} has no parsable verdict (${(e as Error).message.split('\n')[0]}), keeping the computed verdict`,
+    );
+    return null;
+  }
+};
+const kept: string[] = [];
+const touched: string[] = [];
+let changed = 0;
+const counts: Record<string, number> = {};
+const fulfilledRows: string[] = [];
+let entries = 0;
+for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+  const id = file.replace(/\.json$/, '');
+  if (!id.startsWith(values['id-prefix']!) || !selectedId(id, only, exclude)) continue;
+  const pairs = pairsBy.get(id);
+  if (!pairs) continue;
+  // --incremental only touches promises this run actually has a real, proposed, non-no_match pair
+  // for; a promise mentioned only via no_match/not-proposed pairs (candidates the judge rejected)
+  // must stay byte-identical, not get rewritten by reconciliation activity alone.
+  if (values.incremental && !pairs.some((p) => p.proposed && p.label !== 'no_match')) continue;
+  const raw = loadJson(resolve(dir, file));
+  const promise = promiseSchema.parse(raw);
+  let applied = values.incremental
+    ? applyLinksIncremental(
+        promise,
+        pairs,
+        docs,
+        values.today!,
+        decidedBy,
+        sfs,
+        rejectedBy.get(id) ?? new Set(),
+        dirOverrides,
+        incrementalMinConfidence,
+        decidedBets,
+      )
+    : applyLinks(
+        promise,
+        pairs,
+        docs,
+        values.today!,
+        decidedBy,
+        sfs,
+        rejectedBy.get(id) ?? new Set(),
+        dirOverrides,
+        decidedBets,
+      );
+  if (!applied) continue;
+  if (!values['allow-downgrade'] && isDowngrade(promise.verdict.value, applied.verdict.value)) {
+    kept.push(`${id}: ${promise.verdict.value} -> ${applied.verdict.value}`);
+    // The guard protects only the VERDICT from regressing: a run recomputing from partial input (SFS
+    // store drift, a missing judgement) must not demote a fulfilled / partially_fulfilled promise.
+    // Before hemsida-jbi5 that also meant `continue`-ing past the whole promise, so any genuinely NEW
+    // document this run found for it (a dir/sou/ds/prop/bet it had no evidence for before) was
+    // discarded along with the rejected downgrade, potentially forever. `applied.evidence` cannot be
+    // used wholesale here instead -- it was recomputed from the SAME partial input that caused the
+    // downgrade, so it can be missing the very evidence (e.g. the sfs law) the KEPT verdict needs,
+    // which would fail `checkVerdictEvidence` below. So merge additively: keep every existing Riksdag
+    // evidence entry exactly as committed (the kept verdict's own basis, untouched), and add only the
+    // dok_ids this run proposes that are not already there. An existing entry's relevance/confidence is
+    // never changed by this path -- only brand new documents are added -- which keeps the "never
+    // downgrade" guarantee for evidence too, not just the verdict.
+    const existingRiksdag = promise.evidence.filter(isRiksdagEvidence);
+    const existingIds = new Set(existingRiksdag.map((e) => e.dok_id));
+    const newRiksdag = applied.evidence
+      .filter(isRiksdagEvidence)
+      .filter((e) => !existingIds.has(e.dok_id));
+    if (newRiksdag.length === 0) continue;
+    const mergedRiksdag = [...existingRiksdag, ...newRiksdag].sort(
+      (a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id),
+    );
+    const otherEvidence = promise.evidence.filter((e) => !isRiksdagEvidence(e));
+    applied = { evidence: [...otherEvidence, ...mergedRiksdag], verdict: promise.verdict };
+  }
+  const verdict = rebaseVerdict(applied.verdict, baseVerdict(file), values.today!);
+  const next = promiseSchema.parse({ ...(raw as object), ...applied, verdict });
+  changed++;
+  touched.push(id);
+  entries += applied.evidence.length - promise.evidence.length;
+  if (values.list) {
+    const later = /(nyare dokument|Nyare dokument)/.test(next.verdict.reasoning)
+      ? ' [later doc]'
+      : '';
+    console.log(`${id}: ${next.verdict.value}${later}`);
+    if (later) {
+      for (const e of next.evidence.filter(isRiksdagEvidence)) {
+        console.log(`    ${e.date} ${e.designation} ${e.relevance} ${e.title.slice(0, 100)}`);
+      }
+    }
+  }
+  if (values['dry-run']) {
+    // What the write would change in the evidence list, so a dry run shows the diff per promise.
+    const before = new Set(promise.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id));
+    const after = new Set(next.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id));
+    const diff = [
+      ...[...after].filter((d) => !before.has(d)).map((d) => `+${d}`),
+      ...[...before].filter((d) => !after.has(d)).map((d) => `-${d}`),
+    ];
+    console.log(
+      `${id}: ${promise.verdict.value} -> ${next.verdict.value}${diff.length ? ` (${diff.join(' ')})` : ''}`,
+    );
+  }
+  counts[next.verdict.value] = (counts[next.verdict.value] ?? 0) + 1;
+  if (next.verdict.value === 'fulfilled' && next.verdict.value !== promise.verdict.value) {
+    const laws = next.evidence
+      .filter(isRiksdagEvidence)
+      .filter((e) => e.kind === 'sfs')
+      .map((e) => {
+        const j = sfs?.judgements.get(`${id}::${e.dok_id}`);
+        return `${e.designation} ${e.relevance}${j ? ` ${j.confidence}` : ''}`;
+      });
+    fulfilledRows.push(`| ${id} | ${laws.join('; ')} |`);
+  }
+  if (!values['dry-run']) writeJson(resolve(dir, file), next);
+}
+console.log(
+  `${values['dry-run'] ? '[dry-run] ' : ''}${changed} promises changed (${Object.entries(counts)
+    .map(([v, n]) => `${n} ${v}`)
+    .join(', ')}), ${entries} evidence entries`,
+);
+if (kept.length > 0) {
+  const hint = values.incremental
+    ? '--incremental never applies a downgrade (and rejects --allow-downgrade outright)'
+    : 'pass --allow-downgrade to apply';
+  console.warn(
+    `\nKept ${kept.length} fulfilled / partially_fulfilled verdicts that these runs would lower (${hint}):\n${kept.join('\n')}`,
+  );
+}
+if (fulfilledRows.length > 0) {
+  console.log(`\nFulfilled (law, relevance, judge confidence):\n| promise | laws |\n| --- | --- |`);
+  console.log(fulfilledRows.join('\n'));
+}
+if (values['touched-out']) writeJson(resolve(values['touched-out']), touched.slice().sort());

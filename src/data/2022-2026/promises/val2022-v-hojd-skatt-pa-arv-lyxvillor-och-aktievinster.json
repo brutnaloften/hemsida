@@ -17,10 +17,29 @@
   "committee": "SkU",
   "keywords": ["arvsskatt", "fastighetsskatt", "kapitalskatt", "aktievinster"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller höjd skatt på mångmiljonarv, lyxvillor och stora aktievinster. En utredning föreslog i mars 2024 ett undantag från fastighetsskatt för maskinellt värde i vissa industribyggnader, vilket gäller industribyggnader och lägre fastighetsskatt.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "En utredning föreslog i mars 2024 ett undantag från fastighetsskatt för maskinellt värde i vissa industribyggnader. Förslaget gäller industribyggnader och lägre fastighetsskatt, medan löftet gäller höjd skatt på mångmiljonarv, lyxvillor och stora aktievinster, och därför kan det inte ligga till grund för en bedömning.",
+        "date": "2026-11-24"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HCB320",
+      "designation": "SOU 2024:20",
+      "title": "Maskinellt värde för vissa industribyggnader - ett undantag från fastighetsskatt",
+      "date": "2024-03-05",
+      "url": "https://data.riksdagen.se/dokument/HCB320.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

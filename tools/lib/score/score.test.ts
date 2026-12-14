@@ -193,7 +193,12 @@ describe('runner', () => {
       scorer: flaky,
       onProgress: (done) => progress.push(done),
     });
-    expect(first).toMatchObject({ status: 'complete', sent: total - 1, skipped: 1, remaining: 1 });
+    expect(first).toMatchObject({
+      status: 'incomplete',
+      sent: total - 1,
+      skipped: 1,
+      remaining: 1,
+    });
     expect(progress.at(-1)).toBe(total);
     expect(first.error).toMatch(/1 request\(s\) skipped/);
     expect(cache.size()).toBe(total - 1);

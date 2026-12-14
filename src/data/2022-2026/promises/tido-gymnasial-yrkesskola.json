@@ -26,10 +26,54 @@
     "näringsliv"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i juli 2023 en utredare tilläggsdirektiv att föreslå en gymnasial yrkesskola i nära samverkan med näringslivet och med arbetsplatsförlagt lärande. I februari 2024 föreslog en utredning en yrkesskola för vuxna, vilket täcker en del av löftet. I november 2024 föreslog en utredning nationella yrkesprogram med minst 15 veckors arbetsplatsförlagt lärande och branschinflytande. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juli 2023 en utredare tilläggsdirektiv att föreslå en gymnasial yrkesskola i nära samverkan med näringslivet och med arbetsplatsförlagt lärande. I februari 2024 föreslog en utredning en yrkesskola för vuxna, vilket täcker en del av löftet. I november 2024 föreslog en utredning nationella yrkesprogram med minst 15 veckors arbetsplatsförlagt lärande och branschinflytande. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1114",
+      "designation": "Dir. 2023:114",
+      "title": "Tilläggsdirektiv till Utredningen om fler vägar till arbetslivet (U 2022:03)",
+      "date": "2023-07-13",
+      "url": "https://data.riksdagen.se/dokument/HBB1114.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB316",
+      "designation": "SOU 2024:16",
+      "title": "Växla yrke som vuxen - en reformerad vuxenutbildning och en ny yrkesskola för vuxna ",
+      "date": "2024-02-19",
+      "url": "https://data.riksdagen.se/dokument/HCB316.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB374",
+      "designation": "SOU 2024:74",
+      "title": "Fler vägar till arbetslivet",
+      "date": "2024-11-22",
+      "url": "https://data.riksdagen.se/dokument/HCB374.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

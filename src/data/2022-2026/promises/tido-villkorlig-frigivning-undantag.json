@@ -26,10 +26,74 @@
     "Kriminalvården"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Utredningen lade i juli 2024 fram förslag om villkorlig frigivning. Regeringen föreslog i oktober 2025 att tiden före frigivning höjs från två tredjedelar till tre fjärdedelar, och riksdagen biföll i november 2025. Ändringarna i brottsbalken trädde i kraft den 1 januari 2026. Lagen täcker en del av löftet: skärpt tidsgräns, lättare att skjuta upp frigivning och längre övervakning.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lade i juli 2024 fram överväganden om villkorlig frigivning, bland annat om särskilda skäl och tre fjärdedelar av straffet, men avrådde från den modellen. Regeringen föreslog i oktober 2025 skärpta regler, och riksdagen beslutade i november 2025 att höja gränsen från två tredjedelar till tre fjärdedelar stegvis och göra det lättare att skjuta upp frigivning. Att frigivning blir undantag utan särskilda skäl nämns inte i besluten.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HCB348",
+      "designation": "SOU 2024:48",
+      "title": "Ett ändamålsenligt samhällsskydd Volym 1",
+      "date": "2024-07-05",
+      "url": "https://data.riksdagen.se/dokument/HCB348.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB348d2",
+      "designation": "SOU 2024:48",
+      "title": "Ett ändamålsenligt samhällsskydd Volym 2",
+      "date": "2024-07-05",
+      "url": "https://data.riksdagen.se/dokument/HCB348d2.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0334",
+      "designation": "Prop. 2025/26:34",
+      "title": "Skärpta regler för villkorlig frigivning",
+      "date": "2025-10-16",
+      "url": "https://data.riksdagen.se/dokument/HD0334.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU8",
+      "designation": "Bet. 2025/26:JuU8",
+      "title": "Skärpta regler för villkorlig frigivning",
+      "date": "2025-11-28",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1414",
+      "designation": "SFS 2025:1414",
+      "title": "Lag (2025:1414) om ändring i brottsbalken",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251414.html",
+      "relevance": "partial",
+      "note": "Villkorlig frigivning blir inte ett undantag som kräver särskilda skäl, och 3/4 gäller inte alla straff, eftersom kortare straff fortfarande ger frigivning efter 2/3."
+    }
+  ]
 }

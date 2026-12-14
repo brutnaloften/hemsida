@@ -26,10 +26,58 @@
     "arbetskraftsinvandring"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning beskrev i februari 2023 omfattningen av arbetslivskriminalitet. En ny utredning i mars 2025 föreslog bland annat en lönelag för utländska arbetstagare och en sanktionsavgift för arbetsgivare. Regeringen lade i december 2025 fram förslag om nya brott och skärpta sanktioner mot arbetsgivare, och riksdagen beslutade om detta i mars 2026. Dokumenten täcker en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HBB38",
+      "designation": "SOU 2023:8",
+      "title": "Arbetslivskriminalitet - arbetet i Sverige, en bedömning av omfattningen, lärdomar från Danmark och Finland ",
+      "date": "2023-02-21",
+      "url": "https://data.riksdagen.se/dokument/HBB38.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB325",
+      "designation": "SOU 2025:25",
+      "title": "Arbetslivskriminalitet",
+      "date": "2025-03-03",
+      "url": "https://data.riksdagen.se/dokument/HDB325.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0387",
+      "designation": "Prop. 2025/26:87",
+      "title": "Nya regler för arbetskraftsinvandring",
+      "date": "2025-12-16",
+      "url": "https://data.riksdagen.se/dokument/HD0387.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU12",
+      "designation": "Bet. 2025/26:SfU12",
+      "title": "Nya regler för arbetskraftsinvandring",
+      "date": "2026-03-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU12.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,18 @@
   "committee": "JuU",
   "keywords": ["mord", "nära relation", "livstid", "mäns våld mot kvinnor"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Betänkandet gäller dubbla straff för brott i kriminella nätverk och skärpta straffskalor, bland annat livstids fängelse som gemensamt straff vid upprepade allvarliga brott. Löftet gällde att mord i nära relation alltid ska leda till livstids fängelse, vilket är något annat. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller dubbla straff för brott i kriminella nätverk och skärpta straffskalor, bland annat livstids fängelse som gemensamt straff vid upprepade allvarliga brott. Löftet gällde att mord i nära relation alltid ska leda till livstids fängelse, vilket är något annat. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU42",
+      "designation": "Bet. 2025/26:JuU42",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
+      "relevance": "partial",
       "note": null
     }
   ]

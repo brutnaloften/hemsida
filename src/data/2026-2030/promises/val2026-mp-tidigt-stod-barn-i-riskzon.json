@@ -1,0 +1,60 @@
+{
+  "id": "val2026-mp-tidigt-stod-barn-i-riskzon",
+  "term": "2026-2030",
+  "title": "Fånga upp barn i riskzon tidigt genom samarbete mellan skola, socialtjänst, sjukvård och polis",
+  "description": "Fånga upp barn i riskzon tidigt genom samarbete mellan skola, socialtjänst, fritidsverksamhet, sjukvård och polis.",
+  "source": {
+    "id": "valmanifest-2026-mp",
+    "page": 8,
+    "quote": "Fånga upp barn i riskzon tidigt genom samarbete mellan skola, socialtjänst, fritidsverksamhet, sjukvård och polis"
+  },
+  "parties": ["MP"],
+  "roles": {
+    "MP": "opposition"
+  },
+  "type": "other_action",
+  "area": "Kriminalpolitik",
+  "committee": "JuU",
+  "keywords": [
+    "barn i riskzon",
+    "tidiga insatser",
+    "socialtjänst",
+    "brottsprevention",
+    "samverkan"
+  ],
+  "verdict": {
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att analysera och föreslå hur skola, socialtjänst, sjukvård, polis och civilsamhälle kan samarbeta för att tidigt upptäcka riskfaktorer för allvarligt skolvåld. Samma månad kom en promemoria med förslag om att stärka samverkan mellan skola, socialtjänst, polis och fritid, med region och barn- och ungdomspsykiatri som tillägg. Det handlar om ett utredningsuppdrag och förslag, inte om beslutade åtgärder.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1105",
+      "designation": "Dir. 2026:105",
+      "title": "Åtgärder för att förebygga och förhindra allvarliga våldsdåd i skolmiljöer",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1105.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "HEB418",
+      "designation": "Ds 2026:18",
+      "title": "Slutredovisning av tilläggsuppdraget om stärkt samverkan mellan socialtjänst och barn- och ungdomspsykiatri i brottsförebyggande syfte",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB418.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
+}

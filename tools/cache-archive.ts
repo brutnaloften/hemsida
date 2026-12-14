@@ -46,6 +46,7 @@ import {
   linkCacheCoverageFrom,
   scoreCacheCoverageFrom,
   sha256File,
+  verifyPackedMembers,
   ZSTD_READ,
 } from './lib/cache-archive.ts';
 import { writeJsonAtomic } from './lib/json.ts';
@@ -117,6 +118,9 @@ function remoteManifest(tag: string): CacheManifest {
 async function pack(name: CacheName): Promise<string> {
   const { dir, ext } = CACHES[name];
   const cacheDir = resolve(root, dir);
+  // listCacheFiles treats a cacheDir that does not exist at all the same as an existing-but-empty
+  // one (both -> []), so a fresh checkout with no cache-restore hit yet hits this same no-op message
+  // instead of crashing on ENOENT.
   const all = listCacheFiles(cacheDir, ext);
   if (!all.length) throw new Error(`${cacheDir} has no ${ext} files`);
 
@@ -174,6 +178,12 @@ async function pack(name: CacheName): Promise<string> {
     listFile,
   ]);
   rmSync(listFile);
+  // hemsida-ooi: catch bsdtar (macOS) silently decomposing (NFD) a non-ASCII member name before the manifest
+  // is written or the archive published, rather than letting a later `fetch` fail on another OS.
+  verifyPackedMembers(
+    files,
+    run('tar', ['--use-compress-program', ZSTD_READ, '-tvf', archivePath]),
+  );
 
   const manifest = parseCacheManifest({
     version: 1,

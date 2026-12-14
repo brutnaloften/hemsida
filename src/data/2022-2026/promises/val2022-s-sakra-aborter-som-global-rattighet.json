@@ -17,10 +17,29 @@
   "committee": "UU",
   "keywords": ["abort", "sexuell och reproduktiv hälsa", "kvinnors rättigheter", "bistånd"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-01",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att Sverige verkar för att säkra aborter blir en rättighet för kvinnor i hela världen. Det är en svensk hållning i FN och i biståndet som regeringen för fram.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att Sverige verkar för att säkra aborter blir en rättighet för kvinnor i hela världen. Det är en svensk hållning i FN och i biståndet som regeringen för fram. Löftet kan därför inte bedömas.",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HD01KU34",
+      "designation": "Bet. 2025/26:KU34",
+      "title": "En grundlagsskyddad aborträtt samt utökade möjligheter att begränsa föreningsfriheten och rätten till medborgarskap",
+      "date": "2026-05-11",
+      "url": "https://data.riksdagen.se/dokument/HD01KU34.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

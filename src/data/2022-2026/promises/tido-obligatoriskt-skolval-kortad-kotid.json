@@ -20,10 +20,18 @@
   "committee": "UbU",
   "keywords": ["skolval", "kötid", "antagning", "friskolor", "obligatoriskt skolval"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller ett gemensamt och obligatoriskt skolval med bättre information, förutsägbara antagningskriterier och en betydligt kortare längsta möjliga kötid för friskolor.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": []
 }

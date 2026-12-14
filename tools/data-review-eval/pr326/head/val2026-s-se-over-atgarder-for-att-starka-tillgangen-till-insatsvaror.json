@@ -1,0 +1,52 @@
+{
+  "id": "val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror",
+  "term": "2026-2030",
+  "title": "Se över åtgärder för att stärka tillgången till insatsvaror",
+  "description": "Se över åtgärder för att stärka tillgången till insatsvaror.",
+  "source": {
+    "id": "valmanifest-2026-s",
+    "page": 9,
+    "quote": "se över åtgärder för att stärka tillgången till insatsvaror"
+  },
+  "parties": ["S"],
+  "roles": {},
+  "type": "inquiry",
+  "area": "Jordbruk, skog och djur",
+  "committee": "MJU",
+  "keywords": ["insatsvaror", "jordbruk", "gödsel"],
+  "verdict": {
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i budgetpropositionen för 2027, i november 2026, att riksdagen ska ge ett bemyndigande om kreditgarantier på upp till 12 miljarder kronor för att säkra tillgången till råvaror. I december 2026 lämnade en statlig utredning förslag om bland annat försörjningsanalyser, avtal med företag, upphandling och prioritering för att stärka försörjningsberedskapen. Dokumenten visar förslag, inget beslut, och gäller delar av löftet.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d26",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 24 Näringsliv",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d26.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB368",
+      "designation": "SOU 2026:68",
+      "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
+      "date": "2026-12-02",
+      "url": "https://data.riksdagen.se/dokument/HEB368.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
+}

@@ -26,10 +26,69 @@
     "straffskärpningsgrund"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2026 fram ett förslag om en ny straffskärpningsregel för brott med koppling till kriminella nätverk, där straffvärdet som utgångspunkt bedöms som dubbelt så högt. Riksdagen biföll förslaget i juni 2026. Lagen som genomför löftet trädde i kraft den 1 augusti 2026. Den ger dubbelt straffvärde och ett dubbelt maximistraff för brott som ingått i organiserad brottslighet eller i en grupp som utövat allvarlig brottslighet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2026 fram ett förslag om en ny straffskärpningsregel för brott med koppling till kriminella nätverk, där straffvärdet ska bedömas som dubbelt. Riksdagen biföll förslaget i juni 2026, tillsammans med skärpta straffskalor för ett femtiotal brott. En ändring i brottsbalken trädde i kraft 1 augusti 2026. Lagen verkar täcka löftet, men det är obekräftat.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HD03218",
+      "designation": "Prop. 2025/26:218",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-04-09",
+      "url": "https://data.riksdagen.se/dokument/HD03218.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU42",
+      "designation": "Bet. 2025/26:JuU42",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "abstain",
+        "M": "yes",
+        "MP": "no",
+        "L": "yes",
+        "KD": "yes",
+        "V": "yes"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "3915e3f4-b02a-4dd8-9995-04712821f513"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1318",
+      "designation": "SFS 2026:1318",
+      "title": "Lag (2026:1318) om ändring i brottsbalken",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261318.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

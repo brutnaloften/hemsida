@@ -1,0 +1,42 @@
+{
+  "id": "val2026-l-den-som-far-nej-maste-atervanda",
+  "term": "2026-2030",
+  "title": "Den som får nej måste återvända",
+  "description": "Den som får nej på sin ansökan måste återvända.",
+  "source": {
+    "id": "valmanifest-2026-l",
+    "page": 36,
+    "quote": "den som får nej måste återvända"
+  },
+  "parties": ["L"],
+  "roles": {},
+  "type": "outcome",
+  "area": "Migration och integration",
+  "committee": "SfU",
+  "keywords": ["återvändande", "avslag", "asyl", "utvisning"],
+  "verdict": {
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för 2027 för området migration. Den föreslår pengar till bland annat utresor för avvisade och utvisade samt till Migrationsverket. Dokumentet gäller den del av löftet som handlar om att genomföra återvändande för dem som fått avslag.",
+    "date": "2026-12-04",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE031d10",
+      "designation": "Prop. 2026/27:1",
+      "title": "Budgetpropositionen för 2027 - Utgiftsområde 8 Migration",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE031d10.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
+}

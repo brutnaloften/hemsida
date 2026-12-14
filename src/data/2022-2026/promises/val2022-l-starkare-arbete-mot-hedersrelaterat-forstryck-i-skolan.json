@@ -17,10 +17,23 @@
   "committee": "UbU",
   "keywords": ["hedersförtryck", "förskola", "skola", "hedersrelaterat våld"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i mars 2025 en utredare i uppdrag att föreslå åtgärder för att stärka arbetet mot hedersrelaterat våld och förtryck i förskolan, skolan och fritidshemmet. I augusti 2026 lämnade utredningen förslag, bland annat att hedersrelaterat våld tas in i förskolans läroplan, tydligare uppdrag för elevhälsan, sociala team, lärarutbildning och skarpare tillsyn. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i mars 2025 en utredare i uppdrag att föreslå åtgärder för att stärka arbetet mot hedersrelaterat våld och förtryck i förskolan, skolan och fritidshemmet. I augusti 2026 lämnade utredningen förslag, bland annat att hedersrelaterat våld tas in i förskolans läroplan, tydligare uppdrag för elevhälsan, sociala team, lärarutbildning och skarpare tillsyn. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-11-15"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +43,26 @@
       "promises": ["tido-insatser-hedersforstryck-kransningar-skolan"],
       "outcome": "included",
       "note": "Avtalet har ökade insatser mot hedersrelaterat förtryck i skolan."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HDB131",
+      "designation": "Dir. 2025:31",
+      "title": "Ökade insatser för att motverka hedersrelaterat våld och förtryck i förskolan, skolan och fritidshemmet",
+      "date": "2025-03-20",
+      "url": "https://data.riksdagen.se/dokument/HDB131.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB351",
+      "designation": "SOU 2026:51",
+      "title": "Fri att lära och leva",
+      "date": "2026-08-17",
+      "url": "https://data.riksdagen.se/dokument/HEB351.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

@@ -17,10 +17,23 @@
   "committee": "SfU",
   "keywords": ["karensavdrag", "förskolepersonal"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "I december 2023 presenterades en promemoria som går igenom karensavdraget och föreslår ett karenstak och ett utökat högriskskydd. Det skulle lätta på avdraget för bland andra barnskötare och förskollärare. Förslaget gäller en del av löftet, lättnader för förskolepersonal, och dokumentet visar ett förslag, inget beslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "I december 2023 presenterades en promemoria som går igenom karensavdraget och föreslår ett karenstak och ett utökat högriskskydd. Det skulle lätta på avdraget för bland andra barnskötare och förskollärare. Förslaget gäller en del av löftet, lättnader för förskolepersonal, och dokumentet visar ett förslag, inget beslut.",
+        "date": "2026-11-12"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +42,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "HBB433",
+      "designation": "Ds 2023:33",
+      "title": "Karenstak och högriskskydd - en översyn av karensavdraget och förslag på utökade undantag",
+      "date": "2023-12-15",
+      "url": "https://data.riksdagen.se/dokument/HBB433.html",
+      "relevance": "partial",
       "note": null
     }
   ]

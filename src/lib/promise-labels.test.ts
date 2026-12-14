@@ -3,9 +3,11 @@ import { EVIDENCE_KINDS, PARTIES, PROMISE_TYPES, VERDICTS } from '@/schema/promi
 import {
   EVIDENCE_KIND_LABELS,
   PARTY_NAMES,
+  SPEAKER_ROLE_LABELS,
   TYPE_LABELS,
   VERDICT_DESCRIPTIONS,
 } from '@/lib/promise-labels';
+import { PARTY_DISPLAY_NAMES } from '../../tools/lib/submission/issue.ts';
 
 describe('promise labels', () => {
   it.each([
@@ -18,4 +20,18 @@ describe('promise labels', () => {
       expect((map as Record<string, string>)[key]).toBeTruthy();
     }
   });
+
+  it('speaker role labels cover every evidence-figure speaker role', () => {
+    for (const role of ['government', 'committee', 'reservation', 'statement'] as const) {
+      expect(SPEAKER_ROLE_LABELS[role]).toBeTruthy();
+    }
+  });
+
+  it(
+    "tools/lib/submission/issue.ts's PARTY_DISPLAY_NAMES matches PARTY_NAMES (kept as a hand " +
+      'duplicate because tools/ cannot resolve the @/ path alias under nodenext; this test catches drift)',
+    () => {
+      expect(PARTY_DISPLAY_NAMES).toEqual(PARTY_NAMES);
+    },
+  );
 });

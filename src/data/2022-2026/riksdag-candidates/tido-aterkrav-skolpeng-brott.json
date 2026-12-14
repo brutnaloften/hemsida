@@ -12,7 +12,20 @@
     "keyword:ekonomisk brottslighet",
     "keyword:huvudman",
     "all-keywords",
-    "committee:UbU"
+    "committee:UbU",
+    "score:tido-corpus-claude-v1-shard-2-of-20",
+    "score:tido-corpus-claude-v1-shard-3-of-20",
+    "score:tido-corpus-claude-v1-shard-4-of-20",
+    "score:tido-corpus-claude-v1-shard-8-of-20",
+    "score:tido-corpus-claude-v1-shard-9-of-20",
+    "score:tido-corpus-claude-v1-shard-11-of-20",
+    "score:tido-corpus-claude-v1-shard-12-of-20",
+    "score:tido-corpus-claude-v1-shard-14-of-20",
+    "score:tido-corpus-claude-v1-shard-15-of-20",
+    "score:tido-corpus-claude-v1-shard-16-of-20",
+    "score:tido-corpus-claude-v1-shard-17-of-20",
+    "score:tido-corpus-claude-v1-shard-19-of-20",
+    "score:tido-corpus-claude-v1-shard-20-of-20"
   ],
   "candidates": [
     {
@@ -29,9 +42,11 @@
         "keyword:återkrav",
         "keyword:friskolor",
         "keyword:huvudman",
-        "all-keywords"
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-8-of-20"
       ],
-      "score": 5
+      "score": 5,
+      "relevance": 0.97
     },
     {
       "dok_id": "HB01UbU9",
@@ -42,8 +57,15 @@
       "titel": "Övergripande skolfrågor",
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HB01UbU9.html",
-      "found_by": ["keyword:skolpeng", "keyword:friskolor", "all-keywords", "committee:UbU"],
-      "score": 4
+      "found_by": [
+        "keyword:skolpeng",
+        "keyword:friskolor",
+        "all-keywords",
+        "committee:UbU",
+        "score:tido-corpus-claude-v1-shard-4-of-20"
+      ],
+      "score": 4,
+      "relevance": 0.9
     },
     {
       "dok_id": "HA01UbU12",
@@ -55,7 +77,8 @@
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HA01UbU12.html",
       "found_by": ["keyword:skolpeng", "keyword:friskolor", "keyword:huvudman", "committee:UbU"],
-      "score": 4
+      "score": 4,
+      "relevance": 0.3
     },
     {
       "dok_id": "HD01UbU30",
@@ -66,8 +89,14 @@
       "titel": "Skärpta villkor för friskolesektorn",
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HD01UbU30.html",
-      "found_by": ["keyword:huvudman", "all-keywords", "committee:UbU"],
-      "score": 3
+      "found_by": [
+        "keyword:huvudman",
+        "all-keywords",
+        "committee:UbU",
+        "score:tido-corpus-claude-v1-shard-11-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.95
     },
     {
       "dok_id": "HD01UbU7",
@@ -78,8 +107,14 @@
       "titel": "Övergripande skolfrågor",
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HD01UbU7.html",
-      "found_by": ["keyword:skolpeng", "keyword:friskolor", "committee:UbU"],
-      "score": 3
+      "found_by": [
+        "keyword:skolpeng",
+        "keyword:friskolor",
+        "committee:UbU",
+        "score:tido-corpus-claude-v1-shard-19-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.9
     },
     {
       "dok_id": "HC01UbU9",
@@ -90,8 +125,14 @@
       "titel": "Övergripande skolfrågor",
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HC01UbU9.html",
-      "found_by": ["keyword:skolpeng", "keyword:friskolor", "committee:UbU"],
-      "score": 3
+      "found_by": [
+        "keyword:skolpeng",
+        "keyword:friskolor",
+        "committee:UbU",
+        "score:tido-corpus-claude-v1-shard-15-of-20"
+      ],
+      "score": 3,
+      "relevance": 0.9
     },
     {
       "dok_id": "HD01UbU20",
@@ -103,7 +144,8 @@
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HD01UbU20.html",
       "found_by": ["keyword:friskolor", "committee:UbU"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.02
     },
     {
       "dok_id": "HD03191",
@@ -115,7 +157,8 @@
       "organ": "Utbildningsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HD03191.html",
       "found_by": ["keyword:friskolor", "keyword:huvudman"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.08
     },
     {
       "dok_id": "HDB3123",
@@ -126,8 +169,9 @@
       "titel": "Skärpta villkor för friskolesektorn - ytterligare förslag",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB3123.html",
-      "found_by": ["keyword:skolpeng", "all-keywords"],
-      "score": 2
+      "found_by": ["keyword:skolpeng", "all-keywords", "score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 2,
+      "relevance": 0.95
     },
     {
       "dok_id": "HDB337",
@@ -138,8 +182,13 @@
       "titel": "Skärpta villkor för friskolesektorn",
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB337.html",
-      "found_by": ["keyword:skolpeng", "all-keywords"],
-      "score": 2
+      "found_by": [
+        "keyword:skolpeng",
+        "all-keywords",
+        "score:tido-corpus-claude-v1-shard-11-of-20"
+      ],
+      "score": 2,
+      "relevance": 0.97
     },
     {
       "dok_id": "HDB320",
@@ -151,7 +200,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HDB320.html",
       "found_by": ["keyword:skolpeng", "all-keywords"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.25
     },
     {
       "dok_id": "HA01UbU5",
@@ -162,8 +212,9 @@
       "titel": "Övergripande skolfrågor",
       "organ": "UbU",
       "url": "https://data.riksdagen.se/dokument/HA01UbU5.html",
-      "found_by": ["all-keywords", "committee:UbU"],
-      "score": 2
+      "found_by": ["all-keywords", "committee:UbU", "score:tido-corpus-claude-v1-shard-19-of-20"],
+      "score": 2,
+      "relevance": 0.7
     },
     {
       "dok_id": "HA0344",
@@ -175,7 +226,8 @@
       "organ": "Utbildningsdepartementet",
       "url": "https://data.riksdagen.se/dokument/HA0344.html",
       "found_by": ["keyword:skolpeng", "keyword:friskolor"],
-      "score": 2
+      "score": 2,
+      "relevance": 0.1
     },
     {
       "dok_id": "HEB339",
@@ -187,7 +239,8 @@
       "organ": "",
       "url": "https://data.riksdagen.se/dokument/HEB339.html",
       "found_by": ["keyword:återkrav"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.12
     },
     {
       "dok_id": "HD01JuU42",
@@ -199,7 +252,164 @@
       "organ": "JuU",
       "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
       "found_by": ["keyword:ekonomisk brottslighet"],
-      "score": 1
+      "score": 1,
+      "relevance": 0.02
+    },
+    {
+      "dok_id": "HC0375",
+      "doktyp": "prop",
+      "rm": "2024/25",
+      "beteckning": "75",
+      "datum": "2025-03-18",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2024",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HC0375.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.85
+    },
+    {
+      "dok_id": "HA0375",
+      "doktyp": "prop",
+      "rm": "2022/23",
+      "beteckning": "75",
+      "datum": "2023-03-14",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2022",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HA0375.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HDB3108",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "108",
+      "datum": "2025-11-13",
+      "titel": "Ett datalyft mot fel, fusk och frånvaro",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB3108.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HB0375",
+      "doktyp": "prop",
+      "rm": "2023/24",
+      "beteckning": "75",
+      "datum": "2024-03-19",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2023",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HB0375.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "score": 1,
+      "relevance": 0.8
+    },
+    {
+      "dok_id": "HDB388",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "88",
+      "datum": "2025-07-11",
+      "titel": "Tidigt besked om lämplig användning av mark och vatten",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB388.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-9-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HD0375",
+      "doktyp": "prop",
+      "rm": "2025/26",
+      "beteckning": "75",
+      "datum": "2026-03-17",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2025",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/HD0375.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-12-of-20"],
+      "score": 1,
+      "relevance": 0.9
+    },
+    {
+      "dok_id": "HB01FiU26",
+      "doktyp": "bet",
+      "rm": "2023/24",
+      "beteckning": "FiU26",
+      "datum": "2024-02-16",
+      "titel": "Kommunala frågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/HB01FiU26.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-14-of-20"],
+      "score": 1,
+      "relevance": 0.75
+    },
+    {
+      "dok_id": "HC01FiU26",
+      "doktyp": "bet",
+      "rm": "2024/25",
+      "beteckning": "FiU26",
+      "datum": "2025-02-27",
+      "titel": "Kommunala frågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/HC01FiU26.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-15-of-20"],
+      "score": 1,
+      "relevance": 0.7
+    },
+    {
+      "dok_id": "HDB396",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "96",
+      "datum": "2025-10-01",
+      "titel": "Fler möjligheter till ökat välstånd",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB396.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-15-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HDB372",
+      "doktyp": "sou",
+      "rm": "2025",
+      "beteckning": "72",
+      "datum": "2025-06-13",
+      "titel": "Verktyg för en mer likvärdig resursfördelning till skolan",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HDB372.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-17-of-20"],
+      "score": 1,
+      "relevance": 0.6
+    },
+    {
+      "dok_id": "HCB316",
+      "doktyp": "sou",
+      "rm": "2024",
+      "beteckning": "16",
+      "datum": "2024-02-19",
+      "titel": "Växla yrke som vuxen - en reformerad vuxenutbildning och en ny yrkesskola för vuxna ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HCB316.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-19-of-20"],
+      "score": 1,
+      "relevance": 0.55
+    },
+    {
+      "dok_id": "HBB1109",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "109",
+      "datum": "2023-07-06",
+      "titel": "Tilläggsdirektiv till Utredningen om vinst i skolan (U 2022:08)",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1109.html",
+      "found_by": ["score:tido-corpus-claude-v1-shard-20-of-20"],
+      "score": 1,
+      "relevance": 0.95
     }
   ]
 }

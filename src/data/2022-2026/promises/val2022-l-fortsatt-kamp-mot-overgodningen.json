@@ -17,10 +17,18 @@
   "committee": "MJU",
   "keywords": ["övergödning", "Östersjön", "havsmiljö", "kväve", "fosfor"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att arbetet mot övergödning fortsätter. Arbetet bedrivs av myndigheter genom uppdrag och åtgärdsprogram i regeringsbeslut.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att arbetet mot övergödning fortsätter. Arbetet bedrivs av myndigheter genom uppdrag och åtgärdsprogram i regeringsbeslut.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,26 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01MJU7",
+      "designation": "Bet. 2022/23:MJU7",
+      "title": "Vattenvård",
+      "date": "2023-02-23",
+      "url": "https://data.riksdagen.se/dokument/HA01MJU7.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01MJU5",
+      "designation": "Bet. 2024/25:MJU5",
+      "title": "Ett levande hav – ökat skydd, minskad övergödning och ett hållbart fiske",
+      "date": "2024-11-15",
+      "url": "https://data.riksdagen.se/dokument/HC01MJU5.html",
+      "relevance": "partial",
       "note": null
     }
   ]

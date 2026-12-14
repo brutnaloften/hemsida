@@ -26,10 +26,48 @@
     "utvisning"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "I januari 2025 la regeringen fram en promemoria som utreder att hyra anstaltsplatser i EU- och EES-länder, med förslag till författningsändringar. I mars 2026 föreslogs en lag och ett avtal med Estland om att verkställa svenska fängelsestraff där, och riksdagen biföll det i maj 2026. Dessa två dokument täcker en del av löftet.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "HDB41",
+      "designation": "Ds 2025:1",
+      "title": "Hyra anstaltsplatser utomlands ",
+      "date": "2025-01-29",
+      "url": "https://data.riksdagen.se/dokument/HDB41.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03185",
+      "designation": "Prop. 2025/26:185",
+      "title": "Tillfällig verkställighet av svenska fängelsestraff utomlands",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03185.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU35",
+      "designation": "Bet. 2025/26:JuU35",
+      "title": "Tillfällig verkställighet av svenska fängelsestraff utomlands",
+      "date": "2026-05-28",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU35.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

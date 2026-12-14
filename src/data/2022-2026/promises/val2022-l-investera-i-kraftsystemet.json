@@ -17,10 +17,23 @@
   "committee": "NU",
   "keywords": ["kraftsystemet", "elnät", "stamnät", "överföring", "investeringar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i juli 2026 en utredare i uppdrag att se över framtidens elnätsavgifter och en indelning av elnäten på två nivåer, där Svenska kraftnät kan ta över regionledningar. Uppdraget gäller en del av löftet: hur avkastningen på investeringar i elnäten regleras.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juli 2026 en utredare i uppdrag att se över framtidens elnätsavgifter och en indelning av elnäten på två nivåer, där Svenska kraftnät kan ta över regionledningar. Uppdraget gäller en del av löftet: hur avkastningen på investeringar i elnäten regleras.",
+        "date": "2026-11-12"
+      }
+    ]
   },
   "evidence": [
     {
@@ -33,6 +46,16 @@
       ],
       "outcome": "weakened",
       "note": "Avtalet har åtgärder som stärker kraftsystemet (kreditgarantier, upphandling av planerbar elproduktion) men ingen allmän investeringssatsning."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HEB183",
+      "designation": "Dir. 2026:83",
+      "title": "Framtidens elnätsavgifter och indelning på två nivåer av elnäten i Sverige",
+      "date": "2026-07-23",
+      "url": "https://data.riksdagen.se/dokument/HEB183.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

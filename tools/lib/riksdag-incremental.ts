@@ -1,0 +1,452 @@
+/**
+ * Pure helpers for the CI incremental Riksdag pipeline (hemsida-4np.21.8, `tools/riksdag-incremental.ts`).
+ * Everything here is side-effect free and unit tested in `riksdag-incremental.test.ts`; the script itself
+ * only wires these to real `execFileSync`/`fs` calls and the `tools/lib/pr.ts` git helpers.
+ */
+import { addDays, DEFAULT_LOOKBACK_DAYS } from './riksdag-ingest.ts';
+
+// ---- staging guard (the single most important correctness property of this pipeline) -----------
+
+/**
+ * The ONLY paths this pipeline may ever stage or commit: one promise file per term, or the shared
+ * freshness manifest. Everything else this run touches — `riksdag-candidates/`, `tools/out/` (score
+ * runs, link runs, sfs-judge runs, the generated configs, caches) — is local/ephemeral working state
+ * that must never reach git, even by accident. An allow-list (rather than a deny-list of
+ * `riksdag-candidates/`/`tools/out/`) is deliberate: a NEW kind of run output the pipeline starts
+ * writing later is rejected by default instead of silently slipping through a deny-list that was
+ * never updated for it.
+ */
+const ALLOWED_STAGING_PATTERNS: readonly RegExp[] = [
+  /^src\/data\/\d{4}-\d{4}\/promises\/[^/]+\.json$/,
+  /^src\/data\/freshness\.json$/,
+  // hemsida-hmf2: the authoritative "still on apply-links' placeholder" tracking list write-reasoning
+  // itself reports (`--skipped-out`), one per term — see "write-reasoning stragglers" below.
+  /^src\/data\/\d{4}-\d{4}\/reasoning-pending\.json$/,
+  // hemsida-bss6.9: the per-term verdict-history file the review/revert step appends to
+  // (`tools/lib/data-review/revert.ts`, `tools/lib/data-review/history.ts`). The normal pipeline
+  // never writes this path itself, but a revert commit (which re-runs this same staging guard) must
+  // be allowed to stage it alongside the promise files it restores.
+  /^src\/data\/\d{4}-\d{4}\/verdict-history\.json$/,
+  // hemsida-5n3 (code review round 1 rework): the dedicated completeness marker
+  // (`tools/lib/reasoning-completeness.ts`), separate from `freshness.json` on purpose — see that
+  // file's own doc comment. Only this pipeline, and only after its own hold-back/revert check,
+  // ever advances it.
+  /^src\/data\/\d{4}-\d{4}\/reasoning-completeness\.json$/,
+];
+
+/** The subset of `paths` that is NOT one of the two allowed shapes above. */
+export function disallowedStagingPaths(paths: readonly string[]): string[] {
+  return paths.filter((p) => !ALLOWED_STAGING_PATTERNS.some((re) => re.test(p)));
+}
+
+/**
+ * Throws, naming every offending path, unless every path is a promise file
+ * (`src/data/<term>/promises/<id>.json`) or `src/data/freshness.json`. Call this AFTER reverting
+ * `riksdag-candidates/` on disk (`git checkout --`) and BEFORE `git add`, on the full changed-path
+ * list — not just the ones the pipeline meant to add — so a bug upstream that also dirtied
+ * `tools/out/` or a candidates file can never be committed by this pipeline.
+ */
+export function assertStagingGuard(paths: readonly string[]): void {
+  const bad = disallowedStagingPaths(paths);
+  if (bad.length > 0) {
+    throw new Error(
+      `riksdag-incremental: staging guard refused ${bad.length} path(s) outside the allowed ` +
+        `promise files and freshness.json — candidates and tools/out/ run output must never be ` +
+        `committed: ${bad.join(', ')}`,
+    );
+  }
+}
+
+// ---- cost cap resolution (the workflow's resolution chain, never hardcoded in the script) -------
+
+export const DEFAULT_MAX_COST_USD = 20;
+
+export interface ResolveMaxCostUsdInputs {
+  /** `inputs.max_cost_usd` from the workflow's `workflow_dispatch`; '' or undefined when not given. */
+  dispatchInput?: string;
+  /** The repo variable (e.g. `vars.JUDGE_MAX_COST_USD`); '' or undefined when not set. */
+  repoVar?: string;
+  fallback?: number;
+  /** The source name to report in an error for `dispatchInput` (default `inputs.max_cost_usd`,
+   * every caller's own `workflow_dispatch` input is named that today; kept overridable in case a
+   * future caller names its own input differently). */
+  dispatchInputName?: string;
+  /** The source name to report in an error for `repoVar` (default `vars.JUDGE_MAX_COST_USD`, the
+   * riksdag-incremental pipeline's own cap). hemsida-bss6.6 passes `vars.REVIEW_MAX_COST_USD` here
+   * for the review workflow's own, separate cap (epic D-6: "Separate budget... so a pipeline run
+   * that spends its cap cannot starve review"). */
+  repoVarName?: string;
+}
+
+/**
+ * Cap resolution order: `dispatchInput` (a manual override on this run) beats `repoVar` (the repo's
+ * standing default) beats `fallback` (20 USD unless overridden). This function IS "the workflow's
+ * resolution chain" — both `riksdag-incremental.yml` (its own `JUDGE_MAX_COST_USD`/pipeline cap) and
+ * `riksdag-review.yml` (its own `REVIEW_MAX_COST_USD`/review cap, hemsida-bss6.6) call it, via a
+ * small node one-liner, in a step before invoking their respective tool's `--max-cost <resolved>`;
+ * neither tool's own `--max-cost` flag has a default (both require it outside `--dry-run`), so the
+ * fallback lives only here, never inside either script. `dispatchInputName`/`repoVarName` only
+ * change the SOURCE NAME an error reports — they never change which inputs win.
+ */
+export function resolveMaxCostUsd({
+  dispatchInput,
+  repoVar,
+  fallback = DEFAULT_MAX_COST_USD,
+  dispatchInputName = 'inputs.max_cost_usd',
+  repoVarName = 'vars.JUDGE_MAX_COST_USD',
+}: ResolveMaxCostUsdInputs): number {
+  const candidate =
+    dispatchInput !== undefined && dispatchInput.trim() !== ''
+      ? { source: dispatchInputName, raw: dispatchInput }
+      : repoVar !== undefined && repoVar.trim() !== ''
+        ? { source: repoVarName, raw: repoVar }
+        : { source: 'the hardcoded fallback', raw: String(fallback) };
+  const n = Number(candidate.raw);
+  if (!Number.isFinite(n) || n <= 0) {
+    throw new Error(
+      `resolveMaxCostUsd: ${candidate.source} is ${JSON.stringify(candidate.raw)}, not a positive number`,
+    );
+  }
+  return n;
+}
+
+// ---- which promises need the SFS judge --------------------------------------------------------
+
+export interface PairResultLike {
+  promise_id: string;
+  document_id: string;
+  proposed: boolean;
+}
+
+/** dok_id -> doktyp (e.g. from the riksdag ingest store). */
+export type DoktypOf = (dokId: string) => string | undefined;
+
+/**
+ * Promise ids this run's own link-pairs results proposed a NEW `prop` (proposition) pair for — the
+ * only promises `judge-sfs` needs to (re-)judge, since a law is only reached through a proposition
+ * already linked as evidence. Judging every legislative promise on every incremental run would waste
+ * the shared budget on promises this run found nothing new for.
+ */
+export function promiseIdsWithNewPropPairs(
+  results: readonly PairResultLike[],
+  doktypOf: DoktypOf,
+): string[] {
+  const ids = new Set<string>();
+  for (const r of results) {
+    if (!r.proposed) continue;
+    if (doktypOf(r.document_id) === 'prop') ids.add(r.promise_id);
+  }
+  return [...ids].sort();
+}
+
+// ---- write-reasoning stragglers (hemsida-hmf2) -------------------------------------------------
+
+/**
+ * `src/data/<term>/reasoning-pending.json` is the authoritative "still on apply-links' mechanical
+ * placeholder" list for the term, written by the pipeline from write-reasoning's own `--skipped-out`
+ * output (never re-derived by pattern-matching promise content: an earlier version of this bead did
+ * that by checking whether a promise's reasoning text contained one of its own evidence designations,
+ * which review caught producing false positives against real, already-written AI reasoning that
+ * happens to cite a designation for an unrelated reason — e.g. an outcome/statistics promise whose
+ * evidence `designation` is a short, generic string). On each run this is read, unioned with this
+ * run's own `touchedIds`, fed to write-reasoning as its `--ids-file`, and replaced with whatever
+ * write-reasoning's `--skipped-out` reports is still pending afterwards — so a promise write-reasoning
+ * alone failed to finish keeps being retried on later runs even once its evidence stops changing
+ * (the bead's motivating case: 2 of 45 promises, every later run since). `tools/riksdag-incremental.ts`
+ * reads/writes the file directly (a plain `string[]`, path `src/data/<term>/reasoning-pending.json`);
+ * it is simple enough not to need a helper here.
+ */
+
+/**
+ * Whether this run's unresolved candidates are inside the SCORED WINDOW — only then must the
+ * freshness watermark be held back (see `tools/riksdag-incremental.ts`'s "CRITICAL" comment on this).
+ * A `write-reasoning` step ending anything but `complete` must NOT hold the watermark back by itself
+ * (review round 2, Critical A): its own placeholder is already safe to publish, has nothing to do
+ * with which documents this run's window covered, and the straggler-retry mechanism above already
+ * keeps trying it on later runs independently — so a single promise permanently stuck on write-
+ * reasoning's validator would otherwise block the watermark forever, even once link-pairs/judge-sfs
+ * have fully judged every candidate in the window. Only `link-pairs`/`judge-sfs` ending anything but
+ * `complete` leaves real candidates unjudged INSIDE the window, which is what must not be skipped
+ * over by an advancing watermark.
+ */
+export function shouldHoldBackWatermark(reports: readonly StepReport[]): boolean {
+  return reports.some((r) => r.status !== 'complete' && r.step !== 'write-reasoning');
+}
+
+// ---- window dates -------------------------------------------------------------------------------
+
+/** Window start: the previous watermark minus the ingest lookback, same rule `ingest-riksdag` uses. */
+export function windowStart(previousWatermark: string): string {
+  return addDays(previousWatermark, -DEFAULT_LOOKBACK_DAYS);
+}
+
+// ---- PR title/body -------------------------------------------------------------------------------
+
+export interface VerdictTransition {
+  id: string;
+  from: string;
+  to: string;
+}
+
+export interface StepSpend {
+  step: string;
+  cost_usd: number;
+}
+
+export interface PrBodyInput {
+  bead: string;
+  term: string;
+  windowStart: string;
+  windowEnd: string;
+  previousWatermark: string;
+  documentsIngested: number;
+  /** Pairs link-pairs (step 5) judged — promise/document pairs, not promises. */
+  linkPairsJudged: number;
+  /** Pairs judge-sfs (step 7) judged — promise/law pairs; 0 when it never ran. */
+  sfsPairsJudged: number;
+  transitions: readonly VerdictTransition[];
+  spend: readonly StepSpend[];
+  capUsd: number;
+  changedPaths: readonly string[];
+  /**
+   * Billed steps that ended budget_exceeded/incomplete this run (hemsida-hmf2): `failed` never
+   * reaches here, since that status still aborts the whole run before any commit. Defaults to `[]`
+   * for a fully `complete` run, which adds no extra section to the body.
+   */
+  partialSteps?: readonly StepReport[];
+}
+
+/**
+ * Whether this run is worth a PR: a promise file changed, OR the freshness watermark's
+ * `latestPeriod` itself advanced (not just `fetchedAt`). Either alone is enough — a promise change
+ * always matters regardless of the watermark, and a watermark advance with zero promise changes
+ * still has to be committed, or the window this pipeline scores from next time never grows and the
+ * site's Riksdag freshness date goes stale forever on every run that finds nothing to act on
+ * (`tools/score-new-riksdag-documents.ts`, PR #311, established this — regression-tested here after
+ * an earlier revision of this pipeline dropped the watermark-advance half of the condition).
+ */
+export function shouldOpenPr(opts: {
+  promiseChanged: boolean;
+  watermarkAdvanced: boolean;
+}): boolean {
+  return opts.promiseChanged || opts.watermarkAdvanced;
+}
+
+// hemsida-4np.6: `buildPrTitle`/`buildPrBody` below build this pipeline's PR title/body from its
+// own run shape (window, document/pair counts, verdict transitions, per-step spend against a
+// cap). They stay here rather than moving into the shared `tools/lib/pr.ts`: other batch tools
+// (e.g. a manual backfill, a `link-pairs` run) don't share this pipeline's window/spend/transition
+// fields, so a generic "PR body from a run" helper would either take an overly generic bag of
+// strings (no real reuse) or force those other tools' run shapes to fit this one's. `pr.ts` keeps
+// the genuinely shared pieces (the git helpers, `openPrPerChange`); this module keeps the parts
+// specific to its own run.
+export function buildPrTitle(input: { windowStart: string; windowEnd: string }): string {
+  return `feat(data): Riksdag incremental run ${input.windowStart}..${input.windowEnd}`;
+}
+
+/**
+ * The PR body the bead's acceptance criteria require: the window, document and pair counts, every
+ * promise this run changed with its verdict transition, spend per step and total against the cap,
+ * and an explicit note that code-reviewer approval is required before merge (this pipeline never
+ * merges its own PR).
+ */
+export function buildPrBody(input: PrBodyInput): string {
+  const totalSpend = input.spend.reduce((sum, s) => sum + s.cost_usd, 0);
+  const partialSteps = input.partialSteps ?? [];
+  const lines = [
+    `Bead: ${input.bead}`,
+    '',
+    `Incremental Riksdag pipeline for ${input.term}, window ${input.windowStart}..${input.windowEnd} ` +
+      `(previous watermark ${input.previousWatermark}).`,
+    `- Documents ingested in this window: ${input.documentsIngested}`,
+    `- link-pairs judged (promise/document): ${input.linkPairsJudged}`,
+    `- judge-sfs judged (promise/law): ${input.sfsPairsJudged}`,
+    '',
+    input.transitions.length > 0
+      ? `**Promises changed (${input.transitions.length}):**\n` +
+        input.transitions.map((t) => `- \`${t.id}\`: ${t.from} → ${t.to}`).join('\n')
+      : '**Promises changed:** none (evidence-only changes; no verdict moved).',
+    '',
+    '**Spend:**\n' +
+      input.spend.map((s) => `- ${s.step}: $${s.cost_usd.toFixed(4)}`).join('\n') +
+      `\n- Total: $${totalSpend.toFixed(4)} of a $${input.capUsd.toFixed(2)} cap`,
+    '',
+    `Changed files: ${input.changedPaths.join(', ')}`,
+    '',
+    // hemsida-hmf2: this run is PARTIAL — one or more billed steps hit the cost cap or a transient
+    // error before judging/writing everything they could have. What they DID finish is in this PR;
+    // what they did not is cached by content and picked up by the next run, never re-paid-for.
+    ...(partialSteps.length > 0
+      ? [...jobSummaryLines(partialSteps, aggregateStatus(partialSteps), { committed: true }), '']
+      : []),
+    'Evidence and verdicts were set by a model with no human review step (see AGENTS.md); this PR ' +
+      'is reviewed and, when clean, merged by the `riksdag-review` workflow (hemsida-bss6.6) — ' +
+      'never by a human-free path that skipped that review.',
+  ];
+  return lines.join('\n');
+}
+
+// ---- recovery (hemsida-4np.21.9): an interrupted run's job summary and exit outcome -------------
+
+/**
+ * One row per billed step (link-pairs, judge-sfs, write-reasoning) actually attempted this run, for
+ * the job summary of an interrupted run. `total`/`remaining` come straight from the step's own
+ * `--summary-out` (tools/lib/run-budget.ts's `StepSummary`), which every billed tool now fills.
+ */
+export interface StepReport {
+  step: string;
+  run_name: string;
+  status: string;
+  sent: number;
+  cached: number;
+  skipped: number;
+  total?: number;
+  remaining?: number;
+  cost_usd: number;
+}
+
+/**
+ * The job summary GitHub Actions renders on the run page (`$GITHUB_STEP_SUMMARY`): one row per billed
+ * step attempted so far, with its sent/cached/skipped/remaining counts, and a closing note. By
+ * default (`committed: false`, an aborted run — a `failed` step, or a `budget_exceeded`/`incomplete`
+ * run that ended up with nothing to commit) the note says plainly that nothing was committed and the
+ * next run recovers from the cache; a completed run never calls this at all, since its PR body
+ * already carries the same spend/progress information (`buildPrBody` above). `committed: true`
+ * (hemsida-hmf2) is for a run that DID commit/open a PR despite one or more steps ending
+ * budget_exceeded/incomplete — the note then says this run committed what it finished instead of
+ * discarding it, and the next run only pays for what is still remaining.
+ */
+export function jobSummaryLines(
+  reports: readonly StepReport[],
+  outcomeStatus: string,
+  opts: { committed?: boolean } = {},
+): string[] {
+  const committed = opts.committed ?? false;
+  return [
+    `## Riksdag incremental pipeline: ${outcomeStatus}`,
+    '',
+    '| Step | Run | Status | Sent | Cached | Skipped | Remaining | Cost (USD) |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    ...reports.map(
+      (r) =>
+        `| ${r.step} | ${r.run_name} | ${r.status} | ${r.sent} | ${r.cached} | ${r.skipped} | ` +
+        `${r.remaining ?? '-'} | $${r.cost_usd.toFixed(4)} |`,
+    ),
+    '',
+    committed
+      ? 'This run committed what it DID finish instead of discarding it (see the PR). Every ' +
+        'judgement already sent is cached (content-addressed, independent of the run name) — but this ' +
+        'script refuses to start while a riksdag-incremental PR is open (step 1), and a partial run ' +
+        "never advances the freshness watermark, so re-running right now would redo this SAME run's " +
+        'work rather than continue it. Merge or close this PR first, then re-run to pick up what is ' +
+        'still remaining above.'
+      : 'No commit and no PR were made this run. Every judgement already sent is cached ' +
+        '(content-addressed, independent of the run name), so the next run recovers from the cache ' +
+        'and only pays for what is still remaining above.',
+  ];
+}
+
+/**
+ * The aggregate status to head a job summary/PR-body table with, from several non-`complete` steps'
+ * own statuses: `incomplete` (a transient-error or validator-exhaustion run) if any step is
+ * `incomplete`, else `budget_exceeded` if any step is that — the two statuses this is ever actually
+ * called with (hemsida-hmf2; a `failed` step still aborts the whole run before any of this
+ * partial-commit reporting runs, via `BilledStepInterrupted` in `tools/riksdag-incremental.ts`). Falls
+ * back to the first report's own status rather than guessing, if `reports` is empty or ever carries
+ * a status outside those two — so a future status value is surfaced as itself, never mislabeled.
+ */
+export function aggregateStatus(reports: readonly StepReport[]): string {
+  if (reports.some((r) => r.status === 'incomplete')) return 'incomplete';
+  if (reports.some((r) => r.status === 'budget_exceeded')) return 'budget_exceeded';
+  return reports[0]?.status ?? 'complete';
+}
+
+// ---- $GITHUB_OUTPUT (hemsida-bss6.6) -------------------------------------------------------------
+
+/**
+ * `name=value\n` lines for `$GITHUB_OUTPUT` (the modern replacement for the deprecated
+ * `::set-output::` annotation) — pure and unit tested here; `tools/riksdag-incremental.ts`'s own
+ * `writeGithubOutput` wraps this with the "write to the real file when running under Actions, else
+ * log it" side effect, same shape as `jobSummaryLines`/`writeJobSummary` above. The review workflow
+ * (hemsida-bss6.6, `.github/workflows/riksdag-review.yml`) reads `pr_number`/`head_sha` from this
+ * step's output to decide whether to call itself at all (`if:` a PR was opened) and which PR/SHA to
+ * review.
+ */
+export function githubOutputLines(values: Readonly<Record<string, string>>): string {
+  return (
+    Object.entries(values)
+      .map(([k, v]) => `${k}=${v}`)
+      .join('\n') + '\n'
+  );
+}
+
+/**
+ * The PR number out of `gh pr create`'s own stdout — a URL ending in `/pull/<n>` — or `undefined`
+ * if that shape is not found. Pure and unit tested here so `tools/riksdag-incremental.ts` itself
+ * only has to call this and throw on `undefined`, never re-implement the regex inline untested.
+ */
+export function parsePrNumberFromGhPrCreateOutput(output: string): string | undefined {
+  return /\/pull\/(\d+)\s*$/.exec(output)?.[1];
+}
+
+export interface InterruptedOutcome {
+  /**
+   * `budget_exceeded` is 0 (a capped run is expected, not a CI failure); `incomplete`/`failed` are 1
+   * UNLESS `committed: true` (hemsida-hmf2), which is always 0 — a run that successfully committed
+   * real, already safe-to-publish work is not a CI failure, even when some step didn't fully finish.
+   */
+  exitCode: 0 | 1;
+  /** A full `::warning::`/`::error::` GitHub Actions annotation line, ready to print as is. */
+  annotation: string;
+}
+
+/**
+ * What the pipeline reports for a billed step ending anything but `complete`. With the default
+ * `committed: false` (no commit/PR resulted — a `failed` step, or a `budget_exceeded`/`incomplete`
+ * run that ended up with nothing to commit): `budget_exceeded` exits 0 with a warning annotation
+ * (raising `vars.JUDGE_MAX_COST_USD` is a deliberate choice, not a fire drill); `incomplete`
+ * (transient API errors skipped) and `failed` exit 1, a real CI failure. `committed: true`
+ * (hemsida-hmf2) is for a run that DID commit/open a PR despite this step's status — the annotation
+ * then says so instead of claiming "no commit, no PR" (false in that case), and exits 0 regardless of
+ * status, since committed, already safe-to-publish work is never itself a CI failure. Either way the
+ * run is recoverable — the next run judges only what is still remaining, from the same cache.
+ */
+export function interruptedOutcome(
+  step: string,
+  runName: string,
+  status: string,
+  opts: { committed?: boolean } = {},
+): InterruptedOutcome {
+  const committed = opts.committed ?? false;
+  if (status === 'budget_exceeded') {
+    return {
+      exitCode: 0,
+      annotation: committed
+        ? `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
+          'committed what this run DID finish instead of discarding it (see the PR). Every ' +
+          'judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD (or the workflow_dispatch ' +
+          'max_cost_usd input), then MERGE OR CLOSE THIS PR and re-run to continue from the cache ' +
+          '(this script will not start a second run while the PR is open, and this one never ' +
+          'advanced the freshness watermark).'
+        : `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
+          'no commit, no PR. Every judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD ' +
+          '(or the workflow_dispatch max_cost_usd input) and re-run to continue from the cache.',
+    };
+  }
+  if (committed) {
+    return {
+      exitCode: 0,
+      annotation:
+        `::warning::riksdag-incremental: step "${step}" (run ${runName}) ended with status ` +
+        `"${status}"; committed what this run DID finish instead of discarding it (see the PR). ` +
+        'Merge or close this PR, then re-run to continue from the cache (this script will not start ' +
+        'a second run while the PR is open, and this one never advanced the freshness watermark).',
+    };
+  }
+  return {
+    exitCode: 1,
+    annotation:
+      `::error::riksdag-incremental: step "${step}" (run ${runName}) ended with status ` +
+      `"${status}"; no commit, no PR. Re-run to recover from the cache.`,
+  };
+}

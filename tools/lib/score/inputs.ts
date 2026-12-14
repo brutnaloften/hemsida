@@ -57,6 +57,8 @@ export function loadInputs(
     shard?: Shard;
     /** Test seam for reading a cached document's XML. */
     readText?: (path: string) => string;
+    /** Where to resolve `src/data/<term>/promises` from, when different from `root` (hemsida-4np.21.8). */
+    promisesRoot?: string;
   } = {},
 ): RunInputs {
   const readText = opts.readText ?? ((path: string) => readFileSync(path, 'utf8'));
@@ -100,7 +102,12 @@ export function loadInputs(
     };
   });
 
-  const dir = resolve(root, 'src/data', config.inputs.promises.term, 'promises');
+  const dir = resolve(
+    opts.promisesRoot ?? root,
+    'src/data',
+    config.inputs.promises.term,
+    'promises',
+  );
   const promises: PlanPromise[] = [];
   for (const f of readdirSync(dir).sort()) {
     if (!f.startsWith(config.inputs.promises.id_prefix) || !f.endsWith('.json')) continue;

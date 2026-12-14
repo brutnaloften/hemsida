@@ -17,10 +17,18 @@
   "committee": "SkU",
   "keywords": ["fastighetsskatt", "bostadsskatt", "villaägare", "skatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att den avskaffade fastighetsskatten förblir avskaffad, en hållning för hela mandatperioden. Riksdagen avslog i april 2025 motionsförslag om en statlig fastighetsskatt, bland annat från V, i betänkandet Företag, kapital och fastighet. Det är ett beslut vid ett enskilt tillfälle.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att den avskaffade fastighetsskatten förblir avskaffad. Det är en hållning som inte prövas genom ett enskilt beslut.",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01SkU13",
+      "designation": "Bet. 2024/25:SkU13",
+      "title": "Företag, kapital och fastighet",
+      "date": "2025-04-01",
+      "url": "https://data.riksdagen.se/dokument/HC01SkU13.html",
+      "relevance": "full",
       "note": null
     }
   ]

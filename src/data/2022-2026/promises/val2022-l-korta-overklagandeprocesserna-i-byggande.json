@@ -17,10 +17,18 @@
   "committee": "CU",
   "keywords": ["överklagande", "detaljplan", "bygglov", "plan- och bygglagen", "byggprocess"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "reasoning": "Betänkandet gäller en snabbare utbyggnad av kriminalvårdsanstalter och häkten, bland annat genom fler tidsbegränsade bygglov. Det rör bara den typen av byggprojekt, medan löftet gällde överklagandeprocesserna för byggande i allmänhet. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller en snabbare utbyggnad av kriminalvårdsanstalter och häkten, bland annat genom fler tidsbegränsade bygglov. Det rör bara den typen av byggprojekt, medan löftet gällde överklagandeprocesserna för byggande i allmänhet. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2022-08-08"
+      }
+    ],
+    "assessedBy": "ai"
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU25",
+      "designation": "Bet. 2025/26:CU25",
+      "title": "En snabbare utbyggnad av kriminalvårdsanstalter och häkten",
+      "date": "2026-05-06",
+      "url": "https://data.riksdagen.se/dokument/HD01CU25.html",
+      "relevance": "partial",
       "note": null
     }
   ]

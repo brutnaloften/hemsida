@@ -17,10 +17,18 @@
   "committee": "MJU",
   "keywords": ["vildsvinskött", "vildsvin", "direktförsäljning", "jägare"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-10-29",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Betänkandet gäller sekretess för uppgifter om jägare som anmäler att de lämnar små mängder vildsvinskött direkt till konsumenter. Löftet gällde själva möjligheten att sälja vildsvinskött direkt, och betänkandet reglerar sekretessen kring anmälan. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller sekretess för uppgifter om jägare som anmäler att de lämnar små mängder vildsvinskött direkt till konsumenter. Löftet gällde själva möjligheten att sälja vildsvinskött direkt, och betänkandet reglerar sekretessen kring anmälan. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2026-11-24"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01KU6",
+      "designation": "Bet. 2023/24:KU6",
+      "title": "Sekretess för uppgifter om jägare hos länsstyrelsen och Polismyndigheten",
+      "date": "2024-02-29",
+      "url": "https://data.riksdagen.se/dokument/HB01KU6.html",
+      "relevance": "partial",
       "note": null
     }
   ]

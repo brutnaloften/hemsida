@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AgreementBadge } from '@/components/ui/agreement-badge';
 import { Input } from '@/components/ui/input';
 import { PartyChip } from '@/components/ui/party-chip';
+import { AiTag } from '@/components/ui/ai-tag';
 import { VerdictBadge } from '@/components/ui/verdict-badge';
 import { useDebounce } from '@/hooks/useDebounce';
 import {
@@ -34,6 +35,7 @@ export interface LofterRow {
   /** Role per party in the selected term, from the term record. */
   roles: Record<string, (typeof ROLES)[number]>;
   verdict: (typeof VERDICTS)[number];
+  assessedBy?: 'ai' | 'human';
   outcome?: AgreementOutcome;
   /** Text the fuzzy search runs over. */
   search: string;
@@ -169,7 +171,7 @@ export default function LofterList({ rows, areas, agreement }: Props) {
   const active = hasActiveFilters(effective);
 
   return (
-    <div className="grid gap-8 md:grid-cols-[16rem_1fr]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[16rem_minmax(0,1fr)]">
       <form
         role="search"
         aria-label="Sök och filtrera löften"
@@ -260,14 +262,14 @@ export default function LofterList({ rows, areas, agreement }: Props) {
                       <PartyChip
                         key={p}
                         party={p}
-                        role={r.roles[p] ?? 'opposition'}
+                        role={r.roles[p]}
                         size="inline"
                         title={PARTY_NAMES[p as keyof typeof PARTY_NAMES]}
                       />
                     ))}
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-medium">{r.title}</span>
+                    <span className="block break-words font-medium">{r.title}</span>
                     <span className="block text-xs text-muted-foreground">{r.area}</span>
                   </span>
                 </span>
@@ -276,6 +278,7 @@ export default function LofterList({ rows, areas, agreement }: Props) {
                     <AgreementBadge outcome={r.outcome} source={agreement} />
                   )}
                   <VerdictBadge verdict={r.verdict} />
+                  {r.assessedBy === 'ai' && <AiTag />}
                 </span>
               </a>
             </li>

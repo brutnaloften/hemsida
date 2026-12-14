@@ -26,10 +26,64 @@
     "läkare"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 22 juni 2023. Utredaren fick i uppdrag att föreslå en ordning där kommuner kan anställa läkare och att föreslå åtgärder som gör det mer attraktivt för läkare och andra legitimerade yrkesutövare att arbeta i den kommunala hälso- och sjukvården. Direktivet behandlar det löftet gäller, så löftet om en utredning bedöms som uppfyllt. En statlig utredning lämnade den 7 november 2024 ett betänkande om samma ämne.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 22 juni 2023. Utredaren fick i uppdrag att föreslå en ordning där kommuner kan anställa läkare och att föreslå åtgärder som gör det mer attraktivt för läkare och andra legitimerade yrkesutövare att arbeta i den kommunala hälso- och sjukvården. Utredningen lämnade sitt betänkande den 7 november 2024.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB198",
+      "designation": "Dir. 2023:98",
+      "title": "Stärkt medicinsk kompetens i kommunal hälso- och sjukvård",
+      "date": "2023-06-22",
+      "url": "https://data.riksdagen.se/dokument/HBB198.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB372",
+      "designation": "SOU 2024:72",
+      "title": "Stärkt medicinsk kompetens i kommunal hälso- och sjukvård",
+      "date": "2024-11-07",
+      "url": "https://data.riksdagen.se/dokument/HCB372.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03216",
+      "designation": "Prop. 2025/26:216",
+      "title": "Stärkt medicinsk kompetens i kommunal hälso- och sjukvård",
+      "date": "2026-04-01",
+      "url": "https://data.riksdagen.se/dokument/HD03216.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU32",
+      "designation": "Bet. 2025/26:SoU32",
+      "title": "Stärkt medicinsk kompetens i kommunal hälso- och sjukvård",
+      "date": "2026-05-29",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU32.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

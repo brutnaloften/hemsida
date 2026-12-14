@@ -17,10 +17,94 @@
   "committee": "MJU",
   "keywords": ["allemansrätten", "strandskydd", "miljöbalken"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-02",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Löftet gäller att försvara allemansrätten och stärka strandskyddet. Regeringen föreslog i februari 2025 lättnader i strandskyddet som ett första steg, riksdagen biföll förslaget i maj 2025, och i juni 2025 gav regeringen en utredning i uppdrag att reformera strandskyddet.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i februari 2025 lättnader i strandskyddet som ett första steg, riksdagen biföll förslaget i maj 2025, och i juni 2025 gav regeringen en utredning i uppdrag att reformera strandskyddet. Besluten går åt motsatt håll mot löftet, och därför kan de inte ligga till grund för en bedömning.",
+        "date": "2026-11-24"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "HB01NU15",
+      "designation": "Bet. 2023/24:NU15",
+      "title": "En tydligare process för tillståndsprövning av elnät",
+      "date": "2024-05-16",
+      "url": "https://data.riksdagen.se/dokument/HB01NU15.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03102",
+      "designation": "Prop. 2024/25:102",
+      "title": "Lättnader i strandskyddet – ett första steg",
+      "date": "2025-02-10",
+      "url": "https://data.riksdagen.se/dokument/HC03102.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01MJU16",
+      "designation": "Bet. 2024/25:MJU16",
+      "title": "Lättnader i strandskyddet – ett första steg",
+      "date": "2025-05-09",
+      "url": "https://data.riksdagen.se/dokument/HC01MJU16.html",
+      "relevance": "contradicts",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "no",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "78185f44-88fe-4c12-837b-4409a27a99e5"
+      }
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HDB159",
+      "designation": "Dir. 2025:59",
+      "title": "Ett reformerat strandskydd",
+      "date": "2025-06-12",
+      "url": "https://data.riksdagen.se/dokument/HDB159.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01MJU13",
+      "designation": "Bet. 2025/26:MJU13",
+      "title": "Skärpningar av regelverket för invasiva främmande arter och naturvård",
+      "date": "2026-03-12",
+      "url": "https://data.riksdagen.se/dokument/HD01MJU13.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01NU24",
+      "designation": "Bet. 2025/26:NU24",
+      "title": "Ny kärnkraft i Sverige – fler möjliga platser vid kusten",
+      "date": "2026-06-05",
+      "url": "https://data.riksdagen.se/dokument/HD01NU24.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

@@ -20,10 +20,44 @@
   "committee": "KU",
   "keywords": ["valsystem", "valsedlar", "gemensamma valsedlar", "Valmyndigheten", "valdeltagande"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 15 februari 2024. En parlamentarisk kommitté med ledamöter från alla riksdagspartier fick i uppdrag att utvärdera systemet med partispecifika valsedlar, analysera för- och nackdelar med gemensamma valsedlar och jämföra med länder som använder dem. Kommittén lämnade ett delbetänkande den 16 januari 2026.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2024 en parlamentarisk kommitté med ledamöter från alla riksdagspartier i uppdrag att se över systemet med partispecifika valsedlar, analysera för- och nackdelar med gemensamma valsedlar och jämföra med andra länder. I januari 2026 lämnade kommittén ett delbetänkande med förslag. Dokumenten täcker hela löftet men visar förslag, inget beslut.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HCB124",
+      "designation": "Dir. 2024:24",
+      "title": "Översyn av valsedelsystemet",
+      "date": "2024-02-15",
+      "url": "https://data.riksdagen.se/dokument/HCB124.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB32",
+      "designation": "SOU 2026:2",
+      "title": "710 miljoner skäl till reformer",
+      "date": "2026-01-16",
+      "url": "https://data.riksdagen.se/dokument/HEB32.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

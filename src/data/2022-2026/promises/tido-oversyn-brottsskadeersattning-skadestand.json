@@ -20,10 +20,99 @@
   "committee": "JuU",
   "keywords": ["brottsskadeersättning", "skadestånd", "brottsoffer", "felaktigt frihetsberövande"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i mars 2025 att brottsoffer inte själva ska behöva driva in skadeståndet och att ersättning vid frihetsberövande lättare kan nekas eller sättas ned. Regeringen lade fram ett förslag i mars 2026 och riksdagen beslutade i maj 2026. Ändringar i brottsskadelagen och lagen om ersättning vid frihetsberövanden trädde i kraft 1 september 2026, med följdändringar i bland annat rättegångsbalken och utsökningsbalken. Lagarna rör båda delarna av översynen, men att de genomför den fullt ut är obekräftat.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i mars 2025 att brottsoffer inte ska behöva driva in skadeståndet själva och att ersättning för frihetsberövande oftare ska kunna nekas eller sättas ned. Regeringen lade i mars 2026 fram ett förslag med samma innehåll, och riksdagen fattade beslut i maj 2026. Dokumenten täcker båda delarna av löftet, men ingen författning är kopplad till löftet.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HDB323",
+      "designation": "SOU 2025:23",
+      "title": "Ersättningsregler med brottsoffret i fokus",
+      "date": "2025-03-19",
+      "url": "https://data.riksdagen.se/dokument/HDB323.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03222",
+      "designation": "Prop. 2025/26:222",
+      "title": "Ersättningsregler med brottsoffret i fokus",
+      "date": "2026-03-31",
+      "url": "https://data.riksdagen.se/dokument/HD03222.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU38",
+      "designation": "Bet. 2025/26:CU38",
+      "title": "Ersättningsregler med brottsoffret i fokus",
+      "date": "2026-05-26",
+      "url": "https://data.riksdagen.se/dokument/HD01CU38.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "no",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "ee2b423e-9240-4e77-aff5-56c01a98fe59"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1206",
+      "designation": "SFS 2026:1206",
+      "title": "Lag (2026:1206) om ändring i utsökningsbalken",
+      "date": "2026-09-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261206.html",
+      "relevance": "partial",
+      "note": "Själva översynen av brottsskadeersättningen (att brottsoffret slipper driva in skadeståndet själv via Brottsoffermyndigheten) och reglerna om nekad eller nedsatt ersättning vid felaktigt frihetsberövande ligger i andra lagar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1209",
+      "designation": "SFS 2026:1209",
+      "title": "Lag (2026:1209) om ändring i lagen (1998:714) om ersättning vid frihetsberövanden och andra tvångsåtgärder",
+      "date": "2026-09-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261209.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte delen om att minska brottsoffrets ansvar att själv driva in skadeståndet inom brottsskadeersättningen; den delen ligger i andra lagar i propositionen, till exempel brottsskadelagen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1211",
+      "designation": "SFS 2026:1211",
+      "title": "Lag (2026:1211) om ändring i brottsskadelagen (2014:322)",
+      "date": "2026-09-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261211.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte delen om att ersättning för felaktigt frihetsberövande ska kunna nekas eller sättas ned i vissa fall; den delen ligger i en annan lag i propositionen."
+    }
+  ]
 }

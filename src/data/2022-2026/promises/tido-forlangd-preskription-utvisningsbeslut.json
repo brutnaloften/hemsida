@@ -1,0 +1,116 @@
+{
+  "id": "tido-forlangd-preskription-utvisningsbeslut",
+  "term": "2022-2026",
+  "title": "Förläng eller avskaffa preskriptionstiden för utvisnings- och avvisningsbeslut",
+  "description": "Författningsändringar föreslås som innebär förlängd eller avskaffad preskriptionstid för beslut om utvisning och avvisning.",
+  "source": {
+    "id": "tidoavtalet",
+    "page": 33,
+    "quote": "Föreslå författningsändringar som innebär förlängd eller avskaffad preskriptionstid för beslut om utvisning och avvisning."
+  },
+  "parties": ["M", "KD", "L", "SD"],
+  "roles": {
+    "M": "government",
+    "KD": "government",
+    "L": "government",
+    "SD": "support"
+  },
+  "type": "legislative",
+  "area": "Migration och integration",
+  "committee": "SfU",
+  "keywords": ["preskription", "utvisningsbeslut", "avvisning", "ny asylansökan", "återreseförbud"],
+  "verdict": {
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "En utredning föreslog i februari 2024 ändrade preskriptionsregler för avvisnings- och utvisningsbeslut. Regeringen lade i januari 2025 fram ett förslag om fem års preskriptionstid från utresan, och riksdagen biföll det i mars 2025. Lagen som genomför löftet trädde i kraft den 1 april 2025 och förlänger preskriptionstiden i utlänningslagen.",
+    "date": "2026-11-11",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i februari 2024 att tiden för avvisnings- och utvisningsbeslut förlängs från fyra till fem år och räknas från att personen lämnat landet. Full avskaffning avvisades. Regeringen föreslog i januari 2025 fem år, eller längre med återreseförbud. Riksdagens utskott tillstyrkte det i mars 2025. Dokumenten täcker hela löftet, men ingen författning är kopplad.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "En utredning föreslog i februari 2024 att preskriptionstiden för utvisnings- och avvisningsbeslut förlängs från fyra till fem år, men avvisade att helt avskaffa den. Regeringen lade fram ett förslag i januari 2025 och riksdagen biföll det i mars 2025. Ändringen i utlänningslagen trädde i kraft 1 april 2025. Förlängningen är ett av de två alternativ löftet nämner, men dokumenten visar inte tydligt att alla slags beslut omfattas.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En utredning föreslog i februari 2024 att tiden för utvisnings- och avvisningsbeslut förlängs från fyra till fem år och räknas från utresan. Regeringen lade fram ett förslag i januari 2025 och riksdagen biföll det i mars 2025. Ändringen i utlänningslagen trädde i kraft 1 april 2025 och förlänger tiden, vilket är ett av de två alternativ löftet nämner. Att ändringen omfattar alla slags beslut är ännu inte bekräftat.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "En utredning föreslog i februari 2024 längre preskriptionstid för avlägsnandebeslut, och regeringen lade i januari 2025 fram ett förslag om fem år från utresan. Riksdagen godkände det i mars 2025 och lagen trädde i kraft 1 april 2025. Tiden förlängs, men avskaffas inte, och lagen gäller bara beslut som inte meddelats av allmän domstol.",
+        "date": "2026-11-11"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HCB310",
+      "designation": "SOU 2024:10",
+      "title": "Preskription av avlägsnandebeslut och vissa frågor om återreseförbud",
+      "date": "2024-02-05",
+      "url": "https://data.riksdagen.se/dokument/HCB310.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC0392",
+      "designation": "Prop. 2024/25:92",
+      "title": "Preskription av avlägsnandebeslut och vissa frågor om återreseförbud",
+      "date": "2025-01-23",
+      "url": "https://data.riksdagen.se/dokument/HC0392.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01SfU17",
+      "designation": "Bet. 2024/25:SfU17",
+      "title": "Preskription av avlägsnandebeslut, avskaffande av spårbyte och vissa frågor om återreseförbud",
+      "date": "2025-03-04",
+      "url": "https://data.riksdagen.se/dokument/HC01SfU17.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "SD": "yes",
+        "C": "yes",
+        "M": "yes",
+        "MP": "no",
+        "L": "yes",
+        "KD": "yes",
+        "V": "no"
+      },
+      "vote_point": {
+        "punkt": "2",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "68ea69c5-6449-4128-af9b-1de692c54812"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-225",
+      "designation": "SFS 2025:225",
+      "title": "Lag (2025:225) om ändring i utlänningslagen (2005:716)",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025225.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
+}

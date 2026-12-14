@@ -17,10 +17,18 @@
   "committee": "SoU",
   "keywords": ["hemtjänst", "personalkontinuitet", "äldreomsorg", "team", "trygghet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-08-08",
-    "history": []
+    "value": "expired",
+    "reasoning": "Betänkandet gäller bland annat en fast omsorgskontakt för den som bor i särskilt boende för äldre och stöd till anhöriga. Löftet gällde ett eget team av omvårdnadspersonal i hemtjänsten, vilket är något annat. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+    "date": "2026-11-25",
+    "history": [
+      {
+        "value": "unassessed",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller bland annat en fast omsorgskontakt för den som bor i särskilt boende för äldre och stöd till anhöriga. Löftet gällde ett eget team av omvårdnadspersonal i hemtjänsten, vilket är något annat. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2022-08-08"
+      }
+    ],
+    "assessedBy": "ai"
   },
   "evidence": [
     {
@@ -29,6 +37,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU25",
+      "designation": "Bet. 2025/26:SoU25",
+      "title": "Stärkta insatser för äldre och för de som vårdar eller stöder närstående",
+      "date": "2026-04-24",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU25.html",
+      "relevance": "partial",
       "note": null
     }
   ]

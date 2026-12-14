@@ -26,10 +26,54 @@
     "anknytning"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2022-10-14",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 11 juli 2024. Utredaren fick i uppdrag att skärpa försörjningskraven så att ingen anhöriginvandrare räknas som fattig vid ankomsten, utreda krav på heltäckande sjukförsäkring, föreslå försörjningskrav vid förlängning och snäva in anhörigkretsen. En statlig utredning lämnade den 5 september 2025 ett betänkande om samma ämne.",
+    "date": "2026-11-12",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juli 2024 en utredare i uppdrag att se över försörjningskrav och villkor vid anhöriginvandring. Utredningen föreslog i september 2025 skärpta försörjningskrav, krav även vid förlängning, krav på försäkringsskydd i vissa fall och en snävare anhörigkrets. Riksdagen biföll i augusti 2026 ett förslag med dessa delar. Dokumenten nämner ingen författning.",
+        "date": "2026-11-11"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HCB168",
+      "designation": "Dir. 2024:68",
+      "title": "Skärpta villkor för anhöriginvandring",
+      "date": "2024-07-11",
+      "url": "https://data.riksdagen.se/dokument/HCB168.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB395",
+      "designation": "SOU 2025:95",
+      "title": "Skärpta villkor för anhöriginvandring",
+      "date": "2025-09-05",
+      "url": "https://data.riksdagen.se/dokument/HDB395.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU37",
+      "designation": "Bet. 2025/26:SfU37",
+      "title": "Skärpta villkor för anhöriginvandring",
+      "date": "2026-08-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU37.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }
