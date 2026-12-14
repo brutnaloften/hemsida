@@ -19,7 +19,7 @@
   "verdict": {
     "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "Löftet gäller höjd skatt på mångmiljonarv, lyxvillor och stora aktievinster. En utredning föreslog i mars 2024 ett undantag från fastighetsskatt för maskinellt värde i vissa industribyggnader, vilket gäller industribyggnader och lägre fastighetsskatt.",
+    "reasoning": "Löftet gäller höjd skatt på mångmiljonarv, lyxvillor och stora aktievinster. Mandatperioden löpte ut utan avgörande bedömning.",
     "date": "2026-11-25",
     "history": [
       {
@@ -30,16 +30,5 @@
       }
     ]
   },
-  "evidence": [
-    {
-      "kind": "sou",
-      "dok_id": "HCB320",
-      "designation": "SOU 2024:20",
-      "title": "Maskinellt värde för vissa industribyggnader - ett undantag från fastighetsskatt",
-      "date": "2024-03-05",
-      "url": "https://data.riksdagen.se/dokument/HCB320.html",
-      "relevance": "contradicts",
-      "note": null
-    }
-  ]
+  "evidence": []
 }
