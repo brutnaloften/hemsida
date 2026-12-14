@@ -2,6 +2,7 @@
 import ThemeToggle from './ThemeToggle';
 import { getDefaultTerm } from '@/lib/term-data';
 import { navTermHrefs } from '@/lib/terms';
+import { suggestPromiseUrl } from '@/lib/promise-page';
 
 interface Props {
   /** Term of the page being shown; the term links fall back to the default term without it. */
@@ -10,9 +11,7 @@ interface Props {
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-/** Opens the GitHub issue form submissions go through (epic hemsida-fngu, docs/user-submissions.md). */
-const submitHref =
-  'https://github.com/brutnaloften/hemsida/issues/new?template=submit-promise-or-evidence.yml';
+const submitHref = suggestPromiseUrl();
 
 const hrefs = navTermHrefs(base, Astro.props.term, await getDefaultTerm());
 const links = [

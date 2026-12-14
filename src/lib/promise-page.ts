@@ -18,6 +18,7 @@ import {
   type Source,
   type VoteValue,
 } from '@/schema/promise';
+import { REPO_URL, SUBMISSION_TYPE_OPTIONS, submissionUrl } from '@/lib/repo';
 
 /**
  * Riksdag pipeline stages in order. `sou` and `ds` share one stage, a `skr` (regeringsskrivelse,
@@ -121,20 +122,23 @@ export function buildTimelineSteps(
   return steps;
 }
 
-const REPO = 'https://github.com/brutnaloften/hemsida';
-
-/** Prefilled GitHub issue for "Föreslå en källa". */
+/** The submission form, prefilled for "Föreslå en källa" (new evidence on this promise). */
 export function suggestSourceUrl(promise: Pick<PromiseRecord, 'id' | 'title'>): string {
-  const params = new URLSearchParams({
-    title: `Källa till löftet: ${promise.title}`,
-    body: `Löfte: ${promise.id}\n\nLänk till dokument (riksdagen.se eller data.riksdagen.se):\n\nVarför hör det till löftet:\n`,
+  return submissionUrl({
+    submission_type: SUBMISSION_TYPE_OPTIONS.evidence,
+    promise: promise.id,
+    title: `Inskick: belägg för ${promise.title}`,
   });
-  return `${REPO}/issues/new?${params.toString()}`;
+}
+
+/** The submission form, prefilled for "Föreslå ett löfte". */
+export function suggestPromiseUrl(): string {
+  return submissionUrl({ submission_type: SUBMISSION_TYPE_OPTIONS.promise });
 }
 
 /** GitHub history of the promise file: every assessment change is a commit there. */
 export function historyUrl(term: string | undefined, id: string): string | undefined {
-  return term ? `${REPO}/commits/main/src/data/${term}/promises/${id}.json` : undefined;
+  return term ? `${REPO_URL}/commits/main/src/data/${term}/promises/${id}.json` : undefined;
 }
 
 interface Linkable {

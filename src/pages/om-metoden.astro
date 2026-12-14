@@ -9,6 +9,8 @@ import {
 } from "../schema/promise";
 
 import { VERDICT_DESCRIPTIONS as verdictDescriptions } from "../lib/promise-labels";
+import { suggestPromiseUrl } from "../lib/promise-page";
+import { REPO_URL } from "../lib/repo";
 
 const tido = (await getCollection("sources")).map((e) => e.data).find((s) => s.id === "tidoavtalet");
 if (!tido) throw new Error("source tidoavtalet not found");
@@ -166,12 +168,45 @@ const stages = [
       </p>
     </section>
 
+    <section id="skicka-in" class="space-y-3 scroll-mt-20">
+      <h2 class="text-xl font-semibold">Skicka in belägg eller löften</h2>
+      <p>
+        Du kan föreslå ett nytt belägg för ett löfte, via knappen &quot;Föreslå en källa&quot; på
+        löftets sida, eller{" "}
+        <a href={suggestPromiseUrl()} class="underline underline-offset-4 hover:text-foreground"
+          >föreslå ett löfte</a
+        > som vi har missat. Du behöver ett GitHub-konto, och det du skriver i ärendet är offentligt.
+      </p>
+      <ol class="list-decimal space-y-2 pl-5">
+        <li>Du fyller i formuläret, som öppnar ett ärende på GitHub.</li>
+        <li>
+          Du bekräftar inskicket genom att kryssa i rutan som läggs till i ärendet. Först då börjar
+          granskningen.
+        </li>
+        <li>
+          Inskicket granskas automatiskt av två oberoende AI-modeller: en tar fram förslaget och en
+          annan kontrollerar det mot källan.
+        </li>
+        <li>
+          Godkänns det blir det en pull request, alltså ett ändringsförslag. Det publiceras på sajten
+          först när förslaget har slagits samman.
+        </li>
+      </ol>
+      <p>
+        Bara dokument från riksdagen (direktiv, utredningar, propositioner och betänkanden) kan skickas
+        in som belägg. Ett nytt löfte måste gälla den pågående mandatperioden och styrkas med ett
+        ordagrant citat ur en källa som redan är registrerad för perioden. Ingenting publiceras utan ett
+        citat som går att hitta i källan. Ett nytt löfte läggs in som &quot;Inte bedömt&quot;. Avvisas
+        ett inskick får du en förklaring i ärendet.
+      </p>
+    </section>
+
     <section class="space-y-3">
       <h2 class="text-xl font-semibold">Rapportera fel</h2>
       <p>
         Hittar du ett fel i ett löfte, en källhänvisning eller en bedömning kan du öppna ett ärende i
         <a
-          href="https://github.com/brutnaloften/hemsida/issues"
+          href={`${REPO_URL}/issues`}
           class="underline underline-offset-4 hover:text-foreground">projektets arkiv på GitHub</a
         >.
       </p>
