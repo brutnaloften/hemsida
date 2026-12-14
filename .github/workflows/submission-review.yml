@@ -41,10 +41,9 @@ name: Submission review
 #       (see "Cost controls" below). So the ONLY commenter-identity check here is "not a bot"
 #       (`github.event.comment.user.type != 'Bot'`) — a submitter cannot forge that (GitHub, not
 #       this workflow, sets `user.type`) — never an allow-list of logins.
-#    The `called` input (default `true`) tells these two shapes apart for the job `if:`/
-#    `concurrency:` below: `submission-process.yml` only ever passes `pr_number` (so `called`
-#    resolves to its default, `true`); `submission-review-trigger.yml` explicitly passes
-#    `called: false`.
+#    The `called` input (default `true`) tells these two shapes apart for the job `if:` below:
+#    `submission-process.yml` only ever passes `pr_number` (so `called` resolves to its default,
+#    `true`); `submission-review-trigger.yml` explicitly passes `called: false`.
 #
 # Why this file has no permissions: anywhere (hemsida-4bjn): empirically confirmed via live
 # bisection on a scratch branch (now deleted) that GitHub Actions REJECTS THE ENTIRE CALLING
@@ -85,36 +84,23 @@ name: Submission review
 # ordering (checkout before any ledger-importing step) so this class of bug cannot silently
 # regress again.
 #
-# Concurrency (epic design, read carefully; review on this bead's PR, blocking findings #4/#5):
-# ONE job, no separate `gate` job. `riksdag-incremental.yml` -> `riksdag-review.yml` hits the same
-# shape of problem `riksdag-review.yml`'s own module doc explains — a CALLED (reusable) workflow
-# sharing its caller's own concurrency group can deadlock the caller, because the caller's job
-# never finishes "running" (from GitHub's own point of view) until the thing it called does.
-# `submission-process.yml`'s own `trigger_review` job calls this workflow only AFTER its `process`
-# job (which itself holds `user-submission`) has already finished and released that group — so a
-# `workflow_call` run here never needs to join it at all, and doing so would reopen exactly that
-# deadlock risk one level removed. The group is therefore picked by event type:
-#  - `workflow_call`: its own per-PR group (`submission-review-<pr>`) — this job's OWN earlier
-#    version of this file documented a per-PR group but never actually declared one (a test bug
-#    hid this, same failure mode as the sibling PR #368's broken fork-filter test — see
-#    `submission-review.workflow.test.ts`'s own fix for that). A per-PR group here is enough: two
-#    `workflow_call` runs for the SAME PR cannot happen concurrently (the caller's own PR-opening
-#    step only runs once per PR), and a DIFFERENT PR's `workflow_call` run touching the ledger at
-#    the same time is the same residual, accepted risk the original design already lived with for
-#    this entry point (no human triggers it, and `submission-process.yml`'s own daily-cap check
-#    already ran moments earlier).
-#  - `issue_comment`/`workflow_dispatch`: the SHARED `user-submission` group (the same one
-#    `submission-process.yml`'s `process` job uses) — held for the WHOLE job, start to finish,
-#    including the daily-cap check, both model-calling steps and the final decide/post/merge
-#    steps. The earlier (stub-replacing) version of this file instead ran a separate `gate` job
-#    that joined this group and then immediately exited BEFORE the real (cost-relevant) work ran
-#    in a second, ungated job — so while one comment-triggered run was still doing its real work,
-#    a DIFFERENT comment's run could already have computed "budget available" from a stale ledger
-#    snapshot and spent concurrently, overshooting the daily cap (review, blocking finding #5). A
-#    single job holding the group for its own full duration closes that window: the ledger read,
-#    this run's own spend, and this run's own cost-marker comment (which is what updates the
-#    ledger for the NEXT run to read) now all happen while no other comment/dispatch run can be
-#    mid-flight.
+# Concurrency (hemsida-wb9e): ONE job, no separate `gate` job, and EVERY invocation of it
+# (`workflow_call` from `submission-process.yml`, `issue_comment`/`workflow_dispatch` through the
+# wrapper) joins the SHARED `user-submission` group, the same one `submission-process.yml`'s
+# `process` job uses. The job holds it for its WHOLE duration: the daily-cap ledger read, both
+# model-calling steps and the cost-marker comment that updates the ledger for the NEXT run all
+# happen while no other ledger reader can be mid-flight.
+#
+# Why this cannot deadlock the reusable-workflow caller: a deadlock needs the caller to HOLD the
+# group while it waits for this job. `submission-process.yml` has no workflow-level concurrency,
+# its `trigger_review` job (the `uses:` call) has none, and `trigger_review` `needs: process`, so
+# the `process` job has finished and released the group before this job asks for it. Never add a
+# `concurrency:` block naming this group to a caller's workflow level or to its `uses:` job
+# (`tools/submission-concurrency.workflow.test.ts` asserts that).
+#
+# `queue: max` on every member of the group: by default GitHub keeps only ONE pending run per
+# group and cancels it when another arrives, which would silently drop a review (or a
+# submission). With `queue: max` up to 100 runs wait in order.
 #
 # Secret isolation (epic design S-11, same pattern as `submission-process.yml`): every secret is
 # granted at STEP level, never job level. The step that calls `process-submission.ts --revise`
@@ -151,7 +137,7 @@ on:
       # `github.event_name` is NEVER the literal string 'workflow_call' -- it reflects the
       # ORIGINATING event instead (here, either submission-process.yml's `issues: edited`/
       # `workflow_dispatch`, or -- since hemsida-4bjn -- submission-review-trigger.yml's
-      # `issue_comment`/`workflow_dispatch`), so a job `if:`/`concurrency:` expression keyed on
+      # `issue_comment`/`workflow_dispatch`), so a job `if:` expression keyed on
       # `github.event_name == 'workflow_call'` matches NOTHING on the real main path and silently
       # skips the whole job on every normal submission. This input exists purely so the job can
       # tell "I was invoked via workflow_call FROM submission-process.yml" apart from "I was
@@ -218,17 +204,12 @@ jobs:
     # other billed workflow in this repo).
     environment: pipeline
     timeout-minutes: 30
-    # See the module doc's "Concurrency" section above: `workflow_call` gets its own per-PR group
-    # (never the shared one, to avoid deadlocking its caller); `issue_comment`/`workflow_dispatch`
-    # join the SAME shared group `submission-process.yml`'s own `process` job uses, held for this
-    # job's whole duration so the daily-cost ledger is never raced.
+    # See the module doc's "Concurrency" section above (hemsida-wb9e): every ledger reader shares
+    # this group, held for the job's whole duration, so the daily-cost ledger is never raced.
     concurrency:
-      # `inputs.called == true` (never a check against `github.event_name` -- see the job `if:`
-      # above and the `called` input's own comment for why that never matches the real
-      # `workflow_call` path; this branch was equally dead code before this fix).
-      group: >-
-        ${{ inputs.called == true && format('submission-review-{0}', inputs.pr_number) || 'user-submission' }}
+      group: user-submission
       cancel-in-progress: false
+      queue: max
     steps:
       # --- 0. Which PR this run is about, before anything else: always `inputs.pr_number` now
       # (hemsida-4bjn) -- this file is only ever invoked via `workflow_call`, and `pr_number` is a

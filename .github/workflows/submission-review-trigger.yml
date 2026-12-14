@@ -25,7 +25,7 @@ name: Submission review trigger
 # Event-context propagation (hemsida-4bjn): GitHub Actions propagates the ORIGINATING event's own
 # `github.event_name`/`github.event.issue.*`/`github.event.comment.*` through a `workflow_call`
 # invocation unchanged (per GitHub's documented behaviour), so `submission-review.yml`'s own job
-# `if:`/`concurrency:`/step conditions that key on `github.event_name == 'issue_comment'`/
+# `if:`/step conditions that key on `github.event_name == 'issue_comment'`/
 # `'workflow_dispatch'` should see THIS file's real triggering event, exactly as if
 # `submission-review.yml` had been triggered directly. This has NOT been confirmed by an actual
 # live comment-triggered dispatch: the live-dispatch check done for this split used a `push`

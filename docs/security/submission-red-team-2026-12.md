@@ -327,6 +327,11 @@ that is a REAL GAP today: the shared `user-submission` group only covers `submis
 declares only `workflow_call`), not `submission-review.yml`'s own `workflow_call` trigger. Flagged
 here explicitly, with a follow-up bead filed, rather than treated as already closed.
 
+**Update (`hemsida-wb9e`):** the race described above is closed. `submission-review.yml`'s
+`review` job now joins the shared `user-submission` group however it is invoked, with `queue: max`
+on every member; `tools/submission-concurrency.workflow.test.ts` asserts it. The text above records
+the state at the time of the pass. What remains is described in `docs/user-submissions.md`.
+
 ## Attack class 7: forced-merge social engineering
 
 Covered under "Attack class 2b" above (the live `--revise` probe) and the re-review cap
@@ -480,6 +485,8 @@ treated as weaker evidence pending a structural fix or an accepted-risk sign-off
    behaviour (no tool access; the reviewer never sees the PR comment). For the jailbreak-style
    wording specifically (class 2) and the homoglyph/RTL document attack (class 3), re-running after
    a future prompt or model change is worth doing, not assumed to hold forever from this one run.
+
+_Update: item 3 has since been fixed, see the note under attack class 6._
 
 ## Go-live recommendation
 
