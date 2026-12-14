@@ -17,10 +17,28 @@
   "committee": "MJU",
   "keywords": ["miljöbalken", "tillståndsprocesser", "halvera", "målkonflikter"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i september 2026 ett utredningsuppdrag om mark- och miljödomstolarnas roll och regler för handläggning i en reformerad miljöprövning, med målet att processerna ska bli snabbare och effektivare. Dokumentet gäller bara den del av löftet som rör domstolsprocessen.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1109",
+      "designation": "Dir. 2026:109",
+      "title": "Mark- och miljödomstolarnas roll i en reformerad miljöprövning",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1109.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

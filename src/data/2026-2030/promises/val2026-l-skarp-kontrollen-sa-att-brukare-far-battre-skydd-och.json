@@ -17,10 +17,28 @@
   "committee": "SoU",
   "keywords": ["välfärdskriminalitet", "personlig assistans", "kontroll", "brukare"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen förlängde i september 2026 tiden för utredningen om effektivare åtgärder mot välfärdsbrott och ökad förutsebarhet inom personlig assistans. Utredningens arbete rör en del av löftet.",
+    "date": "2026-12-14",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB1108",
+      "designation": "Dir. 2026:108",
+      "title": "Tilläggsdirektiv till Utredningen om effektivare åtgärder mot välfärdsbrott och ökad förutsebarhet inom personlig assistans (S 2025:04)",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1108.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }
