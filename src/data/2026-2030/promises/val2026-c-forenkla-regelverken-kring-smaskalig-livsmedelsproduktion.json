@@ -22,28 +22,10 @@
     "gårdsförsäljning"
   ],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "En statlig utredning från december 2026, \"Kommunerna och företagen\", föreslår generella åtgärder för att förenkla kommunernas kontakter med företag. Det gäller bland annat vägledning från Tillväxtverket, ett företagarperspektiv i Livsmedelsverkets och andra myndigheters vägledning samt en utredning om tillsyn. Dokumentet visar förslag, inget beslut, och gäller företag i allmänhet, alltså bara en del av löftet om småskalig livsmedelsproduktion.",
-    "date": "2026-12-21",
-    "history": [
-      {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-25"
-      }
-    ]
+    "value": "unassessed",
+    "reasoning": "",
+    "date": "2026-11-25",
+    "history": []
   },
-  "evidence": [
-    {
-      "kind": "sou",
-      "dok_id": "HEB374",
-      "designation": "SOU 2026:74",
-      "title": "Kommunerna och företagen",
-      "date": "2026-12-18",
-      "url": "https://data.riksdagen.se/dokument/HEB374.html",
-      "relevance": "partial",
-      "note": null
-    }
-  ]
+  "evidence": []
 }

@@ -17,38 +17,10 @@
   "committee": "MJU",
   "keywords": ["vattenstrategi", "rent", "vatten", "dricksvatten"],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "En statlig utredning lämnade i december 2026 två betänkanden om hur vattendirektivet kan genomföras bättre. De föreslår bland annat en omorganiserad vattenförvaltning med en nationell åtgärdsplan, Havs- och vattenmyndigheten som ansvarig och nya miljökvalitetsmål. Dokumenten visar förslag, inget beslut, och gäller vattenförvaltning och prövning, alltså en del av löftet om en vattenstrategi.",
-    "date": "2026-12-21",
-    "history": [
-      {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-25"
-      }
-    ]
+    "value": "unassessed",
+    "reasoning": "",
+    "date": "2026-11-25",
+    "history": []
   },
-  "evidence": [
-    {
-      "kind": "sou",
-      "dok_id": "HEB370",
-      "designation": "SOU 2026:70",
-      "title": "Ett förbättrat genomförande av vattendirektivet - vägen till enklare prövning",
-      "date": "2026-12-17",
-      "url": "https://data.riksdagen.se/dokument/HEB370.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "sou",
-      "dok_id": "HEB370d2",
-      "designation": "SOU 2026:70",
-      "title": "Ett förbättrat genomförande av vattendirektivet - vägen till enklare prövning, del 2",
-      "date": "2026-12-17",
-      "url": "https://data.riksdagen.se/dokument/HEB370d2.html",
-      "relevance": "partial",
-      "note": null
-    }
-  ]
+  "evidence": []
 }

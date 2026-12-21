@@ -17,28 +17,10 @@
   "committee": "NU",
   "keywords": ["överimplementering", "EU-regler", "ENKL", "regelbörda"],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "En statlig utredning presenterades i december 2026 om hur vattendirektivet kan genomföras i Sverige. Utredningen analyserar hur svenska regler kan utformas så att de inte går längre än vad direktivet kräver, och anger att regleringen inte bör vara mer långtgående än nödvändigt. Dokumentet gäller bara ett enskilt direktiv, vattendirektivet, och därmed en del av löftet.",
-    "date": "2026-12-21",
-    "history": [
-      {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-25"
-      }
-    ]
+    "value": "unassessed",
+    "reasoning": "",
+    "date": "2026-11-25",
+    "history": []
   },
-  "evidence": [
-    {
-      "kind": "sou",
-      "dok_id": "HEB370",
-      "designation": "SOU 2026:70",
-      "title": "Ett förbättrat genomförande av vattendirektivet - vägen till enklare prövning",
-      "date": "2026-12-17",
-      "url": "https://data.riksdagen.se/dokument/HEB370.html",
-      "relevance": "partial",
-      "note": null
-    }
-  ]
+  "evidence": []
 }

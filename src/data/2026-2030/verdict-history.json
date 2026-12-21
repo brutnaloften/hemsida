@@ -604,6 +604,134 @@
       "categories": ["evidence_mismatch", "minor"],
       "pr_number": 424,
       "active": true
+    },
+    {
+      "id": "val2026-c-forenkla-regelverken-kring-smaskalig-livsmedelsproduktion",
+      "date": "2026-12-21",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HEB374",
+          "designation": "SOU 2026:74"
+        }
+      ],
+      "reason": "SOU 2026:74 'Kommunerna och företagen' is about improving how municipalities deal with businesses in general: a new guidance role for Tillväxtverket, a business perspective in the guidance given by central agencies (Livsmedelsverket is one of about ten listed), harmonising that guidance, a general inquiry into supervision and control, and a systems perspective in Regeringskansliet. It proposes no simplification of the rules on small-scale food production, processing or sales, which is what the promise is about. The only link is that Livsmedelsverket is named among the agencies, so the document shares a broad policy area (simpler rules for business) without containing the promised measure. The reasoning itself says the SOU 'gäller företag i allmänhet' (applies to businesses in general). Linking it as 'partial' and using it as the only basis for in_progress is too generous; the promise should stay unassessed.",
+      "categories": ["evidence_mismatch"],
+      "pr_number": 426,
+      "active": true
+    },
+    {
+      "id": "val2026-c-sakra-att-myndigheter-granskar-att-eu-regler-inte-tillampas",
+      "date": "2026-12-21",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HEB370",
+          "designation": "SOU 2026:70"
+        }
+      ],
+      "reason": "SOU 2026:70 (HEB370), 'Ett förbättrat genomförande av vattendirektivet', is a sector inquiry into how Sweden implements the Water Framework Directive. One of its tasks is to avoid going beyond what the directive requires. The promise is a different measure: giving ENKL and other authorities a standing mandate to monitor and review that EU rules in general are not applied more far-reachingly than necessary. The SOU does not set up or describe any such monitoring role for ENKL or other authorities. It only shares the general anti-gold-plating theme for a single directive. The reasoning itself admits the SOU covers 'bara ett enskilt direktiv'. It cannot support promoting this promise from unassessed to in_progress.",
+      "categories": ["evidence_mismatch"],
+      "pr_number": 426,
+      "active": true
+    },
+    {
+      "id": "val2026-c-se-over-antalet-myndigheter-och-krav-med-mal-om-bantning",
+      "date": "2026-12-21",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HE0317",
+          "designation": "Prop. 2026/27:17"
+        },
+        {
+          "dok_id": "HE01NU7",
+          "designation": "Bet. 2026/27:NU7",
+          "decided_at_rejection": true
+        }
+      ],
+      "reason": "Prop. 2026/27:17 and Bet. 2026/27:NU7 deal only with merging Bokföringsnämnden into Revisorsinspektionen, now renamed Myndigheten för redovisning och revision. This promise is an inquiry: it asks for a review of the number of agencies and requirements, aimed at cutting them, under the heading of removing unnecessary bureaucracy in welfare. One merger of two accounting and audit agencies is not that review. It is outside the welfare scope and does not appoint or carry out any inquiry. The merger was also prepared under the earlier agency-reduction programme: SOU 2025:13, the Statskontoret 2024:11 report and the 2026 budget announcement, with Lagrådet consulted in August 2026. For an inquiry promise, in_progress should rest on documents that start the promised review, such as a directive. Here it rests on a single related reorganisation that matches only the general topic. The reasoning even says the documents concern 'en enskild sammanslagning'. The verdict should stay unassessed rather than be a guess.",
+      "categories": ["evidence_mismatch"],
+      "pr_number": 426,
+      "active": true
+    },
+    {
+      "id": "val2026-s-en-ny-analys-av-vara-ekonomiska-beroenden-och-sarbarheter",
+      "date": "2026-12-21",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "in_progress",
+      "rejected_pairs": [
+        {
+          "dok_id": "HEB369",
+          "designation": "SOU 2026:69"
+        }
+      ],
+      "reason": "The new evidence entry SOU 2026:69 'Tryggare tillgång till läkemedel' (HEB369, relevance partial) is about how pharmaceutical supply is organised. It covers regional responsibility for supplying medicines to healthcare, requirements for hospital pharmacies, preparedness duties for wholesalers and community pharmacies, dose-dispensed medicines and extemporaneous pharmacies. It mentions in passing that the medicine supply depends on vulnerable international supply chains, but its concrete content is a set of sector-specific preparedness rules. It is not the broad new analysis of Sweden's economic dependencies and vulnerabilities that the promise asks for. The head reasoning says the SOU 'analyserar sårbarheter i de internationella försörjningskedjorna för läkemedel' and presents this as covering part of the promise. That overstates both what the document does and how well it matches the promise: it shares the general topic of supply security, not the promised action.",
+      "categories": ["evidence_mismatch"],
+      "pr_number": 426,
+      "active": true
+    },
+    {
+      "id": "val2026-s-ett-handslag-med-naringsliv-och-foretag-for-okad-tillvaxt-fl",
+      "date": "2026-12-21",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HEB374",
+          "designation": "SOU 2026:74"
+        }
+      ],
+      "reason": "SOU 2026:74 'Kommunerna och företagen' is the only evidence for in_progress. It is an inquiry report on making municipalities and state agencies more business-oriented: a guidance task for Tillväxtverket, wider guidance remits for agencies and a review of supervision rules. The promise is a 'handslag' (a pact or agreement) between government and business for growth, jobs and long-term stability. The SOU contains no such pact and does not assume one. It only shares the broad policy area (business climate). It is also an inquiry report delivered in December 2026, very likely from an inquiry appointed before S's promise could be acted on, so it is not a step towards the promised act. Under the rules for other_action promises, an act that leaves no Riksdag document should stay unassessed, not be promoted on a document that is only related by topic.",
+      "categories": ["evidence_mismatch"],
+      "pr_number": 426,
+      "active": true
+    },
+    {
+      "id": "val2026-s-se-over-atgarder-for-att-starka-tillgangen-till-insatsvaror",
+      "date": "2026-12-21",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "in_progress",
+      "rejected_pairs": [
+        {
+          "dok_id": "HEB369",
+          "designation": "SOU 2026:69"
+        }
+      ],
+      "reason": "New evidence SOU 2026:69 'Tryggare tillgång till läkemedel' (HEB369) is about the supply of medicines to healthcare: regional responsibility for drug supply, hospital pharmacies, and preparedness requirements for wholesalers and community pharmacies. The promise is to review measures that strengthen access to 'insatsvaror', meaning production inputs such as raw materials, fertiliser, feed and fuel for industry and agriculture. Drug supply for patients is not production inputs. The inquiry's substance only shares the broad supply-security theme and does not address the promised measure. The head reasoning also adds a sentence describing this inquiry ('Den andra gäller tryggare tillgång till läkemedel') as support for the promise. It drops the base reasoning's more relevant detail on the 12 billion SEK credit-guarantee mandate for securing raw materials.",
+      "categories": ["evidence_mismatch"],
+      "pr_number": 426,
+      "active": true
+    },
+    {
+      "id": "val2026-s-ta-fram-en-vattenstrategi-och-vidta-atgarder-for-en-trygg-ti",
+      "date": "2026-12-21",
+      "source": "reviewer_revert",
+      "from_verdict": "in_progress",
+      "to_verdict": "unassessed",
+      "rejected_pairs": [
+        {
+          "dok_id": "HEB370",
+          "designation": "SOU 2026:70"
+        },
+        {
+          "dok_id": "HEB370d2",
+          "designation": "SOU 2026:70"
+        }
+      ],
+      "reason": "SOU 2026:70 (HEB370 and HEB370d2), 'Ett förbättrat genomförande av vattendirektivet - vägen till enklare prövning', is about implementing the EU Water Framework Directive more simply: easing permitting, reorganising the water authorities, and handling environmental quality standards and exemptions. The promise asks for a national water strategy and measures for safe access to clean (drinking) water. The inquiry does not draft a water strategy, and its subject is not secure clean-water supply. It only shares the broad topic of water. The reasoning still calls it 'en del av löftet om en vattenstrategi', which overstates the link. This entry should not lift the promise from unassessed to in_progress.",
+      "categories": ["evidence_mismatch", "minor"],
+      "pr_number": 426,
+      "active": true
     }
   ]
 }
