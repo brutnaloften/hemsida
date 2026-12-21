@@ -17,10 +17,28 @@
   "committee": "MJU",
   "keywords": ["tillståndsprocesser", "förnybar el", "vindkraft", "utbyggnad"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning presenterades i december 2026 med förslag om ett förbättrat genomförande av vattendirektivet. Syftet är att göra prövningen enklare, bland annat för vattenkraft. Utredningen gäller bara den del av löftet som rör vattenkraft och vattendirektivet. Dokumenten visar förslag men inget beslut.",
+    "date": "2026-12-21",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB370d2",
+      "designation": "SOU 2026:70",
+      "title": "Ett förbättrat genomförande av vattendirektivet - vägen till enklare prövning, del 2",
+      "date": "2026-12-17",
+      "url": "https://data.riksdagen.se/dokument/HEB370d2.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

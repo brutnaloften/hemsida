@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning presenterades i december 2026 med förslag om hur vattenmiljökrav ska tillämpas i Natura 2000-områden, bland annat ändringar i vattenförvaltningsförordningen. Utredningen gäller en avgränsad del av vattenförvaltningen. Dokumenten visar förslag, inget beslut.",
+    "reasoning": "Statliga utredningar presenterades i december 2026. Den första, från 9 december, föreslår ändringar i hur vattenmiljökrav för Natura 2000-områden genomförs, alltså en avgränsad del av vattenförvaltningen. Två betänkanden från 17 december går igenom vattenförvaltningen mer allmänt. De föreslår bland annat att Havs- och vattenmyndigheten samordnar arbetet, nya regler om miljökvalitetsnormer och enklare prövning. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-14",
     "history": [
       {
@@ -38,6 +38,26 @@
       "date": "2026-12-09",
       "url": "https://data.riksdagen.se/dokument/HEB371.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB370",
+      "designation": "SOU 2026:70",
+      "title": "Ett förbättrat genomförande av vattendirektivet - vägen till enklare prövning",
+      "date": "2026-12-17",
+      "url": "https://data.riksdagen.se/dokument/HEB370.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB370d2",
+      "designation": "SOU 2026:70",
+      "title": "Ett förbättrat genomförande av vattendirektivet - vägen till enklare prövning, del 2",
+      "date": "2026-12-17",
+      "url": "https://data.riksdagen.se/dokument/HEB370d2.html",
+      "relevance": "full",
       "note": null
     }
   ]

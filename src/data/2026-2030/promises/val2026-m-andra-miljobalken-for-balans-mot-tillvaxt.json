@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning presenterades i december 2026 med förslag om ändringar i miljöbalken. Förslagen gäller vattenmiljökrav i Natura 2000-områden, som enligt utredningen inte ska gå längre än vad EU-rätten kräver. Det är en avgränsad del av löftet om att balansera miljöskydd mot tillväxt, bostäder, energi och infrastruktur. Dokumenten visar förslag, inget beslut.",
+    "reasoning": "I december 2026 lades tre statliga utredningar fram. En gäller vattenmiljökrav i Natura 2000-områden. En föreslår ändringar i miljöbalkens vattenkapitel så att kraven inte går utöver vattendirektivet, att fler undantag blir möjliga och att prövningen förenklas. En gäller enklare prövning och omprövning av industriutsläppsverksamheter. De täcker bara delar av löftet, vatten och industri. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-14",
     "history": [
       {
@@ -37,6 +37,26 @@
       "title": "Ändamålsenliga vattenmiljökrav i Natura 2000-områden",
       "date": "2026-12-09",
       "url": "https://data.riksdagen.se/dokument/HEB371.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB370",
+      "designation": "SOU 2026:70",
+      "title": "Ett förbättrat genomförande av vattendirektivet - vägen till enklare prövning",
+      "date": "2026-12-17",
+      "url": "https://data.riksdagen.se/dokument/HEB370.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB372",
+      "designation": "SOU 2026:72",
+      "title": "Enkel omprövning av industriutsläppsverksamheter i den nya miljöprövningsprocessen",
+      "date": "2026-12-17",
+      "url": "https://data.riksdagen.se/dokument/HEB372.html",
       "relevance": "partial",
       "note": null
     }

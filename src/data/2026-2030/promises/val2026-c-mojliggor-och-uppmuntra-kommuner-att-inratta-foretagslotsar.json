@@ -17,10 +17,28 @@
   "committee": "NU",
   "keywords": ["företagslots", "kommuner", "myndighetskontakt", "företagsklimat"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i december 2026 fram betänkandet \"Kommunerna och företagen\". Den föreslår att Tillväxtverket får i uppdrag att vägleda kommunerna. Den innehåller också rekommendationer till kommunerna om att stärka företagsperspektivet och agera som en samlad part. Dokumentet visar förslag, inget beslut, och gäller den del av löftet som handlar om att stödja kommunernas företagsvänliga arbete.",
+    "date": "2026-12-21",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB374",
+      "designation": "SOU 2026:74",
+      "title": "Kommunerna och företagen",
+      "date": "2026-12-18",
+      "url": "https://data.riksdagen.se/dokument/HEB374.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning från december 2026 har behandlat arbetet med försörjningsberedskap. Den tar upp försörjningsanalyser, en nationell strategi för försörjningsberedskap och beroenden i hamnar och produktion. Dokumentet gäller alltså en del av löftet, nämligen beroenden och sårbarheter inom försörjningsberedskapen.",
+    "reasoning": "I december 2026 lade två statliga utredningar fram betänkanden. Det första, från 2 december, handlar om samverkan mellan privat och offentlig sektor för totalförsvaret och tar upp försörjningsanalyser, beroenden i hamnar och produktion samt en nationell strategi. Det andra, från 16 december, analyserar sårbarheter i de internationella försörjningskedjorna för läkemedel och föreslår beredskapsåtgärder. Tillsammans berör de delar av löftet, men dokumenten visar förslag och inget beslut.",
     "date": "2026-12-04",
     "history": [
       {
@@ -37,6 +37,16 @@
       "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
       "date": "2026-12-02",
       "url": "https://data.riksdagen.se/dokument/HEB368.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB369",
+      "designation": "SOU 2026:69",
+      "title": "Tryggare tillgång till läkemedel",
+      "date": "2026-12-16",
+      "url": "https://data.riksdagen.se/dokument/HEB369.html",
       "relevance": "partial",
       "note": null
     }

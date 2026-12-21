@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i budgetpropositionen för 2027, i november 2026, att riksdagen ska ge ett bemyndigande om kreditgarantier på upp till 12 miljarder kronor för att säkra tillgången till råvaror. I december 2026 lämnade en statlig utredning förslag om bland annat försörjningsanalyser, avtal med företag, upphandling och prioritering för att stärka försörjningsberedskapen. Dokumenten visar förslag, inget beslut, och gäller delar av löftet.",
+    "reasoning": "Regeringen lade i november 2026 fram budgetpropositionen för 2027 för utgiftsområdet näringsliv, som berör en del av löftet. I december 2026 kom två statliga utredningar med förslag. Den ena gäller samverkan mellan stat och företag för totalförsvaret, med bland annat försörjningsanalyser, avtal med företag och prioritering vid brist. Den andra gäller tryggare tillgång till läkemedel. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-04",
     "history": [
       {
@@ -47,6 +47,16 @@
       "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
       "date": "2026-12-02",
       "url": "https://data.riksdagen.se/dokument/HEB368.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB369",
+      "designation": "SOU 2026:69",
+      "title": "Tryggare tillgång till läkemedel",
+      "date": "2026-12-16",
+      "url": "https://data.riksdagen.se/dokument/HEB369.html",
       "relevance": "partial",
       "note": null
     }
