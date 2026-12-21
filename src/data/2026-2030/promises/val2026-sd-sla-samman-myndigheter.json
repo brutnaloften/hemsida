@@ -17,10 +17,38 @@
   "committee": "FiU",
   "keywords": ["myndighetssammanslagning", "myndigheter", "effektivisering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2026 fram ett förslag om att slå samman Bokföringsnämnden och Revisorsinspektionen till en ny myndighet, Myndigheten för redovisning och revision. I december 2026 beslutade riksdagen i enlighet med förslaget, med motiveringen att antalet myndigheter ska minska och effektiviteten öka. Dokumenten gäller en sammanslagning.",
+    "date": "2026-12-21",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HE0317",
+      "designation": "Prop. 2026/27:17",
+      "title": "En myndighet för redovisning och revision",
+      "date": "2026-11-12",
+      "url": "https://data.riksdagen.se/dokument/HE0317.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HE01NU7",
+      "designation": "Bet. 2026/27:NU7",
+      "title": "En myndighet för redovisning och revision",
+      "date": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01NU7.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

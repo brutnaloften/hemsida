@@ -17,10 +17,38 @@
   "committee": "MJU",
   "keywords": ["miljöprövning", "myndighet", "tillståndsprocesser", "miljödomstol"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Två statliga utredningar lades fram i december 2026. Den ena föreslår enklare prövning enligt vattendirektivet och en tydligare organisation för vattenförvaltningen, och utgår från att den nya myndigheten för miljöprövning finns 2027. Den andra gäller hur utsläppstillstånd för industri ska omprövas hos den nya myndigheten, för effektivare processer. Dokumenten gäller delar av löftet; själva myndigheten inrättas inte i dem.",
+    "date": "2026-12-21",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB370d2",
+      "designation": "SOU 2026:70",
+      "title": "Ett förbättrat genomförande av vattendirektivet - vägen till enklare prövning, del 2",
+      "date": "2026-12-17",
+      "url": "https://data.riksdagen.se/dokument/HEB370d2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB372",
+      "designation": "SOU 2026:72",
+      "title": "Enkel omprövning av industriutsläppsverksamheter i den nya miljöprövningsprocessen",
+      "date": "2026-12-17",
+      "url": "https://data.riksdagen.se/dokument/HEB372.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }
