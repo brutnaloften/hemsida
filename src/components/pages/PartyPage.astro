@@ -68,7 +68,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
 ---
 
 <Layout
-  title={`${name} — Brutna Löften`}
+  title={`${name} ${term} — Brutna Löften`}
   description={complete ? `Löften från ${name} och hur det gick för dem.` : `Löften från ${name} och hur långt de bedömts.`}
   period={{ kind: 'party', term, param: party, subtitles }}
   feed={{ path: feedPath(term, party), title: feedTitle(term, party) }}

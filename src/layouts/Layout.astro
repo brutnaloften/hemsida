@@ -8,8 +8,11 @@ import '../styles/globals.css';
 interface Props {
   title?: string;
   description?: string;
-  /** Absolute canonical URL, for pages that are reachable under more than one path. */
-  canonical?: string;
+  /**
+   * Absolute canonical URL. Defaults to the page's own URL; set it for pages that are reachable
+   * under more than one path, or `false` for pages that have no canonical URL (404).
+   */
+  canonical?: string | false;
   /** Term of the page when it has no period bar (e.g. a promise); the nav links follow it. */
   term?: string;
   /** Atom feed to advertise in the head: path relative to the site base, and a Swedish title. */
@@ -19,12 +22,12 @@ interface Props {
 }
 
 const {
-  canonical,
+  canonical = new URL(Astro.url.pathname, Astro.site).href,
   feed,
   period,
   term,
   title = 'Brutna Löften',
-  description = 'En databas som spårar och analyserar politiska löften i Sverige. Se vilka politiker som lever upp till sina ord.',
+  description = 'En databas som spårar och analyserar politiska löften i Sverige. Se vilka partier som lever upp till sina ord.',
 } = Astro.props;
 ---
 
@@ -37,6 +40,8 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Brutna Löften" />
+    {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content="sv_SE" />
     <meta property="og:image" content={new URL("og-image.png", Astro.site).href} />
     <meta property="og:image:width" content="1200" />

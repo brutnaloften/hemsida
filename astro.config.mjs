@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -11,7 +12,13 @@ export default defineConfig({
   redirects: JSON.parse(
     readFileSync(new URL('./src/data/promise-redirects.json', import.meta.url), 'utf-8'),
   ),
-  integrations: [react()],
+  integrations: [
+    react(),
+    // Leave out pages that are not their own canonical URL: the redirect stubs and /budget/.
+    sitemap({
+      filter: (page) => !/^\/(search|partier|budget\/?$)(\/|$)/.test(new URL(page).pathname),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
