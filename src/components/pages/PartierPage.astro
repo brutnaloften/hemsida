@@ -34,7 +34,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
 ---
 
 <Layout
-  title="Partier — Brutna Löften"
+  title={`Partier ${term} — Brutna Löften`}
   description={`Jämför partierna: ${rolesPending ? '' : 'roll i perioden, '}antal löften och ${complete ? 'utfall' : 'hur långt de bedömts'}.`}
   period={{ kind: 'partier', term }}
 >
