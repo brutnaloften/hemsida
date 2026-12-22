@@ -7,6 +7,7 @@ import VerdictBar from '@/components/VerdictBar.astro';
 import RecentChangeRow from '@/components/RecentChangeRow.astro';
 import { buildRecentChanges } from '@/lib/recent-changes';
 import { isTermComplete, outcomeBreakdownText } from '@/lib/party-stats';
+import { organizationLd, pageUrl } from '@/lib/seo';
 import { getTerms } from '@/lib/term-data';
 import { partyName } from '@/lib/promise-labels';
 import { defaultTerm, isTermEnded, termOfFilePath, termPagePath } from '@/lib/terms';
@@ -49,6 +50,8 @@ const countScope = model.rolesPending
   ? 'vallöften och utfästelser under mandatperioden.'
   : 'vallöften, punkter i överenskommelser och utfästelser under mandatperioden.';
 const latestTerm = defaultTerm(terms);
+// `/` shows the default term, so that term's own start page points its canonical URL there.
+const canonical = !home && term === latestTerm ? pageUrl('', Astro.site!) : undefined;
 const keyList = [
   { n: k.promises, label: 'löften totalt' },
   { n: k.parties, label: 'partier' },
@@ -60,6 +63,8 @@ const keyList = [
 <Layout
   title={home ? 'Brutna Löften — Håller partierna vad de lovar?' : `Mandatperioden ${term} — Brutna Löften`}
   description={home ? undefined : `Partiernas löften under mandatperioden ${term} och hur de följs upp mot Riksdagens dokument.`}
+  canonical={canonical}
+  jsonLd={home ? [organizationLd(Astro.site!)] : []}
   period={{ kind: 'start', term }} feed={{ path: feedPath(term), title: feedTitle(term) }}>
   <!-- Hero -->
   <section class="border-b">
@@ -182,7 +187,7 @@ const keyList = [
             {model.agreements.map((a) => (
               <li>
                 {a.points > 0 ? (
-                  <a href={path('agreement', a.id)} class="inline-flex min-h-11 items-center gap-2 underline underline-offset-2">
+                  <a href={path('agreement', a.id)} class="inline-flex min-h-11 flex-wrap items-center gap-2 underline underline-offset-2">
                     <span class="agreement-badge h-8 px-3 text-sm">{a.name}</span>
                     <span class="text-sm">Se punkterna</span>
                   </a>

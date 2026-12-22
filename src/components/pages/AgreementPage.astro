@@ -10,6 +10,7 @@ import { sourceLinks } from '@/lib/source-link';
 import { formatDate } from '@/lib/start-page';
 import { getTerms } from '@/lib/term-data';
 import { partyRole, termPagePath } from '@/lib/terms';
+import { breadcrumbLd } from '@/lib/seo';
 import { promisePath } from '@/lib/timeline';
 import { agreementName } from '@/schema/promise';
 
@@ -41,6 +42,7 @@ const signatories = source.parties;
   title={`${name} — Brutna Löften`}
   description={`${name}: punkterna och hur de motsvarar vallöftena.`}
   period={{ kind: 'start', term }}
+  jsonLd={[breadcrumbLd([[name, termPagePath('agreement', term, agreementId)]], Astro.site!)]}
 >
   <div class="container mx-auto max-w-3xl px-4 py-8 md:px-6 md:py-12">
     <a href={`${base}${termPagePath('lofter', term)}`} class="text-sm text-muted-foreground hover:text-foreground">&larr; Alla löften</a>

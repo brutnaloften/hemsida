@@ -16,6 +16,7 @@ import BudgetEntry from '@/components/BudgetEntry.astro';
 import StatisticEntry from '@/components/StatisticEntry.astro';
 import { TYPE_LABELS, partyName } from '@/lib/promise-labels';
 import { buildReverseIndex, linkedRiksdagTimelines } from '@/lib/agreement-index';
+import { breadcrumbLd, claimReviewLd, promiseDescription, promiseTitle } from '@/lib/seo';
 import { sourceLinks } from '@/lib/source-link';
 import { ROLE_LABELS, termOfFilePath, termPagePath } from '@/lib/terms';
 import { getTerms } from '@/lib/term-data';
@@ -112,10 +113,47 @@ const reasoning = splitReasoning(verdict.reasoning);
 const why = whyFulfilled(promise);
 // Every verdict is model-set; `not_assessable` ones often lack `assessedBy`.
 const aiVerdict = verdict.assessedBy === 'ai' || verdict.value === 'not_assessable';
+const site = Astro.site!;
+const promiseCrumbs = [
+  ...(term && mainParty
+    ? ([
+        [`Partier ${term}`, termPagePath('partier', term)],
+        [partyName(mainParty), termPagePath('party', term, mainParty)],
+      ] as const)
+    : []),
+  [promise.title, promisePath(promise.id)] as const,
+];
+const jsonLd = [
+  breadcrumbLd(promiseCrumbs, site),
+  claimReviewLd(
+    {
+      title: promise.title,
+      path: promisePath(promise.id),
+      parties: promise.parties,
+      verdict,
+      reasoning: reasoning.lead,
+      source: source &&
+        links && { title: source.title, date: source.date, url: links.original ?? links.archive },
+    },
+    site,
+  ),
+];
 const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
 ---
 
-<Layout title={`${promise.parties.join(', ')}: ${promise.title} – ${VERDICT_LABELS[verdict.value]}`} description={promise.description} term={term} image={`og/${promise.id}.png`}>
+<Layout
+  title={promiseTitle(promise.parties, promise.title, verdict.value)}
+  description={promiseDescription({
+    parties: promise.parties,
+    term,
+    description: promise.description,
+    verdict: verdict.value,
+    ai: aiVerdict,
+  })}
+  term={term}
+  image={`og/${promise.id}.png`}
+  jsonLd={jsonLd}
+>
   <article class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
     <a href={`${base}${backHref}`} class="text-sm text-muted-foreground hover:text-foreground">
       &larr; {term && mainParty ? partyName(mainParty) : 'Sök bland löften'}
@@ -128,7 +166,13 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
             promise.parties.map((p) => (
               <span class="inline-flex items-center gap-2">
                 <PartyChip party={p} role={promise.roles[p]} size="inline" />
-                <span>{partyName(p)}</span>
+                {term ? (
+                  <a href={`${base}${termPagePath('party', term, p)}`} class="inline-flex min-h-11 items-center underline underline-offset-2">
+                    {partyName(p)}
+                  </a>
+                ) : (
+                  <span>{partyName(p)}</span>
+                )}
               </span>
             ))
           }
@@ -425,7 +469,9 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
             {term && (
               <>
                 <dt class="text-muted-foreground">Period</dt>
-                <dd>{term}</dd>
+                <dd>
+                  <a href={`${base}${termPagePath('start', term)}`} class={link}>{term}</a>
+                </dd>
               </>
             )}
             {mainParty && promise.roles[mainParty] && (
