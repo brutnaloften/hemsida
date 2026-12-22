@@ -23,6 +23,9 @@ export function absoluteUrl(site: string, base: string, path: string): string {
 }
 
 export interface FeedOptions {
+  /** Site origin and base path; the feed-level author URI is the site root. */
+  siteUrl: string;
+  base: string;
   /** Feed title (Swedish). */
   title: string;
   /** Absolute URL of the feed itself. */
@@ -48,6 +51,7 @@ export function buildAtomFeed(opts: FeedOptions): string {
     `  <title>${escapeXml(opts.title)}</title>`,
     `  <id>${escapeXml(opts.selfUrl)}</id>`,
     `  <updated>${updated}</updated>`,
+    `  <author><name>Brutna Löften</name><uri>${escapeXml(absoluteUrl(opts.siteUrl, opts.base, ''))}</uri></author>`,
     `  <link rel="self" type="application/atom+xml" href="${escapeXml(opts.selfUrl)}"/>`,
     `  <link rel="alternate" type="text/html" href="${escapeXml(opts.pageUrl)}"/>`,
   ];

@@ -11,7 +11,9 @@ const change = (id: string, date: string, title = id): RecentChange => ({
   date,
 });
 const opts = (changes: RecentChange[], limit?: number) => ({
-  title: 'Brutna löften – senaste ändringar (2026-2030)',
+  siteUrl: 'https://x.se',
+  base: '/',
+  title: 'Brutna Löften – senaste ändringar (2026-2030)',
   selfUrl: 'https://x.se/2026-2030/senaste.xml',
   pageUrl: 'https://x.se/2026-2030/senaste',
   promiseUrl: (id: string) => `https://x.se/lofte/${id}`,
@@ -32,6 +34,7 @@ describe('atom feed', () => {
   it('renders Swedish titles, escaped text and stable ids', () => {
     const xml = buildAtomFeed(opts([change('a', '2026-12-01', 'Skatt & <moms>')]));
     expect(xml).toContain('xml:lang="sv"');
+    expect(xml).toContain('<author><name>Brutna Löften</name><uri>https://x.se/</uri></author>');
     expect(xml).toContain('<title>Skatt &amp; &lt;moms&gt;: Inte bedömt → Pågår</title>');
     expect(xml).toContain('<id>https://x.se/lofte/a#2026-12-01</id>');
     expect(xml).toContain('<updated>2026-12-01T00:00:00Z</updated>');
@@ -54,6 +57,7 @@ describe('atom feed', () => {
   it('emits a valid empty feed', () => {
     const xml = buildAtomFeed(opts([]));
     expect(xml).not.toContain('<entry>');
+    expect(xml).toContain('<author><name>Brutna Löften</name><uri>https://x.se/</uri></author>');
     expect(xml).toContain('<updated>1970-01-01T00:00:00Z</updated>');
   });
 });
