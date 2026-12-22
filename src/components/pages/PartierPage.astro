@@ -58,7 +58,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
             ))}
           </div>}
 
-          <div class="mt-4 overflow-x-auto rounded-xl border" tabindex="0" role="region" aria-label="Tabell över partier">
+          <div data-partier-scroll class="mt-4 overflow-x-auto rounded-xl border" role="region" aria-label="Tabell över partier">
             <table role="table" class="partier-table w-full border-collapse md:min-w-[640px] text-left text-[15px]">
               <caption class="sr-only">
                 Partier i {term}: {!rolesPending && 'roll i perioden, '}antal löften och {complete ? 'utfall' : 'bedömning'}
@@ -237,6 +237,15 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
 </style>
 
 <script>
+  // A keyboard tab stop only while the table actually scrolls sideways (never in the card layout).
+  const scroller = document.querySelector<HTMLElement>('[data-partier-scroll]');
+  if (scroller) {
+    new ResizeObserver(() => {
+      if (scroller.scrollWidth > scroller.clientWidth) scroller.tabIndex = 0;
+      else scroller.removeAttribute('tabindex');
+    }).observe(scroller);
+  }
+
   // Progressive enhancement: without JS the filter chips stay hidden and the full table shows.
   const bar = document.querySelector<HTMLElement>('[data-partier-filters]');
   if (bar) {
