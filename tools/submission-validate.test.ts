@@ -43,7 +43,7 @@ describe('submission-validate.ts', () => {
   it('prints OK for a valid submission issue body', () => {
     const body = renderedBody({
       submission_type: SUBMISSION_TYPE_LABELS.evidence,
-      promise: 'https://xn--brutnalften-xfb.se/lofte/kd-miljardinvesteringar-infrastruktur',
+      promise: 'https://brutnaloften.se/lofte/kd-miljardinvesteringar-infrastruktur',
       source_urls: 'https://data.riksdagen.se/dokument/HB03167.html',
       notes: 'Hittade detta i senaste nyhetsbrevet.',
     });

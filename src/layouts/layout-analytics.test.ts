@@ -24,6 +24,6 @@ describe('Layout.astro analytics script', () => {
     // import.meta.env.PROD is also true under `pnpm preview` (which serves the built
     // dist/), so data-domains is required in addition to the PROD check to keep
     // preview/local traffic out of the analytics.
-    expect(layoutSource).toContain('data-domains="xn--brutnalften-xfb.se"');
+    expect(layoutSource).toContain('data-domains="brutnaloften.se"');
   });
 });

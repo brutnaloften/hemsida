@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   output: 'static',
-  site: 'https://xn--brutnalften-xfb.se',
+  site: 'https://brutnaloften.se',
   base: '/',
   // Old promise pages that were split into several promises (tools/split-promises.ts).
   redirects: JSON.parse(

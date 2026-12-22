@@ -99,8 +99,8 @@ describe('resolvePromiseId', () => {
   });
 
   it('accepts a /lofte/<id> URL, with or without a trailing slash', () => {
-    expect(resolvePromiseId('https://xn--brutnalften-xfb.se/lofte/some-id')).toBe('some-id');
-    expect(resolvePromiseId('https://xn--brutnalften-xfb.se/lofte/some-id/')).toBe('some-id');
+    expect(resolvePromiseId('https://brutnaloften.se/lofte/some-id')).toBe('some-id');
+    expect(resolvePromiseId('https://brutnaloften.se/lofte/some-id/')).toBe('some-id');
   });
 
   it('rejects an unparseable value', () => {
@@ -183,7 +183,7 @@ describe('parseSubmissionIssue', () => {
   it('round-trips a real evidence submission', () => {
     const body = renderedBody({
       submission_type: SUBMISSION_TYPE_LABELS.evidence,
-      promise: 'https://xn--brutnalften-xfb.se/lofte/kd-miljardinvesteringar-infrastruktur',
+      promise: 'https://brutnaloften.se/lofte/kd-miljardinvesteringar-infrastruktur',
       source_urls: 'https://data.riksdagen.se/dokument/HB03167.html\nHD01SoU1',
       notes: 'Hittade detta i senaste nyhetsbrevet.',
     });
