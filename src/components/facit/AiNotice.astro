@@ -1,0 +1,15 @@
+---
+import { AiTag } from '@/components/ui/ai-tag';
+
+// The layout sets <base href>, so an in-page link needs the page's own path.
+const guide = `${Astro.url.pathname}#lasanvisning`;
+---
+
+<div class="mt-6 flex items-start gap-3 rounded-lg border border-foreground p-4">
+  <AiTag className="mt-0.5" />
+  <p class="text-sm">
+    Bedömningarna är gjorda av en AI-modell och har inte granskats av en människa. De kan innehålla
+    fel. Varje bedömning har en motivering och länkar till dokumenten den bygger på.{' '}
+    <a href={guide} class="underline underline-offset-2">Så läser du facit</a>
+  </p>
+</div>

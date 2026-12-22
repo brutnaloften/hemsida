@@ -1,0 +1,32 @@
+---
+import AreaItem from '@/components/facit/AreaItem.astro';
+import type { PartyFacit } from '@/lib/facit';
+
+interface Props {
+  areas: PartyFacit['areas'];
+  maxTotal: number;
+}
+const { areas, maxTotal } = Astro.props;
+const VISIBLE = 8;
+// Bar length encodes the number of promises, so a one-promise area is a stub, not a full bar.
+const width = (n: number) => `${Math.max(n / maxTotal, 0.04) * 100}%`;
+const chunks = [areas.slice(0, VISIBLE), areas.slice(VISIBLE)] as const;
+---
+
+<ul class="mt-4 space-y-5">
+  {chunks[0].map((a) => <AreaItem area={a} width={width(a.total)} />)}
+</ul>
+{
+  chunks[1].length > 0 && (
+    <details class="mt-5">
+      <summary class="flex min-h-11 cursor-pointer items-center underline underline-offset-2">
+        Visa alla {areas.length} områden
+      </summary>
+      <ul class="mt-4 space-y-5">
+        {chunks[1].map((a) => (
+          <AreaItem area={a} width={width(a.total)} />
+        ))}
+      </ul>
+    </details>
+  )
+}

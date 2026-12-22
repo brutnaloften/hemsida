@@ -1,0 +1,188 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import VerdictBar from '@/components/VerdictBar.astro';
+import AiNotice from '@/components/facit/AiNotice.astro';
+import AreaRows from '@/components/facit/AreaRows.astro';
+import OutcomeTable from '@/components/facit/OutcomeTable.astro';
+import ReadingGuide from '@/components/facit/ReadingGuide.astro';
+import { PartyChip } from '@/components/ui/party-chip';
+import freshness from '@/data/freshness.json';
+import { MIN_SHARE_TOTAL, buildPartyFacit, shareText } from '@/lib/facit';
+import { partyName } from '@/lib/promise-labels';
+import { formatDate } from '@/lib/start-page';
+import { getTerms } from '@/lib/term-data';
+import { ROLE_LABELS, partyRole, termOfFilePath, termPagePath } from '@/lib/terms';
+
+interface Props {
+  term: string;
+  /** Upper-case party id, e.g. "M". */
+  party: string;
+}
+
+const { term, party } = Astro.props;
+const terms = await getTerms();
+const termRecord = terms.find((t) => t.id === term);
+if (!termRecord) throw new Error(`No term record for ${term}`);
+const sources = (await getCollection('sources')).map((e) => e.data);
+const promises = (await getCollection('promises'))
+  .filter((e) => termOfFilePath(e.filePath ?? '') === term)
+  .map((e) => e.data);
+const f = buildPartyFacit(termRecord, terms, party, sources, promises);
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const path = (kind: Parameters<typeof termPagePath>[0], t: string = term, param?: string) =>
+  `${base}${termPagePath(kind, t, param)}`;
+const num = (n: number) => n.toLocaleString('sv-SE');
+const name = partyName(party);
+const heading = f.ended ? 'Facit' : 'Läget hittills';
+const roleLabel = f.role ? ROLE_LABELS[f.role] : undefined;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const riksdagUntil = (freshness.datasets as Record<string, { latestPeriod: string } | undefined>)[
+  `riksdag-${term}`
+]?.latestPeriod;
+const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1);
+const subtitles: Record<string, string> = {};
+for (const t of terms) {
+  const r = partyRole(t, party);
+  if (r) subtitles[t.id] = ROLE_LABELS[r];
+}
+const h2 = 'font-serif text-2xl font-semibold';
+---
+
+<Layout
+  title={`${name}: ${heading.toLowerCase()} ${term} — Brutna Löften`}
+  description={shareText(f)}
+  period={{ kind: 'partyFacit', term, param: party, subtitles }}
+>
+  <div class="container mx-auto max-w-3xl px-4 py-8 md:px-6 md:py-12">
+    <a href={path('facit')} class="text-sm text-muted-foreground hover:text-foreground"
+      >&larr; {f.ended ? 'Facit' : 'Läget'} för alla partier</a
+    >
+    <div class="mt-4 flex items-center gap-4">
+      <PartyChip party={party} role={f.role} size="header" />
+      <div class="min-w-0">
+        <h1 class="font-serif text-3xl font-bold tracking-tight md:text-4xl">{name}</h1>
+        <p class="mt-1 text-muted-foreground">
+          {heading} {term}{roleLabel && ` · ${roleLabel}`}
+        </p>
+      </div>
+    </div>
+
+    {
+      f.total === 0 ? (
+        <section class="mt-8">
+          <p>
+            Inga vallöften insamlade för {name} under {term}.
+          </p>
+          {otherTerm && (
+            <p class="mt-2">
+              <a href={path('partyFacit', otherTerm.id, party)} class="underline underline-offset-2">
+                Se {name} {otherTerm.id}
+              </a>
+            </p>
+          )}
+        </section>
+      ) : (
+        <>
+          <p class="mt-4">
+            {f.ended ? 'Mandatperioden är slut.' : 'Mandatperioden pågår.'} {num(f.total)} vallöften.
+            {!f.ended && ' Detta är inget slutresultat.'}
+          </p>
+          <AiNotice />
+
+          <section class="mt-10" aria-labelledby="utfall-rubrik">
+            <h2 id="utfall-rubrik" class={h2}>
+              {f.ended ? 'Vad hände med vallöftena?' : 'Hur långt har vallöftena kommit?'}
+            </h2>
+            <VerdictBar counts={f.counts} total={f.total} class="mt-4 h-4" />
+            <OutcomeTable
+              counts={f.counts}
+              expired={f.expired}
+              ended={f.ended}
+              total={f.total}
+              caption={`${name}: vallöften per bedömning, ${term}`}
+            />
+            <p class="mt-4 text-sm text-muted-foreground">
+              {f.total >= MIN_SHARE_TOTAL
+                ? `Andelar är av partiets ${num(f.total)} vallöften och avrundade till hela procent.`
+                : `Partiet har ${num(f.total)} vallöften. Med så få löften visas inga andelar.`}
+            </p>
+          </section>
+
+          <section class="mt-10" aria-labelledby="omrade-rubrik">
+            <h2 id="omrade-rubrik" class={h2}>Per område</h2>
+            <p class="mt-2 text-sm text-muted-foreground">
+              Områden med flest löften först. Stapelns längd visar hur många löften området har.
+            </p>
+            <AreaRows areas={f.areas} maxTotal={f.maxAreaTotal} />
+          </section>
+
+          {f.agreements.map((a) => {
+            const others = a.parties.filter((p) => p !== party).map((p) => partyName(p));
+            return (
+              <section class="mt-10">
+                <h2 class={h2}>Punkter i {a.name}</h2>
+                <p class="mt-2 text-sm text-muted-foreground">
+                  {name} står bakom {a.name}
+                  {others.length > 0 && ` tillsammans med ${new Intl.ListFormat('sv-SE').format(others)}`}. Punkterna
+                  är gemensamma och räknas här för sig, inte som partiets vallöften.
+                </p>
+                <VerdictBar counts={a.counts} total={a.points} class="mt-4 h-2.5" decorative />
+                <OutcomeTable
+                  counts={a.counts}
+                  expired={a.expired}
+                  ended={f.ended}
+                  total={a.points}
+                  caption={`${name}: punkter i ${a.name} per bedömning`}
+                  compact
+                />
+                <p class="mt-3">
+                  <a href={path('agreement', term, a.id)} class="inline-flex min-h-11 items-center underline underline-offset-2">
+                    Se {a.name}
+                  </a>
+                </p>
+              </section>
+            );
+          })}
+
+          {f.otherPledges > 0 && (
+            <p class="mt-6 text-sm">
+              {num(f.otherPledges)} {f.otherPledges === 1 ? 'övrig utfästelse' : 'övriga utfästelser'} under perioden
+              räknas inte här.{' '}
+              <a href={path('party', term, party)} class="underline underline-offset-2">
+                Se dem på partiets sida
+              </a>
+              .
+            </p>
+          )}
+
+          <ReadingGuide term={term} role={f.role} rolesPending={termRecord.rolesPending ?? false} />
+
+          <section class="mt-10" aria-labelledby="citera-rubrik">
+            <h2 id="citera-rubrik" class={h2}>Citera eller dela</h2>
+            <p class="mt-3 rounded-lg border p-4">{shareText(f)}</p>
+            <p class="mt-3 break-all text-sm">Länk: {canonical}</p>
+            <p class="mt-1 text-sm text-muted-foreground">
+              Uppgifterna gäller den {formatDate(f.dataDate)}.
+              {riksdagUntil && ` Riksdagsdokument till och med ${formatDate(riksdagUntil)}.`}
+            </p>
+          </section>
+
+          <ul class="mt-8">
+            <li>
+              <a href={path('party', term, party)} class="inline-flex min-h-11 items-center underline underline-offset-2">
+                Alla {num(f.total)} vallöften i en lista
+              </a>
+            </li>
+            <li>
+              <a href={path('partier')} class="inline-flex min-h-11 items-center underline underline-offset-2">
+                Jämför med övriga partier
+              </a>
+            </li>
+          </ul>
+        </>
+      )
+    }
+  </div>
+</Layout>

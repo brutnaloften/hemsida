@@ -1,0 +1,141 @@
+import { describe, expect, it } from 'vitest';
+import {
+  buildPartyFacit,
+  buildTermFacit,
+  outcomeGroups,
+  shareOf,
+  shareText,
+  type FacitPromise,
+  type FacitSource,
+  type FacitTerm,
+} from '@/lib/facit';
+import { expiredSplit, verdictCounts } from '@/lib/party-stats';
+import type { TermInfo } from '@/lib/terms';
+
+const sources: FacitSource[] = [
+  { id: 'mani', title: 'Manifest', kind: 'manifesto', parties: ['M'] },
+  { id: 'pakt', title: 'Regeringspakten', kind: 'agreement', parties: ['M', 'L'] },
+  { id: 'tal', title: 'Ett tal', kind: 'speech', parties: ['M'] },
+];
+
+type Value = FacitPromise['verdict']['value'];
+const p = (
+  value: Value,
+  over: { source?: string; parties?: string[]; area?: string; date?: string } = {},
+) =>
+  ({
+    source: { id: over.source ?? 'mani' },
+    parties: over.parties ?? ['M'],
+    area: over.area ?? 'Energi',
+    verdict: { value, date: over.date ?? '2026-10-01' },
+    evidence: [],
+  }) as unknown as FacitPromise;
+
+const term: FacitTerm = {
+  id: '2022-2026',
+  roles: { M: 'government', L: 'government', S: 'opposition' },
+  agreements: ['pakt'],
+};
+const info = (id: string, rolesPending = false): TermInfo => ({
+  id,
+  promiseCount: 1,
+  rolesPending,
+});
+const endedTerms = [info('2022-2026'), info('2026-2030')];
+
+describe('buildPartyFacit', () => {
+  const promises = [
+    p('fulfilled'),
+    p('expired', { area: 'Skola och utbildning', date: '2026-12-01' }),
+    p('unassessed', { area: 'Skola och utbildning' }),
+    p('fulfilled', { source: 'pakt', parties: ['M', 'L'] }),
+    p('in_progress', { source: 'tal' }),
+  ];
+  const f = buildPartyFacit(term, endedTerms, 'M', sources, promises);
+
+  it('counts manifesto promises only, with agreement points and pledges apart', () => {
+    expect(f.total).toBe(3);
+    expect(f.counts.fulfilled).toBe(1);
+    expect(f.agreements).toMatchObject([{ name: 'Regeringspakten', points: 1 }]);
+    expect(f.otherPledges).toBe(1);
+  });
+
+  it('sorts areas by size and takes the latest verdict date', () => {
+    expect(f.areas.map((a) => a.area)).toEqual(['Skola och utbildning', 'Energi']);
+    expect(f.maxAreaTotal).toBe(2);
+    expect(f.dataDate).toBe('2026-12-01');
+  });
+
+  it('is ended only once a later term has a government', () => {
+    expect(f.ended).toBe(true);
+    const pending = [info('2022-2026'), info('2026-2030', true)];
+    expect(buildPartyFacit(term, pending, 'M', sources, promises).ended).toBe(false);
+  });
+
+  it('handles no promises, no agreement and pending roles', () => {
+    const empty = buildPartyFacit(
+      { ...term, agreements: [], rolesPending: true },
+      endedTerms,
+      'S',
+      sources,
+      promises,
+    );
+    expect(empty).toMatchObject({ total: 0, role: undefined, agreements: [], maxAreaTotal: 0 });
+    expect(shareText(empty)).toContain('Inga vallöften insamlade');
+  });
+});
+
+describe('buildTermFacit', () => {
+  it('groups parties by role in term record order', () => {
+    const t = buildTermFacit(term, endedTerms, sources, [p('fulfilled')]);
+    expect(t.groups.map((g) => [g.label, g.parties.map((x) => x.party)])).toEqual([
+      ['Regering', ['M', 'L']],
+      ['Opposition', ['S']],
+    ]);
+    expect(t.agreements).toEqual([]);
+  });
+});
+
+describe('outcomeGroups', () => {
+  const rows = (counts: Value[], ended: boolean) => {
+    const list = counts.map((v) => p(v));
+    return outcomeGroups(verdictCounts(list), expiredSplit(list), ended).flatMap((g) =>
+      g.rows.map((r) => r.verdict),
+    );
+  };
+
+  it('always shows broken, shows expired when ended and the rest only when present', () => {
+    const base = ['fulfilled', 'partially_fulfilled', 'in_progress'];
+    expect(rows([], false)).toEqual([...base, 'broken', 'not_assessable']);
+    expect(rows(['unassessed'], true)).toEqual([
+      ...base,
+      'expired',
+      'broken',
+      'not_assessable',
+      'unassessed',
+    ]);
+  });
+
+  it('splits expired into with and without documents', () => {
+    const list = [p('expired')];
+    const groups = outcomeGroups(verdictCounts(list), expiredSplit(list), true);
+    const row = groups.flatMap((g) => g.rows).find((r) => r.verdict === 'expired');
+    expect(row?.sub?.map((s) => s.n)).toEqual([0, 1]);
+  });
+});
+
+describe('shares and share text', () => {
+  it('hides shares under 20 promises', () => {
+    expect(shareOf(1, 19)).toBeUndefined();
+    expect(shareOf(15, 256)).toBe('6 %');
+  });
+
+  it('states the AI caveat, and that an ongoing term is not final', () => {
+    const counts = verdictCounts([p('fulfilled')]);
+    const base = { party: 'M', term: '2022-2026', total: 1, counts, dataDate: '2026-12-21' };
+    expect(shareText({ ...base, ended: true })).toBe(
+      'Moderaterna 2022-2026: 1 vallöfte. 1 uppfyllt. Bedömt av en AI-modell, inte granskat av en människa. Källa: Brutna Löften, 21 december 2026.',
+    );
+    expect(shareText({ ...base, ended: false })).toContain('Mandatperioden pågår.');
+  });
+});

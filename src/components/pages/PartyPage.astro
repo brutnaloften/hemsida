@@ -11,7 +11,7 @@ import { agreementEntry, buildPartyModel, type PartyRow } from '@/lib/party-page
 import { sourceLinks } from '@/lib/source-link';
 import { promisePath } from '@/lib/timeline';
 import { getTerms } from '@/lib/term-data';
-import { ROLE_LABELS, partyRole, termOfFilePath, termPagePath } from '@/lib/terms';
+import { ROLE_LABELS, isTermEnded, partyRole, termOfFilePath, termPagePath } from '@/lib/terms';
 import { AREAS } from '@/schema/areas';
 
 interface Props {
@@ -29,7 +29,7 @@ const all = (await getCollection('promises'))
   .filter((e) => termOfFilePath(e.filePath ?? '') === term)
   .map((e) => e.data);
 const model = buildPartyModel(termRecord, party, sources, all);
-const complete = model.manifesto.length > 0 && model.manifesto.every((p) => p.verdict.value !== 'unassessed');
+const ended = isTermEnded(termRecord, terms);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 // The agreement the party stands behind in this term, read from the term record (zero or one in practice).
@@ -69,7 +69,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
 
 <Layout
   title={`${name} ${term} — Brutna Löften`}
-  description={complete ? `Löften från ${name} och hur det gick för dem.` : `Löften från ${name} och hur långt de bedömts.`}
+  description={ended ? `Löften från ${name} och hur det gick för dem.` : `Löften från ${name} och hur långt de bedömts.`}
   period={{ kind: 'party', term, param: party, subtitles }}
   feed={{ path: feedPath(term, party), title: feedTitle(term, party) }}
 >
@@ -125,7 +125,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
         <>
           <div class={`mt-8 grid grid-cols-1 gap-6 ${agreement ? 'md:grid-cols-2' : ''}`}>
             <section class="rounded-md border p-4">
-              <h2 class="text-lg font-semibold">{complete ? 'Vallöften och utfall' : 'Vallöften och bedömningar'}</h2>
+              <h2 class="text-lg font-semibold">{ended ? 'Vallöften och utfall' : 'Vallöften och bedömningar'}</h2>
               <div class="mt-3">
                 {model.manifesto.length > 0 ? (
                   <VerdictCounts promises={model.manifesto.map((p) => ({ verdict: { value: p.verdict.value } }))} />
@@ -133,6 +133,13 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
                   <p class="text-sm text-muted-foreground">Inga vallöften insamlade för {term}.</p>
                 )}
               </div>
+              {model.manifesto.length > 0 && (
+                <p class="mt-2">
+                  <a href={`${base}${termPagePath('partyFacit', term, party)}`} class="inline-flex min-h-11 items-center underline underline-offset-2">
+                    {ended ? 'Se partiets facit' : 'Se läget hittills'}
+                  </a>
+                </p>
+              )}
               <p class="mt-3 text-sm text-muted-foreground">
                 Löften som flera partier står bakom räknas för varje parti.
               </p>
@@ -148,7 +155,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
                 </h2>
                 {agreement.points > 0 && (
                   <p class="mt-2 text-sm text-muted-foreground">
-                    {agreement.points} punkter, {agreement.pointsAssessed} {complete ? 'med tydligt utfall' : 'bedömda mot Riksdagens dokument'}
+                    {agreement.points} punkter, {agreement.pointsAssessed} bedömda mot Riksdagens dokument
                   </p>
                 )}
                 <div class="mt-3">

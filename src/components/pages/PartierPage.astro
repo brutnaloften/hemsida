@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import { partyName } from '@/lib/promise-labels';
-import { ROLE_LABELS, termOfFilePath, termPagePath } from '@/lib/terms';
+import { getTerms } from '@/lib/term-data';
+import { ROLE_LABELS, isTermEnded, termOfFilePath, termPagePath } from '@/lib/terms';
 import { buildPartierRows, partyStatusText, rolesPresent } from '@/lib/partier-table';
 import { outcomeCountsText } from '@/lib/manifesto';
 import { agreementName, VERDICT_LABELS } from '@/schema/promise';
@@ -29,13 +30,14 @@ const FILTER_LABELS = { government: 'Regering', support: 'Stödparti', oppositio
 const hasUnassessed = rows.some((r) => r.verdicts.unassessed > 0);
 const hasExpired = rows.some((r) => r.verdicts.expired > 0);
 const hasNotAssessable = rows.some((r) => r.verdicts.not_assessable > 0);
-const complete = rows.length > 0 && !hasUnassessed;
+const terms = await getTerms();
+const ended = !!termRecord && isTermEnded(termRecord, terms);
 const pct = (n: number, total: number) => `${(n / total) * 100}%`;
 ---
 
 <Layout
   title={`Partier ${term} — Brutna Löften`}
-  description={`Jämför partierna: ${rolesPending ? '' : 'roll i perioden, '}antal löften och ${complete ? 'utfall' : 'hur långt de bedömts'}.`}
+  description={`Jämför partierna: ${rolesPending ? '' : 'roll i perioden, '}antal löften och ${ended ? 'utfall' : 'hur långt de bedömts'}.`}
   period={{ kind: 'partier', term }}
 >
   <div class="container mx-auto max-w-[1200px] px-4 py-8 md:px-6 md:py-12">
@@ -44,6 +46,14 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
       Jämför partierna i samma mått. Ett löfte som flera partier står bakom räknas för varje parti.{' '}
       {hasUnassessed && <>&quot;Inte bedömt&quot; betyder inte att ett löfte är infriat eller brutet, bara att ingen har bedömt det ännu.{' '}</>}{hasExpired && <>&quot;Löpt ut&quot; betyder att perioden tog slut utan avgörande bedömning, inte att löftet har svikits.{' '}</>}{hasNotAssessable && <><strong>Ej bedömbart</strong> gäller löften som är för vaga för att kunna bedömas. De räknas inte som bedömda.</>}
     </p>
+
+    {rows.some((r) => r.promiseCount > 0) && (
+      <p class="mt-2">
+        <a href={`${base}${termPagePath('facit', term)}`} class="inline-flex min-h-11 items-center underline underline-offset-2">
+          {ended ? 'Se facit för perioden' : 'Se läget för perioden'}
+        </a>
+      </p>
+    )}
 
     {rows.length === 0 && <p class="mt-8">Löften för perioden samlas in.</p>}
     {
@@ -61,7 +71,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
           <div class="mt-4 overflow-x-auto rounded-xl border" tabindex="0" role="region" aria-label="Tabell över partier, rulla i sidled">
             <table class="w-full min-w-[640px] border-collapse text-left text-[15px]">
               <caption class="sr-only">
-                Partier i {term}: {!rolesPending && 'roll i perioden, '}antal löften och {complete ? 'utfall' : 'bedömning'}
+                Partier i {term}: {!rolesPending && 'roll i perioden, '}antal löften och {ended ? 'utfall' : 'bedömning'}
                 {agreements.length > 0 && `, samt utfall i ${agreements.map(agreementName).join(' och ')}`}
               </caption>
               <thead class="bg-muted/50 text-xs uppercase tracking-wider text-muted-foreground">
@@ -69,7 +79,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
                   <th scope="col" class="px-4 py-3 font-semibold">Parti</th>
                   {!rolesPending && <th scope="col" class="px-4 py-3 font-semibold">Roll i perioden</th>}
                   <th scope="col" class="px-4 py-3 text-right font-semibold">Vallöften</th>
-                  <th scope="col" class="px-4 py-3 font-semibold">{complete ? 'Utfall' : 'Bedömning'}</th>
+                  <th scope="col" class="px-4 py-3 font-semibold">{ended ? 'Utfall' : 'Bedömning'}</th>
                   {agreements.map((a) => (
                     <th scope="col" class="px-4 py-3 font-semibold">I {agreementName(a)}</th>
                   ))}
@@ -103,7 +113,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
                           <span class="text-sm text-muted-foreground">Står inte bakom överenskommelsen</span>
                         ) : cell.total === 0 ? (cell.points > 0 ? (
                           <p class="text-sm text-muted-foreground">
-                            {cell.points} punkter, {cell.pointsAssessed} {complete ? 'med tydligt utfall' : 'bedömda mot Riksdagens dokument'}
+                            {cell.points} punkter, {cell.pointsAssessed} bedömda mot Riksdagens dokument
                           </p>
                         ) : (
                           <span class="text-sm text-muted-foreground">
@@ -121,7 +131,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
                             </p>
                             {cell.points > 0 && (
                               <p class="mt-1 text-sm text-muted-foreground">
-                                {cell.points} punkter, {cell.pointsAssessed} {complete ? 'med tydligt utfall' : 'bedömda mot Riksdagens dokument'}
+                                {cell.points} punkter, {cell.pointsAssessed} bedömda mot Riksdagens dokument
                               </p>
                             )}
                           </>

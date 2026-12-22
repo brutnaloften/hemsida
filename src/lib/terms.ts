@@ -8,7 +8,15 @@
 import { PARTIES } from '@/schema/promise';
 import type { Term } from '@/schema/term';
 
-export type PageKind = 'start' | 'partier' | 'party' | 'lofter' | 'agreement' | 'senaste';
+export type PageKind =
+  | 'start'
+  | 'partier'
+  | 'party'
+  | 'lofter'
+  | 'agreement'
+  | 'senaste'
+  | 'facit'
+  | 'partyFacit';
 
 export type Role = NonNullable<Term['roles'][keyof Term['roles']]>;
 
@@ -88,6 +96,10 @@ export function termPagePath(kind: PageKind, term: string, param?: string): stri
       return `${term}/overenskommelse/${param ?? ''}`;
     case 'senaste':
       return `${term}/senaste`;
+    case 'facit':
+      return `${term}/facit`;
+    case 'partyFacit':
+      return `${term}/facit/${(param ?? '').toLowerCase()}`;
   }
 }
 

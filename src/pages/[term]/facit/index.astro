@@ -1,0 +1,9 @@
+---
+import FacitPage from '@/components/pages/FacitPage.astro';
+import { termPaths } from '@/lib/term-paths';
+
+export const getStaticPaths = termPaths;
+const { term } = Astro.params;
+---
+
+<FacitPage term={term!} />
