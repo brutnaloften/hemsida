@@ -36,8 +36,8 @@ body:
       label: Löfte (länk till löftessidan eller löftets id)
       description: >-
         Krävs om du föreslår ett nytt belägg. Klistra in länken till löftessidan (t.ex.
-        https://xn--brutnalften-xfb.se/lofte/<id>) eller löftets id.
-      placeholder: https://xn--brutnalften-xfb.se/lofte/exempel-lofte-id
+        https://brutnaloften.se/lofte/<id>) eller löftets id.
+      placeholder: https://brutnaloften.se/lofte/exempel-lofte-id
     validations:
       required: false
   - type: dropdown
