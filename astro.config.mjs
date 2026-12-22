@@ -8,6 +8,9 @@ export default defineConfig({
   output: 'static',
   site: 'https://brutnaloften.se',
   base: '/',
+  // The share cards (src/pages/og) spend most of their time encoding PNGs off the main thread, so
+  // rendering several pages at once cuts their build time several times over.
+  build: { concurrency: 4 },
   // Old promise pages that were split into several promises (tools/split-promises.ts).
   redirects: JSON.parse(
     readFileSync(new URL('./src/data/promise-redirects.json', import.meta.url), 'utf-8'),

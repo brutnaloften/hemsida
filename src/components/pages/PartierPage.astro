@@ -68,27 +68,27 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
             ))}
           </div>}
 
-          <div class="mt-4 overflow-x-auto rounded-xl border" tabindex="0" role="region" aria-label="Tabell över partier, rulla i sidled">
-            <table class="w-full min-w-[640px] border-collapse text-left text-[15px]">
+          <div data-partier-scroll class="mt-4 overflow-x-auto rounded-xl border" role="region" aria-label="Tabell över partier">
+            <table role="table" class="partier-table w-full border-collapse md:min-w-[640px] text-left text-[15px]">
               <caption class="sr-only">
                 Partier i {term}: {!rolesPending && 'roll i perioden, '}antal löften och {ended ? 'utfall' : 'bedömning'}
                 {agreements.length > 0 && `, samt utfall i ${agreements.map(agreementName).join(' och ')}`}
               </caption>
-              <thead class="bg-muted/50 text-xs uppercase tracking-wider text-muted-foreground">
-                <tr>
-                  <th scope="col" class="px-4 py-3 font-semibold">Parti</th>
-                  {!rolesPending && <th scope="col" class="px-4 py-3 font-semibold">Roll i perioden</th>}
-                  <th scope="col" class="px-4 py-3 text-right font-semibold">Vallöften</th>
-                  <th scope="col" class="px-4 py-3 font-semibold">{ended ? 'Utfall' : 'Bedömning'}</th>
+              <thead role="rowgroup" class="bg-muted/50 text-xs uppercase tracking-wider text-muted-foreground">
+                <tr role="row">
+                  <th role="columnheader" scope="col" class="px-4 py-3 font-semibold">Parti</th>
+                  {!rolesPending && <th role="columnheader" scope="col" class="px-4 py-3 font-semibold">Roll i perioden</th>}
+                  <th role="columnheader" scope="col" class="px-4 py-3 text-right font-semibold">Vallöften</th>
+                  <th role="columnheader" scope="col" class="px-4 py-3 font-semibold">{ended ? 'Utfall' : 'Bedömning'}</th>
                   {agreements.map((a) => (
-                    <th scope="col" class="px-4 py-3 font-semibold">I {agreementName(a)}</th>
+                    <th role="columnheader" scope="col" class="px-4 py-3 font-semibold">I {agreementName(a)}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {rows.map((row) => (
-                  <tr data-role={row.role} class="border-t align-top">
-                    <th scope="row" class="px-4 py-3 font-normal">
+                  <tr role="row" data-role={row.role} class="border-t align-top">
+                    <th role="rowheader" scope="row" class="px-4 py-3 font-normal">
                       <a
                         href={`${base}${termPagePath('party', term, row.party)}`}
                         class="flex min-h-11 items-center gap-3 font-semibold underline-offset-2 hover:underline"
@@ -97,9 +97,9 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
                         {partyName(row.party)}
                       </a>
                     </th>
-                    {!rolesPending && row.role && <td class="px-4 py-3">{ROLE_LABELS[row.role]}</td>}
-                    <td class="px-4 py-3 text-right tabular-nums">{row.promiseCount}</td>
-                    <td class="min-w-48 px-4 py-3">
+                    {!rolesPending && row.role && <td role="cell" data-label="Roll i perioden" class="px-4 py-3">{ROLE_LABELS[row.role]}</td>}
+                    <td role="cell" data-label="Vallöften" class="px-4 py-3 text-right tabular-nums">{row.promiseCount}</td>
+                    <td role="cell" data-label={ended ? 'Utfall' : 'Bedömning'} class="px-4 py-3 md:min-w-48">
                       <VerdictBar counts={row.verdicts} total={row.promiseCount} decorative />
                       <p class="mt-1.5 text-sm text-muted-foreground">
                         {row.promiseCount === 0
@@ -107,8 +107,8 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
                           : partyStatusText(row)}
                       </p>
                     </td>
-                    {row.agreements.map((cell) => (
-                      <td class="min-w-48 px-4 py-3">
+                    {row.agreements.map((cell, i) => (
+                      <td role="cell" data-label={`I ${agreementName(agreements[i]!)}`} class="px-4 py-3 md:min-w-48">
                         {!cell.stands ? (
                           <span class="text-sm text-muted-foreground">Står inte bakom överenskommelsen</span>
                         ) : cell.total === 0 ? (cell.points > 0 ? (
@@ -207,9 +207,55 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
     color: hsl(var(--background));
     border-color: hsl(var(--foreground));
   }
+  /* Phones: one card per party, each value labelled, instead of a sideways scroll. */
+  @media (max-width: 767px) {
+    .partier-table,
+    .partier-table tbody,
+    .partier-table tbody th,
+    .partier-table tbody td {
+      display: block;
+    }
+    .partier-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .partier-table tbody tr:not([hidden]) {
+      display: block;
+      padding-block: 0.5rem;
+    }
+    .partier-table tbody tr:first-child {
+      border-top: 0;
+    }
+    .partier-table tbody th,
+    .partier-table tbody td {
+      padding-block: 0.375rem;
+      text-align: left;
+    }
+    .partier-table td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: hsl(var(--muted-foreground));
+    }
+  }
 </style>
 
 <script>
+  // A keyboard tab stop only while the table actually scrolls sideways (never in the card layout).
+  const scroller = document.querySelector<HTMLElement>('[data-partier-scroll]');
+  if (scroller) {
+    new ResizeObserver(() => {
+      if (scroller.scrollWidth > scroller.clientWidth) scroller.tabIndex = 0;
+      else scroller.removeAttribute('tabindex');
+    }).observe(scroller);
+  }
+
   // Progressive enhancement: without JS the filter chips stay hidden and the full table shows.
   const bar = document.querySelector<HTMLElement>('[data-partier-filters]');
   if (bar) {
