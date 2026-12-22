@@ -3,6 +3,7 @@ import type { AgreementOutcome, Evidence } from '@/schema/promise';
 import {
   agreementOutcomeCounts,
   assessedCount,
+  expiredSplit,
   isTermComplete,
   outcomeBreakdownText,
   verdictBarSegments,
@@ -137,5 +138,27 @@ describe('verdict count texts', () => {
       { verdict: 'fulfilled', n: 1 },
       { verdict: 'expired', n: 2 },
     ]);
+  });
+});
+
+describe('expiredSplit', () => {
+  const doc = (kind: string, relevance = 'match') => ({ kind, relevance }) as unknown as Evidence;
+  const q = (value: PartyPromise['verdict']['value'], evidence: Evidence[]) => ({
+    verdict: { value },
+    evidence,
+  });
+
+  it('counts only expired promises, by linked Riksdag documents', () => {
+    expect(
+      expiredSplit([
+        q('expired', [doc('prop')]),
+        q('expired', [doc('agreement'), doc('bet', 'partial')]),
+        q('expired', []),
+        q('expired', [doc('agreement'), doc('statistic'), doc('budget')]),
+        q('expired', [doc('bet', 'contradicts')]),
+        q('fulfilled', [doc('sfs')]),
+        q('in_progress', []),
+      ]),
+    ).toEqual({ withDocuments: 2, withoutDocuments: 3 });
   });
 });
