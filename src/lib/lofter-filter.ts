@@ -3,11 +3,14 @@
  * Pure functions so they can be tested without a DOM. Params: q, parti, omrade,
  * bedomning, overenskommelse (repeatable where several values are allowed).
  */
-import { AGREEMENT_OUTCOMES, PARTIES, VERDICTS } from '@/schema/promise';
+import { AGREEMENT_OUTCOMES, PARTIES, VERDICTS, VERDICT_LABELS } from '@/schema/promise';
 import type { AgreementOutcome } from '@/schema/promise';
+import { partyName } from '@/lib/promise-labels';
 import { AREAS } from '@/schema/areas';
 
 type Verdict = (typeof VERDICTS)[number];
+
+export const LOFTER_PAGE_SIZE = 50;
 
 export interface LofterFilters {
   q: string;
@@ -30,6 +33,47 @@ export interface FilterableRow {
   area: string;
   verdict: Verdict;
   outcome?: AgreementOutcome;
+}
+
+/** One promise in the Löften list, as served in `<term>/lofter.json`. */
+export interface LofterRow extends FilterableRow {
+  id: string;
+  title: string;
+  parties: string[];
+  assessedBy?: 'ai' | 'human';
+  /** Searchable text that is not shown in the list: description, keywords, committee, type. */
+  text: string;
+}
+
+/** Text the fuzzy search runs over, composed in the browser so it is not sent twice. */
+export function searchText(row: LofterRow): string {
+  return [
+    row.title,
+    row.text,
+    row.parties.map((c) => `${c} ${partyName(c)}`).join(' '),
+    row.area,
+    VERDICT_LABELS[row.verdict],
+  ].join(' ');
+}
+
+export interface LofterCounts {
+  party: Record<string, number>;
+  verdict: Record<string, number>;
+  outcome: Record<string, number>;
+}
+
+/** Number of rows per filter option. */
+export function countOptions(rows: readonly FilterableRow[]): LofterCounts {
+  const counts: LofterCounts = { party: {}, verdict: {}, outcome: {} };
+  const add = (group: Record<string, number>, key: string) => {
+    group[key] = (group[key] ?? 0) + 1;
+  };
+  for (const r of rows) {
+    for (const p of r.parties) add(counts.party, p);
+    add(counts.verdict, r.verdict);
+    if (r.outcome) add(counts.outcome, r.outcome);
+  }
+  return counts;
 }
 
 /** Keep only values from the allowed list, in the list's order; unknown values are dropped. */

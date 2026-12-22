@@ -1,0 +1,27 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SenastePage from '@/components/pages/SenastePage.astro';
+import { getTermChanges } from '@/lib/feed-pages';
+import { termPaths } from '@/lib/term-paths';
+
+/** `/<term>/senaste`, `/<term>/senaste/2`, ...: the changelog, newest first. */
+export const getStaticPaths = (async ({ paginate }) => {
+  const terms = await termPaths();
+  const pages = await Promise.all(
+    terms.map(async ({ params }) =>
+      paginate(await getTermChanges(params.term), { params, pageSize: 100 }),
+    ),
+  );
+  return pages.flat();
+}) satisfies GetStaticPaths;
+
+const { term } = Astro.params;
+const { page } = Astro.props;
+---
+
+<SenastePage
+  term={term}
+  changes={page.data}
+  page={page.currentPage}
+  lastPage={page.lastPage}
+/>

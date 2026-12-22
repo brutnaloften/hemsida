@@ -6,4 +6,4 @@ import { termPagePath } from '@/lib/terms';
 const term = await getDefaultTerm();
 ---
 
-<Redirect to={termPagePath('lofter', term)} />
+<Redirect to={termPagePath('lofter', term)} keepQuery />

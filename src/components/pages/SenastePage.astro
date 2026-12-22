@@ -1,26 +1,28 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import RecentChangeRow from '@/components/RecentChangeRow.astro';
-import { buildRecentChanges, groupByDate } from '@/lib/recent-changes';
+import { groupByDate, type RecentChange } from '@/lib/recent-changes';
 import { feedPath, feedTitle } from '@/lib/feed-pages';
 import { formatDate } from '@/lib/start-page';
-import { termOfFilePath, termPagePath } from '@/lib/terms';
+import { termPagePath } from '@/lib/terms';
 
 interface Props {
   term: string;
+  /** The changes of this page, newest first. */
+  changes: RecentChange[];
+  page: number;
+  lastPage: number;
 }
-const { term } = Astro.props;
+const { term, changes, page, lastPage } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const promises = (await getCollection('promises'))
-  .filter((e) => termOfFilePath(e.filePath ?? '') === term)
-  .map((e) => e.data);
-const groups = groupByDate(buildRecentChanges(promises));
+const groups = groupByDate(changes);
+const pageHref = (n: number) => `${base}${termPagePath('senaste', term)}${n > 1 ? `/${n}` : ''}`;
+const pageSuffix = page > 1 ? `, sida ${page}` : '';
 ---
 
 <Layout
-  title={`Senaste ändringarna ${term} — Brutna Löften`}
-  description={`Löften från mandatperioden ${term} vars bedömning har ändrats, senaste först.`}
+  title={`Senaste ändringarna ${term}${pageSuffix} — Brutna Löften`}
+  description={`Löften från mandatperioden ${term} vars bedömning har ändrats, senaste först${pageSuffix}.`}
   period={{ kind: 'senaste', term }} feed={{ path: feedPath(term), title: feedTitle(term) }}>
   <section class="container mx-auto px-4 py-10 md:px-6">
     <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
@@ -47,6 +49,25 @@ const groups = groupByDate(buildRecentChanges(promises));
             </ul>
           </div>
         ))
+      )
+    }
+    {
+      lastPage > 1 && (
+        <nav aria-label="Sidor" class="mt-8 flex flex-wrap items-center gap-4 text-sm">
+          {page > 1 && (
+            <a href={pageHref(page - 1)} rel="prev" class="underline underline-offset-2">
+              Nyare ändringar
+            </a>
+          )}
+          <span class="text-muted-foreground">
+            Sida {page} av {lastPage}
+          </span>
+          {page < lastPage && (
+            <a href={pageHref(page + 1)} rel="next" class="underline underline-offset-2">
+              Äldre ändringar
+            </a>
+          )}
+        </nav>
       )
     }
     <p class="mt-8">

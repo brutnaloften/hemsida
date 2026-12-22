@@ -2,6 +2,7 @@
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import PeriodBar from '../components/PeriodBar.astro';
+import { AI_TAG_WARNING, AI_WARNING_ID } from '../components/ui/ai-tag';
 import type { PageKind } from '../lib/terms';
 import '../styles/globals.css';
 
@@ -91,25 +92,46 @@ const {
       </main>
       <Footer />
     </div>
+    <div
+      id={AI_WARNING_ID}
+      role="tooltip"
+      hidden
+      class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] border border-foreground bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
+    >
+      {AI_TAG_WARNING}
+    </div>
     <script>
-      // AI-tag popups sit under their tag (absolute, left-aligned). When one opens, shift it sideways
-      // so it stays inside the viewport with a 16px gutter, wherever the tag is. The tags are rendered
-      // without React hydration, so this is a delegated listener.
+      // One popup for every AI tag, placed under the tag that is hovered or focused and kept inside
+      // the viewport with a 16px gutter. Delegated listeners: the tags are not hydrated.
+      import { AI_WARNING_ID } from "../components/ui/ai-tag";
+
       const GUTTER = 16;
-      const place = (e: Event) => {
-        const tag = (e.target as Element | null)?.closest?.(".ai-tag");
-        const popup = tag?.lastElementChild as HTMLElement | null;
-        if (!popup) return;
-        popup.style.left = "";
-        const r = popup.getBoundingClientRect();
+      const popup = document.getElementById(AI_WARNING_ID)!;
+      const tagOf = (node: EventTarget | null) => (node as Element | null)?.closest?.(".ai-tag");
+      const show = (e: Event) => {
+        const tag = tagOf(e.target);
+        if (!tag) return;
+        popup.hidden = false;
+        const r = tag.getBoundingClientRect();
         const vw = document.documentElement.clientWidth;
-        let dx = 0;
-        if (r.right > vw - GUTTER) dx = vw - GUTTER - r.right;
-        if (r.left + dx < GUTTER) dx = GUTTER - r.left;
-        if (dx) popup.style.left = `${Math.round(dx)}px`;
+        const left = Math.max(GUTTER, Math.min(r.left, vw - GUTTER - popup.offsetWidth));
+        popup.style.left = `${Math.round(left + window.scrollX)}px`;
+        popup.style.top = `${Math.round(r.bottom + window.scrollY)}px`;
       };
-      document.addEventListener("mouseover", place);
-      document.addEventListener("focusin", place);
+      // Stay open while the pointer or focus moves between a tag and the popup.
+      const hide = (e: MouseEvent | FocusEvent) => {
+        const next = e.relatedTarget as Node | null;
+        if (!tagOf(e.target) && !popup.contains(e.target as Node)) return;
+        if (next && (popup.contains(next) || tagOf(next))) return;
+        popup.hidden = true;
+      };
+      document.addEventListener("mouseover", show);
+      document.addEventListener("focusin", show);
+      document.addEventListener("mouseout", hide);
+      document.addEventListener("focusout", hide);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") popup.hidden = true;
+      });
     </script>
   </body>
 </html>
