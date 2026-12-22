@@ -4,6 +4,7 @@ import {
   agreementSplitText,
   buildStartModel,
   formatDate,
+  previousEndedTerm,
   type SourceInfo,
   type StartPromise,
 } from './start-page';
@@ -113,6 +114,31 @@ describe('buildStartModel', () => {
 
   it('fails loudly when the term lists an unknown agreement', () => {
     expect(() => buildStartModel({ roles, agreements: ['saknas'] }, [], [])).toThrow(/saknas/);
+  });
+
+  it('splits expired promises by linked documents', () => {
+    const m = buildStartModel({ roles, agreements: [] }, manifestos, [
+      promise('valmanifest-2022-m', ['M'], 'expired', [{ kind: 'prop', designation: '1' }]),
+      promise('valmanifest-2022-m', ['M'], 'expired'),
+    ]);
+    expect(m.keyNumbers.expired).toEqual({ withDocuments: 1, withoutDocuments: 1 });
+  });
+
+  it('finds the previous finished term with promises', () => {
+    const t = (id: string, promiseCount: number, rolesPending = false) => ({
+      id,
+      rolesPending,
+      published: true,
+      promiseCount,
+      complete: false,
+    });
+    const terms = [t('2018-2022', 0), t('2022-2026', 5), t('2026-2030', 5)];
+    expect(previousEndedTerm('2026-2030', terms)).toBe('2022-2026');
+    expect(previousEndedTerm('2022-2026', terms)).toBeUndefined();
+    // Not finished while the next government is still being formed.
+    expect(
+      previousEndedTerm('2026-2030', [t('2022-2026', 5), t('2026-2030', 5, true)]),
+    ).toBeUndefined();
   });
 
   it('formats dates in Swedish', () => {

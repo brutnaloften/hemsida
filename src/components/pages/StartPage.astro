@@ -7,14 +7,15 @@ import VerdictBar from '@/components/VerdictBar.astro';
 import RecentChangeRow from '@/components/RecentChangeRow.astro';
 import { buildRecentChanges } from '@/lib/recent-changes';
 import { isTermComplete, outcomeBreakdownText } from '@/lib/party-stats';
-import { getDefaultTerm } from '@/lib/term-data';
+import { getTerms } from '@/lib/term-data';
 import { partyName } from '@/lib/promise-labels';
-import { termOfFilePath, termPagePath } from '@/lib/terms';
+import { defaultTerm, isTermEnded, termOfFilePath, termPagePath } from '@/lib/terms';
 import {
   agreementSplitText,
   buildStartModel,
   electionYear,
   formatDate,
+  previousEndedTerm,
 } from '@/lib/start-page';
 
 interface Props {
@@ -38,17 +39,20 @@ const model = buildStartModel(termRecord, sources, promises);
 const { keyNumbers: k } = model;
 const hasData = promises.length > 0;
 const recentChanges = buildRecentChanges(promises);
-// Data driven: complete once no promise in the term is left unassessed.
+const terms = await getTerms();
+const ended = isTermEnded(termRecord, terms);
+const previousTerm = ended ? undefined : previousEndedTerm(term, terms);
+// Every promise has been looked at: only then may the page say so.
 const complete = isTermComplete(k.verdicts);
 // No agreement points to mention while the term's roles (and so its agreements) are pending.
 const countScope = model.rolesPending
   ? 'vallöften och utfästelser under mandatperioden.'
   : 'vallöften, punkter i överenskommelser och utfästelser under mandatperioden.';
-const latestTerm = await getDefaultTerm();
+const latestTerm = defaultTerm(terms);
 const keyList = [
   { n: k.promises, label: 'löften totalt' },
   { n: k.parties, label: 'partier' },
-  { n: k.assessed, label: complete ? 'med tydligt utfall' : 'bedömda mot Riksdagens dokument' },
+  { n: k.assessed, label: ended ? 'med tydligt utfall' : 'bedömda mot Riksdagens dokument' },
   { n: k.riksdagDocuments, label: 'riksdagsdokument kopplade' },
 ];
 ---
@@ -161,9 +165,18 @@ const keyList = [
           <ul class="mt-3 space-y-4">
             {model.agreements.map((a) => (
               <li>
-                <span class="agreement-badge h-8 px-3 text-sm">{a.name}</span>
+                {a.points > 0 ? (
+                  <a href={path('agreement', a.id)} class="inline-flex min-h-11 items-center gap-2 underline underline-offset-2">
+                    <span class="agreement-badge h-8 px-3 text-sm">{a.name}</span>
+                    <span class="text-sm">Se punkterna</span>
+                  </a>
+                ) : (
+                  <span class="agreement-badge h-8 px-3 text-sm">{a.name}</span>
+                )}
                 <p class="mt-2 text-sm text-muted-foreground">
-                  {formatDate(a.date)} · {num(a.points)} punkter · {a.parties.join(', ')}
+                  {[formatDate(a.date), a.points > 0 && `${num(a.points)} punkter`, a.parties.join(', ')]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </p>
               </li>
             ))}
@@ -182,18 +195,47 @@ const keyList = [
       <h2 id="status-rubrik" class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
         Var vi står just nu
       </h2>
+      {previousTerm && (
+        <p class="mt-2 max-w-3xl font-semibold">
+          Förra mandatperioden är slut.{' '}
+          <a href={`${base}${termPagePath('start', previousTerm)}`} class="underline underline-offset-2">
+            Se hur det gick för löftena {previousTerm}
+          </a>
+        </p>
+      )}
       <p class="mt-2 max-w-3xl">
+        {ended && 'Mandatperioden är slut. '}
         {complete
-          ? `Alla ${num(k.promises)} löften har granskats${k.verdicts.expired > 0 ? `; ${num(k.verdicts.expired)} löpte ut utan avgörande bedömning` : ''}. `
+          ? `Alla ${num(k.promises)} löften har granskats. `
           : `${num(k.assessed)} av ${num(k.promises)} löften är bedömda mot Riksdagens dokument. `}
         Siffran gäller alla löften under perioden:{' '}
         {countScope}{' '}
-        {!complete && <><strong>Inte bedömt</strong> säger ingenting om
-        huruvida ett löfte hålls. Det betyder bara att ingen har bedömt det ännu.{' '}</>}{' '}
-        {k.verdicts.expired > 0 && <><strong>Löpt ut</strong> betyder att mandatperioden tog slut utan att löftet fick en
-        avgörande bedömning, inte att det har svikits.{' '}</>}
+        {k.verdicts.unassessed > 0 && <><strong>Inte bedömt</strong> säger ingenting om
+        huruvida ett löfte hålls. Det betyder bara att ingen har bedömt det ännu.{' '}</>}
         {k.verdicts.not_assessable > 0 && <><strong>Ej bedömbart</strong> gäller löften som är för vaga för att kunna bedömas. De räknas inte som bedömda.{' '}</>}
         <a href={`${base}om-metoden`} class="underline underline-offset-2">Så arbetar vi</a>
+      </p>
+      {k.verdicts.expired > 0 && (
+        <div class="mt-3 max-w-3xl">
+          <p>
+            <strong>Löpt ut:</strong> {num(k.verdicts.expired)} {k.verdicts.expired === 1 ? 'löfte' : 'löften'}. Mandatperioden tog slut utan
+            avgörande bedömning, vilket inte säger att något har svikits.
+          </p>
+          <ul class="mt-1 list-disc pl-5">
+            <li>{num(k.expired.withDocuments)} har riksdagsdokument som talar för löftet, men ingen beslutad lag.</li>
+            <li>{num(k.expired.withoutDocuments)} har inga kopplade riksdagsdokument.</li>
+          </ul>
+          {k.expired.withoutDocuments > 0 && (
+            <p class="mt-1 text-sm text-muted-foreground">
+              Att inga dokument är kopplade betyder inte säkert att inget gjordes. Vissa löften gäller sådant som
+              inte syns i riksdagens dokument, till exempel regeringsbeslut eller uppdrag till myndigheter.
+            </p>
+          )}
+        </div>
+      )}
+      <p class="mt-3 max-w-3xl">
+        <strong>Brutet:</strong> {num(k.verdicts.broken)} {k.verdicts.broken === 1 ? 'löfte' : 'löften'}. Brutet används bara när det finns belägg för att
+        partiet gjorde tvärtemot löftet eller röstade emot det. Att något inte blev av räknas inte som brutet.
       </p>
     </div>
   </section>
@@ -224,7 +266,7 @@ const keyList = [
                     .filter((s) => s.points > 0)
                     .map((s) => (
                       <span class="text-sm text-muted-foreground">
-                        {s.agreement.name}: {num(s.points)} punkter, {num(s.assessed)} {complete ? 'med tydligt utfall' : 'bedömda mot Riksdagens dokument'}
+                        {s.agreement.name}: {num(s.points)} punkter, {num(s.assessed)} {ended ? 'med tydligt utfall' : 'bedömda mot Riksdagens dokument'}
                       </span>
                     ))}
                   {c.agreementSplits
