@@ -20,14 +20,19 @@ export function feedTitle(term: string, party?: string): string {
     : `Brutna Löften – senaste ändringar (${term})`;
 }
 
-/** Renders the Atom feed of a term's verdict changes, optionally only one party's promises. */
-export async function renderTermFeed(site: URL, term: string, party?: Party): Promise<string> {
-  const base = import.meta.env.BASE_URL;
-  const origin = site.origin;
+/** Every verdict change of a term, newest first, optionally only one party's promises. */
+export async function getTermChanges(term: string, party?: Party) {
   const promises = (await getCollection('promises'))
     .filter((e) => termOfFilePath(e.filePath ?? '') === term)
     .map((e) => e.data)
     .filter((p) => !party || p.parties.includes(party));
+  return buildRecentChanges(promises);
+}
+
+/** Renders the Atom feed of a term's verdict changes, optionally only one party's promises. */
+export async function renderTermFeed(site: URL, term: string, party?: Party): Promise<string> {
+  const base = import.meta.env.BASE_URL;
+  const origin = site.origin;
   return buildAtomFeed({
     siteUrl: origin,
     base,
@@ -39,6 +44,6 @@ export async function renderTermFeed(site: URL, term: string, party?: Party): Pr
       party ? termPagePath('party', term, party) : termPagePath('senaste', term),
     ),
     promiseUrl: (id) => absoluteUrl(origin, base, promisePath(id)),
-    changes: buildRecentChanges(promises),
+    changes: await getTermChanges(term, party),
   });
 }

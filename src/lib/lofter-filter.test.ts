@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
+  countOptions,
   EMPTY_FILTERS,
   hasActiveFilters,
   matchesFilters,
   parseFilters,
+  searchText,
   serializeFilters,
   toggleValue,
+  type LofterRow,
 } from './lofter-filter';
+import { AREAS } from '@/schema/areas';
 
 describe('lofter filters in the URL', () => {
   it('round-trips', () => {
@@ -65,5 +69,32 @@ describe('toggleValue', () => {
   it('adds and removes', () => {
     expect(toggleValue(['a'], 'b')).toEqual(['a', 'b']);
     expect(toggleValue(['a', 'b'], 'a')).toEqual(['b']);
+  });
+});
+
+describe('searchText and countOptions', () => {
+  const row: LofterRow = {
+    id: 'kd-x',
+    title: 'Bygg mer',
+    area: AREAS[0],
+    parties: ['KD'],
+    verdict: 'unassessed',
+    outcome: 'not_addressed',
+    text: 'järnväg',
+  };
+
+  it('covers the hidden text, party name, area and verdict label', () => {
+    const s = searchText(row);
+    for (const part of ['Bygg mer', 'järnväg', 'Kristdemokraterna', AREAS[0]]) {
+      expect(s).toContain(part);
+    }
+  });
+
+  it('counts rows per option', () => {
+    expect(countOptions([row, { ...row, parties: ['KD', 'M'], outcome: undefined }])).toEqual({
+      party: { KD: 2, M: 1 },
+      verdict: { unassessed: 2 },
+      outcome: { not_addressed: 1 },
+    });
   });
 });

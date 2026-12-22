@@ -8,12 +8,16 @@ import { VerdictBadge } from '@/components/ui/verdict-badge';
 import { useDebounce } from '@/hooks/useDebounce';
 import {
   EMPTY_FILTERS,
+  LOFTER_PAGE_SIZE as PAGE_SIZE,
   hasActiveFilters,
   matchesFilters,
   parseFilters,
+  searchText,
   serializeFilters,
   toggleValue,
+  type LofterCounts,
   type LofterFilters,
+  type LofterRow,
 } from '@/lib/lofter-filter';
 import { PARTY_NAMES } from '@/lib/promise-labels';
 import {
@@ -22,27 +26,20 @@ import {
   VERDICTS,
   VERDICT_LABELS,
 } from '@/schema/promise';
-import type { AgreementOutcome, ROLES } from '@/schema/promise';
-
-const PAGE_SIZE = 50;
-
-export interface LofterRow {
-  id: string;
-  title: string;
-  area: string;
-  href: string;
-  parties: string[];
-  /** Role per party in the selected term, from the term record. */
-  roles: Record<string, (typeof ROLES)[number]>;
-  verdict: (typeof VERDICTS)[number];
-  assessedBy?: 'ai' | 'human';
-  outcome?: AgreementOutcome;
-  /** Text the fuzzy search runs over. */
-  search: string;
-}
+import type { ROLES } from '@/schema/promise';
+import { promisePath } from '@/lib/timeline';
 
 interface Props {
-  rows: LofterRow[];
+  /** The first page, rendered into the HTML; replaced by the full list once it has loaded. */
+  initialRows: LofterRow[];
+  total: number;
+  counts: LofterCounts;
+  /** Role per party in the selected term, from the term record. */
+  roles: Record<string, (typeof ROLES)[number]>;
+  /** Site base path, with trailing slash. */
+  base: string;
+  /** URL of the full list (`<term>/lofter.json`). */
+  dataUrl: string;
   areas: string[];
   /** The term's agreement, only when some promise has agreement evidence. */
   agreement?: { shortTitle?: string; title: string };
@@ -86,9 +83,31 @@ function CheckGroup<T extends string>({
   );
 }
 
-export default function LofterList({ rows, areas, agreement }: Props) {
+export default function LofterList({
+  initialRows,
+  total,
+  counts,
+  roles,
+  base,
+  dataUrl,
+  areas,
+  agreement,
+}: Props) {
+  const [allRows, setAllRows] = useState<LofterRow[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const rows = allRows ?? initialRows;
   const fuzzy = useMemo(() => new uFuzzy({ intraMode: 1 }), []);
-  const haystack = useMemo(() => rows.map((r) => r.search), [rows]);
+  const haystack = useMemo(() => rows.map(searchText), [rows]);
+
+  useEffect(() => {
+    fetch(dataUrl)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<LofterRow[]>;
+      })
+      .then(setAllRows)
+      .catch(() => setFailed(true));
+  }, [dataUrl]);
 
   // `filters.q` is unused; the text query lives in `input` and its debounced copy `query`.
   const [filters, setFilters] = useState<LofterFilters>(EMPTY_FILTERS);
@@ -137,38 +156,31 @@ export default function LofterList({ rows, areas, agreement }: Props) {
     return ordered.map((i) => rows[i]).filter((r) => matchesFilters(r, effective));
   }, [rows, haystack, fuzzy, effective]);
 
-  const counts = useMemo(() => {
-    const party = new Map<string, number>();
-    const verdict = new Map<string, number>();
-    const outcome = new Map<string, number>();
-    for (const r of rows) {
-      for (const p of r.parties) party.set(p, (party.get(p) ?? 0) + 1);
-      verdict.set(r.verdict, (verdict.get(r.verdict) ?? 0) + 1);
-      if (r.outcome) outcome.set(r.outcome, (outcome.get(r.outcome) ?? 0) + 1);
-    }
-    return { party, verdict, outcome };
-  }, [rows]);
-
-  const partyOptions = [...counts.party.keys()].sort().map((p) => ({
-    value: p,
-    label: `${PARTY_NAMES[p as keyof typeof PARTY_NAMES] ?? p}`,
-    count: counts.party.get(p) ?? 0,
-  }));
-  const verdictOptions = VERDICTS.filter((v) => counts.verdict.has(v)).map((v) => ({
+  const partyOptions = Object.keys(counts.party)
+    .sort()
+    .map((p) => ({
+      value: p,
+      label: `${PARTY_NAMES[p as keyof typeof PARTY_NAMES] ?? p}`,
+      count: counts.party[p] ?? 0,
+    }));
+  const verdictOptions = VERDICTS.filter((v) => v in counts.verdict).map((v) => ({
     value: v,
     label: VERDICT_LABELS[v],
-    count: counts.verdict.get(v) ?? 0,
+    count: counts.verdict[v] ?? 0,
   }));
-  const outcomeOptions = AGREEMENT_OUTCOMES.filter((o) => counts.outcome.has(o)).map((o) => ({
+  const outcomeOptions = AGREEMENT_OUTCOMES.filter((o) => o in counts.outcome).map((o) => ({
     value: o,
     label: agreement
       ? `${AGREEMENT_OUTCOME_PHRASES[o]} ${agreement.shortTitle ?? agreement.title}`
       : o,
-    count: counts.outcome.get(o) ?? 0,
+    count: counts.outcome[o] ?? 0,
   }));
 
-  const visible = matched.slice(0, shown);
   const active = hasActiveFilters(effective);
+  // Filtering needs the full list; until it is here, do not show matches from the first page only.
+  const waiting = active && !allRows;
+  const visible = waiting ? [] : matched.slice(0, shown);
+  const matchCount = allRows ? matched.length : total;
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[16rem_minmax(0,1fr)]">
@@ -247,13 +259,24 @@ export default function LofterList({ rows, areas, agreement }: Props) {
 
       <div>
         <p className="text-sm text-muted-foreground" aria-live="polite">
-          {active ? `${matched.length} av ${rows.length} löften` : `${rows.length} löften`}
+          {waiting
+            ? failed
+              ? ''
+              : 'Laddar löften…'
+            : active
+              ? `${matched.length} av ${total} löften`
+              : `${total} löften`}
         </p>
+        {failed && (
+          <p role="alert" className="mt-2 text-sm">
+            Kunde inte ladda alla löften. Ladda om sidan för att söka, filtrera och se fler.
+          </p>
+        )}
         <ul className="mt-2 divide-y rounded-md border">
           {visible.map((r) => (
             <li key={r.id}>
               <a
-                href={r.href}
+                href={`${base}${promisePath(r.id)}`}
                 className="flex min-h-11 flex-col gap-2 px-3 py-2 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:items-center sm:justify-between sm:gap-4"
               >
                 <span className="flex min-w-0 items-center gap-3">
@@ -262,7 +285,7 @@ export default function LofterList({ rows, areas, agreement }: Props) {
                       <PartyChip
                         key={p}
                         party={p}
-                        role={r.roles[p]}
+                        role={roles[p]}
                         size="inline"
                         title={PARTY_NAMES[p as keyof typeof PARTY_NAMES]}
                       />
@@ -283,13 +306,13 @@ export default function LofterList({ rows, areas, agreement }: Props) {
               </a>
             </li>
           ))}
-          {visible.length === 0 && (
+          {visible.length === 0 && !waiting && (
             <li className="px-3 py-6 text-center text-sm text-muted-foreground">
               Inga löften matchar sökningen.
             </li>
           )}
         </ul>
-        {visible.length < matched.length && (
+        {!waiting && !failed && visible.length < matchCount && (
           <button
             type="button"
             className="mt-4 h-10 rounded-md border border-input bg-background px-4 text-sm font-medium hover:bg-accent"

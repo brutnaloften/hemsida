@@ -1,14 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import LofterList from '../LofterList';
-import { AREAS } from '@/schema/areas';
-import { PARTY_NAMES, TYPE_LABELS } from '@/lib/promise-labels';
+import { getLofterData } from '@/lib/lofter-data';
+import { countOptions, LOFTER_PAGE_SIZE } from '@/lib/lofter-filter';
 import { getTerms } from '@/lib/term-data';
 import { suggestPromiseUrl } from '@/lib/promise-page';
-import { partyRole, termOfFilePath, termPagePath } from '@/lib/terms';
-import { isAgreement, promisePath } from '@/lib/timeline';
-import { VERDICT_LABELS } from '@/schema/promise';
+import { termPagePath } from '@/lib/terms';
 
 interface Props {
   term: string;
@@ -16,54 +13,10 @@ interface Props {
 const { term } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const terms = await getTerms();
-const termRecord = terms.find((t) => t.id === term);
-const other = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1);
-const sources = new Map((await getCollection('sources')).map((e) => [e.data.id, e.data]));
-const promises = (await getCollection('promises'))
-  .filter((e) => termOfFilePath(e.filePath ?? '') === term)
-  .map((e) => e.data);
-
-const agreementIds = new Set<string>();
-const rows = promises
-  .map((p) => {
-    const entries = p.evidence.filter(
-      (e) => isAgreement(e) && (termRecord?.agreements.includes(e.source) ?? true),
-    );
-    const latest = entries.length > 0 ? entries.reduce((a, b) => (b.date > a.date ? b : a)) : undefined;
-    if (latest) agreementIds.add(latest.source);
-    return {
-      id: p.id,
-      title: p.title,
-      area: p.area,
-      href: `${base}${promisePath(p.id)}`,
-      parties: p.parties,
-      roles: Object.fromEntries(
-        p.parties.flatMap((party) => {
-          const role = termRecord ? partyRole(termRecord, party) : undefined;
-          return role ? [[party, role]] : [];
-        }),
-      ),
-      verdict: p.verdict.value,
-      ...(p.verdict.assessedBy && { assessedBy: p.verdict.assessedBy }),
-      outcome: latest?.outcome,
-      search: [
-        p.title,
-        p.description,
-        p.parties.map((c) => `${c} ${PARTY_NAMES[c]}`).join(' '),
-        p.keywords.join(' '),
-        p.area,
-        p.committee ?? '',
-        TYPE_LABELS[p.type],
-        VERDICT_LABELS[p.verdict.value],
-      ].join(' '),
-    };
-  })
-  .sort((a, b) => a.title.localeCompare(b.title, 'sv'));
-
-// One agreement per term in practice; the filter and badges name it.
-const agreement = agreementIds.size === 1 ? sources.get([...agreementIds][0]) : undefined;
-const areas = AREAS.filter((a) => promises.some((p) => p.area === a));
+const other = (await getTerms()).filter((t) => t.id !== term && t.promiseCount > 0).at(-1);
+const { rows, roles, areas, agreement } = await getLofterData(term);
+// Only the first page is rendered into the HTML; the island fetches the rest.
+const initialRows = rows.slice(0, LOFTER_PAGE_SIZE).map((r) => ({ ...r, text: '' }));
 ---
 
 <Layout
@@ -86,7 +39,7 @@ const areas = AREAS.filter((a) => promises.some((p) => p.area === a));
       {' '}(<a href={`${base}om-metoden#skicka-in`} class="underline underline-offset-2 hover:text-foreground">så går det till</a>).
     </p>
     {
-      promises.length === 0 ? (
+      rows.length === 0 ? (
         <div class="mt-6">
           <p>Löften för perioden samlas in.</p>
           {other && (
@@ -101,9 +54,14 @@ const areas = AREAS.filter((a) => promises.some((p) => p.area === a));
         <div class="mt-6">
           <LofterList
             client:load
-            rows={rows}
+            initialRows={initialRows}
+            total={rows.length}
+            counts={countOptions(rows)}
+            roles={roles}
+            base={base}
+            dataUrl={`${base}${term}/lofter.json`}
             areas={areas}
-            agreement={agreement && { shortTitle: agreement.shortTitle, title: agreement.title }}
+            agreement={agreement}
           />
         </div>
       )
