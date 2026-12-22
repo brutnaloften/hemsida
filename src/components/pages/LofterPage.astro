@@ -5,6 +5,7 @@ import { getLofterData } from '@/lib/lofter-data';
 import { countOptions, LOFTER_PAGE_SIZE } from '@/lib/lofter-filter';
 import { getTerms } from '@/lib/term-data';
 import { suggestPromiseUrl } from '@/lib/promise-page';
+import { SUBMISSION_NOTICE } from '@/lib/repo';
 import { termPagePath } from '@/lib/terms';
 
 interface Props {
@@ -13,7 +14,8 @@ interface Props {
 const { term } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const other = (await getTerms()).filter((t) => t.id !== term && t.promiseCount > 0).at(-1);
+const others = (await getTerms()).filter((t) => t.id !== term && t.promiseCount > 0);
+const other = others.at(-1);
 const { rows, roles, areas, agreement } = await getLofterData(term);
 // Only the first page is rendered into the HTML; the island fetches the rest.
 const initialRows = rows.slice(0, LOFTER_PAGE_SIZE).map((r) => ({ ...r, text: '' }));
@@ -36,7 +38,7 @@ const initialRows = rows.slice(0, LOFTER_PAGE_SIZE).map((r) => ({ ...r, text: ''
       >
         Föreslå ett löfte
       </a>
-      {' '}(<a href={`${base}om-metoden#skicka-in`} class="underline underline-offset-2 hover:text-foreground">så går det till</a>).
+      {' '}(<a href={`${base}om-metoden#skicka-in`} class="underline underline-offset-2 hover:text-foreground">så går det till</a>). {SUBMISSION_NOTICE}
     </p>
     {
       rows.length === 0 ? (
@@ -62,6 +64,11 @@ const initialRows = rows.slice(0, LOFTER_PAGE_SIZE).map((r) => ({ ...r, text: ''
             dataUrl={`${base}${term}/lofter.json`}
             areas={areas}
             agreement={agreement}
+            otherTerms={others.map((t) => ({
+              id: t.id,
+              href: `${base}${termPagePath('lofter', t.id)}`,
+              dataUrl: `${base}${t.id}/lofter.json`,
+            }))}
           />
         </div>
       )

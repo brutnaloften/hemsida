@@ -3,6 +3,7 @@ import ThemeToggle from './ThemeToggle';
 import { getDefaultTerm } from '@/lib/term-data';
 import { navTermHrefs } from '@/lib/terms';
 import { suggestPromiseUrl } from '@/lib/promise-page';
+import { SUBMISSION_NOTICE } from '@/lib/repo';
 
 interface Props {
   /** Term of the page being shown; the term links fall back to the default term without it. */
@@ -56,9 +57,11 @@ const current = (section: string) =>
         href={submitHref}
         target="_blank"
         rel="noopener noreferrer"
+        title={SUBMISSION_NOTICE}
         class="hidden md:inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 whitespace-nowrap"
       >
-        Föreslå ett löfte
+        Föreslå ett löfte<span aria-hidden="true">&nbsp;&#8599;</span>
+        <span class="sr-only">. {SUBMISSION_NOTICE}</span>
       </a>
       <ThemeToggle client:load />
       <button
@@ -96,8 +99,9 @@ const current = (section: string) =>
           rel="noopener noreferrer"
           class="inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
         >
-          Föreslå ett löfte
+          Föreslå ett löfte<span aria-hidden="true">&nbsp;&#8599;</span>
         </a>
+        <p class="mt-1 text-xs text-muted-foreground">{SUBMISSION_NOTICE}</p>
       </li>
     </ul>
   </div>

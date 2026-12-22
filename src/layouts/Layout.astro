@@ -84,10 +84,18 @@ const {
     </script>
   </head>
   <body>
+    <!-- The path is spelled out because <base> would send a bare "#innehall" to the start page. -->
+    <a
+      id="skip-link"
+      href={`${Astro.url.pathname}#innehall`}
+      class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:border-2 focus:border-foreground focus:bg-background focus:px-4 focus:py-3 focus:text-sm focus:font-semibold"
+    >
+      Hoppa till innehållet
+    </a>
     <div class="flex flex-col min-h-screen">
       <Navbar term={period?.term ?? term} />
       {period && <PeriodBar {...period} />}
-      <main class="flex-1">
+      <main id="innehall" tabindex="-1" class="flex-1 scroll-mt-16 focus:outline-none">
         <slot />
       </main>
       <Footer />
@@ -101,16 +109,28 @@ const {
       {AI_TAG_WARNING}
     </div>
     <script>
-      // One popup for every AI tag, placed under the tag that is hovered or focused and kept inside
-      // the viewport with a 16px gutter. Delegated listeners: the tags are not hydrated.
+      // Move to the content without navigating, which would drop the query string (list filters).
+      document.getElementById("skip-link")?.addEventListener("click", (e) => {
+        const main = document.getElementById("innehall");
+        if (!main) return;
+        e.preventDefault();
+        main.focus({ preventScroll: true });
+        main.scrollIntoView();
+      });
+    </script>
+    <script>
+      // One popup for every AI tag, placed under the tag that is hovered, focused or tapped and kept
+      // inside the viewport with a 16px gutter. Delegated listeners: the tags are not hydrated.
       import { AI_WARNING_ID } from "../components/ui/ai-tag";
 
       const GUTTER = 16;
       const popup = document.getElementById(AI_WARNING_ID)!;
       const tagOf = (node: EventTarget | null) => (node as Element | null)?.closest?.(".ai-tag");
+      let anchor: Element | null = null;
       const show = (e: Event) => {
         const tag = tagOf(e.target);
         if (!tag) return;
+        anchor = tag;
         popup.hidden = false;
         const r = tag.getBoundingClientRect();
         const vw = document.documentElement.clientWidth;
@@ -125,6 +145,20 @@ const {
         if (next && (popup.contains(next) || tagOf(next))) return;
         popup.hidden = true;
       };
+      // Touch has no hover or reliable focus (iOS): a tap opens, a second tap or a tap elsewhere
+      // closes. The state is read at press time, before the emulated mouseover reopens the popup.
+      let closeOnClick = false;
+      document.addEventListener("pointerdown", (e) => {
+        const tag = tagOf(e.target);
+        closeOnClick = e.pointerType !== "mouse" && !popup.hidden && tag === anchor;
+        if (!tag && !popup.contains(e.target as Node)) popup.hidden = true;
+      });
+      document.addEventListener("click", (e) => {
+        if (!tagOf(e.target)) return;
+        if (closeOnClick) popup.hidden = true;
+        else show(e);
+        closeOnClick = false;
+      });
       document.addEventListener("mouseover", show);
       document.addEventListener("focusin", show);
       document.addEventListener("mouseout", hide);
