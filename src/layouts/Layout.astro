@@ -13,11 +13,14 @@ interface Props {
   /** Term of the page when it has no period bar (e.g. a promise); the nav links follow it. */
   term?: string;
   /** Renders the period bar under the header; set on term-dependent pages only. */
+  /** Atom feed to advertise in the head: path relative to the site base, and a Swedish title. */
+  feed?: { path: string; title: string };
   period?: { kind: PageKind; term: string; param?: string; subtitles?: Record<string, string> };
 }
 
 const {
   canonical,
+  feed,
   period,
   term,
   title = 'Brutna Löften',
@@ -40,6 +43,16 @@ const {
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffe14d" />
+    {
+      feed && (
+        <link
+          rel="alternate"
+          type="application/atom+xml"
+          title={feed.title}
+          href={new URL(feed.path, new URL(import.meta.env.BASE_URL, Astro.site)).href}
+        />
+      )
+    }
     {canonical && <link rel="canonical" href={canonical} />}
     <base href={import.meta.env.BASE_URL} />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
