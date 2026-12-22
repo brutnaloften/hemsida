@@ -1,0 +1,25 @@
+---
+import VerdictBar from '@/components/VerdictBar.astro';
+import { outcomeBreakdownText } from '@/lib/party-stats';
+import type { PartyFacit } from '@/lib/facit';
+
+interface Props {
+  area: PartyFacit['areas'][number];
+  /** CSS width of the bar, proportional to the number of promises. */
+  width: string;
+}
+const { area: a, width } = Astro.props;
+---
+
+<li>
+  <p class="flex flex-wrap items-baseline justify-between gap-x-3">
+    <span class="font-semibold">{a.area}</span>
+    <span class="text-sm tabular-nums text-muted-foreground">
+      {a.total} {a.total === 1 ? 'löfte' : 'löften'}
+    </span>
+  </p>
+  <div class="mt-1.5" style={`width:${width}`}>
+    <VerdictBar counts={a.counts} total={a.total} decorative />
+  </div>
+  <p class="mt-1 text-sm text-muted-foreground">{outcomeBreakdownText(a.counts)}</p>
+</li>

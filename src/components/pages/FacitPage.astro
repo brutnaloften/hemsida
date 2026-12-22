@@ -1,0 +1,141 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import VerdictBar from '@/components/VerdictBar.astro';
+import AiNotice from '@/components/facit/AiNotice.astro';
+import ReadingGuide from '@/components/facit/ReadingGuide.astro';
+import { PartyChip } from '@/components/ui/party-chip';
+import { buildTermFacit, outcomeGroups } from '@/lib/facit';
+import { outcomeBreakdownText } from '@/lib/party-stats';
+import { partyName } from '@/lib/promise-labels';
+import { getTerms } from '@/lib/term-data';
+import { termOfFilePath, termPagePath } from '@/lib/terms';
+import { VERDICT_LABELS } from '@/schema/promise';
+
+interface Props {
+  term: string;
+}
+
+const { term } = Astro.props;
+const terms = await getTerms();
+const termRecord = terms.find((t) => t.id === term);
+if (!termRecord) throw new Error(`No term record for ${term}`);
+const sources = (await getCollection('sources')).map((e) => e.data);
+const promises = (await getCollection('promises'))
+  .filter((e) => termOfFilePath(e.filePath ?? '') === term)
+  .map((e) => e.data);
+const model = buildTermFacit(termRecord, terms, sources, promises);
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const path = (kind: Parameters<typeof termPagePath>[0], param?: string) =>
+  `${base}${termPagePath(kind, term, param)}`;
+const num = (n: number) => n.toLocaleString('sv-SE');
+const title = `${model.ended ? 'Facit' : 'Läget hittills'} ${term}`;
+const lead = model.ended
+  ? 'Mandatperioden är slut. Här redovisas vad som hände med partiernas vallöften, enligt riksdagens dokument.'
+  : 'Mandatperioden pågår. Här redovisas hur långt partiernas vallöften har kommit hittills. Siffrorna ändras när nya dokument kommer in.';
+---
+
+<Layout
+  title={`${title} — Brutna Löften`}
+  description={lead}
+  period={{ kind: 'facit', term }}
+>
+  <div class="container mx-auto max-w-[1200px] px-4 py-8 md:px-6 md:py-12">
+    <h1 class="font-serif text-3xl font-bold tracking-tight md:text-4xl">{title}</h1>
+    <p class="mt-3 max-w-2xl text-muted-foreground">{lead}</p>
+
+    {
+      promises.length === 0 ? (
+        <p class="mt-8">Löften för perioden samlas in.</p>
+      ) : (
+        <>
+          <div class="max-w-3xl">
+            <AiNotice ended={model.ended} />
+            <p class="mt-4 text-sm">
+              Partierna har olika många vallöften och formulerar dem olika konkret. Ett löfte som flera
+              partier står bakom räknas för varje parti. Därför visas antal, inte andelar, och partierna
+              står i samma ordning som i riksdagens roller, inte efter resultat.
+            </p>
+          </div>
+
+          {model.groups.map((g) => (
+            <section class="mt-8">
+              <h2 class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                {g.label}
+              </h2>
+              <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {g.parties.map((p) => (
+                  <article class="flex flex-col gap-3 rounded-lg border p-4">
+                    <div class="flex items-center gap-3">
+                      <PartyChip party={p.party} role={p.role} size="card" />
+                      <h3 class="font-semibold">{partyName(p.party)}</h3>
+                    </div>
+                    {p.total === 0 ? (
+                      <p class="text-sm text-muted-foreground">Inga vallöften insamlade</p>
+                    ) : (
+                      <>
+                        <p class="text-sm text-muted-foreground">{num(p.total)} vallöften</p>
+                        <VerdictBar counts={p.counts} total={p.total} decorative />
+                        <dl class="text-sm">
+                          {outcomeGroups(p.counts, p.expired, p.ended)
+                            .flatMap((og) => og.rows)
+                            .map((r) => (
+                              <>
+                                <div class="flex justify-between gap-3 border-t py-1">
+                                  <dt>{VERDICT_LABELS[r.verdict]}</dt>
+                                  <dd class="font-semibold tabular-nums">{num(r.n)}</dd>
+                                </div>
+                                {r.sub && (
+                                  <>
+                                    <div class="flex justify-between gap-3 pl-4 text-muted-foreground">
+                                      <dt>med dokument</dt>
+                                      <dd class="tabular-nums">{num(p.expired.withDocuments)}</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-3 pb-1 pl-4 text-muted-foreground">
+                                      <dt>utan dokument</dt>
+                                      <dd class="tabular-nums">{num(p.expired.withoutDocuments)}</dd>
+                                    </div>
+                                  </>
+                                )}
+                              </>
+                            ))}
+                        </dl>
+                      </>
+                    )}
+                    <a
+                      href={path('partyFacit', p.party)}
+                      class="mt-auto inline-flex min-h-11 items-center text-sm underline underline-offset-2"
+                    >
+                      {model.ended ? 'Se partiets facit' : 'Se partiets läge'}
+                      <span class="sr-only">: {partyName(p.party)}</span>
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+
+          {model.agreements.length > 0 && (
+            <section class="mt-10">
+              <h2 class="font-serif text-2xl font-semibold">Överenskommelser</h2>
+              <ul class="mt-3 max-w-3xl space-y-5">
+                {model.agreements.map((a) => (
+                  <li>
+                    <a href={path('agreement', a.id)} class="inline-flex min-h-11 items-center font-semibold underline underline-offset-2">
+                      {a.name} · {num(a.points)} punkter
+                    </a>
+                    <VerdictBar counts={a.counts} total={a.points} decorative />
+                    <p class="mt-1 text-sm text-muted-foreground">{outcomeBreakdownText(a.counts)}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <ReadingGuide term={term} ended={model.ended} overview rolesPending={termRecord.rolesPending ?? false} />
+        </>
+      )
+    }
+  </div>
+</Layout>

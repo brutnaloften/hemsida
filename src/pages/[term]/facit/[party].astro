@@ -1,0 +1,10 @@
+---
+import PartyFacitPage from '@/components/pages/PartyFacitPage.astro';
+import { termPartyPaths } from '@/lib/term-paths';
+
+export const getStaticPaths = termPartyPaths;
+const { term } = Astro.params;
+const { party } = Astro.props;
+---
+
+<PartyFacitPage term={term!} party={party} />

@@ -118,6 +118,22 @@ const keyList = [
     )
   }
 
+  {ended && hasData && (
+    <section class="border-b" aria-labelledby="facit-rubrik">
+      <div class="container mx-auto px-4 py-8 md:px-6">
+        <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Facit</p>
+        <h2 id="facit-rubrik" class="mt-1 font-serif text-2xl font-semibold">Mandatperioden {term} är slut</h2>
+        <p class="mt-2 text-muted-foreground">Se vad som hände med varje partis vallöften.</p>
+        <a
+          href={path('facit')}
+          class="mt-4 inline-flex h-11 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+        >
+          Se facit för perioden
+        </a>
+      </div>
+    </section>
+  )}
+
   <!-- Government formation and agreement -->
   {model.rolesPending ? (
   <section class="container mx-auto px-4 py-10 md:px-6" aria-labelledby="regering-rubrik">
@@ -198,8 +214,8 @@ const keyList = [
       {previousTerm && (
         <p class="mt-2 max-w-3xl font-semibold">
           Förra mandatperioden är slut.{' '}
-          <a href={`${base}${termPagePath('start', previousTerm)}`} class="underline underline-offset-2">
-            Se hur det gick för löftena {previousTerm}
+          <a href={`${base}${termPagePath('facit', previousTerm)}`} class="underline underline-offset-2">
+            Se facit för {previousTerm}
           </a>
         </p>
       )}

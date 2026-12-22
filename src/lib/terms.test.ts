@@ -104,6 +104,8 @@ describe('labels and paths', () => {
     expect(termPagePath('start', '2022-2026')).toBe('2022-2026/');
     expect(termPagePath('partier', '2022-2026')).toBe('2022-2026/partier');
     expect(termPagePath('senaste', '2022-2026')).toBe('2022-2026/senaste');
+    expect(termPagePath('facit', '2022-2026')).toBe('2022-2026/facit');
+    expect(termPagePath('partyFacit', '2022-2026', 'MP')).toBe('2022-2026/facit/mp');
     expect(termPagePath('party', '2022-2026', 'M')).toBe('2022-2026/partier/m');
     expect(termPagePath('lofter', '2022-2026')).toBe('2022-2026/lofter');
     expect(termPagePath('agreement', '2022-2026', 'tidoavtalet')).toBe(
