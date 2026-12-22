@@ -31,7 +31,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   </a>
   <span class="flex flex-wrap items-center gap-2 text-sm">
     <VerdictBadge verdict={change.from} />
-    <span aria-label="ändrades till">→</span>
+    <span aria-hidden="true">→</span>
+    <span class="sr-only">ändrades till</span>
     <VerdictBadge verdict={change.to} />
     {showDate && <time datetime={change.date} class="text-muted-foreground">{formatDate(change.date)}</time>}
   </span>
