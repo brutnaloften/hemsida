@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import RecentChangeRow from '@/components/RecentChangeRow.astro';
+import { buildRecentChanges, groupByDate } from '@/lib/recent-changes';
+import { formatDate } from '@/lib/start-page';
+import { termOfFilePath, termPagePath } from '@/lib/terms';
+
+interface Props {
+  term: string;
+}
+const { term } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const promises = (await getCollection('promises'))
+  .filter((e) => termOfFilePath(e.filePath ?? '') === term)
+  .map((e) => e.data);
+const groups = groupByDate(buildRecentChanges(promises));
+---
+
+<Layout period={{ kind: 'senaste', term }}>
+  <section class="container mx-auto px-4 py-10 md:px-6">
+    <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+      Mandatperioden <span class="font-mono">{term}</span>
+    </p>
+    <h1 class="mt-2 font-serif text-3xl font-bold tracking-tight">Senaste ändringarna</h1>
+    <p class="mt-3 max-w-[60ch] text-muted-foreground">
+      Löften vars bedömning har ändrats, senaste först. Varje rad visar bedömningen före och efter.
+    </p>
+    {
+      groups.length === 0 ? (
+        <p class="mt-8">Inga bedömningar har ändrats under den här perioden ännu.</p>
+      ) : (
+        groups.map((g) => (
+          <div class="mt-8">
+            <h2 class="font-serif text-xl font-semibold">
+              <time datetime={g.date}>{formatDate(g.date)}</time>
+            </h2>
+            <ul class="mt-3 space-y-3">
+              {g.changes.map((c) => <RecentChangeRow change={c} />)}
+            </ul>
+          </div>
+        ))
+      )
+    }
+    <p class="mt-8">
+      <a href={`${base}${termPagePath('start', term)}`} class="text-sm underline underline-offset-2">Till startsidan</a>
+    </p>
+  </section>
+</Layout>

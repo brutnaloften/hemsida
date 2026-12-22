@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import VerdictBar from '@/components/VerdictBar.astro';
+import RecentChangeRow from '@/components/RecentChangeRow.astro';
+import { buildRecentChanges } from '@/lib/recent-changes';
 import { isTermComplete, outcomeBreakdownText } from '@/lib/party-stats';
 import { getDefaultTerm } from '@/lib/term-data';
 import { partyName } from '@/lib/promise-labels';
@@ -32,6 +34,7 @@ const promises = (await getCollection('promises'))
 const model = buildStartModel(termRecord, sources, promises);
 const { keyNumbers: k } = model;
 const hasData = promises.length > 0;
+const recentChanges = buildRecentChanges(promises);
 // Data driven: complete once no promise in the term is left unassessed.
 const complete = isTermComplete(k.verdicts);
 // No agreement points to mention while the term's roles (and so its agreements) are pending.
@@ -234,6 +237,19 @@ const keyList = [
       ))
     }
   </section>
+
+  <!-- Recently changed -->
+  {recentChanges.length > 0 && (
+  <section class="container mx-auto px-4 pb-10 md:px-6" aria-labelledby="senaste-rubrik">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="senaste-rubrik" class="font-serif text-2xl font-semibold">Nyligen ändrat</h2>
+      <a href={path('senaste')} class="text-sm underline underline-offset-2">Se alla ändringar ({num(recentChanges.length)})</a>
+    </div>
+    <ul class="mt-4 space-y-3">
+      {recentChanges.slice(0, 6).map((c) => <RecentChangeRow change={c} showDate />)}
+    </ul>
+  </section>
+  )}
   </>
   )}
 
