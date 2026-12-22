@@ -9,8 +9,8 @@
       "description": "Takten i utsläppsminskningen, elektrifieringen och användningen av fossilfria drivmedel ska öka utan att svenska hushåll drabbas av högre drivmedelspriser.",
       "source": {
         "id": "samarbetsregeringen-2026",
-        "page": 2,
-        "quote": "utan att svenska hushåll drabbas av högre drivmedelspriser"
+        "page": 3,
+        "quote": "Takten i utsläppsminskningen, elektrifieringen samt användningen av fossilfria drivmedel ska öka utan att svenska hushåll drabbas av högre drivmedelspriser."
       },
       "parties": ["M", "C", "KD", "L"],
       "roles": {
@@ -42,7 +42,7 @@
       "description": "Arbetet mot vardagsbrott och brottslighet som särskilt drabbar kvinnor och barn ska stärkas i hela landet.",
       "source": {
         "id": "samarbetsregeringen-2026",
-        "page": 2,
+        "page": 6,
         "quote": "Arbetet mot vardagsbrott och brottslighet som särskilt drabbar kvinnor och barn ska stärkas i hela landet."
       },
       "parties": ["M", "C", "KD", "L"],
@@ -448,7 +448,7 @@
         "KD": "government",
         "L": "government"
       },
-      "type": "inquiry",
+      "type": "other_action",
       "area": "Migration och integration",
       "committee": "SfU",
       "keywords": ["arbetskraftsinvandring", "utvärdering", "arbetstillstånd"],
@@ -910,14 +910,14 @@
         "KD": "government",
         "L": "government"
       },
-      "type": "other_action",
+      "type": "vague",
       "area": "Skola och utbildning",
       "committee": "UbU",
       "keywords": ["friskolor", "fristående skolor", "skolkvalitet"],
       "verdict": {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-27",
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
         "history": []
       },
       "evidence": []
@@ -963,7 +963,7 @@
       "id": "sr2026-nationell-vardformedling",
       "term": "2026-2030",
       "title": "Implementera den nationella vårdförmedlingen fullt ut",
-      "description": "Den nationella vårdförmedlingen implementeras fullt ut och de statliga medlen till sjukvården utvecklas till mer prestationsbaserade statsbidrag.",
+      "description": "Den nationella vårdförmedlingen implementeras fullt ut.",
       "source": {
         "id": "samarbetsregeringen-2026",
         "page": 4,
@@ -1128,7 +1128,7 @@
       "id": "sr2026-statligt-huvudmannaskap-personlig-assistans",
       "term": "2026-2030",
       "title": "Statligt huvudmannaskap för personlig assistans",
-      "description": "LSS värnas och utvecklas och ett statligt huvudmannaskap införs för den personliga assistansen.",
+      "description": "Ett statligt huvudmannaskap införs för den personliga assistansen.",
       "source": {
         "id": "samarbetsregeringen-2026",
         "page": 4,
@@ -1240,7 +1240,7 @@
         "KD": "government",
         "L": "government"
       },
-      "type": "inquiry",
+      "type": "other_action",
       "area": "Skola och utbildning",
       "committee": "UbU",
       "keywords": ["statligt huvudmannaskap", "skola", "huvudman"],
@@ -1273,7 +1273,7 @@
         "KD": "government",
         "L": "government"
       },
-      "type": "inquiry",
+      "type": "other_action",
       "area": "Hälso- och sjukvård",
       "committee": "SoU",
       "keywords": ["statligt huvudmannaskap", "sjukvård", "vårdansvar"],
@@ -1339,14 +1339,14 @@
         "KD": "government",
         "L": "government"
       },
-      "type": "other_action",
+      "type": "vague",
       "area": "Migration och integration",
       "committee": "SfU",
       "keywords": ["parallella samhällen", "segregation"],
       "verdict": {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-27",
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
         "history": []
       },
       "evidence": []
@@ -1359,7 +1359,7 @@
       "id": "sr2026-demokratikrav-for-kommunala-och-regionala-utbetalningar",
       "term": "2026-2030",
       "title": "Demokrativillkor för kommunala och regionala utbetalningar",
-      "description": "Motsvarande demokratikrav för utbetalning av statliga medel ska införas även för kommunala och regionala utbetalningar.",
+      "description": "Motsvarande demokrativillkor för utbetalning av statliga medel ska införas även för kommunala och regionala utbetalningar.",
       "source": {
         "id": "samarbetsregeringen-2026",
         "page": 5,
@@ -1374,7 +1374,7 @@
       },
       "type": "legislative",
       "area": "Rättsstat och demokrati",
-      "committee": "KrU",
+      "committee": "KU",
       "keywords": ["demokrativillkor", "bidrag", "kommuner", "regioner"],
       "verdict": {
         "value": "unassessed",
@@ -1504,14 +1504,14 @@
         "KD": "government",
         "L": "government"
       },
-      "type": "legislative",
+      "type": "vague",
       "area": "Migration och integration",
       "committee": "SfU",
       "keywords": ["medborgarskap", "integration", "medborgarskapsprov"],
       "verdict": {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-27",
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
         "history": []
       },
       "evidence": []
@@ -1656,7 +1656,7 @@
       "id": "sr2026-regelverk-for-utlandsk-finansiering-av-trossamfund",
       "term": "2026-2030",
       "title": "Regelverk för utländsk finansiering av trossamfund",
-      "description": "Uppföljningen av integrationen stärks och ett regelverk för utländsk finansiering av trossamfund införs.",
+      "description": "Ett regelverk för utländsk finansiering av trossamfund införs.",
       "source": {
         "id": "samarbetsregeringen-2026",
         "page": 5,
@@ -2032,14 +2032,14 @@
         "KD": "government",
         "L": "government"
       },
-      "type": "other_action",
+      "type": "vague",
       "area": "Energi",
       "committee": "NU",
       "keywords": ["småskalig vattenkraft", "vattenkraft"],
       "verdict": {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-27",
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
         "history": []
       },
       "evidence": []
@@ -2730,14 +2730,14 @@
         "KD": "government",
         "L": "government"
       },
-      "type": "other_action",
+      "type": "vague",
       "area": "Rättsstat och demokrati",
       "committee": "KU",
       "keywords": ["rättssäkerhet", "enskildas ställning", "förvaltning"],
       "verdict": {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-27",
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
         "history": []
       },
       "evidence": []
@@ -2798,7 +2798,7 @@
       },
       "type": "other_action",
       "area": "Familj och jämställdhet",
-      "committee": "KU",
+      "committee": "AU",
       "keywords": ["hbtqi", "rättigheter", "jämlikhet"],
       "verdict": {
         "value": "unassessed",
@@ -2994,7 +2994,7 @@
         "KD": "government",
         "L": "government"
       },
-      "type": "inquiry",
+      "type": "other_action",
       "area": "Kriminalpolitik",
       "committee": "JuU",
       "keywords": ["utvärdering", "kriminalpolitik", "effektivitet"],
@@ -3093,14 +3093,14 @@
         "KD": "government",
         "L": "government"
       },
-      "type": "other_action",
+      "type": "vague",
       "area": "Kultur, medier och idrott",
       "committee": "KrU",
       "keywords": ["public service", "bibliotek", "kulturlivet", "armlängds avstånd"],
       "verdict": {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-27",
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
         "history": []
       },
       "evidence": []
@@ -3198,14 +3198,14 @@
         "KD": "government",
         "L": "government"
       },
-      "type": "other_action",
+      "type": "vague",
       "area": "Rättsstat och demokrati",
       "committee": "KU",
       "keywords": ["riksdagen", "förankring", "parlamentarism"],
       "verdict": {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-11-27",
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
         "history": []
       },
       "evidence": []
@@ -3239,6 +3239,270 @@
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-27",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p1-6",
+    "ministry": "Arbetsmarknadsdepartementet",
+    "promise": {
+      "id": "sr2026-starka-uppfoljningen-av-integrationen",
+      "term": "2026-2030",
+      "title": "Stärkt uppföljning av integrationen",
+      "description": "Uppföljningen av integrationen stärks.",
+      "source": {
+        "id": "samarbetsregeringen-2026",
+        "page": 5,
+        "quote": "Uppföljningen av integrationen stärks"
+      },
+      "parties": ["M", "C", "KD", "L"],
+      "roles": {
+        "M": "government",
+        "C": "government",
+        "KD": "government",
+        "L": "government"
+      },
+      "type": "other_action",
+      "area": "Migration och integration",
+      "committee": "SfU",
+      "keywords": ["integration", "uppföljning", "integrationspolitik"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-27",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p1-6",
+    "ministry": "Socialdepartementet",
+    "promise": {
+      "id": "sr2026-varna-och-utveckla-lss",
+      "term": "2026-2030",
+      "title": "Värna och utveckla LSS",
+      "description": "LSS värnas och utvecklas.",
+      "source": {
+        "id": "samarbetsregeringen-2026",
+        "page": 4,
+        "quote": "LSS värnas och utvecklas"
+      },
+      "parties": ["M", "C", "KD", "L"],
+      "roles": {
+        "M": "government",
+        "C": "government",
+        "KD": "government",
+        "L": "government"
+      },
+      "type": "vague",
+      "area": "Omsorg och socialtjänst",
+      "committee": "SoU",
+      "keywords": ["LSS", "funktionshinder", "personlig assistans"],
+      "verdict": {
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p1-6",
+    "ministry": "Socialdepartementet",
+    "promise": {
+      "id": "sr2026-prestationsbaserade-statsbidrag-till-sjukvarden",
+      "term": "2026-2030",
+      "title": "Mer prestationsbaserade statsbidrag till sjukvården",
+      "description": "De statliga medlen till sjukvården utvecklas till mer prestationsbaserade statsbidrag.",
+      "source": {
+        "id": "samarbetsregeringen-2026",
+        "page": 4,
+        "quote": "de statliga medlen till sjukvården utvecklas till mer prestationsbaserade statsbidrag"
+      },
+      "parties": ["M", "C", "KD", "L"],
+      "roles": {
+        "M": "government",
+        "C": "government",
+        "KD": "government",
+        "L": "government"
+      },
+      "type": "other_action",
+      "area": "Hälso- och sjukvård",
+      "committee": "SoU",
+      "keywords": ["statsbidrag", "prestationsbaserad", "sjukvård"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-27",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p1-6",
+    "ministry": "Socialdepartementet",
+    "promise": {
+      "id": "sr2026-fortsatt-utvecklad-statlig-styrning-av-sjukvarden",
+      "term": "2026-2030",
+      "title": "Fortsatt utvecklad statlig styrning av sjukvården",
+      "description": "Den statliga styrningen av sjukvården fortsätter att utvecklas.",
+      "source": {
+        "id": "samarbetsregeringen-2026",
+        "page": 4,
+        "quote": "Den statliga styrningen av sjukvården fortsätter att utvecklas."
+      },
+      "parties": ["M", "C", "KD", "L"],
+      "roles": {
+        "M": "government",
+        "C": "government",
+        "KD": "government",
+        "L": "government"
+      },
+      "type": "vague",
+      "area": "Hälso- och sjukvård",
+      "committee": "SoU",
+      "keywords": ["statlig styrning", "sjukvård", "vårdansvar"],
+      "verdict": {
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p1-6",
+    "ministry": "Utbildningsdepartementet",
+    "promise": {
+      "id": "sr2026-fortsatt-utvecklad-statlig-styrning-av-skolan",
+      "term": "2026-2030",
+      "title": "Fortsatt utvecklad statlig styrning av skolan",
+      "description": "Den statliga styrningen av skolan fortsätter att utvecklas.",
+      "source": {
+        "id": "samarbetsregeringen-2026",
+        "page": 4,
+        "quote": "Den statliga styrningen av skolan fortsätter att utvecklas."
+      },
+      "parties": ["M", "C", "KD", "L"],
+      "roles": {
+        "M": "government",
+        "C": "government",
+        "KD": "government",
+        "L": "government"
+      },
+      "type": "vague",
+      "area": "Skola och utbildning",
+      "committee": "UbU",
+      "keywords": ["statlig styrning", "skolan", "huvudmannaskap"],
+      "verdict": {
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p1-6",
+    "ministry": "Utrikesdepartementet",
+    "promise": {
+      "id": "sr2026-aktiv-och-palitlig-medlem-i-nato",
+      "term": "2026-2030",
+      "title": "Aktiv och pålitlig medlem i Nato",
+      "description": "Sverige ska vara en aktiv och pålitlig medlem i Nato, med särskilt fokus på norra Europa tillsammans med de nordiska och baltiska grannländerna.",
+      "source": {
+        "id": "samarbetsregeringen-2026",
+        "page": 5,
+        "quote": "Sverige ska vara en aktiv och pålitlig medlem i Nato, med ett särskilt fokus på norra Europa tillsammans med de nordiska och baltiska grannländerna."
+      },
+      "parties": ["M", "C", "KD", "L"],
+      "roles": {
+        "M": "government",
+        "C": "government",
+        "KD": "government",
+        "L": "government"
+      },
+      "type": "vague",
+      "area": "Utrikes, bistånd och EU",
+      "committee": "UFöU",
+      "keywords": ["Nato", "norra Europa", "säkerhetspolitik"],
+      "verdict": {
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p1-6",
+    "ministry": "Statsrådsberedningen",
+    "promise": {
+      "id": "sr2026-aktiv-roll-inom-eu",
+      "term": "2026-2030",
+      "title": "Aktiv roll inom EU",
+      "description": "Sverige ska spela en aktiv roll inom EU.",
+      "source": {
+        "id": "samarbetsregeringen-2026",
+        "page": 5,
+        "quote": "Sverige ska spela en aktiv roll inom EU."
+      },
+      "parties": ["M", "C", "KD", "L"],
+      "roles": {
+        "M": "government",
+        "C": "government",
+        "KD": "government",
+        "L": "government"
+      },
+      "type": "vague",
+      "area": "Utrikes, bistånd och EU",
+      "committee": "UU",
+      "keywords": ["EU", "europapolitik"],
+      "verdict": {
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p1-6",
+    "ministry": "Utrikesdepartementet",
+    "promise": {
+      "id": "sr2026-stark-kraft-for-demokrati-och-manskliga-rattigheter",
+      "term": "2026-2030",
+      "title": "Stark kraft för demokrati, mänskliga rättigheter, jämställdhet och frihandel",
+      "description": "Sverige ska vara en stark kraft för demokrati, mänskliga rättigheter, jämställdhet och frihandel.",
+      "source": {
+        "id": "samarbetsregeringen-2026",
+        "page": 6,
+        "quote": "Sverige ska vara en stark kraft för demokrati, mänskliga rättigheter, jämställdhet och frihandel."
+      },
+      "parties": ["M", "C", "KD", "L"],
+      "roles": {
+        "M": "government",
+        "C": "government",
+        "KD": "government",
+        "L": "government"
+      },
+      "type": "vague",
+      "area": "Utrikes, bistånd och EU",
+      "committee": "UU",
+      "keywords": ["demokrati", "mänskliga rättigheter", "frihandel", "jämställdhet"],
+      "verdict": {
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-22",
         "history": []
       },
       "evidence": []
