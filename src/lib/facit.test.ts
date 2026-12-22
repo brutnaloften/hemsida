@@ -116,6 +116,14 @@ describe('outcomeGroups', () => {
     ]);
   });
 
+  it('does not claim a proposal for an in_progress promise on an ended term', () => {
+    const list = [p('in_progress')];
+    const groups = outcomeGroups(verdictCounts(list), expiredSplit(list), true);
+    const row = groups.flatMap((g) => g.rows).find((r) => r.verdict === 'in_progress');
+    expect(row?.explanation).toMatch(/^Arbete hade påbörjats/);
+    expect(row?.explanation).not.toContain('förslag');
+  });
+
   it('splits expired into with and without documents', () => {
     const list = [p('expired')];
     const groups = outcomeGroups(verdictCounts(list), expiredSplit(list), true);

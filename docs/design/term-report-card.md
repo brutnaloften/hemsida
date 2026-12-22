@@ -155,7 +155,7 @@ Container `max-w-3xl` (a reading page, not a dashboard). Single column at every 
     (Delvis uppfyllt)         37   14 %   >
   Inte avgjort
     (Pågår)                   47   18 %   >
-      Förslag fanns, men ingen beslutad lag när perioden tog slut.
+      Arbete hade påbörjats, men ingen beslutad lag fanns.
     (Löpt ut)                151   59 %   >
       varav med riksdagsdokument kopplade     55
       varav utan riksdagsdokument kopplade    96
@@ -338,7 +338,7 @@ Row explanations:
 
 | Row                       | Copy                                                                                                                                                                                              |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pågår (ended)             | Ett förslag fanns i riksdagen, men ingen beslutad lag fanns när mandatperioden tog slut.                                                                                                          |
+| Pågår (ended)             | Arbete hade påbörjats, till exempel en utredning eller en proposition, men ingen beslutad lag fanns när mandatperioden tog slut.                                                                  |
 | Pågår (ongoing)           | Arbete pågår, till exempel en utredning eller en proposition, men ingen beslutad lag finns ännu.                                                                                                  |
 | Löpt ut                   | Mandatperioden tog slut utan att löftet fick en avgörande bedömning. Det säger inte att löftet har svikits.                                                                                       |
 | varav (with documents)    | varav med riksdagsdokument som talar för löftet, men utan beslutad lag                                                                                                                            |
@@ -373,7 +373,7 @@ Agreement block:
 
 Mid-term pledges line (when any): `{n} övriga utfästelser under perioden räknas inte här. Se dem på partiets sida.`
 
-Reading guide, h2 "Så läser du facit":
+Reading guide, h2 "Så läser du facit" (ongoing term: "Så läser du siffrorna", also the AI notice link):
 
 > **Vad räknas.** Här räknas löftena i partiets valmanifest inför valet {valår}. Ett löfte som flera partier står bakom räknas för varje parti.
 >

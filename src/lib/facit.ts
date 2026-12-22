@@ -207,7 +207,7 @@ export function outcomeGroups(
       rows: [
         row('in_progress', {
           explanation: ended
-            ? 'Ett förslag fanns i riksdagen, men ingen beslutad lag fanns när mandatperioden tog slut.'
+            ? 'Arbete hade påbörjats, till exempel en utredning eller en proposition, men ingen beslutad lag fanns när mandatperioden tog slut.'
             : 'Arbete pågår, till exempel en utredning eller en proposition, men ingen beslutad lag finns ännu.',
         }),
         ...(ended || counts.expired > 0 ? [expiredRow] : []),

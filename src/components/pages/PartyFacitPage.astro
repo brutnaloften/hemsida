@@ -89,7 +89,7 @@ const h2 = 'font-serif text-2xl font-semibold';
             {f.ended ? 'Mandatperioden är slut.' : 'Mandatperioden pågår.'} {num(f.total)} vallöften.
             {!f.ended && ' Detta är inget slutresultat.'}
           </p>
-          <AiNotice />
+          <AiNotice ended={f.ended} />
 
           <section class="mt-10" aria-labelledby="utfall-rubrik">
             <h2 id="utfall-rubrik" class={h2}>
@@ -157,7 +157,7 @@ const h2 = 'font-serif text-2xl font-semibold';
             </p>
           )}
 
-          <ReadingGuide term={term} role={f.role} rolesPending={termRecord.rolesPending ?? false} />
+          <ReadingGuide term={term} ended={f.ended} role={f.role} rolesPending={termRecord.rolesPending ?? false} />
 
           <section class="mt-10" aria-labelledby="citera-rubrik">
             <h2 id="citera-rubrik" class={h2}>Citera eller dela</h2>

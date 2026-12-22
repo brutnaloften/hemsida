@@ -4,19 +4,22 @@ import type { Role } from '@/lib/terms';
 
 interface Props {
   term: string;
+  ended: boolean;
   /** The party's role; all role paragraphs show on the overview (`overview`). */
   role?: Role | undefined;
   overview?: boolean;
   rolesPending: boolean;
 }
-const { term, role, overview = false, rolesPending } = Astro.props;
+const { term, ended, role, overview = false, rolesPending } = Astro.props;
 const showGovernment = !rolesPending && (overview || role === 'government' || role === 'support');
 const showOpposition = !rolesPending && (overview || role === 'opposition');
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <section id="lasanvisning" class="mt-10 max-w-[65ch]" aria-labelledby="lasanvisning-rubrik">
-  <h2 id="lasanvisning-rubrik" class="font-serif text-2xl font-semibold">Så läser du facit</h2>
+  <h2 id="lasanvisning-rubrik" class="font-serif text-2xl font-semibold">
+    {ended ? 'Så läser du facit' : 'Så läser du siffrorna'}
+  </h2>
   <div class="mt-3 space-y-3">
     <p>
       <strong>Vad räknas.</strong> Här räknas löftena i partiernas valmanifest inför valet{' '}

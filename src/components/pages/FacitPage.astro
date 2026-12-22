@@ -51,7 +51,7 @@ const lead = model.ended
       ) : (
         <>
           <div class="max-w-3xl">
-            <AiNotice />
+            <AiNotice ended={model.ended} />
             <p class="mt-4 text-sm">
               Partierna har olika många vallöften och formulerar dem olika konkret. Ett löfte som flera
               partier står bakom räknas för varje parti. Därför visas antal, inte andelar, och partierna
@@ -133,7 +133,7 @@ const lead = model.ended
             </section>
           )}
 
-          <ReadingGuide term={term} overview rolesPending={termRecord.rolesPending ?? false} />
+          <ReadingGuide term={term} ended={model.ended} overview rolesPending={termRecord.rolesPending ?? false} />
         </>
       )
     }

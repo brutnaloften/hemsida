@@ -1,6 +1,10 @@
 ---
 import { AiTag } from '@/components/ui/ai-tag';
 
+interface Props {
+  ended: boolean;
+}
+const { ended } = Astro.props;
 // The layout sets <base href>, so an in-page link needs the page's own path.
 const guide = `${Astro.url.pathname}#lasanvisning`;
 ---
@@ -10,6 +14,6 @@ const guide = `${Astro.url.pathname}#lasanvisning`;
   <p class="text-sm">
     Bedömningarna är gjorda av en AI-modell och har inte granskats av en människa. De kan innehålla
     fel. Varje bedömning har en motivering och länkar till dokumenten den bygger på.{' '}
-    <a href={guide} class="underline underline-offset-2">Så läser du facit</a>
+    <a href={guide} class="underline underline-offset-2">{ended ? 'Så läser du facit' : 'Så läser du siffrorna'}</a>
   </p>
 </div>
