@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { feedPath, feedTitle } from '@/lib/feed-pages';
 import Layout from '../../layouts/Layout.astro';
 import VerdictCounts from '@/components/VerdictCounts.astro';
 import PartyList from '@/components/PartyList';
@@ -70,11 +71,15 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
   title={`${name} — Brutna Löften`}
   description={complete ? `Löften från ${name} och hur det gick för dem.` : `Löften från ${name} och hur långt de bedömts.`}
   period={{ kind: 'party', term, param: party, subtitles }}
+  feed={{ path: feedPath(term, party), title: feedTitle(term, party) }}
 >
   <div class="container mx-auto px-4 py-8 md:px-6 md:py-12">
     <a href={`${base}${termPagePath('partier', term)}`} class="text-sm text-muted-foreground hover:text-foreground"
       >&larr; Alla partier</a
     >
+    <p class="mt-3 text-sm">
+      <a href={`${base}${feedPath(term, party)}`} class="underline underline-offset-2">Följ via flöde (Atom)</a>
+    </p>
     <div class="mt-4 flex items-center gap-4">
       <PartyChip party={party} role={roleKey} size="header" />
       <div class="min-w-0">

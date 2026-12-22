@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import RecentChangeRow from '@/components/RecentChangeRow.astro';
 import { buildRecentChanges, groupByDate } from '@/lib/recent-changes';
+import { feedPath, feedTitle } from '@/lib/feed-pages';
 import { formatDate } from '@/lib/start-page';
 import { termOfFilePath, termPagePath } from '@/lib/terms';
 
@@ -17,7 +18,7 @@ const promises = (await getCollection('promises'))
 const groups = groupByDate(buildRecentChanges(promises));
 ---
 
-<Layout period={{ kind: 'senaste', term }}>
+<Layout period={{ kind: 'senaste', term }} feed={{ path: feedPath(term), title: feedTitle(term) }}>
   <section class="container mx-auto px-4 py-10 md:px-6">
     <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
       Mandatperioden <span class="font-mono">{term}</span>
@@ -25,6 +26,9 @@ const groups = groupByDate(buildRecentChanges(promises));
     <h1 class="mt-2 font-serif text-3xl font-bold tracking-tight">Senaste ändringarna</h1>
     <p class="mt-3 max-w-[60ch] text-muted-foreground">
       Löften vars bedömning har ändrats, senaste först. Varje rad visar bedömningen före och efter.
+    </p>
+    <p class="mt-3 text-sm">
+      <a href={`${base}${feedPath(term)}`} class="underline underline-offset-2">Följ via flöde (Atom)</a>
     </p>
     {
       groups.length === 0 ? (

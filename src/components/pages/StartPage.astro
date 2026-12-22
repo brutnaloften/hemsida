@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { feedPath, feedTitle } from '@/lib/feed-pages';
 import Layout from '../../layouts/Layout.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import VerdictBar from '@/components/VerdictBar.astro';
@@ -50,7 +51,7 @@ const keyList = [
 ];
 ---
 
-<Layout period={{ kind: 'start', term }}>
+<Layout period={{ kind: 'start', term }} feed={{ path: feedPath(term), title: feedTitle(term) }}>
   <!-- Hero -->
   <section class="border-b">
     <div class="container mx-auto grid grid-cols-1 gap-8 px-4 py-10 md:px-6 md:py-16 lg:grid-cols-[1fr_320px] lg:gap-16">
