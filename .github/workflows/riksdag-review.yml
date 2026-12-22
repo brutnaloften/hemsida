@@ -438,6 +438,10 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ inputs.pr_number }}
           FINAL_HEAD_SHA: ${{ steps.outcome.outputs.actual_head_sha }}
+          # `gh pr merge --delete-branch` merges server-side, then checks out the default branch
+          # locally; that fires husky's post-checkout hook (bd, not installed here) and exits 1
+          # after the merge already happened, which skipped the deploy dispatch and escalated.
+          HUSKY: "0"
         run: |
           set -euo pipefail
           gh pr merge "$PR_NUMBER" --squash --delete-branch --match-head-commit "$FINAL_HEAD_SHA"
