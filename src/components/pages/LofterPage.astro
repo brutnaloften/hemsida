@@ -23,7 +23,7 @@ const initialRows = rows.slice(0, LOFTER_PAGE_SIZE).map((r) => ({ ...r, text: ''
 
 <Layout
   title={`Löften ${term} — Brutna Löften`}
-  description="Sök och filtrera politiska löften i vår databas."
+  description={`Sök och filtrera partiernas politiska löften för mandatperioden ${term} efter parti, bedömning och område.`}
   period={{ kind: 'lofter', term }}
 >
   <div class="container mx-auto px-4 py-8 md:px-6 md:py-12">

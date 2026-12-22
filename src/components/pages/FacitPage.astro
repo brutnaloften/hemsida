@@ -6,6 +6,7 @@ import AiNotice from '@/components/facit/AiNotice.astro';
 import ReadingGuide from '@/components/facit/ReadingGuide.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import { buildTermFacit, outcomeGroups } from '@/lib/facit';
+import { breadcrumbLd } from '@/lib/seo';
 import { outcomeBreakdownText } from '@/lib/party-stats';
 import { partyName } from '@/lib/promise-labels';
 import { getTerms } from '@/lib/term-data';
@@ -38,7 +39,8 @@ const lead = model.ended
 
 <Layout
   title={`${title} — Brutna Löften`}
-  description={lead}
+  description={`${title}: ${lead}`}
+  jsonLd={[breadcrumbLd([[title, termPagePath('facit', term)]], Astro.site!)]}
   period={{ kind: 'facit', term }}
 >
   <div class="container mx-auto max-w-[1200px] px-4 py-8 md:px-6 md:py-12">

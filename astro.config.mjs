@@ -3,6 +3,9 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { isSitemapPage, publishedDefaultTerm } from './src/lib/sitemap-filter.mjs';
+
+const defaultTerm = publishedDefaultTerm(new URL('./src/data', import.meta.url).pathname);
 
 export default defineConfig({
   output: 'static',
@@ -17,10 +20,8 @@ export default defineConfig({
   ),
   integrations: [
     react(),
-    // Leave out pages that are not their own canonical URL: the redirect stubs and /budget/.
-    sitemap({
-      filter: (page) => !/^\/(search|partier|budget\/?$)(\/|$)/.test(new URL(page).pathname),
-    }),
+    // Leave out pages that are not their own canonical URL.
+    sitemap({ filter: (page) => isSitemapPage(page, defaultTerm) }),
   ],
   vite: {
     plugins: [tailwindcss()],

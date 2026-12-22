@@ -9,6 +9,7 @@ import ReadingGuide from '@/components/facit/ReadingGuide.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import freshness from '@/data/freshness.json';
 import { MIN_SHARE_TOTAL, buildPartyFacit, shareText } from '@/lib/facit';
+import { breadcrumbLd } from '@/lib/seo';
 import { partyName } from '@/lib/promise-labels';
 import { formatDate } from '@/lib/start-page';
 import { getTerms } from '@/lib/term-data';
@@ -53,6 +54,15 @@ const h2 = 'font-serif text-2xl font-semibold';
 <Layout
   title={`${name}: ${heading.toLowerCase()} ${term} — Brutna Löften`}
   description={shareText(f)}
+  jsonLd={[
+    breadcrumbLd(
+      [
+        [`${heading} ${term}`, termPagePath('facit', term)],
+        [name, termPagePath('partyFacit', term, party)],
+      ],
+      Astro.site!,
+    ),
+  ]}
   period={{ kind: 'partyFacit', term, param: party, subtitles }}
 >
   <div class="container mx-auto max-w-3xl px-4 py-8 md:px-6 md:py-12">

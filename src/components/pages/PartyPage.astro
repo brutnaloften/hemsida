@@ -8,6 +8,7 @@ import PartyOutcomeCounts from '@/components/PartyOutcomeCounts.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import { partyName } from '@/lib/promise-labels';
 import { agreementEntry, buildPartyModel, type PartyRow } from '@/lib/party-page';
+import { breadcrumbLd, partyDescription } from '@/lib/seo';
 import { sourceLinks } from '@/lib/source-link';
 import { promisePath } from '@/lib/timeline';
 import { getTerms } from '@/lib/term-data';
@@ -69,7 +70,16 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
 
 <Layout
   title={`${name} ${term} — Brutna Löften`}
-  description={ended ? `Löften från ${name} och hur det gick för dem.` : `Löften från ${name} och hur långt de bedömts.`}
+  description={partyDescription(party, term, rows.map((r) => r.verdict))}
+  jsonLd={[
+    breadcrumbLd(
+      [
+        [`Partier ${term}`, termPagePath('partier', term)],
+        [name, termPagePath('party', term, party)],
+      ],
+      Astro.site!,
+    ),
+  ]}
   period={{ kind: 'party', term, param: party, subtitles }}
   feed={{ path: feedPath(term, party), title: feedTitle(term, party) }}
 >
