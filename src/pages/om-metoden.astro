@@ -137,8 +137,10 @@ const stages = [
         Löftets aktuella steg utgår från den senaste typen av dokument i tidslinjen. Alla löften går inte
         genom alla steg. Löften om budgetbelopp följs inte genom stegen ovan utan prövas mot statens
         faktiska utfall per anslag, enligt Statskontorets öppna data. Löften om mätbara resultat
-        avgörs inte av dokumentkedjan. De prövas mot officiell statistik tillsammans med dokument som
-        visar vad som har gjorts, när det finns en statistikserie som svarar på frågan.
+        avgörs inte av dokumentkedjan. Regeringens och stödpartiers resultatlöften prövas mot officiell
+        statistik tillsammans med dokument som visar vad som har gjorts, när det finns en statistikserie
+        som svarar på frågan. Oppositionspartiers resultatlöften bedöms efter partiets egna handlingar,
+        med statistiken bara som bakgrund.
       </p>
     </section>
 
@@ -244,21 +246,22 @@ const stages = [
         <li>
           <span class="font-medium">Urvalet av dokument.</span> Det första filtret, som väljer ut vilka
           dokument som kan höra till ett löfte, prövades i november 2026 på 51 par av löften och
-          dokument som märkts för hand. Vid tröskelvärdet 0,5 hittade det 30 av 33 relevanta par och
+          dokument som märkts för hand, med 50 löften ur Tidöavtalet. Vid tröskelvärdet 0,5 hittade det 30 av 33 relevanta par och
           släppte igenom 3 av 18 irrelevanta. Måttet säger att ett dokument handlar om löftet, inte att
           löftet är uppfyllt.{" "}
           <a href={`${REPO_URL}/blob/main/docs/jev-spike.md`} class="underline underline-offset-4 hover:text-foreground">Mätningen</a>
         </li>
         <li>
-          <span class="font-medium">Granskningen av automatiska uppdateringar.</span> Vid den första
-          körningen, i december 2026, underkände en AI-granskning ungefär 32 av 56 ändrade löften. Många
-          förslag var alltså fel vid den körningen. Siffran säger inte hur många fel som slinker igenom
-          granskningen.{" "}
+          <span class="font-medium">Förslagen från det automatiska flödet.</span> Vid flödets
+          första körning, i december 2026, innan den automatiska granskningen fanns, underkände en
+          AI-granskare som kördes för hand 32 av 55 ändrade löften över tre granskningsrundor. Många
+          förslag var alltså fel vid den körningen. Siffran säger inte hur bra dagens automatiska
+          granskning är.{" "}
           <a href={`${REPO_URL}/blob/main/docs/riksdag-linking.md`} class="underline underline-offset-4 hover:text-foreground">Beskrivningen</a>
         </li>
         <li>
           <span class="font-medium">Inskickade förslag.</span> I ett test med 22 konstruerade fall
-          godkändes inget som borde ha avvisats, men bara 2 av 10 riktiga förslag gick igenom.{" "}
+          godkändes inget som borde ha avvisats, men bara 2 av 10 giltiga förslag gick igenom.{" "}
           <a href={`${REPO_URL}/blob/main/tools/submission-eval/report.md`} class="underline underline-offset-4 hover:text-foreground">Testrapporten</a>
         </li>
       </ul>
