@@ -52,7 +52,7 @@ const latestTerm = defaultTerm(terms);
 const keyList = [
   { n: k.promises, label: 'löften totalt' },
   { n: k.parties, label: 'partier' },
-  { n: k.assessed, label: ended ? 'med tydligt utfall' : 'bedömda mot Riksdagens dokument' },
+  { n: k.assessed, label: 'bedömda mot Riksdagens dokument' },
   { n: k.riksdagDocuments, label: 'riksdagsdokument kopplade' },
 ];
 ---
@@ -233,10 +233,12 @@ const keyList = [
           )}
         </div>
       )}
+      {(ended || k.verdicts.broken > 0) && (
       <p class="mt-3 max-w-3xl">
         <strong>Brutet:</strong> {num(k.verdicts.broken)} {k.verdicts.broken === 1 ? 'löfte' : 'löften'}. Brutet används bara när det finns belägg för att
         partiet gjorde tvärtemot löftet eller röstade emot det. Att något inte blev av räknas inte som brutet.
       </p>
+      )}
     </div>
   </section>
 
@@ -266,7 +268,7 @@ const keyList = [
                     .filter((s) => s.points > 0)
                     .map((s) => (
                       <span class="text-sm text-muted-foreground">
-                        {s.agreement.name}: {num(s.points)} punkter, {num(s.assessed)} {ended ? 'med tydligt utfall' : 'bedömda mot Riksdagens dokument'}
+                        {s.agreement.name}: {num(s.points)} punkter, {num(s.assessed)} bedömda mot Riksdagens dokument
                       </span>
                     ))}
                   {c.agreementSplits
