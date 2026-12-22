@@ -115,7 +115,7 @@ const aiVerdict = verdict.assessedBy === 'ai' || verdict.value === 'not_assessab
 const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-foreground';
 ---
 
-<Layout title={`${promise.parties.join(', ')}: ${promise.title} – ${VERDICT_LABELS[verdict.value]}`} description={promise.description} term={term}>
+<Layout title={`${promise.parties.join(', ')}: ${promise.title} – ${VERDICT_LABELS[verdict.value]}`} description={promise.description} term={term} image={`og/${promise.id}.png`}>
   <article class="container mx-auto max-w-5xl px-4 py-8 md:px-6 md:py-12">
     <a href={`${base}${backHref}`} class="text-sm text-muted-foreground hover:text-foreground">
       &larr; {term && mainParty ? partyName(mainParty) : 'Sök bland löften'}

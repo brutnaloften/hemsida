@@ -56,6 +56,8 @@ oxfmt runs on staged files in the pre-commit hook (lint-staged).
 
 **Pages and search:** page bodies live in `src/components/pages/` (Start, Partier, Parti, Löften, Överenskommelse), routed under `src/pages/[term]/`; the old unscoped URLs are `Redirect.astro` stubs. **Search:** `src/pages/search.astro` redirects to the default term's Löften page. `src/components/pages/LofterPage.astro` builds the rows and hydrates `LofterList.tsx` as a React island: uFuzzy fuzzy search plus party, assessment, agreement-outcome and area filters, with filter state in the URL query string (`src/lib/lofter-filter.ts`, tested).
 
+**Share cards:** each promise page's `og:image` is a PNG at `og/<id>.png`, rendered at build time (`src/pages/og/[id].png.ts`, `src/lib/share-card.ts`; satori plus sharp, fonts from `@fontsource`, verdict colours read from `globals.css`).
+
 **UI components:** `src/components/ui/` contains shadcn/ui-style primitives (Badge, Input) and the domain components `VerdictBadge`, `AgreementBadge`, `PartyChip` and `TimelineMarker` (verdict and agreement colours are CSS variables in `globals.css`, contrast-tested in `src/lib/contrast.test.ts`), using Tailwind CSS v4 with CSS-variable-based theming (`src/styles/globals.css`). Dark mode is class-based: a `.dark` class on `<html>` (set by an inline script in `Layout.astro` from `localStorage` or `prefers-color-scheme`) toggles it via `@custom-variant dark` in `globals.css`.
 
 **Path aliases:** `@/*` maps to `./src/*` (configured in tsconfig.json).
