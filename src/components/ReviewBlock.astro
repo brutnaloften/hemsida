@@ -1,0 +1,131 @@
+---
+/**
+ * "Granska bedömningen": what the repo records about a verdict, so a reader can check it. Shows
+ * only recorded data; the model version and approvals are not stored per verdict.
+ */
+import { isRiksdagEvidence, type PromiseRecord } from '@/schema/promise';
+import { EVIDENCE_KIND_LABELS } from '@/lib/promise-labels';
+import { uniqueDocuments, type ReviewRecord } from '@/lib/promise-page';
+
+interface Props {
+  verdict: PromiseRecord['verdict'];
+  ai: boolean;
+  evidence: PromiseRecord['evidence'];
+  reviews: ReviewRecord[];
+  historyHref: string | undefined;
+  /** False when the term has no verdict-history.json at all. */
+  termHasRecords: boolean;
+}
+const { verdict, ai, evidence, reviews, historyHref, termHasRecords } = Astro.props;
+// `expired` is written by the rule-based term-end sweep, not judged by a model (docs/data-model.md).
+const swept = verdict.value === 'expired';
+const assessed = verdict.value !== 'unassessed';
+const documents = uniqueDocuments(evidence.filter(isRiksdagEvidence));
+const hasFigures = evidence.some((e) => e.kind === 'budget' || e.kind === 'statistic');
+const link = 'underline underline-offset-2';
+const heading = 'mt-4 font-semibold';
+---
+
+<details class="mt-4 border-t border-border pt-1 text-sm">
+  <summary class="min-h-11 cursor-pointer py-3 font-medium">
+    Granska bedömningen
+  </summary>
+
+  {
+    assessed && (
+      <>
+        <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+          <dt class="text-muted-foreground">Datum</dt>
+          <dd>{verdict.date}</dd>
+          <dt class="text-muted-foreground">Satt av</dt>
+          <dd>
+            {swept
+              ? 'Regelbaserad genomgång när mandatperioden tog slut'
+              : ai
+                ? 'En AI-modell (Claude)'
+                : verdict.assessedBy === 'human'
+                  ? 'En människa'
+                  : 'Inte registrerat'}
+          </dd>
+          {ai && !swept && (
+            <>
+              <dt class="text-muted-foreground">Modellversion</dt>
+              <dd>Inte registrerad för enskilda bedömningar</dd>
+            </>
+          )}
+        </dl>
+
+        <h3 class={heading}>Dokument att kontrollera mot</h3>
+        {documents.length === 0 ? (
+          <p class="mt-1 text-muted-foreground">Inga riksdagsdokument är kopplade till löftet.</p>
+        ) : (
+          <ul class="mt-1 space-y-1">
+            {documents.map((d) => (
+              <li class="[overflow-wrap:anywhere]">
+                <a href={d.url} target="_blank" rel="noopener noreferrer" class={link}>
+                  {d.designation}
+                </a>{' '}
+                <span class="text-muted-foreground">
+                  {EVIDENCE_KIND_LABELS[d.kind]}
+                  {d.relevance === 'partial' && ', delvis relevant'}
+                  {d.relevance === 'contradicts' && ', motverkar löftet'}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {hasFigures && (
+          <p class="mt-1">
+            Budgetsiffror eller statistik finns under{' '}
+            <a href="#tidslinje" class={link}>Vad har hänt?</a>
+          </p>
+        )}
+      </>
+    )
+  }
+
+  <h3 class={heading}>Andra granskningen</h3>
+  {
+    !termHasRecords ? (
+      <p class="mt-1 text-muted-foreground">
+        För den här mandatperioden finns inga granskningsposter. Sådana sparas bara för nyare
+        körningar.
+      </p>
+    ) : reviews.length === 0 ? (
+      <p class="mt-1 text-muted-foreground">
+        Ingen underkänd eller rättad bedömning finns registrerad för löftet. Godkännanden sparas inte
+        här, så det visar inte om bedömningen har granskats.
+      </p>
+    ) : (
+      <ul class="mt-1 space-y-2">
+        {reviews.map((r) => (
+          <li>
+            <p>
+              <span class="text-muted-foreground">{r.date}</span> {r.text}
+            </p>
+            {r.reasons.map((reason) => (
+              <p class="mt-1 text-muted-foreground">{reason}</p>
+            ))}
+            {r.pr && (
+              <p class="mt-1">
+                <a href={r.pr.url} target="_blank" rel="noopener noreferrer" class={link}>
+                  Se granskningens ändringar (PR {r.pr.number} på GitHub)
+                </a>
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    historyHref && (
+      <p class="mt-4">
+        <a href={historyHref} target="_blank" rel="noopener noreferrer" class={link}>
+          Filens ändringshistorik på GitHub
+        </a>
+      </p>
+    )
+  }
+</details>
