@@ -8,10 +8,12 @@ import {
   PARTIES,
   ROLES,
   agreementName,
+  VERDICT_LABELS,
   isRiksdagEvidence,
   type AgreementEvidence,
   type BudgetEvidence,
   type StatisticEvidence,
+  type VERDICTS,
   type Evidence,
   type PromiseRecord,
   type RiksdagEvidence,
@@ -66,44 +68,61 @@ function promiseLabel(source: Source | undefined): string {
 
 const byDate = (a: { date: string }, b: { date: string }) => a.date.localeCompare(b.date);
 
+/** Keeps the first entry per document (`dok_id`), optionally skipping ones already shown. */
+export function uniqueDocuments<T extends { dok_id: string }>(
+  docs: readonly T[],
+  seen: Set<string> = new Set(),
+): T[] {
+  return docs.filter((d) => {
+    if (seen.has(d.dok_id)) return false;
+    seen.add(d.dok_id);
+    return true;
+  });
+}
+
 /**
- * Builds the timeline: the promise itself, the agreement entry when present, then the Riksdag
- * pipeline in stage order (a dashed "missing" step for every stage without a document), then
- * motions and budget entries by date. Never invents steps from the verdict.
+ * Documents reached through an agreement, without the ones already in the promise's own timeline
+ * (or in an earlier linked timeline). Linked promises left with nothing to show are dropped.
+ */
+export function withoutShownDocuments<T extends { evidence: RiksdagEvidence[] }>(
+  own: readonly Evidence[],
+  linked: readonly T[],
+): T[] {
+  const seen = new Set(own.filter(isRiksdagEvidence).map((e) => e.dok_id));
+  return linked
+    .map((t) => ({ ...t, evidence: uniqueDocuments(t.evidence, seen) }))
+    .filter((t) => t.evidence.length > 0);
+}
+
+/**
+ * Builds the timeline: the promise itself, then every agreement, Riksdag document, budget and
+ * statistic entry in date order (same day: pipeline order), then a dashed "missing" step for every
+ * pipeline stage without a document. A `not_assessable` promise gets no missing steps: there is
+ * nothing to wait for. Never invents steps from the verdict.
  */
 export function buildTimelineSteps(
-  promise: Pick<PromiseRecord, 'source' | 'evidence'>,
+  promise: Pick<PromiseRecord, 'source' | 'evidence'> & {
+    verdict?: Pick<PromiseRecord['verdict'], 'value'>;
+  },
   source: Source | undefined,
 ): TimelineStep[] {
-  const steps: TimelineStep[] = [
-    {
-      type: 'promise',
-      label: promiseLabel(source),
-      date: source?.date,
-      sourceTitle: source?.title,
-      page: promise.source.page,
-    },
-  ];
-  const agreements = promise.evidence
-    .filter((e): e is AgreementEvidence => e.kind === 'agreement')
-    .sort(byDate);
-  for (const evidence of agreements) steps.push({ type: 'agreement', evidence });
-
-  const docs = promise.evidence.filter(isRiksdagEvidence).sort(byDate);
-  for (const stage of PIPELINE_STAGES) {
-    const inStage = docs.filter((d) => stageOf(d.kind) === stage);
-    // A document that works against the promise is shown but does not fill the stage.
-    if (inStage.every((d) => d.relevance === 'contradicts'))
-      steps.push({ type: 'missing', stage, label: MISSING_LABELS[stage] });
-    for (const evidence of inStage) steps.push({ type: 'document', stage, evidence });
-  }
-
-  const tail: { date: string; step: TimelineStep }[] = [
-    ...docs
-      .filter((d) => d.kind === 'mot')
+  const docs = uniqueDocuments(promise.evidence.filter(isRiksdagEvidence));
+  const stageIndex = (d: RiksdagEvidence) => {
+    const i = (PIPELINE_STAGES as readonly string[]).indexOf(stageOf(d.kind));
+    return i === -1 ? PIPELINE_STAGES.length : i;
+  };
+  const dated: { date: string; step: TimelineStep }[] = [
+    ...promise.evidence
+      .filter((e): e is AgreementEvidence => e.kind === 'agreement')
       .map((evidence) => ({
         date: evidence.date,
-        step: { type: 'document', stage: 'mot', evidence } as TimelineStep,
+        step: { type: 'agreement', evidence } as TimelineStep,
+      })),
+    ...[...docs]
+      .sort((a, b) => stageIndex(a) - stageIndex(b))
+      .map((evidence) => ({
+        date: evidence.date,
+        step: { type: 'document', stage: stageOf(evidence.kind), evidence } as TimelineStep,
       })),
     ...promise.evidence
       .filter((e): e is BudgetEvidence => e.kind === 'budget')
@@ -118,8 +137,169 @@ export function buildTimelineSteps(
         step: { type: 'statistic', evidence } as TimelineStep,
       })),
   ].sort(byDate);
-  for (const t of tail) steps.push(t.step);
-  return steps;
+
+  const missing: TimelineStep[] =
+    promise.verdict?.value === 'not_assessable'
+      ? []
+      : PIPELINE_STAGES.filter((stage) =>
+          // A document that works against the promise is shown but does not fill the stage.
+          docs.filter((d) => stageOf(d.kind) === stage).every((d) => d.relevance === 'contradicts'),
+        ).map((stage) => ({ type: 'missing', stage, label: MISSING_LABELS[stage] }));
+
+  return [
+    {
+      type: 'promise',
+      label: promiseLabel(source),
+      date: source?.date,
+      sourceTitle: source?.title,
+      page: promise.source.page,
+    },
+    ...dated.map((d) => d.step),
+    ...missing,
+  ];
+}
+
+type Verdict = (typeof VERDICTS)[number];
+
+/** The fields of a `verdict-history.json` entry the page reads (tools/lib/data-review/history.ts). */
+export interface ReviewHistoryEntry {
+  id: string;
+  date: string;
+  source: string;
+  from_verdict?: string | undefined;
+  categories: readonly string[];
+}
+
+/**
+ * Swedish wording for the reviewer's finding categories (tools/lib/data-review/types.ts). `minor`
+ * is left out on purpose: it never causes a rejection.
+ */
+export const REVERT_REASONS: Record<string, string> = {
+  planned_not_decided:
+    'Ett dokument användes som belägg för ett beslut, men riksdagen hade ännu inte fattat det.',
+  continuing_budget_line:
+    'Belägget var ett kapitel i budgetpropositionen som inte visade någon ny eller ändrad åtgärd för löftet.',
+  budget_direction_contradicts:
+    'Budgetändringen som angavs som stöd gick i motsatt riktning mot löftet.',
+  outcome_type_rule:
+    'Löftet gäller ett resultat, och då räcker inte riksdagsdokument ensamma som belägg.',
+  unit_error: 'Ett belopp i motiveringen var fel.',
+  false_absence_claim:
+    'Motiveringen påstod att något saknades i ett dokument som faktiskt tar upp det.',
+  evidence_mismatch: 'Belägget handlade inte om den åtgärd som löftet gäller.',
+  false_decision_claim: 'Motiveringen påstod att det fanns ett beslut som inget belägg visar.',
+  date_inconsistency: 'Datumen för beläggen gick inte ihop.',
+  other_rule_violation: 'Bedömningen följde inte reglerna för hur löften bedöms.',
+};
+
+export interface Retraction {
+  text: string;
+  date: string;
+  /** Empty when nothing records why: then the page gives no reason. */
+  reasons: string[];
+}
+
+const verdictLabel = (value: string | undefined): string | undefined =>
+  value && value !== 'unassessed' ? VERDICT_LABELS[value as Verdict] : undefined;
+
+/**
+ * Why an unassessed promise is not simply "never assessed": the latest reviewer rejection in the
+ * term's verdict history, else an earlier verdict in the promise's own history. Undefined when the
+ * promise has a verdict now or nothing of the kind is recorded. Reasons come only from the review
+ * record's categories.
+ */
+export function retractionOf(
+  promise: Pick<PromiseRecord, 'id' | 'verdict'>,
+  entries: readonly ReviewHistoryEntry[],
+): Retraction | undefined {
+  if (promise.verdict.value !== 'unassessed') return undefined;
+  const rejection = entries.findLast((e) => e.id === promise.id && e.source === 'reviewer_revert');
+  if (rejection) {
+    const label = verdictLabel(rejection.from_verdict);
+    return {
+      text: label
+        ? `Bedömningen ”${label}” föreslogs men godkändes inte vid en andra granskning av en AI-modell.`
+        : 'Ett föreslaget belägg godkändes inte vid en andra granskning av en AI-modell.',
+      date: rejection.date,
+      reasons: rejection.categories.flatMap((c) => REVERT_REASONS[c] ?? []),
+    };
+  }
+  const earlier = promise.verdict.history.findLast((h) => h.value !== 'unassessed');
+  if (!earlier) return undefined;
+  return {
+    text: `Löftet hade tidigare bedömningen ”${VERDICT_LABELS[earlier.value]}” (${earlier.date}). Den har dragits tillbaka.`,
+    date: promise.verdict.date,
+    reasons: [],
+  };
+}
+
+/**
+ * One line on what made a promise `fulfilled`, following the rule `checkVerdictEvidence` applies to
+ * its type and evidence. Undefined for other verdicts, or when no rule can be pointed to.
+ */
+export function whyFulfilled(
+  promise: Pick<PromiseRecord, 'type' | 'parties' | 'roles' | 'evidence' | 'verdict'>,
+): string | undefined {
+  if (promise.verdict.value !== 'fulfilled') return undefined;
+  const docs = promise.evidence
+    .filter(isRiksdagEvidence)
+    .filter((e) => e.relevance !== 'contradicts');
+  if (promise.type === 'inquiry')
+    return docs.some((e) => e.kind === 'dir')
+      ? 'Löftet gäller en utredning, och det räcker att den har tillsatts genom ett direktiv.'
+      : undefined;
+  if (promise.type === 'outcome')
+    return 'Löftet gäller ett resultat: statistiken visar att målet har nåtts, och det finns också dokument om åtgärder.';
+  if (docs.some((e) => e.kind === 'sfs'))
+    return 'Lagen är utfärdad. Det räcker även om den träder i kraft senare.';
+  if (promise.type === 'budget') {
+    const opposition = promise.parties.every((p) => promise.roles[p] === 'opposition');
+    if (opposition)
+      return docs.some((e) => e.kind === 'mot' && e.relevance === 'full')
+        ? 'Partiet var i opposition och föreslog själv det utlovade i sin budgetmotion. Det betyder inte att riksdagen beslutade om det.'
+        : undefined;
+    return promise.evidence.some(
+      (e) => e.kind === 'budget' && e.tier === 'outcome' && e.relevance === 'full',
+    )
+      ? 'Löftet gäller pengar, och statsbudgetens utfall visar att det utlovade har genomförts.'
+      : undefined;
+  }
+  if (
+    promise.type === 'other_action' &&
+    docs.some((e) => (e.kind === 'bet' || e.kind === 'skr') && e.relevance === 'full')
+  )
+    return 'Löftet gäller en åtgärd som inte kräver en ny lag, och dokumentet som utgör själva åtgärden finns.';
+  return undefined;
+}
+
+const LONG_REASONING = 280;
+const PARAGRAPH = 450;
+const ABBREVIATION =
+  /(?:^|[\s(])(?:Prop|Bet|Mot|Dir|Skr|bl\.a|t\.ex|dvs|d\.v\.s|m\.m|m\.fl|s\.k|t\.o\.m|fr\.o\.m|resp|ca|jfr|enl)\.$/;
+
+/**
+ * Splits long reasoning into a lead sentence and detail paragraphs of a few sentences each. The
+ * text itself is unchanged. Short or single-sentence reasoning is all lead.
+ */
+export function splitReasoning(reasoning: string): { lead: string; details: string[] } {
+  const text = reasoning.trim();
+  if (text.length <= LONG_REASONING) return { lead: text, details: [] };
+  const sentences: string[] = [];
+  for (const part of text.split(/(?<=[.!?])\s+(?=[A-ZÅÄÖ”"])/)) {
+    const last = sentences.at(-1);
+    if (last !== undefined && ABBREVIATION.test(last))
+      sentences[sentences.length - 1] = `${last} ${part}`;
+    else sentences.push(part);
+  }
+  const [lead = text, ...rest] = sentences;
+  const details: string[] = [];
+  for (const sentence of rest) {
+    const last = details.at(-1);
+    if (last !== undefined && last.length + sentence.length < PARAGRAPH)
+      details[details.length - 1] = `${last} ${sentence}`;
+    else details.push(sentence);
+  }
+  return { lead, details };
 }
 
 /** The submission form, prefilled for "Föreslå en källa" (new evidence on this promise). */

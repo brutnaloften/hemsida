@@ -3,18 +3,34 @@ import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import {
   AGREEMENT_OUTCOMES,
-  agreementOutcomeLabel,
+  AGREEMENT_OUTCOME_PHRASES,
+  agreementName,
   VERDICTS,
   VERDICT_LABELS,
 } from "../schema/promise";
 
-import { VERDICT_DESCRIPTIONS as verdictDescriptions } from "../lib/promise-labels";
+import { joinSwedish, termMethod, verdictUsage } from "../lib/method-page";
+import { partyName, VERDICT_DESCRIPTIONS as verdictDescriptions } from "../lib/promise-labels";
 import { suggestPromiseUrl } from "../lib/promise-page";
 import { REPO_URL } from "../lib/repo";
+import { getTerms } from "../lib/term-data";
+import { termOfFilePath } from "../lib/terms";
 
-const tido = (await getCollection("sources")).map((e) => e.data).find((s) => s.id === "tidoavtalet");
-if (!tido) throw new Error("source tidoavtalet not found");
-
+const sources = (await getCollection("sources")).map((e) => e.data);
+const entries = await getCollection("promises");
+const terms = (await getTerms())
+  .filter((t) => t.promiseCount > 0)
+  .map((t) =>
+    termMethod(
+      t,
+      entries.filter((e) => termOfFilePath(e.filePath ?? "") === t.id).map((e) => e.data),
+      sources,
+    ),
+  );
+const usage = verdictUsage(entries.map((e) => e.data));
+const unused = VERDICTS.filter((v) => usage[v] === 0);
+const number = (n: number) => n.toLocaleString("sv-SE");
+const years = (id: string) => id.replace("-", "–");
 
 const stages = [
   { code: "dir", label: "Kommittédirektiv", text: "Regeringen ger en utredning i uppdrag att undersöka frågan." },
@@ -54,10 +70,35 @@ const stages = [
       <h2 class="text-xl font-semibold">Löftena samlas in en gång per mandatperiod</h2>
       <p>
         Löftena hämtas från ett fast underlag per mandatperiod, i stället för att fångas upp löpande ur
-        nyhetsflödet. För mandatperioden 2022–2026 är underlaget Tidöavtalet, överenskommelsen mellan
-        Moderaterna, Kristdemokraterna, Liberalerna och Sverigedemokraterna. Varje löfte hänvisar till sin
-        källa, med sidnummer och i förekommande fall ett ordagrant citat.
+        nyhetsflödet. Varje löfte hänvisar till sin källa, med sidnummer och i förekommande fall ett
+        ordagrant citat.
       </p>
+      <ul class="space-y-2">
+        {
+          terms.map((t) => (
+            <li class="rounded-md border p-3">
+              <p class="font-medium">
+                Mandatperioden {years(t.id)} ({number(t.promiseCount)} löften)
+              </p>
+              <ul class="list-disc pl-5 text-sm text-muted-foreground">
+                {t.agreements.map((a) => (
+                  <li>
+                    {a.title}, ett avtal mellan {joinSwedish(a.parties.map(partyName))}.
+                  </li>
+                ))}
+                {t.manifestoParties.length > 0 && (
+                  <li>
+                    Valmanifest från {joinSwedish(t.manifestoParties.map(partyName))}.
+                  </li>
+                )}
+                {t.otherSources.map((o) => (
+                  <li>{o.title}.</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
       <p>
         Löftena är formulerade med våra egna ord men ska gå att jämföra med originaltexten. Ett parti kan
         ha olika roller under perioden: regeringsparti, stödparti eller opposition. Det anges för varje
@@ -95,24 +136,44 @@ const stages = [
       <p>
         Löftets aktuella steg utgår från den senaste typen av dokument i tidslinjen. Alla löften går inte
         genom alla steg. Löften om budgetbelopp följs inte genom stegen ovan utan prövas mot statens
-        faktiska utfall per anslag, enligt Statskontorets öppna data. Löften om mätbara resultat kan
-        inte följas genom dokumentkedjan alls.
+        faktiska utfall per anslag, enligt Statskontorets öppna data. Löften om mätbara resultat
+        avgörs inte av dokumentkedjan. Regeringens och stödpartiers resultatlöften prövas mot officiell
+        statistik tillsammans med dokument som visar vad som har gjorts, när det finns en statistikserie
+        som svarar på frågan. Oppositionspartiers resultatlöften bedöms efter partiets egna handlingar,
+        med statistiken bara som bakgrund.
       </p>
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-xl font-semibold">Valmanifest jämförs med Tidöavtalet</h2>
+      <h2 class="text-xl font-semibold">Valmanifest jämförs med regeringsavtal</h2>
+      {
+        terms.map((t) => {
+          const names = joinSwedish(t.agreements.map(agreementName));
+          return t.comparedParties.length > 0 ? (
+            <p>
+              För mandatperioden {years(t.id)} har manifestlöftena från{" "}
+              {joinSwedish(t.comparedParties.map(partyName))} jämförts med {names}.
+            </p>
+          ) : (
+            t.agreements.length > 0 && (
+              <p>
+                För mandatperioden {years(t.id)} har manifestlöftena ännu inte jämförts med {names}.
+              </p>
+            )
+          );
+        })
+      }
       <p>
-        Löften som Moderaterna, Kristdemokraterna och Liberalerna gav i sina valmanifest inför valet 2022
-        jämförs med Tidöavtalet. För varje manifestlöfte anges hur avtalstexten behandlar det, med någon
-        av etiketterna{" "}
-        {AGREEMENT_OUTCOMES.map((o) => `"${agreementOutcomeLabel(o, tido)}"`).join(", ")}. Etiketten
-        beskriver enbart vad avtalet säger. Den är ingen bedömning och styr inte bedömningen av löftet.
+        Vid en jämförelse anges för varje manifestlöfte hur avtalstexten behandlar det, med någon av
+        etiketterna {
+          joinSwedish(AGREEMENT_OUTCOMES.map((o) => `"${AGREEMENT_OUTCOME_PHRASES[o]} avtalet"`))
+        }, där &quot;avtalet&quot; byts mot avtalets namn. Etiketten beskriver enbart vad avtalet säger.
+        Den är ingen bedömning och styr inte bedömningen av löftet.
       </p>
       <p>
         Om avtalet behandlar löftet pekar manifestlöftet ut de löften i avtalet som motsvarar det.
         Dokumenten från riksdagen kopieras inte över: tidslinjen visas i stället via det länkade
-        Tidölöftet. För löften som saknas i avtalet finns inget länkat Tidölöfte och därmed ingen
+        avtalslöftet. För löften som saknas i avtalet finns inget länkat avtalslöfte och därmed ingen
         tidslinje. Manifestlöften som saknar egen bedömning visas som &quot;Inte bedömt&quot; så länge
         perioden pågår och som &quot;Löpt ut&quot; när den har tagit slut. De som var för vaga för att
         bedömas markerades som &quot;Ej bedömbart&quot; vid inläsningen. Etiketterna kan innehålla fel.
@@ -132,12 +193,31 @@ const stages = [
         till dokumenten. Motivering krävs för alla bedömningar utom
         &quot;Inte bedömt&quot;. För &quot;Inga belägg funna&quot; ska motiveringen ange när och vad vi sökte efter. Tidigare bedömningar sparas så att det går att se hur bilden har förändrats.
       </p>
+      <h3 class="text-lg font-medium pt-2">Automatiska uppdateringar</h3>
+      <p>
+        Nya dokument från riksdagen söks in av ett automatiskt flöde, som föreslår belägg och
+        bedömningar. En separat AI-granskning går sedan igenom varje ändrat löfte. Det som inte går att
+        försvara återställs till tidigare läge, och resten publiceras utan att någon människa tittar på
+        det. Om granskningen inte kan slutföras, om en stor del av ändringarna underkänns eller om något
+        annat ser fel ut stoppas uppdateringen och hanteras för hand.
+      </p>
       <h3 class="text-lg font-medium pt-2">Bedömningsskalan</h3>
+      <p>
+        Siffran vid varje värde är antalet löften som har det just nu, för alla mandatperioder
+        tillsammans.
+        {
+          unused.length > 0 &&
+            ` ${joinSwedish(unused.map((v) => `"${VERDICT_LABELS[v]}"`))} finns i skalan men används inte för något löfte just nu.`
+        }
+      </p>
       <dl class="space-y-3">
         {
           VERDICTS.map((v) => (
             <div class="rounded-md border p-3">
-              <dt class="font-medium">{VERDICT_LABELS[v]}</dt>
+              <dt class="font-medium">
+                {VERDICT_LABELS[v]}
+                <span class="text-sm font-normal text-muted-foreground"> ({number(usage[v])} {usage[v] === 1 ? "löfte" : "löften"})</span>
+              </dt>
               <dd class="text-sm text-muted-foreground">{verdictDescriptions[v]}</dd>
             </div>
           ))
@@ -153,6 +233,38 @@ const stages = [
         bedömning, när en bestämd åtgärd skulle ha gjorts under perioden och tydligt uteblev, eller när
         löftet uttryckligen har släppts, och motiveringen anger vilken åtgärd eller återkallelse det gäller.
       </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">Hur träffsäker är metoden?</h2>
+      <p>
+        Vi har inte mätt hur stor andel av de publicerade bedömningarna som är riktiga, och det finns
+        ingen jämförelse mellan bedömningarna och människors bedömningar. Följande har mätts, på små
+        urval, och gäller enskilda delar av metoden.
+      </p>
+      <ul class="list-disc space-y-2 pl-5">
+        <li>
+          <span class="font-medium">Urvalet av dokument.</span> Det första filtret, som väljer ut vilka
+          dokument som kan höra till ett löfte, prövades i november 2026 på 51 par av löften och
+          dokument som märkts för hand, med 50 löften ur Tidöavtalet. Vid tröskelvärdet 0,5 hittade det 30 av 33 relevanta par och
+          släppte igenom 3 av 18 irrelevanta. Måttet säger att ett dokument handlar om löftet, inte att
+          löftet är uppfyllt.{" "}
+          <a href={`${REPO_URL}/blob/main/docs/jev-spike.md`} class="underline underline-offset-4 hover:text-foreground">Mätningen</a>
+        </li>
+        <li>
+          <span class="font-medium">Förslagen från det automatiska flödet.</span> Vid flödets
+          första körning, i december 2026, innan den automatiska granskningen fanns, underkände en
+          AI-granskare som kördes för hand 32 av 55 ändrade löften över tre granskningsrundor. Många
+          förslag var alltså fel vid den körningen. Siffran säger inte hur bra dagens automatiska
+          granskning är.{" "}
+          <a href={`${REPO_URL}/blob/main/docs/riksdag-linking.md`} class="underline underline-offset-4 hover:text-foreground">Beskrivningen</a>
+        </li>
+        <li>
+          <span class="font-medium">Inskickade förslag.</span> I ett test med 22 konstruerade fall
+          godkändes inget som borde ha avvisats, men bara 2 av 10 giltiga förslag gick igenom.{" "}
+          <a href={`${REPO_URL}/blob/main/tools/submission-eval/report.md`} class="underline underline-offset-4 hover:text-foreground">Testrapporten</a>
+        </li>
+      </ul>
     </section>
 
     <section class="space-y-3">
