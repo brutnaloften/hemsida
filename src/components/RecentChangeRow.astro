@@ -1,0 +1,39 @@
+---
+import { PartyChip } from '@/components/ui/party-chip';
+import { VerdictBadge } from '@/components/ui/verdict-badge';
+import { partyName } from '@/lib/promise-labels';
+import { promisePath } from '@/lib/timeline';
+import { formatDate } from '@/lib/start-page';
+import type { RecentChange } from '@/lib/recent-changes';
+
+interface Props {
+  change: RecentChange;
+  /** Show the date on the row (the start page; the changelog groups by date instead). */
+  showDate?: boolean;
+}
+const { change, showDate = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<li class="flex flex-col gap-2 rounded-lg border p-4 sm:flex-row sm:items-center sm:gap-4">
+  <span class="flex shrink-0 gap-1.5">
+    {
+      change.parties.map((party) => (
+        <span title={partyName(party)}>
+          <PartyChip party={party} size="inline" />
+          <span class="sr-only">{partyName(party)}</span>
+        </span>
+      ))
+    }
+  </span>
+  <a href={`${base}${promisePath(change.id)}`} class="min-w-0 flex-1 font-medium underline-offset-2 hover:underline">
+    {change.title}
+  </a>
+  <span class="flex flex-wrap items-center gap-2 text-sm">
+    <VerdictBadge verdict={change.from} />
+    <span aria-hidden="true">→</span>
+    <span class="sr-only">ändrades till</span>
+    <VerdictBadge verdict={change.to} />
+    {showDate && <time datetime={change.date} class="text-muted-foreground">{formatDate(change.date)}</time>}
+  </span>
+</li>

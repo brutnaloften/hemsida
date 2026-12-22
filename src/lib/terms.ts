@@ -8,7 +8,7 @@
 import { PARTIES } from '@/schema/promise';
 import type { Term } from '@/schema/term';
 
-export type PageKind = 'start' | 'partier' | 'party' | 'lofter' | 'agreement';
+export type PageKind = 'start' | 'partier' | 'party' | 'lofter' | 'agreement' | 'senaste';
 
 export type Role = NonNullable<Term['roles'][keyof Term['roles']]>;
 
@@ -86,6 +86,8 @@ export function termPagePath(kind: PageKind, term: string, param?: string): stri
       return `${term}/lofter`;
     case 'agreement':
       return `${term}/overenskommelse/${param ?? ''}`;
+    case 'senaste':
+      return `${term}/senaste`;
   }
 }
 
