@@ -1,10 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { Evidence, Source } from '@/schema/promise';
+import type { Evidence, PromiseRecord, RiksdagEvidence, Source } from '@/schema/promise';
+import { FINDING_CATEGORIES } from '../../tools/lib/data-review/types';
 import { buildReverseIndex } from '@/lib/agreement-index';
 import { SUBMISSION_TEMPLATE } from '@/lib/repo';
 import {
   buildTimelineSteps,
+  retractionOf,
+  REVERT_REASONS,
+  splitReasoning,
+  whyFulfilled,
+  withoutShownDocuments,
+  type ReviewHistoryEntry,
   historyUrl,
   relatedFromOtherParties,
   suggestPromiseUrl,
@@ -75,9 +82,9 @@ describe('buildTimelineSteps', () => {
     const against = { ...doc('sou', '2025-01-01'), relevance: 'contradicts' } as Evidence;
     expect(types([against])).toEqual([
       'promise',
+      'document:utredning',
       'missing:dir',
       'missing:utredning',
-      'document:utredning',
       'missing:prop',
       'missing:bet',
       'missing:sfs',
@@ -92,7 +99,7 @@ describe('buildTimelineSteps', () => {
     expect(types([agreement]).slice(0, 3)).toEqual(['promise', 'agreement', 'missing:dir']);
   });
 
-  it('orders a full chain by stage and treats sou/ds as one stage', () => {
+  it('orders a full chain by date and treats sou/ds as one stage', () => {
     const out = types([
       doc('sfs', '2024-06-01'),
       doc('prop', '2023-03-01'),
@@ -112,24 +119,45 @@ describe('buildTimelineSteps', () => {
     ]);
   });
 
-  it('keeps documents of one stage by date and puts motions and budget last by date', () => {
+  it('sorts every dated step by date, whatever its kind', () => {
     const out = buildTimelineSteps(
       {
         source: { id: 'm-2022' },
         evidence: [
           budget,
-          doc('mot', '2023-01-01'),
-          doc('prop', '2024-01-01'),
-          doc('prop', '2023-01-01'),
+          doc('mot', '2023-02-01'),
+          doc('prop', '2025-01-01'),
+          doc('bet', '2023-01-01'),
+          agreement,
         ],
       },
       manifesto,
     );
     const dated = out.flatMap((s) =>
-      s.type === 'document' || s.type === 'budget' ? [s.evidence.date] : [],
+      s.type === 'document' || s.type === 'budget' || s.type === 'agreement'
+        ? [s.evidence.date]
+        : [],
     );
-    expect(dated).toEqual(['2023-01-01', '2024-01-01', '2023-01-01', '2024-09-20']);
-    expect(out.at(-1)?.type).toBe('budget');
+    expect(dated).toEqual(['2022-10-14', '2023-01-01', '2023-02-01', '2024-09-20', '2025-01-01']);
+  });
+
+  it('shows a document listed twice only once', () => {
+    expect(types([doc('prop', '2023-01-01'), doc('prop', '2023-01-01')])).toEqual([
+      'promise',
+      'document:prop',
+      'missing:dir',
+      'missing:utredning',
+      'missing:bet',
+      'missing:sfs',
+    ]);
+  });
+
+  it('adds no missing steps to a not_assessable promise', () => {
+    const steps = buildTimelineSteps(
+      { source: { id: 'm-2022' }, evidence: [], verdict: { value: 'not_assessable' } },
+      manifesto,
+    );
+    expect(steps.map((s) => s.type)).toEqual(['promise']);
   });
 
   it('labels the first step by source kind, and survives a missing source', () => {
@@ -248,5 +276,116 @@ describe('voteSummary', () => {
   it('gives every vote its own symbol and word (colour is never the only signal)', () => {
     expect(new Set(Object.values(VOTE_SYMBOLS)).size).toBe(4);
     expect(new Set(Object.values(VOTE_LABELS)).size).toBe(4);
+  });
+});
+
+describe('withoutShownDocuments', () => {
+  it('drops documents already in the timeline or in an earlier linked one, and empty groups', () => {
+    const own = doc('prop', '2023-01-01');
+    const shared = doc('bet', '2023-02-01') as RiksdagEvidence;
+    const out = withoutShownDocuments(
+      [own],
+      [
+        { id: 'a', evidence: [own as RiksdagEvidence, shared] },
+        { id: 'b', evidence: [shared] },
+      ],
+    );
+    expect(out).toEqual([{ id: 'a', evidence: [shared] }]);
+  });
+});
+
+describe('retractionOf', () => {
+  const verdict = (history: PromiseRecord['verdict']['history'] = []) => ({
+    value: 'unassessed' as const,
+    reasoning: '',
+    date: '2026-12-04',
+    history,
+  });
+  const entry = (categories: string[], from = 'in_progress'): ReviewHistoryEntry => ({
+    id: 'p',
+    date: '2026-12-04',
+    source: 'reviewer_revert',
+    from_verdict: from,
+    categories,
+  });
+
+  it('has a reason for every finding category that can reject a verdict', () => {
+    expect(Object.keys(REVERT_REASONS).sort()).toEqual(
+      FINDING_CATEGORIES.filter((c) => c !== 'minor').sort(),
+    );
+  });
+  it('uses the latest rejection of this promise, without the minor category', () => {
+    const out = retractionOf({ id: 'p', verdict: verdict() }, [
+      entry(['unit_error']),
+      entry(['evidence_mismatch', 'minor']),
+      { ...entry(['unit_error']), id: 'other' },
+    ]);
+    expect(out?.text).toContain('”Pågår”');
+    expect(out?.reasons).toEqual([REVERT_REASONS.evidence_mismatch]);
+  });
+  it('speaks of rejected evidence when no verdict was proposed', () => {
+    const out = retractionOf({ id: 'p', verdict: verdict() }, [entry([], 'unassessed')]);
+    expect(out?.text).toContain('Ett föreslaget belägg');
+    expect(out?.reasons).toEqual([]);
+  });
+  it('falls back to the verdict history, without inventing a reason', () => {
+    const history = [
+      { value: 'in_progress' as const, reasoning: 'x', date: '2026-11-11' },
+      { value: 'unassessed' as const, reasoning: '', date: '2026-11-12' },
+    ];
+    const out = retractionOf({ id: 'p', verdict: verdict(history) }, []);
+    expect(out?.text).toContain('”Pågår” (2026-11-11)');
+    expect(out?.reasons).toEqual([]);
+  });
+  it('says nothing for a never assessed or a currently assessed promise', () => {
+    expect(retractionOf({ id: 'p', verdict: verdict() }, [])).toBeUndefined();
+    expect(
+      retractionOf({ id: 'p', verdict: { ...verdict(), value: 'in_progress' } }, [entry([])]),
+    ).toBeUndefined();
+  });
+});
+
+describe('whyFulfilled', () => {
+  const why = (
+    type: PromiseRecord['type'],
+    evidence: Evidence[],
+    value: PromiseRecord['verdict']['value'] = 'fulfilled',
+    role: 'government' | 'opposition' = 'government',
+  ) =>
+    whyFulfilled({
+      type,
+      parties: ['M'],
+      roles: { M: role },
+      evidence,
+      verdict: { value, reasoning: 'x', date: '2026-01-01', history: [] },
+    });
+
+  it('names the rule for the promise type', () => {
+    expect(why('inquiry', [doc('dir', '2023-01-01')])).toContain('direktiv');
+    expect(why('legislative', [doc('sfs', '2023-01-01')])).toContain('Lagen är utfärdad');
+    expect(why('budget', [doc('mot', '2023-01-01')], 'fulfilled', 'opposition')).toContain(
+      'budgetmotion',
+    );
+    expect(why('other_action', [doc('bet', '2023-01-01')])).toContain('åtgärd');
+  });
+  it('is silent for other verdicts and when no rule applies', () => {
+    expect(why('legislative', [doc('sfs', '2023-01-01')], 'in_progress')).toBeUndefined();
+    expect(why('legislative', [])).toBeUndefined();
+  });
+});
+
+describe('splitReasoning', () => {
+  it('keeps short reasoning whole', () => {
+    expect(splitReasoning('Kort. Text.')).toEqual({ lead: 'Kort. Text.', details: [] });
+  });
+  it('leads with the first sentence, does not split at abbreviations and loses no text', () => {
+    const text = [
+      'Regeringen lade fram Prop. Mot. förslag om bl.a. Arbetsförmedlingen.',
+      ...Array.from({ length: 12 }, (_, i) => `Mening nummer ${i} handlar om förslaget i fråga.`),
+    ].join(' ');
+    const { lead, details } = splitReasoning(text);
+    expect(lead).toBe('Regeringen lade fram Prop. Mot. förslag om bl.a. Arbetsförmedlingen.');
+    expect(details.length).toBeGreaterThan(1);
+    expect([lead, ...details].join(' ')).toBe(text);
   });
 });
