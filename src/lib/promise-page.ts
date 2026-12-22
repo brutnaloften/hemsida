@@ -168,6 +168,7 @@ export interface ReviewHistoryEntry {
   source: string;
   from_verdict?: string | undefined;
   categories: readonly string[];
+  pr_number?: number | undefined;
 }
 
 /**
@@ -231,6 +232,38 @@ export function retractionOf(
     date: promise.verdict.date,
     reasons: [],
   };
+}
+
+export interface ReviewRecord {
+  date: string;
+  text: string;
+  reasons: string[];
+  /** The pull request named in the record, when it names one. */
+  pr: { number: number; url: string } | undefined;
+}
+
+/**
+ * The second-reviewer records in the verdict history for one promise, newest first. The history only
+ * holds rejections and corrections, never approvals, so an empty list says nothing about whether the
+ * verdict was reviewed.
+ */
+export function reviewRecords(id: string, entries: readonly ReviewHistoryEntry[]): ReviewRecord[] {
+  return entries
+    .filter((e) => e.id === id && (e.source === 'reviewer_revert' || e.source === 'reviewer_retry'))
+    .reverse()
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((e) => ({
+      date: e.date,
+      text:
+        e.source === 'reviewer_retry'
+          ? 'En andra AI-granskning underkände det första förslaget. Ett omarbetat förslag godkändes.'
+          : 'En andra AI-granskning underkände ett förslag, som drogs tillbaka.',
+      reasons: e.categories.flatMap((c) => REVERT_REASONS[c] ?? []),
+      pr:
+        e.pr_number === undefined
+          ? undefined
+          : { number: e.pr_number, url: `${REPO_URL}/pull/${e.pr_number}` },
+    }));
 }
 
 /**

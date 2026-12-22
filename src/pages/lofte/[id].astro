@@ -10,6 +10,7 @@ import { VoteBadge } from '@/components/ui/vote-badge';
 import { TimelineMarker } from '@/components/ui/timeline-marker';
 import { agreementName, VERDICT_LABELS } from '@/schema/promise';
 import RiksdagEntry from '@/components/RiksdagEntry.astro';
+import ReviewBlock from '@/components/ReviewBlock.astro';
 import BudgetEntry from '@/components/BudgetEntry.astro';
 import StatisticEntry from '@/components/StatisticEntry.astro';
 import { TYPE_LABELS, partyName } from '@/lib/promise-labels';
@@ -23,6 +24,7 @@ import {
   historyUrl,
   relatedFromOtherParties,
   retractionOf,
+  reviewRecords,
   splitReasoning,
   whyFulfilled,
   withoutShownDocuments,
@@ -41,12 +43,11 @@ export const getStaticPaths = (async () => {
   const titles = new Map(all.map((p) => [p.id, p.title]));
   const byId = new Map(all.map((p) => [p.id, p]));
   const reverse = buildReverseIndex(all);
-  const reviewHistory = Object.values(
-    import.meta.glob<{ entries: ReviewHistoryEntry[] }>('../../data/*/verdict-history.json', {
-      eager: true,
-      import: 'default',
-    }),
-  ).flatMap((file) => file.entries);
+  const historyFiles = import.meta.glob<{ entries: ReviewHistoryEntry[] }>(
+    '../../data/*/verdict-history.json',
+    { eager: true, import: 'default' },
+  );
+  const reviewHistory = Object.values(historyFiles).flatMap((file) => file.entries);
   return promises.map(({ data: promise, filePath }) => ({
     params: { id: promise.id },
     props: {
@@ -65,6 +66,8 @@ export const getStaticPaths = (async () => {
         linkedRiksdagTimelines(promise, byId),
       ),
       retraction: retractionOf(promise, reviewHistory),
+      reviews: reviewRecords(promise.id, reviewHistory),
+      termHasRecords: `../../data/${promise.term}/verdict-history.json` in historyFiles,
       basedOn: (reverse.get(promise.id) ?? []).map((p) => ({ id: p.id, title: p.title })),
       related: relatedFromOtherParties(promise, reverse).map((p) => ({
         id: p.id,
@@ -84,6 +87,8 @@ const {
   titles,
   linkedTimelines,
   retraction,
+  reviews,
+  termHasRecords,
   basedOn,
   related,
 } = Astro.props;
@@ -200,14 +205,6 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
                 {reasoning.details.map((d) => <p class="mt-3 text-sm">{d}</p>)}
                 <p class="mt-2 text-sm text-muted-foreground">
                   {verdict.value === 'expired' ? 'Satt' : 'Bedömt'} {verdict.date}
-                  {history && (
-                    <>
-                      {' · '}
-                      <a href={history} target="_blank" rel="noopener noreferrer" class={link}>
-                        Historik
-                      </a>
-                    </>
-                  )}
                 </p>
               </>
             ) : (
@@ -226,6 +223,16 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
               )
             )
           }
+          {(assessed || reviews.length > 0) && (
+            <ReviewBlock
+              verdict={verdict}
+              ai={aiVerdict}
+              evidence={promise.evidence}
+              reviews={reviews}
+              historyHref={history}
+              termHasRecords={termHasRecords}
+            />
+          )}
         </section>
 
         <section class="mt-10" aria-labelledby="tidslinje">
