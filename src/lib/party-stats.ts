@@ -1,6 +1,6 @@
 import { AGREEMENT_OUTCOMES, VERDICTS } from '@/schema/promise';
 import type { AgreementOutcome, Evidence } from '@/schema/promise';
-import { isAgreement } from '@/lib/timeline';
+import { isAgreement, isRiksdag } from '@/lib/timeline';
 
 type VerdictValue = (typeof VERDICTS)[number];
 
@@ -40,6 +40,24 @@ export function assessedCount(promises: readonly Pick<PartyPromise, 'verdict'>[]
       p.verdict.value !== 'not_assessable' &&
       p.verdict.value !== 'expired',
   ).length;
+}
+
+/**
+ * Splits the `expired` ("Löpt ut") promises by whether any Riksdag document speaking for the
+ * promise is linked. Agreement, budget and statistic entries are not documents here, and neither is
+ * an entry that works against the promise. `withoutDocuments` means none is linked, not that
+ * nothing was done.
+ */
+export function expiredSplit(
+  promises: readonly (Pick<PartyPromise, 'verdict'> & { evidence: readonly Evidence[] })[],
+): { withDocuments: number; withoutDocuments: number } {
+  const split = { withDocuments: 0, withoutDocuments: 0 };
+  for (const p of promises) {
+    if (p.verdict.value !== 'expired') continue;
+    const linked = p.evidence.some((e) => isRiksdag(e) && e.relevance !== 'contradicts');
+    split[linked ? 'withDocuments' : 'withoutDocuments']++;
+  }
+  return split;
 }
 
 /**
