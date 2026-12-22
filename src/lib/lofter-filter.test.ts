@@ -1,3 +1,4 @@
+import uFuzzy from '@leeoniya/ufuzzy';
 import { describe, expect, it } from 'vitest';
 import {
   countOptions,
@@ -5,6 +6,7 @@ import {
   hasActiveFilters,
   matchesFilters,
   parseFilters,
+  searchRows,
   searchText,
   serializeFilters,
   toggleValue,
@@ -96,5 +98,31 @@ describe('searchText and countOptions', () => {
       verdict: { unassessed: 2 },
       outcome: { not_addressed: 1 },
     });
+  });
+});
+
+describe('searchRows', () => {
+  const make = (id: string, title: string, parties: string[]): LofterRow => ({
+    id,
+    title,
+    parties,
+    area: AREAS[0],
+    verdict: 'unassessed',
+    text: '',
+  });
+  const rows = [make('a', 'Sänk skatten', ['M']), make('b', 'Bygg järnväg', ['V'])];
+  const run = (patch: Partial<typeof EMPTY_FILTERS>) =>
+    searchRows(new uFuzzy({ intraMode: 1 }), rows, rows.map(searchText), {
+      ...EMPTY_FILTERS,
+      ...patch,
+    }).map((r) => r.id);
+
+  it('keeps row order without a query', () => {
+    expect(run({})).toEqual(['a', 'b']);
+  });
+
+  it('applies the text query and the other filters together', () => {
+    expect(run({ q: 'järnväg' })).toEqual(['b']);
+    expect(run({ q: 'järnväg', parties: ['M'] })).toEqual([]);
   });
 });

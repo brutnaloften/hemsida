@@ -1,5 +1,5 @@
 import uFuzzy from '@leeoniya/ufuzzy';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AgreementBadge } from '@/components/ui/agreement-badge';
 import { Input } from '@/components/ui/input';
 import { PartyChip } from '@/components/ui/party-chip';
@@ -10,8 +10,8 @@ import {
   EMPTY_FILTERS,
   LOFTER_PAGE_SIZE as PAGE_SIZE,
   hasActiveFilters,
-  matchesFilters,
   parseFilters,
+  searchRows,
   searchText,
   serializeFilters,
   toggleValue,
@@ -43,6 +43,8 @@ interface Props {
   areas: string[];
   /** The term's agreement, only when some promise has agreement evidence. */
   agreement?: { shortTitle?: string; title: string };
+  /** Other terms with promises, so a text search can point to matches there. */
+  otherTerms: { id: string; href: string; dataUrl: string }[];
 }
 
 const selectClass =
@@ -92,6 +94,7 @@ export default function LofterList({
   dataUrl,
   areas,
   agreement,
+  otherTerms,
 }: Props) {
   const [allRows, setAllRows] = useState<LofterRow[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -144,17 +147,36 @@ export default function LofterList({
     setShown(PAGE_SIZE);
   };
 
-  const matched = useMemo(() => {
-    const q = effective.q.trim();
-    let ordered: number[];
-    if (q) {
-      const [idxs, info, order] = fuzzy.search(haystack, q);
-      ordered = info && order ? order.map((i) => info.idx[i]) : (idxs ?? []);
-    } else {
-      ordered = rows.map((_, i) => i);
+  const matched = useMemo(
+    () => searchRows(fuzzy, rows, haystack, effective),
+    [rows, haystack, fuzzy, effective],
+  );
+
+  // The other terms' lists are fetched on the first text search only.
+  const searching = effective.q.trim() !== '';
+  const [otherRows, setOtherRows] = useState<Record<string, LofterRow[]>>({});
+  const requested = useRef(false);
+  useEffect(() => {
+    if (!searching || requested.current) return;
+    requested.current = true;
+    for (const t of otherTerms) {
+      // A failure only hides the hint about that term.
+      fetch(t.dataUrl)
+        .then((res) => (res.ok ? (res.json() as Promise<LofterRow[]>) : []))
+        .then((r) => setOtherRows((prev) => ({ ...prev, [t.id]: r })))
+        .catch(() => {});
     }
-    return ordered.map((i) => rows[i]).filter((r) => matchesFilters(r, effective));
-  }, [rows, haystack, fuzzy, effective]);
+  }, [searching, otherTerms]);
+
+  const elsewhere = useMemo(() => {
+    if (!searching) return [];
+    return otherTerms.flatMap((t) => {
+      const r = otherRows[t.id];
+      if (!r) return [];
+      const count = searchRows(fuzzy, r, r.map(searchText), effective).length;
+      return count > 0 ? [{ ...t, count }] : [];
+    });
+  }, [searching, otherTerms, otherRows, fuzzy, effective]);
 
   const partyOptions = Object.keys(counts.party)
     .sort()
@@ -267,6 +289,18 @@ export default function LofterList({
               ? `${matched.length} av ${total} löften`
               : `${total} löften`}
         </p>
+        <div aria-live="polite">
+          {elsewhere.map((t) => (
+            <p key={t.id} className="mt-1 text-sm">
+              <a
+                href={`${t.href}${serializeFilters(effective)}`}
+                className="underline underline-offset-2"
+              >
+                {t.count} {t.count === 1 ? 'träff' : 'träffar'} i perioden {t.id}
+              </a>
+            </p>
+          ))}
+        </div>
         {failed && (
           <p role="alert" className="mt-2 text-sm">
             Kunde inte ladda alla löften. Ladda om sidan för att söka, filtrera och se fler.
@@ -274,36 +308,40 @@ export default function LofterList({
         )}
         <ul className="mt-2 divide-y rounded-md border">
           {visible.map((r) => (
-            <li key={r.id}>
-              <a
-                href={`${base}${promisePath(r.id)}`}
-                className="flex min-h-11 flex-col gap-2 px-3 py-2 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-              >
-                <span className="flex min-w-0 items-center gap-3">
-                  <span className="flex shrink-0 gap-1">
-                    {r.parties.map((p) => (
-                      <PartyChip
-                        key={p}
-                        party={p}
-                        role={roles[p]}
-                        size="inline"
-                        title={PARTY_NAMES[p as keyof typeof PARTY_NAMES]}
-                      />
-                    ))}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block break-words font-medium">{r.title}</span>
-                    <span className="block text-xs text-muted-foreground">{r.area}</span>
-                  </span>
+            <li
+              key={r.id}
+              className="relative flex min-h-11 flex-col gap-2 px-3 py-2 hover:bg-accent sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+            >
+              <span className="flex min-w-0 items-center gap-3">
+                <span className="flex shrink-0 gap-1">
+                  {r.parties.map((p) => (
+                    <PartyChip
+                      key={p}
+                      party={p}
+                      role={roles[p]}
+                      size="inline"
+                      title={PARTY_NAMES[p as keyof typeof PARTY_NAMES]}
+                    />
+                  ))}
                 </span>
-                <span className="flex flex-wrap gap-2 sm:justify-end">
+                <a
+                  href={`${base}${promisePath(r.id)}`}
+                  aria-describedby={`status-${r.id}`}
+                  className="block min-w-0 focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+                >
+                  <span className="block break-words font-medium">{r.title}</span>
+                  <span className="block text-xs text-muted-foreground">{r.area}</span>
+                </a>
+              </span>
+              <span className="flex flex-wrap items-center gap-2 sm:justify-end">
+                <span id={`status-${r.id}`} className="flex flex-wrap gap-2">
                   {agreement && r.outcome && (
                     <AgreementBadge outcome={r.outcome} source={agreement} />
                   )}
                   <VerdictBadge verdict={r.verdict} />
-                  {r.assessedBy === 'ai' && <AiTag />}
                 </span>
-              </a>
+                {r.assessedBy === 'ai' && <AiTag className="relative z-10" />}
+              </span>
             </li>
           ))}
           {visible.length === 0 && !waiting && (

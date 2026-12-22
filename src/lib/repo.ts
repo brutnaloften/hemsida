@@ -18,3 +18,7 @@ export function submissionUrl(fields: Record<string, string>): string {
   const params = new URLSearchParams({ template: SUBMISSION_TEMPLATE, ...fields });
   return `${REPO_URL}/issues/new?${params.toString()}`;
 }
+
+/** Shown wherever a link leads to the submission form, so visitors know before they leave. */
+export const SUBMISSION_NOTICE =
+  'Öppnas på GitHub. Du behöver ett konto, och det du skriver blir offentligt.';

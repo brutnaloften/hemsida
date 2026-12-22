@@ -186,25 +186,31 @@ export default function PartyList({ rows, areas, agreement }: Props) {
             )}
             <ul className="divide-y rounded-md border">
               {g.rows.map((r) => (
-                <li key={r.id}>
-                  <a
-                    href={r.href}
-                    className="flex min-h-11 flex-col gap-2 px-3 py-2 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-                  >
-                    <span className="min-w-0">
+                <li
+                  key={r.id}
+                  className="relative flex min-h-11 flex-col gap-2 px-3 py-2 hover:bg-accent sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                >
+                  <span className="min-w-0">
+                    <a
+                      href={r.href}
+                      aria-describedby={`status-${r.id}`}
+                      className="block min-w-0 focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+                    >
                       <span className="block font-medium">{r.title}</span>
                       {r.page !== undefined && (
                         <span className="block text-xs text-muted-foreground">s. {r.page}</span>
                       )}
-                    </span>
-                    <span className="flex flex-wrap gap-2 sm:justify-end">
+                    </a>
+                  </span>
+                  <span className="flex flex-wrap items-center gap-2 sm:justify-end">
+                    <span id={`status-${r.id}`} className="flex flex-wrap gap-2">
                       {agreement && r.outcome && (
                         <AgreementBadge outcome={r.outcome} source={agreement} />
                       )}
                       <VerdictBadge verdict={r.verdict} />
-                      {r.assessedBy === 'ai' && <AiTag />}
                     </span>
-                  </a>
+                    {r.assessedBy === 'ai' && <AiTag className="relative z-10" />}
+                  </span>
                 </li>
               ))}
             </ul>

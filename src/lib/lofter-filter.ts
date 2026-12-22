@@ -3,6 +3,7 @@
  * Pure functions so they can be tested without a DOM. Params: q, parti, omrade,
  * bedomning, overenskommelse (repeatable where several values are allowed).
  */
+import type uFuzzy from '@leeoniya/ufuzzy';
 import { AGREEMENT_OUTCOMES, PARTIES, VERDICTS, VERDICT_LABELS } from '@/schema/promise';
 import type { AgreementOutcome } from '@/schema/promise';
 import { partyName } from '@/lib/promise-labels';
@@ -124,6 +125,26 @@ export function matchesFilters(row: FilterableRow, f: LofterFilters): boolean {
     (f.verdicts.length === 0 || f.verdicts.includes(row.verdict)) &&
     (f.outcomes.length === 0 || (row.outcome !== undefined && f.outcomes.includes(row.outcome)))
   );
+}
+
+/**
+ * Rows matching the filters: best text match first when there is a query, otherwise in row order.
+ * `haystack` is `rows.map(searchText)`, passed in so the caller can memoise it.
+ */
+export function searchRows(
+  fuzzy: uFuzzy,
+  rows: readonly LofterRow[],
+  haystack: string[],
+  f: LofterFilters,
+): LofterRow[] {
+  const q = f.q.trim();
+  let ordered: readonly LofterRow[] = rows;
+  if (q) {
+    const [idxs, info, order] = fuzzy.search(haystack, q);
+    const hits = info && order ? order.map((i) => info.idx[i]!) : (idxs ?? []);
+    ordered = hits.map((i) => rows[i]!);
+  }
+  return ordered.filter((r) => matchesFilters(r, f));
 }
 
 /** Toggle a value in a list, keeping the list free of duplicates. */
