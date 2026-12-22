@@ -12,9 +12,10 @@ import {
   agreementOutcomeCounts,
   agreementPointStats,
   assessedCount,
+  expiredSplit,
   verdictCounts,
 } from '@/lib/party-stats';
-import { termParties } from '@/lib/terms';
+import { isTermEnded, sortTerms, termParties, type TermInfo } from '@/lib/terms';
 import { isAgreement, isRiksdag } from '@/lib/timeline';
 import { manifestoOnly, outcomeCountsText } from '@/lib/manifesto';
 
@@ -73,6 +74,8 @@ export interface StartModel {
     assessed: number;
     riksdagDocuments: number;
     verdicts: ReturnType<typeof verdictCounts>;
+    /** The `expired` promises by whether Riksdag documents are linked to them. */
+    expired: ReturnType<typeof expiredSplit>;
   };
   /** True from the election until the government is formed: no roles, no government sections. */
   rolesPending: boolean;
@@ -100,6 +103,13 @@ export function formatDate(iso: string): string {
 /** Election year of a term id: its first year ("2022-2026" -> "2022"). */
 export function electionYear(termId: string): string {
   return termId.split('-')[0] ?? termId;
+}
+
+/** The latest finished term before `termId` that has promises, for the link to its results. */
+export function previousEndedTerm(termId: string, terms: readonly TermInfo[]): string | undefined {
+  return sortTerms(terms)
+    .filter((t) => t.id.localeCompare(termId) < 0 && t.promiseCount > 0 && isTermEnded(t, terms))
+    .at(-1)?.id;
 }
 
 export function buildStartModel(
@@ -173,6 +183,7 @@ export function buildStartModel(
       parties: partiesInTerm.length,
       assessed: assessedCount(promises),
       verdicts: verdictCounts(promises),
+      expired: expiredSplit(promises),
       riksdagDocuments: riksdagDocs.size,
     },
     rolesPending,
