@@ -7,6 +7,7 @@ import { SUBMISSION_TEMPLATE } from '@/lib/repo';
 import {
   buildTimelineSteps,
   retractionOf,
+  reviewRecords,
   REVERT_REASONS,
   splitReasoning,
   whyFulfilled,
@@ -387,5 +388,35 @@ describe('splitReasoning', () => {
     expect(lead).toBe('Regeringen lade fram Prop. Mot. förslag om bl.a. Arbetsförmedlingen.');
     expect(details.length).toBeGreaterThan(1);
     expect([lead, ...details].join(' ')).toBe(text);
+  });
+});
+
+describe('reviewRecords', () => {
+  const record = (over: Partial<Parameters<typeof reviewRecords>[1][number]> = {}) => ({
+    id: 'p',
+    date: '2026-12-01',
+    source: 'reviewer_revert',
+    categories: ['evidence_mismatch', 'minor'],
+    ...over,
+  });
+
+  it('keeps reviewer records for the promise, newest first, with Swedish reasons', () => {
+    const out = reviewRecords('p', [
+      record(),
+      record({ id: 'other' }),
+      record({ source: 'manual' }),
+      record({ date: '2026-12-09', source: 'reviewer_retry', pr_number: 326 }),
+    ]);
+    expect(out.map((r) => r.date)).toEqual(['2026-12-09', '2026-12-01']);
+    expect(out[0]?.pr).toEqual({
+      number: 326,
+      url: 'https://github.com/brutnaloften/hemsida/pull/326',
+    });
+    expect(out[0]?.text).toContain('omarbetat');
+    expect(out[1]?.reasons).toEqual(['Belägget handlade inte om den åtgärd som löftet gäller.']);
+  });
+
+  it('never invents a pull request', () => {
+    expect(reviewRecords('p', [record()])[0]?.pr).toBeUndefined();
   });
 });
