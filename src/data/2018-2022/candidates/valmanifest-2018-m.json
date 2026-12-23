@@ -652,7 +652,7 @@
     "promise": {
       "id": "val2018-m-salja-statligt-agande-i-sas-telia-och-sbab",
       "term": "2018-2022",
-      "title": "Sälj statligt ägande i bolag som SAS, Telia och SBAB vid rätt förutsättningar",
+      "title": "Öppna för försäljning av statligt ägande i bolag som SAS, Telia och SBAB",
       "description": "Vid rätt affärsmässiga förutsättningar kan staten sälja hela eller delar av ägandet i bolag som SAS, Telia och SBAB. Försäljning av till exempel LKAB, Apoteket eller Vattenfalls nordiska verksamhet är inte aktuell.",
       "source": {
         "id": "valmanifest-2018-m",
@@ -1322,12 +1322,12 @@
     "promise": {
       "id": "val2018-m-forlang-preskriptionstiden-for-sexualbrott",
       "term": "2018-2022",
-      "title": "Förläng preskriptionstiden för sexualbrott och ta bort den för sexualbrott mot barn",
-      "description": "Preskriptionstiden för sexualbrott ska förlängas och för sexualbrott mot barn ska den tas bort helt.",
+      "title": "Förläng preskriptionstiden för sexualbrott",
+      "description": "Preskriptionstiden för sexualbrott ska förlängas.",
       "source": {
         "id": "valmanifest-2018-m",
         "page": 13,
-        "quote": "Förläng preskriptionstiden för sexualbrott och ta bort preskriptionstiden för sexualbrott mot barn."
+        "quote": "Förläng preskriptionstiden för sexualbrott"
       },
       "parties": ["M"],
       "roles": {
@@ -1336,7 +1336,7 @@
       "type": "legislative",
       "area": "Kriminalpolitik",
       "committee": "JuU",
-      "keywords": ["preskription", "sexualbrott mot barn", "preskriptionstid", "brottsbalken"],
+      "keywords": ["preskription", "sexualbrott", "preskriptionstid", "brottsbalken"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -1787,6 +1787,40 @@
     }
   },
   {
+    "section": "Skärpta straff för sexualbrott",
+    "promise": {
+      "id": "val2018-m-ta-bort-preskriptionstiden-for-sexualbrott-mot-barn",
+      "term": "2018-2022",
+      "title": "Ta bort preskriptionstiden för sexualbrott mot barn",
+      "description": "Sexualbrott mot barn ska inte längre kunna preskriberas.",
+      "source": {
+        "id": "valmanifest-2018-m",
+        "page": 13,
+        "quote": "ta bort preskriptionstiden för sexualbrott mot barn"
+      },
+      "parties": ["M"],
+      "roles": {
+        "M": "opposition"
+      },
+      "type": "legislative",
+      "area": "Kriminalpolitik",
+      "committee": "JuU",
+      "keywords": [
+        "preskription",
+        "sexualbrott mot barn",
+        "avskaffad preskription",
+        "brottsbalken"
+      ],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
     "section": "Sätt stopp för utländska stöldligor",
     "promise": {
       "id": "val2018-m-tullverket-far-stoppa-fordon",
@@ -1941,12 +1975,12 @@
     "promise": {
       "id": "val2018-m-kunskapstest-i-samhallsorientering",
       "term": "2018-2022",
-      "title": "Utöka samhällsorienteringen och inför kunskapstest för nyanlända",
-      "description": "Utbildningen i samhällsorientering ska utökas och ett kunskapstest ska införas för alla nyanlända.",
+      "title": "Inför kunskapstest i samhällsorientering för nyanlända",
+      "description": "Ett kunskapstest i samhällsorientering ska införas för alla nyanlända.",
       "source": {
         "id": "valmanifest-2018-m",
         "page": 15,
-        "quote": "Utöka utbildningen och inför kunskapstest i samhällsorientering för alla nyanlända."
+        "quote": "inför kunskapstest i samhällsorientering för alla nyanlända."
       },
       "parties": ["M"],
       "roles": {
@@ -2155,6 +2189,35 @@
     }
   },
   {
+    "section": "Snabbare integration",
+    "promise": {
+      "id": "val2018-m-utoka-samhallsorienteringen",
+      "term": "2018-2022",
+      "title": "Utöka samhällsorienteringen för nyanlända",
+      "description": "Utbildningen i samhällsorientering för nyanlända ska utökas.",
+      "source": {
+        "id": "valmanifest-2018-m",
+        "page": 15,
+        "quote": "Utöka utbildningen"
+      },
+      "parties": ["M"],
+      "roles": {
+        "M": "opposition"
+      },
+      "type": "legislative",
+      "area": "Migration och integration",
+      "committee": "AU",
+      "keywords": ["samhällsorientering", "nyanlända", "etablering", "utökad utbildning"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
     "section": "Locka fler talanger till Sverige",
     "promise": {
       "id": "val2018-m-arbetskraftsmissbruk-som-brott",
@@ -2315,7 +2378,7 @@
       "id": "val2018-m-inre-utlanningskontroll-varje-gang",
       "term": "2018-2022",
       "title": "Inre utlänningskontroll varje gång polisen har möjlighet",
-      "description": "Polisen ska genomföra inre utlänningskontroll varje gång den har möjlighet till det.",
+      "description": "Antalet inre utlänningskontroller ska öka, och polisen ska genomföra inre utlänningskontroll varje gång den har möjlighet till det.",
       "source": {
         "id": "valmanifest-2018-m",
         "page": 17,
@@ -2406,12 +2469,12 @@
     "promise": {
       "id": "val2018-m-oka-antalet-verkstallda-utvisningar",
       "term": "2018-2022",
-      "title": "Öka antalet verkställda utvisningar och inre utlänningskontroller",
-      "description": "Antalet verkställda utvisningar och inre utlänningskontroller ska öka.",
+      "title": "Öka antalet verkställda utvisningar",
+      "description": "Antalet verkställda utvisningar ska öka, som en del av ett förstärkt återvändande.",
       "source": {
         "id": "valmanifest-2018-m",
         "page": 17,
-        "quote": "Öka antalet verkställda utvisningar och inre utlänningskontroller."
+        "quote": "Öka antalet verkställda utvisningar"
       },
       "parties": ["M"],
       "roles": {
@@ -4648,11 +4711,11 @@
       "id": "val2018-m-stark-armen-marinen-och-flygvapnet",
       "term": "2018-2022",
       "title": "Stärk armén, marinen och flygvapnet",
-      "description": "Armén, marinen och flygvapnet ska stärkas, bland annat med en tredje mekaniserad armébrigad, fler ubåtar och fler operativa stridsflygplan.",
+      "description": "Armén, marinen och flygvapnet ska stärkas, bland annat med fler ubåtar och fler operativa stridsflygplan genom ökad krigsduglighet i Jas Gripen-systemet.",
       "source": {
         "id": "valmanifest-2018-m",
         "page": 27,
-        "quote": "Stärk armén, marinen och flygvapnet. Bland annat med en tredje mekaniserad armébrigad, fler ubåtar och fler operativa stridsflygplan"
+        "quote": "Stärk armén, marinen och flygvapnet."
       },
       "parties": ["M"],
       "roles": {
@@ -4661,7 +4724,36 @@
       "type": "budget",
       "area": "Försvar och krisberedskap",
       "committee": "FöU",
-      "keywords": ["armébrigad", "ubåtar", "Jas Gripen", "Försvarsmakten"],
+      "keywords": ["ubåtar", "Jas Gripen", "marinen", "flygvapnet"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "En historisk försvarssatsning",
+    "promise": {
+      "id": "val2018-m-tredje-mekaniserad-armebrigad",
+      "term": "2018-2022",
+      "title": "En tredje mekaniserad armébrigad",
+      "description": "Armén ska förstärkas med en tredje mekaniserad brigad; enligt partiets försvarskarta ska den införas 2020–2025.",
+      "source": {
+        "id": "valmanifest-2018-m",
+        "page": 27,
+        "quote": "Bland annat med en tredje mekaniserad armébrigad"
+      },
+      "parties": ["M"],
+      "roles": {
+        "M": "opposition"
+      },
+      "type": "budget",
+      "area": "Försvar och krisberedskap",
+      "committee": "FöU",
+      "keywords": ["armébrigad", "mekaniserad brigad", "armén", "Försvarsmakten"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -5706,12 +5798,12 @@
     "promise": {
       "id": "val2018-m-sank-uppskovsrantan",
       "term": "2018-2022",
-      "title": "Sänk uppskovsräntan och ta bort taket för uppskov",
-      "description": "Uppskovsräntan på kapitalvinst vid bostadsförsäljning ska sänkas och taket för uppskov tas bort permanent.",
+      "title": "Sänk uppskovsräntan",
+      "description": "Räntan på uppskov med kapitalvinstskatt vid bostadsförsäljning ska sänkas, för att öka rörligheten på bostadsmarknaden.",
       "source": {
         "id": "valmanifest-2018-m",
         "page": 34,
-        "quote": "Sänk uppskovsräntan, och ta permanent bort taket för uppskov."
+        "quote": "Sänk uppskovsräntan"
       },
       "parties": ["M"],
       "roles": {
@@ -5779,6 +5871,35 @@
       "area": "Bostäder och samhällsbyggnad",
       "committee": "CU",
       "keywords": ["bostadsbyggande", "byggregler", "plan- och bygglagen", "regelförenkling"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Fungerande bostadsmarknad",
+    "promise": {
+      "id": "val2018-m-ta-bort-taket-for-uppskov",
+      "term": "2018-2022",
+      "title": "Ta permanent bort taket för uppskov",
+      "description": "Taket för hur stort uppskov med kapitalvinstskatt som kan medges vid bostadsförsäljning ska tas bort permanent.",
+      "source": {
+        "id": "valmanifest-2018-m",
+        "page": 34,
+        "quote": "ta permanent bort taket för uppskov."
+      },
+      "parties": ["M"],
+      "roles": {
+        "M": "opposition"
+      },
+      "type": "legislative",
+      "area": "Bostäder och samhällsbyggnad",
+      "committee": "SkU",
+      "keywords": ["uppskov", "uppskovsränta", "kapitalvinstskatt", "bostadsförsäljning"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
