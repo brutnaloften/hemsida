@@ -484,6 +484,15 @@ describe('rolesFor', () => {
       S: 'opposition',
     });
   });
+  it('maps 2018-2022 parties to roles (S+MP government, C and L support)', () => {
+    expect(rolesFor('2018-2022', ['S', 'MP', 'C', 'L', 'M'])).toEqual({
+      S: 'government',
+      MP: 'government',
+      C: 'support',
+      L: 'support',
+      M: 'opposition',
+    });
+  });
   it('throws for an unknown term', () => {
     expect(() => rolesFor('2030-2034', ['M'])).toThrow(/TERM_ROLES/);
   });

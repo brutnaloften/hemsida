@@ -8,6 +8,7 @@
 import { query } from '@anthropic-ai/claude-agent-sdk';
 import type Anthropic from '@anthropic-ai/sdk';
 import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
 import { z } from 'zod';
 import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billing.ts';
 import { createClient } from './claude.ts';
@@ -129,7 +130,7 @@ const NON_LEGISLATIVE_INSTRUCTIONS = `
 Löftet gäller inte en lagändring, så skriv ingenting om lagar, lagstiftning, författningar eller att något "bedöms som" uppfyllt eller inte uppfyllt. Beskriv bara vilka steg dokumenten visar (till exempel att regeringen gav en utredare i uppdrag att ..., eller att regeringen lade fram ett förslag om ...) och hur de hänger ihop med löftet. Om dokumenten bara hör till en del av löftet, skriv vilken del de gäller, men skriv inte vad som saknas, inte nämns eller inte ingår ("nämns inte", "saknas", "ingår inte"). Uppdrag och direktiv är steg på vägen; skriv inte att löftet är genomfört. Skriv aldrig att dokumenten täcker "hela löftet" eller löftet "i sin helhet": ett uppdrag eller ett förslag är bara ett steg. Ett direktiv anger vad utredaren ska analysera eller överväga; skriv inte att utredaren föreslår en viss lösning om inte uppdraget säger att förslag ska lämnas. Skriv inte att något är finansierat eller att pengar avsatts om det inte uttryckligen framgår.`;
 
 /**
- * Law promise without a law whose source is not the Tidö agreement (the manifesto promises): the
+ * Law promise without a law whose source is not a government agreement (the manifesto promises): the
  * writer cannot check what the linked documents leave out, so absence claims are banned; the
  * missing-law framing stays accurate here.
  */
@@ -334,6 +335,21 @@ export interface ReasoningItem {
   note: string;
 }
 
+const SOURCES_DIR = new URL('../../src/data/sources/', import.meta.url);
+let agreementIds: ReadonlySet<string> | undefined;
+
+/** Ids of the sources of kind `government_agreement` in src/data/sources/ (read once). */
+export function agreementSourceIds(): ReadonlySet<string> {
+  agreementIds ??= new Set(
+    readdirSync(SOURCES_DIR)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => JSON.parse(readFileSync(new URL(f, SOURCES_DIR), 'utf8')))
+      .filter((s: { kind: string }) => s.kind === 'government_agreement')
+      .map((s: { id: string }) => s.id),
+  );
+  return agreementIds;
+}
+
 /** The job flags `tools/write-reasoning.ts`'s own CLI job loop derives from a promise/verdict/
  * evidence combination, given here once so every caller that builds a `ReasoningJob` for a promise
  * — the CLI itself, and `tools/lib/data-review/retry-candidate.ts`'s re-grounded candidates — checks
@@ -342,7 +358,7 @@ export interface ReasoningItem {
  * manifesto-in_progress and unconfirmed-full-law cases entirely, letting a candidate's text claim
  * full coverage when the CLI's own text for the identical situation would have been rejected). */
 export interface ReasoningJobFlags {
-  /** Not from the Tidö agreement: absence claims about linked documents cannot be verified. */
+  /** Not from a government agreement: absence claims about linked documents cannot be verified. */
   manifesto: boolean;
   inquiry: boolean;
   /** A manifesto promise (budget, other_action, outcome, vague... in practice: in_progress with no
@@ -365,8 +381,10 @@ export function reasoningJobFlags(
   promise: { source: unknown; type: string },
   value: string,
   items: readonly ReasoningItem[],
+  agreements: ReadonlySet<string> = agreementSourceIds(),
 ): ReasoningJobFlags {
-  const manifesto = (promise.source as { id?: string }).id !== 'tidoavtalet';
+  const sourceId = (promise.source as { id?: string }).id;
+  const manifesto = sourceId === undefined || !agreements.has(sourceId);
   const hasSfs = items.some((i) => i.kind === 'sfs');
   const inquiry = promise.type === 'inquiry' && value !== 'in_progress';
   // A manifesto promise in progress rests on an inquiry or proposal, never on the full promise.

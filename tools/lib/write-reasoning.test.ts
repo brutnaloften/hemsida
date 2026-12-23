@@ -697,6 +697,20 @@ describe('write-reasoning', () => {
     });
   });
 
+  it('treats only government agreement sources as non-manifesto', () => {
+    const manifesto = (id: string) =>
+      reasoningJobFlags({ source: { id }, type: 'law' }, 'in_progress', []).manifesto;
+    expect(manifesto('tidoavtalet')).toBe(false);
+    expect(manifesto('samarbetsregeringen-2026')).toBe(false);
+    expect(manifesto('valmanifest-2022-l')).toBe(true);
+    expect(manifesto('valmanifest-2026-s')).toBe(true);
+    expect(manifesto('kd-almedalen-2024')).toBe(true);
+    expect(
+      reasoningJobFlags({ source: { id: 'x' }, type: 'law' }, 'in_progress', [], new Set(['x']))
+        .manifesto,
+    ).toBe(false);
+  });
+
   it('bans absence claims, even when a law note lists what the law lacks', () => {
     const ok = 'Regeringen lade i mars 2026 fram ett förslag om aktivitetskrav.';
     for (const bad of [

@@ -9,6 +9,7 @@ import {
   EXPIRED_FALLBACK,
   resolveBaseVerdict,
   failureImplying,
+  withIdPrefix,
 } from './term-end-sweep.ts';
 
 const ev = (kind: string, extra: Record<string, unknown> = {}) => ({
@@ -229,5 +230,13 @@ describe('inKeyOrder', () => {
       'reasoning',
       'history',
     ]);
+  });
+});
+
+describe('withIdPrefix', () => {
+  const items = [{ id: 'tido-a' }, { id: 'val2022-l-b' }];
+  it('keeps only matching ids, and everything without a prefix', () => {
+    expect(withIdPrefix(items, 'tido-')).toEqual([{ id: 'tido-a' }]);
+    expect(withIdPrefix(items, undefined)).toEqual(items);
   });
 });

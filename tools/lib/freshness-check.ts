@@ -39,6 +39,8 @@ export const RULES: Record<string, Rule> = {
   // term is treated as closed by one fetch on or after 2026-10-31 (term ended with the September
   // 2026 election; the last documents are assumed to be out by then).
   'riksdag-2022-2026': { kind: 'max-age', days: 30, closeAfter: '2026-10-31' },
+  // Ended with the September 2022 election; closed by one fetch on or after 2022-10-31.
+  'riksdag-2018-2022': { kind: 'max-age', days: 30, closeAfter: '2022-10-31' },
 };
 
 export type Verdict = { id: string; stale: boolean; reason: string };

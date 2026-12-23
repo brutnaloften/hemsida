@@ -79,6 +79,8 @@ type Role = 'government' | 'support' | 'opposition';
  * together with the term record, and update the promises' `roles`.
  */
 export const TERM_ROLES: Record<string, Record<string, Role> | 'pending'> = {
+  // S+MP government; C and L supported it through Januariavtalet.
+  '2018-2022': { S: 'government', MP: 'government', C: 'support', L: 'support' },
   '2022-2026': { M: 'government', KD: 'government', L: 'government', SD: 'support' },
   // Confirmed from primary sources (data.riksdagen.se protocol 2026/27:25, regeringen.se's
   // regeringsförklaringen and "Sveriges nya regering" press release): a four-party M+C+KD+L

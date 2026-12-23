@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { FreshnessManifest } from './freshness.ts';
-import { checkFreshness, expectedYear, type Rule } from './freshness-check.ts';
+import { checkFreshness, expectedYear, RULES, type Rule } from './freshness-check.ts';
 import { riksdagLatestPeriod } from './riksdag-ingest.ts';
 
 const annual = { kind: 'annual', month: 7, day: 1 } as const;
@@ -40,6 +40,14 @@ describe('checkFreshness', () => {
     expect(stale(m({ a, r: e('2026-09-01', '2026-08') }), '2026-10-15').r).toBe(true);
     expect(stale(m({ a, r: e('2026-09-20', '2026-08') }), '2026-10-15').r).toBe(false);
     expect(stale(m({ a, r }), '2030-01-01').r).toBe(false);
+  });
+  it('closes riksdag-2018-2022 with a fetch on or after 2022-10-31', () => {
+    const id = 'riksdag-2018-2022';
+    const only = { [id]: RULES[id]! };
+    const isStale = (fetchedAt: string) =>
+      checkFreshness(m({ [id]: e(fetchedAt, '2022-10') }), '2030-01-01', only)[0]!.stale;
+    expect(isStale('2022-11-01')).toBe(false);
+    expect(isStale('2022-10-30')).toBe(true);
   });
   it('treats an invalid fetchedAt as stale', () => {
     const a = e('2026-13-45', '2025');
