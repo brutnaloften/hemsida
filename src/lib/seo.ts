@@ -111,11 +111,10 @@ export function breadcrumbLd(
   };
 }
 
-/** Verdicts that say something about the promise; the rest are not reviews of a claim. */
+/** Final verdicts on the promise; an open one (`in_progress`) or a non-verdict is not a review. */
 const REVIEWED: readonly Verdict[] = [
   'fulfilled',
   'partially_fulfilled',
-  'in_progress',
   'unfulfilled',
   'abandoned',
   'broken',
@@ -125,7 +124,7 @@ export const AI_REVIEW_NOTICE =
   'Automatiserad bedömning gjord av en AI-modell, inte granskad av en människa.';
 
 /**
- * ClaimReview for an assessed promise, or undefined when there is nothing to review. No numeric
+ * ClaimReview for a promise with a final verdict, otherwise undefined. No numeric
  * rating: the verdicts are not points on a scale.
  */
 export function claimReviewLd(
