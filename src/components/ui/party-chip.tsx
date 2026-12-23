@@ -24,14 +24,22 @@ interface Props extends React.HTMLAttributes<HTMLSpanElement> {
    */
   role?: Role | undefined;
   size?: keyof typeof SIZES;
+  /**
+   * The party name stands next to the chip. The letters are then drawn by CSS, so they are not
+   * page text (search snippets would read "CCenterpartiet"), and a chip with a known role is
+   * hidden from screen readers. A chip without a role stays announced.
+   */
+  decorative?: boolean;
 }
 
 /** Neutral letter chip in mono type; the role is the only thing that varies. */
-export function PartyChip({ party, role, size = 'card', className, ...rest }: Props) {
+export function PartyChip({ party, role, size = 'card', decorative, className, ...rest }: Props) {
   const filled = isFilledRole(role);
   return (
     <span
       data-role={role}
+      data-letters={decorative ? party : undefined}
+      aria-hidden={decorative && role !== undefined ? true : undefined}
       {...(role === undefined
         ? { title: 'Roll ej fastställd', 'aria-label': `${party}, roll ej fastställd` }
         : {})}
@@ -39,12 +47,13 @@ export function PartyChip({ party, role, size = 'card', className, ...rest }: Pr
         'inline-flex shrink-0 items-center justify-center border-foreground font-mono font-medium',
         filled ? 'bg-foreground text-background' : 'bg-transparent text-foreground',
         role === undefined && 'border-dashed',
+        decorative && 'before:content-[attr(data-letters)]',
         SIZES[size],
         className,
       )}
       {...rest}
     >
-      {party}
+      {decorative ? null : party}
     </span>
   );
 }

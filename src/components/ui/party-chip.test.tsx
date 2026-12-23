@@ -20,4 +20,15 @@ describe('PartyChip', () => {
       'data-role="opposition"',
     );
   });
+  it('keeps the letters out of the text when the name stands next to the chip', () => {
+    const html = renderToStaticMarkup(<PartyChip party="C" role="opposition" decorative />);
+    expect(html).toContain('data-letters="C"');
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain('></span>');
+  });
+  it('keeps the label of a decorative chip without a role', () => {
+    const html = renderToStaticMarkup(<PartyChip party="S" decorative />);
+    expect(html).toContain('aria-label="S, roll ej fastställd"');
+    expect(html).not.toContain('aria-hidden');
+  });
 });

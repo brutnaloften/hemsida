@@ -70,7 +70,7 @@ const lead = model.ended
                 {g.parties.map((p) => (
                   <article class="flex flex-col gap-3 rounded-lg border p-4">
                     <div class="flex items-center gap-3">
-                      <PartyChip party={p.party} role={p.role} size="card" />
+                      <PartyChip party={p.party} role={p.role} size="card" decorative />
                       <h3 class="font-semibold">{partyName(p.party)}</h3>
                     </div>
                     {p.total === 0 ? (
