@@ -15,6 +15,7 @@ import { loadJson, writeJson } from './lib/json.ts';
 import { promiseSchema } from './lib/schema.ts';
 import {
   buildPart,
+  DEFAULT_PREFIX,
   partId,
   replacePromiseId,
   validatePlan,
@@ -62,16 +63,17 @@ for (const entry of plan) {
     continue;
   }
   const parent = promiseSchema.parse(loadJson(parentFile));
-  const ids = entry.parts.map(partId);
+  const idOf = (part: (typeof entry.parts)[number]) => partId(part, entry.prefix);
+  const ids = entry.parts.map(idOf);
   // A part may keep the parent's id; it is already split once the file holds that part's own quote.
-  const keeper = entry.parts.find((p) => partId(p) === entry.id);
+  const keeper = entry.parts.find((p) => idOf(p) === entry.id);
   if (keeper && parent.source.quote === keeper.quote) {
     console.log(`skip ${entry.id}: already split`);
     continue;
   }
   for (const part of entry.parts) {
-    if (partId(part) !== entry.id && existsSync(resolve(promiseDir, `${partId(part)}.json`)))
-      throw new Error(`${partId(part)} already exists; it would be overwritten`);
+    if (idOf(part) !== entry.id && existsSync(resolve(promiseDir, `${idOf(part)}.json`)))
+      throw new Error(`${idOf(part)} already exists; it would be overwritten`);
   }
   const candFile = resolve(candDir, `${entry.id}.json`);
   const cand = existsSync(candFile) ? (loadJson(candFile) as Record<string, unknown>) : undefined;
@@ -80,9 +82,9 @@ for (const entry of plan) {
       parts++;
       continue;
     }
-    writeJson(resolve(promiseDir, `${partId(part)}.json`), buildPart(parent, part));
+    writeJson(resolve(promiseDir, `${idOf(part)}.json`), buildPart(parent, part, entry.prefix));
     if (cand)
-      writeJson(resolve(candDir, `${partId(part)}.json`), { ...cand, promise_id: partId(part) });
+      writeJson(resolve(candDir, `${idOf(part)}.json`), { ...cand, promise_id: idOf(part) });
     parts++;
   }
   for (const file of linkFiles) {
@@ -90,14 +92,17 @@ for (const entry of plan) {
     const json = loadJson(file);
     const links = entry.links ?? {};
     const targets = (owner: string | undefined) =>
-      owner && links[owner] ? links[owner].map((slug) => `tido-${slug}`) : ids;
+      owner && links[owner]
+        ? links[owner].map((slug) => `${entry.prefix ?? DEFAULT_PREFIX}${slug}`)
+        : ids;
     if (replacePromiseId(json, entry.id, ids, targets)) {
       relinked++;
       if (!dry) writeJson(file, json);
     }
   }
   if (!ids.includes(entry.id))
-    redirects[`/lofte/${entry.id}`] = `/lofte/tido-${entry.redirect ?? entry.parts[0].slug}/`;
+    redirects[`/lofte/${entry.id}`] =
+      `/lofte/${entry.prefix ?? DEFAULT_PREFIX}${entry.redirect ?? entry.parts[0].slug}/`;
   if (!dry) {
     // A part may keep the parent's id (the first commitment of the original wording).
     if (!ids.includes(entry.id)) {

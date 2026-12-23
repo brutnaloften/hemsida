@@ -1,0 +1,54 @@
+{
+  "id": "val2022-c-starkare-diskrimineringsforbud",
+  "term": "2022-2026",
+  "title": "Stärk diskrimineringsförbudet",
+  "description": "Stärka diskrimineringsförbudet.",
+  "source": {
+    "id": "valmanifest-2022-c",
+    "page": 21,
+    "quote": "Vi vill stärka bland annat äganderätten, diskrimineringsförbudet, minoritetsskyddet och minoritetsspråkens ställning"
+  },
+  "parties": ["C"],
+  "roles": {
+    "C": "opposition"
+  },
+  "type": "legislative",
+  "area": "Rättsstat och demokrati",
+  "committee": "KU",
+  "keywords": ["diskrimineringsförbud", "diskrimineringsskydd", "skydd mot diskriminering"],
+  "verdict": {
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i juni 2023 en parlamentarisk kommitté i uppdrag att bland annat bedöma om ett generellt skydd mot diskriminering borde införas i regeringsformen. Kommittén lämnade sitt betänkande i januari 2025 och avstod från att föreslå ett sådant skydd, eftersom det inte fanns tillräckligt brett politiskt stöd.",
+    "date": "2026-12-23",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB183",
+      "designation": "Dir. 2023:83",
+      "title": "Några frågor om grundläggande fri- och rättigheter",
+      "date": "2023-06-15",
+      "url": "https://data.riksdagen.se/dokument/HBB183.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB32",
+      "designation": "SOU 2025:2",
+      "title": "Några frågor om grundläggande fri- och rättigheter",
+      "date": "2025-01-15",
+      "url": "https://data.riksdagen.se/dokument/HDB32.html",
+      "relevance": "partial",
+      "note": "Kommittén lade inget förslag om ett generellt grundlagsskydd mot diskriminering."
+    }
+  ]
+}

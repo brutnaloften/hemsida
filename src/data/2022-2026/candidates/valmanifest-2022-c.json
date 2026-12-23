@@ -2477,10 +2477,10 @@
   {
     "section": "Vidareutveckla den liberala demokratin",
     "promise": {
-      "id": "val2022-c-starkare-grundlaggande-rattigheter",
+      "id": "val2022-c-starkare-aganderatt",
       "term": "2022-2026",
-      "title": "Stärk äganderätten, diskrimineringsförbudet och minoritetsskyddet",
-      "description": "Stärka bland annat äganderätten, diskrimineringsförbudet, minoritetsskyddet och minoritetsspråkens ställning.",
+      "title": "Stärk äganderätten",
+      "description": "Stärka äganderätten.",
       "source": {
         "id": "valmanifest-2022-c",
         "page": 21,
@@ -2493,7 +2493,100 @@
       "type": "legislative",
       "area": "Rättsstat och demokrati",
       "committee": "KU",
-      "keywords": ["äganderätt", "diskrimineringsförbud", "minoritetsskydd", "minoritetsspråk"],
+      "keywords": ["äganderätt", "egendomsskydd", "rådighetsinskränkning"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Vidareutveckla den liberala demokratin",
+    "promise": {
+      "id": "val2022-c-starkare-diskrimineringsforbud",
+      "term": "2022-2026",
+      "title": "Stärk diskrimineringsförbudet",
+      "description": "Stärka diskrimineringsförbudet.",
+      "source": {
+        "id": "valmanifest-2022-c",
+        "page": 21,
+        "quote": "Vi vill stärka bland annat äganderätten, diskrimineringsförbudet, minoritetsskyddet och minoritetsspråkens ställning"
+      },
+      "parties": ["C"],
+      "roles": {
+        "C": "opposition"
+      },
+      "type": "legislative",
+      "area": "Rättsstat och demokrati",
+      "committee": "KU",
+      "keywords": ["diskrimineringsförbud", "diskrimineringsskydd", "skydd mot diskriminering"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Vidareutveckla den liberala demokratin",
+    "promise": {
+      "id": "val2022-c-starkare-minoritetsskydd",
+      "term": "2022-2026",
+      "title": "Stärk minoritetsskyddet",
+      "description": "Stärka minoritetsskyddet.",
+      "source": {
+        "id": "valmanifest-2022-c",
+        "page": 21,
+        "quote": "Vi vill stärka bland annat äganderätten, diskrimineringsförbudet, minoritetsskyddet och minoritetsspråkens ställning"
+      },
+      "parties": ["C"],
+      "roles": {
+        "C": "opposition"
+      },
+      "type": "legislative",
+      "area": "Rättsstat och demokrati",
+      "committee": "KU",
+      "keywords": [
+        "minoritetsskydd",
+        "nationella minoriteter",
+        "nationella minoriteten",
+        "judiskt liv",
+        "tornedalingar"
+      ],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Vidareutveckla den liberala demokratin",
+    "promise": {
+      "id": "val2022-c-starkare-minoritetssprak",
+      "term": "2022-2026",
+      "title": "Stärk minoritetsspråkens ställning",
+      "description": "Stärka minoritetsspråkens ställning.",
+      "source": {
+        "id": "valmanifest-2022-c",
+        "page": 21,
+        "quote": "Vi vill stärka bland annat äganderätten, diskrimineringsförbudet, minoritetsskyddet och minoritetsspråkens ställning"
+      },
+      "parties": ["C"],
+      "roles": {
+        "C": "opposition"
+      },
+      "type": "legislative",
+      "area": "Rättsstat och demokrati",
+      "committee": "KU",
+      "keywords": ["minoritetsspråk"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",

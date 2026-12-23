@@ -1,0 +1,70 @@
+{
+  "id": "val2022-c-starkare-minoritetsskydd",
+  "term": "2022-2026",
+  "title": "Stärk minoritetsskyddet",
+  "description": "Stärka minoritetsskyddet.",
+  "source": {
+    "id": "valmanifest-2022-c",
+    "page": 21,
+    "quote": "Vi vill stärka bland annat äganderätten, diskrimineringsförbudet, minoritetsskyddet och minoritetsspråkens ställning"
+  },
+  "parties": ["C"],
+  "roles": {
+    "C": "opposition"
+  },
+  "type": "legislative",
+  "area": "Rättsstat och demokrati",
+  "committee": "KU",
+  "keywords": [
+    "minoritetsskydd",
+    "nationella minoriteter",
+    "nationella minoriteten",
+    "judiskt liv",
+    "tornedalingar"
+  ],
+  "verdict": {
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "En sanningskommission föreslog i november 2023 insatser för tornedalingar, kväner och lantalaiset, bland annat för att säkra minoritetens skydd och utöka dess rättigheter. En statlig utredning föreslog i januari 2024 en nationell strategi för judiskt liv och bedömde att lagen om nationella minoriteter bör ses över när det gäller äldreomsorgen. I november 2025 gav regeringen en samordnare i uppdrag att driva på regeringens strategi för att stärka judiskt liv och motverka antisemitism, i samverkan med den judiska minoriteten. Stegen gäller enskilda minoriteter och omfattar därför bara en del av löftet.",
+    "date": "2026-12-23",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HBB368d3",
+      "designation": "SOU 2023:68",
+      "title": "Som om vi aldrig funnits - exkludering och assimilering av tornedalingar, kväner och lantalaiset, del 3",
+      "date": "2023-11-15",
+      "url": "https://data.riksdagen.se/dokument/HBB368d3.html",
+      "relevance": "partial",
+      "note": "Gäller tornedalingar, kväner och lantalaiset. Förslagen finns i del 3."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HCB33",
+      "designation": "SOU 2024:3",
+      "title": "Ett starkt judiskt liv för framtida generationer",
+      "date": "2024-01-10",
+      "url": "https://data.riksdagen.se/dokument/HCB33.html",
+      "relevance": "partial",
+      "note": "Gäller den judiska minoriteten."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HDB197",
+      "designation": "Dir. 2025:97",
+      "title": "Nationell samordnare för regeringens strategi för att stärka judiskt liv och motverka antisemitism",
+      "date": "2025-11-06",
+      "url": "https://data.riksdagen.se/dokument/HDB197.html",
+      "relevance": "partial",
+      "note": "Gäller den judiska minoriteten."
+    }
+  ]
+}

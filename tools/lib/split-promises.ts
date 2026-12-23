@@ -19,6 +19,11 @@ export const splitPlanSchema = z.array(
   z.strictObject({
     id: z.string().min(1),
     reason: z.string(),
+    /** Id prefix of the parts (default: the Tidö promises' prefix). */
+    prefix: z
+      .string()
+      .regex(/^(?:[a-z0-9]+-)+$/)
+      .optional(),
     parts: z.array(partSchema).min(2),
     /** Slug of the part the old page URL redirects to (default: the first). */
     redirect: z.string().optional(),
@@ -32,13 +37,14 @@ export const splitPlanSchema = z.array(
 export type SplitPart = z.infer<typeof partSchema>;
 export type SplitPlanEntry = z.infer<typeof splitPlanSchema>[number];
 
-export const partId = (part: SplitPart): string => `tido-${part.slug}`;
+export const DEFAULT_PREFIX = 'tido-';
+export const partId = (part: SplitPart, prefix = DEFAULT_PREFIX): string => `${prefix}${part.slug}`;
 
 /** The new promise for one part: parent metadata, the part's own text and source, nothing assessed. */
-export function buildPart(parent: PromiseRecord, part: SplitPart): PromiseRecord {
+export function buildPart(parent: PromiseRecord, part: SplitPart, prefix?: string): PromiseRecord {
   const created = parent.verdict.history[0]?.date ?? parent.verdict.date;
   return promiseSchema.parse({
-    id: partId(part),
+    id: partId(part, prefix),
     term: parent.term,
     title: part.title,
     description: part.description,
@@ -103,7 +109,7 @@ export function validatePlan(plan: readonly SplitPlanEntry[]): string[] {
       for (const t of targets)
         if (!slugs.has(t)) problems.push(`${e.id}: link target ${t} is not a part`);
     for (const p of e.parts) {
-      const id = partId(p);
+      const id = partId(p, e.prefix);
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) problems.push(`${id}: not a slug`);
       if (seen.has(id)) problems.push(`${id}: duplicate part id`);
       seen.add(id);

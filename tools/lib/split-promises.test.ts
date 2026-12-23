@@ -74,6 +74,19 @@ describe('split-promises', () => {
     expect(candidate.link.promises).toEqual(['tido-1', 'tido-2']);
   });
 
+  it('uses the prefix of the plan entry for part ids', () => {
+    expect(partId(part('a'), 'val2022-c-')).toBe('val2022-c-a');
+    const entry = {
+      id: 'val2022-c-x',
+      reason: '',
+      prefix: 'val2022-c-',
+      parts: [part('a'), part('b')],
+    };
+    expect(
+      validatePlan([entry, { id: 'tido-y', reason: '', parts: [part('a'), part('b')] }]),
+    ).toEqual([]);
+  });
+
   it('rejects plans with one part, bad slugs or duplicate ids', () => {
     expect(validatePlan([{ id: 'tido-x', reason: '', parts: [part('a')] }])).toHaveLength(1);
     expect(
