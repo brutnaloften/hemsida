@@ -1,0 +1,94 @@
+{
+  "id": "val2022-c-starkare-aganderatt",
+  "term": "2022-2026",
+  "title": "Stärk äganderätten",
+  "description": "Stärka äganderätten.",
+  "source": {
+    "id": "valmanifest-2022-c",
+    "page": 21,
+    "quote": "Vi vill stärka bland annat äganderätten, diskrimineringsförbudet, minoritetsskyddet och minoritetsspråkens ställning"
+  },
+  "parties": ["C"],
+  "roles": {
+    "C": "opposition"
+  },
+  "type": "legislative",
+  "area": "Rättsstat och demokrati",
+  "committee": "KU",
+  "keywords": ["äganderätt", "egendomsskydd", "rådighetsinskränkning"],
+  "verdict": {
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i april 2026 att fastighetsägare ska få rätt till ersättning när artskyddet hindrar dem från att använda sin mark, och riksdagen har beslutat om förslaget. Lagändringen börjar gälla den dag regeringen bestämmer. En parlamentarisk kommitté föreslog dessutom i augusti 2026 att egendomsskyddet i regeringsformen ska stärkas, med ändringar som föreslås börja gälla 2031. Den tidigare fri- och rättighetskommittén lade i januari 2025 inget förslag om att ändra egendomsskyddet.",
+    "date": "2026-12-23",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-02"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB183",
+      "designation": "Dir. 2023:83",
+      "title": "Några frågor om grundläggande fri- och rättigheter",
+      "date": "2023-06-15",
+      "url": "https://data.riksdagen.se/dokument/HBB183.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HDB32",
+      "designation": "SOU 2025:2",
+      "title": "Några frågor om grundläggande fri- och rättigheter",
+      "date": "2025-01-15",
+      "url": "https://data.riksdagen.se/dokument/HDB32.html",
+      "relevance": "partial",
+      "note": "Kommittén lade inget förslag till ändring av egendomsskyddet."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HDB170",
+      "designation": "Dir. 2025:70",
+      "title": "Grundlagsskyddet för rätten till ersättning vid rådighetsinskränkningar",
+      "date": "2025-07-03",
+      "url": "https://data.riksdagen.se/dokument/HDB170.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB354",
+      "designation": "SOU 2026:54",
+      "title": "Stärkt egendomsskydd i regeringsformen",
+      "date": "2026-08-17",
+      "url": "https://data.riksdagen.se/dokument/HEB354.html",
+      "relevance": "partial",
+      "note": "Förslaget till ändring i regeringsformen är inte beslutat och föreslås börja gälla 2031."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03230",
+      "designation": "Prop. 2025/26:230",
+      "title": "Ersättning vid rådighetsinskränkningar till följd av artskyddet",
+      "date": "2026-04-08",
+      "url": "https://data.riksdagen.se/dokument/HD03230.html",
+      "relevance": "partial",
+      "note": "Gäller ersättning vid inskränkningar till följd av artskyddet."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01MJU28",
+      "designation": "Bet. 2025/26:MJU28",
+      "title": "Ersättning vid rådighetsinskränkningar till följd av artskyddet",
+      "date": "2026-06-09",
+      "url": "https://data.riksdagen.se/dokument/HD01MJU28.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
+}

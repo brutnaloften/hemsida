@@ -45,9 +45,11 @@ describe('promote', () => {
 describe('committed promise files', () => {
   it('has the files the script generates', () => {
     // Promises split afterwards (tools/split-plans) replace their parent by their parts.
-    const splits = readdirSync(resolve(import.meta.dirname, '../split-plans')).flatMap(
-      (f) => loadJson(resolve(import.meta.dirname, '../split-plans', f)) as SplitPlanEntry[],
-    );
+    const splits = readdirSync(resolve(import.meta.dirname, '../split-plans'))
+      .flatMap(
+        (f) => loadJson(resolve(import.meta.dirname, '../split-plans', f)) as SplitPlanEntry[],
+      )
+      .filter((e) => e.id.startsWith('tido-'));
     const parents = new Set(splits.map((e) => `${e.id}.json`));
     const parts = splits.flatMap((e) => e.parts.map((p) => `${partId(p)}.json`));
     const generated = promote(candidates).promises.map((p) => `${p.id}.json`);
