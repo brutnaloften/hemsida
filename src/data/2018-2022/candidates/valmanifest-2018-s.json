@@ -5,7 +5,7 @@
       "id": "val2018-s-inte-sanka-skatten-for-rika",
       "term": "2018-2022",
       "title": "Inte sänka skatten för de rikaste",
-      "description": "Socialdemokraterna lovar att inte sänka skatten för de rikaste och i stället använda den ekonomiska styrkan till välfärd och trygghet.",
+      "description": "Socialdemokraterna lovar att inte sänka skatten för de rikaste.",
       "source": {
         "id": "valmanifest-2018-s",
         "page": 4,
@@ -15,7 +15,7 @@
       "roles": {
         "S": "government"
       },
-      "type": "vague",
+      "type": "legislative",
       "area": "Ekonomi och skatter",
       "committee": "SkU",
       "keywords": ["skattesänkningar", "inkomstskatt", "höginkomsttagare"],
@@ -38,7 +38,7 @@
       "source": {
         "id": "valmanifest-2018-s",
         "page": 5,
-        "quote": "inom digitalisering, automation och innovation"
+        "quote": "öka möjligheterna att bli världsledande inom digitalisering, automation och innovation"
       },
       "parties": ["S"],
       "roles": {
@@ -658,7 +658,7 @@
       "id": "val2018-s-oka-lokala-klimatinvesteringar",
       "term": "2018-2022",
       "title": "Kraftigt öka de lokala klimatinvesteringarna",
-      "description": "Kraftigt öka de lokala klimatinvesteringarna (Klimatklivet).",
+      "description": "Kraftigt öka de lokala klimatinvesteringarna.",
       "source": {
         "id": "valmanifest-2018-s",
         "page": 6,
@@ -948,7 +948,7 @@
       "id": "val2018-s-forenkla-regler-for-byggande",
       "term": "2018-2022",
       "title": "Enklare byggregler och snabbare byggprocesser",
-      "description": "Förenkla regler för byggande, frigöra mer mark, snabba på byggprocesser och säkerställa att frigjord mark bebyggs snabbt.",
+      "description": "Förenkla reglerna för byggande, frigöra mer mark och snabba på byggprocesserna.",
       "source": {
         "id": "valmanifest-2018-s",
         "page": 7,
@@ -3189,7 +3189,7 @@
       "source": {
         "id": "valmanifest-2018-s",
         "page": 13,
-        "quote": "de som tjänar absolut mest på kapital"
+        "quote": "Beskattningen ska höjas för storbanker och de som tjänar absolut mest på kapital"
       },
       "parties": ["S"],
       "roles": {
@@ -3682,7 +3682,7 @@
       "source": {
         "id": "valmanifest-2018-s",
         "page": 14,
-        "quote": "för att bättre kunna stödja HBTQ-personer"
+        "quote": "Höja kompetensen hos skol-, vård- och socialtjänstpersonal för att bättre kunna stödja HBTQ-personer"
       },
       "parties": ["S"],
       "roles": {
@@ -3706,8 +3706,8 @@
     "promise": {
       "id": "val2018-s-hojt-stod-till-kulturen",
       "term": "2018-2022",
-      "title": "Höjt stöd till kulturverksamheter, kulturskolor, bibliotek och film",
-      "description": "Höja stödet till kulturverksamheter och satsa på kultur- och musikskolor, bibliotek och svensk film i hela landet.",
+      "title": "Höjt stöd till kulturverksamheter",
+      "description": "Höja stödet till kulturverksamheter.",
       "source": {
         "id": "valmanifest-2018-s",
         "page": 14,
@@ -3720,7 +3720,7 @@
       "type": "budget",
       "area": "Kultur, medier och idrott",
       "committee": "KrU",
-      "keywords": ["kulturstöd", "kulturskolan", "bibliotek", "filmstöd"],
+      "keywords": ["kulturstöd", "kultursamverkansmodellen", "kulturverksamheter"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -3965,14 +3965,43 @@
   {
     "section": "10 000 fler polisanställda till 2024",
     "promise": {
-      "id": "val2018-s-polisutbildning-malmo-boras",
+      "id": "val2018-s-oka-utbildningstakten-poliser",
       "term": "2018-2022",
-      "title": "Fler polisutbildade och nya polisutbildningar i Malmö och Borås",
-      "description": "Kraftigt öka utbildningstakten av poliser och starta nya polisutbildningar i Malmö och Borås.",
+      "title": "Kraftigt öka utbildningstakten av poliser",
+      "description": "Kraftigt öka utbildningstakten av poliser.",
       "source": {
         "id": "valmanifest-2018-s",
         "page": 14,
-        "quote": "Kraftigt öka utbildningstakten av poliser och starta nya polisutbildningar i Malmö och Borås"
+        "quote": "Kraftigt öka utbildningstakten av poliser"
+      },
+      "parties": ["S"],
+      "roles": {
+        "S": "government"
+      },
+      "type": "budget",
+      "area": "Kriminalpolitik",
+      "committee": "JuU",
+      "keywords": ["polisutbildning", "polisprogrammet", "utbildningsplatser"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "10 000 fler polisanställda till 2024",
+    "promise": {
+      "id": "val2018-s-polisutbildning-malmo-boras",
+      "term": "2018-2022",
+      "title": "Nya polisutbildningar i Malmö och Borås",
+      "description": "Starta nya polisutbildningar i Malmö och Borås.",
+      "source": {
+        "id": "valmanifest-2018-s",
+        "page": 14,
+        "quote": "starta nya polisutbildningar i Malmö och Borås"
       },
       "parties": ["S"],
       "roles": {
@@ -4011,6 +4040,64 @@
       "area": "Kriminalpolitik",
       "committee": "JuU",
       "keywords": ["hatbrott", "minoriteter", "säkerhet"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Främja kultur- och idrottslivet",
+    "promise": {
+      "id": "val2018-s-satsa-pa-bibliotek-och-svensk-film",
+      "term": "2018-2022",
+      "title": "Satsa på bibliotek och svensk film i hela landet",
+      "description": "Satsa på bibliotek och den svenska filmen runt om i Sverige.",
+      "source": {
+        "id": "valmanifest-2018-s",
+        "page": 14,
+        "quote": "bibliotek och den svenska filmen runt om i Sverige"
+      },
+      "parties": ["S"],
+      "roles": {
+        "S": "government"
+      },
+      "type": "budget",
+      "area": "Kultur, medier och idrott",
+      "committee": "KrU",
+      "keywords": ["bibliotek", "filmstöd", "filmpolitik", "stärkta bibliotek"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Främja kultur- och idrottslivet",
+    "promise": {
+      "id": "val2018-s-satsa-pa-kultur-och-musikskolor",
+      "term": "2018-2022",
+      "title": "Satsa på kultur- och musikskolor",
+      "description": "Satsa på kultur- och musikskolor.",
+      "source": {
+        "id": "valmanifest-2018-s",
+        "page": 14,
+        "quote": "satsa på kultur- och musikskolor"
+      },
+      "parties": ["S"],
+      "roles": {
+        "S": "government"
+      },
+      "type": "budget",
+      "area": "Kultur, medier och idrott",
+      "committee": "KrU",
+      "keywords": ["kulturskolan", "musikskolor", "kulturskoleklivet"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
