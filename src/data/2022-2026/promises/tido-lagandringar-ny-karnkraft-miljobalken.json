@@ -22,8 +22,8 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i november 2023 att ta bort miljöbalkens förbud mot reaktorer på nya platser och gränsen på tio reaktorer. Regeringen föreslog i mars 2026 en enklare prövning av kärntekniska anläggningar. Riksdagen beslutade om det i april, och en ändring i lagen om kärnteknisk verksamhet trädde i kraft den 17 juni 2026. Dokumenten täcker bara en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "Riksdagen beslutade i november 2023 att ta bort miljöbalkens förbud mot reaktorer på nya platser och taket på tio reaktorer. I april 2026 togs även förbudet mot att återstarta stängda reaktorer bort, och prövningen gjordes mer flexibel, också för små modulära reaktorer. Det senare gäller från den 17 juni 2026. Ett typgodkännande för sådana reaktorer kan enligt regeringen bli lämpligt i framtiden. Besluten gäller därför en del av löftet.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
@@ -35,10 +35,26 @@
         "assessedBy": "ai",
         "reasoning": "Riksdagen beslutade i november 2023 att ta bort miljöbalkens förbud mot nya reaktorer på nya platser och gränsen på tio reaktorer. Regeringen lade i mars 2026 fram ett förslag om enklare prövning av kärntekniska anläggningar, och riksdagen fattade beslut om det i april 2026. Återstart av stängda reaktorer och regler för SMR nämns inte i dokumenten.",
         "date": "2026-11-11"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i november 2023 att ta bort miljöbalkens förbud mot reaktorer på nya platser och gränsen på tio reaktorer. Regeringen föreslog i mars 2026 en enklare prövning av kärntekniska anläggningar. Riksdagen beslutade om det i april, och en ändring i lagen om kärnteknisk verksamhet trädde i kraft den 17 juni 2026. Dokumenten täcker bara en del av löftet.",
+        "date": "2026-11-11"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HB0319",
+      "designation": "Prop. 2023/24:19",
+      "title": "Ny kärnkraft i Sverige – ett första steg",
+      "date": "2023-10-03",
+      "url": "https://data.riksdagen.se/dokument/HB0319.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "HB01NU5",
@@ -48,6 +64,26 @@
       "url": "https://data.riksdagen.se/dokument/HB01NU5.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-866",
+      "designation": "SFS 2023:866",
+      "title": "Lag (2023:866) om ändring i miljöbalken",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023866.html",
+      "relevance": "partial",
+      "note": "Upphäver begränsningarna i 17 kap. 6 a § miljöbalken om var nya reaktorer får byggas och hur många som får vara i drift."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-867",
+      "designation": "SFS 2023:867",
+      "title": "Lag (2023:867) om ändring i lagen (1984:3) om kärnteknisk verksamhet",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023867.html",
+      "relevance": "partial",
+      "note": "Följdändring i lagen om kärnteknisk verksamhet."
     },
     {
       "kind": "prop",
@@ -77,7 +113,7 @@
       "date": "2026-06-17",
       "url": "https://svenskforfattningssamling.se/doc/2026587.html",
       "relevance": "partial",
-      "note": "Borttagandet av miljöbalkens förbud mot nya reaktorer på nya platser och mot fler än tio reaktorer ligger i miljöbalkslagen, och inget i texten visar särskilda regler för små modulära reaktorer (SMR)."
+      "note": "Upphäver förbudet i lagen om kärnteknisk verksamhet mot att återstarta stängda reaktorer. Regler särskilt för små modulära reaktorer är bara delvis tillgodosedda."
     }
   ]
 }

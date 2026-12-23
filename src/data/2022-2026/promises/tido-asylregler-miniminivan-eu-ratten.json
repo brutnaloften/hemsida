@@ -35,8 +35,8 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav en utredare i oktober 2023 i uppdrag att anpassa asylreglerna till EU:s miniminivå, och förslag lades fram 2024 och 2025. Riksdagen biföll i juni 2026 en proposition om att avskaffa permanenta uppehållstillstånd. Ändringar i utlänningslagen trädde i kraft 12 juli 2026 och i mottagandelagen 2 oktober 2026. Dokumenten täcker bara en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "Regeringen gav en utredare i oktober 2023 i uppdrag att anpassa asylreglerna till EU:s miniminivå. Riksdagen beslutade i juni 2026 att ta bort permanenta uppehållstillstånd för bland annat skyddsbehövande och att anpassa asylförfarandet till EU:s nya regler, och i augusti 2026 att anpassa reglerna om anhöriginvandring till EU:s miniminivå. Lagändringarna trädde i kraft i juli och oktober 2026. Det gäller en del av löftet, som också omfattar bland annat skärpta bevisregler.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
@@ -47,6 +47,12 @@
         "value": "in_progress",
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i oktober 2023 en utredare i uppdrag att anpassa asylreglerna till EU:s miniminivå. Utredningar lades fram 2024 och 2025, och i april 2026 kom en proposition om bland annat slopade permanenta uppehållstillstånd och begränsad rätt till offentligt biträde. Riksdagen biföll den i juni 2026. Skärpta bevisregler och familjeåterförening nämns inte i dokumenten.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav en utredare i oktober 2023 i uppdrag att anpassa asylreglerna till EU:s miniminivå, och förslag lades fram 2024 och 2025. Riksdagen biföll i juni 2026 en proposition om att avskaffa permanenta uppehållstillstånd. Ändringar i utlänningslagen trädde i kraft 12 juli 2026 och i mottagandelagen 2 oktober 2026. Dokumenten täcker bara en del av löftet.",
         "date": "2026-11-11"
       }
     ]
@@ -103,6 +109,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03301",
+      "designation": "Prop. 2025/26:301",
+      "title": "Skärpta villkor för anhöriginvandring",
+      "date": "2026-06-25",
+      "url": "https://data.riksdagen.se/dokument/HD03301.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "sfs",
       "dok_id": "sfs-2026-1142",
       "designation": "SFS 2026:1142",
@@ -110,7 +126,27 @@
       "date": "2026-07-12",
       "url": "https://svenskforfattningssamling.se/doc/20261142.html",
       "relevance": "partial",
-      "note": "Texten visar inte att rätten till familjeåterförening och anhöriginvandring generellt begränsas till EU-rättens miniminivå eller att bevisreglerna skärps. Lagen är också till stor del terminologi- och systematikanpassning."
+      "note": "Tar bort permanenta uppehållstillstånd för vissa grupper och anpassar asylförfarandet till EU:s regler. Gäller en del av löftet."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU37",
+      "designation": "Bet. 2025/26:SfU37",
+      "title": "Skärpta villkor för anhöriginvandring",
+      "date": "2026-08-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU37.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1686",
+      "designation": "SFS 2026:1686",
+      "title": "Lag (2026:1686) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261686.html",
+      "relevance": "partial",
+      "note": "Anpassar reglerna om anhöriginvandring till EU-rättens miniminivå."
     },
     {
       "kind": "sfs",
@@ -120,7 +156,7 @@
       "date": "2026-10-02",
       "url": "https://svenskforfattningssamling.se/doc/20261168.html",
       "relevance": "partial",
-      "note": "Lagen genomför inte skärpta bevisregler, begränsning av rättigheter under asylprocessen i övrigt eller begränsning av anhöriginvandring/familjeåterförening till EU:s miniminivå, och den sänker inte generellt nivån till miniminivå."
+      "note": "Ändrar den nya mottagandelagen. Gäller en del av löftet."
     }
   ]
 }
