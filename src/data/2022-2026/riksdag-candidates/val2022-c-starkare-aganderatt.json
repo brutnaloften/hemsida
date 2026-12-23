@@ -1,15 +1,14 @@
 {
   "promise_id": "val2022-c-starkare-aganderatt",
-  "searched_at": "2026-11-12",
+  "searched_at": "2026-12-23",
   "window": {
     "from": "2022-09-01",
     "tom": "2026-09-30"
   },
   "queries": [
     "keyword:äganderätt",
-    "keyword:diskrimineringsförbud",
-    "keyword:minoritetsskydd",
-    "keyword:minoritetsspråk",
+    "keyword:egendomsskydd",
+    "keyword:rådighetsinskränkning",
     "all-keywords",
     "committee:KU"
   ],
@@ -23,7 +22,31 @@
       "titel": "Ersättning vid rådighetsinskränkningar till följd av artskyddet",
       "organ": "MJU",
       "url": "https://data.riksdagen.se/dokument/HD01MJU28.html",
-      "found_by": ["keyword:äganderätt"],
+      "found_by": ["keyword:äganderätt", "keyword:rådighetsinskränkning"],
+      "score": 2
+    },
+    {
+      "dok_id": "HDB170",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "70",
+      "datum": "2025-07-03",
+      "titel": "Grundlagsskyddet för rätten till ersättning vid rådighetsinskränkningar",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB170.html",
+      "found_by": ["keyword:egendomsskydd", "keyword:rådighetsinskränkning"],
+      "score": 2
+    },
+    {
+      "dok_id": "HEB354",
+      "doktyp": "sou",
+      "rm": "2026",
+      "beteckning": "54",
+      "datum": "2026-08-17",
+      "titel": "Stärkt egendomsskydd i regeringsformen",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HEB354.html",
+      "found_by": ["keyword:egendomsskydd"],
       "score": 1
     },
     {
@@ -39,15 +62,15 @@
       "score": 1
     },
     {
-      "dok_id": "HD01KU31",
-      "doktyp": "bet",
+      "dok_id": "HD03230",
+      "doktyp": "prop",
       "rm": "2025/26",
-      "beteckning": "KU31",
-      "datum": "2026-03-27",
-      "titel": "Riksrevisionens rapport om statens främjande av de nationella minoritetsspråken",
-      "organ": "KU",
-      "url": "https://data.riksdagen.se/dokument/HD01KU31.html",
-      "found_by": ["keyword:minoritetsspråk"],
+      "beteckning": "230",
+      "datum": "2026-04-08",
+      "titel": "Ersättning vid rådighetsinskränkningar till följd av artskyddet",
+      "organ": "Klimat- och näringslivsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HD03230.html",
+      "found_by": ["keyword:rådighetsinskränkning"],
       "score": 1
     },
     {
@@ -63,18 +86,6 @@
       "score": 1
     },
     {
-      "dok_id": "HD01KU30",
-      "doktyp": "bet",
-      "rm": "2025/26",
-      "beteckning": "KU30",
-      "datum": "2026-03-26",
-      "titel": "Författningsfrågor",
-      "organ": "KU",
-      "url": "https://data.riksdagen.se/dokument/HD01KU30.html",
-      "found_by": ["keyword:minoritetsspråk"],
-      "score": 1
-    },
-    {
       "dok_id": "HD01KU28",
       "doktyp": "bet",
       "rm": "2025/26",
@@ -84,54 +95,6 @@
       "organ": "KU",
       "url": "https://data.riksdagen.se/dokument/HD01KU28.html",
       "found_by": ["keyword:äganderätt"],
-      "score": 1
-    },
-    {
-      "dok_id": "HD01KU24",
-      "doktyp": "bet",
-      "rm": "2025/26",
-      "beteckning": "KU24",
-      "datum": "2026-02-19",
-      "titel": "Kommunala och regionala frågor",
-      "organ": "KU",
-      "url": "https://data.riksdagen.se/dokument/HD01KU24.html",
-      "found_by": ["keyword:minoritetsskydd"],
-      "score": 1
-    },
-    {
-      "dok_id": "HD0362",
-      "doktyp": "prop",
-      "rm": "2025/26",
-      "beteckning": "62",
-      "datum": "2025-12-02",
-      "titel": "Riksrevisionens rapport om statens främjande av de nationella minoritetsspråken",
-      "organ": "Kulturdepartementet",
-      "url": "https://data.riksdagen.se/dokument/HD0362.html",
-      "found_by": ["keyword:minoritetsspråk"],
-      "score": 1
-    },
-    {
-      "dok_id": "HC01UbU10",
-      "doktyp": "bet",
-      "rm": "2024/25",
-      "beteckning": "UbU10",
-      "datum": "2025-05-06",
-      "titel": "Grundläggande om utbildning",
-      "organ": "UbU",
-      "url": "https://data.riksdagen.se/dokument/HC01UbU10.html",
-      "found_by": ["keyword:minoritetsspråk"],
-      "score": 1
-    },
-    {
-      "dok_id": "HC01KrU7",
-      "doktyp": "bet",
-      "rm": "2024/25",
-      "beteckning": "KrU7",
-      "datum": "2025-04-04",
-      "titel": "Litteratur, språk och konstarter",
-      "organ": "KrU",
-      "url": "https://data.riksdagen.se/dokument/HC01KrU7.html",
-      "found_by": ["keyword:minoritetsspråk"],
       "score": 1
     },
     {
@@ -171,27 +134,51 @@
       "score": 1
     },
     {
-      "dok_id": "HB01UbU3",
+      "dok_id": "HA01KU26",
       "doktyp": "bet",
-      "rm": "2023/24",
-      "beteckning": "UbU3",
-      "datum": "2023-11-08",
-      "titel": "Utökad rätt för elever i gymnasieskolan och anpassade gymnasieskolan att läsa nationella minoritetsspråk",
-      "organ": "UbU",
-      "url": "https://data.riksdagen.se/dokument/HB01UbU3.html",
-      "found_by": ["keyword:minoritetsspråk"],
+      "rm": "2022/23",
+      "beteckning": "KU26",
+      "datum": "2023-05-05",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/HA01KU26.html",
+      "found_by": ["keyword:äganderätt"],
       "score": 1
     },
     {
-      "dok_id": "HA03132",
-      "doktyp": "prop",
+      "dok_id": "HA01MJU13",
+      "doktyp": "bet",
       "rm": "2022/23",
-      "beteckning": "132",
-      "datum": "2023-06-21",
-      "titel": "Utökad rätt för elever i gymnasieskolan och anpassade gymnasieskolan att läsa nationella minoritetsspråk",
-      "organ": "Utbildningsdepartementet",
-      "url": "https://data.riksdagen.se/dokument/HA03132.html",
-      "found_by": ["keyword:minoritetsspråk"],
+      "beteckning": "MJU13",
+      "datum": "2023-05-03",
+      "titel": "Övergripande miljöfrågor",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/HA01MJU13.html",
+      "found_by": ["keyword:äganderätt"],
+      "score": 1
+    },
+    {
+      "dok_id": "HA01KU24",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "KU24",
+      "datum": "2023-04-21",
+      "titel": "Offentlig förvaltning",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/HA01KU24.html",
+      "found_by": ["keyword:egendomsskydd"],
+      "score": 1
+    },
+    {
+      "dok_id": "HA01NU13",
+      "doktyp": "bet",
+      "rm": "2022/23",
+      "beteckning": "NU13",
+      "datum": "2023-03-24",
+      "titel": "Mineralpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/HA01NU13.html",
+      "found_by": ["keyword:äganderätt"],
       "score": 1
     }
   ]

@@ -37,7 +37,8 @@ export const splitPlanSchema = z.array(
 export type SplitPart = z.infer<typeof partSchema>;
 export type SplitPlanEntry = z.infer<typeof splitPlanSchema>[number];
 
-export const partId = (part: SplitPart, prefix = 'tido-'): string => `${prefix}${part.slug}`;
+export const DEFAULT_PREFIX = 'tido-';
+export const partId = (part: SplitPart, prefix = DEFAULT_PREFIX): string => `${prefix}${part.slug}`;
 
 /** The new promise for one part: parent metadata, the part's own text and source, nothing assessed. */
 export function buildPart(parent: PromiseRecord, part: SplitPart, prefix?: string): PromiseRecord {

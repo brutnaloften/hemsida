@@ -15,6 +15,7 @@ import { loadJson, writeJson } from './lib/json.ts';
 import { promiseSchema } from './lib/schema.ts';
 import {
   buildPart,
+  DEFAULT_PREFIX,
   partId,
   replacePromiseId,
   validatePlan,
@@ -91,7 +92,9 @@ for (const entry of plan) {
     const json = loadJson(file);
     const links = entry.links ?? {};
     const targets = (owner: string | undefined) =>
-      owner && links[owner] ? links[owner].map((slug) => `${entry.prefix ?? 'tido-'}${slug}`) : ids;
+      owner && links[owner]
+        ? links[owner].map((slug) => `${entry.prefix ?? DEFAULT_PREFIX}${slug}`)
+        : ids;
     if (replacePromiseId(json, entry.id, ids, targets)) {
       relinked++;
       if (!dry) writeJson(file, json);
@@ -99,7 +102,7 @@ for (const entry of plan) {
   }
   if (!ids.includes(entry.id))
     redirects[`/lofte/${entry.id}`] =
-      `/lofte/${entry.prefix ?? 'tido-'}${entry.redirect ?? entry.parts[0].slug}/`;
+      `/lofte/${entry.prefix ?? DEFAULT_PREFIX}${entry.redirect ?? entry.parts[0].slug}/`;
   if (!dry) {
     // A part may keep the parent's id (the first commitment of the original wording).
     if (!ids.includes(entry.id)) {
