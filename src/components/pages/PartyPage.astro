@@ -13,6 +13,7 @@ import { sourceLinks } from '@/lib/source-link';
 import { promisePath } from '@/lib/timeline';
 import { getTerms } from '@/lib/term-data';
 import { ROLE_LABELS, isTermEnded, partyRole, termOfFilePath, termPagePath } from '@/lib/terms';
+import { partyRoleHistory, roleHistoryShort, roleHistoryText } from '@/lib/role-changes';
 import { AREAS } from '@/schema/areas';
 
 interface Props {
@@ -61,10 +62,13 @@ const links = manifestoSource ? sourceLinks(manifestoSource) : undefined;
 const subtitles: Record<string, string> = {};
 for (const t of terms) {
   const r = partyRole(t, party);
-  if (r) subtitles[t.id] = ROLE_LABELS[r];
+  if (r) subtitles[t.id] = roleHistoryShort(t, party) ?? ROLE_LABELS[r];
 }
 const roleKey = partyRole(termRecord, party);
-const role = subtitles[term];
+const startRole = roleKey && ROLE_LABELS[roleKey];
+// A mid-term role change replaces the plain "<role> <term>" line with its dated history.
+const roleHistory = roleHistoryText(termRecord, party);
+const roleNotes = partyRoleHistory(termRecord, party).flatMap((p) => (p.note ? [p.note] : []));
 const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1);
 ---
 
@@ -94,7 +98,12 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
       <PartyChip party={party} role={roleKey} size="header" />
       <div class="min-w-0">
         <h1 class="text-2xl font-bold tracking-tight md:text-4xl">{name}</h1>
-        {role && <p class="mt-1 text-muted-foreground">{role} {term}</p>}
+        {roleHistory ? (
+          <p class="mt-1 text-muted-foreground">{roleHistory}</p>
+        ) : (
+          startRole && <p class="mt-1 text-muted-foreground">{startRole} {term}</p>
+        )}
+        {roleNotes.map((note) => <p class="mt-1 text-sm text-muted-foreground">{note}</p>)}
         {
           manifestoSource && links && (
             <p class="mt-1 text-sm">

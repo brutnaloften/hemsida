@@ -6,6 +6,7 @@ import { partyName } from '@/lib/promise-labels';
 import { getTerms } from '@/lib/term-data';
 import { ROLE_LABELS, isTermEnded, termOfFilePath, termPagePath } from '@/lib/terms';
 import { buildPartierRows, partyStatusText, rolesPresent } from '@/lib/partier-table';
+import { roleHistoryText } from '@/lib/role-changes';
 import { outcomeCountsText } from '@/lib/manifesto';
 import { agreementName, VERDICT_LABELS } from '@/schema/promise';
 import VerdictBar from '@/components/VerdictBar.astro';
@@ -97,7 +98,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
                         {partyName(row.party)}
                       </a>
                     </th>
-                    {!rolesPending && row.role && <td role="cell" data-label="Roll i perioden" class="px-4 py-3">{ROLE_LABELS[row.role]}</td>}
+                    {!rolesPending && row.role && <td role="cell" data-label="Roll i perioden" class="px-4 py-3">{(termRecord && roleHistoryText(termRecord, row.party)) ?? ROLE_LABELS[row.role]}</td>}
                     <td role="cell" data-label="Vallöften" class="px-4 py-3 text-right tabular-nums">{row.promiseCount}</td>
                     <td role="cell" data-label={ended ? 'Utfall' : 'Bedömning'} class="px-4 py-3 md:min-w-48">
                       <VerdictBar counts={row.verdicts} total={row.promiseCount} decorative />
