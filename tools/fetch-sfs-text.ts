@@ -9,7 +9,7 @@
  * PDF once (sequential, 1 request/s, raw files cached in tools/out/sfs-text/raw/), extracts the PDF
  * text with pypdf (`tools/extract-pdf-pages.py`; `--python` names an interpreter that has pypdf)
  * and writes tools/out/sfs-text/<sfs-key>.txt. A rerun only fetches what is missing. `--dry-run`
- * lists the laws in scope and how many are not cached yet. Then run `judge-sfs --law-candidates`
+ * lists the laws in scope and how many are not cached yet. Then run `judge-sfs --outside-laws`
  * (docs/riksdag-linking.md, "Laws outside linked propositions").
  */
 

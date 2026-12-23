@@ -5,7 +5,7 @@
  * linked (the store's text of its main document is an errata sheet or a chapter list with no law
  * text). This module picks those laws out of the SFS store, finds the law's own PDF on
  * svenskforfattningssamling.se, and proposes (promise, law) candidates from the law text by keyword,
- * for `judge-sfs --law-candidates` to judge on the law's own text. Free of I/O so it is testable.
+ * for `judge-sfs --outside-laws` to judge on the law's own text. Free of I/O so it is testable.
  * See docs/riksdag-linking.md, "Laws outside linked propositions".
  */
 
@@ -94,8 +94,8 @@ function contentWords(phrase: string): string[] {
 }
 
 /**
- * Keywords that are too generic to propose a law on their own (every tax law mentions skatt): a
- * hit on one of these only counts next to another keyword hit.
+ * Keywords that are too generic to propose a law (every tax law mentions skatt): a
+ * hit on one of these never counts, alone or next to other hits (`lawCandidates`).
  */
 const GENERIC = new Set(
   [

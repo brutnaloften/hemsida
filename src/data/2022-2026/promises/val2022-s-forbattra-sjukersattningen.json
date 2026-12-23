@@ -17,36 +17,20 @@
   "committee": "SfU",
   "keywords": ["sjukersättning", "funktionsnedsättning", "socialförsäkring"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i september 2025 fram budgetpropositionen för 2026, och riksdagen beslutade i december 2025 om förslagen på området ekonomisk trygghet vid sjukdom och funktionsnedsättning. En ändring i socialförsäkringsbalken trädde i kraft den 1 juni 2026. Dokumenten täcker en del av löftet om att förbättra sjukersättningen.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i december 2025 om anslagen för utgiftsområdet för ekonomisk trygghet vid sjukdom och funktionsnedsättning för 2026. Beslutet gäller utgiftsområdet i sin helhet, och löftet gäller bättre regler för sjukersättningen, så för en bedömning behövs ett beslut om just sjukersättningens regler eller nivåer.",
+    "date": "2026-11-25",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Riksdagen beslutade i december 2025 om anslagen för utgiftsområdet för ekonomisk trygghet vid sjukdom och funktionsnedsättning för 2026. Beslutet gäller utgiftsområdet i sin helhet, och löftet gäller bättre regler för sjukersättningen, så för en bedömning behövs ett beslut om just sjukersättningens regler eller nivåer.",
         "date": "2026-11-24"
-      },
-      {
-        "value": "expired",
-        "assessedBy": "ai",
-        "reasoning": "Riksdagen beslutade i december 2025 om anslagen för utgiftsområdet för ekonomisk trygghet vid sjukdom och funktionsnedsättning för 2026. Beslutet gäller utgiftsområdet i sin helhet, och löftet gäller bättre regler för sjukersättningen, så för en bedömning behövs ett beslut om just sjukersättningens regler eller nivåer.",
-        "date": "2026-11-25"
       }
     ]
   },
   "evidence": [
-    {
-      "kind": "prop",
-      "dok_id": "HD031",
-      "designation": "Prop. 2025/26:1",
-      "title": "Budgetpropositionen för 2026",
-      "date": "2025-09-22",
-      "url": "https://data.riksdagen.se/dokument/HD031.html",
-      "relevance": "partial",
-      "note": null
-    },
     {
       "kind": "bet",
       "dok_id": "HD01SfU1",
@@ -56,16 +40,6 @@
       "url": "https://data.riksdagen.se/dokument/HD01SfU1.html",
       "relevance": "partial",
       "note": null
-    },
-    {
-      "kind": "sfs",
-      "dok_id": "sfs-2025-1475",
-      "designation": "SFS 2025:1475",
-      "title": "Lag (2025:1475) om ändring i socialförsäkringsbalken",
-      "date": "2026-06-01",
-      "url": "https://svenskforfattningssamling.se/doc/20251475.html",
-      "relevance": "partial",
-      "note": "Lagen gäller bara aktivitetsersättning och rör inte sjukersättningens nivå eller villkor i övrigt, och den innehåller inga bredare förbättringar av sjukersättningen."
     }
   ]
 }
