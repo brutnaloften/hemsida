@@ -20,14 +20,20 @@
   "committee": "MJU",
   "keywords": ["reduktionsplikt för flygbränsle", "biobränsle", "flyg", "inblandning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i mars 2019 en reduktionsplikt för flygfotogen, med inblandning som ökar till omkring 30 procent 2030. Regeringens klimatplan från december 2019 tog upp åtgärden som en del av en bredare politik. Regeringen föreslog i mars 2021 en reduktionsplikt för flygfotogen, och riksdagen biföll förslaget i maj 2021.",
+    "reasoning": "En utredning föreslog i mars 2019 en reduktionsplikt för flygfotogen. Regeringen lade fram ett förslag i mars 2021 och riksdagen biföll det i maj 2021. Lagen kräver att drivmedelsleverantörer blandar in biodrivmedel i flygbränsle. Lagen som genomför löftet trädde i kraft den 1 juli 2021.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i mars 2019 en reduktionsplikt för flygfotogen, med inblandning som ökar till omkring 30 procent 2030. Regeringens klimatplan från december 2019 tog upp åtgärden som en del av en bredare politik. Regeringen föreslog i mars 2021 en reduktionsplikt för flygfotogen, och riksdagen biföll förslaget i maj 2021.",
         "date": "2026-12-23"
       }
     ]
@@ -41,26 +47,6 @@
       "date": "2019-03-04",
       "url": "https://data.riksdagen.se/dokument/H7B311.html",
       "relevance": "full",
-      "note": null
-    },
-    {
-      "kind": "prop",
-      "dok_id": "H70365",
-      "designation": "Prop. 2019/20:65",
-      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
-      "date": "2019-12-18",
-      "url": "https://data.riksdagen.se/dokument/H70365.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "bet",
-      "dok_id": "H701MJU16",
-      "designation": "Bet. 2019/20:MJU16",
-      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
-      "date": "2020-06-03",
-      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
-      "relevance": "partial",
       "note": null
     },
     {
@@ -80,6 +66,16 @@
       "title": "Reduktionsplikt för flygfotogen",
       "date": "2021-05-06",
       "url": "https://data.riksdagen.se/dokument/H801MJU20.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-412",
+      "designation": "SFS 2021:412",
+      "title": "Lag (2021:412) om ändring i lagen (2017:1201) om reduktion av växthusgasutsläpp genom inblandning av biodrivmedel i bensin och dieselbränslen",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021412.html",
       "relevance": "full",
       "note": null
     }

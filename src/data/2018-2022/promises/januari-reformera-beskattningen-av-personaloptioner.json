@@ -20,14 +20,20 @@
   "committee": "SkU",
   "keywords": ["personaloptioner", "kvalificerade personaloptioner", "beskattning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om utvidgade regler för personaloptioner: gränsen för antal anställda höjs från 50 till 150, omsättningsgränsen från 80 till 280 miljoner kronor, och styrelseledamöter tas med. Riksdagen beslutade om förslaget i november 2021 i samband med beslutet om ramarna för statens budget för 2022. Dokumenten täcker hela löftet.",
+    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om utvidgade regler för personaloptioner: gränsen för antal anställda höjs från 50 till 150, omsättningsgränsen från 80 till 280 miljoner kronor, och styrelseledamöter tas med. Riksdagen beslutade om förslaget i november 2021 i samband med beslutet om ramarna för statens budget för 2022. Lagen trädde i kraft den 1 januari 2022.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om utvidgade regler för personaloptioner: gränsen för antal anställda höjs från 50 till 150, omsättningsgränsen från 80 till 280 miljoner kronor, och styrelseledamöter tas med. Riksdagen beslutade om förslaget i november 2021 i samband med beslutet om ramarna för statens budget för 2022. Dokumenten täcker hela löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -50,6 +56,16 @@
       "title": "Statens budget 2022 - Rambeslutet",
       "date": "2021-11-24",
       "url": "https://data.riksdagen.se/dokument/H901FiU1.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1161",
+      "designation": "SFS 2021:1161",
+      "title": "Lag (2021:1161) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211161.html",
       "relevance": "full",
       "note": null
     }

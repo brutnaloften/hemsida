@@ -20,14 +20,20 @@
   "committee": "CU",
   "keywords": ["tillval", "frånval", "hyresrätt", "hyreslagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2019 fram ett förslag om att hyresvärd och hyresgäst ska få stor frihet att komma överens om ersättning för tillval och frånval i bostaden. Riksdagen biföll förslaget i juni 2019 och ändringar i jordabalken och närliggande lagar godkändes. Dokumenten täcker hela löftet.",
+    "reasoning": "Regeringen lade i april 2019 fram ett förslag om att hyresvärd och hyresgäst ska få större frihet att komma överens om ersättning för tillval och frånval i bostaden. Riksdagen biföll förslaget i juni 2019. Lagen som genomför löftet trädde i kraft den 2 oktober 2019 och ändrar jordabalken och hyresförhandlingslagen.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2019 fram ett förslag om att hyresvärd och hyresgäst ska få stor frihet att komma överens om ersättning för tillval och frånval i bostaden. Riksdagen biföll förslaget i juni 2019 och ändringar i jordabalken och närliggande lagar godkändes. Dokumenten täcker hela löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -52,6 +58,26 @@
       "url": "https://data.riksdagen.se/dokument/H601CU18.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-533",
+      "designation": "SFS 2019:533",
+      "title": "Lag (2019:533) om ändring i jordabalken",
+      "date": "2019-10-02",
+      "url": "https://svenskforfattningssamling.se/doc/2019533.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-535",
+      "designation": "SFS 2019:535",
+      "title": "Lag (2019:535) om ändring i hyresförhandlingslagen (1978:304)",
+      "date": "2019-10-02",
+      "url": "https://svenskforfattningssamling.se/doc/2019535.html",
+      "relevance": "partial",
+      "note": "Själva modellen för fri prissättning av till- och frånval (ersättning, tioårsregel, hyresnämndsprövning) ligger i jordabalken, och frånval nämns inte i den här lagen."
     }
   ]
 }

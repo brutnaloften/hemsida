@@ -20,14 +20,20 @@
   "committee": "SoU",
   "keywords": ["personlig assistans", "egenvård", "andning", "sondmatning", "LSS"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog 2019 och 2020 att hjälp med andning och sondmatning ska ge rätt till personlig assistans, och riksdagen beslutade om detta i oktober 2019 och maj 2020. En statlig utredning lade i maj 2021 fram förslag om stärkt rätt vid egenvård. Regeringen föreslog det i maj 2022, och riksdagen biföll i juni 2022. Dokumenten täcker delvis eller hela löftet.",
+    "reasoning": "Riksdagen beslutade i maj 2020 att hjälp med andning och sondmatning på nytt ska kunna ge rätt till personlig assistans. Ändringar i LSS och socialförsäkringsbalken trädde i kraft den 1 juli 2020. Redan i november 2019 hade andning blivit ett grundläggande behov. Lagen täcker andning och sondmatning, som är en del av löftet om assistans för egenvård.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog 2019 och 2020 att hjälp med andning och sondmatning ska ge rätt till personlig assistans, och riksdagen beslutade om detta i oktober 2019 och maj 2020. En statlig utredning lade i maj 2021 fram förslag om stärkt rätt vid egenvård. Regeringen föreslog det i maj 2022, och riksdagen biföll i juni 2022. Dokumenten täcker delvis eller hela löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -54,6 +60,16 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-618",
+      "designation": "SFS 2019:618",
+      "title": "Lag (2019:618) om ändring i lagen (1993:387) om stöd och service till vissa funktionshindrade",
+      "date": "2019-11-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019618.html",
+      "relevance": "partial",
+      "note": "Sondmatning införs inte som separat behov (anses redan ingå i måltider), och någon bredare återställning av rätt till assistans för egenvård ges inte; andning har snäva förutsättningar."
+    },
+    {
       "kind": "prop",
       "dok_id": "H70392",
       "designation": "Prop. 2019/20:92",
@@ -71,6 +87,26 @@
       "date": "2020-05-28",
       "url": "https://data.riksdagen.se/dokument/H701SoU16.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-440",
+      "designation": "SFS 2020:440",
+      "title": "Lag (2020:440) om ändring i socialförsäkringsbalken",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020440.html",
+      "relevance": "partial",
+      "note": "Själva återställandet av rätten till personlig assistans för andning och sondmatning som grundläggande behov ligger i LSS-ändringen, inte i den här lagen, och egenvård i övrigt (utöver andning och sondmatning) omfattas inte."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-441",
+      "designation": "SFS 2020:441",
+      "title": "Lag (2020:441) om ändring i lagen (1993:387) om stöd och service till vissa funktionshindrade",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020441.html",
+      "relevance": "full",
       "note": null
     },
     {

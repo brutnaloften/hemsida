@@ -26,14 +26,20 @@
     "uppsägning"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om ändringar i lagen om anställningsskydd. Alla arbetsgivare skulle få undanta tre anställda från turordningen, kollektivavtalen skulle få mer utrymme och stödet för kompetens och omställning skulle stärkas. Riksdagen biföll i juni 2022 ändringar i reglerna om turordning och uppsägning. Båda dokumenten täcker hela löftet.",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om ändringar i lagen om anställningsskydd i linje med arbetsmarknadsparternas överenskommelse, bland annat att alla arbetsgivare oavsett storlek får undanta tre anställda från turordningen vid arbetsbrist. Riksdagen beslutade om ändringarna i juni 2022. Lagen trädde i kraft den 30 juni 2022, och de flesta ändringarna tillämpas från den 1 oktober 2022.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2022 fram ett förslag om ändringar i lagen om anställningsskydd. Alla arbetsgivare skulle få undanta tre anställda från turordningen, kollektivavtalen skulle få mer utrymme och stödet för kompetens och omställning skulle stärkas. Riksdagen biföll i juni 2022 ändringar i reglerna om turordning och uppsägning. Båda dokumenten täcker hela löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -56,6 +62,16 @@
       "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
       "date": "2022-06-07",
       "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-835",
+      "designation": "SFS 2022:835",
+      "title": "Lag (2022:835) om ändring i lagen (1982:80) om anställningsskydd",
+      "date": "2022-06-30",
+      "url": "https://svenskforfattningssamling.se/doc/2022835.html",
       "relevance": "full",
       "note": null
     }

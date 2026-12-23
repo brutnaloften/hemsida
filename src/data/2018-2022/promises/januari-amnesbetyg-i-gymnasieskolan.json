@@ -20,14 +20,20 @@
   "committee": "UbU",
   "keywords": ["ämnesbetyg", "gymnasieskolan", "betygssystem", "sammanvägning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om att ämnesbetyg ersätter kursbetyg i gymnasieskolan, med en ny betygsprincip som bygger på en helhetsbedömning. Riksdagen biföll förslaget i februari 2022. Dokumenten täcker hela löftet, men med senare datum än de utlovade 1 juli 2021.",
+    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om ämnesbetyg i gymnasieskolan och en ny princip för betygssättning, och riksdagen biföll det i februari 2022. Läraren ska göra en sammantagen bedömning av elevens kunskaper, en regel som trädde i kraft den 1 juli 2022. Ämnesbetyg ersätter kursbetyg genom en lag som trädde i kraft den 15 juli 2022 och tillämpas på utbildning som börjar efter den 30 juni 2025. Tillsammans genomför lagarna löftet.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om att ämnesbetyg ersätter kursbetyg i gymnasieskolan, med en ny betygsprincip som bygger på en helhetsbedömning. Riksdagen biföll förslaget i februari 2022. Dokumenten täcker hela löftet, men med senare datum än de utlovade 1 juli 2021.",
         "date": "2026-12-23"
       }
     ]
@@ -50,6 +56,26 @@
       "title": "Ämnesbetyg – betygen ska bättre spegla elevers kunskaper",
       "date": "2022-02-04",
       "url": "https://data.riksdagen.se/dokument/H901UbU7.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-146",
+      "designation": "SFS 2022:146",
+      "title": "Lag (2022:146) om ändring i skollagen (2010:800)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022146.html",
+      "relevance": "partial",
+      "note": "Själva övergången till ämnesbetyg i gymnasieskolan ingår inte i den här lagen. Den finns i den andra skollagsändringen i propositionen (avsnitt 2.2)."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-147",
+      "designation": "SFS 2022:147",
+      "title": "Lag (2022:147) om ändring i skollagen (2010:800)",
+      "date": "2022-07-15",
+      "url": "https://svenskforfattningssamling.se/doc/2022147.html",
       "relevance": "full",
       "note": null
     }

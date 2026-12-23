@@ -20,14 +20,20 @@
   "committee": "UbU",
   "keywords": ["Skolinspektionen", "stänga skolor", "skollagen", "tillsyn"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i november 2021 fram ett förslag om att Skolinspektionen ska kunna stänga skolor med allvarliga brister, både kommunala och fristående. Riksdagen beslutade i januari 2022 om ändringar i skollagen med den inriktningen. I juni 2022 beslutade riksdagen även att godkännanden kan återkallas för fristående skolor med konfessionell inriktning, vilket täcker en del av löftet.",
+    "reasoning": "Regeringen lade i november 2021 fram ett förslag om att Skolinspektionen ska kunna stänga både kommunala och fristående skolor med allvarliga brister. Riksdagen beslutade om detta i januari 2022. Lagen som genomför löftet trädde i kraft den 1 juli 2022. Den ger Skolinspektionen möjlighet att meddela verksamhetsförbud för kommunala och fristående skolor med allvarliga missförhållanden.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i november 2021 fram ett förslag om att Skolinspektionen ska kunna stänga skolor med allvarliga brister, både kommunala och fristående. Riksdagen beslutade i januari 2022 om ändringar i skollagen med den inriktningen. I juni 2022 beslutade riksdagen även att godkännanden kan återkallas för fristående skolor med konfessionell inriktning, vilket täcker en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -61,6 +67,16 @@
       "date": "2022-06-08",
       "url": "https://data.riksdagen.se/dokument/H901UbU29.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-115",
+      "designation": "SFS 2022:115",
+      "title": "Lag (2022:115) om ändring i skollagen (2010:800)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022115.html",
+      "relevance": "full",
       "note": null
     }
   ]

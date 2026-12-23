@@ -20,14 +20,20 @@
   "committee": "SoU",
   "keywords": ["språkplikt", "försörjningsstöd", "asylsökande", "svenska"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2020 fram ett förslag om språkplikt: deltagande i sfi (svenska för invandrare) ska krävas för rätt till försörjningsstöd. Riksdagen biföll förslaget i februari 2021. I juni 2021 beskrev riksdagen att socialtjänsten kan kräva motprestation, bland annat svenskutbildning, av den som får försörjningsstöd. Dokumenten täcker en del av löftet: försörjningsstödet.",
+    "reasoning": "Regeringen föreslog i december 2020 att den som får försörjningsstöd ska delta i svenska för invandrare, och riksdagen beslutade om det i februari 2021. Ändringen i socialtjänstlagen trädde i kraft den 1 april 2021. Den innebär språkplikt för att räknas som arbetssökande och få försörjningsstöd. Lagen täcker därmed bara en del av löftet, den som gäller försörjningsstöd.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i december 2020 fram ett förslag om språkplikt: deltagande i sfi (svenska för invandrare) ska krävas för rätt till försörjningsstöd. Riksdagen biföll förslaget i februari 2021. I juni 2021 beskrev riksdagen att socialtjänsten kan kräva motprestation, bland annat svenskutbildning, av den som får försörjningsstöd. Dokumenten täcker en del av löftet: försörjningsstödet.",
         "date": "2026-12-23"
       }
     ]
@@ -52,6 +58,16 @@
       "url": "https://data.riksdagen.se/dokument/H801SoU21.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-159",
+      "designation": "SFS 2021:159",
+      "title": "Lag (2021:159) om ändring i socialtjänstlagen (2001:453)",
+      "date": "2021-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021159.html",
+      "relevance": "partial",
+      "note": "Språkplikt för den som söker asyl saknas helt, och för försörjningsstöd är kravet villkorat (vid behov, godtagbara skäl) och kodifierar främst gällande praxis."
     },
     {
       "kind": "bet",

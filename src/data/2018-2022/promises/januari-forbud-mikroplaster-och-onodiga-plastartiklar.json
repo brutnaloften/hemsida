@@ -20,14 +20,20 @@
   "committee": "MJU",
   "keywords": ["mikroplaster", "plastförbud", "engångsplast"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i maj 2021 fram ett förslag om producentansvar och straffansvar för nedskräpning, som genomför EU:s direktiv om engångsplast. Riksdagen beslutade om förslaget i september 2021. Dokumenten täcker bara en del av löftet om förbud mot mikroplaster och onödiga plastartiklar.",
+    "reasoning": "Regeringen lade i maj 2021 fram ett förslag om producentansvar och straffansvar för nedskräpning, som genomför EU:s direktiv om engångsplast. Riksdagen beslutade om det i september 2021, och ändringen i miljöbalken trädde i kraft den 1 november 2021. Lagen täcker bara en del av löftet om förbud mot mikroplaster och onödiga plastartiklar.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i maj 2021 fram ett förslag om producentansvar och straffansvar för nedskräpning, som genomför EU:s direktiv om engångsplast. Riksdagen beslutade om förslaget i september 2021. Dokumenten täcker bara en del av löftet om förbud mot mikroplaster och onödiga plastartiklar.",
         "date": "2026-12-23"
       }
     ]
@@ -52,6 +58,16 @@
       "url": "https://data.riksdagen.se/dokument/H901MJU4.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-881",
+      "designation": "SFS 2021:881",
+      "title": "Lag (2021:881) om ändring i miljöbalken",
+      "date": "2021-11-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021881.html",
+      "relevance": "partial",
+      "note": "Själva förbuden mot onödiga plastartiklar och mot mikroplaster i fler produkter införs inte i lagen utan kräver föreskrifter. Mikroplaster nämns inte alls."
     }
   ]
 }

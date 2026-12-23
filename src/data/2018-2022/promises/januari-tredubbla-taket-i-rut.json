@@ -20,14 +20,20 @@
   "committee": "SkU",
   "keywords": ["RUT-avdrag", "tak", "skattereduktion"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2019 fram ett förslag om att höja taket i RUT-avdraget från 25 000 till 50 000 kronor. Riksdagens beslut i maj 2019 innebar samma höjning, alltså en fördubbling. Både förslaget och beslutet beskrivs som ett första steg och täcker bara en del av löftet om tredubbling.",
+    "reasoning": "Regeringen föreslog i april 2019 att taket för RUT-avdraget skulle höjas från 25 000 till 50 000 kronor, som ett första steg. Riksdagen biföll förslaget i maj 2019, och de ändrade lagarna trädde i kraft den 1 juli 2019. Taket fördubblades alltså, vilket täcker en del av löftet om tredubbling.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2019 fram ett förslag om att höja taket i RUT-avdraget från 25 000 till 50 000 kronor. Riksdagens beslut i maj 2019 innebar samma höjning, alltså en fördubbling. Både förslaget och beslutet beskrivs som ett första steg och täcker bara en del av löftet om tredubbling.",
         "date": "2026-12-23"
       }
     ]
@@ -52,6 +58,36 @@
       "url": "https://data.riksdagen.se/dokument/H601SkU20.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-450",
+      "designation": "SFS 2019:450",
+      "title": "Lag (2019:450) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019450.html",
+      "relevance": "partial",
+      "note": "Taket tredubblas inte. Det dubbleras från 25 000 till 50 000 kronor, och det gemensamma taket för rut och rot på 50 000 kronor ligger kvar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-451",
+      "designation": "SFS 2019:451",
+      "title": "Lag (2019:451) om ändring i lagen (2009:194) om förfarandet vid skattereduktion för hushållsarbete",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019451.html",
+      "relevance": "partial",
+      "note": "Taket tredubblas inte: höjningen är en fördubbling (25 000 till 50 000 kronor), inte en tredubbling, och ingen höjning ovanför 50 000 kronor görs."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-452",
+      "designation": "SFS 2019:452",
+      "title": "Lag (2019:452) om ändring i skatteförfarandelagen (2011:1244)",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019452.html",
+      "relevance": "partial",
+      "note": "Taket tredubblas inte. Det fördubblas från 25 000 till 50 000 kronor för under 65-åringar. Lagen gäller dessutom bara skatteavdraget för förmån av hushållsarbete, inte själva rutavdragets tak."
     }
   ]
 }

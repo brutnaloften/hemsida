@@ -20,14 +20,20 @@
   "committee": "SkU",
   "keywords": ["avfallsförbränning", "skatt", "avfall"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2019 fram ett förslag om skatt på avfallsförbränning. Riksdagen biföll det i november 2019, med ikraftträdande den 1 april 2020. Därefter har två dokument rört skatten: ett utredningsdirektiv från februari 2021 om undantag och en proposition från maj 2022 om BNP-indexering. De täcker bara en del av löftet.",
+    "reasoning": "Regeringen lade i oktober 2019 fram ett förslag om skatt på avfallsförbränning, och riksdagen beslutade i november 2019 att anta en lag om det. Lagen innebär en skatt på avfall som förbränns, med 125 kronor per ton. Lagen som genomför löftet trädde i kraft den 1 april 2020.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2019 fram ett förslag om skatt på avfallsförbränning. Riksdagen biföll det i november 2019, med ikraftträdande den 1 april 2020. Därefter har två dokument rört skatten: ett utredningsdirektiv från februari 2021 om undantag och en proposition från maj 2022 om BNP-indexering. De täcker bara en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -54,23 +60,13 @@
       "note": null
     },
     {
-      "kind": "dir",
-      "dok_id": "H9B15",
-      "designation": "Dir. 2021:5",
-      "title": "Undantag från avfallsskatt och avfallsförbränningsskatt",
-      "date": "2021-02-04",
-      "url": "https://data.riksdagen.se/dokument/H9B15.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "prop",
-      "dok_id": "H903240",
-      "designation": "Prop. 2021/22:240",
-      "title": "BNP-indexering av skatterna på kemikalier i viss elektronik och avfallsförbränning",
-      "date": "2022-05-10",
-      "url": "https://data.riksdagen.se/dokument/H903240.html",
-      "relevance": "partial",
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1274",
+      "designation": "SFS 2019:1274",
+      "title": "Lag (2019:1274) om skatt på avfall som förbränns",
+      "date": "2020-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191274.html",
+      "relevance": "full",
       "note": null
     }
   ]

@@ -26,14 +26,20 @@
     "LSS"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i januari 2020 en utredning i uppdrag att stärka rätten till assistans vid tillsyn och se över föräldraansvaret, och utredningen lade fram förslag i maj 2021. Riksdagen beslutade i maj 2020 om assistans för andning och sondmatning och i juni 2022 om grundläggande behov vid psykisk funktionsnedsättning samt om egenvård. Dessa beslut täcker bara en del av löftet.",
+    "reasoning": "Riksdagen beslutade i maj 2020 om assistans vid andning och sondmatning, och lagändringar trädde i kraft 1 juli 2020. Efter en utredning 2021 beslutade riksdagen i juni 2022 om grundläggande behov vid psykisk funktionsnedsättning, och lagar om detta och egenvård trädde i kraft 1 januari 2023. Lagarna täcker en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i januari 2020 en utredning i uppdrag att stärka rätten till assistans vid tillsyn och se över föräldraansvaret, och utredningen lade fram förslag i maj 2021. Riksdagen beslutade i maj 2020 om assistans för andning och sondmatning och i juni 2022 om grundläggande behov vid psykisk funktionsnedsättning samt om egenvård. Dessa beslut täcker bara en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -68,6 +74,26 @@
       "url": "https://data.riksdagen.se/dokument/H701SoU16.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-440",
+      "designation": "SFS 2020:440",
+      "title": "Lag (2020:440) om ändring i socialförsäkringsbalken",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020440.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte en generell stärkning av rätten till assistans för tillsyn, och inte en allmän avsmalning av definitionen av normalt föräldraansvar. Den tillsätter inte heller någon ny assistansutredning, och ändringen gäller bara andning och sondmatning."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-441",
+      "designation": "SFS 2020:441",
+      "title": "Lag (2020:441) om ändring i lagen (1993:387) om stöd och service till vissa funktionshindrade",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020441.html",
+      "relevance": "partial",
+      "note": "Lagen stärker inte rätten till assistans för tillsyn i allmänhet. Den smalnar inte av definitionen av normalt föräldraansvar generellt och genomför inte den nya assistansutredningen."
     },
     {
       "kind": "sou",
@@ -118,6 +144,26 @@
       "url": "https://data.riksdagen.se/dokument/H901SoU35.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1226",
+      "designation": "SFS 2022:1226",
+      "title": "Lag (2022:1226) om ändring i socialförsäkringsbalken",
+      "date": "2023-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221226.html",
+      "relevance": "partial",
+      "note": "Lagen stärker inte uttryckligen rätten till assistans för behov av tillsyn. Den innehåller inte heller någon ny assistansutredning, och texten visar inte att definitionen av normalt föräldraansvar smalnas av."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1227",
+      "designation": "SFS 2022:1227",
+      "title": "Lag (2022:1227) om ändring i lagen (1993:387) om stöd och service till vissa funktionshindrade",
+      "date": "2023-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221227.html",
+      "relevance": "partial",
+      "note": "Texten visar ingen allmän stärkt rätt till assistans för tillsyn och inte att definitionen av normalt föräldraansvar smalnas av. Den nya bestämmelsen gäller bara psykiska funktionsnedsättningar, och föräldraavdraget är en schablonmetod, inte en snävare definition."
     }
   ]
 }

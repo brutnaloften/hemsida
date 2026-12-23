@@ -20,14 +20,20 @@
   "committee": "SfU",
   "keywords": ["kompetensutvisningar", "arbetstillstånd", "arbetskraftsinvandring"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen uppmanade i mars 2020 regeringen att ge utredningen om arbetskraftsinvandring nya direktiv om lagändringar mot kompetensutvisningar. Utredningen föreslog i februari 2021 att ett arbetstillstånd inte ska behöva återkallas vid mindre fel, och lämnade fler förslag om arbetskraftsinvandring i november 2021. Regeringen föreslog i februari 2022 att ett tidsbegränsat tillstånd för arbete inte behöver återkallas i ringa fall eller när en återkallelse inte är skälig, och riksdagen sa ja till förslaget i april 2022. Dokumenten täcker hela löftet.",
+    "reasoning": "Riksdagen uppmanade i mars 2020 regeringen att ge utredningen om arbetskraftsinvandring nya direktiv om lagändringar mot kompetensutvisningar. Utredningen föreslog i februari 2021 att ett arbetstillstånd inte ska behöva återkallas vid mindre fel. Regeringen föreslog i februari 2022 att ett tidsbegränsat tillstånd för arbete inte behöver återkallas i ringa fall eller när en återkallelse inte är skälig, och riksdagen sa ja till förslaget i april 2022. Lagändringen trädde i kraft den 1 juni 2022 och täcker en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen uppmanade i mars 2020 regeringen att ge utredningen om arbetskraftsinvandring nya direktiv om lagändringar mot kompetensutvisningar. Utredningen föreslog i februari 2021 att ett arbetstillstånd inte ska behöva återkallas vid mindre fel, och lämnade fler förslag om arbetskraftsinvandring i november 2021. Regeringen föreslog i februari 2022 att ett tidsbegränsat tillstånd för arbete inte behöver återkallas i ringa fall eller när en återkallelse inte är skälig, och riksdagen sa ja till förslaget i april 2022. Dokumenten täcker hela löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -82,6 +88,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SfU22.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-303",
+      "designation": "SFS 2022:303",
+      "title": "Lag (2022:303) om ändring i utlänningslagen (2005:716)",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022303.html",
+      "relevance": "partial",
+      "note": "Texten visar inte att alla fall av kompetensutvisning av mindre fel i tidigare anställningsvillkor undanröjs. Bestämmelserna är fakultativa och gäller bara återkallelse, och en del av lagen rör annat, till exempel nya tillstånd, anställningsavtalskrav och anmälningsskyldighet."
     }
   ]
 }

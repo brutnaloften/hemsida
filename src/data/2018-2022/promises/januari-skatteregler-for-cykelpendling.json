@@ -20,14 +20,20 @@
   "committee": "SkU",
   "keywords": ["cykelpendling", "förmånsbeskattning", "förmånscykel"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om skattelättnad för cykelförmån, där de första 3 000 kronorna per år för en cykel från arbetsgivaren blir skattefria. Riksdagen beslutade om förslaget i november 2021 i samband med beslutet om ramarna för statens budget för 2022. Dokumenten täcker en del av löftet om att underlätta cykelpendling.",
+    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om skattelättnad för cykelförmån, så att en cykel från arbetsgivaren bara beskattas till den del värdet överstiger 3 000 kronor per år. Syftet är att göra det lättare att cykelpendla. Riksdagen beslutade om förslaget i november 2021 i samband med beslutet om ramarna för statens budget för 2022, och lagen trädde i kraft den 1 januari 2022.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om skattelättnad för cykelförmån, där de första 3 000 kronorna per år för en cykel från arbetsgivaren blir skattefria. Riksdagen beslutade om förslaget i november 2021 i samband med beslutet om ramarna för statens budget för 2022. Dokumenten täcker en del av löftet om att underlätta cykelpendling.",
         "date": "2026-12-23"
       }
     ]
@@ -51,6 +57,16 @@
       "date": "2021-11-24",
       "url": "https://data.riksdagen.se/dokument/H901FiU1.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1158",
+      "designation": "SFS 2021:1158",
+      "title": "Lag (2021:1158) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211158.html",
+      "relevance": "full",
       "note": null
     }
   ]

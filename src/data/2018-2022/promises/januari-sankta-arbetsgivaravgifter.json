@@ -20,14 +20,20 @@
   "committee": "SkU",
   "keywords": ["arbetsgivaravgift", "socialavgifter", "växande företag"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i mars 2020 att höja nedsättningen av arbetsgivaravgifter för forskning och utveckling, och i maj 2021 att höja den ytterligare. Maj 2021 beslutades också en tillfällig nedsättning för upp till två anställda. Riksdagen beslutade även tillfälliga nedsättningar för unga 2021 och sommaren 2022. Dokumenten täcker bara delar av löftet.",
+    "reasoning": "Riksdagen beslutade 2020 och 2021 om större nedsättning av arbetsgivaravgifter för personer som arbetar med forskning och utveckling. Från februari 2021 trädde en lag i kraft om lägre avgifter för unga, och från juli 2021 en lag om särskild beräkning av avgifter för arbetsgivare. Lagarna täcker bara en del av löftet: sänkta avgifter för vissa grupper.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i mars 2020 att höja nedsättningen av arbetsgivaravgifter för forskning och utveckling, och i maj 2021 att höja den ytterligare. Maj 2021 beslutades också en tillfällig nedsättning för upp till två anställda. Riksdagen beslutade även tillfälliga nedsättningar för unga 2021 och sommaren 2022. Dokumenten täcker bara delar av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -64,6 +70,16 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1058",
+      "designation": "SFS 2020:1058",
+      "title": "Lag (2020:1058) om dels fortsatt giltighet av lagen (2016:1053) om särskild beräkning av vissa avgifter för enmansföretag under åren 2017- 2021, dels ändring i samma lag",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201058.html",
+      "relevance": "partial",
+      "note": "En generell sänkning av uttaget av arbetsgivaravgift för alla eller växande företag genomförs inte, bara en nedsättning för en snäv målgrupp (enmansföretag som anställer sin första person)."
+    },
+    {
       "kind": "prop",
       "dok_id": "H80383",
       "designation": "Prop. 2020/21:83",
@@ -82,6 +98,16 @@
       "url": "https://data.riksdagen.se/dokument/H801FiU42.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-55",
+      "designation": "SFS 2021:55",
+      "title": "Lag (2021:55) om särskild beräkning av arbetsgivaravgifter och allmän löneavgift för personer som vid årets ingång fyllt 18 men inte 23 år",
+      "date": "2021-02-06",
+      "url": "https://svenskforfattningssamling.se/doc/202155.html",
+      "relevance": "partial",
+      "note": "Sänkningen gäller bara unga 18–22 år och är tillfällig; den är ingen generell sänkning av arbetsgivaravgiften och ingen del av en gynnsammare beskattning för växande företag."
     },
     {
       "kind": "prop",
@@ -124,6 +150,16 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-423",
+      "designation": "SFS 2021:423",
+      "title": "Lag (2021:423) om särskild beräkning av vissa avgifter för arbetsgivare",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021423.html",
+      "relevance": "partial",
+      "note": "Lagen sänker inte arbetsgivaravgiften generellt. Nedsättningen är tillfällig och gäller bara vissa små företag som anställer en eller två personer, inte alla växande företag."
+    },
+    {
       "kind": "prop",
       "dok_id": "H90397",
       "designation": "Prop. 2021/22:97",
@@ -142,6 +178,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SfU21.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-240",
+      "designation": "SFS 2022:240",
+      "title": "Lag (2022:240) om ändring i lagen (2021:55) om särskild beräkning av arbetsgivaravgifter och allmän löneavgift för personer som vid årets ingång fyllt 18 men inte 23 år",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022240.html",
+      "relevance": "partial",
+      "note": "Lagen innebär ingen generell eller permanent sänkning av arbetsgivaravgiften och gäller inte växande företag eller andra åldersgrupper."
     }
   ]
 }

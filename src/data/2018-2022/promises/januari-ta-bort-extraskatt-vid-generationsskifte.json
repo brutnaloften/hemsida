@@ -20,14 +20,20 @@
   "committee": "SkU",
   "keywords": ["generationsskifte", "generationsväxling", "fåmansföretag", "3:12"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2019 fram ett förslag om nya skatteregler för ägarskiften mellan närstående i fåmansföretag. Riksdagen biföll förslaget i april 2019. Reglerna ger ett villkorat undantag som gör att köparens släktskap inte styr beskattningen, och de täcker därmed bara en del av löftet.",
+    "reasoning": "Regeringen lade i mars 2019 fram ett förslag om nya skatteregler för ägarskiften mellan närstående i fåmansföretag, och riksdagen biföll det våren 2019. Lagändringen trädde i kraft den 1 juli 2019. Den gör att en andel under vissa villkor inte längre räknas som kvalificerad bara för att en närstående är verksam i ett annat företag med likartad verksamhet, vilket underlättar generationsskiften. Lagen täcker en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2019 fram ett förslag om nya skatteregler för ägarskiften mellan närstående i fåmansföretag. Riksdagen biföll förslaget i april 2019. Reglerna ger ett villkorat undantag som gör att köparens släktskap inte styr beskattningen, och de täcker därmed bara en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -52,6 +58,16 @@
       "url": "https://data.riksdagen.se/dokument/H601SkU17.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-307",
+      "designation": "SFS 2019:307",
+      "title": "Lag (2019:307) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019307.html",
+      "relevance": "partial",
+      "note": "Lagen tar inte bort hela den extra beskattningen vid generationsskiften jämfört med försäljning till utomstående. Undantaget är villkorat och gäller bara vissa situationer, och samtidigt skärps reglerna för indirekt ägda företag."
     }
   ]
 }
