@@ -20,20 +20,14 @@
   "committee": "UbU",
   "keywords": ["konfessionella skolor", "religiösa friskolor", "etableringsstopp", "skollagen"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav 2019 en utredning i uppdrag att föreslå ett etableringsstopp för konfessionella friskolor, och utredningen lämnade förslag i januari 2020. Riksdagen beslutade i juni 2022 om tydligare krav på sådana skolor, bland annat tillståndskrav för konfessionell inriktning. Lagändringen trädde i kraft 2 januari 2023 och täcker en del av löftet.",
+    "reasoning": "Regeringen gav i maj 2019 en utredning i uppdrag att föreslå de lagändringar som behövs för ett etableringsstopp, och utredningen lämnade förslag i januari 2020, bland annat definitioner av konfessionell inriktning. Regeringen föreslog i mars 2022 tydligare krav på skolor med konfessionell inriktning, men lät förslaget om etableringsstopp vänta och skrev att den avser att återkomma med ett sådant förslag. Riksdagen beslutade om de tydligare kraven i juni 2022.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
-        "date": "2026-12-23"
-      },
-      {
-        "value": "in_progress",
-        "assessedBy": "ai",
-        "reasoning": "Regeringen gav i maj 2019 en utredning i uppdrag att föreslå de lagändringar som behövs för ett etableringsstopp, och utredningen lämnade förslag i januari 2020, bland annat definitioner av konfessionell inriktning. Regeringen föreslog i mars 2022 tydligare krav på skolor med konfessionell inriktning, och riksdagen beslutade om det i juni 2022. Dessa två senare dokument täcker bara en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -78,16 +72,6 @@
       "url": "https://data.riksdagen.se/dokument/H901UbU29.html",
       "relevance": "partial",
       "note": null
-    },
-    {
-      "kind": "sfs",
-      "dok_id": "sfs-2022-1088",
-      "designation": "SFS 2022:1088",
-      "title": "Lag (2022:1088) om ändring i skollagen (2010:800)",
-      "date": "2023-01-02",
-      "url": "https://svenskforfattningssamling.se/doc/20221088.html",
-      "relevance": "partial",
-      "note": "Lagen inför inget etableringsstopp för fristående grund- och gymnasieskolor med konfessionell inriktning, utan endast en skärpt tillstånds- och kontrollordning."
     }
   ]
 }
