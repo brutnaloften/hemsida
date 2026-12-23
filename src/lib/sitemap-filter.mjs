@@ -2,8 +2,7 @@
  * Which built pages belong in the sitemap: those that are their own canonical URL. Plain JS so
  * that astro.config.mjs can import it.
  */
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { splitTerms } from './unpublished-terms.mjs';
 
 /**
  * The latest term flagged `published` in its term record: the one `/` shows.
@@ -11,11 +10,7 @@ import { join } from 'node:path';
  * @returns {string | undefined}
  */
 export function publishedDefaultTerm(dataDir) {
-  return readdirSync(dataDir)
-    .filter((name) => /^\d{4}-\d{4}$/.test(name))
-    .sort()
-    .filter((name) => JSON.parse(readFileSync(join(dataDir, name, 'term.json'), 'utf-8')).published)
-    .at(-1);
+  return splitTerms(dataDir).published.at(-1)?.id;
 }
 
 /**

@@ -1,29 +1,35 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { fileURLToPath } from 'node:url';
+import { collectionPatterns } from './lib/unpublished-terms.mjs';
 import { promiseSchema, statisticSeriesSchema, sourceSchema } from './schema/promise';
 import { termSchema } from './schema/term';
 
+// Unpublished terms are never loaded, so nothing on the site can show or link them. Always go
+// through these patterns for term data.
+const patterns = collectionPatterns(fileURLToPath(new URL('./data', import.meta.url)));
+
 // One directory per term: src/data/<term>/promises/*.json
 const promises = defineCollection({
-  loader: glob({ pattern: '*/promises/*.json', base: 'src/data' }),
+  loader: glob({ pattern: patterns.promises, base: 'src/data' }),
   schema: promiseSchema,
 });
 
 // Origin documents that promises cite: src/data/sources/*.json
 const sources = defineCollection({
-  loader: glob({ pattern: '*.json', base: 'src/data/sources' }),
+  loader: glob({ pattern: patterns.sources, base: 'src/data/sources' }),
   schema: sourceSchema,
 });
 
 // Term records (government, support, opposition, agreements): src/data/<term>/term.json
 const terms = defineCollection({
-  loader: glob({ pattern: '*/term.json', base: 'src/data' }),
+  loader: glob({ pattern: patterns.terms, base: 'src/data' }),
   schema: termSchema,
 });
 
 // Official statistics series that statistic evidence cites: src/data/<term>/statistics/*.json
 const statistics = defineCollection({
-  loader: glob({ pattern: '*/statistics/*.json', base: 'src/data' }),
+  loader: glob({ pattern: patterns.statistics, base: 'src/data' }),
   schema: statisticSeriesSchema,
 });
 
