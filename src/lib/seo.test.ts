@@ -95,6 +95,13 @@ describe('JSON-LD', () => {
     ]);
   });
 
+  it('names the publisher and contact address of the organisation', () => {
+    expect(organizationLd(site)).toMatchObject({
+      email: 'hello@pearprogramming.se',
+      publisher: { name: 'Pear Programming', url: 'https://pearprogramming.se' },
+    });
+  });
+
   it('describes the organisation and cannot break out of a script tag', () => {
     expect(organizationLd(site)).toMatchObject({ logo: 'https://example.se/icon-512.png' });
     expect(serializeJsonLd({ a: '</script>' })).not.toContain('<');

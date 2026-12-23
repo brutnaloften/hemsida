@@ -12,6 +12,7 @@ import {
 import { joinSwedish, termMethod, verdictUsage } from "../lib/method-page";
 import { partyName, VERDICT_DESCRIPTIONS as verdictDescriptions } from "../lib/promise-labels";
 import { suggestPromiseUrl } from "../lib/promise-page";
+import { PUBLISHER } from "../lib/publisher";
 import { REPO_URL } from "../lib/repo";
 import { getTerms } from "../lib/term-data";
 import { termOfFilePath } from "../lib/terms";
@@ -321,6 +322,20 @@ const stages = [
           href={`${REPO_URL}/issues`}
           class="underline underline-offset-4 hover:text-foreground">projektets arkiv på GitHub</a
         >.
+      </p>
+    </section>
+
+    <section id="vem-star-bakom" class="space-y-3 scroll-mt-20">
+      <h2 class="text-xl font-semibold">Vem står bakom</h2>
+      <p>
+        Brutna Löften ges ut och bekostas av{" "}
+        <a href={PUBLISHER.url} class="underline underline-offset-4 hover:text-foreground">{PUBLISHER.name}</a>.
+        Den som driver sajten har inga kopplingar till något politiskt parti och har aldrig varit
+        politiskt aktiv.
+      </p>
+      <p>
+        Kontakt:{" "}
+        <a href={`mailto:${PUBLISHER.email}`} class="underline underline-offset-4 hover:text-foreground">{PUBLISHER.email}</a>
       </p>
     </section>
   </article>
