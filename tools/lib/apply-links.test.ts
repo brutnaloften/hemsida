@@ -678,6 +678,22 @@ describe('applyLinks', () => {
       expect(applyLinks(base, [judged], new Map([['B1', nej]]), '2026-11-10')).toBeNull();
     });
 
+    it('keeps a betänkande that says no to the government bill as contradicts', () => {
+      const rejectsBill = {
+        ...doc('B1', 'bet', '2026-05-01', 'MJU27'),
+        text: 'Nej till att ändra strandskyddet (MJU27) Riksdagen sa nej till förslag från regeringen om att lätta på strandskyddet',
+      };
+      const judged = against('B1', {
+        stage: 'definitive',
+        reason:
+          "The adopted betänkande rejects the government's bill and also rejects the motions.",
+      });
+      const r = applyLinks(base, [judged], new Map([['B1', rejectsBill]]), '2026-11-10')!;
+      expect(r.evidence.map((e) => (e as { relevance: string }).relevance)).toEqual([
+        'contradicts',
+      ]);
+    });
+
     it('lets the reason decide when the summary has both a yes and a no, and drops a skrivelse', () => {
       const mixed = {
         ...doc('B1', 'bet', '2026-05-01', 'TU11'),

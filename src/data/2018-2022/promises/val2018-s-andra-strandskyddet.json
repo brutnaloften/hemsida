@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i december 2020 ett mer differentierat strandskydd. Förslaget gav lättare byggande på landsbygden och inget skydd vid de minsta sjöarna och vattendragen. Regeringen lade i mars 2022 fram en proposition med ändringar för områden med lågt byggtryck. Riksdagen avslog propositionen i maj 2022. Den avslog också motioner om en bredare reform och en ny utredning.",
+    "reasoning": "En statlig utredning föreslog i december 2020 ett mer differentierat strandskydd, med lättare dispens i landsbygdsområden och utan skydd vid de minsta sjöarna och vattendragen. Riksdagen sa i maj 2022 nej till regeringens proposition om ökad differentiering av strandskyddet, och det motverkar löftet eftersom reglerna för lågt exploaterade områden då inte lättades.",
     "date": "2026-12-23",
     "history": [
       {
@@ -49,23 +49,13 @@
       "note": null
     },
     {
-      "kind": "prop",
-      "dok_id": "H903168",
-      "designation": "Prop. 2021/22:168",
-      "title": "En ökad differentiering av strandskyddet",
-      "date": "2022-03-22",
-      "url": "https://data.riksdagen.se/dokument/H903168.html",
-      "relevance": "full",
-      "note": null
-    },
-    {
       "kind": "bet",
       "dok_id": "H901MJU27",
       "designation": "Bet. 2021/22:MJU27",
       "title": "En ökad differentiering av strandskyddet",
       "date": "2022-05-24",
       "url": "https://data.riksdagen.se/dokument/H901MJU27.html",
-      "relevance": "full",
+      "relevance": "contradicts",
       "note": null
     }
   ]

@@ -123,6 +123,9 @@ export function onlyRejectsMotions(pair: JudgedPair, doc: StoreDocument): boolea
       /Riksdagen sa ja till|Riksdagen biföll|Riksdagen godkände|\b(?:säger|sade|sa|röstade)\s+ja\b/.test(
         head,
       );
+    // Saying no to the government's own bill is a decision against it, not a rejection of motions.
+    if (/\bsa nej till (?:förslag från regeringen|regeringens (?:förslag|proposition))/.test(head))
+      return false;
     const no = /Nej till motioner|\bsa nej till\b/.test(head);
     // Both in one summary (a bill plus rejected motions on other things): the judge's reason decides.
     if (yes && !no) return false;
