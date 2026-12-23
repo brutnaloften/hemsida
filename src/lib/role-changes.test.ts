@@ -47,7 +47,7 @@ describe('partyRoleAt', () => {
     expect(partyRoleAt(t, 'C', '2021-06-01')).toBe('opposition');
     expect(partyRoleAt(t, 'C', '2022-06-01')).toBe('support');
     expect(roleHistoryText(t, 'C')).toBe(
-      'Stödparti till den 1 januari 2021, därefter i opposition till den 1 januari 2022, därefter stödparti',
+      'Stödparti, i opposition från den 1 januari 2021, stödparti från den 1 januari 2022',
     );
   });
 });
@@ -73,13 +73,20 @@ describe('partyRoleHistory', () => {
 
 describe('role texts', () => {
   it('describes the change in full and in short', () => {
-    expect(roleHistoryText(term, 'L')).toBe(
-      'Stödparti till den 7 juli 2021, därefter i opposition',
-    );
+    expect(roleHistoryText(term, 'L')).toBe('Stödparti, i opposition från den 7 juli 2021');
     expect(roleHistoryText(term, 'MP')).toBe(
-      'Regeringsparti till den 30 november 2021, därefter i opposition',
+      'Regeringsparti, i opposition från den 30 november 2021',
     );
     expect(roleHistoryShort(term, 'L')).toBe('Stödparti, sedan opposition');
+    const t = {
+      roles: { M: 'opposition', KD: 'opposition' },
+      role_changes: [
+        { date: '2023-01-01', party: 'M', role: 'government' },
+        { date: '2023-02-01', party: 'KD', role: 'support' },
+      ],
+    } as const;
+    expect(roleHistoryText(t, 'M')).toBe('Opposition, regeringsparti från den 1 januari 2023');
+    expect(roleHistoryText(t, 'KD')).toBe('Opposition, stödparti från den 1 februari 2023');
   });
   it('is undefined without a change, so pages keep their plain label', () => {
     expect(roleHistoryText(term, 'S')).toBeUndefined();

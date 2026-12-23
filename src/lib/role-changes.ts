@@ -21,7 +21,7 @@ export interface RolePeriod {
   note?: string;
 }
 
-/** Lower-case role after "därefter"/"sedan": "därefter i opposition". */
+/** Lower-case role before "från den": "i opposition från den 7 juli 2021". */
 const ROLE_AFTER: Record<Role, string> = {
   government: 'regeringsparti',
   support: 'stödparti',
@@ -73,15 +73,15 @@ export function hasRoleChange(term: TermRoles, party: string): boolean {
 }
 
 /**
- * "Stödparti till den 7 juli 2021, därefter i opposition". Undefined when the role did not
- * change, so the caller keeps its plain role label.
+ * "Stödparti, i opposition från den 7 juli 2021": each later role names the day it began.
+ * Undefined when the role did not change, so the caller keeps its plain role label.
  */
 export function roleHistoryText(term: TermRoles, party: string): string | undefined {
   const history = partyRoleHistory(term, party);
   if (history.length < 2) return undefined;
   const [first, ...rest] = history;
   let text = ROLE_LABELS[first!.role];
-  for (const p of rest) text += ` till den ${formatDate(p.from!)}, därefter ${ROLE_AFTER[p.role]}`;
+  for (const p of rest) text += `, ${ROLE_AFTER[p.role]} från den ${formatDate(p.from!)}`;
   return text;
 }
 
