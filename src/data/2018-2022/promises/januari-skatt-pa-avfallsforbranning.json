@@ -57,7 +57,22 @@
       "date": "2019-11-28",
       "url": "https://data.riksdagen.se/dokument/H701SkU12.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "abstain",
+        "L": "yes",
+        "KD": "abstain",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Skatt på avfallsförbränning",
+        "votering_id": "c50e7079-c846-42aa-b1d5-9f50008d740c"
+      }
     },
     {
       "kind": "sfs",

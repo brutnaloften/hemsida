@@ -57,7 +57,22 @@
       "date": "2022-06-02",
       "url": "https://data.riksdagen.se/dokument/H901UbU28.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "abstain",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "abstain",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Lagförslaget",
+        "votering_id": "f734e049-bfba-4d93-9573-263b526bb460"
+      }
     },
     {
       "kind": "sfs",

@@ -61,7 +61,22 @@
       "date": "2022-03-22",
       "url": "https://data.riksdagen.se/dokument/H901MJU18.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "yes",
+        "L": "no",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "yes"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens förslag",
+        "votering_id": "dea3bace-1f7d-480c-bc4f-4b3ebbe0cc40"
+      }
     }
   ]
 }

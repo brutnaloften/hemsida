@@ -57,7 +57,22 @@
       "date": "2019-06-07",
       "url": "https://data.riksdagen.se/dokument/H601CU18.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "abstain",
+        "C": "yes",
+        "M": "no",
+        "L": "yes",
+        "KD": "no",
+        "MP": "yes",
+        "SD": "yes"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "6e940604-cc4c-485e-bb20-0360a649c4b4"
+      }
     },
     {
       "kind": "sfs",

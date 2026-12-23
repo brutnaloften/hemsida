@@ -57,7 +57,22 @@
       "date": "2021-02-11",
       "url": "https://data.riksdagen.se/dokument/H801SkU16.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "no",
+        "L": "yes",
+        "KD": "abstain",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Förstärkt och förenklad miljöstyrning i bonus-malus-systemet",
+        "votering_id": "9ec8b366-27e1-40b2-ade8-5d0874a610d4"
+      }
     },
     {
       "kind": "sfs",
