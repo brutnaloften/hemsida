@@ -164,8 +164,9 @@ async function run(): Promise<void> {
   if (outsideScope && !['budget', 'unlinked', 'all-outside'].includes(outsideScope)) {
     throw new Error('--outside-laws must be budget, unlinked or all-outside');
   }
-  if (outsideScope && (values['pairs-from'] || values.recheck)) {
-    throw new Error('--outside-laws cannot be combined with --pairs-from or --recheck');
+  // --pairs-from is allowed: a cheap screening run, then the non-none pairs re-judged by a stronger model.
+  if (outsideScope && values.recheck) {
+    throw new Error('--outside-laws cannot be combined with --recheck');
   }
   const sfsTextDir = resolve(outDir, 'sfs-text');
   const sfsTexts = new Map<string, string>();

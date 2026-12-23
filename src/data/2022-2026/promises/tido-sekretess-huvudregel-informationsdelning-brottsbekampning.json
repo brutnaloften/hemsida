@@ -26,10 +26,10 @@
     "arbetslivskriminalitet"
   ],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i januari 2023 tilläggsdirektiv till utredningen om informationsutbyte med brottsbekämpande myndigheter. Utredaren fick i uppdrag att föreslå en ny huvudregel i sekretesslagstiftningen. I november 2023 lade utredningen fram sin rapport med förslag om en ny huvudregel, främst genom en ny lag med uppgiftsskyldigheter. Förslaget undantar vissa känsliga uppgifter, bland annat sådana som skyddas av hälso- och sjukvårdssekretess, medan löftet talar om all relevant information. Dokumenten visar förslag, inget beslut.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen gav i januari 2023 tilläggsdirektiv till utredningen, som i november 2023 föreslog en ny huvudregel om informationsdelning. Riksdagen beslutade i februari 2025 om en proposition i frågan. En ny lag om skyldighet att lämna uppgifter till brottsbekämpande myndigheter trädde i kraft den 1 april 2025, tillsammans med en ändring i dataskyddslagen. Lagarna täcker en del av löftet.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
@@ -41,6 +41,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i januari 2023 tilläggsdirektiv till utredningen om informationsutbyte med brottsbekämpande myndigheter. Utredaren fick i uppdrag att föreslå en ny huvudregel i sekretesslagstiftningen. I november 2023 lade utredningen fram sin rapport med förslag om en ny huvudregel, främst genom en ny lag med uppgiftsskyldigheter. Båda dokumenten täcker hela löftet och visar förslag, inget beslut.",
         "date": "2026-11-11"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i januari 2023 tilläggsdirektiv till utredningen om informationsutbyte med brottsbekämpande myndigheter. Utredaren fick i uppdrag att föreslå en ny huvudregel i sekretesslagstiftningen. I november 2023 lade utredningen fram sin rapport med förslag om en ny huvudregel, främst genom en ny lag med uppgiftsskyldigheter. Förslaget undantar vissa känsliga uppgifter, bland annat sådana som skyddas av hälso- och sjukvårdssekretess, medan löftet talar om all relevant information. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -64,6 +70,46 @@
       "url": "https://data.riksdagen.se/dokument/HBB369.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC0365",
+      "designation": "Prop. 2024/25:65",
+      "title": "Ökat informationsflöde till brottsbekämpningen",
+      "date": "2024-11-28",
+      "url": "https://data.riksdagen.se/dokument/HC0365.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU9",
+      "designation": "Bet. 2024/25:JuU9",
+      "title": "Ökat informationsflöde till brottsbekämpningen",
+      "date": "2025-02-21",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU9.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-170",
+      "designation": "SFS 2025:170",
+      "title": "Lag (2025:170) om skyldighet att lämna uppgifter till de brottsbekämpande myndigheterna",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025170.html",
+      "relevance": "partial",
+      "note": "Lagen ger uppgiftsskyldigheter i vissa angivna fall, inte en huvudregel om att all relevant information ska delas."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-187",
+      "designation": "SFS 2025:187",
+      "title": "Lag (2025:187) om ändring i lagen (2018:218) med kompletterande bestämmelser till EU:s dataskyddsförordning",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025187.html",
+      "relevance": "partial",
+      "note": "Ingen ny huvudregel i sekretesslagstiftningen om att all relevant information ska delas; lagen gäller bara enskildas möjlighet (ingen skyldighet) och bara uppgifter som myndigheterna begärt, inte sekretessbrytande regler eller delning på eget initiativ."
     }
   ]
 }

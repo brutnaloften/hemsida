@@ -22,7 +22,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2023 om utredningens huvudförslag: utökade befogenheter för bland annat polisen att kontrollera rätten att vistas i Sverige, söka igenom fordon för att förebygga brott och bedriva kamerabevakning i gränsnära områden. Lagarna trädde i kraft den 1 augusti 2023. Regeringen avstod däremot från utredningens förslag att polisen också skulle få söka igenom fordon efter personer för inre utlänningskontroll. Besluten gäller därför en del av förslagen.",
+    "reasoning": "Regeringen lade i april 2023 fram förslag om utökade polisiära befogenheter i gränsnära områden, och riksdagen beslutade om det i juni 2023. En lag om sådana befogenheter trädde i kraft 1 augusti 2023, tillsammans med ändringar i utlänningslagen och kamerabevakningslagen. Senare lagändringar om inre utlänningskontroll, förvar och återvändande trädde i kraft 2024, 2025 och 2026 och täcker delar av löftet.",
     "date": "2026-12-23",
     "history": [
       {
@@ -139,6 +139,36 @@
       "url": "https://svenskforfattningssamling.se/doc/2023735.html",
       "relevance": "partial",
       "note": "Övriga förslag i SOU 2021:92 om effektivare bevakning och andra åtgärder i gränsområden ingår inte i denna lag."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03161",
+      "designation": "Prop. 2024/25:161",
+      "title": "Förbättrad ordning och säkerhet vid förvar",
+      "date": "2025-04-24",
+      "url": "https://data.riksdagen.se/dokument/HC03161.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01SfU22",
+      "designation": "Bet. 2024/25:SfU22",
+      "title": "Förbättrad ordning och säkerhet vid förvar",
+      "date": "2025-06-12",
+      "url": "https://data.riksdagen.se/dokument/HC01SfU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-793",
+      "designation": "SFS 2025:793",
+      "title": "Lag (2025:793) om ändring i utlänningslagen (2005:716)",
+      "date": "2025-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025793.html",
+      "relevance": "partial",
+      "note": "Texten visar inga ändringar om inre utlänningskontroller i gränsområden eller andra delar av SOU 2021:92 än förvarsrelaterad bevakning och kontroll."
     },
     {
       "kind": "prop",

@@ -28,7 +28,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2026 att uppsikt enligt utlänningslagen kan innebära boendeskyldighet eller vistelseskyldighet som alternativ till förvar. Ändringar i utlänningslagen trädde i kraft i juli och oktober 2026, och en ny mottagandelag trädde i kraft i oktober 2026. En ytterligare ändring i utlänningslagen träder i kraft 1 december 2027. Lagarna täcker en del av löftet.",
+    "reasoning": "Regeringen lade under 2026 fram propositioner om inhibition av verkställigheten, en ny mottagandelag och skärpta regler om uppsikt och förvar. Riksdagen beslutade om dem våren 2026. Lagen om bistånd vid inhibition trädde i kraft 1 juni 2026 och mottagandelagen 1 oktober 2026. Lagarna täcker en del av löftet. En ändring i utlänningslagen träder i kraft 1 december 2027.",
     "date": "2026-11-11",
     "history": [
       {
@@ -67,11 +67,31 @@
     },
     {
       "kind": "prop",
+      "dok_id": "HD03145",
+      "designation": "Prop. 2025/26:145",
+      "title": "Inhibition av verkställigheten – en ny ordning för vissa utlänningar vid tillfälliga verkställighetshinder",
+      "date": "2026-02-19",
+      "url": "https://data.riksdagen.se/dokument/HD03145.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
       "dok_id": "HD03229",
       "designation": "Prop. 2025/26:229",
       "title": "En ny mottagandelag",
       "date": "2026-03-31",
       "url": "https://data.riksdagen.se/dokument/HD03229.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU22",
+      "designation": "Bet. 2025/26:SfU22",
+      "title": "Inhibition av verkställigheten – en ny ordning för vissa utlänningar vid tillfälliga verkställighetshinder",
+      "date": "2026-04-14",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU22.html",
       "relevance": "partial",
       "note": null
     },
@@ -94,6 +114,26 @@
       "url": "https://data.riksdagen.se/dokument/HD01SfU35.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-380",
+      "designation": "SFS 2026:380",
+      "title": "Lag (2026:380) om bistånd till vissa utlänningar vid inhibition av verkställigheten",
+      "date": "2026-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026380.html",
+      "relevance": "partial",
+      "note": "Boendeskyldigheten gäller inte alla personer med avslag som inte tagits i förvar. Den är inte ett tvång utan ett villkor för bistånd, med undantag för särskilda skäl. Rörelsebegränsningen (områdesbegränsning) finns i utlänningslagen, inte i denna lag."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-385",
+      "designation": "SFS 2026:385",
+      "title": "Lag (2026:385) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026385.html",
+      "relevance": "partial",
+      "note": "Åtgärderna gäller bara en snäv grupp (utlänningar i säkerhetsärenden eller utvisade på grund av brott med tillfälligt verkställighetshinder), inte alla med avslag som inte tagits i förvar. Boendeskyldigheten är dessutom ett villkor för ekonomiskt bistånd, inte en generell skyldighet med rörelserestriktioner."
     },
     {
       "kind": "bet",

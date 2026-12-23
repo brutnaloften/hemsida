@@ -689,5 +689,22 @@
   "val2022-v-slut-pa-utforsakrandet-av-sjuka::sfs-2025-1475": {
     "label": "none",
     "reason": "Aktivitetsersättning under prövotid and vilandeförklaring are about studying and working while on aktivitetsersättning, not about people losing sjukförsäkring."
+  },
+  "tido-informationsplikt-anmalningsplikt-illegalt-vistande::sfs-2025-170": {
+    "label": "none",
+    "reason": "Read in the SFS print: the law obliges agencies, kommuner and regioner to give information to the law-enforcement agencies for their crime-fighting work (contact details on request, and more). It says nothing about people staying in Sweden without a permit or about informing Migrationsverket, which is the promise."
+  },
+  "tido-hemliga-tvangsmedel-sou-2022-19::sfs-2024-326": {
+    "label": "none",
+    "reason": "Read in the SFS print (Prop. 2023/24:108): the law allows secret surveillance to locate convicted persons so that a custodial sentence can be enforced (1 §). That is enforcement, not the wider use of secret coercive measures in crime fighting on the basis of SOU 2022:19 that the promise names, which SFS 2023:534-540 already cover."
+  },
+  "tido-sekretess-huvudregel-informationsdelning-brottsbekampning::sfs-2025-170": {
+    "label": "partial",
+    "reason": "Read in the SFS print (a law of a proposition no Tidö promise linked, hemsida-nha5): 1 § gives 'skyldigheter för statliga myndigheter, kommuner, regioner och vissa andra att lämna uppgifter till de brottsbekämpande myndigheterna', the new law with information duties that SOU 2023:69 proposed in place of a new main rule. The duties are listed and limited (contact details on request, named cases), so not all relevant information: partial, as the judge said.",
+    "missing_sv": "Lagen ger uppgiftsskyldigheter i vissa angivna fall, inte en huvudregel om att all relevant information ska delas."
+  },
+  "tido-sekretess-huvudregel-informationsdelning-brottsbekampning::sfs-2026-333": {
+    "label": "none",
+    "reason": "A duty for e-legitimation companies to report to banks and law enforcement is a narrow anti-fraud measure, not part of a main rule in secrecy law for agencies."
   }
 }

@@ -28,7 +28,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Utredningen föreslog i februari 2024 att arbetstillstånd ska kräva en lön på minst medianlönen. Regeringen lade i december 2025 fram ett förslag om lönekrav för arbetstillstånd, med undantag för vissa yrken. Riksdagen beslutade i mars 2026, och en ändring i utlänningslagen trädde i kraft den 1 juni 2026. Ändringen täcker en del av löftet.",
+    "reasoning": "Regeringen föreslog i september 2022 ett höjt försörjningskrav för arbetskraftsinvandrare, och riksdagen beslutade om det i november 2022. En ändring i utlänningslagen trädde i kraft 1 november 2023. Efter en utredning lade regeringen i december 2025 fram nya regler, riksdagen beslutade i mars 2026, och en ny lagändring trädde i kraft 1 juni 2026. Lagarna täcker en del av löftet.",
     "date": "2026-11-11",
     "history": [
       {
@@ -46,6 +46,26 @@
   },
   "evidence": [
     {
+      "kind": "prop",
+      "dok_id": "H903284",
+      "designation": "Prop. 2021/22:284",
+      "title": "Ett höjt försörjningskrav för arbetskraftsinvandrare",
+      "date": "2022-09-06",
+      "url": "https://data.riksdagen.se/dokument/H903284.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01SfU9",
+      "designation": "Bet. 2022/23:SfU9",
+      "title": "Ett höjt försörjningskrav för arbetskraftsinvandrare",
+      "date": "2022-11-25",
+      "url": "https://data.riksdagen.se/dokument/HA01SfU9.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "dir",
       "dok_id": "HBB125",
       "designation": "Dir. 2023:25",
@@ -54,6 +74,16 @@
       "url": "https://data.riksdagen.se/dokument/HBB125.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1847",
+      "designation": "SFS 2022:1847",
+      "title": "Lag (2022:1847) om ändring i utlänningslagen (2005:716)",
+      "date": "2023-11-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221847.html",
+      "relevance": "partial",
+      "note": "Lagen anger ingen koppling till medianlönen och ingen inkomstgräns som i normalfallet motsvarar medianlönen; nivån är oprecis och kan preciseras av regeringen."
     },
     {
       "kind": "sou",

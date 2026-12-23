@@ -28,7 +28,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i april 2024 om regler som låter Polismyndighetens anställda som arbetar mot grov organiserad brottslighet använda en annan uppgift än sitt namn i beslut och handlingar, med sekretess för uppgiften. Reglerna trädde i kraft 30 april 2024 och är tidsbegränsade till 30 april 2029. Från 2 juli 2025 finns även en regel i förvaltningslagen som gör det möjligt att utelämna beslutsfattarens namn i underrättelser om beslut, och starkare sekretess för polisstudenter och för uppgifter i personaladministrativ verksamhet. Lagarna täcker en del av löftet.",
+    "reasoning": "Efter en utredning 2024 beslutade riksdagen i april 2024 om stärkt skydd för vissa polisanställda, och ändringar i polislagen och sekretesslagen trädde i kraft 30 april 2024. Ytterligare ändringar i sekretesslagen och förvaltningslagen trädde i kraft 2 juli 2025, och en ny ändring i polislagen 1 juli 2026. Lagarna täcker en del av löftet.",
     "date": "2026-11-12",
     "history": [
       {
@@ -126,6 +126,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HC03186",
+      "designation": "Prop. 2024/25:186",
+      "title": "Polisens användning av skjutvapen",
+      "date": "2025-06-10",
+      "url": "https://data.riksdagen.se/dokument/HC03186.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "sfs",
       "dok_id": "sfs-2025-581",
       "designation": "SFS 2025:581",
@@ -144,6 +154,26 @@
       "url": "https://svenskforfattningssamling.se/doc/2025582.html",
       "relevance": "partial",
       "note": "Lagen genomför inte anonymisering av uppgifter i offentliga handlingar i övrigt eller skyddade uppgifter för poliser och andra utsatta yrkeskategorier och deras familjer."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU5",
+      "designation": "Bet. 2025/26:JuU5",
+      "title": "Polisens användning av skjutvapen",
+      "date": "2025-10-21",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU5.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1064",
+      "designation": "SFS 2025:1064",
+      "title": "Lag (2025:1064) om ändring i polislagen (1984:387)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251064.html",
+      "relevance": "partial",
+      "note": "Lagen ger inget skydd för uppgifter om poliser och andra utsatta yrkeskategorier och deras familjer i stort. Den omfattar inte andra myndigheter än Polismyndigheten och inte generellt skyddade personuppgifter eller sekretess."
     }
   ]
 }
