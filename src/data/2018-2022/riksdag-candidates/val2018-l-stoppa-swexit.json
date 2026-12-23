@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-l-stoppa-swexit",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:EU-medlemskap",
+    "keyword:utträde",
+    "keyword:Swexit",
+    "keyword:EU",
+    "all-keywords",
+    "committee:UU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601UU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UU4",
+      "datum": "2018-11-30",
+      "titel": "Kommissionens arbetsprogram 2019",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H601UU4.html",
+      "found_by": ["keyword:utträde", "all-keywords", "committee:UU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903286",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "286",
+      "datum": "2022-09-13",
+      "titel": "Bolags rörlighet över gränserna inom EU",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903286.html",
+      "found_by": ["keyword:EU-medlemskap", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903269",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "269",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "found_by": ["keyword:EU-medlemskap", "keyword:utträde"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90399",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "99",
+      "datum": "2022-04-19",
+      "titel": "Vårändringsbudget för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90399.html",
+      "found_by": ["keyword:EU-medlemskap", "keyword:utträde"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU10",
+      "datum": "2021-07-02",
+      "titel": "Verksamheten i Europeiska unionen under 2020",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU10.html",
+      "found_by": ["all-keywords", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701UU10",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UU10",
+      "datum": "2020-06-05",
+      "titel": "Verksamheten i Europeiska unionen under 2019",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H701UU10.html",
+      "found_by": ["all-keywords", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UU14",
+      "datum": "2019-05-29",
+      "titel": "Norden",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H601UU14.html",
+      "found_by": ["keyword:Swexit", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UU10",
+      "datum": "2019-01-25",
+      "titel": "Verksamheten i Europeiska unionen under 2018",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H601UU10.html",
+      "found_by": ["all-keywords", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903272",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "272",
+      "datum": "2022-08-02",
+      "titel": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "found_by": ["keyword:EU-medlemskap"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU10",
+      "datum": "2022-06-08",
+      "titel": "Verksamheten i Europeiska unionen under 2021",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU10.html",
+      "found_by": ["keyword:EU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU37",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU37",
+      "datum": "2022-05-20",
+      "titel": "Nya regler om informationsutbyte om brottmålsdomar i EU",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU37.html",
+      "found_by": ["keyword:EU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU32",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU32",
+      "datum": "2022-05-12",
+      "titel": "Kompletterande bestämmelser till EU:s förordning om återhämtning och resolution av centrala motparter",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU32.html",
+      "found_by": ["keyword:EU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU17",
+      "datum": "2022-03-24",
+      "titel": "Ukrainas, Georgiens och Moldaviens ansökningar om medlemskap i EU",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU17.html",
+      "found_by": ["keyword:EU-medlemskap"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903169",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "169",
+      "datum": "2022-03-22",
+      "titel": "Kompletterande bestämmelser till EU:s förordning om återhämtning och resolution av centrala motparter",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903169.html",
+      "found_by": ["keyword:EU-medlemskap"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903181",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "181",
+      "datum": "2022-03-22",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903181.html",
+      "found_by": ["keyword:utträde"],
+      "score": 1
+    }
+  ]
+}

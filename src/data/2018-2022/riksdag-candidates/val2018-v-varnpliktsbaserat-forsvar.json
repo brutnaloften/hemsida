@@ -1,0 +1,214 @@
+{
+  "promise_id": "val2018-v-varnpliktsbaserat-forsvar",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:värnplikt",
+    "keyword:totalförsvar",
+    "keyword:försvarsbeslut",
+    "keyword:militär grundutbildning",
+    "all-keywords",
+    "committee:FöU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801FöU4",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FöU4",
+      "datum": "2020-12-09",
+      "titel": "Totalförsvaret 2021-2025",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H801FöU4.html",
+      "found_by": [
+        "keyword:värnplikt",
+        "keyword:totalförsvar",
+        "keyword:försvarsbeslut",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801FöU8",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FöU8",
+      "datum": "2021-02-01",
+      "titel": "Militära frågor och frågor om Försvarsmaktens personal",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H801FöU8.html",
+      "found_by": [
+        "keyword:värnplikt",
+        "keyword:militär grundutbildning",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H70351",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "51",
+      "datum": "2019-12-05",
+      "titel": "Totalförsvarsdatalag - personuppgiftsbehandling vid Totalförsvarets rekryteringsmyndighet",
+      "organ": "Försvarsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70351.html",
+      "found_by": [
+        "keyword:värnplikt",
+        "keyword:totalförsvar",
+        "keyword:militär grundutbildning",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H80330",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "30",
+      "datum": "2020-10-15",
+      "titel": "Totalförsvaret 2021–2025",
+      "organ": "Försvarsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80330.html",
+      "found_by": ["keyword:värnplikt", "keyword:totalförsvar", "keyword:försvarsbeslut"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701FöU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FöU1",
+      "datum": "2019-11-29",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H701FöU1.html",
+      "found_by": ["keyword:försvarsbeslut", "all-keywords", "committee:FöU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601FöU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FöU8",
+      "datum": "2019-04-04",
+      "titel": "Vissa frågor om Försvarsmaktens personal",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H601FöU8.html",
+      "found_by": ["keyword:militär grundutbildning", "all-keywords", "committee:FöU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601FöU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FöU1",
+      "datum": "2018-12-14",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H601FöU1.html",
+      "found_by": ["keyword:försvarsbeslut", "all-keywords", "committee:FöU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901FöU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU7",
+      "datum": "2022-04-21",
+      "titel": "Civilt försvar och krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU7.html",
+      "found_by": ["keyword:totalförsvar", "committee:FöU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FöU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU8",
+      "datum": "2022-03-24",
+      "titel": "Försvarsmaktens personal",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU8.html",
+      "found_by": ["keyword:värnplikt", "keyword:militär grundutbildning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90363",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "63",
+      "datum": "2021-12-20",
+      "titel": "Riksrevisionens rapport om att bygga nationell försvarsförmåga – statens arbete med att stärka arméstridskrafterna",
+      "organ": "Försvarsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90363.html",
+      "found_by": ["keyword:värnplikt", "keyword:försvarsbeslut"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d7",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d7.html",
+      "found_by": ["keyword:värnplikt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B325",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "25",
+      "datum": "2021-04-09",
+      "titel": "Struktur för ökad motståndskraft ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B325.html",
+      "found_by": ["keyword:militär grundutbildning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FöU8",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FöU8",
+      "datum": "2020-02-07",
+      "titel": "Vissa frågor om Försvarsmaktens personal",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H701FöU8.html",
+      "found_by": ["keyword:militär grundutbildning", "committee:FöU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B48",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "8",
+      "datum": "2019-05-14",
+      "titel": "Värnkraft - Inriktningen av säkerhetspolitiken och utformningen av det militära försvaret 2021-2025",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B48.html",
+      "found_by": ["keyword:militär grundutbildning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB324",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "24",
+      "datum": "2022-05-23",
+      "titel": "Materielförsörjningsstrategi ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB324.html",
+      "found_by": ["keyword:försvarsbeslut"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-l-fler-vardbitraden",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:vårdbiträden",
+    "keyword:vårdpersonal",
+    "keyword:kompetensförsörjning",
+    "keyword:sjukvård",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SoU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU14",
+      "datum": "2022-04-11",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "found_by": [
+        "keyword:vårdpersonal",
+        "keyword:kompetensförsörjning",
+        "keyword:sjukvård",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801SoU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU17",
+      "datum": "2021-06-03",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU17.html",
+      "found_by": [
+        "keyword:kompetensförsörjning",
+        "keyword:sjukvård",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H9B352",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "52",
+      "datum": "2022-01-01",
+      "titel": "Vilja välja vård och omsorg - En hållbar kompetensförsörjning inom vård och omsorg om äldre",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B352.html",
+      "found_by": ["keyword:vårdbiträden", "keyword:kompetensförsörjning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU1",
+      "datum": "2021-12-09",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU1.html",
+      "found_by": ["keyword:sjukvård", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SoU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU12",
+      "datum": "2020-05-29",
+      "titel": "Kompetensförsörjning och prioriteringar inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU12.html",
+      "found_by": ["keyword:kompetensförsörjning", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SoU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU1",
+      "datum": "2019-12-13",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "found_by": ["keyword:sjukvård", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SoU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU1",
+      "datum": "2020-12-11",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU1.html",
+      "found_by": ["keyword:sjukvård", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU13",
+      "datum": "2019-03-18",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU13.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU1",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU1.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU6",
+      "datum": "2018-11-19",
+      "titel": "Framtidens äldreomsorg - en nationell kvalitetsplan",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU6.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": ["keyword:vårdbiträden"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903266",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "266",
+      "datum": "2022-06-28",
+      "titel": "Riksrevisionens rapport om digitala läkarbesök och hyrläkare i sjukskrivningsprocessen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903266.html",
+      "found_by": ["keyword:vårdpersonal"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903260",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "260",
+      "datum": "2022-06-16",
+      "titel": "Ökad kontroll i hälso- och sjukvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903260.html",
+      "found_by": ["keyword:sjukvård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["keyword:kompetensförsörjning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:sjukvård"],
+      "score": 1
+    }
+  ]
+}

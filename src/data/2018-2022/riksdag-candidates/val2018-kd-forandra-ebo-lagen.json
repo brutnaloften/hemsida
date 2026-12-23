@@ -1,0 +1,221 @@
+{
+  "promise_id": "val2018-kd-forandra-ebo-lagen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:EBO",
+    "keyword:eget boende",
+    "keyword:asylsökande",
+    "keyword:trångboddhet",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": [
+        "keyword:EBO",
+        "keyword:eget boende",
+        "keyword:asylsökande",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801SfU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU20",
+      "datum": "2021-04-09",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU20.html",
+      "found_by": [
+        "keyword:EBO",
+        "keyword:eget boende",
+        "keyword:asylsökande",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H701SfU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU11",
+      "datum": "2019-11-27",
+      "titel": "Ett socialt hållbart eget boende för asylsökande",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU11.html",
+      "found_by": [
+        "keyword:EBO",
+        "keyword:eget boende",
+        "keyword:asylsökande",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H701SfU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU20",
+      "datum": "2020-04-24",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU20.html",
+      "found_by": ["keyword:EBO", "keyword:asylsökande", "all-keywords", "committee:SfU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H70310",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "10",
+      "datum": "2019-09-24",
+      "titel": "Ett socialt hållbart eget boende för asylsökande",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70310.html",
+      "found_by": [
+        "keyword:eget boende",
+        "keyword:asylsökande",
+        "keyword:trångboddhet",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SfU16",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU16",
+      "datum": "2019-04-03",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU16.html",
+      "found_by": ["keyword:EBO", "keyword:eget boende", "all-keywords", "committee:SfU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU4",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU4",
+      "datum": "2021-12-10",
+      "titel": "Utgiftsområde 8 Migration",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU4.html",
+      "found_by": ["keyword:EBO", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346d2",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346d2.html",
+      "found_by": ["keyword:eget boende", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346.html",
+      "found_by": ["keyword:eget boende", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FiU20",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU20",
+      "datum": "2019-06-13",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU20.html",
+      "found_by": ["keyword:EBO", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB413",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "13",
+      "datum": "2022-07-01",
+      "titel": "Utökat informationsutbyte",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB413.html",
+      "found_by": ["keyword:EBO"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903247",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "247",
+      "datum": "2022-05-24",
+      "titel": "Sveriges genomförande av Agenda 2030",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903247.html",
+      "found_by": ["keyword:trångboddhet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU36",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU36",
+      "datum": "2022-04-26",
+      "titel": "Insatser på plan- och byggområdet med anledning av invasionen av Ukraina",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU36.html",
+      "found_by": ["keyword:asylsökande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:EBO"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB314",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "14",
+      "datum": "2022-03-30",
+      "titel": "Sänk tröskeln till en god bostad ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB314.html",
+      "found_by": ["keyword:trångboddhet"],
+      "score": 1
+    }
+  ]
+}

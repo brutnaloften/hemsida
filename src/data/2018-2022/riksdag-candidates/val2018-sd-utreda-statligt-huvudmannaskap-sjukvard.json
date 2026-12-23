@@ -1,0 +1,199 @@
+{
+  "promise_id": "val2018-sd-utreda-statligt-huvudmannaskap-sjukvard",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:huvudmannaskap",
+    "keyword:förstatligande",
+    "keyword:sjukvård",
+    "keyword:landsting",
+    "keyword:utredning",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:förstatligande", "keyword:sjukvård", "all-keywords", "committee:SoU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SoU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU10",
+      "datum": "2020-11-20",
+      "titel": "Huvudmannaskap för personlig assistans",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU10.html",
+      "found_by": ["keyword:huvudmannaskap", "keyword:utredning", "all-keywords", "committee:SoU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H903260",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "260",
+      "datum": "2022-06-16",
+      "titel": "Ökad kontroll i hälso- och sjukvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903260.html",
+      "found_by": ["keyword:huvudmannaskap", "keyword:sjukvård", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SoU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU12",
+      "datum": "2019-03-12",
+      "titel": "Stöd till personer med funktionsnedsättning",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU12.html",
+      "found_by": ["keyword:huvudmannaskap", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB111",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "11",
+      "datum": "2022-03-10",
+      "titel": "Tilläggsdirektiv till Utredningen om ett statligt huvudmannaskap för skolan (U 2020:07)",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HAB111.html",
+      "found_by": ["keyword:huvudmannaskap", "keyword:förstatligande"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B371",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "71",
+      "datum": "2022-01-01",
+      "titel": "Riksintressen i hälso- och sjukvården - stärkt statlig styrning för hållbar vårdinfrastruktur ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B371.html",
+      "found_by": ["keyword:förstatligande", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU13",
+      "datum": "2021-02-25",
+      "titel": "Frågor om psykisk hälsa",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU13.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU1",
+      "datum": "2020-12-11",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU1.html",
+      "found_by": ["keyword:sjukvård", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70311",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "11",
+      "datum": "2019-09-24",
+      "titel": "Ändringar i kostnadsutjämningen för kommuner och landsting",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70311.html",
+      "found_by": ["keyword:landsting", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU15",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU15",
+      "datum": "2019-04-15",
+      "titel": "Frågor om psykisk ohälsa",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU15.html",
+      "found_by": ["keyword:landsting", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901JuU51",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU51",
+      "datum": "2022-06-16",
+      "titel": "En oberoende utredning av de s.k. påskupploppen",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU51.html",
+      "found_by": ["keyword:utredning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU26",
+      "datum": "2022-05-10",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU26.html",
+      "found_by": ["keyword:utredning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU14",
+      "datum": "2022-04-11",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "found_by": ["keyword:sjukvård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903157",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "157",
+      "datum": "2022-03-22",
+      "titel": "Tydligare krav på fristående förskolor, skolor och fritidshem med konfessionell inriktning",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903157.html",
+      "found_by": ["keyword:huvudmannaskap"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903103",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "103",
+      "datum": "2022-03-15",
+      "titel": "Kommittéberättelse – kommittéernas verksamhet under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H903103.html",
+      "found_by": ["keyword:huvudmannaskap"],
+      "score": 1
+    }
+  ]
+}

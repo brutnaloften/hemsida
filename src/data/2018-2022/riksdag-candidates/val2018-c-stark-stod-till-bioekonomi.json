@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-c-stark-stod-till-bioekonomi",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:bioekonomi",
+    "keyword:skogsråvara",
+    "keyword:biodrivmedel",
+    "keyword:fossilfritt",
+    "all-keywords",
+    "committee:MJU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901MJU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU18",
+      "datum": "2022-03-22",
+      "titel": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU18.html",
+      "found_by": ["keyword:bioekonomi", "keyword:skogsråvara", "all-keywords", "committee:MJU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801MJU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU15",
+      "datum": "2021-04-16",
+      "titel": "Skogspolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU15.html",
+      "found_by": ["keyword:bioekonomi", "keyword:skogsråvara", "all-keywords", "committee:MJU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H70365",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "65",
+      "datum": "2019-12-18",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "found_by": [
+        "keyword:bioekonomi",
+        "keyword:skogsråvara",
+        "keyword:fossilfritt",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901MJU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU1.html",
+      "found_by": ["keyword:skogsråvara", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901MJU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU2",
+      "datum": "2021-12-03",
+      "titel": "Utgiftsområde 23 Areella näringar, landsbygd och livsmedel",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU2.html",
+      "found_by": ["keyword:bioekonomi", "keyword:skogsråvara", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801MJU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU20",
+      "datum": "2021-05-06",
+      "titel": "Reduktionsplikt för flygfotogen",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU20.html",
+      "found_by": ["keyword:biodrivmedel", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903207",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "207",
+      "datum": "2022-04-05",
+      "titel": "Tydligare bestämmelser om ersättning vid avslag på ansökningar om tillstånd till avverkning i fjällnära skog",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903207.html",
+      "found_by": ["keyword:bioekonomi", "keyword:skogsråvara"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901MJU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU20",
+      "datum": "2022-03-24",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU20.html",
+      "found_by": ["all-keywords", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90358",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "58",
+      "datum": "2021-11-10",
+      "titel": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90358.html",
+      "found_by": ["keyword:bioekonomi", "keyword:skogsråvara"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80360",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "60",
+      "datum": "2020-12-17",
+      "titel": "Forskning, frihet, framtid - kunskap och innovation för Sverige",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80360.html",
+      "found_by": ["keyword:bioekonomi", "keyword:fossilfritt"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU16",
+      "datum": "2020-06-03",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "found_by": ["all-keywords", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B34",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "4",
+      "datum": "2020-01-29",
+      "titel": "Vägen till en klimatpositiv framtid ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B34.html",
+      "found_by": ["keyword:skogsråvara", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB1129",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "129",
+      "datum": "2022-08-25",
+      "titel": "Tilläggsdirektiv till Initiativet Fossilfritt Sverige (M 2016:05)",
+      "organ": "M-dep",
+      "url": "https://data.riksdagen.se/dokument/HAB1129.html",
+      "found_by": ["keyword:fossilfritt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:fossilfritt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903243",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "243",
+      "datum": "2022-05-05",
+      "titel": "Pausad höjning av reduktionsplikten för bensin och diesel 2023",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903243.html",
+      "found_by": ["keyword:biodrivmedel"],
+      "score": 1
+    }
+  ]
+}

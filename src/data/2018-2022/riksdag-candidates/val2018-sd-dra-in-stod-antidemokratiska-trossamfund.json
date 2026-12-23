@@ -1,0 +1,226 @@
+{
+  "promise_id": "val2018-sd-dra-in-stod-antidemokratiska-trossamfund",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:statsbidrag till trossamfund",
+    "keyword:demokrativillkor",
+    "keyword:föreningsbidrag",
+    "keyword:våldsbejakande",
+    "all-keywords",
+    "committee:KU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903272",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "272",
+      "datum": "2022-08-02",
+      "titel": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "found_by": [
+        "keyword:statsbidrag till trossamfund",
+        "keyword:demokrativillkor",
+        "keyword:våldsbejakande",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901KU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU29",
+      "datum": "2022-06-01",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU29.html",
+      "found_by": [
+        "keyword:statsbidrag till trossamfund",
+        "keyword:våldsbejakande",
+        "all-keywords",
+        "committee:KU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901KrU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU2",
+      "datum": "2022-02-23",
+      "titel": "Det civila samhället",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU2.html",
+      "found_by": [
+        "keyword:statsbidrag till trossamfund",
+        "keyword:demokrativillkor",
+        "keyword:föreningsbidrag",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H7B335",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "35",
+      "datum": "2019-06-17",
+      "titel": "Demokrativillkor för bidrag till civilsamhället",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B335.html",
+      "found_by": [
+        "keyword:statsbidrag till trossamfund",
+        "keyword:demokrativillkor",
+        "keyword:föreningsbidrag",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H9B366",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "66",
+      "datum": "2021-08-10",
+      "titel": "Rätt mottagare Demokrativillkor och integritet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B366.html",
+      "found_by": [
+        "keyword:statsbidrag till trossamfund",
+        "keyword:demokrativillkor",
+        "all-keywords"
+      ],
+      "score": 3
+    },
+    {
+      "dok_id": "H7B47",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "7",
+      "datum": "2019-05-07",
+      "titel": "Ny modell för statsbidrag till vissa ideella organisationer inom brottsofferområdet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B47.html",
+      "found_by": [
+        "keyword:statsbidrag till trossamfund",
+        "keyword:föreningsbidrag",
+        "all-keywords"
+      ],
+      "score": 3
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:demokrativillkor", "keyword:våldsbejakande"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d19",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d19.html",
+      "found_by": ["keyword:statsbidrag till trossamfund", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KrU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU10",
+      "datum": "2021-04-26",
+      "titel": "Folkbildningsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU10.html",
+      "found_by": ["keyword:demokrativillkor", "keyword:föreningsbidrag"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KU23",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KU23",
+      "datum": "2021-04-16",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H801KU23.html",
+      "found_by": ["keyword:våldsbejakande", "committee:KU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B356",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "56",
+      "datum": "2019-12-12",
+      "titel": "Idéburen välfärd",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B356.html",
+      "found_by": ["keyword:föreningsbidrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU49",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU49",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "found_by": ["keyword:statsbidrag till trossamfund"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903269",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "269",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "found_by": ["keyword:statsbidrag till trossamfund"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90399",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "99",
+      "datum": "2022-04-19",
+      "titel": "Vårändringsbudget för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90399.html",
+      "found_by": ["keyword:statsbidrag till trossamfund"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KrU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU5",
+      "datum": "2022-04-05",
+      "titel": "Folkbildning och spelfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU5.html",
+      "found_by": ["keyword:demokrativillkor"],
+      "score": 1
+    }
+  ]
+}

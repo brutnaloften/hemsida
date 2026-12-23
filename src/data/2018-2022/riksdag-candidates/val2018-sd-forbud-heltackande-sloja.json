@@ -1,0 +1,204 @@
+{
+  "promise_id": "val2018-sd-forbud-heltackande-sloja",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:slöjförbud",
+    "keyword:burka",
+    "keyword:niqab",
+    "keyword:offentlig plats",
+    "all-keywords",
+    "committee:JuU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801KU23",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KU23",
+      "datum": "2021-04-16",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H801KU23.html",
+      "found_by": [
+        "keyword:slöjförbud",
+        "keyword:burka",
+        "keyword:niqab",
+        "keyword:offentlig plats",
+        "all-keywords"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901KU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU29",
+      "datum": "2022-06-01",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU29.html",
+      "found_by": ["keyword:slöjförbud", "keyword:burka", "keyword:niqab", "all-keywords"],
+      "score": 4
+    },
+    {
+      "dok_id": "H601KU27",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KU27",
+      "datum": "2019-06-12",
+      "titel": "Fri- och rättigheter, m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H601KU27.html",
+      "found_by": ["keyword:slöjförbud", "keyword:burka", "keyword:niqab", "all-keywords"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901UbU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU29",
+      "datum": "2022-06-08",
+      "titel": "Tydligare krav på fristående förskolor, skolor och fritidshem med konfessionell inriktning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU29.html",
+      "found_by": ["keyword:niqab", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901JuU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU22",
+      "datum": "2022-04-29",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU22.html",
+      "found_by": ["keyword:offentlig plats", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B326",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "26",
+      "datum": "2022-01-01",
+      "titel": "Använd det som fungerar",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B326.html",
+      "found_by": ["keyword:burka", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B394",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "94",
+      "datum": "2021-12-01",
+      "titel": "Ett utökat skydd mot diskriminering",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B394.html",
+      "found_by": ["keyword:niqab", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801JuU23",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU23",
+      "datum": "2021-06-07",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU23.html",
+      "found_by": ["keyword:offentlig plats", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B363",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "63",
+      "datum": "2020-11-12",
+      "titel": "Barnkonventionen och svensk rätt ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B363.html",
+      "found_by": ["keyword:niqab", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B348",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "48",
+      "datum": "2020-08-11",
+      "titel": "Skatt på engångsartiklar ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B348.html",
+      "found_by": ["keyword:burka", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701JuU25",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU25",
+      "datum": "2020-05-12",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU25.html",
+      "found_by": ["keyword:offentlig plats", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B364",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "64",
+      "datum": "2020-01-01",
+      "titel": "Nya regler för skolor med konfessionell inriktning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B364.html",
+      "found_by": ["keyword:slöjförbud", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601JuU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU10",
+      "datum": "2019-04-15",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU10.html",
+      "found_by": ["keyword:offentlig plats", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601MJU5",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU5",
+      "datum": "2019-02-18",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU5.html",
+      "found_by": ["keyword:burka", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901JuU54",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU54",
+      "datum": "2022-06-02",
+      "titel": "Åtgärder mot personer som blockerar vägar",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU54.html",
+      "found_by": ["committee:JuU"],
+      "score": 1
+    }
+  ]
+}

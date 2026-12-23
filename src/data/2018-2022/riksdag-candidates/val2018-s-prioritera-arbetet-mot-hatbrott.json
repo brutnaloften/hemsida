@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-s-prioritera-arbetet-mot-hatbrott",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:hatbrott",
+    "keyword:minoriteter",
+    "keyword:säkerhet",
+    "all-keywords",
+    "committee:JuU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901KU32",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU32",
+      "datum": "2022-03-18",
+      "titel": "Minoritetsfrågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU32.html",
+      "found_by": ["keyword:hatbrott", "keyword:minoriteter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:hatbrott", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901KU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU1",
+      "datum": "2021-11-26",
+      "titel": "Utgiftsområde 1 Rikets styrelse",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU1.html",
+      "found_by": ["keyword:minoriteter", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KrU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU6",
+      "datum": "2021-04-26",
+      "titel": "Kulturarvsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU6.html",
+      "found_by": ["keyword:minoriteter", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803105",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "105",
+      "datum": "2021-03-23",
+      "titel": "Ungdomspolitisk skrivelse",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803105.html",
+      "found_by": ["keyword:hatbrott", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU28",
+      "datum": "2022-06-08",
+      "titel": "Utvisning på grund av brott – ett skärpt regelverk",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU28.html",
+      "found_by": ["keyword:hatbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU29",
+      "datum": "2022-06-01",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU29.html",
+      "found_by": ["keyword:hatbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU24",
+      "datum": "2022-06-01",
+      "titel": "Sekretess hos två kommissioner",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU24.html",
+      "found_by": ["keyword:minoriteter"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU26",
+      "datum": "2022-05-10",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU26.html",
+      "found_by": ["committee:JuU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU22",
+      "datum": "2022-04-29",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU22.html",
+      "found_by": ["committee:JuU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903224",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "224",
+      "datum": "2022-04-07",
+      "titel": "Utvisning på grund av brott – ett skärpt regelverk",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903224.html",
+      "found_by": ["keyword:hatbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903195",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "195",
+      "datum": "2022-03-22",
+      "titel": "Skärpt straff för gravfridsbrott",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903195.html",
+      "found_by": ["keyword:hatbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903170",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "170",
+      "datum": "2022-03-22",
+      "titel": "Sveriges ordförandeskap i Organisationen för säkerhet och samarbete i Europa (OSSE) under 2021",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903170.html",
+      "found_by": ["keyword:säkerhet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903115",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "115",
+      "datum": "2022-03-11",
+      "titel": "Verksamheten i Europeiska unionen under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H903115.html",
+      "found_by": ["keyword:hatbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU33",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU33",
+      "datum": "2022-01-21",
+      "titel": "Tryck- och yttrandefrihet, massmediefrågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU33.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

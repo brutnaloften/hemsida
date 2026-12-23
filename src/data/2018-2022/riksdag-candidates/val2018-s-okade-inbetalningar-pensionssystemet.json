@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-s-okade-inbetalningar-pensionssystemet",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:pensionsavgift",
+    "keyword:allmän pension",
+    "keyword:pensionsgruppen",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903181",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "181",
+      "datum": "2022-03-22",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903181.html",
+      "found_by": ["keyword:pensionsavgift", "keyword:pensionsgruppen", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU12",
+      "datum": "2022-02-18",
+      "titel": "Pensioner",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU12.html",
+      "found_by": ["keyword:allmän pension", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903179",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "179",
+      "datum": "2022-03-22",
+      "titel": "Ett bättre premiepensionssystem",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903179.html",
+      "found_by": ["keyword:allmän pension", "keyword:pensionsgruppen"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d13",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Ålderspensionssystemet vid sidan av statens budget",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d13.html",
+      "found_by": ["keyword:allmän pension", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU16",
+      "datum": "2021-03-12",
+      "titel": "Pensioner",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU16.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B344",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "44",
+      "datum": "2019-11-04",
+      "titel": "Ett bättre premiepensionssystem",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B344.html",
+      "found_by": ["keyword:allmän pension", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU7",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU7",
+      "datum": "2019-10-11",
+      "titel": "Förbättrat grundskydd för pensionärer",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU7.html",
+      "found_by": ["keyword:pensionsgruppen", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU5",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU5",
+      "datum": "2019-10-11",
+      "titel": "En riktålder för höjda pensioner och följsamhet till ett längre liv",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU5.html",
+      "found_by": ["keyword:pensionsgruppen", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU22",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU22",
+      "datum": "2019-05-02",
+      "titel": "Pensioner",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU22.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B42",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "2",
+      "datum": "2019-02-08",
+      "titel": "Höjda åldersgränser i pensionssystemet och i andra trygghetssystem ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B42.html",
+      "found_by": ["keyword:allmän pension", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903280",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "280",
+      "datum": "2022-07-26",
+      "titel": "Förvalsalternativet inom premiepensionen",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903280.html",
+      "found_by": ["keyword:pensionsgruppen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU21",
+      "datum": "2022-06-14",
+      "titel": "Vårändringsbudget för 2022 samt extra ändringsbudget om stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU21.html",
+      "found_by": ["keyword:pensionsgruppen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU25",
+      "datum": "2022-05-23",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU25.html",
+      "found_by": ["committee:SfU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903228",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "228",
+      "datum": "2022-04-19",
+      "titel": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk ",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903228.html",
+      "found_by": ["keyword:pensionsavgift"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:pensionsavgift"],
+      "score": 1
+    }
+  ]
+}

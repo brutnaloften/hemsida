@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-c-varna-sparbyte",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:spårbyte",
+    "keyword:arbetstillstånd",
+    "keyword:asylsökande",
+    "keyword:utlänningslagen",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SfU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU22",
+      "datum": "2022-04-19",
+      "titel": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU22.html",
+      "found_by": ["keyword:spårbyte", "keyword:arbetstillstånd", "all-keywords", "committee:SfU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H903134",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "134",
+      "datum": "2022-02-24",
+      "titel": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903134.html",
+      "found_by": [
+        "keyword:spårbyte",
+        "keyword:arbetstillstånd",
+        "keyword:utlänningslagen",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SfU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU18",
+      "datum": "2021-04-09",
+      "titel": "Arbetskraftsinvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU18.html",
+      "found_by": ["keyword:spårbyte", "keyword:arbetstillstånd", "all-keywords", "committee:SfU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SfU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU15",
+      "datum": "2021-03-12",
+      "titel": "Uppenbart ogrundade ansökningar och fastställande av säkra ursprungsländer",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU15.html",
+      "found_by": [
+        "keyword:asylsökande",
+        "keyword:utlänningslagen",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SfU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU22",
+      "datum": "2020-04-23",
+      "titel": "Arbetskraftsinvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU22.html",
+      "found_by": ["keyword:spårbyte", "keyword:arbetstillstånd", "all-keywords", "committee:SfU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": ["keyword:asylsökande", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903131",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "131",
+      "datum": "2022-03-01",
+      "titel": "Nytt regelverk för kvalificerade säkerhetsärenden",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903131.html",
+      "found_by": ["keyword:arbetstillstånd", "keyword:utlänningslagen"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B171",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "71",
+      "datum": "2021-09-16",
+      "titel": "Ett ordnat initialt mottagande av asylsökande",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9B171.html",
+      "found_by": ["keyword:asylsökande", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU28",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU28",
+      "datum": "2021-06-21",
+      "titel": "Ändrade regler i utlänningslagen",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "found_by": ["keyword:utlänningslagen", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803191",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "191",
+      "datum": "2021-04-29",
+      "titel": "Ändrade regler i utlänningslagen",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803191.html",
+      "found_by": ["keyword:utlänningslagen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU20",
+      "datum": "2021-04-09",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU20.html",
+      "found_by": ["keyword:asylsökande", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703191",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "191",
+      "datum": "2020-06-30",
+      "titel": "Riksrevisionens rapport om återvändandeverksamheten",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703191.html",
+      "found_by": ["keyword:spårbyte", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU20",
+      "datum": "2020-04-24",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU20.html",
+      "found_by": ["keyword:asylsökande", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70310",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "10",
+      "datum": "2019-09-24",
+      "titel": "Ett socialt hållbart eget boende för asylsökande",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70310.html",
+      "found_by": ["keyword:asylsökande", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU16",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU16",
+      "datum": "2019-04-03",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU16.html",
+      "found_by": ["keyword:spårbyte", "committee:SfU"],
+      "score": 2
+    }
+  ]
+}

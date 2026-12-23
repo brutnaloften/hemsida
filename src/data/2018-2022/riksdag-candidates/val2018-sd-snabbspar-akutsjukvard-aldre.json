@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-snabbspar-akutsjukvard-aldre",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:akutsjukvård",
+    "keyword:äldre",
+    "keyword:snabbspår",
+    "keyword:geriatrik",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["keyword:akutsjukvård", "keyword:geriatrik", "all-keywords", "committee:SoU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SoU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU1",
+      "datum": "2021-12-09",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU1.html",
+      "found_by": ["keyword:akutsjukvård", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H703164",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "164",
+      "datum": "2020-05-28",
+      "titel": "Inriktningen för en nära och tillgänglig vård - en primärvårdsreform",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703164.html",
+      "found_by": ["keyword:akutsjukvård", "keyword:geriatrik", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": ["keyword:geriatrik", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU19",
+      "datum": "2022-06-09",
+      "titel": "Högskolan",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU19.html",
+      "found_by": ["keyword:geriatrik", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB36",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "6",
+      "datum": "2022-02-23",
+      "titel": "Hälso- och sjukvårdens beredskap - struktur för ökad förmåga ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB36.html",
+      "found_by": ["keyword:akutsjukvård", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B352",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "52",
+      "datum": "2022-01-01",
+      "titel": "Vilja välja vård och omsorg - En hållbar kompetensförsörjning inom vård och omsorg om äldre",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B352.html",
+      "found_by": ["keyword:geriatrik", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B371",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "71",
+      "datum": "2022-01-01",
+      "titel": "Riksintressen i hälso- och sjukvården - stärkt statlig styrning för hållbar vårdinfrastruktur ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B371.html",
+      "found_by": ["keyword:geriatrik", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90372",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "72",
+      "datum": "2021-12-14",
+      "titel": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90372.html",
+      "found_by": ["keyword:geriatrik", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU29",
+      "datum": "2022-06-13",
+      "titel": "Sjukersättning till äldre i förvärvsarbetande ålder",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU29.html",
+      "found_by": ["keyword:äldre"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": ["keyword:snabbspår"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903220",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "220",
+      "datum": "2022-04-12",
+      "titel": "Sjukersättning till äldre i förvärvsarbetande ålder",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903220.html",
+      "found_by": ["keyword:äldre"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU22",
+      "datum": "2022-04-01",
+      "titel": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU22.html",
+      "found_by": ["keyword:geriatrik"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU9",
+      "datum": "2022-03-24",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU9.html",
+      "found_by": ["keyword:snabbspår"],
+      "score": 1
+    }
+  ]
+}

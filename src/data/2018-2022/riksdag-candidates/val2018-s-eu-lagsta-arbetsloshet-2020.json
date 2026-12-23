@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-s-eu-lagsta-arbetsloshet-2020",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:arbetslöshet",
+    "keyword:sysselsättning",
+    "keyword:arbetslöshetsmål",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801KU32",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KU32",
+      "datum": "2021-06-09",
+      "titel": "Undantag från sekretess för vissa beslut som rör stöd vid korttidsarbete",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H801KU32.html",
+      "found_by": ["keyword:arbetslöshet", "keyword:sysselsättning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU24",
+      "datum": "2022-05-06",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU24.html",
+      "found_by": ["keyword:arbetslöshet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90348",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "48",
+      "datum": "2021-11-02",
+      "titel": "Kompletterande bestämmelser till EU:s förordningar inom sammanhållningspolitiken",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90348.html",
+      "found_by": ["keyword:sysselsättning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801TU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU15",
+      "datum": "2021-06-08",
+      "titel": "Järnvägsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU15.html",
+      "found_by": ["keyword:sysselsättning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801SfU27",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU27",
+      "datum": "2021-05-31",
+      "titel": "Kompletterande regler för uppehållstillstånd vid gymnasiestudier",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU27.html",
+      "found_by": ["keyword:arbetslöshet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801AU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU14",
+      "datum": "2021-04-30",
+      "titel": "Undantag för deltidsbrandmän vid beräkning av arbetslöshetsersättning",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU14.html",
+      "found_by": ["keyword:arbetslöshet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801NU28",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU28",
+      "datum": "2021-04-16",
+      "titel": "Kommissionens meddelande om en översyn av handelspolitiken",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU28.html",
+      "found_by": ["keyword:sysselsättning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801AU7",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU7",
+      "datum": "2021-01-21",
+      "titel": "Riksrevisionens rapport om Arbetsförmedlingens tjänst Stöd och matchning",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU7.html",
+      "found_by": ["keyword:arbetslöshet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801FöU3",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FöU3",
+      "datum": "2020-10-16",
+      "titel": "En effektivare kommunal räddningstjänst",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H801FöU3.html",
+      "found_by": ["keyword:arbetslöshet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801SkU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU2",
+      "datum": "2020-10-15",
+      "titel": "Riksrevisionens rapport om RUT-avdraget",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU2.html",
+      "found_by": ["keyword:sysselsättning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H701FiU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU20",
+      "datum": "2020-06-11",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU20.html",
+      "found_by": ["keyword:arbetslöshet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H701KU19",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "KU19",
+      "datum": "2020-06-04",
+      "titel": "Indelning i utgiftsområden",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H701KU19.html",
+      "found_by": ["keyword:arbetslöshet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H701UbU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UbU22",
+      "datum": "2020-05-28",
+      "titel": "Komvux för stärkt kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H701UbU22.html",
+      "found_by": ["keyword:arbetslöshet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H701TU10",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "TU10",
+      "datum": "2020-04-16",
+      "titel": "Genomförande av ändringar i yrkesförardirektivet",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H701TU10.html",
+      "found_by": ["keyword:sysselsättning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H701FiU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU1",
+      "datum": "2019-11-22",
+      "titel": "Statens budget 2020 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU1.html",
+      "found_by": ["keyword:sysselsättning"],
+      "score": 1
+    }
+  ]
+}

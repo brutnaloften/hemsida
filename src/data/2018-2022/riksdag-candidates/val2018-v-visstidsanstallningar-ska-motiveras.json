@@ -1,0 +1,204 @@
+{
+  "promise_id": "val2018-v-visstidsanstallningar-ska-motiveras",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:visstidsanställningar",
+    "keyword:objektiva skäl",
+    "keyword:LAS",
+    "keyword:anställningsskydd",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU12",
+      "datum": "2022-06-07",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "found_by": [
+        "keyword:visstidsanställningar",
+        "keyword:LAS",
+        "keyword:anställningsskydd",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H903151",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "151",
+      "datum": "2022-03-16",
+      "titel": "Genomförande av arbetsvillkorsdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903151.html",
+      "found_by": ["keyword:visstidsanställningar", "keyword:anställningsskydd", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601AU9",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU9",
+      "datum": "2019-05-03",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU9.html",
+      "found_by": ["keyword:anställningsskydd", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903215",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "215",
+      "datum": "2022-04-05",
+      "titel": "En ny lag om företagsrekonstruktion",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903215.html",
+      "found_by": ["keyword:LAS", "keyword:anställningsskydd"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:visstidsanställningar", "keyword:anställningsskydd"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903181",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "181",
+      "datum": "2022-03-22",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903181.html",
+      "found_by": ["keyword:LAS", "keyword:anställningsskydd"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU7",
+      "datum": "2022-02-17",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU7.html",
+      "found_by": ["keyword:visstidsanställningar", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU8",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU8",
+      "datum": "2021-03-26",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU8.html",
+      "found_by": ["keyword:visstidsanställningar", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B414",
+      "doktyp": "ds",
+      "rm": "2020",
+      "beteckning": "14",
+      "datum": "2020-06-08",
+      "titel": "Genomförande av arbetsvillkorsdirektivet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B414.html",
+      "found_by": ["keyword:objektiva skäl", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU8",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU8",
+      "datum": "2020-03-18",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU8.html",
+      "found_by": ["keyword:visstidsanställningar", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B44",
+      "doktyp": "ds",
+      "rm": "2020",
+      "beteckning": "4",
+      "datum": "2020-02-17",
+      "titel": "Klimatdeklaration för byggnader",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B44.html",
+      "found_by": ["keyword:objektiva skäl", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B35",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "5",
+      "datum": "2019-02-01",
+      "titel": "Tid för trygghet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B35.html",
+      "found_by": ["keyword:objektiva skäl", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903286",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "286",
+      "datum": "2022-09-13",
+      "titel": "Bolags rörlighet över gränserna inom EU",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903286.html",
+      "found_by": ["keyword:LAS"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU19",
+      "datum": "2022-06-09",
+      "titel": "Högskolan",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU19.html",
+      "found_by": ["keyword:visstidsanställningar"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903245",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "245",
+      "datum": "2022-05-31",
+      "titel": "Höjd skatt på alkohol och tobak",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903245.html",
+      "found_by": ["keyword:LAS"],
+      "score": 1
+    }
+  ]
+}

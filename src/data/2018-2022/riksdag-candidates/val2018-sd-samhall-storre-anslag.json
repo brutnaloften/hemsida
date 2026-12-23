@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-samhall-storre-anslag",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:Samhall",
+    "keyword:funktionsnedsättning",
+    "keyword:skyddat arbete",
+    "keyword:anslag",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU2",
+      "datum": "2021-12-14",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU2.html",
+      "found_by": ["keyword:Samhall", "keyword:anslag", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901AU4",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU4",
+      "datum": "2021-09-23",
+      "titel": "Samhall",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU4.html",
+      "found_by": ["keyword:Samhall", "keyword:skyddat arbete", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601AU2",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU2",
+      "datum": "2018-12-17",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU2.html",
+      "found_by": ["keyword:Samhall", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:Samhall", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:Samhall", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB311",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "11",
+      "datum": "2022-03-15",
+      "titel": "Handlingsplan för en långsiktig utveckling av tolktjänsten för döva, hörselskadade och personer med dövblindhet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB311.html",
+      "found_by": ["keyword:skyddat arbete", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU6",
+      "datum": "2021-12-09",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU6.html",
+      "found_by": ["all-keywords", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d16",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d16.html",
+      "found_by": ["keyword:skyddat arbete", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU2",
+      "datum": "2020-12-10",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU2.html",
+      "found_by": ["keyword:Samhall", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU4",
+      "datum": "2019-12-12",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU4.html",
+      "found_by": ["keyword:Samhall", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU2",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU2",
+      "datum": "2019-12-12",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU2.html",
+      "found_by": ["keyword:Samhall", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:Samhall"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903241",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "241",
+      "datum": "2022-06-21",
+      "titel": "Riksrevisionens rapport om den årliga omräkningen av myndigheternas anslag",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903241.html",
+      "found_by": ["keyword:anslag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU27",
+      "datum": "2022-06-15",
+      "titel": "Elevhälsa och stärkt utbildning för elever med intellektuell funktionsnedsättning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU27.html",
+      "found_by": ["keyword:funktionsnedsättning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU34",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU34",
+      "datum": "2022-06-13",
+      "titel": "Stärkt rätt till personlig assistans – grundläggande behov för personer som har en psykisk funktionsnedsättning och ökad rättssäkerhet för barn",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU34.html",
+      "found_by": ["keyword:funktionsnedsättning"],
+      "score": 1
+    }
+  ]
+}

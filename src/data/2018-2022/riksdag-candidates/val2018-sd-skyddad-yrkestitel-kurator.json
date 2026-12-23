@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-skyddad-yrkestitel-kurator",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kurator",
+    "keyword:skyddad yrkestitel",
+    "keyword:legitimation",
+    "keyword:elevhälsa",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903162",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "162",
+      "datum": "2022-03-22",
+      "titel": "Elevhälsa och stärkt utbildning för elever med intellektuell funktionsnedsättning",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903162.html",
+      "found_by": ["keyword:kurator", "keyword:legitimation", "keyword:elevhälsa"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903156",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "156",
+      "datum": "2022-03-22",
+      "titel": "Resursskolor och tilläggsbelopp för särskilt stöd",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903156.html",
+      "found_by": ["keyword:kurator", "keyword:elevhälsa"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B352",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "52",
+      "datum": "2022-01-01",
+      "titel": "Vilja välja vård och omsorg - En hållbar kompetensförsörjning inom vård och omsorg om äldre",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B352.html",
+      "found_by": ["keyword:skyddad yrkestitel", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d10",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d10.html",
+      "found_by": ["keyword:skyddad yrkestitel", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU30",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU30",
+      "datum": "2021-06-08",
+      "titel": "Stärkt kompetens i vård och omsorg – reglering av undersköterskeyrket",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU30.html",
+      "found_by": ["keyword:skyddad yrkestitel", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU17",
+      "datum": "2021-06-03",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU17.html",
+      "found_by": ["keyword:legitimation", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "ZZB36",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "6",
+      "datum": "2021-01-28",
+      "titel": "God och nära vård - Rätt stöd till psykisk hälsa ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/ZZB36.html",
+      "found_by": ["keyword:kurator", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU12",
+      "datum": "2020-05-29",
+      "titel": "Kompetensförsörjning och prioriteringar inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU12.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B320",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "20",
+      "datum": "2019-04-29",
+      "titel": "Stärkt kompetens i vård och omsorg",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B320.html",
+      "found_by": ["keyword:skyddad yrkestitel", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU27",
+      "datum": "2022-06-15",
+      "titel": "Elevhälsa och stärkt utbildning för elever med intellektuell funktionsnedsättning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU27.html",
+      "found_by": ["keyword:elevhälsa"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB322",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "22",
+      "datum": "2022-05-20",
+      "titel": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "found_by": ["keyword:kurator"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903244",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "244",
+      "datum": "2022-05-05",
+      "titel": "Stärkt rätt till personlig assistans vid behov av egenvård",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903244.html",
+      "found_by": ["keyword:legitimation"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU24",
+      "datum": "2022-04-25",
+      "titel": "En fast omsorgskontakt i hemtjänsten",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU24.html",
+      "found_by": ["keyword:skyddad yrkestitel"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU14",
+      "datum": "2022-04-11",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    }
+  ]
+}

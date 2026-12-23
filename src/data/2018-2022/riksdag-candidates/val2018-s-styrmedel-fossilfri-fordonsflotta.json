@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-s-styrmedel-fossilfri-fordonsflotta",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:elbilar",
+    "keyword:biobränslen",
+    "keyword:reduktionsplikt",
+    "keyword:bonus-malus",
+    "all-keywords",
+    "committee:MJU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H803180",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "180",
+      "datum": "2021-04-20",
+      "titel": "Reduktionsplikt för bensin och diesel – kontrollstation 2019",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803180.html",
+      "found_by": [
+        "keyword:elbilar",
+        "keyword:biobränslen",
+        "keyword:reduktionsplikt",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901MJU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU20",
+      "datum": "2022-03-24",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU20.html",
+      "found_by": ["keyword:bonus-malus", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801MJU23",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU23",
+      "datum": "2021-06-11",
+      "titel": "Reduktionsplikt för bensin och diesel – kontrollstation 2019",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU23.html",
+      "found_by": ["keyword:reduktionsplikt", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H80368",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "68",
+      "datum": "2020-12-17",
+      "titel": "Förstärkt och förenklad miljöstyrning i bonus-malus-systemet",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80368.html",
+      "found_by": ["keyword:elbilar", "keyword:bonus-malus", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SkU15",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU15",
+      "datum": "2019-11-28",
+      "titel": "Sänkt skatt på drivmedel",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU15.html",
+      "found_by": ["keyword:biobränslen", "keyword:reduktionsplikt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901MJU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU31",
+      "datum": "2022-06-20",
+      "titel": "Pausad höjning av reduktionsplikten för bensin och diesel 2023",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU31.html",
+      "found_by": ["keyword:reduktionsplikt", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU20",
+      "datum": "2022-04-07",
+      "titel": "Skärpt miljöstyrning i bonus malus-systemet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU20.html",
+      "found_by": ["keyword:bonus-malus", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU15",
+      "datum": "2022-04-07",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU15.html",
+      "found_by": ["keyword:bonus-malus", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": ["keyword:biobränslen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903173",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "173",
+      "datum": "2022-03-22",
+      "titel": "Ändrad nedsättning av förmånsvärdet för miljöanpassade bilar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903173.html",
+      "found_by": ["keyword:elbilar", "keyword:bonus-malus"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903187",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "187",
+      "datum": "2022-03-17",
+      "titel": "Genomförande av ändringar i direktivet om miljökrav vid upphandling av bilar och vissa kollektivtrafiktjänster",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903187.html",
+      "found_by": ["keyword:elbilar", "keyword:biobränslen"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90391",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "91",
+      "datum": "2022-02-01",
+      "titel": "Skärpt miljöstyrning i bonus-malus-systemet",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90391.html",
+      "found_by": ["keyword:bonus-malus", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU16",
+      "datum": "2021-02-11",
+      "titel": "Förstärkt och förenklad miljöstyrning i bonus–malus-systemet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU16.html",
+      "found_by": ["keyword:bonus-malus", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703170",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "170",
+      "datum": "2020-06-02",
+      "titel": "Riksrevisionens rapport om statliga åtgärder för fler miljöbilar",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703170.html",
+      "found_by": ["keyword:elbilar", "keyword:bonus-malus"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901NU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU24",
+      "datum": "2022-05-12",
+      "titel": "Kommissionens meddelande om gemensamma europeiska åtgärder för säkrare och mer hållbar energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU24.html",
+      "found_by": ["keyword:biobränslen"],
+      "score": 1
+    }
+  ]
+}

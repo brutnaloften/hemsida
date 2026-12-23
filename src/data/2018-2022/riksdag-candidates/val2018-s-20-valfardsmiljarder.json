@@ -1,0 +1,202 @@
+{
+  "promise_id": "val2018-s-20-valfardsmiljarder",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:välfärdsmiljarder",
+    "keyword:generella statsbidrag",
+    "keyword:kommuner",
+    "all-keywords",
+    "committee:FiU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701FiU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU1",
+      "datum": "2019-11-22",
+      "titel": "Statens budget 2020 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU1.html",
+      "found_by": [
+        "keyword:välfärdsmiljarder",
+        "keyword:generella statsbidrag",
+        "all-keywords",
+        "committee:FiU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901FiU3",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU3",
+      "datum": "2021-12-10",
+      "titel": "Utgiftsområde 25 Allmänna bidrag till kommuner",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU3.html",
+      "found_by": ["keyword:generella statsbidrag", "keyword:kommuner", "committee:FiU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701FiU49",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU49",
+      "datum": "2020-02-13",
+      "titel": "Ändringar i statens budget för 2020 - Stöd till kommunsektorn för att stärka välfärden",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU49.html",
+      "found_by": ["keyword:välfärdsmiljarder", "all-keywords", "committee:FiU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601FiU3",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU3",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 25 Allmänna bidrag till kommuner",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU3.html",
+      "found_by": ["keyword:välfärdsmiljarder", "all-keywords", "committee:FiU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601FiU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU1",
+      "datum": "2018-09-24",
+      "titel": "Statens budget 2019 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU1.html",
+      "found_by": ["keyword:välfärdsmiljarder", "all-keywords", "committee:FiU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU19",
+      "datum": "2022-04-22",
+      "titel": "Socialtjänstens arbete m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU19.html",
+      "found_by": ["keyword:välfärdsmiljarder", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU26",
+      "datum": "2022-03-22",
+      "titel": "Kommunala frågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU26.html",
+      "found_by": ["keyword:generella statsbidrag", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU17",
+      "datum": "2021-05-03",
+      "titel": "Riksrevisionens rapport om riktade statsbidrag för socioekonomiskt utsatta områden",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU17.html",
+      "found_by": ["keyword:generella statsbidrag", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU26",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU26",
+      "datum": "2021-03-11",
+      "titel": "Kommunala frågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU26.html",
+      "found_by": ["keyword:generella statsbidrag", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU12",
+      "datum": "2020-05-29",
+      "titel": "Kompetensförsörjning och prioriteringar inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU12.html",
+      "found_by": ["keyword:välfärdsmiljarder", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FiU26",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU26",
+      "datum": "2020-03-04",
+      "titel": "Kommunala frågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU26.html",
+      "found_by": ["keyword:generella statsbidrag", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701NU2",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU2",
+      "datum": "2019-12-05",
+      "titel": "Utgiftsområde 19 Regional tillväxt",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU2.html",
+      "found_by": ["keyword:välfärdsmiljarder", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU20",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU20",
+      "datum": "2019-05-02",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU20.html",
+      "found_by": ["keyword:välfärdsmiljarder", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU31",
+      "datum": "2022-06-16",
+      "titel": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU31.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU28",
+      "datum": "2022-06-13",
+      "titel": "Tidigt kommunalt ställningstagande till vindkraft",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU28.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    }
+  ]
+}

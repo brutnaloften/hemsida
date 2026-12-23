@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-l-foraldralediga-ska-lara-sig-svenska",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:föräldralediga",
+    "keyword:sfi",
+    "keyword:föräldrapenning",
+    "keyword:nyanlända kvinnor",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU9",
+      "datum": "2022-03-24",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU9.html",
+      "found_by": [
+        "keyword:föräldralediga",
+        "keyword:nyanlända kvinnor",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "HAB34",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "4",
+      "datum": "2022-02-08",
+      "titel": "Minska gapet - Åtgärder för jämställda livsinkomster",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB34.html",
+      "found_by": ["keyword:nyanlända kvinnor", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU9",
+      "datum": "2021-03-25",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU9.html",
+      "found_by": ["keyword:nyanlända kvinnor", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80355",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "55",
+      "datum": "2020-12-08",
+      "titel": "Språkplikt - deltagande i vuxenutbildning i svenska för invandrare (sfi) för rätt till försörjningsstöd",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80355.html",
+      "found_by": ["keyword:föräldralediga", "keyword:sfi"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B366",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "66",
+      "datum": "2020-12-02",
+      "titel": "Samverkande krafter - för stärkt kvalitet och likvärdighet inom komvux för elever med svenska som andraspråk ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B366.html",
+      "found_by": ["keyword:nyanlända kvinnor", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346d2",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346d2.html",
+      "found_by": ["keyword:nyanlända kvinnor", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU1",
+      "datum": "2019-12-06",
+      "titel": "Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU1.html",
+      "found_by": ["keyword:nyanlända kvinnor", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU14",
+      "datum": "2019-06-14",
+      "titel": "Riksrevisionens rapport om jämställdhetsintegrering av integrationspolitiken",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU14.html",
+      "found_by": ["keyword:nyanlända kvinnor", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60397",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "97",
+      "datum": "2019-04-10",
+      "titel": "Riksrevisionens rapport om jämställdhetsintegrering av integrationspolitiken",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60397.html",
+      "found_by": ["keyword:nyanlända kvinnor", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU11",
+      "datum": "2018-11-16",
+      "titel": "Föräldrapenning för fler familjekonstellationer och reserverad grundnivå",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU11.html",
+      "found_by": ["keyword:föräldralediga", "keyword:föräldrapenning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU6",
+      "datum": "2018-10-19",
+      "titel": "Riksrevisionens rapport om fastställande av föräldrapenning för egenföretagare",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU6.html",
+      "found_by": ["keyword:föräldralediga", "keyword:föräldrapenning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU14",
+      "datum": "2022-06-14",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU14.html",
+      "found_by": ["keyword:föräldrapenning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB142",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "42",
+      "datum": "2022-05-25",
+      "titel": "Förbättrad arbetsmarknadsetablering för utrikes födda kvinnor",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB142.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU18",
+      "datum": "2022-04-29",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU18.html",
+      "found_by": ["keyword:föräldrapenning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB317",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "17",
+      "datum": "2022-04-01",
+      "titel": "En modell för att mäta och belöna progression inom sfi ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB317.html",
+      "found_by": ["keyword:sfi"],
+      "score": 1
+    }
+  ]
+}

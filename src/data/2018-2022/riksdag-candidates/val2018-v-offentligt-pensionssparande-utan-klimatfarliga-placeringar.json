@@ -1,0 +1,210 @@
+{
+  "promise_id": "val2018-v-offentligt-pensionssparande-utan-klimatfarliga-placeringar",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:premiepensionen",
+    "keyword:AP-fonderna",
+    "keyword:fossila investeringar",
+    "keyword:klimatfarliga placeringar",
+    "keyword:pensionssparande",
+    "all-keywords",
+    "committee:FiU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H803130",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "130",
+      "datum": "2021-05-27",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803130.html",
+      "found_by": [
+        "keyword:premiepensionen",
+        "keyword:AP-fonderna",
+        "keyword:fossila investeringar",
+        "keyword:pensionssparande",
+        "all-keywords"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H903130",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "130",
+      "datum": "2022-05-31",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903130.html",
+      "found_by": [
+        "keyword:premiepensionen",
+        "keyword:AP-fonderna",
+        "keyword:pensionssparande",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H903280",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "280",
+      "datum": "2022-07-26",
+      "titel": "Förvalsalternativet inom premiepensionen",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903280.html",
+      "found_by": ["keyword:premiepensionen", "keyword:pensionssparande", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903179",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "179",
+      "datum": "2022-03-22",
+      "titel": "Ett bättre premiepensionssystem",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903179.html",
+      "found_by": ["keyword:premiepensionen", "keyword:pensionssparande", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90354",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "54",
+      "datum": "2021-11-09",
+      "titel": "Riksrevisionens rapport om AP-fondernas hållbarhetsarbete",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90354.html",
+      "found_by": ["keyword:AP-fonderna", "keyword:fossila investeringar", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801FiU19",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU19",
+      "datum": "2021-02-04",
+      "titel": "Nya bestämmelser om hållbarhetsrelaterade upplysningar för vissa aktörer på finansmarknadsområdet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU19.html",
+      "found_by": ["keyword:fossila investeringar", "all-keywords", "committee:FiU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701FiU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU22",
+      "datum": "2020-03-12",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU22.html",
+      "found_by": ["keyword:fossila investeringar", "all-keywords", "committee:FiU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901FiU43",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU43",
+      "datum": "2022-05-19",
+      "titel": "Riksrevisionens rapport om AP-fondernas hållbarhetsarbete",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU43.html",
+      "found_by": ["keyword:AP-fonderna", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU6",
+      "datum": "2021-11-18",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2020",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU6.html",
+      "found_by": ["keyword:AP-fonderna", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU6",
+      "datum": "2020-11-12",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2019",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU6.html",
+      "found_by": ["keyword:AP-fonderna", "keyword:fossila investeringar"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FiU6",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU6",
+      "datum": "2019-11-22",
+      "titel": "AP-fondernas verksamhet t.o.m. 2018",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU6.html",
+      "found_by": ["keyword:fossila investeringar", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU24",
+      "datum": "2022-05-20",
+      "titel": "Ett bättre premiepensionssystem",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU24.html",
+      "found_by": ["keyword:pensionssparande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU33",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU33",
+      "datum": "2022-05-19",
+      "titel": "Ett nytt mål för Sjätte AP-fondens placeringsverksamhet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU33.html",
+      "found_by": ["keyword:AP-fonderna"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU36",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU36",
+      "datum": "2022-05-12",
+      "titel": "En utvidgad rätt till återköp och flytt av fond- och depåförsäkringar",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU36.html",
+      "found_by": ["keyword:pensionssparande"],
+      "score": 1
+    }
+  ]
+}

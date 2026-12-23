@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-mp-golvpris-utslappshandel",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:utsläppshandel",
+    "keyword:EU ETS",
+    "keyword:golvpris",
+    "keyword:koldioxidpris",
+    "all-keywords",
+    "committee:MJU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H9B348",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "48",
+      "datum": "2021-06-01",
+      "titel": "I en värld som ställer om - Sverige utan fossila drivmedel 2040 ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B348.html",
+      "found_by": [
+        "keyword:utsläppshandel",
+        "keyword:EU ETS",
+        "keyword:golvpris",
+        "keyword:koldioxidpris",
+        "all-keywords"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901MJU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU20",
+      "datum": "2022-03-24",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU20.html",
+      "found_by": ["keyword:utsläppshandel", "keyword:EU ETS", "all-keywords", "committee:MJU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H8B34",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "4",
+      "datum": "2020-01-29",
+      "titel": "Vägen till en klimatpositiv framtid ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B34.html",
+      "found_by": [
+        "keyword:utsläppshandel",
+        "keyword:golvpris",
+        "keyword:koldioxidpris",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901MJU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU1.html",
+      "found_by": ["keyword:koldioxidpris", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801MJU4",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU4",
+      "datum": "2020-11-19",
+      "titel": "Nytt regelverk för handel med utsläppsrätter",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU4.html",
+      "found_by": ["keyword:golvpris", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601MJU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU4",
+      "datum": "2019-02-07",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU4.html",
+      "found_by": ["keyword:EU ETS", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031d22",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d22.html",
+      "found_by": ["keyword:utsläppshandel", "keyword:EU ETS"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B321",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "21",
+      "datum": "2021-03-31",
+      "titel": "En klimatanpassad miljöbalk för samtiden och framtiden ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B321.html",
+      "found_by": ["keyword:EU ETS", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80327",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "27",
+      "datum": "2020-10-06",
+      "titel": "Nytt regelverk för handel med utsläppsrätter",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80327.html",
+      "found_by": ["keyword:utsläppshandel", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU16",
+      "datum": "2020-06-03",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "found_by": ["keyword:EU ETS", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B363",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "63",
+      "datum": "2019-12-19",
+      "titel": "Mer biogas! För ett hållbart Sverige",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B363.html",
+      "found_by": ["keyword:EU ETS", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU1",
+      "datum": "2019-12-16",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU1.html",
+      "found_by": ["keyword:utsläppshandel", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901MJU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU23",
+      "datum": "2022-04-29",
+      "titel": "Vattenvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU23.html",
+      "found_by": ["keyword:utsläppshandel"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B348d2",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "48",
+      "datum": "2021-06-01",
+      "titel": "I en värld som ställer om - Sverige utan fossila drivmedel 2040, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B348d2.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H803130",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "130",
+      "datum": "2021-05-27",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803130.html",
+      "found_by": ["keyword:koldioxidpris"],
+      "score": 1
+    }
+  ]
+}

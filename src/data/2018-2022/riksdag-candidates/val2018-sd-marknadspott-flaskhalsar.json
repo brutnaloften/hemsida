@@ -1,0 +1,204 @@
+{
+  "promise_id": "val2018-sd-marknadspott-flaskhalsar",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:marknadspott",
+    "keyword:flaskhalsar",
+    "keyword:infrastruktur",
+    "keyword:näringsliv",
+    "all-keywords",
+    "committee:TU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801TU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU16",
+      "datum": "2021-06-16",
+      "titel": "Framtidens infrastruktur",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU16.html",
+      "found_by": [
+        "keyword:marknadspott",
+        "keyword:flaskhalsar",
+        "keyword:infrastruktur",
+        "all-keywords",
+        "committee:TU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901TU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU16",
+      "datum": "2022-06-02",
+      "titel": "Infrastrukturfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU16.html",
+      "found_by": ["keyword:marknadspott", "keyword:flaskhalsar", "all-keywords", "committee:TU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901TU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU7",
+      "datum": "2022-02-04",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU7.html",
+      "found_by": ["keyword:flaskhalsar", "keyword:infrastruktur", "all-keywords", "committee:TU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H601TU5",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "TU5",
+      "datum": "2019-03-29",
+      "titel": "Infrastrukturfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H601TU5.html",
+      "found_by": ["keyword:marknadspott", "keyword:infrastruktur", "all-keywords", "committee:TU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H803151",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "151",
+      "datum": "2021-04-16",
+      "titel": "Framtidens infrastruktur – hållbara investeringar i hela Sverige",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803151.html",
+      "found_by": ["keyword:flaskhalsar", "keyword:infrastruktur", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701TU7",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "TU7",
+      "datum": "2020-03-13",
+      "titel": "Infrastrukturfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H701TU7.html",
+      "found_by": ["keyword:marknadspott", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701TU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "TU1",
+      "datum": "2019-12-06",
+      "titel": "Utgiftsområde 22 Kommunikationer",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H701TU1.html",
+      "found_by": ["keyword:marknadspott", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601TU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "TU1",
+      "datum": "2018-12-14",
+      "titel": "Utgiftsområde 22 Kommunikationer",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H601TU1.html",
+      "found_by": ["keyword:marknadspott", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901NU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU1",
+      "datum": "2021-12-09",
+      "titel": "Utgiftsområde 24 Näringsliv",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU1.html",
+      "found_by": ["keyword:näringsliv", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901NU3",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU3",
+      "datum": "2021-12-03",
+      "titel": "Utgiftsområde 21 Energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU3.html",
+      "found_by": ["keyword:infrastruktur", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801TU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU1",
+      "datum": "2020-12-07",
+      "titel": "Utgiftsområde 22 Kommunikationer",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU1.html",
+      "found_by": ["keyword:marknadspott", "committee:TU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU24",
+      "datum": "2022-06-10",
+      "titel": "Utvärdering av penningpolitiken perioden 2019–2021 samt den senaste externa utvärderingen av penningpolitiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU24.html",
+      "found_by": ["keyword:flaskhalsar"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["keyword:näringsliv"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU29",
+      "datum": "2022-06-08",
+      "titel": "Straffbestämmelser till EU:s förordning om fartygsåtervinning och övergripande miljöfrågor",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU29.html",
+      "found_by": ["keyword:infrastruktur"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU21",
+      "datum": "2022-05-13",
+      "titel": "Genomförande av elmarknadsdirektivet när det gäller nätverksamhet",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU21.html",
+      "found_by": ["keyword:flaskhalsar"],
+      "score": 1
+    }
+  ]
+}

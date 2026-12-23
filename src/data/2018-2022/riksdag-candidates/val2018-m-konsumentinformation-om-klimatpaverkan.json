@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-m-konsumentinformation-om-klimatpaverkan",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:konsumentinformation",
+    "keyword:livscykel",
+    "keyword:miljömärkning",
+    "keyword:nybilsförsäljning",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": ["keyword:nybilsförsäljning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901TU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU7",
+      "datum": "2022-02-04",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU7.html",
+      "found_by": ["keyword:nybilsförsäljning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801TU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU9",
+      "datum": "2021-04-14",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU9.html",
+      "found_by": ["keyword:nybilsförsäljning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601MJU5",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU5",
+      "datum": "2019-02-18",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU5.html",
+      "found_by": ["keyword:konsumentinformation", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:miljömärkning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU19",
+      "datum": "2022-06-14",
+      "titel": "Trafiksäkerhet",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU19.html",
+      "found_by": ["keyword:konsumentinformation"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB321",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "21",
+      "datum": "2022-05-18",
+      "titel": "Rätt för klimatet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB321.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:miljömärkning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903200",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "200",
+      "datum": "2022-03-31",
+      "titel": "Hårdare regler för nya nikotinprodukter",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903200.html",
+      "found_by": ["keyword:livscykel"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903203",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "203",
+      "datum": "2022-03-30",
+      "titel": "Utvecklingen på it-området när det gäller integritet och ny teknik",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903203.html",
+      "found_by": ["keyword:livscykel"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903167",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "167",
+      "datum": "2022-03-22",
+      "titel": "Straffbestämmelser till EU:s förordning om fartygsåtervinning",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903167.html",
+      "found_by": ["keyword:livscykel"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903147",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "147",
+      "datum": "2022-03-15",
+      "titel": "Ursprungsgarantier – genomförande av det omarbetade förnybartdirektivet ",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903147.html",
+      "found_by": ["keyword:miljömärkning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU15",
+      "datum": "2022-02-21",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU15.html",
+      "found_by": ["keyword:livscykel"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU10",
+      "datum": "2022-02-08",
+      "titel": "Alkohol-, narkotika-, dopnings-, tobaks- och spelfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU10.html",
+      "found_by": ["keyword:konsumentinformation"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90385",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "85",
+      "datum": "2022-01-18",
+      "titel": "En ny konsumentköplag",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90385.html",
+      "found_by": ["keyword:konsumentinformation"],
+      "score": 1
+    }
+  ]
+}

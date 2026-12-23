@@ -1,0 +1,220 @@
+{
+  "promise_id": "val2018-mp-sanka-normalarbetstiden",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:normalarbetstid",
+    "keyword:arbetstidsförkortning",
+    "keyword:arbetstidslagen",
+    "keyword:sex timmars arbetsdag",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU10",
+      "datum": "2022-03-31",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU10.html",
+      "found_by": [
+        "keyword:arbetstidsförkortning",
+        "keyword:arbetstidslagen",
+        "keyword:sex timmars arbetsdag",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H601AU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU10",
+      "datum": "2019-05-03",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU10.html",
+      "found_by": [
+        "keyword:arbetstidsförkortning",
+        "keyword:arbetstidslagen",
+        "keyword:sex timmars arbetsdag",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801AU11",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU11",
+      "datum": "2021-06-04",
+      "titel": "En god arbetsmiljö för framtiden – regeringens arbetsmiljöstrategi 2021–2025 m.m.",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU11.html",
+      "found_by": [
+        "keyword:arbetstidsförkortning",
+        "keyword:arbetstidslagen",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701AU10",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU10",
+      "datum": "2020-03-26",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU10.html",
+      "found_by": [
+        "keyword:arbetstidslagen",
+        "keyword:sex timmars arbetsdag",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901AU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU11",
+      "datum": "2022-05-03",
+      "titel": "Genomförande av arbetsvillkorsdirektivet",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU11.html",
+      "found_by": ["keyword:arbetstidslagen", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU6",
+      "datum": "2021-12-09",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU6.html",
+      "found_by": ["keyword:normalarbetstid", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FiU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU1",
+      "datum": "2019-11-22",
+      "titel": "Statens budget 2020 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU1.html",
+      "found_by": ["keyword:sex timmars arbetsdag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FiU20",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU20",
+      "datum": "2019-06-13",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU20.html",
+      "found_by": ["keyword:sex timmars arbetsdag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H6B377",
+      "doktyp": "sou",
+      "rm": "2018",
+      "beteckning": "77",
+      "datum": "2018-11-01",
+      "titel": "Framtidens specialistsjuksköterska - ny roll, nya möjligheter",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H6B377.html",
+      "found_by": ["keyword:sex timmars arbetsdag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB413",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "13",
+      "datum": "2022-07-01",
+      "titel": "Utökat informationsutbyte",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB413.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB330",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "30",
+      "datum": "2022-06-01",
+      "titel": "Korttidsarbete under pandemin - en utvärdering av stödets betydelse ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB330.html",
+      "found_by": ["keyword:arbetstidsförkortning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903215",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "215",
+      "datum": "2022-04-05",
+      "titel": "En ny lag om företagsrekonstruktion",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903215.html",
+      "found_by": ["keyword:arbetstidsförkortning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:normalarbetstid"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903175",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "175",
+      "datum": "2022-03-22",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903175.html",
+      "found_by": ["keyword:arbetstidslagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903151",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "151",
+      "datum": "2022-03-16",
+      "titel": "Genomförande av arbetsvillkorsdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903151.html",
+      "found_by": ["keyword:arbetstidslagen"],
+      "score": 1
+    }
+  ]
+}

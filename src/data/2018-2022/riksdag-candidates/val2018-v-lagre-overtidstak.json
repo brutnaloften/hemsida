@@ -1,0 +1,204 @@
+{
+  "promise_id": "val2018-v-lagre-overtidstak",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:övertid",
+    "keyword:arbetstidslagen",
+    "keyword:övertidstak",
+    "keyword:allmän övertid",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601AU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU10",
+      "datum": "2019-05-03",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU10.html",
+      "found_by": [
+        "keyword:övertid",
+        "keyword:arbetstidslagen",
+        "keyword:allmän övertid",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H903151",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "151",
+      "datum": "2022-03-16",
+      "titel": "Genomförande av arbetsvillkorsdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903151.html",
+      "found_by": ["keyword:övertid", "keyword:arbetstidslagen", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801AU11",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU11",
+      "datum": "2021-06-04",
+      "titel": "En god arbetsmiljö för framtiden – regeringens arbetsmiljöstrategi 2021–2025 m.m.",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU11.html",
+      "found_by": ["keyword:arbetstidslagen", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901AU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU11",
+      "datum": "2022-05-03",
+      "titel": "Genomförande av arbetsvillkorsdirektivet",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU11.html",
+      "found_by": ["keyword:arbetstidslagen", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU10",
+      "datum": "2022-03-31",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU10.html",
+      "found_by": ["keyword:arbetstidslagen", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903175",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "175",
+      "datum": "2022-03-22",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903175.html",
+      "found_by": ["keyword:övertid", "keyword:arbetstidslagen"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B388",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "88",
+      "datum": "2022-01-01",
+      "titel": "Ett förbättrat system mot arbetskraftsexploatering m.m. ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B388.html",
+      "found_by": ["keyword:övertid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B381",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "81",
+      "datum": "2020-12-15",
+      "titel": "Genomförande av balansdirektivet - balans mellan arbete och privatliv för föräldrar och anhörigvårdare ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B381.html",
+      "found_by": ["keyword:övertid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B414",
+      "doktyp": "ds",
+      "rm": "2020",
+      "beteckning": "14",
+      "datum": "2020-06-08",
+      "titel": "Genomförande av arbetsvillkorsdirektivet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B414.html",
+      "found_by": ["keyword:övertid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU10",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU10",
+      "datum": "2020-03-26",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU10.html",
+      "found_by": ["keyword:arbetstidslagen", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B44",
+      "doktyp": "ds",
+      "rm": "2020",
+      "beteckning": "4",
+      "datum": "2020-02-17",
+      "titel": "Klimatdeklaration för byggnader",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B44.html",
+      "found_by": ["keyword:övertid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B35",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "5",
+      "datum": "2019-02-01",
+      "titel": "Tid för trygghet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B35.html",
+      "found_by": ["keyword:övertid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU3",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU3",
+      "datum": "2018-11-26",
+      "titel": "ILO:s konvention om anständiga arbetsvillkor för hushållsarbetare",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU3.html",
+      "found_by": ["keyword:övertid", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:övertid"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU8",
+      "datum": "2022-03-24",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU8.html",
+      "found_by": ["committee:AU"],
+      "score": 1
+    }
+  ]
+}

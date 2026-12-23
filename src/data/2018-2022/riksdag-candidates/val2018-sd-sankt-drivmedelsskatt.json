@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-sd-sankt-drivmedelsskatt",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:drivmedelsskatt",
+    "keyword:bensinskatt",
+    "keyword:dieselskatt",
+    "keyword:energiskatt",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU15",
+      "datum": "2022-04-07",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU15.html",
+      "found_by": ["keyword:bensinskatt", "keyword:dieselskatt", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SkU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU22",
+      "datum": "2020-04-27",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU22.html",
+      "found_by": [
+        "keyword:drivmedelsskatt",
+        "keyword:dieselskatt",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SkU22",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU22",
+      "datum": "2019-05-27",
+      "titel": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU22.html",
+      "found_by": ["keyword:bensinskatt", "keyword:dieselskatt", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SkU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU12",
+      "datum": "2019-03-08",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU12.html",
+      "found_by": [
+        "keyword:drivmedelsskatt",
+        "keyword:dieselskatt",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901FiU39",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU39",
+      "datum": "2022-04-26",
+      "titel": "Extra ändringsbudget för 2022 – Tillfälligt sänkt skatt på bensin och diesel samt hantering av överskott av vaccindoser",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU39.html",
+      "found_by": ["keyword:drivmedelsskatt", "keyword:dieselskatt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB313",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "13",
+      "datum": "2022-04-01",
+      "titel": "Godstransporter på väg - vissa frågeställningar kring ett nytt miljöstyrande system ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB313.html",
+      "found_by": ["keyword:drivmedelsskatt", "keyword:dieselskatt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SkU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU20",
+      "datum": "2021-03-29",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU20.html",
+      "found_by": ["keyword:bensinskatt", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701FiU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU1",
+      "datum": "2019-11-22",
+      "titel": "Statens budget 2020 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU1.html",
+      "found_by": ["keyword:drivmedelsskatt", "keyword:bensinskatt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SkU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU13",
+      "datum": "2020-11-26",
+      "titel": "Pausad BNP-indexering för drivmedel",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU13.html",
+      "found_by": ["keyword:bensinskatt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60394",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "94",
+      "datum": "2019-04-09",
+      "titel": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60394.html",
+      "found_by": ["keyword:bensinskatt", "keyword:energiskatt"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FiU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU1",
+      "datum": "2018-09-24",
+      "titel": "Statens budget 2019 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU1.html",
+      "found_by": ["keyword:bensinskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU50",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU50",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU50.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903270",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "270",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903270.html",
+      "found_by": ["keyword:dieselskatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903253",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "253",
+      "datum": "2022-06-02",
+      "titel": "Extra ändringsbudget för 2022 - Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903253.html",
+      "found_by": ["keyword:dieselskatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903221",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "221",
+      "datum": "2022-04-13",
+      "titel": "Extra ändringsbudget för 2022 – Tillfälligt sänkt skatt på bensin och diesel samt hantering av överskott av vaccindoser",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903221.html",
+      "found_by": ["keyword:drivmedelsskatt"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-nationellt-para-sportotek",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:parasport",
+    "keyword:sportotek",
+    "keyword:funktionsnedsättning",
+    "keyword:idrott",
+    "all-keywords",
+    "committee:KrU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901KrU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU8",
+      "datum": "2022-05-02",
+      "titel": "Idrott och friluftsliv",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU8.html",
+      "found_by": ["keyword:parasport", "keyword:idrott", "all-keywords", "committee:KrU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801KrU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU2",
+      "datum": "2021-04-26",
+      "titel": "Idrott, friluftsliv och spel",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU2.html",
+      "found_by": ["keyword:parasport", "keyword:idrott", "all-keywords", "committee:KrU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H601KrU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KrU10",
+      "datum": "2019-05-09",
+      "titel": "Idrott och friluftsliv",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H601KrU10.html",
+      "found_by": ["keyword:parasport", "keyword:sportotek", "all-keywords", "committee:KrU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H903139",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "139",
+      "datum": "2022-03-01",
+      "titel": "Stärkt integritet i idrottens antidopningsarbete",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903139.html",
+      "found_by": ["keyword:parasport", "keyword:idrott", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901KrU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU1",
+      "datum": "2021-11-29",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU1.html",
+      "found_by": ["keyword:parasport", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701KrU8",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "KrU8",
+      "datum": "2020-04-24",
+      "titel": "Civila samhället inklusive idrott och folkbildning",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H701KrU8.html",
+      "found_by": ["keyword:parasport", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903264",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "264",
+      "datum": "2022-06-27",
+      "titel": "Redovisning av fördelning av medel från Allmänna arvsfonden under budgetåret 2021",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903264.html",
+      "found_by": ["keyword:parasport", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803211",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "211",
+      "datum": "2021-06-22",
+      "titel": "Redovisning av fördelning av medel från Allmänna arvsfonden under budgetåret 2020",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803211.html",
+      "found_by": ["keyword:parasport", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801TU8",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU8",
+      "datum": "2021-03-17",
+      "titel": "Kollektivtrafikfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU8.html",
+      "found_by": ["keyword:parasport", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KrU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU1",
+      "datum": "2020-11-30",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU1.html",
+      "found_by": ["all-keywords", "committee:KrU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903283",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "283",
+      "datum": "2022-09-06",
+      "titel": "Riksrevisionens rapport om statens krisstöd till idrott och kultur under coronapandemin",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903283.html",
+      "found_by": ["keyword:idrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU27",
+      "datum": "2022-06-15",
+      "titel": "Elevhälsa och stärkt utbildning för elever med intellektuell funktionsnedsättning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU27.html",
+      "found_by": ["keyword:funktionsnedsättning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU34",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU34",
+      "datum": "2022-06-13",
+      "titel": "Stärkt rätt till personlig assistans – grundläggande behov för personer som har en psykisk funktionsnedsättning och ökad rättssäkerhet för barn",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU34.html",
+      "found_by": ["keyword:funktionsnedsättning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KrU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU10",
+      "datum": "2022-06-02",
+      "titel": "Stärkt integritet i idrottens antidopningsarbete",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU10.html",
+      "found_by": ["keyword:idrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["keyword:idrott"],
+      "score": 1
+    }
+  ]
+}

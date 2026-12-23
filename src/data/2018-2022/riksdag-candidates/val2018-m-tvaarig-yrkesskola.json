@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-m-tvaarig-yrkesskola",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:yrkesskola",
+    "keyword:yrkesutbildning",
+    "keyword:svenska",
+    "keyword:nyanlända",
+    "all-keywords",
+    "committee:UbU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901UbU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU9",
+      "datum": "2022-01-26",
+      "titel": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU9.html",
+      "found_by": ["keyword:yrkesskola", "keyword:nyanlända", "all-keywords", "committee:UbU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901UbU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU1.html",
+      "found_by": ["keyword:yrkesskola", "all-keywords", "committee:UbU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701UbU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UbU13",
+      "datum": "2020-02-24",
+      "titel": "Gymnasieskolan",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H701UbU13.html",
+      "found_by": ["keyword:yrkesskola", "all-keywords", "committee:UbU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601UbU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UbU11",
+      "datum": "2019-03-15",
+      "titel": "Gymnasieskolan",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H601UbU11.html",
+      "found_by": ["keyword:yrkesskola", "all-keywords", "committee:UbU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB334",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "34",
+      "datum": "2022-06-07",
+      "titel": "I mål - vägar vidare för att fler unga ska nå målen med sin gymnasieutbildning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB334.html",
+      "found_by": ["keyword:yrkesskola", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU16",
+      "datum": "2022-03-25",
+      "titel": "Lärare och elever",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU16.html",
+      "found_by": ["all-keywords", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU1",
+      "datum": "2021-12-07",
+      "titel": "Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU1.html",
+      "found_by": ["keyword:nyanlända", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90351",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "51",
+      "datum": "2021-11-03",
+      "titel": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90351.html",
+      "found_by": ["keyword:nyanlända", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU1",
+      "datum": "2020-12-09",
+      "titel": "Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU1.html",
+      "found_by": ["keyword:nyanlända", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UbU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UbU1",
+      "datum": "2018-12-17",
+      "titel": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H601UbU1.html",
+      "found_by": ["keyword:yrkesskola", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB184",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "84",
+      "datum": "2022-06-22",
+      "titel": "Långsiktig och behovsanpassad yrkesutbildning för vuxna ",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB184.html",
+      "found_by": ["keyword:yrkesutbildning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["keyword:yrkesutbildning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU13",
+      "datum": "2022-05-03",
+      "titel": "Riksrevisionens rapport om bosättningslagen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU13.html",
+      "found_by": ["keyword:nyanlända"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU22",
+      "datum": "2022-04-05",
+      "titel": "Ökade möjligheter till grundläggande behörighet för elever på gymnasieskolans yrkesprogram",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU22.html",
+      "found_by": ["keyword:yrkesutbildning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU18",
+      "datum": "2022-04-01",
+      "titel": "Vuxenutbildning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU18.html",
+      "found_by": ["committee:UbU"],
+      "score": 1
+    }
+  ]
+}

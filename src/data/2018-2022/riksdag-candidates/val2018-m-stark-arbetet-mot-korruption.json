@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-m-stark-arbetet-mot-korruption",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:korruption",
+    "keyword:mutor",
+    "keyword:offentlig förvaltning",
+    "keyword:antikorruption",
+    "all-keywords",
+    "committee:KU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H803140",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "140",
+      "datum": "2021-06-22",
+      "titel": "2021 års redogörelse för företag med statligt ägande",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803140.html",
+      "found_by": ["keyword:mutor", "keyword:antikorruption", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803114",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "114",
+      "datum": "2021-04-13",
+      "titel": "Strategisk exportkontroll 2020 - krigsmateriel och produkter med dubbla användningsområden",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803114.html",
+      "found_by": ["keyword:mutor", "keyword:antikorruption", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H60315",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "15",
+      "datum": "2018-11-23",
+      "titel": "Riksrevisionens rapport om skyddet mot oegentligheter inom migrationsverksamheten vid utlandsmyndigheterna",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60315.html",
+      "found_by": ["keyword:mutor", "keyword:antikorruption", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:korruption", "keyword:mutor"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901KU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU29",
+      "datum": "2022-06-01",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU29.html",
+      "found_by": ["keyword:mutor", "committee:KU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901JuU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU22",
+      "datum": "2022-04-29",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU22.html",
+      "found_by": ["keyword:antikorruption", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903114",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "114",
+      "datum": "2022-04-12",
+      "titel": "Strategisk exportkontroll 2021 – krigsmateriel och produkter med dubbla användningsområden",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903114.html",
+      "found_by": ["keyword:antikorruption", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90354",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "54",
+      "datum": "2021-11-09",
+      "titel": "Riksrevisionens rapport om AP-fondernas hållbarhetsarbete",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90354.html",
+      "found_by": ["keyword:korruption", "keyword:antikorruption"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80366",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "66",
+      "datum": "2020-12-17",
+      "titel": "Nya bestämmelser om hållbarhetsrelaterade upplysningar för vissa aktörer på finansmarknadsområdet",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80366.html",
+      "found_by": ["keyword:korruption", "keyword:mutor"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703140",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "140",
+      "datum": "2020-06-16",
+      "titel": "2020 års redogörelse för företag med statligt ägande",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703140.html",
+      "found_by": ["keyword:antikorruption", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601KU15",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KU15",
+      "datum": "2019-03-08",
+      "titel": "Riksrevisionens rapport om skyddet mot oegentligheter inom migrationsverksamheten vid utlandsmyndigheterna",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H601KU15.html",
+      "found_by": ["all-keywords", "committee:KU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB1112",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "112",
+      "datum": "2022-07-07",
+      "titel": "Åtgärder mot otillåten påverkan och korruption",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB1112.html",
+      "found_by": ["keyword:korruption"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903236",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "236",
+      "datum": "2022-06-08",
+      "titel": "Resultatskrivelse om utvecklingssamarbete och humanitärt bistånd genom multilaterala organisationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903236.html",
+      "found_by": ["keyword:korruption"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903247",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "247",
+      "datum": "2022-05-24",
+      "titel": "Sveriges genomförande av Agenda 2030",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903247.html",
+      "found_by": ["keyword:korruption"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU35",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU35",
+      "datum": "2022-05-06",
+      "titel": "Riksdagens arbetsformer",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU35.html",
+      "found_by": ["committee:KU"],
+      "score": 1
+    }
+  ]
+}

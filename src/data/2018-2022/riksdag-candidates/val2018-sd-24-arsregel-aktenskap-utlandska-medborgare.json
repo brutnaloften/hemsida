@@ -1,0 +1,213 @@
+{
+  "promise_id": "val2018-sd-24-arsregel-aktenskap-utlandska-medborgare",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:24-årsregel",
+    "keyword:anhöriginvandring",
+    "keyword:äktenskap",
+    "keyword:tvångsäktenskap",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SfU28",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU28",
+      "datum": "2021-06-21",
+      "titel": "Ändrade regler i utlänningslagen",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "found_by": [
+        "keyword:24-årsregel",
+        "keyword:anhöriginvandring",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SfU21",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU21",
+      "datum": "2020-04-23",
+      "titel": "Anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU21.html",
+      "found_by": [
+        "keyword:24-årsregel",
+        "keyword:anhöriginvandring",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SfU17",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU17",
+      "datum": "2019-04-03",
+      "titel": "Anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU17.html",
+      "found_by": [
+        "keyword:24-årsregel",
+        "keyword:anhöriginvandring",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": ["keyword:anhöriginvandring", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803191",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "191",
+      "datum": "2021-04-29",
+      "titel": "Ändrade regler i utlänningslagen",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803191.html",
+      "found_by": ["keyword:anhöriginvandring", "keyword:äktenskap", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601JuU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU14",
+      "datum": "2019-04-05",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU14.html",
+      "found_by": ["keyword:24-årsregel", "keyword:tvångsäktenskap", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90329",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "29",
+      "datum": "2021-10-19",
+      "titel": "Riksrevisionens rapport om att komma till Sverige som anhörig",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90329.html",
+      "found_by": ["keyword:anhöriginvandring", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU20",
+      "datum": "2021-04-09",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU20.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803149",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "149",
+      "datum": "2021-03-23",
+      "titel": "Förbud mot erkännande av utländska månggiften",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803149.html",
+      "found_by": ["keyword:äktenskap", "keyword:tvångsäktenskap"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903272",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "272",
+      "datum": "2022-08-02",
+      "titel": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "found_by": ["keyword:tvångsäktenskap"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903267",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "267",
+      "datum": "2022-06-30",
+      "titel": "Fördjupad uppföljning av arbetet med att förebygga och bekämpa mäns våld mot kvinnor",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903267.html",
+      "found_by": ["keyword:tvångsäktenskap"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903236",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "236",
+      "datum": "2022-06-08",
+      "titel": "Resultatskrivelse om utvecklingssamarbete och humanitärt bistånd genom multilaterala organisationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903236.html",
+      "found_by": ["keyword:tvångsäktenskap"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU26",
+      "datum": "2022-05-10",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU26.html",
+      "found_by": ["keyword:tvångsäktenskap"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU22",
+      "datum": "2022-04-19",
+      "titel": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU22.html",
+      "found_by": ["keyword:anhöriginvandring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903189",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "189",
+      "datum": "2022-03-22",
+      "titel": "Ökad rättssäkerhet och snabbare verkställighet i internationella familjemål",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903189.html",
+      "found_by": ["keyword:äktenskap"],
+      "score": 1
+    }
+  ]
+}

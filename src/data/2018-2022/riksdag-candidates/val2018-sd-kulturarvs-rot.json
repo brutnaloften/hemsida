@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-sd-kulturarvs-rot",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kulturarvs-ROT",
+    "keyword:ROT-avdrag",
+    "keyword:kulturhistoriska byggnader",
+    "keyword:skattereduktion",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": [
+        "keyword:kulturarvs-ROT",
+        "keyword:ROT-avdrag",
+        "keyword:kulturhistoriska byggnader",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801SkU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU18",
+      "datum": "2021-03-29",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU18.html",
+      "found_by": ["keyword:kulturarvs-ROT", "keyword:ROT-avdrag", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SkU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU20",
+      "datum": "2020-04-27",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU20.html",
+      "found_by": [
+        "keyword:ROT-avdrag",
+        "keyword:kulturhistoriska byggnader",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:kulturarvs-ROT", "keyword:ROT-avdrag", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801KrU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU6",
+      "datum": "2021-04-26",
+      "titel": "Kulturarvsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU6.html",
+      "found_by": ["keyword:kulturarvs-ROT", "keyword:kulturhistoriska byggnader", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SkU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU10",
+      "datum": "2019-03-18",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU10.html",
+      "found_by": ["keyword:ROT-avdrag", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H80337",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "37",
+      "datum": "2020-10-20",
+      "titel": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80337.html",
+      "found_by": ["keyword:ROT-avdrag", "keyword:skattereduktion"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701KrU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "KrU1",
+      "datum": "2019-12-02",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H701KrU1.html",
+      "found_by": ["keyword:kulturarvs-ROT", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU11",
+      "datum": "2019-03-07",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU11.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU24",
+      "datum": "2022-05-06",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU24.html",
+      "found_by": ["keyword:skattereduktion"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:ROT-avdrag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU32",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU32",
+      "datum": "2022-03-18",
+      "titel": "Minoritetsfrågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU32.html",
+      "found_by": ["keyword:kulturarvs-ROT"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903126",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "126",
+      "datum": "2022-03-08",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903126.html",
+      "found_by": ["keyword:skattereduktion"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU12",
+      "datum": "2022-02-22",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU12.html",
+      "found_by": ["keyword:kulturhistoriska byggnader"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB34",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "4",
+      "datum": "2022-02-08",
+      "titel": "Minska gapet - Åtgärder för jämställda livsinkomster",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB34.html",
+      "found_by": ["keyword:ROT-avdrag"],
+      "score": 1
+    }
+  ]
+}

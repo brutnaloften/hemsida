@@ -1,0 +1,204 @@
+{
+  "promise_id": "val2018-s-eu-budget-rimlig-avgift",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:EU-budget",
+    "keyword:EU-avgift",
+    "keyword:långtidsbudget",
+    "keyword:rabatt",
+    "all-keywords",
+    "committee:FiU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801FiU5",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU5",
+      "datum": "2020-12-10",
+      "titel": "Utgiftsområde 27 Avgiften till Europeiska unionen",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU5.html",
+      "found_by": [
+        "keyword:EU-budget",
+        "keyword:EU-avgift",
+        "keyword:långtidsbudget",
+        "all-keywords",
+        "committee:FiU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901FiU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU5",
+      "datum": "2021-12-10",
+      "titel": "Utgiftsområde 27 Avgiften till Europeiska unionen",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU5.html",
+      "found_by": ["keyword:EU-budget", "keyword:EU-avgift", "all-keywords", "committee:FiU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801FiU35",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU35",
+      "datum": "2021-03-22",
+      "titel": "Godkännande av rådets beslut om systemet för EU:s egna medel för perioden 2021 och framåt",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU35.html",
+      "found_by": ["keyword:EU-avgift", "keyword:långtidsbudget", "all-keywords", "committee:FiU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701FiU5",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU5",
+      "datum": "2019-12-12",
+      "titel": "Utgiftsområde 27 Avgiften till Europeiska unionen",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU5.html",
+      "found_by": ["keyword:EU-budget", "keyword:EU-avgift", "all-keywords", "committee:FiU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H601FiU5",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU5",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 27 Avgiften till Europeiska unionen",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU5.html",
+      "found_by": ["keyword:EU-budget", "keyword:EU-avgift", "all-keywords", "committee:FiU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901FiU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU31",
+      "datum": "2022-02-24",
+      "titel": "Subsidiaritetsprövning av kommissionens förslag till ändrat beslut om systemet för Europeiska unionens egna medel",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU31.html",
+      "found_by": ["keyword:EU-budget", "all-keywords", "committee:FiU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801FiU43",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU43",
+      "datum": "2021-02-12",
+      "titel": "Extra ändringsbudget för 2021 - Förlängda ersättningar på sjukförsäkringsområdet, stöd till företag och andra åtgärder med anledning av coronaviruset",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU43.html",
+      "found_by": ["keyword:rabatt", "all-keywords", "committee:FiU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901FiU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU11",
+      "datum": "2021-11-18",
+      "titel": "Höständringsbudget för 2021",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU11.html",
+      "found_by": ["keyword:EU-budget", "keyword:EU-avgift"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU10",
+      "datum": "2021-07-02",
+      "titel": "Verksamheten i Europeiska unionen under 2020",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU10.html",
+      "found_by": ["keyword:långtidsbudget", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803206",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "206",
+      "datum": "2021-06-07",
+      "titel": "Kompletterande bestämmelser till EU:s förordning om gräsrotsfinansiering",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803206.html",
+      "found_by": ["keyword:rabatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803115",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "115",
+      "datum": "2021-03-17",
+      "titel": "Verksamheten i Europeiska unionen under 2020",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H803115.html",
+      "found_by": ["keyword:långtidsbudget", "keyword:rabatt"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703115",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "115",
+      "datum": "2020-03-12",
+      "titel": "Verksamheten i Europeiska unionen under 2019",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H703115.html",
+      "found_by": ["keyword:långtidsbudget", "keyword:rabatt"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901MJU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU25",
+      "datum": "2022-06-08",
+      "titel": "En ny växtskyddslag",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU25.html",
+      "found_by": ["keyword:EU-avgift"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903179",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "179",
+      "datum": "2022-03-22",
+      "titel": "Ett bättre premiepensionssystem",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903179.html",
+      "found_by": ["keyword:rabatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903169",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "169",
+      "datum": "2022-03-22",
+      "titel": "Kompletterande bestämmelser till EU:s förordning om återhämtning och resolution av centrala motparter",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903169.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

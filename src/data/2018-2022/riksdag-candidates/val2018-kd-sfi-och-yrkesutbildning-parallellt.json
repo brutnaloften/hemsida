@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-kd-sfi-och-yrkesutbildning-parallellt",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:sfi",
+    "keyword:yrkesutbildning",
+    "keyword:kombinationsutbildning",
+    "keyword:vuxenutbildning",
+    "all-keywords",
+    "committee:UbU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": [
+        "keyword:yrkesutbildning",
+        "keyword:vuxenutbildning",
+        "all-keywords",
+        "committee:UbU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901UbU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU18",
+      "datum": "2022-04-01",
+      "titel": "Vuxenutbildning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU18.html",
+      "found_by": [
+        "keyword:kombinationsutbildning",
+        "keyword:vuxenutbildning",
+        "all-keywords",
+        "committee:UbU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901UbU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU9",
+      "datum": "2022-01-26",
+      "titel": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU9.html",
+      "found_by": ["keyword:sfi", "keyword:vuxenutbildning", "all-keywords", "committee:UbU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701UbU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UbU14",
+      "datum": "2020-04-02",
+      "titel": "Vuxenutbildning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H701UbU14.html",
+      "found_by": ["keyword:sfi", "keyword:vuxenutbildning", "all-keywords", "committee:UbU"],
+      "score": 4
+    },
+    {
+      "dok_id": "HAB184",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "84",
+      "datum": "2022-06-22",
+      "titel": "Långsiktig och behovsanpassad yrkesutbildning för vuxna ",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB184.html",
+      "found_by": ["keyword:yrkesutbildning", "keyword:kombinationsutbildning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB317",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "17",
+      "datum": "2022-04-01",
+      "titel": "En modell för att mäta och belöna progression inom sfi ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB317.html",
+      "found_by": ["keyword:sfi", "keyword:kombinationsutbildning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901UbU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU1.html",
+      "found_by": ["keyword:kombinationsutbildning", "all-keywords", "committee:UbU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801UbU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU15",
+      "datum": "2021-06-11",
+      "titel": "Vuxenutbildning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU15.html",
+      "found_by": ["keyword:vuxenutbildning", "all-keywords", "committee:UbU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601UbU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UbU12",
+      "datum": "2019-03-28",
+      "titel": "Vuxenutbildning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H601UbU12.html",
+      "found_by": ["keyword:vuxenutbildning", "all-keywords", "committee:UbU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903159",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "159",
+      "datum": "2022-03-22",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903159.html",
+      "found_by": ["keyword:yrkesutbildning", "keyword:kombinationsutbildning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU21",
+      "datum": "2021-02-24",
+      "titel": "Språkplikt – deltagande i vuxenutbildning i svenska för invandrare (sfi) för rätt till försörjningsstöd",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU21.html",
+      "found_by": ["keyword:sfi", "keyword:vuxenutbildning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B1138",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "138",
+      "datum": "2020-12-17",
+      "titel": "Sfi-peng till utbildningsanordnare",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B1138.html",
+      "found_by": ["keyword:sfi", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80355",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "55",
+      "datum": "2020-12-08",
+      "titel": "Språkplikt - deltagande i vuxenutbildning i svenska för invandrare (sfi) för rätt till försörjningsstöd",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80355.html",
+      "found_by": ["keyword:sfi", "keyword:vuxenutbildning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU27",
+      "datum": "2022-06-15",
+      "titel": "Elevhälsa och stärkt utbildning för elever med intellektuell funktionsnedsättning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU27.html",
+      "found_by": ["keyword:vuxenutbildning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU22",
+      "datum": "2022-04-05",
+      "titel": "Ökade möjligheter till grundläggande behörighet för elever på gymnasieskolans yrkesprogram",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU22.html",
+      "found_by": ["keyword:yrkesutbildning"],
+      "score": 1
+    }
+  ]
+}

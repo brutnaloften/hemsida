@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-l-fler-ska-kunna-aga-sitt-boende-i-forort",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:ägt boende",
+    "keyword:ombildning",
+    "keyword:utsatta områden",
+    "keyword:bostadsrätt",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901CU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU5",
+      "datum": "2022-04-22",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU5.html",
+      "found_by": ["keyword:ägt boende", "keyword:ombildning", "all-keywords", "committee:CU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801CU7",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU7",
+      "datum": "2021-02-05",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU7.html",
+      "found_by": ["keyword:ägt boende", "keyword:ombildning", "all-keywords", "committee:CU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901CU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU1",
+      "datum": "2021-11-26",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU1.html",
+      "found_by": ["keyword:ägt boende", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801CU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU9",
+      "datum": "2021-03-12",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU9.html",
+      "found_by": ["keyword:ägt boende", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701CU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU9",
+      "datum": "2020-02-13",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU9.html",
+      "found_by": ["keyword:bostadsrätt", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903171",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "171",
+      "datum": "2022-03-22",
+      "titel": "Tryggare bostadsrätt",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903171.html",
+      "found_by": ["keyword:ombildning", "keyword:bostadsrätt"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801CU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU1",
+      "datum": "2020-11-27",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU1.html",
+      "found_by": ["keyword:ägt boende", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346d2",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346d2.html",
+      "found_by": ["keyword:ägt boende", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346.html",
+      "found_by": ["keyword:ägt boende", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701CU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU1",
+      "datum": "2019-11-29",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU1.html",
+      "found_by": ["all-keywords", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601CU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU8",
+      "datum": "2019-02-27",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU8.html",
+      "found_by": ["keyword:bostadsrätt", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903286",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "286",
+      "datum": "2022-09-13",
+      "titel": "Bolags rörlighet över gränserna inom EU",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903286.html",
+      "found_by": ["keyword:ombildning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903277",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "277",
+      "datum": "2022-07-12",
+      "titel": "Ett oberoende tvistlösningsförfarande för kollektiva hyrestvister",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903277.html",
+      "found_by": ["keyword:ombildning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB339",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "39",
+      "datum": "2022-07-04",
+      "titel": "Ett register för alla bostadsrätter",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB339.html",
+      "found_by": ["keyword:bostadsrätt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU24",
+      "datum": "2022-06-03",
+      "titel": "Tryggare bostadsrätt",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU24.html",
+      "found_by": ["keyword:bostadsrätt"],
+      "score": 1
+    }
+  ]
+}

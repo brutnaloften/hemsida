@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-c-lagre-skatt-pa-fornybar-energi",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:förnybar energi",
+    "keyword:energiskatt",
+    "keyword:solel",
+    "keyword:energiforskning",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": [
+        "keyword:förnybar energi",
+        "keyword:solel",
+        "keyword:energiforskning",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801NU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU21",
+      "datum": "2021-04-30",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU21.html",
+      "found_by": [
+        "keyword:förnybar energi",
+        "keyword:solel",
+        "keyword:energiforskning",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701NU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU14",
+      "datum": "2020-04-17",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU14.html",
+      "found_by": ["keyword:förnybar energi", "keyword:solel", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601NU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU14",
+      "datum": "2019-05-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU14.html",
+      "found_by": ["keyword:förnybar energi", "keyword:solel", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SkU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU15",
+      "datum": "2022-04-07",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU15.html",
+      "found_by": ["keyword:solel", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901NU3",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU3",
+      "datum": "2021-12-03",
+      "titel": "Utgiftsområde 21 Energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU3.html",
+      "found_by": ["keyword:energiforskning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d23",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 21 Energi",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d23.html",
+      "found_by": ["keyword:energiforskning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU25",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU25",
+      "datum": "2021-05-18",
+      "titel": "Utökad befrielse från energiskatt för egenproducerad el",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU25.html",
+      "found_by": ["keyword:solel", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU24",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU24",
+      "datum": "2021-05-11",
+      "titel": "Slopad nedsättning av energiskatt på bränslen i vissa sektorer",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU24.html",
+      "found_by": ["keyword:energiskatt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU20",
+      "datum": "2021-03-29",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU20.html",
+      "found_by": ["keyword:solel", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803113",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "113",
+      "datum": "2021-03-16",
+      "titel": "Utökad befrielse från energiskatt för egenproducerad el",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803113.html",
+      "found_by": ["keyword:energiskatt", "keyword:solel"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU22",
+      "datum": "2020-04-27",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU22.html",
+      "found_by": ["keyword:solel", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701NU3",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU3",
+      "datum": "2019-12-05",
+      "titel": "Utgiftsområde 21 Energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU3.html",
+      "found_by": ["keyword:energiforskning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU12",
+      "datum": "2019-03-08",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU12.html",
+      "found_by": ["keyword:solel", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU3",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU3",
+      "datum": "2018-12-17",
+      "titel": "Utgiftsområde 21 Energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU3.html",
+      "found_by": ["keyword:energiforskning", "all-keywords"],
+      "score": 2
+    }
+  ]
+}

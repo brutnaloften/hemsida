@@ -1,0 +1,202 @@
+{
+  "promise_id": "val2018-s-inre-marknad-ordning-reda",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:inre marknaden",
+    "keyword:utstationering",
+    "keyword:lika lön för lika arbete",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701AU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU14",
+      "datum": "2020-06-05",
+      "titel": "Mer likabehandling och ett stärkt skydd vid utstationering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU14.html",
+      "found_by": [
+        "keyword:utstationering",
+        "keyword:lika lön för lika arbete",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701AU8",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU8",
+      "datum": "2020-03-18",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU8.html",
+      "found_by": ["keyword:lika lön för lika arbete", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903166",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "166",
+      "datum": "2022-03-22",
+      "titel": "Genomförande av mobilitetspaketet",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903166.html",
+      "found_by": ["keyword:utstationering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU7",
+      "datum": "2022-02-17",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU7.html",
+      "found_by": ["keyword:utstationering", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU15",
+      "datum": "2021-04-22",
+      "titel": "Subsidiaritetsprövning av kommissionens förslag till direktiv om bindande åtgärder för transparens i lönesättningen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU15.html",
+      "found_by": ["keyword:lika lön för lika arbete", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU8",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU8",
+      "datum": "2021-03-26",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU8.html",
+      "found_by": ["keyword:utstationering", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703150",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "150",
+      "datum": "2020-04-07",
+      "titel": "Mer likabehandling och ett stärkt skydd vid utstationering",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703150.html",
+      "found_by": ["keyword:utstationering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU5",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU5",
+      "datum": "2020-01-30",
+      "titel": "Riksrevisionens rapport om diskrimineringslagens krav på lönekartläggning",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU5.html",
+      "found_by": ["keyword:lika lön för lika arbete", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU9",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU9",
+      "datum": "2019-05-03",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU9.html",
+      "found_by": ["keyword:utstationering", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU14",
+      "datum": "2022-06-14",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU14.html",
+      "found_by": ["committee:AU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU15",
+      "datum": "2022-05-12",
+      "titel": "Yrkestrafik och taxi",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU15.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU19",
+      "datum": "2022-04-29",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU19.html",
+      "found_by": ["keyword:inre marknaden"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903234",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "234",
+      "datum": "2022-04-26",
+      "titel": "Fordon ska kunna klampas i fler fall",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903234.html",
+      "found_by": ["keyword:utstationering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903227",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "227",
+      "datum": "2022-04-19",
+      "titel": "Kompletteringar till EU:s nya gräns- och kustbevakningsförordning och förtydliganden i regler om unga lagöverträdare",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903227.html",
+      "found_by": ["keyword:utstationering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU10",
+      "datum": "2022-03-31",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU10.html",
+      "found_by": ["committee:AU"],
+      "score": 1
+    }
+  ]
+}

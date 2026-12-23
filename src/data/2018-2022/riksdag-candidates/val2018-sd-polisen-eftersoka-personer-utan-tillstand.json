@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-polisen-eftersoka-personer-utan-tillstand",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:skuggsamhälle",
+    "keyword:inre utlänningskontroll",
+    "keyword:polisen",
+    "keyword:utan tillstånd",
+    "all-keywords",
+    "committee:JuU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901JuU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU22",
+      "datum": "2022-04-29",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU22.html",
+      "found_by": ["keyword:inre utlänningskontroll", "keyword:polisen", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701JuU25",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU25",
+      "datum": "2020-05-12",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU25.html",
+      "found_by": ["keyword:inre utlänningskontroll", "keyword:polisen", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": ["keyword:skuggsamhälle", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU16",
+      "datum": "2022-03-18",
+      "titel": "Utlänningar i Sverige utan tillstånd",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU16.html",
+      "found_by": ["keyword:skuggsamhälle", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU14",
+      "datum": "2022-03-18",
+      "titel": "Anpassning av svensk rätt till EU:s nya in- och utresesystem",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU14.html",
+      "found_by": ["keyword:skuggsamhälle", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU29",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU29",
+      "datum": "2021-06-16",
+      "titel": "Testning vid verkställighet av utvisningsbeslut",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU29.html",
+      "found_by": ["keyword:skuggsamhälle", "keyword:polisen"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801JuU23",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU23",
+      "datum": "2021-06-07",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU23.html",
+      "found_by": ["keyword:inre utlänningskontroll", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU24",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU24",
+      "datum": "2021-05-12",
+      "titel": "Vissa identitetsfrågor inom utlänningsrätten",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU24.html",
+      "found_by": ["keyword:inre utlänningskontroll", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU20",
+      "datum": "2021-04-09",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU20.html",
+      "found_by": ["keyword:skuggsamhälle", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU20",
+      "datum": "2020-04-24",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU20.html",
+      "found_by": ["keyword:skuggsamhälle", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601JuU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU10",
+      "datum": "2019-04-15",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU10.html",
+      "found_by": ["keyword:inre utlänningskontroll", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU16",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU16",
+      "datum": "2019-04-03",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU16.html",
+      "found_by": ["keyword:skuggsamhälle", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903286",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "286",
+      "datum": "2022-09-13",
+      "titel": "Bolags rörlighet över gränserna inom EU",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903286.html",
+      "found_by": ["keyword:utan tillstånd"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB421",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "21",
+      "datum": "2022-09-02",
+      "titel": "Anpassningar av svensk rätt till EU:s förordningar om interoperabilitet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB421.html",
+      "found_by": ["keyword:inre utlänningskontroll"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB191",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "91",
+      "datum": "2022-06-30",
+      "titel": "Åtgärder för att stärka återvändandeverksamheten",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB191.html",
+      "found_by": ["keyword:skuggsamhälle"],
+      "score": 1
+    }
+  ]
+}

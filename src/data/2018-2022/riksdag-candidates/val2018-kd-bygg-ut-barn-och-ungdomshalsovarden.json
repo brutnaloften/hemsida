@@ -1,0 +1,202 @@
+{
+  "promise_id": "val2018-kd-bygg-ut-barn-och-ungdomshalsovarden",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:barnhälsovård",
+    "keyword:ungdomsmottagning",
+    "keyword:barn- och ungdomshälsovård",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H9B334",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "34",
+      "datum": "2021-05-04",
+      "titel": "Börja med barnen! Sammanhållen god och nära vård för barn och unga ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B334.html",
+      "found_by": [
+        "keyword:barnhälsovård",
+        "keyword:ungdomsmottagning",
+        "keyword:barn- och ungdomshälsovård",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H9B378",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "78",
+      "datum": "2021-10-08",
+      "titel": "Börja med barnen! Följa upp hälsa och dela information för en god och nära vård ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B378.html",
+      "found_by": ["keyword:barnhälsovård", "keyword:barn- och ungdomshälsovård", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803132",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "132",
+      "datum": "2021-03-22",
+      "titel": "En förnyad strategi för politiken avseende alkohol, narkotika, dopning, tobak och nikotin samt spel om pengar 2021–2025",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803132.html",
+      "found_by": ["keyword:barnhälsovård", "keyword:ungdomsmottagning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["keyword:barn- och ungdomshälsovård", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU25",
+      "datum": "2022-06-14",
+      "titel": "En samlad strategi för alkohol-, narkotika-, dopnings- och tobakspolitiken samt spel om pengar 2022–2025",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU25.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB322",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "22",
+      "datum": "2022-05-20",
+      "titel": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "found_by": ["keyword:barn- och ungdomshälsovård", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU16",
+      "datum": "2022-05-09",
+      "titel": "Folkhälsofrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU16.html",
+      "found_by": ["keyword:ungdomsmottagning", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU16",
+      "datum": "2022-03-25",
+      "titel": "Lärare och elever",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU16.html",
+      "found_by": ["keyword:barn- och ungdomshälsovård", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU25",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU25",
+      "datum": "2021-06-09",
+      "titel": "En förnyad strategi för politiken avseende alkohol, narkotika, dopning, tobak och nikotin samt spel om pengar 2021–2025",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU25.html",
+      "found_by": ["keyword:ungdomsmottagning", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU16",
+      "datum": "2021-05-27",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU16.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU5",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU5",
+      "datum": "2020-02-13",
+      "titel": "Folkhälsofrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU5.html",
+      "found_by": ["keyword:ungdomsmottagning", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU1",
+      "datum": "2019-12-13",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "found_by": ["keyword:barn- och ungdomshälsovård", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B193",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "93",
+      "datum": "2019-11-28",
+      "titel": "En sammanhållen god och nära vård för barn och unga",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B193.html",
+      "found_by": ["keyword:barn- och ungdomshälsovård", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB335",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "35",
+      "datum": "2022-06-17",
+      "titel": "Tryggare i vårdyrket - en översyn av vissa frågor inom utbildning till sjuksköterska och barnmorska ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB335.html",
+      "found_by": ["keyword:ungdomsmottagning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB331",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "31",
+      "datum": "2022-06-07",
+      "titel": "Rätt och lätt - ett förbättrat regelverk för VAB",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB331.html",
+      "found_by": ["keyword:barnhälsovård"],
+      "score": 1
+    }
+  ]
+}

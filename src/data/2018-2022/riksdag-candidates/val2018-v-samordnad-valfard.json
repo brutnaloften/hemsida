@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-v-samordnad-valfard",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:samordning",
+    "keyword:samverkan mellan myndigheter",
+    "keyword:välfärd",
+    "keyword:vårdkedja",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SoU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU25",
+      "datum": "2022-06-14",
+      "titel": "En samlad strategi för alkohol-, narkotika-, dopnings- och tobakspolitiken samt spel om pengar 2022–2025",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU25.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:vårdkedja", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903107",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "107",
+      "datum": "2022-02-07",
+      "titel": "Riksrevisionens rapport om statens suicidpreventiva arbete",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903107.html",
+      "found_by": ["keyword:vårdkedja", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU25",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU25",
+      "datum": "2021-06-09",
+      "titel": "En förnyad strategi för politiken avseende alkohol, narkotika, dopning, tobak och nikotin samt spel om pengar 2021–2025",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU25.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU24",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU24",
+      "datum": "2021-06-07",
+      "titel": "Socialtjänst- och barnfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU24.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B336",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "36",
+      "datum": "2020-06-24",
+      "titel": "Ett nationellt sammanhållet system för kunskapsbaserad vård - ett system, många möjligheter",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B336.html",
+      "found_by": ["keyword:samverkan mellan myndigheter", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU12",
+      "datum": "2020-05-29",
+      "titel": "Kompetensförsörjning och prioriteringar inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU12.html",
+      "found_by": ["keyword:vårdkedja", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU11",
+      "datum": "2020-05-20",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU11.html",
+      "found_by": ["keyword:vårdkedja", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU10",
+      "datum": "2019-04-15",
+      "titel": "Alkohol-, narkotika-, dopnings- och tobaksfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU10.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB1107",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "107",
+      "datum": "2022-07-07",
+      "titel": "En effektivare samordning av administrativa tjänster genom Statens servicecenter",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB1107.html",
+      "found_by": ["keyword:samordning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU37",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU37",
+      "datum": "2022-06-13",
+      "titel": "Vård av unga vid Statens institutionsstyrelses särskilda ungdomshem",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU37.html",
+      "found_by": ["keyword:vårdkedja"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["keyword:välfärd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["keyword:välfärd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU25",
+      "datum": "2022-06-03",
+      "titel": "Regional fysisk planering i Hallands län",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU25.html",
+      "found_by": ["keyword:samordning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU28",
+      "datum": "2022-05-30",
+      "titel": "Idéburen välfärd",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU28.html",
+      "found_by": ["keyword:välfärd"],
+      "score": 1
+    }
+  ]
+}

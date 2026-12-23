@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-s-oka-svensk-export",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:export",
+    "keyword:exportfrämjande",
+    "keyword:tillväxtmarknader",
+    "keyword:exportstrategi",
+    "all-keywords",
+    "committee:NU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU19",
+      "datum": "2022-04-29",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU19.html",
+      "found_by": [
+        "keyword:export",
+        "keyword:exportfrämjande",
+        "keyword:tillväxtmarknader",
+        "all-keywords",
+        "committee:NU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801NU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU13",
+      "datum": "2021-02-12",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU13.html",
+      "found_by": ["keyword:export", "keyword:tillväxtmarknader", "all-keywords", "committee:NU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701NU5",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU5",
+      "datum": "2019-10-16",
+      "titel": "Riksrevisionens rapport om regionala exportcentrum",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU5.html",
+      "found_by": [
+        "keyword:exportfrämjande",
+        "keyword:exportstrategi",
+        "all-keywords",
+        "committee:NU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801NU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU1",
+      "datum": "2020-12-10",
+      "titel": "Utgiftsområde 24 Näringsliv",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU1.html",
+      "found_by": ["keyword:export", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701NU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU1",
+      "datum": "2019-12-11",
+      "titel": "Utgiftsområde 24 Näringsliv",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU1.html",
+      "found_by": ["keyword:exportstrategi", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901MJU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU14",
+      "datum": "2022-01-27",
+      "titel": "Livsmedelspolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU14.html",
+      "found_by": ["keyword:exportfrämjande", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d26",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 24 Näringsliv",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d26.html",
+      "found_by": ["keyword:exportstrategi", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU9",
+      "datum": "2021-06-03",
+      "titel": "Strategisk exportkontroll 2020 - krigsmateriel och produkter med dubbla användningsområden",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU9.html",
+      "found_by": ["keyword:export", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801NU11",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU11",
+      "datum": "2020-12-21",
+      "titel": "Riksrevisionens rapport om Kommerskollegiums arbete mot handelshinder",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU11.html",
+      "found_by": ["keyword:exportstrategi", "committee:NU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU13",
+      "datum": "2019-05-28",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU13.html",
+      "found_by": ["all-keywords", "committee:NU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603135",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "135",
+      "datum": "2019-05-23",
+      "titel": "Riksrevisionens rapport om regionala exportcentrum",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603135.html",
+      "found_by": ["keyword:exportfrämjande", "keyword:exportstrategi"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601MJU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU12",
+      "datum": "2019-04-12",
+      "titel": "Livsmedelspolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU12.html",
+      "found_by": ["keyword:exportfrämjande", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903269",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "269",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "found_by": ["keyword:exportfrämjande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU9",
+      "datum": "2022-06-08",
+      "titel": "Strategisk exportkontroll 2021 – krigsmateriel och produkter med dubbla användningsområden",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU9.html",
+      "found_by": ["keyword:export"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU18",
+      "datum": "2022-06-08",
+      "titel": "Förstärkt kontroll av produkter med dubbla användningsområden",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU18.html",
+      "found_by": ["keyword:export"],
+      "score": 1
+    }
+  ]
+}

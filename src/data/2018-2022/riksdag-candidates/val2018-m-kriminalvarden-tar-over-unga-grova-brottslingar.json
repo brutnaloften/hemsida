@@ -1,0 +1,220 @@
+{
+  "promise_id": "val2018-m-kriminalvarden-tar-over-unga-grova-brottslingar",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:Kriminalvården",
+    "keyword:sluten ungdomsvård",
+    "keyword:unga lagöverträdare",
+    "keyword:SiS",
+    "all-keywords",
+    "committee:JuU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901JuU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU27",
+      "datum": "2022-04-29",
+      "titel": "Unga lagöverträdare",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU27.html",
+      "found_by": [
+        "keyword:sluten ungdomsvård",
+        "keyword:unga lagöverträdare",
+        "keyword:SiS",
+        "all-keywords",
+        "committee:JuU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801JuU39",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU39",
+      "datum": "2021-04-15",
+      "titel": "Översyn av regleringen om sluten ungdomsvård",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU39.html",
+      "found_by": [
+        "keyword:Kriminalvården",
+        "keyword:sluten ungdomsvård",
+        "keyword:SiS",
+        "all-keywords",
+        "committee:JuU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801JuU28",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU28",
+      "datum": "2021-06-03",
+      "titel": "Unga lagöverträdare",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU28.html",
+      "found_by": [
+        "keyword:sluten ungdomsvård",
+        "keyword:unga lagöverträdare",
+        "all-keywords",
+        "committee:JuU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701JuU30",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU30",
+      "datum": "2020-02-20",
+      "titel": "Unga lagöverträdare",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU30.html",
+      "found_by": [
+        "keyword:Kriminalvården",
+        "keyword:unga lagöverträdare",
+        "all-keywords",
+        "committee:JuU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H90317",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "17",
+      "datum": "2021-09-23",
+      "titel": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90317.html",
+      "found_by": ["keyword:sluten ungdomsvård", "keyword:unga lagöverträdare", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H703118",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "118",
+      "datum": "2020-03-17",
+      "titel": "Ungdomsövervakning",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703118.html",
+      "found_by": ["keyword:sluten ungdomsvård", "keyword:unga lagöverträdare", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601JuU15",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU15",
+      "datum": "2019-03-29",
+      "titel": "Unga lagöverträdare",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU15.html",
+      "found_by": ["keyword:unga lagöverträdare", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901JuU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU25",
+      "datum": "2022-04-06",
+      "titel": "Kriminalvårdsfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU25.html",
+      "found_by": ["keyword:Kriminalvården", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B390",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "90",
+      "datum": "2021-12-01",
+      "titel": "En översyn av den straffrättsliga regleringen om preskription",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B390.html",
+      "found_by": ["keyword:sluten ungdomsvård", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901JuU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU5",
+      "datum": "2021-11-12",
+      "titel": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU5.html",
+      "found_by": ["keyword:unga lagöverträdare", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B363d3",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "63",
+      "datum": "2020-11-12",
+      "titel": "Barnkonventionen och svensk rätt, del 3",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B363d3.html",
+      "found_by": ["keyword:sluten ungdomsvård", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601JuU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU13",
+      "datum": "2019-04-15",
+      "titel": "Kriminalvårdsfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU13.html",
+      "found_by": ["keyword:Kriminalvården", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H6B385",
+      "doktyp": "sou",
+      "rm": "2018",
+      "beteckning": "85",
+      "datum": "2018-12-18",
+      "titel": "Slopad straffrabatt för unga myndiga",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H6B385.html",
+      "found_by": ["keyword:sluten ungdomsvård", "keyword:unga lagöverträdare"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU37",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU37",
+      "datum": "2022-06-13",
+      "titel": "Vård av unga vid Statens institutionsstyrelses särskilda ungdomshem",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU37.html",
+      "found_by": ["keyword:SiS"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU21",
+      "datum": "2022-05-20",
+      "titel": "Tillfälligt omhändertagande av villkorligt frigivna och skyddstillsynsdömda",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU21.html",
+      "found_by": ["keyword:Kriminalvården"],
+      "score": 1
+    }
+  ]
+}

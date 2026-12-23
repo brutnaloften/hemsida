@@ -1,0 +1,214 @@
+{
+  "promise_id": "val2018-kd-tillganglig-barnmorska",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:barnmorska",
+    "keyword:förlossningsvård",
+    "keyword:mödravård",
+    "keyword:graviditet",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SoU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU17",
+      "datum": "2021-06-03",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU17.html",
+      "found_by": [
+        "keyword:barnmorska",
+        "keyword:förlossningsvård",
+        "keyword:mödravård",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901SoU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU14",
+      "datum": "2022-04-11",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "found_by": [
+        "keyword:barnmorska",
+        "keyword:förlossningsvård",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SoU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU1",
+      "datum": "2019-12-13",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "found_by": [
+        "keyword:förlossningsvård",
+        "keyword:mödravård",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H80396",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "96",
+      "datum": "2021-03-02",
+      "titel": "Dröjsmålstalan vid erkännande av yrkeskvalifikationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80396.html",
+      "found_by": ["keyword:barnmorska", "keyword:graviditet", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SoU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU12",
+      "datum": "2020-05-29",
+      "titel": "Kompetensförsörjning och prioriteringar inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU12.html",
+      "found_by": ["keyword:förlossningsvård", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["keyword:mödravård", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SoU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU1",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU1.html",
+      "found_by": ["keyword:förlossningsvård", "keyword:mödravård", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB335",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "35",
+      "datum": "2022-06-17",
+      "titel": "Tryggare i vårdyrket - en översyn av vissa frågor inom utbildning till sjuksköterska och barnmorska ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB335.html",
+      "found_by": ["keyword:barnmorska", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU25",
+      "datum": "2022-06-14",
+      "titel": "En samlad strategi för alkohol-, narkotika-, dopnings- och tobakspolitiken samt spel om pengar 2022–2025",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU25.html",
+      "found_by": ["keyword:graviditet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903236",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "236",
+      "datum": "2022-06-08",
+      "titel": "Resultatskrivelse om utvecklingssamarbete och humanitärt bistånd genom multilaterala organisationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903236.html",
+      "found_by": ["keyword:mödravård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:förlossningsvård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90398",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "98",
+      "datum": "2022-04-19",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90398.html",
+      "found_by": ["keyword:graviditet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903175",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "175",
+      "datum": "2022-03-22",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903175.html",
+      "found_by": ["keyword:graviditet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903103",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "103",
+      "datum": "2022-03-15",
+      "titel": "Kommittéberättelse – kommittéernas verksamhet under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H903103.html",
+      "found_by": ["keyword:barnmorska"],
+      "score": 1
+    }
+  ]
+}

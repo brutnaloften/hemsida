@@ -1,0 +1,207 @@
+{
+  "promise_id": "val2018-l-europeiskt-fbi",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:Europol",
+    "keyword:gränsöverskridande brottslighet",
+    "keyword:polissamarbete",
+    "keyword:EU",
+    "all-keywords",
+    "committee:JuU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901JuU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU22",
+      "datum": "2022-04-29",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU22.html",
+      "found_by": [
+        "keyword:gränsöverskridande brottslighet",
+        "keyword:polissamarbete",
+        "all-keywords",
+        "committee:JuU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H803222",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "222",
+      "datum": "2021-09-13",
+      "titel": "Anpassningar av svensk lag till EU:s förordningar om Schengens informationssystem",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803222.html",
+      "found_by": ["keyword:Europol", "keyword:polissamarbete", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8036",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "6",
+      "datum": "2020-09-15",
+      "titel": "Ändrade bestämmelser om fotografier och fingeravtryck i SIS II-regelverket",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8036.html",
+      "found_by": ["keyword:Europol", "keyword:polissamarbete", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701JuU25",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU25",
+      "datum": "2020-05-12",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU25.html",
+      "found_by": ["keyword:gränsöverskridande brottslighet", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H70338",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "38",
+      "datum": "2019-11-12",
+      "titel": "Samarbete mellan svenska och norska särskilda insatsgrupper i krissituationer",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70338.html",
+      "found_by": [
+        "keyword:gränsöverskridande brottslighet",
+        "keyword:polissamarbete",
+        "all-keywords"
+      ],
+      "score": 3
+    },
+    {
+      "dok_id": "H601JuU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU10",
+      "datum": "2019-04-15",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU10.html",
+      "found_by": ["keyword:gränsöverskridande brottslighet", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903227",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "227",
+      "datum": "2022-04-19",
+      "titel": "Kompletteringar till EU:s nya gräns- och kustbevakningsförordning och förtydliganden i regler om unga lagöverträdare",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903227.html",
+      "found_by": ["keyword:Europol", "keyword:gränsöverskridande brottslighet"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903172",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "172",
+      "datum": "2022-03-22",
+      "titel": "Nya regler om informationsutbyte om brottmålsdomar i EU",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903172.html",
+      "found_by": ["keyword:Europol", "keyword:polissamarbete"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901KU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU5",
+      "datum": "2022-01-12",
+      "titel": "Uppföljning av riksdagens tillämpning av subsidiaritetsprincipen",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU5.html",
+      "found_by": ["keyword:polissamarbete", "keyword:EU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B410",
+      "doktyp": "ds",
+      "rm": "2021",
+      "beteckning": "10",
+      "datum": "2022-01-01",
+      "titel": "EU:s nya gräns- och kustbevakningsförordning. Kompletterande reglering ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B410.html",
+      "found_by": ["keyword:gränsöverskridande brottslighet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90381",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "81",
+      "datum": "2021-12-16",
+      "titel": "Anpassning av svensk rätt till EU:s nya in- och utresesystem",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90381.html",
+      "found_by": ["keyword:Europol", "keyword:polissamarbete"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B392",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "92",
+      "datum": "2021-11-30",
+      "titel": "Åtgärder i gränsnära områden ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B392.html",
+      "found_by": ["keyword:gränsöverskridande brottslighet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B427",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "27",
+      "datum": "2019-12-05",
+      "titel": "Ett nytt regelverk för Schengens informationssystem (SIS)",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B427.html",
+      "found_by": ["keyword:gränsöverskridande brottslighet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601JuU19",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU19",
+      "datum": "2019-04-05",
+      "titel": "Ett EU som skyddar: ett initiativ för att utsträcka Europeiska åklagar-myndighetens befogenheter till att även omfatta gränsöverskridande terroristbrott",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU19.html",
+      "found_by": ["keyword:gränsöverskridande brottslighet", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB421",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "21",
+      "datum": "2022-09-02",
+      "titel": "Anpassningar av svensk rätt till EU:s förordningar om interoperabilitet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB421.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

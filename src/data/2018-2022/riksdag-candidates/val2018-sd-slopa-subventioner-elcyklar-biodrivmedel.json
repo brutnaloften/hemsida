@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-slopa-subventioner-elcyklar-biodrivmedel",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:elcykelpremie",
+    "keyword:biodrivmedel",
+    "keyword:subventioner",
+    "keyword:klimatklivet",
+    "all-keywords",
+    "committee:MJU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:subventioner", "keyword:klimatklivet", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901MJU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU20",
+      "datum": "2022-03-24",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU20.html",
+      "found_by": ["keyword:klimatklivet", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701MJU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU4",
+      "datum": "2019-10-10",
+      "titel": "Riksrevisionens rapport om Klimatklivet",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU4.html",
+      "found_by": ["keyword:klimatklivet", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601MJU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU1",
+      "datum": "2018-12-14",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU1.html",
+      "found_by": ["keyword:elcykelpremie", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SkU37",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU37",
+      "datum": "2021-09-28",
+      "titel": "Pausad BNP-indexering av skatten på bensin och diesel för 2022",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU37.html",
+      "found_by": ["keyword:biodrivmedel", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801NU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU21",
+      "datum": "2021-04-30",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU21.html",
+      "found_by": ["keyword:biodrivmedel", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703170",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "170",
+      "datum": "2020-06-02",
+      "titel": "Riksrevisionens rapport om statliga åtgärder för fler miljöbilar",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703170.html",
+      "found_by": ["keyword:klimatklivet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603121",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "121",
+      "datum": "2019-05-16",
+      "titel": "Riksrevisionens rapport om Klimatklivet",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603121.html",
+      "found_by": ["keyword:klimatklivet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603101",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "101",
+      "datum": "2019-04-15",
+      "titel": "Årsredovisning för staten 2018",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603101.html",
+      "found_by": ["keyword:elcykelpremie", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903286",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "286",
+      "datum": "2022-09-13",
+      "titel": "Bolags rörlighet över gränserna inom EU",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903286.html",
+      "found_by": ["keyword:subventioner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903247",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "247",
+      "datum": "2022-05-24",
+      "titel": "Sveriges genomförande av Agenda 2030",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903247.html",
+      "found_by": ["keyword:subventioner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903243",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "243",
+      "datum": "2022-05-05",
+      "titel": "Pausad höjning av reduktionsplikten för bensin och diesel 2023",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903243.html",
+      "found_by": ["keyword:biodrivmedel"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90398",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "98",
+      "datum": "2022-04-19",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90398.html",
+      "found_by": ["keyword:biodrivmedel"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903100",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "100",
+      "datum": "2022-04-19",
+      "titel": "2022 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903100.html",
+      "found_by": ["keyword:klimatklivet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

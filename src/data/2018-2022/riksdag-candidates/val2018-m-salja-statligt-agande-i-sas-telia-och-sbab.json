@@ -1,0 +1,211 @@
+{
+  "promise_id": "val2018-m-salja-statligt-agande-i-sas-telia-och-sbab",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:statligt ägande",
+    "keyword:försäljning",
+    "keyword:SAS",
+    "keyword:Telia",
+    "keyword:SBAB",
+    "all-keywords",
+    "committee:NU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": [
+        "keyword:statligt ägande",
+        "keyword:SAS",
+        "keyword:Telia",
+        "keyword:SBAB",
+        "all-keywords"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H803140",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "140",
+      "datum": "2021-06-22",
+      "titel": "2021 års redogörelse för företag med statligt ägande",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803140.html",
+      "found_by": [
+        "keyword:statligt ägande",
+        "keyword:SAS",
+        "keyword:Telia",
+        "keyword:SBAB",
+        "all-keywords"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901NU4",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU4",
+      "datum": "2021-12-22",
+      "titel": "2021 års redogörelse för bolag med statligt ägande",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU4.html",
+      "found_by": ["keyword:statligt ägande", "keyword:SBAB", "all-keywords", "committee:NU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801NU4",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU4",
+      "datum": "2020-12-18",
+      "titel": "2020 års redogörelse för företag med statligt ägande",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU4.html",
+      "found_by": ["keyword:statligt ägande", "keyword:SBAB", "all-keywords", "committee:NU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:SAS", "keyword:Telia", "keyword:SBAB"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803101",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "101",
+      "datum": "2021-04-15",
+      "titel": "Årsredovisning för staten 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803101.html",
+      "found_by": ["keyword:SAS", "keyword:SBAB", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H703140",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "140",
+      "datum": "2020-06-16",
+      "titel": "2020 års redogörelse för företag med statligt ägande",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703140.html",
+      "found_by": ["keyword:statligt ägande", "keyword:SBAB", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701NU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU4",
+      "datum": "2019-12-19",
+      "titel": "Statliga företag",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU4.html",
+      "found_by": ["keyword:statligt ägande", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H603140",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "140",
+      "datum": "2019-06-18",
+      "titel": "2019 års redogörelse för företag med statligt ägande",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603140.html",
+      "found_by": ["keyword:statligt ägande", "keyword:SBAB", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601NU9",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU9",
+      "datum": "2019-03-28",
+      "titel": "Återköpsprogram av aktier i Telia Company AB",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU9.html",
+      "found_by": ["keyword:statligt ägande", "keyword:Telia", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601NU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU4",
+      "datum": "2019-02-18",
+      "titel": "Statliga företag",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU4.html",
+      "found_by": ["keyword:statligt ägande", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:SAS", "keyword:Telia"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU15",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU15",
+      "datum": "2019-06-11",
+      "titel": "Riksrevisionens rapport om försäljningarna av statens aktier i Nordea",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU15.html",
+      "found_by": ["keyword:försäljning", "committee:NU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60349",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "49",
+      "datum": "2019-03-07",
+      "titel": "Riksrevisionens rapport om försäljningarna av statens aktier i Nordea",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60349.html",
+      "found_by": ["keyword:försäljning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU48",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU48",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudgetar för 2022 – Stöd till jordbruket och fiskerinäringen, kompensation för höga energipriser samt rekapitalisering av SAS AB",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU48.html",
+      "found_by": ["keyword:SAS"],
+      "score": 1
+    }
+  ]
+}

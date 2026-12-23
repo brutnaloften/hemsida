@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-sd-avskaffa-arbetsformedlingen-nuvarande-form",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:Arbetsförmedlingen",
+    "keyword:reformering",
+    "keyword:fristående aktörer",
+    "keyword:matchning",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801AU7",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU7",
+      "datum": "2021-01-21",
+      "titel": "Riksrevisionens rapport om Arbetsförmedlingens tjänst Stöd och matchning",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU7.html",
+      "found_by": [
+        "keyword:Arbetsförmedlingen",
+        "keyword:matchning",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901AU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU15",
+      "datum": "2022-06-14",
+      "titel": "Förbättrade förutsättningar för den arbetsmarknadspolitiska verksamheten",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU15.html",
+      "found_by": ["keyword:Arbetsförmedlingen", "keyword:fristående aktörer", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701AU6",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU6",
+      "datum": "2020-01-30",
+      "titel": "Riksrevisionens rapport om Arbetsförmedlingens matchningsarbete",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU6.html",
+      "found_by": ["keyword:Arbetsförmedlingen", "keyword:matchning", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701AU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU4",
+      "datum": "2019-12-12",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU4.html",
+      "found_by": ["keyword:fristående aktörer", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601AU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU6",
+      "datum": "2019-03-22",
+      "titel": "Arbetsmarknad och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU6.html",
+      "found_by": ["keyword:fristående aktörer", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:fristående aktörer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B427",
+      "doktyp": "ds",
+      "rm": "2021",
+      "beteckning": "27",
+      "datum": "2022-01-01",
+      "titel": "Vissa lagförslag med anledning av en reformerad arbetsmarknadspolitisk verksamhet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B427.html",
+      "found_by": ["keyword:fristående aktörer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU6",
+      "datum": "2021-12-09",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU6.html",
+      "found_by": ["all-keywords", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU5",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU5",
+      "datum": "2020-12-10",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU5.html",
+      "found_by": ["all-keywords", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80339",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "39",
+      "datum": "2020-11-04",
+      "titel": "Riksrevisionens rapport om arbetsförmedlingens tjänst Stöd och matchning",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80339.html",
+      "found_by": ["keyword:Arbetsförmedlingen", "keyword:matchning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B341",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "41",
+      "datum": "2020-06-26",
+      "titel": "Kommuner som utförare av tjänster åt Arbetsförmedlingen - en analys av de rättsliga förutsättningarna",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B341.html",
+      "found_by": ["keyword:fristående aktörer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU2",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU2",
+      "datum": "2019-12-12",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU2.html",
+      "found_by": ["all-keywords", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70346",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "46",
+      "datum": "2019-11-19",
+      "titel": "Riksrevisionens rapport om Arbetsförmedlingens matchningsarbete",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70346.html",
+      "found_by": ["keyword:Arbetsförmedlingen", "keyword:matchning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903280",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "280",
+      "datum": "2022-07-26",
+      "titel": "Förvalsalternativet inom premiepensionen",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903280.html",
+      "found_by": ["keyword:reformering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903265",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "265",
+      "datum": "2022-06-21",
+      "titel": "Riksrevisionens rapport om fastighetsbildningen i Sverige",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903265.html",
+      "found_by": ["keyword:reformering"],
+      "score": 1
+    }
+  ]
+}

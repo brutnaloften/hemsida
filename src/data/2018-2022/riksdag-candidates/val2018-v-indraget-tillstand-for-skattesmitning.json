@@ -1,0 +1,199 @@
+{
+  "promise_id": "val2018-v-indraget-tillstand-for-skattesmitning",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:bankoktroj",
+    "keyword:tillstånd",
+    "keyword:skatteflykt",
+    "keyword:Finansinspektionen",
+    "keyword:banker",
+    "all-keywords",
+    "committee:FiU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601FiU42",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU42",
+      "datum": "2019-06-13",
+      "titel": "Stärkta åtgärder mot penningtvätt",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU42.html",
+      "found_by": ["keyword:banker", "all-keywords", "committee:FiU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901FiU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU22",
+      "datum": "2022-04-05",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU22.html",
+      "found_by": ["all-keywords", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU22",
+      "datum": "2021-03-11",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU22.html",
+      "found_by": ["all-keywords", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FiU22",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU22",
+      "datum": "2018-12-21",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU22.html",
+      "found_by": ["all-keywords", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901MJU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU30",
+      "datum": "2022-06-14",
+      "titel": "Tydligare bestämmelser om ersättning vid avslag på ansökningar om tillstånd till avverkning i fjällnära skog",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU30.html",
+      "found_by": ["keyword:tillstånd"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB329",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "29",
+      "datum": "2022-06-02",
+      "titel": "Inkomstskatterapporter och några redovisningsfrågor ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB329.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903207",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "207",
+      "datum": "2022-04-05",
+      "titel": "Tydligare bestämmelser om ersättning vid avslag på ansökningar om tillstånd till avverkning i fjällnära skog",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903207.html",
+      "found_by": ["keyword:tillstånd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU12",
+      "datum": "2022-03-22",
+      "titel": "Subsidiaritetsprövning av kommissionens förslag till direktiv om en global minimiskatt för multinationella företag inom EU",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU12.html",
+      "found_by": ["keyword:skatteflykt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU16",
+      "datum": "2022-03-18",
+      "titel": "Utlänningar i Sverige utan tillstånd",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU16.html",
+      "found_by": ["keyword:tillstånd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU14",
+      "datum": "2022-02-18",
+      "titel": "Redovisning av användningen av hemliga tvångsmedel under 2020",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU14.html",
+      "found_by": ["keyword:tillstånd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU11",
+      "datum": "2021-12-13",
+      "titel": "Riskskatt för kreditinstitut",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU11.html",
+      "found_by": ["keyword:banker"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU7",
+      "datum": "2021-11-11",
+      "titel": "Skatteavtal mellan Sverige och Slovenien",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU7.html",
+      "found_by": ["keyword:skatteflykt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU4",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU4",
+      "datum": "2021-11-03",
+      "titel": "Ändring i skatteavtalet mellan Sverige samt Storbritannien och Nordirland",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU4.html",
+      "found_by": ["keyword:skatteflykt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU7",
+      "datum": "2021-09-28",
+      "titel": "Regeringsprövning av kalkstenstäkter i undantagsfall",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU7.html",
+      "found_by": ["keyword:tillstånd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU2",
+      "datum": "2021-09-21",
+      "titel": "Utbetalning av ersättning för personlig assistans endast vid tillstånd",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU2.html",
+      "found_by": ["keyword:tillstånd"],
+      "score": 1
+    }
+  ]
+}

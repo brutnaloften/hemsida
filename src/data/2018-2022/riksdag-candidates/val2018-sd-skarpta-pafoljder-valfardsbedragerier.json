@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-sd-skarpta-pafoljder-valfardsbedragerier",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:bidragsbrott",
+    "keyword:välfärdsbrott",
+    "keyword:socialförsäkring",
+    "keyword:bedrägeri",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SfU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU17",
+      "datum": "2022-05-09",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU17.html",
+      "found_by": [
+        "keyword:bidragsbrott",
+        "keyword:välfärdsbrott",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SfU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU21",
+      "datum": "2021-04-19",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU21.html",
+      "found_by": [
+        "keyword:välfärdsbrott",
+        "keyword:socialförsäkring",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801JuU41",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU41",
+      "datum": "2021-06-11",
+      "titel": "Åtgärder för att förbättra polisens effektivitet",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU41.html",
+      "found_by": ["keyword:välfärdsbrott", "keyword:bedrägeri", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SfU20",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU20",
+      "datum": "2019-05-02",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU20.html",
+      "found_by": ["keyword:socialförsäkring", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H603132",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "132",
+      "datum": "2019-06-03",
+      "titel": "Ett starkare skydd för välfärdssystemen",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603132.html",
+      "found_by": ["keyword:bidragsbrott", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903285",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "285",
+      "datum": "2022-09-07",
+      "titel": "Riksrevisionens rapport om den statliga lönegarantin",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903285.html",
+      "found_by": ["keyword:bedrägeri"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903280",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "280",
+      "datum": "2022-07-26",
+      "titel": "Förvalsalternativet inom premiepensionen",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903280.html",
+      "found_by": ["keyword:socialförsäkring"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB1112",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "112",
+      "datum": "2022-07-07",
+      "titel": "Åtgärder mot otillåten påverkan och korruption",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB1112.html",
+      "found_by": ["keyword:välfärdsbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB339",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "39",
+      "datum": "2022-07-04",
+      "titel": "Ett register för alla bostadsrätter",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB339.html",
+      "found_by": ["keyword:välfärdsbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB336",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "36",
+      "datum": "2022-06-17",
+      "titel": "Arbetslivskriminalitet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB336.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU28",
+      "datum": "2022-06-02",
+      "titel": "Stärkt kontroll och kvalitet i folkbokföringen",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU28.html",
+      "found_by": ["keyword:välfärdsbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU22",
+      "datum": "2022-04-29",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU22.html",
+      "found_by": ["keyword:bidragsbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:socialförsäkring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:bidragsbrott"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903179",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "179",
+      "datum": "2022-03-22",
+      "titel": "Ett bättre premiepensionssystem",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903179.html",
+      "found_by": ["keyword:socialförsäkring"],
+      "score": 1
+    }
+  ]
+}

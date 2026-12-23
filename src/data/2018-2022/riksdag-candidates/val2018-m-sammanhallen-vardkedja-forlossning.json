@@ -1,0 +1,226 @@
+{
+  "promise_id": "val2018-m-sammanhallen-vardkedja-forlossning",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:mödravård",
+    "keyword:förlossningsvård",
+    "keyword:eftervård",
+    "keyword:vårdkedja",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SoU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU17",
+      "datum": "2021-06-03",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU17.html",
+      "found_by": [
+        "keyword:mödravård",
+        "keyword:förlossningsvård",
+        "keyword:eftervård",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H701SoU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU12",
+      "datum": "2020-05-29",
+      "titel": "Kompetensförsörjning och prioriteringar inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU12.html",
+      "found_by": [
+        "keyword:förlossningsvård",
+        "keyword:eftervård",
+        "keyword:vårdkedja",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H701SoU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU1",
+      "datum": "2019-12-13",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "found_by": [
+        "keyword:mödravård",
+        "keyword:förlossningsvård",
+        "keyword:eftervård",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901SoU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU14",
+      "datum": "2022-04-11",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "found_by": [
+        "keyword:förlossningsvård",
+        "keyword:eftervård",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["keyword:mödravård", "keyword:eftervård", "all-keywords", "committee:SoU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SoU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU1",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU1.html",
+      "found_by": [
+        "keyword:mödravård",
+        "keyword:förlossningsvård",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SoU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU11",
+      "datum": "2020-05-20",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU11.html",
+      "found_by": ["keyword:vårdkedja", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU37",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU37",
+      "datum": "2022-06-13",
+      "titel": "Vård av unga vid Statens institutionsstyrelses särskilda ungdomshem",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU37.html",
+      "found_by": ["keyword:eftervård", "keyword:vårdkedja"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:vårdkedja", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB322",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "22",
+      "datum": "2022-05-20",
+      "titel": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "found_by": ["keyword:vårdkedja", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903230",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "230",
+      "datum": "2022-04-19",
+      "titel": "Vård av unga vid Statens institutionsstyrelses särskilda ungdomshem",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903230.html",
+      "found_by": ["keyword:eftervård", "keyword:vårdkedja"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB36",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "6",
+      "datum": "2022-02-23",
+      "titel": "Hälso- och sjukvårdens beredskap - struktur för ökad förmåga ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB36.html",
+      "found_by": ["keyword:eftervård", "keyword:vårdkedja"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903236",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "236",
+      "datum": "2022-06-08",
+      "titel": "Resultatskrivelse om utvecklingssamarbete och humanitärt bistånd genom multilaterala organisationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903236.html",
+      "found_by": ["keyword:mödravård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:förlossningsvård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903107",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "107",
+      "datum": "2022-02-07",
+      "titel": "Riksrevisionens rapport om statens suicidpreventiva arbete",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903107.html",
+      "found_by": ["keyword:vårdkedja"],
+      "score": 1
+    }
+  ]
+}

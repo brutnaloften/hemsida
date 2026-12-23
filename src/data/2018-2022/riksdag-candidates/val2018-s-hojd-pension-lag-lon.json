@@ -1,0 +1,227 @@
+{
+  "promise_id": "val2018-s-hojd-pension-lag-lon",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:garantipension",
+    "keyword:bostadstillägg",
+    "keyword:pensionärer",
+    "keyword:låg lön",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SfU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU25",
+      "datum": "2022-05-23",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU25.html",
+      "found_by": [
+        "keyword:bostadstillägg",
+        "keyword:pensionärer",
+        "keyword:låg lön",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901SfU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU2",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU2.html",
+      "found_by": [
+        "keyword:garantipension",
+        "keyword:bostadstillägg",
+        "keyword:pensionärer",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801SfU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU2",
+      "datum": "2020-12-09",
+      "titel": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU2.html",
+      "found_by": [
+        "keyword:garantipension",
+        "keyword:bostadstillägg",
+        "keyword:låg lön",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H701SfU7",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU7",
+      "datum": "2019-10-11",
+      "titel": "Förbättrat grundskydd för pensionärer",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU7.html",
+      "found_by": [
+        "keyword:garantipension",
+        "keyword:bostadstillägg",
+        "keyword:pensionärer",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901FiU49",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU49",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "found_by": [
+        "keyword:garantipension",
+        "keyword:bostadstillägg",
+        "keyword:pensionärer",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901FiU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU21",
+      "datum": "2022-06-14",
+      "titel": "Vårändringsbudget för 2022 samt extra ändringsbudget om stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU21.html",
+      "found_by": ["keyword:pensionärer", "keyword:låg lön", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU12",
+      "datum": "2022-02-18",
+      "titel": "Pensioner",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU12.html",
+      "found_by": ["keyword:garantipension", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SfU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU16",
+      "datum": "2021-03-12",
+      "titel": "Pensioner",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU16.html",
+      "found_by": ["keyword:bostadstillägg", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU30",
+      "datum": "2022-06-13",
+      "titel": "Borttagande av regler för tillgodoräknande av försäkringstid",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU30.html",
+      "found_by": ["keyword:garantipension", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["keyword:låg lön", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU26",
+      "datum": "2022-06-08",
+      "titel": "Höjt bostadstillägg till pensionärer och höjt minimibelopp vid fastställande av avgifter enligt socialtjänstlagen",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU26.html",
+      "found_by": ["keyword:bostadstillägg", "keyword:pensionärer"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903180",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "180",
+      "datum": "2022-03-22",
+      "titel": "Höjt bostadstillägg till pensionärer och höjt minimibelopp vid fastställande av avgifter enligt socialtjänstlagen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903180.html",
+      "found_by": ["keyword:bostadstillägg", "keyword:pensionärer"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B47",
+      "doktyp": "ds",
+      "rm": "2020",
+      "beteckning": "7",
+      "datum": "2020-03-13",
+      "titel": "Inkomstpensionstillägg",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B47.html",
+      "found_by": ["keyword:låg lön", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU2",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU2",
+      "datum": "2019-12-10",
+      "titel": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU2.html",
+      "found_by": ["keyword:garantipension", "keyword:pensionärer"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU6",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU6",
+      "datum": "2019-10-11",
+      "titel": "Ytterligare fortsatt utbetalning av garantipension",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU6.html",
+      "found_by": ["keyword:garantipension", "keyword:pensionärer"],
+      "score": 2
+    }
+  ]
+}

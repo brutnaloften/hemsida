@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-sankt-arbetsgivaravgift",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:arbetsgivaravgift",
+    "keyword:socialavgifter",
+    "keyword:småföretag",
+    "keyword:skatt",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H90397",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "97",
+      "datum": "2022-02-01",
+      "titel": "Förstärkt nedsättning av arbetsgivaravgifter för 19-23-åringar under sommaren 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90397.html",
+      "found_by": ["keyword:arbetsgivaravgift", "keyword:socialavgifter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H80383",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "83",
+      "datum": "2021-01-19",
+      "titel": "Extra ändringsbudget för 2021 - Förstärkta stöd till företag, nedsättning av arbetsgivaravgifter för unga och andra åtgärder med anledning av coronaviruset",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80383.html",
+      "found_by": ["keyword:arbetsgivaravgift", "keyword:socialavgifter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU11",
+      "datum": "2022-02-18",
+      "titel": "Socialavgifter",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU11.html",
+      "found_by": ["keyword:socialavgifter", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU1",
+      "datum": "2021-12-07",
+      "titel": "Utgiftsområde 3 Skatt, tull och exekution",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU1.html",
+      "found_by": ["keyword:skatt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803202",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "202",
+      "datum": "2021-05-25",
+      "titel": "Extra ändringsbudget för 2021 - Förstärkt nedsättning av arbetsgivaravgifterna för 19-23-åringar under juni-augusti 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803202.html",
+      "found_by": ["keyword:arbetsgivaravgift", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU22",
+      "datum": "2021-05-12",
+      "titel": "Tillfällig nedsättning av arbetsgivaravgifter för upp till två anställda",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU22.html",
+      "found_by": ["keyword:arbetsgivaravgift", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803110",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "110",
+      "datum": "2021-03-16",
+      "titel": "Ytterligare förstärkt nedsättning av arbetsgivaravgifter för personer som arbetar med forskning eller utveckling",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803110.html",
+      "found_by": ["keyword:arbetsgivaravgift", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU13",
+      "datum": "2021-02-17",
+      "titel": "Socialavgifter",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU13.html",
+      "found_by": ["keyword:socialavgifter", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU50",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU50",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU50.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903270",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "270",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903270.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903268",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "268",
+      "datum": "2022-06-16",
+      "titel": "Återkallelse av regeringens proposition 2021/22:253 Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903268.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903253",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "253",
+      "datum": "2022-06-02",
+      "titel": "Extra ändringsbudget för 2022 - Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903253.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903245",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "245",
+      "datum": "2022-05-31",
+      "titel": "Höjd skatt på alkohol och tobak",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903245.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903240",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "240",
+      "datum": "2022-05-10",
+      "titel": "BNP-indexering av skatterna på kemikalier i viss elektronik och avfallsförbränning",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903240.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    }
+  ]
+}

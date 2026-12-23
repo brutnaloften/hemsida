@@ -1,0 +1,205 @@
+{
+  "promise_id": "val2018-l-mer-resurser-till-aklagare-domstol-tull-och-kriminalvard",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:Åklagarmyndigheten",
+    "keyword:Domstolsverket",
+    "keyword:Tullverket",
+    "keyword:Kriminalvården",
+    "keyword:anslag",
+    "all-keywords",
+    "committee:JuU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901JuU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU1",
+      "datum": "2021-12-03",
+      "titel": "Utgiftsområde 4 Rättsväsendet",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU1.html",
+      "found_by": [
+        "keyword:Åklagarmyndigheten",
+        "keyword:Kriminalvården",
+        "keyword:anslag",
+        "all-keywords",
+        "committee:JuU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H701JuU25",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU25",
+      "datum": "2020-05-12",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU25.html",
+      "found_by": ["keyword:Tullverket", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701JuU29",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU29",
+      "datum": "2020-04-24",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU29.html",
+      "found_by": ["keyword:Åklagarmyndigheten", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903279",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "279",
+      "datum": "2022-07-19",
+      "titel": "Snabbare lagföring av brott",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903279.html",
+      "found_by": ["keyword:Domstolsverket", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901JuU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU22",
+      "datum": "2022-04-29",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU22.html",
+      "found_by": ["all-keywords", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B374",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "74",
+      "datum": "2020-12-15",
+      "titel": "En europeisk åklagarmyndighet i Sverige",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B374.html",
+      "found_by": ["keyword:Åklagarmyndigheten", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80349",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "49",
+      "datum": "2020-11-17",
+      "titel": "Utökade möjligheter för Tullverket att besluta om postspärrar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80349.html",
+      "found_by": ["keyword:Tullverket", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703169",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "169",
+      "datum": "2020-05-28",
+      "titel": "Utvidgad förundersökningsrätt för Tullverket",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703169.html",
+      "found_by": ["keyword:Tullverket", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903285",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "285",
+      "datum": "2022-09-07",
+      "titel": "Riksrevisionens rapport om den statliga lönegarantin",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903285.html",
+      "found_by": ["keyword:Domstolsverket"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB348",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "48",
+      "datum": "2022-09-05",
+      "titel": "Tullverkets rättsliga befogenheter i en ny tid ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB348.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903282",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "282",
+      "datum": "2022-07-26",
+      "titel": "Riksrevisionens rapport om migrationsdomstolarnas handläggningstider i asylmål",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903282.html",
+      "found_by": ["keyword:Domstolsverket"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903241",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "241",
+      "datum": "2022-06-21",
+      "titel": "Riksrevisionens rapport om den årliga omräkningen av myndigheternas anslag",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903241.html",
+      "found_by": ["keyword:anslag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU45",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU45",
+      "datum": "2022-06-09",
+      "titel": "Riksrevisionens rapport om Ekobrottsmyndighetens arbete mot den organiserade ekonomiska brottsligheten",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU45.html",
+      "found_by": ["keyword:Åklagarmyndigheten"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU21",
+      "datum": "2022-05-20",
+      "titel": "Tillfälligt omhändertagande av villkorligt frigivna och skyddstillsynsdömda",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU21.html",
+      "found_by": ["keyword:Kriminalvården"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU19",
+      "datum": "2022-04-21",
+      "titel": "Riksrevisionens rapport om ersättning till rättsliga biträden i brottmål",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU19.html",
+      "found_by": ["keyword:Domstolsverket"],
+      "score": 1
+    }
+  ]
+}

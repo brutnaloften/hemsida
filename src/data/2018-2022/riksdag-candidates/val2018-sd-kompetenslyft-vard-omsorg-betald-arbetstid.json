@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-kompetenslyft-vard-omsorg-betald-arbetstid",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kompetenslyft",
+    "keyword:vidareutbildning",
+    "keyword:vårdpersonal",
+    "keyword:omsorgspersonal",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SoU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU14",
+      "datum": "2022-04-11",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "found_by": ["keyword:vårdpersonal", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["keyword:kompetenslyft", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901UbU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU16",
+      "datum": "2022-03-25",
+      "titel": "Lärare och elever",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU16.html",
+      "found_by": ["keyword:kompetenslyft", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903177",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "177",
+      "datum": "2022-03-21",
+      "titel": "Sammanhållen vård- och omsorgsdokumentation",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903177.html",
+      "found_by": ["keyword:vårdpersonal", "keyword:omsorgspersonal"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:omsorgspersonal", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803175",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "175",
+      "datum": "2021-04-13",
+      "titel": "Stärkt kompetens i vård och omsorg - reglering av undersköterskeyrket",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803175.html",
+      "found_by": ["keyword:omsorgspersonal", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU9",
+      "datum": "2021-02-26",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU9.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80389",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "89",
+      "datum": "2021-02-18",
+      "titel": "Riksrevisionens rapport om granskning av statens styrning av äldreomsorgen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80389.html",
+      "found_by": ["keyword:vårdpersonal", "keyword:omsorgspersonal"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU12",
+      "datum": "2020-05-29",
+      "titel": "Kompetensförsörjning och prioriteringar inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU12.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903281",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "281",
+      "datum": "2022-08-23",
+      "titel": "Vissa frågor inom hälso- och sjukvårdsområdet",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903281.html",
+      "found_by": ["keyword:omsorgspersonal"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903266",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "266",
+      "datum": "2022-06-28",
+      "titel": "Riksrevisionens rapport om digitala läkarbesök och hyrläkare i sjukskrivningsprocessen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903266.html",
+      "found_by": ["keyword:vårdpersonal"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903249",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "249",
+      "datum": "2022-05-31",
+      "titel": "Vissa frågor inom hälso- och sjukvårdsområdet",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903249.html",
+      "found_by": ["keyword:omsorgspersonal"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU23",
+      "datum": "2022-04-12",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU23.html",
+      "found_by": ["keyword:vårdpersonal"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU9",
+      "datum": "2022-04-07",
+      "titel": "Fjärde järnvägspaketet och andra järnvägsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU9.html",
+      "found_by": ["keyword:kompetenslyft"],
+      "score": 1
+    }
+  ]
+}

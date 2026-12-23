@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-aterta-asylansokan-vid-forhalning",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:asylansökan",
+    "keyword:medverkan",
+    "keyword:identitet",
+    "keyword:avskrivning",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": ["keyword:asylansökan", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903276",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "276",
+      "datum": "2022-07-19",
+      "titel": "Stärkt system för samordningsnummer",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903276.html",
+      "found_by": ["keyword:asylansökan", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903215",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "215",
+      "datum": "2022-04-05",
+      "titel": "En ny lag om företagsrekonstruktion",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903215.html",
+      "found_by": ["keyword:avskrivning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:avskrivning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903131",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "131",
+      "datum": "2022-03-01",
+      "titel": "Nytt regelverk för kvalificerade säkerhetsärenden",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903131.html",
+      "found_by": ["keyword:asylansökan", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU20",
+      "datum": "2021-04-09",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU20.html",
+      "found_by": ["keyword:asylansökan", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80371",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "71",
+      "datum": "2020-12-17",
+      "titel": "Uppenbart ogrundade ansökningar och fastställande av säkra ursprungsländer",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80371.html",
+      "found_by": ["keyword:asylansökan", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703191",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "191",
+      "datum": "2020-06-30",
+      "titel": "Riksrevisionens rapport om återvändandeverksamheten",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703191.html",
+      "found_by": ["keyword:asylansökan", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903282",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "282",
+      "datum": "2022-07-26",
+      "titel": "Riksrevisionens rapport om migrationsdomstolarnas handläggningstider i asylmål",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903282.html",
+      "found_by": ["keyword:asylansökan"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU40",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU40",
+      "datum": "2022-06-10",
+      "titel": "Kommittéberättelse – kommittéernas verksamhet under 2021, m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU40.html",
+      "found_by": ["keyword:medverkan"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU34",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU34",
+      "datum": "2022-06-09",
+      "titel": "Registrering av kontantkort – förbättrad tillgång till uppgifter för brottsbekämpande myndigheter",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU34.html",
+      "found_by": ["keyword:identitet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903134",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "134",
+      "datum": "2022-02-24",
+      "titel": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903134.html",
+      "found_by": ["keyword:asylansökan"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU13",
+      "datum": "2022-02-18",
+      "titel": "2021 års redogörelse för tillämpningen av lagen om särskild utlänningskontroll",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU13.html",
+      "found_by": ["keyword:medverkan"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU12",
+      "datum": "2022-02-18",
+      "titel": "Studiestöd",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU12.html",
+      "found_by": ["keyword:avskrivning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU8",
+      "datum": "2022-02-10",
+      "titel": "Riksrevisionens rapport om att komma till Sverige som anhörig",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU8.html",
+      "found_by": ["keyword:identitet"],
+      "score": 1
+    }
+  ]
+}

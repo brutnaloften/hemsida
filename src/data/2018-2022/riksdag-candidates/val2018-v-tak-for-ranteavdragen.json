@@ -1,0 +1,202 @@
+{
+  "promise_id": "val2018-v-tak-for-ranteavdragen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:ränteavdrag",
+    "keyword:tak",
+    "keyword:skattereduktion för underskott av kapital",
+    "keyword:bostadslån",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H60398",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "98",
+      "datum": "2019-04-10",
+      "titel": "Redovisning av skatteutgifter 2019",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60398.html",
+      "found_by": [
+        "keyword:ränteavdrag",
+        "keyword:skattereduktion för underskott av kapital",
+        "all-keywords"
+      ],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["keyword:ränteavdrag", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903228",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "228",
+      "datum": "2022-04-19",
+      "titel": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk ",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903228.html",
+      "found_by": ["keyword:skattereduktion för underskott av kapital", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU22",
+      "datum": "2022-04-05",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU22.html",
+      "found_by": ["keyword:bostadslån", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB34",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "4",
+      "datum": "2022-02-08",
+      "titel": "Minska gapet - Åtgärder för jämställda livsinkomster",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB34.html",
+      "found_by": ["keyword:skattereduktion för underskott av kapital", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU19",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU19",
+      "datum": "2021-03-31",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU19.html",
+      "found_by": ["keyword:ränteavdrag", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU22",
+      "datum": "2021-03-11",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU22.html",
+      "found_by": ["keyword:bostadslån", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703175",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "175",
+      "datum": "2020-06-16",
+      "titel": "Skattereduktion för boende i vissa glest befolkade områden - regional skattereduktion",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703175.html",
+      "found_by": ["keyword:skattereduktion för underskott av kapital", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU18",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU18",
+      "datum": "2020-05-04",
+      "titel": "Höjt tak för uppskov med kapitalvinst vid avyttring av privatbostad",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU18.html",
+      "found_by": ["keyword:tak", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU21",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU21",
+      "datum": "2020-03-20",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU21.html",
+      "found_by": ["keyword:ränteavdrag", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H501SkU25",
+      "doktyp": "bet",
+      "rm": "2017/18",
+      "beteckning": "SkU25",
+      "datum": "2018-10-16",
+      "titel": "Nya skatteregler för företagssektorn",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H501SkU25.html",
+      "found_by": ["keyword:ränteavdrag", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU34",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU34",
+      "datum": "2022-06-16",
+      "titel": "Subsidiaritetsprövning av kommissionens förslag till direktiv om införandet av ett avdrag för eget kapital och en begränsning av avdrag för räntor i bolagssektorn",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU34.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB312",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "12",
+      "datum": "2022-04-05",
+      "titel": "Startlån till förstagångsköpare av bostad",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB312.html",
+      "found_by": ["keyword:bostadslån"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB314",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "14",
+      "datum": "2022-03-30",
+      "titel": "Sänk tröskeln till en god bostad ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB314.html",
+      "found_by": ["keyword:bostadslån"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    }
+  ]
+}

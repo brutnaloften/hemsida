@@ -1,0 +1,222 @@
+{
+  "promise_id": "val2018-s-nej-till-marknadshyror",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:marknadshyror",
+    "keyword:fri hyressättning",
+    "keyword:bruksvärdessystemet",
+    "keyword:hyreslagen",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601CU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU8",
+      "datum": "2019-02-27",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU8.html",
+      "found_by": [
+        "keyword:marknadshyror",
+        "keyword:fri hyressättning",
+        "keyword:bruksvärdessystemet",
+        "keyword:hyreslagen",
+        "all-keywords",
+        "committee:CU"
+      ],
+      "score": 6
+    },
+    {
+      "dok_id": "H901CU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU5",
+      "datum": "2022-04-22",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU5.html",
+      "found_by": [
+        "keyword:fri hyressättning",
+        "keyword:bruksvärdessystemet",
+        "keyword:hyreslagen",
+        "all-keywords",
+        "committee:CU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801CU7",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU7",
+      "datum": "2021-02-05",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU7.html",
+      "found_by": [
+        "keyword:fri hyressättning",
+        "keyword:bruksvärdessystemet",
+        "keyword:hyreslagen",
+        "all-keywords",
+        "committee:CU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H9B358",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "58",
+      "datum": "2021-07-06",
+      "titel": "Läge och kvalitet i hyressättningen",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B358.html",
+      "found_by": [
+        "keyword:marknadshyror",
+        "keyword:fri hyressättning",
+        "keyword:bruksvärdessystemet",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901CU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU2",
+      "datum": "2021-11-15",
+      "titel": "Stärkt skydd för hyresgäster",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU2.html",
+      "found_by": ["keyword:marknadshyror", "keyword:hyreslagen", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9B350",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "50",
+      "datum": "2021-06-04",
+      "titel": "Fri hyressättning vid nyproduktion",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B350.html",
+      "found_by": ["keyword:fri hyressättning", "keyword:bruksvärdessystemet", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB312",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "12",
+      "datum": "2022-04-05",
+      "titel": "Startlån till förstagångsköpare av bostad",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB312.html",
+      "found_by": ["keyword:marknadshyror", "keyword:bruksvärdessystemet"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901CU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU10",
+      "datum": "2022-03-25",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU10.html",
+      "found_by": ["keyword:hyreslagen", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B423",
+      "doktyp": "ds",
+      "rm": "2021",
+      "beteckning": "23",
+      "datum": "2021-07-20",
+      "titel": "Ett oberoende tvistlösningsförfarande för kollektiva hyrestvister",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B423.html",
+      "found_by": ["keyword:bruksvärdessystemet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701CU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU9",
+      "datum": "2020-02-13",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU9.html",
+      "found_by": ["all-keywords", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70371",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "71",
+      "datum": "2020-01-29",
+      "titel": "Riksrevisionens rapport om stöd till renovering och energieffektivisering",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70371.html",
+      "found_by": ["keyword:bruksvärdessystemet", "keyword:hyreslagen"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601CU18",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU18",
+      "datum": "2019-06-07",
+      "titel": "Fler tillval för hyresgäster",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU18.html",
+      "found_by": ["keyword:bruksvärdessystemet", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601CU17",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU17",
+      "datum": "2019-06-07",
+      "titel": "Åtgärder mot handel med hyreskontrakt",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU17.html",
+      "found_by": ["all-keywords", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603107",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "107",
+      "datum": "2019-04-09",
+      "titel": "Åtgärder mot handel med hyreskontrakt",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603107.html",
+      "found_by": ["keyword:bruksvärdessystemet", "keyword:hyreslagen"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601CU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU11",
+      "datum": "2019-04-04",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU11.html",
+      "found_by": ["keyword:fri hyressättning", "committee:CU"],
+      "score": 2
+    }
+  ]
+}

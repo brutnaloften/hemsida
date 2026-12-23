@@ -1,0 +1,225 @@
+{
+  "promise_id": "val2018-sd-stoppa-vagslitageskatt",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:vägslitageskatt",
+    "keyword:kilometerskatt",
+    "keyword:åkerier",
+    "keyword:lastbilar",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU15",
+      "datum": "2022-04-07",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU15.html",
+      "found_by": [
+        "keyword:vägslitageskatt",
+        "keyword:kilometerskatt",
+        "keyword:åkerier",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H601SkU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU12",
+      "datum": "2019-03-08",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU12.html",
+      "found_by": [
+        "keyword:vägslitageskatt",
+        "keyword:kilometerskatt",
+        "keyword:åkerier",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "HAB313",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "13",
+      "datum": "2022-04-01",
+      "titel": "Godstransporter på väg - vissa frågeställningar kring ett nytt miljöstyrande system ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB313.html",
+      "found_by": [
+        "keyword:vägslitageskatt",
+        "keyword:kilometerskatt",
+        "keyword:åkerier",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SkU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU20",
+      "datum": "2021-03-29",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU20.html",
+      "found_by": [
+        "keyword:vägslitageskatt",
+        "keyword:kilometerskatt",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SkU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU22",
+      "datum": "2020-04-27",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU22.html",
+      "found_by": [
+        "keyword:vägslitageskatt",
+        "keyword:kilometerskatt",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701TU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "TU11",
+      "datum": "2020-04-17",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H701TU11.html",
+      "found_by": ["keyword:kilometerskatt", "keyword:lastbilar", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B138",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "38",
+      "datum": "2020-04-16",
+      "titel": "Nytt miljöstyrande system för godstransporter på väg",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B138.html",
+      "found_by": ["keyword:vägslitageskatt", "keyword:kilometerskatt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB321",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "21",
+      "datum": "2022-05-18",
+      "titel": "Rätt för klimatet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB321.html",
+      "found_by": ["keyword:kilometerskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B348",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "48",
+      "datum": "2021-06-01",
+      "titel": "I en värld som ställer om - Sverige utan fossila drivmedel 2040 ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B348.html",
+      "found_by": ["keyword:kilometerskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801TU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU2",
+      "datum": "2020-12-30",
+      "titel": "Yrkestrafik och taxi",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU2.html",
+      "found_by": ["keyword:vägslitageskatt", "keyword:åkerier"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU16",
+      "datum": "2020-06-03",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "found_by": ["keyword:vägslitageskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701TU6",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "TU6",
+      "datum": "2020-01-29",
+      "titel": "Yrkestrafik och taxi",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H701TU6.html",
+      "found_by": ["keyword:vägslitageskatt", "keyword:åkerier"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903269",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "269",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "found_by": ["keyword:lastbilar"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU20",
+      "datum": "2022-06-15",
+      "titel": "Klampning av fordon",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU20.html",
+      "found_by": ["keyword:åkerier"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU19",
+      "datum": "2022-06-14",
+      "titel": "Trafiksäkerhet",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU19.html",
+      "found_by": ["keyword:lastbilar"],
+      "score": 1
+    }
+  ]
+}

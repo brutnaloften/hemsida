@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-mp-sankt-skatt-minsta-foretagen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:småföretag",
+    "keyword:skattesänkning",
+    "keyword:regelförenkling",
+    "keyword:digitalisering",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU16",
+      "datum": "2022-03-08",
+      "titel": "En förenklingspolitik för stärkt konkurrenskraft, tillväxt och innovationsförmåga",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU16.html",
+      "found_by": ["keyword:småföretag", "keyword:regelförenkling", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901CU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU19",
+      "datum": "2022-05-13",
+      "titel": "Ett moderniserat konsumentskydd",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU19.html",
+      "found_by": ["keyword:digitalisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU17",
+      "datum": "2022-04-22",
+      "titel": "Skatteförfarande och folkbokföring",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU17.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901NU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU12",
+      "datum": "2022-02-18",
+      "titel": "Näringspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU12.html",
+      "found_by": ["keyword:småföretag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901KU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU27",
+      "datum": "2022-02-18",
+      "titel": "Offentlig förvaltning",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU27.html",
+      "found_by": ["keyword:regelförenkling", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801NU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU17",
+      "datum": "2021-06-08",
+      "titel": "Regelförenkling för företag",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU17.html",
+      "found_by": ["keyword:regelförenkling", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801MJU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU17",
+      "datum": "2021-04-23",
+      "titel": "Jordbrukspolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU17.html",
+      "found_by": ["keyword:regelförenkling", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701NU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU16",
+      "datum": "2020-05-19",
+      "titel": "Riksrevisionens granskning av statliga insatser för att underlätta nyföretagande genom digitalisering",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU16.html",
+      "found_by": ["keyword:digitalisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU7",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU7",
+      "datum": "2019-03-22",
+      "titel": "Näringspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU7.html",
+      "found_by": ["keyword:regelförenkling", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU50",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU50",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU50.html",
+      "found_by": ["keyword:skattesänkning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU15",
+      "datum": "2022-04-07",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU15.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU16",
+      "datum": "2022-04-07",
+      "titel": "Mervärdesskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU16.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903215",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "215",
+      "datum": "2022-04-05",
+      "titel": "En ny lag om företagsrekonstruktion",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903215.html",
+      "found_by": ["keyword:småföretag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903174",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "174",
+      "datum": "2022-03-22",
+      "titel": "Ett moderniserat konsumentskydd",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903174.html",
+      "found_by": ["keyword:småföretag"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-v-statligt-asylmottagande",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:asylmottagande",
+    "keyword:Migrationsverket",
+    "keyword:privata asylboenden",
+    "keyword:upphandlade boenden",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU13",
+      "datum": "2022-05-03",
+      "titel": "Riksrevisionens rapport om bosättningslagen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU13.html",
+      "found_by": [
+        "keyword:asylmottagande",
+        "keyword:Migrationsverket",
+        "keyword:upphandlade boenden",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": ["keyword:asylmottagande", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SfU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU20",
+      "datum": "2020-04-24",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU20.html",
+      "found_by": ["keyword:asylmottagande", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903191",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "191",
+      "datum": "2022-03-22",
+      "titel": "Riksrevisionens rapport om bosättningslagen",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903191.html",
+      "found_by": ["keyword:asylmottagande", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU8",
+      "datum": "2022-02-10",
+      "titel": "Riksrevisionens rapport om att komma till Sverige som anhörig",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU8.html",
+      "found_by": ["keyword:Migrationsverket", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU28",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU28",
+      "datum": "2021-06-21",
+      "titel": "Ändrade regler i utlänningslagen",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU20",
+      "datum": "2021-04-09",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU20.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU9",
+      "datum": "2020-03-26",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU9.html",
+      "found_by": ["keyword:asylmottagande", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603101",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "101",
+      "datum": "2019-04-15",
+      "titel": "Årsredovisning för staten 2018",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603101.html",
+      "found_by": ["keyword:asylmottagande", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU16",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU16",
+      "datum": "2019-04-03",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU16.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU31",
+      "datum": "2022-06-16",
+      "titel": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU31.html",
+      "found_by": ["keyword:Migrationsverket"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU15",
+      "datum": "2022-04-04",
+      "titel": "Riksrevisionens rapport om neddragningar hos Migrationsverket 2017–2020",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU15.html",
+      "found_by": ["keyword:Migrationsverket"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU9",
+      "datum": "2022-03-24",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU9.html",
+      "found_by": ["keyword:asylmottagande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90382",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "82",
+      "datum": "2022-01-20",
+      "titel": "Riksrevisionens rapport om neddragningarna hos Migrationsverket 2017-2020",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90382.html",
+      "found_by": ["keyword:Migrationsverket"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU4",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU4",
+      "datum": "2021-12-10",
+      "titel": "Utgiftsområde 8 Migration",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU4.html",
+      "found_by": ["keyword:Migrationsverket"],
+      "score": 1
+    }
+  ]
+}

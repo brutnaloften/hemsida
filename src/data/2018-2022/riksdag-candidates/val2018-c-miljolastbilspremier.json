@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-c-miljolastbilspremier",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:miljölastbilspremie",
+    "keyword:klimatbonus",
+    "keyword:tunga fordon",
+    "keyword:elektrifiering",
+    "all-keywords",
+    "committee:TU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901TU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU7",
+      "datum": "2022-02-04",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU7.html",
+      "found_by": [
+        "keyword:miljölastbilspremie",
+        "keyword:tunga fordon",
+        "keyword:elektrifiering",
+        "all-keywords",
+        "committee:TU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H70365",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "65",
+      "datum": "2019-12-18",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "found_by": [
+        "keyword:miljölastbilspremie",
+        "keyword:tunga fordon",
+        "keyword:elektrifiering",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SkU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU15",
+      "datum": "2022-04-07",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU15.html",
+      "found_by": ["keyword:miljölastbilspremie", "keyword:tunga fordon", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB313",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "13",
+      "datum": "2022-04-01",
+      "titel": "Godstransporter på väg - vissa frågeställningar kring ett nytt miljöstyrande system ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB313.html",
+      "found_by": ["keyword:miljölastbilspremie", "keyword:tunga fordon", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801TU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU9",
+      "datum": "2021-04-14",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU9.html",
+      "found_by": ["keyword:miljölastbilspremie", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SkU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU20",
+      "datum": "2021-03-29",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU20.html",
+      "found_by": ["keyword:miljölastbilspremie", "keyword:tunga fordon", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701TU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "TU11",
+      "datum": "2020-04-17",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H701TU11.html",
+      "found_by": ["keyword:miljölastbilspremie", "keyword:tunga fordon", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601TU16",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "TU16",
+      "datum": "2019-05-31",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H601TU16.html",
+      "found_by": ["keyword:miljölastbilspremie", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:klimatbonus", "keyword:elektrifiering"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801TU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU16",
+      "datum": "2021-06-16",
+      "titel": "Framtidens infrastruktur",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU16.html",
+      "found_by": ["keyword:elektrifiering", "committee:TU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU22",
+      "datum": "2020-04-27",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU22.html",
+      "found_by": ["keyword:miljölastbilspremie", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B363",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "63",
+      "datum": "2019-12-19",
+      "titel": "Mer biogas! För ett hållbart Sverige",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B363.html",
+      "found_by": ["keyword:miljölastbilspremie", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903247",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "247",
+      "datum": "2022-05-24",
+      "titel": "Sveriges genomförande av Agenda 2030",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903247.html",
+      "found_by": ["keyword:elektrifiering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU21",
+      "datum": "2022-05-13",
+      "titel": "Genomförande av elmarknadsdirektivet när det gäller nätverksamhet",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU21.html",
+      "found_by": ["keyword:elektrifiering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903100",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "100",
+      "datum": "2022-04-19",
+      "titel": "2022 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903100.html",
+      "found_by": ["keyword:klimatbonus"],
+      "score": 1
+    }
+  ]
+}

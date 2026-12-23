@@ -1,0 +1,214 @@
+{
+  "promise_id": "val2018-mp-jamstallda-loner",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:jämställda löner",
+    "keyword:lönegap",
+    "keyword:löneskillnader",
+    "keyword:karriär",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "HAB34",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "4",
+      "datum": "2022-02-08",
+      "titel": "Minska gapet - Åtgärder för jämställda livsinkomster",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB34.html",
+      "found_by": [
+        "keyword:jämställda löner",
+        "keyword:lönegap",
+        "keyword:löneskillnader",
+        "keyword:karriär",
+        "all-keywords"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901AU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU8",
+      "datum": "2022-03-24",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU8.html",
+      "found_by": [
+        "keyword:jämställda löner",
+        "keyword:löneskillnader",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801AU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU10",
+      "datum": "2021-03-25",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU10.html",
+      "found_by": [
+        "keyword:jämställda löner",
+        "keyword:löneskillnader",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:lönegap", "keyword:löneskillnader", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801AU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU15",
+      "datum": "2021-04-22",
+      "titel": "Subsidiaritetsprövning av kommissionens förslag till direktiv om bindande åtgärder för transparens i lönesättningen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU15.html",
+      "found_by": ["keyword:jämställda löner", "keyword:löneskillnader", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H70348",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "48",
+      "datum": "2019-11-19",
+      "titel": "Riksrevisionens rapport om diskrimineringslagens krav på lönekartläggning",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70348.html",
+      "found_by": ["keyword:jämställda löner", "keyword:löneskillnader", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601AU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU8",
+      "datum": "2019-03-22",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU8.html",
+      "found_by": ["keyword:jämställda löner", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": ["keyword:lönegap", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B379",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "79",
+      "datum": "2020-12-15",
+      "titel": "Effektivare tillsyn över diskrimineringslagen - aktiva åtgärder och det skollagsreglerade området ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B379.html",
+      "found_by": ["keyword:jämställda löner", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B122",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "22",
+      "datum": "2020-03-05",
+      "titel": "En kommission för jämställda livsinkomster",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B122.html",
+      "found_by": ["keyword:jämställda löner", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU5",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU5",
+      "datum": "2020-01-30",
+      "titel": "Riksrevisionens rapport om diskrimineringslagens krav på lönekartläggning",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU5.html",
+      "found_by": ["keyword:löneskillnader", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB331",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "31",
+      "datum": "2022-06-07",
+      "titel": "Rätt och lätt - ett förbättrat regelverk för VAB",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB331.html",
+      "found_by": ["keyword:karriär"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU12",
+      "datum": "2022-06-07",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "found_by": ["committee:AU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU16",
+      "datum": "2022-03-25",
+      "titel": "Lärare och elever",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU16.html",
+      "found_by": ["keyword:karriär"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:karriär"],
+      "score": 1
+    }
+  ]
+}

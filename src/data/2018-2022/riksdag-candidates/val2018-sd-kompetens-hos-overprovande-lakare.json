@@ -1,0 +1,213 @@
+{
+  "promise_id": "val2018-sd-kompetens-hos-overprovande-lakare",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:försäkringsmedicinsk rådgivare",
+    "keyword:Försäkringskassan",
+    "keyword:läkare",
+    "keyword:sjukskrivning",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SfU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU17",
+      "datum": "2022-05-09",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU17.html",
+      "found_by": [
+        "keyword:försäkringsmedicinsk rådgivare",
+        "keyword:sjukskrivning",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H90360",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "60",
+      "datum": "2021-11-09",
+      "titel": "Riksrevisionens rapport om Försäkringskassans arbete med att förebygga sjukskrivning",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90360.html",
+      "found_by": [
+        "keyword:försäkringsmedicinsk rådgivare",
+        "keyword:Försäkringskassan",
+        "keyword:sjukskrivning",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SfU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU13",
+      "datum": "2019-02-28",
+      "titel": "Riksrevisionens rapporter om bedömningen av arbetsförmåga vid psykisk ohälsa och försäkringsmedicinskt beslutsstöd",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU13.html",
+      "found_by": [
+        "keyword:Försäkringskassan",
+        "keyword:läkare",
+        "keyword:sjukskrivning",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H903266",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "266",
+      "datum": "2022-06-28",
+      "titel": "Riksrevisionens rapport om digitala läkarbesök och hyrläkare i sjukskrivningsprocessen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903266.html",
+      "found_by": ["keyword:läkare", "keyword:sjukskrivning"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB331",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "31",
+      "datum": "2022-06-07",
+      "titel": "Rätt och lätt - ett förbättrat regelverk för VAB",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB331.html",
+      "found_by": ["keyword:försäkringsmedicinsk rådgivare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU9",
+      "datum": "2022-02-10",
+      "titel": "Riksrevisionens rapport om Försäkringskassans arbete med att förebygga sjukskrivning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU9.html",
+      "found_by": ["keyword:Försäkringskassan", "keyword:sjukskrivning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU5",
+      "datum": "2021-10-22",
+      "titel": "Angiven yrkesgrupp – åtgärder för en begriplig sjukförsäkring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU5.html",
+      "found_by": ["keyword:Försäkringskassan", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B369",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "69",
+      "datum": "2021-08-20",
+      "titel": "En sjukförsäkring med prevention, rehabilitering och trygghet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B369.html",
+      "found_by": ["keyword:försäkringsmedicinsk rådgivare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B369d2",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "69",
+      "datum": "2021-08-20",
+      "titel": "En sjukförsäkring med prevention, rehabilitering och trygghet, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B369d2.html",
+      "found_by": ["keyword:försäkringsmedicinsk rådgivare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU13",
+      "datum": "2020-02-18",
+      "titel": "Riksrevisionens rapport om jämställd sjukfrånvaro",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU13.html",
+      "found_by": ["keyword:sjukskrivning", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B36",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "6",
+      "datum": "2020-01-31",
+      "titel": "En begriplig och trygg sjukförsäkring",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B36.html",
+      "found_by": ["keyword:försäkringsmedicinsk rådgivare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H6B388",
+      "doktyp": "sou",
+      "rm": "2018",
+      "beteckning": "88",
+      "datum": "2019-01-01",
+      "titel": "Översyn av insatser enligt LSS",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H6B388.html",
+      "found_by": ["keyword:försäkringsmedicinsk rådgivare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60327",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "27",
+      "datum": "2018-12-19",
+      "titel": "Riksrevisionens rapport om försäkringsmedicinskt beslutsstöd",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60327.html",
+      "found_by": ["keyword:sjukskrivning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU1",
+      "datum": "2018-12-14",
+      "titel": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU1.html",
+      "found_by": ["keyword:Försäkringskassan", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60314",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "14",
+      "datum": "2018-11-13",
+      "titel": "Riksrevisionens rapport om bedömningen av arbetsförmåga vid psykisk ohälsa",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60314.html",
+      "found_by": ["keyword:försäkringsmedicinsk rådgivare", "all-keywords"],
+      "score": 2
+    }
+  ]
+}

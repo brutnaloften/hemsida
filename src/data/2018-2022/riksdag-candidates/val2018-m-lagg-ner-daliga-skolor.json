@@ -1,0 +1,220 @@
+{
+  "promise_id": "val2018-m-lagg-ner-daliga-skolor",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:Skolinspektionen",
+    "keyword:stänga skolor",
+    "keyword:friskolor",
+    "keyword:kommunala skolor",
+    "all-keywords",
+    "committee:UbU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901UbU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU10",
+      "datum": "2022-01-25",
+      "titel": "Utökade möjligheter att stänga skolor med allvarliga brister",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU10.html",
+      "found_by": [
+        "keyword:Skolinspektionen",
+        "keyword:stänga skolor",
+        "keyword:kommunala skolor",
+        "all-keywords",
+        "committee:UbU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801UbU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU10",
+      "datum": "2021-03-25",
+      "titel": "Övergripande skolfrågor",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU10.html",
+      "found_by": [
+        "keyword:stänga skolor",
+        "keyword:friskolor",
+        "keyword:kommunala skolor",
+        "all-keywords",
+        "committee:UbU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901UbU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU29",
+      "datum": "2022-06-08",
+      "titel": "Tydligare krav på fristående förskolor, skolor och fritidshem med konfessionell inriktning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU29.html",
+      "found_by": ["keyword:stänga skolor", "keyword:friskolor", "all-keywords", "committee:UbU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901UbU32",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU32",
+      "datum": "2022-06-01",
+      "titel": "Ökad likvärdighet för skolhuvudmän",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU32.html",
+      "found_by": [
+        "keyword:friskolor",
+        "keyword:kommunala skolor",
+        "all-keywords",
+        "committee:UbU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901UbU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU14",
+      "datum": "2022-03-18",
+      "titel": "Övergripande skolfrågor",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU14.html",
+      "found_by": ["keyword:stänga skolor", "keyword:friskolor", "all-keywords", "committee:UbU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H90345",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "45",
+      "datum": "2021-11-02",
+      "titel": "Ökade möjligheter att stänga skolor med allvarliga brister",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90345.html",
+      "found_by": [
+        "keyword:Skolinspektionen",
+        "keyword:stänga skolor",
+        "keyword:kommunala skolor",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H903157",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "157",
+      "datum": "2022-03-22",
+      "titel": "Tydligare krav på fristående förskolor, skolor och fritidshem med konfessionell inriktning",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903157.html",
+      "found_by": ["keyword:Skolinspektionen", "keyword:friskolor", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901UbU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU1.html",
+      "found_by": ["keyword:Skolinspektionen", "all-keywords", "committee:UbU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B328",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "28",
+      "datum": "2020-04-27",
+      "titel": "En mer likvärdig skola - minskad skolsegregation och förbättrad resurstilldelning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B328.html",
+      "found_by": ["keyword:stänga skolor", "keyword:kommunala skolor", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903158",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "158",
+      "datum": "2022-03-22",
+      "titel": "Ett mer likvärdigt skolval",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903158.html",
+      "found_by": ["keyword:Skolinspektionen", "keyword:kommunala skolor"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UbU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU1",
+      "datum": "2020-12-10",
+      "titel": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU1.html",
+      "found_by": ["all-keywords", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UbU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UbU10",
+      "datum": "2019-04-10",
+      "titel": "Övergripande skolfrågor",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H601UbU10.html",
+      "found_by": ["keyword:friskolor", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["committee:UbU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU33",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU33",
+      "datum": "2022-06-09",
+      "titel": "Ett mer likvärdigt skolval",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU33.html",
+      "found_by": ["committee:UbU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU16",
+      "datum": "2022-04-07",
+      "titel": "Mervärdesskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU16.html",
+      "found_by": ["keyword:friskolor"],
+      "score": 1
+    }
+  ]
+}

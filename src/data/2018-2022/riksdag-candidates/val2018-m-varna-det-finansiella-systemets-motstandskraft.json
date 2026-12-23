@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-m-varna-det-finansiella-systemets-motstandskraft",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:finansiell stabilitet",
+    "keyword:banker",
+    "keyword:kapitalkrav",
+    "keyword:finansiell tillsyn",
+    "all-keywords",
+    "committee:FiU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H7B352",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "52",
+      "datum": "2019-12-09",
+      "titel": "Sverige och bankunionen ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B352.html",
+      "found_by": ["keyword:finansiell stabilitet", "keyword:finansiell tillsyn", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90326",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "26",
+      "datum": "2021-10-28",
+      "titel": "Riskskatt för kreditinstitut",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90326.html",
+      "found_by": ["keyword:kapitalkrav", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803173",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "173",
+      "datum": "2021-04-13",
+      "titel": "Nya kapitaltäckningsregler för värdepappersbolag",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803173.html",
+      "found_by": ["keyword:finansiell tillsyn", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803129",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "129",
+      "datum": "2021-03-23",
+      "titel": "Genomförande av ändringar i Solvens II-direktivet",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803129.html",
+      "found_by": ["keyword:finansiell tillsyn", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU22",
+      "datum": "2021-03-11",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU22.html",
+      "found_by": ["keyword:finansiell stabilitet", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703138",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "138",
+      "datum": "2020-03-26",
+      "titel": "Vissa frågor om försäkring och tjänstepension",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703138.html",
+      "found_by": ["keyword:finansiell tillsyn", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FiU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU22",
+      "datum": "2020-03-12",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU22.html",
+      "found_by": ["keyword:finansiell stabilitet", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B312",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "12",
+      "datum": "2020-03-09",
+      "titel": "Nya kapitaltäckningsregler för värdepappersbolag",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B312.html",
+      "found_by": ["keyword:finansiell tillsyn", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B346d2",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "46",
+      "datum": "2019-11-29",
+      "titel": "En ny riksbankslag - del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B346d2.html",
+      "found_by": ["keyword:finansiell stabilitet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B346",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "46",
+      "datum": "2019-11-29",
+      "titel": "En ny riksbankslag - del 1",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B346.html",
+      "found_by": ["keyword:finansiell stabilitet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603159",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "159",
+      "datum": "2019-09-04",
+      "titel": "Nya regler för pensionsstiftelser med anledning av andra tjänstepensionsdirektivet",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603159.html",
+      "found_by": ["keyword:finansiell tillsyn", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603158",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "158",
+      "datum": "2019-09-04",
+      "titel": "En ny reglering för tjänstepensionsföretag",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603158.html",
+      "found_by": ["keyword:finansiell tillsyn", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FiU22",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU22",
+      "datum": "2018-12-21",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU22.html",
+      "found_by": ["keyword:finansiell stabilitet", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU37",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU37",
+      "datum": "2022-05-20",
+      "titel": "Ändrade regler om säkerställda obligationer",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU37.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU22",
+      "datum": "2022-04-05",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU22.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "promise_id": "val2018-v-hogre-bidragsdel-i-studiemedlen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:studiemedel",
+    "keyword:studiebidrag",
+    "keyword:CSN",
+    "keyword:studielån",
+    "all-keywords",
+    "committee:UbU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901UbU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU12",
+      "datum": "2022-02-18",
+      "titel": "Studiestöd",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU12.html",
+      "found_by": [
+        "keyword:studiemedel",
+        "keyword:studiebidrag",
+        "keyword:studielån",
+        "all-keywords",
+        "committee:UbU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801UbU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU17",
+      "datum": "2021-05-21",
+      "titel": "Bättre studiestöd högre upp i åldrarna",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU17.html",
+      "found_by": [
+        "keyword:studiemedel",
+        "keyword:CSN",
+        "keyword:studielån",
+        "all-keywords",
+        "committee:UbU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901UbU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU2",
+      "datum": "2021-12-10",
+      "titel": "Utgiftsområde 15 Studiestöd",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU2.html",
+      "found_by": ["keyword:studiemedel", "keyword:studiebidrag", "all-keywords", "committee:UbU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:studiebidrag", "keyword:CSN", "keyword:studielån"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803122",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "122",
+      "datum": "2021-03-17",
+      "titel": "Bättre studiestöd högre upp i åldrarna",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803122.html",
+      "found_by": ["keyword:studiebidrag", "keyword:CSN", "keyword:studielån"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801UbU8",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU8",
+      "datum": "2021-02-12",
+      "titel": "Studiestöd",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU8.html",
+      "found_by": ["keyword:studiemedel", "all-keywords", "committee:UbU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801UbU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU2",
+      "datum": "2020-12-10",
+      "titel": "Utgiftsområde 15 Studiestöd",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU2.html",
+      "found_by": ["keyword:studiemedel", "all-keywords", "committee:UbU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701UbU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UbU9",
+      "datum": "2020-01-17",
+      "titel": "Studiestöd",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H701UbU9.html",
+      "found_by": ["keyword:studiemedel", "all-keywords", "committee:UbU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701UbU2",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UbU2",
+      "datum": "2019-12-13",
+      "titel": "Utgiftsområde 15 Studiestöd",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H701UbU2.html",
+      "found_by": ["keyword:studielån", "all-keywords", "committee:UbU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:CSN", "keyword:studielån"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803101",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "101",
+      "datum": "2021-04-15",
+      "titel": "Årsredovisning för staten 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803101.html",
+      "found_by": ["keyword:CSN", "keyword:studielån"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703101",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "101",
+      "datum": "2020-04-15",
+      "titel": "Årsredovisning för staten 2019",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703101.html",
+      "found_by": ["keyword:studiebidrag", "keyword:studielån"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UbU15",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UbU15",
+      "datum": "2019-03-01",
+      "titel": "Studiestöd",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H601UbU15.html",
+      "found_by": ["all-keywords", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UbU2",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UbU2",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 15 Studiestöd",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H601UbU2.html",
+      "found_by": ["all-keywords", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H6B373",
+      "doktyp": "sou",
+      "rm": "2018",
+      "beteckning": "73",
+      "datum": "2018-09-25",
+      "titel": "Studiemedel för effektiva studier",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H6B373.html",
+      "found_by": ["keyword:studiemedel", "all-keywords"],
+      "score": 2
+    }
+  ]
+}

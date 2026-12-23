@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-sd-flexjobb",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:flexjobb",
+    "keyword:nedsatt arbetsförmåga",
+    "keyword:lönebidrag",
+    "keyword:funktionsnedsättning",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU6",
+      "datum": "2021-12-09",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU6.html",
+      "found_by": [
+        "keyword:flexjobb",
+        "keyword:nedsatt arbetsförmåga",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801AU5",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU5",
+      "datum": "2020-12-10",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU5.html",
+      "found_by": ["keyword:flexjobb", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701AU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU4",
+      "datum": "2019-12-12",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU4.html",
+      "found_by": ["keyword:flexjobb", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601AU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU6",
+      "datum": "2019-03-22",
+      "titel": "Arbetsmarknad och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU6.html",
+      "found_by": ["keyword:flexjobb", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB311",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "11",
+      "datum": "2022-03-15",
+      "titel": "Handlingsplan för en långsiktig utveckling av tolktjänsten för döva, hörselskadade och personer med dövblindhet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB311.html",
+      "found_by": ["keyword:nedsatt arbetsförmåga", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU2",
+      "datum": "2021-12-14",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU2.html",
+      "found_by": ["keyword:lönebidrag", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU4",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU4",
+      "datum": "2021-09-23",
+      "titel": "Samhall",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU4.html",
+      "found_by": ["keyword:nedsatt arbetsförmåga", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d16",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d16.html",
+      "found_by": ["keyword:nedsatt arbetsförmåga", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B369d2",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "69",
+      "datum": "2021-08-20",
+      "titel": "En sjukförsäkring med prevention, rehabilitering och trygghet, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B369d2.html",
+      "found_by": ["keyword:nedsatt arbetsförmåga", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B369",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "69",
+      "datum": "2021-08-20",
+      "titel": "En sjukförsäkring med prevention, rehabilitering och trygghet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B369.html",
+      "found_by": ["keyword:nedsatt arbetsförmåga", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU2",
+      "datum": "2020-12-10",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU2.html",
+      "found_by": ["keyword:lönebidrag", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU17",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU17",
+      "datum": "2020-04-09",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU17.html",
+      "found_by": ["keyword:flexjobb", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU2",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU2",
+      "datum": "2019-12-12",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU2.html",
+      "found_by": ["keyword:lönebidrag", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU2",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU2",
+      "datum": "2018-12-17",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU2.html",
+      "found_by": ["keyword:lönebidrag", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU27",
+      "datum": "2022-06-15",
+      "titel": "Elevhälsa och stärkt utbildning för elever med intellektuell funktionsnedsättning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU27.html",
+      "found_by": ["keyword:funktionsnedsättning"],
+      "score": 1
+    }
+  ]
+}

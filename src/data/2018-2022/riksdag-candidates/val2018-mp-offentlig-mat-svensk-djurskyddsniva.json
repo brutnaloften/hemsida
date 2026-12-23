@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-mp-offentlig-mat-svensk-djurskyddsniva",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:offentlig upphandling",
+    "keyword:djurskyddslagen",
+    "keyword:importerat kött",
+    "keyword:livsmedel",
+    "all-keywords",
+    "committee:MJU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901MJU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU22",
+      "datum": "2022-04-25",
+      "titel": "Djurskydd",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU22.html",
+      "found_by": [
+        "keyword:djurskyddslagen",
+        "keyword:importerat kött",
+        "all-keywords",
+        "committee:MJU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801MJU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU2",
+      "datum": "2020-12-04",
+      "titel": "Utgiftsområde 23 Areella näringar, landsbygd och livsmedel",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU2.html",
+      "found_by": ["keyword:importerat kött", "keyword:livsmedel", "all-keywords", "committee:MJU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801MJU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU17",
+      "datum": "2021-04-23",
+      "titel": "Jordbrukspolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU17.html",
+      "found_by": ["keyword:importerat kött", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701MJU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU9",
+      "datum": "2020-03-05",
+      "titel": "Djurskydd",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU9.html",
+      "found_by": ["keyword:importerat kött", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701MJU8",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU8",
+      "datum": "2020-03-04",
+      "titel": "Landsbygdspolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU8.html",
+      "found_by": ["keyword:importerat kött", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701MJU2",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU2",
+      "datum": "2019-12-05",
+      "titel": "Utgiftsområde 23 Areella näringar, landsbygd och livsmedel",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU2.html",
+      "found_by": ["keyword:livsmedel", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601MJU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU11",
+      "datum": "2019-04-23",
+      "titel": "Djurskydd",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU11.html",
+      "found_by": ["keyword:importerat kött", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601MJU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU12",
+      "datum": "2019-04-12",
+      "titel": "Livsmedelspolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU12.html",
+      "found_by": ["keyword:offentlig upphandling", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901NU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU19",
+      "datum": "2022-04-29",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU19.html",
+      "found_by": ["keyword:importerat kött", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901KU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU29",
+      "datum": "2022-06-01",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU29.html",
+      "found_by": ["keyword:djurskyddslagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU34",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU34",
+      "datum": "2022-04-29",
+      "titel": "Offentlig upphandling",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU34.html",
+      "found_by": ["keyword:offentlig upphandling"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903120",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "120",
+      "datum": "2022-02-22",
+      "titel": "En effektivare överprövning av offentliga upphandlingar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903120.html",
+      "found_by": ["keyword:offentlig upphandling"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU13",
+      "datum": "2022-02-21",
+      "titel": "Märkning och registrering av katter",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU13.html",
+      "found_by": ["keyword:djurskyddslagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU12",
+      "datum": "2022-01-27",
+      "titel": "Brott mot djur – skärpta straff och ett mer effektivt sanktionssystem",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU12.html",
+      "found_by": ["keyword:djurskyddslagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU14",
+      "datum": "2022-01-27",
+      "titel": "Livsmedelspolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU14.html",
+      "found_by": ["keyword:livsmedel"],
+      "score": 1
+    }
+  ]
+}

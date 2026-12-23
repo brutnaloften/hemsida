@@ -1,0 +1,213 @@
+{
+  "promise_id": "val2018-sd-en-myndighet-ansvarar-for-sjukskrivna",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:Försäkringskassan",
+    "keyword:Arbetsförmedlingen",
+    "keyword:samordning",
+    "keyword:sjukskrivning",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SfU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU9",
+      "datum": "2022-02-10",
+      "titel": "Riksrevisionens rapport om Försäkringskassans arbete med att förebygga sjukskrivning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU9.html",
+      "found_by": [
+        "keyword:Försäkringskassan",
+        "keyword:sjukskrivning",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SfU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU10",
+      "datum": "2020-11-30",
+      "titel": "Riksrevisionens rapport om vägen till arbete efter nekad sjukpenning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU10.html",
+      "found_by": [
+        "keyword:Försäkringskassan",
+        "keyword:Arbetsförmedlingen",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SfU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU13",
+      "datum": "2019-02-28",
+      "titel": "Riksrevisionens rapporter om bedömningen av arbetsförmåga vid psykisk ohälsa och försäkringsmedicinskt beslutsstöd",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU13.html",
+      "found_by": [
+        "keyword:Försäkringskassan",
+        "keyword:sjukskrivning",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU17",
+      "datum": "2022-05-09",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU17.html",
+      "found_by": ["keyword:sjukskrivning", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU1",
+      "datum": "2021-12-10",
+      "titel": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU1.html",
+      "found_by": ["keyword:Försäkringskassan", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90360",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "60",
+      "datum": "2021-11-09",
+      "titel": "Riksrevisionens rapport om Försäkringskassans arbete med att förebygga sjukskrivning",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90360.html",
+      "found_by": ["keyword:Försäkringskassan", "keyword:sjukskrivning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU5",
+      "datum": "2021-10-22",
+      "titel": "Angiven yrkesgrupp – åtgärder för en begriplig sjukförsäkring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU5.html",
+      "found_by": ["keyword:Försäkringskassan", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SfU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU13",
+      "datum": "2020-02-18",
+      "titel": "Riksrevisionens rapport om jämställd sjukfrånvaro",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU13.html",
+      "found_by": ["keyword:sjukskrivning", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU10",
+      "datum": "2022-02-10",
+      "titel": "Deltagande på distans i styrelsesammanträden i samordningsförbund",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU10.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB1107",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "107",
+      "datum": "2022-07-07",
+      "titel": "En effektivare samordning av administrativa tjänster genom Statens servicecenter",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB1107.html",
+      "found_by": ["keyword:samordning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903266",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "266",
+      "datum": "2022-06-28",
+      "titel": "Riksrevisionens rapport om digitala läkarbesök och hyrläkare i sjukskrivningsprocessen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903266.html",
+      "found_by": ["keyword:sjukskrivning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU15",
+      "datum": "2022-06-14",
+      "titel": "Förbättrade förutsättningar för den arbetsmarknadspolitiska verksamheten",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU15.html",
+      "found_by": ["keyword:Arbetsförmedlingen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU25",
+      "datum": "2022-06-03",
+      "titel": "Regional fysisk planering i Hallands län",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU25.html",
+      "found_by": ["keyword:samordning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:sjukskrivning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU36",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU36",
+      "datum": "2022-03-18",
+      "titel": "Vårdfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU36.html",
+      "found_by": ["keyword:samordning"],
+      "score": 1
+    }
+  ]
+}

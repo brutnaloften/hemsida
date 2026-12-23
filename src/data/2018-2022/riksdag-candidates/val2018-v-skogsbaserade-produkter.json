@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-v-skogsbaserade-produkter",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:bioekonomi",
+    "keyword:skogsbaserade produkter",
+    "keyword:biodrivmedel",
+    "keyword:skogsindustri",
+    "all-keywords",
+    "committee:NU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901MJU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU18",
+      "datum": "2022-03-22",
+      "titel": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU18.html",
+      "found_by": [
+        "keyword:bioekonomi",
+        "keyword:skogsbaserade produkter",
+        "keyword:skogsindustri",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H90358",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "58",
+      "datum": "2021-11-10",
+      "titel": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90358.html",
+      "found_by": ["keyword:bioekonomi", "keyword:skogsbaserade produkter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801MJU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU15",
+      "datum": "2021-04-16",
+      "titel": "Skogspolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU15.html",
+      "found_by": ["keyword:bioekonomi", "keyword:skogsindustri", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801NU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU21",
+      "datum": "2021-04-30",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU21.html",
+      "found_by": ["keyword:biodrivmedel", "committee:NU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B363",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "63",
+      "datum": "2019-12-19",
+      "titel": "Mer biogas! För ett hållbart Sverige",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B363.html",
+      "found_by": ["keyword:skogsindustri", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB177",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "77",
+      "datum": "2022-06-17",
+      "titel": "En nationell bioekonomistrategi - ett verktyg för den gröna industriella omställningen",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB177.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903243",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "243",
+      "datum": "2022-05-05",
+      "titel": "Pausad höjning av reduktionsplikten för bensin och diesel 2023",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903243.html",
+      "found_by": ["keyword:biodrivmedel"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU24",
+      "datum": "2022-05-05",
+      "titel": "Naturvård och biologisk mångfald",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU24.html",
+      "found_by": ["keyword:skogsindustri"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90398",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "98",
+      "datum": "2022-04-19",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90398.html",
+      "found_by": ["keyword:biodrivmedel"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90390",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "90",
+      "datum": "2022-04-07",
+      "titel": "Nordiskt samarbete 2021",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90390.html",
+      "found_by": ["keyword:bioekonomi"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903207",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "207",
+      "datum": "2022-04-05",
+      "titel": "Tydligare bestämmelser om ersättning vid avslag på ansökningar om tillstånd till avverkning i fjällnära skog",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903207.html",
+      "found_by": ["keyword:bioekonomi"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB313",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "13",
+      "datum": "2022-04-01",
+      "titel": "Godstransporter på väg - vissa frågeställningar kring ett nytt miljöstyrande system ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB313.html",
+      "found_by": ["keyword:skogsindustri"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": ["committee:NU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903148",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "148",
+      "datum": "2022-03-22",
+      "titel": "En ny växtskyddslag",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903148.html",
+      "found_by": ["keyword:skogsindustri"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:bioekonomi"],
+      "score": 1
+    }
+  ]
+}

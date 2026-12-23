@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-mp-konstnarers-trygghet",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:konstnärers trygghet",
+    "keyword:stipendier",
+    "keyword:pensionsgrundande",
+    "keyword:socialförsäkring",
+    "all-keywords",
+    "committee:KrU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H803109",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "109",
+      "datum": "2021-03-23",
+      "titel": "Politik för konstnärers villkor",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803109.html",
+      "found_by": [
+        "keyword:konstnärers trygghet",
+        "keyword:stipendier",
+        "keyword:socialförsäkring",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801KrU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU9",
+      "datum": "2021-05-10",
+      "titel": "Politik för konstnärers villkor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU9.html",
+      "found_by": ["all-keywords", "committee:KrU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80398",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "98",
+      "datum": "2021-04-15",
+      "titel": "Redovisning av skatteutgifter 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80398.html",
+      "found_by": ["keyword:stipendier", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70398",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "98",
+      "datum": "2020-04-15",
+      "titel": "Redovisning av skatteutgifter 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70398.html",
+      "found_by": ["keyword:stipendier", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601KrU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KrU11",
+      "datum": "2019-05-09",
+      "titel": "Kulturskaparnas villkor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H601KrU11.html",
+      "found_by": ["all-keywords", "committee:KrU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903283",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "283",
+      "datum": "2022-09-06",
+      "titel": "Riksrevisionens rapport om statens krisstöd till idrott och kultur under coronapandemin",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903283.html",
+      "found_by": ["keyword:stipendier"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903280",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "280",
+      "datum": "2022-07-26",
+      "titel": "Förvalsalternativet inom premiepensionen",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903280.html",
+      "found_by": ["keyword:socialförsäkring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903266",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "266",
+      "datum": "2022-06-28",
+      "titel": "Riksrevisionens rapport om digitala läkarbesök och hyrläkare i sjukskrivningsprocessen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903266.html",
+      "found_by": ["keyword:pensionsgrundande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903130",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "130",
+      "datum": "2022-05-31",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903130.html",
+      "found_by": ["keyword:pensionsgrundande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KrU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU8",
+      "datum": "2022-05-02",
+      "titel": "Idrott och friluftsliv",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU8.html",
+      "found_by": ["committee:KrU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90398",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "98",
+      "datum": "2022-04-19",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90398.html",
+      "found_by": ["keyword:stipendier"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90399",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "99",
+      "datum": "2022-04-19",
+      "titel": "Vårändringsbudget för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90399.html",
+      "found_by": ["keyword:pensionsgrundande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:socialförsäkring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KrU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU7",
+      "datum": "2022-04-11",
+      "titel": "Kultur för alla",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU7.html",
+      "found_by": ["committee:KrU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903181",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "181",
+      "datum": "2022-03-22",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903181.html",
+      "found_by": ["keyword:pensionsgrundande"],
+      "score": 1
+    }
+  ]
+}

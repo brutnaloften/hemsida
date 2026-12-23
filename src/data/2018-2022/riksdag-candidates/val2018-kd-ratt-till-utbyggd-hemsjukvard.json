@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-kd-ratt-till-utbyggd-hemsjukvard",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:hemsjukvård",
+    "keyword:äldre",
+    "keyword:nära vård",
+    "keyword:hälso- och sjukvårdslagen",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": [
+        "keyword:hemsjukvård",
+        "keyword:nära vård",
+        "keyword:hälso- och sjukvårdslagen",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:hemsjukvård", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H703164",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "164",
+      "datum": "2020-05-28",
+      "titel": "Inriktningen för en nära och tillgänglig vård - en primärvårdsreform",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703164.html",
+      "found_by": ["keyword:hemsjukvård", "keyword:nära vård", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB322",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "22",
+      "datum": "2022-05-20",
+      "titel": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "found_by": ["keyword:nära vård", "keyword:hälso- och sjukvårdslagen"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU13",
+      "datum": "2022-03-21",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU13.html",
+      "found_by": ["keyword:äldre", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B337",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "37",
+      "datum": "2022-01-01",
+      "titel": "Stärkt rätt till personlig assistans - Ökad rättssäkerhet för barn, fler grundläggande behov och tryggare sjukvårdande insatser ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B337.html",
+      "found_by": ["keyword:hälso- och sjukvårdslagen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B393",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "93",
+      "datum": "2021-11-26",
+      "titel": "Från delar till helhet - En reform för samordnade, behovsanpassade och personcentrerade insatser till personer med samsjuklighet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B393.html",
+      "found_by": ["keyword:nära vård", "keyword:hälso- och sjukvårdslagen"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU9",
+      "datum": "2021-02-26",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU9.html",
+      "found_by": ["keyword:hemsjukvård", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "ZZB36",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "6",
+      "datum": "2021-01-28",
+      "titel": "God och nära vård - Rätt stöd till psykisk hälsa ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/ZZB36.html",
+      "found_by": ["keyword:nära vård", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B329",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "29",
+      "datum": "2019-06-05",
+      "titel": "God och nära vård ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B329.html",
+      "found_by": ["keyword:nära vård", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU4",
+      "datum": "2018-10-31",
+      "titel": "Biståndsbedömt trygghetsboende för äldre",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU4.html",
+      "found_by": ["keyword:hemsjukvård", "keyword:äldre"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU29",
+      "datum": "2022-06-13",
+      "titel": "Sjukersättning till äldre i förvärvsarbetande ålder",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU29.html",
+      "found_by": ["keyword:äldre"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU30",
+      "datum": "2022-06-08",
+      "titel": "Sammanhållen vård- och omsorgsdokumentation",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU30.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903244",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "244",
+      "datum": "2022-05-05",
+      "titel": "Stärkt rätt till personlig assistans vid behov av egenvård",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903244.html",
+      "found_by": ["keyword:hemsjukvård"],
+      "score": 1
+    }
+  ]
+}

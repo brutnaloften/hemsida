@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-m-villkora-statsbidrag-mot-bidragskostnader-och-sfi",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:villkorade statsbidrag",
+    "keyword:kommuner",
+    "keyword:försörjningsstöd",
+    "keyword:sfi",
+    "all-keywords",
+    "committee:FiU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SoU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU21",
+      "datum": "2021-02-24",
+      "titel": "Språkplikt – deltagande i vuxenutbildning i svenska för invandrare (sfi) för rätt till försörjningsstöd",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU21.html",
+      "found_by": ["keyword:försörjningsstöd", "keyword:sfi", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H80355",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "55",
+      "datum": "2020-12-08",
+      "titel": "Språkplikt - deltagande i vuxenutbildning i svenska för invandrare (sfi) för rätt till försörjningsstöd",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80355.html",
+      "found_by": ["keyword:försörjningsstöd", "keyword:sfi", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B38",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "8",
+      "datum": "2020-02-19",
+      "titel": "Starkare kommuner - med kapacitet att klara välfärdsuppdraget",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B38.html",
+      "found_by": ["keyword:villkorade statsbidrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903269",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "269",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "found_by": ["keyword:försörjningsstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU31",
+      "datum": "2022-06-16",
+      "titel": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU31.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU21",
+      "datum": "2022-06-14",
+      "titel": "Vårändringsbudget för 2022 samt extra ändringsbudget om stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU21.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU28",
+      "datum": "2022-06-13",
+      "titel": "Tidigt kommunalt ställningstagande till vindkraft",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU28.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903248",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "248",
+      "datum": "2022-06-07",
+      "titel": "Riksrevisionens rapport om statens finansiering av kommunerna",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903248.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU24",
+      "datum": "2022-06-01",
+      "titel": "Förskola för fler barn",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU24.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU36",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU36",
+      "datum": "2022-05-13",
+      "titel": "Val och beslut i kommuner och regioner",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU36.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU17",
+      "datum": "2022-04-21",
+      "titel": "Ett bättre underlag för åtgärder på bostadsmarknaden",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU17.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90399",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "99",
+      "datum": "2022-04-19",
+      "titel": "Vårändringsbudget för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90399.html",
+      "found_by": ["keyword:försörjningsstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903237",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "237",
+      "datum": "2022-04-19",
+      "titel": "Borttagande av regler för tillgodoräknande av försäkringstid i vissa situationer",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903237.html",
+      "found_by": ["keyword:försörjningsstöd"],
+      "score": 1
+    }
+  ]
+}

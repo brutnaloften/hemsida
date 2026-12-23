@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-mp-barnvanlig-samhallsplanering",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:barnvänlig planering",
+    "keyword:plan- och bygglagen",
+    "keyword:trafiksäkerhet",
+    "keyword:lekmiljöer",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H9B347",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "47",
+      "datum": "2022-01-01",
+      "titel": "Ett nytt regelverk för bygglov ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B347.html",
+      "found_by": ["keyword:plan- och bygglagen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B347d2",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "47",
+      "datum": "2022-01-01",
+      "titel": "Ett nytt regelverk för bygglov, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B347d2.html",
+      "found_by": ["keyword:plan- och bygglagen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9039",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "9",
+      "datum": "2021-09-21",
+      "titel": "Ändringar i vägsäkerhetslagen",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9039.html",
+      "found_by": ["keyword:trafiksäkerhet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B310",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "10",
+      "datum": "2020-02-28",
+      "titel": "Stärkt lokalt åtgärdsarbete - att nå målet Ingen övergödning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B310.html",
+      "found_by": ["keyword:lekmiljöer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601CU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU12",
+      "datum": "2019-04-24",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU12.html",
+      "found_by": ["keyword:plan- och bygglagen", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B317",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "17",
+      "datum": "2019-03-29",
+      "titel": "Bebyggelse- och transportplanering för hållbar stadsutveckling ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B317.html",
+      "found_by": ["keyword:plan- och bygglagen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901CU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU27",
+      "datum": "2022-06-15",
+      "titel": "Aktivitetskravet i plan- och bygglagen",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU27.html",
+      "found_by": ["committee:CU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU35",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU35",
+      "datum": "2022-06-15",
+      "titel": "Certifierade byggprojekteringsföretag – en mer förutsägbar byggprocess",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU35.html",
+      "found_by": ["committee:CU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU19",
+      "datum": "2022-06-14",
+      "titel": "Trafiksäkerhet",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU19.html",
+      "found_by": ["keyword:trafiksäkerhet"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB321",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "21",
+      "datum": "2022-05-18",
+      "titel": "Rätt för klimatet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB321.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903238",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "238",
+      "datum": "2022-05-05",
+      "titel": "Anpassningar till EU:s marknadskontrollförordning – del 2",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903238.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU12",
+      "datum": "2022-02-22",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU12.html",
+      "found_by": ["committee:CU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903107",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "107",
+      "datum": "2022-02-07",
+      "titel": "Riksrevisionens rapport om statens suicidpreventiva arbete",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903107.html",
+      "found_by": ["keyword:trafiksäkerhet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU7",
+      "datum": "2022-02-04",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU7.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B323",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "23",
+      "datum": "2022-01-01",
+      "titel": "Stärkt planering för en hållbar utveckling ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B323.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

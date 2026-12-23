@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-l-hogre-lon-for-larare-och-barnmorskor",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kvinnodominerade yrken",
+    "keyword:löner",
+    "keyword:barnmorskor",
+    "keyword:specialistsjuksköterskor",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601AU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU10",
+      "datum": "2019-05-03",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU10.html",
+      "found_by": ["keyword:kvinnodominerade yrken", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903249",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "249",
+      "datum": "2022-05-31",
+      "titel": "Vissa frågor inom hälso- och sjukvårdsområdet",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903249.html",
+      "found_by": ["keyword:barnmorskor", "keyword:specialistsjuksköterskor"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU14",
+      "datum": "2022-04-11",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "found_by": ["keyword:barnmorskor", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU8",
+      "datum": "2022-03-24",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU8.html",
+      "found_by": ["keyword:kvinnodominerade yrken", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB34",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "4",
+      "datum": "2022-02-08",
+      "titel": "Minska gapet - Åtgärder för jämställda livsinkomster",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB34.html",
+      "found_by": ["keyword:kvinnodominerade yrken", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU11",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU11",
+      "datum": "2021-06-04",
+      "titel": "En god arbetsmiljö för framtiden – regeringens arbetsmiljöstrategi 2021–2025 m.m.",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU11.html",
+      "found_by": ["keyword:kvinnodominerade yrken", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU15",
+      "datum": "2021-04-22",
+      "titel": "Subsidiaritetsprövning av kommissionens förslag till direktiv om bindande åtgärder för transparens i lönesättningen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU15.html",
+      "found_by": ["keyword:löner", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80396",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "96",
+      "datum": "2021-03-02",
+      "titel": "Dröjsmålstalan vid erkännande av yrkeskvalifikationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80396.html",
+      "found_by": ["keyword:barnmorskor", "keyword:specialistsjuksköterskor"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU12",
+      "datum": "2020-05-29",
+      "titel": "Kompetensförsörjning och prioriteringar inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU12.html",
+      "found_by": ["keyword:specialistsjuksköterskor", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU10",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU10",
+      "datum": "2020-03-26",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU10.html",
+      "found_by": ["keyword:kvinnodominerade yrken", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU5",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU5",
+      "datum": "2020-01-30",
+      "titel": "Riksrevisionens rapport om diskrimineringslagens krav på lönekartläggning",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU5.html",
+      "found_by": ["keyword:löner", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H6B377",
+      "doktyp": "sou",
+      "rm": "2018",
+      "beteckning": "77",
+      "datum": "2018-11-01",
+      "titel": "Framtidens specialistsjuksköterska - ny roll, nya möjligheter",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H6B377.html",
+      "found_by": ["keyword:specialistsjuksköterskor", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB347",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "47",
+      "datum": "2022-09-02",
+      "titel": "De regionala skyddsombudens roll i arbetsmiljöarbetet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB347.html",
+      "found_by": ["keyword:kvinnodominerade yrken"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903281",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "281",
+      "datum": "2022-08-23",
+      "titel": "Vissa frågor inom hälso- och sjukvårdsområdet",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903281.html",
+      "found_by": ["keyword:specialistsjuksköterskor"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB335",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "35",
+      "datum": "2022-06-17",
+      "titel": "Tryggare i vårdyrket - en översyn av vissa frågor inom utbildning till sjuksköterska och barnmorska ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB335.html",
+      "found_by": ["keyword:barnmorskor"],
+      "score": 1
+    }
+  ]
+}

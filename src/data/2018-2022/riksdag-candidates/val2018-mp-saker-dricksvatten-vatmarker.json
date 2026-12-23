@@ -1,0 +1,204 @@
+{
+  "promise_id": "val2018-mp-saker-dricksvatten-vatmarker",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:dricksvatten",
+    "keyword:våtmarker",
+    "keyword:avlopp",
+    "keyword:vattenförsörjning",
+    "all-keywords",
+    "committee:MJU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901MJU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU23",
+      "datum": "2022-04-29",
+      "titel": "Vattenvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU23.html",
+      "found_by": [
+        "keyword:våtmarker",
+        "keyword:avlopp",
+        "keyword:vattenförsörjning",
+        "all-keywords",
+        "committee:MJU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801MJU11",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU11",
+      "datum": "2021-02-24",
+      "titel": "Vattenvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU11.html",
+      "found_by": ["keyword:våtmarker", "keyword:avlopp", "all-keywords", "committee:MJU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701MJU10",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU10",
+      "datum": "2020-03-11",
+      "titel": "Vattenvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU10.html",
+      "found_by": ["keyword:avlopp", "keyword:vattenförsörjning", "all-keywords", "committee:MJU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901CU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU29",
+      "datum": "2022-06-15",
+      "titel": "Vägar till hållbara vattentjänster",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU29.html",
+      "found_by": ["keyword:avlopp", "keyword:vattenförsörjning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903208",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "208",
+      "datum": "2022-04-05",
+      "titel": "Vägar till hållbara vattentjänster",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903208.html",
+      "found_by": ["keyword:dricksvatten", "keyword:avlopp", "keyword:vattenförsörjning"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903168",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "168",
+      "datum": "2022-03-22",
+      "titel": "En ökad differentiering av strandskyddet",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903168.html",
+      "found_by": ["keyword:våtmarker", "keyword:avlopp", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801CU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU14",
+      "datum": "2021-04-19",
+      "titel": "Hushållningen med mark- och vattenområden",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU14.html",
+      "found_by": ["keyword:avlopp", "keyword:vattenförsörjning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903247",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "247",
+      "datum": "2022-05-24",
+      "titel": "Sveriges genomförande av Agenda 2030",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903247.html",
+      "found_by": ["keyword:dricksvatten", "keyword:våtmarker"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901MJU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU27",
+      "datum": "2022-05-24",
+      "titel": "En ökad differentiering av strandskyddet",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU27.html",
+      "found_by": ["keyword:våtmarker", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901CU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU13",
+      "datum": "2022-04-22",
+      "titel": "Hushållningen med mark- och vattenområden",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU13.html",
+      "found_by": ["keyword:vattenförsörjning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901MJU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU21",
+      "datum": "2022-04-01",
+      "titel": "Jordbrukspolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU21.html",
+      "found_by": ["keyword:våtmarker", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B381",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "81",
+      "datum": "2021-10-19",
+      "titel": "En säker tillgång till dricksvatten av god kvalitet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B381.html",
+      "found_by": ["keyword:dricksvatten", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801MJU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU18",
+      "datum": "2021-05-21",
+      "titel": "Material och produkter avsedda att komma i kontakt med livsmedel",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU18.html",
+      "found_by": ["keyword:vattenförsörjning", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803131",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "131",
+      "datum": "2021-03-23",
+      "titel": "Privat initiativrätt - planintressentens medverkan vid detaljplaneläggning",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803131.html",
+      "found_by": ["keyword:avlopp", "keyword:vattenförsörjning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU1",
+      "datum": "2019-12-16",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU1.html",
+      "found_by": ["all-keywords", "committee:MJU"],
+      "score": 2
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-v-lika-skatt-vid-lika-inkomst",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:skatteklyfta",
+    "keyword:pensionärsskatt",
+    "keyword:jobbskatteavdrag",
+    "keyword:beskattning av pension",
+    "keyword:sjukpenning",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU2",
+      "datum": "2021-10-12",
+      "titel": "Tillfällig skattereduktion för arbetsinkomster för att hantera ökade arbetskostnader till följd av pandemin",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU2.html",
+      "found_by": [
+        "keyword:skatteklyfta",
+        "keyword:pensionärsskatt",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SkU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU18",
+      "datum": "2021-03-29",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU18.html",
+      "found_by": [
+        "keyword:pensionärsskatt",
+        "keyword:beskattning av pension",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU12",
+      "datum": "2022-02-18",
+      "titel": "Pensioner",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU12.html",
+      "found_by": ["keyword:skatteklyfta", "keyword:pensionärsskatt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU1",
+      "datum": "2021-12-10",
+      "titel": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU1.html",
+      "found_by": ["keyword:skatteklyfta", "keyword:sjukpenning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:skatteklyfta", "keyword:jobbskatteavdrag", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701FiU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU1",
+      "datum": "2019-11-22",
+      "titel": "Statens budget 2020 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU1.html",
+      "found_by": ["keyword:pensionärsskatt", "keyword:beskattning av pension", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SkU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU10",
+      "datum": "2019-03-18",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU10.html",
+      "found_by": ["keyword:beskattning av pension", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601FiU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU1",
+      "datum": "2018-09-24",
+      "titel": "Statens budget 2019 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU1.html",
+      "found_by": ["keyword:pensionärsskatt", "keyword:beskattning av pension", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901FiU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU21",
+      "datum": "2022-06-14",
+      "titel": "Vårändringsbudget för 2022 samt extra ändringsbudget om stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU21.html",
+      "found_by": ["keyword:skatteklyfta", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU11",
+      "datum": "2021-12-13",
+      "titel": "Riskskatt för kreditinstitut",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU11.html",
+      "found_by": ["keyword:skatteklyfta", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU22",
+      "datum": "2021-03-30",
+      "titel": "Skatteförfarande och folkbokföring",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU22.html",
+      "found_by": ["keyword:beskattning av pension", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU20",
+      "datum": "2020-04-27",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU20.html",
+      "found_by": ["keyword:beskattning av pension", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU2",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU2",
+      "datum": "2019-12-10",
+      "titel": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU2.html",
+      "found_by": ["keyword:skatteklyfta", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU14",
+      "datum": "2019-03-25",
+      "titel": "Skatteförfarande och folkbokföring",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU14.html",
+      "found_by": ["keyword:beskattning av pension", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU49",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU49",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "found_by": ["keyword:pensionärsskatt"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-mp-offentlig-mat-tuffare-krav",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:offentlig upphandling",
+    "keyword:livsmedel",
+    "keyword:djurskydd",
+    "keyword:miljökrav",
+    "all-keywords",
+    "committee:MJU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901MJU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU29",
+      "datum": "2022-06-08",
+      "titel": "Straffbestämmelser till EU:s förordning om fartygsåtervinning och övergripande miljöfrågor",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU29.html",
+      "found_by": ["keyword:djurskydd", "keyword:miljökrav", "all-keywords", "committee:MJU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801FiU34",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU34",
+      "datum": "2021-03-12",
+      "titel": "Offentlig upphandling",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU34.html",
+      "found_by": [
+        "keyword:offentlig upphandling",
+        "keyword:djurskydd",
+        "keyword:miljökrav",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901FiU34",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU34",
+      "datum": "2022-04-29",
+      "titel": "Offentlig upphandling",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU34.html",
+      "found_by": ["keyword:offentlig upphandling", "keyword:miljökrav", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901MJU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU14",
+      "datum": "2022-01-27",
+      "titel": "Livsmedelspolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU14.html",
+      "found_by": ["keyword:livsmedel", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701FiU34",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU34",
+      "datum": "2020-03-03",
+      "titel": "Offentlig upphandling",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU34.html",
+      "found_by": ["keyword:offentlig upphandling", "keyword:djurskydd", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601MJU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU12",
+      "datum": "2019-04-12",
+      "titel": "Livsmedelspolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU12.html",
+      "found_by": ["keyword:offentlig upphandling", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601FiU34",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU34",
+      "datum": "2019-03-28",
+      "titel": "Offentlig upphandling",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU34.html",
+      "found_by": ["keyword:offentlig upphandling", "keyword:djurskydd", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903238",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "238",
+      "datum": "2022-05-05",
+      "titel": "Anpassningar till EU:s marknadskontrollförordning – del 2",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903238.html",
+      "found_by": ["keyword:miljökrav", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801MJU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU13",
+      "datum": "2021-03-11",
+      "titel": "Övergripande miljöfrågor",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU13.html",
+      "found_by": ["all-keywords", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU12",
+      "datum": "2020-04-16",
+      "titel": "Övergripande miljöfrågor",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU12.html",
+      "found_by": ["all-keywords", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB147",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "47",
+      "datum": "2022-05-25",
+      "titel": "Stärkt djurskydd på slakterier genom kamerabevakning",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB147.html",
+      "found_by": ["keyword:djurskydd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU22",
+      "datum": "2022-04-25",
+      "titel": "Djurskydd",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU22.html",
+      "found_by": ["keyword:djurskydd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU14",
+      "datum": "2022-04-22",
+      "titel": "Genomförande av ändringar i direktivet om miljökrav vid upphandling av bilar och vissa kollektivtrafiktjänster",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU14.html",
+      "found_by": ["keyword:miljökrav"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903208",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "208",
+      "datum": "2022-04-05",
+      "titel": "Vägar till hållbara vattentjänster",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903208.html",
+      "found_by": ["keyword:miljökrav"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903148",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "148",
+      "datum": "2022-03-22",
+      "titel": "En ny växtskyddslag",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903148.html",
+      "found_by": ["keyword:djurskydd"],
+      "score": 1
+    }
+  ]
+}

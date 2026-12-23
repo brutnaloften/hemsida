@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-mp-halsoframjande-miljoer",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:folkhälsa",
+    "keyword:vardagsmotion",
+    "keyword:friluftsliv",
+    "keyword:hälsofrämjande",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901KrU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU8",
+      "datum": "2022-05-02",
+      "titel": "Idrott och friluftsliv",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU8.html",
+      "found_by": ["keyword:vardagsmotion", "keyword:friluftsliv", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801KrU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU2",
+      "datum": "2021-04-26",
+      "titel": "Idrott, friluftsliv och spel",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU2.html",
+      "found_by": ["keyword:vardagsmotion", "keyword:friluftsliv", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701KrU8",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "KrU8",
+      "datum": "2020-04-24",
+      "titel": "Civila samhället inklusive idrott och folkbildning",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H701KrU8.html",
+      "found_by": ["keyword:vardagsmotion", "keyword:friluftsliv", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901TU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU11",
+      "datum": "2022-03-30",
+      "titel": "Cykelfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU11.html",
+      "found_by": ["keyword:vardagsmotion", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903213",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "213",
+      "datum": "2022-03-24",
+      "titel": "En samlad strategi för alkohol-, narkotika-, dopnings- och tobakspolitiken samt spel om pengar 2022–2025",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903213.html",
+      "found_by": ["keyword:folkhälsa", "keyword:hälsofrämjande"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU15",
+      "datum": "2021-02-02",
+      "titel": "Folkhälsofrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU15.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601KrU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KrU10",
+      "datum": "2019-05-09",
+      "titel": "Idrott och friluftsliv",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H601KrU10.html",
+      "found_by": ["keyword:friluftsliv", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU11",
+      "datum": "2019-04-15",
+      "titel": "Folkhälsofrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU11.html",
+      "found_by": ["keyword:vardagsmotion", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601TU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "TU6",
+      "datum": "2019-02-08",
+      "titel": "Cykelfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H601TU6.html",
+      "found_by": ["keyword:vardagsmotion", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903272",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "272",
+      "datum": "2022-08-02",
+      "titel": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "found_by": ["keyword:friluftsliv"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU25",
+      "datum": "2022-06-14",
+      "titel": "En samlad strategi för alkohol-, narkotika-, dopnings- och tobakspolitiken samt spel om pengar 2022–2025",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU25.html",
+      "found_by": ["keyword:hälsofrämjande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903245",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "245",
+      "datum": "2022-05-31",
+      "titel": "Höjd skatt på alkohol och tobak",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903245.html",
+      "found_by": ["keyword:folkhälsa"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:folkhälsa"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903207",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "207",
+      "datum": "2022-04-05",
+      "titel": "Tydligare bestämmelser om ersättning vid avslag på ansökningar om tillstånd till avverkning i fjällnära skog",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903207.html",
+      "found_by": ["keyword:friluftsliv"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903210",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "210",
+      "datum": "2022-04-05",
+      "titel": "Tidigt kommunalt ställningstagande till vindkraft",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903210.html",
+      "found_by": ["keyword:friluftsliv"],
+      "score": 1
+    }
+  ]
+}

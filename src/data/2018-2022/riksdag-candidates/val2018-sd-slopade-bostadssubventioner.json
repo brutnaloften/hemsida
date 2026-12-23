@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-sd-slopade-bostadssubventioner",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:investeringsstöd hyresrätter",
+    "keyword:bostadssubventioner",
+    "keyword:byggbonus",
+    "keyword:besparing",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701CU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU1",
+      "datum": "2019-11-29",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU1.html",
+      "found_by": [
+        "keyword:bostadssubventioner",
+        "keyword:byggbonus",
+        "all-keywords",
+        "committee:CU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "HAB314",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "14",
+      "datum": "2022-03-30",
+      "titel": "Sänk tröskeln till en god bostad ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB314.html",
+      "found_by": ["keyword:bostadssubventioner", "keyword:byggbonus", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901CU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU10",
+      "datum": "2022-03-25",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU10.html",
+      "found_by": ["keyword:byggbonus", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801CU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU1",
+      "datum": "2020-11-27",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU1.html",
+      "found_by": ["keyword:bostadssubventioner", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701CU25",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU25",
+      "datum": "2020-06-12",
+      "titel": "Riksrevisionens rapporter om stödet till kommuner för ökat bostadsbyggande och om stöd till renovering och energieffektivisering",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU25.html",
+      "found_by": ["keyword:byggbonus", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701CU7",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU7",
+      "datum": "2020-02-11",
+      "titel": "En utvecklad översiktsplanering",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU7.html",
+      "found_by": ["keyword:byggbonus", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601CU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU1",
+      "datum": "2018-12-13",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU1.html",
+      "found_by": ["keyword:byggbonus", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901CU35",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU35",
+      "datum": "2022-06-15",
+      "titel": "Certifierade byggprojekteringsföretag – en mer förutsägbar byggprocess",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU35.html",
+      "found_by": ["keyword:byggbonus", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70340",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "40",
+      "datum": "2019-11-19",
+      "titel": "Riksrevisionens rapport om stödet till kommuner för ökat bostadsbyggande",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70340.html",
+      "found_by": ["keyword:byggbonus", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601CU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU11",
+      "datum": "2019-04-04",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU11.html",
+      "found_by": ["keyword:bostadssubventioner", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FiU22",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU22",
+      "datum": "2018-12-21",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU22.html",
+      "found_by": ["keyword:bostadssubventioner", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FiU3",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU3",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 25 Allmänna bidrag till kommuner",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU3.html",
+      "found_by": ["keyword:bostadssubventioner", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903257",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "257",
+      "datum": "2022-06-16",
+      "titel": "En ny biobankslag",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903257.html",
+      "found_by": ["keyword:besparing"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU29",
+      "datum": "2022-06-15",
+      "titel": "Vägar till hållbara vattentjänster",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU29.html",
+      "found_by": ["committee:CU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903104",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "104",
+      "datum": "2022-04-25",
+      "titel": "Utvärdering av statens upplåning och skuldförvaltning 2017–2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903104.html",
+      "found_by": ["keyword:besparing"],
+      "score": 1
+    }
+  ]
+}

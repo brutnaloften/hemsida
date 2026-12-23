@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-sd-sankt-skatt-isk-kapitalforsakring",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:investeringssparkonto",
+    "keyword:ISK",
+    "keyword:kapitalförsäkring",
+    "keyword:schablonskatt",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SkU19",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU19",
+      "datum": "2021-03-31",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU19.html",
+      "found_by": [
+        "keyword:investeringssparkonto",
+        "keyword:ISK",
+        "keyword:schablonskatt",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["keyword:investeringssparkonto", "keyword:ISK", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H60330",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "30",
+      "datum": "2018-12-20",
+      "titel": "Riksrevisionens rapport om investeringssparkonto",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60330.html",
+      "found_by": [
+        "keyword:investeringssparkonto",
+        "keyword:ISK",
+        "keyword:kapitalförsäkring",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H90398",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "98",
+      "datum": "2022-04-19",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90398.html",
+      "found_by": ["keyword:investeringssparkonto", "keyword:ISK", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B317",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "17",
+      "datum": "2020-04-01",
+      "titel": "Grönt sparande",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B317.html",
+      "found_by": ["keyword:kapitalförsäkring", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903130",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "130",
+      "datum": "2022-05-31",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903130.html",
+      "found_by": ["keyword:ISK"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903154",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "154",
+      "datum": "2022-03-22",
+      "titel": "Innebörden av begreppet helt försäkringsbestånd",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903154.html",
+      "found_by": ["keyword:kapitalförsäkring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": ["keyword:schablonskatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903126",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "126",
+      "datum": "2022-03-08",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903126.html",
+      "found_by": ["keyword:investeringssparkonto"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU12",
+      "datum": "2022-02-18",
+      "titel": "Näringspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU12.html",
+      "found_by": ["keyword:schablonskatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB34",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "4",
+      "datum": "2022-02-08",
+      "titel": "Minska gapet - Åtgärder för jämställda livsinkomster",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB34.html",
+      "found_by": ["keyword:ISK"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90374",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "74",
+      "datum": "2021-12-20",
+      "titel": "En utvidgad rätt till återköp och flytt av fond- och depåförsäkringar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90374.html",
+      "found_by": ["keyword:kapitalförsäkring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:investeringssparkonto"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B355",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "55",
+      "datum": "2021-07-01",
+      "titel": "Mikroföretagarkonto - schabloniserad inkomstbeskattning för de minsta företagen",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B355.html",
+      "found_by": ["keyword:schablonskatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801NU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU17",
+      "datum": "2021-06-08",
+      "titel": "Regelförenkling för företag",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU17.html",
+      "found_by": ["keyword:schablonskatt"],
+      "score": 1
+    }
+  ]
+}

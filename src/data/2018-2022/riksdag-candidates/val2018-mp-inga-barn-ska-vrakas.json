@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-mp-inga-barn-ska-vrakas",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:vräkning",
+    "keyword:barn",
+    "keyword:hemlöshet",
+    "keyword:avhysning",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901CU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU5",
+      "datum": "2022-04-22",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU5.html",
+      "found_by": ["keyword:vräkning", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901CU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU10",
+      "datum": "2022-03-25",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU10.html",
+      "found_by": ["keyword:vräkning", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031d10",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d10.html",
+      "found_by": ["keyword:vräkning", "keyword:hemlöshet", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801CU7",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU7",
+      "datum": "2021-02-05",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU7.html",
+      "found_by": ["keyword:vräkning", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031d19",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d19.html",
+      "found_by": ["keyword:vräkning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU24",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU24",
+      "datum": "2021-06-07",
+      "titel": "Socialtjänst- och barnfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU24.html",
+      "found_by": ["keyword:hemlöshet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801CU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU9",
+      "datum": "2021-03-12",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU9.html",
+      "found_by": ["keyword:vräkning", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346.html",
+      "found_by": ["keyword:vräkning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU9",
+      "datum": "2020-06-01",
+      "titel": "Socialtjänst- och barnfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU9.html",
+      "found_by": ["keyword:hemlöshet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901JuU41",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU41",
+      "datum": "2022-06-10",
+      "titel": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU41.html",
+      "found_by": ["keyword:barn"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU24",
+      "datum": "2022-06-01",
+      "titel": "Förskola för fler barn",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU24.html",
+      "found_by": ["keyword:barn"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903247",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "247",
+      "datum": "2022-05-24",
+      "titel": "Sveriges genomförande av Agenda 2030",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903247.html",
+      "found_by": ["keyword:hemlöshet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU18",
+      "datum": "2022-05-16",
+      "titel": "Socialtjänstfrågor – barn och unga",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU18.html",
+      "found_by": ["keyword:barn"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KrU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU9",
+      "datum": "2022-04-25",
+      "titel": "Kultur och fritid för barn och unga",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU9.html",
+      "found_by": ["keyword:barn"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU19",
+      "datum": "2022-04-22",
+      "titel": "Socialtjänstens arbete m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU19.html",
+      "found_by": ["keyword:hemlöshet"],
+      "score": 1
+    }
+  ]
+}

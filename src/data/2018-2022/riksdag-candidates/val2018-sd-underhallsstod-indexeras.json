@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-sd-underhallsstod-indexeras",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:underhållsstöd",
+    "keyword:indexering",
+    "keyword:ensamstående föräldrar",
+    "keyword:Försäkringskassan",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SfU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU17",
+      "datum": "2021-03-12",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU17.html",
+      "found_by": [
+        "keyword:underhållsstöd",
+        "keyword:ensamstående föräldrar",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU18",
+      "datum": "2022-04-29",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU18.html",
+      "found_by": ["keyword:ensamstående föräldrar", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU6",
+      "datum": "2021-10-22",
+      "titel": "Justerad indragningsbestämmelse inom underhållsstödet",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU6.html",
+      "found_by": ["keyword:underhållsstöd", "keyword:Försäkringskassan", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SfU3",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU3",
+      "datum": "2020-12-09",
+      "titel": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU3.html",
+      "found_by": ["keyword:underhållsstöd", "keyword:ensamstående föräldrar", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB331",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "31",
+      "datum": "2022-06-07",
+      "titel": "Rätt och lätt - ett förbättrat regelverk för VAB",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB331.html",
+      "found_by": ["keyword:ensamstående föräldrar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90399",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "99",
+      "datum": "2022-04-19",
+      "titel": "Vårändringsbudget för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90399.html",
+      "found_by": ["keyword:indexering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:indexering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d14",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d14.html",
+      "found_by": ["keyword:ensamstående föräldrar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU9",
+      "datum": "2020-11-30",
+      "titel": "Riksrevisionens rapport om flerbarnstillägget i barnbidraget",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU9.html",
+      "found_by": ["keyword:underhållsstöd", "keyword:ensamstående föräldrar"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80310",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "10",
+      "datum": "2020-09-30",
+      "titel": "Riksrevisionens rapport om flerbarnstillägget i barnbidraget",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80310.html",
+      "found_by": ["keyword:ensamstående föräldrar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU18",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU18",
+      "datum": "2020-04-03",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU18.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU3",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU3",
+      "datum": "2019-12-10",
+      "titel": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU3.html",
+      "found_by": ["keyword:ensamstående föräldrar", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU9",
+      "datum": "2019-11-15",
+      "titel": "Riksrevisionens rapport om bostadsbidrag och trångboddhet",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU9.html",
+      "found_by": ["keyword:underhållsstöd", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU21",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU21",
+      "datum": "2019-05-02",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU21.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903269",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "269",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

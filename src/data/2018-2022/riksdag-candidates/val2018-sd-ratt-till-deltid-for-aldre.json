@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-ratt-till-deltid-for-aldre",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:rätt till deltid",
+    "keyword:äldre arbetstagare",
+    "keyword:LAS",
+    "keyword:arbetstid",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601AU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU12",
+      "datum": "2019-06-04",
+      "titel": "Anställningsskyddet förlängs tills arbetstagaren fyllt 69 år",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU12.html",
+      "found_by": ["keyword:äldre arbetstagare", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901AU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU12",
+      "datum": "2022-06-07",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "found_by": ["keyword:LAS", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:äldre arbetstagare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU10",
+      "datum": "2021-03-25",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU10.html",
+      "found_by": ["keyword:äldre arbetstagare", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B369",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "69",
+      "datum": "2021-01-01",
+      "titel": "Äldre har aldrig varit yngre - allt fler kan och vill arbeta längre",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B369.html",
+      "found_by": ["keyword:äldre arbetstagare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B337",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "37",
+      "datum": "2020-06-17",
+      "titel": "Ett nytt regelverk för arbetslöshetsförsäkringen ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B337.html",
+      "found_by": ["keyword:äldre arbetstagare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B330",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "30",
+      "datum": "2020-06-02",
+      "titel": "En moderniserad arbetsrätt ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B330.html",
+      "found_by": ["keyword:äldre arbetstagare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60391",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "91",
+      "datum": "2019-04-02",
+      "titel": "Anställningsskyddet förlängs tills arbetstagaren fyllt 69",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60391.html",
+      "found_by": ["keyword:äldre arbetstagare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B42",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "2",
+      "datum": "2019-02-08",
+      "titel": "Höjda åldersgränser i pensionssystemet och i andra trygghetssystem ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B42.html",
+      "found_by": ["keyword:äldre arbetstagare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B35",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "5",
+      "datum": "2019-02-01",
+      "titel": "Tid för trygghet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B35.html",
+      "found_by": ["keyword:äldre arbetstagare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903286",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "286",
+      "datum": "2022-09-13",
+      "titel": "Bolags rörlighet över gränserna inom EU",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903286.html",
+      "found_by": ["keyword:LAS"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU14",
+      "datum": "2022-06-14",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU14.html",
+      "found_by": ["keyword:arbetstid"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903245",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "245",
+      "datum": "2022-05-31",
+      "titel": "Höjd skatt på alkohol och tobak",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903245.html",
+      "found_by": ["keyword:LAS"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903215",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "215",
+      "datum": "2022-04-05",
+      "titel": "En ny lag om företagsrekonstruktion",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903215.html",
+      "found_by": ["keyword:LAS"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU10",
+      "datum": "2022-03-31",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU10.html",
+      "found_by": ["keyword:arbetstid"],
+      "score": 1
+    }
+  ]
+}

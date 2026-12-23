@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-l-laga-mat-garanti",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:hemtjänst",
+    "keyword:måltider",
+    "keyword:äldreomsorg",
+    "keyword:laga mat",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601SoU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU13",
+      "datum": "2019-03-18",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU13.html",
+      "found_by": ["keyword:måltider", "keyword:laga mat", "all-keywords", "committee:SoU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SoU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU4",
+      "datum": "2020-02-10",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU4.html",
+      "found_by": ["keyword:äldreomsorg", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SoU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU4",
+      "datum": "2018-10-31",
+      "titel": "Biståndsbedömt trygghetsboende för äldre",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU4.html",
+      "found_by": ["keyword:hemtjänst", "keyword:måltider", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU24",
+      "datum": "2022-04-25",
+      "titel": "En fast omsorgskontakt i hemtjänsten",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU24.html",
+      "found_by": ["keyword:hemtjänst", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU9",
+      "datum": "2021-02-26",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU9.html",
+      "found_by": ["keyword:äldreomsorg", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B380",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "80",
+      "datum": "2020-12-15",
+      "titel": "Äldreomsorgen under pandemin ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B380.html",
+      "found_by": ["keyword:äldreomsorg", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B370",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "70",
+      "datum": "2020-11-27",
+      "titel": "Fast omsorgskontakt i hemtjänsten",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B370.html",
+      "found_by": ["keyword:hemtjänst", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B352",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "52",
+      "datum": "2020-09-16",
+      "titel": "Rutavdrag för äldre",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B352.html",
+      "found_by": ["keyword:laga mat", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H6B388",
+      "doktyp": "sou",
+      "rm": "2018",
+      "beteckning": "88",
+      "datum": "2019-01-01",
+      "titel": "Översyn av insatser enligt LSS",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H6B388.html",
+      "found_by": ["keyword:laga mat", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU1",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU1.html",
+      "found_by": ["keyword:laga mat", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU6",
+      "datum": "2018-11-19",
+      "titel": "Framtidens äldreomsorg - en nationell kvalitetsplan",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU6.html",
+      "found_by": ["keyword:äldreomsorg", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB1111",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "111",
+      "datum": "2022-07-07",
+      "titel": "En trygg uppväxt utan alkohol, tobak och nikotinprodukter",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB1111.html",
+      "found_by": ["keyword:laga mat"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU34",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU34",
+      "datum": "2022-06-13",
+      "titel": "Stärkt rätt till personlig assistans – grundläggande behov för personer som har en psykisk funktionsnedsättning och ökad rättssäkerhet för barn",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU34.html",
+      "found_by": ["keyword:måltider"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:äldreomsorg"],
+      "score": 1
+    }
+  ]
+}

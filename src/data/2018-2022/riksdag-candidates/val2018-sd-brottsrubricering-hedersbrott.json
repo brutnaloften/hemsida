@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-sd-brottsrubricering-hedersbrott",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:hedersbrott",
+    "keyword:hedersförtryck",
+    "keyword:brottsrubricering",
+    "keyword:brottsbalken",
+    "all-keywords",
+    "committee:JuU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901JuU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU17",
+      "datum": "2022-04-21",
+      "titel": "Ett särskilt brott för hedersförtryck",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU17.html",
+      "found_by": [
+        "keyword:hedersbrott",
+        "keyword:hedersförtryck",
+        "keyword:brottsbalken",
+        "all-keywords",
+        "committee:JuU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": [
+        "keyword:hedersbrott",
+        "keyword:hedersförtryck",
+        "keyword:brottsrubricering",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901JuU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU26",
+      "datum": "2022-05-10",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU26.html",
+      "found_by": ["keyword:hedersbrott", "keyword:hedersförtryck", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903138",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "138",
+      "datum": "2022-03-01",
+      "titel": "Ett särskilt brott för hedersförtryck",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903138.html",
+      "found_by": ["keyword:hedersbrott", "keyword:hedersförtryck", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801JuU27",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU27",
+      "datum": "2021-05-21",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU27.html",
+      "found_by": ["keyword:hedersbrott", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H80375",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "75",
+      "datum": "2021-03-16",
+      "titel": "Riksdagens skrivelser till regeringen - åtgärder under 2020",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H80375.html",
+      "found_by": ["keyword:hedersbrott", "keyword:brottsrubricering", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901KrU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU9",
+      "datum": "2022-04-25",
+      "titel": "Kultur och fritid för barn och unga",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU9.html",
+      "found_by": ["keyword:hedersförtryck", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901JuU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU23",
+      "datum": "2022-04-12",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU23.html",
+      "found_by": ["keyword:brottsrubricering", "keyword:brottsbalken"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU10",
+      "datum": "2021-03-25",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU10.html",
+      "found_by": ["keyword:hedersbrott", "keyword:hedersförtryck"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B357",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "57",
+      "datum": "2020-10-08",
+      "titel": "Ett särskilt hedersbrott",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B357.html",
+      "found_by": ["keyword:hedersbrott", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701JuU23",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU23",
+      "datum": "2020-05-14",
+      "titel": "Ökat skydd mot hedersrelaterad brottslighet",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU23.html",
+      "found_by": ["all-keywords", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70375",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "75",
+      "datum": "2020-03-10",
+      "titel": "Riksdagens skrivelser till regeringen - åtgärder under 2019",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H70375.html",
+      "found_by": ["keyword:brottsrubricering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701JuU8",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU8",
+      "datum": "2019-11-11",
+      "titel": "Ett stärkt straffrättsligt skydd för blåljusverksamhet och myndighetsutövning",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU8.html",
+      "found_by": ["keyword:brottsrubricering", "keyword:brottsbalken"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601JuU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU11",
+      "datum": "2019-04-05",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "found_by": ["keyword:brottsrubricering", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB418",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "18",
+      "datum": "2022-08-04",
+      "titel": "Straffansvar för psykiskt våld",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB418.html",
+      "found_by": ["keyword:hedersförtryck"],
+      "score": 1
+    }
+  ]
+}

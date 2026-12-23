@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-sd-kulturmiljokompetens-kommuner",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kulturmiljö",
+    "keyword:gestaltning",
+    "keyword:samhällsbyggnad",
+    "keyword:kommuner",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801CU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU13",
+      "datum": "2021-04-23",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU13.html",
+      "found_by": [
+        "keyword:gestaltning",
+        "keyword:samhällsbyggnad",
+        "all-keywords",
+        "committee:CU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901CU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU12",
+      "datum": "2022-02-22",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU12.html",
+      "found_by": ["keyword:gestaltning", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901KrU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU1",
+      "datum": "2021-11-29",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU1.html",
+      "found_by": ["keyword:kulturmiljö", "keyword:gestaltning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031d19",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d19.html",
+      "found_by": ["keyword:kulturmiljö", "keyword:gestaltning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d22",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d22.html",
+      "found_by": ["keyword:kulturmiljö", "keyword:samhällsbyggnad"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803133",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "133",
+      "datum": "2021-03-22",
+      "titel": "Nationell strategi för hållbar regional utveckling i hela landet 2021-2030",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803133.html",
+      "found_by": ["keyword:kulturmiljö", "keyword:gestaltning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801CU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU9",
+      "datum": "2021-03-12",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU9.html",
+      "found_by": ["all-keywords", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KrU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU1",
+      "datum": "2020-11-30",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU1.html",
+      "found_by": ["keyword:kulturmiljö", "keyword:gestaltning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701KrU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "KrU9",
+      "datum": "2020-03-27",
+      "titel": "Kulturarvsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H701KrU9.html",
+      "found_by": ["keyword:kulturmiljö", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601KrU7",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KrU7",
+      "datum": "2019-03-08",
+      "titel": "Kulturarvsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H601KrU7.html",
+      "found_by": ["keyword:kulturmiljö", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB344",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "44",
+      "datum": "2022-08-05",
+      "titel": "Kreativa Sverige! Nationell strategi för främjande av hållbar utveckling för företag i kulturella och kreativa branscher",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB344.html",
+      "found_by": ["keyword:samhällsbyggnad"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU31",
+      "datum": "2022-06-16",
+      "titel": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU31.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU35",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU35",
+      "datum": "2022-06-15",
+      "titel": "Certifierade byggprojekteringsföretag – en mer förutsägbar byggprocess",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU35.html",
+      "found_by": ["committee:CU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU28",
+      "datum": "2022-06-13",
+      "titel": "Tidigt kommunalt ställningstagande till vindkraft",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU28.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    }
+  ]
+}

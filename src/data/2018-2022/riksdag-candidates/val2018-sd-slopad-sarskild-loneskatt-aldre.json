@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-sd-slopad-sarskild-loneskatt-aldre",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:särskild löneskatt",
+    "keyword:äldre arbetstagare",
+    "keyword:arbetsgivaravgift",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H803118",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "118",
+      "datum": "2021-03-16",
+      "titel": "Tillfällig nedsättning av arbetsgivaravgifter för upp till två anställda",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803118.html",
+      "found_by": ["keyword:särskild löneskatt", "keyword:arbetsgivaravgift", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90398",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "98",
+      "datum": "2022-04-19",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90398.html",
+      "found_by": ["keyword:särskild löneskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80398",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "98",
+      "datum": "2021-04-15",
+      "titel": "Redovisning av skatteutgifter 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80398.html",
+      "found_by": ["keyword:särskild löneskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU18",
+      "datum": "2021-03-29",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU18.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B369",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "69",
+      "datum": "2021-01-01",
+      "titel": "Äldre har aldrig varit yngre - allt fler kan och vill arbeta längre",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B369.html",
+      "found_by": ["keyword:äldre arbetstagare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70398",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "98",
+      "datum": "2020-04-15",
+      "titel": "Redovisning av skatteutgifter 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70398.html",
+      "found_by": ["keyword:särskild löneskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU18",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU18",
+      "datum": "2019-05-14",
+      "titel": "Avskaffad särskild löneskatt för äldre",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU18.html",
+      "found_by": ["keyword:särskild löneskatt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU10",
+      "datum": "2019-03-18",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU10.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B42",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "2",
+      "datum": "2019-02-08",
+      "titel": "Höjda åldersgränser i pensionssystemet och i andra trygghetssystem ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B42.html",
+      "found_by": ["keyword:äldre arbetstagare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FiU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU1",
+      "datum": "2018-09-24",
+      "titel": "Statens budget 2019 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU1.html",
+      "found_by": ["keyword:särskild löneskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU30",
+      "datum": "2022-06-07",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU30.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:äldre arbetstagare"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903181",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "181",
+      "datum": "2022-03-22",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903181.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU21",
+      "datum": "2022-03-18",
+      "titel": "Förstärkt nedsättning av arbetsgivaravgifter för 19–23-åringar under sommaren 2022",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU21.html",
+      "found_by": ["keyword:arbetsgivaravgift"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-m-hoj-skadestanden-for-sexualbrott",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:skadestånd",
+    "keyword:kränkningsersättning",
+    "keyword:sexualbrott",
+    "keyword:brottsoffer",
+    "all-keywords",
+    "committee:JuU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901CU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU20",
+      "datum": "2022-05-20",
+      "titel": "Stärkt rätt till skadestånd för brottsoffer",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU20.html",
+      "found_by": [
+        "keyword:skadestånd",
+        "keyword:kränkningsersättning",
+        "keyword:brottsoffer",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H903198",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "198",
+      "datum": "2022-03-24",
+      "titel": "Stärkt rätt till skadestånd för brottsoffer",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903198.html",
+      "found_by": [
+        "keyword:skadestånd",
+        "keyword:kränkningsersättning",
+        "keyword:brottsoffer",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801JuU35",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU35",
+      "datum": "2021-05-24",
+      "titel": "Barn som bevittnar brott",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU35.html",
+      "found_by": ["keyword:skadestånd", "keyword:sexualbrott", "all-keywords", "committee:JuU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901JuU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU26",
+      "datum": "2022-05-10",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU26.html",
+      "found_by": ["keyword:brottsoffer", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901CU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU7",
+      "datum": "2022-02-03",
+      "titel": "Ersättningsrätt och insolvensrätt",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU7.html",
+      "found_by": ["keyword:skadestånd", "keyword:brottsoffer", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801JuU27",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU27",
+      "datum": "2021-05-21",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU27.html",
+      "found_by": ["keyword:brottsoffer", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701JuU29",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU29",
+      "datum": "2020-04-24",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU29.html",
+      "found_by": ["keyword:brottsoffer", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701JuU41",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU41",
+      "datum": "2020-04-17",
+      "titel": "Inget grundavdrag vid bestämmande av brottsskadeersättning",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU41.html",
+      "found_by": ["keyword:skadestånd", "keyword:brottsoffer", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H7B1104",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "104",
+      "datum": "2019-12-19",
+      "titel": "Stärkt rätt till skadestånd för brottsoffer",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B1104.html",
+      "found_by": ["keyword:skadestånd", "keyword:brottsoffer", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601JuU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU14",
+      "datum": "2019-04-05",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU14.html",
+      "found_by": ["keyword:brottsoffer", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601JuU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU1",
+      "datum": "2018-12-13",
+      "titel": "Utgiftsområde 4 Rättsväsendet",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU1.html",
+      "found_by": ["keyword:kränkningsersättning", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801JuU24",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU24",
+      "datum": "2021-06-02",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU24.html",
+      "found_by": ["keyword:sexualbrott", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601JuU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU10",
+      "datum": "2019-04-15",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU10.html",
+      "found_by": ["keyword:kränkningsersättning", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601JuU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU11",
+      "datum": "2019-04-05",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "found_by": ["keyword:sexualbrott", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903267",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "267",
+      "datum": "2022-06-30",
+      "titel": "Fördjupad uppföljning av arbetet med att förebygga och bekämpa mäns våld mot kvinnor",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903267.html",
+      "found_by": ["keyword:sexualbrott"],
+      "score": 1
+    }
+  ]
+}

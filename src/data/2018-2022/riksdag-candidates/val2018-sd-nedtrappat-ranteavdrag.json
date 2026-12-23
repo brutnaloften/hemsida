@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-sd-nedtrappat-ranteavdrag",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:ränteavdrag",
+    "keyword:bolån",
+    "keyword:kapitalinkomstskatt",
+    "keyword:skatt",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": [
+        "keyword:ränteavdrag",
+        "keyword:kapitalinkomstskatt",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SkU19",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU19",
+      "datum": "2021-03-31",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU19.html",
+      "found_by": [
+        "keyword:ränteavdrag",
+        "keyword:kapitalinkomstskatt",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H60398",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "98",
+      "datum": "2019-04-10",
+      "titel": "Redovisning av skatteutgifter 2019",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60398.html",
+      "found_by": ["keyword:ränteavdrag", "keyword:kapitalinkomstskatt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H603100",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "100",
+      "datum": "2019-04-10",
+      "titel": "2019 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603100.html",
+      "found_by": ["keyword:bolån", "keyword:kapitalinkomstskatt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H60330",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "30",
+      "datum": "2018-12-20",
+      "titel": "Riksrevisionens rapport om investeringssparkonto",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60330.html",
+      "found_by": ["keyword:bolån", "keyword:kapitalinkomstskatt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90398",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "98",
+      "datum": "2022-04-19",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90398.html",
+      "found_by": ["keyword:kapitalinkomstskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80398",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "98",
+      "datum": "2021-04-15",
+      "titel": "Redovisning av skatteutgifter 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80398.html",
+      "found_by": ["keyword:kapitalinkomstskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70398",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "98",
+      "datum": "2020-04-15",
+      "titel": "Redovisning av skatteutgifter 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70398.html",
+      "found_by": ["keyword:kapitalinkomstskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU21",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU21",
+      "datum": "2020-03-20",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU21.html",
+      "found_by": ["keyword:ränteavdrag", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU11",
+      "datum": "2019-03-07",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU11.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:bolån"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU50",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU50",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU50.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903270",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "270",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903270.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903268",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "268",
+      "datum": "2022-06-16",
+      "titel": "Återkallelse av regeringens proposition 2021/22:253 Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903268.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903253",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "253",
+      "datum": "2022-06-02",
+      "titel": "Extra ändringsbudget för 2022 - Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903253.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    }
+  ]
+}

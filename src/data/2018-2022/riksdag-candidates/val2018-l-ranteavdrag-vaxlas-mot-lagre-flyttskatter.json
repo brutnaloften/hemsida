@@ -1,0 +1,211 @@
+{
+  "promise_id": "val2018-l-ranteavdrag-vaxlas-mot-lagre-flyttskatter",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:ränteavdrag",
+    "keyword:reavinstskatt",
+    "keyword:flyttskatt",
+    "keyword:amorteringskrav",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701SkU21",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU21",
+      "datum": "2020-03-20",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU21.html",
+      "found_by": [
+        "keyword:ränteavdrag",
+        "keyword:reavinstskatt",
+        "keyword:flyttskatt",
+        "keyword:amorteringskrav",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 6
+    },
+    {
+      "dok_id": "H801SkU19",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU19",
+      "datum": "2021-03-31",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU19.html",
+      "found_by": [
+        "keyword:ränteavdrag",
+        "keyword:reavinstskatt",
+        "keyword:amorteringskrav",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["keyword:ränteavdrag", "keyword:reavinstskatt", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SkU18",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU18",
+      "datum": "2020-05-04",
+      "titel": "Höjt tak för uppskov med kapitalvinst vid avyttring av privatbostad",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU18.html",
+      "found_by": ["keyword:reavinstskatt", "keyword:flyttskatt", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "HAB312",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "12",
+      "datum": "2022-04-05",
+      "titel": "Startlån till förstagångsköpare av bostad",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB312.html",
+      "found_by": ["keyword:reavinstskatt", "keyword:amorteringskrav", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701FiU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU1",
+      "datum": "2019-11-22",
+      "titel": "Statens budget 2020 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU1.html",
+      "found_by": ["keyword:reavinstskatt", "keyword:flyttskatt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SkU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU11",
+      "datum": "2019-03-07",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU11.html",
+      "found_by": ["keyword:reavinstskatt", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601FiU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU1",
+      "datum": "2018-09-24",
+      "titel": "Statens budget 2019 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU1.html",
+      "found_by": ["keyword:reavinstskatt", "keyword:flyttskatt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701CU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU1",
+      "datum": "2019-11-29",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU1.html",
+      "found_by": ["keyword:reavinstskatt", "keyword:flyttskatt"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601CU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU11",
+      "datum": "2019-04-04",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU11.html",
+      "found_by": ["keyword:reavinstskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FiU22",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU22",
+      "datum": "2018-12-21",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU22.html",
+      "found_by": ["keyword:amorteringskrav", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU22",
+      "datum": "2022-04-05",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU22.html",
+      "found_by": ["keyword:amorteringskrav"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB314",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "14",
+      "datum": "2022-03-30",
+      "titel": "Sänk tröskeln till en god bostad ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB314.html",
+      "found_by": ["keyword:amorteringskrav"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9031d3",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2022-01-01",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 2 Samhällsekonomi och finansförvaltning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d3.html",
+      "found_by": ["keyword:amorteringskrav"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801FiU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU20",
+      "datum": "2021-06-11",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU20.html",
+      "found_by": ["keyword:flyttskatt"],
+      "score": 1
+    }
+  ]
+}

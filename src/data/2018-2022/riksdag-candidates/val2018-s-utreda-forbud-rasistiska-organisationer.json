@@ -1,0 +1,212 @@
+{
+  "promise_id": "val2018-s-utreda-forbud-rasistiska-organisationer",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:rasistiska organisationer",
+    "keyword:organisationsförbud",
+    "keyword:föreningsfrihet",
+    "keyword:regeringsformen",
+    "all-keywords",
+    "committee:KU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801KU23",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KU23",
+      "datum": "2021-04-16",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H801KU23.html",
+      "found_by": [
+        "keyword:rasistiska organisationer",
+        "keyword:föreningsfrihet",
+        "keyword:regeringsformen",
+        "all-keywords",
+        "committee:KU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901KU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU13",
+      "datum": "2022-03-31",
+      "titel": "Föreningsfrihet och terroristorganisationer",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU13.html",
+      "found_by": ["keyword:föreningsfrihet", "keyword:regeringsformen", "committee:KU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9B327",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "27",
+      "datum": "2022-01-01",
+      "titel": "Ett förbud mot rasistiska organisationer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B327.html",
+      "found_by": [
+        "keyword:rasistiska organisationer",
+        "keyword:organisationsförbud",
+        "all-keywords"
+      ],
+      "score": 3
+    },
+    {
+      "dok_id": "H9B315",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "15",
+      "datum": "2021-03-17",
+      "titel": "Föreningsfrihet och terroristorganisationer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B315.html",
+      "found_by": ["keyword:rasistiska organisationer", "keyword:föreningsfrihet", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H7B139",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "39",
+      "datum": "2019-07-04",
+      "titel": "Förbud mot rasistiska organisationer",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B139.html",
+      "found_by": [
+        "keyword:rasistiska organisationer",
+        "keyword:organisationsförbud",
+        "all-keywords"
+      ],
+      "score": 3
+    },
+    {
+      "dok_id": "H901KU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU29",
+      "datum": "2022-06-01",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU29.html",
+      "found_by": ["keyword:föreningsfrihet", "committee:KU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901JuU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU29",
+      "datum": "2022-05-20",
+      "titel": "Terrorism",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU29.html",
+      "found_by": ["keyword:rasistiska organisationer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:föreningsfrihet", "keyword:regeringsformen"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903103",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "103",
+      "datum": "2022-03-15",
+      "titel": "Kommittéberättelse – kommittéernas verksamhet under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H903103.html",
+      "found_by": ["keyword:rasistiska organisationer", "keyword:föreningsfrihet"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90342",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "42",
+      "datum": "2021-11-02",
+      "titel": "Föreningsfrihet och terroristorganisationer",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90342.html",
+      "found_by": ["keyword:föreningsfrihet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801JuU29",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU29",
+      "datum": "2021-06-03",
+      "titel": "Terrorism",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU29.html",
+      "found_by": ["keyword:rasistiska organisationer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601JuU16",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU16",
+      "datum": "2019-04-26",
+      "titel": "Terrorism",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU16.html",
+      "found_by": ["keyword:rasistiska organisationer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903272",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "272",
+      "datum": "2022-08-02",
+      "titel": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "found_by": ["keyword:föreningsfrihet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU31",
+      "datum": "2022-06-16",
+      "titel": "Grundlagsskadestånd – ett rättighetsskydd för enskilda",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU31.html",
+      "found_by": ["keyword:regeringsformen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU15",
+      "datum": "2022-05-20",
+      "titel": "En ny riksbankslag",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU15.html",
+      "found_by": ["keyword:regeringsformen"],
+      "score": 1
+    }
+  ]
+}
