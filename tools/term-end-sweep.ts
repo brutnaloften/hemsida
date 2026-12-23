@@ -2,7 +2,10 @@
  * Term-end sweep (hemsida-0tp). Default is a DRY RUN: computes what the sweep would do and writes a
  * report, changing no promise file.
  *   node --experimental-strip-types tools/term-end-sweep.ts [--term 2022-2026] [--date YYYY-MM-DD]
+ *     [--id-prefix tido-]
  *     [--out-dir tools/out] [--apply [--base origin/main] [--allow-failure-wording]]
+ *
+ * --id-prefix limits the whole run (report and --apply) to promises whose id starts with it.
  *
  * Report: tools/out/term-end-sweep-<term>.json and .md (per-promise list + grouped summary).
  * `--apply` (NOT run in the dry-run PR; the user reviews the report first) writes `expired` into the
@@ -26,12 +29,14 @@ import {
   inKeyOrder,
   renderMarkdown,
   resolveBaseVerdict,
+  withIdPrefix,
 } from './lib/term-end-sweep.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({
   options: {
     term: { type: 'string', default: '2022-2026' },
+    'id-prefix': { type: 'string' },
     date: { type: 'string', default: new Date().toISOString().slice(0, 10) },
     'out-dir': { type: 'string', default: resolve(root, 'tools/out') },
     apply: { type: 'boolean', default: false },
@@ -46,10 +51,12 @@ const dir = resolve(root, 'src/data', term, 'promises');
 const files = readdirSync(dir)
   .filter((f) => f.endsWith('.json'))
   .sort();
-const promises = files.map((f) => ({
-  file: join(dir, f),
-  promise: promiseSchema.parse(JSON.parse(readFileSync(join(dir, f), 'utf-8'))) as PromiseRecord,
-}));
+const loaded = files.map((f) => {
+  const file = join(dir, f);
+  const promise = promiseSchema.parse(JSON.parse(readFileSync(file, 'utf-8'))) as PromiseRecord;
+  return { id: promise.id, file, promise };
+});
+const promises = withIdPrefix(loaded, values['id-prefix']);
 
 if (!values.apply) {
   const report = buildReport(

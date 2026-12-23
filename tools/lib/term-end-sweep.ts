@@ -175,6 +175,14 @@ export interface SweepReport {
 
 const bump = (m: Record<string, number>, k: string) => (m[k] = (m[k] ?? 0) + 1);
 
+/** The promises a sweep run is limited to; without a prefix, all of them. */
+export function withIdPrefix<T extends { id: string }>(
+  items: readonly T[],
+  prefix: string | undefined,
+): T[] {
+  return items.filter((p) => p.id.startsWith(prefix ?? ''));
+}
+
 export function buildReport(
   term: string,
   promises: readonly PromiseRecord[],
