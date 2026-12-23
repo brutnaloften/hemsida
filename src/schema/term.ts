@@ -37,8 +37,8 @@ export const termSchema = z
     rolesPending: z.boolean().default(false),
     /**
      * Set by hand when the term is fully collected (every party's promises are in). The site's
-     * default term (root URL, navbar, search redirect) is the latest term with this flag; terms
-     * without it stay reachable from the term switcher. See docs/data-model.md, "Default term".
+     * default term (root URL, navbar, search redirect) is the latest term with this flag. A term
+     * without it is not on the site at all: see docs/data-model.md, "Unpublished terms".
      */
     published: z.boolean().default(false),
     /** Ids of `government_agreement` sources. May be empty. */

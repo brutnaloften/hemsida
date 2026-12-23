@@ -4,8 +4,10 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { isSitemapPage, publishedDefaultTerm } from './src/lib/sitemap-filter.mjs';
+import { visibleRedirects } from './src/lib/unpublished-terms.mjs';
 
-const defaultTerm = publishedDefaultTerm(new URL('./src/data', import.meta.url).pathname);
+const dataDir = new URL('./src/data', import.meta.url).pathname;
+const defaultTerm = publishedDefaultTerm(dataDir);
 
 export default defineConfig({
   output: 'static',
@@ -15,8 +17,11 @@ export default defineConfig({
   // rendering several pages at once cuts their build time several times over.
   build: { concurrency: 4 },
   // Old promise pages that were split into several promises (tools/split-promises.ts).
-  redirects: JSON.parse(
-    readFileSync(new URL('./src/data/promise-redirects.json', import.meta.url), 'utf-8'),
+  redirects: visibleRedirects(
+    JSON.parse(
+      readFileSync(new URL('./src/data/promise-redirects.json', import.meta.url), 'utf-8'),
+    ),
+    dataDir,
   ),
   integrations: [
     react(),
