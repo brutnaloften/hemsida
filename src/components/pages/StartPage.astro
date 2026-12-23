@@ -165,7 +165,7 @@ const keyList = [
               <dd class="flex flex-wrap gap-1.5">
                 {g.parties.map((party) => (
                   <span title={partyName(party)}>
-                    <PartyChip party={party} role={g.role} size="inline" />
+                    <PartyChip party={party} role={g.role} size="inline" decorative />
                     <span class="sr-only">{partyName(party)}</span>
                   </span>
                 ))}
@@ -281,14 +281,14 @@ const keyList = [
     </div>
     {
       model.cardGroups.map((g) => (
-        <div class="mt-6">
+        <div class="mt-6" data-nosnippet>
           {g.role && <h3 class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">{g.label}</h3>}
           <ul class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {g.cards.map((c) => (
               <li class="rounded-lg border">
                 <a href={path('party', c.party)} class="flex min-h-11 flex-col gap-3 p-4 outline-offset-2 hover:bg-muted focus-visible:outline focus-visible:outline-2">
                   <span class="flex items-center gap-3">
-                    <PartyChip party={c.party} role={c.role} size="card" />
+                    <PartyChip party={c.party} role={c.role} size="card" decorative />
                     <span class="font-semibold">{partyName(c.party)}</span>
                   </span>
                   {roleHistoryText(termRecord, c.party) && (

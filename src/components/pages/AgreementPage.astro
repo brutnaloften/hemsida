@@ -65,7 +65,7 @@ const roleChanges = roleChangeSentences(termRecord, signatories);
             {signatories.map((party) => (
               <li>
                 <a href={partyHref(party)} class="flex items-center gap-2 underline-offset-2 hover:underline">
-                  <PartyChip party={party} role={roleOf(party)} size="inline" />
+                  <PartyChip party={party} role={roleOf(party)} size="inline" decorative />
                   <span>{PARTY_NAMES[party as keyof typeof PARTY_NAMES] ?? party}</span>
                 </a>
               </li>

@@ -20,7 +20,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     {
       change.parties.map((party) => (
         <span title={partyName(party)}>
-          <PartyChip party={party} size="inline" />
+          <PartyChip party={party} size="inline" decorative />
           <span class="sr-only">{partyName(party)}</span>
         </span>
       ))

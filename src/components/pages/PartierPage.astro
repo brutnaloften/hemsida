@@ -94,7 +94,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
                         href={`${base}${termPagePath('party', term, row.party)}`}
                         class="flex min-h-11 items-center gap-3 font-semibold underline-offset-2 hover:underline"
                       >
-                        <PartyChip party={row.party} role={row.role} size="inline" aria-hidden="true" />
+                        <PartyChip party={row.party} role={row.role} size="inline" decorative />
                         {partyName(row.party)}
                       </a>
                     </th>
