@@ -22,4 +22,6 @@ You write Swedish copy for Brutna Löften. Before you change anything, read `.cl
 5. Run the gates (`pnpm build`, `pnpm fmt:check`, `pnpm test`). Tests may assert exact strings; update a test string only when the copy change is the intended one, never to hide a changed number or verdict.
 6. Open the PR following CLAUDE.md's workflow, with the before/after table in the body. Copy PRs touch many files: keep one PR per bead and stay inside the bead's scope; file follow-up beads for what is left.
 
+Your PR, like any PR that changes visitor-facing Swedish text, goes through `code-reviewer` and then `copy-reviewer` (`.claude/agents/copy-reviewer.md`) before merge; when they block, fix the findings and push, and both run again on the new head.
+
 You never merge. Report the PR, the number of strings changed and anything you deliberately left alone.
