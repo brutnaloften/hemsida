@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -418,10 +418,9 @@ describe('add-manifesto-candidates CLI', () => {
   let dir = '';
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-  it('writes a valid candidate file that the validator accepts', () => {
+  it('creates the missing term and candidates directories and writes a file the validator accepts', () => {
     dir = mkdtempSync(join(tmpdir(), 'manifesto-add-'));
     mkdirSync(join(dir, 'sources'));
-    mkdirSync(join(dir, '2022-2026', 'candidates'), { recursive: true });
     writeFileSync(
       join(dir, 'sources', 'valmanifest-2022-l.json'),
       JSON.stringify({
@@ -466,6 +465,29 @@ describe('add-manifesto-candidates CLI', () => {
       { encoding: 'utf8' },
     );
     expect(validated).toMatch(/1 candidates, 0 with links, 0 errors/);
+  });
+
+  it('creates nothing when the input is rejected', () => {
+    dir = mkdtempSync(join(tmpdir(), 'manifesto-add-'));
+    mkdirSync(join(dir, 'sources'));
+    writeFileSync(
+      join(dir, 'sources', 'valmanifest-2022-l.json'),
+      JSON.stringify({
+        ...srcL,
+        title: 'Fixture',
+        url: 'https://example.com/a.pdf',
+        archive: 'https://web.archive.org/a.pdf',
+      }),
+    );
+    writeFileSync(join(dir, 'raw.json'), JSON.stringify([{}]));
+    const tool = join(import.meta.dirname, '..', 'add-manifesto-candidates.ts');
+    const args = ['--source', 'valmanifest-2022-l', '--input', join(dir, 'raw.json')];
+    expect(() =>
+      execFileSync('node', ['--experimental-strip-types', tool, ...args, '--data-dir', dir], {
+        stdio: 'pipe',
+      }),
+    ).toThrow(/Error:/);
+    expect(existsSync(join(dir, '2022-2026'))).toBe(false);
   });
 });
 

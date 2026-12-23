@@ -83,9 +83,15 @@ A document that promises come from.
 
 ### Default term
 
-The site's default term (root URL `/`, Navbar links, the `/search` redirect, the unscoped `/partier` redirects and the "other term" link on the Start page) is `defaultTerm()` in `src/lib/terms.ts`: the latest term whose record has `"published": true`. If no term is flagged it falls back to the latest term that has promises, then to the latest term. A term that is not flagged stays buildable and reachable from the term switcher.
+The site's default term (root URL `/`, Navbar links, the `/search` redirect, the unscoped `/partier` redirects and the "other term" link on the Start page) is `defaultTerm()` in `src/lib/terms.ts`: the latest term whose record has `"published": true`. If no term is flagged it falls back to the latest term that has promises, then to the latest term.
 
 The flag is explicit and set by hand, not derived from the data, because a data-driven rule ("every party has promises", "no `unassessed`") is fragile: it flips as a side effect of a data PR, while the party roster and what counts as collected both change. **Flip rule:** add `"published": true` to a new term's `term.json` in its own PR once all 8 parties' manifesto promises are collected (for 2026-2030 that is when `hemsida-fzi.5` is done). Both `2022-2026` and `2026-2030` are flagged (2026-2030 since `hemsida-hzde`, all 8 manifestos collected); `defaultTerm()` picks the latest, so `2026-2030` is the default and `2022-2026` stays reachable from the term switcher.
+
+### Unpublished terms
+
+A term without `"published": true` is not on the site at all: no term pages, promise pages, share cards, feeds, JSON endpoints, sitemap entries, period-bar links, cross-term search hits, method-page entries or redirects. `src/lib/unpublished-terms.mjs` is the only place that decides this: the content collections (`src/content.config.ts`) never load the term's promises, record or statistics, nor the sources only it uses (its agreements and the manifestos dated its election year), and `astro.config.mjs` drops redirects to or from its promises. So a new term can be merged in pieces and shown by setting the flag in its own PR.
+
+Tools and data tests read `src/data` directly and process unpublished terms like any other. A published promise must not reference a promise or source of an unpublished term. Restart `pnpm dev` after changing the flag.
 
 ## Promise
 

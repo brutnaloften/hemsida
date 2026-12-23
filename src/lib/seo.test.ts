@@ -71,8 +71,22 @@ describe('JSON-LD', () => {
     expect(JSON.stringify(ld)).not.toContain('ratingValue');
   });
 
-  it('emits no ClaimReview without an AI assessment of the claim', () => {
-    for (const value of ['unassessed', 'no_evidence', 'not_assessable', 'expired'] as const) {
+  it('emits a ClaimReview for final verdicts', () => {
+    for (const value of ['fulfilled', 'partially_fulfilled', 'broken'] as const) {
+      expect(
+        claimReviewLd({ ...promise, verdict: { ...promise.verdict, value } }, site),
+      ).toBeDefined();
+    }
+  });
+
+  it('emits no ClaimReview without a final AI assessment of the claim', () => {
+    for (const value of [
+      'unassessed',
+      'no_evidence',
+      'in_progress',
+      'not_assessable',
+      'expired',
+    ] as const) {
       expect(
         claimReviewLd({ ...promise, verdict: { ...promise.verdict, value } }, site),
       ).toBeUndefined();

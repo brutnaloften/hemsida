@@ -108,6 +108,12 @@ describe('termDateRange / termContaining / currentTermId', () => {
     expect(termContaining(terms, new Date('2021-01-01T00:00:00Z'))).toBeUndefined();
   });
 
+  it('is not moved by an older term being added', () => {
+    expect(
+      currentTermId(['2018-2022', '2022-2026', '2026-2030'], new Date('2026-12-23T00:00:00Z')),
+    ).toBe('2026-2030');
+  });
+
   it('falls back to the latest term starting at or before "now" when none contains it exactly', () => {
     expect(currentTermId(['2022-2026', '2026-2030'], new Date('2031-01-01T00:00:00Z'))).toBe(
       '2026-2030',
