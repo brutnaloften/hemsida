@@ -1,0 +1,201 @@
+{
+  "promise_id": "januari-nystartsjobb-finns-kvar",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:nystartsjobb",
+    "keyword:subventionerade anställningar",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU6",
+      "datum": "2021-12-09",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU6.html",
+      "found_by": [
+        "keyword:nystartsjobb",
+        "keyword:subventionerade anställningar",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801AU5",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU5",
+      "datum": "2020-12-10",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU5.html",
+      "found_by": ["keyword:subventionerade anställningar", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H703117",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "117",
+      "datum": "2020-03-17",
+      "titel": "Förutsättningar för etableringsjobb och vissa frågor om kontroll inom den arbetsmarknadspolitiska verksamheten",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703117.html",
+      "found_by": ["keyword:nystartsjobb", "keyword:subventionerade anställningar", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701AU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU4",
+      "datum": "2019-12-12",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU4.html",
+      "found_by": ["keyword:subventionerade anställningar", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601AU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU6",
+      "datum": "2019-03-22",
+      "titel": "Arbetsmarknad och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU6.html",
+      "found_by": ["keyword:subventionerade anställningar", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB34",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "4",
+      "datum": "2022-02-08",
+      "titel": "Minska gapet - Åtgärder för jämställda livsinkomster",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB34.html",
+      "found_by": ["keyword:subventionerade anställningar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU2",
+      "datum": "2021-12-14",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU2.html",
+      "found_by": ["keyword:nystartsjobb", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d16",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d16.html",
+      "found_by": ["keyword:subventionerade anställningar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU2",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU2",
+      "datum": "2019-12-12",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU2.html",
+      "found_by": ["all-keywords", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B413",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "13",
+      "datum": "2019-06-25",
+      "titel": "Etableringsjobb ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B413.html",
+      "found_by": ["keyword:subventionerade anställningar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B33d2",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "3",
+      "datum": "2019-01-30",
+      "titel": "Effektivt, tydligt och träffsäkert - det statliga åtagandet för framtidens arbetsmarknad - Del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B33d2.html",
+      "found_by": ["keyword:subventionerade anställningar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:nystartsjobb"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:nystartsjobb"],
+      "score": 1
+    },
+    {
+      "dok_id": "H803101",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "101",
+      "datum": "2021-04-15",
+      "titel": "Årsredovisning för staten 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803101.html",
+      "found_by": ["keyword:nystartsjobb"],
+      "score": 1
+    },
+    {
+      "dok_id": "H803182",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "182",
+      "datum": "2021-04-15",
+      "titel": "Kompletterande regler för uppehållstillstånd vid gymnasiestudier",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803182.html",
+      "found_by": ["keyword:subventionerade anställningar"],
+      "score": 1
+    }
+  ]
+}

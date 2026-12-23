@@ -1,0 +1,255 @@
+{
+  "promise_id": "januari-permanenta-kompetensteamet-mot-hedersbrott",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kompetensteamet",
+    "keyword:hedersrelaterat våld och förtryck",
+    "keyword:Länsstyrelsen Östergötland",
+    "all-keywords",
+    "committee:AU",
+    "widen:hedersrelaterat våld|hedersförtryck"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H7B143",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "43",
+      "datum": "2019-07-18",
+      "titel": "Straffansvar för hedersrelaterat våld och förtryck",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B143.html",
+      "found_by": ["widen:hedersrelaterat våld|hedersförtryck"],
+      "score": 10
+    },
+    {
+      "dok_id": "H903138",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "138",
+      "datum": "2022-03-01",
+      "titel": "Ett särskilt brott för hedersförtryck",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903138.html",
+      "found_by": ["widen:hedersrelaterat våld|hedersförtryck"],
+      "score": 10
+    },
+    {
+      "dok_id": "H901JuU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU17",
+      "datum": "2022-04-21",
+      "titel": "Ett särskilt brott för hedersförtryck",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU17.html",
+      "found_by": ["widen:hedersrelaterat våld|hedersförtryck"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB49",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "9",
+      "datum": "2022-05-23",
+      "titel": "Ett utvidgat utreseförbud för barn ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB49.html",
+      "found_by": [
+        "keyword:kompetensteamet",
+        "keyword:hedersrelaterat våld och förtryck",
+        "keyword:Länsstyrelsen Östergötland",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H903267",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "267",
+      "datum": "2022-06-30",
+      "titel": "Fördjupad uppföljning av arbetet med att förebygga och bekämpa mäns våld mot kvinnor",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903267.html",
+      "found_by": ["keyword:kompetensteamet", "keyword:Länsstyrelsen Östergötland", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901AU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU8",
+      "datum": "2022-03-24",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU8.html",
+      "found_by": [
+        "keyword:kompetensteamet",
+        "keyword:hedersrelaterat våld och förtryck",
+        "committee:AU"
+      ],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031d15",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d15.html",
+      "found_by": [
+        "keyword:kompetensteamet",
+        "keyword:hedersrelaterat våld och förtryck",
+        "all-keywords"
+      ],
+      "score": 3
+    },
+    {
+      "dok_id": "H9B354",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "54",
+      "datum": "2021-07-02",
+      "titel": "Ändrade regler i medborgarskapslagen",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B354.html",
+      "found_by": [
+        "keyword:hedersrelaterat våld och förtryck",
+        "keyword:Länsstyrelsen Östergötland",
+        "all-keywords"
+      ],
+      "score": 3
+    },
+    {
+      "dok_id": "H801AU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU10",
+      "datum": "2021-03-25",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU10.html",
+      "found_by": ["keyword:hedersrelaterat våld och förtryck", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B357",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "57",
+      "datum": "2020-10-08",
+      "titel": "Ett särskilt hedersbrott",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B357.html",
+      "found_by": [
+        "keyword:hedersrelaterat våld och förtryck",
+        "keyword:Länsstyrelsen Östergötland",
+        "all-keywords"
+      ],
+      "score": 3
+    },
+    {
+      "dok_id": "H701AU7",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU7",
+      "datum": "2020-02-13",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU7.html",
+      "found_by": ["keyword:hedersrelaterat våld och förtryck", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601AU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU8",
+      "datum": "2019-03-22",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU8.html",
+      "found_by": ["keyword:hedersrelaterat våld och förtryck", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901JuU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU26",
+      "datum": "2022-05-10",
+      "titel": "Våldsbrott och brottsoffer",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU26.html",
+      "found_by": ["keyword:kompetensteamet", "keyword:hedersrelaterat våld och förtryck"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU15",
+      "datum": "2022-04-01",
+      "titel": "Grundläggande om utbildning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU15.html",
+      "found_by": ["keyword:kompetensteamet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU24",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU24",
+      "datum": "2021-06-07",
+      "titel": "Socialtjänst- och barnfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU24.html",
+      "found_by": ["keyword:kompetensteamet", "keyword:hedersrelaterat våld och förtryck"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU1",
+      "datum": "2019-12-06",
+      "titel": "Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU1.html",
+      "found_by": ["all-keywords", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB328",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "28",
+      "datum": "2022-06-01",
+      "titel": "Vår demokrati - värd att värna varje dag ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB328.html",
+      "found_by": ["keyword:Länsstyrelsen Östergötland"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903189",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "189",
+      "datum": "2022-03-22",
+      "titel": "Ökad rättssäkerhet och snabbare verkställighet i internationella familjemål",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903189.html",
+      "found_by": ["keyword:Länsstyrelsen Östergötland"],
+      "score": 1
+    }
+  ]
+}

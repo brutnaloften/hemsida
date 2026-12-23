@@ -1,0 +1,197 @@
+{
+  "promise_id": "januari-inga-nya-myndigheter-i-stockholm",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:myndighetslokalisering",
+    "keyword:omlokalisering",
+    "keyword:nya myndigheter",
+    "all-keywords",
+    "committee:FiU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU11",
+      "datum": "2022-02-17",
+      "titel": "Regional utveckling",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU11.html",
+      "found_by": ["keyword:omlokalisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803218",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "218",
+      "datum": "2021-09-09",
+      "titel": "Riksrevisionens rapport om administrationen i statliga myndigheter",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803218.html",
+      "found_by": ["keyword:omlokalisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801NU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU14",
+      "datum": "2021-02-18",
+      "titel": "Regional utvecklingspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU14.html",
+      "found_by": ["keyword:omlokalisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KU10",
+      "datum": "2020-11-30",
+      "titel": "Granskningsbetänkande hösten 2020",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H801KU10.html",
+      "found_by": ["keyword:omlokalisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B329",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "29",
+      "datum": "2020-05-27",
+      "titel": "En ny myndighet för att stärka det psykologiska försvaret ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B329.html",
+      "found_by": ["keyword:nya myndigheter", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B320",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "20",
+      "datum": "2020-04-01",
+      "titel": "Skatt på modet - för att få bort skadliga kemikalier",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B320.html",
+      "found_by": ["keyword:nya myndigheter", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701NU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU13",
+      "datum": "2020-03-19",
+      "titel": "Regional tillväxtpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU13.html",
+      "found_by": ["keyword:omlokalisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B333",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "33",
+      "datum": "2019-06-17",
+      "titel": "Ökad statlig närvaro i Härnösand ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B333.html",
+      "found_by": ["keyword:omlokalisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU8",
+      "datum": "2019-03-22",
+      "titel": "Regional tillväxtpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU8.html",
+      "found_by": ["keyword:omlokalisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:omlokalisering"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB326",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "26",
+      "datum": "2022-06-01",
+      "titel": "Extraordinära smittskyddsåtgärder - en bedömning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB326.html",
+      "found_by": ["keyword:omlokalisering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903179",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "179",
+      "datum": "2022-03-22",
+      "titel": "Ett bättre premiepensionssystem",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903179.html",
+      "found_by": ["keyword:nya myndigheter"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU25",
+      "datum": "2022-03-22",
+      "titel": "Statlig förvaltning",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU25.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B3103",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "103",
+      "datum": "2022-01-01",
+      "titel": "Totalförsvarsanalys - en oberoende myndighet för uppföljning och utvärdering ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B3103.html",
+      "found_by": ["keyword:nya myndigheter"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B331",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "31",
+      "datum": "2022-01-01",
+      "titel": "Kontroller på väg ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B331.html",
+      "found_by": ["keyword:nya myndigheter"],
+      "score": 1
+    }
+  ]
+}

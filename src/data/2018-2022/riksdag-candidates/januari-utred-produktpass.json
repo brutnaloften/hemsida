@@ -1,0 +1,231 @@
+{
+  "promise_id": "januari-utred-produktpass",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:produktpass",
+    "keyword:cirkulär ekonomi",
+    "keyword:produktinformation",
+    "all-keywords",
+    "committee:MJU",
+    "widen:cirkulär ekonomi|ekodesign"
+  ],
+  "candidates": [
+    {
+      "dok_id": "HAB167",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "67",
+      "datum": "2022-06-16",
+      "titel": "Ekonomiska styrmedel för att främja omställningen till en cirkulär ekonomi",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB167.html",
+      "found_by": ["widen:cirkulär ekonomi|ekodesign"],
+      "score": 10
+    },
+    {
+      "dok_id": "H801MJU19",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU19",
+      "datum": "2021-05-20",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU19.html",
+      "found_by": [
+        "keyword:produktpass",
+        "keyword:cirkulär ekonomi",
+        "keyword:produktinformation",
+        "all-keywords",
+        "committee:MJU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901MJU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU15",
+      "datum": "2022-02-21",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU15.html",
+      "found_by": [
+        "keyword:produktpass",
+        "keyword:cirkulär ekonomi",
+        "all-keywords",
+        "committee:MJU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701MJU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU13",
+      "datum": "2020-04-29",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU13.html",
+      "found_by": [
+        "keyword:produktpass",
+        "keyword:cirkulär ekonomi",
+        "all-keywords",
+        "committee:MJU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601MJU5",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU5",
+      "datum": "2019-02-18",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU5.html",
+      "found_by": [
+        "keyword:produktpass",
+        "keyword:cirkulär ekonomi",
+        "all-keywords",
+        "committee:MJU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H9B326",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "26",
+      "datum": "2022-01-01",
+      "titel": "Använd det som fungerar",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B326.html",
+      "found_by": ["keyword:produktpass", "keyword:cirkulär ekonomi", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801MJU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU14",
+      "datum": "2021-04-08",
+      "titel": "Kemikaliepolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU14.html",
+      "found_by": ["keyword:produktpass", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801MJU12",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU12",
+      "datum": "2021-03-09",
+      "titel": "Granskning av kommissionens meddelande om en kemikaliestrategi för hållbarhet",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU12.html",
+      "found_by": ["keyword:produktpass", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701MJU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU14",
+      "datum": "2020-04-24",
+      "titel": "Kemikaliepolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU14.html",
+      "found_by": ["keyword:produktpass", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B372",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "72",
+      "datum": "2020-12-09",
+      "titel": "Producentansvar för textil - en del av den cirkulära ekonomin ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B372.html",
+      "found_by": ["keyword:cirkulär ekonomi", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901NU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU19",
+      "datum": "2022-04-29",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU19.html",
+      "found_by": ["keyword:produktpass"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU23",
+      "datum": "2022-04-29",
+      "titel": "Vattenvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU23.html",
+      "found_by": ["committee:MJU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903200",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "200",
+      "datum": "2022-03-31",
+      "titel": "Hårdare regler för nya nikotinprodukter",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903200.html",
+      "found_by": ["keyword:produktinformation"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903174",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "174",
+      "datum": "2022-03-22",
+      "titel": "Ett moderniserat konsumentskydd",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903174.html",
+      "found_by": ["keyword:produktinformation"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90359",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "59",
+      "datum": "2021-11-10",
+      "titel": "Ett ändamålsenligt skydd för tryck- och yttrandefriheten",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90359.html",
+      "found_by": ["keyword:produktinformation"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9031d22",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d22.html",
+      "found_by": ["keyword:cirkulär ekonomi"],
+      "score": 1
+    }
+  ]
+}

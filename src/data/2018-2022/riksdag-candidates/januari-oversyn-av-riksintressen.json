@@ -1,0 +1,197 @@
+{
+  "promise_id": "januari-oversyn-av-riksintressen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:riksintressen",
+    "keyword:miljöbalken",
+    "keyword:planering",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901CU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU25",
+      "datum": "2022-06-03",
+      "titel": "Regional fysisk planering i Hallands län",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU25.html",
+      "found_by": ["keyword:planering", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903184",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "184",
+      "datum": "2022-03-22",
+      "titel": "Regional fysisk planering i Hallands län",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903184.html",
+      "found_by": ["keyword:riksintressen", "keyword:planering", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801CU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU13",
+      "datum": "2021-04-23",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU13.html",
+      "found_by": ["keyword:planering", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601CU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU12",
+      "datum": "2019-04-24",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU12.html",
+      "found_by": ["keyword:planering", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901CU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU13",
+      "datum": "2022-04-22",
+      "titel": "Hushållningen med mark- och vattenområden",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU13.html",
+      "found_by": ["keyword:riksintressen", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903168",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "168",
+      "datum": "2022-03-22",
+      "titel": "En ökad differentiering av strandskyddet",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903168.html",
+      "found_by": ["keyword:riksintressen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B371",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "71",
+      "datum": "2022-01-01",
+      "titel": "Riksintressen i hälso- och sjukvården - stärkt statlig styrning för hållbar vårdinfrastruktur ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B371.html",
+      "found_by": ["keyword:riksintressen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901MJU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU7",
+      "datum": "2021-09-28",
+      "titel": "Regeringsprövning av kalkstenstäkter i undantagsfall",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU7.html",
+      "found_by": ["keyword:miljöbalken", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801CU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU14",
+      "datum": "2021-04-19",
+      "titel": "Hushållningen med mark- och vattenområden",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU14.html",
+      "found_by": ["keyword:riksintressen", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801NU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU16",
+      "datum": "2021-04-16",
+      "titel": "Natura 2000-tillstånd vid ansökan om bearbetningskoncession",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU16.html",
+      "found_by": ["keyword:miljöbalken", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B321",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "21",
+      "datum": "2021-03-31",
+      "titel": "En klimatanpassad miljöbalk för samtiden och framtiden ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B321.html",
+      "found_by": ["keyword:miljöbalken", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903261",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "261",
+      "datum": "2022-06-16",
+      "titel": "Nationell planering för transportinfrastrukturen 2022–2033",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903261.html",
+      "found_by": ["keyword:planering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["keyword:planering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU23",
+      "datum": "2022-05-19",
+      "titel": "Förbud mot utvinning av kol, olja och naturgas och skärpta regler för utvinning i alunskiffer",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU23.html",
+      "found_by": ["keyword:miljöbalken"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU8",
+      "datum": "2022-03-25",
+      "titel": "Luftfartsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU8.html",
+      "found_by": ["keyword:riksintressen"],
+      "score": 1
+    }
+  ]
+}

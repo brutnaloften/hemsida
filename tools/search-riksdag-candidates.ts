@@ -1,7 +1,7 @@
 /**
  * Find Riksdag documents that might be evidence for each Tidö promise.
  *   node --experimental-strip-types tools/search-riksdag-candidates.ts [--term 2022-2026]
- *     [--limit N] [--promise <id>] [--dry-run]
+ *     [--limit N] [--promise <id>] [--id-prefix <prefix>] [--since <date>] [--dry-run]
  *
  * Writes src/data/<term>/riksdag-candidates/<promise-id>.json (candidates only: promise
  * evidence and verdicts are never touched). Skips pairs in rejected-candidates.json. Resumable:
@@ -9,8 +9,11 @@
  * redo everything; `--promise` always re-searches). Raw API responses are cached in
  * tools/out/riksdag-cache/ (gitignored). Requests are sequential, 1 per second.
  * --dry-run prints the planned queries and makes no request or write.
- * Only promises sourced from the Tidöavtalet are searched; manifesto promises (val2022-*) are
- * matched through their links to Tidö promises.
+ * Without --id-prefix only promises sourced from the Tidöavtalet are searched (the val2022-*
+ * manifesto promises are matched through their links to Tidö promises); with it every promise whose
+ * id starts with the prefix. --since narrows the search window to start at that date. A search
+ * replaces the promise's candidate file, so run it before match-riksdag-candidates.ts and
+ * widen-candidates.ts, which add to it.
  */
 
 import { createHash } from 'node:crypto';
@@ -36,10 +39,15 @@ const { values } = parseArgs({
     term: { type: 'string', default: '2022-2026' },
     limit: { type: 'string' },
     promise: { type: 'string' },
+    'id-prefix': { type: 'string' },
+    since: { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
   },
 });
 const term = values.term!;
+const since = values.since;
+if (since !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(since))
+  throw new Error('--since must be YYYY-MM-DD');
 const termDir = resolve(root, 'src/data', term);
 const outDir = resolve(termDir, 'riksdag-candidates');
 const cacheDir = resolve(root, 'tools/out/riksdag-cache');
@@ -51,8 +59,18 @@ function loadPromises(): SearchPromise[] {
     .filter((f) => f.endsWith('.json'))
     .sort()
     .map((f) => loadJson(resolve(dir, f)) as SearchPromise & { source: { id: string } })
-    .filter((p) => p.source.id === 'tidoavtalet')
-    .map((p) => ({ id: p.id, term: p.term, keywords: p.keywords ?? [], committee: p.committee }));
+    .filter((p) =>
+      values['id-prefix'] === undefined
+        ? p.source.id === 'tidoavtalet'
+        : p.id.startsWith(values['id-prefix']),
+    )
+    .map((p) => ({
+      id: p.id,
+      term: p.term,
+      keywords: p.keywords ?? [],
+      committee: p.committee,
+      since,
+    }));
 }
 
 /** Disk-cached listDocuments: identical queries are never sent twice. */

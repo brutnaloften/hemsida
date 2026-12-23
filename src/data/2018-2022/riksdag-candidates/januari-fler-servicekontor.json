@@ -1,0 +1,197 @@
+{
+  "promise_id": "januari-fler-servicekontor",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:servicekontor",
+    "keyword:statlig service",
+    "keyword:landsbygd",
+    "all-keywords",
+    "committee:FiU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901KU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU27",
+      "datum": "2022-02-18",
+      "titel": "Offentlig förvaltning",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU27.html",
+      "found_by": ["keyword:servicekontor", "keyword:statlig service", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701NU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU13",
+      "datum": "2020-03-19",
+      "titel": "Regional tillväxtpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU13.html",
+      "found_by": ["keyword:statlig service", "keyword:landsbygd", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601KU35",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KU35",
+      "datum": "2019-04-12",
+      "titel": "Samlad struktur för tillhandahållande av lokal statlig service",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H601KU35.html",
+      "found_by": ["keyword:servicekontor", "keyword:statlig service", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H60347",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "47",
+      "datum": "2019-02-26",
+      "titel": "Samlad struktur för tillhandahållande av lokal statlig service",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60347.html",
+      "found_by": ["keyword:servicekontor", "keyword:statlig service", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:servicekontor", "keyword:landsbygd"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KU22",
+      "datum": "2021-03-05",
+      "titel": "Offentlig förvaltning",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H801KU22.html",
+      "found_by": ["keyword:statlig service", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801NU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU14",
+      "datum": "2021-02-18",
+      "titel": "Regional utvecklingspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU14.html",
+      "found_by": ["keyword:statlig service", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B429",
+      "doktyp": "ds",
+      "rm": "2020",
+      "beteckning": "29",
+      "datum": "2020-12-18",
+      "titel": "En utvecklad organisation för lokal statlig service - slutredovisning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B429.html",
+      "found_by": ["keyword:statlig service", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B38",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "8",
+      "datum": "2020-02-19",
+      "titel": "Starkare kommuner - med kapacitet att klara välfärdsuppdraget",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B38.html",
+      "found_by": ["keyword:statlig service", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU8",
+      "datum": "2019-03-22",
+      "titel": "Regional tillväxtpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU8.html",
+      "found_by": ["keyword:landsbygd", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU49",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU49",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU48",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU48",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudgetar för 2022 – Stöd till jordbruket och fiskerinäringen, kompensation för höga energipriser samt rekapitalisering av SAS AB",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU48.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU21",
+      "datum": "2022-06-14",
+      "titel": "Vårändringsbudget för 2022 samt extra ändringsbudget om stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU21.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903217",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "217",
+      "datum": "2022-04-07",
+      "titel": "Stärkt kontroll och kvalitet i folkbokföringen",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903217.html",
+      "found_by": ["keyword:servicekontor"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU10",
+      "datum": "2022-03-25",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU10.html",
+      "found_by": ["keyword:landsbygd"],
+      "score": 1
+    }
+  ]
+}

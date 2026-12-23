@@ -1,0 +1,211 @@
+{
+  "promise_id": "januari-avtal-staten-skl-psykisk-halsa",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:SKL",
+    "keyword:överenskommelse",
+    "keyword:psykisk hälsa",
+    "keyword:elevhälsa",
+    "all-keywords",
+    "committee:SoU",
+    "widen:psykisk hälsa|suicidprevention"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SoU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU13",
+      "datum": "2021-02-25",
+      "titel": "Frågor om psykisk hälsa",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU13.html",
+      "found_by": ["widen:psykisk hälsa|suicidprevention"],
+      "score": 10
+    },
+    {
+      "dok_id": "H903107",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "107",
+      "datum": "2022-02-07",
+      "titel": "Riksrevisionens rapport om statens suicidpreventiva arbete",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903107.html",
+      "found_by": ["keyword:SKL", "keyword:psykisk hälsa"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B334",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "34",
+      "datum": "2021-05-04",
+      "titel": "Börja med barnen! Sammanhållen god och nära vård för barn och unga ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B334.html",
+      "found_by": ["keyword:psykisk hälsa", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU15",
+      "datum": "2021-02-02",
+      "titel": "Folkhälsofrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU15.html",
+      "found_by": ["keyword:psykisk hälsa", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "ZZB36",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "6",
+      "datum": "2021-01-28",
+      "titel": "God och nära vård - Rätt stöd till psykisk hälsa ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/ZZB36.html",
+      "found_by": ["keyword:psykisk hälsa", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU10",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU10",
+      "datum": "2020-03-27",
+      "titel": "Frågor om psykisk hälsa",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU10.html",
+      "found_by": ["keyword:psykisk hälsa", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU5",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU5",
+      "datum": "2020-02-13",
+      "titel": "Folkhälsofrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU5.html",
+      "found_by": ["keyword:psykisk hälsa", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU15",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU15",
+      "datum": "2019-04-15",
+      "titel": "Frågor om psykisk ohälsa",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU15.html",
+      "found_by": ["keyword:psykisk hälsa", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU11",
+      "datum": "2019-04-15",
+      "titel": "Folkhälsofrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU11.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU9",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU9",
+      "datum": "2019-04-15",
+      "titel": "Socialtjänst- och barnfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU9.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903266",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "266",
+      "datum": "2022-06-28",
+      "titel": "Riksrevisionens rapport om digitala läkarbesök och hyrläkare i sjukskrivningsprocessen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903266.html",
+      "found_by": ["keyword:SKL"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU27",
+      "datum": "2022-06-15",
+      "titel": "Elevhälsa och stärkt utbildning för elever med intellektuell funktionsnedsättning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU27.html",
+      "found_by": ["keyword:elevhälsa"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU25",
+      "datum": "2022-06-14",
+      "titel": "En samlad strategi för alkohol-, narkotika-, dopnings- och tobakspolitiken samt spel om pengar 2022–2025",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU25.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:psykisk hälsa"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU12",
+      "datum": "2022-06-07",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "found_by": ["keyword:överenskommelse"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB334",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "34",
+      "datum": "2022-06-07",
+      "titel": "I mål - vägar vidare för att fler unga ska nå målen med sin gymnasieutbildning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB334.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

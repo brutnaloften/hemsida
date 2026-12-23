@@ -1,0 +1,211 @@
+{
+  "promise_id": "januari-hyberavdrag-skattefri-uthyrning-av-losore",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:delningsekonomi",
+    "keyword:uthyrning",
+    "keyword:lösöre",
+    "keyword:skattefritt",
+    "all-keywords",
+    "committee:SkU",
+    "widen:delningsekonomi|uthyrning av personliga tillgångar|skattefri uthyrning"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU10",
+      "datum": "2022-01-25",
+      "titel": "Riksrevisionens rapport om Skatteverkets arbete med att beskatta delningsekonomin",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU10.html",
+      "found_by": ["widen:delningsekonomi|uthyrning av personliga tillgångar|skattefri uthyrning"],
+      "score": 10
+    },
+    {
+      "dok_id": "H90334",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "34",
+      "datum": "2021-10-14",
+      "titel": "Skattelättnad för cykelförmån och skattefri uthyrning av personliga tillgångar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90334.html",
+      "found_by": ["keyword:uthyrning", "keyword:skattefritt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SkU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU18",
+      "datum": "2021-03-29",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU18.html",
+      "found_by": ["keyword:lösöre", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SkU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU20",
+      "datum": "2020-04-27",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU20.html",
+      "found_by": ["keyword:lösöre", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901TU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU15",
+      "datum": "2022-05-12",
+      "titel": "Yrkestrafik och taxi",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU15.html",
+      "found_by": ["keyword:delningsekonomi", "keyword:uthyrning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90347",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "47",
+      "datum": "2021-11-02",
+      "titel": "Riksrevisionens rapport om Skatteverkets arbete med att beskatta delningsekonomin",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90347.html",
+      "found_by": ["keyword:delningsekonomi", "keyword:uthyrning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU13",
+      "datum": "2020-04-29",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU13.html",
+      "found_by": ["keyword:lösöre", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70365",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "65",
+      "datum": "2019-12-18",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "found_by": ["keyword:lösöre", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU14",
+      "datum": "2019-03-25",
+      "titel": "Skatteförfarande och folkbokföring",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU14.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU10",
+      "datum": "2019-03-18",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU10.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903278",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "278",
+      "datum": "2022-07-12",
+      "titel": "Upphovsrätten på den digitala inre marknaden",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903278.html",
+      "found_by": ["keyword:uthyrning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU19",
+      "datum": "2022-04-29",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU19.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU17",
+      "datum": "2022-04-22",
+      "titel": "Skatteförfarande och folkbokföring",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU17.html",
+      "found_by": ["keyword:delningsekonomi"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90399",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "99",
+      "datum": "2022-04-19",
+      "titel": "Vårändringsbudget för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90399.html",
+      "found_by": ["keyword:skattefritt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903197",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "197",
+      "datum": "2022-03-29",
+      "titel": "Effektivare verktyg i utsökningsförfarandet",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903197.html",
+      "found_by": ["keyword:lösöre"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:uthyrning"],
+      "score": 1
+    }
+  ]
+}

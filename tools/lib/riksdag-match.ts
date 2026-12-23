@@ -14,7 +14,7 @@ import { rejectedKey } from '../../src/schema/rejected.ts';
 import {
   MAX_CANDIDATES,
   MAX_KEYWORDS,
-  termWindow,
+  searchWindow,
   CANDIDATE_DOKTYPER,
   type CandidateDocument,
   type CandidateFile,
@@ -45,7 +45,7 @@ export function matchLabels(promise: SearchPromise, doc: StoredDocument): string
   const keywords = normaliseKeywords(promise);
   if (keywords.length === 0) return [];
   if (!(CANDIDATE_DOKTYPER as readonly string[]).includes(doc.doktyp)) return [];
-  const window = termWindow(promise.term);
+  const window = searchWindow(promise);
   if (doc.datum && (doc.datum < window.from || doc.datum > window.tom)) return [];
 
   const haystack = `${doc.titel} ${doc.text}`;
@@ -66,7 +66,15 @@ export function matchLabels(promise: SearchPromise, doc: StoredDocument): string
 /** Hash of what determines a promise's matches; a change triggers a full re-match of that promise. */
 export function promiseMatchHash(promise: SearchPromise): string {
   return createHash('sha1')
-    .update(JSON.stringify([normaliseKeywords(promise), promise.committee ?? '', promise.term]))
+    .update(
+      JSON.stringify([
+        normaliseKeywords(promise),
+        promise.committee ?? '',
+        promise.term,
+        // Only added when set, so hashes recorded without it stay valid.
+        ...(promise.since ? [promise.since] : []),
+      ]),
+    )
     .digest('hex')
     .slice(0, 12);
 }
@@ -132,7 +140,7 @@ export function mergeCandidates(
     file: {
       promise_id: promise.id,
       searched_at: today,
-      window: existing?.window ?? termWindow(promise.term),
+      window: existing?.window ?? searchWindow(promise),
       queries: existing?.queries ?? localQueryLabels(promise),
       candidates,
     },

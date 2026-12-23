@@ -1,0 +1,229 @@
+{
+  "promise_id": "januari-konkurrensneutralitet-i-varden",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:konkurrensneutralitet",
+    "keyword:vårdgivare",
+    "keyword:kvalitetskrav",
+    "keyword:valfrihet",
+    "all-keywords",
+    "committee:SoU",
+    "widen:vårdval|digifysiskt|valfrihetssystem"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H7B342",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "42",
+      "datum": "2019-10-01",
+      "titel": "Digifysiskt vårdval - Tillgänglig primärvård baserad på behov och kontinuitet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B342.html",
+      "found_by": ["widen:vårdval|digifysiskt|valfrihetssystem"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB157",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "57",
+      "datum": "2022-06-16",
+      "titel": "Ökad kunskap om kommuners och regioners kostnader för valfrihetssystem",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB157.html",
+      "found_by": ["widen:vårdval|digifysiskt|valfrihetssystem"],
+      "score": 10
+    },
+    {
+      "dok_id": "H90372",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "72",
+      "datum": "2021-12-14",
+      "titel": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90372.html",
+      "found_by": [
+        "keyword:konkurrensneutralitet",
+        "keyword:vårdgivare",
+        "keyword:kvalitetskrav",
+        "keyword:valfrihet",
+        "all-keywords"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:konkurrensneutralitet", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SoU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU11",
+      "datum": "2020-05-20",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU11.html",
+      "found_by": ["keyword:vårdgivare", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["keyword:vårdgivare", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903179",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "179",
+      "datum": "2022-03-22",
+      "titel": "Ett bättre premiepensionssystem",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903179.html",
+      "found_by": ["keyword:kvalitetskrav", "keyword:valfrihet"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:kvalitetskrav", "keyword:valfrihet"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU9",
+      "datum": "2021-02-26",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU9.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU13",
+      "datum": "2019-03-18",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU13.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903263",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "263",
+      "datum": "2022-06-21",
+      "titel": "Undantag från lokaliseringsprincipen för kommunal bredbandsutbyggnad",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903263.html",
+      "found_by": ["keyword:konkurrensneutralitet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903260",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "260",
+      "datum": "2022-06-16",
+      "titel": "Ökad kontroll i hälso- och sjukvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903260.html",
+      "found_by": ["keyword:vårdgivare"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903257",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "257",
+      "datum": "2022-06-16",
+      "titel": "En ny biobankslag",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903257.html",
+      "found_by": ["keyword:vårdgivare"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU30",
+      "datum": "2022-06-08",
+      "titel": "Sammanhållen vård- och omsorgsdokumentation",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU30.html",
+      "found_by": ["keyword:vårdgivare"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903249",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "249",
+      "datum": "2022-05-31",
+      "titel": "Vissa frågor inom hälso- och sjukvårdsområdet",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903249.html",
+      "found_by": ["keyword:valfrihet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU28",
+      "datum": "2022-05-30",
+      "titel": "Idéburen välfärd",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU28.html",
+      "found_by": ["keyword:valfrihet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU37",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU37",
+      "datum": "2022-05-20",
+      "titel": "Ändrade regler om säkerställda obligationer",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU37.html",
+      "found_by": ["keyword:kvalitetskrav"],
+      "score": 1
+    }
+  ]
+}

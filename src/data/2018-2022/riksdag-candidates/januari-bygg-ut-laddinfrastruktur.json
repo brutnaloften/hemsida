@@ -1,0 +1,215 @@
+{
+  "promise_id": "januari-bygg-ut-laddinfrastruktur",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:laddinfrastruktur",
+    "keyword:laddstolpar",
+    "keyword:fossilfria drivmedel",
+    "keyword:tankning",
+    "all-keywords",
+    "committee:TU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901TU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU7",
+      "datum": "2022-02-04",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU7.html",
+      "found_by": [
+        "keyword:laddstolpar",
+        "keyword:fossilfria drivmedel",
+        "keyword:tankning",
+        "all-keywords",
+        "committee:TU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801TU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU9",
+      "datum": "2021-04-14",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU9.html",
+      "found_by": [
+        "keyword:laddstolpar",
+        "keyword:fossilfria drivmedel",
+        "keyword:tankning",
+        "all-keywords",
+        "committee:TU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801TU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU16",
+      "datum": "2021-06-16",
+      "titel": "Framtidens infrastruktur",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU16.html",
+      "found_by": [
+        "keyword:laddinfrastruktur",
+        "keyword:laddstolpar",
+        "all-keywords",
+        "committee:TU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701TU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "TU11",
+      "datum": "2020-04-17",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H701TU11.html",
+      "found_by": ["keyword:laddstolpar", "keyword:tankning", "all-keywords", "committee:TU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H601TU16",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "TU16",
+      "datum": "2019-05-31",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H601TU16.html",
+      "found_by": ["keyword:laddstolpar", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901TU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU12",
+      "datum": "2022-04-08",
+      "titel": "Sjöfartsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU12.html",
+      "found_by": ["keyword:fossilfria drivmedel", "committee:TU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901MJU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU1.html",
+      "found_by": ["keyword:laddinfrastruktur", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B348d2",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "48",
+      "datum": "2021-06-01",
+      "titel": "I en värld som ställer om - Sverige utan fossila drivmedel 2040, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B348d2.html",
+      "found_by": ["keyword:fossilfria drivmedel", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70365",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "65",
+      "datum": "2019-12-18",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "found_by": ["keyword:laddinfrastruktur", "keyword:tankning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601TU5",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "TU5",
+      "datum": "2019-03-29",
+      "titel": "Infrastrukturfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H601TU5.html",
+      "found_by": ["all-keywords", "committee:TU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901KU42",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU42",
+      "datum": "2022-06-09",
+      "titel": "Indelning i utgiftsområden",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU42.html",
+      "found_by": ["keyword:laddinfrastruktur"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU21",
+      "datum": "2022-05-13",
+      "titel": "Genomförande av elmarknadsdirektivet när det gäller nätverksamhet",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU21.html",
+      "found_by": ["keyword:laddstolpar"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903100",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "100",
+      "datum": "2022-04-19",
+      "titel": "2022 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903100.html",
+      "found_by": ["keyword:laddinfrastruktur"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB313",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "13",
+      "datum": "2022-04-01",
+      "titel": "Godstransporter på väg - vissa frågeställningar kring ett nytt miljöstyrande system ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB313.html",
+      "found_by": ["keyword:tankning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU8",
+      "datum": "2022-03-25",
+      "titel": "Luftfartsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU8.html",
+      "found_by": ["committee:TU"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "promise_id": "januari-enklare-boka-utlandsresa-med-tag",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:tågresor",
+    "keyword:utlandsresa",
+    "keyword:biljettbokning",
+    "all-keywords",
+    "committee:TU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901TU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU5",
+      "datum": "2022-01-28",
+      "titel": "Kollektivtrafikfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU5.html",
+      "found_by": [
+        "keyword:tågresor",
+        "keyword:utlandsresa",
+        "keyword:biljettbokning",
+        "all-keywords",
+        "committee:TU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801TU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU15",
+      "datum": "2021-06-08",
+      "titel": "Järnvägsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU15.html",
+      "found_by": ["keyword:utlandsresa", "keyword:biljettbokning", "all-keywords", "committee:TU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701TU15",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "TU15",
+      "datum": "2020-06-09",
+      "titel": "Järnvägs- och kollektivtrafikfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H701TU15.html",
+      "found_by": ["keyword:biljettbokning", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B325",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "25",
+      "datum": "2020-04-28",
+      "titel": "Ett nationellt biljettsystem för all kollektivtrafik ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B325.html",
+      "found_by": ["keyword:tågresor", "keyword:biljettbokning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601TU17",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "TU17",
+      "datum": "2019-06-10",
+      "titel": "Järnvägsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H601TU17.html",
+      "found_by": ["keyword:biljettbokning", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H70365",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "65",
+      "datum": "2019-12-18",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "found_by": ["keyword:tågresor", "keyword:utlandsresa"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB423",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "23",
+      "datum": "2022-09-08",
+      "titel": "EU:s nya tågpassagerarförordning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB423.html",
+      "found_by": ["keyword:tågresor"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903130",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "130",
+      "datum": "2022-05-31",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903130.html",
+      "found_by": ["keyword:tågresor"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB49",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "9",
+      "datum": "2022-05-23",
+      "titel": "Ett utvidgat utreseförbud för barn ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB49.html",
+      "found_by": ["keyword:utlandsresa"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903228",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "228",
+      "datum": "2022-04-19",
+      "titel": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk ",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903228.html",
+      "found_by": ["keyword:tågresor"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B344",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "44",
+      "datum": "2022-01-01",
+      "titel": "Tillgänglighetsdirektivet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B344.html",
+      "found_by": ["keyword:biljettbokning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B410",
+      "doktyp": "ds",
+      "rm": "2021",
+      "beteckning": "10",
+      "datum": "2022-01-01",
+      "titel": "EU:s nya gräns- och kustbevakningsförordning. Kompletterande reglering ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B410.html",
+      "found_by": ["keyword:biljettbokning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801UU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU10",
+      "datum": "2021-07-02",
+      "titel": "Verksamheten i Europeiska unionen under 2020",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU10.html",
+      "found_by": ["keyword:tågresor"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801CU12",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU12",
+      "datum": "2021-04-23",
+      "titel": "Konsumenträtt",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU12.html",
+      "found_by": ["keyword:tågresor"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801TU8",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU8",
+      "datum": "2021-03-17",
+      "titel": "Kollektivtrafikfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU8.html",
+      "found_by": ["keyword:biljettbokning"],
+      "score": 1
+    }
+  ]
+}
