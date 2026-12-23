@@ -20,7 +20,7 @@
   "committee": "UbU",
   "keywords": ["förlängd skolplikt", "nyanlända elever", "sommarlov", "skollagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen gav i februari 2020 en utredning i uppdrag att föreslå förlängd skolplikt och kortare sommarlov för sent anlända nyanlända elever. Direktivet är ett utredningsuppdrag och ingen färdig åtgärd. Det täcker bara en del av löftet och rör även andra frågor, som läxhjälp och lovskola.",
     "date": "2026-12-23",
@@ -28,6 +28,12 @@
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2020 en utredning i uppdrag att föreslå förlängd skolplikt och kortare sommarlov för sent anlända nyanlända elever. Direktivet är ett utredningsuppdrag och ingen färdig åtgärd. Det täcker bara en del av löftet och rör även andra frågor, som läxhjälp och lovskola.",
         "date": "2026-12-23"
       }
     ]

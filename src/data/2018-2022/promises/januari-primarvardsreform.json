@@ -20,14 +20,20 @@
   "committee": "SoU",
   "keywords": ["primärvårdsreform", "fast läkarkontakt", "god och nära vård", "primärvård"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i augusti 2019 tilläggsdirektiv till utredningen om god och nära vård, om ett nytt snabbt stöd i primärvården vid lindrig psykisk ohälsa. Utredningen redovisade i juni 2019 en analys av primärvårdsreformen och i januari 2021 ett förslag om att primärvårdens uppdrag ska omfatta psykisk ohälsa. Dokumenten visar utredningar och förslag, inget beslut, och täcker bara en del av löftet.",
+    "reasoning": "Riksdagen beslutade i november 2020 om inriktningen för en primärvårdsreform, och från den 1 juli 2021 beskriver hälso- och sjukvårdslagen primärvårdens uppdrag. I april 2022 beslutade riksdagen att regionerna ska ordna primärvården så att alla kan välja och få en fast läkarkontakt, och den lagändringen trädde i kraft den 1 juli 2022. Lagarna gäller primärvårdens uppdrag och rätten till fast läkarkontakt, medan delarna om att göra primärvården attraktiv för läkare och enklare att bedriva på landsbygden står utanför dem. Löftet är därför delvis uppfyllt.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i augusti 2019 tilläggsdirektiv till utredningen om god och nära vård, om ett nytt snabbt stöd i primärvården vid lindrig psykisk ohälsa. Utredningen redovisade i juni 2019 en analys av primärvårdsreformen och i januari 2021 ett förslag om att primärvårdens uppdrag ska omfatta psykisk ohälsa. Dokumenten visar utredningar och förslag, inget beslut, och täcker bara en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -54,6 +60,26 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H703164",
+      "designation": "Prop. 2019/20:164",
+      "title": "Inriktningen för en nära och tillgänglig vård - en primärvårdsreform",
+      "date": "2020-05-28",
+      "url": "https://data.riksdagen.se/dokument/H703164.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU2",
+      "designation": "Bet. 2020/21:SoU2",
+      "title": "Inriktningen för en nära och tillgänglig vård - en primärvårdsreform",
+      "date": "2020-11-18",
+      "url": "https://data.riksdagen.se/dokument/H801SoU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "sou",
       "dok_id": "ZZB36",
       "designation": "SOU 2021:6",
@@ -62,6 +88,46 @@
       "url": "https://data.riksdagen.se/dokument/ZZB36.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1043",
+      "designation": "SFS 2020:1043",
+      "title": "Lag (2020:1043) om ändring i hälso- och sjukvårdslagen (2017:30)",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201043.html",
+      "relevance": "partial",
+      "note": "Lagen beskriver primärvårdens uppdrag men ger ingen rätt till fast läkarkontakt. Den kom först med en senare lag."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90372",
+      "designation": "Prop. 2021/22:72",
+      "title": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "date": "2021-12-14",
+      "url": "https://data.riksdagen.se/dokument/H90372.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU22",
+      "designation": "Bet. 2021/22:SoU22",
+      "title": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "date": "2022-04-01",
+      "url": "https://data.riksdagen.se/dokument/H901SoU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-273",
+      "designation": "SFS 2022:273",
+      "title": "Lag (2022:273) om ändring i hälso- och sjukvårdslagen (2017:30)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022273.html",
+      "relevance": "partial",
+      "note": "Lagen ger rätt till en fast läkarkontakt. Delarna om att göra primärvården attraktiv för läkare och enklare att bedriva på landsbygden finns inte i lagen."
     }
   ]
 }

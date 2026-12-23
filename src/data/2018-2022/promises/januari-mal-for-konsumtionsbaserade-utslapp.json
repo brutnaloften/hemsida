@@ -20,19 +20,35 @@
   "committee": "MJU",
   "keywords": ["konsumtionsbaserade utsläpp", "Miljömålsberedningen", "klimatmål"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen beslutade i december 2020 direktiv som gjorde Miljömålsberedningen till en fast beredning för att ta fram underlag om hur miljömålen kan nås. I februari 2022 beslutade regeringen tilläggsdirektiv som förlängde tiden till 31 mars 2022 och hänvisar till ett tidigare uppdrag om en strategi för minskad klimatpåverkan från konsumtion. Dokumenten täcker bara en del av löftet.",
+    "reasoning": "Regeringen gav den 22 oktober 2020 genom ett tilläggsdirektiv Miljömålsberedningen i uppdrag att bereda frågan om mål för konsumtionsbaserade utsläpp och föreslå om sådana mål bör sättas inom miljömålssystemet. Uppdraget ingår i en strategi för minskad klimatpåverkan från konsumtion. I december 2020 fick beredningen nya direktiv om underlag för hur miljömålen kan nås, och i februari 2022 förlängde regeringen tiden för uppdraget till den 31 mars 2022.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen beslutade i december 2020 direktiv som gjorde Miljömålsberedningen till en fast beredning för att ta fram underlag om hur miljömålen kan nås. I februari 2022 beslutade regeringen tilläggsdirektiv som förlängde tiden till 31 mars 2022 och hänvisar till ett tidigare uppdrag om en strategi för minskad klimatpåverkan från konsumtion. Dokumenten täcker bara en del av löftet.",
+        "date": "2026-12-23"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B1110",
+      "designation": "Dir. 2020:110",
+      "title": "Tilläggsdirektiv till Miljömålsberedningen (M 2010:04) - strategi för minskad klimatpåverkan från konsumtion",
+      "date": "2020-10-22",
+      "url": "https://data.riksdagen.se/dokument/H8B1110.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "dir",
       "dok_id": "H8B1141",

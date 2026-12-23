@@ -5,6 +5,7 @@ import {
   applyLinksIncremental,
   designationOf,
   evidenceFor,
+  explainApplyLinksNoChange,
   mergeRunPairs,
   mergeSfsJudgementsNeverLower,
   isDowngrade,
@@ -102,6 +103,24 @@ describe('applyLinks', () => {
     };
     expect(applyLinks(expired, [pair('P1')], docs, '2026-11-26')).toBeNull();
   });
+
+  it.each(['unfulfilled', 'abandoned', 'broken'] as const)(
+    'never recomputes an individually assessed %s verdict, even an AI one',
+    (value) => {
+      const assessed = {
+        ...base,
+        verdict: {
+          value,
+          reasoning: 'Bedömd för sig utifrån dokumenten.',
+          date: '2026-12-23',
+          assessedBy: 'ai' as const,
+          history: [],
+        },
+      };
+      expect(applyLinks(assessed, [pair('P1')], docs, '2026-12-24')).toBeNull();
+      expect(explainApplyLinksNoChange(assessed)).toBe('unreproducible_verdict');
+    },
+  );
 
   describe('rejection list', () => {
     const unassessed = base;

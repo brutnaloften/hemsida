@@ -20,14 +20,20 @@
   "committee": "CU",
   "keywords": ["fri hyressättning", "marknadshyror", "nyproduktion", "hyreslagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "unfulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i april 2020 en utredare i uppdrag att föreslå fri hyressättning vid nyproduktion, med tariff eller förhandling och en inledande period. Utredningen lade i juni 2021 fram ett förslag till ny lag där hyran avtalas fritt och sedan justeras med KPI, med start 1 juli 2022. Dokumenten visar förslag, inget beslut, och täcker hela löftet.",
+    "reasoning": "Enligt avtalet skulle ny lagstiftning om fri hyressättning vid nybyggnation vara på plats den 1 juli 2021. Regeringen gav i april 2020 en utredare i uppdrag att ta fram ett förslag (Dir. 2020:42), och utredningen lämnade det i juni 2021 (SOU 2021:50) med start den 1 juli 2022. Riksdagens dokument från mandatperioden innehåller ingen proposition om fri hyressättning, så lagen kom inte på plats. Samma månad som utredningen kom förklarade riksdagen att statsministern inte hade dess förtroende, och när Stefan Löfven åter prövades som statsminister i juli 2021 sa Vänsterpartiet i kammaren att frågan om marknadshyror inte längre låg på bordet.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i april 2020 en utredare i uppdrag att föreslå fri hyressättning vid nyproduktion, med tariff eller förhandling och en inledande period. Utredningen lade i juni 2021 fram ett förslag till ny lag där hyran avtalas fritt och sedan justeras med KPI, med start 1 juli 2022. Dokumenten visar förslag, inget beslut, och täcker hela löftet.",
         "date": "2026-12-23"
       }
     ]

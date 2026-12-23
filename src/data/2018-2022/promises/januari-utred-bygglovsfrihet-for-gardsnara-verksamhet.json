@@ -20,19 +20,35 @@
   "committee": "CU",
   "keywords": ["bygglov", "lantbruk", "ekonomibyggnader", "plan- och bygglagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Den statliga utredningen om bygglov lämnade i juni 2021 sitt betänkande, som tillsattes 2020 för att se över reglerna. Den föreslår bland annat att bygglov inte ska krävas för att inreda lokaler på upp till 50 kvadratmeter utanför detaljplanerat område, till exempel ett kafé i ett befintligt växthus, och för lantbruksbyggnader. Dokumenten täcker löftet helt eller delvis; de visar förslag, inget beslut.",
+    "reasoning": "Regeringen gav i januari 2020 en utredare i uppdrag att förenkla plan- och bygglagen och bland annat ta ställning till om det ska krävas bygglov för ett kafé, ett ridhus eller liknande i anslutning till en gård. I juni 2021 kom ett betänkande med förslag till ett nytt regelverk för bygglov. Utredningen tillsattes 2020, som avtalet angav, så löftet är uppfyllt.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Den statliga utredningen om bygglov lämnade i juni 2021 sitt betänkande, som tillsattes 2020 för att se över reglerna. Den föreslår bland annat att bygglov inte ska krävas för att inreda lokaler på upp till 50 kvadratmeter utanför detaljplanerat område, till exempel ett kafé i ett befintligt växthus, och för lantbruksbyggnader. Dokumenten täcker löftet helt eller delvis; de visar förslag, inget beslut.",
+        "date": "2026-12-23"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B14",
+      "designation": "Dir. 2020:4",
+      "title": "Ett förenklat och effektivt regelverk för bland annat bygglov",
+      "date": "2020-01-23",
+      "url": "https://data.riksdagen.se/dokument/H8B14.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "sou",
       "dok_id": "H9B347",

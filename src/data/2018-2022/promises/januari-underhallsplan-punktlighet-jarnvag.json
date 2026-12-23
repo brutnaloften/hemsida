@@ -20,7 +20,7 @@
   "committee": "TU",
   "keywords": ["punktlighet", "järnvägsunderhåll", "tågoperatörer", "Trafikverket"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning om järnvägsunderhåll lämnades den 31 mars 2020. Den föreslår bättre produktionsplanering, förebyggande underhåll, en maskinpool hos Trafikverket för vinterberedskap och krishantering samt en gemensam satsning för störningsfri trafik. Utredningen täcker bara en del av löftet, den som gäller underhåll och beredskap. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-23",
@@ -28,6 +28,12 @@
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning om järnvägsunderhåll lämnades den 31 mars 2020. Den föreslår bättre produktionsplanering, förebyggande underhåll, en maskinpool hos Trafikverket för vinterberedskap och krishantering samt en gemensam satsning för störningsfri trafik. Utredningen täcker bara en del av löftet, den som gäller underhåll och beredskap. Dokumenten visar förslag, inget beslut.",
         "date": "2026-12-23"
       }
     ]

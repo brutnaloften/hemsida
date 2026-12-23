@@ -265,6 +265,41 @@ export const sfsStoreSchema = z.object({
 export type SfsStore = z.infer<typeof sfsStoreSchema>;
 
 /**
+ * Committed corrections for laws whose Förarbeten cite the wrong proposition (in the register and in
+ * the SFS print itself), keyed by `sfs-YYYY-N`: `prop` is the store dok_id of the proposition the
+ * deciding betänkande actually treated. `tools/sfs-prop-corrections.json`, read by apply-links.
+ */
+export const sfsPropCorrectionsSchema = z.record(
+  z.string().regex(/^sfs-\d{4}-\d+$/),
+  z.object({ prop: z.string().min(1), reason: z.string().min(1) }),
+);
+export type SfsPropCorrections = z.infer<typeof sfsPropCorrectionsSchema>;
+
+/**
+ * Make each corrected law reachable from its real proposition (and every document sharing that
+ * proposition's laws). The law stays reachable from the cited one too. Laws not in the store are
+ * skipped, so a correction for another term is harmless. Returns a new `byProp`.
+ */
+export function applySfsPropCorrections(
+  store: {
+    laws: Readonly<Record<string, unknown>>;
+    byProp: Readonly<Record<string, readonly string[]>>;
+  },
+  corrections: SfsPropCorrections,
+): Record<string, string[]> {
+  const byProp: Record<string, string[]> = Object.fromEntries(
+    Object.entries(store.byProp).map(([k, v]) => [k, [...v]]),
+  );
+  for (const [key, { prop }] of Object.entries(corrections)) {
+    if (!store.laws[key]) continue;
+    const list = (byProp[prop] ??= []);
+    if (!list.includes(key)) list.push(key);
+    list.sort();
+  }
+  return byProp;
+}
+
+/**
  * Keep the entries of a register page that cite exactly `prop` (e.g. `2024/25:160`) as a
  * proposition, as law records. `resolveProp` maps a `rm:nr` reference to a store dok_id.
  */

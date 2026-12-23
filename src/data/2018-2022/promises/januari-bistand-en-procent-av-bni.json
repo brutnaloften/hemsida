@@ -20,10 +20,17 @@
   "committee": "UU",
   "keywords": ["bistånd", "BNI", "enprocentsmålet", "utgiftsområde 7"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": []
 }

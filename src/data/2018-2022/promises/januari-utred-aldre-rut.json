@@ -20,19 +20,35 @@
   "committee": "SkU",
   "keywords": ["äldre-RUT", "RUT-avdrag", "äldre", "hushållsnära tjänster"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning lade i januari 2020 fram ett delbetänkande om fler rut-tjänster och ett högre tak för rutavdraget. Det täcker en del av löftet, eftersom frågan om äldre skulle behandlas i slutbetänkandet. I september 2020 kom utredningen \"Rutavdrag för äldre\", som undersökte ett särskilt rutavdrag för äldre och bedömde att det vore olämpligt. Dokumenten visar utredning och förslag, inget beslut.",
+    "reasoning": "Regeringen gav i juni 2019 en utredare i uppdrag att bland annat analysera om det behövs en särskild ordning för RUT-avdrag för äldre. I september 2020 kom ett betänkande om rutavdrag för äldre. Utredningen tillsattes 2019, som avtalet angav, så löftet är uppfyllt.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lade i januari 2020 fram ett delbetänkande om fler rut-tjänster och ett högre tak för rutavdraget. Det täcker en del av löftet, eftersom frågan om äldre skulle behandlas i slutbetänkandet. I september 2020 kom utredningen \"Rutavdrag för äldre\", som undersökte ett särskilt rutavdrag för äldre och bedömde att det vore olämpligt. Dokumenten visar utredning och förslag, inget beslut.",
+        "date": "2026-12-23"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B126",
+      "designation": "Dir. 2019:26",
+      "title": "Utvidgningar av rutavdraget",
+      "date": "2019-06-05",
+      "url": "https://data.riksdagen.se/dokument/H7B126.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "sou",
       "dok_id": "H8B35",

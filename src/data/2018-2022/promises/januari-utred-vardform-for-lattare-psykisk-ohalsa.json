@@ -20,10 +20,28 @@
   "committee": "SoU",
   "keywords": ["psykisk ohälsa", "vårdform", "primärvård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i augusti 2019 en redan tillsatt utredning om god och nära vård i uppdrag att utreda en ny form av insatser i primärvården vid lättare psykisk ohälsa. Uppdraget gavs 2019, som avtalet angav, så löftet är uppfyllt.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B149",
+      "designation": "Dir. 2019:49",
+      "title": "Tilläggsdirektiv till utredningen Samordnad utveckling för god och nära vård (S 2017:01)",
+      "date": "2019-08-15",
+      "url": "https://data.riksdagen.se/dokument/H7B149.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

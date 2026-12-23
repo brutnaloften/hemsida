@@ -22,7 +22,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i maj 2020 om en extra ändringsbudget som förstärkte stödet vid korttidsarbete, bland annat med en tillfällig nivå på 80 procents arbetstidsminskning. Efter en justering i juni 2020 beslutade riksdagen i mars 2021 om förlängt och förstärkt stöd, och en lagändring trädde i kraft den 29 mars 2021. Ett utredningsdirektiv i september 2021 gäller en översyn av stödet.",
+    "reasoning": "I april 2020 beslutade riksdagen om en extra ändringsbudget som gjorde det möjligt för en enskild arbetsgivare att få stöd vid korttidsarbete även utan en djup lågkonjunktur, med en större statlig andel under 2020. I maj 2020 kom en tillfällig nivå på 80 procents arbetstidsminskning, och i mars 2021 beslutade riksdagen om förlängt och förstärkt stöd. I september 2021 kom ett utredningsdirektiv om en översyn av stödet, så det är inte bekräftat att förstärkningen är färdig.",
     "date": "2026-12-23",
     "history": [
       {
@@ -33,6 +33,36 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H703132",
+      "designation": "Prop. 2019/20:132",
+      "title": "Extra ändringsbudget för 2020 – Åtgärder med anledning av coronaviruset",
+      "date": "2020-03-19",
+      "url": "https://data.riksdagen.se/dokument/H703132.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701FiU51",
+      "designation": "Bet. 2019/20:FiU51",
+      "title": "Extra ändringsbudget för 2020 - Stöd vid korttidsarbete och andra åtgärder med anledning av coronaviruset",
+      "date": "2020-03-30",
+      "url": "https://data.riksdagen.se/dokument/H701FiU51.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-207",
+      "designation": "SFS 2020:207",
+      "title": "Lag (2020:207) om ändring i lagen (2013:948) om stöd vid korttidsarbete",
+      "date": "2020-04-07",
+      "url": "https://svenskforfattningssamling.se/doc/2020207.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "H701FiU59",

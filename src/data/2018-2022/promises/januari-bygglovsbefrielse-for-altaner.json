@@ -22,7 +22,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning lade i juni 2021 fram förslag om ett nytt regelverk för bygglov. Utredningen föreslår att altaner blir bygglovsfria, både utanför och inom detaljplan, och att de inte behöver följa detaljplan eller områdesbestämmelser. Förslagen har vissa villkor, till exempel grannemedgivande nära tomtgräns. Dokumentet visar förslag, inget beslut, och täcker hela löftet.",
+    "reasoning": "Regeringen föreslog i april 2019 att det inte ska krävas bygglov för en altan nära ett en- eller tvåbostadshus, och att sådana lovfria altaner får strida mot detaljplanen. Riksdagen beslutade om det, och lagändringen trädde i kraft den 1 juli 2019. I juni 2021 föreslog en statlig utredning ytterligare lättnader för altaner i ett nytt regelverk för bygglov, så det är inte bekräftat att arbetet med altanerna var avslutat.",
     "date": "2026-12-23",
     "history": [
       {
@@ -33,6 +33,36 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H603112",
+      "designation": "Prop. 2018/19:112",
+      "title": "Större frihet att bygga altaner",
+      "date": "2019-04-09",
+      "url": "https://data.riksdagen.se/dokument/H603112.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601CU19",
+      "designation": "Bet. 2018/19:CU19",
+      "title": "Större frihet att bygga altaner",
+      "date": "2019-05-28",
+      "url": "https://data.riksdagen.se/dokument/H601CU19.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-412",
+      "designation": "SFS 2019:412",
+      "title": "Lag (2019:412) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019412.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "sou",
       "dok_id": "H9B347",

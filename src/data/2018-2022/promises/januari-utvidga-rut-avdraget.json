@@ -20,14 +20,20 @@
   "committee": "SkU",
   "keywords": ["RUT-avdrag", "tvätt", "flyttjänster", "trygghetstjänster"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen beslutade i juni 2019 att en utredning skulle föreslå RUT-avdrag för tvätt utanför hemmet, flytt- och transporttjänster samt trygghetstjänster. I januari 2020 föreslog utredningen RUT för tvätt, flytt och transport samt enkel tillsyn av hemmet från 1 januari 2021. I september 2020 kom en utredning om särskilt RUT-avdrag för äldre, som täcker en del av löftet.",
+    "reasoning": "Regeringen gav i juni 2019 en utredare i uppdrag att föreslå RUT-avdrag för tvätt, flytt- och transporttjänster och trygghetstjänster, och utredningen lämnade förslag i januari 2020. I budgetpropositionen för 2021 föreslog regeringen utvidgningen, och lagändringen trädde i kraft den 1 januari 2021. Sedan dess omfattar RUT-avdraget flytt av bohag, enklare tillsyn av bostaden, tvätt med hämtning och lämning samt transport till second hand. Löftet är uppfyllt.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen beslutade i juni 2019 att en utredning skulle föreslå RUT-avdrag för tvätt utanför hemmet, flytt- och transporttjänster samt trygghetstjänster. I januari 2020 föreslog utredningen RUT för tvätt, flytt och transport samt enkel tillsyn av hemmet från 1 januari 2021. I september 2020 kom en utredning om särskilt RUT-avdrag för äldre, som täcker en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -61,6 +67,26 @@
       "date": "2020-09-16",
       "url": "https://data.riksdagen.se/dokument/H8B352.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "full",
       "note": null
     }
   ]
