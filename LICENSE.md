@@ -15,11 +15,12 @@ Redaktioner får dessutom använda uppgifter och grafik i sin journalistik, äve
 
 ## Material som inte omfattas
 
-Licenserna omfattar inte material som andra står bakom, och det licensieras inte om här:
+Licenserna omfattar inte material som andra står bakom, och det licensieras inte om här. Det gäller till exempel:
 
-- citat ur valmanifest och avtal (partierna)
+- citat ur partiernas valmanifest, tal och avtal
 - dokument från riksdagen och regeringen
-- statistik från SCB och budgetsiffror från Statskontoret
+- statistik från SCB, Socialstyrelsen, Migrationsverket och andra myndigheter
+- budgetsiffror från Statskontoret
 - typsnitt, bibliotek och andra beroenden
 
 För sådant material gäller andra villkor.
