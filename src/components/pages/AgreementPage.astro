@@ -9,6 +9,7 @@ import { sourceLinks } from '@/lib/source-link';
 import { formatDate } from '@/lib/start-page';
 import { getTerms } from '@/lib/term-data';
 import { partyRole, termPagePath } from '@/lib/terms';
+import { roleChangeSentences } from '@/lib/role-changes';
 import { breadcrumbLd } from '@/lib/seo';
 import { promisePath } from '@/lib/timeline';
 import { agreementName } from '@/schema/promise';
@@ -35,6 +36,8 @@ const roleOf = (party: string) => partyRole(termRecord, party);
 const partyHref = (party: string) => `${base}${termPagePath('party', term, party)}`;
 const promiseHref = (id: string) => `${base}${promisePath(id)}`;
 const signatories = source.parties;
+// Signatories whose role changed during the term; the chips show the role at its start.
+const roleChanges = roleChangeSentences(termRecord, signatories);
 ---
 
 <Layout
@@ -70,6 +73,7 @@ const signatories = source.parties;
           </ul>
         )
       }
+      {roleChanges.map((s) => <p class="mt-2 text-sm text-muted-foreground">{s}</p>)}
       <p class="mt-4 text-sm">
         {pointSummaryText(page.pointCount, page.unmatchedCount)}
         {counts && ` ${counts}`}
