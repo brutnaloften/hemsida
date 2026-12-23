@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["jobbonus", "försörjningsstöd", "tröskeleffekter", "arbete", "inkomstökning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2026 fram ett förslag om ett bidragstak i försörjningsstödet, med syfte att det ska löna sig mer att gå från försörjningsstöd till arbete. Riksdagen biföll förslaget i maj 2025... ",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen lade i september 2025 fram budgetpropositionen för 2026. En ändring i inkomstskattelagen trädde i kraft den 1 januari 2026. I mars 2026 kom en proposition om reformerat försörjningsstöd med bidragstak och ökade möjligheter till arbete, och riksdagen beslutade om den i maj 2026. Dokumenten täcker bara en del av löftet om förstärkt jobbonus.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2026 fram ett förslag om ett bidragstak i försörjningsstödet, med syfte att det ska löna sig mer att gå från försörjningsstöd till arbete. Riksdagen biföll förslaget i maj 2025... ",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -40,6 +46,26 @@
       ],
       "outcome": "weakened",
       "note": "Avtalet vill göra det mer lönsamt att gå från bidrag till arbete, men nämner inte jobbonusen."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD031",
+      "designation": "Prop. 2025/26:1",
+      "title": "Budgetpropositionen för 2026",
+      "date": "2025-09-22",
+      "url": "https://data.riksdagen.se/dokument/HD031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1361",
+      "designation": "SFS 2025:1361",
+      "title": "Lag (2025:1361) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251361.html",
+      "relevance": "partial",
+      "note": "Själva förstärkningen av jobbonusen, det vill säga rätten till premien, dess belopp och villkor, regleras inte här. Det står i annan lagstiftning, och texten visar inte att den ingår i denna lag."
     },
     {
       "kind": "prop",

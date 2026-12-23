@@ -17,10 +17,10 @@
   "committee": "SkU",
   "keywords": ["3:12", "fåmansföretag", "entreprenörskap", "skatt"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i januari 2023 en kommitté tilläggsdirektiv att se över 3:12-reglerna för att främja entreprenörskap, särskilt i små och medelstora företag, underlätta ägarskiften och åtgärda löneunderlagsreglerna. I september 2023 utvidgades uppdraget med ändringar som gör personaloptioner mer effektiva för att locka nyckelpersoner. Dokumenten visar uppdrag till kommittén, inget beslut.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen gav i januari och september 2023 tilläggsdirektiv till en kommitté som ser över beskattningen av ägare till fåmansföretag. I budgetpropositionen för 2026, som lades fram i september 2025, ingick förändringar av 3:12-reglerna. Lagen som genomför löftet ändrar inkomstskattelagen och trädde i kraft den 1 januari 2026.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i januari 2023 en kommitté tilläggsdirektiv att se över 3:12-reglerna för att främja entreprenörskap, särskilt i små och medelstora företag, underlätta ägarskiften och åtgärda löneunderlagsreglerna. I september 2023 utvidgades uppdraget med ändringar som gör personaloptioner mer effektiva för att locka nyckelpersoner. Dokumenten visar uppdrag till kommittén, inget beslut.",
         "date": "2026-11-15"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i januari 2023 en kommitté tilläggsdirektiv att se över 3:12-reglerna för att främja entreprenörskap, särskilt i små och medelstora företag, underlätta ägarskiften och åtgärda löneunderlagsreglerna. I september 2023 utvidgades uppdraget med ändringar som gör personaloptioner mer effektiva för att locka nyckelpersoner. Dokumenten visar uppdrag till kommittén, inget beslut.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -62,6 +68,26 @@
       "date": "2023-09-07",
       "url": "https://data.riksdagen.se/dokument/HBB1128.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD031",
+      "designation": "Prop. 2025/26:1",
+      "title": "Budgetpropositionen för 2026",
+      "date": "2025-09-22",
+      "url": "https://data.riksdagen.se/dokument/HD031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1361",
+      "designation": "SFS 2025:1361",
+      "title": "Lag (2025:1361) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251361.html",
+      "relevance": "full",
       "note": null
     }
   ]

@@ -17,16 +17,22 @@
   "committee": "SfU",
   "keywords": ["bostadsbidrag", "bostadstillägg", "pensionärer", "barnfamiljer"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i december 2022 om anslagen för utgiftsområdena för ekonomisk trygghet vid ålderdom och för familjer och barn, och i december 2023, 2024 och 2025 om utgiftsområdet för familjer och barn. Besluten gäller utgiftsområdena i sin helhet, och för att bedöma löftet behövs ett beslut om just bostadsbidragets och bostadstilläggets nivå.",
-    "date": "2026-11-25",
+    "reasoning": "Riksdagen beslutade i december 2022 om budgeten för ekonomisk trygghet för äldre och för familjer och barn, och regeringen lade i april 2023 fram en vårändringsbudget. En ändring i socialförsäkringsbalken trädde i kraft den 1 juli 2023. Riksdagen fattade därefter nya budgetbeslut om familjer och barn i december 2023, 2024 och 2025. Dokumenten täcker bara en del av löftet.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Riksdagen beslutade i december 2022 om anslagen för utgiftsområdena för ekonomisk trygghet vid ålderdom och för familjer och barn, och i december 2023, 2024 och 2025 om utgiftsområdet för familjer och barn. Besluten gäller utgiftsområdena i sin helhet, och för att bedöma löftet behövs ett beslut om just bostadsbidragets och bostadstilläggets nivå.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i december 2022 om anslagen för utgiftsområdena för ekonomisk trygghet vid ålderdom och för familjer och barn, och i december 2023, 2024 och 2025 om utgiftsområdet för familjer och barn. Besluten gäller utgiftsområdena i sin helhet, och för att bedöma löftet behövs ett beslut om just bostadsbidragets och bostadstilläggets nivå.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -50,6 +56,26 @@
       "url": "https://data.riksdagen.se/dokument/HA01SfU3.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HA0399",
+      "designation": "Prop. 2022/23:99",
+      "title": "Vårändringsbudget för 2023",
+      "date": "2023-04-17",
+      "url": "https://data.riksdagen.se/dokument/HA0399.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-441",
+      "designation": "SFS 2023:441",
+      "title": "Lag (2023:441) om ändring i socialförsäkringsbalken",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023441.html",
+      "relevance": "partial",
+      "note": "Bostadstillägget för pensionärer höjs inte i denna lag, och själva bostadsbidraget för barnfamiljer höjs bara genom ett tilläggsbidrag."
     },
     {
       "kind": "bet",

@@ -26,10 +26,10 @@
     "kapitalförsörjning"
   ],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i januari 2023 en kommitté i uppdrag att se över 3:12-reglerna så att små och medelstora företags villkor att växa, anställa och attrahera kapital förbättras. I juni 2024 la utredningen fram förslag om bland annat ett högre grundbelopp och att löneuttags- och kapitalandelskraven tas bort. Förslagen gäller 3:12-reglerna, det exempel som löftet nämner. Dokumenten visar direktiv och förslag, inget beslut.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen gav i januari 2023 tilläggsdirektiv till en utredning om förenklad beskattning av ägare till fåmansföretag. Utredningen lämnade i juni 2024 betänkandet \"Förenkla och förbättra!\". I september 2025 lade regeringen fram budgetpropositionen för 2026. En ändring i inkomstskattelagen trädde i kraft den 1 januari 2026. Budgetpropositionen och lagändringen täcker båda en del av löftet.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
@@ -41,6 +41,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i januari 2023 en kommitté i uppdrag att se över 3:12-reglerna så att små och medelstora företags villkor att växa, anställa och attrahera kapital förbättras. I juni 2024 la utredningen fram förslag om bland annat ett högre grundbelopp och att löneuttags- och kapitalandelskraven tas bort. Dokumenten visar direktiv och förslag, inget beslut, och täcker hela löftet.",
         "date": "2026-11-11"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i januari 2023 en kommitté i uppdrag att se över 3:12-reglerna så att små och medelstora företags villkor att växa, anställa och attrahera kapital förbättras. I juni 2024 la utredningen fram förslag om bland annat ett högre grundbelopp och att löneuttags- och kapitalandelskraven tas bort. Förslagen gäller 3:12-reglerna, det exempel som löftet nämner. Dokumenten visar direktiv och förslag, inget beslut.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -64,6 +70,26 @@
       "url": "https://data.riksdagen.se/dokument/HCB336.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD031",
+      "designation": "Prop. 2025/26:1",
+      "title": "Budgetpropositionen för 2026",
+      "date": "2025-09-22",
+      "url": "https://data.riksdagen.se/dokument/HD031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1361",
+      "designation": "SFS 2025:1361",
+      "title": "Lag (2025:1361) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251361.html",
+      "relevance": "partial",
+      "note": "Löftets bredare del om att företag lättare ska växa, anställa och attrahera kapital genomförs inte av den här lagen. Texten visar inte heller hur långtgående 3:12-ändringarna är."
     }
   ]
 }

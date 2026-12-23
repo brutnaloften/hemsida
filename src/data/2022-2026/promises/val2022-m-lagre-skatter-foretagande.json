@@ -17,16 +17,22 @@
   "committee": "SkU",
   "keywords": ["företagsskatt", "entreprenörskap", "investeringar", "forskning"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Löftet gäller lägre skatter på företagande, för att stärka drivkrafterna för investeringar, forskning och entreprenörskap. Överenskommelsen säger att bolags- och kapitalskatterna ska vara konkurrenskraftiga.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen lade i september 2024 fram budgetförslaget för 2025, och en ändring i inkomstskattelagen trädde i kraft 1 januari 2025. I september 2025 följde budgetförslaget för 2026, och en ny ändring i inkomstskattelagen trädde i kraft 1 januari 2026. Dokumenten täcker bara en del av löftet om lägre skatter på företagande.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Överenskommelsen säger att bolags- och kapitalskatterna ska vara konkurrenskraftiga. Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller lägre skatter på företagande, för att stärka drivkrafterna för investeringar, forskning och entreprenörskap. Överenskommelsen säger att bolags- och kapitalskatterna ska vara konkurrenskraftiga.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -38,6 +44,46 @@
       "promises": ["tido-konkurrenskraftiga-bolags-och-kapitalskatter"],
       "outcome": "weakened",
       "note": "Avtalet säger att bolags- och kapitalskatter ska vara konkurrenskraftiga, utan konkret sänkning."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC031",
+      "designation": "Prop. 2024/25:1",
+      "title": "Budgetpropositionen för 2025",
+      "date": "2024-09-19",
+      "url": "https://data.riksdagen.se/dokument/HC031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-1131",
+      "designation": "SFS 2024:1131",
+      "title": "Lag (2024:1131) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20241131.html",
+      "relevance": "partial",
+      "note": "Lagen är ingen bred sänkning av skatter på företagande. Den saknar sänkt bolagsskatt eller andra generella skattesänkningar för investeringar, forskning och entreprenörskap. Flera ändringar gäller dessutom allmänna skattesänkningar för privatpersoner, som jobbskatteavdrag och grundavdrag."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD031",
+      "designation": "Prop. 2025/26:1",
+      "title": "Budgetpropositionen för 2026",
+      "date": "2025-09-22",
+      "url": "https://data.riksdagen.se/dokument/HD031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1361",
+      "designation": "SFS 2025:1361",
+      "title": "Lag (2025:1361) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251361.html",
+      "relevance": "partial",
+      "note": "Löftet om generellt lägre skatter på företagande, till exempel lägre bolags- eller arbetsgivarskatter och bredare stöd för investeringar och forskning, genomförs inte av den här lagen."
     }
   ]
 }
