@@ -197,12 +197,12 @@ Not re-read in this pass (still listed in hemsida-7g0): asylregler-miniminivan-e
 
 ### Third pass: the ten partials not read in the second pass (hemsida-461)
 
-Read against the proposition text (and the Ds or SOU where the gap turns on it). Six are now `fulfilled` through overrides in `tools/sfs-overrides.json`; four stay `partially_fulfilled` with the gap named in the reasoning.
+Read against the proposition text (and the Ds or SOU where the gap turns on it). Five are now `fulfilled` through overrides in `tools/sfs-overrides.json`; five stay `partially_fulfilled` with the gap named in the reasoning.
 
 - tido-aterfall-straffas-hardare: fulfilled. The earlier reading that 26 kap. 2 § brottsbalken was unchanged was wrong: SFS 2026:1318 rewrites it, and SFS 2026:924 covers recidivism.
 - tido-begransa-undantag-forsorjningskrav-anhoriginvandring: fulfilled. Subsidiary protection and resettled (Prop. 2023/24:18), the rest (Prop. 2025/26:301, section 7.2).
 - tido-missbruk-uppehallstillstand-studier: fulfilled. Ds 2024:31 did the mapping, Prop. 2025/26:146 limits work and switching from within Sweden and adds refusal of extension. New refusal grounds were promised only as needed; refusal on suspicion already existed.
-- tido-lagandringar-ny-karnkraft-miljobalken: fulfilled. SFS 2023:866 (added, with Prop. 2023/24:19 and SFS 2023:867) and SFS 2026:587, which repeals the restart ban. The SMR half rests on Prop. 2025/26:171 saying the new process fits small modular reactors; this is the most judgemental of the six.
+- tido-lagandringar-ny-karnkraft-miljobalken: stays partial. All bans are gone (SFS 2023:866, added with Prop. 2023/24:19 and SFS 2023:867; SFS 2026:587 repeals the restart ban), but the SMR half is only partly met: Prop. 2025/26:171 makes licensing flexible for all reactors and leaves a national type approval for SMR to the future.
 - tido-skarpta-straff-gangrelaterad-brottslighet: fulfilled. Vapenbrott (Prop. 2023/24:33, SFS 2023:872, added) was missing from the evidence.
 - tido-tidsbegransade-asyluppehallstillstand-ta-bort-put: fulfilled, later than the spring 2024 deadline, which the reasoning states. Converting already granted permits is a separate promise.
 - tido-asylregler-miniminivan-eu-ratten: stays partial (stricter evidence rules are not shown); family reunification (Prop. 2025/26:301, SFS 2026:1686) added.
@@ -210,7 +210,7 @@ Read against the proposition text (and the Ds or SOU where the gap turns on it).
 - tido-genomfor-sou-2021-92-granskontroller: stays partial (Prop. 2022/23:109 declined searching vehicles for persons).
 - tido-oversyn-osjalvstandiga-brottsformer: stays partial (Prop. 2025/26:49 declined the changes on underlåtenhet and medverkan).
 
-The evidence entries added by hand (kärnkraft, vapenbrott, anhöriginvandring) are not in the link runs, so an `apply-links` rerun would drop them, and `write-reasoning` has no pins for these ten texts.
+The reasoning texts are pinned in `tools/reasoning-pins.json`. The hand-added laws SFS 2023:867, 2023:872 and 2026:1686 have override entries, so an `apply-links` rerun keeps them; hand-added prop and bet entries pass through as unjudged evidence. The exception is SFS 2023:866, which stays hand-kept: it only repeals a provision "vid utgången av december 2023", so the SFS store has no in-force date for it (the date 2024-01-01 is entered by hand) and a rerun drops the entry.
 
 ### Manifesto top-6 candidates for the unassessed legislative promises (hemsida-dl5.1)
 

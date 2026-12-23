@@ -20,9 +20,9 @@
   "committee": "MJU",
   "keywords": ["miljöbalken", "kärnkraft", "tio reaktorer", "SMR", "små modulära reaktorer"],
   "verdict": {
-    "value": "fulfilled",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i november 2023 att ta bort miljöbalkens förbud mot reaktorer på nya platser och gränsen på tio reaktorer i drift, från den 1 januari 2024. I april 2026 beslutade riksdagen att ta bort förbudet mot att återstarta stängda reaktorer och att införa en ny prövning av kärntekniska anläggningar, som enligt regeringen är anpassad även för små modulära reaktorer. De ändringarna trädde i kraft den 17 juni 2026.",
+    "reasoning": "Riksdagen beslutade i november 2023 att ta bort miljöbalkens förbud mot reaktorer på nya platser och taket på tio reaktorer. I april 2026 togs även förbudet mot att återstarta stängda reaktorer bort, och prövningen gjordes mer flexibel, också för små modulära reaktorer. Det senare gäller från den 17 juni 2026. Ett typgodkännande för sådana reaktorer kan enligt regeringen bli lämpligt i framtiden. Besluten gäller därför en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
@@ -112,8 +112,8 @@
       "title": "Lag (2026:587) om ändring i lagen (1984:3) om kärnteknisk verksamhet",
       "date": "2026-06-17",
       "url": "https://svenskforfattningssamling.se/doc/2026587.html",
-      "relevance": "full",
-      "note": null
+      "relevance": "partial",
+      "note": "Upphäver förbudet i lagen om kärnteknisk verksamhet mot att återstarta stängda reaktorer. Regler särskilt för små modulära reaktorer är bara delvis tillgodosedda."
     }
   ]
 }

@@ -392,8 +392,9 @@
     "reason": "Read in Prop. 2025/26:146 and Ds 2024:31: the misuse was mapped, work and switching permits from within Sweden are limited, and extension can be refused for breaching the work limit. (hemsida-461)"
   },
   "tido-lagandringar-ny-karnkraft-miljobalken::sfs-2026-587": {
-    "label": "full",
-    "reason": "Delivery is the laws on this promise together, read in the proposition text: SFS 2026:587 repeals the restart ban (15 a § kärntekniklagen), SFS 2023:866 had removed the miljöbalken bans, and Prop. 2025/26:171 states that the new process fits small modular reactors. (hemsida-461)"
+    "label": "partial",
+    "missing_sv": "Upphäver förbudet i lagen om kärnteknisk verksamhet mot att återstarta stängda reaktorer. Regler särskilt för små modulära reaktorer är bara delvis tillgodosedda.",
+    "reason": "Repeals the restart ban; the SMR half is only partly met (Prop. 2025/26:171 leaves a type approval for later). (hemsida-461)"
   },
   "tido-skarpta-straff-gangrelaterad-brottslighet::sfs-2026-1318": {
     "label": "full",
@@ -402,5 +403,30 @@
   "tido-tidsbegransade-asyluppehallstillstand-ta-bort-put::sfs-2026-1142": {
     "label": "full",
     "reason": "Read in Prop. 2025/26:262: permanent permits are removed for refugees, subsidiary protection holders, resettled persons, their family members and the other listed groups. Later than spring 2024, but the whole substance. (hemsida-461)"
+  },
+  "tido-lagandringar-ny-karnkraft-miljobalken::sfs-2023-867": {
+    "label": "partial",
+    "missing_sv": "Följdändring i lagen om kärnteknisk verksamhet.",
+    "reason": "Consequential amendment to the removal of the miljöbalken bans; hand-added evidence. (hemsida-461)"
+  },
+  "tido-skarpta-straff-gangrelaterad-brottslighet::sfs-2023-872": {
+    "label": "partial",
+    "missing_sv": "Skärper straffskalorna för vapenbrott.",
+    "reason": "Raises the weapons offence scales (Prop. 2023/24:33); hand-added evidence. (hemsida-461)"
+  },
+  "tido-asylregler-miniminivan-eu-ratten::sfs-2026-1686": {
+    "label": "partial",
+    "missing_sv": "Anpassar reglerna om anhöriginvandring till EU-rättens miniminivå.",
+    "reason": "Adapts family reunification to the EU minimum (Prop. 2025/26:301); hand-added evidence. (hemsida-461)"
+  },
+  "tido-asylregler-miniminivan-eu-ratten::sfs-2026-1142": {
+    "label": "partial",
+    "missing_sv": "Tar bort permanenta uppehållstillstånd för vissa grupper och anpassar asylförfarandet till EU:s regler. Gäller en del av löftet.",
+    "reason": "Covers part of the promise; keeps the hand-written note. (hemsida-461)"
+  },
+  "tido-asylregler-miniminivan-eu-ratten::sfs-2026-1168": {
+    "label": "partial",
+    "missing_sv": "Ändrar den nya mottagandelagen. Gäller en del av löftet.",
+    "reason": "Covers part of the promise; keeps the hand-written note. (hemsida-461)"
   }
 }
