@@ -93,7 +93,7 @@ export function organizationLd(site: string | URL): JsonLd {
     logo: new URL('icon-512.png', site).href,
     sameAs: [REPO_URL],
     email: PUBLISHER.email,
-    publisher: { '@type': 'Organization', name: PUBLISHER.name, url: PUBLISHER.url },
+    funder: { '@type': 'Organization', name: PUBLISHER.name, url: PUBLISHER.url },
   };
 }
 

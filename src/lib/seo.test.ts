@@ -95,10 +95,10 @@ describe('JSON-LD', () => {
     ]);
   });
 
-  it('names the publisher and contact address of the organisation', () => {
+  it('names the funder and contact address of the organisation', () => {
     expect(organizationLd(site)).toMatchObject({
       email: 'hello@pearprogramming.se',
-      publisher: { name: 'Pear Programming', url: 'https://pearprogramming.se' },
+      funder: { name: 'Pear Programming', url: 'https://pearprogramming.se' },
     });
   });
 
