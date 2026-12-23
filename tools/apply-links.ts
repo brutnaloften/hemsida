@@ -12,6 +12,11 @@
  *       promise/law replaces the earlier one)
  *      [--sfs-overrides tools/sfs-overrides.json]]
  *     [--incremental [--touched-out <file>]]
+ *     [--reopen-expired]            (an `expired` promise is recomputed from its pre-sweep verdict and
+ *                                    written only when a law now makes it fulfilled or
+ *                                    partially_fulfilled; see preExpiryVerdict)
+ * Outside SFS judgements (`judge-sfs --outside-laws`) that say a law delivers link the law's own
+ * proposition first (withOutsideLawPairs), so a budget-bill law reaches the promise.
  * Budget promises are never touched, and a fulfilled / partially_fulfilled verdict is only recomputed
  * for legislative promises (with SFS input) and inquiry promises; elsewhere it is kept.
  * A run that would lower a fulfilled / partially_fulfilled verdict keeps it and lists it, unless
@@ -43,6 +48,9 @@ import {
   rebaseVerdict,
   selectedId,
   sfsJudgements,
+  preExpiryVerdict,
+  REOPENS_EXPIRED,
+  withOutsideLawPairs,
   type JudgedPair,
   type SfsInput,
   type SfsOverride,
@@ -85,6 +93,7 @@ const { values } = parseArgs({
     'sfs-overrides': { type: 'string' },
     incremental: { type: 'boolean', default: false },
     'touched-out': { type: 'string' },
+    'reopen-expired': { type: 'boolean', default: false },
   },
 });
 const root = resolve(values.root!);
@@ -150,7 +159,7 @@ for (const run of values.run.split(',')) {
 }
 // Hand-read judgements (tools/link-label-overrides.json) replace or add a pair before any rule runs.
 const labelOverridesFile = resolve(root, 'tools/link-label-overrides.json');
-const pairsBy = withLabelOverrides(
+let pairsBy = withLabelOverrides(
   mergeRunPairs(runPairs),
   existsSync(labelOverridesFile)
     ? linkLabelOverridesSchema.parse(loadJson(labelOverridesFile))
@@ -259,6 +268,17 @@ if (values['sfs-store']) {
     byProp: applySfsPropCorrections(sfsStore, corrections),
     judgements: sfsJudgements(sfsResults, overrides),
   };
+  // Laws judged from the law side (judge-sfs --outside-laws) link their own proposition.
+  const outside = (
+    sfsResults as unknown as readonly {
+      id: string;
+      promise_id: string;
+      sfs: string;
+      outside?: boolean;
+      prop_ids?: string[];
+    }[]
+  ).filter((r) => r.outside);
+  if (outside.length > 0) pairsBy = withOutsideLawPairs(pairsBy, outside, sfs.judgements);
 }
 
 // Committed rejection list (src/data/<term>/rejected-candidates.json, shared with the candidate search):
@@ -349,7 +369,13 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   // Evidence written before a date override existed gets the corrected date even when nothing else
   // about the promise changes.
   const datedEvidence = withEvidenceDates(parsed.evidence, dateOverrides);
-  const promise = { ...parsed, evidence: [...datedEvidence] };
+  // --reopen-expired: judge an expired promise against the verdict the term-end sweep replaced.
+  const reopen = values['reopen-expired'] && parsed.verdict.value === 'expired';
+  const promise = {
+    ...parsed,
+    evidence: [...datedEvidence],
+    verdict: reopen ? preExpiryVerdict(parsed.verdict) : parsed.verdict,
+  };
   let applied = values.incremental
     ? applyLinksIncremental(
         promise,
@@ -374,9 +400,10 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         dirOverrides,
         decidedBets,
       );
-  if (!applied && datedEvidence !== parsed.evidence)
+  if (!applied && datedEvidence !== parsed.evidence && !reopen)
     applied = { evidence: promise.evidence, verdict: promise.verdict };
   if (!applied) continue;
+  if (reopen && !REOPENS_EXPIRED.has(applied.verdict.value)) continue;
   if (!values['allow-downgrade'] && isDowngrade(promise.verdict.value, applied.verdict.value)) {
     kept.push(`${id}: ${promise.verdict.value} -> ${applied.verdict.value}`);
     // The guard protects only the VERDICT from regressing: a run recomputing from partial input (SFS

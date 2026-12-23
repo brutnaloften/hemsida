@@ -105,6 +105,13 @@ export interface SfsPair {
   prop_ids: string[];
   /** Deciding betänkanden of the law that exist in the Riksdag store (dok_ids). */
   bet_ids: string[];
+  /**
+   * A law outside the promise's linked propositions (a budget-bill law, or one of a proposition no
+   * promise links), proposed by keyword from the law's own text (`planOutsidePairs`); `prop_ids`
+   * then lists the law's own propositions, not linked ones. `apply-links` adds such a proposition as
+   * evidence when the law is judged to deliver.
+   */
+  outside?: true;
 }
 
 /**
@@ -176,6 +183,51 @@ export function planSfsPairs(
   return opts.limit !== undefined ? pairs.slice(0, opts.limit) : pairs;
 }
 
+/**
+ * Pairs for laws outside the promises' linked propositions (`--outside-laws`, hemsida-nha5): one
+ * per keyword candidate, legislative promises only, with the law's own propositions (each budget
+ * bill document mapped to the bill's main document) as `prop_ids`. Sorted by id.
+ */
+export function planOutsidePairs(
+  candidates: readonly { promise_id: string; law: string }[],
+  promises: readonly Pick<PlannablePromise, 'id' | 'type'>[],
+  sfs: Pick<SfsStore, 'laws'>,
+  docs: readonly PlannableDoc[],
+): SfsPair[] {
+  const legislative = new Set(promises.filter((p) => p.type === 'legislative').map((p) => p.id));
+  const betByRef = new Map(
+    docs.filter((d) => d.doktyp === 'bet').map((d) => [`${d.rm}:${d.beteckning}`, d.dok_id]),
+  );
+  const mainOf = new Map<string, string>();
+  for (const d of docs) {
+    if (d.doktyp !== 'prop') continue;
+    const ref = `${d.rm}:${d.beteckning}`;
+    const have = mainOf.get(ref);
+    if (!have || d.dok_id.length < have.length) mainOf.set(ref, d.dok_id);
+  }
+  const refOf = new Map(
+    docs.filter((d) => d.doktyp === 'prop').map((d) => [d.dok_id, `${d.rm}:${d.beteckning}`]),
+  );
+  const pairs: SfsPair[] = [];
+  const seen = new Set<string>();
+  for (const c of candidates) {
+    const law = sfs.laws[c.law];
+    const id = `${c.promise_id}::${c.law}`;
+    if (!law || !legislative.has(c.promise_id) || seen.has(id)) continue;
+    seen.add(id);
+    const propIds = [...new Set(law.props.map((p) => mainOf.get(refOf.get(p) ?? '') ?? p))].sort();
+    pairs.push({
+      id,
+      promise_id: c.promise_id,
+      sfs_key: c.law,
+      prop_ids: propIds,
+      bet_ids: law.bets.map((b) => betByRef.get(b)).filter((x): x is string => !!x),
+      outside: true,
+    });
+  }
+  return pairs.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
 // ---- prompt ----
 
 export interface JudgeInput {
@@ -187,6 +239,8 @@ export interface JudgeInput {
   betProposal?: { designation: string; text: string } | undefined;
   /** The law's own sections (lagtext and författningskommentar) from each cited proposition. */
   lawSections?: { designation: string; text: string }[] | undefined;
+  /** The law's own text as printed in Svensk författningssamling (outside pairs). */
+  sfsText?: string | undefined;
 }
 
 const MAX_OMFATTNING_CHARS = 1200;
@@ -200,6 +254,9 @@ export function buildPrompt(i: JudgeInput): string {
       om.length > MAX_OMFATTNING_CHARS ? om.slice(0, MAX_OMFATTNING_CHARS) + ' [...]' : om
     }\nIkraft: ${i.law.ikraft ?? '(saknas)'}`,
     ...i.propTexts.map((t) => `PROPOSITION ${t.designation}\n${t.text}`),
+    ...(i.sfsText
+      ? [`LAGENS EGEN TEXT I SVENSK FÖRFATTNINGSSAMLING (SFS ${i.law.sfs})\n${i.sfsText}`]
+      : []),
     ...(i.lawSections ?? []).map(
       (t) => `LAGENS EGEN TEXT I PROPOSITION ${t.designation}\n${t.text}`,
     ),
@@ -716,6 +773,9 @@ export interface SfsResult {
   reason: string;
   /** Template version of the prompt that produced this judgement. */
   template_version: string;
+  /** An outside pair (`SfsPair.outside`): the law's propositions, for `apply-links` to link. */
+  outside?: true;
+  prop_ids?: string[];
 }
 
 /** Results of every request that has a cached judgement, in pair order. */
@@ -744,6 +804,7 @@ export function collectResults(
       missing_sv: hit.coverage.missing_sv,
       reason: hit.coverage.reason,
       template_version: templateVersion,
+      ...(r.pair.outside ? { outside: true as const, prop_ids: r.pair.prop_ids } : {}),
     });
   }
   return { results, missing };
@@ -804,4 +865,12 @@ export function resultsWithFileVersion(
   results: readonly Record<string, unknown>[],
 ): SfsResult[] {
   return results.map((r) => ({ template_version: fileVersion, ...r })) as unknown as SfsResult[];
+}
+
+/** Most of an outside law's SFS text the prompt carries (`--outside-laws`). */
+export const MAX_SFS_TEXT_CHARS = 14000;
+
+/** An outside law's SFS text cut for the prompt, marked when cut. */
+export function trimSfsText(text: string, max = MAX_SFS_TEXT_CHARS): string {
+  return text.length <= max ? text : text.slice(0, max) + '\n[... avkortat ...]';
 }

@@ -601,3 +601,89 @@ describe('apply-links CLI', () => {
     });
   });
 });
+
+// hemsida-nha5: a law judged from the law side (judge-sfs --outside-laws) links its own proposition,
+// and --reopen-expired lets it reopen a promise the term-end sweep set to expired.
+describe('apply-links CLI, outside laws and --reopen-expired', () => {
+  function outsideSetup(label: 'full' | 'none') {
+    const t = setup();
+    const expired = promiseSchema.parse({
+      ...base,
+      verdict: {
+        value: 'expired',
+        assessedBy: 'ai',
+        reasoning: 'Löpte ut.',
+        date: '2026-11-25',
+        history: [{ value: 'unassessed', reasoning: '', date: '2022-10-14' }],
+      },
+    });
+    writeFileSync(t.file, JSON.stringify(expired, null, 2));
+    mkdirSync(join(t.root, 'tools/out/link-runs/empty'), { recursive: true });
+    writeFileSync(join(t.root, 'tools/out/link-runs/empty/results.json'), '[]');
+    writeFileSync(
+      join(t.root, 'tools/out/link-runs/empty/manifest.json'),
+      JSON.stringify({ config: { thresholds: { min_confidence: 'medium' } } }),
+    );
+    const outside = join(t.root, 'outside.json');
+    writeFileSync(
+      outside,
+      JSON.stringify({
+        results: [
+          {
+            ...judgement(label),
+            promise_id: 'tido-x',
+            sfs: '2026:100',
+            outside: true,
+            prop_ids: ['P1'],
+          },
+        ],
+      }),
+    );
+    const run = (...extra: string[]) =>
+      execFileSync(
+        'node',
+        [
+          '--experimental-strip-types',
+          join(import.meta.dirname, 'apply-links.ts'),
+          '--root',
+          t.root,
+          '--run',
+          'empty',
+          '--today',
+          '2026-12-23',
+          '--sfs-store',
+          join(t.root, 'sfs-store.json'),
+          '--sfs-run',
+          outside,
+          '--incremental',
+          ...extra,
+        ],
+        { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+      );
+    const read = () => JSON.parse(readFileSync(t.file, 'utf8')) as typeof base;
+    return { run, read };
+  }
+
+  it('keeps an expired promise without --reopen-expired', () => {
+    const t = outsideSetup('full');
+    t.run();
+    expect(t.read().verdict.value).toBe('expired');
+  });
+
+  it('reopens it when the outside law delivers, linking the proposition and the law', () => {
+    const t = outsideSetup('full');
+    t.run('--reopen-expired');
+    const p = t.read();
+    expect(p.verdict.value).toBe('fulfilled');
+    expect(p.evidence.map((e) => ('dok_id' in e ? e.dok_id : e.kind)).sort()).toEqual([
+      'P1',
+      'sfs-2026-100',
+    ]);
+  });
+
+  it('leaves it expired when the outside law does not deliver', () => {
+    const t = outsideSetup('none');
+    t.run('--reopen-expired');
+    expect(t.read().verdict.value).toBe('expired');
+  });
+});
