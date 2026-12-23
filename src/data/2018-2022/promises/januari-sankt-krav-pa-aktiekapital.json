@@ -67,7 +67,22 @@
       "date": "2019-11-22",
       "url": "https://data.riksdagen.se/dokument/H701CU5.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "no",
+        "C": "yes",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "yes"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "0027a0a4-925a-4e95-9ecc-0d6edfc4a5dd"
+      }
     },
     {
       "kind": "sfs",

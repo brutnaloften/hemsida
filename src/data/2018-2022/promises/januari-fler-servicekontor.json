@@ -51,7 +51,22 @@
       "date": "2019-04-12",
       "url": "https://data.riksdagen.se/dokument/H601KU35.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Samlad struktur för tillhandahållande av lokal statlig service",
+        "votering_id": "f876be16-a525-4d99-be1b-6c827e0fc65b"
+      }
     }
   ]
 }

@@ -57,7 +57,22 @@
       "date": "2022-05-19",
       "url": "https://data.riksdagen.se/dokument/H901NU23.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "no",
+        "L": "yes",
+        "KD": "no",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "d7cdf487-71e9-4cb1-91b8-b459056d50d6"
+      }
     },
     {
       "kind": "sfs",

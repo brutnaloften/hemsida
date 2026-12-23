@@ -59,7 +59,22 @@
       "date": "2022-05-24",
       "url": "https://data.riksdagen.se/dokument/H901MJU27.html",
       "relevance": "contradicts",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "no",
+        "V": "yes",
+        "C": "no",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "no",
+        "SD": "yes"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "f1ade9da-85cd-46aa-a630-15cc251f2025"
+      }
     }
   ]
 }

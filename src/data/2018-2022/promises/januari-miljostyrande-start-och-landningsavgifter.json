@@ -51,7 +51,22 @@
       "date": "2021-05-28",
       "url": "https://data.riksdagen.se/dokument/H801TU14.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "no",
+        "L": "yes",
+        "KD": "no",
+        "MP": "yes",
+        "SD": "abstain"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Miljöstyrande start- och landningsavgifter för flyget",
+        "votering_id": "3d7863e7-a74a-4f52-87c1-6eef0317bf50"
+      }
     }
   ]
 }

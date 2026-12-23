@@ -51,7 +51,22 @@
       "date": "2021-06-11",
       "url": "https://data.riksdagen.se/dokument/H801MJU23.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "793542a9-d8e3-4a96-804b-98b5861da50b"
+      }
     },
     {
       "kind": "bet",
