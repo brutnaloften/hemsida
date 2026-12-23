@@ -7,7 +7,7 @@
  * the candidate file from the pages the input covers are replaced. Makes no network or API calls.
  */
 
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -69,6 +69,9 @@ try {
     values.date!,
     values.term!,
   );
+  // A new term (or source) has no candidates/ directory yet. Created only after the merge
+  // succeeded, so a rejected input leaves nothing behind.
+  mkdirSync(dirname(candidatesPath), { recursive: true });
   writeJson(candidatesPath, merged);
   console.log(
     `${source.id}: wrote ${merged.length} candidates (${rawList.length} added or replaced)`,
