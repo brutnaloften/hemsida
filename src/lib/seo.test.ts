@@ -16,7 +16,13 @@ const site = 'https://example.se';
 describe('titles and descriptions', () => {
   it('adds the site name only to short titles', () => {
     expect(promiseTitle(['M'], 'Sänk skatten', 'fulfilled')).toBe(
-      'M: Sänk skatten – Uppfyllt | Brutna Löften',
+      'Uppfyllt: Sänk skatten (M) | Brutna Löften',
+    );
+    expect(promiseTitle(['M', 'KD', 'L', 'SD'], 'Sänk skatten', 'unassessed')).toBe(
+      'Sänk skatten (M, KD, L, SD) | Brutna Löften',
+    );
+    expect(promiseTitle(['M'], 'CCS: bygg ut', 'in_progress')).toBe(
+      'Pågår – CCS: bygg ut (M) | Brutna Löften',
     );
     expect(promiseTitle(['M'], 'x'.repeat(60), 'fulfilled')).not.toContain('Brutna Löften');
   });
@@ -26,18 +32,31 @@ describe('titles and descriptions', () => {
     expect(truncate('ett två, tre fyra', 11)).toBe('ett två…');
   });
 
-  it('leads with the verdict and marks AI assessments', () => {
-    const d = promiseDescription({
-      parties: ['M', 'KD'],
-      term: '2022-2026',
-      description: 'Mer pengar till vården. '.repeat(20),
-      verdict: 'expired',
-      ai: true,
-    });
-    expect(d).toMatch(
-      /^Löpt ut \(AI-bedömning\)\. Moderaterna och Kristdemokraterna lovade 2022-2026:/,
+  it('leads with the verdict and closes with the AI marker, also when cut', () => {
+    const p = { parties: ['M', 'KD'], term: '2022-2026', verdict: 'expired' as const, ai: true };
+    const long = promiseDescription({ ...p, description: 'Mer pengar till vården. '.repeat(20) });
+    expect(long).toMatch(/^Löpt ut\. M och KD lovade 2022-2026: Mer pengar .*… AI-bedömning\.$/);
+    expect(long.length).toBeLessThanOrEqual(160);
+    expect(promiseDescription({ ...p, description: 'Sänka skatten' })).toBe(
+      'Löpt ut. M och KD lovade 2022-2026: Sänka skatten. AI-bedömning.',
     );
-    expect(d.length).toBeLessThanOrEqual(160);
+    for (let n = 1; n < 200; n++) {
+      const d = promiseDescription({ ...p, description: 'x'.repeat(n) });
+      expect(d.length).toBeLessThanOrEqual(160);
+      expect(d.endsWith(' AI-bedömning.')).toBe(true);
+    }
+  });
+
+  it('adds no AI marker without an AI verdict', () => {
+    expect(
+      promiseDescription({
+        parties: ['S'],
+        term: undefined,
+        description: 'Fler poliser.',
+        verdict: 'unassessed',
+        ai: false,
+      }),
+    ).toBe('Inte bedömt. S lovade: Fler poliser.');
   });
 
   it('counts a party’s verdicts', () => {
