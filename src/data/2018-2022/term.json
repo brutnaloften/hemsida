@@ -12,5 +12,18 @@
   },
   "published": false,
   "agreements": ["januariavtalet"],
-  "role_changes": []
+  "role_changes": [
+    {
+      "date": "2021-07-07",
+      "party": "L",
+      "role": "opposition",
+      "note": "Liberalerna röstade nej när Stefan Löfven åter utsågs till statsminister och meddelade att partiet går i opposition. Centerpartiet lade ned sina röster och släppte fram regeringen, men meddelade att budgetsamarbetet upphör och att partiet går i konstruktiv opposition. Centerpartiet räknas här fortfarande som stödparti."
+    },
+    {
+      "date": "2021-11-30",
+      "party": "MP",
+      "role": "opposition",
+      "note": "Miljöpartiet lämnade regeringen. Magdalena Anderssons regering, med enbart socialdemokratiska statsråd, tillträdde."
+    }
+  ]
 }
