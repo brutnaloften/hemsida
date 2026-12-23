@@ -20,14 +20,20 @@
   "committee": "NU",
   "keywords": ["alunskiffer", "minerallagen", "gruvdrift", "uran"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om skärpta regler för utvinning i alunskiffer, bland annat ett krav på lämplighet för bearbetningskoncession. Riksdagen biföll förslaget i maj 2022, med ikraftträdande den 1 juli 2022. Dokumenten täcker hela löftet.",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om skärpta regler för utvinning i alunskiffer, med ett krav på lämplighet för bearbetningskoncession. Riksdagen biföll förslaget i maj 2022. Ändringen i minerallagen trädde i kraft 1 juli 2022 och täcker en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2022 fram ett förslag om skärpta regler för utvinning i alunskiffer, bland annat ett krav på lämplighet för bearbetningskoncession. Riksdagen biföll förslaget i maj 2022, med ikraftträdande den 1 juli 2022. Dokumenten täcker hela löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -52,6 +58,16 @@
       "url": "https://data.riksdagen.se/dokument/H901NU23.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-728",
+      "designation": "SFS 2022:728",
+      "title": "Lag (2022:728) om ändring i minerallagen (1991:45)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022728.html",
+      "relevance": "partial",
+      "note": "Texten visar inga andra skärpningar av när utvinning ur alunskiffer får ske, till exempel strängare miljöprövning. Större delen av lagen gäller förbudet mot stenkol, olja och gas, som inte är löftets kärna."
     }
   ]
 }

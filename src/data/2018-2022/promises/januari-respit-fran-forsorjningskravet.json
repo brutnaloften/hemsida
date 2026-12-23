@@ -20,14 +20,20 @@
   "committee": "SfU",
   "keywords": ["försörjningskrav", "familjeåterförening", "alternativt skyddsbehövande", "respit"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i maj 2019 fram en proposition om att förlänga lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd, som hör till samma överenskommelse om familjeåterförening. Riksdagen beslutade om förlängningen i juni 2019. Dokumenten täcker bara en del av löftet och beskriver den omgivande reformen.",
+    "reasoning": "Regeringen lade i maj 2019 fram ett förslag om att förlänga den tillfälliga lagen och ge alternativt skyddsbehövande rätt till familjeåterförening. Den som hade fått uppehållstillstånd senast den 19 juli 2019 skulle slippa försörjningskravet om ansökan om familjeåterförening gjordes senast den 19 oktober 2019, alltså tre månader efter att reglerna började gälla. Riksdagen beslutade om förslaget i juni 2019, och lagen trädde i kraft den 20 juli 2019.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i maj 2019 fram en proposition om att förlänga lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd, som hör till samma överenskommelse om familjeåterförening. Riksdagen beslutade om förlängningen i juni 2019. Dokumenten täcker bara en del av löftet och beskriver den omgivande reformen.",
         "date": "2026-12-23"
       }
     ]
@@ -51,6 +57,16 @@
       "date": "2019-06-13",
       "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-481",
+      "designation": "SFS 2019:481",
+      "title": "Lag (2019:481) om dels fortsatt giltighet av lagen (2016:752) om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige, dels ändring i samma lag",
+      "date": "2019-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/2019481.html",
+      "relevance": "full",
       "note": null
     }
   ]

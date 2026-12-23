@@ -20,14 +20,20 @@
   "committee": "SkU",
   "keywords": ["bonus-malus", "klimatbonus", "fordonsskatt", "personbilar"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2020 fram ett förslag om att förstärka och förenkla bonus-malus-systemet genom höjd fordonsskatt på nya bensin- och dieselbilar, och riksdagen biföll det i februari 2021. Regeringen föreslog i februari 2022 ett skärpt system med lägre koldioxidgränser för den högre malusen, och riksdagen fattade beslut om detta i april 2022. Dokumenten täcker delar av löftet.",
+    "reasoning": "Riksdagen beslutade i februari 2021 om högre fordonsskatt för nya bensin- och dieselbilar med utsläpp av koldioxid. Ändringen i vägtrafikskattelagen trädde i kraft 1 april 2021. Efter ett riksdagsbeslut i april 2022 om lägre koldioxidgränser för den högre avgiften trädde en ny ändring i kraft 1 juni 2022. Lagarna täcker en del av löftet: skärpningen av klimatavgiften.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i december 2020 fram ett förslag om att förstärka och förenkla bonus-malus-systemet genom höjd fordonsskatt på nya bensin- och dieselbilar, och riksdagen biföll det i februari 2021. Regeringen föreslog i februari 2022 ett skärpt system med lägre koldioxidgränser för den högre malusen, och riksdagen fattade beslut om detta i april 2022. Dokumenten täcker delar av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -54,6 +60,16 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-164",
+      "designation": "SFS 2021:164",
+      "title": "Lag (2021:164) om ändring i vägtrafikskattelagen (2006:227)",
+      "date": "2021-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021164.html",
+      "relevance": "partial",
+      "note": "Bonusdelen (klimatbonus vid inköp) och en synlig förenkling av systemet framgår inte av denna lag; den ändrar bara skattebeloppen i 2 kap. 9 a §."
+    },
+    {
       "kind": "prop",
       "dok_id": "H90391",
       "designation": "Prop. 2021/22:91",
@@ -72,6 +88,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SkU20.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-349",
+      "designation": "SFS 2022:349",
+      "title": "Lag (2022:349) om ändring i vägtrafikskattelagen (2006:227)",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022349.html",
+      "relevance": "partial",
+      "note": "Ingen förstärkning av klimatbonusen och ingen förenkling av systemet ingår i lagen."
     }
   ]
 }

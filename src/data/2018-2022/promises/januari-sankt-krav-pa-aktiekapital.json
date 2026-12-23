@@ -20,14 +20,20 @@
   "committee": "CU",
   "keywords": ["aktiekapital", "aktiebolag", "aktiebolagslagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen presenterade i maj 2019 en promemoria om att sänka minimikapitalet för privata aktiebolag från 50 000 till 25 000 kronor, med start 1 januari 2020. I oktober 2019 lade regeringen fram en proposition med samma förslag. Riksdagen biföll förslaget i november 2019. Dokumenten täcker hela löftet.",
+    "reasoning": "Regeringen lade i maj 2019 fram en promemoria och i oktober 2019 en proposition om att sänka kapitalkravet för privata aktiebolag från 50 000 till 25 000 kronor. Riksdagen biföll förslaget i november 2019. Lagen som genomför löftet trädde i kraft den 1 januari 2020 och sänker kravet på aktiekapital i privata aktiebolag till 25 000 kronor.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen presenterade i maj 2019 en promemoria om att sänka minimikapitalet för privata aktiebolag från 50 000 till 25 000 kronor, med start 1 januari 2020. I oktober 2019 lade regeringen fram en proposition med samma förslag. Riksdagen biföll förslaget i november 2019. Dokumenten täcker hela löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -60,6 +66,16 @@
       "title": "Lägre kapitalkrav för privata aktiebolag",
       "date": "2019-11-22",
       "url": "https://data.riksdagen.se/dokument/H701CU5.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1264",
+      "designation": "SFS 2019:1264",
+      "title": "Lag (2019:1264) om ändring i aktiebolagslagen (2005:551)",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191264.html",
       "relevance": "full",
       "note": null
     }

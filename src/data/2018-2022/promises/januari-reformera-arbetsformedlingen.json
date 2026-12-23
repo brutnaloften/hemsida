@@ -20,14 +20,20 @@
   "committee": "AU",
   "keywords": ["Arbetsförmedlingen", "LOV", "fristående aktörer", "matchning", "reformering"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2022 fram ett förslag med lagändringar om informationsutbyte med utförare, sekretess och ett förtydligat tillämpningsområde för LOV. Riksdagen beslutade i juni 2022 om förslaget. Dokumenten täcker bara en del av löftet om att reformera Arbetsförmedlingen.",
+    "reasoning": "Regeringen föreslog i april 2022 lagändringar om informationsutbyte med externa aktörer och om valfrihetssystemets omfattning, och riksdagen beslutade om dem i juni 2022. Två lagändringar, en i lagen om den arbetsmarknadspolitiska verksamheten och en i lagen om valfrihet hos Arbetsförmedlingen, trädde i kraft den 1 december 2022. De täcker bara en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2022 fram ett förslag med lagändringar om informationsutbyte med utförare, sekretess och ett förtydligat tillämpningsområde för LOV. Riksdagen beslutade i juni 2022 om förslaget. Dokumenten täcker bara en del av löftet om att reformera Arbetsförmedlingen.",
         "date": "2026-12-23"
       }
     ]
@@ -52,6 +58,26 @@
       "url": "https://data.riksdagen.se/dokument/H901AU15.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1239",
+      "designation": "SFS 2022:1239",
+      "title": "Lag (2022:1239) om ändring i lagen (2000:625) om den arbetsmarknadspolitiska verksamheten",
+      "date": "2022-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221239.html",
+      "relevance": "partial",
+      "note": "Själva omläggningen: ett nytt LOV-baserat system med resultatbaserad ersättning, certifiering och rangordning av aktörer, avveckling av ineffektiva arbetsmarknadsutbildningar och omdaning av myndighetens roll."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1243",
+      "designation": "SFS 2022:1243",
+      "title": "Lag (2022:1243) om ändring i lagen (2010:536) om valfrihet hos Arbetsförmedlingen",
+      "date": "2022-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221243.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte själva omstruktureringen av Arbetsförmedlingen, något system där fristående aktörer matchar och rustar med resultatbaserad ersättning, kontroll, rangordning och certifiering av aktörer eller avveckling av ineffektiva utbildningar."
     }
   ]
 }

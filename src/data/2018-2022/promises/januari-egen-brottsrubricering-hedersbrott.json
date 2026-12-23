@@ -20,14 +20,20 @@
   "committee": "JuU",
   "keywords": ["hedersbrott", "hedersförtryck", "brottsrubricering", "brottsbalken"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i oktober 2020 ett särskilt hedersbrott i brottsbalken. Regeringen lade i mars 2022 fram ett förslag om ett nytt brott, hedersförtryck, med egen straffskala på 1–6 år. Riksdagen biföll förslaget i april 2022. Dokumenten täcker hela löftet.",
+    "reasoning": "Regeringen föreslog i mars 2022 ett nytt brott i brottsbalken, hedersförtryck. Det har en egen straffskala på 1–6 år för upprepade brott med hedersmotiv. Riksdagen biföll förslaget i april 2022, och lagändringen trädde i kraft den 1 juni 2022. Lagen ger en egen brottsrubricering för hedersrelaterad brottslighet, men den täcker bara en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i oktober 2020 ett särskilt hedersbrott i brottsbalken. Regeringen lade i mars 2022 fram ett förslag om ett nytt brott, hedersförtryck, med egen straffskala på 1–6 år. Riksdagen biföll förslaget i april 2022. Dokumenten täcker hela löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -62,6 +68,16 @@
       "url": "https://data.riksdagen.se/dokument/H901JuU17.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-310",
+      "designation": "SFS 2022:310",
+      "title": "Lag (2022:310) om ändring i brottsbalken",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022310.html",
+      "relevance": "partial",
+      "note": "Brott med hedersmotiv i allmänhet blir inte en egen brottsrubricering. Det nya brottet kräver upprepade gärningar som utgör en upprepad kränkning av personens integritet och som är ägnade att allvarligt skada självkänslan."
     }
   ]
 }

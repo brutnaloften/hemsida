@@ -20,14 +20,20 @@
   "committee": "NU",
   "keywords": ["prospektering", "fossila bränslen", "minerallagen", "olja", "fossilgas"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "I juni 2021 kom en departementspromemoria med förslag om förbud mot prospektering och nyexploatering av kol, olja och fossilgas. I mars 2022 lade regeringen fram en proposition om förbud mot utvinning av kol, olja och naturgas, på motsvarande sätt som för uran. Riksdagen biföll förslaget i maj 2022, med start 1 juli 2022. Beslutet täcker en del av löftet.",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om förbud mot utvinning av kol, olja och naturgas, på motsvarande sätt som för uran, och riksdagen beslutade om förbudet i maj 2022. Ändringen i miljöbalken gör att tillstånd till sådan utvinning inte längre får ges, och ändringen i minerallagen gör att ämnena inte längre kan få undersökningstillstånd eller bearbetningskoncession. Båda lagarna trädde i kraft den 1 juli 2022 och genomför tillsammans löftet.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "I juni 2021 kom en departementspromemoria med förslag om förbud mot prospektering och nyexploatering av kol, olja och fossilgas. I mars 2022 lade regeringen fram en proposition om förbud mot utvinning av kol, olja och naturgas, på motsvarande sätt som för uran. Riksdagen biföll förslaget i maj 2022, med start 1 juli 2022. Beslutet täcker en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -62,6 +68,26 @@
       "url": "https://data.riksdagen.se/dokument/H901NU23.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-727",
+      "designation": "SFS 2022:727",
+      "title": "Lag (2022:727) om ändring i miljöbalken",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022727.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-728",
+      "designation": "SFS 2022:728",
+      "title": "Lag (2022:728) om ändring i minerallagen (1991:45)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022728.html",
+      "relevance": "partial",
+      "note": "Själva förbudet mot tillstånd till utvinning (gruvdrift och utvinningsverksamhet) av kol, olja och naturgas finns i miljöbalken, inte i den här lagen. Ett generellt förbud mot prospektering utanför minerallagens system framgår inte heller."
     }
   ]
 }

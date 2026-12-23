@@ -20,14 +20,20 @@
   "committee": "SoU",
   "keywords": ["utreseförbud", "tvångsäktenskap", "barnäktenskap", "könsstympning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om utreseförbud, som ska göra det möjligt att ingripa när det finns risk att någon under 18 år förs utomlands för att giftas bort eller könsstympas. Riksdagen biföll förslaget i ett beslut i maj 2020. Dokumenten täcker hela löftet.",
+    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om utreseförbud för barn som riskerar att föras utomlands för att giftas bort eller könsstympas. Riksdagen biföll förslaget i maj 2020. Ändringar i brottsbalken, passlagen och lagen om vård av unga trädde i kraft 1 juli 2020 och täcker en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2020 fram ett förslag om utreseförbud, som ska göra det möjligt att ingripa när det finns risk att någon under 18 år förs utomlands för att giftas bort eller könsstympas. Riksdagen biföll förslaget i ett beslut i maj 2020. Dokumenten täcker hela löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -52,6 +58,36 @@
       "url": "https://data.riksdagen.se/dokument/H701JuU23.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-349",
+      "designation": "SFS 2020:349",
+      "title": "Lag (2020:349) om ändring i brottsbalken",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020349.html",
+      "relevance": "partial",
+      "note": "Utreseförbudet (hinder för pass och återkallelse av pass) ligger i andra lagar i propositionen. Texten visar inte att könsstympning omfattas av ändringarna i brottsbalken eller att några förebyggande ingripandebefogenheter vid misstanke har införts."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-351",
+      "designation": "SFS 2020:351",
+      "title": "Lag (2020:351) om ändring i passlagen (1978:302)",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020351.html",
+      "relevance": "partial",
+      "note": "Själva utreseförbudet, straffbestämmelsen för att föra ut barn i strid med förbudet och återkallelse av pass finns i andra lagar eller andra paragrafer i propositionen. Passlagen täcker bara passhindret."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-352",
+      "designation": "SFS 2020:352",
+      "title": "Lag (2020:352) om ändring i lagen (1990:52) med särskilda bestämmelser om vård av unga",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020352.html",
+      "relevance": "partial",
+      "note": "Lagen omfattar bara personer under 18 år, och löftets bredare möjligheter att ingripa mot vuxna som förs ut ur landet eller andra ingripanden än utreseförbud framgår inte. Passhindret och straffbestämmelsen för utresa i strid med förbudet finns i andra lagar."
     }
   ]
 }

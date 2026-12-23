@@ -20,14 +20,20 @@
   "committee": "SoU",
   "keywords": ["fast omsorgskontakt", "hemtjänst", "äldreomsorg", "socialtjänstlagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen tillsatte en utredning i augusti 2019, och den föreslog i november 2020 att alla som beviljats hemtjänst ska erbjudas en fast omsorgskontakt. Regeringen lade fram ett lagförslag om det i februari 2022, och riksdagen biföll det i april 2022. En utredning i juni 2022 föreslår dessutom en äldreomsorgslag med fast omsorgskontakt, även i särskilt boende. Den täcker en del av löftet.",
+    "reasoning": "Regeringen tillsatte en utredning i augusti 2019, som lade fram sitt förslag i november 2020. Regeringen föreslog en lagändring i februari 2022 och riksdagen biföll förslaget i april 2022. Lagen som genomför löftet trädde i kraft den 1 juli 2022 och ger den som får hemtjänst rätt att erbjudas en fast omsorgskontakt.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen tillsatte en utredning i augusti 2019, och den föreslog i november 2020 att alla som beviljats hemtjänst ska erbjudas en fast omsorgskontakt. Regeringen lade fram ett lagförslag om det i februari 2022, och riksdagen biföll det i april 2022. En utredning i juni 2022 föreslår dessutom en äldreomsorgslag med fast omsorgskontakt, även i särskilt boende. Den täcker en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -74,13 +80,13 @@
       "note": null
     },
     {
-      "kind": "sou",
-      "dok_id": "HAB341",
-      "designation": "SOU 2022:41",
-      "title": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer",
-      "date": "2022-06-28",
-      "url": "https://data.riksdagen.se/dokument/HAB341.html",
-      "relevance": "partial",
+      "kind": "sfs",
+      "dok_id": "sfs-2022-388",
+      "designation": "SFS 2022:388",
+      "title": "Lag (2022:388) om ändring i socialtjänstlagen (2001:453)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022388.html",
+      "relevance": "full",
       "note": null
     }
   ]

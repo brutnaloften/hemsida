@@ -20,14 +20,20 @@
   "committee": "CU",
   "keywords": ["klimatdeklaration", "byggnader", "livscykelperspektiv", "Boverket"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen presenterade i december 2019 en klimatpolitisk handlingsplan. I mars 2021 föreslog den en lag om klimatdeklaration för byggnader, och riksdagen biföll förslaget i juni 2021. I november 2021 beslutade riksdagen om medel till Boverket för kravet från 1 januari 2022 och för en översyn av gränsvärden. Dokumenten täcker en del av löftet: kravet på klimatdeklarationer.",
+    "reasoning": "Regeringen föreslog i mars 2021 en lag om klimatdeklaration för nya byggnader, och riksdagen beslutade om den i juni 2021. Lagen och en ändring i plan- och bygglagen, som knyter slutbesked till att en deklaration lämnas, trädde i kraft 1 januari 2022. De täcker en del av löftet: kravet på klimatdeklarationer.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen presenterade i december 2019 en klimatpolitisk handlingsplan. I mars 2021 föreslog den en lag om klimatdeklaration för byggnader, och riksdagen biföll förslaget i juni 2021. I november 2021 beslutade riksdagen om medel till Boverket för kravet från 1 januari 2022 och för en översyn av gränsvärden. Dokumenten täcker en del av löftet: kravet på klimatdeklarationer.",
         "date": "2026-12-23"
       }
     ]
@@ -40,26 +46,6 @@
       "title": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
       "date": "2019-11-29",
       "url": "https://data.riksdagen.se/dokument/H701CU1.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "prop",
-      "dok_id": "H70365",
-      "designation": "Prop. 2019/20:65",
-      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
-      "date": "2019-12-18",
-      "url": "https://data.riksdagen.se/dokument/H70365.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "bet",
-      "dok_id": "H701MJU16",
-      "designation": "Bet. 2019/20:MJU16",
-      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
-      "date": "2020-06-03",
-      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
       "relevance": "partial",
       "note": null
     },
@@ -92,6 +78,26 @@
       "url": "https://data.riksdagen.se/dokument/H901CU1.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-787",
+      "designation": "SFS 2021:787",
+      "title": "Lag (2021:787) om klimatdeklaration för byggnader",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021787.html",
+      "relevance": "partial",
+      "note": "Minimikrav (gränsvärden) för byggande ur ett livscykelperspektiv ingår inte, och kravet har flera undantag, till exempel byggnader på högst 100 kvm, industribyggnader och privatpersoners egna hus."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-788",
+      "designation": "SFS 2021:788",
+      "title": "Lag (2021:788) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021788.html",
+      "relevance": "partial",
+      "note": "Själva skyldigheten att upprätta klimatdeklarationer finns i en annan lag (lagen om klimatdeklaration för byggnader). Minimikrav/gränsvärden för byggande ur ett livscykelperspektiv ingår inte i den här lagändringen."
     }
   ]
 }

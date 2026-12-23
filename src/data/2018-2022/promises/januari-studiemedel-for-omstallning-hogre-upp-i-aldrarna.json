@@ -20,14 +20,20 @@
   "committee": "UbU",
   "keywords": ["studiemedel", "omställning", "åldersgräns", "CSN"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om högre åldersgränser i studiemedelssystemet, bland annat från 56 till 60 år. Riksdagen beslutade om detta i maj 2021. Regeringen föreslog i mars 2022 ett omställningsstudiestöd för vuxna, och riksdagen biföll det i juni 2022. Dokumenten täcker löftet genom ett nytt stöd vid sidan av vanliga studiemedel.",
+    "reasoning": "Riksdagen beslutade i maj 2021 att höja åldersgränsen för studiemedel från 56 till 60 år och flytta gränserna för återbetalning. Ändringarna i studiestödslagen och lagen om studiestartsstöd trädde i kraft den 1 oktober 2021. I juni 2022 beslutade riksdagen om ett nytt omställningsstudiestöd för yrkesverksamma vuxna, som trädde i kraft den 30 juni 2022, och en höjning av dess åldersgränser trädde i kraft den 1 oktober 2025. Lagarna täcker en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2021 fram ett förslag om högre åldersgränser i studiemedelssystemet, bland annat från 56 till 60 år. Riksdagen beslutade om detta i maj 2021. Regeringen föreslog i mars 2022 ett omställningsstudiestöd för vuxna, och riksdagen biföll det i juni 2022. Dokumenten täcker löftet genom ett nytt stöd vid sidan av vanliga studiemedel.",
         "date": "2026-12-23"
       }
     ]
@@ -64,6 +70,26 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-475",
+      "designation": "SFS 2021:475",
+      "title": "Lag (2021:475) om ändring i studiestödslagen (1999:1395)",
+      "date": "2021-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021475.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga andra generösare villkor i studiemedelssystemet, till exempel högre bidrag eller lån eller särskilda villkor för omskolning. Åtgärden är begränsad till höjda åldersgränser."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-476",
+      "designation": "SFS 2021:476",
+      "title": "Lag (2021:476) om ändring i lagen (2017:527) om studiestartsstöd",
+      "date": "2021-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021476.html",
+      "relevance": "partial",
+      "note": "Lagen ändrar inte själva studiemedlet (högre åldersgräns, lånetrappan, återbetalning), som ligger i studiestödslagen, och innehåller inga andra generösare villkor."
+    },
+    {
       "kind": "prop",
       "dok_id": "H903176",
       "designation": "Prop. 2021/22:176",
@@ -82,6 +108,26 @@
       "url": "https://data.riksdagen.se/dokument/H901AU12.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-856",
+      "designation": "SFS 2022:856",
+      "title": "Lag (2022:856) om omställningsstudiestöd",
+      "date": "2022-06-30",
+      "url": "https://svenskforfattningssamling.se/doc/2022856.html",
+      "relevance": "partial",
+      "note": "Lagen gör inte villkoren i själva studiemedelssystemet (studiestödslagen) mer generösa för äldre; stödet är ett separat system, med förvärvsarbetskrav, bidrag i mån av medel och inriktning på arbetsmarknadens behov."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-864",
+      "designation": "SFS 2022:864",
+      "title": "Lag (2022:864) om ändring i lagen (2022:856) om omställningsstudiestöd",
+      "date": "2025-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022864.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inte själva stödsystemet eller några generösare villkor i det reguljära studiemedelssystemet. Den justerar bara åldersgränser i omställningsstudiestödet."
     }
   ]
 }
