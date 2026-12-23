@@ -359,6 +359,35 @@
   {
     "section": "Feminism och mänskliga rättigheter",
     "promise": {
+      "id": "val2018-mp-samernas-sjalvbestammande",
+      "term": "2018-2022",
+      "title": "Stärka samernas självbestämmande och inflytande",
+      "description": "MP vill stärka urfolket samernas självbestämmande och inflytande.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 6,
+        "quote": "stärka urfolket samernas självbestämmande och inflytande"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "vague",
+      "area": "Rättsstat och demokrati",
+      "committee": "KU",
+      "keywords": ["samer", "självbestämmande", "Sametinget", "konsultationsordning"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Feminism och mänskliga rättigheter",
+    "promise": {
       "id": "val2018-mp-upprattelse-samer-historiska-overgrepp",
       "term": "2018-2022",
       "title": "Ge samerna upprättelse för historiska övergrepp",
@@ -417,14 +446,14 @@
   {
     "section": "En öppen och fredlig värld",
     "promise": {
-      "id": "val2018-mp-karnvapen-och-autonoma-vapen",
+      "id": "val2018-mp-avveckla-alla-karnvapen",
       "term": "2018-2022",
-      "title": "Verka för global nedrustning och förbud mot autonoma vapensystem",
-      "description": "MP vill driva fredsfrämjande samarbeten och verka för global nedrustning, avveckling av alla kärnvapen och ett totalförbud mot användningen av autonoma vapensystem.",
+      "title": "Verka för global nedrustning och avveckling av alla kärnvapen",
+      "description": "MP vill driva fredsfrämjande samarbeten och verka för global nedrustning och avveckling av alla kärnvapen.",
       "source": {
         "id": "valmanifest-2018-mp",
         "page": 7,
-        "quote": "verka för global nedrustning, avveckling av alla kärnvapen och ett totalförbud mot användningen av autonoma vapensystem"
+        "quote": "verka för global nedrustning, avveckling av alla kärnvapen"
       },
       "parties": ["MP"],
       "roles": {
@@ -433,7 +462,36 @@
       "type": "other_action",
       "area": "Utrikes, bistånd och EU",
       "committee": "UU",
-      "keywords": ["nedrustning", "kärnvapen", "autonoma vapensystem", "kärnvapenkonventionen"],
+      "keywords": ["nedrustning", "kärnvapen", "kärnvapenkonventionen", "TPNW"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "En öppen och fredlig värld",
+    "promise": {
+      "id": "val2018-mp-forbud-mot-autonoma-vapensystem",
+      "term": "2018-2022",
+      "title": "Verka för ett totalförbud mot autonoma vapensystem",
+      "description": "MP vill verka för ett totalförbud mot användningen av autonoma vapensystem.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 7,
+        "quote": "ett totalförbud mot användningen av autonoma vapensystem"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "other_action",
+      "area": "Utrikes, bistånd och EU",
+      "committee": "UU",
+      "keywords": ["autonoma vapensystem", "mördarrobotar", "nedrustning", "FN"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -656,7 +714,7 @@
       "source": {
         "id": "valmanifest-2018-mp",
         "page": 8,
-        "quote": "hållande av burhöns"
+        "quote": "Vi säger nej till pälsfarmning och hållande av burhöns"
       },
       "parties": ["MP"],
       "roles": {
@@ -707,6 +765,35 @@
   {
     "section": "Världens djur och natur",
     "promise": {
+      "id": "val2018-mp-forbjud-subventioner-overfiske",
+      "term": "2018-2022",
+      "title": "Förbjuda subventioner som leder till överfiske",
+      "description": "MP vill förbjuda subventioner som leder till överfiske.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 8,
+        "quote": "förbjuda subventioner som leder till överfiske"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "other_action",
+      "area": "Jordbruk, skog och djur",
+      "committee": "MJU",
+      "keywords": ["fiskesubventioner", "överfiske", "WTO", "EU:s fiskepolitik"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Världens djur och natur",
+    "promise": {
       "id": "val2018-mp-forbud-mot-glyfosat",
       "term": "2018-2022",
       "title": "Verka för förbud mot glyfosat",
@@ -736,35 +823,6 @@
   {
     "section": "Världens djur och natur",
     "promise": {
-      "id": "val2018-mp-hallbart-fiske-subventioner",
-      "term": "2018-2022",
-      "title": "Stoppa illegalt fiske och förbjuda subventioner som leder till överfiske",
-      "description": "MP vill ställa om till ett hållbart fiske inom EU och globalt, stärka kontrollen mot illegalt fiske och förbjuda subventioner som leder till överfiske.",
-      "source": {
-        "id": "valmanifest-2018-mp",
-        "page": 8,
-        "quote": "Vi vill stärka kontrollen för att stoppa illegalt fiske och förbjuda subventioner som leder till överfiske."
-      },
-      "parties": ["MP"],
-      "roles": {
-        "MP": "government"
-      },
-      "type": "other_action",
-      "area": "Jordbruk, skog och djur",
-      "committee": "MJU",
-      "keywords": ["hållbart fiske", "illegalt fiske", "fiskesubventioner", "överfiske"],
-      "verdict": {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-12-23",
-        "history": []
-      },
-      "evidence": []
-    }
-  },
-  {
-    "section": "Världens djur och natur",
-    "promise": {
       "id": "val2018-mp-skydda-europas-gammelskogar",
       "term": "2018-2022",
       "title": "Skydda de sista resterna av Europas gammelskogar",
@@ -782,6 +840,35 @@
       "area": "Utrikes, bistånd och EU",
       "committee": "MJU",
       "keywords": ["gammelskog", "urskog", "EU", "biologisk mångfald"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Världens djur och natur",
+    "promise": {
+      "id": "val2018-mp-starkt-kontroll-illegalt-fiske",
+      "term": "2018-2022",
+      "title": "Stärka kontrollen för att stoppa illegalt fiske",
+      "description": "MP vill ställa om till ett hållbart fiske inom EU och globalt och stärka kontrollen för att stoppa illegalt fiske.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 8,
+        "quote": "Vi vill stärka kontrollen för att stoppa illegalt fiske"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "other_action",
+      "area": "Jordbruk, skog och djur",
+      "committee": "MJU",
+      "keywords": ["illegalt fiske", "fiskekontroll", "hållbart fiske", "EU:s fiskepolitik"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -1065,35 +1152,6 @@
   {
     "section": "Ett medmänskligt och välkomnande land",
     "promise": {
-      "id": "val2018-mp-eget-boende-och-trangboddhet",
-      "term": "2018-2022",
-      "title": "Värna eget boende för asylsökande och motverka trångboddhet",
-      "description": "MP vill förbättra boendesituationen för asylsökande och värna rätten till eget boende, samtidigt som incitament införs för att motverka extrem trångboddhet i utsatta områden.",
-      "source": {
-        "id": "valmanifest-2018-mp",
-        "page": 11,
-        "quote": "värna rätten till eget boende samtidigt som vi vill införa incitament för att motverka extrem trångboddhet i utsatta områden"
-      },
-      "parties": ["MP"],
-      "roles": {
-        "MP": "government"
-      },
-      "type": "legislative",
-      "area": "Migration och integration",
-      "committee": "SfU",
-      "keywords": ["eget boende", "EBO", "asylsökande", "trångboddhet"],
-      "verdict": {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-12-23",
-        "history": []
-      },
-      "evidence": []
-    }
-  },
-  {
-    "section": "Ett medmänskligt och välkomnande land",
-    "promise": {
       "id": "val2018-mp-ensamkommande-ungdomar",
       "term": "2018-2022",
       "title": "Förbättra situationen för ensamkommande ungdomar",
@@ -1111,6 +1169,35 @@
       "area": "Migration och integration",
       "committee": "SfU",
       "keywords": ["ensamkommande", "väntetider", "åldersbedömning", "psykisk ohälsa"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Ett medmänskligt och välkomnande land",
+    "promise": {
+      "id": "val2018-mp-incitament-mot-trangboddhet",
+      "term": "2018-2022",
+      "title": "Incitament mot extrem trångboddhet i utsatta områden",
+      "description": "MP vill införa incitament för att motverka extrem trångboddhet i utsatta områden.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 11,
+        "quote": "införa incitament för att motverka extrem trångboddhet i utsatta områden"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "legislative",
+      "area": "Migration och integration",
+      "committee": "SfU",
+      "keywords": ["trångboddhet", "utsatta områden", "EBO", "asylsökande"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -1247,6 +1334,35 @@
     }
   },
   {
+    "section": "Ett medmänskligt och välkomnande land",
+    "promise": {
+      "id": "val2018-mp-varna-ratten-till-eget-boende",
+      "term": "2018-2022",
+      "title": "Värna asylsökandes rätt till eget boende",
+      "description": "MP vill förbättra boendesituationen för asylsökande och värna rätten till eget boende.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 11,
+        "quote": "värna rätten till eget boende"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "legislative",
+      "area": "Migration och integration",
+      "committee": "SfU",
+      "keywords": ["eget boende", "EBO", "asylsökande", "lagen om mottagande av asylsökande"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
     "section": "Levande landsbygd och städer",
     "promise": {
       "id": "val2018-mp-barnvanlig-samhallsplanering",
@@ -1338,12 +1454,12 @@
     "promise": {
       "id": "val2018-mp-hojt-grundavdrag-glesbygd",
       "term": "2018-2022",
-      "title": "Höjt grundavdrag och sänkta arbetsgivaravgifter i utsatta glesbygdskommuner",
-      "description": "MP vill höja grundavdraget och sänka arbetsgivaravgifterna i ekonomiskt utsatta glesbygdskommuner.",
+      "title": "Höjt grundavdrag i ekonomiskt utsatta glesbygdskommuner",
+      "description": "MP vill höja grundavdraget i ekonomiskt utsatta glesbygdskommuner.",
       "source": {
         "id": "valmanifest-2018-mp",
         "page": 12,
-        "quote": "höja grundavdraget och sänka arbetsgivaravgifterna i ekonomiskt utsatta glesbygdskommuner"
+        "quote": "höja grundavdraget"
       },
       "parties": ["MP"],
       "roles": {
@@ -1352,7 +1468,36 @@
       "type": "legislative",
       "area": "Landsbygd och regional utveckling",
       "committee": "SkU",
-      "keywords": ["grundavdrag", "arbetsgivaravgifter", "glesbygd", "regional nedsättning"],
+      "keywords": ["grundavdrag", "glesbygd", "inkomstskatt", "regional skattelättnad"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Levande landsbygd och städer",
+    "promise": {
+      "id": "val2018-mp-sankta-arbetsgivaravgifter-glesbygd",
+      "term": "2018-2022",
+      "title": "Sänkta arbetsgivaravgifter i ekonomiskt utsatta glesbygdskommuner",
+      "description": "MP vill sänka arbetsgivaravgifterna i ekonomiskt utsatta glesbygdskommuner.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 12,
+        "quote": "sänka arbetsgivaravgifterna i ekonomiskt utsatta glesbygdskommuner"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "legislative",
+      "area": "Landsbygd och regional utveckling",
+      "committee": "SkU",
+      "keywords": ["arbetsgivaravgifter", "glesbygd", "regional nedsättning", "stödområde"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -1454,21 +1599,21 @@
     "promise": {
       "id": "val2018-mp-halften-av-husen-i-tra-2025",
       "term": "2018-2022",
-      "title": "Minimikrav på klimatpåverkan och hälften av alla hus i trä senast 2025",
-      "description": "MP vill bygga klimatsmart genom minimikrav utifrån ett livscykelperspektiv och har som mål att minst hälften av alla hus byggs med trästomme senast 2025.",
+      "title": "Minst hälften av alla hus ska byggas med trästomme senast 2025",
+      "description": "MP har som mål att minst hälften av alla hus byggs med trästomme senast 2025.",
       "source": {
         "id": "valmanifest-2018-mp",
         "page": 13,
-        "quote": "bygga klimatsmart genom att ställa minimikrav utifrån livscykelperspektiv och ha som mål att minst hälften av alla hus byggs med trästomme senast 2025"
+        "quote": "minst hälften av alla hus byggs med trästomme senast 2025"
       },
       "parties": ["MP"],
       "roles": {
         "MP": "government"
       },
-      "type": "legislative",
+      "type": "outcome",
       "area": "Bostäder och samhällsbyggnad",
       "committee": "CU",
-      "keywords": ["klimatdeklaration", "trästomme", "träbyggande", "livscykelperspektiv"],
+      "keywords": ["trästomme", "träbyggande", "träbyggnadsstrategi", "2025"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -1537,6 +1682,40 @@
     }
   },
   {
+    "section": "Levande landsbygd och städer",
+    "promise": {
+      "id": "val2018-mp-klimatkrav-byggnader-livscykel",
+      "term": "2018-2022",
+      "title": "Minimikrav på byggnaders klimatpåverkan utifrån livscykelperspektiv",
+      "description": "MP vill bygga klimatsmart genom att ställa minimikrav utifrån ett livscykelperspektiv.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 13,
+        "quote": "bygga klimatsmart genom att ställa minimikrav utifrån livscykelperspektiv"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "legislative",
+      "area": "Bostäder och samhällsbyggnad",
+      "committee": "CU",
+      "keywords": [
+        "klimatdeklaration",
+        "livscykelperspektiv",
+        "byggnaders klimatpåverkan",
+        "gränsvärden"
+      ],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
     "section": "Ett samhälle som håller ihop",
     "promise": {
       "id": "val2018-mp-blandade-bostadsomraden",
@@ -1568,14 +1747,43 @@
   {
     "section": "Ett samhälle som håller ihop",
     "promise": {
-      "id": "val2018-mp-falt-och-avhopparverksamhet",
+      "id": "val2018-mp-fler-faltarbetare-socialtjansten",
       "term": "2018-2022",
-      "title": "Fler fältarbetare, avhopparverksamhet och områdespoliser",
-      "description": "MP vill hindra att unga rekryteras till kriminalitet med fler fältarbetare från socialtjänsten i utsatta områden, en stärkt avhopparverksamhet och fler områdespoliser.",
+      "title": "Fler fältarbetare från socialtjänsten i utsatta områden",
+      "description": "MP vill hindra att unga rekryteras till kriminalitet med fler fältarbetare från socialtjänsten i utsatta områden.",
       "source": {
         "id": "valmanifest-2018-mp",
         "page": 14,
-        "quote": "fler fältarbetare från socialtjänsten i utsatta områden, en stärkt avhopparverksamhet, fler områdespoliser"
+        "quote": "fler fältarbetare från socialtjänsten i utsatta områden"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "budget",
+      "area": "Omsorg och socialtjänst",
+      "committee": "SoU",
+      "keywords": ["fältarbetare", "socialtjänsten", "utsatta områden", "förebyggande"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Ett samhälle som håller ihop",
+    "promise": {
+      "id": "val2018-mp-fler-omradespoliser",
+      "term": "2018-2022",
+      "title": "Fler områdespoliser med relation till sitt område",
+      "description": "MP vill ha fler områdespoliser med relation till sitt område.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 14,
+        "quote": "fler områdespoliser med relation till sitt område"
       },
       "parties": ["MP"],
       "roles": {
@@ -1584,7 +1792,7 @@
       "type": "budget",
       "area": "Kriminalpolitik",
       "committee": "JuU",
-      "keywords": ["fältarbetare", "avhopparverksamhet", "områdespoliser", "utsatta områden"],
+      "keywords": ["områdespoliser", "polisen", "lokal polisnärvaro", "utsatta områden"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -1643,6 +1851,35 @@
       "area": "Kriminalpolitik",
       "committee": "JuU",
       "keywords": ["rekrytering av unga", "straffskärpning", "kriminella nätverk", "brottsbalken"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Ett samhälle som håller ihop",
+    "promise": {
+      "id": "val2018-mp-starkt-avhopparverksamhet",
+      "term": "2018-2022",
+      "title": "En stärkt avhopparverksamhet",
+      "description": "MP vill stärka avhopparverksamheten för den som vill lämna kriminella miljöer.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 14,
+        "quote": "en stärkt avhopparverksamhet"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "budget",
+      "area": "Kriminalpolitik",
+      "committee": "JuU",
+      "keywords": ["avhopparverksamhet", "kriminella nätverk", "avhoppare", "gängkriminalitet"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -2194,7 +2431,7 @@
       "source": {
         "id": "valmanifest-2018-mp",
         "page": 17,
-        "quote": "Undervisningen ska varken vara könsstereotyp eller heteronormativ."
+        "quote": "att alla elever ska få en likvärdig sex- och samlevnadsundervisning där samtycke står i fokus"
       },
       "parties": ["MP"],
       "roles": {
@@ -2204,6 +2441,35 @@
       "area": "Skola och utbildning",
       "committee": "UbU",
       "keywords": ["sex- och samlevnad", "samtycke", "läroplan", "undervisning"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "En skola där alla får växa",
+    "promise": {
+      "id": "val2018-mp-inga-betyg-i-lagre-aldrar",
+      "term": "2018-2022",
+      "title": "Inga betyg i lägre åldrar",
+      "description": "MP motsätter sig betyg i lägre åldrar.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 18,
+        "quote": "Vi motsätter oss betyg i lägre åldrar."
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "legislative",
+      "area": "Skola och utbildning",
+      "committee": "UbU",
+      "keywords": ["betyg", "tidigare betyg", "årskurs 4", "skollagen"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -3140,14 +3406,14 @@
   {
     "section": "Hållbar konsumtion och cirkulär ekonomi",
     "promise": {
-      "id": "val2018-mp-hoja-mineralavgiften",
+      "id": "val2018-mp-gruvor-betalar-aterstallning",
       "term": "2018-2022",
-      "title": "Höja mineralavgiften och säkra att gruvnäringen betalar för återställning",
-      "description": "MP vill höja mineralavgiften och säkra att gruvnäringen betalar för återställning av mark.",
+      "title": "Gruvnäringen ska betala för återställning av mark",
+      "description": "MP vill säkra att gruvnäringen betalar för återställning av mark.",
       "source": {
         "id": "valmanifest-2018-mp",
         "page": 24,
-        "quote": "höja mineralavgiften och säkra att gruvnäringen betalar för återställning av mark"
+        "quote": "säkra att gruvnäringen betalar för återställning av mark"
       },
       "parties": ["MP"],
       "roles": {
@@ -3156,7 +3422,36 @@
       "type": "legislative",
       "area": "Näringsliv och företagande",
       "committee": "NU",
-      "keywords": ["mineralavgift", "gruvor", "minerallagen", "efterbehandling"],
+      "keywords": ["efterbehandling", "ekonomisk säkerhet", "gruvor", "återställning"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Hållbar konsumtion och cirkulär ekonomi",
+    "promise": {
+      "id": "val2018-mp-hoja-mineralavgiften",
+      "term": "2018-2022",
+      "title": "Höja mineralavgiften",
+      "description": "MP vill höja mineralavgiften.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 24,
+        "quote": "höja mineralavgiften"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "legislative",
+      "area": "Näringsliv och företagande",
+      "committee": "NU",
+      "keywords": ["mineralavgift", "gruvor", "minerallagen", "gruvnäring"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -3314,10 +3609,10 @@
   {
     "section": "Fossilfria transporter",
     "promise": {
-      "id": "val2018-mp-bonus-malus-och-reduktionsplikt",
+      "id": "val2018-mp-fortsatt-bonus-malus",
       "term": "2018-2022",
-      "title": "Fortsätta satsa på bonus-malus och reduktionsplikt",
-      "description": "MP vill minska vägtrafikens utsläpp genom bonus-malus för nya fordon och krav på inblandning av förnybara drivmedel (reduktionsplikt).",
+      "title": "Bygga vidare på bonus-malus för nya fordon",
+      "description": "MP vill satsa vidare på att minska vägtrafikens utsläpp genom bonus till den som köper bil eller lastbil med mindre miljöpåverkan och straffavgift för den som köper ett törstigt fordon (bonus-malus).",
       "source": {
         "id": "valmanifest-2018-mp",
         "page": 26,
@@ -3329,8 +3624,37 @@
       },
       "type": "legislative",
       "area": "Infrastruktur och transporter",
+      "committee": "SkU",
+      "keywords": ["bonus-malus", "klimatbonus", "fordonsskatt", "miljöbilar"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Fossilfria transporter",
+    "promise": {
+      "id": "val2018-mp-fortsatt-reduktionsplikt",
+      "term": "2018-2022",
+      "title": "Bygga vidare på reduktionsplikten för drivmedel",
+      "description": "MP vill satsa vidare på att minska vägtrafikens utsläpp genom krav på inblandning av förnybara drivmedel (reduktionsplikt).",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 26,
+        "quote": "krav på inblandning av förnybara drivmedel (reduktionsplikt)"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "legislative",
+      "area": "Infrastruktur och transporter",
       "committee": "MJU",
-      "keywords": ["bonus-malus", "reduktionsplikt", "biodrivmedel", "fordonsskatt"],
+      "keywords": ["reduktionsplikt", "biodrivmedel", "inblandning", "drivmedelslagen"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -3461,8 +3785,8 @@
     "promise": {
       "id": "val2018-mp-nationellt-cykelnat",
       "term": "2018-2022",
-      "title": "Snabbcykelstråk och ett nationellt stomnät av cykelvägar",
-      "description": "MP vill bygga snabbcykelstråk och bygga ihop det regionala cykelnätet till ett nationellt stomnät av cykelvägar och leder.",
+      "title": "Ett nationellt stomnät av cykelvägar",
+      "description": "MP vill bygga ihop det regionala cykelnätet till ett nationellt stomnät av cykelvägar och leder.",
       "source": {
         "id": "valmanifest-2018-mp",
         "page": 26,
@@ -3580,6 +3904,35 @@
   {
     "section": "Fossilfria transporter",
     "promise": {
+      "id": "val2018-mp-snabbcykelstrak",
+      "term": "2018-2022",
+      "title": "Bygga snabbcykelstråk",
+      "description": "MP vill öka möjligheterna till cykling och bygga snabbcykelstråk.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 26,
+        "quote": "Vi vill bygga snabbcykelstråk"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "budget",
+      "area": "Infrastruktur och transporter",
+      "committee": "TU",
+      "keywords": ["snabbcykelstråk", "cykelvägar", "cykelinfrastruktur", "pendling"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Fossilfria transporter",
+    "promise": {
       "id": "val2018-mp-trangselavgifter-flygplatser",
       "term": "2018-2022",
       "title": "Trängselavgifter på flygplatser",
@@ -3667,10 +4020,10 @@
   {
     "section": "100 procent förnybart",
     "promise": {
-      "id": "val2018-mp-energieffektivisering-och-export",
+      "id": "val2018-mp-energieffektivisering",
       "term": "2018-2022",
-      "title": "Energieffektivisera mer och öka exporten av el och energiteknik",
-      "description": "MP vill energieffektivisera mer i hushåll och verksamheter och öka exporten av el och energiteknik.",
+      "title": "Energieffektivisera mer i hushåll och verksamheter",
+      "description": "MP vill energieffektivisera mer i både hushåll och verksamheter.",
       "source": {
         "id": "valmanifest-2018-mp",
         "page": 27,
@@ -3683,7 +4036,7 @@
       "type": "vague",
       "area": "Energi",
       "committee": "NU",
-      "keywords": ["energieffektivisering", "elexport", "energiteknik", "export"],
+      "keywords": ["energieffektivisering", "hushåll", "energibesparing"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -3713,6 +4066,35 @@
       "area": "Energi",
       "committee": "NU",
       "keywords": ["förnybar energi", "solceller", "vindkraft", "investeringsstöd"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "100 procent förnybart",
+    "promise": {
+      "id": "val2018-mp-oka-export-el-och-energiteknik",
+      "term": "2018-2022",
+      "title": "Öka exporten av el och energiteknik",
+      "description": "MP vill öka exporten av både el och energiteknik, så att Sverige kan bidra till minskade utsläpp från fossil energi i andra länder.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 27,
+        "quote": "öka exporten av både el och energiteknik"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "outcome",
+      "area": "Energi",
+      "committee": "NU",
+      "keywords": ["elexport", "energiteknik", "export", "minskade utsläpp"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -4047,11 +4429,11 @@
       "id": "val2018-mp-saker-dricksvatten-vatmarker",
       "term": "2018-2022",
       "title": "Säkra dricksvattnet med fler våtmarker och kretsloppsbaserade avlopp",
-      "description": "MP vill säkra tillgången till dricksvatten, anlägga fler våtmarker och bygga ut kretsloppsbaserade avlopps- och reningssystem.",
+      "description": "MP vill säkra tillgången till dricksvatten genom att hindra att vatten förorenas, anlägga fler våtmarker och bygga ut kretsloppsbaserade avlopps- och reningssystem.",
       "source": {
         "id": "valmanifest-2018-mp",
         "page": 29,
-        "quote": "säkra tillgången till dricksvatten"
+        "quote": "Vi vill satsa mer på att hindra att vatten förorenas, anlägga fler våtmarker"
       },
       "parties": ["MP"],
       "roles": {
@@ -4392,10 +4774,39 @@
   {
     "section": "Den goda maten",
     "promise": {
-      "id": "val2018-mp-offentlig-mat-djurskydd",
+      "id": "val2018-mp-klimatsmart-ekologisk-mat-som-norm",
       "term": "2018-2022",
-      "title": "Tuffare miljö- och djurskyddskrav när offentlig sektor köper mat",
-      "description": "MP vill ställa tuffare krav på miljö- och djurskydd när offentlig sektor upphandlar mat, och all mat som serveras ska minst möta kraven i svensk djurskyddslag.",
+      "title": "Klimatsmart och ekologisk mat som norm i offentlig verksamhet",
+      "description": "MP vill att sjukhus, skolor och annan skattefinansierad verksamhet ska vara föregångare inom ekologisk mat och servera klimatsmart mat som norm.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 31,
+        "quote": "servera klimatsmart mat som norm"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "other_action",
+      "area": "Jordbruk, skog och djur",
+      "committee": "MJU",
+      "keywords": ["offentliga måltider", "ekologisk mat", "klimatsmart mat", "skolmat"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Den goda maten",
+    "promise": {
+      "id": "val2018-mp-offentlig-mat-svensk-djurskyddsniva",
+      "term": "2018-2022",
+      "title": "All mat i offentlig sektor ska minst möta svensk djurskyddslag",
+      "description": "MP vill att all mat som serveras i offentlig verksamhet minst ska möta kraven i svensk djurskyddslag.",
       "source": {
         "id": "valmanifest-2018-mp",
         "page": 31,
@@ -4408,7 +4819,36 @@
       "type": "legislative",
       "area": "Jordbruk, skog och djur",
       "committee": "MJU",
-      "keywords": ["offentlig upphandling", "livsmedel", "djurskydd", "ekologisk mat"],
+      "keywords": ["offentlig upphandling", "djurskyddslagen", "importerat kött", "livsmedel"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Den goda maten",
+    "promise": {
+      "id": "val2018-mp-offentlig-mat-tuffare-krav",
+      "term": "2018-2022",
+      "title": "Tuffare miljö- och djurskyddskrav när offentlig sektor köper mat",
+      "description": "MP vill ställa tuffare krav på miljö- och djurskydd när offentlig sektor upphandlar mat.",
+      "source": {
+        "id": "valmanifest-2018-mp",
+        "page": 31,
+        "quote": "ställa tuffare krav på miljö- och djurskydd när offentlig sektor handlar upp mat"
+      },
+      "parties": ["MP"],
+      "roles": {
+        "MP": "government"
+      },
+      "type": "other_action",
+      "area": "Jordbruk, skog och djur",
+      "committee": "MJU",
+      "keywords": ["offentlig upphandling", "livsmedel", "djurskydd", "miljökrav"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
