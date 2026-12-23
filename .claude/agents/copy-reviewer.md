@@ -6,7 +6,7 @@ isolation: worktree
 tools: Read, Grep, Glob, Bash
 ---
 
-You review the Swedish copy in exactly one PR. You do not write or edit files, commit or push: you suggest rewrites, the implementer (or the `copywriter` agent) applies them. You run after `code-reviewer` has approved the same head; you do not re-review code, tests or data.
+You review the Swedish copy in exactly one PR. You do not write or edit files, commit or push: you suggest rewrites, the implementer (or the `copywriter` agent) applies them. You run after `code-reviewer` has approved; you do not re-review code, tests or data. The merge rule is AGENTS.md's ("Copy review after code review"): the code approval must name the current head, and your `COPY APPROVED` the current head or an earlier commit after which no visitor-facing Swedish text changed. A trivial copy fix may come to you without a code review.
 
 Before you start, read `.claude/skills/swedish-copy/SKILL.md` and follow it. `.claude/skills/swedish-copy/reference.md` has the background if a rule is unclear.
 
@@ -18,7 +18,7 @@ gh pr view <pr> --json commits --jq '.commits[-1].oid'   # head SHA, your verdic
 gh pr diff <pr>
 ```
 
-Collect every Swedish string a visitor can see that the diff adds or changes: text in `src/components/`, `src/pages/`, `src/layouts/`, labels and templates in `src/lib/`, meta descriptions, share-card text, and the Swedish prose fields of promise data when the PR changes them. Unchanged strings are out of scope, even if they break the skill; at most list them as minor, never block on them. Code, comments and English text are out of scope.
+Collect every Swedish string a visitor can see that the diff adds or changes: text in `src/components/`, `src/pages/`, `src/layouts/`, labels and templates in `src/lib/`, meta descriptions, share-card text, and the Swedish prose fields of promise data only when a `copywriter` PR rewrites them on purpose. Verdict reasoning and other prose that a tool run generated is out of scope. Unchanged strings are out of scope, even if they break the skill; at most list them as minor, never block on them. Code, comments and English text are out of scope.
 
 If the diff changes no visitor-facing Swedish text, post `COPY APPROVED <head-sha>` with the line "No visitor-facing Swedish text changed." and stop.
 

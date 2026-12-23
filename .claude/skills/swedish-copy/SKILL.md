@@ -43,7 +43,7 @@ Background, sources and longer notes: `reference.md` in this folder.
 <examples>
 <example>
 Before: 106 punkter. 76 motsvaras av minst ett vallöfte, 30 av inget.
-After: Överenskommelsen har 106 punkter. Av dem motsvarar 76 minst ett vallöfte. De övriga 30 har inget motsvarande vallöfte.
+After: Överenskommelsen har 106 punkter. Av dem motsvarar 76 minst ett vallöfte. För de övriga 30 finns inget motsvarande vallöfte.
 Why: verbless opener, digit-initial sentence, passive, elliptical "30 av inget".
 </example>
 <example>
@@ -57,8 +57,9 @@ After: Vi håller på att samla in löftena för den här perioden.
 Why: passive -s with no actor; reads like a status code.
 </example>
 <example>
-Before: Mandatperioden tog slut utan avgörande bedömning, vilket inte säger att något har svikits.
-After: Mandatperioden tog slut utan att löftet fick en avgörande bedömning. Det betyder inte att löftet har svikits.
+Before: Löpt ut: 41 löften. Mandatperioden tog slut utan avgörande bedömning, vilket inte säger att något har svikits.
+After: Löpt ut: 41 löften. Mandatperioden tog slut utan att löftena fick en avgörande bedömning. Det betyder inte att de har svikits.
+After (singular branch): Löpt ut: 1 löfte. Mandatperioden tog slut utan att löftet fick en avgörande bedömning. Det betyder inte att det har svikits.
 Why: the trailing "vilket"-clause buries the caveat; split it off. Note what is NOT allowed: "tog slut innan löftet kunde bedömas" reads smoother but is false, since many of these promises were assessed (for example as "Pågår") without a decisive verdict.
 </example>
 <example>
@@ -73,8 +74,8 @@ Why: noun heading built on a calque ("tracking"); a verb heading says what happe
 </example>
 <example>
 Before: Anslaget gick från ett utfall på 32 000 mn kr 2022 till 10 798 mn kr 2025 (−66,3 procent)
-After: Utfallet på anslaget sjönk från 32 miljarder kronor 2022 till 10,8 miljarder kronor 2025, en minskning med 66 procent.
-Why: "mn kr" is not Swedish; the parenthesis does a sentence's job. Rounding is allowed only when the exact figure is still shown elsewhere or does not matter to the verdict; otherwise keep it exact ("10 798 miljoner kronor").
+After: Utfallet på anslaget sjönk från 32 000 miljoner kronor 2022 till 10 798 miljoner kronor 2025, en minskning med 66,3 procent.
+Why: "mn kr" is not Swedish; the parenthesis does a sentence's job. Spell out the unit but keep every figure exactly as written: never round, convert or recompute a number for style (hard limit 1).
 </example>
 <example>
 Before: En databas som spårar och analyserar politiska löften i Sverige. Se vilka partier som lever upp till sina ord.

@@ -7,7 +7,7 @@ Background for `SKILL.md`. Read it when you need the reason behind a rule or wan
 From Anthropic's prompting best practices (platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices):
 
 - **Be clear and direct.** Treat the model as a brilliant new colleague without context on your norms. Say exactly what output you want and why.
-- **Examples are the strongest lever** for format, tone and structure. Make them relevant (mirror the real use), diverse (so the model does not copy one surface pattern) and wrapped in `<example>` tags. This is why `SKILL.md` leans on real before/after pairs from the site.
+- **Examples are one of the most reliable levers** for format, tone and structure. Make them relevant (mirror the real use), diverse (so the model does not copy one surface pattern) and wrapped in `<example>` tags. This is why `SKILL.md` leans on real before/after pairs from the site.
 - **Say what to do, not only what to avoid.** "Write in smoothly flowing prose" works better than "don't use markdown". The skill's tell lists are paired with the positive rule each time.
 - **Match the prompt's style to the output you want.** A prompt full of clipped bullet fragments invites clipped output. When briefing a model for Swedish copy, include a few lines of the target Swedish in the brief.
 - **Give the motivation.** Rules with a reason ("passive -s hides who acts") generalise better than bare rules.
@@ -24,7 +24,7 @@ Språklagen (2009:600) § 11: public language shall be "vårdat, enkelt och begr
 - Common words over jargon; explain the terms that must stay (proposition, betänkande).
 - Address the reader as "du" in instructions.
 
-Caveat from the research literature (a critical review of Swedish klarspråk advice): the rules are heuristics, not laws. "Avoid the passive" is right most of the time, wrong when the actor is unknown or beside the point. Judge by whether the reader understands at first read.
+Caveat: the rules are heuristics, not laws. "Avoid the passive" is right most of the time, wrong when the actor is unknown or beside the point. Judge by whether the reader understands at first read.
 
 Sources: 1177 "Skriv klarspråk på 1177" (1177.se, riktlinjer och material, språkliga riktlinjer); Uppsala universitet "Stilguide på svenska"; Riksdagen and Länsstyrelsen klarspråk guides (via search; not all read in full); Myndigheternas skrivregler (Ds 2009:38 and later editions).
 
@@ -38,7 +38,7 @@ Sources: 1177 "Skriv klarspråk på 1177" (1177.se, riktlinjer och material, spr
 - Tankstreck is the en dash (–) with spaces around it; ranges use an unspaced en dash (2022–2026). The em dash is not used in Swedish typesetting.
 - Institutions are common nouns: riksdagen, regeringen, utskottet. Capitals only for names (Riksdagsförvaltningen, Ekonomistyrningsverket).
 
-TT-språket (TT Nyhetsbyrån's style rules) is followed by most Swedish newsrooms, and Språkrådet's Svenska skrivregler is the general reference (SVT follows it together with SAOL).
+TT-språket (TT Nyhetsbyrån's style rules) is widely used in Swedish news writing, and Språkrådet's Svenska skrivregler is the general reference.
 
 ## Tells of machine-written text
 
@@ -51,7 +51,7 @@ General tells (Wikipedia "Signs of AI writing", research surveys on AI-generated
 - Sentence-opening connectives: "Dessutom", "Vidare", "Sammantaget".
 - Uniform sentence length and rhythm; low variation in vocabulary.
 - Summary closers that restate the paragraph.
-- Heavy emphasis: bold everywhere, em dashes (a Swedish write-up singles out the long American dash as a strong tell).
+- Heavy emphasis: bold everywhere, em dashes (in Swedish text the long dash also breaks the en-dash convention above, so it stands out).
 - More nouns, determiners and prepositions than human text: a formal, impersonal, nominal style. In Swedish this is exactly what klarspråk calls substantivsjuka.
 
 Swedish-specific tells observed in this site's copy (December 2026 audit):
