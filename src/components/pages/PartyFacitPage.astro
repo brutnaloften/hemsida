@@ -117,7 +117,7 @@ const h2 = 'font-serif text-2xl font-semibold';
             <p class="mt-4 text-sm text-muted-foreground">
               {f.total >= MIN_SHARE_TOTAL
                 ? `Andelarna räknas på partiets ${num(f.total)} vallöften och är avrundade till hela procent.`
-                : `Partiet har ${num(f.total)} vallöften. Med så få löften visar vi inga andelar.`}
+                : `Partiet har ${num(f.total)} ${f.total === 1 ? 'vallöfte' : 'vallöften'}. Med så få löften visar vi inga andelar.`}
             </p>
           </section>
 

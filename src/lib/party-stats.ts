@@ -158,7 +158,7 @@ export function verdictSummaryText(total: number, counts: Counts): string {
   const lead = isTermComplete(counts)
     ? `${total === 1 ? 'Löftet har' : `Alla ${num(total)} löften har`} gåtts igenom${parts ? `: ${parts}` : ''}.`
     : parts
-      ? `Så har ${total === 1 ? 'löftet' : `de ${num(total)} löftena`} bedömts hittills: ${parts}.`
+      ? `Läget för ${total === 1 ? 'löftet' : `de ${num(total)} löftena`}: ${parts}.`
       : counts.unassessed === total
         ? ''
         : `Det finns ${promises(total)}.`;

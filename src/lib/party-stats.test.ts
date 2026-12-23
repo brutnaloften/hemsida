@@ -117,7 +117,7 @@ describe('verdict count texts', () => {
   });
   it('writes partial progress and singular forms as full sentences', () => {
     expect(verdictSummaryText(5, c({ fulfilled: 2, unassessed: 2, expired: 1 }))).toBe(
-      'Så har de 5 löftena bedömts hittills: 2 uppfyllda. För 1 löfte tog mandatperioden slut utan att det fick en avgörande bedömning. Vi har inte bedömt 2 löften ännu.',
+      'Läget för de 5 löftena: 2 uppfyllda. För 1 löfte tog mandatperioden slut utan att det fick en avgörande bedömning. Vi har inte bedömt 2 löften ännu.',
     );
     expect(verdictSummaryText(1, c({ fulfilled: 1 }))).toBe('Löftet har gåtts igenom: 1 uppfyllt.');
     expect(verdictSummaryText(1, c({ unassessed: 1 }))).toBe('Vi har inte bedömt löftet ännu.');

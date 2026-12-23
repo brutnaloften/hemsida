@@ -172,7 +172,7 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
         {
           agreements.length > 0 ? (
             <p class="mt-2 text-muted-foreground">
-              Kolumnen för {agreements.map(agreementName).join(' och ')} visar vad överenskommelsen gjorde med partiernas
+              {agreements.length === 1 ? 'Kolumnen' : 'Kolumnerna'} för {agreements.map(agreementName).join(' och ')} visar vad {agreements.length === 1 ? 'överenskommelsen' : 'överenskommelserna'} gjorde med partiernas
               vallöften. Det är belägg och inte en bedömning. Ett löfte som finns med i en överenskommelse är inte därmed infriat.
             </p>
           ) : (
