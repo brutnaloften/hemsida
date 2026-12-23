@@ -1224,6 +1224,41 @@
   {
     "section": "Klimatmålen måste gå före kortsiktiga vinstintressen",
     "promise": {
+      "id": "val2018-v-offentligt-pensionssparande-utan-klimatfarliga-placeringar",
+      "term": "2018-2022",
+      "title": "Offentligt kontrollerat pensionssparande ska sluta investera i klimatfarlig verksamhet",
+      "description": "Allt pensionssparande som är offentligt kontrollerat ska sluta satsa på klimatfarlig verksamhet, som ett led i att avveckla gammal teknik som förstör klimatet.",
+      "source": {
+        "id": "valmanifest-2018-v",
+        "page": 11,
+        "quote": "allt pensionssparande som är offentligt kontrollerat ska sluta satsa på klimatfarlig verksamhet"
+      },
+      "parties": ["V"],
+      "roles": {
+        "V": "opposition"
+      },
+      "type": "legislative",
+      "area": "Klimat och miljö",
+      "committee": "FiU",
+      "keywords": [
+        "premiepensionen",
+        "AP-fonderna",
+        "fossila investeringar",
+        "klimatfarliga placeringar",
+        "pensionssparande"
+      ],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Klimatmålen måste gå före kortsiktiga vinstintressen",
+    "promise": {
       "id": "val2018-v-skatteintakter-till-miljovanliga-transporter",
       "term": "2018-2022",
       "title": "Intäkterna från vägslitageavgift och flygskatt till miljövänliga transporter",
@@ -1437,6 +1472,35 @@
         "arbetslöshet",
         "finanspolitiskt ramverk"
       ],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Alla ska kunna ha ett tryggt jobb",
+    "promise": {
+      "id": "val2018-v-visstidsanstallningar-ska-motiveras",
+      "term": "2018-2022",
+      "title": "Visstidsanställningar ska behöva motiveras",
+      "description": "Visstidsanställningar ska behöva motiveras av arbetsgivaren, utöver att allmän visstid avskaffas.",
+      "source": {
+        "id": "valmanifest-2018-v",
+        "page": 12,
+        "quote": "Visstidsanställningar måste moti"
+      },
+      "parties": ["V"],
+      "roles": {
+        "V": "opposition"
+      },
+      "type": "legislative",
+      "area": "Arbetsmarknad",
+      "committee": "AU",
+      "keywords": ["visstidsanställningar", "objektiva skäl", "LAS", "anställningsskydd"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -2463,14 +2527,14 @@
   {
     "section": "Rättvisa för det svikna Sverige",
     "promise": {
-      "id": "val2018-v-nya-myndigheter-utanfor-storstaderna",
+      "id": "val2018-v-fler-omlokaliseringar-av-myndigheter",
       "term": "2018-2022",
-      "title": "Nya statliga myndigheter utanför storstäderna",
-      "description": "Varje ny statlig myndighet ska läggas utanför storstäderna och fler myndigheter ska omlokaliseras.",
+      "title": "Fler omlokaliseringar av statliga myndigheter",
+      "description": "Fler statliga myndigheter ska omlokaliseras från storstäderna.",
       "source": {
         "id": "valmanifest-2018-v",
         "page": 19,
-        "quote": "Varje ny statlig myndighet ska läggas utanför storstäderna och fler omlokaliseringar ska göras."
+        "quote": "fler omlokaliseringar ska göras"
       },
       "parties": ["V"],
       "roles": {
@@ -2479,7 +2543,36 @@
       "type": "other_action",
       "area": "Landsbygd och regional utveckling",
       "committee": "FiU",
-      "keywords": ["omlokalisering", "statliga myndigheter", "statliga jobb", "lokalisering"],
+      "keywords": ["omlokalisering", "statliga myndigheter", "statliga jobb", "regional spridning"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Rättvisa för det svikna Sverige",
+    "promise": {
+      "id": "val2018-v-nya-myndigheter-utanfor-storstaderna",
+      "term": "2018-2022",
+      "title": "Nya statliga myndigheter utanför storstäderna",
+      "description": "Varje ny statlig myndighet ska läggas utanför storstäderna.",
+      "source": {
+        "id": "valmanifest-2018-v",
+        "page": 19,
+        "quote": "Varje ny statlig myndighet ska läggas utanför storstäderna"
+      },
+      "parties": ["V"],
+      "roles": {
+        "V": "opposition"
+      },
+      "type": "other_action",
+      "area": "Landsbygd och regional utveckling",
+      "committee": "FiU",
+      "keywords": ["statliga myndigheter", "lokalisering", "statliga jobb", "nya myndigheter"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -2521,29 +2614,52 @@
   {
     "section": "Rättvisa för det svikna Sverige",
     "promise": {
-      "id": "val2018-v-statlig-bilprovning-och-apotek",
+      "id": "val2018-v-statlig-bilprovning",
       "term": "2018-2022",
-      "title": "Statlig bilprovning och statliga apotek",
-      "description": "Bilprovningen och apoteken ska vara statliga, för att ha en rimlig spridning över landet.",
+      "title": "Statlig bilprovning",
+      "description": "Bilprovningen ska vara statlig, för att ha en rimlig spridning över landet.",
       "source": {
         "id": "valmanifest-2018-v",
         "page": 19,
-        "quote": "Bilprovningen och apoteket ska vara statliga"
+        "quote": "Bilprovningen"
       },
       "parties": ["V"],
       "roles": {
         "V": "opposition"
       },
       "type": "legislative",
-      "area": "Landsbygd och regional utveckling",
+      "area": "Infrastruktur och transporter",
+      "committee": "TU",
+      "keywords": ["bilprovning", "fordonsbesiktning", "besiktningsmarknaden", "omreglering"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Rättvisa för det svikna Sverige",
+    "promise": {
+      "id": "val2018-v-statliga-apotek",
+      "term": "2018-2022",
+      "title": "Statliga apotek",
+      "description": "Apoteken ska vara statliga, för att ha en rimlig spridning över landet.",
+      "source": {
+        "id": "valmanifest-2018-v",
+        "page": 19,
+        "quote": "apoteket ska vara statliga för att ha en rimlig spridning över landet"
+      },
+      "parties": ["V"],
+      "roles": {
+        "V": "opposition"
+      },
+      "type": "legislative",
+      "area": "Hälso- och sjukvård",
       "committee": "SoU",
-      "keywords": [
-        "bilprovning",
-        "apoteksmonopol",
-        "Apoteket AB",
-        "fordonsbesiktning",
-        "omreglering"
-      ],
+      "keywords": ["apoteksmonopol", "Apoteket AB", "apoteksmarknaden", "omreglering"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -2773,6 +2889,40 @@
     }
   },
   {
+    "section": "Någonstans att bo – inte en skuldfälla",
+    "promise": {
+      "id": "val2018-v-hyresratter-i-rika-omraden",
+      "term": "2018-2022",
+      "title": "Hyresrätter med rimliga hyror i rika områden",
+      "description": "Det ska särskilt byggas hyresrätter med rimliga hyror i rika överklassområden, så att hela staden öppnas upp för människor med låga och normala inkomster.",
+      "source": {
+        "id": "valmanifest-2018-v",
+        "page": 21,
+        "quote": "Det behöver särskilt byggas hyresrätter med rimliga hyror i rika överklassområden"
+      },
+      "parties": ["V"],
+      "roles": {
+        "V": "opposition"
+      },
+      "type": "vague",
+      "area": "Bostäder och samhällsbyggnad",
+      "committee": "CU",
+      "keywords": [
+        "hyresrätter",
+        "boendesegregation",
+        "blandade upplåtelseformer",
+        "rimliga hyror"
+      ],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
     "section": "Sverige ska vara en röst för fred och rättvisa – inte en röst för ökad militarisering",
     "promise": {
       "id": "val2018-v-saga-upp-vardlandsavtalet",
@@ -2836,7 +2986,7 @@
       "id": "val2018-v-statliga-lan-for-hyresratter",
       "term": "2018-2022",
       "title": "Förmånliga statliga lån för hyresrätter med rimliga hyror",
-      "description": "Införa förmånliga statliga lån för byggande av fler hyresrätter till rimliga hyror, särskilt även i rika områden.",
+      "description": "Införa förmånliga statliga lån för byggande av fler hyresrätter till rimliga hyror.",
       "source": {
         "id": "valmanifest-2018-v",
         "page": 21,
@@ -2926,14 +3076,43 @@
   {
     "section": "Någonstans att bo – inte en skuldfälla",
     "promise": {
-      "id": "val2018-v-trappa-ned-ranteavdragen",
+      "id": "val2018-v-tak-for-ranteavdragen",
       "term": "2018-2022",
-      "title": "Nedtrappade ränteavdrag med ett tak",
-      "description": "Ränteavdragen ska trappas ned och ett tak ska införas för hur stora ränteavdrag som får göras, för att minska riskerna med hushållens skuldsättning.",
+      "title": "Tak för ränteavdragen",
+      "description": "Ett tak ska införas för hur stora ränteavdrag som får göras.",
       "source": {
         "id": "valmanifest-2018-v",
         "page": 21,
-        "quote": "Ränteavdragen måste trappas ned och ett tak införas för hur stora ränteavdrag som får göras."
+        "quote": "ett tak införas för hur stora ränteavdrag som får göras"
+      },
+      "parties": ["V"],
+      "roles": {
+        "V": "opposition"
+      },
+      "type": "legislative",
+      "area": "Ekonomi och skatter",
+      "committee": "SkU",
+      "keywords": ["ränteavdrag", "tak", "skattereduktion för underskott av kapital", "bostadslån"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Någonstans att bo – inte en skuldfälla",
+    "promise": {
+      "id": "val2018-v-trappa-ned-ranteavdragen",
+      "term": "2018-2022",
+      "title": "Nedtrappade ränteavdrag",
+      "description": "Ränteavdragen ska trappas ned, för att minska riskerna med hushållens skuldsättning och inte gynna de med högst inkomster.",
+      "source": {
+        "id": "valmanifest-2018-v",
+        "page": 21,
+        "quote": "Ränteavdragen måste trappas ned"
       },
       "parties": ["V"],
       "roles": {
@@ -3139,6 +3318,35 @@
   {
     "section": "Flyktingpolitik för sammanhållning och allas lika värde – inte rädsla och repression",
     "promise": {
+      "id": "val2018-v-kortare-tid-pa-asylboende",
+      "term": "2018-2022",
+      "title": "Kortare tid på asylboende och färre omflyttningar",
+      "description": "Tiden på asylboende ska minimeras och omflyttningar av asylsökande mellan kommuner undvikas.",
+      "source": {
+        "id": "valmanifest-2018-v",
+        "page": 23,
+        "quote": "Tiden på asylboende måste minimeras, och omflyttningar mellan kommuner undvikas"
+      },
+      "parties": ["V"],
+      "roles": {
+        "V": "opposition"
+      },
+      "type": "other_action",
+      "area": "Migration och integration",
+      "committee": "SfU",
+      "keywords": ["asylboende", "handläggningstider", "Migrationsverket", "mottagande"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Flyktingpolitik för sammanhållning och allas lika värde – inte rädsla och repression",
+    "promise": {
       "id": "val2018-v-lagliga-vagar-att-soka-asyl",
       "term": "2018-2022",
       "title": "Lagliga vägar att söka asyl",
@@ -3313,7 +3521,7 @@
       "id": "val2018-v-trygga-asylboenden-for-hbtq-personer",
       "term": "2018-2022",
       "title": "Trygga asylboenden för hbtq-personer",
-      "description": "Tiden på asylboende ska minimeras, omflyttningar mellan kommuner undvikas och hbtq-personer ska erbjudas trygga asylboenden.",
+      "description": "Hbtq-personer ska erbjudas trygga asylboenden.",
       "source": {
         "id": "valmanifest-2018-v",
         "page": 23,
