@@ -17,10 +17,17 @@
   "committee": "AU",
   "keywords": ["turordningsregler", "LAS", "anställningsskydd", "småföretag"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i juni 2020 bredare undantag från turordningsreglerna, för upp till fem anställda hos alla arbetsgivare. Regeringen lade i mars 2022 fram ett förslag om att alla arbetsgivare, oavsett storlek, kan undanta tre anställda från turordningen vid uppsägning på grund av arbetsbrist. Riksdagen beslutade i juni 2022 om ändringar i LAS, bland annat turordningen. Dokumenten gäller undantag för tre anställda hos alla arbetsgivare, alltså en del av löftet om små företag.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,36 @@
       "promises": ["januari-reformera-las"],
       "outcome": "weakened",
       "note": "Avtalet utökar undantagen från turordningsreglerna och sänker kostnaderna vid uppsägning för mindre företag, men undantar inte små företag helt."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B330",
+      "designation": "SOU 2020:30",
+      "title": "En moderniserad arbetsrätt",
+      "date": "2020-06-02",
+      "url": "https://data.riksdagen.se/dokument/H8B330.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903176",
+      "designation": "Prop. 2021/22:176",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU12",
+      "designation": "Bet. 2021/22:AU12",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-06-07",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

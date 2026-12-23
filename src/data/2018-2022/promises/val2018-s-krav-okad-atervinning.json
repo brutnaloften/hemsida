@@ -17,10 +17,17 @@
   "committee": "MJU",
   "keywords": ["återvinning", "producentansvar", "avfall"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i december 2019 en utredare i uppdrag att föreslå ett producentansvar för textil, och utredningen lade i december 2020 fram förslag med bindande mål för återvinning av textilavfall. Riksdagen beslutade i juni 2020, september 2021 och juni 2022 om ändringar i miljöbalken som genomför EU:s avfalls- och engångsplastdirektiv, bland annat producentansvar för förpackningar. Dokumenten gäller delar av löftet: textil och producentansvar.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -33,6 +40,76 @@
         "januari-pant-pa-fler-produkter"
       ],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B196",
+      "designation": "Dir. 2019:96",
+      "title": "Ett producentansvar för textil",
+      "date": "2019-12-05",
+      "url": "https://data.riksdagen.se/dokument/H7B196.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701MJU20",
+      "designation": "Bet. 2019/20:MJU20",
+      "title": "Genomförande av EU-direktiv på avfallsområdet",
+      "date": "2020-06-09",
+      "url": "https://data.riksdagen.se/dokument/H701MJU20.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B372",
+      "designation": "SOU 2020:72",
+      "title": "Producentansvar för textil - en del av den cirkulära ekonomin",
+      "date": "2020-12-09",
+      "url": "https://data.riksdagen.se/dokument/H8B372.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803198",
+      "designation": "Prop. 2020/21:198",
+      "title": "Producentansvar och straffansvar för nedskräpning",
+      "date": "2021-05-25",
+      "url": "https://data.riksdagen.se/dokument/H803198.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU4",
+      "designation": "Bet. 2021/22:MJU4",
+      "title": "Producentansvar och straffansvar för nedskräpning",
+      "date": "2021-09-16",
+      "url": "https://data.riksdagen.se/dokument/H901MJU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903219",
+      "designation": "Prop. 2021/22:219",
+      "title": "Ordning och reda på avfallet",
+      "date": "2022-04-07",
+      "url": "https://data.riksdagen.se/dokument/H903219.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU26",
+      "designation": "Bet. 2021/22:MJU26",
+      "title": "Ordning och reda på avfallet",
+      "date": "2022-06-10",
+      "url": "https://data.riksdagen.se/dokument/H901MJU26.html",
+      "relevance": "partial",
       "note": null
     }
   ]

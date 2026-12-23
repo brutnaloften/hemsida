@@ -17,10 +17,17 @@
   "committee": "FöU",
   "keywords": ["försvarssamarbete", "Finland", "internationellt samarbete"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om operativt militärt stöd mellan Sverige och Finland. Riksdagen fattade beslut om förslaget i juni 2020. Dokumenten gäller den del av löftet som handlar om det fördjupade försvarssamarbetet med Finland.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703110",
+      "designation": "Prop. 2019/20:110",
+      "title": "Operativt militärt stöd mellan Sverige och Finland",
+      "date": "2020-03-11",
+      "url": "https://data.riksdagen.se/dokument/H703110.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701UFöU5",
+      "designation": "Bet. 2019/20:UFöU5",
+      "title": "Operativt militärt stöd mellan Sverige och Finland",
+      "date": "2020-06-12",
+      "url": "https://data.riksdagen.se/dokument/H701UFöU5.html",
+      "relevance": "partial",
       "note": null
     }
   ]

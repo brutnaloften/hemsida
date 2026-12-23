@@ -17,10 +17,17 @@
   "committee": "MJU",
   "keywords": ["mikroplaster", "engångsplast", "plastbärkassar", "engångsartiklar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2019 fram ett förslag om skatt på plastbärkassar, och riksdagen biföll det i januari 2020. I augusti 2020 föreslog en utredning skatt på engångsmuggar och matlådor av plast. Regeringen lade i maj 2021 fram ett förslag om producentansvar och straff för nedskräpning, och riksdagen fattade beslut i september 2021. Dokumenten gäller minskad engångsplast.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -33,6 +40,56 @@
         "januari-utfasning-av-engangsplast-i-eu"
       ],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70347",
+      "designation": "Prop. 2019/20:47",
+      "title": "Skatt på plastbärkassar",
+      "date": "2019-11-26",
+      "url": "https://data.riksdagen.se/dokument/H70347.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SkU13",
+      "designation": "Bet. 2019/20:SkU13",
+      "title": "Skatt på plastbärkassar",
+      "date": "2020-01-23",
+      "url": "https://data.riksdagen.se/dokument/H701SkU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B348",
+      "designation": "SOU 2020:48",
+      "title": "Skatt på engångsartiklar",
+      "date": "2020-08-11",
+      "url": "https://data.riksdagen.se/dokument/H8B348.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803198",
+      "designation": "Prop. 2020/21:198",
+      "title": "Producentansvar och straffansvar för nedskräpning",
+      "date": "2021-05-25",
+      "url": "https://data.riksdagen.se/dokument/H803198.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU4",
+      "designation": "Bet. 2021/22:MJU4",
+      "title": "Producentansvar och straffansvar för nedskräpning",
+      "date": "2021-09-16",
+      "url": "https://data.riksdagen.se/dokument/H901MJU4.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "AU",
   "keywords": ["subventionerade anställningar", "felaktiga utbetalningar", "Arbetsförmedlingen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "I juni 2019 presenterades en promemoria med förslag för att motverka felaktiga utbetalningar vid subventionerade anställningar. I mars 2020 lade regeringen fram en proposition om bättre kontroll, bland annat att banker och försäkringsbolag ska lämna uppgifter till Arbetsförmedlingen. Riksdagen biföll förslaget i maj 2020. Dokumenten gäller kontrolldelen av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H7B413",
+      "designation": "Ds 2019:13",
+      "title": "Etableringsjobb",
+      "date": "2019-06-25",
+      "url": "https://data.riksdagen.se/dokument/H7B413.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703117",
+      "designation": "Prop. 2019/20:117",
+      "title": "Förutsättningar för etableringsjobb och vissa frågor om kontroll inom den arbetsmarknadspolitiska verksamheten",
+      "date": "2020-03-17",
+      "url": "https://data.riksdagen.se/dokument/H703117.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701AU12",
+      "designation": "Bet. 2019/20:AU12",
+      "title": "Förutsättningar för etableringsjobb och vissa frågor om kontroll inom den arbetsmarknadspolitiska verksamheten",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H701AU12.html",
+      "relevance": "partial",
       "note": null
     }
   ]

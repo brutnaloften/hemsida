@@ -17,10 +17,17 @@
   "committee": "MJU",
   "keywords": ["elbilar", "biobränslen", "reduktionsplikt", "bonus-malus"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2021 fram ett förslag om högre krav på inblandning av förnybara bränslen i bensin och diesel till 2030. Riksdagen biföll förslaget i juni 2021. Det gäller biobränslen och andra förnybara bränslen, medan delen om fler elbilar inte täcks av dokumenten.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -33,6 +40,26 @@
         "januari-bygg-ut-laddinfrastruktur"
       ],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803180",
+      "designation": "Prop. 2020/21:180",
+      "title": "Reduktionsplikt för bensin och diesel – kontrollstation 2019",
+      "date": "2021-04-20",
+      "url": "https://data.riksdagen.se/dokument/H803180.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801MJU23",
+      "designation": "Bet. 2020/21:MJU23",
+      "title": "Reduktionsplikt för bensin och diesel – kontrollstation 2019",
+      "date": "2021-06-11",
+      "url": "https://data.riksdagen.se/dokument/H801MJU23.html",
+      "relevance": "partial",
       "note": null
     }
   ]

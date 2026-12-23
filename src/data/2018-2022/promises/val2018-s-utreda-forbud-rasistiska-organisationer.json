@@ -22,10 +22,17 @@
     "regeringsformen"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 4 juli 2019. Utredningen fick i uppdrag att överväga ett förbud mot rasistiska organisationer och straffansvar för deltagande i dem, kartlägga andra länders regler och lämna lagförslag om det behövs. Riksdagen fattade i mars 2022 ett beslut om en vilande grundlagsändring om terroristorganisationer.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B139",
+      "designation": "Dir. 2019:39",
+      "title": "Förbud mot rasistiska organisationer",
+      "date": "2019-07-04",
+      "url": "https://data.riksdagen.se/dokument/H7B139.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901KU13",
+      "designation": "Bet. 2021/22:KU13",
+      "title": "Föreningsfrihet och terroristorganisationer",
+      "date": "2022-03-31",
+      "url": "https://data.riksdagen.se/dokument/H901KU13.html",
+      "relevance": "partial",
       "note": null
     }
   ]

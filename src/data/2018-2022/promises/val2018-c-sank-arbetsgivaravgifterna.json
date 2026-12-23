@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["arbetsgivaravgifter", "socialavgifter", "sänkt arbetsgivaravgift", "anställning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i januari 2021 fram ett förslag om tillfälligt sänkta arbetsgivaravgifter för unga mellan 18 och 22 år. Riksdagen beslutade om förslaget i februari 2021. Dokumenten gäller bara de unga, alltså en del av löftet om sänkta arbetsgivaravgifter.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": ["januari-sankta-arbetsgivaravgifter"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80383",
+      "designation": "Prop. 2020/21:83",
+      "title": "Extra ändringsbudget för 2021 - Förstärkta stöd till företag, nedsättning av arbetsgivaravgifter för unga och andra åtgärder med anledning av coronaviruset",
+      "date": "2021-01-19",
+      "url": "https://data.riksdagen.se/dokument/H80383.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU42",
+      "designation": "Bet. 2020/21:FiU42",
+      "title": "Extra ändringsbudget för 2021 - Förstärkta stöd till företag, nedsättning av arbetsgivaravgifter för unga och andra åtgärder med anledning av coronaviruset",
+      "date": "2021-02-02",
+      "url": "https://data.riksdagen.se/dokument/H801FiU42.html",
+      "relevance": "partial",
       "note": null
     }
   ]

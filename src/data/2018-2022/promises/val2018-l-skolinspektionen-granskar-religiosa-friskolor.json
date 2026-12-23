@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["Skolinspektionen", "religiösa friskolor", "konfessionella skolor", "tillsyn"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i januari 2020 fram förslag om strängare krav på skolor med konfessionell inriktning. Regeringen föreslog i mars 2022 bland annat tillståndskrav, anmälan till tillsynsmyndigheten och demokratikrav i lämplighetsprövningen. Riksdagen biföll förslaget i juni 2022. Stegen gäller skärpt kontroll av religiösa friskolor, alltså en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": ["januari-battre-kontroll-av-konfessionella-skolor"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B364",
+      "designation": "SOU 2019:64",
+      "title": "Nya regler för skolor med konfessionell inriktning",
+      "date": "2020-01-08",
+      "url": "https://data.riksdagen.se/dokument/H7B364.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903157",
+      "designation": "Prop. 2021/22:157",
+      "title": "Tydligare krav på fristående förskolor, skolor och fritidshem med konfessionell inriktning",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903157.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU29",
+      "designation": "Bet. 2021/22:UbU29",
+      "title": "Tydligare krav på fristående förskolor, skolor och fritidshem med konfessionell inriktning",
+      "date": "2022-06-08",
+      "url": "https://data.riksdagen.se/dokument/H901UbU29.html",
+      "relevance": "partial",
       "note": null
     }
   ]

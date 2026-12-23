@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["avfallsförbränning", "förbränningsskatt", "avfallsskatt", "miljöskatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i oktober 2019 fram ett förslag om en ny lag om skatt på avfall som förbränns, med en skatt på 125 kronor per ton. Riksdagen biföll förslaget i ett beslut i november 2019. Dokumenten gäller själva skatten på avfallsförbränning.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": ["januari-skatt-pa-avfallsforbranning"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70332",
+      "designation": "Prop. 2019/20:32",
+      "title": "Skatt på avfallsförbränning",
+      "date": "2019-10-24",
+      "url": "https://data.riksdagen.se/dokument/H70332.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SkU12",
+      "designation": "Bet. 2019/20:SkU12",
+      "title": "Skatt på avfallsförbränning",
+      "date": "2019-11-28",
+      "url": "https://data.riksdagen.se/dokument/H701SkU12.html",
+      "relevance": "full",
       "note": null
     }
   ]

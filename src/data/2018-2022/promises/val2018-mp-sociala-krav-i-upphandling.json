@@ -22,10 +22,17 @@
     "LOU"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från december 2019, Idéburen välfärd, föreslog att upphandlande myndigheter ska kunna reservera kontrakt för idéburna aktörer. Utredningen föreslog också att Upphandlingsmyndigheten får ett informationsuppdrag. Det gäller den del av löftet som handlar om bättre förutsättningar för icke vinstdrivande aktörer. Dokumentet visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,16 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B356",
+      "designation": "SOU 2019:56",
+      "title": "Idéburen välfärd",
+      "date": "2019-12-12",
+      "url": "https://data.riksdagen.se/dokument/H7B356.html",
+      "relevance": "partial",
       "note": null
     }
   ]

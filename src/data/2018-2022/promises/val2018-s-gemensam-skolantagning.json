@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["skolval", "gemensam antagning", "skollagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i april 2020 ett gemensamt nationellt skolval, där alla vårdnadshavare söker till både kommunala och fristående skolor i ett system som drivs av Skolverket. Dokumentet visar förslag, inget beslut. I juni 2020 föreslog en annan utredning att gymnasieskolornas huvudmän går med i gemensamma antagningsorganisationer. Den gäller bara gymnasiet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B328",
+      "designation": "SOU 2020:28",
+      "title": "En mer likvärdig skola - minskad skolsegregation och förbättrad resurstilldelning",
+      "date": "2020-04-27",
+      "url": "https://data.riksdagen.se/dokument/H8B328.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B333",
+      "designation": "SOU 2020:33",
+      "title": "Gemensamt ansvar - en modell för planering och dimensionering av gymnasial utbildning",
+      "date": "2020-06-08",
+      "url": "https://data.riksdagen.se/dokument/H8B333.html",
+      "relevance": "partial",
       "note": null
     }
   ]

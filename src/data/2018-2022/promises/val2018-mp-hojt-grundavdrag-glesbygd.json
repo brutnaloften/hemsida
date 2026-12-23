@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["grundavdrag", "glesbygd", "inkomstskatt", "regional skattelättnad"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i juni 2020 fram ett förslag om en regional skattereduktion på 1 675 kronor för boende i vissa glest befolkade kommuner, främst i Norrland och norra Svealand. Riksdagen beslutade om reduktionen i oktober 2020. Dokumenten gäller en näraliggande skattelättnad för samma typ av områden, men den är en skattereduktion och ingen höjning av grundavdraget.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703175",
+      "designation": "Prop. 2019/20:175",
+      "title": "Skattereduktion för boende i vissa glest befolkade områden - regional skattereduktion",
+      "date": "2020-06-16",
+      "url": "https://data.riksdagen.se/dokument/H703175.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU6",
+      "designation": "Bet. 2020/21:SkU6",
+      "title": "Skattereduktion för boende i vissa glest befolkade områden – regional skattereduktion",
+      "date": "2020-10-20",
+      "url": "https://data.riksdagen.se/dokument/H801SkU6.html",
+      "relevance": "partial",
       "note": null
     }
   ]

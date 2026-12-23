@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["arbetsintegrerad lärarutbildning", "lärarutbildning", "obehöriga lärare"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2019 om medel till arbetsintegrerad lärarutbildning, och i december 2020 om fler platser i kompletterande pedagogisk utbildning samt vidareutbildning av lärare utan lärarexamen. Regeringen föreslog i mars 2021 en försöksverksamhet med tidsbegränsade anställningar för dem som undervisar i sfi och studerar. Dessa steg gäller delar av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,46 @@
       "date": "2019-01-11",
       "promises": ["januari-kortare-kpu-och-larare-parallellt-med-jobb"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701UbU1",
+      "designation": "Bet. 2019/20:UbU1",
+      "title": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "date": "2019-12-12",
+      "url": "https://data.riksdagen.se/dokument/H701UbU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801UbU1",
+      "designation": "Bet. 2020/21:UbU1",
+      "title": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "date": "2020-12-10",
+      "url": "https://data.riksdagen.se/dokument/H801UbU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803152",
+      "designation": "Prop. 2020/21:152",
+      "title": "Vissa insatser för ökad lärarkompetens",
+      "date": "2021-03-23",
+      "url": "https://data.riksdagen.se/dokument/H803152.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801UbU19",
+      "designation": "Bet. 2020/21:UbU19",
+      "title": "Vissa insatser för ökad lärarkompetens",
+      "date": "2021-05-21",
+      "url": "https://data.riksdagen.se/dokument/H801UbU19.html",
+      "relevance": "partial",
       "note": null
     }
   ]

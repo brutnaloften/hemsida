@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["utsatta områden", "statlig närvaro", "lokalisering av myndigheter", "polis"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i april 2019 om en gemensam struktur för statlig service lokalt, med servicekontor som drivs av Statens servicecenter. I december 2020 föreslog en promemoria 11 nya statliga servicekontor i utsatta områden och fler myndigheter i servicesamverkan. I april 2022 beslutade riksdagen om ett nytt mål för polistäthet, men avslog förslag om poliser i utsatta områden.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601KU35",
+      "designation": "Bet. 2018/19:KU35",
+      "title": "Samlad struktur för tillhandahållande av lokal statlig service",
+      "date": "2019-04-12",
+      "url": "https://data.riksdagen.se/dokument/H601KU35.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H8B429",
+      "designation": "Ds 2020:29",
+      "title": "En utvecklad organisation för lokal statlig service - slutredovisning",
+      "date": "2020-12-18",
+      "url": "https://data.riksdagen.se/dokument/H8B429.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU22",
+      "designation": "Bet. 2021/22:JuU22",
+      "title": "Polisfrågor",
+      "date": "2022-04-29",
+      "url": "https://data.riksdagen.se/dokument/H901JuU22.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "CU",
   "keywords": ["plan- och bygglagen", "byggregler", "detaljplan", "markanvisning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i december 2019 fram förslag om enklare och mer förutsägbara byggregler och en tydligare byggprocess. Regeringen föreslog i april 2022 att certifierade byggprojekteringsföretag ska införas, och riksdagen fattade beslut om det i juni 2022. Det gäller regelförenkling och snabbare byggprocess, men bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": ["januari-forenkla-planprocessen"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B368",
+      "designation": "SOU 2019:68",
+      "title": "Modernare byggregler - förutsägbart, flexibelt och förenklat",
+      "date": "2019-12-20",
+      "url": "https://data.riksdagen.se/dokument/H7B368.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903212",
+      "designation": "Prop. 2021/22:212",
+      "title": "Certifierade byggprojekteringsföretag – en mer förutsägbar byggprocess",
+      "date": "2022-04-05",
+      "url": "https://data.riksdagen.se/dokument/H903212.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901CU35",
+      "designation": "Bet. 2021/22:CU35",
+      "title": "Certifierade byggprojekteringsföretag – en mer förutsägbar byggprocess",
+      "date": "2022-06-15",
+      "url": "https://data.riksdagen.se/dokument/H901CU35.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "CU",
   "keywords": ["plan- och bygglagen", "byggregler", "regelförenkling", "bostadsbyggande"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Två statliga utredningar lade fram förslag: i december 2019 om modernare och enklare byggregler, och i juni 2021 om ett nytt regelverk för bygglov med färre krav på lov. Riksdagen godkände i februari 2022 ett betänkande om planering och byggande och i juni 2022 certifierade byggprojekteringsföretag. Dokumenten täcker bara delar av löftet: byggregler, bygglov och en enskild åtgärd.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,46 @@
       "date": "2019-01-11",
       "promises": ["januari-forenkla-planprocessen"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B368",
+      "designation": "SOU 2019:68",
+      "title": "Modernare byggregler - förutsägbart, flexibelt och förenklat",
+      "date": "2019-12-20",
+      "url": "https://data.riksdagen.se/dokument/H7B368.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B347",
+      "designation": "SOU 2021:47",
+      "title": "Ett nytt regelverk för bygglov",
+      "date": "2021-06-14",
+      "url": "https://data.riksdagen.se/dokument/H9B347.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901CU12",
+      "designation": "Bet. 2021/22:CU12",
+      "title": "Planering och byggande",
+      "date": "2022-02-22",
+      "url": "https://data.riksdagen.se/dokument/H901CU12.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901CU35",
+      "designation": "Bet. 2021/22:CU35",
+      "title": "Certifierade byggprojekteringsföretag – en mer förutsägbar byggprocess",
+      "date": "2022-06-15",
+      "url": "https://data.riksdagen.se/dokument/H901CU35.html",
+      "relevance": "partial",
       "note": null
     }
   ]

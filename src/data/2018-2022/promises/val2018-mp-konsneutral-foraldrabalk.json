@@ -17,10 +17,17 @@
   "committee": "CU",
   "keywords": ["föräldrabalken", "könsneutral", "stjärnfamiljer", "föräldraskap"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i juni 2021 om ändringar i föräldrabalken, bland annat en könsneutral föräldraskapspresumtion. Regeringen lade i mars 2022 fram ett förslag om jämlika föräldraskapsregler i internationella situationer, och riksdagen fattade beslut om det i juni 2022. Dokumenten gäller delar av löftet: könsneutralt föräldraskap för kvinnliga par.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801CU16",
+      "designation": "Bet. 2020/21:CU16",
+      "title": "Modernare regler för bekräftelse av föräldraskap, faderskapsundersökningar och för att åstadkomma könsneutral föräldraskapspresumtion",
+      "date": "2021-06-16",
+      "url": "https://data.riksdagen.se/dokument/H801CU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903188",
+      "designation": "Prop. 2021/22:188",
+      "title": "Jämlika regler om föräldraskap i internationella situationer",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903188.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901CU28",
+      "designation": "Bet. 2021/22:CU28",
+      "title": "Nya regler om föräldraskap i internationella situationer",
+      "date": "2022-06-16",
+      "url": "https://data.riksdagen.se/dokument/H901CU28.html",
+      "relevance": "partial",
       "note": null
     }
   ]

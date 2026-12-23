@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["integrationsförskola", "förskola", "sfi", "nyanlända föräldrar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i november 2020 förslag om att nyanlända barn och andra barn med behov av språkstöd ska skrivas in direkt i förskolan, samt om ett obligatoriskt förskoleår. Det gäller förskoledelen av löftet. Utredningen kopplar inte förskolan till att föräldrarna går SFI, och dokumenten visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,16 @@
       "promises": ["januari-obligatorisk-sprakforskola"],
       "outcome": "weakened",
       "note": "Avtalet inför en obligatorisk språkförskola för nyanländas barn, men inte förskolor där föräldrarna samtidigt läser SFI."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B367",
+      "designation": "SOU 2020:67",
+      "title": "Förskola för alla barn - för bättre språkutveckling i svenska",
+      "date": "2020-11-23",
+      "url": "https://data.riksdagen.se/dokument/H8B367.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["arbetsgivaravgifter", "första jobbet", "första anställda", "nedsättning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i september 2020 att den sänkta arbetsgivaravgiften för enmansföretagens första anställda skulle bli permanent. I mars 2021 föreslog den en tillfällig nedsättning för ett företags första en eller två anställda, från juli 2021 till och med 2022, och riksdagen biföll den i maj 2021. Båda åtgärderna sänker avgifterna för den första anställda men tar bort dem bara delvis, och den andra är tillfällig. Löftet gällde också människors första jobb, vilket åtgärderna gäller i mindre grad. Arbetet pågår alltså, men bara en del av löftet har genomförts.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,46 @@
       "promises": ["januari-ingangsavdrag"],
       "outcome": "weakened",
       "note": "Avtalets ingångsavdrag tar bort arbetsgivaravgifterna i två år bara för unga utan gymnasieutbildning och för nyanlända, inte för alla första jobb eller ett företags första anställda."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80314",
+      "designation": "Prop. 2020/21:14",
+      "title": "Bestämmelserna om nedsättning av arbetsgivaravgifterna för den först anställda görs permanenta",
+      "date": "2020-09-29",
+      "url": "https://data.riksdagen.se/dokument/H80314.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU1",
+      "designation": "Bet. 2020/21:FiU1",
+      "title": "Statens budget 2021 Rambeslutet",
+      "date": "2020-11-25",
+      "url": "https://data.riksdagen.se/dokument/H801FiU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803118",
+      "designation": "Prop. 2020/21:118",
+      "title": "Tillfällig nedsättning av arbetsgivaravgifter för upp till två anställda",
+      "date": "2021-03-16",
+      "url": "https://data.riksdagen.se/dokument/H803118.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU22",
+      "designation": "Bet. 2020/21:SfU22",
+      "title": "Tillfällig nedsättning av arbetsgivaravgifter för upp till två anställda",
+      "date": "2021-05-12",
+      "url": "https://data.riksdagen.se/dokument/H801SfU22.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

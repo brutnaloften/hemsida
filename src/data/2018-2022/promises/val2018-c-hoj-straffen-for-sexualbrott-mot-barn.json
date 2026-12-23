@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["sexualbrott mot barn", "straffskärpning", "brottsbalken", "våldtäkt mot barn"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen gav 2019 regeringen i uppdrag att se över straffskalorna för sexualbrott, och beslutade i november 2019 om skärpta straff för köp av sexuell handling av barn. I mars 2020 beslutade riksdagen om högre minimistraff för grovt barnpornografibrott. Regeringen föreslog i april 2022 högre minimistraff för bland annat våldtäkt mot barn och sexuellt övergrepp mot barn, och riksdagen biföll förslaget i juni 2022.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,86 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU11",
+      "designation": "Bet. 2018/19:JuU11",
+      "title": "Straffrättsliga frågor",
+      "date": "2019-04-05",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H603157",
+      "designation": "Prop. 2018/19:157",
+      "title": "Straffrättsliga åtgärder mot utnyttjande av barn genom köp av sexuell handling",
+      "date": "2019-07-16",
+      "url": "https://data.riksdagen.se/dokument/H603157.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU7",
+      "designation": "Bet. 2019/20:JuU7",
+      "title": "Straffrättsliga åtgärder mot utnyttjande av barn genom köp av sexuell handling",
+      "date": "2019-11-08",
+      "url": "https://data.riksdagen.se/dokument/H701JuU7.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70369",
+      "designation": "Prop. 2019/20:69",
+      "title": "Barnpornografibrottet och preskription av brott mot barn",
+      "date": "2020-01-28",
+      "url": "https://data.riksdagen.se/dokument/H70369.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU22",
+      "designation": "Bet. 2019/20:JuU22",
+      "title": "Barnpornografibrottet och preskription av brott mot barn",
+      "date": "2020-03-26",
+      "url": "https://data.riksdagen.se/dokument/H701JuU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU23",
+      "designation": "Bet. 2021/22:JuU23",
+      "title": "Straffrättsliga frågor",
+      "date": "2022-04-12",
+      "url": "https://data.riksdagen.se/dokument/H901JuU23.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903231",
+      "designation": "Prop. 2021/22:231",
+      "title": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H903231.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU41",
+      "designation": "Bet. 2021/22:JuU41",
+      "title": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "date": "2022-06-10",
+      "url": "https://data.riksdagen.se/dokument/H901JuU41.html",
+      "relevance": "full",
       "note": null
     }
   ]

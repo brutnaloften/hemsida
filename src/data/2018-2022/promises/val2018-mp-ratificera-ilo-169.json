@@ -17,10 +17,17 @@
   "committee": "KU",
   "keywords": ["ILO 169", "urfolk", "samer", "sameting"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2020 fram ett förslag till en lag om konsultationsordning i frågor som rör det samiska folket, för att stärka samernas inflytande och självbestämmande. Förslaget gäller den del av löftet som handlar om samernas inflytande. Ratificeringen av ILO:s konvention 169 är en egen fråga.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,16 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80364",
+      "designation": "Prop. 2020/21:64",
+      "title": "En konsultationsordning i frågor som rör det samiska folket",
+      "date": "2020-12-17",
+      "url": "https://data.riksdagen.se/dokument/H80364.html",
+      "relevance": "partial",
       "note": null
     }
   ]

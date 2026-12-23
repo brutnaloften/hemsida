@@ -17,10 +17,17 @@
   "committee": "FöU",
   "keywords": ["psykologiskt försvar", "påverkanskampanjer", "ny myndighet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning presenterade i maj 2020 ett förslag om en ny myndighet som ska leda och samordna det psykologiska försvaret. Utredningen gäller försvarsvilja, motståndskraft och skydd mot otillbörlig informationspåverkan för att värna de demokratiska processerna. Dokumentet visar ett förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,16 @@
       "date": "2019-01-11",
       "promises": ["januari-myndighet-for-psykologiskt-forsvar"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B329",
+      "designation": "SOU 2020:29",
+      "title": "En ny myndighet för att stärka det psykologiska försvaret",
+      "date": "2020-05-27",
+      "url": "https://data.riksdagen.se/dokument/H8B329.html",
+      "relevance": "full",
       "note": null
     }
   ]

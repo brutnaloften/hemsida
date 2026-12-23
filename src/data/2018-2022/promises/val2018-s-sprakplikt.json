@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["språkplikt", "sfi", "försörjningsstöd", "asylsökande"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2020 fram ett förslag om att den som får försörjningsstöd ska delta i svenska för invandrare (sfi) för att räknas som tillgänglig för arbete. Riksdagen biföll förslaget i februari 2021 och ändrade socialtjänstlagen. I juni 2021 angav riksdagen att kravet gällt sedan 1 april 2021. Dokumenten gäller den del av löftet som rör försörjningsstöd.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": ["januari-sprakplikt"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80355",
+      "designation": "Prop. 2020/21:55",
+      "title": "Språkplikt - deltagande i vuxenutbildning i svenska för invandrare (sfi) för rätt till försörjningsstöd",
+      "date": "2020-12-08",
+      "url": "https://data.riksdagen.se/dokument/H80355.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU21",
+      "designation": "Bet. 2020/21:SoU21",
+      "title": "Språkplikt – deltagande i vuxenutbildning i svenska för invandrare (sfi) för rätt till försörjningsstöd",
+      "date": "2021-02-24",
+      "url": "https://data.riksdagen.se/dokument/H801SoU21.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU24",
+      "designation": "Bet. 2020/21:SoU24",
+      "title": "Socialtjänst- och barnfrågor",
+      "date": "2021-06-07",
+      "url": "https://data.riksdagen.se/dokument/H801SoU24.html",
+      "relevance": "partial",
       "note": null
     }
   ]

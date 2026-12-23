@@ -17,10 +17,17 @@
   "committee": "FiU",
   "keywords": ["statliga jobb", "omlokalisering", "myndigheter", "lokalisering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnades i juni 2019 om ökad statlig närvaro i Härnösand. Den föreslår att arbete motsvarande omkring 80 heltidstjänster inom statliga myndigheter flyttas från Stockholm till Härnösand. Dokumentet gäller bara en del av löftet, nämligen en enskild kommun, och visar ett förslag men inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,16 @@
       "promises": ["januari-inga-nya-myndigheter-i-stockholm"],
       "outcome": "weakened",
       "note": "Avtalet lokaliserar inga nya myndigheter i Stockholm, men säger inget om att fördela de statliga jobben i övrigt."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B333",
+      "designation": "SOU 2019:33",
+      "title": "Ökad statlig närvaro i Härnösand",
+      "date": "2019-06-17",
+      "url": "https://data.riksdagen.se/dokument/H7B333.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["fordonsskatt", "koldioxidutsläpp", "miljöstyrning", "vägtrafikskatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2020 fram ett förslag om högre malus, alltså högre fordonsskatt, för nya bensin- och dieselbilar i bonus–malus-systemet. Riksdagen biföll förslaget i februari 2021, med en ändring i vägtrafikskattelagen som höjer koldioxidbeloppet i malus för nya lätta bensin- och dieselfordon. Det stärker miljöstyrningen i fordonsskatten för nya fordon.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": ["januari-starkt-och-forenklad-bonus-malus"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80368",
+      "designation": "Prop. 2020/21:68",
+      "title": "Förstärkt och förenklad miljöstyrning i bonus-malus-systemet",
+      "date": "2020-12-17",
+      "url": "https://data.riksdagen.se/dokument/H80368.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU16",
+      "designation": "Bet. 2020/21:SkU16",
+      "title": "Förstärkt och förenklad miljöstyrning i bonus–malus-systemet",
+      "date": "2021-02-11",
+      "url": "https://data.riksdagen.se/dokument/H801SkU16.html",
+      "relevance": "full",
       "note": null
     }
   ]

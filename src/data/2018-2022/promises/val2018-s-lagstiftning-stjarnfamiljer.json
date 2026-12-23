@@ -17,10 +17,17 @@
   "committee": "CU",
   "keywords": ["föräldraskap", "stjärnfamiljer", "föräldrabalken", "flerföräldraskap"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i november 2018 att föräldrapenning och föräldraledighet ska gälla även för en förälders sambo, utan krav på äktenskap eller gemensamma barn. Det rör en del av löftet. En statlig utredning från juli 2022 gick igenom reglerna om föräldraskap och lade förslag om bredare adoptionsmöjligheter och om familjer med fler än två vuxna med föräldraansvar.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SfU11",
+      "designation": "Bet. 2018/19:SfU11",
+      "title": "Föräldrapenning för fler familjekonstellationer och reserverad grundnivå",
+      "date": "2018-11-16",
+      "url": "https://data.riksdagen.se/dokument/H601SfU11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB338",
+      "designation": "SOU 2022:38",
+      "title": "Alla tiders föräldraskap",
+      "date": "2022-07-01",
+      "url": "https://data.riksdagen.se/dokument/HAB338.html",
+      "relevance": "full",
       "note": null
     }
   ]

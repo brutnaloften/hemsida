@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["barnhälsovård", "elevhälsa", "ungdomsmottagning", "samordning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i maj 2021 fram förslag om ett nationellt hälsoprogram för barn och unga från graviditet till vuxen ålder, med stärkt samordning inom vården. Programmet gäller åldrarna 0–20 år, så det hör till en del av löftet om ansvar fram till 25 år. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,16 @@
       "promises": ["januari-utred-samordnad-barn-och-ungdomshalsa"],
       "outcome": "weakened",
       "note": "Avtalet utreder hur samordningen kring barns hälsa upp till 18 år kan stärkas, i stället för att införa en samordnad barn- och ungdomshälsa upp till 25 år."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B334",
+      "designation": "SOU 2021:34",
+      "title": "Börja med barnen! Sammanhållen god och nära vård för barn och unga",
+      "date": "2021-05-04",
+      "url": "https://data.riksdagen.se/dokument/H9B334.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

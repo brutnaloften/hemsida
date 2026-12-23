@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["asyllagstiftning", "utlänningslagen", "EU-miniminivå", "uppehållstillstånd"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i juni 2019 att förlänga lagen om tillfälliga begränsningar av uppehållstillstånd, som anpassar svenska regler till EU-rättens miniminivå. Regeringen föreslog i april 2021 ändringar i utlänningslagen så att reglerna inte väsentligen avviker från andra EU-länders. Riksdagen biföll i juni 2021 en permanent reform med bland annat tidsbegränsade tillstånd.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -33,6 +40,36 @@
       ],
       "outcome": "weakened",
       "note": "Avtalet förlänger den tillfälliga lagen i två år men ger samtidigt alternativt skyddsbehövande samma rätt till familjeåterförening som flyktingar."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SfU26",
+      "designation": "Bet. 2018/19:SfU26",
+      "title": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "date": "2019-06-13",
+      "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803191",
+      "designation": "Prop. 2020/21:191",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-04-29",
+      "url": "https://data.riksdagen.se/dokument/H803191.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU28",
+      "designation": "Bet. 2020/21:SfU28",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-06-21",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["inkomstskatt", "jobbskatteavdrag", "skattesänkning", "arbetsinkomst"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i oktober 2020 fram ett förslag om skattereduktion för förvärvsinkomster, och riksdagen beslutade om den i november 2020. I oktober 2020 beslutade riksdagen också om en regional skattereduktion för boende i glest befolkade områden, och i oktober 2021 om en tillfällig skattereduktion för arbetsinkomster 2021–2022. De två sistnämnda gäller bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -32,6 +39,46 @@
         "januari-gron-skattevaxling-femton-miljarder"
       ],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU6",
+      "designation": "Bet. 2020/21:SkU6",
+      "title": "Skattereduktion för boende i vissa glest befolkade områden – regional skattereduktion",
+      "date": "2020-10-20",
+      "url": "https://data.riksdagen.se/dokument/H801SkU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80337",
+      "designation": "Prop. 2020/21:37",
+      "title": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "date": "2020-10-20",
+      "url": "https://data.riksdagen.se/dokument/H80337.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU14",
+      "designation": "Bet. 2020/21:SkU14",
+      "title": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "date": "2020-11-26",
+      "url": "https://data.riksdagen.se/dokument/H801SkU14.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SkU2",
+      "designation": "Bet. 2021/22:SkU2",
+      "title": "Tillfällig skattereduktion för arbetsinkomster för att hantera ökade arbetskostnader till följd av pandemin",
+      "date": "2021-10-12",
+      "url": "https://data.riksdagen.se/dokument/H901SkU2.html",
+      "relevance": "partial",
       "note": null
     }
   ]

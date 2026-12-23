@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["kamerabevakning", "kamerabevakningslagen", "trygghet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i juni 2019 fram ett förslag om att ta bort tillståndskravet för polisens, Tullverkets, Kustbevakningens och Säkerhetspolisens kamerabevakning. Riksdagen beslutade om ändringen i november 2019. I mars 2022 uppmanade riksdagen regeringen att ge kommuner och regioner samma möjlighet som polisen att sätta upp kameror på allmän plats. Dokumenten gäller kamerabevakningen.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H603147",
+      "designation": "Prop. 2018/19:147",
+      "title": "Kamerabevakning i brottsbekämpningen - ett enklare förfarande",
+      "date": "2019-06-25",
+      "url": "https://data.riksdagen.se/dokument/H603147.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU5",
+      "designation": "Bet. 2019/20:JuU5",
+      "title": "Kamerabevakning i brottsbekämpningen  -  ett enklare förfarande",
+      "date": "2019-11-07",
+      "url": "https://data.riksdagen.se/dokument/H701JuU5.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU24",
+      "designation": "Bet. 2021/22:JuU24",
+      "title": "Processrättsliga frågor",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H901JuU24.html",
+      "relevance": "partial",
       "note": null
     }
   ]

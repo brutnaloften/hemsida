@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["vapenbrott", "vapenlagen", "illegala vapen", "explosiva varor"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i juni 2019 ett tillkännagivande om att regeringen ska återkomma med förslag om strängare straff för vapenbrott och vapensmuggling. I juli 2019 lades en departementspromemoria fram med förslag om högre straff för synnerligen grovt vapenbrott och ett särskilt brott för vapensmuggling. I maj 2020 beslutade riksdagen om ett tillkännagivande om att vapensmuggling ska bli ett eget brott.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU29",
+      "designation": "Bet. 2018/19:JuU29",
+      "title": "Vapenfrågor",
+      "date": "2019-06-11",
+      "url": "https://data.riksdagen.se/dokument/H601JuU29.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H7B414",
+      "designation": "Ds 2019:14",
+      "title": "En strängare syn på vapenbrott och smuggling av vapen och explosiva varor",
+      "date": "2019-07-15",
+      "url": "https://data.riksdagen.se/dokument/H7B414.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU33",
+      "designation": "Bet. 2019/20:JuU33",
+      "title": "Vapenfrågor",
+      "date": "2020-05-29",
+      "url": "https://data.riksdagen.se/dokument/H701JuU33.html",
+      "relevance": "partial",
       "note": null
     }
   ]

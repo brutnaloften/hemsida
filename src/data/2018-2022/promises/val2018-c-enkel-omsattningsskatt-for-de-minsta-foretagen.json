@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["omsättningsskatt", "småföretag", "förenklad beskattning", "regelförenkling"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i december 2019 en utredare i uppdrag att föreslå regelförenklingar för enskilda näringsidkare och ett frivilligt system där skatten baseras på omsättningen för de minsta företagen. Utredningen lämnade i september 2020 förslag om förenklingar inom dagens skattesystem. I juli 2021 föreslogs ett frivilligt mikroföretagarkonto med 30 procents skatt på omsättningen. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,36 @@
       "promises": ["januari-forenkla-beskattning-och-regler-mikroforetag"],
       "outcome": "weakened",
       "note": "Avtalet förenklar beskattningen av mikroföretag men nämner ingen skatt på omsättningen."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B1102",
+      "designation": "Dir. 2019:102",
+      "title": "Förenklade skatteregler för att underlätta och främja egenföretagande",
+      "date": "2019-12-19",
+      "url": "https://data.riksdagen.se/dokument/H7B1102.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B350",
+      "designation": "SOU 2020:50",
+      "title": "Enklare skatteregler för enskilda näringsidkare",
+      "date": "2020-09-02",
+      "url": "https://data.riksdagen.se/dokument/H8B350.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B355",
+      "designation": "SOU 2021:55",
+      "title": "Mikroföretagarkonto - schabloniserad inkomstbeskattning för de minsta företagen",
+      "date": "2021-07-01",
+      "url": "https://data.riksdagen.se/dokument/H9B355.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

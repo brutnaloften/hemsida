@@ -22,10 +22,17 @@
     "särskilt stöd"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att utveckla och förtydliga reglerna för resursskolor. Riksdagen fattade beslut om detta i maj 2022. De båda dokumenten gäller resursskolorna, alltså en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -35,6 +42,26 @@
       "promises": ["januari-stod-till-elever-med-sarskilda-behov"],
       "outcome": "weakened",
       "note": "Avtalet utvecklar resursskolorna och stärker särskolan, men nämner inte specialskolorna."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903156",
+      "designation": "Prop. 2021/22:156",
+      "title": "Resursskolor och tilläggsbelopp för särskilt stöd",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903156.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU31",
+      "designation": "Bet. 2021/22:UbU31",
+      "title": "Resursskolor och tilläggsbelopp för särskilt stöd",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901UbU31.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

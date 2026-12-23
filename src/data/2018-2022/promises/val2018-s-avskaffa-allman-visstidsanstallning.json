@@ -17,10 +17,17 @@
   "committee": "AU",
   "keywords": ["allmän visstidsanställning", "anställningsskydd", "LAS", "visstid"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att särskild visstidsanställning ska ersätta allmän visstidsanställning i anställningsskyddslagen. Riksdagens utskott föreslog i juni 2022 bifall till förslaget. En statlig utredning i juni 2020 motverkar löftet genom att behålla allmän visstidsanställning och stärka den med företrädesrätt till fasta jobb.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,36 @@
       "promises": ["januari-reformera-las"],
       "outcome": "weakened",
       "note": "LAS-utredningen ska föreslå bättre balans i anställningsskyddet mellan olika anställningsformer, men avtalet säger inget om att avskaffa allmän visstidsanställning."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B330",
+      "designation": "SOU 2020:30",
+      "title": "En moderniserad arbetsrätt",
+      "date": "2020-06-02",
+      "url": "https://data.riksdagen.se/dokument/H8B330.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903176",
+      "designation": "Prop. 2021/22:176",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU12",
+      "designation": "Bet. 2021/22:AU12",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-06-07",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

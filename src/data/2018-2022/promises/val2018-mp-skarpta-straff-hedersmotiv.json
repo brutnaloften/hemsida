@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["hedersmotiv", "straffskärpning", "straffskärpningsgrund", "brottsbalken"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om att hedersmotiv ska väga tyngre när straffet bestäms. Förslaget innehöll också ett nytt brott för barnäktenskap. Riksdagen fattade beslut om propositionen i maj 2020. I april 2022 biföll riksdagen ett förslag om ett nytt brott, hedersförtryck, med samma straffskala som grov fridskränkning.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": ["januari-straffskarpningsgrund-hedersmotiv"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703131",
+      "designation": "Prop. 2019/20:131",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-03-24",
+      "url": "https://data.riksdagen.se/dokument/H703131.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU23",
+      "designation": "Bet. 2019/20:JuU23",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H701JuU23.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU17",
+      "designation": "Bet. 2021/22:JuU17",
+      "title": "Ett särskilt brott för hedersförtryck",
+      "date": "2022-04-21",
+      "url": "https://data.riksdagen.se/dokument/H901JuU17.html",
+      "relevance": "full",
       "note": null
     }
   ]

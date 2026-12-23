@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["terroristbrott", "straffskärpning", "terrorlagstiftning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i juni 2021 om ett tillkännagivande till regeringen: straffen för terrorism är för låga och ska höjas, och en utredning om ännu strängare straffskalor ska tillsättas. Regeringen föreslog i mars 2022 en ny terroristbrottslag med skärpta straff för de flesta brotten. Riksdagen biföll förslaget i maj 2022 och riktade ett nytt tillkännagivande om ytterligare skärpta straff.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU29",
+      "designation": "Bet. 2020/21:JuU29",
+      "title": "Terrorism",
+      "date": "2021-06-03",
+      "url": "https://data.riksdagen.se/dokument/H801JuU29.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903133",
+      "designation": "Prop. 2021/22:133",
+      "title": "En samlad straffrättslig terrorismlagstiftning",
+      "date": "2022-03-01",
+      "url": "https://data.riksdagen.se/dokument/H903133.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU31",
+      "designation": "Bet. 2021/22:JuU31",
+      "title": "En samlad straffrättslig terrorismlagstiftning",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901JuU31.html",
+      "relevance": "full",
       "note": null
     }
   ]

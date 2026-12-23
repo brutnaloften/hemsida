@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["avstängning", "omplacering", "skollagen", "disciplinära åtgärder"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om skollagsändringar som ger rektorn större möjligheter att besluta om avstängning och tillfällig placering av elever. Riksdagen biföll förslaget i juni 2022. Det gäller trygghet och studiero i stort och är inte riktat särskilt mot elever som hotat eller utsatt andra för våld, så det täcker en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": ["januari-lattare-att-stanga-av-eller-omplacera-elever"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903160",
+      "designation": "Prop. 2021/22:160",
+      "title": "Skolans arbete med trygghet och studiero",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903160.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU28",
+      "designation": "Bet. 2021/22:UbU28",
+      "title": "Skolans arbete med trygghet och studiero",
+      "date": "2022-06-02",
+      "url": "https://data.riksdagen.se/dokument/H901UbU28.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -22,10 +22,17 @@
     "uppehållstillstånd"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i mars 2020 att regeringen ska ge utredningen om arbetskraftsinvandring nya direktiv, bland annat om att locka internationell kompetens. Regeringen föreslog i februari 2022 ett nytt uppehållstillstånd för vissa högkvalificerade som söker arbete eller undersöker att starta företag. Riksdagen biföll förslaget i april 2022 och ändrade reglerna om tillstånd för att söka arbete. Det gäller en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,36 @@
       "date": "2019-01-11",
       "promises": ["januari-visum-for-hogkvalificerade"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU25",
+      "designation": "Bet. 2019/20:SfU25",
+      "title": "Nya direktiv till utredningen om arbetskraftsinvandring",
+      "date": "2020-03-26",
+      "url": "https://data.riksdagen.se/dokument/H701SfU25.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903134",
+      "designation": "Prop. 2021/22:134",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-02-24",
+      "url": "https://data.riksdagen.se/dokument/H903134.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU22",
+      "designation": "Bet. 2021/22:SfU22",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H901SfU22.html",
+      "relevance": "partial",
       "note": null
     }
   ]

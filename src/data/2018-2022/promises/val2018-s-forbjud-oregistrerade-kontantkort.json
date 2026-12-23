@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["kontantkort", "registrering", "elektronisk kommunikation"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En promemoria från juni 2020 föreslog att kontantkort måste registreras och att abonnenten ska identifieras. Regeringen lade i mars 2022 fram en proposition om detta. Riksdagen biföll förslaget i juni 2022. Dokumenten gäller registrering av uppgifter om kontantkortsinnehavare.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H8B412",
+      "designation": "Ds 2020:12",
+      "title": "Registrering av kontantkort, m.m.",
+      "date": "2020-06-02",
+      "url": "https://data.riksdagen.se/dokument/H8B412.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903183",
+      "designation": "Prop. 2021/22:183",
+      "title": "Registrering av kontantkort – förbättrad tillgång till uppgifter för brottsbekämpande myndigheter",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903183.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU34",
+      "designation": "Bet. 2021/22:JuU34",
+      "title": "Registrering av kontantkort – förbättrad tillgång till uppgifter för brottsbekämpande myndigheter",
+      "date": "2022-06-09",
+      "url": "https://data.riksdagen.se/dokument/H901JuU34.html",
+      "relevance": "full",
       "note": null
     }
   ]

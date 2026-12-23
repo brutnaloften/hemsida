@@ -17,10 +17,17 @@
   "committee": "AU",
   "keywords": ["korttidsarbete", "korttidspermittering", "stöd vid korttidsarbete"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i maj 2020 att stödet vid korttidsarbete tillfälligt förstärks, med arbetstidsminskning på upp till 80 procent, skärpt kontroll och omkring 75 miljarder kronor i anslag, och riksdagen biföll förslaget samma månad. I september 2021 föreslog regeringen en möjlighet att göra en ny anmälan om avstämning av stödet och ett förfarande för påminnelser. Åtgärderna utvecklar systemet, men den del av löftet som gäller validering, utbildning och kompetensutveckling för dem som deltar behandlas i mindre grad i dokumenten.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,46 @@
       "date": "2019-01-11",
       "promises": ["januari-forstark-stodet-for-korttidsarbete"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703166",
+      "designation": "Prop. 2019/20:166",
+      "title": "Extra ändringsbudget för 2020 – Fler kraftfulla åtgärder med anledning av coronaviruset",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H703166.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701FiU59",
+      "designation": "Bet. 2019/20:FiU59",
+      "title": "Extra ändringsbudget för 2020 - Anpassningar av reglerna om stöd vid korttidsarbete och tillfälliga anstånd samt ett effektivare informationsutbyte inom Skatteverket m.m. med anledning av coronaviruset",
+      "date": "2020-05-26",
+      "url": "https://data.riksdagen.se/dokument/H701FiU59.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90314",
+      "designation": "Prop. 2021/22:14",
+      "title": "En möjlighet till ny anmälan om avstämning av stöd vid korttidsarbete och ett nytt förfarande vid sen anmälan om avstämning",
+      "date": "2021-09-23",
+      "url": "https://data.riksdagen.se/dokument/H90314.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901NU6",
+      "designation": "Bet. 2021/22:NU6",
+      "title": "En möjlighet till ny anmälan om avstämning av stöd vid korttidsarbete och ett nytt förfarande vid sen anmälan om avstämning",
+      "date": "2021-10-19",
+      "url": "https://data.riksdagen.se/dokument/H901NU6.html",
+      "relevance": "partial",
       "note": null
     }
   ]

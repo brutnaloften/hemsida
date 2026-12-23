@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["hemlig dataavläsning", "Säkerhetspolisen", "krypterad kommunikation"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2019 fram ett förslag om hemlig dataavläsning, ett tvångsmedel för att komma runt kryptering. Riksdagen beslutade i februari 2020 om en lag som låter brottsbekämpande myndigheter läsa information som annars är oåtkomlig, bland annat krypterad kommunikation. En utredning föreslog i april 2022 att hemliga tvångsmedel som dataavläsning och avlyssning av elektronisk kommunikation ska få användas i större utsträckning. Dokumenten gäller myndigheter i allmänhet, och Säkerhetspolisen är en av dem.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70364",
+      "designation": "Prop. 2019/20:64",
+      "title": "Hemlig dataavläsning",
+      "date": "2019-12-16",
+      "url": "https://data.riksdagen.se/dokument/H70364.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU19",
+      "designation": "Bet. 2019/20:JuU19",
+      "title": "Hemlig dataavläsning",
+      "date": "2020-02-14",
+      "url": "https://data.riksdagen.se/dokument/H701JuU19.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB319",
+      "designation": "SOU 2022:19",
+      "title": "Utökade möjligheter att använda hemliga tvångsmedel",
+      "date": "2022-04-29",
+      "url": "https://data.riksdagen.se/dokument/HAB319.html",
+      "relevance": "partial",
       "note": null
     }
   ]

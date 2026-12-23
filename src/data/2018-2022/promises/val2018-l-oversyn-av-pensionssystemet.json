@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["pensionssystemet", "pensionsgruppen", "översyn", "allmän pension"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen presenterade i februari 2019 en promemoria med förslag om en riktålder och höjda åldersgränser i pensionssystemet. Riksdagen beslutade i oktober 2019 om en riktålder och en högre lägsta uttagsålder, som ett första steg i pensionsöverenskommelsen. Dokumenten gäller den del av löftet som handlar om längre arbetsliv.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H7B42",
+      "designation": "Ds 2019:2",
+      "title": "Höjda åldersgränser i pensionssystemet och i andra trygghetssystem",
+      "date": "2019-02-08",
+      "url": "https://data.riksdagen.se/dokument/H7B42.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU5",
+      "designation": "Bet. 2019/20:SfU5",
+      "title": "En riktålder för höjda pensioner och följsamhet till ett längre liv",
+      "date": "2019-10-11",
+      "url": "https://data.riksdagen.se/dokument/H701SfU5.html",
+      "relevance": "partial",
       "note": null
     }
   ]

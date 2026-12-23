@@ -17,10 +17,17 @@
   "committee": "AU",
   "keywords": ["statliga jobb", "myndighetsutlokalisering", "statlig närvaro", "servicekontor"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i april 2019 om en samlad struktur för lokal statlig service, med servicekontor under Statens servicecenter, vilket rör statlig närvaro på orten. I juni 2019 lämnade en utredning förslag om att flytta omkring 80 årsarbetskrafter statligt arbete från Stockholm till Härnösand. Dokumenten gäller statlig närvaro och en ort, Härnösand.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["januari-inga-nya-myndigheter-i-stockholm", "januari-fler-servicekontor"],
       "outcome": "weakened",
       "note": "Avtalet bygger ut servicekontoren och lokaliserar inga nya myndigheter i Stockholm, men säger inget om att flytta statliga jobb i övrigt."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601KU35",
+      "designation": "Bet. 2018/19:KU35",
+      "title": "Samlad struktur för tillhandahållande av lokal statlig service",
+      "date": "2019-04-12",
+      "url": "https://data.riksdagen.se/dokument/H601KU35.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B333",
+      "designation": "SOU 2019:33",
+      "title": "Ökad statlig närvaro i Härnösand",
+      "date": "2019-06-17",
+      "url": "https://data.riksdagen.se/dokument/H7B333.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

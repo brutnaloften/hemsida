@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["kemikalieskatt", "farliga kemikalier", "kläder", "skor"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i april 2019 en utredare i uppdrag att utforma en skatt på skadliga kemikalier i kläder och skor. Uppdraget gäller bland annat vilka produktgrupper som ska omfattas och lagförslag, samt en möjlig senare utvidgning till fler produktgrupper. Dokumentet täcker kläder och skor, alltså en del av löftet om fler varor och produkttyper.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,16 @@
       "date": "2019-01-11",
       "promises": ["januari-skatt-pa-kemikalier-i-klader-och-skor"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B115",
+      "designation": "Dir. 2019:15",
+      "title": "Skatt på skadliga kemikalier i kläder och skor",
+      "date": "2019-04-18",
+      "url": "https://data.riksdagen.se/dokument/H7B115.html",
+      "relevance": "full",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["aktivt skolval", "skolval", "skolsegregation", "skolplacering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i april 2020 ett gemensamt nationellt skolvalssystem där alla vårdnadshavare deltar och det fria valet består. Riksdagen avslog i juni 2022 regeringens skolvalsproposition, utom regler om urval till resursskolor, och bad regeringen återkomma med ett utvecklat skolval med obligatoriskt val, bättre information och kötid. Dokumenten gäller en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B328",
+      "designation": "SOU 2020:28",
+      "title": "En mer likvärdig skola - minskad skolsegregation och förbättrad resurstilldelning",
+      "date": "2020-04-27",
+      "url": "https://data.riksdagen.se/dokument/H8B328.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU33",
+      "designation": "Bet. 2021/22:UbU33",
+      "title": "Ett mer likvärdigt skolval",
+      "date": "2022-06-09",
+      "url": "https://data.riksdagen.se/dokument/H901UbU33.html",
+      "relevance": "partial",
       "note": null
     }
   ]

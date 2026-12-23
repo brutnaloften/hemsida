@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["kvalificering", "bosättningstid", "socialförsäkring", "välfärdssystem"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i juni 2020 att tid som bott i ett tidigare hemland inte längre ska räknas som försäkringstid, och kopplade grundpension till försäkringstid. Riksdagen riktade i februari 2022 ett tillkännagivande till regeringen om garantipensionen. Regeringen la i april 2022 fram en proposition om samma sak för garantipension och omställningspension, och riksdagen fattade beslut i juni 2022. Dokumenten gäller bara pensioner.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,46 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B332",
+      "designation": "SOU 2020:32",
+      "title": "Grundpension Några anslutande frågor",
+      "date": "2020-06-05",
+      "url": "https://data.riksdagen.se/dokument/H8B332.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU12",
+      "designation": "Bet. 2021/22:SfU12",
+      "title": "Pensioner",
+      "date": "2022-02-18",
+      "url": "https://data.riksdagen.se/dokument/H901SfU12.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903237",
+      "designation": "Prop. 2021/22:237",
+      "title": "Borttagande av regler för tillgodoräknande av försäkringstid i vissa situationer",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H903237.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU30",
+      "designation": "Bet. 2021/22:SfU30",
+      "title": "Borttagande av regler för tillgodoräknande av försäkringstid",
+      "date": "2022-06-13",
+      "url": "https://data.riksdagen.se/dokument/H901SfU30.html",
+      "relevance": "partial",
       "note": null
     }
   ]

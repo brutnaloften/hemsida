@@ -17,10 +17,17 @@
   "committee": "FiU",
   "keywords": ["bankunionen", "finansiell tillsyn", "EU", "bankunion"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från december 2019 analyserade fördelar, nackdelar och risker med att Sverige deltar i bankunionen. Den beskriver också hur ett nära samarbete skulle fungera. Dokumentet gäller bara en del av löftet: analysen av ett svenskt deltagande.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,16 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B352",
+      "designation": "SOU 2019:52",
+      "title": "Sverige och bankunionen",
+      "date": "2019-12-09",
+      "url": "https://data.riksdagen.se/dokument/H7B352.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["LSS", "personlig assistans", "assistansersättning", "funktionsnedsättning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att ändra LSS så att grundläggande behov av personlig assistans för personer med psykisk funktionsnedsättning förtydligas, och om ökad rättssäkerhet för barn. Riksdagen fattade beslut om förslaget i juni 2022. Dokumenten gäller bara denna del av löftet, assistansen.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -32,6 +39,26 @@
         "januari-assistans-for-egenvard-aterstalls"
       ],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903214",
+      "designation": "Prop. 2021/22:214",
+      "title": "Stärkt rätt till personlig assistans – grundläggande behov för personer som har en psykisk funktionsnedsättning och ökad rättssäkerhet för barn",
+      "date": "2022-03-28",
+      "url": "https://data.riksdagen.se/dokument/H903214.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU34",
+      "designation": "Bet. 2021/22:SoU34",
+      "title": "Stärkt rätt till personlig assistans – grundläggande behov för personer som har en psykisk funktionsnedsättning och ökad rättssäkerhet för barn",
+      "date": "2022-06-13",
+      "url": "https://data.riksdagen.se/dokument/H901SoU34.html",
+      "relevance": "partial",
       "note": null
     }
   ]

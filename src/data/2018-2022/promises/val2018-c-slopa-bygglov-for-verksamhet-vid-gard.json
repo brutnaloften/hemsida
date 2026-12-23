@@ -17,10 +17,17 @@
   "committee": "CU",
   "keywords": ["bygglov", "plan- och bygglagen", "gård", "landsbygdsföretag"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i juni 2021 att bygglov inte ska krävas för ekonomibyggnader utanför detaljplan. Den föreslog också undantag för att inreda lokaler, till exempel ett kafé i ett växthus, upp till 50 kvadratmeter utanför detaljplan. Dokumenten visar förslag, inget beslut. De gäller en del av löftet: kafé och ekonomibyggnader.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,16 @@
       "promises": ["januari-utred-bygglovsfrihet-for-gardsnara-verksamhet"],
       "outcome": "weakened",
       "note": "Avtalet utreder ett slopat bygglovskrav i stället för att slopa det."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B347",
+      "designation": "SOU 2021:47",
+      "title": "Ett nytt regelverk för bygglov",
+      "date": "2021-06-14",
+      "url": "https://data.riksdagen.se/dokument/H9B347.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

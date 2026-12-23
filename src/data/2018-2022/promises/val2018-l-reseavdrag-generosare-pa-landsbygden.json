@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["reseavdrag", "landsbygd", "kollektivtrafik", "inkomstskatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i oktober 2020 om en regional skattereduktion på 1 675 kronor för boende i glest befolkade områden. Regeringen lade i april 2022 fram ett förslag om ett avståndsbaserat reseavdrag med högre nedre avståndsgräns i storstäder, och riksdagen godkände i juni 2022 ett nytt avståndsbaserat avdrag som ska vara mer generöst på glesbygd. Skärpningen i storstäderna täcks bara av förslaget.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,36 @@
       "promises": ["januari-avstandsbaserat-reseavdrag"],
       "outcome": "weakened",
       "note": "Avtalet inför ett avståndsbaserat och färdmedelsoberoende reseavdrag, men säger inte att det ska vara generösare på landsbygden och stramare i storstäderna."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU6",
+      "designation": "Bet. 2020/21:SkU6",
+      "title": "Skattereduktion för boende i vissa glest befolkade områden – regional skattereduktion",
+      "date": "2020-10-20",
+      "url": "https://data.riksdagen.se/dokument/H801SkU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903228",
+      "designation": "Prop. 2021/22:228",
+      "title": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H903228.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SkU29",
+      "designation": "Bet. 2021/22:SkU29",
+      "title": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk",
+      "date": "2022-06-02",
+      "url": "https://data.riksdagen.se/dokument/H901SkU29.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

@@ -17,10 +17,17 @@
   "committee": "KU",
   "keywords": ["demokrativillkor", "statsbidrag", "civilsamhället", "återkrav"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i juni 2019 ett gemensamt demokrativillkor för statsbidrag till civilsamhället, med möjlighet att återkräva bidrag som redan betalats ut. Regeringen lade i augusti 2022 fram ett förslag om demokrativillkor för stöd från Allmänna arvsfonden och till trossamfund. Dokumenten visar förslag, inget beslut, och gäller stöd till civilsamhället.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["januari-inga-offentliga-medel-till-barnvigslar"],
       "outcome": "weakened",
       "note": "Avtalet stoppar offentliga medel till föreningar som genomför barnvigslar eller sanktionerar hedersbrott, men inte till antidemokratiska organisationer i stort."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B335",
+      "designation": "SOU 2019:35",
+      "title": "Demokrativillkor för bidrag till civilsamhället",
+      "date": "2019-06-17",
+      "url": "https://data.riksdagen.se/dokument/H7B335.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903272",
+      "designation": "Prop. 2021/22:272",
+      "title": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "date": "2022-08-02",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

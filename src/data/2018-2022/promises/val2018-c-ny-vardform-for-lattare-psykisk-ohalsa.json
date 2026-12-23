@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["psykisk ohälsa", "första linjens vård", "psykiatri", "tidiga insatser"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i maj 2021 ett betänkande om hur barn och unga med lätt till måttlig psykisk ohälsa kan få stöd i primärvården, bland annat genom att samla första linjens verksamheter under \"en väg in\". Dokumentet gäller bara barn och unga, alltså en del av löftet, och visar förslag men inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,16 @@
       "promises": ["januari-utred-vardform-for-lattare-psykisk-ohalsa"],
       "outcome": "weakened",
       "note": "Avtalet utreder en ny vårdform för lättare psykisk ohälsa i stället för att införa den."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B334",
+      "designation": "SOU 2021:34",
+      "title": "Börja med barnen! Sammanhållen god och nära vård för barn och unga",
+      "date": "2021-05-04",
+      "url": "https://data.riksdagen.se/dokument/H9B334.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

@@ -17,10 +17,17 @@
   "committee": "KU",
   "keywords": ["samer", "sanningskommission", "upprättelse", "urfolk"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i november 2021 en sanningskommission i uppdrag att kartlägga politiken mot samerna och dess följder samt lämna förslag på upprättelse och försoning. Riksdagen beslutade i januari 2022 om en ordning för samråd i frågor som rör samerna. I april 2022 beslutade riksdagen om ett tillkännagivande om att utreda hur samiska kvarlevor och föremål kan återlämnas, som en del av försoningen.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H9B1103",
+      "designation": "Dir. 2021:103",
+      "title": "Kartläggning och granskning av den politik som förts gentemot samerna och dess konsekvenser för det samiska folket",
+      "date": "2021-11-03",
+      "url": "https://data.riksdagen.se/dokument/H9B1103.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901KU4",
+      "designation": "Bet. 2021/22:KU4",
+      "title": "En konsultationsordning i frågor som rör det samiska folket",
+      "date": "2022-01-14",
+      "url": "https://data.riksdagen.se/dokument/H901KU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901KrU6",
+      "designation": "Bet. 2021/22:KrU6",
+      "title": "Kulturarvsfrågor",
+      "date": "2022-04-25",
+      "url": "https://data.riksdagen.se/dokument/H901KrU6.html",
+      "relevance": "partial",
       "note": null
     }
   ]

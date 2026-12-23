@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["skattefusk", "skatteundandragande", "Skatteverket"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i oktober 2018 skärpt internationellt utbyte av information om finansiella konton, och riksdagen beslutade om det i november 2018. Under 2020 lade regeringen fram förslag om bättre informationsutbyte inom Skatteverket och mer pengar till kontroll, och om omvänd moms på vissa elprodukter. Riksdagen beslutade om dem och om Skatteverkets budget för 2021.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,76 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H6039",
+      "designation": "Prop. 2018/19:9",
+      "title": "Ytterligare ändringar vad gäller automatiskt utbyte av upplysningar om finansiella konton och några andra skattefrågor",
+      "date": "2018-10-23",
+      "url": "https://data.riksdagen.se/dokument/H6039.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SkU5",
+      "designation": "Bet. 2018/19:SkU5",
+      "title": "Ytterligare ändringar vad gäller automatiskt utbyte av upplysningar om finansiella konton och några andra skattefrågor",
+      "date": "2018-11-30",
+      "url": "https://data.riksdagen.se/dokument/H601SkU5.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703166",
+      "designation": "Prop. 2019/20:166",
+      "title": "Extra ändringsbudget för 2020 – Fler kraftfulla åtgärder med anledning av coronaviruset",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H703166.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701FiU59",
+      "designation": "Bet. 2019/20:FiU59",
+      "title": "Extra ändringsbudget för 2020 - Anpassningar av reglerna om stöd vid korttidsarbete och tillfälliga anstånd samt ett effektivare informationsutbyte inom Skatteverket m.m. med anledning av coronaviruset",
+      "date": "2020-05-26",
+      "url": "https://data.riksdagen.se/dokument/H701FiU59.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80320",
+      "designation": "Prop. 2020/21:20",
+      "title": "Omvänd skattskyldighet vid omsättning av vissa varor",
+      "date": "2020-10-13",
+      "url": "https://data.riksdagen.se/dokument/H80320.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU7",
+      "designation": "Bet. 2020/21:SkU7",
+      "title": "Omvänd skattskyldighet vid omsättning av vissa varor",
+      "date": "2020-11-26",
+      "url": "https://data.riksdagen.se/dokument/H801SkU7.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU1",
+      "designation": "Bet. 2020/21:SkU1",
+      "title": "Utgiftsområde 3 Skatt, tull och exekution",
+      "date": "2020-11-27",
+      "url": "https://data.riksdagen.se/dokument/H801SkU1.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["bonus-malus", "klimatbonus", "fordonsskatt", "miljöbilar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2019 om medel till klimatbonus och en ny premie för ellastbilar. I februari 2021 och april 2022 beslutade riksdagen att skärpa straffavgiften för nya lätta bensin- och dieselfordon, först genom höjd fordonsskatt och sedan genom lägre koldioxidgränser. Dokumenten gäller bonusen och straffavgiften för lätta fordon.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,66 @@
       "date": "2019-01-11",
       "promises": ["januari-starkt-och-forenklad-bonus-malus"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701MJU1",
+      "designation": "Bet. 2019/20:MJU1",
+      "title": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "date": "2019-12-16",
+      "url": "https://data.riksdagen.se/dokument/H701MJU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801MJU3",
+      "designation": "Bet. 2020/21:MJU3",
+      "title": "Riksrevisionens rapport om statliga åtgärder för fler miljöbilar",
+      "date": "2020-11-19",
+      "url": "https://data.riksdagen.se/dokument/H801MJU3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80368",
+      "designation": "Prop. 2020/21:68",
+      "title": "Förstärkt och förenklad miljöstyrning i bonus-malus-systemet",
+      "date": "2020-12-17",
+      "url": "https://data.riksdagen.se/dokument/H80368.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU16",
+      "designation": "Bet. 2020/21:SkU16",
+      "title": "Förstärkt och förenklad miljöstyrning i bonus–malus-systemet",
+      "date": "2021-02-11",
+      "url": "https://data.riksdagen.se/dokument/H801SkU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90391",
+      "designation": "Prop. 2021/22:91",
+      "title": "Skärpt miljöstyrning i bonus-malus-systemet",
+      "date": "2022-02-01",
+      "url": "https://data.riksdagen.se/dokument/H90391.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SkU20",
+      "designation": "Bet. 2021/22:SkU20",
+      "title": "Skärpt miljöstyrning i bonus malus-systemet",
+      "date": "2022-04-07",
+      "url": "https://data.riksdagen.se/dokument/H901SkU20.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["skolbibliotek", "bibliotekarier", "läsning", "skollagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i november 2019 en utredare i uppdrag att föreslå åtgärder för att alla elever ska få tillgång till skolbibliotek, bland annat med utbildade bibliotekarier. I januari 2021 lämnade utredningen förslag om att skolbibliotek ska definieras i skollagen, vara bemannade och finnas på elevens egen skola. Bibliotekarierna ska ha bibliotekarieexamen, med 100 fler utbildningsplatser per år. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B191",
+      "designation": "Dir. 2019:91",
+      "title": "Stärkta skolbibliotek och läromedel",
+      "date": "2019-11-28",
+      "url": "https://data.riksdagen.se/dokument/H7B191.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "ZZB33",
+      "designation": "SOU 2021:3",
+      "title": "Skolbibliotek för bildning och utbildning",
+      "date": "2021-01-20",
+      "url": "https://data.riksdagen.se/dokument/ZZB33.html",
+      "relevance": "full",
       "note": null
     }
   ]

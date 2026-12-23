@@ -22,7 +22,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade 2020 och 2021 om större nedsättning av arbetsgivaravgifter för personer som arbetar med forskning och utveckling. Från februari 2021 trädde en lag i kraft om lägre avgifter för unga, och från juli 2021 en lag om särskild beräkning av avgifter för arbetsgivare. Lagarna täcker bara en del av löftet: sänkta avgifter för vissa grupper.",
+    "reasoning": "Riksdagen beslutade 2020–2021 om flera sänkningar av arbetsgivaravgifterna, bland annat större avdrag för forskning och utveckling samt tillfälligt lägre avgifter för unga och för upp till två anställda. En lag med särskild beräkning av avgifterna för unga mellan 18 och 23 år trädde i kraft i februari 2021 och ändrades i juni 2022. Lagarna gäller bara vissa grupper och perioder, alltså en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
@@ -50,22 +50,22 @@
       "note": null
     },
     {
-      "kind": "bet",
-      "dok_id": "H801FiU1",
-      "designation": "Bet. 2020/21:FiU1",
-      "title": "Statens budget 2021 Rambeslutet",
-      "date": "2020-08-25",
-      "url": "https://data.riksdagen.se/dokument/H801FiU1.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
       "kind": "prop",
       "dok_id": "H80314",
       "designation": "Prop. 2020/21:14",
       "title": "Bestämmelserna om nedsättning av arbetsgivaravgifterna för den först anställda görs permanenta",
       "date": "2020-09-29",
       "url": "https://data.riksdagen.se/dokument/H80314.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU1",
+      "designation": "Bet. 2020/21:FiU1",
+      "title": "Statens budget 2021 Rambeslutet",
+      "date": "2020-11-25",
+      "url": "https://data.riksdagen.se/dokument/H801FiU1.html",
       "relevance": "partial",
       "note": null
     },

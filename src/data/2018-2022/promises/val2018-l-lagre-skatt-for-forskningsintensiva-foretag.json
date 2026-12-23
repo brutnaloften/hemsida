@@ -22,10 +22,17 @@
     "arbetsgivaravgifter"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i mars 2020 att höja taket för nedsättningen av arbetsgivaravgifter för personal som arbetar med forskning eller utveckling och att sänka den allmänna löneavgiften för dem. Regeringen föreslog i mars 2021 en ytterligare förstärkning, och riksdagen beslutade i maj 2021 att sänka kravet på arbetstid och höja taket till 600 000 kronor. Dokumenten gäller bara arbetsgivaravgifter för forskningspersonal, en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU15",
+      "designation": "Bet. 2019/20:SfU15",
+      "title": "Förstärkt nedsättning av arbetsgivaravgifter för personer som arbetar med forskning eller utveckling",
+      "date": "2020-03-06",
+      "url": "https://data.riksdagen.se/dokument/H701SfU15.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803110",
+      "designation": "Prop. 2020/21:110",
+      "title": "Ytterligare förstärkt nedsättning av arbetsgivaravgifter för personer som arbetar med forskning eller utveckling",
+      "date": "2021-03-16",
+      "url": "https://data.riksdagen.se/dokument/H803110.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU19",
+      "designation": "Bet. 2020/21:SfU19",
+      "title": "Ytterligare förstärkt nedsättning av arbetsgivaravgifter för personer som arbetar med forskning eller utveckling",
+      "date": "2021-05-12",
+      "url": "https://data.riksdagen.se/dokument/H801SfU19.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["rehabilitering", "företagshälsovård", "sjukförsäkring"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i januari 2021 fram en proposition om ändrade regler i sjukförsäkringen: en mer flexibel rehabiliteringskedja och 250 miljoner kronor extra till sjukpenning och rehabilitering. Riksdagen beslutade i februari 2021 i enlighet med propositionen. Det gäller bara en del av löftet, nämligen återgång i arbete inom sjukförsäkringen.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80378",
+      "designation": "Prop. 2020/21:78",
+      "title": "Extra ändringsbudget för 2021 - Vissa ändrade regler inom sjukförsäkringen",
+      "date": "2021-01-12",
+      "url": "https://data.riksdagen.se/dokument/H80378.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU41",
+      "designation": "Bet. 2020/21:FiU41",
+      "title": "Extra ändringsbudget för 2021 – Vissa ändrade regler inom sjukförsäkringen",
+      "date": "2021-02-26",
+      "url": "https://data.riksdagen.se/dokument/H801FiU41.html",
+      "relevance": "partial",
       "note": null
     }
   ]

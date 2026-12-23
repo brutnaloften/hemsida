@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["vårdgaranti", "BUP", "barn- och ungdomspsykiatri", "väntetider"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i juni 2021 förslag om att skärpa den allmänna vårdgarantin: vården ska agera i rimlig tid, ge en tid eller besked om att garantin inte kan hållas och ge mer information. Förslagen gäller vårdgarantin generellt och därmed bara en del av löftet. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,16 @@
       "promises": ["januari-mal-om-kofri-bup"],
       "outcome": "weakened",
       "note": "Avtalet slår fast ett mål om köfri barn- och ungdomspsykiatri, men skärper inte vårdgarantin."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B359",
+      "designation": "SOU 2021:59",
+      "title": "Vägen till ökad tillgänglighet - långsiktig, strategisk och i samverkan",
+      "date": "2021-06-30",
+      "url": "https://data.riksdagen.se/dokument/H9B359.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

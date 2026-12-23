@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["idrott och hälsa", "fysisk aktivitet", "timplan"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i maj 2021 fram förslag om en ny årskurs 1 i grundskolan, där undervisningen och schemat ska innehålla mycket fysisk aktivitet och tid utomhus. Dokumentet visar förslag, inget beslut. Det gäller bara det första skolåret, alltså en del av löftet om skolan.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,16 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B333",
+      "designation": "SOU 2021:33",
+      "title": "En tioårig grundskola - Införandet av en ny årskurs 1 i grundskolan, grundsärskolan, specialskolan och sameskolan",
+      "date": "2021-05-11",
+      "url": "https://data.riksdagen.se/dokument/H9B333.html",
+      "relevance": "partial",
       "note": null
     }
   ]

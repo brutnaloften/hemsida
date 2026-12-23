@@ -22,10 +22,17 @@
     "utlänningslagen"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Ett förslag i maj 2019 och ett riksdagsbeslut i juni 2019 motverkar löftet genom att förlänga den tillfälliga lagen och avslå motioner om att återinföra ömmande omständigheter. I juni 2019 fick en kommitté i uppdrag att överväga en ny humanitär grund. I april 2021 föreslog regeringen ett tillstånd för vuxna med särskild anknytning till Sverige vid särskilt ömmande omständigheter. Riksdagen beslutade om regler om humanitära skäl i juni 2021.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -35,6 +42,56 @@
       "promises": ["januari-ny-humanitar-skyddsgrund", "januari-forlang-tillfalliga-lagen"],
       "outcome": "weakened",
       "note": "Avtalet förlänger den tillfälliga lagen, som begränsar uppehållstillstånd på grund av ömmande omständigheter, i två år, och lovar bara att driva en ny humanitär skyddsgrund i migrationskommittén."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H603128",
+      "designation": "Prop. 2018/19:128",
+      "title": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "date": "2019-05-09",
+      "url": "https://data.riksdagen.se/dokument/H603128.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SfU26",
+      "designation": "Bet. 2018/19:SfU26",
+      "title": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "date": "2019-06-13",
+      "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B132",
+      "designation": "Dir. 2019:32",
+      "title": "Den framtida svenska migrationspolitiken",
+      "date": "2019-06-14",
+      "url": "https://data.riksdagen.se/dokument/H7B132.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803191",
+      "designation": "Prop. 2020/21:191",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-04-29",
+      "url": "https://data.riksdagen.se/dokument/H803191.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU28",
+      "designation": "Bet. 2020/21:SfU28",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-06-21",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

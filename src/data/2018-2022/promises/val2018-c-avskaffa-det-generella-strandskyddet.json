@@ -17,10 +17,17 @@
   "committee": "MJU",
   "keywords": ["strandskydd", "landsbygd", "miljöbalken", "byggande"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i december 2020 att det generella strandskyddet tas bort vid de minsta sjöarna och vattendragen och lyfts i landsbygdsområden, med kvar skydd där natur- och friluftsvärdena är höga. Det täcker en del av löftet. Riksdagen avslog i maj 2022 regeringens proposition om ett mer differentierat strandskydd och motioner om att avskaffa det, vilket motverkar löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["januari-differentierat-strandskydd"],
       "outcome": "weakened",
       "note": "Avtalet differentierar strandskyddet och gör det enklare att bygga strandnära på landsbygden, men avskaffar inte det generella strandskyddet."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B378",
+      "designation": "SOU 2020:78",
+      "title": "Tillgängliga stränder - ett mer differentierat strandskydd",
+      "date": "2020-12-14",
+      "url": "https://data.riksdagen.se/dokument/H8B378.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU27",
+      "designation": "Bet. 2021/22:MJU27",
+      "title": "En ökad differentiering av strandskyddet",
+      "date": "2022-05-24",
+      "url": "https://data.riksdagen.se/dokument/H901MJU27.html",
+      "relevance": "contradicts",
+      "note": null
     }
   ]
 }
