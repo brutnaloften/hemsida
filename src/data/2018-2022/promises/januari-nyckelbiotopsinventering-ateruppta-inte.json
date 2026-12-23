@@ -20,10 +20,48 @@
   "committee": "MJU",
   "keywords": ["nyckelbiotop", "inventering", "Skogsstyrelsen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen antog i april 2021 ett betänkande om skogspolitik som noterar regeringens beslut att avveckla den utökade nyckelbiotopsinventeringen och att Skogsstyrelsen slutat registrera nyckelbiotoper. I november 2021 föreslog regeringen i en proposition att Skogsstyrelsen ska sluta inventera och registrera nyckelbiotoper. Riksdagens betänkande om propositionen kom i mars 2022. Det första betänkandet täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801MJU15",
+      "designation": "Bet. 2020/21:MJU15",
+      "title": "Skogspolitik",
+      "date": "2021-04-16",
+      "url": "https://data.riksdagen.se/dokument/H801MJU15.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90358",
+      "designation": "Prop. 2021/22:58",
+      "title": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "date": "2021-11-10",
+      "url": "https://data.riksdagen.se/dokument/H90358.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU18",
+      "designation": "Bet. 2021/22:MJU18",
+      "title": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H901MJU18.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

@@ -20,10 +20,38 @@
   "committee": "SkU",
   "keywords": ["RUT-avdrag", "tak", "skattereduktion"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2019 fram ett förslag om att höja taket i RUT-avdraget från 25 000 till 50 000 kronor. Riksdagens beslut i maj 2019 innebar samma höjning, alltså en fördubbling. Både förslaget och beslutet beskrivs som ett första steg och täcker bara en del av löftet om tredubbling.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H60389",
+      "designation": "Prop. 2018/19:89",
+      "title": "Höjt tak för rutavdrag",
+      "date": "2019-04-09",
+      "url": "https://data.riksdagen.se/dokument/H60389.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SkU20",
+      "designation": "Bet. 2018/19:SkU20",
+      "title": "Höjt tak för RUT-avdrag",
+      "date": "2019-05-27",
+      "url": "https://data.riksdagen.se/dokument/H601SkU20.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

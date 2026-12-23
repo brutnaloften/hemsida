@@ -20,10 +20,78 @@
   "committee": "CU",
   "keywords": ["klimatdeklaration", "byggnader", "livscykelperspektiv", "Boverket"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen presenterade i december 2019 en klimatpolitisk handlingsplan. I mars 2021 föreslog den en lag om klimatdeklaration för byggnader, och riksdagen biföll förslaget i juni 2021. I november 2021 beslutade riksdagen om medel till Boverket för kravet från 1 januari 2022 och för en översyn av gränsvärden. Dokumenten täcker en del av löftet: kravet på klimatdeklarationer.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701CU1",
+      "designation": "Bet. 2019/20:CU1",
+      "title": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "date": "2019-11-29",
+      "url": "https://data.riksdagen.se/dokument/H701CU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70365",
+      "designation": "Prop. 2019/20:65",
+      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "date": "2019-12-18",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701MJU16",
+      "designation": "Bet. 2019/20:MJU16",
+      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "date": "2020-06-03",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803144",
+      "designation": "Prop. 2020/21:144",
+      "title": "Klimatdeklaration för byggnader",
+      "date": "2021-03-23",
+      "url": "https://data.riksdagen.se/dokument/H803144.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801CU23",
+      "designation": "Bet. 2020/21:CU23",
+      "title": "Klimatdeklaration för byggnader",
+      "date": "2021-06-16",
+      "url": "https://data.riksdagen.se/dokument/H801CU23.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901CU1",
+      "designation": "Bet. 2021/22:CU1",
+      "title": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "date": "2021-11-26",
+      "url": "https://data.riksdagen.se/dokument/H901CU1.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

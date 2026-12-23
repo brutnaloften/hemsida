@@ -20,10 +20,28 @@
   "committee": "KU",
   "keywords": ["grundlag", "domstolarnas oberoende", "public service", "parlamentarisk kommitté"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte en parlamentarisk kommitté genom ett direktiv den 13 februari 2020, med ledamöter från alla riksdagspartier. Kommittén fick i uppdrag att stärka grundskyddet för de demokratiska strukturerna, bland annat reglerna för att ändra grundlagen och domstolarnas och domarnas oberoende. Direktivet täcker en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B111",
+      "designation": "Dir. 2020:11",
+      "title": "Förstärkt skydd för demokratin och domstolarnas oberoende",
+      "date": "2020-02-13",
+      "url": "https://data.riksdagen.se/dokument/H8B111.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

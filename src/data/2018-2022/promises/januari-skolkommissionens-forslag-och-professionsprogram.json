@@ -20,10 +20,38 @@
   "committee": "UbU",
   "keywords": ["Skolkommissionen", "professionsprogram", "regional statlig närvaro", "Skolverket"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från april 2020 föreslog en regional organisation inom Skolverket, vilket motsvarar delen om regionaliserade skolmyndigheter. Riksdagen beslutade i december 2020 om en budget som ger mer pengar till professionsprogram för lärare och rektorer: 39 miljoner kronor 2021, 100 miljoner 2022 och 181 miljoner kronor per år från 2023. Varje dokument täcker alltså en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B328",
+      "designation": "SOU 2020:28",
+      "title": "En mer likvärdig skola - minskad skolsegregation och förbättrad resurstilldelning",
+      "date": "2020-04-27",
+      "url": "https://data.riksdagen.se/dokument/H8B328.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801UbU1",
+      "designation": "Bet. 2020/21:UbU1",
+      "title": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "date": "2020-12-10",
+      "url": "https://data.riksdagen.se/dokument/H801UbU1.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -20,10 +20,38 @@
   "committee": "CU",
   "keywords": ["fri hyressättning", "marknadshyror", "nyproduktion", "hyreslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i april 2020 en utredare i uppdrag att föreslå fri hyressättning vid nyproduktion, med tariff eller förhandling och en inledande period. Utredningen lade i juni 2021 fram ett förslag till ny lag där hyran avtalas fritt och sedan justeras med KPI, med start 1 juli 2022. Dokumenten visar förslag, inget beslut, och täcker hela löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B142",
+      "designation": "Dir. 2020:42",
+      "title": "Fri hyressättning vid nyproduktion",
+      "date": "2020-04-23",
+      "url": "https://data.riksdagen.se/dokument/H8B142.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B350",
+      "designation": "SOU 2021:50",
+      "title": "Fri hyressättning vid nyproduktion",
+      "date": "2021-06-04",
+      "url": "https://data.riksdagen.se/dokument/H9B350.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

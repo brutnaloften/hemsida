@@ -20,10 +20,38 @@
   "committee": "SoU",
   "keywords": ["utreseförbud", "tvångsäktenskap", "barnäktenskap", "könsstympning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om utreseförbud, som ska göra det möjligt att ingripa när det finns risk att någon under 18 år förs utomlands för att giftas bort eller könsstympas. Riksdagen biföll förslaget i ett beslut i maj 2020. Dokumenten täcker hela löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H703131",
+      "designation": "Prop. 2019/20:131",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-03-24",
+      "url": "https://data.riksdagen.se/dokument/H703131.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU23",
+      "designation": "Bet. 2019/20:JuU23",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H701JuU23.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

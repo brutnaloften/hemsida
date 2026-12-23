@@ -20,10 +20,28 @@
   "committee": "MJU",
   "keywords": ["antibiotika", "djurhållning", "antibiotikaresistens"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i maj 2021 kommittédirektiv om en utredning som ska utvärdera och föreslå förbättringar av Sveriges internationella arbete för ansvarsfull och minskad antibiotikaanvändning i djurhållningen globalt. Direktiven hänvisar till januariavtalet och täcker hela löftet. Dokumentet visar en tillsatt utredning, inget beslut om åtgärder.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H9B133",
+      "designation": "Dir. 2021:33",
+      "title": "En effektivisering och utveckling av Sveriges arbete för ansvarsfull och minskad antibiotikaanvändning i djurhållningen globalt",
+      "date": "2021-05-20",
+      "url": "https://data.riksdagen.se/dokument/H9B133.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

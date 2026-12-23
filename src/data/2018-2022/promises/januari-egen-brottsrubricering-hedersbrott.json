@@ -20,10 +20,48 @@
   "committee": "JuU",
   "keywords": ["hedersbrott", "hedersförtryck", "brottsrubricering", "brottsbalken"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i oktober 2020 ett särskilt hedersbrott i brottsbalken. Regeringen lade i mars 2022 fram ett förslag om ett nytt brott, hedersförtryck, med egen straffskala på 1–6 år. Riksdagen biföll förslaget i april 2022. Dokumenten täcker hela löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B357",
+      "designation": "SOU 2020:57",
+      "title": "Ett särskilt hedersbrott",
+      "date": "2020-10-08",
+      "url": "https://data.riksdagen.se/dokument/H8B357.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903138",
+      "designation": "Prop. 2021/22:138",
+      "title": "Ett särskilt brott för hedersförtryck",
+      "date": "2022-03-01",
+      "url": "https://data.riksdagen.se/dokument/H903138.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU17",
+      "designation": "Bet. 2021/22:JuU17",
+      "title": "Ett särskilt brott för hedersförtryck",
+      "date": "2022-04-21",
+      "url": "https://data.riksdagen.se/dokument/H901JuU17.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

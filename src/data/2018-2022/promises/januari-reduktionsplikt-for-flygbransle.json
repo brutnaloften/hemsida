@@ -20,10 +20,68 @@
   "committee": "MJU",
   "keywords": ["reduktionsplikt för flygbränsle", "biobränsle", "flyg", "inblandning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i mars 2019 en reduktionsplikt för flygfotogen, med inblandning som ökar till omkring 30 procent 2030. Regeringens klimatplan från december 2019 tog upp åtgärden som en del av en bredare politik. Regeringen föreslog i mars 2021 en reduktionsplikt för flygfotogen, och riksdagen biföll förslaget i maj 2021.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B311",
+      "designation": "SOU 2019:11",
+      "title": "Biojet för flyget",
+      "date": "2019-03-04",
+      "url": "https://data.riksdagen.se/dokument/H7B311.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70365",
+      "designation": "Prop. 2019/20:65",
+      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "date": "2019-12-18",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701MJU16",
+      "designation": "Bet. 2019/20:MJU16",
+      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "date": "2020-06-03",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803135",
+      "designation": "Prop. 2020/21:135",
+      "title": "Reduktionsplikt för flygfotogen",
+      "date": "2021-03-23",
+      "url": "https://data.riksdagen.se/dokument/H803135.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801MJU20",
+      "designation": "Bet. 2020/21:MJU20",
+      "title": "Reduktionsplikt för flygfotogen",
+      "date": "2021-05-06",
+      "url": "https://data.riksdagen.se/dokument/H801MJU20.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

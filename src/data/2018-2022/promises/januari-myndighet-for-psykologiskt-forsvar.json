@@ -20,10 +20,58 @@
   "committee": "FöU",
   "keywords": ["psykologiskt försvar", "ny myndighet", "desinformation"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav under 2019 tilläggsdirektiv till utredningen om en ny myndighet för psykologiskt försvar, bland annat om att snabba på arbetet. I december 2020 beslutade riksdagen om totalförsvaret, med regeringens avsikt att inrätta myndigheten 2022. I mars 2021 tillsattes en särskild utredare för att förbereda myndigheten inför start 1 januari 2022. Dokumenten visar förberedelser och inriktning.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B142",
+      "designation": "Dir. 2019:42",
+      "title": "Tilläggsdirektiv till Utredningen om en ny myndighet för psykologiskt försvar (Ju 2018:06)",
+      "date": "2019-07-11",
+      "url": "https://data.riksdagen.se/dokument/H7B142.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B162",
+      "designation": "Dir. 2019:62",
+      "title": "Tilläggsdirektiv till Utredningen om en ny myndighet för psykologiskt försvar (Ju 2018:06)",
+      "date": "2019-09-19",
+      "url": "https://data.riksdagen.se/dokument/H7B162.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FöU4",
+      "designation": "Bet. 2020/21:FöU4",
+      "title": "Totalförsvaret 2021-2025",
+      "date": "2020-12-09",
+      "url": "https://data.riksdagen.se/dokument/H801FöU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H9B120",
+      "designation": "Dir. 2021:20",
+      "title": "Inrättande av Myndigheten för psykologiskt försvar",
+      "date": "2021-03-18",
+      "url": "https://data.riksdagen.se/dokument/H9B120.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

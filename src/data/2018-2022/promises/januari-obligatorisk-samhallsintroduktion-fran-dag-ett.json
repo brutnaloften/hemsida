@@ -20,10 +20,38 @@
   "committee": "AU",
   "keywords": ["samhällsintroduktion", "svenskundervisning", "asylsökande", "obligatorisk"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2021 en utredning i uppdrag att föreslå en lagstadgad skyldighet för asylsökande att delta i samhällsintroduktion, utan sanktion. I mars 2022 utökades uppdraget till att gälla möjliga sanktioner eller incitament. Dokumenten visar utredningsuppdrag, inget beslut, och täcker bara samhällsintroduktionen i löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H9B171",
+      "designation": "Dir. 2021:71",
+      "title": "Ett ordnat initialt mottagande av asylsökande",
+      "date": "2021-09-16",
+      "url": "https://data.riksdagen.se/dokument/H9B171.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HAB116",
+      "designation": "Dir. 2022:16",
+      "title": "Tilläggsdirektiv till Ett ordnat initialt mottagande av asylsökande (Ju 2021:12)",
+      "date": "2022-03-17",
+      "url": "https://data.riksdagen.se/dokument/HAB116.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

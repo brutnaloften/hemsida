@@ -20,10 +20,48 @@
   "committee": "SkU",
   "keywords": ["mikroföretag", "förenkling", "beskattning", "regelförenkling"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2020 och februari 2021 tilläggsdirektiv till utredningen om enklare regelverk för mikroföretagande, som förlängde utredningens tid till först februari och sedan juni 2021. Utredningen lämnade i juli 2021 ett förslag om ett frivilligt mikroföretagarkonto med schabloniserad inkomstskatt för enskilda näringsidkare. Dokumenten visar utredning och förslag, inget beslut, och täcker en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B197",
+      "designation": "Dir. 2020:97",
+      "title": "Tilläggsdirektiv till Utredningen om enklare regelverk för mikroföretagande och en modernare bokföringslag (N 2020:03)",
+      "date": "2020-09-24",
+      "url": "https://data.riksdagen.se/dokument/H8B197.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H9B111",
+      "designation": "Dir. 2021:11",
+      "title": "Tilläggsdirektiv till Utredningen om enklare regelverk för mikroföretagande och en modernare bokföringslag (N 2020:03)",
+      "date": "2021-02-11",
+      "url": "https://data.riksdagen.se/dokument/H9B111.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B355",
+      "designation": "SOU 2021:55",
+      "title": "Mikroföretagarkonto - schabloniserad inkomstbeskattning för de minsta företagen",
+      "date": "2021-07-01",
+      "url": "https://data.riksdagen.se/dokument/H9B355.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

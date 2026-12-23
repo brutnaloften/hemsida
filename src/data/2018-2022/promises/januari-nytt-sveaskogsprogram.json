@@ -20,10 +20,38 @@
   "committee": "MJU",
   "keywords": ["Sveaskog", "statligt skogsbruk", "naturhänsyn"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2021 fram ett förslag om bland annat ett nytt program för Sveaskog med markförsäljning och ersättningsmark. Där anges också att staten ska vara föregångare i hållbart skogsbruk. Riksdagen biföll förslaget i mars 2022. Dokumenten täcker bara en del av löftet om ett nytt Sveaskogsprogram.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H90358",
+      "designation": "Prop. 2021/22:58",
+      "title": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "date": "2021-11-10",
+      "url": "https://data.riksdagen.se/dokument/H90358.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU18",
+      "designation": "Bet. 2021/22:MJU18",
+      "title": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H901MJU18.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

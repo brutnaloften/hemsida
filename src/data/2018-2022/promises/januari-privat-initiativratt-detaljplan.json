@@ -20,10 +20,48 @@
   "committee": "CU",
   "keywords": ["privat initiativrätt", "detaljplan", "planmonopol", "plan- och bygglagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i februari 2019 ett par mindre steg för privat initiativ i detaljplaneringen, bland annat att den som vill bygga kan få ett yttrande från länsstyrelsen och ta fram planunderlag. Regeringen lade i mars 2021 fram ett förslag om ändringar i plan- och bygglagen, och riksdagen biföll det i juni 2021. Dokumenten täcker hela löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B39",
+      "designation": "SOU 2019:9",
+      "title": "Privat initiativrätt - Planintressentens medverkan vid detaljplaneläggning",
+      "date": "2019-02-13",
+      "url": "https://data.riksdagen.se/dokument/H7B39.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803131",
+      "designation": "Prop. 2020/21:131",
+      "title": "Privat initiativrätt - planintressentens medverkan vid detaljplaneläggning",
+      "date": "2021-03-23",
+      "url": "https://data.riksdagen.se/dokument/H803131.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801CU22",
+      "designation": "Bet. 2020/21:CU22",
+      "title": "Privat initiativrätt – planintressentens medverkan vid detaljplaneläggning",
+      "date": "2021-06-16",
+      "url": "https://data.riksdagen.se/dokument/H801CU22.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

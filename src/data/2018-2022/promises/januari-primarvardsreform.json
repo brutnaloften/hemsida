@@ -20,10 +20,48 @@
   "committee": "SoU",
   "keywords": ["primärvårdsreform", "fast läkarkontakt", "god och nära vård", "primärvård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i augusti 2019 tilläggsdirektiv till utredningen om god och nära vård, om ett nytt snabbt stöd i primärvården vid lindrig psykisk ohälsa. Utredningen redovisade i juni 2019 en analys av primärvårdsreformen och i januari 2021 ett förslag om att primärvårdens uppdrag ska omfatta psykisk ohälsa. Dokumenten visar utredningar och förslag, inget beslut, och täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B329",
+      "designation": "SOU 2019:29",
+      "title": "God och nära vård",
+      "date": "2019-06-05",
+      "url": "https://data.riksdagen.se/dokument/H7B329.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B149",
+      "designation": "Dir. 2019:49",
+      "title": "Tilläggsdirektiv till utredningen Samordnad utveckling för god och nära vård (S 2017:01)",
+      "date": "2019-08-15",
+      "url": "https://data.riksdagen.se/dokument/H7B149.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "ZZB36",
+      "designation": "SOU 2021:6",
+      "title": "God och nära vård - Rätt stöd till psykisk hälsa",
+      "date": "2021-01-28",
+      "url": "https://data.riksdagen.se/dokument/ZZB36.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

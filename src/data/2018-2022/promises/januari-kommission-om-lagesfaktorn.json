@@ -20,10 +20,38 @@
   "committee": "CU",
   "keywords": ["lägesfaktor", "hyressättning", "bruksvärdessystemet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 25 juni 2020. Uppdraget var att kartlägga och analysera hur läge och kvalitet vägs in i hyressättningen och att föreslå statliga åtgärder där de inte får tillräckligt genomslag. En statlig utredning lämnade den 6 juli 2021 ett betänkande om läge och kvalitet i hyressättningen med förslag till lagändringar.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B170",
+      "designation": "Dir. 2020:70",
+      "title": "Läge och kvalitet i hyressättningen",
+      "date": "2020-06-25",
+      "url": "https://data.riksdagen.se/dokument/H8B170.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B358",
+      "designation": "SOU 2021:58",
+      "title": "Läge och kvalitet i hyressättningen",
+      "date": "2021-07-06",
+      "url": "https://data.riksdagen.se/dokument/H9B358.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

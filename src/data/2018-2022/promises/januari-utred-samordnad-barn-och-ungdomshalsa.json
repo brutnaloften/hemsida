@@ -20,10 +20,38 @@
   "committee": "SoU",
   "keywords": ["barnhälsovård", "elevhälsa", "mödravård", "samordning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 28 november 2019. Utredningen fick i uppdrag att föreslå en sammanhållen, god och nära vård för barn och unga, med samordnat ansvar, bland annat gemensamt huvudmannaskap för mödravård, barnhälsovård och ungdomsmottagningar. En statlig utredning lämnade den 4 maj 2021 ett betänkande om sammanhållen vård för barn och unga.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B193",
+      "designation": "Dir. 2019:93",
+      "title": "En sammanhållen god och nära vård för barn och unga",
+      "date": "2019-11-28",
+      "url": "https://data.riksdagen.se/dokument/H7B193.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B334",
+      "designation": "SOU 2021:34",
+      "title": "Börja med barnen! Sammanhållen god och nära vård för barn och unga",
+      "date": "2021-05-04",
+      "url": "https://data.riksdagen.se/dokument/H9B334.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

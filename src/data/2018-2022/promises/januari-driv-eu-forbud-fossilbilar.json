@@ -20,10 +20,28 @@
   "committee": "TU",
   "keywords": ["EU", "förbud mot fossila bilar", "utsläppskrav"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i december 2019 ett kommittédirektiv till en utredning. Utredningen ska analysera hur ett förbud mot försäljning av nya bensin- och dieselbilar kan införas i hela EU och ta fram underlag till regeringens arbete gentemot EU. Direktivet täcker bara en del av löftet, eftersom utredningen även gäller ett nationellt förbud och ett utfasningsår.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B1106",
+      "designation": "Dir. 2019:106",
+      "title": "Utfasning av fossila drivmedel och förbud mot försäljning av nya bensin- och dieseldrivna bilar",
+      "date": "2019-12-19",
+      "url": "https://data.riksdagen.se/dokument/H7B1106.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -20,10 +20,38 @@
   "committee": "SkU",
   "keywords": ["generationsskifte", "generationsväxling", "fåmansföretag", "3:12"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2019 fram ett förslag om nya skatteregler för ägarskiften mellan närstående i fåmansföretag. Riksdagen biföll förslaget i april 2019. Reglerna ger ett villkorat undantag som gör att köparens släktskap inte styr beskattningen, och de täcker därmed bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H60354",
+      "designation": "Prop. 2018/19:54",
+      "title": "Nya skatteregler för ägarskiften mellan närstående i fåmansföretag",
+      "date": "2019-03-12",
+      "url": "https://data.riksdagen.se/dokument/H60354.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SkU17",
+      "designation": "Bet. 2018/19:SkU17",
+      "title": "Nya skatteregler för ägarskiften mellan närstående i fåmansföretag",
+      "date": "2019-04-26",
+      "url": "https://data.riksdagen.se/dokument/H601SkU17.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

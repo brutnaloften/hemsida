@@ -20,10 +20,38 @@
   "committee": "AU",
   "keywords": ["svensk nystart", "integrationsår", "nyanlända", "etablering", "yrkessvenska"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2019 en utredning om svenska för invandrare i uppdrag att analysera fler undervisningstimmar i SFI, SFI kombinerat med annan utbildning och en bättre kursstruktur. I december 2020 lämnade utredningen sitt betänkande om kvalitet i SFI och SFI i kombination med andra utbildningar. Dokumenten visar utredning och förslag, inget beslut, och täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B165",
+      "designation": "Dir. 2019:65",
+      "title": "Tilläggsdirektiv till utredningen Stärkt kvalitet och likvärdighet inom komvux för elever med svenska som andraspråk (KLIVA) (U 2018:06)",
+      "date": "2019-09-26",
+      "url": "https://data.riksdagen.se/dokument/H7B165.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B366",
+      "designation": "SOU 2020:66",
+      "title": "Samverkande krafter - för stärkt kvalitet och likvärdighet inom komvux för elever med svenska som andraspråk",
+      "date": "2020-12-02",
+      "url": "https://data.riksdagen.se/dokument/H8B366.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

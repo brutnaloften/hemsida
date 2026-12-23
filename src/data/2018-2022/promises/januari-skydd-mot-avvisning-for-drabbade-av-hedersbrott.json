@@ -20,10 +20,38 @@
   "committee": "SfU",
   "keywords": ["avvisning", "hedersrelaterad brottslighet", "uppehållstillstånd"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från juni 2021 föreslog en ny regel om att uppehållstillstånd inte ska återkallas när en relation tar slut. Riksdagen beslutade i juni 2022 om en ändring i utlänningslagen som stärker brottsoffers skydd mot utvisning. Dokumenten täcker bara en del av löftet, eftersom ändringen gäller brottsoffer generellt och utvisning.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H9B361",
+      "designation": "SOU 2021:61",
+      "title": "Utvisning på grund av brott - ett skärpt regelverk",
+      "date": "2021-06-30",
+      "url": "https://data.riksdagen.se/dokument/H9B361.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU28",
+      "designation": "Bet. 2021/22:SfU28",
+      "title": "Utvisning på grund av brott – ett skärpt regelverk",
+      "date": "2022-06-08",
+      "url": "https://data.riksdagen.se/dokument/H901SfU28.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

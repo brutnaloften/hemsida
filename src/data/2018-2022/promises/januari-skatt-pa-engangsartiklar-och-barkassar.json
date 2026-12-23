@@ -20,10 +20,58 @@
   "committee": "SkU",
   "keywords": ["plastpåseskatt", "engångsartiklar", "bärkassar", "plast"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2019 en utredare i uppdrag att utforma en skatt på engångsartiklar. I november 2019 lade regeringen fram ett förslag om skatt på plastbärkassar, och riksdagen biföll det i januari 2020. I augusti 2020 föreslog en utredning en skatt på plastmuggar och matbehållare av plast. Dokumenten om bärkassar och om muggar och matbehållare täcker bara delar av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B155",
+      "designation": "Dir. 2019:55",
+      "title": "Skatt för att minska negativa miljöeffekter av engångsartiklar",
+      "date": "2019-09-12",
+      "url": "https://data.riksdagen.se/dokument/H7B155.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70347",
+      "designation": "Prop. 2019/20:47",
+      "title": "Skatt på plastbärkassar",
+      "date": "2019-11-26",
+      "url": "https://data.riksdagen.se/dokument/H70347.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SkU13",
+      "designation": "Bet. 2019/20:SkU13",
+      "title": "Skatt på plastbärkassar",
+      "date": "2020-01-23",
+      "url": "https://data.riksdagen.se/dokument/H701SkU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B348",
+      "designation": "SOU 2020:48",
+      "title": "Skatt på engångsartiklar",
+      "date": "2020-08-11",
+      "url": "https://data.riksdagen.se/dokument/H8B348.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

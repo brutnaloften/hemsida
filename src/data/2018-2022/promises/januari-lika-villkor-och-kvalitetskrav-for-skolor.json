@@ -20,10 +20,28 @@
   "committee": "UbU",
   "keywords": ["fristående skolor", "lika villkor", "kvalitetskrav", "skolpeng"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i april 2020 förslag om en mer likvärdig skola. Den föreslår gemensamma regler för kommunala och fristående skolor, bland annat gemensamt skolval, reglerade urvalskriterier och justerad resurstilldelning. Den tar också upp kvalitet genom uppföljning och ett sektorsbidrag. Dokumentet täcker en del av löftet och visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B328",
+      "designation": "SOU 2020:28",
+      "title": "En mer likvärdig skola - minskad skolsegregation och förbättrad resurstilldelning",
+      "date": "2020-04-27",
+      "url": "https://data.riksdagen.se/dokument/H8B328.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -20,10 +20,78 @@
   "committee": "SfU",
   "keywords": ["kompetensutvisningar", "arbetstillstånd", "arbetskraftsinvandring"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i mars 2020 att regeringen skulle ge utredningen nya direktiv om att föreslå lagändringar mot kompetensutvisningar. En utredning föreslog i februari 2021 bland annat att återkallelse kan underlåtas i mindre fall. Regeringen lade i februari 2022 fram en proposition med samma inriktning: tidsbegränsade arbetstillstånd behöver inte återkallas vid ringa avvikelser. Dokumenten visar förslag, inget beslut om just den åtgärden.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU25",
+      "designation": "Bet. 2019/20:SfU25",
+      "title": "Nya direktiv till utredningen om arbetskraftsinvandring",
+      "date": "2020-03-26",
+      "url": "https://data.riksdagen.se/dokument/H701SfU25.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "ZZB35",
+      "designation": "SOU 2021:5",
+      "title": "Ett förbättrat system för arbetskraftsinvandring",
+      "date": "2021-02-03",
+      "url": "https://data.riksdagen.se/dokument/ZZB35.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B388",
+      "designation": "SOU 2021:88",
+      "title": "Ett förbättrat system mot arbetskraftsexploatering m.m.",
+      "date": "2022-01-01",
+      "url": "https://data.riksdagen.se/dokument/H9B388.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903134",
+      "designation": "Prop. 2021/22:134",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-02-24",
+      "url": "https://data.riksdagen.se/dokument/H903134.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU22",
+      "designation": "Bet. 2021/22:SfU22",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H901SfU22.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU30",
+      "designation": "Bet. 2021/22:JuU30",
+      "title": "Nytt regelverk för kvalificerade säkerhetsärenden",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901JuU30.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

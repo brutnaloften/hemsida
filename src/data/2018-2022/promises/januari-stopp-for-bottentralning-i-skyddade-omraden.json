@@ -20,10 +20,58 @@
   "committee": "MJU",
   "keywords": ["bottentrålning", "skyddade områden", "fiske", "Havs- och vattenmyndigheten"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2020 om en budget som ger medel till ett fiske med stopp för bottentrålning i skyddade områden. I november 2021 beslutade riksdagen om ett tillkännagivande om att flytta ut trålgränsen och begränsa trålning innanför den. Regeringen gav i mars 2022 en utredning i uppdrag att föreslå ett generellt stopp i marina skyddade områden, med begränsade undantag i förvaltningsplanen och ersättning till berörda fiskare. Ett tilläggsdirektiv i augusti 2022 förlängde tiden för en delredovisning.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801MJU1",
+      "designation": "Bet. 2020/21:MJU1",
+      "title": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "date": "2020-12-04",
+      "url": "https://data.riksdagen.se/dokument/H801MJU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU6",
+      "designation": "Bet. 2021/22:MJU6",
+      "title": "Åtgärder för att rädda fiskbestånden i Östersjön",
+      "date": "2021-11-24",
+      "url": "https://data.riksdagen.se/dokument/H901MJU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HAB122",
+      "designation": "Dir. 2022:22",
+      "title": "Reglering av fisket för att skydda marina skyddade områden",
+      "date": "2022-03-24",
+      "url": "https://data.riksdagen.se/dokument/HAB122.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HAB1128",
+      "designation": "Dir. 2022:128",
+      "title": "Tilläggsdirektiv till Utredningen om reglering av fiske i marina skyddade områden (N 2022:01)",
+      "date": "2022-08-25",
+      "url": "https://data.riksdagen.se/dokument/HAB1128.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -20,10 +20,38 @@
   "committee": "CU",
   "keywords": ["planprocessen", "plan- och bygglagen", "detaljplan", "regelförenkling"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om ändringar i plan- och bygglagen, så att planprocessen går snabbare genom planbesked och underlag som privata parter kan ta fram. Riksdagen biföll förslaget i juni 2021. Dokumenten täcker bara en del av löftet om omfattande regelförenklingar.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H803131",
+      "designation": "Prop. 2020/21:131",
+      "title": "Privat initiativrätt - planintressentens medverkan vid detaljplaneläggning",
+      "date": "2021-03-23",
+      "url": "https://data.riksdagen.se/dokument/H803131.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801CU22",
+      "designation": "Bet. 2020/21:CU22",
+      "title": "Privat initiativrätt – planintressentens medverkan vid detaljplaneläggning",
+      "date": "2021-06-16",
+      "url": "https://data.riksdagen.se/dokument/H801CU22.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

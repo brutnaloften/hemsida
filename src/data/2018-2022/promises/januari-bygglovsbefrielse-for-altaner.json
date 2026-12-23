@@ -20,10 +20,28 @@
   "committee": "CU",
   "keywords": ["altaner", "bygglov", "lovbefrielse", "plan- och bygglagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från 2022 föreslår att altaner ska bli bygglovsfria, både utanför och inom detaljplan med höjdbegränsningar. Utredningen föreslår också att altaner inte behöver följa detaljplan eller områdesbestämmelser. Dokumentet täcker hela löftet och visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H9B347",
+      "designation": "SOU 2021:47",
+      "title": "Ett nytt regelverk för bygglov",
+      "date": "2022-01-01",
+      "url": "https://data.riksdagen.se/dokument/H9B347.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

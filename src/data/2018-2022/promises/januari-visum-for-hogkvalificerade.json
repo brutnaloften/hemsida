@@ -25,10 +25,88 @@
     "arbetskraftsinvandring"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i september 2019 uppehållstillstånd för att söka jobb eller starta företag efter forskning eller studier. Det täcker en del av löftet, och riksdagen beslutade om det i november 2019. En utredning föreslog i februari 2021 ett tillstånd för högkvalificerade som vill söka jobb eller undersöka att starta företag. Riksdagen beslutade i april 2022 om regeringens förslag om det.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H7039",
+      "designation": "Prop. 2019/20:9",
+      "title": "Nya regler om uppehållstillstånd för forskning och studier inom högre utbildning",
+      "date": "2019-09-24",
+      "url": "https://data.riksdagen.se/dokument/H7039.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU10",
+      "designation": "Bet. 2019/20:SfU10",
+      "title": "Nya regler om uppehållstillstånd för forskning och studier inom högre utbildning",
+      "date": "2019-11-21",
+      "url": "https://data.riksdagen.se/dokument/H701SfU10.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B18",
+      "designation": "Dir. 2020:8",
+      "title": "Åtgärder för att attrahera internationell kompetens och motverka utnyttjande av arbetskraftsinvandrare",
+      "date": "2020-02-06",
+      "url": "https://data.riksdagen.se/dokument/H8B18.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "ZZB35",
+      "designation": "SOU 2021:5",
+      "title": "Ett förbättrat system för arbetskraftsinvandring",
+      "date": "2021-02-03",
+      "url": "https://data.riksdagen.se/dokument/ZZB35.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903134",
+      "designation": "Prop. 2021/22:134",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-02-24",
+      "url": "https://data.riksdagen.se/dokument/H903134.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU22",
+      "designation": "Bet. 2021/22:SfU22",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H901SfU22.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU30",
+      "designation": "Bet. 2021/22:JuU30",
+      "title": "Nytt regelverk för kvalificerade säkerhetsärenden",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901JuU30.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

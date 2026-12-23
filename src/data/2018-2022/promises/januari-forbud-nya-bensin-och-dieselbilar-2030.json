@@ -20,10 +20,28 @@
   "committee": "TU",
   "keywords": ["förbud mot fossila bilar", "bensinbilar", "dieselbilar", "nybilsförsäljning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i december 2019 om kommittédirektiv som tillsatte en utredning om ett nationellt förbud mot försäljning av nya bensin- och dieselbilar. Direktivet bygger på överenskommelsen mellan regeringen, Centerpartiet och Liberalerna och täcker hela löftet. Utredningen gäller även anmälan till EU-kommissionen och ett förbud på EU-nivå. Dokumenten visar en utredning, inget beslut om förbud.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B1106",
+      "designation": "Dir. 2019:106",
+      "title": "Utfasning av fossila drivmedel och förbud mot försäljning av nya bensin- och dieseldrivna bilar",
+      "date": "2019-12-19",
+      "url": "https://data.riksdagen.se/dokument/H7B1106.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

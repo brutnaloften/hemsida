@@ -20,10 +20,68 @@
   "committee": "UbU",
   "keywords": ["SFI", "svenska för invandrare", "nivåindelning", "kvalitetslyft"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i september 2019 en utredning i uppdrag att föreslå bland annat nivåindelning och fler timmar i sfi. Utredningen föreslog i december 2020 en individuell progressionsplan och kartläggning för rätt nivå. Riksdagen beslutade i januari 2022 om en sammanhållen utbildning på 23 timmar i veckan för nyanlända, där sfi kombineras med andra ämnen. Dokumenten täcker bara delar av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B165",
+      "designation": "Dir. 2019:65",
+      "title": "Tilläggsdirektiv till utredningen Stärkt kvalitet och likvärdighet inom komvux för elever med svenska som andraspråk (KLIVA) (U 2018:06)",
+      "date": "2019-09-26",
+      "url": "https://data.riksdagen.se/dokument/H7B165.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B366",
+      "designation": "SOU 2020:66",
+      "title": "Samverkande krafter - för stärkt kvalitet och likvärdighet inom komvux för elever med svenska som andraspråk",
+      "date": "2020-12-02",
+      "url": "https://data.riksdagen.se/dokument/H8B366.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90351",
+      "designation": "Prop. 2021/22:51",
+      "title": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
+      "date": "2021-11-03",
+      "url": "https://data.riksdagen.se/dokument/H90351.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU9",
+      "designation": "Bet. 2021/22:UbU9",
+      "title": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
+      "date": "2022-01-26",
+      "url": "https://data.riksdagen.se/dokument/H901UbU9.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB317",
+      "designation": "SOU 2022:17",
+      "title": "En modell för att mäta och belöna progression inom sfi",
+      "date": "2022-04-01",
+      "url": "https://data.riksdagen.se/dokument/HAB317.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

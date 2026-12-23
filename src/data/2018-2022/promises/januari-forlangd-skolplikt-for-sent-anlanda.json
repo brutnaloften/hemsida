@@ -20,10 +20,28 @@
   "committee": "UbU",
   "keywords": ["förlängd skolplikt", "nyanlända elever", "sommarlov", "skollagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i februari 2020 en utredning i uppdrag att föreslå förlängd skolplikt och kortare sommarlov för sent anlända nyanlända elever. Direktivet är ett utredningsuppdrag och ingen färdig åtgärd. Det täcker bara en del av löftet och rör även andra frågor, som läxhjälp och lovskola.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B121",
+      "designation": "Dir. 2020:21",
+      "title": "Fler elever ska bli behöriga till gymnasieskolan",
+      "date": "2020-02-27",
+      "url": "https://data.riksdagen.se/dokument/H8B121.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

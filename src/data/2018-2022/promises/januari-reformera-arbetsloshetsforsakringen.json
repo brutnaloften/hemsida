@@ -20,10 +20,58 @@
   "committee": "AU",
   "keywords": ["arbetslöshetsförsäkring", "a-kassa", "flexicurity", "inkomstbaserad"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i juni 2019 och april 2020 tilläggsdirektiv till utredningen om en ny inkomstbaserad arbetslöshetsförsäkring, bland annat om nedtrappning över tid. Riksdagen beslutade i april 2020 om tillfälliga coronaändringar som öppnade försäkringen för fler. Ett förslag om flexiblare karensvillkor presenterades i juni 2022. Dokumenten täcker bara delar av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B134",
+      "designation": "Dir. 2019:34",
+      "title": "Tilläggsdirektiv till Utredningen om en ny arbetslöshetsförsäkring för fler, grundad på inkomster (A 2018:01)",
+      "date": "2019-06-19",
+      "url": "https://data.riksdagen.se/dokument/H7B134.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701FiU56",
+      "designation": "Bet. 2019/20:FiU56",
+      "title": "Extra ändringsbudget för 2020 - Förändringar i arbetslöshetsförsäkringen och studiestödet samt andra åtgärder med anledning av coronaviruset",
+      "date": "2020-04-07",
+      "url": "https://data.riksdagen.se/dokument/H701FiU56.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B147",
+      "designation": "Dir. 2020:47",
+      "title": "Tilläggsdirektiv till Utredningen om en ny arbetslöshetsförsäkring för fler, grundad på inkomster (A 2018:01)",
+      "date": "2020-04-30",
+      "url": "https://data.riksdagen.se/dokument/H8B147.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "HAB410",
+      "designation": "Ds 2022:10",
+      "title": "Ett flexiblare karensvillkor i arbetslöshetsförsäkringen",
+      "date": "2022-06-08",
+      "url": "https://data.riksdagen.se/dokument/HAB410.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

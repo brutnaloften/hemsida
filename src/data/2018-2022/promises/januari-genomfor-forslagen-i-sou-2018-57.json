@@ -20,10 +20,28 @@
   "committee": "UbU",
   "keywords": ["SOU 2018:57", "skollagen", "proposition"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade den 28 november 2019 att tillsätta en utredning om stärkta skolbibliotek och läromedel. Utredningen bygger på förslagen i betänkandet om att definiera skolbiblioteksverksamhet och undersöka bemannade skolbibliotek. Dokumentet täcker bara en del av löftet och visar ett utredningsuppdrag, inget beslut om lagändring.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B191",
+      "designation": "Dir. 2019:91",
+      "title": "Stärkta skolbibliotek och läromedel",
+      "date": "2019-11-28",
+      "url": "https://data.riksdagen.se/dokument/H7B191.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

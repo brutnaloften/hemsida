@@ -20,10 +20,68 @@
   "committee": "SoU",
   "keywords": ["fast omsorgskontakt", "hemtjänst", "äldreomsorg", "socialtjänstlagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte en utredning i augusti 2019, och den föreslog i november 2020 att alla som beviljats hemtjänst ska erbjudas en fast omsorgskontakt. Regeringen lade fram ett lagförslag om det i februari 2022, och riksdagen biföll det i april 2022. En utredning i juni 2022 föreslår dessutom en äldreomsorgslag med fast omsorgskontakt, även i särskilt boende. Den täcker en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B152",
+      "designation": "Dir. 2019:52",
+      "title": "Införande av en fast omsorgskontakt i hemtjänsten",
+      "date": "2019-08-29",
+      "url": "https://data.riksdagen.se/dokument/H7B152.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B370",
+      "designation": "SOU 2020:70",
+      "title": "Fast omsorgskontakt i hemtjänsten",
+      "date": "2020-11-27",
+      "url": "https://data.riksdagen.se/dokument/H8B370.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903116",
+      "designation": "Prop. 2021/22:116",
+      "title": "En fast omsorgskontakt i hemtjänsten",
+      "date": "2022-02-15",
+      "url": "https://data.riksdagen.se/dokument/H903116.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU24",
+      "designation": "Bet. 2021/22:SoU24",
+      "title": "En fast omsorgskontakt i hemtjänsten",
+      "date": "2022-04-25",
+      "url": "https://data.riksdagen.se/dokument/H901SoU24.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB341",
+      "designation": "SOU 2022:41",
+      "title": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer",
+      "date": "2022-06-28",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

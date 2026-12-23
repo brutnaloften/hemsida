@@ -20,10 +20,48 @@
   "committee": "SfU",
   "keywords": ["familjevecka", "föräldraförsäkring", "föräldrapenning", "lov"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Ett förslag från departementet i november 2020 gällde en ny familjedagspenning för barn mellan 4 och 16 år: tre dagar, sex för ensamstående och fem när reformen är fullt utbyggd. Riksdagens budgetbeslut i december 2020 noterade att regeringen avser att påbörja familjeveckan, vilket täcker en del av löftet. Ett beslut i december 2021 motverkar löftet: förslaget om att påbörja familjeveckan avslogs, anslaget minskades med 3 194 miljoner kronor för 2022 och obetalda lediga dagar föreslogs i stället.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "H8B424",
+      "designation": "Ds 2020:24",
+      "title": "Införandet av en familjevecka påbörjas - familjedagspenning vid lov, studiedagar och utvecklingssamtal",
+      "date": "2020-11-04",
+      "url": "https://data.riksdagen.se/dokument/H8B424.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU3",
+      "designation": "Bet. 2020/21:SfU3",
+      "title": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "date": "2020-12-09",
+      "url": "https://data.riksdagen.se/dokument/H801SfU3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU3",
+      "designation": "Bet. 2021/22:SfU3",
+      "title": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "date": "2021-12-08",
+      "url": "https://data.riksdagen.se/dokument/H901SfU3.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

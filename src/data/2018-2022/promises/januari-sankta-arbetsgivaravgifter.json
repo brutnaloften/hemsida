@@ -20,10 +20,128 @@
   "committee": "SkU",
   "keywords": ["arbetsgivaravgift", "socialavgifter", "växande företag"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i mars 2020 att höja nedsättningen av arbetsgivaravgifter för forskning och utveckling, och i maj 2021 att höja den ytterligare. Maj 2021 beslutades också en tillfällig nedsättning för upp till två anställda. Riksdagen beslutade även tillfälliga nedsättningar för unga 2021 och sommaren 2022. Dokumenten täcker bara delar av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU15",
+      "designation": "Bet. 2019/20:SfU15",
+      "title": "Förstärkt nedsättning av arbetsgivaravgifter för personer som arbetar med forskning eller utveckling",
+      "date": "2020-03-06",
+      "url": "https://data.riksdagen.se/dokument/H701SfU15.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU1",
+      "designation": "Bet. 2020/21:FiU1",
+      "title": "Statens budget 2021 Rambeslutet",
+      "date": "2020-08-25",
+      "url": "https://data.riksdagen.se/dokument/H801FiU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80314",
+      "designation": "Prop. 2020/21:14",
+      "title": "Bestämmelserna om nedsättning av arbetsgivaravgifterna för den först anställda görs permanenta",
+      "date": "2020-09-29",
+      "url": "https://data.riksdagen.se/dokument/H80314.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80383",
+      "designation": "Prop. 2020/21:83",
+      "title": "Extra ändringsbudget för 2021 - Förstärkta stöd till företag, nedsättning av arbetsgivaravgifter för unga och andra åtgärder med anledning av coronaviruset",
+      "date": "2021-01-19",
+      "url": "https://data.riksdagen.se/dokument/H80383.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU42",
+      "designation": "Bet. 2020/21:FiU42",
+      "title": "Extra ändringsbudget för 2021 - Förstärkta stöd till företag, nedsättning av arbetsgivaravgifter för unga och andra åtgärder med anledning av coronaviruset",
+      "date": "2021-02-02",
+      "url": "https://data.riksdagen.se/dokument/H801FiU42.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803118",
+      "designation": "Prop. 2020/21:118",
+      "title": "Tillfällig nedsättning av arbetsgivaravgifter för upp till två anställda",
+      "date": "2021-03-16",
+      "url": "https://data.riksdagen.se/dokument/H803118.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU19",
+      "designation": "Bet. 2020/21:SfU19",
+      "title": "Ytterligare förstärkt nedsättning av arbetsgivaravgifter för personer som arbetar med forskning eller utveckling",
+      "date": "2021-05-12",
+      "url": "https://data.riksdagen.se/dokument/H801SfU19.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU22",
+      "designation": "Bet. 2020/21:SfU22",
+      "title": "Tillfällig nedsättning av arbetsgivaravgifter för upp till två anställda",
+      "date": "2021-05-12",
+      "url": "https://data.riksdagen.se/dokument/H801SfU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU21",
+      "designation": "Bet. 2020/21:FiU21",
+      "title": "Vårändringsbudget för 2021 samt extra ändringsbudget – förstärkt nedsättning av arbetsgivaravgifterna för 19–23-åringar under juni–augusti 2021",
+      "date": "2021-06-18",
+      "url": "https://data.riksdagen.se/dokument/H801FiU21.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90397",
+      "designation": "Prop. 2021/22:97",
+      "title": "Förstärkt nedsättning av arbetsgivaravgifter för 19-23-åringar under sommaren 2022",
+      "date": "2022-02-01",
+      "url": "https://data.riksdagen.se/dokument/H90397.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU21",
+      "designation": "Bet. 2021/22:SfU21",
+      "title": "Förstärkt nedsättning av arbetsgivaravgifter för 19–23-åringar under sommaren 2022",
+      "date": "2022-03-18",
+      "url": "https://data.riksdagen.se/dokument/H901SfU21.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

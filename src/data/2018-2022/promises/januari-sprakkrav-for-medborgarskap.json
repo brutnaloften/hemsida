@@ -20,10 +20,28 @@
   "committee": "SfU",
   "keywords": ["medborgarskap", "språkkrav", "samhällskunskap", "medborgarskapsprov"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i januari 2021 fram ett förslag om att kunskaper i svenska och samhällskunskap ska krävas för svenskt medborgarskap, med ett nytt prov eller andra sätt att visa kunskaperna. Utredningen föreslår också undantag av särskilda skäl, till exempel vid funktionsnedsättning. Dokumentet täcker hela löftet och visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "ZZB32",
+      "designation": "SOU 2021:2",
+      "title": "Krav på kunskaper i svenska och samhällskunskap för svenskt medborgarskap",
+      "date": "2021-01-13",
+      "url": "https://data.riksdagen.se/dokument/ZZB32.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

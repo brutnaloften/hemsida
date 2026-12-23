@@ -20,10 +20,38 @@
   "committee": "TU",
   "keywords": ["nya stambanor", "höghastighetståg", "höghastighetsjärnväg"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2021 fram en infrastrukturproposition med en planeringsram på 799 miljarder kronor för 2022–2033, varav 437 miljarder för att utveckla transportsystemet. Riksdagen biföll i juni 2021 förslaget och välkomnade att nya stambanor för höghastighetståg byggs inom den ramen. Dokumenten täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H803151",
+      "designation": "Prop. 2020/21:151",
+      "title": "Framtidens infrastruktur – hållbara investeringar i hela Sverige",
+      "date": "2021-04-16",
+      "url": "https://data.riksdagen.se/dokument/H803151.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801TU16",
+      "designation": "Bet. 2020/21:TU16",
+      "title": "Framtidens infrastruktur",
+      "date": "2021-06-16",
+      "url": "https://data.riksdagen.se/dokument/H801TU16.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

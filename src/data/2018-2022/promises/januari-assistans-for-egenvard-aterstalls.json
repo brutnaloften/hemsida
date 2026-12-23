@@ -20,10 +20,98 @@
   "committee": "SoU",
   "keywords": ["personlig assistans", "egenvård", "andning", "sondmatning", "LSS"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i oktober 2019 att hjälp med andning blir ett grundläggande behov som kan ge rätt till personlig assistans. Efter en ny proposition beslutade riksdagen i maj 2020 att andning och sondmatning åter ger rätt till assistans. En statlig utredning föreslog därefter stärkt rätt till assistans vid egenvård, regeringen lade fram ett förslag om det i maj 2022 och riksdagen biföll det i juni 2022. Besluten från 2020 och 2022 täcker tillsammans löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H603145",
+      "designation": "Prop. 2018/19:145",
+      "title": "Personlig assistans för hjälp med andning",
+      "date": "2019-07-02",
+      "url": "https://data.riksdagen.se/dokument/H603145.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SoU3",
+      "designation": "Bet. 2019/20:SoU3",
+      "title": "Personlig assistans för hjälp med andning",
+      "date": "2019-10-10",
+      "url": "https://data.riksdagen.se/dokument/H701SoU3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70392",
+      "designation": "Prop. 2019/20:92",
+      "title": "Personlig assistans för samtliga hjälpmoment som avser andning och måltider i form av sondmatning",
+      "date": "2020-03-10",
+      "url": "https://data.riksdagen.se/dokument/H70392.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SoU16",
+      "designation": "Bet. 2019/20:SoU16",
+      "title": "Personlig assistans för samtliga hjälpmoment som avser andning och måltider i form av sondmatning",
+      "date": "2020-05-28",
+      "url": "https://data.riksdagen.se/dokument/H701SoU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B337",
+      "designation": "SOU 2021:37",
+      "title": "Stärkt rätt till personlig assistans - Ökad rättssäkerhet för barn, fler grundläggande behov och tryggare sjukvårdande insatser",
+      "date": "2022-01-01",
+      "url": "https://data.riksdagen.se/dokument/H9B337.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU12",
+      "designation": "Bet. 2021/22:SoU12",
+      "title": "Stöd till personer med funktionsnedsättning",
+      "date": "2022-03-07",
+      "url": "https://data.riksdagen.se/dokument/H901SoU12.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903244",
+      "designation": "Prop. 2021/22:244",
+      "title": "Stärkt rätt till personlig assistans vid behov av egenvård",
+      "date": "2022-05-05",
+      "url": "https://data.riksdagen.se/dokument/H903244.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU35",
+      "designation": "Bet. 2021/22:SoU35",
+      "title": "Stärkt rätt till personlig assistans vid behov av egenvård",
+      "date": "2022-06-15",
+      "url": "https://data.riksdagen.se/dokument/H901SoU35.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

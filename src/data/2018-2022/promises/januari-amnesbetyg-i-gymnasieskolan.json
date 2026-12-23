@@ -20,10 +20,38 @@
   "committee": "UbU",
   "keywords": ["ämnesbetyg", "gymnasieskolan", "betygssystem", "sammanvägning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om att ämnesbetyg ersätter kursbetyg i gymnasieskolan, med en ny betygsprincip som bygger på en helhetsbedömning. Riksdagen biföll förslaget i februari 2022. Dokumenten täcker hela löftet, men med senare datum än de utlovade 1 juli 2021.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H90336",
+      "designation": "Prop. 2021/22:36",
+      "title": "Ämnesbetyg - betygen ska bättre spegla elevers kunskaper",
+      "date": "2021-10-19",
+      "url": "https://data.riksdagen.se/dokument/H90336.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU7",
+      "designation": "Bet. 2021/22:UbU7",
+      "title": "Ämnesbetyg – betygen ska bättre spegla elevers kunskaper",
+      "date": "2022-02-04",
+      "url": "https://data.riksdagen.se/dokument/H901UbU7.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }
