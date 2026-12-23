@@ -20,9 +20,9 @@
   "committee": "SkU",
   "keywords": ["RUT-avdrag", "tak", "skattereduktion"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i april 2019 att taket för RUT-avdraget skulle höjas från 25 000 till 50 000 kronor, som ett första steg. Riksdagen biföll förslaget i maj 2019, och de ändrade lagarna trädde i kraft den 1 juli 2019. Taket fördubblades alltså, vilket täcker en del av löftet om tredubbling.",
+    "reasoning": "Regeringen föreslog i april 2019 att taket i RUT-avdraget skulle höjas från 25 000 till 50 000 kronor som ett första steg. Riksdagen beslutade om höjningen i maj 2019, och lagändringarna trädde i kraft den 1 juli 2019. I budgetpropositionen för 2021 föreslog regeringen att taket skulle höjas till 75 000 kronor, alltså tre gånger taket på 25 000 kronor före 2019. Riksdagen biföll förslaget, och den lagen trädde i kraft den 1 januari 2021.",
     "date": "2026-12-23",
     "history": [
       {
@@ -34,6 +34,12 @@
         "value": "in_progress",
         "assessedBy": "ai",
         "reasoning": "Regeringen lade i april 2019 fram ett förslag om att höja taket i RUT-avdraget från 25 000 till 50 000 kronor. Riksdagens beslut i maj 2019 innebar samma höjning, alltså en fördubbling. Både förslaget och beslutet beskrivs som ett första steg och täcker bara en del av löftet om tredubbling.",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i april 2019 att taket för RUT-avdraget skulle höjas från 25 000 till 50 000 kronor, som ett första steg. Riksdagen biföll förslaget i maj 2019, och de ändrade lagarna trädde i kraft den 1 juli 2019. Taket fördubblades alltså, vilket täcker en del av löftet om tredubbling.",
         "date": "2026-12-23"
       }
     ]
@@ -67,7 +73,7 @@
       "date": "2019-07-01",
       "url": "https://svenskforfattningssamling.se/doc/2019450.html",
       "relevance": "partial",
-      "note": "Taket tredubblas inte. Det dubbleras från 25 000 till 50 000 kronor, och det gemensamma taket för rut och rot på 50 000 kronor ligger kvar."
+      "note": "Lagen fördubblade taket. Tredubblingen till 75 000 kronor kom med SFS 2020:1068."
     },
     {
       "kind": "sfs",
@@ -77,7 +83,7 @@
       "date": "2019-07-01",
       "url": "https://svenskforfattningssamling.se/doc/2019451.html",
       "relevance": "partial",
-      "note": "Taket tredubblas inte: höjningen är en fördubbling (25 000 till 50 000 kronor), inte en tredubbling, och ingen höjning ovanför 50 000 kronor görs."
+      "note": "Lagen fördubblade taket. Tredubblingen till 75 000 kronor kom med SFS 2020:1068."
     },
     {
       "kind": "sfs",
@@ -87,7 +93,27 @@
       "date": "2019-07-01",
       "url": "https://svenskforfattningssamling.se/doc/2019452.html",
       "relevance": "partial",
-      "note": "Taket tredubblas inte. Det fördubblas från 25 000 till 50 000 kronor för under 65-åringar. Lagen gäller dessutom bara skatteavdraget för förmån av hushållsarbete, inte själva rutavdragets tak."
+      "note": "Lagen fördubblade taket. Tredubblingen till 75 000 kronor kom med SFS 2020:1068."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

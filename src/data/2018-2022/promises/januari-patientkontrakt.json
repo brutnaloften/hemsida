@@ -20,7 +20,7 @@
   "committee": "SoU",
   "keywords": ["patientkontrakt", "samordnad vårdplan", "patientens rättigheter"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning i juni 2019 skulle pröva om patientkontrakt ska regleras i lag och granska kraven på vårdplaner. I november 2019 gav regeringen en utredning i uppdrag att ta hänsyn till arbetet med patientkontrakt och föreslå hur barn och familjer kan delta i vårdplaneringen. En utredning i januari 2021 om psykisk hälsa tar upp tidigare förslag om patientkontrakt som bakgrund. Dokumenten täcker bara en del av löftet och visar utredningar, inget beslut.",
     "date": "2026-12-23",
@@ -28,6 +28,12 @@
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning i juni 2019 skulle pröva om patientkontrakt ska regleras i lag och granska kraven på vårdplaner. I november 2019 gav regeringen en utredning i uppdrag att ta hänsyn till arbetet med patientkontrakt och föreslå hur barn och familjer kan delta i vårdplaneringen. En utredning i januari 2021 om psykisk hälsa tar upp tidigare förslag om patientkontrakt som bakgrund. Dokumenten täcker bara en del av löftet och visar utredningar, inget beslut.",
         "date": "2026-12-23"
       }
     ]

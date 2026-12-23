@@ -20,7 +20,7 @@
   "committee": "SkU",
   "keywords": ["kemikalieskatt", "kläder", "skor", "farliga kemikalier"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen gav i april 2019 en utredning i uppdrag att utforma en skatt på skadliga kemikalier i kläder och skor, med skattenivåer och lagförslag. Direktivet täcker hela löftet, men dokumenten visar bara detta uppdrag, inget beslut om skatten.",
     "date": "2026-12-23",
@@ -28,6 +28,12 @@
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i april 2019 en utredning i uppdrag att utforma en skatt på skadliga kemikalier i kläder och skor, med skattenivåer och lagförslag. Direktivet täcker hela löftet, men dokumenten visar bara detta uppdrag, inget beslut om skatten.",
         "date": "2026-12-23"
       }
     ]

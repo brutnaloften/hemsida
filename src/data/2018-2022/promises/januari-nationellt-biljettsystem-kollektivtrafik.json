@@ -20,7 +20,7 @@
   "committee": "TU",
   "keywords": ["nationellt biljettsystem", "kollektivtrafik", "biljetter"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen gav i augusti 2019 en utredare i uppdrag att utreda vad som krävs för ett nationellt biljettsystem för all kollektivtrafik. I april 2020 lämnades utredningens betänkande, som föreslår digital infrastruktur, lagstiftning, finansiering och utrullning med anslutning från 2022. Dokumenten täcker hela löftet och visar förslag, inget beslut.",
     "date": "2026-12-23",
@@ -28,6 +28,12 @@
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i augusti 2019 en utredare i uppdrag att utreda vad som krävs för ett nationellt biljettsystem för all kollektivtrafik. I april 2020 lämnades utredningens betänkande, som föreslår digital infrastruktur, lagstiftning, finansiering och utrullning med anslutning från 2022. Dokumenten täcker hela löftet och visar förslag, inget beslut.",
         "date": "2026-12-23"
       }
     ]

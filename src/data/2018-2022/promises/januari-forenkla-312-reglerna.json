@@ -20,7 +20,7 @@
   "committee": "SkU",
   "keywords": ["3:12-reglerna", "fåmansföretag", "utdelning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen gav i maj 2022 en utredning i uppdrag att analysera och föreslå förenklade 3:12-regler för fåmansföretag, inklusive lagförslag. Kommittédirektivet täcker hela löftet, men dokumenten visar bara utredningsuppdraget och inget beslut om nya regler. Det kom efter avtalets tidplan.",
     "date": "2026-12-23",
@@ -28,6 +28,12 @@
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i maj 2022 en utredning i uppdrag att analysera och föreslå förenklade 3:12-regler för fåmansföretag, inklusive lagförslag. Kommittédirektivet täcker hela löftet, men dokumenten visar bara utredningsuppdraget och inget beslut om nya regler. Det kom efter avtalets tidplan.",
         "date": "2026-12-23"
       }
     ]

@@ -20,7 +20,7 @@
   "committee": "AU",
   "keywords": ["samhällsintroduktion", "svenskundervisning", "asylsökande", "obligatorisk"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen gav i september 2021 en utredning i uppdrag att föreslå en lagstadgad skyldighet för asylsökande att delta i samhällsintroduktion, utan sanktion. I mars 2022 utökades uppdraget till att gälla möjliga sanktioner eller incitament. Dokumenten visar utredningsuppdrag, inget beslut, och täcker bara samhällsintroduktionen i löftet.",
     "date": "2026-12-23",
@@ -28,6 +28,12 @@
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i september 2021 en utredning i uppdrag att föreslå en lagstadgad skyldighet för asylsökande att delta i samhällsintroduktion, utan sanktion. I mars 2022 utökades uppdraget till att gälla möjliga sanktioner eller incitament. Dokumenten visar utredningsuppdrag, inget beslut, och täcker bara samhällsintroduktionen i löftet.",
         "date": "2026-12-23"
       }
     ]

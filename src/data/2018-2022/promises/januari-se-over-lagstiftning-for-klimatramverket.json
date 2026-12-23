@@ -20,19 +20,35 @@
   "committee": "MJU",
   "keywords": ["klimatpolitiska ramverket", "klimatlagen", "översyn av lagstiftning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2019 fram en klimatpolitisk handlingsplan där en översyn av relevant lagstiftning ingår i inriktningen. Klimaträttsutredningen, som tillsattes 2019 för att se över lagstiftningen, fick tilläggsdirektiv i augusti 2020 med ny tidsfrist för delrapporten och i juni 2021 med en ny uppgift om att väga klimatnytta mot hälso- och miljöpåverkan. Dokumenten visar att utredningsarbetet pågår.",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 17 december 2019 med uppdraget att se över relevant lagstiftning för att uppnå Sveriges klimatmål. Regeringen lade den 18 december 2019 fram en klimatpolitisk handlingsplan med samma inriktning. Direktivet kompletterades i augusti 2020 och i juni 2021 med tilläggsdirektiv till Klimaträttsutredningen.",
     "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i december 2019 fram en klimatpolitisk handlingsplan där en översyn av relevant lagstiftning ingår i inriktningen. Klimaträttsutredningen, som tillsattes 2019 för att se över lagstiftningen, fick tilläggsdirektiv i augusti 2020 med ny tidsfrist för delrapporten och i juni 2021 med en ny uppgift om att väga klimatnytta mot hälso- och miljöpåverkan. Dokumenten visar att utredningsarbetet pågår.",
+        "date": "2026-12-23"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B1101",
+      "designation": "Dir. 2019:101",
+      "title": "Översyn av relevant lagstiftning för att uppnå Sveriges klimatmål",
+      "date": "2019-12-17",
+      "url": "https://data.riksdagen.se/dokument/H7B1101.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "prop",
       "dok_id": "H70365",

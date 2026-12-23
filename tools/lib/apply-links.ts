@@ -562,6 +562,9 @@ export function withDirOverrides(
  * list for this promise (`rejected-candidates.json`): they never become evidence, existing entries
  * for them are dropped, and a promise left with no supporting planning evidence stays unassessed.
  */
+/** Verdicts set only by an individual assessment, never recomputed by a link run. */
+const INDIVIDUAL_VERDICTS: ReadonlySet<string> = new Set(['unfulfilled', 'abandoned', 'broken']);
+
 export function applyLinks(
   promise: PromiseRecord,
   rawPairs: readonly JudgedPair[],
@@ -579,6 +582,9 @@ export function applyLinks(
   if (UNMANAGED_TYPES.has(promise.type)) return null;
   // `expired` is set only by the term-end sweep; a link run never recomputes or overwrites it.
   if (promise.verdict.value === 'expired') return null;
+  // `unfulfilled`, `abandoned` and `broken` come only from an individual assessment that read the
+  // documents (docs/data-model.md); this tool cannot reproduce them, so a rerun keeps them.
+  if (INDIVIDUAL_VERDICTS.has(promise.verdict.value)) return null;
   const rerunAi = promise.verdict.assessedBy === 'ai';
   if (!rerunAi && promise.verdict.value !== 'unassessed') return null;
   // A fulfilled / partially_fulfilled verdict is only reproducible from what this tool reads: laws
@@ -1168,6 +1174,7 @@ export function explainApplyLinksNoChange(
 ): ApplyLinksNoChangeReason {
   if (UNMANAGED_TYPES.has(promise.type)) return 'unmanaged_type';
   if (promise.verdict.value === 'expired') return 'expired';
+  if (INDIVIDUAL_VERDICTS.has(promise.verdict.value)) return 'unreproducible_verdict';
   const rerunAi = promise.verdict.assessedBy === 'ai';
   if (!rerunAi && promise.verdict.value !== 'unassessed') return 'not_ai_assessed';
   if (
