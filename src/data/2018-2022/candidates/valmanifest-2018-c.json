@@ -326,10 +326,44 @@
   {
     "section": "Alla ska få arbeta utifrån sin egen förmåga",
     "promise": {
+      "id": "val2018-c-sank-arbetsgivaravgifterna",
+      "term": "2018-2022",
+      "title": "Sänk arbetsgivaravgifterna",
+      "description": "För att ge företagen större möjligheter att anställa ska arbetsgivaravgifterna sänkas så att det blir billigare att anställa.",
+      "source": {
+        "id": "valmanifest-2018-c",
+        "page": 6,
+        "quote": "Sänk arbetsgivaravgifterna så att det blir billigare att anställa."
+      },
+      "parties": ["C"],
+      "roles": {
+        "C": "support"
+      },
+      "type": "legislative",
+      "area": "Ekonomi och skatter",
+      "committee": "SkU",
+      "keywords": [
+        "arbetsgivaravgifter",
+        "socialavgifter",
+        "sänkt arbetsgivaravgift",
+        "anställning"
+      ],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Alla ska få arbeta utifrån sin egen förmåga",
+    "promise": {
       "id": "val2018-c-slopa-arbetsgivaravgifter-forsta-jobbet",
       "term": "2018-2022",
       "title": "Slopa arbetsgivaravgifterna för det första jobbet och den första anställda",
-      "description": "Arbetsgivaravgifterna ska sänkas så att det blir billigare att anställa, och helt slopas för människors första jobb och när ett företag anställer sin första medarbetare.",
+      "description": "Arbetsgivaravgifterna ska helt slopas för människors första jobb och när ett företag anställer sin första medarbetare.",
       "source": {
         "id": "valmanifest-2018-c",
         "page": 6,
@@ -803,7 +837,7 @@
       "id": "val2018-c-bygg-nya-stambanor-for-hoghastighetstag",
       "term": "2018-2022",
       "title": "Investera i nya stambanor för höghastighetståg",
-      "description": "Nya stambanor för höghastighetståg ska byggas, vilket frigör kapacitet i järnvägssystemet, underlättar pendling och stärker konkurrenskraften. Centerpartiet upprepar löftet under avsnittet om gröna transporter.",
+      "description": "Nya stambanor för höghastighetståg ska byggas, vilket frigör kapacitet i järnvägssystemet, underlättar pendling och stärker konkurrenskraften.",
       "source": {
         "id": "valmanifest-2018-c",
         "page": 8,
@@ -836,7 +870,7 @@
       "source": {
         "id": "valmanifest-2018-c",
         "page": 8,
-        "quote": "Förenkla regler kring företagande och byggande och påskynda handlägg- ningen av sådana ärenden."
+        "quote": "Förenkla regler kring företagande och byggande och påskynda handläggningen av sådana ärenden."
       },
       "parties": ["C"],
       "roles": {
@@ -1044,7 +1078,7 @@
       "source": {
         "id": "valmanifest-2018-c",
         "page": 8,
-        "quote": "Stärk det offentligas arbete med att upphandla på ett sätt som stärker de"
+        "quote": "Stärk det offentligas arbete med att upphandla"
       },
       "parties": ["C"],
       "roles": {
@@ -1272,7 +1306,7 @@
       "id": "val2018-c-regelforenklingar-for-bostadsbyggande",
       "term": "2018-2022",
       "title": "Omfattande regelförenklingar för bostadsbyggande",
-      "description": "Omfattande regelförenklingar ska genomföras för att göra byggandet snabbare och billigare. Centerpartiet nämner också en reform av bostadsmarknaden bland de blocköverskridande reformer som behövs.",
+      "description": "Omfattande regelförenklingar ska genomföras för att göra byggandet snabbare och billigare.",
       "source": {
         "id": "valmanifest-2018-c",
         "page": 9,
@@ -1807,6 +1841,35 @@
   {
     "section": "Korta vårdköerna och låt vården komma närmare",
     "promise": {
+      "id": "val2018-c-battre-information-om-vardkoer",
+      "term": "2018-2022",
+      "title": "Bättre information om kösituationen hos olika vårdgivare",
+      "description": "Informationen om kösituationen hos olika vårdgivare ska förbättras, så att patienter kan välja vårdgivare.",
+      "source": {
+        "id": "valmanifest-2018-c",
+        "page": 11,
+        "quote": "förbättra informationen om kösituationen hos olika vårdgivare"
+      },
+      "parties": ["C"],
+      "roles": {
+        "C": "support"
+      },
+      "type": "other_action",
+      "area": "Hälso- och sjukvård",
+      "committee": "SoU",
+      "keywords": ["väntetider", "köinformation", "vårdguiden", "vårdgivare"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Korta vårdköerna och låt vården komma närmare",
+    "promise": {
       "id": "val2018-c-lakare-far-driva-vardcentral-oavsett-specialisering",
       "term": "2018-2022",
       "title": "Läkare ska få driva vårdcentraler oavsett specialisering",
@@ -1926,11 +1989,11 @@
       "id": "val2018-c-stark-patientens-ratt-att-valja-vardgivare",
       "term": "2018-2022",
       "title": "Stärk patientens rätt att välja vårdgivare",
-      "description": "Patientens rätt att välja vårdgivare ska stärkas och informationen om kösituationen hos olika vårdgivare förbättras.",
+      "description": "Patientens rätt att välja vårdgivare ska stärkas.",
       "source": {
         "id": "valmanifest-2018-c",
         "page": 11,
-        "quote": "Stärk patientens rätt att välja vårdgivare och förbättra informationen om kösituationen hos olika vårdgivare."
+        "quote": "Stärk patientens rätt att välja vårdgivare"
       },
       "parties": ["C"],
       "roles": {
@@ -2163,7 +2226,7 @@
       "id": "val2018-c-lika-skatt-pa-pension-och-lon",
       "term": "2018-2022",
       "title": "Lika skatt på pension och lön",
-      "description": "Skatten för seniorer ska sänkas, både på pension och lön, och inkomst av pension ska beskattas lika som inkomst av förvärvsarbete.",
+      "description": "Inkomst av pension ska beskattas lika som inkomst av förvärvsarbete.",
       "source": {
         "id": "valmanifest-2018-c",
         "page": 12,
@@ -2511,7 +2574,7 @@
       "source": {
         "id": "valmanifest-2018-c",
         "page": 13,
-        "quote": "Träffa en bred, blocköverskridande och långsiktigt hållbar migrationsöver- enskommelse"
+        "quote": "Träffa en bred, blocköverskridande och långsiktigt hållbar migrationsöverenskommelse"
       },
       "parties": ["C"],
       "roles": {
@@ -2661,7 +2724,7 @@
       "source": {
         "id": "valmanifest-2018-c",
         "page": 13,
-        "quote": "Centerpartiet vill ha en öppen arbetskraftinvandring för både låg- och"
+        "quote": "Centerpartiet vill ha en öppen arbetskraftinvandring"
       },
       "parties": ["C"],
       "roles": {
@@ -3097,7 +3160,7 @@
       "id": "val2018-c-stark-raddningstjansten",
       "term": "2018-2022",
       "title": "Stärk räddningstjänsten och beredskapen för kriser och naturkatastrofer",
-      "description": "Räddningstjänsten och beredskapen för kriser, extremväder och naturkatastrofer ska stärkas i hela landet genom ökade resurser och bättre samverkan mellan myndigheter. Centerpartiet upprepar detta i avsnittet om en grön framtid.",
+      "description": "Räddningstjänsten och beredskapen för kriser, extremväder och naturkatastrofer ska stärkas i hela landet genom ökade resurser och bättre samverkan mellan myndigheter.",
       "source": {
         "id": "valmanifest-2018-c",
         "page": 14,
