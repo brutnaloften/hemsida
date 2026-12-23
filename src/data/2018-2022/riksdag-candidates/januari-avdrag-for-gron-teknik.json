@@ -1,0 +1,198 @@
+{
+  "promise_id": "januari-avdrag-for-gron-teknik",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:grön teknik",
+    "keyword:skattereduktion",
+    "keyword:solceller",
+    "keyword:laddboxar",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": ["keyword:grön teknik", "keyword:solceller", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H903126",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "126",
+      "datum": "2022-03-08",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903126.html",
+      "found_by": ["keyword:grön teknik", "keyword:skattereduktion"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B348d2",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "48",
+      "datum": "2021-06-01",
+      "titel": "I en värld som ställer om - Sverige utan fossila drivmedel 2040, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B348d2.html",
+      "found_by": ["keyword:laddboxar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80398",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "98",
+      "datum": "2021-04-15",
+      "titel": "Redovisning av skatteutgifter 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80398.html",
+      "found_by": ["keyword:solceller", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU18",
+      "datum": "2021-03-29",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU18.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80337",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "37",
+      "datum": "2020-10-20",
+      "titel": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80337.html",
+      "found_by": ["keyword:grön teknik", "keyword:skattereduktion"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701TU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "TU11",
+      "datum": "2020-04-17",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H701TU11.html",
+      "found_by": ["keyword:laddboxar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB168",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "68",
+      "datum": "2022-06-16",
+      "titel": "En översyn av vissa skatteförfaranderegler för att motverka fusk och arbetslivskriminalitet ",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB168.html",
+      "found_by": ["keyword:grön teknik"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU30",
+      "datum": "2022-06-07",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU30.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU24",
+      "datum": "2022-05-06",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU24.html",
+      "found_by": ["keyword:skattereduktion"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU19",
+      "datum": "2022-04-29",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU19.html",
+      "found_by": ["keyword:grön teknik"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903228",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "228",
+      "datum": "2022-04-19",
+      "titel": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk ",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903228.html",
+      "found_by": ["keyword:grön teknik"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90398",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "98",
+      "datum": "2022-04-19",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90398.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": ["keyword:solceller"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU15",
+      "datum": "2022-02-21",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU15.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

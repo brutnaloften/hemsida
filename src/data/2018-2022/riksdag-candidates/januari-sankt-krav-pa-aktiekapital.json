@@ -1,0 +1,207 @@
+{
+  "promise_id": "januari-sankt-krav-pa-aktiekapital",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:aktiekapital",
+    "keyword:aktiebolag",
+    "keyword:aktiebolagslagen",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701CU28",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU28",
+      "datum": "2020-05-08",
+      "titel": "Personligt betalningsansvar i aktiebolag",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU28.html",
+      "found_by": [
+        "keyword:aktiebolag",
+        "keyword:aktiebolagslagen",
+        "all-keywords",
+        "committee:CU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701CU5",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU5",
+      "datum": "2019-11-22",
+      "titel": "Lägre kapitalkrav för privata aktiebolag",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU5.html",
+      "found_by": [
+        "keyword:aktiebolag",
+        "keyword:aktiebolagslagen",
+        "all-keywords",
+        "committee:CU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H903286",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "286",
+      "datum": "2022-09-13",
+      "titel": "Bolags rörlighet över gränserna inom EU",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903286.html",
+      "found_by": ["keyword:aktiekapital", "keyword:aktiebolagslagen", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903215",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "215",
+      "datum": "2022-04-05",
+      "titel": "En ny lag om företagsrekonstruktion",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903215.html",
+      "found_by": ["keyword:aktiekapital", "keyword:aktiebolagslagen", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H703194",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "194",
+      "datum": "2020-06-30",
+      "titel": "Ett ändamålsenligt minoritetsskydd i aktiebolag och ekonomiska föreningar",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703194.html",
+      "found_by": ["keyword:aktiekapital", "keyword:aktiebolag", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H70321",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "21",
+      "datum": "2019-10-08",
+      "titel": "Lägre kapitalkrav för privata aktiebolag",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70321.html",
+      "found_by": ["keyword:aktiekapital", "keyword:aktiebolag", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601CU9",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU9",
+      "datum": "2019-03-18",
+      "titel": "Associationsrätt",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU9.html",
+      "found_by": ["keyword:aktiekapital", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90388",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "88",
+      "datum": "2022-01-27",
+      "titel": "Nya kapitaltäckningsregler för mycket stora värdepappersbolag",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90388.html",
+      "found_by": ["keyword:aktiekapital", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703116",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "116",
+      "datum": "2020-03-16",
+      "titel": "Kompletteringar till nya EU-regler om aktieägares rättigheter",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703116.html",
+      "found_by": ["keyword:aktiekapital", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B46",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "6",
+      "datum": "2019-05-14",
+      "titel": "Lägre kapitalkrav för privata aktiebolag",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B46.html",
+      "found_by": ["keyword:aktiebolag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:aktiebolagslagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903169",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "169",
+      "datum": "2022-03-22",
+      "titel": "Kompletterande bestämmelser till EU:s förordning om återhämtning och resolution av centrala motparter",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903169.html",
+      "found_by": ["keyword:aktiebolagslagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903112",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "112",
+      "datum": "2022-02-03",
+      "titel": "Återinförande av tillfälliga åtgärder för att underlätta genomförandet av bolags- och föreningsstämmor",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903112.html",
+      "found_by": ["keyword:aktiebolagslagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU11",
+      "datum": "2022-02-03",
+      "titel": "Associationsrätt",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU11.html",
+      "found_by": ["committee:CU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H803173",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "173",
+      "datum": "2021-04-13",
+      "titel": "Nya kapitaltäckningsregler för värdepappersbolag",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803173.html",
+      "found_by": ["keyword:aktiekapital"],
+      "score": 1
+    }
+  ]
+}

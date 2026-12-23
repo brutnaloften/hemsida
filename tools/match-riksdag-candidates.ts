@@ -2,10 +2,11 @@
  * Match locally stored Riksdag documents against Tidö promises and merge the hits into
  * src/data/<term>/riksdag-candidates/<promise-id>.json (same format as search-riksdag-candidates.ts).
  *   node --experimental-strip-types tools/match-riksdag-candidates.ts [--term 2022-2026]
- *     [--rematch] [--promise <id>] [--id-prefix <prefix>] [--store <path>] [--dry-run]
+ *     [--rematch] [--promise <id>] [--id-prefix <prefix>] [--since <date>] [--store <path>] [--dry-run]
  *
  * Without --id-prefix only Tidöavtalet promises are matched; with it every promise whose id starts
- * with the prefix (e.g. val2022- for the manifesto promises).
+ * with the prefix (e.g. val2022- for the manifesto promises). --since drops documents dated before
+ * it (e.g. 2019-01-11, the date of Januariavtalet).
  *
  * Needs the store from ingest-riksdag.ts. Only documents ingested since the last match are
  * scored, except for promises whose keywords/committee changed (hash differs) or with --rematch,
@@ -33,11 +34,15 @@ const { values } = parseArgs({
     rematch: { type: 'boolean', default: false },
     promise: { type: 'string' },
     'id-prefix': { type: 'string' },
+    since: { type: 'string' },
     store: { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
   },
 });
 const term = values.term!;
+const since = values.since;
+if (since !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(since))
+  throw new Error('--since must be YYYY-MM-DD');
 const termDir = resolve(root, 'src/data', term);
 const outDir = resolve(termDir, 'riksdag-candidates');
 const storePath = values.store ? resolve(values.store) : defaultStorePath(root, term);
@@ -65,7 +70,13 @@ function loadPromises(): SearchPromise[] {
         ? p.source.id === 'tidoavtalet'
         : p.id.startsWith(values['id-prefix']),
     )
-    .map((p) => ({ id: p.id, term: p.term, keywords: p.keywords ?? [], committee: p.committee }));
+    .map((p) => ({
+      id: p.id,
+      term: p.term,
+      keywords: p.keywords ?? [],
+      committee: p.committee,
+      since,
+    }));
 }
 
 if (!existsSync(storePath))

@@ -1,0 +1,232 @@
+{
+  "promise_id": "januari-svensk-nystart",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:svensk nystart",
+    "keyword:integrationsår",
+    "keyword:nyanlända",
+    "keyword:etablering",
+    "keyword:yrkessvenska",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701AU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU9",
+      "datum": "2020-03-26",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU9.html",
+      "found_by": [
+        "keyword:svensk nystart",
+        "keyword:integrationsår",
+        "keyword:nyanlända",
+        "keyword:etablering",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 6
+    },
+    {
+      "dok_id": "H601AU7",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU7",
+      "datum": "2019-03-22",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU7.html",
+      "found_by": [
+        "keyword:integrationsår",
+        "keyword:etablering",
+        "keyword:yrkessvenska",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801AU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU9",
+      "datum": "2021-03-25",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU9.html",
+      "found_by": [
+        "keyword:svensk nystart",
+        "keyword:integrationsår",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701UbU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UbU14",
+      "datum": "2020-04-02",
+      "titel": "Vuxenutbildning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H701UbU14.html",
+      "found_by": [
+        "keyword:svensk nystart",
+        "keyword:integrationsår",
+        "keyword:yrkessvenska",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701AU2",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU2",
+      "datum": "2019-12-12",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU2.html",
+      "found_by": [
+        "keyword:svensk nystart",
+        "keyword:integrationsår",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601UbU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UbU12",
+      "datum": "2019-03-28",
+      "titel": "Vuxenutbildning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H601UbU12.html",
+      "found_by": [
+        "keyword:svensk nystart",
+        "keyword:integrationsår",
+        "keyword:yrkessvenska",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901AU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU13",
+      "datum": "2022-05-03",
+      "titel": "Riksrevisionens rapport om bosättningslagen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU13.html",
+      "found_by": ["keyword:nyanlända", "keyword:etablering", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901AU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU1",
+      "datum": "2021-12-07",
+      "titel": "Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU1.html",
+      "found_by": ["keyword:nyanlända", "keyword:etablering", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801AU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU1",
+      "datum": "2020-12-09",
+      "titel": "Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU1.html",
+      "found_by": ["keyword:nyanlända", "keyword:etablering", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B366",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "66",
+      "datum": "2020-12-02",
+      "titel": "Samverkande krafter - för stärkt kvalitet och likvärdighet inom komvux för elever med svenska som andraspråk ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B366.html",
+      "found_by": ["keyword:integrationsår", "keyword:yrkessvenska", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701AU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU4",
+      "datum": "2019-12-12",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU4.html",
+      "found_by": ["keyword:integrationsår", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701AU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU1",
+      "datum": "2019-12-06",
+      "titel": "Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU1.html",
+      "found_by": ["keyword:nyanlända", "keyword:etablering", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031d15",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d15.html",
+      "found_by": ["keyword:nyanlända", "keyword:etablering"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B165",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "65",
+      "datum": "2019-09-26",
+      "titel": "Tilläggsdirektiv till utredningen Stärkt kvalitet och likvärdighet inom komvux för elever med svenska som andraspråk (KLIVA) (U 2018:06)",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B165.html",
+      "found_by": ["keyword:integrationsår", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["keyword:etablering"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "promise_id": "januari-hojda-anslag-till-forsvarsmakten",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:försvarsanslag",
+    "keyword:Försvarsmakten",
+    "keyword:försvarsbeslut",
+    "all-keywords",
+    "committee:FöU",
+    "widen:totalförsvaret 2021|försvarsberedningen|värnkraft"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801UFöU4",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UFöU4",
+      "datum": "2020-12-09",
+      "titel": "Säkerhetspolitisk inriktning - Totalförsvaret 2021-2025",
+      "organ": "UFöU",
+      "url": "https://data.riksdagen.se/dokument/H801UFöU4.html",
+      "found_by": ["widen:totalförsvaret 2021|försvarsberedningen|värnkraft"],
+      "score": 10
+    },
+    {
+      "dok_id": "H801FöU4",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FöU4",
+      "datum": "2020-12-09",
+      "titel": "Totalförsvaret 2021-2025",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H801FöU4.html",
+      "found_by": [
+        "keyword:försvarsanslag",
+        "keyword:Försvarsmakten",
+        "keyword:försvarsbeslut",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901FöU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU1",
+      "datum": "2021-12-02",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU1.html",
+      "found_by": [
+        "keyword:försvarsanslag",
+        "keyword:Försvarsmakten",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701FöU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FöU1",
+      "datum": "2019-11-29",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H701FöU1.html",
+      "found_by": [
+        "keyword:försvarsanslag",
+        "keyword:försvarsbeslut",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801FöU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FöU1",
+      "datum": "2020-12-01",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H801FöU1.html",
+      "found_by": ["keyword:försvarsanslag", "all-keywords", "committee:FöU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H80330",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "30",
+      "datum": "2020-10-15",
+      "titel": "Totalförsvaret 2021–2025",
+      "organ": "Försvarsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80330.html",
+      "found_by": ["keyword:försvarsanslag", "keyword:försvarsbeslut", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B329",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "29",
+      "datum": "2020-05-27",
+      "titel": "En ny myndighet för att stärka det psykologiska försvaret ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B329.html",
+      "found_by": ["keyword:försvarsanslag", "keyword:försvarsbeslut", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901FöU4",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU4",
+      "datum": "2022-02-18",
+      "titel": "Riksrevisionens rapport om att bygga nationell försvarsförmåga – statens arbete med att stärka arméstridskrafterna",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU4.html",
+      "found_by": ["all-keywords", "committee:FöU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90363",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "63",
+      "datum": "2021-12-20",
+      "titel": "Riksrevisionens rapport om att bygga nationell försvarsförmåga – statens arbete med att stärka arméstridskrafterna",
+      "organ": "Försvarsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90363.html",
+      "found_by": ["keyword:försvarsbeslut", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B320",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "20",
+      "datum": "2020-04-01",
+      "titel": "Skatt på modet - för att få bort skadliga kemikalier",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B320.html",
+      "found_by": ["keyword:försvarsbeslut", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B48",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "8",
+      "datum": "2019-05-14",
+      "titel": "Värnkraft - Inriktningen av säkerhetspolitiken och utformningen av det militära försvaret 2021-2025",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B48.html",
+      "found_by": ["keyword:försvarsanslag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FöU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FöU6",
+      "datum": "2019-02-15",
+      "titel": "Försvarspolitik",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H601FöU6.html",
+      "found_by": ["keyword:försvarsbeslut", "committee:FöU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903241",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "241",
+      "datum": "2022-06-21",
+      "titel": "Riksrevisionens rapport om den årliga omräkningen av myndigheternas anslag",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903241.html",
+      "found_by": ["keyword:försvarsanslag"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB324",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "24",
+      "datum": "2022-05-23",
+      "titel": "Materielförsörjningsstrategi ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB324.html",
+      "found_by": ["keyword:försvarsbeslut"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FöU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU9",
+      "datum": "2022-03-25",
+      "titel": "Militära frågor",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU9.html",
+      "found_by": ["keyword:Försvarsmakten"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FöU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU8",
+      "datum": "2022-03-24",
+      "titel": "Försvarsmaktens personal",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU8.html",
+      "found_by": ["keyword:Försvarsmakten"],
+      "score": 1
+    }
+  ]
+}

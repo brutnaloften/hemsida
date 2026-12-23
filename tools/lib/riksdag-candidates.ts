@@ -66,6 +66,14 @@ export interface SearchPromise {
   term: string;
   keywords: string[];
   committee?: string;
+  /** Earliest document date (YYYY-MM-DD) to consider, when later than the start of the term window. */
+  since?: string;
+}
+
+/** The term window, narrowed to start at `since` when that is later. */
+export function searchWindow(promise: SearchPromise): { from: string; tom: string } {
+  const window = termWindow(promise.term);
+  return promise.since && promise.since > window.from ? { ...window, from: promise.since } : window;
 }
 
 export interface PlannedQuery {
@@ -90,7 +98,7 @@ export function planQueries(promise: SearchPromise): PlannedQuery[] {
     .filter(Boolean)
     .slice(0, MAX_KEYWORDS);
   if (keywords.length === 0) return [];
-  const window = termWindow(promise.term);
+  const window = searchWindow(promise);
   const base = { ...window, sort: 'rel', sz: PAGE_SIZE, p: 1 } as const;
   const queries: PlannedQuery[] = keywords.map((k) => ({
     label: `keyword:${k}`,
@@ -165,7 +173,7 @@ export async function searchPromise(
   return {
     promise_id: promise.id,
     searched_at: today,
-    window: termWindow(promise.term),
+    window: searchWindow(promise),
     queries: plan.map((q) => q.label),
     candidates,
   };

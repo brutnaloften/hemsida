@@ -1,0 +1,222 @@
+{
+  "promise_id": "januari-skatt-pa-avfallsforbranning",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:avfallsförbränning",
+    "keyword:skatt",
+    "keyword:avfall",
+    "all-keywords",
+    "committee:SkU",
+    "widen:avfallsförbränning"
+  ],
+  "candidates": [
+    {
+      "dok_id": "ZZB15",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "5",
+      "datum": "2021-02-04",
+      "titel": "Undantag från avfallsskatt och avfallsförbränningsskatt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/ZZB15.html",
+      "found_by": ["widen:avfallsförbränning"],
+      "score": 10
+    },
+    {
+      "dok_id": "H9B15",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "5",
+      "datum": "2021-02-04",
+      "titel": "Undantag från avfallsskatt och avfallsförbränningsskatt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9B15.html",
+      "found_by": ["widen:avfallsförbränning"],
+      "score": 10
+    },
+    {
+      "dok_id": "H901SkU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU15",
+      "datum": "2022-04-07",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU15.html",
+      "found_by": ["keyword:avfallsförbränning", "keyword:avfall", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SkU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU12",
+      "datum": "2019-11-28",
+      "titel": "Skatt på avfallsförbränning",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU12.html",
+      "found_by": ["keyword:avfallsförbränning", "keyword:avfall", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H903240",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "240",
+      "datum": "2022-05-10",
+      "titel": "BNP-indexering av skatterna på kemikalier i viss elektronik och avfallsförbränning",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903240.html",
+      "found_by": ["keyword:avfallsförbränning", "keyword:skatt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9B324",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "24",
+      "datum": "2021-04-15",
+      "titel": "Äga avfall - en del av den cirkulära ekonomin ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B324.html",
+      "found_by": ["keyword:avfall", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70347",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "47",
+      "datum": "2019-11-26",
+      "titel": "Skatt på plastbärkassar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70347.html",
+      "found_by": ["keyword:avfallsförbränning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70332",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "32",
+      "datum": "2019-10-24",
+      "titel": "Skatt på avfallsförbränning",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70332.html",
+      "found_by": ["keyword:avfallsförbränning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU50",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU50",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU50.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903270",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "270",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903270.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903268",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "268",
+      "datum": "2022-06-16",
+      "titel": "Återkallelse av regeringens proposition 2021/22:253 Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903268.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU26",
+      "datum": "2022-06-10",
+      "titel": "Ordning och reda på avfallet",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU26.html",
+      "found_by": ["keyword:avfall"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU33",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU33",
+      "datum": "2022-06-02",
+      "titel": "Uppskov med behandlingen av vissa ärenden",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU33.html",
+      "found_by": ["keyword:avfallsförbränning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903253",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "253",
+      "datum": "2022-06-02",
+      "titel": "Extra ändringsbudget för 2022 - Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903253.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903245",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "245",
+      "datum": "2022-05-31",
+      "titel": "Höjd skatt på alkohol och tobak",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903245.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU39",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU39",
+      "datum": "2022-04-26",
+      "titel": "Extra ändringsbudget för 2022 – Tillfälligt sänkt skatt på bensin och diesel samt hantering av överskott av vaccindoser",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU39.html",
+      "found_by": ["keyword:skatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:avfallsförbränning"],
+      "score": 1
+    }
+  ]
+}

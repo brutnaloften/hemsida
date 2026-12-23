@@ -1,0 +1,223 @@
+{
+  "promise_id": "januari-bistand-en-procent-av-bni",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:bistånd",
+    "keyword:BNI",
+    "keyword:enprocentsmålet",
+    "keyword:utgiftsområde 7",
+    "all-keywords",
+    "committee:UU",
+    "widen:internationellt bistånd"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H9031d8",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 7 Internationellt bistånd",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d8.html",
+      "found_by": ["widen:internationellt bistånd"],
+      "score": 10
+    },
+    {
+      "dok_id": "H901UU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU2",
+      "datum": "2021-12-07",
+      "titel": "Utgiftsområde 7 Internationellt bistånd",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU2.html",
+      "found_by": [
+        "keyword:bistånd",
+        "keyword:BNI",
+        "keyword:enprocentsmålet",
+        "all-keywords",
+        "committee:UU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H701UU2",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UU2",
+      "datum": "2019-12-06",
+      "titel": "Utgiftsområde 7 Internationellt bistånd",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H701UU2.html",
+      "found_by": [
+        "keyword:bistånd",
+        "keyword:BNI",
+        "keyword:enprocentsmålet",
+        "all-keywords",
+        "committee:UU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901UU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU8",
+      "datum": "2022-06-10",
+      "titel": "Riksrevisionens rapport om svenskt bistånd till multilaterala organisationer",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU8.html",
+      "found_by": ["keyword:bistånd", "keyword:enprocentsmålet", "all-keywords", "committee:UU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801UU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU2",
+      "datum": "2020-12-04",
+      "titel": "Utgiftsområde 7 Internationellt utvecklingssamarbete",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU2.html",
+      "found_by": ["keyword:BNI", "keyword:enprocentsmålet", "all-keywords", "committee:UU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901UU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU6",
+      "datum": "2022-04-20",
+      "titel": "Internationellt utvecklingsbistånd",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU6.html",
+      "found_by": ["keyword:bistånd", "all-keywords", "committee:UU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701UU17",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UU17",
+      "datum": "2020-05-12",
+      "titel": "Resultatskrivelse om utvecklingssamarbete och humanitärt bistånd genom multilaterala organisationer",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H701UU17.html",
+      "found_by": ["keyword:bistånd", "all-keywords", "committee:UU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:BNI", "keyword:utgiftsområde 7"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UU11",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU11",
+      "datum": "2021-05-06",
+      "titel": "Riksrevisionens granskning av Sidas garantiverksamhet",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU11.html",
+      "found_by": ["all-keywords", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803101",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "101",
+      "datum": "2021-04-15",
+      "titel": "Årsredovisning för staten 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803101.html",
+      "found_by": ["keyword:BNI", "keyword:utgiftsområde 7"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346.html",
+      "found_by": ["keyword:enprocentsmålet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346d2",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346d2.html",
+      "found_by": ["keyword:enprocentsmålet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FiU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU1",
+      "datum": "2019-11-22",
+      "titel": "Statens budget 2020 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU1.html",
+      "found_by": ["keyword:enprocentsmålet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903236",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "236",
+      "datum": "2022-06-08",
+      "titel": "Resultatskrivelse om utvecklingssamarbete och humanitärt bistånd genom multilaterala organisationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903236.html",
+      "found_by": ["keyword:bistånd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU10",
+      "datum": "2022-06-08",
+      "titel": "Verksamheten i Europeiska unionen under 2021",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU10.html",
+      "found_by": ["committee:UU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903100",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "100",
+      "datum": "2022-04-19",
+      "titel": "2022 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903100.html",
+      "found_by": ["keyword:BNI"],
+      "score": 1
+    }
+  ]
+}

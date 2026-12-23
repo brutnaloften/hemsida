@@ -1,0 +1,216 @@
+{
+  "promise_id": "januari-likvardiga-villkor-alla-aktorer-valfarden",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:likvärdiga villkor",
+    "keyword:driftform",
+    "keyword:välfärden",
+    "keyword:konkurrensneutralitet",
+    "all-keywords",
+    "committee:SoU",
+    "widen:idéburna aktörer|idéburet offentligt|privata utförare|välfärden"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H7B356d2",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "56",
+      "datum": "2019-12-12",
+      "titel": "Idéburet offentligt partnerskap -  Vägledning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B356d2.html",
+      "found_by": ["widen:idéburna aktörer|idéburet offentligt|privata utförare|välfärden"],
+      "score": 10
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": [
+        "keyword:likvärdiga villkor",
+        "keyword:driftform",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H80375",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "75",
+      "datum": "2021-03-16",
+      "titel": "Riksdagens skrivelser till regeringen - åtgärder under 2020",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H80375.html",
+      "found_by": ["keyword:likvärdiga villkor", "keyword:driftform", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H70375",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "75",
+      "datum": "2020-03-10",
+      "titel": "Riksdagens skrivelser till regeringen - åtgärder under 2019",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H70375.html",
+      "found_by": ["keyword:likvärdiga villkor", "keyword:driftform", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:konkurrensneutralitet", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU26",
+      "datum": "2022-03-22",
+      "titel": "Kommunala frågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU26.html",
+      "found_by": ["keyword:likvärdiga villkor", "keyword:välfärden"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:driftform", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d27",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 25 Allmänna bidrag till kommuner",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d27.html",
+      "found_by": ["keyword:driftform", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UbU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU10",
+      "datum": "2021-03-25",
+      "titel": "Övergripande skolfrågor",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU10.html",
+      "found_by": ["keyword:driftform", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B342",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "42",
+      "datum": "2019-10-01",
+      "titel": "Digifysiskt vårdval - Tillgänglig primärvård baserad på behov och kontinuitet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B342.html",
+      "found_by": ["keyword:driftform", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": ["keyword:driftform"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903263",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "263",
+      "datum": "2022-06-21",
+      "titel": "Undantag från lokaliseringsprincipen för kommunal bredbandsutbyggnad",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903263.html",
+      "found_by": ["keyword:konkurrensneutralitet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["keyword:välfärden"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["keyword:välfärden"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU28",
+      "datum": "2022-05-30",
+      "titel": "Idéburen välfärd",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU28.html",
+      "found_by": ["keyword:välfärden"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903242",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "242",
+      "datum": "2022-05-17",
+      "titel": "En förstärkt spelreglering",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903242.html",
+      "found_by": ["keyword:konkurrensneutralitet"],
+      "score": 1
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 /**
  * Add candidates for promises the keyword search missed, by ranking the whole local Riksdag store.
  *   node --experimental-strip-types tools/widen-candidates.ts --terms tools/widen-terms/<x>.json
- *     [--term 2022-2026] [--per 6] [--min-score 1000: only phrase hits] [--dry-run]
+ *     [--term 2022-2026] [--since <date>] [--per 6] [--min-score 1000: only phrase hits] [--dry-run]
  * The terms file maps promise ids to hand-written synonyms and law names ({"<id>": ["säkerhetszoner"]}).
  * New hits are appended to src/data/<term>/riksdag-candidates/<id>.json with `found_by`
  * `widen:<terms>` and a high score so `link-pairs` judges them first. Documents already in the file
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { z } from 'zod';
 import { loadJson, writeJson } from './lib/json.ts';
-import { candidateFileSchema, type CandidateFile } from './lib/riksdag-candidates.ts';
+import { candidateFileSchema, searchWindow, type CandidateFile } from './lib/riksdag-candidates.ts';
 import { defaultStorePath, storeSchema } from './lib/riksdag-ingest.ts';
 import { buildIdf, widenSearch } from './lib/widen-candidates.ts';
 import { rejectedCandidatesFileSchema } from '../src/schema/rejected.ts';
@@ -23,6 +23,7 @@ const { values } = parseArgs({
   options: {
     terms: { type: 'string' },
     term: { type: 'string', default: '2022-2026' },
+    since: { type: 'string' },
     per: { type: 'string', default: '6' },
     'min-score': { type: 'string', default: '0' },
     'dry-run': { type: 'boolean', default: false },
@@ -30,6 +31,8 @@ const { values } = parseArgs({
 });
 if (!values.terms) throw new Error('usage: widen-candidates.ts --terms <file> [--dry-run]');
 const term = values.term!;
+if (values.since !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(values.since))
+  throw new Error('--since must be YYYY-MM-DD');
 const per = Number(values.per);
 const minScore = Number(values['min-score']);
 if (!Number.isFinite(per) || per < 1) throw new Error('--per must be a positive number');
@@ -44,7 +47,9 @@ const promiseShape = z.object({
   keywords: z.array(z.string()).optional(),
 });
 const store = storeSchema.parse(JSON.parse(readFileSync(defaultStorePath(root, term), 'utf8')));
-const docs = Object.values(store.documents).filter((d) => d.datum !== '');
+const docs = Object.values(store.documents).filter(
+  (d) => d.datum !== '' && (values.since === undefined || d.datum >= values.since),
+);
 const idf = buildIdf(docs);
 const rejected = rejectedCandidatesFileSchema.parse(
   loadJson(resolve(root, 'src/data', term, 'rejected-candidates.json')),
@@ -85,7 +90,7 @@ for (const [id, terms] of Object.entries(extra)) {
   const next: CandidateFile = existing ?? {
     promise_id: id,
     searched_at: new Date().toISOString().slice(0, 10),
-    window: { from: `${term.split('-')[0]}-09-01`, tom: `${term.split('-')[1]}-09-30` },
+    window: searchWindow({ id, term, keywords: [], since: values.since }),
     queries: [],
     candidates: [],
   };

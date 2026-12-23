@@ -1,0 +1,236 @@
+{
+  "promise_id": "januari-mal-for-konsumtionsbaserade-utslapp",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:konsumtionsbaserade utsläpp",
+    "keyword:Miljömålsberedningen",
+    "keyword:klimatmål",
+    "all-keywords",
+    "committee:MJU",
+    "widen:konsumtionsbaserade|miljömålsberedningen|klimatpåverkan från konsumtion"
+  ],
+  "candidates": [
+    {
+      "dok_id": "HAB16",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "6",
+      "datum": "2022-02-17",
+      "titel": "Tilläggsdirektiv till Miljömålsberedningen (M 2010:04)",
+      "organ": "M-dep",
+      "url": "https://data.riksdagen.se/dokument/HAB16.html",
+      "found_by": ["widen:konsumtionsbaserade|miljömålsberedningen|klimatpåverkan från konsumtion"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B1141",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "141",
+      "datum": "2020-12-22",
+      "titel": "Direktiv till parlamentarisk beredning för underlag om hur miljömålen kan uppnås (Miljömålsberedningen)",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B1141.html",
+      "found_by": ["widen:konsumtionsbaserade|miljömålsberedningen|klimatpåverkan från konsumtion"],
+      "score": 10
+    },
+    {
+      "dok_id": "H701MJU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU16",
+      "datum": "2020-06-03",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "found_by": [
+        "keyword:konsumtionsbaserade utsläpp",
+        "keyword:klimatmål",
+        "all-keywords",
+        "committee:MJU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H70365",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "65",
+      "datum": "2019-12-18",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "found_by": [
+        "keyword:konsumtionsbaserade utsläpp",
+        "keyword:Miljömålsberedningen",
+        "keyword:klimatmål",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901MJU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU20",
+      "datum": "2022-03-24",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU20.html",
+      "found_by": ["keyword:konsumtionsbaserade utsläpp", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801MJU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU9",
+      "datum": "2021-02-25",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU9.html",
+      "found_by": ["keyword:konsumtionsbaserade utsläpp", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B1110",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "110",
+      "datum": "2020-10-22",
+      "titel": "Tilläggsdirektiv till Miljömålsberedningen (M 2010:04) - strategi för minskad klimatpåverkan från konsumtion",
+      "organ": "M-dep",
+      "url": "https://data.riksdagen.se/dokument/H8B1110.html",
+      "found_by": [
+        "keyword:konsumtionsbaserade utsläpp",
+        "keyword:Miljömålsberedningen",
+        "all-keywords"
+      ],
+      "score": 3
+    },
+    {
+      "dok_id": "H701MJU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU1",
+      "datum": "2019-12-16",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU1.html",
+      "found_by": ["keyword:konsumtionsbaserade utsläpp", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601MJU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU4",
+      "datum": "2019-02-07",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU4.html",
+      "found_by": ["keyword:konsumtionsbaserade utsläpp", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901MJU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU1.html",
+      "found_by": ["keyword:konsumtionsbaserade utsläpp", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d22",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d22.html",
+      "found_by": ["keyword:konsumtionsbaserade utsläpp", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801MJU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU1",
+      "datum": "2020-12-04",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU1.html",
+      "found_by": ["keyword:konsumtionsbaserade utsläpp", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB1126",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "126",
+      "datum": "2022-08-04",
+      "titel": "Tilläggsdirektiv till Miljömålsberedningen (M 2010:04) om en strategi för hur Sverige ska leva upp till EU:s åtaganden inom biologisk mångfald respektive nettoupptag av växthusgaser från markanvändningssektorn (LULUCF)",
+      "organ": "M-dep",
+      "url": "https://data.riksdagen.se/dokument/HAB1126.html",
+      "found_by": ["keyword:Miljömålsberedningen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:klimatmål"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU24",
+      "datum": "2022-05-05",
+      "titel": "Naturvård och biologisk mångfald",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU24.html",
+      "found_by": ["keyword:Miljömålsberedningen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU23",
+      "datum": "2022-04-29",
+      "titel": "Vattenvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU23.html",
+      "found_by": ["keyword:Miljömålsberedningen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903103",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "103",
+      "datum": "2022-03-15",
+      "titel": "Kommittéberättelse – kommittéernas verksamhet under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H903103.html",
+      "found_by": ["keyword:Miljömålsberedningen"],
+      "score": 1
+    }
+  ]
+}

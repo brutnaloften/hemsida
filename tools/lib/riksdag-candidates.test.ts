@@ -5,6 +5,7 @@ import {
   MAX_CANDIDATES,
   planQueries,
   searchPromise,
+  searchWindow,
   termWindow,
 } from './riksdag-candidates.ts';
 
@@ -40,6 +41,23 @@ const promise = {
 describe('termWindow', () => {
   it('spans the term', () => {
     expect(termWindow('2022-2026')).toEqual({ from: '2022-09-01', tom: '2026-09-30' });
+  });
+});
+
+describe('searchWindow', () => {
+  const base = { id: 'p', term: '2018-2022', keywords: ['pant'] };
+
+  it('starts at since when that is later than the term window', () => {
+    expect(searchWindow({ ...base, since: '2019-01-11' })).toEqual({
+      from: '2019-01-11',
+      tom: '2022-09-30',
+    });
+    expect(planQueries({ ...base, since: '2019-01-11' })[0]!.params.from).toBe('2019-01-11');
+  });
+
+  it('keeps the term window without since or with an earlier one', () => {
+    expect(searchWindow(base)).toEqual(termWindow('2018-2022'));
+    expect(searchWindow({ ...base, since: '2018-01-01' })).toEqual(termWindow('2018-2022'));
   });
 });
 

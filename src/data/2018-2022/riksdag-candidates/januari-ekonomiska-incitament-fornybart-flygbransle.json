@@ -1,0 +1,222 @@
+{
+  "promise_id": "januari-ekonomiska-incitament-fornybart-flygbransle",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:förnybart flygbränsle",
+    "keyword:biobränsle",
+    "keyword:flyg",
+    "all-keywords",
+    "committee:MJU",
+    "widen:flygfotogen|förnybart flygbränsle|biojetbränsle|hållbart flyg"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801MJU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU20",
+      "datum": "2021-05-06",
+      "titel": "Reduktionsplikt för flygfotogen",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU20.html",
+      "found_by": ["widen:flygfotogen|förnybart flygbränsle|biojetbränsle|hållbart flyg"],
+      "score": 10
+    },
+    {
+      "dok_id": "H803135",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "135",
+      "datum": "2021-03-23",
+      "titel": "Reduktionsplikt för flygfotogen",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803135.html",
+      "found_by": ["widen:flygfotogen|förnybart flygbränsle|biojetbränsle|hållbart flyg"],
+      "score": 10
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:förnybart flygbränsle", "keyword:flyg", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701MJU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU16",
+      "datum": "2020-06-03",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "found_by": ["keyword:förnybart flygbränsle", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601MJU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU4",
+      "datum": "2019-02-07",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU4.html",
+      "found_by": ["keyword:förnybart flygbränsle", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:biobränsle", "keyword:flyg"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d22",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d22.html",
+      "found_by": ["keyword:förnybart flygbränsle", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803140",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "140",
+      "datum": "2021-06-22",
+      "titel": "2021 års redogörelse för företag med statligt ägande",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803140.html",
+      "found_by": ["keyword:förnybart flygbränsle", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B348",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "48",
+      "datum": "2021-06-01",
+      "titel": "I en värld som ställer om - Sverige utan fossila drivmedel 2040 ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B348.html",
+      "found_by": ["keyword:förnybart flygbränsle", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80375",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "75",
+      "datum": "2021-03-16",
+      "titel": "Riksdagens skrivelser till regeringen - åtgärder under 2020",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H80375.html",
+      "found_by": ["keyword:biobränsle", "keyword:flyg"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703140",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "140",
+      "datum": "2020-06-16",
+      "titel": "2020 års redogörelse för företag med statligt ägande",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703140.html",
+      "found_by": ["keyword:förnybart flygbränsle", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603140",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "140",
+      "datum": "2019-06-18",
+      "titel": "2019 års redogörelse för företag med statligt ägande",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603140.html",
+      "found_by": ["keyword:förnybart flygbränsle", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901NU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU24",
+      "datum": "2022-05-12",
+      "titel": "Kommissionens meddelande om gemensamma europeiska åtgärder för säkrare och mer hållbar energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU24.html",
+      "found_by": ["keyword:biobränsle"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": ["keyword:biobränsle"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU20",
+      "datum": "2022-03-24",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU20.html",
+      "found_by": ["committee:MJU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU18",
+      "datum": "2022-03-22",
+      "titel": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU18.html",
+      "found_by": ["committee:MJU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU50",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU50",
+      "datum": "2022-02-03",
+      "titel": "Subsidiaritetsprövning av förslag till förordning om åtgärder mot transportföretag som underlättar eller ägnar sig åt människohandel eller smuggling av migranter i samband med olaglig inresa till EU",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU50.html",
+      "found_by": ["keyword:flyg"],
+      "score": 1
+    }
+  ]
+}

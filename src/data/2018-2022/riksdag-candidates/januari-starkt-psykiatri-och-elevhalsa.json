@@ -1,0 +1,197 @@
+{
+  "promise_id": "januari-starkt-psykiatri-och-elevhalsa",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:psykiatri",
+    "keyword:elevhälsa",
+    "keyword:psykisk hälsa",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903107",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "107",
+      "datum": "2022-02-07",
+      "titel": "Riksrevisionens rapport om statens suicidpreventiva arbete",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903107.html",
+      "found_by": ["keyword:psykiatri", "keyword:psykisk hälsa", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SoU10",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU10",
+      "datum": "2020-03-27",
+      "titel": "Frågor om psykisk hälsa",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU10.html",
+      "found_by": ["keyword:psykisk hälsa", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SoU5",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU5",
+      "datum": "2020-02-13",
+      "titel": "Folkhälsofrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU5.html",
+      "found_by": ["keyword:psykisk hälsa", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU25",
+      "datum": "2022-06-14",
+      "titel": "En samlad strategi för alkohol-, narkotika-, dopnings- och tobakspolitiken samt spel om pengar 2022–2025",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU25.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB322",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "22",
+      "datum": "2022-05-20",
+      "titel": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "found_by": ["keyword:psykisk hälsa", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU19",
+      "datum": "2022-04-22",
+      "titel": "Socialtjänstens arbete m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU19.html",
+      "found_by": ["keyword:psykiatri", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU1",
+      "datum": "2021-12-09",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU1.html",
+      "found_by": ["keyword:psykiatri", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B334",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "34",
+      "datum": "2021-05-04",
+      "titel": "Börja med barnen! Sammanhållen god och nära vård för barn och unga ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B334.html",
+      "found_by": ["keyword:psykisk hälsa", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803132",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "132",
+      "datum": "2021-03-22",
+      "titel": "En förnyad strategi för politiken avseende alkohol, narkotika, dopning, tobak och nikotin samt spel om pengar 2021–2025",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803132.html",
+      "found_by": ["keyword:elevhälsa", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU13",
+      "datum": "2021-02-25",
+      "titel": "Frågor om psykisk hälsa",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU13.html",
+      "found_by": ["keyword:psykisk hälsa", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU15",
+      "datum": "2021-02-02",
+      "titel": "Folkhälsofrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU15.html",
+      "found_by": ["keyword:psykisk hälsa", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "ZZB36",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "6",
+      "datum": "2021-01-28",
+      "titel": "God och nära vård - Rätt stöd till psykisk hälsa ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/ZZB36.html",
+      "found_by": ["keyword:psykisk hälsa", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU27",
+      "datum": "2022-06-15",
+      "titel": "Elevhälsa och stärkt utbildning för elever med intellektuell funktionsnedsättning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU27.html",
+      "found_by": ["keyword:elevhälsa"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:psykisk hälsa"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:psykiatri"],
+      "score": 1
+    }
+  ]
+}

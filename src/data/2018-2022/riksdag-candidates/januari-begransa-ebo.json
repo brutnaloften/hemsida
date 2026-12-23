@@ -1,0 +1,227 @@
+{
+  "promise_id": "januari-begransa-ebo",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:eget boende",
+    "keyword:EBO",
+    "keyword:asylsökande",
+    "keyword:dagersättning",
+    "keyword:socioekonomiska utmaningar",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701SfU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU11",
+      "datum": "2019-11-27",
+      "titel": "Ett socialt hållbart eget boende för asylsökande",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU11.html",
+      "found_by": [
+        "keyword:eget boende",
+        "keyword:EBO",
+        "keyword:asylsökande",
+        "keyword:dagersättning",
+        "keyword:socioekonomiska utmaningar",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 7
+    },
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": [
+        "keyword:eget boende",
+        "keyword:EBO",
+        "keyword:asylsökande",
+        "keyword:dagersättning",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 6
+    },
+    {
+      "dok_id": "H801SfU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU20",
+      "datum": "2021-04-09",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU20.html",
+      "found_by": [
+        "keyword:eget boende",
+        "keyword:EBO",
+        "keyword:asylsökande",
+        "keyword:dagersättning",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 6
+    },
+    {
+      "dok_id": "H70310",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "10",
+      "datum": "2019-09-24",
+      "titel": "Ett socialt hållbart eget boende för asylsökande",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70310.html",
+      "found_by": [
+        "keyword:eget boende",
+        "keyword:asylsökande",
+        "keyword:dagersättning",
+        "keyword:socioekonomiska utmaningar",
+        "all-keywords"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H601SfU16",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU16",
+      "datum": "2019-04-03",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU16.html",
+      "found_by": ["keyword:eget boende", "keyword:EBO", "all-keywords", "committee:SfU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901AU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU9",
+      "datum": "2022-03-24",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU9.html",
+      "found_by": ["keyword:eget boende", "keyword:socioekonomiska utmaningar", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SfU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU20",
+      "datum": "2020-04-24",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU20.html",
+      "found_by": ["keyword:EBO", "keyword:asylsökande", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:EBO", "keyword:dagersättning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU4",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU4",
+      "datum": "2021-12-10",
+      "titel": "Utgiftsområde 8 Migration",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU4.html",
+      "found_by": ["keyword:EBO", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803101",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "101",
+      "datum": "2021-04-15",
+      "titel": "Årsredovisning för staten 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803101.html",
+      "found_by": ["keyword:EBO", "keyword:dagersättning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B363d2",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "63",
+      "datum": "2020-11-12",
+      "titel": "Barnkonventionen och svensk rätt, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B363d2.html",
+      "found_by": ["keyword:eget boende", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346d2",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346d2.html",
+      "found_by": ["keyword:eget boende", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB413",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "13",
+      "datum": "2022-07-01",
+      "titel": "Utökat informationsutbyte",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB413.html",
+      "found_by": ["keyword:EBO"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903269",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "269",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "found_by": ["keyword:dagersättning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB151",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "51",
+      "datum": "2022-06-02",
+      "titel": "Ett statligt ägt fastighetsbolag för ett starkare och tryggare Sverige",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB151.html",
+      "found_by": ["keyword:socioekonomiska utmaningar"],
+      "score": 1
+    }
+  ]
+}

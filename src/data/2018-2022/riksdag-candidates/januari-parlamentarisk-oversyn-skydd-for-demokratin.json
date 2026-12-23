@@ -1,0 +1,223 @@
+{
+  "promise_id": "januari-parlamentarisk-oversyn-skydd-for-demokratin",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:grundlag",
+    "keyword:domstolarnas oberoende",
+    "keyword:public service",
+    "keyword:parlamentarisk kommitté",
+    "all-keywords",
+    "committee:KU",
+    "widen:2020 års grundlagskommitté|förstärkt skydd för demokratin|stärkt skydd för demokratin|domstolarnas oberoende"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H8B111",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "11",
+      "datum": "2020-02-13",
+      "titel": "Förstärkt skydd för demokratin och domstolarnas oberoende",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B111.html",
+      "found_by": [
+        "widen:2020 års grundlagskommitté|förstärkt skydd för demokratin|stärkt skydd för demokratin|domstolarnas oberoende"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "H801KU24",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KU24",
+      "datum": "2021-04-16",
+      "titel": "Författningsfrågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H801KU24.html",
+      "found_by": [
+        "keyword:domstolarnas oberoende",
+        "keyword:parlamentarisk kommitté",
+        "all-keywords",
+        "committee:KU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601KU30",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KU30",
+      "datum": "2019-05-10",
+      "titel": "Författningsfrågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H601KU30.html",
+      "found_by": [
+        "keyword:domstolarnas oberoende",
+        "keyword:parlamentarisk kommitté",
+        "all-keywords",
+        "committee:KU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901KU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU14",
+      "datum": "2022-05-04",
+      "titel": "Ett ändamålsenligt skydd för tryck- och yttrandefriheten",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU14.html",
+      "found_by": ["keyword:grundlag", "all-keywords", "committee:KU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901KU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU30",
+      "datum": "2022-02-25",
+      "titel": "Författningsfrågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU30.html",
+      "found_by": ["keyword:domstolarnas oberoende", "all-keywords", "committee:KU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901KU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU20",
+      "datum": "2022-06-07",
+      "titel": "Granskningsbetänkande",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU20.html",
+      "found_by": ["all-keywords", "committee:KU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901KU32",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU32",
+      "datum": "2022-03-18",
+      "titel": "Minoritetsfrågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU32.html",
+      "found_by": ["keyword:parlamentarisk kommitté", "committee:KU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901KU33",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU33",
+      "datum": "2022-01-21",
+      "titel": "Tryck- och yttrandefrihet, massmediefrågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU33.html",
+      "found_by": ["keyword:grundlag", "committee:KU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KU23",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KU23",
+      "datum": "2021-04-16",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H801KU23.html",
+      "found_by": ["all-keywords", "committee:KU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B345",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "45",
+      "datum": "2020-08-20",
+      "titel": "Ett ändamålsenligt skydd för tryck- och yttrandefriheten",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B345.html",
+      "found_by": ["keyword:public service", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603136",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "136",
+      "datum": "2019-06-10",
+      "titel": "Ett modernt public service nära publiken – villkor 2020–2025",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603136.html",
+      "found_by": ["keyword:public service", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601KU29",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KU29",
+      "datum": "2019-05-10",
+      "titel": "Tryck- och yttrandefrihet, massmediefrågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H601KU29.html",
+      "found_by": ["all-keywords", "committee:KU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601KrU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KrU14",
+      "datum": "2019-04-08",
+      "titel": "Public service-frågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H601KrU14.html",
+      "found_by": ["keyword:public service", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901CU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU31",
+      "datum": "2022-06-16",
+      "titel": "Grundlagsskadestånd – ett rättighetsskydd för enskilda",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU31.html",
+      "found_by": ["keyword:grundlag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU15",
+      "datum": "2022-05-20",
+      "titel": "En ny riksbankslag",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU15.html",
+      "found_by": ["keyword:grundlag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU16",
+      "datum": "2022-03-31",
+      "titel": "Utlandsspioneri",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU16.html",
+      "found_by": ["keyword:grundlag"],
+      "score": 1
+    }
+  ]
+}

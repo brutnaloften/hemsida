@@ -1,0 +1,227 @@
+{
+  "promise_id": "januari-utred-samordnad-barn-och-ungdomshalsa",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:barnhälsovård",
+    "keyword:elevhälsa",
+    "keyword:mödravård",
+    "keyword:samordning",
+    "all-keywords",
+    "committee:SoU",
+    "widen:barn och unga inom hälso|sammanhållen god och nära vård för barn|elevhälsa"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H7B193",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "93",
+      "datum": "2019-11-28",
+      "titel": "En sammanhållen god och nära vård för barn och unga",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B193.html",
+      "found_by": [
+        "widen:barn och unga inom hälso|sammanhållen god och nära vård för barn|elevhälsa"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "H9B334",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "34",
+      "datum": "2021-05-04",
+      "titel": "Börja med barnen! Sammanhållen god och nära vård för barn och unga ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B334.html",
+      "found_by": [
+        "widen:barn och unga inom hälso|sammanhållen god och nära vård för barn|elevhälsa"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "H90372",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "72",
+      "datum": "2021-12-14",
+      "titel": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90372.html",
+      "found_by": ["keyword:barnhälsovård", "keyword:mödravård", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803132",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "132",
+      "datum": "2021-03-22",
+      "titel": "En förnyad strategi för politiken avseende alkohol, narkotika, dopning, tobak och nikotin samt spel om pengar 2021–2025",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803132.html",
+      "found_by": ["keyword:barnhälsovård", "keyword:elevhälsa", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H80353",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "53",
+      "datum": "2020-11-25",
+      "titel": "Riksrevisionens rapport om riktade statsbidrag för socioekonomiskt utsatta områden",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80353.html",
+      "found_by": ["keyword:barnhälsovård", "keyword:elevhälsa", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H703164",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "164",
+      "datum": "2020-05-28",
+      "titel": "Inriktningen för en nära och tillgänglig vård - en primärvårdsreform",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703164.html",
+      "found_by": ["keyword:barnhälsovård", "keyword:mödravård", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90338",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "38",
+      "datum": "2021-11-01",
+      "titel": "Riksrevisionens rapport om öppna jämförelser i socialtjänsten",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90338.html",
+      "found_by": ["keyword:mödravård", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B378",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "78",
+      "datum": "2021-10-08",
+      "titel": "Börja med barnen! Följa upp hälsa och dela information för en god och nära vård ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B378.html",
+      "found_by": ["keyword:barnhälsovård", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU1",
+      "datum": "2019-12-13",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "found_by": ["keyword:mödravård", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["keyword:mödravård", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB1107",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "107",
+      "datum": "2022-07-07",
+      "titel": "En effektivare samordning av administrativa tjänster genom Statens servicecenter",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB1107.html",
+      "found_by": ["keyword:samordning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU27",
+      "datum": "2022-06-15",
+      "titel": "Elevhälsa och stärkt utbildning för elever med intellektuell funktionsnedsättning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU27.html",
+      "found_by": ["keyword:elevhälsa"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU25",
+      "datum": "2022-06-14",
+      "titel": "En samlad strategi för alkohol-, narkotika-, dopnings- och tobakspolitiken samt spel om pengar 2022–2025",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU25.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903236",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "236",
+      "datum": "2022-06-08",
+      "titel": "Resultatskrivelse om utvecklingssamarbete och humanitärt bistånd genom multilaterala organisationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903236.html",
+      "found_by": ["keyword:mödravård"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB331",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "31",
+      "datum": "2022-06-07",
+      "titel": "Rätt och lätt - ett förbättrat regelverk för VAB",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB331.html",
+      "found_by": ["keyword:barnhälsovård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU25",
+      "datum": "2022-06-03",
+      "titel": "Regional fysisk planering i Hallands län",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU25.html",
+      "found_by": ["keyword:samordning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB322",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "22",
+      "datum": "2022-05-20",
+      "titel": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

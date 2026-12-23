@@ -1,0 +1,207 @@
+{
+  "promise_id": "januari-statliga-grona-obligationer",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:gröna obligationer",
+    "keyword:Riksgälden",
+    "keyword:statsupplåning",
+    "all-keywords",
+    "committee:FiU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903104",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "104",
+      "datum": "2022-04-25",
+      "titel": "Utvärdering av statens upplåning och skuldförvaltning 2017–2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903104.html",
+      "found_by": [
+        "keyword:gröna obligationer",
+        "keyword:Riksgälden",
+        "keyword:statsupplåning",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901FiU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU22",
+      "datum": "2022-04-05",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU22.html",
+      "found_by": [
+        "keyword:gröna obligationer",
+        "keyword:statsupplåning",
+        "all-keywords",
+        "committee:FiU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801FiU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU22",
+      "datum": "2021-03-11",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU22.html",
+      "found_by": ["keyword:statsupplåning", "all-keywords", "committee:FiU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H703104",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "104",
+      "datum": "2020-04-21",
+      "titel": "Utvärdering av statens upplåning och skuldförvaltning 2015-2019",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703104.html",
+      "found_by": ["keyword:Riksgälden", "keyword:statsupplåning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701FiU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU22",
+      "datum": "2020-03-12",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU22.html",
+      "found_by": ["keyword:statsupplåning", "all-keywords", "committee:FiU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:Riksgälden", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d3",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2022-01-01",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 2 Samhällsekonomi och finansförvaltning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d3.html",
+      "found_by": ["keyword:gröna obligationer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU42",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU42",
+      "datum": "2022-06-02",
+      "titel": "Utvärdering av statens upplåning och skuldförvaltning 2017–2021",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU42.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU43",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU43",
+      "datum": "2022-05-19",
+      "titel": "Riksrevisionens rapport om AP-fondernas hållbarhetsarbete",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU43.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903100",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "100",
+      "datum": "2022-04-19",
+      "titel": "2022 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903100.html",
+      "found_by": ["keyword:Riksgälden"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU2",
+      "datum": "2021-12-14",
+      "titel": "Utgiftsområde 2 Samhällsekonomi och finansförvaltning",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU2.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU4",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU4",
+      "datum": "2021-12-14",
+      "titel": "Utgiftsområde 26 Statsskuldsräntor m.m.",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU4.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90354",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "54",
+      "datum": "2021-11-09",
+      "titel": "Riksrevisionens rapport om AP-fondernas hållbarhetsarbete",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90354.html",
+      "found_by": ["keyword:gröna obligationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H803101",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "101",
+      "datum": "2021-04-15",
+      "titel": "Årsredovisning för staten 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803101.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H803117",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "117",
+      "datum": "2021-03-16",
+      "titel": "Riksrevisionens rapport om Sidas garantiverksamhet",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803117.html",
+      "found_by": ["keyword:Riksgälden"],
+      "score": 1
+    }
+  ]
+}

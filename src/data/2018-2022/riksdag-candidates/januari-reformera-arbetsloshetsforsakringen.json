@@ -1,0 +1,269 @@
+{
+  "promise_id": "januari-reformera-arbetsloshetsforsakringen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:arbetslöshetsförsäkring",
+    "keyword:a-kassa",
+    "keyword:flexicurity",
+    "keyword:inkomstbaserad",
+    "all-keywords",
+    "committee:AU",
+    "widen:arbetslöshetsförsäkringen|ny arbetslöshetsförsäkring|arbetslöshetsersättning"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701FiU56",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU56",
+      "datum": "2020-04-07",
+      "titel": "Extra ändringsbudget för 2020 - Förändringar i arbetslöshetsförsäkringen och studiestödet samt andra åtgärder med anledning av coronaviruset",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU56.html",
+      "found_by": [
+        "widen:arbetslöshetsförsäkringen|ny arbetslöshetsförsäkring|arbetslöshetsersättning"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B147",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "47",
+      "datum": "2020-04-30",
+      "titel": "Tilläggsdirektiv till Utredningen om en ny arbetslöshetsförsäkring för fler, grundad på inkomster (A 2018:01)",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/H8B147.html",
+      "found_by": [
+        "widen:arbetslöshetsförsäkringen|ny arbetslöshetsförsäkring|arbetslöshetsersättning"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B134",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "34",
+      "datum": "2019-06-19",
+      "titel": "Tilläggsdirektiv till Utredningen om en ny arbetslöshetsförsäkring för fler, grundad på inkomster (A 2018:01)",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B134.html",
+      "found_by": [
+        "widen:arbetslöshetsförsäkringen|ny arbetslöshetsförsäkring|arbetslöshetsersättning"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB410",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "10",
+      "datum": "2022-06-08",
+      "titel": "Ett flexiblare karensvillkor i arbetslöshetsförsäkringen ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB410.html",
+      "found_by": [
+        "widen:arbetslöshetsförsäkringen|ny arbetslöshetsförsäkring|arbetslöshetsersättning"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "H901AU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU6",
+      "datum": "2021-12-09",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU6.html",
+      "found_by": [
+        "widen:arbetslöshetsförsäkringen|ny arbetslöshetsförsäkring|arbetslöshetsersättning"
+      ],
+      "score": 10
+    },
+    {
+      "dok_id": "H901AU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU12",
+      "datum": "2022-06-07",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "found_by": ["keyword:inkomstbaserad", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU24",
+      "datum": "2022-05-06",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU24.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "keyword:a-kassa"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:inkomstbaserad", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B377",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "77",
+      "datum": "2022-01-01",
+      "titel": "Från kris till kraft ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B377.html",
+      "found_by": ["keyword:inkomstbaserad", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:inkomstbaserad", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B418",
+      "doktyp": "ds",
+      "rm": "2021",
+      "beteckning": "18",
+      "datum": "2021-06-09",
+      "titel": "Omställningsstudiestöd - för flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B418.html",
+      "found_by": ["keyword:inkomstbaserad", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU14",
+      "datum": "2021-04-30",
+      "titel": "Undantag för deltidsbrandmän vid beräkning av arbetslöshetsersättning",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU14.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "keyword:a-kassa"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B337",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "37",
+      "datum": "2020-06-17",
+      "titel": "Ett nytt regelverk för arbetslöshetsförsäkringen ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B337.html",
+      "found_by": ["keyword:flexicurity", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B330",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "30",
+      "datum": "2020-06-02",
+      "titel": "En moderniserad arbetsrätt ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B330.html",
+      "found_by": ["keyword:flexicurity", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B365",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "65",
+      "datum": "2019-12-16",
+      "titel": "Långtidsutredningen 2019, huvudbetänkande ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B365.html",
+      "found_by": ["keyword:inkomstbaserad", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU11",
+      "datum": "2019-04-16",
+      "titel": "Riksrevisionens rapport om arbetslöshetskassorna, IAF och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU11.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "keyword:a-kassa"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60353",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "53",
+      "datum": "2019-02-26",
+      "titel": "Åtgärder för att mildra konsekvenserna på det sociala området med anledning av brexit",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60353.html",
+      "found_by": ["keyword:inkomstbaserad", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901CU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU30",
+      "datum": "2022-06-16",
+      "titel": "Snabbare och enklare verkställighet av myndighetsbeslut",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU30.html",
+      "found_by": ["keyword:a-kassa"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903130",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "130",
+      "datum": "2022-05-31",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903130.html",
+      "found_by": ["keyword:a-kassa"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU17",
+      "datum": "2022-05-09",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU17.html",
+      "found_by": ["keyword:inkomstbaserad"],
+      "score": 1
+    }
+  ]
+}

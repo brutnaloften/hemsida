@@ -1,0 +1,197 @@
+{
+  "promise_id": "januari-tredubbla-taket-i-rut",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2019-01-11",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:RUT-avdrag",
+    "keyword:tak",
+    "keyword:skattereduktion",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601SkU20",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU20",
+      "datum": "2019-05-27",
+      "titel": "Höjt tak för RUT-avdrag",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU20.html",
+      "found_by": ["keyword:RUT-avdrag", "keyword:tak", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SkU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU6",
+      "datum": "2020-10-20",
+      "titel": "Skattereduktion för boende i vissa glest befolkade områden – regional skattereduktion",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU6.html",
+      "found_by": ["keyword:skattereduktion", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SkU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU2",
+      "datum": "2020-10-15",
+      "titel": "Riksrevisionens rapport om RUT-avdraget",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU2.html",
+      "found_by": ["keyword:RUT-avdrag", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SkU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU29",
+      "datum": "2022-06-02",
+      "titel": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU29.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:RUT-avdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": ["keyword:RUT-avdrag", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:RUT-avdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU18",
+      "datum": "2021-03-29",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU18.html",
+      "found_by": ["keyword:RUT-avdrag", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703177",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "177",
+      "datum": "2020-06-16",
+      "titel": "Riksrevisionens rapport om rutavdraget",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703177.html",
+      "found_by": ["keyword:RUT-avdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703175",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "175",
+      "datum": "2020-06-16",
+      "titel": "Skattereduktion för boende i vissa glest befolkade områden - regional skattereduktion",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703175.html",
+      "found_by": ["keyword:skattereduktion", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU20",
+      "datum": "2020-04-27",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU20.html",
+      "found_by": ["keyword:RUT-avdrag", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B35",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "5",
+      "datum": "2020-01-31",
+      "titel": "Fler ruttjänster och höjt tak för rutavdraget",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B35.html",
+      "found_by": ["keyword:tak", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60389",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "89",
+      "datum": "2019-04-09",
+      "titel": "Höjt tak för rutavdrag",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60389.html",
+      "found_by": ["keyword:tak", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU10",
+      "datum": "2019-03-18",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU10.html",
+      "found_by": ["keyword:RUT-avdrag", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU24",
+      "datum": "2022-05-06",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU24.html",
+      "found_by": ["keyword:skattereduktion"],
+      "score": 1
+    }
+  ]
+}
