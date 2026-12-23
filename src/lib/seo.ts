@@ -41,9 +41,15 @@ function listParties(parties: readonly string[]): string {
     : `${parties.slice(0, -1).join(', ')} och ${parties.at(-1)}`;
 }
 
-/** The site name is appended only when the title stays short enough to be shown whole. */
+/**
+ * Verdict first, except for unassessed promises. The site name is appended only when the title
+ * stays short enough to be shown whole.
+ */
 export function promiseTitle(parties: readonly string[], title: string, verdict: Verdict): string {
-  const base = `${VERDICT_LABELS[verdict]}: ${title} (${parties.join(', ')})`;
+  // A dash where the promise has its own colon, to avoid two in a row.
+  const separator = title.includes(':') ? ' – ' : ': ';
+  const prefix = verdict === 'unassessed' ? '' : `${VERDICT_LABELS[verdict]}${separator}`;
+  const base = `${prefix}${title} (${parties.join(', ')})`;
   const branded = `${base} | ${SITE_NAME}`;
   return branded.length <= MAX_TITLE ? branded : base;
 }

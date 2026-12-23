@@ -19,7 +19,10 @@ describe('titles and descriptions', () => {
       'Uppfyllt: Sänk skatten (M) | Brutna Löften',
     );
     expect(promiseTitle(['M', 'KD', 'L', 'SD'], 'Sänk skatten', 'unassessed')).toBe(
-      'Inte bedömt: Sänk skatten (M, KD, L, SD) | Brutna Löften',
+      'Sänk skatten (M, KD, L, SD) | Brutna Löften',
+    );
+    expect(promiseTitle(['M'], 'CCS: bygg ut', 'in_progress')).toBe(
+      'Pågår – CCS: bygg ut (M) | Brutna Löften',
     );
     expect(promiseTitle(['M'], 'x'.repeat(60), 'fulfilled')).not.toContain('Brutna Löften');
   });
