@@ -22,7 +22,7 @@ const initialRows = rows.slice(0, LOFTER_PAGE_SIZE).map((r) => ({ ...r, text: ''
 ---
 
 <Layout
-  title={`Löften ${term} — Brutna Löften`}
+  title={`Löften ${term} – Brutna Löften`}
   description={`Sök och filtrera partiernas politiska löften för mandatperioden ${term} efter parti, bedömning och område.`}
   period={{ kind: 'lofter', term }}
 >
@@ -43,7 +43,7 @@ const initialRows = rows.slice(0, LOFTER_PAGE_SIZE).map((r) => ({ ...r, text: ''
     {
       rows.length === 0 ? (
         <div class="mt-6">
-          <p>Löften för perioden samlas in.</p>
+          <p>Vi håller på att samla in löftena för den här perioden.</p>
           {other && (
             <p class="mt-2">
               <a href={`${base}${termPagePath('lofter', other.id)}`} class="underline underline-offset-2">

@@ -69,7 +69,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
 ---
 
 <Layout
-  title={`${name} ${term} — Brutna Löften`}
+  title={`${name} ${term} – Brutna Löften`}
   description={partyDescription(party, term, rows.map((r) => r.verdict))}
   jsonLd={[
     breadcrumbLd(
@@ -121,7 +121,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
       rows.length === 0 ? (
         <section class="mt-8">
           <p>
-            Inga löften insamlade för {name} under {term}.
+            Vi har inte samlat in några löften från {name} för mandatperioden {term} ännu.
           </p>
           {otherTerm && (
             <p class="mt-2">
@@ -140,7 +140,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
                 {model.manifesto.length > 0 ? (
                   <VerdictCounts promises={model.manifesto.map((p) => ({ verdict: { value: p.verdict.value } }))} />
                 ) : (
-                  <p class="text-sm text-muted-foreground">Inga vallöften insamlade för {term}.</p>
+                  <p class="text-sm text-muted-foreground">Vi har inte samlat in några vallöften för {term} ännu.</p>
                 )}
               </div>
               {model.manifesto.length > 0 && (
@@ -165,7 +165,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
                 </h2>
                 {agreement.points > 0 && (
                   <p class="mt-2 text-sm text-muted-foreground">
-                    {agreement.points} punkter, {agreement.pointsAssessed} bedömda mot Riksdagens dokument
+                    {agreement.points} {agreement.points === 1 ? 'punkt' : 'punkter'}, {agreement.pointsAssessed} bedömda mot riksdagens dokument
                   </p>
                 )}
                 <div class="mt-3">

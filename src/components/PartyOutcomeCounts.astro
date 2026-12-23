@@ -17,8 +17,8 @@ const name = agreementName(source);
   total > 0 && (
     <>
       <p class="text-sm text-muted-foreground">
-        {total} löften i partiets valmanifest har jämförts med {name}. Det beskriver vad texten säger, inte om löftet
-        hållits.
+        Vi har jämfört {total} {total === 1 ? 'löfte' : 'löften'} i partiets valmanifest med {name}. Jämförelsen
+        beskriver vad avtalstexten säger, inte om löftena har hållits.
       </p>
       <ul class="mt-3 flex flex-wrap gap-2" aria-label={`Löften per utfall i ${name}`}>
         {AGREEMENT_OUTCOMES.map((o) => (

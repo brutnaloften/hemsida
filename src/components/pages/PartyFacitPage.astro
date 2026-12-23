@@ -52,7 +52,7 @@ const h2 = 'font-serif text-2xl font-semibold';
 ---
 
 <Layout
-  title={`${name}: ${heading.toLowerCase()} ${term} — Brutna Löften`}
+  title={`${name}: ${heading.toLowerCase()} ${term} – Brutna Löften`}
   description={shareText(f)}
   jsonLd={[
     breadcrumbLd(
@@ -83,7 +83,7 @@ const h2 = 'font-serif text-2xl font-semibold';
       f.total === 0 ? (
         <section class="mt-8">
           <p>
-            Inga vallöften insamlade för {name} under {term}.
+            Vi har inte samlat in några vallöften från {name} för mandatperioden {term} ännu.
           </p>
           {otherTerm && (
             <p class="mt-2">
@@ -96,8 +96,9 @@ const h2 = 'font-serif text-2xl font-semibold';
       ) : (
         <>
           <p class="mt-4">
-            {f.ended ? 'Mandatperioden är slut.' : 'Mandatperioden pågår.'} {num(f.total)} vallöften.
-            {!f.ended && ' Detta är inget slutresultat.'}
+            {f.ended
+              ? `Mandatperioden är slut. Partiet hade ${num(f.total)} ${f.total === 1 ? 'vallöfte' : 'vallöften'}.`
+              : `Partiet har ${num(f.total)} ${f.total === 1 ? 'vallöfte' : 'vallöften'}. Mandatperioden pågår, så siffrorna kan fortfarande ändras.`}
           </p>
           <AiNotice ended={f.ended} />
 
@@ -115,8 +116,8 @@ const h2 = 'font-serif text-2xl font-semibold';
             />
             <p class="mt-4 text-sm text-muted-foreground">
               {f.total >= MIN_SHARE_TOTAL
-                ? `Andelar är av partiets ${num(f.total)} vallöften och avrundade till hela procent.`
-                : `Partiet har ${num(f.total)} vallöften. Med så få löften visas inga andelar.`}
+                ? `Andelarna räknas på partiets ${num(f.total)} vallöften och är avrundade till hela procent.`
+                : `Partiet har ${num(f.total)} ${f.total === 1 ? 'vallöfte' : 'vallöften'}. Med så få löften visar vi inga andelar.`}
             </p>
           </section>
 
@@ -158,8 +159,9 @@ const h2 = 'font-serif text-2xl font-semibold';
 
           {f.otherPledges > 0 && (
             <p class="mt-6 text-sm">
-              {num(f.otherPledges)} {f.otherPledges === 1 ? 'övrig utfästelse' : 'övriga utfästelser'} under perioden
-              räknas inte här.{' '}
+              {f.otherPledges === 1
+                ? 'Partiets övriga utfästelse under perioden räknas inte här.'
+                : `Partiets ${num(f.otherPledges)} övriga utfästelser under perioden räknas inte här.`}{' '}
               <a href={path('party', term, party)} class="underline underline-offset-2">
                 Se dem på partiets sida
               </a>

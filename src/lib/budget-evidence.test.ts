@@ -16,16 +16,16 @@ describe('formatBudgetChange', () => {
   it('formats an increase', () => {
     const c = formatBudgetChange(base);
     expect(c.years).toBe('2022 till 2025');
-    expect(c.delta).toBe('+50,5 mn kr, nominellt');
+    expect(c.delta).toBe('+50,5 mnkr, nominellt');
   });
   it('formats a decrease with a minus sign', () => {
     const c = formatBudgetChange({ ...base, amounts: { before: 200, after: 150 } });
-    expect(c.delta).toBe('−50 mn kr, nominellt');
+    expect(c.delta).toBe('−50 mnkr, nominellt');
   });
 });
 
 describe('formatFigureAmount', () => {
-  it('formats a stated-intention figure amount in mn kr', () => {
+  it('formats a stated-intention figure amount in mnkr', () => {
     const figure: EvidenceFigure = {
       year: 2026,
       amount: 12.5,
@@ -34,6 +34,6 @@ describe('formatFigureAmount', () => {
       speaker: { role: 'government', party: 'M' },
       quote: 'Regeringen bedömer att 12,5 miljoner kronor bör avsättas.',
     };
-    expect(formatFigureAmount(figure)).toBe('12,5 mn kr');
+    expect(formatFigureAmount(figure)).toBe('12,5 mnkr');
   });
 });

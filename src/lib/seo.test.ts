@@ -42,10 +42,17 @@ describe('titles and descriptions', () => {
 
   it('counts a party’s verdicts', () => {
     expect(partyDescription('M', '2022-2026', ['fulfilled', 'fulfilled', 'unassessed'])).toBe(
-      'Moderaterna 2022-2026: 3 löften. Bland dem uppfyllda 2. Se bedömningar och källor.',
+      'Moderaterna har 3 löften under mandatperioden 2022-2026. Av dem är 2 uppfyllda. Se bedömningar och källor.',
     );
-    expect(partyDescription('M', '2022-2026', ['unassessed'])).toContain('1 löfte.');
-    expect(partyDescription('M', '2030-2034', [])).toContain('Inga löften');
+    expect(
+      partyDescription('M', '2022-2026', ['fulfilled', 'in_progress', 'in_progress', 'expired']),
+    ).toBe(
+      'Moderaterna har 4 löften under mandatperioden 2022-2026. Av dem är 1 uppfyllt, 2 pågår och 1 har löpt ut. Se bedömningar och källor.',
+    );
+    expect(partyDescription('M', '2022-2026', ['unassessed'])).toContain('har 1 löfte under');
+    expect(partyDescription('M', '2030-2034', [])).toBe(
+      'Vi har inte samlat in några löften från Moderaterna för mandatperioden 2030-2034 ännu.',
+    );
   });
 });
 

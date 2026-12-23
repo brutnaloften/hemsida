@@ -78,7 +78,7 @@ describe('labels and paths', () => {
       'Pågående mandatperiod',
     );
     expect(dataStatusLabel({ id: 'a', promiseCount: 3, complete: true }, noOthers)).toBe(
-      'Avslutad, alla löften granskade',
+      'Avslutad, alla löften genomgångna',
     );
   });
   it('labels an ended term regardless of completeness', () => {

@@ -60,12 +60,13 @@ export function promiseDescription(p: {
   return truncate(`${status} ${who}: ${p.description}`);
 }
 
-const COUNT_WORDS: [Verdict, string][] = [
-  ['fulfilled', 'uppfyllda'],
-  ['partially_fulfilled', 'delvis uppfyllda'],
-  ['in_progress', 'pågår'],
-  ['broken', 'brutna'],
-  ['expired', 'löpt ut'],
+/** Verb phrase per counted verdict as [singular, plural]; the verb comes first after "Av dem". */
+const COUNT_PHRASES: [Verdict, [string, string], [string, string]][] = [
+  ['fulfilled', ['är', 'uppfyllt'], ['är', 'uppfyllda']],
+  ['partially_fulfilled', ['är', 'delvis uppfyllt'], ['är', 'delvis uppfyllda']],
+  ['in_progress', ['pågår', ''], ['pågår', '']],
+  ['broken', ['är', 'brutet'], ['är', 'brutna']],
+  ['expired', ['har', 'löpt ut'], ['har', 'löpt ut']],
 ];
 
 export function partyDescription(
@@ -74,14 +75,23 @@ export function partyDescription(
   verdicts: readonly Verdict[],
 ): string {
   const name = partyName(party);
-  if (verdicts.length === 0) return `Inga löften insamlade för ${name} under ${term}.`;
-  const counts = COUNT_WORDS.flatMap(([v, word]) => {
+  if (verdicts.length === 0)
+    return `Vi har inte samlat in några löften från ${name} för mandatperioden ${term} ännu.`;
+  const clauses = COUNT_PHRASES.flatMap(([v, one, many]) => {
     const n = verdicts.filter((x) => x === v).length;
-    return n > 0 ? [`${word} ${n}`] : [];
-  });
-  const total = `${verdicts.length} löfte${verdicts.length === 1 ? '' : 'n'}`;
-  const detail = counts.length > 0 ? ` Bland dem ${counts.join(', ')}.` : '';
-  return truncate(`${name} ${term}: ${total}.${detail} Se bedömningar och källor.`);
+    return n > 0 ? [{ n, phrase: n === 1 ? one : many }] : [];
+  }).map(({ n, phrase: [verb, rest] }, i) =>
+    (i === 0 ? `${verb} ${n} ${rest}` : `${n} ${verb} ${rest}`).trim(),
+  );
+  const total = `${verdicts.length} ${verdicts.length === 1 ? 'löfte' : 'löften'}`;
+  const list =
+    clauses.length < 2
+      ? clauses.join('')
+      : `${clauses.slice(0, -1).join(', ')} och ${clauses.at(-1)}`;
+  const detail = clauses.length > 0 ? ` Av dem ${list}.` : '';
+  return truncate(
+    `${name} har ${total} under mandatperioden ${term}.${detail} Se bedömningar och källor.`,
+  );
 }
 
 export function organizationLd(site: string | URL): JsonLd {

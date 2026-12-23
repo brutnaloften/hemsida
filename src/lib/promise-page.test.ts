@@ -326,7 +326,7 @@ describe('retractionOf', () => {
   });
   it('speaks of rejected evidence when no verdict was proposed', () => {
     const out = retractionOf({ id: 'p', verdict: verdict() }, [entry([], 'unassessed')]);
-    expect(out?.text).toContain('Ett föreslaget belägg');
+    expect(out?.text).toContain('föreslog ett belägg');
     expect(out?.reasons).toEqual([]);
   });
   it('falls back to the verdict history, without inventing a reason', () => {
