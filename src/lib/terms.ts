@@ -111,9 +111,10 @@ export function navTermHrefs(
   base: string,
   pageTerm: string | undefined,
   defaultTermId: string,
-): { partier: string; lofter: string } {
+): { start: string; partier: string; lofter: string } {
   const term = pageTerm ?? defaultTermId;
   return {
+    start: term === defaultTermId ? base : `${base}${term}/`,
     partier: `${base}${termPagePath('partier', term)}`,
     lofter: `${base}${termPagePath('lofter', term)}`,
   };
