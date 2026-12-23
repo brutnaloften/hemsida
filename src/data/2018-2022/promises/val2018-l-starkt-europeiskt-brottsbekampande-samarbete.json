@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["Europol", "Europeiska åklagarmyndigheten", "polissamarbete", "EU"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om nya regler för informationsutbyte om brottmålsdomar i EU. Riksdagen fattade beslut om förslaget i maj 2022. Dokumenten gäller en konkret del av löftet om europeiskt brottsbekämpande samarbete, utbyte av uppgifter om brottmålsdomar mellan EU-länder.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903172",
+      "designation": "Prop. 2021/22:172",
+      "title": "Nya regler om informationsutbyte om brottmålsdomar i EU",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903172.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU37",
+      "designation": "Bet. 2021/22:JuU37",
+      "title": "Nya regler om informationsutbyte om brottmålsdomar i EU",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901JuU37.html",
+      "relevance": "partial",
       "note": null
     }
   ]

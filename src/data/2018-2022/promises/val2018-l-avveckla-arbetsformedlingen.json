@@ -17,10 +17,17 @@
   "committee": "AU",
   "keywords": ["Arbetsförmedlingen", "reformering", "fristående aktörer", "arbetsmarknadspolitik"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i november 2019 en utredare i uppdrag att se över hur kommuner kan medverka i arbetsmarknadspolitiken, som del av omställningen där fristående aktörer tar över delar av Arbetsförmedlingens arbete. Riksdagen beslutade i juni 2022 om ändringar så att externa aktörer genomför fler insatser för myndigheten. Dessa steg gäller en omstrukturering av myndigheten.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": ["januari-reformera-arbetsformedlingen"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B186",
+      "designation": "Dir. 2019:86",
+      "title": "Kommuners medverkan i den statliga arbetsmarknadspolitiken",
+      "date": "2019-11-21",
+      "url": "https://data.riksdagen.se/dokument/H7B186.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU15",
+      "designation": "Bet. 2021/22:AU15",
+      "title": "Förbättrade förutsättningar för den arbetsmarknadspolitiska verksamheten",
+      "date": "2022-06-14",
+      "url": "https://data.riksdagen.se/dokument/H901AU15.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["vägslitageskatt", "kilometerskatt", "lastbilar", "avståndsbaserad skatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i april 2020 en utredning i uppdrag att analysera ett avståndsbaserat, miljöstyrande system för tunga lastbilar. En utredning om fossilfria drivmedel föreslog i juni 2021 att skatter på vägtrafik utreds. I april 2022 lade en utredning fram ett förslag om en avståndsbaserad skatt på tunga lastbilar med lägre skatt i glesbygd och differentiering efter utsläppsklass. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,36 @@
       "promises": ["januari-utred-miljostyrande-system-godstransporter"],
       "outcome": "weakened",
       "note": "Avtalet utreder ett nytt miljöstyrande system för godstrafiken och behåller eurovinjetten så länge som möjligt, men inför ingen vägslitageskatt."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B138",
+      "designation": "Dir. 2020:38",
+      "title": "Nytt miljöstyrande system för godstransporter på väg",
+      "date": "2020-04-16",
+      "url": "https://data.riksdagen.se/dokument/H8B138.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B348",
+      "designation": "SOU 2021:48",
+      "title": "I en värld som ställer om - Sverige utan fossila drivmedel 2040",
+      "date": "2021-06-01",
+      "url": "https://data.riksdagen.se/dokument/H9B348.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB313",
+      "designation": "SOU 2022:13",
+      "title": "Godstransporter på väg - vissa frågeställningar kring ett nytt miljöstyrande system",
+      "date": "2022-04-01",
+      "url": "https://data.riksdagen.se/dokument/HAB313.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

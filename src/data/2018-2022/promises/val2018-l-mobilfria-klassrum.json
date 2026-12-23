@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["mobiltelefoner", "mobilförbud", "studiero", "klassrum"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att mobiler på lektioner i regel bara får användas på lärarens uppmaning, med utökade möjligheter att ta hand om mobiler. Riksdagen biföll förslaget i juni 2022: privat mobilanvändning under lektioner är förbjuden om inte läraren bestämmer annat, med undantag för särskilda skäl och stödbehov. Det gäller lektionstid, och rektorn avgör insamling under hela skoldagen.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": ["januari-mobilforbud-i-klassrum"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903160",
+      "designation": "Prop. 2021/22:160",
+      "title": "Skolans arbete med trygghet och studiero",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903160.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU28",
+      "designation": "Bet. 2021/22:UbU28",
+      "title": "Skolans arbete med trygghet och studiero",
+      "date": "2022-06-02",
+      "url": "https://data.riksdagen.se/dokument/H901UbU28.html",
+      "relevance": "partial",
       "note": null
     }
   ]

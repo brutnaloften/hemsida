@@ -22,10 +22,17 @@
     "erkännande av utländska äktenskap"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i november 2018 om ett förbud mot att erkänna utländska barnäktenskap. Regeringen föreslog i mars 2020 ett nytt brott, barnäktenskapsbrott, och ett utreseförbud för att stoppa att barn förs utomlands för att giftas bort. Riksdagen fattade beslut i maj 2020. I mars 2021 följde ett förslag om att inte erkänna utländska månggiften, och riksdagen beslutade om det i maj 2021.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -38,6 +45,56 @@
       ],
       "outcome": "weakened",
       "note": "Avtalet stärker möjligheterna att ingripa när unga förs ut ur landet för att giftas bort och stoppar bidrag till föreningar som genomför barnvigslar, men täpper inte igen luckorna i äktenskapslagstiftningen."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601CU4",
+      "designation": "Bet. 2018/19:CU4",
+      "title": "Förbud mot erkännande av utländska barnäktenskap",
+      "date": "2018-11-14",
+      "url": "https://data.riksdagen.se/dokument/H601CU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703131",
+      "designation": "Prop. 2019/20:131",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-03-24",
+      "url": "https://data.riksdagen.se/dokument/H703131.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU23",
+      "designation": "Bet. 2019/20:JuU23",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H701JuU23.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803149",
+      "designation": "Prop. 2020/21:149",
+      "title": "Förbud mot erkännande av utländska månggiften",
+      "date": "2021-03-23",
+      "url": "https://data.riksdagen.se/dokument/H803149.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801CU18",
+      "designation": "Bet. 2020/21:CU18",
+      "title": "Förbud mot erkännande av utländska månggiften m.m.",
+      "date": "2021-05-20",
+      "url": "https://data.riksdagen.se/dokument/H801CU18.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

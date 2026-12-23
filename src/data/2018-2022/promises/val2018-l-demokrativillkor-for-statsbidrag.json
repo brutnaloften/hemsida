@@ -17,10 +17,17 @@
   "committee": "KU",
   "keywords": ["demokrativillkor", "statsbidrag", "civilsamhälle", "organisationer"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i juni 2019 sitt betänkande om demokrativillkor för bidrag till civilsamhället. Den föreslår ett gemensamt demokrativillkor för statsbidrag till organisationer: de ska inte använda våld, diskriminera eller undergräva det demokratiska systemet. Utredningen föreslår också regler om att bidrag ska kunna dras in och krävas tillbaka. Dokumentet visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,16 @@
       "promises": ["januari-inga-offentliga-medel-till-barnvigslar"],
       "outcome": "weakened",
       "note": "Avtalet stoppar offentliga medel till föreningar som genomför barnvigslar eller sanktionerar hedersbrott, men ställer inga allmänna demokrativillkor för statsbidrag."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B335",
+      "designation": "SOU 2019:35",
+      "title": "Demokrativillkor för bidrag till civilsamhället",
+      "date": "2019-06-17",
+      "url": "https://data.riksdagen.se/dokument/H7B335.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

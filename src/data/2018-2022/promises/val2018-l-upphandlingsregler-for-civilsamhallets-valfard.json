@@ -17,10 +17,17 @@
   "committee": "FiU",
   "keywords": ["idéburen välfärd", "upphandling", "IOP", "civilsamhälle"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i december 2019 ändringar i upphandlingsreglerna för idéburna aktörer, och regeringen lade i mars 2022 fram en proposition om ett register och möjlighet att reservera upphandlingar. Riksdagen beslutade i maj 2022 om en registreringslag och ändringar i upphandlingslagarna. Dessa steg gäller upphandlingsdelen av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,56 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B356",
+      "designation": "SOU 2019:56",
+      "title": "Idéburen välfärd",
+      "date": "2019-12-12",
+      "url": "https://data.riksdagen.se/dokument/H7B356.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B356d2",
+      "designation": "SOU 2019:56",
+      "title": "Idéburet offentligt partnerskap -  Vägledning",
+      "date": "2019-12-12",
+      "url": "https://data.riksdagen.se/dokument/H7B356d2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU14",
+      "designation": "Bet. 2021/22:FiU14",
+      "title": "Ett förenklat upphandlingsregelverk",
+      "date": "2021-11-17",
+      "url": "https://data.riksdagen.se/dokument/H901FiU14.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903135",
+      "designation": "Prop. 2021/22:135",
+      "title": "Idéburen välfärd",
+      "date": "2022-03-15",
+      "url": "https://data.riksdagen.se/dokument/H903135.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU28",
+      "designation": "Bet. 2021/22:FiU28",
+      "title": "Idéburen välfärd",
+      "date": "2022-05-30",
+      "url": "https://data.riksdagen.se/dokument/H901FiU28.html",
+      "relevance": "partial",
       "note": null
     }
   ]

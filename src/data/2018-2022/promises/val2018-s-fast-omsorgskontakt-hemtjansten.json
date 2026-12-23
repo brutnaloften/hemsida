@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["fast omsorgskontakt", "hemtjänst", "socialtjänstlagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i augusti 2019 en utredare i uppdrag att föreslå hur en fast omsorgskontakt kan införas i hemtjänsten. Utredningen föreslog i november 2020 att äldre med hemtjänst ska erbjudas en fast omsorgskontakt. Regeringen lade i februari 2022 fram en proposition om ändring i socialtjänstlagen. Riksdagen biföll den i april 2022, med ikraftträdande 1 juli 2022.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,46 @@
       "date": "2019-01-11",
       "promises": ["januari-fast-omsorgskontakt-i-hemtjansten"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B152",
+      "designation": "Dir. 2019:52",
+      "title": "Införande av en fast omsorgskontakt i hemtjänsten",
+      "date": "2019-08-29",
+      "url": "https://data.riksdagen.se/dokument/H7B152.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B370",
+      "designation": "SOU 2020:70",
+      "title": "Fast omsorgskontakt i hemtjänsten",
+      "date": "2020-11-27",
+      "url": "https://data.riksdagen.se/dokument/H8B370.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903116",
+      "designation": "Prop. 2021/22:116",
+      "title": "En fast omsorgskontakt i hemtjänsten",
+      "date": "2022-02-15",
+      "url": "https://data.riksdagen.se/dokument/H903116.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU24",
+      "designation": "Bet. 2021/22:SoU24",
+      "title": "En fast omsorgskontakt i hemtjänsten",
+      "date": "2022-04-25",
+      "url": "https://data.riksdagen.se/dokument/H901SoU24.html",
+      "relevance": "full",
       "note": null
     }
   ]

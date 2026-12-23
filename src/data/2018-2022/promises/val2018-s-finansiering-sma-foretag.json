@@ -22,10 +22,17 @@
     "statligt riskkapital"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i oktober 2020 fram ett förslag om ett gemensamt finansieringsbolag som erbjuder mjuka lån och konvertibla lån, samt 100 miljoner kronor mer i verifieringsmedel. Förslaget gäller nystartade företag från universitet, alltså en del av löftet om bättre tillgång till finansiering. Dokumentet visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,16 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B359",
+      "designation": "SOU 2020:59",
+      "title": "Innovation som drivkraft - från forskning till nytta",
+      "date": "2020-10-19",
+      "url": "https://data.riksdagen.se/dokument/H8B359.html",
+      "relevance": "partial",
       "note": null
     }
   ]

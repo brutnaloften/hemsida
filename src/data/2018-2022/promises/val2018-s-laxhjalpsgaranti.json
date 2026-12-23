@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["läxhjälp", "läxhjälpsgaranti", "skollagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i februari 2020 en utredare i uppdrag att föreslå en läxhjälpsgaranti. Utredningen föreslog i april 2021 i stället två timmars studietid i veckan för alla elever i årskurs 4–9. Riksdagen beslutade i maj 2022 om extra studietid med läxhjälp i årskurs 4–9, och i december 2020 beslutade den om ökat statsbidrag för läxhjälp.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,56 @@
       "promises": ["januari-laxhjalpsgaranti-och-prioriterad-timplan"],
       "outcome": "weakened",
       "note": "Avtalets läxhjälpsgaranti gäller bara elever som riskerar att inte bli behöriga till gymnasieskolan."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B121",
+      "designation": "Dir. 2020:21",
+      "title": "Fler elever ska bli behöriga till gymnasieskolan",
+      "date": "2020-02-27",
+      "url": "https://data.riksdagen.se/dokument/H8B121.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801UbU1",
+      "designation": "Bet. 2020/21:UbU1",
+      "title": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "date": "2020-12-10",
+      "url": "https://data.riksdagen.se/dokument/H801UbU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B330",
+      "designation": "SOU 2021:30",
+      "title": "Kampen om tiden - mer tid till lärande",
+      "date": "2021-04-27",
+      "url": "https://data.riksdagen.se/dokument/H9B330.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903111",
+      "designation": "Prop. 2021/22:111",
+      "title": "Mer tid till lärande – extra studietid och utökad lovskola",
+      "date": "2022-03-01",
+      "url": "https://data.riksdagen.se/dokument/H903111.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU30",
+      "designation": "Bet. 2021/22:UbU30",
+      "title": "Mer tid till lärande, extra studietid och utökad lovskola",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901UbU30.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

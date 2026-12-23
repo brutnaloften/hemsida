@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["villkorlig frigivning", "behandling", "kriminalvården"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i september 2020 att villkorlig frigivning oftare ska kunna skjutas upp för intagna som inte deltar i återfallsförebyggande åtgärder, så att de avtjänar längre tid i fängelse. Riksdagen biföll förslaget i januari 2021. Riksdagen uppmanade också regeringen 2019 och 2022 att låta vägran att delta påverka frigivningen.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,76 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H60377",
+      "designation": "Prop. 2018/19:77",
+      "title": "Förstärkta återfallsförebyggande åtgärder vid villkorlig frigivning",
+      "date": "2019-03-19",
+      "url": "https://data.riksdagen.se/dokument/H60377.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU25",
+      "designation": "Bet. 2018/19:JuU25",
+      "title": "Förstärkta återfallsförebyggande åtgärder vid villkorlig frigivning",
+      "date": "2019-05-10",
+      "url": "https://data.riksdagen.se/dokument/H601JuU25.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU28",
+      "designation": "Bet. 2019/20:JuU28",
+      "title": "Kriminalvårdsfrågor",
+      "date": "2020-04-03",
+      "url": "https://data.riksdagen.se/dokument/H701JuU28.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80318",
+      "designation": "Prop. 2020/21:18",
+      "title": "En tydligare koppling mellan villkorlig frigivning och deltagande i återfallsförebyggande åtgärder",
+      "date": "2020-09-29",
+      "url": "https://data.riksdagen.se/dokument/H80318.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU8",
+      "designation": "Bet. 2020/21:JuU8",
+      "title": "En tydligare koppling mellan villkorlig frigivning och deltagande i återfallsförebyggande åtgärder",
+      "date": "2021-01-15",
+      "url": "https://data.riksdagen.se/dokument/H801JuU8.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU22",
+      "designation": "Bet. 2020/21:JuU22",
+      "title": "Utökade kontroll- och stödmöjligheter avseende skyddstillsynsdömda",
+      "date": "2021-03-18",
+      "url": "https://data.riksdagen.se/dokument/H801JuU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU25",
+      "designation": "Bet. 2021/22:JuU25",
+      "title": "Kriminalvårdsfrågor",
+      "date": "2022-04-06",
+      "url": "https://data.riksdagen.se/dokument/H901JuU25.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["fossila subventioner", "skatteundantag", "dieselskatt", "energiskatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i juli 2021 en grön skatteväxling där skatteåterbetalningen på diesel för jordbruk, skogsbruk och vattenbruk fasas ut till 2030. Återbetalningen beskrivs som en fossil subvention. Dokumentet visar ett förslag, inget beslut, och gäller bara dieselsubventionen inom areella näringar.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,16 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B367",
+      "designation": "SOU 2021:67",
+      "title": "Vägen mot fossiloberoende jordbruk",
+      "date": "2021-07-30",
+      "url": "https://data.riksdagen.se/dokument/H9B367.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["utvisning på grund av brott", "hedersbrott", "hedersmotiv", "utlänningslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i april 2019 ett tillkännagivande om att utvisning på grund av brott ska användas i fler fall, vilket gäller en del av löftet. Regeringen gav i april 2020 en utredare i uppdrag att lämna förslag på en reglering där utvisning alltid prövas vid hedersrelaterade brott och hatbrott. Dokumenten visar uppdraget, inget beslut om regeln.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": ["januari-skarpt-utvisning-hedersbrott-och-hatbrott"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SfU16",
+      "designation": "Bet. 2018/19:SfU16",
+      "title": "Migration och asylpolitik",
+      "date": "2019-04-03",
+      "url": "https://data.riksdagen.se/dokument/H601SfU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B144",
+      "designation": "Dir. 2020:44",
+      "title": "Skärpta regler för utvisning på grund av brott",
+      "date": "2020-04-30",
+      "url": "https://data.riksdagen.se/dokument/H8B144.html",
+      "relevance": "full",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["mobbning", "omplacering", "skollagen", "disciplinära åtgärder"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen presenterade i maj 2021 en promemoria om att göra tillfällig placering och avstängning av elever enklare. I mars 2022 lade den fram en proposition som gav rektor större möjligheter att besluta om det, och riksdagen biföll den i juni 2022. Det gäller tillfälliga åtgärder, alltså bara en del av löftet om att flytta elever som mobbar.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,36 @@
       "promises": ["januari-lattare-att-stanga-av-eller-omplacera-elever"],
       "outcome": "weakened",
       "note": "Avtalet gör det lättare att stänga av eller omplacera elever som hotat eller utsatt andra för våld, men nämner inte mobbning."
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H9B413",
+      "designation": "Ds 2021:13",
+      "title": "Nationell plan för trygghet och studiero",
+      "date": "2021-05-21",
+      "url": "https://data.riksdagen.se/dokument/H9B413.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903160",
+      "designation": "Prop. 2021/22:160",
+      "title": "Skolans arbete med trygghet och studiero",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903160.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU28",
+      "designation": "Bet. 2021/22:UbU28",
+      "title": "Skolans arbete med trygghet och studiero",
+      "date": "2022-06-02",
+      "url": "https://data.riksdagen.se/dokument/H901UbU28.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

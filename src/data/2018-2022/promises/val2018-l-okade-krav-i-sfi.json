@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["sfi", "svenska för invandrare", "närvaro", "etableringsprogrammet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2021 fram ett förslag om en sammanhållen utbildning för nyanlända med utbildningsplikt, med sfi och minst 23 timmar i veckan. Riksdagen fattade beslut om förslaget i januari 2022. Dokumenten gäller kravet på att delta i utbildningen, alltså en del av löftet om ökade krav i integrationsinsatserna.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": ["januari-krav-pa-deltagande-kopplas-till-ersattning"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90351",
+      "designation": "Prop. 2021/22:51",
+      "title": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
+      "date": "2021-11-03",
+      "url": "https://data.riksdagen.se/dokument/H90351.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU9",
+      "designation": "Bet. 2021/22:UbU9",
+      "title": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
+      "date": "2022-01-26",
+      "url": "https://data.riksdagen.se/dokument/H901UbU9.html",
+      "relevance": "partial",
       "note": null
     }
   ]

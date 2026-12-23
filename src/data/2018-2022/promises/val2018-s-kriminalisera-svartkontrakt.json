@@ -17,10 +17,17 @@
   "committee": "CU",
   "keywords": ["svartkontrakt", "olaga förfogande", "hyreskontrakt", "straff"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2019 fram ett förslag om att skärpa straffen för försäljning och förmedling av hyreskontrakt och att göra köp av hyreskontrakt brottsligt. Riksdagen biföll i juni 2019 den del som gör köp av hyreskontrakt straffbart. Det täcker kriminaliseringen av köpen, medan skärpta straff för försäljning inte ingår i det beslutet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": ["januari-kriminalisera-kop-av-svartkontrakt"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H603107",
+      "designation": "Prop. 2018/19:107",
+      "title": "Åtgärder mot handel med hyreskontrakt",
+      "date": "2019-04-09",
+      "url": "https://data.riksdagen.se/dokument/H603107.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601CU17",
+      "designation": "Bet. 2018/19:CU17",
+      "title": "Åtgärder mot handel med hyreskontrakt",
+      "date": "2019-06-07",
+      "url": "https://data.riksdagen.se/dokument/H601CU17.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["Skolkommissionen", "skolsegregation", "statligt ansvar", "skolans finansiering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning byggd på Skolkommissionens arbete lämnade i april 2020 förslag om gemensamt skolval, regler om urvalskriterier för att minska segregationen och ett större statligt ansvar för skolans finansiering genom ett sektorsbidrag. Dokumentet visar förslag, inget beslut. Regeringen gav i december 2020 direktiv till en utredning om statligt huvudmannaskap, som gäller den statliga finansieringen.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -32,6 +39,26 @@
         "januari-okat-statligt-stod-for-likvardighet"
       ],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B328",
+      "designation": "SOU 2020:28",
+      "title": "En mer likvärdig skola - minskad skolsegregation och förbättrad resurstilldelning",
+      "date": "2020-04-27",
+      "url": "https://data.riksdagen.se/dokument/H8B328.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B1140",
+      "designation": "Dir. 2020:140",
+      "title": "Förutsättningar för ett statligt huvudmannaskap för skolan",
+      "date": "2020-12-22",
+      "url": "https://data.riksdagen.se/dokument/H8B1140.html",
+      "relevance": "partial",
       "note": null
     }
   ]

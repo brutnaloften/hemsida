@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["personlig assistans", "LSS", "assistansersättning", "huvudmannaskap"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i januari 2019 att staten ska ansvara för personlig assistans. Riksdagen riktade i november 2020 ett tillkännagivande till regeringen om en utredning om statligt helhetsansvar. Riksdagen beslutade 2020 och 2022 om utökad rätt till assistans vid andning, sondmatning, psykisk funktionsnedsättning och egenvård. De delarna täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,66 @@
       "promises": ["januari-utred-huvudmannaskapet-for-assistansen"],
       "outcome": "weakened",
       "note": "Avtalet utreder huvudmannaskapet för den personliga assistansen, men lovar inte att staten tar fullt ansvar."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H6B388",
+      "designation": "SOU 2018:88",
+      "title": "Översyn av insatser enligt LSS",
+      "date": "2019-01-10",
+      "url": "https://data.riksdagen.se/dokument/H6B388.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SoU16",
+      "designation": "Bet. 2019/20:SoU16",
+      "title": "Personlig assistans för samtliga hjälpmoment som avser andning och måltider i form av sondmatning",
+      "date": "2020-05-28",
+      "url": "https://data.riksdagen.se/dokument/H701SoU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU10",
+      "designation": "Bet. 2020/21:SoU10",
+      "title": "Huvudmannaskap för personlig assistans",
+      "date": "2020-11-20",
+      "url": "https://data.riksdagen.se/dokument/H801SoU10.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903214",
+      "designation": "Prop. 2021/22:214",
+      "title": "Stärkt rätt till personlig assistans – grundläggande behov för personer som har en psykisk funktionsnedsättning och ökad rättssäkerhet för barn",
+      "date": "2022-03-28",
+      "url": "https://data.riksdagen.se/dokument/H903214.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU34",
+      "designation": "Bet. 2021/22:SoU34",
+      "title": "Stärkt rätt till personlig assistans – grundläggande behov för personer som har en psykisk funktionsnedsättning och ökad rättssäkerhet för barn",
+      "date": "2022-06-13",
+      "url": "https://data.riksdagen.se/dokument/H901SoU34.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU35",
+      "designation": "Bet. 2021/22:SoU35",
+      "title": "Stärkt rätt till personlig assistans vid behov av egenvård",
+      "date": "2022-06-15",
+      "url": "https://data.riksdagen.se/dokument/H901SoU35.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

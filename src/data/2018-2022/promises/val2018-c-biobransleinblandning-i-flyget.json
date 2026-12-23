@@ -17,10 +17,17 @@
   "committee": "MJU",
   "keywords": ["reduktionsplikt", "flygbränsle", "biojet", "inblandning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om att de som levererar flygfotogen ska blanda in biobränsle. Kravet skulle börja på 0,8 procent 2021 och öka till 27 procent 2030. Riksdagen biföll förslaget i maj 2021. Dokumenten gäller själva kravet på inblandning av biobränsle i flygbränslet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": ["januari-reduktionsplikt-for-flygbransle"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803135",
+      "designation": "Prop. 2020/21:135",
+      "title": "Reduktionsplikt för flygfotogen",
+      "date": "2021-03-23",
+      "url": "https://data.riksdagen.se/dokument/H803135.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801MJU20",
+      "designation": "Bet. 2020/21:MJU20",
+      "title": "Reduktionsplikt för flygfotogen",
+      "date": "2021-05-06",
+      "url": "https://data.riksdagen.se/dokument/H801MJU20.html",
+      "relevance": "full",
       "note": null
     }
   ]

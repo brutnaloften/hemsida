@@ -22,10 +22,17 @@
     "kvalificerade personaloptioner"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i oktober 2021 fram en proposition om utvidgade lättnadsregler för beskattning av personaloptioner. Förslaget innebär bland annat högre gränser för antal anställda och omsättning samt att styrelseledamöter omfattas. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,16 @@
       "date": "2019-01-11",
       "promises": ["januari-reformera-beskattningen-av-personaloptioner"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90325",
+      "designation": "Prop. 2021/22:25",
+      "title": "Utvidgade regler om lättnad i beskattningen av personaloptioner i vissa fall",
+      "date": "2021-10-19",
+      "url": "https://data.riksdagen.se/dokument/H90325.html",
+      "relevance": "full",
       "note": null
     }
   ]

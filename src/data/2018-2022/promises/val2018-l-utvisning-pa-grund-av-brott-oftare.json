@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["utvisning på grund av brott", "utlänningslagen", "utländska medborgare", "påföljd"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2022 fram ett förslag om att utvisning på grund av brott ska bli möjlig i fler fall, bland annat genom lägre straffgränser och högre krav på hur väl etablerad personen är. Riksdagen biföll förslaget i juni 2022 och riktade samtidigt en uppmaning till regeringen om att införa obligatorisk prövning av utvisning vid brott.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["januari-skarpt-utvisning-hedersbrott-och-hatbrott"],
       "outcome": "weakened",
       "note": "Avtalet skärper utvisningsreglerna bara för hedersbrott och hatbrott, inte för brott i allmänhet."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903224",
+      "designation": "Prop. 2021/22:224",
+      "title": "Utvisning på grund av brott – ett skärpt regelverk",
+      "date": "2022-04-07",
+      "url": "https://data.riksdagen.se/dokument/H903224.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU28",
+      "designation": "Bet. 2021/22:SfU28",
+      "title": "Utvisning på grund av brott – ett skärpt regelverk",
+      "date": "2022-06-08",
+      "url": "https://data.riksdagen.se/dokument/H901SfU28.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

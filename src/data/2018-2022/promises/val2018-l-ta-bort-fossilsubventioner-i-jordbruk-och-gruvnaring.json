@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["dieselskatt", "skattenedsättning", "jordbruk", "gruvnäringen", "fossila bränslen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i maj 2021 att slopa nedsättningen av energiskatt på bränslen för uppvärmning och fasta motorer i jordbruk, skogsbruk, vattenbruk och industri. En utredning från juli 2021 föreslog att dieselskatteåterbetalningen i jordbruket trappas ned till 2030, med kompensation. Besluten gäller jordbruket. Riksdagsbeslut 2019 och 2022 samt ett regeringsförslag i juni 2022 motverkar löftet genom att öka dieselskattenedsättningen för jordbruket.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,56 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SkU22",
+      "designation": "Bet. 2018/19:SkU22",
+      "title": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
+      "date": "2019-05-27",
+      "url": "https://data.riksdagen.se/dokument/H601SkU22.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU24",
+      "designation": "Bet. 2020/21:SkU24",
+      "title": "Slopad nedsättning av energiskatt på bränslen i vissa sektorer",
+      "date": "2021-05-11",
+      "url": "https://data.riksdagen.se/dokument/H801SkU24.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B367",
+      "designation": "SOU 2021:67",
+      "title": "Vägen mot fossiloberoende jordbruk",
+      "date": "2021-07-30",
+      "url": "https://data.riksdagen.se/dokument/H9B367.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU39",
+      "designation": "Bet. 2021/22:FiU39",
+      "title": "Extra ändringsbudget för 2022 – Tillfälligt sänkt skatt på bensin och diesel samt hantering av överskott av vaccindoser",
+      "date": "2022-04-26",
+      "url": "https://data.riksdagen.se/dokument/H901FiU39.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903253",
+      "designation": "Prop. 2021/22:253",
+      "title": "Extra ändringsbudget för 2022 - Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "date": "2022-06-02",
+      "url": "https://data.riksdagen.se/dokument/H903253.html",
+      "relevance": "contradicts",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["religiösa friskolor", "konfessionella skolor", "etableringsstopp", "skollagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i januari 2020 förslag på nya regler för skolor med konfessionell inriktning, bland annat ett stopp för nya anmälningar av sådan inriktning. Riksdagen beslutade i juni 2022 om skärpta krav i skollagen, med tillståndskrav och demokrativillkor för religiösa friskolor. Det beslutet gäller en del av löftet, skärpt kontroll av religiösa friskolor, och nämner att regeringen avser återkomma om ett etableringsstopp.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": ["januari-etableringsstopp-konfessionella-skolor"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B364",
+      "designation": "SOU 2019:64",
+      "title": "Nya regler för skolor med konfessionell inriktning",
+      "date": "2020-01-08",
+      "url": "https://data.riksdagen.se/dokument/H7B364.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU29",
+      "designation": "Bet. 2021/22:UbU29",
+      "title": "Tydligare krav på fristående förskolor, skolor och fritidshem med konfessionell inriktning",
+      "date": "2022-06-08",
+      "url": "https://data.riksdagen.se/dokument/H901UbU29.html",
+      "relevance": "partial",
       "note": null
     }
   ]

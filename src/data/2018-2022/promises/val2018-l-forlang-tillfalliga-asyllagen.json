@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["tillfälliga lagen", "begränsningslagen", "uppehållstillstånd", "förlängning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i maj 2019 fram ett förslag om att förlänga den tillfälliga lagen som begränsar möjligheten att få uppehållstillstånd. Förslaget byggde på en överenskommelse mellan regeringen, Centerpartiet och Liberalerna. Riksdagen beslutade i juni 2019 att lagen ska gälla till den 19 juli 2021, i väntan på en parlamentarisk kommitté om framtidens migrationspolitik. Förlängningen gäller till ett fast datum.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,26 @@
       ],
       "outcome": "weakened",
       "note": "Avtalet förlänger den tillfälliga lagen i två år medan en parlamentarisk kommitté arbetar, men ger samtidigt alternativt skyddsbehövande rätt till familjeåterförening."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H603128",
+      "designation": "Prop. 2018/19:128",
+      "title": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "date": "2019-05-09",
+      "url": "https://data.riksdagen.se/dokument/H603128.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SfU26",
+      "designation": "Bet. 2018/19:SfU26",
+      "title": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "date": "2019-06-13",
+      "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

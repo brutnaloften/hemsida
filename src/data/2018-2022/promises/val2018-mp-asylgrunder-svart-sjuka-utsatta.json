@@ -22,10 +22,17 @@
     "tillfälliga lagen"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i juni 2019 att förlänga den tillfälliga asyllagen till 2021. Beslutet motverkar löftet, eftersom motioner om att återinföra grunden synnerligen och särskilt ömmande omständigheter avslogs. I september 2020 föreslog en statlig utredning att en humanitär grund för uppehållstillstånd behålls, där hälsotillståndet uttryckligen vägs in. Det gäller en del av löftet, och dokumenten visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -35,6 +42,26 @@
       "promises": ["januari-ny-humanitar-skyddsgrund"],
       "outcome": "weakened",
       "note": "Avtalet lovar bara att partierna driver en ny humanitär skyddsgrund i migrationskommittén."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SfU26",
+      "designation": "Bet. 2018/19:SfU26",
+      "title": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "date": "2019-06-13",
+      "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B354",
+      "designation": "SOU 2020:54",
+      "title": "En långsiktigt hållbar migrationspolitik",
+      "date": "2020-09-16",
+      "url": "https://data.riksdagen.se/dokument/H8B354.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["betyg", "årskurs fyra", "tidigare betyg", "kunskapsuppföljning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2020 fram ett förslag om att rektorer ska kunna besluta om betyg från årskurs 4, som ersätter försöksverksamheten. Riksdagen biföll förslaget i februari 2021 och ändrade skollagen. Det gäller valfritt för varje skola, så det täcker en del av löftet om betyg från årskurs fyra.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["januari-betyg-fran-arskurs-fyra"],
       "outcome": "weakened",
       "note": "Avtalet låter skolor som vill införa betyg från årskurs fyra, men inför det inte i alla skolor."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80358",
+      "designation": "Prop. 2020/21:58",
+      "title": "Möjlighet till betyg från årskurs 4 - efter försöksverksamheten",
+      "date": "2020-11-26",
+      "url": "https://data.riksdagen.se/dokument/H80358.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801UbU9",
+      "designation": "Bet. 2020/21:UbU9",
+      "title": "Möjlighet till betyg från årskurs 4",
+      "date": "2021-02-26",
+      "url": "https://data.riksdagen.se/dokument/H801UbU9.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

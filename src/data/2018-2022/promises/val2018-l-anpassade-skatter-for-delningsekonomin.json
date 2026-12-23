@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["delningsekonomi", "plattformsekonomi", "gigjobb", "beskattning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i juli 2021 ett förslag om ett frivilligt mikroföretagarkonto med schablonbeskattning. Det riktar sig till småföretagare och enkla jobb som barnpassning, städning och läxhjälp i delningsekonomin. Utredningen avråder från att införa kontot om inte reglerna för moms och bokföring ändras. Dokumentet visar ett förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,16 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B355",
+      "designation": "SOU 2021:55",
+      "title": "Mikroföretagarkonto - schabloniserad inkomstbeskattning för de minsta företagen",
+      "date": "2021-07-01",
+      "url": "https://data.riksdagen.se/dokument/H9B355.html",
+      "relevance": "full",
       "note": null
     }
   ]

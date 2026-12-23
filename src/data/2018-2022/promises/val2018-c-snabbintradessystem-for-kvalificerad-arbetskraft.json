@@ -22,10 +22,17 @@
     "högkvalificerad arbetskraft"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i februari 2022 fram ett förslag om ett nytt uppehållstillstånd för högkvalificerade personer som vill söka arbete eller undersöka möjligheten att starta företag. Riksdagen beslutade i april 2022 om ändringar i utlänningslagen med tillstånd för att söka arbete och permanenta tillstånd för egenföretagare. Det täcker en del av löftet, kvalificerad arbetskraft och företagare.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,26 @@
       "date": "2019-01-11",
       "promises": ["januari-visum-for-hogkvalificerade"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903134",
+      "designation": "Prop. 2021/22:134",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-02-24",
+      "url": "https://data.riksdagen.se/dokument/H903134.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU22",
+      "designation": "Bet. 2021/22:SfU22",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H901SfU22.html",
+      "relevance": "partial",
       "note": null
     }
   ]

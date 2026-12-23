@@ -17,10 +17,17 @@
   "committee": "FiU",
   "keywords": ["servicekontor", "statlig service", "Statens servicecenter"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i februari 2019 fram ett förslag om en gemensam struktur för lokal statlig service vid servicekontor under Statens servicecenter. Riksdagen beslutade i april 2019 att anta den ramen. I december 2020 redovisade en promemoria förslag om cirka 28 nya servicekontor på landsbygd och i utsatta områden och storstäder, men dokumenten visar förslag, inget beslut om dem.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": ["januari-fler-servicekontor"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H60347",
+      "designation": "Prop. 2018/19:47",
+      "title": "Samlad struktur för tillhandahållande av lokal statlig service",
+      "date": "2019-02-26",
+      "url": "https://data.riksdagen.se/dokument/H60347.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601KU35",
+      "designation": "Bet. 2018/19:KU35",
+      "title": "Samlad struktur för tillhandahållande av lokal statlig service",
+      "date": "2019-04-12",
+      "url": "https://data.riksdagen.se/dokument/H601KU35.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H8B429",
+      "designation": "Ds 2020:29",
+      "title": "En utvecklad organisation för lokal statlig service - slutredovisning",
+      "date": "2020-12-18",
+      "url": "https://data.riksdagen.se/dokument/H8B429.html",
+      "relevance": "full",
       "note": null
     }
   ]

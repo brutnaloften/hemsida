@@ -17,10 +17,17 @@
   "committee": "AU",
   "keywords": ["turordningsregler", "LAS", "anställningsskydd", "arbetsrätt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i april 2019 en utredare i uppdrag att ta fram lagförslag om tydligt utökade undantag från turordningsreglerna, så att arbetsgivare kan väga in kompetens. Utredningen lade i juni 2020 fram förslag om fler undantag för särskilt viktiga anställda och ett kompetenskrav vid omplacering. Anställningstid är kvar som grundregel, så dokumenten gäller bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["januari-reformera-las"],
       "outcome": "weakened",
       "note": "Avtalet utökar undantagen från turordningsreglerna, men säger inte att kompetens ska avgöra turordningen."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B117",
+      "designation": "Dir. 2019:17",
+      "title": "En moderniserad arbetsrätt",
+      "date": "2019-04-25",
+      "url": "https://data.riksdagen.se/dokument/H7B117.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B330",
+      "designation": "SOU 2020:30",
+      "title": "En moderniserad arbetsrätt",
+      "date": "2020-06-02",
+      "url": "https://data.riksdagen.se/dokument/H8B330.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

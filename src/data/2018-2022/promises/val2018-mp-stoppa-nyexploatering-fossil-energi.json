@@ -17,10 +17,17 @@
   "committee": "NU",
   "keywords": ["prospektering", "fossil energi", "kol", "olja", "fossilgas"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En promemoria från juni 2021 föreslog förbud mot prospektering och nyexploatering av kol, olja och fossilgas i Sverige. I mars 2022 lade regeringen fram en proposition om förbud mot utvinning av kol, olja och naturgas, och riksdagen fattade beslut om den i maj 2022. Stegen gäller den svenska delen av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": ["januari-forbud-mot-prospektering-av-fossila-branslen"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H9B420",
+      "designation": "Ds 2021:20",
+      "title": "Förbud mot prospektering och nyexploatering av kol, olja och fossilgas",
+      "date": "2021-06-11",
+      "url": "https://data.riksdagen.se/dokument/H9B420.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903150",
+      "designation": "Prop. 2021/22:150",
+      "title": "Förbud mot utvinning av kol, olja och naturgas och skärpta regler för utvinning i alunskiffer",
+      "date": "2022-03-15",
+      "url": "https://data.riksdagen.se/dokument/H903150.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901NU23",
+      "designation": "Bet. 2021/22:NU23",
+      "title": "Förbud mot utvinning av kol, olja och naturgas och skärpta regler för utvinning i alunskiffer",
+      "date": "2022-05-19",
+      "url": "https://data.riksdagen.se/dokument/H901NU23.html",
+      "relevance": "partial",
       "note": null
     }
   ]

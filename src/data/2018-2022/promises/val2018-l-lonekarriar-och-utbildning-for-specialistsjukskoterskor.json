@@ -22,10 +22,17 @@
     "vårdpersonal"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i november 2018 förslag om karriärvägar och bättre löneskillnader för specialistsjuksköterskor, med fler fristående kurser och stöd till kombinationstjänster. Riksdagen beslutade i december 2019 om budgeten för hälso- och sjukvård, med 100 miljoner kronor till 2020 för specialistutbildning av sjuksköterskor och 100 miljoner kronor till karriärtjänster.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,26 @@
       "date": "2019-01-11",
       "promises": ["januari-specialistsjukskoterskor-med-bibehallen-lon"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H6B377",
+      "designation": "SOU 2018:77",
+      "title": "Framtidens specialistsjuksköterska - ny roll, nya möjligheter",
+      "date": "2018-11-01",
+      "url": "https://data.riksdagen.se/dokument/H6B377.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SoU1",
+      "designation": "Bet. 2019/20:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2019-12-13",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "relevance": "full",
       "note": null
     }
   ]

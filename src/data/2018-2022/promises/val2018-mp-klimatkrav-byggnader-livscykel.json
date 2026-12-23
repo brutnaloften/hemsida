@@ -22,10 +22,17 @@
     "gränsvärden"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om klimatdeklaration för nya byggnader. Riksdagen beslutade i juni 2021 att införa ett obligatoriskt krav på sådan deklaration, vilket gäller byggskedet och är ett krav på redovisning av klimatpåverkan. Det täcker en del av löftet; minimikrav på klimatpåverkan utifrån ett livscykelperspektiv är något som deklarationerna senare kan användas till.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,26 @@
       "date": "2019-01-11",
       "promises": ["januari-klimatdeklarationer-for-byggnader"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803144",
+      "designation": "Prop. 2020/21:144",
+      "title": "Klimatdeklaration för byggnader",
+      "date": "2021-03-23",
+      "url": "https://data.riksdagen.se/dokument/H803144.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801CU23",
+      "designation": "Bet. 2020/21:CU23",
+      "title": "Klimatdeklaration för byggnader",
+      "date": "2021-06-16",
+      "url": "https://data.riksdagen.se/dokument/H801CU23.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["studiero", "trygghet i skolan", "nationell plan"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i april 2019 att regeringen ska låta skolor ge skriftligt ordningsomdöme i betygen, en åtgärd för studiero och trygghet. I maj 2021 kom en departementspromemoria med titeln nationell plan för trygghet och studiero. Regeringen lade i mars 2022 fram ett förslag om bland annat mobilregler och befogenheter för personalen, och riksdagen biföll det i juni 2022.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,46 @@
       "date": "2019-01-11",
       "promises": ["januari-nationell-plan-for-studiero"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601UbU8",
+      "designation": "Bet. 2018/19:UbU8",
+      "title": "Grundläggande om utbildningen",
+      "date": "2019-04-08",
+      "url": "https://data.riksdagen.se/dokument/H601UbU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H9B413",
+      "designation": "Ds 2021:13",
+      "title": "Nationell plan för trygghet och studiero",
+      "date": "2021-05-21",
+      "url": "https://data.riksdagen.se/dokument/H9B413.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903160",
+      "designation": "Prop. 2021/22:160",
+      "title": "Skolans arbete med trygghet och studiero",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903160.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU28",
+      "designation": "Bet. 2021/22:UbU28",
+      "title": "Skolans arbete med trygghet och studiero",
+      "date": "2022-06-02",
+      "url": "https://data.riksdagen.se/dokument/H901UbU28.html",
+      "relevance": "full",
       "note": null
     }
   ]

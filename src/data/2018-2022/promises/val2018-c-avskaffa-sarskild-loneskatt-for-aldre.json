@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["särskild löneskatt", "äldre", "arbetsgivaravgifter", "äldre arbetskraft"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2019 fram ett förslag om att avskaffa den särskilda löneskatten för personer som fyllt 65 år, både på lön och aktiv näringsverksamhet, med start 1 juli 2019. Riksdagen biföll förslaget i maj 2019 och ändrade därmed lagen. Dokumenten gäller själva avskaffandet av skatten.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H60382",
+      "designation": "Prop. 2018/19:82",
+      "title": "Avskaffad särskild löneskatt för äldre",
+      "date": "2019-03-26",
+      "url": "https://data.riksdagen.se/dokument/H60382.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SkU18",
+      "designation": "Bet. 2018/19:SkU18",
+      "title": "Avskaffad särskild löneskatt för äldre",
+      "date": "2019-05-14",
+      "url": "https://data.riksdagen.se/dokument/H601SkU18.html",
+      "relevance": "full",
       "note": null
     }
   ]

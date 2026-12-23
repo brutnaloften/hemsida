@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["anonyma vittnen", "vittnesmål", "rättegångsbalken", "utredning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 21 november 2019. Utredningen fick i uppdrag att kartlägga hur andra länder gör, analysera om anonyma vittnen behövs och är lämpliga, och föreslå lagändringar. Ett betänkande från maj 2022 motverkar löftet. Där delar riksdagen regeringens syn att skälen inte är tillräckligt starka och att frågan inte bör utredas vidare.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,46 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU12",
+      "designation": "Bet. 2018/19:JuU12",
+      "title": "Processrättsliga frågor",
+      "date": "2019-03-29",
+      "url": "https://data.riksdagen.se/dokument/H601JuU12.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B185",
+      "designation": "Dir. 2019:85",
+      "title": "En stärkt rättsprocess och en ökad lagföring",
+      "date": "2019-11-21",
+      "url": "https://data.riksdagen.se/dokument/H7B185.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU25",
+      "designation": "Bet. 2020/21:JuU25",
+      "title": "Processrättsliga frågor",
+      "date": "2021-04-30",
+      "url": "https://data.riksdagen.se/dokument/H801JuU25.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU35",
+      "designation": "Bet. 2021/22:JuU35",
+      "title": "En stärkt rättsprocess och en ökad lagföring",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901JuU35.html",
+      "relevance": "contradicts",
       "note": null
     }
   ]

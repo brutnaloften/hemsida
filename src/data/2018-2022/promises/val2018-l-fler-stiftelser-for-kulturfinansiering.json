@@ -17,10 +17,17 @@
   "committee": "KrU",
   "keywords": ["kulturstiftelser", "kulturfinansiering", "privat finansiering", "kultur"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "I en statlig utredning från september 2021 föreslogs att regeringen ska undersöka möjligheten att bilda en svensk kulturstiftelse, där statliga medel matchas av privata. Utredningen menar att detta kan inspirera till nya privata kulturstiftelser. Dokumentet gäller en stiftelse och är ett förslag.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,16 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B377",
+      "designation": "SOU 2021:77",
+      "title": "Från kris till kraft",
+      "date": "2021-09-30",
+      "url": "https://data.riksdagen.se/dokument/H9B377.html",
+      "relevance": "partial",
       "note": null
     }
   ]

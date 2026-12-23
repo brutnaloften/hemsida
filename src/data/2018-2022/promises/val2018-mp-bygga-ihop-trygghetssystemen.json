@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["sjukförsäkring", "arbetslöshetsförsäkring", "trygghetssystem", "samordning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i december 2021 ett betänkande om trygghetssystemen för företagare. Den föreslår att inkomstunderlaget i sjuk- och arbetslöshetsförsäkringen samordnas och att handläggningen förenklas. Dokumentet visar förslag, inget beslut, och gäller bara egenföretagare, alltså en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,16 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B398",
+      "designation": "SOU 2021:98",
+      "title": "Ett förbättrat trygghetssystem för företagare - enklare och mer förutsägbart",
+      "date": "2021-12-15",
+      "url": "https://data.riksdagen.se/dokument/H9B398.html",
+      "relevance": "partial",
       "note": null
     }
   ]

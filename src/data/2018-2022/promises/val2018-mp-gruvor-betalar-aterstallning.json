@@ -17,10 +17,17 @@
   "committee": "NU",
   "keywords": ["efterbehandling", "ekonomisk säkerhet", "gruvor", "återställning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2022 fram ett förslag om nya regler som innebär att gruvverksamheter och andra verksamheter som utvinner material ska ställa ekonomisk säkerhet för kostnader för återställning. Riksdagen fattade beslut om propositionen i juni 2022. Dokumenten gäller ekonomisk säkerhet för återställning, alltså en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903219",
+      "designation": "Prop. 2021/22:219",
+      "title": "Ordning och reda på avfallet",
+      "date": "2022-04-07",
+      "url": "https://data.riksdagen.se/dokument/H903219.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU26",
+      "designation": "Bet. 2021/22:MJU26",
+      "title": "Ordning och reda på avfallet",
+      "date": "2022-06-10",
+      "url": "https://data.riksdagen.se/dokument/H901MJU26.html",
+      "relevance": "partial",
       "note": null
     }
   ]

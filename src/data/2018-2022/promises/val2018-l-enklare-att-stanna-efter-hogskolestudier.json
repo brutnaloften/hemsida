@@ -22,10 +22,17 @@
     "högskola"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i september 2019 fram ett förslag om nya regler för uppehållstillstånd för forskning och studier, bland annat tillstånd för att söka arbete eller starta företag efter avslutade studier. Riksdagen biföll förslaget i november 2019. Beslutet innebär bland annat att tillståndet efter studierna förlängs från sex till tolv månader, vilket gäller en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H7039",
+      "designation": "Prop. 2019/20:9",
+      "title": "Nya regler om uppehållstillstånd för forskning och studier inom högre utbildning",
+      "date": "2019-09-24",
+      "url": "https://data.riksdagen.se/dokument/H7039.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU10",
+      "designation": "Bet. 2019/20:SfU10",
+      "title": "Nya regler om uppehållstillstånd för forskning och studier inom högre utbildning",
+      "date": "2019-11-21",
+      "url": "https://data.riksdagen.se/dokument/H701SfU10.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -17,10 +17,17 @@
   "committee": "CU",
   "keywords": ["bostadsförsörjning", "kommuner", "allmännyttan", "bostadsförsörjningslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i mars 2022 en ny bostadsförsörjningslag med kommunala handlingsplaner och regler som gör allmännyttan till ett tydligt kommunalt verktyg. Riksdagen beslutade i april 2022 att kommunernas riktlinjer för bostadsförsörjning ska bygga på en analys av otillfredsställda bostadsbehov, vilket gäller planeringsdelen. Användningen av de allmännyttiga bostadsföretagen täcks bara av utredningens förslag.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB314",
+      "designation": "SOU 2022:14",
+      "title": "Sänk tröskeln till en god bostad",
+      "date": "2022-03-30",
+      "url": "https://data.riksdagen.se/dokument/HAB314.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901CU17",
+      "designation": "Bet. 2021/22:CU17",
+      "title": "Ett bättre underlag för åtgärder på bostadsmarknaden",
+      "date": "2022-04-21",
+      "url": "https://data.riksdagen.se/dokument/H901CU17.html",
+      "relevance": "partial",
       "note": null
     }
   ]

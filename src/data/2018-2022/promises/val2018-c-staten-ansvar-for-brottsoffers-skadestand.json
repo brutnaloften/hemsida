@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["skadestånd", "brottsoffer", "brottsskadeersättning", "Brottsoffermyndigheten"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i april 2020 att inget grundavdrag ska göras när brottsskadeersättning bestäms, vilket ger brottsoffer mer ersättning från staten. Regeringen lade i mars 2022 fram ett förslag om stärkt rätt till skadestånd, bland annat högre kränkningsersättning, en ny anhörigersättning och förtur för skadestånd vid löneutmätning. Riksdagen fattade beslut om detta i maj 2022. Dokumenten täcker en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU41",
+      "designation": "Bet. 2019/20:JuU41",
+      "title": "Inget grundavdrag vid bestämmande av brottsskadeersättning",
+      "date": "2020-04-17",
+      "url": "https://data.riksdagen.se/dokument/H701JuU41.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903198",
+      "designation": "Prop. 2021/22:198",
+      "title": "Stärkt rätt till skadestånd för brottsoffer",
+      "date": "2022-03-24",
+      "url": "https://data.riksdagen.se/dokument/H903198.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901CU20",
+      "designation": "Bet. 2021/22:CU20",
+      "title": "Stärkt rätt till skadestånd för brottsoffer",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901CU20.html",
+      "relevance": "partial",
       "note": null
     }
   ]

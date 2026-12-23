@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["ungdomsrabatt", "18-20-åringar", "återfall", "straffreduktion"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i december 2018 att straffrabatten för 18–20-åringar tas bort. Riksdagen beslutade i februari 2020 om ett tillkännagivande om att rabatten ska ses över. I november 2021 antog riksdagen en lag som slopar rabatten vid allvarlig brottslighet, och regeringen ombads återkomma med förslag om att slopa den för alla brott.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H6B385",
+      "designation": "SOU 2018:85",
+      "title": "Slopad straffrabatt för unga myndiga",
+      "date": "2018-12-18",
+      "url": "https://data.riksdagen.se/dokument/H6B385.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU30",
+      "designation": "Bet. 2019/20:JuU30",
+      "title": "Unga lagöverträdare",
+      "date": "2020-02-20",
+      "url": "https://data.riksdagen.se/dokument/H701JuU30.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU5",
+      "designation": "Bet. 2021/22:JuU5",
+      "title": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "date": "2021-11-12",
+      "url": "https://data.riksdagen.se/dokument/H901JuU5.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -21,10 +21,17 @@
     "mänskliga rättigheter"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen presenterade i augusti 2019 ett förslag om en nationell institution för mänskliga rättigheter som ny myndighet, med egen styrelse och skydd för oberoendet. I mars 2021 lade regeringen fram en proposition om att inrätta Institutet för mänskliga rättigheter. Riksdagen godkände i juni 2021 lagen om institutet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -33,6 +40,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H7B44",
+      "designation": "Ds 2019:4",
+      "title": "Förslag till en nationell institution för mänskliga rättigheter i Sverige",
+      "date": "2019-08-09",
+      "url": "https://data.riksdagen.se/dokument/H7B44.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803143",
+      "designation": "Prop. 2020/21:143",
+      "title": "Institutet för mänskliga rättigheter",
+      "date": "2021-03-23",
+      "url": "https://data.riksdagen.se/dokument/H803143.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801KU33",
+      "designation": "Bet. 2020/21:KU33",
+      "title": "Ett institut för mänskliga rättigheter",
+      "date": "2021-06-04",
+      "url": "https://data.riksdagen.se/dokument/H801KU33.html",
+      "relevance": "full",
       "note": null
     }
   ]

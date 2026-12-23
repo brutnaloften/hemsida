@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["preskription", "sexualbrott mot barn", "brottsbalken", "preskriptionstid"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i april 2019 om ett tillkännagivande till regeringen om att preskriptionen för vissa sexualbrott ska slopas eller förlängas. I mars 2020 beslutade riksdagen efter ett regeringsförslag att slopa preskriptionstiden för våldtäkt och könsstympning av barn. En utredning från december 2021 lämnade förslag om preskription för grova brott i allmänhet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,46 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU11",
+      "designation": "Bet. 2018/19:JuU11",
+      "title": "Straffrättsliga frågor",
+      "date": "2019-04-05",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70369",
+      "designation": "Prop. 2019/20:69",
+      "title": "Barnpornografibrottet och preskription av brott mot barn",
+      "date": "2020-01-28",
+      "url": "https://data.riksdagen.se/dokument/H70369.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU22",
+      "designation": "Bet. 2019/20:JuU22",
+      "title": "Barnpornografibrottet och preskription av brott mot barn",
+      "date": "2020-03-26",
+      "url": "https://data.riksdagen.se/dokument/H701JuU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B390",
+      "designation": "SOU 2021:90",
+      "title": "En översyn av den straffrättsliga regleringen om preskription",
+      "date": "2021-12-01",
+      "url": "https://data.riksdagen.se/dokument/H9B390.html",
+      "relevance": "partial",
       "note": null
     }
   ]

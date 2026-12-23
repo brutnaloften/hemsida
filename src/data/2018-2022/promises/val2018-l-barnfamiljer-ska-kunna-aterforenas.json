@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["familjeåterförening", "anhöriginvandring", "barnfamiljer", "tillfälliga lagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i maj 2019 fram ett förslag som ger både flyktingar och personer med alternativt skyddsbehov rätt till anhöriginvandring. Riksdagen beslutade i juni 2019 att utvidga möjligheten för anhöriga att återförenas för vissa som har skyddsbehov. Detta gäller en del av löftet. Ett beslut i juni 2021 motverkar löftet genom att kräva välgrundade utsikter till långvarig vistelse och ta bort undantaget från försörjningskravet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": ["januari-familjeaterforening-alternativt-skyddsbehovande"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H603128",
+      "designation": "Prop. 2018/19:128",
+      "title": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "date": "2019-05-09",
+      "url": "https://data.riksdagen.se/dokument/H603128.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SfU26",
+      "designation": "Bet. 2018/19:SfU26",
+      "title": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "date": "2019-06-13",
+      "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU28",
+      "designation": "Bet. 2020/21:SfU28",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-06-21",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "relevance": "contradicts",
       "note": null
     }
   ]

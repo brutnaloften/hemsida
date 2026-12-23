@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["start-up-visum", "entreprenörer", "uppehållstillstånd", "företagare"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i februari 2021 ett nytt uppehållstillstånd på upp till nio månader för högkvalificerade personer som vill söka arbete eller undersöka möjligheten att starta företag i Sverige. Det liknar ett start-up-visum men är snävare, eftersom det kräver examen på avancerad nivå och gäller sökandet efter arbete eller ett eget företag. Förslaget är ett första steg mot löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,16 @@
       "date": "2019-01-11",
       "promises": ["januari-visum-for-hogkvalificerade"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "ZZB35",
+      "designation": "SOU 2021:5",
+      "title": "Ett förbättrat system för arbetskraftsinvandring",
+      "date": "2021-02-03",
+      "url": "https://data.riksdagen.se/dokument/ZZB35.html",
+      "relevance": "partial",
       "note": null
     }
   ]

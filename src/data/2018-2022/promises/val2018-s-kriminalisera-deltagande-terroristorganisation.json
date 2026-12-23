@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["terroristorganisation", "deltagande", "terroristbrottslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i oktober 2019 fram ett förslag om straff för samröre med en terroristorganisation, och riksdagen beslutade om det i januari 2020. Riksdagen har sedan i juni 2021 och maj 2022 bett regeringen ta fram ett förslag om straff för deltagande, och en promemoria från april 2022 föreslår ett sådant straff. Grundlagsändringen om föreningsfrihet behandlades 2021–2022.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,106 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70336",
+      "designation": "Prop. 2019/20:36",
+      "title": "Ett särskilt straffansvar för samröre med en terroristorganisation",
+      "date": "2019-10-29",
+      "url": "https://data.riksdagen.se/dokument/H70336.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B349",
+      "designation": "SOU 2019:49",
+      "title": "En ny terroristbrottslag",
+      "date": "2019-11-26",
+      "url": "https://data.riksdagen.se/dokument/H7B349.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU13",
+      "designation": "Bet. 2019/20:JuU13",
+      "title": "Ett särskilt straffansvar för samröre med en terroristorganisation",
+      "date": "2020-01-22",
+      "url": "https://data.riksdagen.se/dokument/H701JuU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B315",
+      "designation": "SOU 2021:15",
+      "title": "Föreningsfrihet och terroristorganisationer",
+      "date": "2021-03-17",
+      "url": "https://data.riksdagen.se/dokument/H9B315.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU29",
+      "designation": "Bet. 2020/21:JuU29",
+      "title": "Terrorism",
+      "date": "2021-06-03",
+      "url": "https://data.riksdagen.se/dokument/H801JuU29.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90342",
+      "designation": "Prop. 2021/22:42",
+      "title": "Föreningsfrihet och terroristorganisationer",
+      "date": "2021-11-02",
+      "url": "https://data.riksdagen.se/dokument/H90342.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903133",
+      "designation": "Prop. 2021/22:133",
+      "title": "En samlad straffrättslig terrorismlagstiftning",
+      "date": "2022-03-01",
+      "url": "https://data.riksdagen.se/dokument/H903133.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901KU13",
+      "designation": "Bet. 2021/22:KU13",
+      "title": "Föreningsfrihet och terroristorganisationer",
+      "date": "2022-03-31",
+      "url": "https://data.riksdagen.se/dokument/H901KU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "HAB46",
+      "designation": "Ds 2022:6",
+      "title": "Straff för del­tagande i en terrorist­organisation",
+      "date": "2022-04-13",
+      "url": "https://data.riksdagen.se/dokument/HAB46.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU31",
+      "designation": "Bet. 2021/22:JuU31",
+      "title": "En samlad straffrättslig terrorismlagstiftning",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901JuU31.html",
+      "relevance": "partial",
       "note": null
     }
   ]

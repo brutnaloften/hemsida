@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["fritt vårdval", "patientlagen", "väntetider", "vårdgivare"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i maj 2019 om ett tillkännagivande om att patienter ska kunna välja vårdgivare i öppen och sluten specialiserad vård i andra regioner. En utredning föreslog i oktober 2019 ett listningsbaserat vårdval i primärvården. Riksdagen beslutade i maj 2022 om en nationell plattform med information om vårdval, kvalitet och väntetider. Ett beslut i april 2022 motverkar löftet genom obligatorisk listning med begränsning av byten.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,46 @@
       "date": "2019-01-11",
       "promises": ["januari-patientkontrakt"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SoU8",
+      "designation": "Bet. 2018/19:SoU8",
+      "title": "Hälso- och sjukvårdsfrågor",
+      "date": "2019-05-10",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B342",
+      "designation": "SOU 2019:42",
+      "title": "Digifysiskt vårdval - Tillgänglig primärvård baserad på behov och kontinuitet",
+      "date": "2019-10-01",
+      "url": "https://data.riksdagen.se/dokument/H7B342.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU22",
+      "designation": "Bet. 2021/22:SoU22",
+      "title": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "date": "2022-04-01",
+      "url": "https://data.riksdagen.se/dokument/H901SoU22.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU17",
+      "designation": "Bet. 2021/22:SoU17",
+      "title": "E-hälsa m.m.",
+      "date": "2022-05-12",
+      "url": "https://data.riksdagen.se/dokument/H901SoU17.html",
+      "relevance": "partial",
       "note": null
     }
   ]

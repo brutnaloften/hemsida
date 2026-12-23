@@ -17,10 +17,17 @@
   "committee": "NU",
   "keywords": ["energiöverenskommelsen", "förnybar elproduktion", "elcertifikat", "energipolitik"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2019 om budgeten för energi, bland annat stöd till förnybar elproduktion, solenergi och investeringar i stamnätet. Regeringen lade i september 2020 fram ett förslag om elcertifikatsystemet, och riksdagen beslutade i november 2020 att det ska avslutas 2035. I juni 2021 beslutade riksdagen om enklare tillståndsprocesser för elnät. Dokumenten gäller delar av överenskommelsen.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,46 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701NU3",
+      "designation": "Bet. 2019/20:NU3",
+      "title": "Utgiftsområde 21 Energi",
+      "date": "2019-12-05",
+      "url": "https://data.riksdagen.se/dokument/H701NU3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80316",
+      "designation": "Prop. 2020/21:16",
+      "title": "Elcertifikat - stoppregel och kontrollstation 2019",
+      "date": "2020-09-29",
+      "url": "https://data.riksdagen.se/dokument/H80316.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801NU6",
+      "designation": "Bet. 2020/21:NU6",
+      "title": "Elcertifikat – stoppregel och kontrollstation 2019",
+      "date": "2020-11-05",
+      "url": "https://data.riksdagen.se/dokument/H801NU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801NU22",
+      "designation": "Bet. 2020/21:NU22",
+      "title": "Moderna tillståndsprocesser för elnät",
+      "date": "2021-06-16",
+      "url": "https://data.riksdagen.se/dokument/H801NU22.html",
+      "relevance": "partial",
       "note": null
     }
   ]

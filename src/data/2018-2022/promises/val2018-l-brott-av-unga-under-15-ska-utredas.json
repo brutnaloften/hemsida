@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["unga lagöverträdare", "under 15 år", "utredning", "LUL"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i januari 2022 ändringar i reglerna om utredning av brott som begås av barn under 15 år, så att fler av brotten utreds. Riksdagen beslutade i april 2022 att välkomna förslagen och uppmanade regeringen att agera. Dokumenten gäller en del av löftet: att fler brott av under 15-åringar utreds.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,26 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB31",
+      "designation": "SOU 2022:1",
+      "title": "Förbättrade åtgärder när barn misstänks för brott",
+      "date": "2022-01-26",
+      "url": "https://data.riksdagen.se/dokument/HAB31.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU27",
+      "designation": "Bet. 2021/22:JuU27",
+      "title": "Unga lagöverträdare",
+      "date": "2022-04-29",
+      "url": "https://data.riksdagen.se/dokument/H901JuU27.html",
+      "relevance": "partial",
       "note": null
     }
   ]

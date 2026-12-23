@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["injektionsrum", "skademinimering", "narkotikarelaterad dödlighet", "sprutbyte"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från november 2021 om samordnade insatser till personer med samsjuklighet föreslår att en försöksverksamhet med ett lågtröskelcenter med brukarrum, alltså ett injektionsrum, ska genomföras. Utredningen föreslår också utökat sprututbyte och mer naloxon. Dokumentet är ett utredningsbetänkande med förslag och visar inget beslut. Det gäller en del av löftet, försöket med injektionsrum.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,16 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B393",
+      "designation": "SOU 2021:93",
+      "title": "Från delar till helhet - En reform för samordnade, behovsanpassade och personcentrerade insatser till personer med samsjuklighet",
+      "date": "2021-11-26",
+      "url": "https://data.riksdagen.se/dokument/H9B393.html",
+      "relevance": "partial",
       "note": null
     }
   ]

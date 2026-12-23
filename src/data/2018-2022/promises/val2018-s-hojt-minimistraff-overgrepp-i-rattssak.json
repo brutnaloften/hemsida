@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["övergrepp i rättssak", "minimistraff", "brottsbalken"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen riktade i april 2019 och april 2020 en uppmaning till regeringen att skärpa straffet för övergrepp i rättssak. En statlig utredning från maj 2021 lade fram ett alternativt förslag om att höja minimistraffet till sex månaders fängelse. Regeringen föreslog i mars 2022 betydligt strängare straff, och riksdagen biföll förslaget i maj 2022. Dokumenten visar en skärpning men anger inget nytt minimistraff.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,56 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU11",
+      "designation": "Bet. 2018/19:JuU11",
+      "title": "Straffrättsliga frågor",
+      "date": "2019-04-05",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU26",
+      "designation": "Bet. 2019/20:JuU26",
+      "title": "Straffrättsliga frågor",
+      "date": "2020-04-29",
+      "url": "https://data.riksdagen.se/dokument/H701JuU26.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B335",
+      "designation": "SOU 2021:35",
+      "title": "En stärkt rättsprocess och en ökad lagföring",
+      "date": "2021-05-25",
+      "url": "https://data.riksdagen.se/dokument/H9B335.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903186",
+      "designation": "Prop. 2021/22:186",
+      "title": "En stärkt rättsprocess och en ökad lagföring",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903186.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU35",
+      "designation": "Bet. 2021/22:JuU35",
+      "title": "En stärkt rättsprocess och en ökad lagföring",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901JuU35.html",
+      "relevance": "partial",
       "note": null
     }
   ]

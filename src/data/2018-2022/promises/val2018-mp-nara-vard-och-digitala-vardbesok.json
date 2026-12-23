@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["nära vård", "primärvård", "digitala vårdbesök", "vårdcentraler"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2021 fram ett förslag om en primärvårdsreform, där patienter ska kunna listas vid en vårdcentral och få en fast läkarkontakt. Riksdagen fattade beslut om förslaget i april 2022. Dokumenten gäller utbyggnaden av den nära vården, medan digitala vårdbesök inte tas upp i dem.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["januari-primarvardsreform"],
       "outcome": "weakened",
       "note": "Avtalet inför en primärvårdsreform, men nämner inte digitala vårdbesök."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90372",
+      "designation": "Prop. 2021/22:72",
+      "title": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "date": "2021-12-14",
+      "url": "https://data.riksdagen.se/dokument/H90372.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU22",
+      "designation": "Bet. 2021/22:SoU22",
+      "title": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "date": "2022-04-01",
+      "url": "https://data.riksdagen.se/dokument/H901SoU22.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

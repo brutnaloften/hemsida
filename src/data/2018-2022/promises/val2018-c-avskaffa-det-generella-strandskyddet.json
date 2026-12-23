@@ -17,10 +17,17 @@
   "committee": "MJU",
   "keywords": ["strandskydd", "landsbygd", "miljöbalken", "byggande"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i december 2020 fram förslag om ett mer differentierat strandskydd. Den föreslår att det generella strandskyddet tas bort vid de allra minsta sjöarna och vattendragen och att skyddet lyfts i landsbygdsområden, med skydd kvar där natur- och friluftsvärdena är höga. Dokumentet visar förslag, inget beslut, och gäller bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,16 @@
       "promises": ["januari-differentierat-strandskydd"],
       "outcome": "weakened",
       "note": "Avtalet differentierar strandskyddet och gör det enklare att bygga strandnära på landsbygden, men avskaffar inte det generella strandskyddet."
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B378",
+      "designation": "SOU 2020:78",
+      "title": "Tillgängliga stränder - ett mer differentierat strandskydd",
+      "date": "2020-12-14",
+      "url": "https://data.riksdagen.se/dokument/H8B378.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

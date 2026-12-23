@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["bankskatt", "storbanker", "finansiell verksamhet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om en ny riskskatt för stora kreditinstitut med skulder över 150 miljarder kronor, med en skattesats på 0,05 procent som höjs till 0,06 procent. I december 2021 biföll riksdagens finansutskott förslaget i ett betänkande, där det anges att beskattningen av systemviktiga institut bör öka. Dokumenten gäller höjd beskattning av storbanker.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["januari-omfattande-skattereform"],
       "outcome": "weakened",
       "note": "Skattereformen ska öka finanssektorns skatteandel, men avtalet säger inget om en höjd skatt för storbanker."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90326",
+      "designation": "Prop. 2021/22:26",
+      "title": "Riskskatt för kreditinstitut",
+      "date": "2021-10-28",
+      "url": "https://data.riksdagen.se/dokument/H90326.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SkU11",
+      "designation": "Bet. 2021/22:SkU11",
+      "title": "Riskskatt för kreditinstitut",
+      "date": "2021-12-13",
+      "url": "https://data.riksdagen.se/dokument/H901SkU11.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

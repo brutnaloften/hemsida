@@ -17,10 +17,17 @@
   "committee": "MJU",
   "keywords": ["Kemikalieinspektionen", "kemikaliekontroll", "giftfri vardag", "tillsyn"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om bättre tillsyn på miljöområdet, bland annat möjlighet till provköp av kemiska produkter under dold identitet. Riksdagen fattade beslut om detta i juni 2020. I december 2020 godkände riksdagen budgeten för allmän miljö- och naturvård, med satsningar på Kemikalieinspektionen. Dokumenten gäller kontroll och kemikaliearbetet i stort.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,36 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703137",
+      "designation": "Prop. 2019/20:137",
+      "title": "Förbättrad tillsyn på miljöområdet",
+      "date": "2020-03-24",
+      "url": "https://data.riksdagen.se/dokument/H703137.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701MJU19",
+      "designation": "Bet. 2019/20:MJU19",
+      "title": "En förbättrad tillsyn på miljöområdet och livsmedelspolitik",
+      "date": "2020-06-09",
+      "url": "https://data.riksdagen.se/dokument/H701MJU19.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801MJU1",
+      "designation": "Bet. 2020/21:MJU1",
+      "title": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "date": "2020-12-04",
+      "url": "https://data.riksdagen.se/dokument/H801MJU1.html",
+      "relevance": "partial",
       "note": null
     }
   ]
