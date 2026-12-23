@@ -117,7 +117,10 @@ describe('committed term records', () => {
 
   it.each(terms)('$dir: promise roles agree with the term record', ({ dir, term }) => {
     const problems: string[] = [];
-    for (const f of readdirSync(`${dataRoot}/${dir}/promises`).filter((f) => f.endsWith('.json'))) {
+    // A term is set up before its first promise is collected, so the directory may not exist.
+    const promisesDir = `${dataRoot}/${dir}/promises`;
+    const files = existsSync(promisesDir) ? readdirSync(promisesDir) : [];
+    for (const f of files.filter((f) => f.endsWith('.json'))) {
       const p = promiseSchema.parse(readJson(`${dataRoot}/${dir}/promises/${f}`));
       for (const [party, role] of Object.entries(p.roles)) {
         if (term.roles[party as keyof typeof term.roles] !== role) {

@@ -1,0 +1,35 @@
+{
+  "id": "2018-2022",
+  "roles": {
+    "S": "government",
+    "V": "opposition",
+    "C": "support",
+    "MP": "government",
+    "M": "opposition",
+    "KD": "opposition",
+    "L": "support",
+    "SD": "opposition"
+  },
+  "published": false,
+  "agreements": ["januariavtalet"],
+  "role_changes": [
+    {
+      "date": "2021-07-07",
+      "party": "L",
+      "role": "opposition",
+      "note": "Liberalerna röstade nej när Stefan Löfven åter utsågs till statsminister och meddelade att partiet går i opposition."
+    },
+    {
+      "date": "2021-07-07",
+      "party": "C",
+      "role": "opposition",
+      "note": "Centerpartiet lade ned sina röster när Stefan Löfven åter utsågs till statsminister, men meddelade att budgetsamarbetet med regeringen upphör och att partiet går i konstruktiv opposition (riksdagens protokoll 2020/21:152)."
+    },
+    {
+      "date": "2021-11-30",
+      "party": "MP",
+      "role": "opposition",
+      "note": "Miljöpartiet lämnade regeringen. Magdalena Anderssons regering, med enbart socialdemokratiska statsråd, tillträdde."
+    }
+  ]
+}
