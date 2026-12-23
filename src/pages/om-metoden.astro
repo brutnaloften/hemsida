@@ -338,5 +338,28 @@ const stages = [
         <a href={`mailto:${PUBLISHER.email}`} class="underline underline-offset-4 hover:text-foreground">{PUBLISHER.email}</a>
       </p>
     </section>
+    <section id="licens" class="space-y-3 scroll-mt-20">
+      <h2 class="text-xl font-semibold">Så får du använda materialet</h2>
+      <p>
+        Du får dela och bearbeta sajtens data, texter och grafik i icke-kommersiellt syfte enligt
+        licensen{" "}
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.sv" class="underline underline-offset-4 hover:text-foreground">CC BY-NC 4.0</a>.
+        Då ska du ange Brutna Löften som källa, länka till licensen och tala om ifall du har ändrat
+        något. Redaktioner får dessutom använda uppgifter och grafik i sin journalistik, även i
+        kommersiella medier, om Brutna Löften anges som källa.
+      </p>
+      <p>
+        Källkoden får du använda i icke-kommersiellt syfte enligt licensen{" "}
+        <a href={`${REPO_URL}/blob/main/LICENSE-CODE.md`} class="underline underline-offset-4 hover:text-foreground">PolyForm Noncommercial 1.0.0</a>.
+      </p>
+      <p>
+        Licenserna omfattar inte material som andra står bakom, till exempel citat ur partiernas
+        valmanifest, tal och avtal, dokument från riksdagen och regeringen, statistik från SCB,
+        Socialstyrelsen, Migrationsverket och andra myndigheter, budgetsiffror från Statskontoret och
+        typsnitt. För sådant material gäller andra villkor. Mer om vad som omfattas
+        står i{" "}
+        <a href={`${REPO_URL}/blob/main/LICENSE.md`} class="underline underline-offset-4 hover:text-foreground">licensfilen på GitHub</a>.
+      </p>
+    </section>
   </article>
 </Layout>
