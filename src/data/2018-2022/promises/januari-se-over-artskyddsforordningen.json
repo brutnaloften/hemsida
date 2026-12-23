@@ -20,10 +20,48 @@
   "committee": "MJU",
   "keywords": ["artskyddsförordningen", "artskydd", "hotade arter", "markägare"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i maj 2020 en utredare i uppdrag att se över artskyddsförordningen. Utredningen la i juni 2021 fram förslag, bland annat en ny ersättningsregel i miljöbalken och att reglerna om fridlysning flyttas dit. Riksdagen beslutade i maj 2022 att uppmana regeringen att genomföra utredningens ändringar. Det täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B158",
+      "designation": "Dir. 2020:58",
+      "title": "Översyn av artskyddsförordningen",
+      "date": "2020-05-20",
+      "url": "https://data.riksdagen.se/dokument/H8B158.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B351",
+      "designation": "SOU 2021:51",
+      "title": "Skydd av arter - vårt gemensamma ansvar - Del 1",
+      "date": "2021-06-10",
+      "url": "https://data.riksdagen.se/dokument/H9B351.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU24",
+      "designation": "Bet. 2021/22:MJU24",
+      "title": "Naturvård och biologisk mångfald",
+      "date": "2022-05-05",
+      "url": "https://data.riksdagen.se/dokument/H901MJU24.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

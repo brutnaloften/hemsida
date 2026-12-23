@@ -20,10 +20,48 @@
   "committee": "SoU",
   "keywords": ["huvudmannaskap", "personlig assistans", "statligt huvudmannaskap", "LSS"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 23 september 2021. Utredaren fick i uppdrag att utreda ett statligt huvudmannaskap för personlig assistans, med redovisning den 1 mars 2023. Riksdagen noterade i ett beslut i mars 2022 att utredningen tillsatts hösten 2021.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU10",
+      "designation": "Bet. 2020/21:SoU10",
+      "title": "Huvudmannaskap för personlig assistans",
+      "date": "2020-11-20",
+      "url": "https://data.riksdagen.se/dokument/H801SoU10.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H9B176",
+      "designation": "Dir. 2021:76",
+      "title": "Statligt huvudmannaskap för personlig assistans",
+      "date": "2021-09-23",
+      "url": "https://data.riksdagen.se/dokument/H9B176.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU12",
+      "designation": "Bet. 2021/22:SoU12",
+      "title": "Stöd till personer med funktionsnedsättning",
+      "date": "2022-03-07",
+      "url": "https://data.riksdagen.se/dokument/H901SoU12.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

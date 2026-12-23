@@ -25,10 +25,38 @@
     "migrationskommittén"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Migrationskommittén lämnade i september 2020 sitt slutbetänkande, som bland annat innehåller förslag om ändrade regler för uppehållstillstånd av humanitära skäl. Riksdagen beslutade i juni 2021 om ändrade regler i utlänningslagen, bland annat en omarbetad bestämmelse om uppehållstillstånd av humanitära skäl. Dokumenten täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B354",
+      "designation": "SOU 2020:54",
+      "title": "En långsiktigt hållbar migrationspolitik",
+      "date": "2020-09-16",
+      "url": "https://data.riksdagen.se/dokument/H8B354.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU28",
+      "designation": "Bet. 2020/21:SfU28",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-06-21",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

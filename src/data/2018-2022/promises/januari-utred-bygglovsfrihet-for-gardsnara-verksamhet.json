@@ -20,10 +20,38 @@
   "committee": "CU",
   "keywords": ["bygglov", "lantbruk", "ekonomibyggnader", "plan- och bygglagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Den statliga utredningen om bygglov lämnade i juni 2021 sitt betänkande, som tillsattes 2020 för att se över reglerna. Den föreslår bland annat att bygglov inte ska krävas för att inreda lokaler på upp till 50 kvadratmeter utanför detaljplanerat område, till exempel ett kafé i ett befintligt växthus, och för lantbruksbyggnader. Dokumenten täcker löftet helt eller delvis; de visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H9B347",
+      "designation": "SOU 2021:47",
+      "title": "Ett nytt regelverk för bygglov",
+      "date": "2021-06-14",
+      "url": "https://data.riksdagen.se/dokument/H9B347.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B347d2",
+      "designation": "SOU 2021:47",
+      "title": "Ett nytt regelverk för bygglov, del 2",
+      "date": "2021-06-14",
+      "url": "https://data.riksdagen.se/dokument/H9B347d2.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

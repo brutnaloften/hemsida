@@ -20,10 +20,48 @@
   "committee": "MJU",
   "keywords": ["producentansvar", "textilier", "återvinning", "återbruk"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning presenterade i december 2020 ett förslag om ett samlat producentansvar för textil, med insamlingssystem, mål för återbruk och återvinning och bevarad insamling via ideella organisationer. Regeringen lade i maj 2021 fram en proposition om producentansvar och straffansvar för nedskräpning, och riksdagen beslutade om den i september 2021. Dessa två täcker en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B372",
+      "designation": "SOU 2020:72",
+      "title": "Producentansvar för textil - en del av den cirkulära ekonomin",
+      "date": "2020-12-09",
+      "url": "https://data.riksdagen.se/dokument/H8B372.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803198",
+      "designation": "Prop. 2020/21:198",
+      "title": "Producentansvar och straffansvar för nedskräpning",
+      "date": "2021-05-25",
+      "url": "https://data.riksdagen.se/dokument/H803198.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU4",
+      "designation": "Bet. 2021/22:MJU4",
+      "title": "Producentansvar och straffansvar för nedskräpning",
+      "date": "2021-09-16",
+      "url": "https://data.riksdagen.se/dokument/H901MJU4.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

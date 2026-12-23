@@ -20,10 +20,48 @@
   "committee": "SoU",
   "keywords": ["kompetensförsörjning", "vårdpersonal", "Socialstyrelsen", "planering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i juni 2021 att Nationella vårdkompetensrådet ska samordna den långsiktiga kompetensförsörjningen och uppmanade regeringen att ta fram en nationell strategi. En statlig utredning i juni 2021 om äldreomsorgen rekommenderade en samordnande funktion. I april 2022 beslutade riksdagen att regeringen ska göra en nationell kartläggning. Dokumenten täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU17",
+      "designation": "Bet. 2020/21:SoU17",
+      "title": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "date": "2021-06-03",
+      "url": "https://data.riksdagen.se/dokument/H801SoU17.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B352",
+      "designation": "SOU 2021:52",
+      "title": "Vilja välja vård och omsorg - En hållbar kompetensförsörjning inom vård och omsorg om äldre",
+      "date": "2021-06-16",
+      "url": "https://data.riksdagen.se/dokument/H9B352.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU14",
+      "designation": "Bet. 2021/22:SoU14",
+      "title": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "date": "2022-04-11",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

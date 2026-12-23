@@ -20,10 +20,38 @@
   "committee": "MJU",
   "keywords": ["konsumtionsbaserade utsläpp", "Miljömålsberedningen", "klimatmål"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i december 2020 direktiv som gjorde Miljömålsberedningen till en fast beredning för att ta fram underlag om hur miljömålen kan nås. I februari 2022 beslutade regeringen tilläggsdirektiv som förlängde tiden till 31 mars 2022 och hänvisar till ett tidigare uppdrag om en strategi för minskad klimatpåverkan från konsumtion. Dokumenten täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B1141",
+      "designation": "Dir. 2020:141",
+      "title": "Direktiv till parlamentarisk beredning för underlag om hur miljömålen kan uppnås (Miljömålsberedningen)",
+      "date": "2020-12-22",
+      "url": "https://data.riksdagen.se/dokument/H8B1141.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HAB16",
+      "designation": "Dir. 2022:6",
+      "title": "Tilläggsdirektiv till Miljömålsberedningen (M 2010:04)",
+      "date": "2022-02-17",
+      "url": "https://data.riksdagen.se/dokument/HAB16.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

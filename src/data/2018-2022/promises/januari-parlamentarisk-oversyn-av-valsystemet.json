@@ -20,10 +20,58 @@
   "committee": "KU",
   "keywords": ["valsystemet", "vallagen", "valfusk", "parlamentarisk kommitté"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 26 mars 2020. Den fick i uppdrag att som en parlamentariskt sammansatt kommitté granska valsystemet och stärka dess skydd mot manipulation. En statlig utredning lämnade i januari 2021 ett betänkande om skydd för väljarna vid röstmottagningen, och i december 2021 ett om säkerhet och tillgänglighet vid val.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B130",
+      "designation": "Dir. 2020:30",
+      "title": "Stärkt skydd mot manipulationer av valsystemet",
+      "date": "2020-03-26",
+      "url": "https://data.riksdagen.se/dokument/H8B130.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "ZZB37",
+      "designation": "SOU 2021:7",
+      "title": "Förstärkt skydd för väljarna vid röstmottagningen",
+      "date": "2021-01-27",
+      "url": "https://data.riksdagen.se/dokument/ZZB37.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901KU6",
+      "designation": "Bet. 2021/22:KU6",
+      "title": "Förstärkt skydd för väljare vid röstmottagning",
+      "date": "2021-12-09",
+      "url": "https://data.riksdagen.se/dokument/H901KU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B396",
+      "designation": "SOU 2021:96",
+      "title": "Säkerhet och tillgänglighet vid val",
+      "date": "2021-12-15",
+      "url": "https://data.riksdagen.se/dokument/H9B396.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

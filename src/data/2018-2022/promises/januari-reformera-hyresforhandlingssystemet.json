@@ -20,10 +20,38 @@
   "committee": "CU",
   "keywords": ["hyresförhandling", "skiljedom", "hyresrätt", "förhandlingslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen presenterade i juli 2021 ett förslag om ett oberoende tvistlösningsförfarande för de årliga hyresförhandlingarna, där en särskild skiljeman utses av hyresnämnden. Förslaget innehöll även tidsgränser med skadestånd. I juli 2022 lade regeringen fram en proposition med samma innehåll. Dokumenten täcker hela löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "H9B423",
+      "designation": "Ds 2021:23",
+      "title": "Ett oberoende tvistlösningsförfarande för kollektiva hyrestvister",
+      "date": "2021-07-20",
+      "url": "https://data.riksdagen.se/dokument/H9B423.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903277",
+      "designation": "Prop. 2021/22:277",
+      "title": "Ett oberoende tvistlösningsförfarande för kollektiva hyrestvister",
+      "date": "2022-07-12",
+      "url": "https://data.riksdagen.se/dokument/H903277.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

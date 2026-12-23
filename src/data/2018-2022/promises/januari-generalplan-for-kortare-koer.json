@@ -20,10 +20,48 @@
   "committee": "SoU",
   "keywords": ["vårdköer", "landstingen", "SKL", "överenskommelse"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2019 om budgeten för hälso- och sjukvård, med 2,9 miljarder kronor till kömiljarden. I augusti 2020 beslutade regeringen om direktiv som tillsammans med regionernas handlingsplaner utgör generalplanen för kortare köer, och som omfattar utvecklingen av kömiljarden. I november 2021 utökades utredningen med förslag om vårdgaranti och patientens val av utförare.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701SoU1",
+      "designation": "Bet. 2019/20:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2019-12-13",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B181",
+      "designation": "Dir. 2020:81",
+      "title": "Ökad tillgänglighet i hälso- och sjukvården",
+      "date": "2020-08-13",
+      "url": "https://data.riksdagen.se/dokument/H8B181.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H9B1107",
+      "designation": "Dir. 2021:107",
+      "title": "Tilläggsdirektiv till Delegationen för ökad tillgänglighet i hälso- och sjukvården (S 2020:12)",
+      "date": "2021-11-03",
+      "url": "https://data.riksdagen.se/dokument/H9B1107.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

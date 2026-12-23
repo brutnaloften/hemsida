@@ -20,10 +20,38 @@
   "committee": "MJU",
   "keywords": ["Naturvårdsverket", "handlingsplan", "utsläppsminskningar", "ekonomiska styrmedel"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2019 fram sin första klimatpolitiska handlingsplan, som bygger på Naturvårdsverkets underlag från mars 2019 och på avtalet med Centerpartiet och Liberalerna. Riksdagen avslog i juni 2020 motioner om klimatpolitik i ett betänkande om samma handlingsplan. Dokumenten täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H70365",
+      "designation": "Prop. 2019/20:65",
+      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "date": "2019-12-18",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701MJU16",
+      "designation": "Bet. 2019/20:MJU16",
+      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "date": "2020-06-03",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -20,10 +20,68 @@
   "committee": "UbU",
   "keywords": ["studiemedel", "omställning", "åldersgräns", "CSN"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om högre åldersgränser i studiemedelssystemet, bland annat från 56 till 60 år. Riksdagen beslutade om detta i maj 2021. Regeringen föreslog i mars 2022 ett omställningsstudiestöd för vuxna, och riksdagen biföll det i juni 2022. Dokumenten täcker löftet genom ett nytt stöd vid sidan av vanliga studiemedel.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801UbU2",
+      "designation": "Bet. 2020/21:UbU2",
+      "title": "Utgiftsområde 15 Studiestöd",
+      "date": "2020-12-10",
+      "url": "https://data.riksdagen.se/dokument/H801UbU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803122",
+      "designation": "Prop. 2020/21:122",
+      "title": "Bättre studiestöd högre upp i åldrarna",
+      "date": "2021-03-17",
+      "url": "https://data.riksdagen.se/dokument/H803122.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801UbU17",
+      "designation": "Bet. 2020/21:UbU17",
+      "title": "Bättre studiestöd högre upp i åldrarna",
+      "date": "2021-05-21",
+      "url": "https://data.riksdagen.se/dokument/H801UbU17.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903176",
+      "designation": "Prop. 2021/22:176",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU12",
+      "designation": "Bet. 2021/22:AU12",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-06-07",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

@@ -20,10 +20,38 @@
   "committee": "SfU",
   "keywords": ["eget boende", "EBO", "asylsökande", "dagersättning", "socioekonomiska utmaningar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i september 2019 fram ett förslag om att asylsökande som ordnar eget boende i områden med socioekonomiska utmaningar ska förlora dagersättningen. Riksdagen biföll förslaget i november 2019, och kommuner kan anmäla vilka områden begränsningen gäller. Dokumenten täcker hela löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H70310",
+      "designation": "Prop. 2019/20:10",
+      "title": "Ett socialt hållbart eget boende för asylsökande",
+      "date": "2019-09-24",
+      "url": "https://data.riksdagen.se/dokument/H70310.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU11",
+      "designation": "Bet. 2019/20:SfU11",
+      "title": "Ett socialt hållbart eget boende för asylsökande",
+      "date": "2019-11-27",
+      "url": "https://data.riksdagen.se/dokument/H701SfU11.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

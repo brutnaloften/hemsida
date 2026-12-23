@@ -20,10 +20,38 @@
   "committee": "UbU",
   "keywords": ["mobilförbud", "mobiltelefoner", "klassrum", "skollagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att mobiler på lektionerna bara får användas när läraren bestämt det. Förslaget gav också utökade möjligheter att ta mobiler i förvar. Riksdagen biföll förslaget i juni 2022. Beslutet innebär en ny regel i skollagen där rektor eller lärare kan tillåta undantag. Dokumenten täcker hela löftet. Förslaget angav 1 augusti 2022 som ikraftträdande, senare än avtalets 2021.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903160",
+      "designation": "Prop. 2021/22:160",
+      "title": "Skolans arbete med trygghet och studiero",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903160.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU28",
+      "designation": "Bet. 2021/22:UbU28",
+      "title": "Skolans arbete med trygghet och studiero",
+      "date": "2022-06-02",
+      "url": "https://data.riksdagen.se/dokument/H901UbU28.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

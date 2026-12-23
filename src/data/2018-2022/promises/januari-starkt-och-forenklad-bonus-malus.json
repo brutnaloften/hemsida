@@ -20,10 +20,58 @@
   "committee": "SkU",
   "keywords": ["bonus-malus", "klimatbonus", "fordonsskatt", "personbilar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2020 fram ett förslag om att förstärka och förenkla bonus-malus-systemet genom höjd fordonsskatt på nya bensin- och dieselbilar, och riksdagen biföll det i februari 2021. Regeringen föreslog i februari 2022 ett skärpt system med lägre koldioxidgränser för den högre malusen, och riksdagen fattade beslut om detta i april 2022. Dokumenten täcker delar av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H80368",
+      "designation": "Prop. 2020/21:68",
+      "title": "Förstärkt och förenklad miljöstyrning i bonus-malus-systemet",
+      "date": "2020-12-17",
+      "url": "https://data.riksdagen.se/dokument/H80368.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU16",
+      "designation": "Bet. 2020/21:SkU16",
+      "title": "Förstärkt och förenklad miljöstyrning i bonus–malus-systemet",
+      "date": "2021-02-11",
+      "url": "https://data.riksdagen.se/dokument/H801SkU16.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90391",
+      "designation": "Prop. 2021/22:91",
+      "title": "Skärpt miljöstyrning i bonus-malus-systemet",
+      "date": "2022-02-01",
+      "url": "https://data.riksdagen.se/dokument/H90391.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SkU20",
+      "designation": "Bet. 2021/22:SkU20",
+      "title": "Skärpt miljöstyrning i bonus malus-systemet",
+      "date": "2022-04-07",
+      "url": "https://data.riksdagen.se/dokument/H901SkU20.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

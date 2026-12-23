@@ -20,10 +20,48 @@
   "committee": "MJU",
   "keywords": ["skogsprogram", "skogsnäring", "skogsvårdslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2019 om pengar till det fortsatta arbetet med det nationella skogsprogrammet, 26 miljoner kronor för 2020 och 22 miljoner per år för 2021–2022. I november 2021 föreslog regeringen att programmets strategi ska gälla till 2030 och utvecklas för en växande skogsnäring och ett hållbart skogsbruk. Riksdagen biföll i mars 2022 en skogspolitik med produktion och miljö som jämbördiga mål. Dokumenten täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701MJU2",
+      "designation": "Bet. 2019/20:MJU2",
+      "title": "Utgiftsområde 23 Areella näringar, landsbygd och livsmedel",
+      "date": "2019-12-05",
+      "url": "https://data.riksdagen.se/dokument/H701MJU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90358",
+      "designation": "Prop. 2021/22:58",
+      "title": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "date": "2021-11-10",
+      "url": "https://data.riksdagen.se/dokument/H90358.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU18",
+      "designation": "Bet. 2021/22:MJU18",
+      "title": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H901MJU18.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -20,10 +20,38 @@
   "committee": "FiU",
   "keywords": ["servicekontor", "statlig service", "landsbygd"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i februari 2019 fram ett förslag om en lag om gemensam offentlig service, så att Statens servicecenter kan driva lokala statliga servicekontor i en samlad organisation. Riksdagen biföll förslaget i april 2019. Lagen ger en gemensam struktur för servicekontoren i hela landet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H60347",
+      "designation": "Prop. 2018/19:47",
+      "title": "Samlad struktur för tillhandahållande av lokal statlig service",
+      "date": "2019-02-26",
+      "url": "https://data.riksdagen.se/dokument/H60347.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601KU35",
+      "designation": "Bet. 2018/19:KU35",
+      "title": "Samlad struktur för tillhandahållande av lokal statlig service",
+      "date": "2019-04-12",
+      "url": "https://data.riksdagen.se/dokument/H601KU35.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

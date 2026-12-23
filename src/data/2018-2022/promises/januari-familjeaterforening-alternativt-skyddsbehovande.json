@@ -20,10 +20,58 @@
   "committee": "SfU",
   "keywords": ["familjeåterförening", "alternativt skyddsbehövande", "tillfälliga lagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i maj 2019 att den tillfälliga lagen förlängs och att alternativt skyddsbehövande får familjeåterförening som flyktingar. Riksdagen beslutade det i juni 2019, med villkor om goda utsikter till permanent tillstånd. Ett regeringsförslag i april 2021 om ändrade regler i utlänningslagen täcker en del av löftet. Riksdagens beslut i juni 2021 motverkar löftet: det avslog att undanta alternativt skyddsbehövande från försörjningskravet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H603128",
+      "designation": "Prop. 2018/19:128",
+      "title": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "date": "2019-05-09",
+      "url": "https://data.riksdagen.se/dokument/H603128.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SfU26",
+      "designation": "Bet. 2018/19:SfU26",
+      "title": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "date": "2019-06-13",
+      "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803191",
+      "designation": "Prop. 2020/21:191",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-04-29",
+      "url": "https://data.riksdagen.se/dokument/H803191.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU28",
+      "designation": "Bet. 2020/21:SfU28",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-06-21",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

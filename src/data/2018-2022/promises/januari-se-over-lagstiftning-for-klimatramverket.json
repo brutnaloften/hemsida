@@ -20,10 +20,58 @@
   "committee": "MJU",
   "keywords": ["klimatpolitiska ramverket", "klimatlagen", "översyn av lagstiftning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2019 fram en klimatpolitisk handlingsplan där en översyn av relevant lagstiftning ingår i inriktningen. Klimaträttsutredningen, som tillsattes 2019 för att se över lagstiftningen, fick tilläggsdirektiv i augusti 2020 med ny tidsfrist för delrapporten och i juni 2021 med en ny uppgift om att väga klimatnytta mot hälso- och miljöpåverkan. Dokumenten visar att utredningsarbetet pågår.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H70365",
+      "designation": "Prop. 2019/20:65",
+      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "date": "2019-12-18",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701MJU16",
+      "designation": "Bet. 2019/20:MJU16",
+      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "date": "2020-06-03",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B187",
+      "designation": "Dir. 2020:87",
+      "title": "Tilläggsdirektiv till Klimaträttsutredningen om (M 2019:05)",
+      "date": "2020-08-27",
+      "url": "https://data.riksdagen.se/dokument/H8B187.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H9B150",
+      "designation": "Dir. 2021:50",
+      "title": "Tilläggsdirektiv till Klimaträttsutredningen (M 2019:05)",
+      "date": "2021-06-23",
+      "url": "https://data.riksdagen.se/dokument/H9B150.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

@@ -20,10 +20,38 @@
   "committee": "AU",
   "keywords": ["Arbetsförmedlingen", "LOV", "fristående aktörer", "matchning", "reformering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2022 fram ett förslag med lagändringar om informationsutbyte med utförare, sekretess och ett förtydligat tillämpningsområde för LOV. Riksdagen beslutade i juni 2022 om förslaget. Dokumenten täcker bara en del av löftet om att reformera Arbetsförmedlingen.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903216",
+      "designation": "Prop. 2021/22:216",
+      "title": "Förbättrade förutsättningar för den arbetsmarknadspolitiska verksamheten",
+      "date": "2022-04-12",
+      "url": "https://data.riksdagen.se/dokument/H903216.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU15",
+      "designation": "Bet. 2021/22:AU15",
+      "title": "Förbättrade förutsättningar för den arbetsmarknadspolitiska verksamheten",
+      "date": "2022-06-14",
+      "url": "https://data.riksdagen.se/dokument/H901AU15.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

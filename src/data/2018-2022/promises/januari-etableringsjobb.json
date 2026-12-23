@@ -25,10 +25,38 @@
     "subventionerade anställningar"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om lagändringar som skapar förutsättningar för etableringsjobb, en ny subventionerad anställningsform för nyanlända och långtidsarbetslösa som arbetsmarknadens parter tagit fram. Riksdagen biföll förslaget i maj 2020. Beslutet ger den rättsliga grunden för etableringsjobben.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H703117",
+      "designation": "Prop. 2019/20:117",
+      "title": "Förutsättningar för etableringsjobb och vissa frågor om kontroll inom den arbetsmarknadspolitiska verksamheten",
+      "date": "2020-03-17",
+      "url": "https://data.riksdagen.se/dokument/H703117.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701AU12",
+      "designation": "Bet. 2019/20:AU12",
+      "title": "Förutsättningar för etableringsjobb och vissa frågor om kontroll inom den arbetsmarknadspolitiska verksamheten",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H701AU12.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

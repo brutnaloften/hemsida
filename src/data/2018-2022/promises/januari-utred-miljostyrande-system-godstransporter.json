@@ -20,10 +20,28 @@
   "committee": "SkU",
   "keywords": ["vägslitageskatt", "kilometerskatt", "miljöstyrning", "godstransporter"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte den 16 april 2020 genom ett kommittédirektiv en särskild utredare. Utredaren fick i uppdrag att analysera ett nytt miljöstyrande system för godstransporter på väg som alternativ till eurovinjettavgiften.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B138",
+      "designation": "Dir. 2020:38",
+      "title": "Nytt miljöstyrande system för godstransporter på väg",
+      "date": "2020-04-16",
+      "url": "https://data.riksdagen.se/dokument/H8B138.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

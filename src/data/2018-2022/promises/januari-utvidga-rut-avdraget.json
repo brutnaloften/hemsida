@@ -20,10 +20,48 @@
   "committee": "SkU",
   "keywords": ["RUT-avdrag", "tvätt", "flyttjänster", "trygghetstjänster"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i juni 2019 att en utredning skulle föreslå RUT-avdrag för tvätt utanför hemmet, flytt- och transporttjänster samt trygghetstjänster. I januari 2020 föreslog utredningen RUT för tvätt, flytt och transport samt enkel tillsyn av hemmet från 1 januari 2021. I september 2020 kom en utredning om särskilt RUT-avdrag för äldre, som täcker en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B126",
+      "designation": "Dir. 2019:26",
+      "title": "Utvidgningar av rutavdraget",
+      "date": "2019-06-05",
+      "url": "https://data.riksdagen.se/dokument/H7B126.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B35",
+      "designation": "SOU 2020:5",
+      "title": "Fler ruttjänster och höjt tak för rutavdraget",
+      "date": "2020-01-31",
+      "url": "https://data.riksdagen.se/dokument/H8B35.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B352",
+      "designation": "SOU 2020:52",
+      "title": "Rutavdrag för äldre",
+      "date": "2020-09-16",
+      "url": "https://data.riksdagen.se/dokument/H8B352.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

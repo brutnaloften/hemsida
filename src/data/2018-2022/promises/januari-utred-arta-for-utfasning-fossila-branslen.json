@@ -20,10 +20,58 @@
   "committee": "MJU",
   "keywords": ["utfasning av fossila bränslen", "fossilfritt", "drivmedel"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 19 december 2019. Utredningen fick i uppdrag att föreslå ett årtal för utfasning av fossila drivmedel och att analysera ett förbud mot försäljning av nya bensin- och dieseldrivna bilar. En statlig utredning lämnade i juni 2021 ett betänkande som föreslog 2040 som år för utfasningen.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H70365",
+      "designation": "Prop. 2019/20:65",
+      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "date": "2019-12-18",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B1106",
+      "designation": "Dir. 2019:106",
+      "title": "Utfasning av fossila drivmedel och förbud mot försäljning av nya bensin- och dieseldrivna bilar",
+      "date": "2019-12-19",
+      "url": "https://data.riksdagen.se/dokument/H7B1106.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701MJU16",
+      "designation": "Bet. 2019/20:MJU16",
+      "title": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "date": "2020-06-03",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B348",
+      "designation": "SOU 2021:48",
+      "title": "I en värld som ställer om - Sverige utan fossila drivmedel 2040",
+      "date": "2021-06-01",
+      "url": "https://data.riksdagen.se/dokument/H9B348.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

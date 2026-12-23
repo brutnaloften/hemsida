@@ -20,10 +20,38 @@
   "committee": "UbU",
   "keywords": ["särskilt stöd", "mindre undervisningsgrupp", "inkludering", "Skolverket"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att ändra skollagen så att resursskolor för elever med behov av särskilt stöd regleras och så att tilläggsbelopp för särskilt stöd förbättras. Riksdagen beslutade i maj 2022 i frågan. Dokumenten täcker bara en del av löftet om att göra det lättare att få särskilt stöd i en mindre undervisningsgrupp.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903156",
+      "designation": "Prop. 2021/22:156",
+      "title": "Resursskolor och tilläggsbelopp för särskilt stöd",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903156.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU31",
+      "designation": "Bet. 2021/22:UbU31",
+      "title": "Resursskolor och tilläggsbelopp för särskilt stöd",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901UbU31.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

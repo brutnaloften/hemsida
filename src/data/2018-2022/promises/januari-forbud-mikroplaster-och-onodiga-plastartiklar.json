@@ -20,10 +20,38 @@
   "committee": "MJU",
   "keywords": ["mikroplaster", "plastförbud", "engångsplast"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i maj 2021 fram ett förslag om producentansvar och straffansvar för nedskräpning, som genomför EU:s direktiv om engångsplast. Riksdagen beslutade om förslaget i september 2021. Dokumenten täcker bara en del av löftet om förbud mot mikroplaster och onödiga plastartiklar.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H803198",
+      "designation": "Prop. 2020/21:198",
+      "title": "Producentansvar och straffansvar för nedskräpning",
+      "date": "2021-05-25",
+      "url": "https://data.riksdagen.se/dokument/H803198.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU4",
+      "designation": "Bet. 2021/22:MJU4",
+      "title": "Producentansvar och straffansvar för nedskräpning",
+      "date": "2021-09-16",
+      "url": "https://data.riksdagen.se/dokument/H901MJU4.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

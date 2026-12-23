@@ -20,10 +20,48 @@
   "committee": "UbU",
   "keywords": ["Skolinspektionen", "stänga skolor", "skollagen", "tillsyn"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2021 fram ett förslag om att Skolinspektionen ska kunna stänga skolor med allvarliga brister, både kommunala och fristående. Riksdagen beslutade i januari 2022 om ändringar i skollagen med den inriktningen. I juni 2022 beslutade riksdagen även att godkännanden kan återkallas för fristående skolor med konfessionell inriktning, vilket täcker en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H90345",
+      "designation": "Prop. 2021/22:45",
+      "title": "Ökade möjligheter att stänga skolor med allvarliga brister",
+      "date": "2021-11-02",
+      "url": "https://data.riksdagen.se/dokument/H90345.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU10",
+      "designation": "Bet. 2021/22:UbU10",
+      "title": "Utökade möjligheter att stänga skolor med allvarliga brister",
+      "date": "2022-01-25",
+      "url": "https://data.riksdagen.se/dokument/H901UbU10.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU29",
+      "designation": "Bet. 2021/22:UbU29",
+      "title": "Tydligare krav på fristående förskolor, skolor och fritidshem med konfessionell inriktning",
+      "date": "2022-06-08",
+      "url": "https://data.riksdagen.se/dokument/H901UbU29.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

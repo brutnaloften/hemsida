@@ -660,6 +660,9 @@ export function applyLinks(
     for (const betId of deciding) {
       const bet = docs.get(betId);
       if (!bet || bet.doktyp !== 'bet' || byDoc.has(bet.dok_id) || rejected.has(betId)) continue;
+      // A deciding betänkande judged to work against the promise (the Riksdag rejected the bill, or
+      // the part of it the promise is about) stays `contradicts`; it is not support by inheritance.
+      if (against.has(betId)) continue;
       if (notYetDecidedBet(bet)) continue;
       byDoc.set(bet.dok_id, {
         pair: { ...pair, document_id: betId, stage: 'definitive' },

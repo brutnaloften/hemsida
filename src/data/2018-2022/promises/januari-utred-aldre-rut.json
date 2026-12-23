@@ -20,10 +20,38 @@
   "committee": "SkU",
   "keywords": ["äldre-RUT", "RUT-avdrag", "äldre", "hushållsnära tjänster"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i januari 2020 fram ett delbetänkande om fler rut-tjänster och ett högre tak för rutavdraget. Det täcker en del av löftet, eftersom frågan om äldre skulle behandlas i slutbetänkandet. I september 2020 kom utredningen \"Rutavdrag för äldre\", som undersökte ett särskilt rutavdrag för äldre och bedömde att det vore olämpligt. Dokumenten visar utredning och förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B35",
+      "designation": "SOU 2020:5",
+      "title": "Fler ruttjänster och höjt tak för rutavdraget",
+      "date": "2020-01-31",
+      "url": "https://data.riksdagen.se/dokument/H8B35.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B352",
+      "designation": "SOU 2020:52",
+      "title": "Rutavdrag för äldre",
+      "date": "2020-09-16",
+      "url": "https://data.riksdagen.se/dokument/H8B352.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

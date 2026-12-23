@@ -20,10 +20,38 @@
   "committee": "SfU",
   "keywords": ["försörjningskrav", "familjeåterförening", "alternativt skyddsbehövande", "respit"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i maj 2019 fram en proposition om att förlänga lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd, som hör till samma överenskommelse om familjeåterförening. Riksdagen beslutade om förlängningen i juni 2019. Dokumenten täcker bara en del av löftet och beskriver den omgivande reformen.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H603128",
+      "designation": "Prop. 2018/19:128",
+      "title": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "date": "2019-05-09",
+      "url": "https://data.riksdagen.se/dokument/H603128.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SfU26",
+      "designation": "Bet. 2018/19:SfU26",
+      "title": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "date": "2019-06-13",
+      "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

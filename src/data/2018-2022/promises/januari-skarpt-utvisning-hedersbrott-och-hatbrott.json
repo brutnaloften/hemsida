@@ -20,10 +20,48 @@
   "committee": "JuU",
   "keywords": ["utvisning på grund av brott", "hedersbrott", "hatbrott"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i april 2020 en utredning i uppdrag att skärpa reglerna för utvisning vid hedersbrott och hatbrott och att föreslå att utvisning alltid prövas. I april 2022 lade regeringen fram ett förslag om skärpta utvisningsregler vid brott i allmänhet, och riksdagen beslutade om dem i juni 2022. De två sistnämnda dokumenten täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B144",
+      "designation": "Dir. 2020:44",
+      "title": "Skärpta regler för utvisning på grund av brott",
+      "date": "2020-04-30",
+      "url": "https://data.riksdagen.se/dokument/H8B144.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903224",
+      "designation": "Prop. 2021/22:224",
+      "title": "Utvisning på grund av brott – ett skärpt regelverk",
+      "date": "2022-04-07",
+      "url": "https://data.riksdagen.se/dokument/H903224.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU28",
+      "designation": "Bet. 2021/22:SfU28",
+      "title": "Utvisning på grund av brott – ett skärpt regelverk",
+      "date": "2022-06-08",
+      "url": "https://data.riksdagen.se/dokument/H901SfU28.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

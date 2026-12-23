@@ -20,10 +20,28 @@
   "committee": "TU",
   "keywords": ["punktlighet", "järnvägsunderhåll", "tågoperatörer", "Trafikverket"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning om järnvägsunderhåll lämnades den 31 mars 2020. Den föreslår bättre produktionsplanering, förebyggande underhåll, en maskinpool hos Trafikverket för vinterberedskap och krishantering samt en gemensam satsning för störningsfri trafik. Utredningen täcker bara en del av löftet, den som gäller underhåll och beredskap. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B318",
+      "designation": "SOU 2020:18",
+      "title": "Framtidens järnvägsunderhåll",
+      "date": "2020-03-31",
+      "url": "https://data.riksdagen.se/dokument/H8B318.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

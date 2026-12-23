@@ -20,10 +20,38 @@
   "committee": "UbU",
   "keywords": ["förstatligande", "statligt huvudmannaskap", "skolan"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 22 december 2020. Utredningen fick i uppdrag att ta fram ett beslutsunderlag som kan skapa förutsättningar för statligt huvudmannaskap för skolan. I ett tilläggsdirektiv den 10 mars 2022 behölls uppdraget. Det utvidgades samtidigt till andra former av statligt ansvar och till komvux.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B1140",
+      "designation": "Dir. 2020:140",
+      "title": "Förutsättningar för ett statligt huvudmannaskap för skolan",
+      "date": "2020-12-22",
+      "url": "https://data.riksdagen.se/dokument/H8B1140.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HAB111",
+      "designation": "Dir. 2022:11",
+      "title": "Tilläggsdirektiv till Utredningen om ett statligt huvudmannaskap för skolan (U 2020:07)",
+      "date": "2022-03-10",
+      "url": "https://data.riksdagen.se/dokument/HAB111.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

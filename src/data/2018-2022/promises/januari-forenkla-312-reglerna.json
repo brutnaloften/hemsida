@@ -20,10 +20,28 @@
   "committee": "SkU",
   "keywords": ["3:12-reglerna", "fåmansföretag", "utdelning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i maj 2022 en utredning i uppdrag att analysera och föreslå förenklade 3:12-regler för fåmansföretag, inklusive lagförslag. Kommittédirektivet täcker hela löftet, men dokumenten visar bara utredningsuppdraget och inget beslut om nya regler. Det kom efter avtalets tidplan.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HAB144",
+      "designation": "Dir. 2022:44",
+      "title": "Förenklade regler för utdelning och kapitalvinst på andelar i fåmansföretag",
+      "date": "2022-05-25",
+      "url": "https://data.riksdagen.se/dokument/HAB144.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

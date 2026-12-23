@@ -20,10 +20,38 @@
   "committee": "SkU",
   "keywords": ["reseavdrag", "avståndsbaserat", "arbetsresor"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2022 fram ett förslag om en skattelättnad för arbetsresor som baseras på avstånd (50 öre per km) och gäller oavsett färdmedel, i stället för det kostnadsbaserade reseavdraget. Riksdagen biföll förslaget i juni 2022 och bad samtidigt regeringen att höja avståndsgränsen och ersättningen per kilometer. Dokumenten täcker hela löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903228",
+      "designation": "Prop. 2021/22:228",
+      "title": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H903228.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SkU29",
+      "designation": "Bet. 2021/22:SkU29",
+      "title": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk",
+      "date": "2022-06-02",
+      "url": "https://data.riksdagen.se/dokument/H901SkU29.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

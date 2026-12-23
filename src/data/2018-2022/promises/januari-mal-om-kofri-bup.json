@@ -20,10 +20,38 @@
   "committee": "SoU",
   "keywords": ["barn- och ungdomspsykiatri", "BUP", "köer"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i augusti 2020 en utredare i uppdrag att bedöma om målet om 30+30 dagar i barn- och ungdomspsykiatrin ska finnas kvar och regleras i en vårdgaranti, med lagförslag. I maj 2021 lämnade en statlig utredning förslag om bland annat sex steg för bättre vård åt barn med psykisk ohälsa. Dokumenten visar förberedelser och förslag, inget beslut, och täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B181",
+      "designation": "Dir. 2020:81",
+      "title": "Ökad tillgänglighet i hälso- och sjukvården",
+      "date": "2020-08-13",
+      "url": "https://data.riksdagen.se/dokument/H8B181.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B334",
+      "designation": "SOU 2021:34",
+      "title": "Börja med barnen! Sammanhållen god och nära vård för barn och unga",
+      "date": "2021-05-04",
+      "url": "https://data.riksdagen.se/dokument/H9B334.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

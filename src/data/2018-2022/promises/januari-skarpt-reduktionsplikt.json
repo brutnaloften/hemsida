@@ -20,10 +20,48 @@
   "committee": "MJU",
   "keywords": ["reduktionsplikt", "biodrivmedel", "kontrollstation", "inrikes transporter"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2021 fram ett förslag om högre nivåer för reduktionsplikten för bensin och diesel fram till 2030. Riksdagen biföll förslaget i juni 2021, och dokumenten täcker hela löftet. Ett beslut i juni 2022 motverkar löftet genom att pausa den planerade höjningen av reduktionsplikten för 2023.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H803180",
+      "designation": "Prop. 2020/21:180",
+      "title": "Reduktionsplikt för bensin och diesel – kontrollstation 2019",
+      "date": "2021-04-20",
+      "url": "https://data.riksdagen.se/dokument/H803180.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801MJU23",
+      "designation": "Bet. 2020/21:MJU23",
+      "title": "Reduktionsplikt för bensin och diesel – kontrollstation 2019",
+      "date": "2021-06-11",
+      "url": "https://data.riksdagen.se/dokument/H801MJU23.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU31",
+      "designation": "Bet. 2021/22:MJU31",
+      "title": "Pausad höjning av reduktionsplikten för bensin och diesel 2023",
+      "date": "2022-06-20",
+      "url": "https://data.riksdagen.se/dokument/H901MJU31.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

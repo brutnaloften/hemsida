@@ -20,10 +20,28 @@
   "committee": "TU",
   "keywords": ["stadsmiljöavtal", "kollektivtrafik", "hållbara städer"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning (Klimaträttsutredningen) lämnade i maj 2022 ett betänkande om klimaträtt. Där finns ett avsnitt om utvecklade stadsmiljöavtal, som beskrivs som en viktig del av ett transporteffektivt samhälle. Dokumentet täcker bara en del av löftet, eftersom stadsmiljöavtalen är en liten del av en bred rapport.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HAB321",
+      "designation": "SOU 2022:21",
+      "title": "Rätt för klimatet",
+      "date": "2022-05-18",
+      "url": "https://data.riksdagen.se/dokument/HAB321.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

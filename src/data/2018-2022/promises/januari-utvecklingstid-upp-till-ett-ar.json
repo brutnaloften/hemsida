@@ -20,10 +20,38 @@
   "committee": "AU",
   "keywords": ["utvecklingstid", "kompetensutveckling", "friår"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En departementspromemoria från november 2019 lade fram ändringar i arbetslöshetsförsäkringen som en del av att införa utvecklingstid på upp till ett år. Den täcker bara en del av löftet. Ett betänkande från finansutskottet i februari 2020 motverkar löftet genom att föreslå att införandet av utvecklingstid stoppas och att anslagen till Arbetsförmedlingen minskas för 2020.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "H7B424",
+      "designation": "Ds 2019:24",
+      "title": "Ändringar i arbetslöshetsförsäkringen vid införandet av utvecklingstid",
+      "date": "2019-11-11",
+      "url": "https://data.riksdagen.se/dokument/H7B424.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701FiU49",
+      "designation": "Bet. 2019/20:FiU49",
+      "title": "Ändringar i statens budget för 2020 - Stöd till kommunsektorn för att stärka välfärden",
+      "date": "2020-02-13",
+      "url": "https://data.riksdagen.se/dokument/H701FiU49.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

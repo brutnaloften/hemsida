@@ -20,10 +20,38 @@
   "committee": "UbU",
   "keywords": ["elevhälsa", "skolkurator", "skolsköterska", "skollagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att ändra skollagen för att stärka elevhälsan, bland annat med krav på tillgång till specialpedagog eller speciallärare. Riksdagen biföll förslaget i juni 2022. Dokumenten täcker bara en del av löftet om en lag som anger en acceptabel lägstanivå för tillgång till elevhälsa.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903162",
+      "designation": "Prop. 2021/22:162",
+      "title": "Elevhälsa och stärkt utbildning för elever med intellektuell funktionsnedsättning",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903162.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU27",
+      "designation": "Bet. 2021/22:UbU27",
+      "title": "Elevhälsa och stärkt utbildning för elever med intellektuell funktionsnedsättning",
+      "date": "2022-06-15",
+      "url": "https://data.riksdagen.se/dokument/H901UbU27.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

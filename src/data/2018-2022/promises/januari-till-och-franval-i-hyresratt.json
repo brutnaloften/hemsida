@@ -20,10 +20,38 @@
   "committee": "CU",
   "keywords": ["tillval", "frånval", "hyresrätt", "hyreslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2019 fram ett förslag om att hyresvärd och hyresgäst ska få stor frihet att komma överens om ersättning för tillval och frånval i bostaden. Riksdagen biföll förslaget i juni 2019 och ändringar i jordabalken och närliggande lagar godkändes. Dokumenten täcker hela löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H603108",
+      "designation": "Prop. 2018/19:108",
+      "title": "Fler tillval för hyresgäster",
+      "date": "2019-04-09",
+      "url": "https://data.riksdagen.se/dokument/H603108.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601CU18",
+      "designation": "Bet. 2018/19:CU18",
+      "title": "Fler tillval för hyresgäster",
+      "date": "2019-06-07",
+      "url": "https://data.riksdagen.se/dokument/H601CU18.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

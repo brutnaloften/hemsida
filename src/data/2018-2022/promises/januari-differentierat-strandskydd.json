@@ -30,5 +30,36 @@
     "date": "2026-12-23",
     "history": []
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B378",
+      "designation": "SOU 2020:78",
+      "title": "Tillgängliga stränder - ett mer differentierat strandskydd",
+      "date": "2020-12-14",
+      "url": "https://data.riksdagen.se/dokument/H8B378.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903168",
+      "designation": "Prop. 2021/22:168",
+      "title": "En ökad differentiering av strandskyddet",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903168.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU27",
+      "designation": "Bet. 2021/22:MJU27",
+      "title": "En ökad differentiering av strandskyddet",
+      "date": "2022-05-24",
+      "url": "https://data.riksdagen.se/dokument/H901MJU27.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

@@ -2654,3 +2654,25 @@ describe('applyLinksIncremental', () => {
     ).toBeNull();
   });
 });
+
+describe('a deciding betänkande judged contradicts (hemsida-sxt4.8 review)', () => {
+  it('stays contradicts instead of being added as support for its proposition', () => {
+    const out = applyLinks(
+      base,
+      [
+        pair('P1'),
+        pair('B1', {
+          label: 'contradicts',
+          stage: 'definitive',
+          reason: 'The Riksdag rejects the bill.',
+        }),
+      ],
+      docs,
+      '2026-11-10',
+      new Map([['P1', ['B1']]]),
+    )!;
+    const b1 = out.evidence.find((e) => isRiksdagEvidence(e) && e.dok_id === 'B1');
+    expect(b1 && isRiksdagEvidence(b1) && b1.relevance).toBe('contradicts');
+    expect(out.verdict.value).toBe('in_progress');
+  });
+});

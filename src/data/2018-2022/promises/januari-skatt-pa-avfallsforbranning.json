@@ -20,10 +20,58 @@
   "committee": "SkU",
   "keywords": ["avfallsförbränning", "skatt", "avfall"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i oktober 2019 fram ett förslag om skatt på avfallsförbränning. Riksdagen biföll det i november 2019, med ikraftträdande den 1 april 2020. Därefter har två dokument rört skatten: ett utredningsdirektiv från februari 2021 om undantag och en proposition från maj 2022 om BNP-indexering. De täcker bara en del av löftet.",
     "date": "2026-12-23",
-    "history": []
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H70332",
+      "designation": "Prop. 2019/20:32",
+      "title": "Skatt på avfallsförbränning",
+      "date": "2019-10-24",
+      "url": "https://data.riksdagen.se/dokument/H70332.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SkU12",
+      "designation": "Bet. 2019/20:SkU12",
+      "title": "Skatt på avfallsförbränning",
+      "date": "2019-11-28",
+      "url": "https://data.riksdagen.se/dokument/H701SkU12.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H9B15",
+      "designation": "Dir. 2021:5",
+      "title": "Undantag från avfallsskatt och avfallsförbränningsskatt",
+      "date": "2021-02-04",
+      "url": "https://data.riksdagen.se/dokument/H9B15.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903240",
+      "designation": "Prop. 2021/22:240",
+      "title": "BNP-indexering av skatterna på kemikalier i viss elektronik och avfallsförbränning",
+      "date": "2022-05-10",
+      "url": "https://data.riksdagen.se/dokument/H903240.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }
