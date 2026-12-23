@@ -49,6 +49,13 @@ import {
   type StoreDocument,
 } from './lib/apply-links.ts';
 import { dirOverridesSchema } from './lib/dir-overrides.ts';
+import {
+  documentDateOverridesSchema,
+  linkLabelOverridesSchema,
+  withDocumentDates,
+  withEvidenceDates,
+  withLabelOverrides,
+} from './lib/link-overrides.ts';
 import { blockedDokIds, loadVerdictHistory } from './lib/data-review/history.ts';
 import { CONFIDENCES } from './lib/link/config.ts';
 import { addDecisions, isBetDecided } from './lib/decided-by.ts';
@@ -140,13 +147,29 @@ for (const run of values.run.split(',')) {
     })),
   );
 }
-const pairsBy = mergeRunPairs(runPairs);
+// Hand-read judgements (tools/link-label-overrides.json) replace or add a pair before any rule runs.
+const labelOverridesFile = resolve(root, 'tools/link-label-overrides.json');
+const pairsBy = withLabelOverrides(
+  mergeRunPairs(runPairs),
+  existsSync(labelOverridesFile)
+    ? linkLabelOverridesSchema.parse(loadJson(labelOverridesFile))
+    : [],
+);
 
 const store = loadJson(defaultStorePath(root, values.term!)) as {
   documents: Record<string, StoreDocument>;
 };
-const docs = new Map(
-  Object.values(store.documents).map((d) => [d.dok_id, { ...d, text: d.text?.slice(0, 600) }]),
+// Register dates known to be wrong (SOUs dated 1 January of the next year) are corrected here, so
+// evidence dates, the timeline and the date-based verdict rules use the real date.
+const dateOverridesFile = resolve(root, 'tools/document-date-overrides.json');
+const dateOverrides = existsSync(dateOverridesFile)
+  ? documentDateOverridesSchema.parse(loadJson(dateOverridesFile))
+  : [];
+const docs = withDocumentDates(
+  new Map(
+    Object.values(store.documents).map((d) => [d.dok_id, { ...d, text: d.text?.slice(0, 600) }]),
+  ),
+  dateOverrides,
 );
 
 // prop -> deciding betänkanden, from the betänkanden's own references in the fetched XML. Also,
@@ -316,7 +339,11 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   // must stay byte-identical, not get rewritten by reconciliation activity alone.
   if (values.incremental && !pairs.some((p) => p.proposed && p.label !== 'no_match')) continue;
   const raw = loadJson(resolve(dir, file));
-  const promise = promiseSchema.parse(raw);
+  const parsed = promiseSchema.parse(raw);
+  // Evidence written before a date override existed gets the corrected date even when nothing else
+  // about the promise changes.
+  const datedEvidence = withEvidenceDates(parsed.evidence, dateOverrides);
+  const promise = { ...parsed, evidence: [...datedEvidence] };
   let applied = values.incremental
     ? applyLinksIncremental(
         promise,
@@ -341,6 +368,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         dirOverrides,
         decidedBets,
       );
+  if (!applied && datedEvidence !== parsed.evidence)
+    applied = { evidence: promise.evidence, verdict: promise.verdict };
   if (!applied) continue;
   if (!values['allow-downgrade'] && isDowngrade(promise.verdict.value, applied.verdict.value)) {
     kept.push(`${id}: ${promise.verdict.value} -> ${applied.verdict.value}`);

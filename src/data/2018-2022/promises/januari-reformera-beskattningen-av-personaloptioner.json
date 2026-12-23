@@ -22,7 +22,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om utvidgade regler för personaloptioner: gränsen för antal anställda höjs från 50 till 150, omsättningsgränsen från 80 till 280 miljoner kronor, och styrelseledamöter tas med. Riksdagen beslutade om förslaget hösten 2021 i samband med beslutet om ramarna för statens budget för 2022. Dokumenten täcker hela löftet.",
+    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om utvidgade regler för personaloptioner: gränsen för antal anställda höjs från 50 till 150, omsättningsgränsen från 80 till 280 miljoner kronor, och styrelseledamöter tas med. Riksdagen beslutade om förslaget i november 2021 i samband med beslutet om ramarna för statens budget för 2022. Dokumenten täcker hela löftet.",
     "date": "2026-12-23",
     "history": [
       {
@@ -34,22 +34,22 @@
   },
   "evidence": [
     {
-      "kind": "bet",
-      "dok_id": "H901FiU1",
-      "designation": "Bet. 2021/22:FiU1",
-      "title": "Statens budget 2022 - Rambeslutet",
-      "date": "2021-08-30",
-      "url": "https://data.riksdagen.se/dokument/H901FiU1.html",
-      "relevance": "full",
-      "note": null
-    },
-    {
       "kind": "prop",
       "dok_id": "H90325",
       "designation": "Prop. 2021/22:25",
       "title": "Utvidgade regler om lättnad i beskattningen av personaloptioner i vissa fall",
       "date": "2021-10-19",
       "url": "https://data.riksdagen.se/dokument/H90325.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU1",
+      "designation": "Bet. 2021/22:FiU1",
+      "title": "Statens budget 2022 - Rambeslutet",
+      "date": "2021-11-24",
+      "url": "https://data.riksdagen.se/dokument/H901FiU1.html",
       "relevance": "full",
       "note": null
     }

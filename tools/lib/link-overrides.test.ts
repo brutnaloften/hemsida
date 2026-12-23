@@ -1,0 +1,90 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { JudgedPair } from './apply-links.ts';
+import {
+  documentDateOverridesSchema,
+  linkLabelOverridesSchema,
+  withDocumentDates,
+  withEvidenceDates,
+  withLabelOverrides,
+} from './link-overrides.ts';
+
+const root = resolve(import.meta.dirname, '../..');
+
+describe('withDocumentDates', () => {
+  it('replaces the date of an overridden document only', () => {
+    const docs = new Map([
+      ['S1', { dok_id: 'S1', datum: '2022-01-01' }],
+      ['S2', { dok_id: 'S2', datum: '2021-05-04' }],
+    ]);
+    const out = withDocumentDates(docs, [{ dok_id: 'S1', date: '2021-06-14', source: 'x' }]);
+    expect(out.get('S1')?.datum).toBe('2021-06-14');
+    expect(out.get('S2')?.datum).toBe('2021-05-04');
+    expect(docs.get('S1')?.datum).toBe('2022-01-01');
+  });
+
+  it('rejects a duplicate dok_id', () => {
+    const row = { dok_id: 'S1', date: '2021-06-14', source: 'x' };
+    expect(() => documentDateOverridesSchema.parse([row, row])).toThrow();
+  });
+});
+
+describe('withEvidenceDates', () => {
+  const ev = (dok_id: string, date: string) => ({
+    kind: 'sou' as const,
+    dok_id,
+    designation: dok_id,
+    title: 't',
+    date,
+    url: 'https://data.riksdagen.se/dokument/x.html',
+    relevance: 'partial' as const,
+    note: null,
+  });
+  it('corrects and re-sorts the dates, or returns the same array when nothing changes', () => {
+    const evidence = [ev('A', '2021-09-01'), ev('S', '2022-01-01')];
+    const out = withEvidenceDates(evidence, [{ dok_id: 'S', date: '2021-06-14', source: 'x' }]);
+    expect(
+      out.map((e) => `${(e as { dok_id: string }).dok_id}:${(e as { date: string }).date}`),
+    ).toEqual(['S:2021-06-14', 'A:2021-09-01']);
+    expect(withEvidenceDates(out, [{ dok_id: 'S', date: '2021-06-14', source: 'x' }])).toBe(out);
+  });
+});
+
+describe('withLabelOverrides', () => {
+  const p = (document_id: string, label: JudgedPair['label']): JudgedPair => ({
+    promise_id: 'a',
+    document_id,
+    label,
+    stage: 'definitive',
+    confidence: 'medium',
+    proposed: true,
+  });
+  const o = { promise_id: 'a', stage: 'definitive' as const, reason: 'r', date: '2026-12-23' };
+
+  it('replaces the judged pair for the document and keeps the others', () => {
+    const out = withLabelOverrides(new Map([['a', [p('D1', 'match'), p('D2', 'partial')]]]), [
+      { ...o, dok_id: 'D1', label: 'contradicts' },
+    ]);
+    expect(out.get('a')?.map((x) => `${x.document_id}:${x.label}:${x.confidence}`)).toEqual([
+      'D2:partial:medium',
+      'D1:contradicts:high',
+    ]);
+  });
+
+  it('adds a pair the judge never saw', () => {
+    const out = withLabelOverrides(new Map(), [{ ...o, dok_id: 'D9', label: 'contradicts' }]);
+    expect(out.get('a')?.[0]).toMatchObject({ document_id: 'D9', proposed: true });
+  });
+});
+
+describe('committed override files', () => {
+  it('parse', () => {
+    documentDateOverridesSchema.parse(
+      JSON.parse(readFileSync(resolve(root, 'tools/document-date-overrides.json'), 'utf8')),
+    );
+    linkLabelOverridesSchema.parse(
+      JSON.parse(readFileSync(resolve(root, 'tools/link-label-overrides.json'), 'utf8')),
+    );
+  });
+});

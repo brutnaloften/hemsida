@@ -22,7 +22,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om skattelättnad för cykelförmån, där de första 3 000 kronorna per år för en cykel från arbetsgivaren blir skattefria. Riksdagen beslutade om förslaget hösten 2021 i samband med beslutet om ramarna för statens budget för 2022. Dokumenten täcker en del av löftet om att underlätta cykelpendling.",
+    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om skattelättnad för cykelförmån, där de första 3 000 kronorna per år för en cykel från arbetsgivaren blir skattefria. Riksdagen beslutade om förslaget i november 2021 i samband med beslutet om ramarna för statens budget för 2022. Dokumenten täcker en del av löftet om att underlätta cykelpendling.",
     "date": "2026-12-23",
     "history": [
       {
@@ -34,22 +34,22 @@
   },
   "evidence": [
     {
-      "kind": "bet",
-      "dok_id": "H901FiU1",
-      "designation": "Bet. 2021/22:FiU1",
-      "title": "Statens budget 2022 - Rambeslutet",
-      "date": "2021-08-30",
-      "url": "https://data.riksdagen.se/dokument/H901FiU1.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
       "kind": "prop",
       "dok_id": "H90334",
       "designation": "Prop. 2021/22:34",
       "title": "Skattelättnad för cykelförmån och skattefri uthyrning av personliga tillgångar",
       "date": "2021-10-14",
       "url": "https://data.riksdagen.se/dokument/H90334.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU1",
+      "designation": "Bet. 2021/22:FiU1",
+      "title": "Statens budget 2022 - Rambeslutet",
+      "date": "2021-11-24",
+      "url": "https://data.riksdagen.se/dokument/H901FiU1.html",
       "relevance": "partial",
       "note": null
     }

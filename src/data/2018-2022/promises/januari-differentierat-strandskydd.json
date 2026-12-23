@@ -25,17 +25,10 @@
     "exploateringstryck"
   ],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i december 2020 ett mer differentierat strandskydd med enklare byggande på landsbygden, mer lokalt inflytande och starkare skydd där trycket är högt. Regeringen lade i mars 2022 fram en proposition med sådana lagändringar, och i maj 2022 beslutade riksdagen att avslå den. Dokumenten täcker hela löftet.",
+    "value": "unassessed",
+    "reasoning": "",
     "date": "2026-12-23",
-    "history": [
-      {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-12-23"
-      }
-    ]
+    "history": []
   },
   "evidence": [
     {
@@ -65,7 +58,7 @@
       "title": "En ökad differentiering av strandskyddet",
       "date": "2022-05-24",
       "url": "https://data.riksdagen.se/dokument/H901MJU27.html",
-      "relevance": "full",
+      "relevance": "contradicts",
       "note": null
     }
   ]
