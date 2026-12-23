@@ -34,20 +34,21 @@ export function truncate(text: string, max = MAX_DESCRIPTION): string {
   return `${(space > 0 ? cut.slice(0, space) : cut).replace(/[\s,;:.]+$/, '')}…`;
 }
 
-function listNames(parties: readonly string[]): string {
-  const names = parties.length > 3 ? [...parties] : parties.map(partyName);
-  return names.length < 2
-    ? (names[0] ?? '')
-    : `${names.slice(0, -1).join(', ')} och ${names.at(-1)}`;
+/** Party abbreviations, not names: search results cut long snippets at the end. */
+function listParties(parties: readonly string[]): string {
+  return parties.length < 2
+    ? (parties[0] ?? '')
+    : `${parties.slice(0, -1).join(', ')} och ${parties.at(-1)}`;
 }
 
 /** The site name is appended only when the title stays short enough to be shown whole. */
 export function promiseTitle(parties: readonly string[], title: string, verdict: Verdict): string {
-  const base = `${parties.join(', ')}: ${title} – ${VERDICT_LABELS[verdict]}`;
+  const base = `${VERDICT_LABELS[verdict]}: ${title} (${parties.join(', ')})`;
   const branded = `${base} | ${SITE_NAME}`;
   return branded.length <= MAX_TITLE ? branded : base;
 }
 
+/** Verdict first; the AI marker closes the text and survives when the promise is cut. */
 export function promiseDescription(p: {
   parties: readonly string[];
   term: string | undefined;
@@ -55,9 +56,14 @@ export function promiseDescription(p: {
   verdict: Verdict;
   ai: boolean;
 }): string {
-  const status = `${VERDICT_LABELS[p.verdict]}${p.ai ? ' (AI-bedömning)' : ''}.`;
-  const who = `${listNames(p.parties)} lovade${p.term ? ` ${p.term}` : ''}`;
-  return truncate(`${status} ${who}: ${p.description}`);
+  const who = `${listParties(p.parties)} lovade${p.term ? ` ${p.term}` : ''}`;
+  const marker = p.ai ? ' AI-bedömning.' : '';
+  // One character is held back for the period added to a text that lacks one.
+  const body = truncate(
+    `${VERDICT_LABELS[p.verdict]}. ${who}: ${p.description}`,
+    MAX_DESCRIPTION - marker.length - 1,
+  );
+  return `${body}${/[.!?…]$/.test(body) ? '' : '.'}${marker}`;
 }
 
 /** Verb phrase per counted verdict as [singular, plural]; the verb comes first after "Av dem". */
