@@ -60,6 +60,7 @@ import { blockedDokIds, loadVerdictHistory } from './lib/data-review/history.ts'
 import { CONFIDENCES } from './lib/link/config.ts';
 import { addDecisions, isBetDecided } from './lib/decided-by.ts';
 import { SFS_JUDGE_TEMPLATE_VERSION, SFS_RECHECK_TEMPLATE_VERSION } from './lib/sfs-judge.ts';
+import { applySfsPropCorrections, sfsPropCorrectionsSchema } from './lib/sfs-register.ts';
 import { loadJson, writeJson } from './lib/json.ts';
 import { defaultStorePath } from './lib/riksdag-ingest.ts';
 import { isRiksdagEvidence, promiseSchema, verdictSchema } from './lib/schema.ts';
@@ -248,9 +249,14 @@ if (values['sfs-store']) {
       `warning: ${stale.length} full/partial judgements come from an older template version`,
     );
   }
+  // Laws whose Förarbeten cite the wrong proposition are reached through the real one too.
+  const correctionsFile = resolve(root, 'tools/sfs-prop-corrections.json');
+  const corrections = existsSync(correctionsFile)
+    ? sfsPropCorrectionsSchema.parse(loadJson(correctionsFile))
+    : {};
   sfs = {
     laws: sfsStore.laws,
-    byProp: sfsStore.byProp,
+    byProp: applySfsPropCorrections(sfsStore, corrections),
     judgements: sfsJudgements(sfsResults, overrides),
   };
 }

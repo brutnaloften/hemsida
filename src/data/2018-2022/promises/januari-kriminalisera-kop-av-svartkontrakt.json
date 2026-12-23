@@ -20,9 +20,9 @@
   "committee": "CU",
   "keywords": ["svartkontrakt", "ockerhyra", "hyresrätt", "kriminalisering"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Regeringen lade i april 2019 fram förslag mot handel med hyreskontrakt, och riksdagen beslutade om dem i juni 2019. Från den 1 oktober 2019 kan den som tar betalt för ett hyreskontrakt dömas till fängelse i högst två år, eller upp till fyra år för grovt brott, och den som betalar för ett kontrakt kan också dömas. Lagen kom tidigare än avtalet angav, och löftet är uppfyllt.",
     "date": "2026-12-23",
     "history": [
       {
@@ -34,6 +34,16 @@
   },
   "evidence": [
     {
+      "kind": "prop",
+      "dok_id": "H603107",
+      "designation": "Prop. 2018/19:107",
+      "title": "Åtgärder mot handel med hyreskontrakt",
+      "date": "2019-04-09",
+      "url": "https://data.riksdagen.se/dokument/H603107.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H601CU17",
       "designation": "Bet. 2018/19:CU17",
@@ -41,6 +51,16 @@
       "date": "2019-06-07",
       "url": "https://data.riksdagen.se/dokument/H601CU17.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-523",
+      "designation": "SFS 2019:523",
+      "title": "Lag (2019:523) om ändring i jordabalken",
+      "date": "2019-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019523.html",
+      "relevance": "full",
       "note": null
     }
   ]

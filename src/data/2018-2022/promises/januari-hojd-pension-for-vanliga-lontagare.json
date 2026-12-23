@@ -20,9 +20,9 @@
   "committee": "SfU",
   "keywords": ["pension", "garantipension", "pensionsgruppen", "inkomstpension"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Regeringen föreslog i budgetpropositionen för 2021 ett inkomstpensionstillägg, ett nytt tillägg till den inkomstgrundade allmänna pensionen. Riksdagen beslutade om det i december 2020, och lagändringen trädde i kraft den 1 februari 2021. Pensionen höjdes alltså för vanliga löntagare 2021, som avtalet angav.",
     "date": "2026-12-23",
     "history": [
       {
@@ -34,12 +34,32 @@
   },
   "evidence": [
     {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H801SfU2",
       "designation": "Bet. 2020/21:SfU2",
       "title": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
       "date": "2020-12-09",
       "url": "https://data.riksdagen.se/dokument/H801SfU2.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1239",
+      "designation": "SFS 2020:1239",
+      "title": "Lag (2020:1239) om ändring i socialförsäkringsbalken",
+      "date": "2021-02-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201239.html",
       "relevance": "full",
       "note": null
     }

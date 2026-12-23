@@ -20,9 +20,9 @@
   "committee": "SfU",
   "keywords": ["parlamentarisk kommitté", "migrationspolitik", "migrationskommittén"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Migrationskommittén lade i september 2020 fram en statlig utredning med titeln \"En långsiktigt hållbar migrationspolitik\". Utredningen innehåller kommitténs förslag om hur den framtida migrationspolitiken bör utformas. Dokumentet täcker hela löftet.",
+    "reasoning": "Regeringen beslutade i juni 2019 att en parlamentariskt sammansatt kommitté skulle ta ställning till hur den framtida svenska migrationspolitiken ska utformas. I september 2020 kom ett betänkande om en långsiktigt hållbar migrationspolitik. Kommittén tillsattes som avtalet sa, så löftet är uppfyllt.",
     "date": "2026-12-23",
     "history": [
       {
@@ -39,6 +39,16 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B132",
+      "designation": "Dir. 2019:32",
+      "title": "Den framtida svenska migrationspolitiken",
+      "date": "2019-06-14",
+      "url": "https://data.riksdagen.se/dokument/H7B132.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "sou",
       "dok_id": "H8B354",

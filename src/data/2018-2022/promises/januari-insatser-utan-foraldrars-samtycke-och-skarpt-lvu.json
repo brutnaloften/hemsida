@@ -20,9 +20,9 @@
   "committee": "SoU",
   "keywords": ["LVU", "samtycke", "hedersbrott", "socialtjänst", "barnrätt"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Regeringen lade i mars 2020 fram förslag om ökat skydd mot hedersrelaterad brottslighet, och riksdagen beslutade om dem i maj 2020. Från den 1 juli 2020 kan ett barn som riskerar att föras utomlands för att giftas bort eller könsstympas förbjudas att lämna Sverige genom ett utreseförbud enligt LVU. Lagen skärper alltså LVU, medan delen om fler insatser till unga utan föräldrarnas samtycke står utanför den. Löftet är delvis uppfyllt.",
     "date": "2026-12-23",
     "history": [
       {
@@ -32,5 +32,36 @@
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H703131",
+      "designation": "Prop. 2019/20:131",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-03-24",
+      "url": "https://data.riksdagen.se/dokument/H703131.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU23",
+      "designation": "Bet. 2019/20:JuU23",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H701JuU23.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-352",
+      "designation": "SFS 2020:352",
+      "title": "Lag (2020:352) om ändring i lagen (1990:52) med särskilda bestämmelser om vård av unga",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020352.html",
+      "relevance": "partial",
+      "note": "Lagen skärper LVU med ett utreseförbud. Fler insatser till unga utan föräldrarnas samtycke finns inte i lagen."
+    }
+  ]
 }

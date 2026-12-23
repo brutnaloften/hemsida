@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  applySfsPropCorrections,
   classifySearchPage,
   matchingLaws,
   mergeLaw,
@@ -11,6 +12,7 @@ import {
   type SfsLaw,
   sfsDocUrl,
   sfsKey,
+  sfsPropCorrectionsSchema,
 } from './sfs-register.ts';
 import {
   ADV_SEARCH_HTML,
@@ -211,5 +213,33 @@ describe('mergeLaw', () => {
       expect(m.ikraft).toBe('2023-07-01');
       expect(m.props).toEqual(expect.arrayContaining(['HB0357', 'HB0358']));
     }
+  });
+});
+
+describe('applySfsPropCorrections', () => {
+  const law = { sfs: '2021:747' } as unknown as SfsLaw;
+  const store = { laws: { 'sfs-2021-747': law }, byProp: { H803181: ['sfs-2021-747'] } };
+
+  it('makes a corrected law reachable from the real proposition and keeps the cited one', () => {
+    const byProp = applySfsPropCorrections(store, {
+      'sfs-2021-747': { prop: 'H803180', reason: 'Bet. 2020/21:MJU23 treated Prop. 2020/21:180.' },
+    });
+    expect(byProp.H803180).toEqual(['sfs-2021-747']);
+    expect(byProp.H803181).toEqual(['sfs-2021-747']);
+    expect(store.byProp).toEqual({ H803181: ['sfs-2021-747'] });
+  });
+
+  it('skips laws that are not in the store and does not duplicate keys', () => {
+    const byProp = applySfsPropCorrections(store, {
+      'sfs-2021-747': { prop: 'H803181', reason: 'r' },
+      'sfs-2030-1': { prop: 'H803180', reason: 'r' },
+    });
+    expect(byProp).toEqual({ H803181: ['sfs-2021-747'] });
+  });
+
+  it('rejects a malformed key', () => {
+    expect(() =>
+      sfsPropCorrectionsSchema.parse({ '2021:747': { prop: 'X', reason: 'r' } }),
+    ).toThrow();
   });
 });

@@ -550,6 +550,9 @@ export function withDirOverrides(
   });
 }
 
+/** Verdicts set only by an individual assessment, never recomputed by a link run. */
+const INDIVIDUAL_VERDICTS: ReadonlySet<string> = new Set(['unfulfilled', 'abandoned', 'broken']);
+
 /**
  * Returns null when the promise must not be touched or nothing would change.
  *
@@ -562,9 +565,6 @@ export function withDirOverrides(
  * list for this promise (`rejected-candidates.json`): they never become evidence, existing entries
  * for them are dropped, and a promise left with no supporting planning evidence stays unassessed.
  */
-/** Verdicts set only by an individual assessment, never recomputed by a link run. */
-const INDIVIDUAL_VERDICTS: ReadonlySet<string> = new Set(['unfulfilled', 'abandoned', 'broken']);
-
 export function applyLinks(
   promise: PromiseRecord,
   rawPairs: readonly JudgedPair[],
