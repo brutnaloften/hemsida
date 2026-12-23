@@ -1,7 +1,7 @@
 ---
 /**
  * "Granska bedömningen": what the repo records about a verdict, so a reader can check it. Shows
- * only recorded data; the model version and approvals are not stored per verdict.
+ * only recorded data. Approvals are not stored per verdict, so the page never claims one.
  */
 import { isRiksdagEvidence, type PromiseRecord } from '@/schema/promise';
 import { EVIDENCE_KIND_LABELS } from '@/lib/promise-labels';
@@ -47,12 +47,6 @@ const heading = 'mt-4 font-semibold';
                   ? 'En människa'
                   : 'Inte registrerat'}
           </dd>
-          {ai && !swept && (
-            <>
-              <dt class="text-muted-foreground">Modellversion</dt>
-              <dd>Inte registrerad för enskilda bedömningar</dd>
-            </>
-          )}
         </dl>
 
         <h3 class={heading}>Dokument att kontrollera mot</h3>
@@ -88,13 +82,13 @@ const heading = 'mt-4 font-semibold';
   {
     !termHasRecords ? (
       <p class="mt-1 text-muted-foreground">
-        För den här mandatperioden finns inga granskningsposter. Sådana sparas bara för nyare
-        körningar.
+        Det finns inga granskningsposter för den här mandatperioden. Vi sparar sådana poster bara
+        från de nyare körningarna.
       </p>
     ) : reviews.length === 0 ? (
       <p class="mt-1 text-muted-foreground">
-        Ingen underkänd eller rättad bedömning finns registrerad för löftet. Godkännanden sparas inte
-        här, så det visar inte om bedömningen har granskats.
+        Vi har inte registrerat någon underkänd eller rättad bedömning för löftet. Godkännanden sparas
+        inte här, så det säger inget om bedömningen har granskats.
       </p>
     ) : (
       <ul class="mt-1 space-y-2">

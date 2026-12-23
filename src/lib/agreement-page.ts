@@ -119,3 +119,68 @@ export function buildAgreementPage(
     outcomeCounts,
   };
 }
+
+const num = (n: number) => n.toLocaleString('sv-SE');
+
+/**
+ * The count sentences under the agreement's sources, e.g. "Avtalet har 106 punkter. Av dem
+ * motsvarar 76 minst ett vallöfte. För de övriga 30 finns inget motsvarande vallöfte." A point
+ * counts as unmatched when no manifesto promise points at it, so the text says only that.
+ */
+export function pointSummaryText(pointCount: number, unmatchedCount: number): string {
+  const matched = pointCount - unmatchedCount;
+  const lead = `Avtalet har ${num(pointCount)} ${pointCount === 1 ? 'punkt' : 'punkter'}.`;
+  if (pointCount === 0) return lead;
+  if (pointCount === 1)
+    return matched === 1
+      ? `${lead} Den motsvarar minst ett vallöfte.`
+      : `${lead} Det finns inget vallöfte som motsvarar den.`;
+  if (unmatchedCount === 0) return `${lead} Alla motsvarar minst ett vallöfte.`;
+  if (matched === 0) return `${lead} Det finns inget vallöfte som motsvarar någon av dem.`;
+  const rest =
+    unmatchedCount === 1
+      ? 'För den återstående punkten finns inget motsvarande vallöfte.'
+      : `För de övriga ${num(unmatchedCount)} finns inget motsvarande vallöfte.`;
+  return `${lead} Av dem motsvarar ${num(matched)} minst ett vallöfte. ${rest}`;
+}
+
+/**
+ * One clause per outcome, with the count, in singular or plural. `inverted` puts the verb first,
+ * as Swedish word order needs after "Av dem": "Av dem finns 57 med".
+ */
+function outcomeClause(o: AgreementOutcome, n: string, one: boolean, inverted = false): string {
+  const [verb, rest] = {
+    included: ['finns', ' med'],
+    strengthened: ['är', one ? ' skärpt' : ' skärpta'],
+    weakened: ['är', one ? ' urvattnat' : ' urvattnade'],
+    contradicted: ['motsägs', ''],
+    not_addressed: ['saknas', ''],
+  }[o];
+  return inverted ? `${verb} ${n}${rest}` : `${n} ${verb}${rest}`;
+}
+
+const OUTCOME_ORDER: AgreementOutcome[] = [
+  'included',
+  'strengthened',
+  'weakened',
+  'contradicted',
+  'not_addressed',
+];
+
+/**
+ * The manifesto promises compared with the agreement, in prose: "Vi har jämfört 157 vallöften med
+ * Tidöavtalet. Av dem finns 57 med, 12 är skärpta, 67 är urvattnade, 3 motsägs och 18 saknas."
+ * Zero counts are left out; empty when nothing was compared.
+ */
+export function outcomeSummaryText(counts: Record<AgreementOutcome, number>, name: string): string {
+  const present = OUTCOME_ORDER.filter((o) => counts[o] > 0);
+  const total = present.reduce((sum, o) => sum + counts[o], 0);
+  if (total === 0) return '';
+  const lead = `Vi har jämfört ${num(total)} ${total === 1 ? 'vallöfte' : 'vallöften'} med ${name}.`;
+  if (present.length === 1) {
+    const subject = total === 1 ? 'Det' : 'Alla';
+    return `${lead} ${outcomeClause(present[0], subject, total === 1)}.`;
+  }
+  const clauses = present.map((o, i) => outcomeClause(o, num(counts[o]), counts[o] === 1, i === 0));
+  return `${lead} Av dem ${clauses.slice(0, -1).join(', ')} och ${clauses.at(-1)}.`;
+}

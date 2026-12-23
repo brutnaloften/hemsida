@@ -33,12 +33,12 @@ const path = (kind: Parameters<typeof termPagePath>[0], param?: string) =>
 const num = (n: number) => n.toLocaleString('sv-SE');
 const title = `${model.ended ? 'Facit' : 'Läget hittills'} ${term}`;
 const lead = model.ended
-  ? 'Mandatperioden är slut. Här redovisas vad som hände med partiernas vallöften, enligt riksdagens dokument.'
-  : 'Mandatperioden pågår. Här redovisas hur långt partiernas vallöften har kommit hittills. Siffrorna ändras när nya dokument kommer in.';
+  ? 'Mandatperioden är slut. Här ser du vad som hände med partiernas vallöften, enligt riksdagens dokument.'
+  : 'Mandatperioden pågår. Här ser du hur långt partiernas vallöften har kommit hittills. Siffrorna ändras när nya dokument kommer in.';
 ---
 
 <Layout
-  title={`${title} — Brutna Löften`}
+  title={`${title} – Brutna Löften`}
   description={`${title}: ${lead}`}
   jsonLd={[breadcrumbLd([[title, termPagePath('facit', term)]], Astro.site!)]}
   period={{ kind: 'facit', term }}
@@ -49,15 +49,15 @@ const lead = model.ended
 
     {
       promises.length === 0 ? (
-        <p class="mt-8">Löften för perioden samlas in.</p>
+        <p class="mt-8">Vi håller på att samla in löftena för den här perioden.</p>
       ) : (
         <>
           <div class="max-w-3xl">
             <AiNotice ended={model.ended} />
             <p class="mt-4 text-sm">
               Partierna har olika många vallöften och formulerar dem olika konkret. Ett löfte som flera
-              partier står bakom räknas för varje parti. Därför visas antal, inte andelar, och partierna
-              står i samma ordning som i riksdagens roller, inte efter resultat.
+              partier står bakom räknas för varje parti. Därför visar vi antal och inte andelar, och partierna
+              står ordnade efter sina roller i riksdagen, inte efter resultat.
             </p>
           </div>
 
@@ -77,7 +77,7 @@ const lead = model.ended
                       <p class="text-sm text-muted-foreground">Inga vallöften insamlade</p>
                     ) : (
                       <>
-                        <p class="text-sm text-muted-foreground">{num(p.total)} vallöften</p>
+                        <p class="text-sm text-muted-foreground">{num(p.total)} {p.total === 1 ? 'vallöfte' : 'vallöften'}</p>
                         <VerdictBar counts={p.counts} total={p.total} decorative />
                         <dl class="text-sm">
                           {outcomeGroups(p.counts, p.expired, p.ended)

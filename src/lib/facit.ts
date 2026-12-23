@@ -218,7 +218,7 @@ export function outcomeGroups(
       rows: [
         row('broken', {
           explanation:
-            'Brutet används bara när det finns belägg för att partiet gjorde tvärtemot löftet eller röstade emot det. Att något inte blev av räknas inte som brutet.',
+            'Ett löfte räknas som brutet bara när det finns belägg för att partiet gjorde tvärtemot löftet eller röstade emot det. Att något inte blev av räknas inte som brutet.',
         }),
         ...whenAny('unfulfilled'),
         ...whenAny('abandoned'),
@@ -236,7 +236,7 @@ export function outcomeGroups(
       heading: 'Återstår',
       rows: [
         ...whenAny('unassessed', {
-          explanation: 'Löftet har inte bedömts ännu. Det säger ingenting om huruvida det hålls.',
+          explanation: 'Löftet har inte bedömts ännu. Det säger inget om löftet hålls eller inte.',
         }),
         ...whenAny('no_evidence'),
       ],
@@ -250,11 +250,13 @@ export function shareText(
   f: Pick<PartyFacit, 'party' | 'term' | 'ended' | 'total' | 'counts' | 'dataDate'>,
 ): string {
   const name = partyName(f.party);
-  if (f.total === 0) return `Inga vallöften insamlade för ${name} under ${f.term}.`;
+  if (f.total === 0)
+    return `Vi har inte samlat in några vallöften från ${name} för mandatperioden ${f.term} ännu.`;
   const date = formatDate(f.dataDate);
-  const count = `${f.total.toLocaleString('sv-SE')} ${f.total === 1 ? 'vallöfte' : 'vallöften'}. ${outcomeBreakdownText(f.counts)}.`;
-  const ai = 'Bedömt av en AI-modell, inte granskat av en människa.';
+  const count = `${f.total.toLocaleString('sv-SE')} ${f.total === 1 ? 'vallöfte' : 'vallöften'}`;
+  const breakdown = outcomeBreakdownText(f.counts);
+  const ai = 'Bedömningarna är gjorda av en AI-modell och inte granskade av en människa.';
   return f.ended
-    ? `${name} ${f.term}: ${count} ${ai} Källa: Brutna Löften, ${date}.`
-    : `${name} ${f.term}, läget ${date}: ${count} Mandatperioden pågår. ${ai} Källa: Brutna Löften.`;
+    ? `${name} hade ${count} under mandatperioden ${f.term}: ${breakdown}. ${ai} Källa: Brutna Löften, ${date}.`
+    : `${name} har ${count} under mandatperioden ${f.term}. Läget den ${date}: ${breakdown}. Mandatperioden pågår, så siffrorna kan fortfarande ändras. ${ai} Källa: Brutna Löften.`;
 }

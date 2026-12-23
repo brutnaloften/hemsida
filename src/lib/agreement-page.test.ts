@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { buildAgreementPage, hasAgreementPoints, type PageablePromise } from './agreement-page';
+import {
+  buildAgreementPage,
+  hasAgreementPoints,
+  outcomeSummaryText,
+  pointSummaryText,
+  type PageablePromise,
+} from './agreement-page';
 
 const agr = (outcome: string, promises: string[]) =>
   ({ kind: 'agreement', source: 'ex', date: '2022-10-14', promises, outcome, note: null }) as never;
@@ -54,5 +60,68 @@ describe('hasAgreementPoints', () => {
     expect(hasAgreementPoints('ex', data)).toBe(true);
     expect(hasAgreementPoints('other', data)).toBe(false);
     expect(hasAgreementPoints('ex', [])).toBe(false);
+  });
+});
+
+describe('pointSummaryText', () => {
+  it('writes the counts as full sentences', () => {
+    expect(pointSummaryText(106, 30)).toBe(
+      'Avtalet har 106 punkter. Av dem motsvarar 76 minst ett vallöfte. För de övriga 30 finns inget motsvarande vallöfte.',
+    );
+  });
+  it('handles one remaining point, none and all', () => {
+    expect(pointSummaryText(5, 1)).toBe(
+      'Avtalet har 5 punkter. Av dem motsvarar 4 minst ett vallöfte. För den återstående punkten finns inget motsvarande vallöfte.',
+    );
+    expect(pointSummaryText(5, 0)).toBe(
+      'Avtalet har 5 punkter. Alla motsvarar minst ett vallöfte.',
+    );
+    expect(pointSummaryText(5, 5)).toBe(
+      'Avtalet har 5 punkter. Det finns inget vallöfte som motsvarar någon av dem.',
+    );
+  });
+  it('uses the singular for a single point', () => {
+    expect(pointSummaryText(1, 0)).toBe('Avtalet har 1 punkt. Den motsvarar minst ett vallöfte.');
+    expect(pointSummaryText(1, 1)).toBe(
+      'Avtalet har 1 punkt. Det finns inget vallöfte som motsvarar den.',
+    );
+    expect(pointSummaryText(0, 0)).toBe('Avtalet har 0 punkter.');
+  });
+  it('separates thousands with a space', () => {
+    expect(pointSummaryText(1200, 200)).toContain('Av dem motsvarar 1\u00a0000');
+  });
+});
+
+describe('outcomeSummaryText', () => {
+  const zero = {
+    included: 0,
+    strengthened: 0,
+    weakened: 0,
+    contradicted: 0,
+    not_addressed: 0,
+  };
+  it('lists the outcomes in one sentence with verb-first word order', () => {
+    expect(
+      outcomeSummaryText(
+        { included: 57, strengthened: 12, weakened: 67, contradicted: 3, not_addressed: 18 },
+        'Avtalet X',
+      ),
+    ).toBe(
+      'Vi har jämfört 157 vallöften med Avtalet X. Av dem finns 57 med, 12 är skärpta, 67 är urvattnade, 3 motsägs och 18 saknas.',
+    );
+  });
+  it('uses the singular forms and leaves out zero counts', () => {
+    expect(outcomeSummaryText({ ...zero, weakened: 1, strengthened: 1 }, 'X')).toBe(
+      'Vi har jämfört 2 vallöften med X. Av dem är 1 skärpt och 1 är urvattnat.',
+    );
+  });
+  it('handles a single outcome and a single promise', () => {
+    expect(outcomeSummaryText({ ...zero, included: 4 }, 'X')).toBe(
+      'Vi har jämfört 4 vallöften med X. Alla finns med.',
+    );
+    expect(outcomeSummaryText({ ...zero, contradicted: 1 }, 'X')).toBe(
+      'Vi har jämfört 1 vallöfte med X. Det motsägs.',
+    );
+    expect(outcomeSummaryText(zero, 'X')).toBe('');
   });
 });

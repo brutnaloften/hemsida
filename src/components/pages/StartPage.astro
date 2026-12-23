@@ -47,22 +47,22 @@ const previousTerm = ended ? undefined : previousEndedTerm(term, terms);
 const complete = isTermComplete(k.verdicts);
 // No agreement points to mention while the term's roles (and so its agreements) are pending.
 const countScope = model.rolesPending
-  ? 'vallöften och utfästelser under mandatperioden.'
-  : 'vallöften, punkter i överenskommelser och utfästelser under mandatperioden.';
+  ? 'vallöften och utfästelser'
+  : 'vallöften, punkter i överenskommelser och utfästelser';
 const latestTerm = defaultTerm(terms);
 // `/` shows the default term, so that term's own start page points its canonical URL there.
 const canonical = !home && term === latestTerm ? pageUrl('', Astro.site!) : undefined;
 const keyList = [
   { n: k.promises, label: 'löften totalt' },
   { n: k.parties, label: 'partier' },
-  { n: k.assessed, label: 'bedömda mot Riksdagens dokument' },
-  { n: k.riksdagDocuments, label: 'riksdagsdokument kopplade' },
+  { n: k.assessed, label: 'bedömda mot riksdagens dokument' },
+  { n: k.riksdagDocuments, label: 'kopplade riksdagsdokument' },
 ];
 ---
 
 <Layout
-  title={home ? 'Brutna Löften — Håller partierna vad de lovar?' : `Mandatperioden ${term} — Brutna Löften`}
-  description={home ? undefined : `Partiernas löften under mandatperioden ${term} och hur de följs upp mot Riksdagens dokument.`}
+  title={home ? 'Brutna Löften – Håller partierna vad de lovar?' : `Mandatperioden ${term} – Brutna Löften`}
+  description={home ? undefined : `Partiernas löften under mandatperioden ${term} och hur det har gått med dem i riksdagens dokument.`}
   canonical={canonical}
   jsonLd={home ? [organizationLd(Astro.site!)] : []}
   period={{ kind: 'start', term }} feed={{ path: feedPath(term), title: feedTitle(term) }}>
@@ -77,7 +77,7 @@ const keyList = [
           Partierna lovar. <mark class="bg-highlight whitespace-nowrap px-1 text-[color:var(--highlight-foreground)]">Vi följer upp.</mark>
         </h1>
         <p class="mt-4 max-w-[60ch] text-lg text-muted-foreground">
-          Vi samlar löftena från partiernas valmanifest och uppgörelser och ställer dem mot Riksdagens egna
+          Vi samlar löftena från partiernas valmanifest och uppgörelser och ställer dem mot riksdagens egna
           dokument: propositioner, betänkanden och beslut. Varje bedömning har en skriftlig motivering.
         </p>
         <form role="search" method="get" action={path('lofter')} class="mt-6 flex max-w-xl flex-col gap-2 sm:flex-row">
@@ -114,9 +114,9 @@ const keyList = [
     !hasData && (
       <section class="container mx-auto px-4 py-10 md:px-6">
         <p class="text-lg">
-          Löften för perioden samlas in.{' '}
+          Vi håller på att samla in löftena för den här perioden.{' '}
           <a href={`${base}${termPagePath('start', latestTerm)}`} class="underline underline-offset-2">
-            Se senaste perioden med löften ({latestTerm})
+            Se den senaste perioden med löften ({latestTerm})
           </a>
         </p>
       </section>
@@ -145,8 +145,8 @@ const keyList = [
     <div class="rounded-lg border p-5">
       <h2 id="regering-rubrik" class="font-serif text-xl font-semibold">Regeringen är inte bildad</h2>
       <p class="mt-3 text-muted-foreground">
-        Valet har hållits, men ingen regering har bildats ännu. Partiernas roller och eventuella
-        överenskommelser visas när regeringsfrågan är avgjord.
+        Valet har hållits, men ingen regering har bildats ännu. Vi visar partiernas roller och
+        eventuella överenskommelser när regeringsfrågan är avgjord.
       </p>
     </div>
   </section>
@@ -179,8 +179,8 @@ const keyList = [
       {
         model.agreements.length === 0 ? (
           <p class="mt-3 text-muted-foreground">
-            Regeringsunderlaget bygger inte på en skriftlig överenskommelse. Löftena följs därför direkt mot
-            Riksdagens dokument.
+            Regeringsunderlaget bygger inte på en skriftlig överenskommelse. Vi följer därför löftena direkt
+            genom riksdagens dokument.
           </p>
         ) : (
           <ul class="mt-3 space-y-4">
@@ -195,7 +195,7 @@ const keyList = [
                   <span class="agreement-badge h-8 px-3 text-sm">{a.name}</span>
                 )}
                 <p class="mt-2 text-sm text-muted-foreground">
-                  {[formatDate(a.date), a.points > 0 && `${num(a.points)} punkter`, a.parties.join(', ')]
+                  {[formatDate(a.date), a.points > 0 && `${num(a.points)} ${a.points === 1 ? 'punkt' : 'punkter'}`, a.parties.join(', ')]
                     .filter(Boolean)
                     .join(' · ')}
                 </p>
@@ -214,7 +214,7 @@ const keyList = [
   <section class="border-y bg-muted" aria-labelledby="status-rubrik">
     <div class="container mx-auto px-4 py-6 md:px-6">
       <h2 id="status-rubrik" class="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-        Var vi står just nu
+        Läget just nu
       </h2>
       {previousTerm && (
         <p class="mt-2 max-w-3xl font-semibold">
@@ -227,24 +227,25 @@ const keyList = [
       <p class="mt-2 max-w-3xl">
         {ended && 'Mandatperioden är slut. '}
         {complete
-          ? `Alla ${num(k.promises)} löften har granskats. `
-          : `${num(k.assessed)} av ${num(k.promises)} löften är bedömda mot Riksdagens dokument. `}
-        Siffran gäller alla löften under perioden:{' '}
-        {countScope}{' '}
-        {k.verdicts.unassessed > 0 && <><strong>Inte bedömt</strong> säger ingenting om
-        huruvida ett löfte hålls. Det betyder bara att ingen har bedömt det ännu.{' '}</>}
+          ? `Alla ${num(k.promises)} löften har gåtts igenom. `
+          : `Vi har bedömt ${num(k.assessed)} av ${num(k.promises)} löften mot riksdagens dokument. `}
+        Siffran omfattar alla löften under perioden, alltså {countScope}.{' '}
+        {k.verdicts.unassessed > 0 && <><strong>Inte bedömt</strong> betyder bara att löftet inte har
+        bedömts ännu. Det säger inget om löftet hålls eller inte.{' '}</>}
         {k.verdicts.not_assessable > 0 && <><strong>Ej bedömbart</strong> gäller löften som är för vaga för att kunna bedömas. De räknas inte som bedömda.{' '}</>}
         <a href={`${base}om-metoden`} class="underline underline-offset-2">Så arbetar vi</a>
       </p>
       {k.verdicts.expired > 0 && (
         <div class="mt-3 max-w-3xl">
           <p>
-            <strong>Löpt ut:</strong> {num(k.verdicts.expired)} {k.verdicts.expired === 1 ? 'löfte' : 'löften'}. Mandatperioden tog slut utan
-            avgörande bedömning, vilket inte säger att något har svikits.
+            <strong>Löpt ut:</strong> {num(k.verdicts.expired)} {k.verdicts.expired === 1 ? 'löfte' : 'löften'}.{' '}
+            {k.verdicts.expired === 1
+              ? 'Mandatperioden tog slut utan att löftet fick en avgörande bedömning. Det betyder inte att det har svikits.'
+              : 'Mandatperioden tog slut utan att löftena fick en avgörande bedömning. Det betyder inte att de har svikits.'}
           </p>
           <ul class="mt-1 list-disc pl-5">
-            <li>{num(k.expired.withDocuments)} har riksdagsdokument som talar för löftet, men ingen beslutad lag.</li>
-            <li>{num(k.expired.withoutDocuments)} har inga kopplade riksdagsdokument.</li>
+            <li>För {num(k.expired.withDocuments)} finns riksdagsdokument som talar för löftet, men ingen beslutad lag.</li>
+            <li>För {num(k.expired.withoutDocuments)} finns inga kopplade riksdagsdokument.</li>
           </ul>
           {k.expired.withoutDocuments > 0 && (
             <p class="mt-1 text-sm text-muted-foreground">
@@ -256,8 +257,8 @@ const keyList = [
       )}
       {(ended || k.verdicts.broken > 0) && (
       <p class="mt-3 max-w-3xl">
-        <strong>Brutet:</strong> {num(k.verdicts.broken)} {k.verdicts.broken === 1 ? 'löfte' : 'löften'}. Brutet används bara när det finns belägg för att
-        partiet gjorde tvärtemot löftet eller röstade emot det. Att något inte blev av räknas inte som brutet.
+        <strong>Brutet:</strong> {num(k.verdicts.broken)} {k.verdicts.broken === 1 ? 'löfte' : 'löften'}. Ett löfte räknas som brutet bara när det finns
+        belägg för att partiet gjorde tvärtemot löftet eller röstade emot det. Att något inte blev av räknas inte som brutet.
       </p>
       )}
     </div>
@@ -282,14 +283,14 @@ const keyList = [
                     <span class="font-semibold">{partyName(c.party)}</span>
                   </span>
                   <span class="text-sm text-muted-foreground">
-                    {c.promises > 0 ? `${num(c.promises)} vallöften: ${outcomeBreakdownText(c.verdicts)}` : 'Inga vallöften insamlade'}
+                    {c.promises > 0 ? `${num(c.promises)} ${c.promises === 1 ? 'vallöfte' : 'vallöften'}: ${outcomeBreakdownText(c.verdicts)}` : 'Inga vallöften insamlade ännu'}
                   </span>
                   {c.promises > 0 && <VerdictBar counts={c.verdicts} total={c.promises} decorative />}
                   {c.agreementPoints
                     .filter((s) => s.points > 0)
                     .map((s) => (
                       <span class="text-sm text-muted-foreground">
-                        {s.agreement.name}: {num(s.points)} punkter, {num(s.assessed)} bedömda mot Riksdagens dokument
+                        {s.agreement.name}: {num(s.points)} {s.points === 1 ? 'punkt' : 'punkter'}, {num(s.assessed)} bedömda mot riksdagens dokument
                       </span>
                     ))}
                   {c.agreementSplits
@@ -332,8 +333,8 @@ const keyList = [
         {
           [
             { title: 'Löftet', text: 'Partiet lovar något i sitt valmanifest.' },
-            { title: 'Överenskommelsen', agreementStep: true, note: 'när det finns', text: 'Regeringsunderlaget kan skriva ned vad som gäller i en överenskommelse.' },
-            { title: 'Riksdagen', text: 'Direktiv, utredningar, propositioner, betänkanden och lagar.' },
+            { title: 'Överenskommelsen', agreementStep: true, note: 'när det finns', text: 'Partierna i regeringsunderlaget kan skriva ned vad de har kommit överens om.' },
+            { title: 'Riksdagen', text: 'Vi följer löftet genom direktiv, utredningar, propositioner, betänkanden och lagar.' },
             { title: 'Bedömningen', text: 'En AI-modell bedömer löftet mot beläggen och motiverar bedömningen.' },
           ]
             .filter((s) => model.agreements.length > 0 || !s.agreementStep)

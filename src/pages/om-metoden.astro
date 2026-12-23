@@ -55,23 +55,23 @@ const stages = [
 ---
 
 <Layout
-  title="Om metoden — Brutna Löften"
-  description="Så samlar vi in politiska löften, följer dem mot riksdagens officiella dokument och sätter bedömningar."
+  title="Om metoden – Brutna Löften"
+  description="Så samlar vi in politiska löften, följer dem genom riksdagens officiella dokument och sätter bedömningar."
 >
   <article class="container mx-auto px-4 md:px-6 py-10 max-w-3xl space-y-10">
     <header class="space-y-3">
       <h1 class="text-3xl font-bold">Om metoden</h1>
       <p class="text-muted-foreground">
-        Brutna Löften följer politiska löften mot officiella dokument. Den här sidan beskriver hur löftena
-        samlas in, vilka källor vi använder och hur bedömningarna sätts.
+        Brutna Löften följer politiska löften genom officiella dokument. Här beskriver vi hur vi samlar
+        in löftena, vilka källor vi använder och hur bedömningarna sätts.
       </p>
     </header>
 
     <section class="space-y-3">
-      <h2 class="text-xl font-semibold">Löftena samlas in en gång per mandatperiod</h2>
+      <h2 class="text-xl font-semibold">Vi samlar in löftena en gång per mandatperiod</h2>
       <p>
-        Löftena hämtas från ett fast underlag per mandatperiod, i stället för att fångas upp löpande ur
-        nyhetsflödet. Varje löfte hänvisar till sin källa, med sidnummer och i förekommande fall ett
+        Vi hämtar löftena från ett fast underlag för varje mandatperiod, i stället för att plocka upp dem
+        löpande ur nyhetsflödet. Varje löfte hänvisar till sin källa med sidnummer och, när det finns, ett
         ordagrant citat.
       </p>
       <ul class="space-y-2">
@@ -102,18 +102,18 @@ const stages = [
       </ul>
       <p>
         Löftena är formulerade med våra egna ord men ska gå att jämföra med originaltexten. Ett parti kan
-        ha olika roller under perioden: regeringsparti, stödparti eller opposition. Det anges för varje
-        löfte, så att det går att skilja på att regeringen inte levererat och att ett stödparti har röstat
-        emot.
+        ha olika roller under perioden: regeringsparti, stödparti eller opposition. Rollen står vid varje
+        löfte. Då går det att skilja mellan att regeringen inte har genomfört något och att ett stödparti
+        har röstat emot.
       </p>
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-xl font-semibold">Spårning mot riksdagens dokument</h2>
+      <h2 class="text-xl font-semibold">Så följer vi löftena genom riksdagens dokument</h2>
       <p>
-        Varje löfte följs mot officiella dokument från riksdagens öppna data (data.riksdagen.se). Vi lagrar
+        Vi följer varje löfte genom officiella dokument från riksdagens öppna data (data.riksdagen.se). Vi lagrar
         referenser till dokumenten, alltså dokument-ID, beteckning, titel, datum och länk, inte kopior av
-        innehållet. Varje dokument markeras som att det rör hela löftet eller bara en del av det.
+        innehållet. För varje dokument anger vi om det rör hela löftet eller bara en del av det.
       </p>
       <p>
         Ett dokument kan också motverka löftet, till exempel ett förslag som går åt motsatt håll eller
@@ -146,7 +146,7 @@ const stages = [
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-xl font-semibold">Valmanifest jämförs med regeringsavtal</h2>
+      <h2 class="text-xl font-semibold">Vi jämför valmanifesten med regeringsavtalen</h2>
       {
         terms.map((t) => {
           const names = joinSwedish(t.agreements.map(agreementName));
@@ -165,15 +165,15 @@ const stages = [
         })
       }
       <p>
-        Vid en jämförelse anges för varje manifestlöfte hur avtalstexten behandlar det, med någon av
+        När vi jämför anger vi för varje manifestlöfte hur avtalstexten behandlar det, med någon av
         etiketterna {
           joinSwedish(AGREEMENT_OUTCOMES.map((o) => `"${AGREEMENT_OUTCOME_PHRASES[o]} avtalet"`))
-        }, där &quot;avtalet&quot; byts mot avtalets namn. Etiketten beskriver enbart vad avtalet säger.
+        }, där &quot;avtalet&quot; byts mot avtalets namn. Etiketten beskriver bara vad avtalet säger.
         Den är ingen bedömning och styr inte bedömningen av löftet.
       </p>
       <p>
         Om avtalet behandlar löftet pekar manifestlöftet ut de löften i avtalet som motsvarar det.
-        Dokumenten från riksdagen kopieras inte över: tidslinjen visas i stället via det länkade
+        Vi kopierar inte över dokumenten från riksdagen. Tidslinjen visas i stället via det länkade
         avtalslöftet. För löften som saknas i avtalet finns inget länkat avtalslöfte och därmed ingen
         tidslinje. Manifestlöften som saknar egen bedömning visas som &quot;Inte bedömt&quot; så länge
         perioden pågår och som &quot;Löpt ut&quot; när den har tagit slut. De som var för vaga för att
@@ -184,19 +184,19 @@ const stages = [
     <section class="space-y-3">
       <h2 class="text-xl font-semibold">Bevis och bedömning</h2>
       <p>
-        Bevisen och bedömningen hålls isär. Dokumenten i tidslinjen är officiella handlingar, men vilka av
-        dem som hör till löftet väljs av en AI-modell (Claude). Bedömningen, alltså hur långt löftet
-        har uppfyllts, görs också av Claude. En bedömning som är gjord av AI har taggen AI intill
-        sig; tryck på eller håll muspekaren över taggen för en varning. Varken urvalet eller bedömningen granskas av
-        en människa före publicering. I stället kontrolleras varje nytt urval och varje ny bedömning
-        av en separat AI-granskning mot dokumenten innan de publiceras, och det som granskningen
-        bedömer inte går att försvara tas bort. Bedömningen åtföljs av en skriftlig motivering som hänvisar
+        Vi håller isär bevisen och bedömningen. Dokumenten i tidslinjen är officiella handlingar, men det är
+        en AI-modell (Claude) som väljer vilka av dem som hör till löftet. Claude gör också bedömningen,
+        alltså hur långt löftet har uppfyllts. En bedömning som är gjord av AI har taggen AI intill
+        sig; tryck på eller håll muspekaren över taggen för en varning. Ingen människa granskar urvalet eller
+        bedömningen före publicering. I stället kontrollerar en separat AI-granskning varje nytt urval och
+        varje ny bedömning mot dokumenten innan de publiceras. Det som enligt granskningen inte går att
+        försvara tas bort. Bedömningen åtföljs av en skriftlig motivering som hänvisar
         till dokumenten. Motivering krävs för alla bedömningar utom
         &quot;Inte bedömt&quot;. För &quot;Inga belägg funna&quot; ska motiveringen ange när och vad vi sökte efter. Tidigare bedömningar sparas så att det går att se hur bilden har förändrats.
       </p>
       <h3 class="text-lg font-medium pt-2">Automatiska uppdateringar</h3>
       <p>
-        Nya dokument från riksdagen söks in av ett automatiskt flöde, som föreslår belägg och
+        Ett automatiskt flöde hämtar nya dokument från riksdagen och föreslår belägg och
         bedömningar. En separat AI-granskning går sedan igenom varje ändrat löfte. Det som inte går att
         försvara återställs till tidigare läge, och resten publiceras utan att någon människa tittar på
         det. Om granskningen inte kan slutföras, om en stor del av ändringarna underkänns eller om något
@@ -272,8 +272,8 @@ const stages = [
       <h2 class="text-xl font-semibold">Öppen och granskningsbar data</h2>
       <p>
         All data ligger som filer i ett öppet versionshanterat arkiv på GitHub, en fil per löfte. Varje
-        ändring av en bedömning görs som en pull request som går att granska i efterhand, vilket ger en offentlig
-        historik över hur och varför bedömningarna har ändrats.
+        ändring av en bedömning görs som en pull request som går att granska i efterhand. Det ger en
+        offentlig historik över hur och varför bedömningarna har ändrats.
       </p>
       <p>
         Om ett dokument har föreslagits som relevant för ett löfte men avvisats sparas det
@@ -297,8 +297,8 @@ const stages = [
           granskningen.
         </li>
         <li>
-          Inskicket granskas automatiskt av två oberoende AI-modeller: en tar fram förslaget och en
-          annan kontrollerar det mot källan.
+          Två oberoende AI-modeller går automatiskt igenom inskicket. Den ena tar fram förslaget och
+          den andra kontrollerar det mot källan.
         </li>
         <li>
           Godkänns det blir det en pull request, alltså ett ändringsförslag. Det publiceras på sajten

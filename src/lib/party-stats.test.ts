@@ -98,28 +98,40 @@ describe('verdict count texts', () => {
     const counts = c({ expired: 3 });
     expect(isTermComplete(counts)).toBe(true);
     expect(verdictSummaryText(3, counts)).toBe(
-      'Alla 3 löften har granskats. 3 löpte ut utan avgörande bedömning när mandatperioden tog slut.',
+      'Alla 3 löften har gåtts igenom. För 3 löften tog mandatperioden slut utan att de fick en avgörande bedömning.',
     );
-    expect(verdictAriaLabel(3, counts)).toBe('Alla 3 löften granskade: 3 löpte ut');
+    expect(verdictAriaLabel(3, counts)).toBe('3 löften, alla genomgångna: 3 löpte ut');
   });
   it('lists outcomes in bar order for a complete term', () => {
     const counts = c({ fulfilled: 2, in_progress: 1, broken: 1, expired: 4 });
     expect(verdictSummaryText(8, counts)).toBe(
-      'Alla 8 löften har granskats: 2 uppfyllda, 1 pågår, 1 brutet. 4 löpte ut utan avgörande bedömning när mandatperioden tog slut.',
+      'Alla 8 löften har gåtts igenom: 2 uppfyllda, 1 pågår, 1 brutet. För 4 löften tog mandatperioden slut utan att de fick en avgörande bedömning.',
     );
   });
   it('keeps the unjudged framing when unassessed promises remain', () => {
     const counts = c({ unassessed: 2 });
     expect(isTermComplete(counts)).toBe(false);
-    expect(verdictSummaryText(2, counts)).toContain('2 löften är ännu inte bedömda');
+    expect(verdictSummaryText(2, counts)).toBe('Vi har inte bedömt något av de 2 löftena ännu.');
     expect(verdictSummaryText(2, counts)).not.toContain('Alla');
     expect(verdictAriaLabel(2, counts)).toBe('2 löften: 2 inte bedömda');
   });
+  it('writes partial progress and singular forms as full sentences', () => {
+    expect(verdictSummaryText(5, c({ fulfilled: 2, unassessed: 2, expired: 1 }))).toBe(
+      'Så har de 5 löftena bedömts hittills: 2 uppfyllda. För 1 löfte tog mandatperioden slut utan att det fick en avgörande bedömning. Vi har inte bedömt 2 löften ännu.',
+    );
+    expect(verdictSummaryText(1, c({ fulfilled: 1 }))).toBe('Löftet har gåtts igenom: 1 uppfyllt.');
+    expect(verdictSummaryText(1, c({ unassessed: 1 }))).toBe('Vi har inte bedömt löftet ännu.');
+    expect(verdictSummaryText(3, c({ expired: 1, unassessed: 2 }))).toBe(
+      'Det finns 3 löften. För 1 löfte tog mandatperioden slut utan att det fick en avgörande bedömning. Vi har inte bedömt 2 löften ännu.',
+    );
+  });
   it('mentions not assessable promises in summary and aria label', () => {
     const counts = c({ fulfilled: 1, not_assessable: 2 });
-    expect(verdictAriaLabel(3, counts)).toBe('Alla 3 löften granskade: 1 uppfyllt, 2 ej bedömbara');
+    expect(verdictAriaLabel(3, counts)).toBe(
+      '3 löften, alla genomgångna: 1 uppfyllt, 2 ej bedömbara',
+    );
     expect(verdictSummaryText(3, counts)).toBe(
-      'Alla 3 löften har granskats: 1 uppfyllt, 2 ej bedömbara.',
+      'Alla 3 löften har gåtts igenom: 1 uppfyllt, 2 ej bedömbara.',
     );
   });
   it('uses singular and thousands separators', () => {

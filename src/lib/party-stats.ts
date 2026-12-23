@@ -150,26 +150,37 @@ export function outcomeBreakdownText(counts: Counts, skip: readonly VerdictValue
     .join(', ');
 }
 
-/** Summary sentence under the verdict bar; leads with the outcome, zero counts are left out. */
+/** Summary sentences under the verdict bar; lead with the outcome, zero counts are left out. */
 export function verdictSummaryText(total: number, counts: Counts): string {
+  const num = (n: number) => n.toLocaleString('sv-SE');
+  const promises = (n: number) => `${num(n)} ${n === 1 ? 'löfte' : 'löften'}`;
   const parts = outcomeBreakdownText(counts, ['unassessed', 'expired']);
   const lead = isTermComplete(counts)
-    ? `Alla ${total} löften har granskats${parts ? `: ${parts}` : ''}.`
-    : `${total} löften${parts ? `: ${parts}` : ''}.`;
-  return [
-    lead,
+    ? `${total === 1 ? 'Löftet har' : `Alla ${num(total)} löften har`} gåtts igenom${parts ? `: ${parts}` : ''}.`
+    : parts
+      ? `Så har ${total === 1 ? 'löftet' : `de ${num(total)} löftena`} bedömts hittills: ${parts}.`
+      : counts.unassessed === total
+        ? ''
+        : `Det finns ${promises(total)}.`;
+  const expired =
     counts.expired > 0
-      ? `${counts.expired} löpte ut utan avgörande bedömning när mandatperioden tog slut.`
-      : '',
-    counts.unassessed > 0 ? `${counts.unassessed} löften är ännu inte bedömda av någon.` : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+      ? `För ${promises(counts.expired)} tog mandatperioden slut utan att ${counts.expired === 1 ? 'det' : 'de'} fick en avgörande bedömning.`
+      : '';
+  const unassessed =
+    counts.unassessed === 0
+      ? ''
+      : counts.unassessed === total
+        ? total === 1
+          ? 'Vi har inte bedömt löftet ännu.'
+          : `Vi har inte bedömt något av de ${num(total)} löftena ännu.`
+        : `Vi har inte bedömt ${promises(counts.unassessed)} ännu.`;
+  return [lead, expired, unassessed].filter(Boolean).join(' ');
 }
 
 /** Screen-reader label for the verdict bar; zero counts are left out. */
 export function verdictAriaLabel(total: number, counts: Counts): string {
-  const lead = isTermComplete(counts) ? `Alla ${total} löften granskade` : `${total} löften`;
+  const n = `${total.toLocaleString('sv-SE')} ${total === 1 ? 'löfte' : 'löften'}`;
+  const lead = isTermComplete(counts) ? `${n}, alla genomgångna` : n;
   const parts = outcomeBreakdownText(counts);
   return parts ? `${lead}: ${parts}` : lead;
 }

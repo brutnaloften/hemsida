@@ -3,8 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import { AgreementBadge } from '@/components/ui/agreement-badge';
-import { buildAgreementPage } from '@/lib/agreement-page';
-import { outcomeCountsText } from '@/lib/manifesto';
+import { buildAgreementPage, outcomeSummaryText, pointSummaryText } from '@/lib/agreement-page';
 import { PARTY_NAMES } from '@/lib/promise-labels';
 import { sourceLinks } from '@/lib/source-link';
 import { formatDate } from '@/lib/start-page';
@@ -30,7 +29,7 @@ const promises = (await getCollection('promises'))
   .filter((p) => p.term === term);
 const page = buildAgreementPage(agreementId, promises);
 const links = sourceLinks(source);
-const counts = outcomeCountsText(page.outcomeCounts);
+const counts = outcomeSummaryText(page.outcomeCounts, name);
 
 const roleOf = (party: string) => partyRole(termRecord, party);
 const partyHref = (party: string) => `${base}${termPagePath('party', term, party)}`;
@@ -39,8 +38,8 @@ const signatories = source.parties;
 ---
 
 <Layout
-  title={`${name} — Brutna Löften`}
-  description={`${name}: punkterna och hur de motsvarar vallöftena.`}
+  title={`${name} – Brutna Löften`}
+  description={`Alla punkter i ${name} och vilka av partiernas vallöften som motsvarar dem.`}
   period={{ kind: 'start', term }}
   jsonLd={[breadcrumbLd([[name, termPagePath('agreement', term, agreementId)]], Astro.site!)]}
 >
@@ -48,7 +47,7 @@ const signatories = source.parties;
     <a href={`${base}${termPagePath('lofter', term)}`} class="text-sm text-muted-foreground hover:text-foreground">&larr; Alla löften</a>
     <h1 class="mt-4 text-2xl font-bold tracking-tight md:text-4xl">{source.title}</h1>
     <p class="mt-2 text-muted-foreground">
-      {name}, {formatDate(source.date)}. Punkterna nedan är belägg om vad överenskommelsen innehåller, inte en bedömning.
+      {name}, {formatDate(source.date)}. Punkterna nedan visar vad överenskommelsen innehåller. De är belägg, inte bedömningar.
     </p>
 
     <section class="mt-6" aria-labelledby="kalla">
@@ -72,9 +71,8 @@ const signatories = source.parties;
         )
       }
       <p class="mt-4 text-sm">
-        {page.pointCount} punkter. {page.pointCount - page.unmatchedCount} motsvaras av minst ett vallöfte,
-        {' '}{page.unmatchedCount} av inget.
-        {counts && ` Vallöften mot ${name}: ${counts}.`}
+        {pointSummaryText(page.pointCount, page.unmatchedCount)}
+        {counts && ` ${counts}`}
       </p>
     </section>
 
@@ -110,7 +108,7 @@ const signatories = source.parties;
                       </ul>
                     </div>
                   ) : (
-                    <p class="mt-1 text-sm text-muted-foreground">Inget vallöfte kopplat till punkten.</p>
+                    <p class="mt-1 text-sm text-muted-foreground">Inget vallöfte är kopplat till punkten.</p>
                   )}
                 </li>
               ))}
@@ -127,8 +125,8 @@ const signatories = source.parties;
             Vallöften som {name} inte tar upp ({page.notAddressedCount})
           </h2>
           <p class="mt-2 text-sm text-muted-foreground">
-            <AgreementBadge outcome="not_addressed" source={source} size="list" /> betyder att vi inte hittat
-            löftet i texten. Det säger inget om löftet i övrigt.
+            <AgreementBadge outcome="not_addressed" source={source} size="list" /> betyder att vi inte har hittat
+            löftet i avtalets text. Det säger inget om löftet i övrigt.
           </p>
           <details class="mt-4">
             <summary class="cursor-pointer font-medium">Visa lista</summary>

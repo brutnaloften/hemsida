@@ -177,20 +177,22 @@ export interface ReviewHistoryEntry {
  */
 export const REVERT_REASONS: Record<string, string> = {
   planned_not_decided:
-    'Ett dokument användes som belägg för ett beslut, men riksdagen hade ännu inte fattat det.',
+    'Bedömningen byggde på ett betänkande som riksdagen ännu inte hade röstat om.',
   continuing_budget_line:
     'Belägget var ett kapitel i budgetpropositionen som inte visade någon ny eller ändrad åtgärd för löftet.',
   budget_direction_contradicts:
-    'Budgetändringen som angavs som stöd gick i motsatt riktning mot löftet.',
+    'Budgetändringen som angavs som stöd för löftet gick i motsatt riktning.',
   outcome_type_rule:
-    'Löftet gäller ett resultat, och då räcker inte riksdagsdokument ensamma som belägg.',
-  unit_error: 'Ett belopp i motiveringen var fel.',
+    'Löftet gäller ett mätbart resultat. Då räcker inte riksdagens dokument som belägg, det behövs också statistik.',
+  unit_error: 'Ett belopp i motiveringen var tusen gånger för stort eller för litet.',
   false_absence_claim:
-    'Motiveringen påstod att något saknades i ett dokument som faktiskt tar upp det.',
+    'Motiveringen påstod att ett dokument inte tog upp en sak som dokumentet faktiskt tar upp.',
   evidence_mismatch: 'Belägget handlade inte om den åtgärd som löftet gäller.',
-  false_decision_claim: 'Motiveringen påstod att det fanns ett beslut som inget belägg visar.',
-  date_inconsistency: 'Datumen för beläggen gick inte ihop.',
-  other_rule_violation: 'Bedömningen följde inte reglerna för hur löften bedöms.',
+  false_decision_claim:
+    'Motiveringen påstod att riksdagen hade fattat ett beslut, men inget av beläggen visar det.',
+  date_inconsistency:
+    'Datumen på beläggen stämde inte med varandra, eller så saknades ett riktigt datum.',
+  other_rule_violation: 'Bedömningen följde inte reglerna för hur vi bedömer löften.',
 };
 
 export interface Retraction {
@@ -219,8 +221,8 @@ export function retractionOf(
     const label = verdictLabel(rejection.from_verdict);
     return {
       text: label
-        ? `Bedömningen ”${label}” föreslogs men godkändes inte vid en andra granskning av en AI-modell.`
-        : 'Ett föreslaget belägg godkändes inte vid en andra granskning av en AI-modell.',
+        ? `En AI-modell föreslog bedömningen ”${label}”. Förslaget godkändes inte i den andra granskningen, som också görs av en AI-modell.`
+        : 'En AI-modell föreslog ett belägg för löftet. Förslaget godkändes inte i den andra granskningen, som också görs av en AI-modell.',
       date: rejection.date,
       reasons: rejection.categories.flatMap((c) => REVERT_REASONS[c] ?? []),
     };
@@ -257,7 +259,7 @@ export function reviewRecords(id: string, entries: readonly ReviewHistoryEntry[]
       text:
         e.source === 'reviewer_retry'
           ? 'En andra AI-granskning underkände det första förslaget. Ett omarbetat förslag godkändes.'
-          : 'En andra AI-granskning underkände ett förslag, som drogs tillbaka.',
+          : 'En andra AI-granskning underkände ett förslag, och förslaget drogs tillbaka.',
       reasons: e.categories.flatMap((c) => REVERT_REASONS[c] ?? []),
       pr:
         e.pr_number === undefined
@@ -282,7 +284,7 @@ export function whyFulfilled(
       ? 'Löftet gäller en utredning, och det räcker att den har tillsatts genom ett direktiv.'
       : undefined;
   if (promise.type === 'outcome')
-    return 'Löftet gäller ett resultat: statistiken visar att målet har nåtts, och det finns också dokument om åtgärder.';
+    return 'Löftet gäller ett resultat. Statistiken visar att målet har nåtts, och det finns också dokument om åtgärder.';
   if (docs.some((e) => e.kind === 'sfs'))
     return 'Lagen är utfärdad. Det räcker även om den träder i kraft senare.';
   if (promise.type === 'budget') {
@@ -301,7 +303,7 @@ export function whyFulfilled(
     promise.type === 'other_action' &&
     docs.some((e) => (e.kind === 'bet' || e.kind === 'skr') && e.relevance === 'full')
   )
-    return 'Löftet gäller en åtgärd som inte kräver en ny lag, och dokumentet som utgör själva åtgärden finns.';
+    return 'Löftet gäller en åtgärd som inte kräver en ny lag, och det finns ett dokument som är själva åtgärden.';
   return undefined;
 }
 
