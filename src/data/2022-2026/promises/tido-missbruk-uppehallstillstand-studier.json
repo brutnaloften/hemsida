@@ -26,10 +26,10 @@
     "spårbyte"
   ],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i en promemoria i början av 2025 och i en proposition i februari 2026 att studenters rätt att arbeta begränsas och att kraven skärps för att motverka missbruk av uppehållstillstånd för studier. Riksdagen biföll förslaget i april 2026, och regeringen avser att begränsa arbetet till 15 timmar i veckan. En lagändring i utlänningslagen trädde i kraft 11 juni 2026 och täcker en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "En utredning som presenterades i början av 2025 kartlade missbruket och föreslog åtgärder. Riksdagen beslutade i april 2026 att ett studietillstånd ska kunna återkallas, eller förlängning vägras, för den som arbetar mer än tillåtet, och att det ska krävas mer avklarade studier för att inifrån Sverige byta till ett annat tillstånd. Regeringen angav att den avser att begränsa arbetet under terminerna till 15 timmar i veckan. Lagändringen trädde i kraft den 11 juni 2026. Redan tidigare kunde en ansökan avslås om det fanns grundad anledning att anta att syftet var ett annat än studier.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
@@ -40,6 +40,12 @@
         "value": "in_progress",
         "assessedBy": "ai",
         "reasoning": "En promemoria från januari 2025 föreslog begränsningar av studenters rätt att arbeta och strängare krav på studieframsteg. Regeringen lade i februari 2026 fram en proposition med liknande åtgärder, och riksdagen biföll den i april 2026, bland annat en gräns på 15 arbetstimmar per vecka. Det täcker arbetsdelen. Kartläggning, fler avslagsgrunder och begränsad ansökan inifrån Sverige nämns inte i dokumenten.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i en promemoria i början av 2025 och i en proposition i februari 2026 att studenters rätt att arbeta begränsas och att kraven skärps för att motverka missbruk av uppehållstillstånd för studier. Riksdagen biföll förslaget i april 2026, och regeringen avser att begränsa arbetet till 15 timmar i veckan. En lagändring i utlänningslagen trädde i kraft 11 juni 2026 och täcker en del av löftet.",
         "date": "2026-11-11"
       }
     ]
@@ -82,8 +88,8 @@
       "title": "Lag (2026:457) om ändring i utlänningslagen (2005:716)",
       "date": "2026-06-11",
       "url": "https://svenskforfattningssamling.se/doc/2026457.html",
-      "relevance": "partial",
-      "note": "Kartläggningen av missbruk och begränsningar i möjligheten att ansöka inifrån Sverige för studerande framgår inte. Propositionen utökar i stället inifrånansökan för forskare och doktorander."
+      "relevance": "full",
+      "note": null
     }
   ]
 }

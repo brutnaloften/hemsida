@@ -26,10 +26,10 @@
     "undantag"
   ],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i september 2023 fram ett förslag om att begränsa undantagen från försörjningskravet för alternativt skyddsbehövande. Riksdagen biföll det i oktober 2023 och en lagändring trädde i kraft den 1 december 2023. En ny lagändring om skärpta villkor för anhöriginvandring trädde i kraft den 1 oktober 2026. Lagarna täcker en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "Riksdagen beslutade i oktober 2023 att begränsa undantagen från försörjningskravet för alternativt skyddsbehövande och att ta bort en särskild tidsfristregel som gynnade vidarebosatta flyktingar. Det trädde i kraft den 1 december 2023. I augusti 2026 beslutade riksdagen att begränsa undantagen även i övrigt, bland annat genom att det i vissa fall krävs synnerliga skäl för undantag. De ändringarna trädde i kraft den 1 oktober 2026.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
@@ -40,6 +40,12 @@
         "value": "in_progress",
         "assessedBy": "ai",
         "reasoning": "Regeringen föreslog i september 2023 att undantagen från försörjningskravet begränsas för alternativt skyddsbehövande, och riksdagen biföll ändringar i oktober 2023 som gör att kravet gäller i fler fall. En utredning i september 2025 och en proposition i juni 2026 föreslog fler skärpningar, och riksdagen beslutade i augusti 2026. Dokumenten tar inte uttryckligen upp vidarebosatta.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i september 2023 fram ett förslag om att begränsa undantagen från försörjningskravet för alternativt skyddsbehövande. Riksdagen biföll det i oktober 2023 och en lagändring trädde i kraft den 1 december 2023. En ny lagändring om skärpta villkor för anhöriginvandring trädde i kraft den 1 oktober 2026. Lagarna täcker en del av löftet.",
         "date": "2026-11-11"
       }
     ]
@@ -72,8 +78,8 @@
       "title": "Lag (2023:652) om ändring i utlänningslagen (2005:716)",
       "date": "2023-12-01",
       "url": "https://svenskforfattningssamling.se/doc/2023652.html",
-      "relevance": "partial",
-      "note": "Texten visar inte att undantagen begränsas i allmänhet eller för vidarebosatta."
+      "relevance": "full",
+      "note": null
     },
     {
       "kind": "sou",
@@ -112,8 +118,8 @@
       "title": "Lag (2026:1686) om ändring i utlänningslagen (2005:716)",
       "date": "2026-10-01",
       "url": "https://svenskforfattningssamling.se/doc/20261686.html",
-      "relevance": "partial",
-      "note": "Texten visar inte uttryckligen hur undantagen begränsas för alternativt skyddsbehövande, i allmänhet och för vidarebosatta."
+      "relevance": "full",
+      "note": null
     }
   ]
 }

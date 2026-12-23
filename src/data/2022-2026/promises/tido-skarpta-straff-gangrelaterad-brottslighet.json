@@ -26,10 +26,10 @@
     "Gängbrottsutredningen"
   ],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i januari 2023 skärpta straff för bland annat olaga hot, rån och utpressning, och riksdagen beslutade om det i maj 2023. Ändringar i brottsbalken trädde i kraft 1 juli 2023. Riksdagen beslutade i juni 2026 om dubbla straff för brott i kriminella nätverk och skärpta straffskalor, och nya lagändringar trädde i kraft 1 augusti 2026. Lagarna täcker en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "Riksdagen beslutade i maj 2023 om skärpta straff för bland annat olaga hot, rån och utpressning, och i december 2023 om skärpta straff för vapenbrott. I juni 2026 beslutade riksdagen om skärpta straffskalor för bland annat grovt bedrägeri och grovt ocker, och om att straffvärdet som utgångspunkt ska bedömas som dubbelt så högt för brott med koppling till kriminella nätverk, oavsett brottstyp. Lagändringarna trädde i kraft den 1 juli 2023, den 1 januari 2024 och den 1 augusti 2026. Straffen för övergrepp i rättssak hade skärpts redan i juli 2022, och även det brottet omfattas av dubbleringen.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
@@ -40,6 +40,12 @@
         "value": "in_progress",
         "assessedBy": "ai",
         "reasoning": "Regeringen föreslog i januari 2023 högre straff för olaga hot, rån och utpressning, och riksdagen fattade beslut i maj 2023. En statlig utredning från juni 2025 föreslog en ny straffskärpningsregel för brott i kriminella nätverk och högre minimistraff för bedrägeri och ocker. I april 2026 föreslog regeringen dubbla straff för sådana brott och skärpta straffskalor, och riksdagen fattade beslut i juni 2026.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i januari 2023 skärpta straff för bland annat olaga hot, rån och utpressning, och riksdagen beslutade om det i maj 2023. Ändringar i brottsbalken trädde i kraft 1 juli 2023. Riksdagen beslutade i juni 2026 om dubbla straff för brott i kriminella nätverk och skärpta straffskalor, och nya lagändringar trädde i kraft 1 augusti 2026. Lagarna täcker en del av löftet.",
         "date": "2026-11-11"
       }
     ]
@@ -84,6 +90,36 @@
       "url": "https://svenskforfattningssamling.se/doc/2023258.html",
       "relevance": "partial",
       "note": "Lagen rör inte de brott som löftet nämner, som vapenbrott, övergrepp i rättssak, utpressning, bedrägeri, ocker, rån och olaga hot. Dessa regleras i andra lagar."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB0333",
+      "designation": "Prop. 2023/24:33",
+      "title": "Skjutvapen och explosiva varor – skärpta straff för de allvarligare brotten",
+      "date": "2023-10-26",
+      "url": "https://data.riksdagen.se/dokument/HB0333.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01JuU4",
+      "designation": "Bet. 2023/24:JuU4",
+      "title": "Skjutvapen och explosiva varor – skärpta straff för de allvarligare brotten",
+      "date": "2023-12-07",
+      "url": "https://data.riksdagen.se/dokument/HB01JuU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-872",
+      "designation": "SFS 2023:872",
+      "title": "Lag (2023:872) om ändring i vapenlagen (1996:67)",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023872.html",
+      "relevance": "partial",
+      "note": "Skärper straffskalorna för vapenbrott."
     },
     {
       "kind": "sou",
@@ -137,8 +173,8 @@
       "title": "Lag (2026:1318) om ändring i brottsbalken",
       "date": "2026-08-01",
       "url": "https://svenskforfattningssamling.se/doc/20261318.html",
-      "relevance": "partial",
-      "note": "Lagen är en generell straffskärpning och inte avgränsad till gängbrottslighet; texten visar inte tydligt att alla uppräknade brott (vapenbrott, övergrepp i rättssak, utpressning, bedrägeri, ocker, rån, olaga hot) skärps, och vapenbrott ligger i annan lag."
+      "relevance": "full",
+      "note": null
     },
     {
       "kind": "sfs",

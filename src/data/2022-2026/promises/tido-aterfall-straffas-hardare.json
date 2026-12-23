@@ -25,10 +25,10 @@
     "upprepad brottslighet"
   ],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i mars 2026 att återfall ska väga tyngre när straffet bestäms, och i april 2026 dubbla straff för flera brott och skärpta straffskalor. Riksdagen beslutade om förslagen i maj och juni. Ändringar i brottsbalken trädde i kraft den 2 juli och den 1 augusti 2026. Lagarna täcker en del av löftet: hårdare reaktioner vid återfall och högre straff för flera brott.",
-    "date": "2026-11-11",
+    "reasoning": "Riksdagen beslutade i maj 2026 att återfall i brott ska väga tyngre när straffet bestäms, och att straffet vid vissa återfall får överstiga brottets straffskala med upp till sex år i stället för fyra. Ändringarna trädde i kraft den 2 juli 2026. I juni 2026 beslutade riksdagen också att göra om reglerna i 26 kap. 2 § brottsbalken om straff för flera brott, så att straffet kan bli upp till dubbelt så högt som det högsta maximistraffet. Den ändringen trädde i kraft den 1 augusti 2026.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
@@ -39,6 +39,12 @@
         "value": "in_progress",
         "assessedBy": "ai",
         "reasoning": "Utredningar föreslog 2023 och juli 2024 hårdare regler för upprepad brottslighet, bland annat att straffet vid återfall kan överstiga straffskalan med sex år i stället för fyra. Regeringen lade i mars och april 2026 fram propositioner om återfall och skärpta straffskalor, och riksdagen beslutade i maj och juni 2026. Reformen av reglerna i 26 kap. 2 § brottsbalken nämns inte i dokumenten.",
+        "date": "2026-11-11"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i mars 2026 att återfall ska väga tyngre när straffet bestäms, och i april 2026 dubbla straff för flera brott och skärpta straffskalor. Riksdagen beslutade om förslagen i maj och juni. Ändringar i brottsbalken trädde i kraft den 2 juli och den 1 augusti 2026. Lagarna täcker en del av löftet: hårdare reaktioner vid återfall och högre straff för flera brott.",
         "date": "2026-11-11"
       }
     ]
@@ -121,8 +127,8 @@
       "title": "Lag (2026:924) om ändring i brottsbalken",
       "date": "2026-07-02",
       "url": "https://svenskforfattningssamling.se/doc/2026924.html",
-      "relevance": "partial",
-      "note": "Texten visar inte att straffet vid upprepade återfall kan överstiga brottets straffskala, och 26 kap. 2 § brottsbalken ändras inte, så den delen av reformen saknas."
+      "relevance": "full",
+      "note": null
     },
     {
       "kind": "sfs",
@@ -131,8 +137,8 @@
       "title": "Lag (2026:1318) om ändring i brottsbalken",
       "date": "2026-08-01",
       "url": "https://svenskforfattningssamling.se/doc/20261318.html",
-      "relevance": "partial",
-      "note": "Texten visar inte att återfall i brott som sådant straffas hårdare eller att 26 kap. 2 § (återfallsreglerna) reformeras så att straffet vid upprepade återfall kan överstiga straffskalan."
+      "relevance": "full",
+      "note": null
     }
   ]
 }
