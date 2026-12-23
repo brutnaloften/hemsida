@@ -1,8 +1,9 @@
 /**
  * Page titles, meta descriptions and JSON-LD (schema.org) for search engines. Pure functions so
- * they can be unit-tested. Only facts that are on the page go into the structured data.
+ * they can be unit-tested. Only facts that are on the site go into the structured data.
  */
 import { partyName } from './promise-labels';
+import { PUBLISHER } from './publisher';
 import { REPO_URL } from './repo';
 import { VERDICT_LABELS, type VERDICTS } from '../schema/promise';
 
@@ -91,6 +92,8 @@ export function organizationLd(site: string | URL): JsonLd {
     url: pageUrl('', site),
     logo: new URL('icon-512.png', site).href,
     sameAs: [REPO_URL],
+    email: PUBLISHER.email,
+    funder: { '@type': 'Organization', name: PUBLISHER.name, url: PUBLISHER.url },
   };
 }
 
