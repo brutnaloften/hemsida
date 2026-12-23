@@ -3329,14 +3329,14 @@
   {
     "section": "Familjepolitik",
     "promise": {
-      "id": "val2018-sd-starkt-foraldrapenning-och-bostadsbidrag",
+      "id": "val2018-sd-starkt-bostadsbidrag-barnfamiljer",
       "term": "2018-2022",
-      "title": "Stärkt föräldrapenning och bostadsbidrag",
-      "description": "Barnfamiljers ekonomi förbättras genom stärkt föräldrapenning och bostadsbidrag.",
+      "title": "Stärkt bostadsbidrag för barnfamiljer",
+      "description": "Barnfamiljers ekonomi förbättras genom ett stärkt bostadsbidrag.",
       "source": {
         "id": "valmanifest-2018-sd",
         "page": 14,
-        "quote": "Förbättra barnfamiljers ekonomi genom stärkt föräldrapenning och bostadsbidrag"
+        "quote": "och bostadsbidrag, ett nytt"
       },
       "parties": ["SD"],
       "roles": {
@@ -3345,7 +3345,36 @@
       "type": "budget",
       "area": "Familj och jämställdhet",
       "committee": "SfU",
-      "keywords": ["föräldrapenning", "bostadsbidrag", "barnfamiljer", "ekonomiskt stöd"],
+      "keywords": ["bostadsbidrag", "barnfamiljer", "ekonomiskt stöd"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Familjepolitik",
+    "promise": {
+      "id": "val2018-sd-starkt-foraldrapenning",
+      "term": "2018-2022",
+      "title": "Stärkt föräldrapenning",
+      "description": "Barnfamiljers ekonomi förbättras genom en stärkt föräldrapenning.",
+      "source": {
+        "id": "valmanifest-2018-sd",
+        "page": 14,
+        "quote": "Förbättra barnfamiljers ekonomi genom stärkt föräldrapenning"
+      },
+      "parties": ["SD"],
+      "roles": {
+        "SD": "opposition"
+      },
+      "type": "budget",
+      "area": "Familj och jämställdhet",
+      "committee": "SfU",
+      "keywords": ["föräldrapenning", "föräldraförsäkring", "barnfamiljer"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -3758,7 +3787,7 @@
       "roles": {
         "SD": "opposition"
       },
-      "type": "vague",
+      "type": "other_action",
       "area": "Socialförsäkring och pensioner",
       "committee": "SfU",
       "keywords": ["Försäkringskassan", "Arbetsförmedlingen", "samordning", "sjukskrivning"],
@@ -4098,14 +4127,14 @@
   {
     "section": "Äldrepolitik",
     "promise": {
-      "id": "val2018-sd-hojt-bostadstillagg-och-garantipension",
+      "id": "val2018-sd-hojd-garantipension",
       "term": "2018-2022",
-      "title": "Höjt bostadstillägg och höjd garantipension",
-      "description": "Bostadstillägget för pensionärer och garantipensionen höjs.",
+      "title": "Höjd garantipension",
+      "description": "Garantipensionen höjs.",
       "source": {
         "id": "valmanifest-2018-sd",
         "page": 17,
-        "quote": "Höja bostadstillägget och garantipensionen"
+        "quote": "garantipensionen och slopa"
       },
       "parties": ["SD"],
       "roles": {
@@ -4114,7 +4143,36 @@
       "type": "legislative",
       "area": "Socialförsäkring och pensioner",
       "committee": "SfU",
-      "keywords": ["garantipension", "bostadstillägg för pensionärer", "pension", "BTP"],
+      "keywords": ["garantipension", "pension", "grundskydd", "pensionärer"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Äldrepolitik",
+    "promise": {
+      "id": "val2018-sd-hojt-bostadstillagg-pensionarer",
+      "term": "2018-2022",
+      "title": "Höjt bostadstillägg för pensionärer",
+      "description": "Bostadstillägget för pensionärer höjs.",
+      "source": {
+        "id": "valmanifest-2018-sd",
+        "page": 17,
+        "quote": "Höja bostadstillägget"
+      },
+      "parties": ["SD"],
+      "roles": {
+        "SD": "opposition"
+      },
+      "type": "legislative",
+      "area": "Socialförsäkring och pensioner",
+      "committee": "SfU",
+      "keywords": ["bostadstillägg för pensionärer", "BTP", "pensionärer", "pension"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -4304,7 +4362,7 @@
       "id": "val2018-sd-skattereduktion-aldre-som-arbetar",
       "term": "2018-2022",
       "title": "Skattereduktion för äldre som fortsätter arbeta",
-      "description": "Äldre som stannar kvar på arbetsmarknaden får en skattereduktion.",
+      "description": "Äldre som stannar kvar på arbetsmarknaden får en skattereduktion; finansieringsplanen tar upp den som ett förhöjt jobbskatteavdrag (JSA) för äldre.",
       "source": {
         "id": "valmanifest-2018-sd",
         "page": 17,
@@ -5532,7 +5590,7 @@
       "roles": {
         "SD": "opposition"
       },
-      "type": "vague",
+      "type": "legislative",
       "area": "Utrikes, bistånd och EU",
       "committee": "UU",
       "keywords": ["EU-utträde", "Swexit", "EU-medlemskap", "mellanstatligt samarbete"],
@@ -6568,14 +6626,14 @@
   {
     "section": "Landsbygden",
     "promise": {
-      "id": "val2018-sd-stoppa-vagslitageskatt-och-hojd-fordonsskatt",
+      "id": "val2018-sd-stoppa-hojd-fordonsskatt",
       "term": "2018-2022",
-      "title": "Stoppa vägslitageskatten och höjningen av fordonsskatten",
-      "description": "Den föreslagna vägslitageskatten och höjningen av fordonsskatten stoppas.",
+      "title": "Stoppa höjningen av fordonsskatten",
+      "description": "Höjningen av fordonsskatten stoppas.",
       "source": {
         "id": "valmanifest-2018-sd",
         "page": 24,
-        "quote": "stoppa den föreslagna vägslitageskatten och höjningen av fordonskatten"
+        "quote": "höjningen av fordonskatten"
       },
       "parties": ["SD"],
       "roles": {
@@ -6584,7 +6642,36 @@
       "type": "legislative",
       "area": "Ekonomi och skatter",
       "committee": "SkU",
-      "keywords": ["vägslitageskatt", "fordonsskatt", "kilometerskatt", "åkerier"],
+      "keywords": ["fordonsskatt", "bonus malus", "bilar", "skatt"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Landsbygden",
+    "promise": {
+      "id": "val2018-sd-stoppa-vagslitageskatt",
+      "term": "2018-2022",
+      "title": "Stoppa den föreslagna vägslitageskatten",
+      "description": "Den föreslagna vägslitageskatten för tunga lastbilar stoppas.",
+      "source": {
+        "id": "valmanifest-2018-sd",
+        "page": 24,
+        "quote": "stoppa den föreslagna vägslitageskatten"
+      },
+      "parties": ["SD"],
+      "roles": {
+        "SD": "opposition"
+      },
+      "type": "legislative",
+      "area": "Ekonomi och skatter",
+      "committee": "SkU",
+      "keywords": ["vägslitageskatt", "kilometerskatt", "åkerier", "lastbilar"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -6807,12 +6894,12 @@
     "promise": {
       "id": "val2018-sd-kulturkanon-i-skolundervisningen",
       "term": "2018-2022",
-      "title": "Kulturkanon i skolundervisningen",
-      "description": "En svensk kulturkanon införs i skolundervisningen och Sverige verkar för en nordisk kulturkanon i de nordiska skolorna.",
+      "title": "Svensk kulturkanon i skolundervisningen",
+      "description": "Den svenska kulturkanonen förs in i skolundervisningen.",
       "source": {
         "id": "valmanifest-2018-sd",
         "page": 25,
-        "quote": "Införa en svensk kulturkanon i skolundervisningen och verka för en nordisk kulturkanon i de nordiska skolorna"
+        "quote": "Införa en svensk kulturkanon i skolundervisningen"
       },
       "parties": ["SD"],
       "roles": {
@@ -6996,6 +7083,35 @@
       "area": "Kultur, medier och idrott",
       "committee": "KrU",
       "keywords": ["parasport", "sportotek", "funktionsnedsättning", "idrott"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Kultur",
+    "promise": {
+      "id": "val2018-sd-nordisk-kulturkanon-i-skolorna",
+      "term": "2018-2022",
+      "title": "En nordisk kulturkanon i de nordiska skolorna",
+      "description": "Sverige verkar för en gemensam nordisk kulturkanon i de nordiska ländernas skolor.",
+      "source": {
+        "id": "valmanifest-2018-sd",
+        "page": 25,
+        "quote": "verka för en nordisk kulturkanon i de nordiska skolorna"
+      },
+      "parties": ["SD"],
+      "roles": {
+        "SD": "opposition"
+      },
+      "type": "other_action",
+      "area": "Utrikes, bistånd och EU",
+      "committee": "UU",
+      "keywords": ["nordisk kulturkanon", "nordiskt samarbete", "skola", "Nordiska ministerrådet"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -7588,6 +7704,35 @@
   {
     "section": "Finansieringsplan",
     "promise": {
+      "id": "val2018-sd-besparing-regeringskansliet",
+      "term": "2018-2022",
+      "title": "Besparing på Regeringskansliet",
+      "description": "Anslaget till Regeringskansliet minskas med 500 miljoner kronor per år i finansieringsplanen.",
+      "source": {
+        "id": "valmanifest-2018-sd",
+        "page": 28,
+        "quote": "Besparing Regeringskansliet"
+      },
+      "parties": ["SD"],
+      "roles": {
+        "SD": "opposition"
+      },
+      "type": "budget",
+      "area": "Ekonomi och skatter",
+      "committee": "FiU",
+      "keywords": ["Regeringskansliet", "förvaltningsanslag", "besparing"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Finansieringsplan",
+    "promise": {
       "id": "val2018-sd-betesersattning",
       "term": "2018-2022",
       "title": "Betesersättning",
@@ -7605,35 +7750,6 @@
       "area": "Jordbruk, skog och djur",
       "committee": "MJU",
       "keywords": ["betesersättning", "betesdjur", "lantbruk", "landsbygdsprogrammet"],
-      "verdict": {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-12-23",
-        "history": []
-      },
-      "evidence": []
-    }
-  },
-  {
-    "section": "Finansieringsplan",
-    "promise": {
-      "id": "val2018-sd-forhojt-jobbskatteavdrag-aldre",
-      "term": "2018-2022",
-      "title": "Förhöjt jobbskatteavdrag för äldre",
-      "description": "Jobbskatteavdraget för äldre som arbetar höjs.",
-      "source": {
-        "id": "valmanifest-2018-sd",
-        "page": 28,
-        "quote": "Förhöjt JSA för äldre"
-      },
-      "parties": ["SD"],
-      "roles": {
-        "SD": "opposition"
-      },
-      "type": "legislative",
-      "area": "Ekonomi och skatter",
-      "committee": "SkU",
-      "keywords": ["jobbskatteavdrag", "äldre arbetstagare", "skattereduktion"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
@@ -7736,7 +7852,7 @@
       "id": "val2018-sd-slopad-kemikalieskatt",
       "term": "2018-2022",
       "title": "Slopad kemikalieskatt",
-      "description": "Kemikalieskatten på elektronik slopas.",
+      "description": "Kemikalieskatten slopas.",
       "source": {
         "id": "valmanifest-2018-sd",
         "page": 28,
@@ -7779,6 +7895,64 @@
       "area": "Ekonomi och skatter",
       "committee": "SkU",
       "keywords": ["särskild löneskatt", "äldre arbetstagare", "arbetsgivaravgift"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Finansieringsplan",
+    "promise": {
+      "id": "val2018-sd-slopade-bostadssubventioner",
+      "term": "2018-2022",
+      "title": "Slopade bostadssubventioner",
+      "description": "Bostadssubventioner slopas som en besparing i finansieringsplanen.",
+      "source": {
+        "id": "valmanifest-2018-sd",
+        "page": 28,
+        "quote": "Slopade bostadssubventioner"
+      },
+      "parties": ["SD"],
+      "roles": {
+        "SD": "opposition"
+      },
+      "type": "budget",
+      "area": "Bostäder och samhällsbyggnad",
+      "committee": "CU",
+      "keywords": ["investeringsstöd hyresrätter", "bostadssubventioner", "byggbonus", "besparing"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "section": "Finansieringsplan",
+    "promise": {
+      "id": "val2018-sd-slopade-ineffektiva-miljoatgarder",
+      "term": "2018-2022",
+      "title": "Slopade miljöåtgärder som partiet ser som ineffektiva, till exempel köp av skog",
+      "description": "Miljöåtgärder som partiet ser som ineffektiva, till exempel statens köp av skog, slopas som en besparing i finansieringsplanen.",
+      "source": {
+        "id": "valmanifest-2018-sd",
+        "page": 28,
+        "quote": "Ineffektiva miljöåtgärder (ex. köp av skog)"
+      },
+      "parties": ["SD"],
+      "roles": {
+        "SD": "opposition"
+      },
+      "type": "budget",
+      "area": "Klimat och miljö",
+      "committee": "MJU",
+      "keywords": ["skydd av skog", "naturvård", "miljöanslag", "besparing"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
