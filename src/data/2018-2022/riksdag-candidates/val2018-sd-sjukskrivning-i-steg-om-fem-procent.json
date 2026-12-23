@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-sjukskrivning-i-steg-om-fem-procent",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:sjukskrivningsgrad",
+    "keyword:partiell sjukskrivning",
+    "keyword:sjukpenning",
+    "keyword:arbetsförmåga",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H9031d11",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d11.html",
+      "found_by": ["keyword:sjukskrivningsgrad", "keyword:partiell sjukskrivning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B326",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "26",
+      "datum": "2020-04-29",
+      "titel": "En sjukförsäkring anpassad efter individen ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B326.html",
+      "found_by": ["keyword:sjukskrivningsgrad", "keyword:partiell sjukskrivning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB164",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "64",
+      "datum": "2022-06-09",
+      "titel": "Utvärdering av förändringarna i sjukförsäkringens regelverk",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB164.html",
+      "found_by": ["keyword:partiell sjukskrivning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B398",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "98",
+      "datum": "2021-12-15",
+      "titel": "Ett förbättrat trygghetssystem för företagare - enklare och mer förutsägbart ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B398.html",
+      "found_by": ["keyword:partiell sjukskrivning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU1",
+      "datum": "2021-12-10",
+      "titel": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU1.html",
+      "found_by": ["keyword:sjukpenning", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU5",
+      "datum": "2021-10-22",
+      "titel": "Angiven yrkesgrupp – åtgärder för en begriplig sjukförsäkring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU5.html",
+      "found_by": ["keyword:sjukpenning", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B369d2",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "69",
+      "datum": "2021-08-20",
+      "titel": "En sjukförsäkring med prevention, rehabilitering och trygghet, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B369d2.html",
+      "found_by": ["keyword:sjukskrivningsgrad", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU41",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU41",
+      "datum": "2021-02-26",
+      "titel": "Extra ändringsbudget för 2021 – Vissa ändrade regler inom sjukförsäkringen",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU41.html",
+      "found_by": ["keyword:sjukpenning", "keyword:arbetsförmåga"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B324",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "24",
+      "datum": "2021-01-01",
+      "titel": "Tillsammans för en välfungerande sjukskrivnings- och rehabiliteringsprocess",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B324.html",
+      "found_by": ["keyword:partiell sjukskrivning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU13",
+      "datum": "2020-02-18",
+      "titel": "Riksrevisionens rapport om jämställd sjukfrånvaro",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU13.html",
+      "found_by": ["keyword:arbetsförmåga", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B36",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "6",
+      "datum": "2020-01-31",
+      "titel": "En begriplig och trygg sjukförsäkring",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B36.html",
+      "found_by": ["keyword:partiell sjukskrivning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70350",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "50",
+      "datum": "2019-12-10",
+      "titel": "Riksrevisionens rapport om jämställd sjukfrånvaro",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70350.html",
+      "found_by": ["keyword:partiell sjukskrivning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B341",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "41",
+      "datum": "2019-09-16",
+      "titel": "Företagare i de sociala trygghetssystemen",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B341.html",
+      "found_by": ["keyword:partiell sjukskrivning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU20",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU20",
+      "datum": "2019-05-02",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU20.html",
+      "found_by": ["keyword:partiell sjukskrivning", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU13",
+      "datum": "2019-02-28",
+      "titel": "Riksrevisionens rapporter om bedömningen av arbetsförmåga vid psykisk ohälsa och försäkringsmedicinskt beslutsstöd",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU13.html",
+      "found_by": ["keyword:arbetsförmåga", "committee:SfU"],
+      "score": 2
+    }
+  ]
+}

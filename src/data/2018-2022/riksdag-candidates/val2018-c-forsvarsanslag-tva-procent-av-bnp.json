@@ -1,0 +1,226 @@
+{
+  "promise_id": "val2018-c-forsvarsanslag-tva-procent-av-bnp",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:försvarsanslag",
+    "keyword:två procent av BNP",
+    "keyword:försvarsbeslut",
+    "keyword:Försvarsmakten",
+    "all-keywords",
+    "committee:FöU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801FöU4",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FöU4",
+      "datum": "2020-12-09",
+      "titel": "Totalförsvaret 2021-2025",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H801FöU4.html",
+      "found_by": [
+        "keyword:försvarsanslag",
+        "keyword:två procent av BNP",
+        "keyword:försvarsbeslut",
+        "keyword:Försvarsmakten",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 6
+    },
+    {
+      "dok_id": "H901FöU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU1",
+      "datum": "2021-12-02",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU1.html",
+      "found_by": [
+        "keyword:försvarsanslag",
+        "keyword:två procent av BNP",
+        "keyword:Försvarsmakten",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H80330",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "30",
+      "datum": "2020-10-15",
+      "titel": "Totalförsvaret 2021–2025",
+      "organ": "Försvarsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80330.html",
+      "found_by": [
+        "keyword:försvarsanslag",
+        "keyword:två procent av BNP",
+        "keyword:försvarsbeslut",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701FöU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FöU1",
+      "datum": "2019-11-29",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H701FöU1.html",
+      "found_by": [
+        "keyword:försvarsanslag",
+        "keyword:försvarsbeslut",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601FöU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FöU1",
+      "datum": "2018-12-14",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H601FöU1.html",
+      "found_by": [
+        "keyword:försvarsanslag",
+        "keyword:försvarsbeslut",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "HAB324",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "24",
+      "datum": "2022-05-23",
+      "titel": "Materielförsörjningsstrategi ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB324.html",
+      "found_by": ["keyword:två procent av BNP", "keyword:försvarsbeslut", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H7B48",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "8",
+      "datum": "2019-05-14",
+      "titel": "Värnkraft - Inriktningen av säkerhetspolitiken och utformningen av det militära försvaret 2021-2025",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B48.html",
+      "found_by": ["keyword:försvarsanslag", "keyword:två procent av BNP", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB44",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "4",
+      "datum": "2022-03-11",
+      "titel": "Ökade möjligheter till användning av välfärdsteknik inom äldreomsorgen ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB44.html",
+      "found_by": ["keyword:två procent av BNP", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90363",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "63",
+      "datum": "2021-12-20",
+      "titel": "Riksrevisionens rapport om att bygga nationell försvarsförmåga – statens arbete med att stärka arméstridskrafterna",
+      "organ": "Försvarsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90363.html",
+      "found_by": ["keyword:försvarsbeslut", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FöU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FöU1",
+      "datum": "2020-12-01",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H801FöU1.html",
+      "found_by": ["keyword:försvarsanslag", "committee:FöU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FöU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FöU6",
+      "datum": "2019-02-15",
+      "titel": "Försvarspolitik",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H601FöU6.html",
+      "found_by": ["all-keywords", "committee:FöU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903241",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "241",
+      "datum": "2022-06-21",
+      "titel": "Riksrevisionens rapport om den årliga omräkningen av myndigheternas anslag",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903241.html",
+      "found_by": ["keyword:försvarsanslag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903100",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "100",
+      "datum": "2022-04-19",
+      "titel": "2022 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903100.html",
+      "found_by": ["keyword:två procent av BNP"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FöU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU9",
+      "datum": "2022-03-25",
+      "titel": "Militära frågor",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU9.html",
+      "found_by": ["keyword:Försvarsmakten"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FöU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU8",
+      "datum": "2022-03-24",
+      "titel": "Försvarsmaktens personal",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU8.html",
+      "found_by": ["keyword:Försvarsmakten"],
+      "score": 1
+    }
+  ]
+}

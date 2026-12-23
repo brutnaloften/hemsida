@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-v-hogre-skatt-pa-banksektorn",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:bankskatt",
+    "keyword:banksektorn",
+    "keyword:skatt på finansiell verksamhet",
+    "keyword:beskattning av banker",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU11",
+      "datum": "2021-12-13",
+      "titel": "Riskskatt för kreditinstitut",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU11.html",
+      "found_by": [
+        "keyword:bankskatt",
+        "keyword:skatt på finansiell verksamhet",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H90326",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "26",
+      "datum": "2021-10-28",
+      "titel": "Riskskatt för kreditinstitut",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90326.html",
+      "found_by": [
+        "keyword:bankskatt",
+        "keyword:banksektorn",
+        "keyword:skatt på finansiell verksamhet",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801FiU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU21",
+      "datum": "2021-06-18",
+      "titel": "Vårändringsbudget för 2021 samt extra ändringsbudget – förstärkt nedsättning av arbetsgivaravgifterna för 19–23-åringar under juni–augusti 2021",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU21.html",
+      "found_by": ["keyword:bankskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU24",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU24",
+      "datum": "2021-06-11",
+      "titel": "Utvärdering av penningpolitiken för perioden 2018–2020",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU24.html",
+      "found_by": ["keyword:bankskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU20",
+      "datum": "2021-06-11",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU20.html",
+      "found_by": ["keyword:bankskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU19",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU19",
+      "datum": "2021-03-31",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU19.html",
+      "found_by": ["keyword:bankskatt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803155",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "155",
+      "datum": "2021-03-23",
+      "titel": "Ändringar i regelverket om hantering av finansiella företag i kris",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803155.html",
+      "found_by": ["keyword:banksektorn", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU22",
+      "datum": "2021-03-11",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU22.html",
+      "found_by": ["keyword:banksektorn", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FiU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU1",
+      "datum": "2019-11-22",
+      "titel": "Statens budget 2020 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU1.html",
+      "found_by": ["keyword:bankskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903169",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "169",
+      "datum": "2022-03-22",
+      "titel": "Kompletterande bestämmelser till EU:s förordning om återhämtning och resolution av centrala motparter",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903169.html",
+      "found_by": ["keyword:banksektorn"],
+      "score": 1
+    },
+    {
+      "dok_id": "H803129",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "129",
+      "datum": "2021-03-23",
+      "titel": "Genomförande av ändringar i Solvens II-direktivet",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803129.html",
+      "found_by": ["keyword:banksektorn"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801SkU32",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU32",
+      "datum": "2021-02-09",
+      "titel": "Tillfällig skatte- och avgiftsfrihet för förmån av fri parkering och gåva till anställda",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU32.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H80336",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "36",
+      "datum": "2020-10-20",
+      "titel": "Ändringar i regelverket om kapitaltäckning",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80336.html",
+      "found_by": ["keyword:banksektorn"],
+      "score": 1
+    },
+    {
+      "dok_id": "H80324",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "24",
+      "datum": "2020-10-06",
+      "titel": "Ändrade krav på insiderförteckningar och några tillsynsfrågor",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80324.html",
+      "found_by": ["keyword:banksektorn"],
+      "score": 1
+    },
+    {
+      "dok_id": "H703174",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "174",
+      "datum": "2020-06-16",
+      "titel": "Några frågor om clearing av OTC-derivat och om transaktioner för värdepappersfinansiering",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703174.html",
+      "found_by": ["keyword:banksektorn"],
+      "score": 1
+    }
+  ]
+}

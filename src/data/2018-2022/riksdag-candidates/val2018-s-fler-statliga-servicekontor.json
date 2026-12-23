@@ -1,0 +1,207 @@
+{
+  "promise_id": "val2018-s-fler-statliga-servicekontor",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:servicekontor",
+    "keyword:statlig service",
+    "keyword:Statens servicecenter",
+    "all-keywords",
+    "committee:FiU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601KU35",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KU35",
+      "datum": "2019-04-12",
+      "titel": "Samlad struktur för tillhandahållande av lokal statlig service",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H601KU35.html",
+      "found_by": [
+        "keyword:servicekontor",
+        "keyword:statlig service",
+        "keyword:Statens servicecenter",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H60347",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "47",
+      "datum": "2019-02-26",
+      "titel": "Samlad struktur för tillhandahållande av lokal statlig service",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60347.html",
+      "found_by": [
+        "keyword:servicekontor",
+        "keyword:statlig service",
+        "keyword:Statens servicecenter",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901KU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU27",
+      "datum": "2022-02-18",
+      "titel": "Offentlig förvaltning",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU27.html",
+      "found_by": ["keyword:servicekontor", "keyword:statlig service", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB34",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "4",
+      "datum": "2022-02-08",
+      "titel": "Minska gapet - Åtgärder för jämställda livsinkomster",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB34.html",
+      "found_by": ["keyword:statlig service", "keyword:Statens servicecenter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031d3",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2022-01-01",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 2 Samhällsekonomi och finansförvaltning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d3.html",
+      "found_by": ["keyword:statlig service", "keyword:Statens servicecenter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90312",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "12",
+      "datum": "2021-10-14",
+      "titel": "Riksrevisionens rapport om myndigheters service till enskilda som inte kan eller vill vara digitala",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90312.html",
+      "found_by": ["keyword:servicekontor", "keyword:Statens servicecenter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B429",
+      "doktyp": "ds",
+      "rm": "2020",
+      "beteckning": "29",
+      "datum": "2020-12-18",
+      "titel": "En utvecklad organisation för lokal statlig service - slutredovisning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B429.html",
+      "found_by": ["keyword:statlig service", "keyword:Statens servicecenter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803218",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "218",
+      "datum": "2021-09-09",
+      "titel": "Riksrevisionens rapport om administrationen i statliga myndigheter",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803218.html",
+      "found_by": ["keyword:servicekontor", "keyword:Statens servicecenter"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KU22",
+      "datum": "2021-03-05",
+      "titel": "Offentlig förvaltning",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H801KU22.html",
+      "found_by": ["keyword:statlig service", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801NU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU14",
+      "datum": "2021-02-18",
+      "titel": "Regional utvecklingspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU14.html",
+      "found_by": ["keyword:statlig service", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701NU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU13",
+      "datum": "2020-03-19",
+      "titel": "Regional tillväxtpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU13.html",
+      "found_by": ["keyword:statlig service", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB1107",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "107",
+      "datum": "2022-07-07",
+      "titel": "En effektivare samordning av administrativa tjänster genom Statens servicecenter",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB1107.html",
+      "found_by": ["keyword:Statens servicecenter"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU49",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU49",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU21",
+      "datum": "2022-06-14",
+      "titel": "Vårändringsbudget för 2022 samt extra ändringsbudget om stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU21.html",
+      "found_by": ["committee:FiU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:servicekontor"],
+      "score": 1
+    }
+  ]
+}

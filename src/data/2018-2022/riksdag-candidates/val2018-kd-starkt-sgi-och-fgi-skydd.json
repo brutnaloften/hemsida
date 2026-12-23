@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-kd-starkt-sgi-och-fgi-skydd",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:SGI",
+    "keyword:FGI",
+    "keyword:sjukpenninggrundande inkomst",
+    "keyword:föräldrapenning",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SfU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU18",
+      "datum": "2022-04-29",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU18.html",
+      "found_by": ["keyword:SGI", "keyword:föräldrapenning", "all-keywords", "committee:SfU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU17",
+      "datum": "2022-05-09",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU17.html",
+      "found_by": ["keyword:SGI", "keyword:sjukpenninggrundande inkomst", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:SGI", "keyword:sjukpenninggrundande inkomst", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB331",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "31",
+      "datum": "2022-06-07",
+      "titel": "Rätt och lätt - ett förbättrat regelverk för VAB",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB331.html",
+      "found_by": ["keyword:sjukpenninggrundande inkomst", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B398",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "98",
+      "datum": "2021-12-15",
+      "titel": "Ett förbättrat trygghetssystem för företagare - enklare och mer förutsägbart ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B398.html",
+      "found_by": ["keyword:sjukpenninggrundande inkomst", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d14",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d14.html",
+      "found_by": ["keyword:SGI", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B418",
+      "doktyp": "ds",
+      "rm": "2021",
+      "beteckning": "18",
+      "datum": "2021-06-09",
+      "titel": "Omställningsstudiestöd - för flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B418.html",
+      "found_by": ["keyword:sjukpenninggrundande inkomst", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B359d8",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "59",
+      "datum": "2019-12-12",
+      "titel": "Samlade åtgärder för korrekta utbetalningar från välfärdssystemen - Rapport 6",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B359d8.html",
+      "found_by": ["keyword:sjukpenninggrundande inkomst", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU14",
+      "datum": "2022-06-14",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU14.html",
+      "found_by": ["keyword:föräldrapenning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FöU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU7",
+      "datum": "2022-04-21",
+      "titel": "Civilt försvar och krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU7.html",
+      "found_by": ["keyword:SGI"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903181",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "181",
+      "datum": "2022-03-22",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903181.html",
+      "found_by": ["keyword:SGI"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903175",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "175",
+      "datum": "2022-03-22",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903175.html",
+      "found_by": ["keyword:SGI"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU3",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU3",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU3.html",
+      "found_by": ["committee:SfU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90360",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "60",
+      "datum": "2021-11-09",
+      "titel": "Riksrevisionens rapport om Försäkringskassans arbete med att förebygga sjukskrivning",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90360.html",
+      "found_by": ["keyword:SGI"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9031d11",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d11.html",
+      "found_by": ["keyword:sjukpenninggrundande inkomst"],
+      "score": 1
+    }
+  ]
+}

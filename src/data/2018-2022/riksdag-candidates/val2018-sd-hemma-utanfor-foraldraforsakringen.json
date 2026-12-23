@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-sd-hemma-utanfor-foraldraforsakringen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:vårdnadsbidrag",
+    "keyword:föräldrar",
+    "keyword:barnomsorg i hemmet",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SfU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU18",
+      "datum": "2022-04-29",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU18.html",
+      "found_by": ["keyword:vårdnadsbidrag", "keyword:föräldrar", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SfU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU17",
+      "datum": "2021-03-12",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU17.html",
+      "found_by": ["keyword:vårdnadsbidrag", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SfU21",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU21",
+      "datum": "2019-05-02",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU21.html",
+      "found_by": ["keyword:vårdnadsbidrag", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB331",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "31",
+      "datum": "2022-06-07",
+      "titel": "Rätt och lätt - ett förbättrat regelverk för VAB",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB331.html",
+      "found_by": ["keyword:vårdnadsbidrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU28",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU28",
+      "datum": "2021-06-21",
+      "titel": "Ändrade regler i utlänningslagen",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU4",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU4",
+      "datum": "2020-12-11",
+      "titel": "Utgiftsområde 8 Migration",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU4.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B424",
+      "doktyp": "ds",
+      "rm": "2020",
+      "beteckning": "24",
+      "datum": "2020-11-04",
+      "titel": "Införandet av en familjevecka påbörjas - familjedagspenning vid lov, studiedagar och utvecklingssamtal",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B424.html",
+      "found_by": ["keyword:vårdnadsbidrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B35",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "5",
+      "datum": "2020-01-31",
+      "titel": "Fler ruttjänster och höjt tak för rutavdraget",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B35.html",
+      "found_by": ["keyword:barnomsorg i hemmet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB338",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "38",
+      "datum": "2022-07-01",
+      "titel": "Alla tiders föräldraskap",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB338.html",
+      "found_by": ["keyword:vårdnadsbidrag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU14",
+      "datum": "2022-06-14",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU14.html",
+      "found_by": ["keyword:föräldrar"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU26",
+      "datum": "2022-06-03",
+      "titel": "Ökad rättssäkerhet och snabbare verkställighet i internationella familjemål",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU26.html",
+      "found_by": ["keyword:föräldrar"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU6",
+      "datum": "2021-10-22",
+      "titel": "Justerad indragningsbestämmelse inom underhållsstödet",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU6.html",
+      "found_by": ["keyword:föräldrar"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801CU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU16",
+      "datum": "2021-06-16",
+      "titel": "Modernare regler för bekräftelse av föräldraskap, faderskapsundersökningar och för att åstadkomma könsneutral föräldraskapspresumtion",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU16.html",
+      "found_by": ["keyword:föräldrar"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801SoU26",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU26",
+      "datum": "2021-06-03",
+      "titel": "Förebyggande av våld i nära relationer",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU26.html",
+      "found_by": ["keyword:föräldrar"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801CU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU17",
+      "datum": "2021-05-21",
+      "titel": "Ett stärkt barnrättsperspektiv i vårdnadstvister",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU17.html",
+      "found_by": ["keyword:föräldrar"],
+      "score": 1
+    }
+  ]
+}

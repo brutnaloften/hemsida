@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-c-minska-klyvningen-pa-arbetsmarknaden",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:integration",
+    "keyword:arbetsmarknad",
+    "keyword:egenförsörjning",
+    "keyword:utanförskap",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU2",
+      "datum": "2021-12-14",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU2.html",
+      "found_by": [
+        "keyword:arbetsmarknad",
+        "keyword:egenförsörjning",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901AU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU9",
+      "datum": "2022-03-24",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU9.html",
+      "found_by": ["keyword:integration", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801AU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU9",
+      "datum": "2021-03-25",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU9.html",
+      "found_by": ["keyword:integration", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701AU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU9",
+      "datum": "2020-03-26",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU9.html",
+      "found_by": ["keyword:integration", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601AU7",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU7",
+      "datum": "2019-03-22",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU7.html",
+      "found_by": ["keyword:integration", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601AU2",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU2",
+      "datum": "2018-12-17",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU2.html",
+      "found_by": ["keyword:arbetsmarknad", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701FiU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU20",
+      "datum": "2020-06-11",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU20.html",
+      "found_by": ["keyword:integration", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU14",
+      "datum": "2019-06-14",
+      "titel": "Riksrevisionens rapport om jämställdhetsintegrering av integrationspolitiken",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU14.html",
+      "found_by": ["keyword:integration", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU6",
+      "datum": "2019-03-22",
+      "titel": "Arbetsmarknad och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU6.html",
+      "found_by": ["keyword:arbetsmarknad", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903264",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "264",
+      "datum": "2022-06-27",
+      "titel": "Redovisning av fördelning av medel från Allmänna arvsfonden under budgetåret 2021",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903264.html",
+      "found_by": ["keyword:utanförskap"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903250",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "250",
+      "datum": "2022-05-25",
+      "titel": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903250.html",
+      "found_by": ["keyword:utanförskap"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU19",
+      "datum": "2022-04-22",
+      "titel": "Socialtjänstens arbete m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU19.html",
+      "found_by": ["keyword:egenförsörjning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU17",
+      "datum": "2022-04-22",
+      "titel": "Skatteförfarande och folkbokföring",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU17.html",
+      "found_by": ["keyword:egenförsörjning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU6",
+      "datum": "2022-04-20",
+      "titel": "Internationellt utvecklingsbistånd",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU6.html",
+      "found_by": ["keyword:egenförsörjning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU18",
+      "datum": "2022-04-01",
+      "titel": "Vuxenutbildning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU18.html",
+      "found_by": ["keyword:egenförsörjning"],
+      "score": 1
+    }
+  ]
+}

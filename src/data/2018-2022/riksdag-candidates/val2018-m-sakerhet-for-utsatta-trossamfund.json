@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-m-sakerhet-for-utsatta-trossamfund",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:trossamfund",
+    "keyword:säkerhetshöjande åtgärder",
+    "keyword:bidrag",
+    "keyword:antisemitism",
+    "all-keywords",
+    "committee:KU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901KU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU29",
+      "datum": "2022-06-01",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU29.html",
+      "found_by": ["keyword:säkerhetshöjande åtgärder", "all-keywords", "committee:KU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901KU32",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU32",
+      "datum": "2022-03-18",
+      "titel": "Minoritetsfrågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU32.html",
+      "found_by": ["keyword:antisemitism", "all-keywords", "committee:KU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031d2",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 1 Rikets styrelse",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d2.html",
+      "found_by": ["keyword:säkerhetshöjande åtgärder", "keyword:antisemitism", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601KrU15",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KrU15",
+      "datum": "2019-04-15",
+      "titel": "Civila samhället inklusive trossamfund",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H601KrU15.html",
+      "found_by": ["keyword:trossamfund", "keyword:säkerhetshöjande åtgärder", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901KrU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU1",
+      "datum": "2021-11-29",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU1.html",
+      "found_by": ["keyword:trossamfund", "keyword:bidrag"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d19",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d19.html",
+      "found_by": ["keyword:säkerhetshöjande åtgärder", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KU1",
+      "datum": "2020-12-01",
+      "titel": "Utgiftsområde 1 Rikets styrelse",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H801KU1.html",
+      "found_by": ["all-keywords", "committee:KU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701KrU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "KrU1",
+      "datum": "2019-12-02",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H701KrU1.html",
+      "found_by": ["keyword:trossamfund", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701KU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "KU1",
+      "datum": "2019-11-29",
+      "titel": "Utgiftsområde 1 Rikets styrelse",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H701KU1.html",
+      "found_by": ["all-keywords", "committee:KU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601KU27",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KU27",
+      "datum": "2019-06-12",
+      "titel": "Fri- och rättigheter, m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H601KU27.html",
+      "found_by": ["all-keywords", "committee:KU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903272",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "272",
+      "datum": "2022-08-02",
+      "titel": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "found_by": ["keyword:trossamfund"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU19",
+      "datum": "2022-06-14",
+      "titel": "Trafiksäkerhet",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU19.html",
+      "found_by": ["keyword:säkerhetshöjande åtgärder"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KrU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU6",
+      "datum": "2022-04-25",
+      "titel": "Kulturarvsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU6.html",
+      "found_by": ["keyword:antisemitism"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU15",
+      "datum": "2022-04-01",
+      "titel": "Grundläggande om utbildning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU15.html",
+      "found_by": ["keyword:antisemitism"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903170",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "170",
+      "datum": "2022-03-22",
+      "titel": "Sveriges ordförandeskap i Organisationen för säkerhet och samarbete i Europa (OSSE) under 2021",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903170.html",
+      "found_by": ["keyword:antisemitism"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-l-samma-kvalitetskrav-pa-offentliga-och-privata-utforare",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kvalitetskrav",
+    "keyword:privata utförare",
+    "keyword:välfärd",
+    "keyword:tillsyn",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": ["keyword:privata utförare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B347",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "47",
+      "datum": "2020-08-26",
+      "titel": "Hållbar socialtjänst - En ny socialtjänstlag ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B347.html",
+      "found_by": ["keyword:privata utförare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B356",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "56",
+      "datum": "2019-12-12",
+      "titel": "Idéburen välfärd",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B356.html",
+      "found_by": ["keyword:välfärd", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B342",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "42",
+      "datum": "2019-10-01",
+      "titel": "Digifysiskt vårdval - Tillgänglig primärvård baserad på behov och kontinuitet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B342.html",
+      "found_by": ["keyword:privata utförare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU13",
+      "datum": "2019-03-18",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU13.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903260",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "260",
+      "datum": "2022-06-16",
+      "titel": "Ökad kontroll i hälso- och sjukvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903260.html",
+      "found_by": ["keyword:privata utförare"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["keyword:välfärd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["keyword:välfärd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU32",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU32",
+      "datum": "2022-06-03",
+      "titel": "En effektivisering av byggnadsnämndens tillsyn",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU32.html",
+      "found_by": ["keyword:tillsyn"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU28",
+      "datum": "2022-05-30",
+      "titel": "Idéburen välfärd",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU28.html",
+      "found_by": ["keyword:välfärd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU37",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU37",
+      "datum": "2022-05-20",
+      "titel": "Ändrade regler om säkerställda obligationer",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU37.html",
+      "found_by": ["keyword:kvalitetskrav"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU20",
+      "datum": "2022-04-29",
+      "titel": "Forskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU20.html",
+      "found_by": ["keyword:välfärd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU19",
+      "datum": "2022-04-22",
+      "titel": "Socialtjänstens arbete m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU19.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903179",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "179",
+      "datum": "2022-03-22",
+      "titel": "Ett bättre premiepensionssystem",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903179.html",
+      "found_by": ["keyword:kvalitetskrav"],
+      "score": 1
+    }
+  ]
+}

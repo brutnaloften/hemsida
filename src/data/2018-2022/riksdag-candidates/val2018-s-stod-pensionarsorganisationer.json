@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-s-stod-pensionarsorganisationer",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:pensionärsorganisationer",
+    "keyword:organisationsstöd",
+    "keyword:äldre",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H803139",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "139",
+      "datum": "2021-03-23",
+      "titel": "Ett modernt regelverk för Allmänna arvsfonden",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803139.html",
+      "found_by": ["keyword:organisationsstöd", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B335",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "35",
+      "datum": "2019-06-17",
+      "titel": "Demokrativillkor för bidrag till civilsamhället",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B335.html",
+      "found_by": ["keyword:organisationsstöd", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B47",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "7",
+      "datum": "2019-05-07",
+      "titel": "Ny modell för statsbidrag till vissa ideella organisationer inom brottsofferområdet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B47.html",
+      "found_by": ["keyword:organisationsstöd", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903272",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "272",
+      "datum": "2022-08-02",
+      "titel": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "found_by": ["keyword:pensionärsorganisationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903269",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "269",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "found_by": ["keyword:pensionärsorganisationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU21",
+      "datum": "2022-06-14",
+      "titel": "Vårändringsbudget för 2022 samt extra ändringsbudget om stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU21.html",
+      "found_by": ["keyword:pensionärsorganisationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU29",
+      "datum": "2022-06-13",
+      "titel": "Sjukersättning till äldre i förvärvsarbetande ålder",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU29.html",
+      "found_by": ["keyword:äldre"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90399",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "99",
+      "datum": "2022-04-19",
+      "titel": "Vårändringsbudget för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90399.html",
+      "found_by": ["keyword:pensionärsorganisationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903220",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "220",
+      "datum": "2022-04-12",
+      "titel": "Sjukersättning till äldre i förvärvsarbetande ålder",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903220.html",
+      "found_by": ["keyword:äldre"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FöU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU8",
+      "datum": "2022-03-24",
+      "titel": "Försvarsmaktens personal",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU8.html",
+      "found_by": ["keyword:organisationsstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU13",
+      "datum": "2022-03-21",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU13.html",
+      "found_by": ["keyword:äldre"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KrU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU2",
+      "datum": "2022-02-23",
+      "titel": "Det civila samhället",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU2.html",
+      "found_by": ["keyword:pensionärsorganisationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B3103",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "103",
+      "datum": "2022-01-01",
+      "titel": "Totalförsvarsanalys - en oberoende myndighet för uppföljning och utvärdering ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B3103.html",
+      "found_by": ["keyword:organisationsstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU1",
+      "datum": "2021-12-09",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU1.html",
+      "found_by": ["keyword:pensionärsorganisationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B366",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "66",
+      "datum": "2021-08-10",
+      "titel": "Rätt mottagare Demokrativillkor och integritet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B366.html",
+      "found_by": ["keyword:pensionärsorganisationer"],
+      "score": 1
+    }
+  ]
+}

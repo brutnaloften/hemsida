@@ -1,0 +1,202 @@
+{
+  "promise_id": "val2018-s-gemensamt-eu-asylsystem",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:EU:s asylsystem",
+    "keyword:ansvarsfördelning",
+    "keyword:migrationspakten",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SfU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU6",
+      "datum": "2020-11-06",
+      "titel": "Riksrevisionens rapport om återvändandeverksamheten",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU6.html",
+      "found_by": [
+        "keyword:ansvarsfördelning",
+        "keyword:migrationspakten",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": ["keyword:migrationspakten", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SfU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU20",
+      "datum": "2021-04-09",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU20.html",
+      "found_by": ["keyword:migrationspakten", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SfU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU20",
+      "datum": "2020-04-24",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU20.html",
+      "found_by": ["keyword:migrationspakten", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901UU4",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU4",
+      "datum": "2021-12-03",
+      "titel": "Kommissionens arbetsprogram 2022",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU4.html",
+      "found_by": ["keyword:migrationspakten", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d9",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 8 Migration",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d9.html",
+      "found_by": ["keyword:migrationspakten", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU10",
+      "datum": "2021-07-02",
+      "titel": "Verksamheten i Europeiska unionen under 2020",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU10.html",
+      "found_by": ["keyword:migrationspakten", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803115",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "115",
+      "datum": "2021-03-17",
+      "titel": "Verksamheten i Europeiska unionen under 2020",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H803115.html",
+      "found_by": ["keyword:migrationspakten", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UU5",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU5",
+      "datum": "2020-11-27",
+      "titel": "Kommissionens arbetsprogram 2021",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU5.html",
+      "found_by": ["keyword:migrationspakten", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701UU5",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UU5",
+      "datum": "2020-03-13",
+      "titel": "Kommissionens arbetsprogram 2020 och kommissionens meddelande om konferensen om Europas framtid",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H701UU5.html",
+      "found_by": ["keyword:migrationspakten", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU31",
+      "datum": "2022-06-16",
+      "titel": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU31.html",
+      "found_by": ["committee:SfU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU8",
+      "datum": "2022-02-10",
+      "titel": "Riksrevisionens rapport om att komma till Sverige som anhörig",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU8.html",
+      "found_by": ["committee:SfU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU3",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU3",
+      "datum": "2022-02-01",
+      "titel": "Kompletterande bestämmelser till EU:s förordning om en gemensam digital ingång",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU3.html",
+      "found_by": ["keyword:ansvarsfördelning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU12",
+      "datum": "2022-01-27",
+      "titel": "Riksrevisionens rapport om effektiviteten i Polismyndighetens arbete med information till brottsutsatta",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU12.html",
+      "found_by": ["keyword:ansvarsfördelning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU4",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU4",
+      "datum": "2021-12-10",
+      "titel": "Utgiftsområde 8 Migration",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU4.html",
+      "found_by": ["committee:SfU"],
+      "score": 1
+    }
+  ]
+}

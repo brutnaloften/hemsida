@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-l-avdragsgilla-donationer-till-kultur",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:gåvoavdrag",
+    "keyword:donationer",
+    "keyword:kultur",
+    "keyword:skattereduktion",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601SkU21",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU21",
+      "datum": "2019-05-22",
+      "titel": "Återinförd skattereduktion för gåvor till ideell verksamhet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU21.html",
+      "found_by": ["keyword:gåvoavdrag", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:donationer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903283",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "283",
+      "datum": "2022-09-06",
+      "titel": "Riksrevisionens rapport om statens krisstöd till idrott och kultur under coronapandemin",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903283.html",
+      "found_by": ["keyword:kultur"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903278",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "278",
+      "datum": "2022-07-12",
+      "titel": "Upphovsrätten på den digitala inre marknaden",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903278.html",
+      "found_by": ["keyword:donationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903260",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "260",
+      "datum": "2022-06-16",
+      "titel": "Ökad kontroll i hälso- och sjukvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903260.html",
+      "found_by": ["keyword:donationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903257",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "257",
+      "datum": "2022-06-16",
+      "titel": "En ny biobankslag",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903257.html",
+      "found_by": ["keyword:donationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU29",
+      "datum": "2022-06-01",
+      "titel": "Fri- och rättigheter m.m.",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU29.html",
+      "found_by": ["keyword:donationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU26",
+      "datum": "2022-05-11",
+      "titel": "Nya regler för organdonation",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU26.html",
+      "found_by": ["keyword:donationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU24",
+      "datum": "2022-05-06",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU24.html",
+      "found_by": ["keyword:skattereduktion"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KrU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU9",
+      "datum": "2022-04-25",
+      "titel": "Kultur och fritid för barn och unga",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU9.html",
+      "found_by": ["keyword:kultur"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KrU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU7",
+      "datum": "2022-04-11",
+      "titel": "Kultur för alla",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU7.html",
+      "found_by": ["keyword:kultur"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903115",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "115",
+      "datum": "2022-03-11",
+      "titel": "Verksamheten i Europeiska unionen under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H903115.html",
+      "found_by": ["keyword:donationer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903126",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "126",
+      "datum": "2022-03-08",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903126.html",
+      "found_by": ["keyword:skattereduktion"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903128",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "128",
+      "datum": "2022-02-28",
+      "titel": "Nya regler för organdonation",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903128.html",
+      "found_by": ["keyword:donationer"],
+      "score": 1
+    }
+  ]
+}

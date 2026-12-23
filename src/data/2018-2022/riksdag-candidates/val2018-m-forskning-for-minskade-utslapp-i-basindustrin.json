@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-m-forskning-for-minskade-utslapp-i-basindustrin",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:forskning",
+    "keyword:basindustri",
+    "keyword:fossilfritt stål",
+    "keyword:utsläppsminskning",
+    "all-keywords",
+    "committee:UbU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:basindustri", "keyword:utsläppsminskning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901NU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU12",
+      "datum": "2022-02-18",
+      "titel": "Näringspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU12.html",
+      "found_by": ["keyword:basindustri", "keyword:fossilfritt stål", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901UbU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU20",
+      "datum": "2022-04-29",
+      "titel": "Forskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU20.html",
+      "found_by": ["keyword:forskning", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": ["keyword:fossilfritt stål", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901MJU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU20",
+      "datum": "2022-03-24",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU20.html",
+      "found_by": ["keyword:fossilfritt stål", "keyword:utsläppsminskning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d22",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d22.html",
+      "found_by": ["keyword:utsläppsminskning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801NU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU20",
+      "datum": "2021-04-30",
+      "titel": "Näringspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU20.html",
+      "found_by": ["keyword:basindustri", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UbU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU16",
+      "datum": "2021-04-21",
+      "titel": "Forskning, frihet, framtid – kunskap och innovation för Sverige",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU16.html",
+      "found_by": ["keyword:forskning", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701NU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU12",
+      "datum": "2020-03-19",
+      "titel": "Näringspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU12.html",
+      "found_by": ["keyword:basindustri", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701NU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU4",
+      "datum": "2019-12-19",
+      "titel": "Statliga företag",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU4.html",
+      "found_by": ["keyword:fossilfritt stål", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UbU21",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UbU21",
+      "datum": "2019-06-04",
+      "titel": "Ny ordning för att främja god sed och hantera oredlighet i forskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H601UbU21.html",
+      "found_by": ["keyword:forskning", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB333",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "33",
+      "datum": "2022-06-14",
+      "titel": "Om prövning och omprövning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB333.html",
+      "found_by": ["keyword:fossilfritt stål"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU1.html",
+      "found_by": ["keyword:fossilfritt stål"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU1.html",
+      "found_by": ["committee:UbU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU3",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU3",
+      "datum": "2021-12-03",
+      "titel": "Utgiftsområde 21 Energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU3.html",
+      "found_by": ["keyword:fossilfritt stål"],
+      "score": 1
+    }
+  ]
+}

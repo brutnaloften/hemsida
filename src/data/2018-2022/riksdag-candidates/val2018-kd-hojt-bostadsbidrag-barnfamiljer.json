@@ -1,0 +1,213 @@
+{
+  "promise_id": "val2018-kd-hojt-bostadsbidrag-barnfamiljer",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:bostadsbidrag",
+    "keyword:barnfamiljer",
+    "keyword:ekonomisk utsatthet",
+    "keyword:barnfattigdom",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SfU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU17",
+      "datum": "2021-03-12",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU17.html",
+      "found_by": [
+        "keyword:bostadsbidrag",
+        "keyword:barnfattigdom",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H80310",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "10",
+      "datum": "2020-09-30",
+      "titel": "Riksrevisionens rapport om flerbarnstillägget i barnbidraget",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80310.html",
+      "found_by": [
+        "keyword:barnfamiljer",
+        "keyword:ekonomisk utsatthet",
+        "keyword:barnfattigdom",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SfU18",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU18",
+      "datum": "2020-04-03",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU18.html",
+      "found_by": [
+        "keyword:bostadsbidrag",
+        "keyword:barnfattigdom",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SoU24",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU24",
+      "datum": "2021-06-07",
+      "titel": "Socialtjänst- och barnfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU24.html",
+      "found_by": ["keyword:ekonomisk utsatthet", "keyword:barnfattigdom", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SfU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU9",
+      "datum": "2020-11-30",
+      "titel": "Riksrevisionens rapport om flerbarnstillägget i barnbidraget",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU9.html",
+      "found_by": ["keyword:bostadsbidrag", "keyword:barnfamiljer", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903269",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "269",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "found_by": ["keyword:barnfamiljer", "keyword:barnfattigdom"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU18",
+      "datum": "2022-04-29",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU18.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90399",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "99",
+      "datum": "2022-04-19",
+      "titel": "Vårändringsbudget för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90399.html",
+      "found_by": ["keyword:barnfamiljer", "keyword:barnfattigdom"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU3",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU3",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU3.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU21",
+      "datum": "2021-06-18",
+      "titel": "Vårändringsbudget för 2021 samt extra ändringsbudget – förstärkt nedsättning av arbetsgivaravgifterna för 19–23-åringar under juni–augusti 2021",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU21.html",
+      "found_by": ["keyword:barnfamiljer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU3",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU3",
+      "datum": "2020-12-09",
+      "titel": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU3.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU21",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU21",
+      "datum": "2019-05-02",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU21.html",
+      "found_by": ["keyword:barnfattigdom", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU49",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU49",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "found_by": ["keyword:barnfamiljer"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B3101d2",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "101",
+      "datum": "2022-01-19",
+      "titel": "Träffsäkert - Ett nytt bostads- och familjestöd (Bofast) och statlig underhållsreglering - Del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B3101d2.html",
+      "found_by": ["keyword:ekonomisk utsatthet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90348",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "48",
+      "datum": "2021-11-02",
+      "titel": "Kompletterande bestämmelser till EU:s förordningar inom sammanhållningspolitiken",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90348.html",
+      "found_by": ["keyword:barnfattigdom"],
+      "score": 1
+    }
+  ]
+}

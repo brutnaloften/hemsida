@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-mp-trygg-kollektivtrafik",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kollektivtrafik",
+    "keyword:trygghet",
+    "keyword:trygghetsvärdar",
+    "keyword:belysning",
+    "all-keywords",
+    "committee:TU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901TU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU19",
+      "datum": "2022-06-14",
+      "titel": "Trafiksäkerhet",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU19.html",
+      "found_by": ["keyword:belysning", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901TU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU7",
+      "datum": "2022-02-04",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU7.html",
+      "found_by": ["keyword:belysning", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901TU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU5",
+      "datum": "2022-01-28",
+      "titel": "Kollektivtrafikfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU5.html",
+      "found_by": ["keyword:kollektivtrafik", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801TU8",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU8",
+      "datum": "2021-03-17",
+      "titel": "Kollektivtrafikfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU8.html",
+      "found_by": ["keyword:kollektivtrafik", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601TU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "TU13",
+      "datum": "2019-05-10",
+      "titel": "Kollektivtrafik",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H601TU13.html",
+      "found_by": ["keyword:kollektivtrafik", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801JuU32",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU32",
+      "datum": "2021-06-10",
+      "titel": "Riksrevisionens rapport om Polismyndighetens arbete i utsatta områden",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU32.html",
+      "found_by": ["keyword:trygghetsvärdar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B38",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "8",
+      "datum": "2019-02-27",
+      "titel": "Kamerabevakning i kollektivtrafiken - ett enklare förfarande",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B38.html",
+      "found_by": ["keyword:trygghetsvärdar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["keyword:trygghetsvärdar"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU28",
+      "datum": "2022-06-02",
+      "titel": "Skolans arbete med trygghet och studiero",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU28.html",
+      "found_by": ["keyword:trygghet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU21",
+      "datum": "2022-05-20",
+      "titel": "Hittegods i kollektivtrafiken",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU21.html",
+      "found_by": ["keyword:kollektivtrafik"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU22",
+      "datum": "2022-04-29",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU22.html",
+      "found_by": ["keyword:trygghetsvärdar"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU5",
+      "datum": "2022-04-22",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU5.html",
+      "found_by": ["keyword:trygghetsvärdar"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903209",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "209",
+      "datum": "2022-04-12",
+      "titel": "Förstärkt kontroll av produkter med dubbla användningsområden",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903209.html",
+      "found_by": ["keyword:belysning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903218",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "218",
+      "datum": "2022-04-05",
+      "titel": "Hittegods i kollektivtrafiken",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903218.html",
+      "found_by": ["keyword:kollektivtrafik"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903203",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "203",
+      "datum": "2022-03-30",
+      "titel": "Utvecklingen på it-området när det gäller integritet och ny teknik",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903203.html",
+      "found_by": ["keyword:belysning"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-m-farre-statliga-myndigheter",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:antal myndigheter",
+    "keyword:myndighetsstruktur",
+    "keyword:sammanslagning",
+    "keyword:förvaltning",
+    "all-keywords",
+    "committee:KU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901FiU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU25",
+      "datum": "2022-03-22",
+      "titel": "Statlig förvaltning",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU25.html",
+      "found_by": ["keyword:myndighetsstruktur", "keyword:förvaltning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B331",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "31",
+      "datum": "2022-01-01",
+      "titel": "Kontroller på väg ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B331.html",
+      "found_by": ["keyword:antal myndigheter", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU25",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU25",
+      "datum": "2021-03-11",
+      "titel": "Statlig förvaltning",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU25.html",
+      "found_by": ["keyword:myndighetsstruktur", "keyword:förvaltning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FiU25",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU25",
+      "datum": "2020-03-27",
+      "titel": "Statlig förvaltning och statistikfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU25.html",
+      "found_by": ["keyword:myndighetsstruktur", "keyword:förvaltning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B343",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "43",
+      "datum": "2019-10-10",
+      "titel": "Med tillit följer bättre resultat - tillitsbaserad styrning och ledning i staten",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B343.html",
+      "found_by": ["keyword:antal myndigheter", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603109",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "109",
+      "datum": "2019-04-09",
+      "titel": "Riksrevisionens rapport om myndighetsreformen då Universitets- och högskolerådet och Universitetskanslersämbetet inrättades",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603109.html",
+      "found_by": ["keyword:myndighetsstruktur", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903286",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "286",
+      "datum": "2022-09-13",
+      "titel": "Bolags rörlighet över gränserna inom EU",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903286.html",
+      "found_by": ["keyword:sammanslagning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903251",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "251",
+      "datum": "2022-06-02",
+      "titel": "Samverkan mot penningtvätt och finansiering av terrorism",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903251.html",
+      "found_by": ["keyword:myndighetsstruktur"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU16",
+      "datum": "2022-06-02",
+      "titel": "Infrastrukturfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU16.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB323",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "23",
+      "datum": "2022-05-16",
+      "titel": "En oavvislig ersättningsrätt?",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB323.html",
+      "found_by": ["keyword:myndighetsstruktur"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU21",
+      "datum": "2022-05-13",
+      "titel": "Genomförande av elmarknadsdirektivet när det gäller nätverksamhet",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU21.html",
+      "found_by": ["keyword:sammanslagning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU34",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU34",
+      "datum": "2022-05-13",
+      "titel": "Kommunala och regionala frågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU34.html",
+      "found_by": ["committee:KU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU24",
+      "datum": "2022-05-05",
+      "titel": "Naturvård och biologisk mångfald",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU24.html",
+      "found_by": ["keyword:förvaltning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU19",
+      "datum": "2022-04-29",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU19.html",
+      "found_by": ["keyword:sammanslagning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KrU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU7",
+      "datum": "2022-04-11",
+      "titel": "Kultur för alla",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU7.html",
+      "found_by": ["keyword:myndighetsstruktur"],
+      "score": 1
+    }
+  ]
+}

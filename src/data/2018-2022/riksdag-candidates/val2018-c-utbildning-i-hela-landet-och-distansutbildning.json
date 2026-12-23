@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-c-utbildning-i-hela-landet-och-distansutbildning",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:byskolor",
+    "keyword:distansutbildning",
+    "keyword:fjärrundervisning",
+    "keyword:lärosäten",
+    "all-keywords",
+    "committee:UbU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701UbU23",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UbU23",
+      "datum": "2020-06-08",
+      "titel": "Fjärrundervisning, distansundervisning och vissa frågor om entreprenad",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H701UbU23.html",
+      "found_by": [
+        "keyword:byskolor",
+        "keyword:fjärrundervisning",
+        "all-keywords",
+        "committee:UbU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:distansutbildning", "keyword:lärosäten", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901UbU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU14",
+      "datum": "2022-03-18",
+      "titel": "Övergripande skolfrågor",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU14.html",
+      "found_by": ["all-keywords", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU1.html",
+      "found_by": ["all-keywords", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803213",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "213",
+      "datum": "2021-06-23",
+      "titel": "Riksrevisionens rapport om riktade utbyggnadsuppdrag till universitet och högskolor",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803213.html",
+      "found_by": ["keyword:distansutbildning", "keyword:lärosäten"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UbU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU10",
+      "datum": "2021-03-25",
+      "titel": "Övergripande skolfrågor",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU10.html",
+      "found_by": ["keyword:byskolor", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B328",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "28",
+      "datum": "2020-04-27",
+      "titel": "En mer likvärdig skola - minskad skolsegregation och förbättrad resurstilldelning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B328.html",
+      "found_by": ["keyword:byskolor", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703127",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "127",
+      "datum": "2020-03-23",
+      "titel": "Fjärrundervisning, distansundervisning och vissa frågor om entreprenad",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703127.html",
+      "found_by": ["keyword:distansutbildning", "keyword:fjärrundervisning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701UbU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UbU1",
+      "datum": "2019-12-12",
+      "titel": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H701UbU1.html",
+      "found_by": ["all-keywords", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU19",
+      "datum": "2022-06-09",
+      "titel": "Högskolan",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU19.html",
+      "found_by": ["keyword:distansutbildning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903236",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "236",
+      "datum": "2022-06-08",
+      "titel": "Resultatskrivelse om utvecklingssamarbete och humanitärt bistånd genom multilaterala organisationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903236.html",
+      "found_by": ["keyword:distansutbildning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB334",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "34",
+      "datum": "2022-06-07",
+      "titel": "I mål - vägar vidare för att fler unga ska nå målen med sin gymnasieutbildning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB334.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB332",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "32",
+      "datum": "2022-06-01",
+      "titel": "Ko ihmisarvoa mitathiin. Då människovärdet mättes ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB332.html",
+      "found_by": ["keyword:byskolor"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU32",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU32",
+      "datum": "2022-06-01",
+      "titel": "Ökad likvärdighet för skolhuvudmän",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU32.html",
+      "found_by": ["keyword:byskolor"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB326",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "26",
+      "datum": "2022-06-01",
+      "titel": "Extraordinära smittskyddsåtgärder - en bedömning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB326.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

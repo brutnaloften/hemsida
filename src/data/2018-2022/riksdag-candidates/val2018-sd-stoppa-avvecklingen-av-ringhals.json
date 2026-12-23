@@ -1,0 +1,210 @@
+{
+  "promise_id": "val2018-sd-stoppa-avvecklingen-av-ringhals",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:Ringhals",
+    "keyword:kärnkraft",
+    "keyword:avveckling",
+    "keyword:reaktorer",
+    "all-keywords",
+    "committee:NU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": [
+        "keyword:Ringhals",
+        "keyword:kärnkraft",
+        "keyword:reaktorer",
+        "all-keywords",
+        "committee:NU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801NU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU21",
+      "datum": "2021-04-30",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU21.html",
+      "found_by": [
+        "keyword:Ringhals",
+        "keyword:kärnkraft",
+        "keyword:reaktorer",
+        "all-keywords",
+        "committee:NU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H701NU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU14",
+      "datum": "2020-04-17",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU14.html",
+      "found_by": ["keyword:Ringhals", "keyword:reaktorer", "all-keywords", "committee:NU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701NU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU4",
+      "datum": "2019-12-19",
+      "titel": "Statliga företag",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU4.html",
+      "found_by": ["keyword:Ringhals", "keyword:avveckling", "all-keywords", "committee:NU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H70393",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "93",
+      "datum": "2020-03-09",
+      "titel": "Riksrevisionens rapport om statens arbete för att förhindra och hantera kärntekniska olyckor",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70393.html",
+      "found_by": ["keyword:Ringhals", "keyword:reaktorer", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601NU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU14",
+      "datum": "2019-05-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU14.html",
+      "found_by": ["keyword:kärnkraft", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901KU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU20",
+      "datum": "2022-06-07",
+      "titel": "Granskningsbetänkande",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU20.html",
+      "found_by": ["keyword:kärnkraft", "keyword:reaktorer"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901NU3",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU3",
+      "datum": "2021-12-03",
+      "titel": "Utgiftsområde 21 Energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU3.html",
+      "found_by": ["keyword:kärnkraft", "committee:NU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FöU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU1",
+      "datum": "2021-12-02",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU1.html",
+      "found_by": ["keyword:reaktorer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KU10",
+      "datum": "2020-11-30",
+      "titel": "Granskningsbetänkande hösten 2020",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H801KU10.html",
+      "found_by": ["keyword:Ringhals", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603153",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "153",
+      "datum": "2019-06-18",
+      "titel": "Första kontrollstationen för energiöverenskommelsen",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603153.html",
+      "found_by": ["keyword:reaktorer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU4",
+      "datum": "2019-02-18",
+      "titel": "Statliga företag",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU4.html",
+      "found_by": ["all-keywords", "committee:NU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:kärnkraft"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["keyword:reaktorer"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB159",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "59",
+      "datum": "2022-06-07",
+      "titel": "Mer ändamålsenliga regler för kontoföring av finansiella instrument och avveckling",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB159.html",
+      "found_by": ["keyword:avveckling"],
+      "score": 1
+    }
+  ]
+}

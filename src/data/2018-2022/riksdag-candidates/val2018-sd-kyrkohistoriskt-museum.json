@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-sd-kyrkohistoriskt-museum",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:museum",
+    "keyword:kyrkohistoria",
+    "keyword:kulturarv",
+    "all-keywords",
+    "committee:KrU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701KrU3",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "KrU3",
+      "datum": "2019-11-15",
+      "titel": "Det kyrkliga kulturarvet",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H701KrU3.html",
+      "found_by": ["keyword:kyrkohistoria", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB332",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "32",
+      "datum": "2022-06-01",
+      "titel": "Ko ihmisarvoa mitathiin. Då människovärdet mättes ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB332.html",
+      "found_by": ["keyword:kyrkohistoria", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901KrU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU6",
+      "datum": "2022-04-25",
+      "titel": "Kulturarvsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU6.html",
+      "found_by": ["keyword:museum", "keyword:kulturarv"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903278",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "278",
+      "datum": "2022-07-12",
+      "titel": "Upphovsrätten på den digitala inre marknaden",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903278.html",
+      "found_by": ["keyword:museum"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903264",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "264",
+      "datum": "2022-06-27",
+      "titel": "Redovisning av fördelning av medel från Allmänna arvsfonden under budgetåret 2021",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903264.html",
+      "found_by": ["keyword:kulturarv"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903225",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "225",
+      "datum": "2022-04-07",
+      "titel": "Den offentliga sektorns tillgängliggörande av data ",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903225.html",
+      "found_by": ["keyword:museum"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903211",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "211",
+      "datum": "2022-03-31",
+      "titel": "Insatser på plan- och byggområdet med anledning av invasionen av Ukraina",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903211.html",
+      "found_by": ["keyword:museum"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903157",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "157",
+      "datum": "2022-03-22",
+      "titel": "Tydligare krav på fristående förskolor, skolor och fritidshem med konfessionell inriktning",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903157.html",
+      "found_by": ["keyword:kulturarv"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90319",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "19",
+      "datum": "2021-10-05",
+      "titel": "En konsultationsordning i frågor som rör det samiska folket",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90319.html",
+      "found_by": ["keyword:kulturarv"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801KrU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU6",
+      "datum": "2021-04-26",
+      "titel": "Kulturarvsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU6.html",
+      "found_by": ["keyword:kulturarv"],
+      "score": 1
+    },
+    {
+      "dok_id": "H803103",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "103",
+      "datum": "2021-03-16",
+      "titel": "Kommittéberättelse - kommittéernas verksamhet under 2020",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H803103.html",
+      "found_by": ["keyword:museum"],
+      "score": 1
+    },
+    {
+      "dok_id": "H80379",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "79",
+      "datum": "2021-01-04",
+      "titel": "En tillfällig covid-19-lag",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80379.html",
+      "found_by": ["keyword:museum"],
+      "score": 1
+    },
+    {
+      "dok_id": "H80364",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "64",
+      "datum": "2020-12-17",
+      "titel": "En konsultationsordning i frågor som rör det samiska folket",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80364.html",
+      "found_by": ["keyword:kulturarv"],
+      "score": 1
+    },
+    {
+      "dok_id": "H701KrU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "KrU12",
+      "datum": "2020-06-10",
+      "titel": "Riksrevisionens rapport om fri entré till statliga museer",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H701KrU12.html",
+      "found_by": ["keyword:museum"],
+      "score": 1
+    },
+    {
+      "dok_id": "H703147",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "147",
+      "datum": "2020-04-16",
+      "titel": "Riksrevisionens rapport om fri entré till statliga museer",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703147.html",
+      "found_by": ["keyword:museum"],
+      "score": 1
+    }
+  ]
+}

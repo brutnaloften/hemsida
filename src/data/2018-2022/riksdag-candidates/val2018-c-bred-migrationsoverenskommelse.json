@@ -1,0 +1,213 @@
+{
+  "promise_id": "val2018-c-bred-migrationsoverenskommelse",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:migrationsöverenskommelse",
+    "keyword:parlamentarisk kommitté",
+    "keyword:migrationspolitik",
+    "keyword:blocköverskridande",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701SfU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU20",
+      "datum": "2020-04-24",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU20.html",
+      "found_by": [
+        "keyword:parlamentarisk kommitté",
+        "keyword:migrationspolitik",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SfU26",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU26",
+      "datum": "2019-06-13",
+      "titel": "Förlängning av lagen om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
+      "found_by": [
+        "keyword:parlamentarisk kommitté",
+        "keyword:blocköverskridande",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SfU16",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU16",
+      "datum": "2019-04-03",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU16.html",
+      "found_by": [
+        "keyword:parlamentarisk kommitté",
+        "keyword:blocköverskridande",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SfU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU20",
+      "datum": "2021-04-09",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU20.html",
+      "found_by": ["keyword:migrationspolitik", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SfU12",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU12",
+      "datum": "2020-12-02",
+      "titel": "Försörjningskravet för uppehållstillstånd enligt tillfälliga lagen",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU12.html",
+      "found_by": ["keyword:migrationsöverenskommelse", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SfU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU4",
+      "datum": "2019-12-12",
+      "titel": "Utgiftsområde 8 Migration",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU4.html",
+      "found_by": ["keyword:migrationsöverenskommelse", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SfU27",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU27",
+      "datum": "2021-05-31",
+      "titel": "Kompletterande regler för uppehållstillstånd vid gymnasiestudier",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU27.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601CU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU12",
+      "datum": "2019-04-24",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU12.html",
+      "found_by": ["keyword:migrationsöverenskommelse", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU21",
+      "datum": "2022-06-14",
+      "titel": "Vårändringsbudget för 2022 samt extra ändringsbudget om stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU21.html",
+      "found_by": ["keyword:blocköverskridande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": ["keyword:migrationspolitik"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": ["keyword:blocköverskridande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903181",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "181",
+      "datum": "2022-03-22",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903181.html",
+      "found_by": ["keyword:blocköverskridande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU32",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU32",
+      "datum": "2022-03-18",
+      "titel": "Minoritetsfrågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU32.html",
+      "found_by": ["keyword:parlamentarisk kommitté"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU9",
+      "datum": "2022-01-26",
+      "titel": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU9.html",
+      "found_by": ["keyword:migrationsöverenskommelse"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9031d9",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 8 Migration",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d9.html",
+      "found_by": ["keyword:migrationspolitik"],
+      "score": 1
+    }
+  ]
+}

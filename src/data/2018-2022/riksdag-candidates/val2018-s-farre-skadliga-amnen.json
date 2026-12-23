@@ -1,0 +1,207 @@
+{
+  "promise_id": "val2018-s-farre-skadliga-amnen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kemikalier",
+    "keyword:skadliga ämnen",
+    "keyword:giftfri miljö",
+    "all-keywords",
+    "committee:MJU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901MJU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU1.html",
+      "found_by": [
+        "keyword:skadliga ämnen",
+        "keyword:giftfri miljö",
+        "all-keywords",
+        "committee:MJU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801MJU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU14",
+      "datum": "2021-04-08",
+      "titel": "Kemikaliepolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU14.html",
+      "found_by": [
+        "keyword:skadliga ämnen",
+        "keyword:giftfri miljö",
+        "all-keywords",
+        "committee:MJU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901MJU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU25",
+      "datum": "2022-06-08",
+      "titel": "En ny växtskyddslag",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU25.html",
+      "found_by": ["keyword:kemikalier", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701MJU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU14",
+      "datum": "2020-04-24",
+      "titel": "Kemikaliepolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU14.html",
+      "found_by": ["keyword:kemikalier", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B33",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "3",
+      "datum": "2020-01-17",
+      "titel": "Hållbar slamhantering",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B33.html",
+      "found_by": ["keyword:skadliga ämnen", "keyword:giftfri miljö", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601MJU7",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU7",
+      "datum": "2019-02-19",
+      "titel": "Kemikaliepolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU7.html",
+      "found_by": ["keyword:giftfri miljö", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031d22",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d22.html",
+      "found_by": ["keyword:skadliga ämnen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801MJU12",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU12",
+      "datum": "2021-03-09",
+      "titel": "Granskning av kommissionens meddelande om en kemikaliestrategi för hållbarhet",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU12.html",
+      "found_by": ["keyword:giftfri miljö", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B383d2",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "83",
+      "datum": "2021-01-01",
+      "titel": "Havet och människa, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B383d2.html",
+      "found_by": ["keyword:giftfri miljö", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B345",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "45",
+      "datum": "2019-11-08",
+      "titel": "Framtidens kemikaliekontroll",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B345.html",
+      "found_by": ["keyword:giftfri miljö", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B322",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "22",
+      "datum": "2019-04-29",
+      "titel": "Sveriges miljöövervakning - dess uppgift och organisation för en god miljöförvaltning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B322.html",
+      "found_by": ["keyword:giftfri miljö", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B115",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "15",
+      "datum": "2019-04-18",
+      "titel": "Skatt på skadliga kemikalier i kläder och skor",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B115.html",
+      "found_by": ["keyword:kemikalier", "keyword:skadliga ämnen"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601MJU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU1",
+      "datum": "2018-12-14",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU1.html",
+      "found_by": ["keyword:giftfri miljö", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU33",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU33",
+      "datum": "2022-06-02",
+      "titel": "Uppskov med behandlingen av vissa ärenden",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU33.html",
+      "found_by": ["keyword:kemikalier"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903240",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "240",
+      "datum": "2022-05-10",
+      "titel": "BNP-indexering av skatterna på kemikalier i viss elektronik och avfallsförbränning",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903240.html",
+      "found_by": ["keyword:kemikalier"],
+      "score": 1
+    }
+  ]
+}

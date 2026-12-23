@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-mp-jamforelse-av-utbildningar",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:utbildningskvalitet",
+    "keyword:jämförelse",
+    "keyword:högre utbildning",
+    "keyword:studievägledning",
+    "all-keywords",
+    "committee:UbU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901UbU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU19",
+      "datum": "2022-06-09",
+      "titel": "Högskolan",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU19.html",
+      "found_by": [
+        "keyword:utbildningskvalitet",
+        "keyword:högre utbildning",
+        "all-keywords",
+        "committee:UbU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601UbU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UbU10",
+      "datum": "2019-04-10",
+      "titel": "Övergripande skolfrågor",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H601UbU10.html",
+      "found_by": [
+        "keyword:utbildningskvalitet",
+        "keyword:studievägledning",
+        "all-keywords",
+        "committee:UbU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H803213",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "213",
+      "datum": "2021-06-23",
+      "titel": "Riksrevisionens rapport om riktade utbyggnadsuppdrag till universitet och högskolor",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803213.html",
+      "found_by": ["keyword:utbildningskvalitet", "keyword:studievägledning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB334",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "34",
+      "datum": "2022-06-07",
+      "titel": "I mål - vägar vidare för att fler unga ska nå målen med sin gymnasieutbildning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB334.html",
+      "found_by": ["keyword:studievägledning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UbU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU14",
+      "datum": "2021-06-11",
+      "titel": "Högskolan",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU14.html",
+      "found_by": ["keyword:högre utbildning", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UbU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU13",
+      "datum": "2021-06-11",
+      "titel": "Gymnasieskolan",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU13.html",
+      "found_by": ["keyword:studievägledning", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B363d2",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "63",
+      "datum": "2020-11-12",
+      "titel": "Barnkonventionen och svensk rätt, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B363d2.html",
+      "found_by": ["keyword:studievägledning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701UbU15",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UbU15",
+      "datum": "2020-03-11",
+      "titel": "Högskolan",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H701UbU15.html",
+      "found_by": ["all-keywords", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70360",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "60",
+      "datum": "2019-12-11",
+      "titel": "Riksrevisionens rapport om resurseffektivitet och produktivitet vid Sveriges lärosäten i nordisk jämförelse",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70360.html",
+      "found_by": ["keyword:jämförelse", "keyword:studievägledning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UbU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UbU13",
+      "datum": "2019-05-03",
+      "titel": "Högskolan",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H601UbU13.html",
+      "found_by": ["keyword:högre utbildning", "committee:UbU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H6B378",
+      "doktyp": "sou",
+      "rm": "2018",
+      "beteckning": "78",
+      "datum": "2018-10-31",
+      "titel": "Ökad attraktionskraft för kunskapsnationen Sverige",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H6B378.html",
+      "found_by": ["keyword:högre utbildning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H6B373",
+      "doktyp": "sou",
+      "rm": "2018",
+      "beteckning": "73",
+      "datum": "2018-09-25",
+      "titel": "Studiemedel för effektiva studier",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H6B373.html",
+      "found_by": ["keyword:studievägledning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU17",
+      "datum": "2022-05-12",
+      "titel": "E-hälsa m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU17.html",
+      "found_by": ["keyword:jämförelse"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU17",
+      "datum": "2022-03-24",
+      "titel": "Ändrade regler för att möjliggöra utlämning av uppgifter för inkomststudier",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU17.html",
+      "found_by": ["keyword:jämförelse"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903160",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "160",
+      "datum": "2022-03-22",
+      "titel": "Skolans arbete med trygghet och studiero",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903160.html",
+      "found_by": ["keyword:utbildningskvalitet"],
+      "score": 1
+    }
+  ]
+}

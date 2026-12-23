@@ -1,0 +1,213 @@
+{
+  "promise_id": "val2018-m-forenkla-bistandsbedomningen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:biståndsbedömning",
+    "keyword:hemtjänst",
+    "keyword:socialtjänstlagen",
+    "keyword:äldreomsorg",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SoU27",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU27",
+      "datum": "2021-05-28",
+      "titel": "Riksrevisionens rapport om granskning av statens styrning av äldreomsorgen",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU27.html",
+      "found_by": [
+        "keyword:socialtjänstlagen",
+        "keyword:äldreomsorg",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SoU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU9",
+      "datum": "2021-02-26",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU9.html",
+      "found_by": [
+        "keyword:biståndsbedömning",
+        "keyword:äldreomsorg",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SoU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU4",
+      "datum": "2020-02-10",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU4.html",
+      "found_by": [
+        "keyword:biståndsbedömning",
+        "keyword:äldreomsorg",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SoU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU24",
+      "datum": "2022-04-25",
+      "titel": "En fast omsorgskontakt i hemtjänsten",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU24.html",
+      "found_by": ["keyword:hemtjänst", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SoU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU4",
+      "datum": "2018-10-31",
+      "titel": "Biståndsbedömt trygghetsboende för äldre",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU4.html",
+      "found_by": ["keyword:hemtjänst", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU13",
+      "datum": "2022-03-21",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU13.html",
+      "found_by": ["keyword:biståndsbedömning", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903177",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "177",
+      "datum": "2022-03-21",
+      "titel": "Sammanhållen vård- och omsorgsdokumentation",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903177.html",
+      "found_by": ["keyword:hemtjänst", "keyword:socialtjänstlagen"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903116",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "116",
+      "datum": "2022-02-15",
+      "titel": "En fast omsorgskontakt i hemtjänsten",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903116.html",
+      "found_by": ["keyword:hemtjänst", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80389",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "89",
+      "datum": "2021-02-18",
+      "titel": "Riksrevisionens rapport om granskning av statens styrning av äldreomsorgen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80389.html",
+      "found_by": ["keyword:äldreomsorg", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B380",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "80",
+      "datum": "2020-12-15",
+      "titel": "Äldreomsorgen under pandemin ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B380.html",
+      "found_by": ["keyword:äldreomsorg", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B347",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "47",
+      "datum": "2020-08-26",
+      "titel": "Hållbar socialtjänst - En ny socialtjänstlag ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B347.html",
+      "found_by": ["keyword:socialtjänstlagen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B347d2",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "47",
+      "datum": "2020-08-26",
+      "titel": "Hållbar socialtjänst - En ny socialtjänstlag, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B347d2.html",
+      "found_by": ["keyword:socialtjänstlagen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU24",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU24",
+      "datum": "2020-05-28",
+      "titel": "Vistelsekommuners ansvar för socialtjänstinsatser",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU24.html",
+      "found_by": ["keyword:hemtjänst", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU13",
+      "datum": "2019-03-18",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU13.html",
+      "found_by": ["keyword:biståndsbedömning", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU1",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU1.html",
+      "found_by": ["keyword:biståndsbedömning", "committee:SoU"],
+      "score": 2
+    }
+  ]
+}

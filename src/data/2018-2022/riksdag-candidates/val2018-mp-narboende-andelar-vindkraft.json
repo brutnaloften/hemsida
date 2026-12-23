@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-mp-narboende-andelar-vindkraft",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:vindkraft",
+    "keyword:andelsägande",
+    "keyword:närboende",
+    "keyword:lokal acceptans",
+    "all-keywords",
+    "committee:NU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901MJU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU28",
+      "datum": "2022-06-13",
+      "titel": "Tidigt kommunalt ställningstagande till vindkraft",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU28.html",
+      "found_by": [
+        "keyword:vindkraft",
+        "keyword:närboende",
+        "keyword:lokal acceptans",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901NU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU21",
+      "datum": "2022-05-13",
+      "titel": "Genomförande av elmarknadsdirektivet när det gäller nätverksamhet",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU21.html",
+      "found_by": ["keyword:lokal acceptans", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901NU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU11",
+      "datum": "2022-02-17",
+      "titel": "Regional utveckling",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU11.html",
+      "found_by": ["keyword:närboende", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901NU3",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU3",
+      "datum": "2021-12-03",
+      "titel": "Utgiftsområde 21 Energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU3.html",
+      "found_by": ["keyword:lokal acceptans", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801NU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU22",
+      "datum": "2021-06-16",
+      "titel": "Moderna tillståndsprocesser för elnät",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU22.html",
+      "found_by": ["keyword:lokal acceptans", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB333",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "33",
+      "datum": "2022-06-14",
+      "titel": "Om prövning och omprövning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB333.html",
+      "found_by": ["keyword:närboende", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB321",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "21",
+      "datum": "2022-05-18",
+      "titel": "Rätt för klimatet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB321.html",
+      "found_by": ["keyword:närboende", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903210",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "210",
+      "datum": "2022-04-05",
+      "titel": "Tidigt kommunalt ställningstagande till vindkraft",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903210.html",
+      "found_by": ["keyword:vindkraft", "keyword:närboende"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B353",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "53",
+      "datum": "2021-06-23",
+      "titel": "En rättssäker vindkraftsprövning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B353.html",
+      "found_by": ["keyword:närboende", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903280",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "280",
+      "datum": "2022-07-26",
+      "titel": "Förvalsalternativet inom premiepensionen",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903280.html",
+      "found_by": ["keyword:andelsägande"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB339",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "39",
+      "datum": "2022-07-04",
+      "titel": "Ett register för alla bostadsrätter",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB339.html",
+      "found_by": ["keyword:andelsägande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU24",
+      "datum": "2022-05-12",
+      "titel": "Kommissionens meddelande om gemensamma europeiska åtgärder för säkrare och mer hållbar energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU24.html",
+      "found_by": ["keyword:vindkraft"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU20",
+      "datum": "2022-04-28",
+      "titel": "Mineralpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU20.html",
+      "found_by": ["committee:NU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB127",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "27",
+      "datum": "2022-04-07",
+      "titel": "Stärkta incitament för utbyggd vindkraft",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB127.html",
+      "found_by": ["keyword:vindkraft"],
+      "score": 1
+    }
+  ]
+}

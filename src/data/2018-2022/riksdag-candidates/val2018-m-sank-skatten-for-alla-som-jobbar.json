@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-m-sank-skatten-for-alla-som-jobbar",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:inkomstskatt",
+    "keyword:jobbskatteavdrag",
+    "keyword:skattesänkning",
+    "keyword:arbetsinkomst",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": [
+        "keyword:inkomstskatt",
+        "keyword:jobbskatteavdrag",
+        "keyword:skattesänkning",
+        "keyword:arbetsinkomst",
+        "all-keywords"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": [
+        "keyword:inkomstskatt",
+        "keyword:jobbskatteavdrag",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SkU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU2",
+      "datum": "2021-10-12",
+      "titel": "Tillfällig skattereduktion för arbetsinkomster för att hantera ökade arbetskostnader till följd av pandemin",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU2.html",
+      "found_by": ["keyword:arbetsinkomst", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SkU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU14",
+      "datum": "2020-11-26",
+      "titel": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU14.html",
+      "found_by": ["keyword:skattesänkning", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H80337",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "37",
+      "datum": "2020-10-20",
+      "titel": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80337.html",
+      "found_by": ["keyword:jobbskatteavdrag", "keyword:arbetsinkomst", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SkU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU20",
+      "datum": "2020-04-27",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU20.html",
+      "found_by": ["keyword:inkomstskatt", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SkU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU10",
+      "datum": "2019-03-18",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU10.html",
+      "found_by": ["keyword:inkomstskatt", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903228",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "228",
+      "datum": "2022-04-19",
+      "titel": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk ",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903228.html",
+      "found_by": ["keyword:inkomstskatt", "keyword:arbetsinkomst"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903181",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "181",
+      "datum": "2022-03-22",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903181.html",
+      "found_by": ["keyword:jobbskatteavdrag", "keyword:arbetsinkomst"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90333",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "33",
+      "datum": "2021-10-14",
+      "titel": "Förstärkta skattereduktioner för förvärvsinkomster, sjukersättning och aktivitetsersättning",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90333.html",
+      "found_by": ["keyword:skattesänkning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803200",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "200",
+      "datum": "2021-05-25",
+      "titel": "Tillfällig skattereduktion för arbetsinkomster för att hantera ökade arbetskostnader till följd av pandemin.",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803200.html",
+      "found_by": ["keyword:arbetsinkomst", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU18",
+      "datum": "2021-03-29",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU18.html",
+      "found_by": ["keyword:inkomstskatt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU6",
+      "datum": "2020-10-20",
+      "titel": "Skattereduktion för boende i vissa glest befolkade områden – regional skattereduktion",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU6.html",
+      "found_by": ["keyword:skattesänkning", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FiU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU1",
+      "datum": "2018-09-24",
+      "titel": "Statens budget 2019 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU1.html",
+      "found_by": ["keyword:inkomstskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU50",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU50",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Retroaktivt sänkt skatt på diesel inom jord-, skogs- och vattenbruk",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU50.html",
+      "found_by": ["keyword:skattesänkning"],
+      "score": 1
+    }
+  ]
+}

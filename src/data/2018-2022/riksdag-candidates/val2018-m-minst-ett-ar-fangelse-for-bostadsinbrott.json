@@ -1,0 +1,204 @@
+{
+  "promise_id": "val2018-m-minst-ett-ar-fangelse-for-bostadsinbrott",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:bostadsinbrott",
+    "keyword:straffskärpning",
+    "keyword:stöld",
+    "keyword:brottsbalken",
+    "all-keywords",
+    "committee:JuU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901JuU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU23",
+      "datum": "2022-04-12",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU23.html",
+      "found_by": [
+        "keyword:straffskärpning",
+        "keyword:stöld",
+        "keyword:brottsbalken",
+        "all-keywords",
+        "committee:JuU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801JuU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU13",
+      "datum": "2021-01-21",
+      "titel": "Tillträdesförbud till butik och förstärkt straffrättsligt skydd mot tillgreppsbrottslighet",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU13.html",
+      "found_by": ["keyword:bostadsinbrott", "keyword:stöld", "all-keywords", "committee:JuU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701JuU26",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU26",
+      "datum": "2020-04-29",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU26.html",
+      "found_by": ["keyword:bostadsinbrott", "keyword:stöld", "all-keywords", "committee:JuU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H80352",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "52",
+      "datum": "2020-11-24",
+      "titel": "Tillträdesförbud till butik och förstärkt straffrättsligt skydd mot tillgreppsbrottslighet",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80352.html",
+      "found_by": ["keyword:bostadsinbrott", "keyword:stöld", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903194",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "194",
+      "datum": "2022-03-22",
+      "titel": "Ett modernare straffrättsligt skydd mot hemfridsbrott och olaga intrång",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903194.html",
+      "found_by": ["keyword:straffskärpning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903133",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "133",
+      "datum": "2022-03-01",
+      "titel": "En samlad straffrättslig terrorismlagstiftning",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903133.html",
+      "found_by": ["keyword:straffskärpning", "keyword:stöld"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801JuU24",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU24",
+      "datum": "2021-06-02",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU24.html",
+      "found_by": ["keyword:straffskärpning", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701JuU8",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU8",
+      "datum": "2019-11-11",
+      "titel": "Ett stärkt straffrättsligt skydd för blåljusverksamhet och myndighetsutövning",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU8.html",
+      "found_by": ["keyword:brottsbalken", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601JuU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU10",
+      "datum": "2019-04-15",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU10.html",
+      "found_by": ["all-keywords", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601JuU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU11",
+      "datum": "2019-04-05",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "found_by": ["all-keywords", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB418",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "18",
+      "datum": "2022-08-04",
+      "titel": "Straffansvar för psykiskt våld",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB418.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU15",
+      "datum": "2022-05-12",
+      "titel": "Yrkestrafik och taxi",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU15.html",
+      "found_by": ["keyword:straffskärpning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU17",
+      "datum": "2022-04-21",
+      "titel": "Ett särskilt brott för hedersförtryck",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU17.html",
+      "found_by": ["keyword:brottsbalken"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903231",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "231",
+      "datum": "2022-04-19",
+      "titel": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903231.html",
+      "found_by": ["keyword:straffskärpning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903186",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "186",
+      "datum": "2022-03-22",
+      "titel": "En stärkt rättsprocess och en ökad lagföring",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903186.html",
+      "found_by": ["keyword:stöld"],
+      "score": 1
+    }
+  ]
+}

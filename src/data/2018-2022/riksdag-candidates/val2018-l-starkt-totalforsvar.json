@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-l-starkt-totalforsvar",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:totalförsvar",
+    "keyword:civilt försvar",
+    "keyword:försvarsförmåga",
+    "keyword:beredskap",
+    "all-keywords",
+    "committee:FöU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801FöU4",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FöU4",
+      "datum": "2020-12-09",
+      "titel": "Totalförsvaret 2021-2025",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H801FöU4.html",
+      "found_by": [
+        "keyword:totalförsvar",
+        "keyword:civilt försvar",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901FöU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU7",
+      "datum": "2022-04-21",
+      "titel": "Civilt försvar och krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU7.html",
+      "found_by": ["keyword:totalförsvar", "keyword:civilt försvar", "committee:FöU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901FöU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU1",
+      "datum": "2021-12-02",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU1.html",
+      "found_by": ["keyword:beredskap", "all-keywords", "committee:FöU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H80330",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "30",
+      "datum": "2020-10-15",
+      "titel": "Totalförsvaret 2021–2025",
+      "organ": "Försvarsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80330.html",
+      "found_by": ["keyword:totalförsvar", "keyword:försvarsförmåga", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701FöU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FöU1",
+      "datum": "2019-11-29",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H701FöU1.html",
+      "found_by": ["keyword:beredskap", "all-keywords", "committee:FöU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB36",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "6",
+      "datum": "2022-02-23",
+      "titel": "Hälso- och sjukvårdens beredskap - struktur för ökad förmåga ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB36.html",
+      "found_by": ["keyword:civilt försvar", "keyword:beredskap"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FöU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU6",
+      "datum": "2022-02-03",
+      "titel": "Försvarspolitik",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU6.html",
+      "found_by": ["all-keywords", "committee:FöU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90319",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "19",
+      "datum": "2021-10-05",
+      "titel": "En konsultationsordning i frågor som rör det samiska folket",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90319.html",
+      "found_by": ["keyword:totalförsvar", "keyword:försvarsförmåga"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B325",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "25",
+      "datum": "2021-04-09",
+      "titel": "Struktur för ökad motståndskraft ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B325.html",
+      "found_by": ["keyword:civilt försvar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FöU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FöU1",
+      "datum": "2020-12-01",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H801FöU1.html",
+      "found_by": ["keyword:beredskap", "committee:FöU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB188",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "88",
+      "datum": "2022-06-30",
+      "titel": "En översyn av beredskapen i arbetslivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB188.html",
+      "found_by": ["keyword:beredskap"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["keyword:försvarsförmåga"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:försvarsförmåga"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903100",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "100",
+      "datum": "2022-04-19",
+      "titel": "2022 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903100.html",
+      "found_by": ["keyword:försvarsförmåga"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903114",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "114",
+      "datum": "2022-04-12",
+      "titel": "Strategisk exportkontroll 2021 – krigsmateriel och produkter med dubbla användningsområden",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903114.html",
+      "found_by": ["keyword:försvarsförmåga"],
+      "score": 1
+    }
+  ]
+}

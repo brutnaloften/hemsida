@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-sd-ratt-att-traffa-overprovande-lakare",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:försäkringsmedicin",
+    "keyword:Försäkringskassan",
+    "keyword:läkarundersökning",
+    "keyword:sjukskrivning",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H90360",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "60",
+      "datum": "2021-11-09",
+      "titel": "Riksrevisionens rapport om Försäkringskassans arbete med att förebygga sjukskrivning",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90360.html",
+      "found_by": [
+        "keyword:försäkringsmedicin",
+        "keyword:Försäkringskassan",
+        "keyword:sjukskrivning",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SfU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU13",
+      "datum": "2019-02-28",
+      "titel": "Riksrevisionens rapporter om bedömningen av arbetsförmåga vid psykisk ohälsa och försäkringsmedicinskt beslutsstöd",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU13.html",
+      "found_by": [
+        "keyword:Försäkringskassan",
+        "keyword:sjukskrivning",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H903266",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "266",
+      "datum": "2022-06-28",
+      "titel": "Riksrevisionens rapport om digitala läkarbesök och hyrläkare i sjukskrivningsprocessen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903266.html",
+      "found_by": ["keyword:försäkringsmedicin", "keyword:sjukskrivning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU17",
+      "datum": "2022-05-09",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU17.html",
+      "found_by": ["keyword:sjukskrivning", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B324",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "24",
+      "datum": "2021-01-01",
+      "titel": "Tillsammans för en välfungerande sjukskrivnings- och rehabiliteringsprocess",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B324.html",
+      "found_by": ["keyword:försäkringsmedicin", "keyword:sjukskrivning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H70350",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "50",
+      "datum": "2019-12-10",
+      "titel": "Riksrevisionens rapport om jämställd sjukfrånvaro",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70350.html",
+      "found_by": ["keyword:försäkringsmedicin", "keyword:sjukskrivning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB163",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "63",
+      "datum": "2022-06-09",
+      "titel": "Utredning om läkarintygets betydelse i sjukpenningärenden",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB163.html",
+      "found_by": ["keyword:försäkringsmedicin", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB322",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "22",
+      "datum": "2022-05-20",
+      "titel": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "found_by": ["keyword:försäkringsmedicin", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU9",
+      "datum": "2022-02-10",
+      "titel": "Riksrevisionens rapport om Försäkringskassans arbete med att förebygga sjukskrivning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU9.html",
+      "found_by": ["keyword:Försäkringskassan", "keyword:sjukskrivning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d11",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d11.html",
+      "found_by": ["keyword:försäkringsmedicin", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60314",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "14",
+      "datum": "2018-11-13",
+      "titel": "Riksrevisionens rapport om bedömningen av arbetsförmåga vid psykisk ohälsa",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60314.html",
+      "found_by": ["keyword:försäkringsmedicin", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903254",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "254",
+      "datum": "2022-06-09",
+      "titel": "Infektion med ett visst orthopoxvirus och ändring i smittskyddslagen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903254.html",
+      "found_by": ["keyword:läkarundersökning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:sjukskrivning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:läkarundersökning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903177",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "177",
+      "datum": "2022-03-21",
+      "titel": "Sammanhållen vård- och omsorgsdokumentation",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903177.html",
+      "found_by": ["keyword:försäkringsmedicin"],
+      "score": 1
+    }
+  ]
+}

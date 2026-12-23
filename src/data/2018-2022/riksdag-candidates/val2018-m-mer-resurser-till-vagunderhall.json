@@ -1,0 +1,214 @@
+{
+  "promise_id": "val2018-m-mer-resurser-till-vagunderhall",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:vägunderhåll",
+    "keyword:Trafikverket",
+    "keyword:landsbygdsvägar",
+    "keyword:trafiksäkerhet",
+    "all-keywords",
+    "committee:TU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801TU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU16",
+      "datum": "2021-06-16",
+      "titel": "Framtidens infrastruktur",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU16.html",
+      "found_by": [
+        "keyword:vägunderhåll",
+        "keyword:Trafikverket",
+        "keyword:landsbygdsvägar",
+        "all-keywords",
+        "committee:TU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901TU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU19",
+      "datum": "2022-06-14",
+      "titel": "Trafiksäkerhet",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU19.html",
+      "found_by": [
+        "keyword:vägunderhåll",
+        "keyword:trafiksäkerhet",
+        "all-keywords",
+        "committee:TU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901TU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU16",
+      "datum": "2022-06-02",
+      "titel": "Infrastrukturfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU16.html",
+      "found_by": ["keyword:vägunderhåll", "keyword:Trafikverket", "all-keywords", "committee:TU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901TU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU7",
+      "datum": "2022-02-04",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU7.html",
+      "found_by": [
+        "keyword:Trafikverket",
+        "keyword:landsbygdsvägar",
+        "all-keywords",
+        "committee:TU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801TU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU15",
+      "datum": "2021-06-08",
+      "titel": "Järnvägsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU15.html",
+      "found_by": ["keyword:Trafikverket", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803151",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "151",
+      "datum": "2021-04-16",
+      "titel": "Framtidens infrastruktur – hållbara investeringar i hela Sverige",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803151.html",
+      "found_by": ["keyword:vägunderhåll", "keyword:landsbygdsvägar", "keyword:trafiksäkerhet"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801TU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU6",
+      "datum": "2021-03-12",
+      "titel": "Trafiksäkerhet",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU6.html",
+      "found_by": ["keyword:trafiksäkerhet", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701TU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "TU14",
+      "datum": "2020-06-05",
+      "titel": "Trafiksäkerhet",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H701TU14.html",
+      "found_by": ["keyword:trafiksäkerhet", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H70372",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "72",
+      "datum": "2020-01-23",
+      "titel": "Riksrevisionens rapport om Trafikverkets upphandling av drift och underhåll av statliga vägar",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70372.html",
+      "found_by": ["keyword:vägunderhåll", "keyword:Trafikverket", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601TU5",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "TU5",
+      "datum": "2019-03-29",
+      "titel": "Infrastrukturfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H601TU5.html",
+      "found_by": ["keyword:landsbygdsvägar", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601TU7",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "TU7",
+      "datum": "2019-03-22",
+      "titel": "Trafiksäkerhet",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H601TU7.html",
+      "found_by": ["keyword:trafiksäkerhet", "all-keywords", "committee:TU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H80386",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "86",
+      "datum": "2021-02-11",
+      "titel": "Riksrevisionens rapport om Trafikverkets drift och underhåll av järnvägar",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80386.html",
+      "found_by": ["keyword:vägunderhåll", "keyword:Trafikverket"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601TU16",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "TU16",
+      "datum": "2019-05-31",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H601TU16.html",
+      "found_by": ["keyword:trafiksäkerhet", "committee:TU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901TU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU9",
+      "datum": "2022-04-07",
+      "titel": "Fjärde järnvägspaketet och andra järnvägsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU9.html",
+      "found_by": ["keyword:Trafikverket"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903107",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "107",
+      "datum": "2022-02-07",
+      "titel": "Riksrevisionens rapport om statens suicidpreventiva arbete",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903107.html",
+      "found_by": ["keyword:trafiksäkerhet"],
+      "score": 1
+    }
+  ]
+}

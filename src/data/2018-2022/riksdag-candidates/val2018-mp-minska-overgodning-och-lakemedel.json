@@ -1,0 +1,215 @@
+{
+  "promise_id": "val2018-mp-minska-overgodning-och-lakemedel",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:övergödning",
+    "keyword:miljögifter",
+    "keyword:läkemedelsrester",
+    "keyword:avloppsrening",
+    "all-keywords",
+    "committee:MJU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901MJU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU23",
+      "datum": "2022-04-29",
+      "titel": "Vattenvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU23.html",
+      "found_by": [
+        "keyword:övergödning",
+        "keyword:miljögifter",
+        "keyword:läkemedelsrester",
+        "all-keywords",
+        "committee:MJU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H701MJU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU1",
+      "datum": "2019-12-16",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU1.html",
+      "found_by": [
+        "keyword:miljögifter",
+        "keyword:läkemedelsrester",
+        "keyword:avloppsrening",
+        "all-keywords",
+        "committee:MJU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801MJU11",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU11",
+      "datum": "2021-02-24",
+      "titel": "Vattenvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU11.html",
+      "found_by": ["keyword:övergödning", "keyword:miljögifter", "all-keywords", "committee:MJU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H601MJU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU13",
+      "datum": "2019-04-24",
+      "titel": "Vattenvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU13.html",
+      "found_by": [
+        "keyword:övergödning",
+        "keyword:läkemedelsrester",
+        "all-keywords",
+        "committee:MJU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901MJU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU25",
+      "datum": "2022-06-08",
+      "titel": "En ny växtskyddslag",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU25.html",
+      "found_by": ["keyword:läkemedelsrester", "keyword:avloppsrening", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901MJU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU15",
+      "datum": "2022-02-21",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU15.html",
+      "found_by": ["keyword:läkemedelsrester", "keyword:avloppsrening", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901MJU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU1.html",
+      "found_by": ["keyword:miljögifter", "keyword:läkemedelsrester", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701MJU10",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU10",
+      "datum": "2020-03-11",
+      "titel": "Vattenvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU10.html",
+      "found_by": ["keyword:övergödning", "all-keywords", "committee:MJU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903247",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "247",
+      "datum": "2022-05-24",
+      "titel": "Sveriges genomförande av Agenda 2030",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903247.html",
+      "found_by": ["keyword:läkemedelsrester", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903208",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "208",
+      "datum": "2022-04-05",
+      "titel": "Vägar till hållbara vattentjänster",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903208.html",
+      "found_by": ["keyword:övergödning", "keyword:avloppsrening"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:övergödning", "keyword:läkemedelsrester"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B383",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "83",
+      "datum": "2021-01-01",
+      "titel": "Havet och människan ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B383.html",
+      "found_by": ["keyword:avloppsrening", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B310",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "10",
+      "datum": "2020-02-28",
+      "titel": "Stärkt lokalt åtgärdsarbete - att nå målet Ingen övergödning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B310.html",
+      "found_by": ["keyword:övergödning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B33",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "3",
+      "datum": "2020-01-17",
+      "titel": "Hållbar slamhantering",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B33.html",
+      "found_by": ["keyword:avloppsrening", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601MJU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU1",
+      "datum": "2018-12-14",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU1.html",
+      "found_by": ["all-keywords", "committee:MJU"],
+      "score": 2
+    }
+  ]
+}

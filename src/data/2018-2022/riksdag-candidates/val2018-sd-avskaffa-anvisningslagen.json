@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-sd-avskaffa-anvisningslagen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:bosättningslagen",
+    "keyword:anvisning",
+    "keyword:nyanlända",
+    "keyword:kommunmottagande",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU13",
+      "datum": "2022-05-03",
+      "titel": "Riksrevisionens rapport om bosättningslagen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU13.html",
+      "found_by": [
+        "keyword:bosättningslagen",
+        "keyword:nyanlända",
+        "keyword:kommunmottagande",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H903191",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "191",
+      "datum": "2022-03-22",
+      "titel": "Riksrevisionens rapport om bosättningslagen",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903191.html",
+      "found_by": [
+        "keyword:bosättningslagen",
+        "keyword:anvisning",
+        "keyword:kommunmottagande",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701AU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU9",
+      "datum": "2020-03-26",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU9.html",
+      "found_by": ["keyword:bosättningslagen", "keyword:nyanlända", "all-keywords", "committee:AU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H903250",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "250",
+      "datum": "2022-05-25",
+      "titel": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903250.html",
+      "found_by": ["keyword:bosättningslagen", "keyword:anvisning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901AU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU9",
+      "datum": "2022-03-24",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU9.html",
+      "found_by": ["keyword:bosättningslagen", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031d15",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d15.html",
+      "found_by": ["keyword:bosättningslagen", "keyword:nyanlända", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801AU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU9",
+      "datum": "2021-03-25",
+      "titel": "Integration",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU9.html",
+      "found_by": ["keyword:bosättningslagen", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901AU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU1",
+      "datum": "2021-12-07",
+      "titel": "Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU1.html",
+      "found_by": ["keyword:nyanlända", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90351",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "51",
+      "datum": "2021-11-03",
+      "titel": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90351.html",
+      "found_by": ["keyword:anvisning", "keyword:nyanlända"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803191",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "191",
+      "datum": "2021-04-29",
+      "titel": "Ändrade regler i utlänningslagen",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803191.html",
+      "found_by": ["keyword:kommunmottagande", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU1",
+      "datum": "2020-12-09",
+      "titel": "Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU1.html",
+      "found_by": ["keyword:nyanlända", "keyword:kommunmottagande"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701CU25",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU25",
+      "datum": "2020-06-12",
+      "titel": "Riksrevisionens rapporter om stödet till kommuner för ökat bostadsbyggande och om stöd till renovering och energieffektivisering",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU25.html",
+      "found_by": ["keyword:nyanlända", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU1",
+      "datum": "2019-12-06",
+      "titel": "Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU1.html",
+      "found_by": ["keyword:nyanlända", "keyword:kommunmottagande"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU31",
+      "datum": "2022-06-16",
+      "titel": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU31.html",
+      "found_by": ["keyword:bosättningslagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:bosättningslagen"],
+      "score": 1
+    }
+  ]
+}

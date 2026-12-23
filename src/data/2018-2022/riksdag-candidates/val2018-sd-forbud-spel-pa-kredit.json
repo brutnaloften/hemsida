@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-sd-forbud-spel-pa-kredit",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:spel på kredit",
+    "keyword:spellagen",
+    "keyword:kreditförbud",
+    "keyword:spelreglering",
+    "all-keywords",
+    "committee:FiU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903242",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "242",
+      "datum": "2022-05-17",
+      "titel": "En förstärkt spelreglering",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903242.html",
+      "found_by": [
+        "keyword:spel på kredit",
+        "keyword:spellagen",
+        "keyword:spelreglering",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901KrU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU5",
+      "datum": "2022-04-05",
+      "titel": "Folkbildning och spelfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU5.html",
+      "found_by": ["keyword:spel på kredit", "keyword:spelreglering", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901CU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU8",
+      "datum": "2022-03-25",
+      "titel": "Konsumenträtt",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU8.html",
+      "found_by": ["keyword:spel på kredit", "keyword:spelreglering", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701KrU6",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "KrU6",
+      "datum": "2020-02-24",
+      "titel": "Spelfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H701KrU6.html",
+      "found_by": ["keyword:spel på kredit", "keyword:kreditförbud", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU25",
+      "datum": "2022-06-14",
+      "titel": "En samlad strategi för alkohol-, narkotika-, dopnings- och tobakspolitiken samt spel om pengar 2022–2025",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU25.html",
+      "found_by": ["keyword:spelreglering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903213",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "213",
+      "datum": "2022-03-24",
+      "titel": "En samlad strategi för alkohol-, narkotika-, dopnings- och tobakspolitiken samt spel om pengar 2022–2025",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903213.html",
+      "found_by": ["keyword:spellagen", "keyword:spelreglering"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU35",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU35",
+      "datum": "2021-12-09",
+      "titel": "En möjlighet för vissa försäkringsföreningar att tillämpa anpassade rörelseregler",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU35.html",
+      "found_by": ["keyword:spellagen", "committee:FiU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KrU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU2",
+      "datum": "2021-04-26",
+      "titel": "Idrott, friluftsliv och spel",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU2.html",
+      "found_by": ["keyword:spel på kredit", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801CU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU10",
+      "datum": "2021-04-21",
+      "titel": "Ersättningsrätt och insolvensrätt",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU10.html",
+      "found_by": ["keyword:spel på kredit", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B377",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "77",
+      "datum": "2020-12-14",
+      "titel": "Ökat skydd och stärkt reglering på den omreglerade spelmarknaden ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B377.html",
+      "found_by": ["keyword:spel på kredit", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B430",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "30",
+      "datum": "2019-12-19",
+      "titel": "Vissa följdändringar med anledning av spellagen",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B430.html",
+      "found_by": ["keyword:spellagen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901KrU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU11",
+      "datum": "2022-06-02",
+      "titel": "Uppskov med behandlingen av vissa ärenden",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU11.html",
+      "found_by": ["keyword:spelreglering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903238",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "238",
+      "datum": "2022-05-05",
+      "titel": "Anpassningar till EU:s marknadskontrollförordning – del 2",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903238.html",
+      "found_by": ["keyword:spellagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903200",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "200",
+      "datum": "2022-03-31",
+      "titel": "Hårdare regler för nya nikotinprodukter",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903200.html",
+      "found_by": ["keyword:spellagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903174",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "174",
+      "datum": "2022-03-22",
+      "titel": "Ett moderniserat konsumentskydd",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903174.html",
+      "found_by": ["keyword:spellagen"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-sd-militaren-bistar-polisen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:Försvarsmakten",
+    "keyword:stöd till polisen",
+    "keyword:ordningsinsatser",
+    "keyword:bevakning",
+    "all-keywords",
+    "committee:FöU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901FöU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU9",
+      "datum": "2022-03-25",
+      "titel": "Militära frågor",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU9.html",
+      "found_by": [
+        "keyword:Försvarsmakten",
+        "keyword:stöd till polisen",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701FöU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FöU9",
+      "datum": "2020-03-11",
+      "titel": "Militära frågor",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H701FöU9.html",
+      "found_by": ["keyword:stöd till polisen", "all-keywords", "committee:FöU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601FöU9",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FöU9",
+      "datum": "2019-03-28",
+      "titel": "Militära frågor",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H601FöU9.html",
+      "found_by": ["keyword:stöd till polisen", "all-keywords", "committee:FöU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901FöU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU8",
+      "datum": "2022-03-24",
+      "titel": "Försvarsmaktens personal",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU8.html",
+      "found_by": ["keyword:Försvarsmakten", "committee:FöU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B369d2",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "69",
+      "datum": "2021-08-20",
+      "titel": "En sjukförsäkring med prevention, rehabilitering och trygghet, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B369d2.html",
+      "found_by": ["keyword:ordningsinsatser", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801JuU23",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU23",
+      "datum": "2021-06-07",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU23.html",
+      "found_by": ["keyword:stöd till polisen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FöU4",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FöU4",
+      "datum": "2020-12-09",
+      "titel": "Totalförsvaret 2021-2025",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H801FöU4.html",
+      "found_by": ["keyword:Försvarsmakten", "committee:FöU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701JuU25",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU25",
+      "datum": "2020-05-12",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU25.html",
+      "found_by": ["keyword:stöd till polisen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701JuU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU1",
+      "datum": "2019-11-29",
+      "titel": "Utgiftsområde 4 Rättsväsendet",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU1.html",
+      "found_by": ["keyword:stöd till polisen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601JuU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU10",
+      "datum": "2019-04-15",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU10.html",
+      "found_by": ["keyword:stöd till polisen", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903275",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "275",
+      "datum": "2022-07-19",
+      "titel": "Arrestantvakter och transportuppdrag",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903275.html",
+      "found_by": ["keyword:bevakning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903264",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "264",
+      "datum": "2022-06-27",
+      "titel": "Redovisning av fördelning av medel från Allmänna arvsfonden under budgetåret 2021",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903264.html",
+      "found_by": ["keyword:bevakning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB326",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "26",
+      "datum": "2022-06-01",
+      "titel": "Extraordinära smittskyddsåtgärder - en bedömning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB326.html",
+      "found_by": ["keyword:ordningsinsatser"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903246",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "246",
+      "datum": "2022-05-16",
+      "titel": "Förbättrade rättsliga förutsättningar för att kunna ta emot militärt stöd från andra stater",
+      "organ": "Försvarsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903246.html",
+      "found_by": ["keyword:bevakning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU22",
+      "datum": "2022-04-29",
+      "titel": "Polisfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU22.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

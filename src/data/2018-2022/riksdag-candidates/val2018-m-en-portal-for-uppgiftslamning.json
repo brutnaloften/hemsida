@@ -1,0 +1,204 @@
+{
+  "promise_id": "val2018-m-en-portal-for-uppgiftslamning",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:uppgiftslämning",
+    "keyword:portal",
+    "keyword:företag",
+    "keyword:myndigheter",
+    "keyword:digitalisering",
+    "all-keywords",
+    "committee:NU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701NU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU16",
+      "datum": "2020-05-19",
+      "titel": "Riksrevisionens granskning av statliga insatser för att underlätta nyföretagande genom digitalisering",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU16.html",
+      "found_by": [
+        "keyword:uppgiftslämning",
+        "keyword:digitalisering",
+        "all-keywords",
+        "committee:NU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901NU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU16",
+      "datum": "2022-03-08",
+      "titel": "En förenklingspolitik för stärkt konkurrenskraft, tillväxt och innovationsförmåga",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU16.html",
+      "found_by": ["keyword:företag", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901TU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU6",
+      "datum": "2022-02-07",
+      "titel": "Digitaliserings- och postfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU6.html",
+      "found_by": ["keyword:portal", "keyword:digitalisering", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801NU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU17",
+      "datum": "2021-06-08",
+      "titel": "Regelförenkling för företag",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU17.html",
+      "found_by": ["keyword:uppgiftslämning", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H70342",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "42",
+      "datum": "2019-11-14",
+      "titel": "Riksrevisionens granskning av statliga insatser för att underlätta nyföretagande genom digitalisering",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70342.html",
+      "found_by": ["keyword:uppgiftslämning", "keyword:digitalisering", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901FiU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU12",
+      "datum": "2021-10-28",
+      "titel": "Riksrevisionens rapport om administrationen i statliga myndigheter",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU12.html",
+      "found_by": ["keyword:myndigheter", "keyword:digitalisering"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803172",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "172",
+      "datum": "2021-04-19",
+      "titel": "Anpassningar till EU:s nya förordningar om medicinteknik - del 2",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803172.html",
+      "found_by": ["keyword:uppgiftslämning", "keyword:portal"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903278",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "278",
+      "datum": "2022-07-12",
+      "titel": "Upphovsrätten på den digitala inre marknaden",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903278.html",
+      "found_by": ["keyword:portal"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:företag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903262",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "262",
+      "datum": "2022-06-14",
+      "titel": "Ökad insyn i ägandet av radio- och tv-företag",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903262.html",
+      "found_by": ["keyword:företag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903251",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "251",
+      "datum": "2022-06-02",
+      "titel": "Samverkan mot penningtvätt och finansiering av terrorism",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903251.html",
+      "found_by": ["keyword:uppgiftslämning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU24",
+      "datum": "2022-05-20",
+      "titel": "Ett bättre premiepensionssystem",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU24.html",
+      "found_by": ["keyword:myndigheter"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU19",
+      "datum": "2022-05-13",
+      "titel": "Ett moderniserat konsumentskydd",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU19.html",
+      "found_by": ["keyword:digitalisering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU19",
+      "datum": "2022-05-06",
+      "titel": "Kompletteringar till regelverket om säkerhetsskydd i riksdagen och dess myndigheter",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU19.html",
+      "found_by": ["keyword:myndigheter"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903182",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "182",
+      "datum": "2022-03-22",
+      "titel": "Efterlevandestöd för barn som får vård eller boende bekostat av det allmänna",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903182.html",
+      "found_by": ["keyword:uppgiftslämning"],
+      "score": 1
+    }
+  ]
+}

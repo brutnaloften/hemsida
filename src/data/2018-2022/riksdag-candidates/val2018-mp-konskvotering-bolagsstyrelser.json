@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-mp-konskvotering-bolagsstyrelser",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:könskvotering",
+    "keyword:bolagsstyrelser",
+    "keyword:aktiebolagslagen",
+    "keyword:jämställdhet",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801CU8",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU8",
+      "datum": "2021-02-08",
+      "titel": "Associationsrätt",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU8.html",
+      "found_by": [
+        "keyword:könskvotering",
+        "keyword:bolagsstyrelser",
+        "all-keywords",
+        "committee:CU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:bolagsstyrelser", "keyword:aktiebolagslagen", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701CU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU11",
+      "datum": "2020-02-18",
+      "titel": "Associationsrätt",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU11.html",
+      "found_by": ["keyword:bolagsstyrelser", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601CU9",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU9",
+      "datum": "2019-03-18",
+      "titel": "Associationsrätt",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU9.html",
+      "found_by": ["keyword:bolagsstyrelser", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903130",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "130",
+      "datum": "2022-05-31",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903130.html",
+      "found_by": ["keyword:bolagsstyrelser", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803140",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "140",
+      "datum": "2021-06-22",
+      "titel": "2021 års redogörelse för företag med statligt ägande",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803140.html",
+      "found_by": ["keyword:bolagsstyrelser", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603123",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "123",
+      "datum": "2019-06-18",
+      "titel": "Riksrevisionens rapport om jämställdhet i Almis låneverksamhet",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603123.html",
+      "found_by": ["keyword:jämställdhet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903286",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "286",
+      "datum": "2022-09-13",
+      "titel": "Bolags rörlighet över gränserna inom EU",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903286.html",
+      "found_by": ["keyword:aktiebolagslagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903215",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "215",
+      "datum": "2022-04-05",
+      "titel": "En ny lag om företagsrekonstruktion",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903215.html",
+      "found_by": ["keyword:aktiebolagslagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU8",
+      "datum": "2022-03-24",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU8.html",
+      "found_by": ["keyword:jämställdhet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903169",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "169",
+      "datum": "2022-03-22",
+      "titel": "Kompletterande bestämmelser till EU:s förordning om återhämtning och resolution av centrala motparter",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903169.html",
+      "found_by": ["keyword:aktiebolagslagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU7",
+      "datum": "2022-02-04",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU7.html",
+      "found_by": ["keyword:bolagsstyrelser"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903112",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "112",
+      "datum": "2022-02-03",
+      "titel": "Återinförande av tillfälliga åtgärder för att underlätta genomförandet av bolags- och föreningsstämmor",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903112.html",
+      "found_by": ["keyword:aktiebolagslagen"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU1",
+      "datum": "2021-12-07",
+      "titel": "Utgiftsområde 13 Jämställdhet och nyanlända invandrares etablering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU1.html",
+      "found_by": ["keyword:jämställdhet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90332",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "32",
+      "datum": "2021-10-26",
+      "titel": "Riksrevisionens rapport om omregleringen av besiktningsmarknaden för fordon",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90332.html",
+      "found_by": ["keyword:bolagsstyrelser"],
+      "score": 1
+    }
+  ]
+}

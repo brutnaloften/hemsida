@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-sd-vardservicepersonal-avlasta-vardpersonal",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:vårdservicepersonal",
+    "keyword:avlastning",
+    "keyword:vårdpersonal",
+    "keyword:arbetsmiljö",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SoU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU14",
+      "datum": "2022-04-11",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "found_by": [
+        "keyword:vårdservicepersonal",
+        "keyword:vårdpersonal",
+        "all-keywords",
+        "committee:SoU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SoU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU13",
+      "datum": "2022-03-21",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU13.html",
+      "found_by": ["keyword:avlastning", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SoU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU17",
+      "datum": "2021-06-03",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU17.html",
+      "found_by": ["keyword:vårdservicepersonal", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SoU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU1",
+      "datum": "2019-12-13",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "found_by": ["keyword:vårdservicepersonal", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SoU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU1",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU1.html",
+      "found_by": ["keyword:vårdservicepersonal", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": ["keyword:avlastning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": ["keyword:vårdpersonal", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703164",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "164",
+      "datum": "2020-05-28",
+      "titel": "Inriktningen för en nära och tillgänglig vård - en primärvårdsreform",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703164.html",
+      "found_by": ["keyword:vårdpersonal", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU11",
+      "datum": "2020-05-20",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU11.html",
+      "found_by": ["keyword:vårdservicepersonal", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB348",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "48",
+      "datum": "2022-09-05",
+      "titel": "Tullverkets rättsliga befogenheter i en ny tid ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB348.html",
+      "found_by": ["keyword:avlastning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903282",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "282",
+      "datum": "2022-07-26",
+      "titel": "Riksrevisionens rapport om migrationsdomstolarnas handläggningstider i asylmål",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903282.html",
+      "found_by": ["keyword:avlastning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903266",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "266",
+      "datum": "2022-06-28",
+      "titel": "Riksrevisionens rapport om digitala läkarbesök och hyrläkare i sjukskrivningsprocessen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903266.html",
+      "found_by": ["keyword:vårdpersonal"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB322",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "22",
+      "datum": "2022-05-20",
+      "titel": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB139",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "39",
+      "datum": "2022-05-12",
+      "titel": "Tilläggsdirektiv till Utredningen om utökade möjligheter att upprätthålla en god arbetsmiljö (A 2021:03)",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HAB139.html",
+      "found_by": ["keyword:arbetsmiljö"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU17",
+      "datum": "2022-05-09",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU17.html",
+      "found_by": ["keyword:avlastning"],
+      "score": 1
+    }
+  ]
+}

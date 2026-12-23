@@ -1,0 +1,204 @@
+{
+  "promise_id": "val2018-mp-produktionsstod-biogas",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:biogas",
+    "keyword:produktionsstöd",
+    "keyword:gödselgas",
+    "keyword:biogasstöd",
+    "all-keywords",
+    "committee:NU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": [
+        "keyword:biogas",
+        "keyword:produktionsstöd",
+        "keyword:biogasstöd",
+        "all-keywords",
+        "committee:NU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801NU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU21",
+      "datum": "2021-04-30",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU21.html",
+      "found_by": ["keyword:produktionsstöd", "keyword:gödselgas", "all-keywords", "committee:NU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901NU3",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU3",
+      "datum": "2021-12-03",
+      "titel": "Utgiftsområde 21 Energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU3.html",
+      "found_by": ["keyword:biogasstöd", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701NU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU14",
+      "datum": "2020-04-17",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU14.html",
+      "found_by": ["keyword:produktionsstöd", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H7B363",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "63",
+      "datum": "2019-12-19",
+      "titel": "Mer biogas! För ett hållbart Sverige",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B363.html",
+      "found_by": ["keyword:biogas", "keyword:gödselgas", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901MJU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU1.html",
+      "found_by": ["keyword:biogasstöd", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:biogas", "keyword:biogasstöd"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603121",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "121",
+      "datum": "2019-05-16",
+      "titel": "Riksrevisionens rapport om Klimatklivet",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603121.html",
+      "found_by": ["keyword:produktionsstöd", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903283",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "283",
+      "datum": "2022-09-06",
+      "titel": "Riksrevisionens rapport om statens krisstöd till idrott och kultur under coronapandemin",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903283.html",
+      "found_by": ["keyword:produktionsstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB414",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "14",
+      "datum": "2022-06-27",
+      "titel": "Mediestödsutredningen redovisar i denna promemoria sitt förslag om hur stödet till nyhetsmedier ska utformas från 2024",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB414.html",
+      "found_by": ["keyword:produktionsstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU49",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU49",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "found_by": ["keyword:biogasstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB177",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "77",
+      "datum": "2022-06-17",
+      "titel": "En nationell bioekonomistrategi - ett verktyg för den gröna industriella omställningen",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB177.html",
+      "found_by": ["keyword:produktionsstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903269",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "269",
+      "datum": "2022-06-17",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "found_by": ["keyword:biogasstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU21",
+      "datum": "2022-06-14",
+      "titel": "Vårändringsbudget för 2022 samt extra ändringsbudget om stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU21.html",
+      "found_by": ["keyword:biogasstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU42",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU42",
+      "datum": "2022-06-09",
+      "titel": "Indelning i utgiftsområden",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU42.html",
+      "found_by": ["keyword:biogasstöd"],
+      "score": 1
+    }
+  ]
+}

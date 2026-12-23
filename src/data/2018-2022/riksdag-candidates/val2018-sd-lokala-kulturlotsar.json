@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-lokala-kulturlotsar",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kulturlotsar",
+    "keyword:kulturarv",
+    "keyword:sammanhållning",
+    "keyword:kommuner",
+    "all-keywords",
+    "committee:KrU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901KrU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU6",
+      "datum": "2022-04-25",
+      "titel": "Kulturarvsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU6.html",
+      "found_by": ["keyword:kulturarv", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901KrU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU1",
+      "datum": "2021-11-29",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU1.html",
+      "found_by": ["keyword:kulturlotsar", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801KrU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU1",
+      "datum": "2020-11-30",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU1.html",
+      "found_by": ["keyword:kulturlotsar", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701KrU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "KrU1",
+      "datum": "2019-12-02",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H701KrU1.html",
+      "found_by": ["keyword:kulturlotsar", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601KrU7",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KrU7",
+      "datum": "2019-03-08",
+      "titel": "Kulturarvsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H601KrU7.html",
+      "found_by": ["keyword:kulturarv", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601KrU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KrU1",
+      "datum": "2018-12-17",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H601KrU1.html",
+      "found_by": ["keyword:kulturlotsar", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H7B358",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "58",
+      "datum": "2019-12-18",
+      "titel": "Härifrån till evigheten. En långsiktig arkivpolitik för förvaltning och kulturarv ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B358.html",
+      "found_by": ["keyword:kulturarv", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603122",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "122",
+      "datum": "2019-05-21",
+      "titel": "Det kyrkliga kulturarvet",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603122.html",
+      "found_by": ["keyword:kulturarv", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601KrU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KrU6",
+      "datum": "2019-02-04",
+      "titel": "En ny europeisk agenda för kultur",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H601KrU6.html",
+      "found_by": ["keyword:kulturarv", "keyword:sammanhållning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903272",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "272",
+      "datum": "2022-08-02",
+      "titel": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "found_by": ["keyword:sammanhållning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903264",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "264",
+      "datum": "2022-06-27",
+      "titel": "Redovisning av fördelning av medel från Allmänna arvsfonden under budgetåret 2021",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903264.html",
+      "found_by": ["keyword:kulturarv"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU31",
+      "datum": "2022-06-16",
+      "titel": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU31.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU28",
+      "datum": "2022-06-13",
+      "titel": "Tidigt kommunalt ställningstagande till vindkraft",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU28.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903248",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "248",
+      "datum": "2022-06-07",
+      "titel": "Riksrevisionens rapport om statens finansiering av kommunerna",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903248.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    }
+  ]
+}

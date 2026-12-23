@@ -1,0 +1,202 @@
+{
+  "promise_id": "val2018-l-lagre-skatt-for-forskningsintensiva-foretag",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:FoU-avdrag",
+    "keyword:forskningsavdrag",
+    "keyword:forskningsintensiva företag",
+    "keyword:arbetsgivaravgifter",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SfU19",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU19",
+      "datum": "2021-05-12",
+      "titel": "Ytterligare förstärkt nedsättning av arbetsgivaravgifter för personer som arbetar med forskning eller utveckling",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU19.html",
+      "found_by": ["keyword:FoU-avdrag", "keyword:arbetsgivaravgifter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803110",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "110",
+      "datum": "2021-03-16",
+      "titel": "Ytterligare förstärkt nedsättning av arbetsgivaravgifter för personer som arbetar med forskning eller utveckling",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803110.html",
+      "found_by": ["keyword:FoU-avdrag", "keyword:arbetsgivaravgifter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SfU15",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU15",
+      "datum": "2020-03-06",
+      "titel": "Förstärkt nedsättning av arbetsgivaravgifter för personer som arbetar med forskning eller utveckling",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU15.html",
+      "found_by": [
+        "keyword:forskningsavdrag",
+        "keyword:forskningsintensiva företag",
+        "all-keywords"
+      ],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU11",
+      "datum": "2022-02-18",
+      "titel": "Socialavgifter",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU11.html",
+      "found_by": ["keyword:FoU-avdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80398",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "98",
+      "datum": "2021-04-15",
+      "titel": "Redovisning av skatteutgifter 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80398.html",
+      "found_by": ["keyword:FoU-avdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B359",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "59",
+      "datum": "2020-10-19",
+      "titel": "Innovation som drivkraft - från forskning till nytta ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B359.html",
+      "found_by": ["keyword:forskningsintensiva företag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346.html",
+      "found_by": ["keyword:forskningsintensiva företag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70368",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "68",
+      "datum": "2020-01-21",
+      "titel": "Förstärkt nedsättning av arbetsgivaravgifter för personer som arbetar med forskning eller utveckling",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70368.html",
+      "found_by": ["keyword:FoU-avdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FiU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU1",
+      "datum": "2019-11-22",
+      "titel": "Statens budget 2020 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU1.html",
+      "found_by": ["keyword:forskningsintensiva företag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU22",
+      "datum": "2022-04-26",
+      "titel": "Höjd omsättningsgräns för befrielse från mervärdesskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU22.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90398",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "98",
+      "datum": "2022-04-19",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90398.html",
+      "found_by": ["keyword:FoU-avdrag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:FoU-avdrag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU21",
+      "datum": "2022-03-18",
+      "titel": "Förstärkt nedsättning av arbetsgivaravgifter för 19–23-åringar under sommaren 2022",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU21.html",
+      "found_by": ["keyword:arbetsgivaravgifter"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    }
+  ]
+}

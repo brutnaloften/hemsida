@@ -1,0 +1,204 @@
+{
+  "promise_id": "val2018-v-resurser-mot-skattesmitning",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:skatteflykt",
+    "keyword:skattefusk",
+    "keyword:Skatteverket",
+    "keyword:aggressiv skatteplanering",
+    "keyword:skatteundandragande",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SkU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU22",
+      "datum": "2021-03-30",
+      "titel": "Skatteförfarande och folkbokföring",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU22.html",
+      "found_by": [
+        "keyword:skattefusk",
+        "keyword:aggressiv skatteplanering",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SkU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU17",
+      "datum": "2022-04-22",
+      "titel": "Skatteförfarande och folkbokföring",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU17.html",
+      "found_by": ["keyword:skattefusk", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SkU24",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU24",
+      "datum": "2020-06-12",
+      "titel": "Skatteförfarande och folkbokföring",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU24.html",
+      "found_by": ["keyword:skattefusk", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SkU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU14",
+      "datum": "2020-05-27",
+      "titel": "Genomförande av EU:s direktiv om automatiskt utbyte av upplysningar som rör rapporteringspliktiga gränsöverskridande arrangemang",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU14.html",
+      "found_by": ["keyword:skatteflykt", "keyword:aggressiv skatteplanering", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SkU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU14",
+      "datum": "2019-03-25",
+      "titel": "Skatteförfarande och folkbokföring",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU14.html",
+      "found_by": ["keyword:aggressiv skatteplanering", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SkU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU7",
+      "datum": "2021-11-11",
+      "titel": "Skatteavtal mellan Sverige och Slovenien",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU7.html",
+      "found_by": ["keyword:skatteflykt", "keyword:skatteundandragande"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703166",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "166",
+      "datum": "2020-05-14",
+      "titel": "Extra ändringsbudget för 2020 – Fler kraftfulla åtgärder med anledning av coronaviruset",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703166.html",
+      "found_by": ["keyword:skattefusk", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70374",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "74",
+      "datum": "2020-02-04",
+      "titel": "Genomförande av EU:s direktiv om automatiskt utbyte av upplysningar som rör rapporteringspliktiga gränsöverskridande arrangemang",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70374.html",
+      "found_by": ["keyword:aggressiv skatteplanering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70313",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "13",
+      "datum": "2019-10-01",
+      "titel": "Genomförande av regler i EU:s direktiv mot skatteundandraganden för att neutralisera effekterna av hybrida missmatchningar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70313.html",
+      "found_by": ["keyword:aggressiv skatteplanering", "keyword:skatteundandragande"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601JuU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU11",
+      "datum": "2019-04-05",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "found_by": ["keyword:aggressiv skatteplanering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H6B391",
+      "doktyp": "sou",
+      "rm": "2018",
+      "beteckning": "91",
+      "datum": "2019-01-01",
+      "titel": "Rapporteringspliktiga arrangemang - ett nytt regelverk på skatteområdet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H6B391.html",
+      "found_by": ["keyword:aggressiv skatteplanering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU1",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 3 Skatt, tull och exekution",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU1.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU4",
+      "datum": "2018-11-13",
+      "titel": "Genomförande av CFC-regler i EU:s direktiv mot skatteundandraganden",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU4.html",
+      "found_by": ["keyword:skatteundandragande", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H501SkU25",
+      "doktyp": "bet",
+      "rm": "2017/18",
+      "beteckning": "SkU25",
+      "datum": "2018-10-16",
+      "titel": "Nya skatteregler för företagssektorn",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H501SkU25.html",
+      "found_by": ["keyword:skatteflykt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU28",
+      "datum": "2022-06-02",
+      "titel": "Stärkt kontroll och kvalitet i folkbokföringen",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU28.html",
+      "found_by": ["keyword:Skatteverket"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-c-stod-till-fornybara-branslen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:biodrivmedel",
+    "keyword:förnybara drivmedel",
+    "keyword:biogas",
+    "keyword:produktionsstöd",
+    "all-keywords",
+    "committee:MJU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": ["keyword:biogas", "keyword:produktionsstöd", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801NU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU21",
+      "datum": "2021-04-30",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU21.html",
+      "found_by": ["keyword:biodrivmedel", "keyword:produktionsstöd", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H7B363",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "63",
+      "datum": "2019-12-19",
+      "titel": "Mer biogas! För ett hållbart Sverige",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B363.html",
+      "found_by": ["keyword:förnybara drivmedel", "keyword:biogas", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901MJU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU31",
+      "datum": "2022-06-20",
+      "titel": "Pausad höjning av reduktionsplikten för bensin och diesel 2023",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU31.html",
+      "found_by": ["all-keywords", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB177",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "77",
+      "datum": "2022-06-17",
+      "titel": "En nationell bioekonomistrategi - ett verktyg för den gröna industriella omställningen",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB177.html",
+      "found_by": ["keyword:produktionsstöd", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901MJU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU1",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 20 Allmän miljö- och naturvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU1.html",
+      "found_by": ["all-keywords", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90361",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "61",
+      "datum": "2021-11-23",
+      "titel": "Nytt punktskattedirektiv och vissa andra ändringar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90361.html",
+      "found_by": ["keyword:biodrivmedel", "keyword:biogas"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B367",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "67",
+      "datum": "2021-07-30",
+      "titel": "Vägen mot fossiloberoende jordbruk",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B367.html",
+      "found_by": ["keyword:förnybara drivmedel", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B348",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "48",
+      "datum": "2021-06-01",
+      "titel": "I en värld som ställer om - Sverige utan fossila drivmedel 2040 ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B348.html",
+      "found_by": ["keyword:förnybara drivmedel", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801MJU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU2",
+      "datum": "2020-12-04",
+      "titel": "Utgiftsområde 23 Areella näringar, landsbygd och livsmedel",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU2.html",
+      "found_by": ["keyword:produktionsstöd", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU16",
+      "datum": "2020-06-03",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "found_by": ["keyword:förnybara drivmedel", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70365",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "65",
+      "datum": "2019-12-18",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "found_by": ["keyword:förnybara drivmedel", "keyword:biogas"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903283",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "283",
+      "datum": "2022-09-06",
+      "titel": "Riksrevisionens rapport om statens krisstöd till idrott och kultur under coronapandemin",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903283.html",
+      "found_by": ["keyword:produktionsstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB414",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "14",
+      "datum": "2022-06-27",
+      "titel": "Mediestödsutredningen redovisar i denna promemoria sitt förslag om hur stödet till nyhetsmedier ska utformas från 2024",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB414.html",
+      "found_by": ["keyword:produktionsstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB321",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "21",
+      "datum": "2022-05-18",
+      "titel": "Rätt för klimatet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB321.html",
+      "found_by": ["keyword:förnybara drivmedel"],
+      "score": 1
+    }
+  ]
+}

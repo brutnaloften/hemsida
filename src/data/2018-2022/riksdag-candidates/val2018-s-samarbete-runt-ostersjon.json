@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-s-samarbete-runt-ostersjon",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:Östersjön",
+    "keyword:nordiskt samarbete",
+    "keyword:närområdet",
+    "all-keywords",
+    "committee:UU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901UU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU5",
+      "datum": "2022-06-02",
+      "titel": "Nordiskt samarbete inklusive Arktis",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU5.html",
+      "found_by": ["keyword:nordiskt samarbete", "all-keywords", "committee:UU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90390",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "90",
+      "datum": "2022-04-07",
+      "titel": "Nordiskt samarbete 2021",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90390.html",
+      "found_by": ["keyword:nordiskt samarbete", "keyword:närområdet", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801UU4",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU4",
+      "datum": "2021-05-24",
+      "titel": "Nordiskt samarbete",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU4.html",
+      "found_by": ["keyword:nordiskt samarbete", "all-keywords", "committee:UU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903168",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "168",
+      "datum": "2022-03-22",
+      "titel": "En ökad differentiering av strandskyddet",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903168.html",
+      "found_by": ["keyword:Östersjön", "keyword:närområdet"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903115",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "115",
+      "datum": "2022-03-11",
+      "titel": "Verksamheten i Europeiska unionen under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H903115.html",
+      "found_by": ["keyword:Östersjön", "keyword:närområdet"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90315",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "15",
+      "datum": "2021-09-21",
+      "titel": "Regeringsprövning av kalkstenstäkter i undantagsfall",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90315.html",
+      "found_by": ["keyword:Östersjön", "keyword:närområdet"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d7",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d7.html",
+      "found_by": ["keyword:närområdet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80330",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "30",
+      "datum": "2020-10-15",
+      "titel": "Totalförsvaret 2021–2025",
+      "organ": "Försvarsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80330.html",
+      "found_by": ["keyword:Östersjön", "keyword:närområdet"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701UU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UU14",
+      "datum": "2020-06-08",
+      "titel": "Nordiskt och arktiskt samarbete",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H701UU14.html",
+      "found_by": ["keyword:nordiskt samarbete", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701UU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UU1",
+      "datum": "2019-12-03",
+      "titel": "Utgiftsområde 5 Internationell samverkan",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H701UU1.html",
+      "found_by": ["all-keywords", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UU14",
+      "datum": "2019-05-29",
+      "titel": "Norden",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H601UU14.html",
+      "found_by": ["keyword:nordiskt samarbete", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB324",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "24",
+      "datum": "2022-05-23",
+      "titel": "Materielförsörjningsstrategi ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB324.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU8",
+      "datum": "2022-03-25",
+      "titel": "Luftfartsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU8.html",
+      "found_by": ["keyword:nordiskt samarbete"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903158",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "158",
+      "datum": "2022-03-22",
+      "titel": "Ett mer likvärdigt skolval",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903158.html",
+      "found_by": ["keyword:närområdet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:Östersjön"],
+      "score": 1
+    }
+  ]
+}

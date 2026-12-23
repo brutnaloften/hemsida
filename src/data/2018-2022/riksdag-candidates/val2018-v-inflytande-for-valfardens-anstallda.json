@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-v-inflytande-for-valfardens-anstallda",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:tillitsbaserad styrning",
+    "keyword:administrativ börda",
+    "keyword:välfärdens anställda",
+    "keyword:arbetsmiljö",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU10",
+      "datum": "2022-03-31",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU10.html",
+      "found_by": ["keyword:arbetsmiljö", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU11",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU11",
+      "datum": "2021-06-04",
+      "titel": "En god arbetsmiljö för framtiden – regeringens arbetsmiljöstrategi 2021–2025 m.m.",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU11.html",
+      "found_by": ["keyword:arbetsmiljö", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B340",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "40",
+      "datum": "2020-06-24",
+      "titel": "En gemensam utbildning inom statsförvaltningen",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B340.html",
+      "found_by": ["keyword:tillitsbaserad styrning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU10",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU10",
+      "datum": "2020-03-26",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU10.html",
+      "found_by": ["keyword:arbetsmiljö", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B366",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "66",
+      "datum": "2019-12-18",
+      "titel": "En utvecklad vattenförvaltning - volym 1 och 2 ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B366.html",
+      "found_by": ["keyword:tillitsbaserad styrning", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU10",
+      "datum": "2019-05-03",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU10.html",
+      "found_by": ["keyword:arbetsmiljö", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903278",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "278",
+      "datum": "2022-07-12",
+      "titel": "Upphovsrätten på den digitala inre marknaden",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903278.html",
+      "found_by": ["keyword:administrativ börda"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU21",
+      "datum": "2022-06-14",
+      "titel": "Vårändringsbudget för 2022 samt extra ändringsbudget om stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU21.html",
+      "found_by": ["keyword:välfärdens anställda"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["keyword:välfärdens anställda"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB329",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "29",
+      "datum": "2022-06-02",
+      "titel": "Inkomstskatterapporter och några redovisningsfrågor ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB329.html",
+      "found_by": ["keyword:administrativ börda"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB139",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "39",
+      "datum": "2022-05-12",
+      "titel": "Tilläggsdirektiv till Utredningen om utökade möjligheter att upprätthålla en god arbetsmiljö (A 2021:03)",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HAB139.html",
+      "found_by": ["keyword:arbetsmiljö"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU11",
+      "datum": "2022-05-03",
+      "titel": "Genomförande av arbetsvillkorsdirektivet",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU11.html",
+      "found_by": ["committee:AU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903160",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "160",
+      "datum": "2022-03-22",
+      "titel": "Skolans arbete med trygghet och studiero",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903160.html",
+      "found_by": ["keyword:arbetsmiljö"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU16",
+      "datum": "2022-02-22",
+      "titel": "Subsidiaritetsprövning av direktivförslaget om bättre arbetsvillkor för plattformsarbete",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU16.html",
+      "found_by": ["committee:AU"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB34",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "4",
+      "datum": "2022-02-08",
+      "titel": "Minska gapet - Åtgärder för jämställda livsinkomster",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB34.html",
+      "found_by": ["keyword:administrativ börda"],
+      "score": 1
+    }
+  ]
+}

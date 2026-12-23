@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-c-slopa-bygglov-for-verksamhet-vid-gard",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:bygglov",
+    "keyword:plan- och bygglagen",
+    "keyword:gård",
+    "keyword:landsbygdsföretag",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901CU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU12",
+      "datum": "2022-02-22",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU12.html",
+      "found_by": ["keyword:bygglov", "keyword:gård", "all-keywords", "committee:CU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H9B347",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "47",
+      "datum": "2022-01-01",
+      "titel": "Ett nytt regelverk för bygglov ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B347.html",
+      "found_by": ["keyword:bygglov", "keyword:plan- och bygglagen", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9B347d2",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "47",
+      "datum": "2022-01-01",
+      "titel": "Ett nytt regelverk för bygglov, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B347d2.html",
+      "found_by": ["keyword:bygglov", "keyword:plan- och bygglagen", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601CU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU12",
+      "datum": "2019-04-24",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU12.html",
+      "found_by": ["keyword:plan- och bygglagen", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB326",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "26",
+      "datum": "2022-06-01",
+      "titel": "Extraordinära smittskyddsåtgärder - en bedömning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB326.html",
+      "found_by": ["keyword:landsbygdsföretag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901TU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU7",
+      "datum": "2022-02-04",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU7.html",
+      "found_by": ["keyword:landsbygdsföretag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801CU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU13",
+      "datum": "2021-04-23",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU13.html",
+      "found_by": ["all-keywords", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801TU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU9",
+      "datum": "2021-04-14",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU9.html",
+      "found_by": ["keyword:landsbygdsföretag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701CU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU22",
+      "datum": "2020-06-11",
+      "titel": "Större komplementbyggnader",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU22.html",
+      "found_by": ["keyword:bygglov", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701CU15",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU15",
+      "datum": "2020-03-12",
+      "titel": "Hushållningen med mark- och vattenområden",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU15.html",
+      "found_by": ["keyword:landsbygdsföretag", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901CU35",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU35",
+      "datum": "2022-06-15",
+      "titel": "Certifierade byggprojekteringsföretag – en mer förutsägbar byggprocess",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU35.html",
+      "found_by": ["keyword:bygglov"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU40",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU40",
+      "datum": "2022-05-25",
+      "titel": "Ett modernare straffrättsligt skydd mot hemfridsbrott och olaga intrång",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU40.html",
+      "found_by": ["keyword:gård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU22",
+      "datum": "2022-04-25",
+      "titel": "Djurskydd",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU22.html",
+      "found_by": ["keyword:gård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU10",
+      "datum": "2022-03-25",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU10.html",
+      "found_by": ["committee:CU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903194",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "194",
+      "datum": "2022-03-22",
+      "titel": "Ett modernare straffrättsligt skydd mot hemfridsbrott och olaga intrång",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903194.html",
+      "found_by": ["keyword:gård"],
+      "score": 1
+    }
+  ]
+}

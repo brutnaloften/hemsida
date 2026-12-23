@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-v-gron-statlig-investeringsbank",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:grön investeringsbank",
+    "keyword:gröna investeringar",
+    "keyword:statlig kreditgivning",
+    "keyword:gröna kreditgarantier",
+    "all-keywords",
+    "committee:NU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801FiU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU20",
+      "datum": "2021-06-11",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU20.html",
+      "found_by": [
+        "keyword:grön investeringsbank",
+        "keyword:gröna investeringar",
+        "keyword:gröna kreditgarantier",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["keyword:gröna investeringar", "keyword:gröna kreditgarantier", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:gröna investeringar", "keyword:gröna kreditgarantier", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701MJU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU16",
+      "datum": "2020-06-03",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "found_by": ["keyword:grön investeringsbank", "keyword:gröna investeringar", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901FiU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU22",
+      "datum": "2022-04-05",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU22.html",
+      "found_by": ["keyword:grön investeringsbank", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU1",
+      "datum": "2021-08-30",
+      "titel": "Statens budget 2022 - Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU1.html",
+      "found_by": ["keyword:grön investeringsbank", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU21",
+      "datum": "2021-06-18",
+      "titel": "Vårändringsbudget för 2021 samt extra ändringsbudget – förstärkt nedsättning av arbetsgivaravgifterna för 19–23-åringar under juni–augusti 2021",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU21.html",
+      "found_by": ["keyword:gröna kreditgarantier", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B348",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "48",
+      "datum": "2021-06-01",
+      "titel": "I en värld som ställer om - Sverige utan fossila drivmedel 2040 ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B348.html",
+      "found_by": ["keyword:gröna kreditgarantier", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801KU10d3",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KU10",
+      "datum": "2020-11-30",
+      "titel": "Granskningsbetänkande del 3",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H801KU10d3.html",
+      "found_by": ["keyword:gröna kreditgarantier", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FiU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU22",
+      "datum": "2020-03-12",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU22.html",
+      "found_by": ["keyword:grön investeringsbank", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB333",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "33",
+      "datum": "2022-06-14",
+      "titel": "Om prövning och omprövning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB333.html",
+      "found_by": ["keyword:gröna kreditgarantier"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903247",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "247",
+      "datum": "2022-05-24",
+      "titel": "Sveriges genomförande av Agenda 2030",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903247.html",
+      "found_by": ["keyword:gröna kreditgarantier"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU19",
+      "datum": "2022-04-29",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU19.html",
+      "found_by": ["committee:NU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU20",
+      "datum": "2022-04-28",
+      "titel": "Mineralpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU20.html",
+      "found_by": ["committee:NU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:gröna kreditgarantier"],
+      "score": 1
+    }
+  ]
+}

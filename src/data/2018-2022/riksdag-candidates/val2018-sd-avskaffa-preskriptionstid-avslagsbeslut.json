@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-avskaffa-preskriptionstid-avslagsbeslut",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:preskription",
+    "keyword:avvisningsbeslut",
+    "keyword:utvisningsbeslut",
+    "keyword:asyl",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SfU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU20",
+      "datum": "2021-04-09",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU20.html",
+      "found_by": ["keyword:utvisningsbeslut", "keyword:asyl", "all-keywords", "committee:SfU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": ["keyword:avvisningsbeslut", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU16",
+      "datum": "2022-03-18",
+      "titel": "Utlänningar i Sverige utan tillstånd",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU16.html",
+      "found_by": ["keyword:utvisningsbeslut", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803222",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "222",
+      "datum": "2021-09-13",
+      "titel": "Anpassningar av svensk lag till EU:s förordningar om Schengens informationssystem",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803222.html",
+      "found_by": ["keyword:avvisningsbeslut", "keyword:utvisningsbeslut", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803191",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "191",
+      "datum": "2021-04-29",
+      "titel": "Ändrade regler i utlänningslagen",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803191.html",
+      "found_by": ["keyword:avvisningsbeslut", "keyword:utvisningsbeslut", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SfU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU20",
+      "datum": "2020-04-24",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU20.html",
+      "found_by": ["keyword:asyl", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903131",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "131",
+      "datum": "2022-03-01",
+      "titel": "Nytt regelverk för kvalificerade säkerhetsärenden",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903131.html",
+      "found_by": ["keyword:utvisningsbeslut", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903134",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "134",
+      "datum": "2022-02-24",
+      "titel": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903134.html",
+      "found_by": ["keyword:utvisningsbeslut", "keyword:asyl"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU15",
+      "datum": "2021-03-12",
+      "titel": "Uppenbart ogrundade ansökningar och fastställande av säkra ursprungsländer",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU15.html",
+      "found_by": ["keyword:avvisningsbeslut", "keyword:asyl"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703191",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "191",
+      "datum": "2020-06-30",
+      "titel": "Riksrevisionens rapport om återvändandeverksamheten",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703191.html",
+      "found_by": ["keyword:utvisningsbeslut", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU16",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU16",
+      "datum": "2019-04-03",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU16.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903229",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "229",
+      "datum": "2022-04-19",
+      "titel": "Grundlagsskadestånd – ett rättighetsskydd för enskilda",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903229.html",
+      "found_by": ["keyword:preskription"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:asyl"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU22",
+      "datum": "2022-04-08",
+      "titel": "Ändringar i ersättningslagen",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU22.html",
+      "found_by": ["keyword:preskription"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903224",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "224",
+      "datum": "2022-04-07",
+      "titel": "Utvisning på grund av brott – ett skärpt regelverk",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903224.html",
+      "found_by": ["keyword:utvisningsbeslut"],
+      "score": 1
+    }
+  ]
+}

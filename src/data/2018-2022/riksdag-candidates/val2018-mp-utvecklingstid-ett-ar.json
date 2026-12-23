@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-mp-utvecklingstid-ett-ar",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:utvecklingstid",
+    "keyword:friår",
+    "keyword:omställning",
+    "keyword:fortbildning",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701AU2",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU2",
+      "datum": "2019-12-12",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU2.html",
+      "found_by": ["keyword:utvecklingstid", "keyword:friår", "all-keywords", "committee:AU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701FiU49",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU49",
+      "datum": "2020-02-13",
+      "titel": "Ändringar i statens budget för 2020 - Stöd till kommunsektorn för att stärka välfärden",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU49.html",
+      "found_by": ["keyword:utvecklingstid", "keyword:friår", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803101",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "101",
+      "datum": "2021-04-15",
+      "titel": "Årsredovisning för staten 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803101.html",
+      "found_by": ["keyword:utvecklingstid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UbU8",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU8",
+      "datum": "2021-02-12",
+      "titel": "Studiestöd",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU8.html",
+      "found_by": ["keyword:friår", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B330",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "30",
+      "datum": "2020-06-02",
+      "titel": "En moderniserad arbetsrätt ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B330.html",
+      "found_by": ["keyword:utvecklingstid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B369",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "69",
+      "datum": "2020-01-01",
+      "titel": "Validering - för kompetensförsörjning och livslångt lärande ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B369.html",
+      "found_by": ["keyword:utvecklingstid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FiU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU1",
+      "datum": "2019-11-22",
+      "titel": "Statens budget 2020 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU1.html",
+      "found_by": ["keyword:friår", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UbU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UbU12",
+      "datum": "2019-03-28",
+      "titel": "Vuxenutbildning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H601UbU12.html",
+      "found_by": ["keyword:utvecklingstid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB177",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "77",
+      "datum": "2022-06-17",
+      "titel": "En nationell bioekonomistrategi - ett verktyg för den gröna industriella omställningen",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB177.html",
+      "found_by": ["keyword:omställning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB167",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "67",
+      "datum": "2022-06-16",
+      "titel": "Ekonomiska styrmedel för att främja omställningen till en cirkulär ekonomi",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB167.html",
+      "found_by": ["keyword:omställning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901AU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU12",
+      "datum": "2022-06-07",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "found_by": ["keyword:omställning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["keyword:omställning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:fortbildning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU14",
+      "datum": "2022-04-11",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "found_by": ["keyword:fortbildning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU15",
+      "datum": "2022-04-04",
+      "titel": "Riksrevisionens rapport om neddragningar hos Migrationsverket 2017–2020",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU15.html",
+      "found_by": ["keyword:omställning"],
+      "score": 1
+    }
+  ]
+}

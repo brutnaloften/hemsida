@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-sd-stimulansbidrag-studentbostader-aldreboenden",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:investeringsstöd",
+    "keyword:studentbostäder",
+    "keyword:seniorbostäder",
+    "keyword:flyttkedjor",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801CU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU9",
+      "datum": "2021-03-12",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU9.html",
+      "found_by": [
+        "keyword:studentbostäder",
+        "keyword:seniorbostäder",
+        "all-keywords",
+        "committee:CU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601CU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU11",
+      "datum": "2019-04-04",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU11.html",
+      "found_by": [
+        "keyword:studentbostäder",
+        "keyword:seniorbostäder",
+        "all-keywords",
+        "committee:CU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["keyword:studentbostäder", "keyword:flyttkedjor", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB314",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "14",
+      "datum": "2022-03-30",
+      "titel": "Sänk tröskeln till en god bostad ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB314.html",
+      "found_by": ["keyword:seniorbostäder", "keyword:flyttkedjor", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9B358",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "58",
+      "datum": "2021-07-06",
+      "titel": "Läge och kvalitet i hyressättningen",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B358.html",
+      "found_by": ["keyword:seniorbostäder", "keyword:flyttkedjor", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601CU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU1",
+      "datum": "2018-12-13",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU1.html",
+      "found_by": ["keyword:investeringsstöd", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB312",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "12",
+      "datum": "2022-04-05",
+      "titel": "Startlån till förstagångsköpare av bostad",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB312.html",
+      "found_by": ["keyword:flyttkedjor", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031d20",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d20.html",
+      "found_by": ["keyword:flyttkedjor", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803102",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "102",
+      "datum": "2021-03-19",
+      "titel": "Riksrevisionens rapport om statliga stöd med delat myndighetsansvar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803102.html",
+      "found_by": ["keyword:investeringsstöd", "keyword:studentbostäder"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60334",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "34",
+      "datum": "2019-01-16",
+      "titel": "Riksrevisionens rapport om investeringsstödet till särskilda boenden för äldre",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60334.html",
+      "found_by": ["keyword:seniorbostäder", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:investeringsstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU10",
+      "datum": "2022-03-25",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU10.html",
+      "found_by": ["committee:CU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU13",
+      "datum": "2022-03-21",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU13.html",
+      "found_by": ["keyword:seniorbostäder"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903147",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "147",
+      "datum": "2022-03-15",
+      "titel": "Ursprungsgarantier – genomförande av det omarbetade förnybartdirektivet ",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903147.html",
+      "found_by": ["keyword:investeringsstöd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:studentbostäder"],
+      "score": 1
+    }
+  ]
+}

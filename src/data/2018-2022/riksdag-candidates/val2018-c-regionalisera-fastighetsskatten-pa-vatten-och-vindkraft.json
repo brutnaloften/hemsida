@@ -1,0 +1,204 @@
+{
+  "promise_id": "val2018-c-regionalisera-fastighetsskatten-pa-vatten-och-vindkraft",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:fastighetsskatt",
+    "keyword:vattenkraft",
+    "keyword:vindkraft",
+    "keyword:återföring",
+    "keyword:regionalisering",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU11",
+      "datum": "2022-02-17",
+      "titel": "Regional utveckling",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU11.html",
+      "found_by": [
+        "keyword:vattenkraft",
+        "keyword:återföring",
+        "keyword:regionalisering",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601NU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU8",
+      "datum": "2019-03-22",
+      "titel": "Regional tillväxtpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU8.html",
+      "found_by": ["keyword:vindkraft", "keyword:återföring", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801NU24",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU24",
+      "datum": "2021-05-27",
+      "titel": "Nationell strategi för hållbar regional utveckling i hela landet 2021–2030",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU24.html",
+      "found_by": ["keyword:regionalisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801NU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU14",
+      "datum": "2021-02-18",
+      "titel": "Regional utvecklingspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU14.html",
+      "found_by": ["keyword:regionalisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801NU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU6",
+      "datum": "2020-11-05",
+      "titel": "Elcertifikat – stoppregel och kontrollstation 2019",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU6.html",
+      "found_by": ["keyword:vattenkraft", "keyword:vindkraft"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701NU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU13",
+      "datum": "2020-03-19",
+      "titel": "Regional tillväxtpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU13.html",
+      "found_by": ["keyword:återföring", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903264",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "264",
+      "datum": "2022-06-27",
+      "titel": "Redovisning av fördelning av medel från Allmänna arvsfonden under budgetåret 2021",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903264.html",
+      "found_by": ["keyword:återföring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU28",
+      "datum": "2022-06-13",
+      "titel": "Tidigt kommunalt ställningstagande till vindkraft",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU28.html",
+      "found_by": ["keyword:vindkraft"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903236",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "236",
+      "datum": "2022-06-08",
+      "titel": "Resultatskrivelse om utvecklingssamarbete och humanitärt bistånd genom multilaterala organisationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903236.html",
+      "found_by": ["keyword:regionalisering"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB322",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "22",
+      "datum": "2022-05-20",
+      "titel": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "found_by": ["keyword:regionalisering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU21",
+      "datum": "2022-05-13",
+      "titel": "Genomförande av elmarknadsdirektivet när det gäller nätverksamhet",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU21.html",
+      "found_by": ["keyword:vattenkraft"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU34",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU34",
+      "datum": "2022-05-13",
+      "titel": "Kommunala och regionala frågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU34.html",
+      "found_by": ["keyword:regionalisering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU24",
+      "datum": "2022-05-12",
+      "titel": "Kommissionens meddelande om gemensamma europeiska åtgärder för säkrare och mer hållbar energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU24.html",
+      "found_by": ["keyword:vindkraft"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU20",
+      "datum": "2022-04-28",
+      "titel": "Mineralpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU20.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU13",
+      "datum": "2022-04-22",
+      "titel": "Hushållningen med mark- och vattenområden",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU13.html",
+      "found_by": ["keyword:vattenkraft"],
+      "score": 1
+    }
+  ]
+}

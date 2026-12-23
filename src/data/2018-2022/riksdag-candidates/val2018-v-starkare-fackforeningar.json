@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-v-starkare-fackforeningar",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:fackföreningar",
+    "keyword:kollektivavtal",
+    "keyword:svenska modellen",
+    "keyword:facklig organisering",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601AU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU13",
+      "datum": "2019-06-13",
+      "titel": "Utökad fredsplikt på arbetsplatser där det finns kollektivavtal och vid rättstvister",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU13.html",
+      "found_by": [
+        "keyword:kollektivavtal",
+        "keyword:svenska modellen",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901AU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU7",
+      "datum": "2022-02-17",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU7.html",
+      "found_by": ["keyword:fackföreningar", "keyword:svenska modellen", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H7B35",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "5",
+      "datum": "2019-02-01",
+      "titel": "Tid för trygghet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B35.html",
+      "found_by": ["keyword:svenska modellen", "keyword:facklig organisering", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901UU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU6",
+      "datum": "2022-04-20",
+      "titel": "Internationellt utvecklingsbistånd",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU6.html",
+      "found_by": ["keyword:facklig organisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B386",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "86",
+      "datum": "2021-10-28",
+      "titel": "ILO:s konvention om våld och trakasserier i arbetslivet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B386.html",
+      "found_by": ["keyword:facklig organisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU8",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU8",
+      "datum": "2021-03-26",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU8.html",
+      "found_by": ["keyword:svenska modellen", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU6",
+      "datum": "2020-12-08",
+      "titel": "Subsidiaritetsprövning av kommissionens förslag till direktiv om tillräckliga minimilöner i Europeiska unionen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU6.html",
+      "found_by": ["keyword:svenska modellen", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346d2",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346d2.html",
+      "found_by": ["keyword:facklig organisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346.html",
+      "found_by": ["keyword:facklig organisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU14",
+      "datum": "2020-06-05",
+      "titel": "Mer likabehandling och ett stärkt skydd vid utstationering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU14.html",
+      "found_by": ["keyword:kollektivavtal", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701AU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU13",
+      "datum": "2020-05-14",
+      "titel": "Utvidgad tillträdesrätt för de regionala skyddsombuden",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU13.html",
+      "found_by": ["keyword:kollektivavtal", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701UU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UU4",
+      "datum": "2019-12-12",
+      "titel": "Arbetet i frågor som rör Kina",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H701UU4.html",
+      "found_by": ["keyword:facklig organisering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU9",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU9",
+      "datum": "2019-05-03",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU9.html",
+      "found_by": ["keyword:svenska modellen", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603105",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "105",
+      "datum": "2019-04-25",
+      "titel": "Utökad fredsplikt på arbetsplatser där det finns kollektivavtal och vid rättstvister",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603105.html",
+      "found_by": ["keyword:fackföreningar", "keyword:kollektivavtal"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903286",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "286",
+      "datum": "2022-09-13",
+      "titel": "Bolags rörlighet över gränserna inom EU",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903286.html",
+      "found_by": ["keyword:kollektivavtal"],
+      "score": 1
+    }
+  ]
+}

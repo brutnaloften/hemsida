@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-mp-styrmedel-energigas",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:energigas",
+    "keyword:biogas",
+    "keyword:fossilgas",
+    "keyword:reduktionsplikt",
+    "all-keywords",
+    "committee:NU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": ["keyword:biogas", "keyword:fossilgas", "all-keywords", "committee:NU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H903243",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "243",
+      "datum": "2022-05-05",
+      "titel": "Pausad höjning av reduktionsplikten för bensin och diesel 2023",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903243.html",
+      "found_by": ["keyword:energigas", "keyword:reduktionsplikt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90361",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "61",
+      "datum": "2021-11-23",
+      "titel": "Nytt punktskattedirektiv och vissa andra ändringar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90361.html",
+      "found_by": ["keyword:energigas", "keyword:biogas", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803180",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "180",
+      "datum": "2021-04-20",
+      "titel": "Reduktionsplikt för bensin och diesel – kontrollstation 2019",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803180.html",
+      "found_by": ["keyword:biogas", "keyword:reduktionsplikt", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H70365",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "65",
+      "datum": "2019-12-18",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "found_by": ["keyword:biogas", "keyword:fossilgas", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903173",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "173",
+      "datum": "2022-03-22",
+      "titel": "Ändrad nedsättning av förmånsvärdet för miljöanpassade bilar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903173.html",
+      "found_by": ["keyword:energigas", "keyword:biogas"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903147",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "147",
+      "datum": "2022-03-15",
+      "titel": "Ursprungsgarantier – genomförande av det omarbetade förnybartdirektivet ",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903147.html",
+      "found_by": ["keyword:energigas", "keyword:biogas"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803185",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "185",
+      "datum": "2021-04-29",
+      "titel": "Hållbarhetskriterier – genomförande av det omarbetade förnybartdirektivet",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803185.html",
+      "found_by": ["keyword:energigas", "keyword:biogas"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU16",
+      "datum": "2020-06-03",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "found_by": ["keyword:fossilgas", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B363",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "63",
+      "datum": "2019-12-19",
+      "titel": "Mer biogas! För ett hållbart Sverige",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B363.html",
+      "found_by": ["keyword:biogas", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901MJU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU31",
+      "datum": "2022-06-20",
+      "titel": "Pausad höjning av reduktionsplikten för bensin och diesel 2023",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU31.html",
+      "found_by": ["keyword:reduktionsplikt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU27",
+      "datum": "2022-05-12",
+      "titel": "Sveriges energiförsörjning och import av rysk energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU27.html",
+      "found_by": ["committee:NU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903221",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "221",
+      "datum": "2022-04-13",
+      "titel": "Extra ändringsbudget för 2022 – Tillfälligt sänkt skatt på bensin och diesel samt hantering av överskott av vaccindoser",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903221.html",
+      "found_by": ["keyword:energigas"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903153",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "153",
+      "datum": "2022-03-17",
+      "titel": "Genomförande av elmarknadsdirektivet när det gäller nätverksamhet",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903153.html",
+      "found_by": ["keyword:energigas"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903187",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "187",
+      "datum": "2022-03-17",
+      "titel": "Genomförande av ändringar i direktivet om miljökrav vid upphandling av bilar och vissa kollektivtrafiktjänster",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903187.html",
+      "found_by": ["keyword:biogas"],
+      "score": 1
+    }
+  ]
+}

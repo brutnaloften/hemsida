@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-m-nationella-kvalitetskrav-aldreomsorgen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kvalitetskrav",
+    "keyword:äldreomsorg",
+    "keyword:sanktioner",
+    "keyword:IVO",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:äldreomsorg", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SoU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU9",
+      "datum": "2021-02-26",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU9.html",
+      "found_by": ["keyword:äldreomsorg", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SoU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU4",
+      "datum": "2020-02-10",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU4.html",
+      "found_by": ["keyword:äldreomsorg", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU13",
+      "datum": "2022-03-21",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU13.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:kvalitetskrav", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU13",
+      "datum": "2019-03-18",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU13.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903266",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "266",
+      "datum": "2022-06-28",
+      "titel": "Riksrevisionens rapport om digitala läkarbesök och hyrläkare i sjukskrivningsprocessen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903266.html",
+      "found_by": ["keyword:IVO"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903257",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "257",
+      "datum": "2022-06-16",
+      "titel": "En ny biobankslag",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903257.html",
+      "found_by": ["keyword:IVO"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903260",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "260",
+      "datum": "2022-06-16",
+      "titel": "Ökad kontroll i hälso- och sjukvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903260.html",
+      "found_by": ["keyword:IVO"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["keyword:sanktioner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU37",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU37",
+      "datum": "2022-05-20",
+      "titel": "Ändrade regler om säkerställda obligationer",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU37.html",
+      "found_by": ["keyword:kvalitetskrav"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU19",
+      "datum": "2022-04-22",
+      "titel": "Socialtjänstens arbete m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU19.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903179",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "179",
+      "datum": "2022-03-22",
+      "titel": "Ett bättre premiepensionssystem",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903179.html",
+      "found_by": ["keyword:kvalitetskrav"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903177",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "177",
+      "datum": "2022-03-21",
+      "titel": "Sammanhållen vård- och omsorgsdokumentation",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903177.html",
+      "found_by": ["keyword:IVO"],
+      "score": 1
+    }
+  ]
+}

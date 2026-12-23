@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-v-nationellt-psykiatrilyft",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:psykiatri",
+    "keyword:psykisk ohälsa",
+    "keyword:psykiatrisk vård",
+    "keyword:nationell satsning",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903107",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "107",
+      "datum": "2022-02-07",
+      "titel": "Riksrevisionens rapport om statens suicidpreventiva arbete",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903107.html",
+      "found_by": ["keyword:psykiatri", "keyword:psykisk ohälsa", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU1",
+      "datum": "2021-12-09",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU1.html",
+      "found_by": ["keyword:psykiatri", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9B393",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "93",
+      "datum": "2021-11-26",
+      "titel": "Från delar till helhet - En reform för samordnade, behovsanpassade och personcentrerade insatser till personer med samsjuklighet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B393.html",
+      "found_by": ["keyword:psykisk ohälsa", "keyword:psykiatrisk vård", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "ZZB36",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "6",
+      "datum": "2021-01-28",
+      "titel": "God och nära vård - Rätt stöd till psykisk hälsa ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/ZZB36.html",
+      "found_by": ["keyword:psykisk ohälsa", "keyword:psykiatrisk vård", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SoU15",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU15",
+      "datum": "2019-04-15",
+      "titel": "Frågor om psykisk ohälsa",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU15.html",
+      "found_by": ["keyword:psykisk ohälsa", "keyword:psykiatrisk vård", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB322",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "22",
+      "datum": "2022-05-20",
+      "titel": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "found_by": ["keyword:psykisk ohälsa", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B334",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "34",
+      "datum": "2021-05-04",
+      "titel": "Börja med barnen! Sammanhållen god och nära vård för barn och unga ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B334.html",
+      "found_by": ["keyword:psykisk ohälsa", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU13",
+      "datum": "2021-02-25",
+      "titel": "Frågor om psykisk hälsa",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU13.html",
+      "found_by": ["keyword:psykisk ohälsa", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU10",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU10",
+      "datum": "2020-03-27",
+      "titel": "Frågor om psykisk hälsa",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU10.html",
+      "found_by": ["keyword:psykisk ohälsa", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70384",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "84",
+      "datum": "2020-03-02",
+      "titel": "Förbättringar för barn inom den psykiatriska tvångsvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70384.html",
+      "found_by": ["keyword:psykiatri", "keyword:psykiatrisk vård"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU1",
+      "datum": "2019-12-13",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60314",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "14",
+      "datum": "2018-11-13",
+      "titel": "Riksrevisionens rapport om bedömningen av arbetsförmåga vid psykisk ohälsa",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60314.html",
+      "found_by": ["keyword:psykiatri", "keyword:psykisk ohälsa"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB340",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "40",
+      "datum": "2022-07-01",
+      "titel": "God tvångsvård - trygghet, säkerhet och rättssäkerhet i psykiatrisk tvångsvård och rättspsykiatrisk vård ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB340.html",
+      "found_by": ["keyword:psykiatrisk vård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU19",
+      "datum": "2022-04-22",
+      "titel": "Socialtjänstens arbete m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU19.html",
+      "found_by": ["keyword:psykiatri"],
+      "score": 1
+    }
+  ]
+}

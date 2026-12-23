@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-bostadslan-lands-och-glesbygd",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:bostadslån",
+    "keyword:landsbygd",
+    "keyword:glesbygd",
+    "keyword:kreditgaranti",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:kreditgaranti", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB312",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "12",
+      "datum": "2022-04-05",
+      "titel": "Startlån till förstagångsköpare av bostad",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB312.html",
+      "found_by": ["keyword:bostadslån", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB314",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "14",
+      "datum": "2022-03-30",
+      "titel": "Sänk tröskeln till en god bostad ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB314.html",
+      "found_by": ["keyword:bostadslån", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803101",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "101",
+      "datum": "2021-04-15",
+      "titel": "Årsredovisning för staten 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803101.html",
+      "found_by": ["keyword:kreditgaranti", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801CU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU9",
+      "datum": "2021-03-12",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU9.html",
+      "found_by": ["all-keywords", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU22",
+      "datum": "2021-03-11",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU22.html",
+      "found_by": ["keyword:bostadslån", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU6",
+      "datum": "2020-10-20",
+      "titel": "Skattereduktion för boende i vissa glest befolkade områden – regional skattereduktion",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU6.html",
+      "found_by": ["keyword:landsbygd", "keyword:glesbygd"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703101",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "101",
+      "datum": "2020-04-15",
+      "titel": "Årsredovisning för staten 2019",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703101.html",
+      "found_by": ["keyword:kreditgaranti", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU51",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU51",
+      "datum": "2022-09-05",
+      "titel": "Ändringar i statens budget för 2022 – Statliga kreditgarantier för lån till elproducenter",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU51.html",
+      "found_by": ["keyword:kreditgaranti"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903248",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "248",
+      "datum": "2022-06-07",
+      "titel": "Riksrevisionens rapport om statens finansiering av kommunerna",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903248.html",
+      "found_by": ["keyword:glesbygd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903228",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "228",
+      "datum": "2022-04-19",
+      "titel": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk ",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903228.html",
+      "found_by": ["keyword:glesbygd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU22",
+      "datum": "2022-04-05",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU22.html",
+      "found_by": ["keyword:bostadslån"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU10",
+      "datum": "2022-03-25",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU10.html",
+      "found_by": ["keyword:landsbygd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903168",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "168",
+      "datum": "2022-03-22",
+      "titel": "En ökad differentiering av strandskyddet",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903168.html",
+      "found_by": ["keyword:glesbygd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903159",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "159",
+      "datum": "2022-03-22",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903159.html",
+      "found_by": ["keyword:glesbygd"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "promise_id": "val2018-v-fungerande-sjukforsakring",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:sjukförsäkring",
+    "keyword:sjukpenning",
+    "keyword:Försäkringskassan",
+    "keyword:rehabiliteringskedjan",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SfU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU5",
+      "datum": "2021-10-22",
+      "titel": "Angiven yrkesgrupp – åtgärder för en begriplig sjukförsäkring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU5.html",
+      "found_by": [
+        "keyword:sjukförsäkring",
+        "keyword:sjukpenning",
+        "keyword:Försäkringskassan",
+        "keyword:rehabiliteringskedjan",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 6
+    },
+    {
+      "dok_id": "H901SfU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU9",
+      "datum": "2022-02-10",
+      "titel": "Riksrevisionens rapport om Försäkringskassans arbete med att förebygga sjukskrivning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU9.html",
+      "found_by": [
+        "keyword:sjukförsäkring",
+        "keyword:Försäkringskassan",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU1",
+      "datum": "2021-12-10",
+      "titel": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU1.html",
+      "found_by": [
+        "keyword:sjukpenning",
+        "keyword:Försäkringskassan",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SfU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU10",
+      "datum": "2020-11-30",
+      "titel": "Riksrevisionens rapport om vägen till arbete efter nekad sjukpenning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU10.html",
+      "found_by": [
+        "keyword:sjukpenning",
+        "keyword:Försäkringskassan",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SfU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU21",
+      "datum": "2021-04-19",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU21.html",
+      "found_by": ["keyword:rehabiliteringskedjan", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801FiU41",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU41",
+      "datum": "2021-02-26",
+      "titel": "Extra ändringsbudget för 2021 – Vissa ändrade regler inom sjukförsäkringen",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU41.html",
+      "found_by": ["keyword:sjukförsäkring", "keyword:sjukpenning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SfU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU1",
+      "datum": "2020-12-11",
+      "titel": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU1.html",
+      "found_by": ["keyword:sjukpenning", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SfU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU1",
+      "datum": "2018-12-14",
+      "titel": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU1.html",
+      "found_by": ["keyword:Försäkringskassan", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU17",
+      "datum": "2022-05-09",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU17.html",
+      "found_by": ["keyword:rehabiliteringskedjan", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90360",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "60",
+      "datum": "2021-11-09",
+      "titel": "Riksrevisionens rapport om Försäkringskassans arbete med att förebygga sjukskrivning",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90360.html",
+      "found_by": ["keyword:Försäkringskassan", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803171",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "171",
+      "datum": "2021-04-13",
+      "titel": "Angiven yrkesgrupp - åtgärder för en begriplig sjukförsäkring",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803171.html",
+      "found_by": ["keyword:sjukförsäkring", "keyword:rehabiliteringskedjan"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80378",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "78",
+      "datum": "2021-01-12",
+      "titel": "Extra ändringsbudget för 2021 - Vissa ändrade regler inom sjukförsäkringen",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80378.html",
+      "found_by": ["keyword:sjukförsäkring", "keyword:rehabiliteringskedjan"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU1",
+      "datum": "2019-12-12",
+      "titel": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU1.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB164",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "64",
+      "datum": "2022-06-09",
+      "titel": "Utvärdering av förändringarna i sjukförsäkringens regelverk",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB164.html",
+      "found_by": ["keyword:sjukförsäkring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU20",
+      "datum": "2022-06-07",
+      "titel": "Granskningsbetänkande",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU20.html",
+      "found_by": ["keyword:rehabiliteringskedjan"],
+      "score": 1
+    }
+  ]
+}

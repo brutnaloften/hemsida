@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-v-miljonarsskatt",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:förmögenhetsskatt",
+    "keyword:miljonärsskatt",
+    "keyword:förmögenhetsbeskattning",
+    "keyword:skatt på förmögenhet",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": [
+        "keyword:förmögenhetsskatt",
+        "keyword:miljonärsskatt",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H60311",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "11",
+      "datum": "2018-12-11",
+      "titel": "Ändring i skatteavtalet mellan Sverige och Ryssland och upphävande av förordning",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60311.html",
+      "found_by": [
+        "keyword:förmögenhetsskatt",
+        "keyword:förmögenhetsbeskattning",
+        "keyword:skatt på förmögenhet",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701FiU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU1",
+      "datum": "2019-11-22",
+      "titel": "Statens budget 2020 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU1.html",
+      "found_by": ["keyword:förmögenhetsskatt", "keyword:skatt på förmögenhet", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H603143",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "143",
+      "datum": "2019-06-25",
+      "titel": "Genomförande av direktivet om skattetvistlösningsmekanismer inom EU",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603143.html",
+      "found_by": ["keyword:förmögenhetsskatt", "keyword:förmögenhetsbeskattning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H603126",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "126",
+      "datum": "2019-06-11",
+      "titel": "Ändring i det nordiska skatteavtalet",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603126.html",
+      "found_by": ["keyword:förmögenhetsskatt", "keyword:skatt på förmögenhet", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SkU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU6",
+      "datum": "2019-02-05",
+      "titel": "Ändring i skatteavtalet mellan Sverige och Ryssland och upphävande av förordning",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU6.html",
+      "found_by": ["keyword:förmögenhetsskatt", "keyword:förmögenhetsbeskattning", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901FiU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU21",
+      "datum": "2022-06-14",
+      "titel": "Vårändringsbudget för 2022 samt extra ändringsbudget om stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU21.html",
+      "found_by": ["keyword:miljonärsskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["keyword:miljonärsskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU21",
+      "datum": "2021-06-18",
+      "titel": "Vårändringsbudget för 2021 samt extra ändringsbudget – förstärkt nedsättning av arbetsgivaravgifterna för 19–23-åringar under juni–augusti 2021",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU21.html",
+      "found_by": ["keyword:miljonärsskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU20",
+      "datum": "2021-06-11",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU20.html",
+      "found_by": ["keyword:miljonärsskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU34",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU34",
+      "datum": "2021-05-07",
+      "titel": "Uppsägning av skatteavtalet mellan Sverige och Grekland",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU34.html",
+      "found_by": ["keyword:förmögenhetsskatt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU20",
+      "datum": "2020-04-27",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU20.html",
+      "found_by": ["keyword:skatt på förmögenhet", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70312",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "12",
+      "datum": "2019-10-01",
+      "titel": "Genomförande av regler om beskattning av inkomst från obeaktat fast driftställe i EU:s direktiv mot skatteundandraganden",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70312.html",
+      "found_by": ["keyword:skatt på förmögenhet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU3",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU3",
+      "datum": "2019-09-27",
+      "titel": "Genomförande av direktivet om skattetvistlösningsmekanismer inom EU",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU3.html",
+      "found_by": ["keyword:förmögenhetsbeskattning", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB339",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "39",
+      "datum": "2022-07-04",
+      "titel": "Ett register för alla bostadsrätter",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB339.html",
+      "found_by": ["keyword:förmögenhetsbeskattning"],
+      "score": 1
+    }
+  ]
+}

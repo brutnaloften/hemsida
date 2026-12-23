@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-c-skatt-pa-plastpasar",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:plastpåsar",
+    "keyword:plastpåseskatt",
+    "keyword:nedskräpning",
+    "keyword:punktskatt",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU15",
+      "datum": "2022-04-07",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU15.html",
+      "found_by": ["keyword:plastpåseskatt", "keyword:punktskatt", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SkU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU20",
+      "datum": "2021-03-29",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU20.html",
+      "found_by": ["keyword:plastpåseskatt", "keyword:punktskatt", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801MJU19",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU19",
+      "datum": "2021-05-20",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU19.html",
+      "found_by": ["keyword:plastpåseskatt", "keyword:nedskräpning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701MJU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU13",
+      "datum": "2020-04-29",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU13.html",
+      "found_by": ["keyword:plastpåsar", "keyword:nedskräpning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SkU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU13",
+      "datum": "2020-01-23",
+      "titel": "Skatt på plastbärkassar",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU13.html",
+      "found_by": ["keyword:plastpåsar", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H70347",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "47",
+      "datum": "2019-11-26",
+      "titel": "Skatt på plastbärkassar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70347.html",
+      "found_by": ["keyword:plastpåsar", "keyword:nedskräpning", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901MJU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU15",
+      "datum": "2022-02-21",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU15.html",
+      "found_by": ["keyword:plastpåseskatt", "keyword:nedskräpning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B348",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "48",
+      "datum": "2020-08-11",
+      "titel": "Skatt på engångsartiklar ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B348.html",
+      "found_by": ["keyword:plastpåsar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU16",
+      "datum": "2020-06-03",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "found_by": ["keyword:plastpåsar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601MJU5",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU5",
+      "datum": "2019-02-18",
+      "titel": "Cirkulär ekonomi",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU5.html",
+      "found_by": ["keyword:plastpåsar", "keyword:nedskräpning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H6B384",
+      "doktyp": "sou",
+      "rm": "2018",
+      "beteckning": "84",
+      "datum": "2018-12-20",
+      "titel": "Det går om vi vill - förslag till en hållbar plastanvändning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H6B384.html",
+      "found_by": ["keyword:plastpåsar", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901MJU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU23",
+      "datum": "2022-04-29",
+      "titel": "Vattenvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU23.html",
+      "found_by": ["keyword:nedskräpning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU16",
+      "datum": "2022-04-07",
+      "titel": "Mervärdesskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU16.html",
+      "found_by": ["keyword:plastpåseskatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:nedskräpning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU9",
+      "datum": "2022-02-23",
+      "titel": "Nytt punktskattedirektiv och vissa andra ändringar",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU9.html",
+      "found_by": ["keyword:punktskatt"],
+      "score": 1
+    }
+  ]
+}

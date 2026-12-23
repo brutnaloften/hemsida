@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-s-rusta-upp-miljonprogrammen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:miljonprogrammet",
+    "keyword:renovering",
+    "keyword:upprustning",
+    "keyword:utemiljöer",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H70371",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "71",
+      "datum": "2020-01-29",
+      "titel": "Riksrevisionens rapport om stöd till renovering och energieffektivisering",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70371.html",
+      "found_by": [
+        "keyword:miljonprogrammet",
+        "keyword:renovering",
+        "keyword:upprustning",
+        "keyword:utemiljöer",
+        "all-keywords"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H701CU25",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU25",
+      "datum": "2020-06-12",
+      "titel": "Riksrevisionens rapporter om stödet till kommuner för ökat bostadsbyggande och om stöd till renovering och energieffektivisering",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU25.html",
+      "found_by": [
+        "keyword:miljonprogrammet",
+        "keyword:renovering",
+        "all-keywords",
+        "committee:CU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H803101",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "101",
+      "datum": "2021-04-15",
+      "titel": "Årsredovisning för staten 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803101.html",
+      "found_by": ["keyword:upprustning", "keyword:utemiljöer", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801CU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU1",
+      "datum": "2020-11-27",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU1.html",
+      "found_by": ["keyword:renovering", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H703101",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "101",
+      "datum": "2020-04-15",
+      "titel": "Årsredovisning för staten 2019",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703101.html",
+      "found_by": ["keyword:upprustning", "keyword:utemiljöer", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701CU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU1",
+      "datum": "2019-11-29",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU1.html",
+      "found_by": ["keyword:miljonprogrammet", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601CU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU1",
+      "datum": "2018-12-13",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU1.html",
+      "found_by": ["keyword:renovering", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:renovering", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB314",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "14",
+      "datum": "2022-03-30",
+      "titel": "Sänk tröskeln till en god bostad ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB314.html",
+      "found_by": ["keyword:miljonprogrammet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901CU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU12",
+      "datum": "2022-02-22",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU12.html",
+      "found_by": ["keyword:utemiljöer", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901CU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU2",
+      "datum": "2021-11-15",
+      "titel": "Stärkt skydd för hyresgäster",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU2.html",
+      "found_by": ["keyword:renovering", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801CU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU13",
+      "datum": "2021-04-23",
+      "titel": "Planering och byggande",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU13.html",
+      "found_by": ["keyword:utemiljöer", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801CU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU9",
+      "datum": "2021-03-12",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU9.html",
+      "found_by": ["keyword:utemiljöer", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603101",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "101",
+      "datum": "2019-04-15",
+      "titel": "Årsredovisning för staten 2018",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603101.html",
+      "found_by": ["keyword:utemiljöer", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU49",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU49",
+      "datum": "2022-06-21",
+      "titel": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "found_by": ["keyword:upprustning"],
+      "score": 1
+    }
+  ]
+}

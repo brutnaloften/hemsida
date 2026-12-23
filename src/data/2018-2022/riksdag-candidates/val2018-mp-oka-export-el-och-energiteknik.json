@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-mp-oka-export-el-och-energiteknik",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:elexport",
+    "keyword:energiteknik",
+    "keyword:export",
+    "keyword:minskade utsläpp",
+    "all-keywords",
+    "committee:NU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU21",
+      "datum": "2022-05-13",
+      "titel": "Genomförande av elmarknadsdirektivet när det gäller nätverksamhet",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU21.html",
+      "found_by": ["keyword:elexport", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901NU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU15",
+      "datum": "2022-03-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU15.html",
+      "found_by": ["keyword:elexport", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801NU22",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU22",
+      "datum": "2021-06-16",
+      "titel": "Moderna tillståndsprocesser för elnät",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU22.html",
+      "found_by": ["keyword:elexport", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801NU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU21",
+      "datum": "2021-04-30",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU21.html",
+      "found_by": ["keyword:elexport", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801MJU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU9",
+      "datum": "2021-02-25",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU9.html",
+      "found_by": ["keyword:export", "keyword:minskade utsläpp", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701NU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU4",
+      "datum": "2019-12-19",
+      "titel": "Statliga företag",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU4.html",
+      "found_by": ["keyword:elexport", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601NU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU14",
+      "datum": "2019-05-29",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU14.html",
+      "found_by": ["keyword:elexport", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601NU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU12",
+      "datum": "2019-05-06",
+      "titel": "Elmarknadsfrågor",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU12.html",
+      "found_by": ["keyword:elexport", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903153",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "153",
+      "datum": "2022-03-17",
+      "titel": "Genomförande av elmarknadsdirektivet när det gäller nätverksamhet",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903153.html",
+      "found_by": ["keyword:elexport", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801NU3",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU3",
+      "datum": "2020-12-04",
+      "titel": "Utgiftsområde 21 Energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU3.html",
+      "found_by": ["keyword:energiteknik", "committee:NU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B363",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "63",
+      "datum": "2019-12-19",
+      "titel": "Mer biogas! För ett hållbart Sverige",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B363.html",
+      "found_by": ["keyword:minskade utsläpp", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701NU3",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU3",
+      "datum": "2019-12-05",
+      "titel": "Utgiftsområde 21 Energi",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU3.html",
+      "found_by": ["keyword:energiteknik", "committee:NU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU9",
+      "datum": "2022-06-08",
+      "titel": "Strategisk exportkontroll 2021 – krigsmateriel och produkter med dubbla användningsområden",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU9.html",
+      "found_by": ["keyword:export"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU18",
+      "datum": "2022-06-08",
+      "titel": "Förstärkt kontroll av produkter med dubbla användningsområden",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU18.html",
+      "found_by": ["keyword:export"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB321",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "21",
+      "datum": "2022-05-18",
+      "titel": "Rätt för klimatet",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB321.html",
+      "found_by": ["keyword:elexport"],
+      "score": 1
+    }
+  ]
+}

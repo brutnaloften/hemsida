@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-sd-forvaringsdom",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:förvaring",
+    "keyword:tidsobestämt straff",
+    "keyword:påföljd",
+    "keyword:återfallsrisk",
+    "all-keywords",
+    "committee:JuU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H601JuU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "JuU11",
+      "datum": "2019-04-05",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "found_by": [
+        "keyword:tidsobestämt straff",
+        "keyword:återfallsrisk",
+        "all-keywords",
+        "committee:JuU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H90317",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "17",
+      "datum": "2021-09-23",
+      "titel": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90317.html",
+      "found_by": ["keyword:tidsobestämt straff", "keyword:återfallsrisk", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701JuU26",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU26",
+      "datum": "2020-04-29",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU26.html",
+      "found_by": ["keyword:tidsobestämt straff", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701JuU30",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU30",
+      "datum": "2020-02-20",
+      "titel": "Unga lagöverträdare",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU30.html",
+      "found_by": ["keyword:påföljd", "all-keywords", "committee:JuU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU28",
+      "datum": "2022-06-08",
+      "titel": "Utvisning på grund av brott – ett skärpt regelverk",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU28.html",
+      "found_by": ["keyword:påföljd", "keyword:återfallsrisk"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901JuU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU25",
+      "datum": "2022-04-06",
+      "titel": "Kriminalvårdsfrågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU25.html",
+      "found_by": ["keyword:påföljd", "committee:JuU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903257",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "257",
+      "datum": "2022-06-16",
+      "titel": "En ny biobankslag",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903257.html",
+      "found_by": ["keyword:förvaring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU41",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU41",
+      "datum": "2022-06-10",
+      "titel": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU41.html",
+      "found_by": ["committee:JuU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU21",
+      "datum": "2022-05-20",
+      "titel": "Hittegods i kollektivtrafiken",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU21.html",
+      "found_by": ["keyword:förvaring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903224",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "224",
+      "datum": "2022-04-07",
+      "titel": "Utvisning på grund av brott – ett skärpt regelverk",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903224.html",
+      "found_by": ["keyword:återfallsrisk"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903218",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "218",
+      "datum": "2022-04-05",
+      "titel": "Hittegods i kollektivtrafiken",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903218.html",
+      "found_by": ["keyword:förvaring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903155",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "155",
+      "datum": "2022-03-22",
+      "titel": "In- och utpasseringskontroller vid högskoleprovet",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903155.html",
+      "found_by": ["keyword:förvaring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU24",
+      "datum": "2022-03-22",
+      "titel": "Processrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU24.html",
+      "found_by": ["keyword:återfallsrisk"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU48",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU48",
+      "datum": "2022-03-17",
+      "titel": "Subsidiaritetsprövning av kommissionens förslag till direktiv om skydd för miljön genom straffrättsliga bestämmelser",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU48.html",
+      "found_by": ["keyword:påföljd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

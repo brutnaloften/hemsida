@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-c-bredda-kemikalieskatten",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kemikalieskatt",
+    "keyword:farliga kemikalier",
+    "keyword:kläder",
+    "keyword:skor",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU23",
+      "datum": "2022-04-26",
+      "titel": "Ytterligare sänkt mervärdesskatt på vissa reparationer",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU23.html",
+      "found_by": ["keyword:kläder", "keyword:skor", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SkU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU15",
+      "datum": "2022-04-07",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU15.html",
+      "found_by": ["keyword:kemikalieskatt", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SkU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU20",
+      "datum": "2021-03-29",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU20.html",
+      "found_by": ["keyword:kemikalieskatt", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SkU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU22",
+      "datum": "2020-04-27",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU22.html",
+      "found_by": ["keyword:farliga kemikalier", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903180",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "180",
+      "datum": "2022-03-22",
+      "titel": "Höjt bostadstillägg till pensionärer och höjt minimibelopp vid fastställande av avgifter enligt socialtjänstlagen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903180.html",
+      "found_by": ["keyword:kläder", "keyword:skor"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90396",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "96",
+      "datum": "2022-02-22",
+      "titel": "Ytterligare sänkt mervärdesskatt på vissa reparationer",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90396.html",
+      "found_by": ["keyword:kläder", "keyword:skor"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:kläder", "keyword:skor"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801MJU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU14",
+      "datum": "2021-04-08",
+      "titel": "Kemikaliepolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU14.html",
+      "found_by": ["keyword:farliga kemikalier", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B372",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "72",
+      "datum": "2020-12-09",
+      "titel": "Producentansvar för textil - en del av den cirkulära ekonomin ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B372.html",
+      "found_by": ["keyword:farliga kemikalier", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU14",
+      "datum": "2020-04-24",
+      "titel": "Kemikaliepolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU14.html",
+      "found_by": ["keyword:farliga kemikalier", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70399",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "99",
+      "datum": "2020-04-15",
+      "titel": "Vårändringsbudget för 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70399.html",
+      "found_by": ["keyword:kemikalieskatt", "keyword:farliga kemikalier"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B115",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "15",
+      "datum": "2019-04-18",
+      "titel": "Skatt på skadliga kemikalier i kläder och skor",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B115.html",
+      "found_by": ["keyword:kläder", "keyword:skor"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU12",
+      "datum": "2019-03-08",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU12.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601MJU7",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU7",
+      "datum": "2019-02-19",
+      "titel": "Kemikaliepolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU7.html",
+      "found_by": ["keyword:farliga kemikalier", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU26",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU26",
+      "datum": "2022-06-09",
+      "titel": "In- och utpasseringskontroller vid högskoleprovet",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU26.html",
+      "found_by": ["keyword:kläder"],
+      "score": 1
+    }
+  ]
+}

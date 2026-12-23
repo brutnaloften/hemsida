@@ -1,0 +1,214 @@
+{
+  "promise_id": "val2018-m-brandbekampning-fran-luften",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:skogsbränder",
+    "keyword:brandflyg",
+    "keyword:vattenbombning",
+    "keyword:MSB",
+    "all-keywords",
+    "committee:FöU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801FöU3",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FöU3",
+      "datum": "2020-10-16",
+      "titel": "En effektivare kommunal räddningstjänst",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H801FöU3.html",
+      "found_by": [
+        "keyword:skogsbränder",
+        "keyword:brandflyg",
+        "keyword:MSB",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901FöU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU7",
+      "datum": "2022-04-21",
+      "titel": "Civilt försvar och krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU7.html",
+      "found_by": [
+        "keyword:skogsbränder",
+        "keyword:vattenbombning",
+        "all-keywords",
+        "committee:FöU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801FöU7",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FöU7",
+      "datum": "2021-04-22",
+      "titel": "Samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H801FöU7.html",
+      "found_by": ["keyword:skogsbränder", "keyword:brandflyg", "all-keywords", "committee:FöU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H7B37",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "7",
+      "datum": "2019-02-07",
+      "titel": "Skogsbränderna sommaren 2018",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B37.html",
+      "found_by": [
+        "keyword:skogsbränder",
+        "keyword:brandflyg",
+        "keyword:vattenbombning",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601FöU7",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FöU7",
+      "datum": "2019-04-05",
+      "titel": "Civilt försvar och krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H601FöU7.html",
+      "found_by": ["keyword:brandflyg", "all-keywords", "committee:FöU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90316",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "16",
+      "datum": "2021-10-05",
+      "titel": "Förenklade regler om tjänsteställe och skattefri ersättning vid tillfälliga anställningar och uppdrag",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90316.html",
+      "found_by": ["keyword:skogsbränder", "keyword:MSB"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UU4",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU4",
+      "datum": "2021-05-24",
+      "titel": "Nordiskt samarbete",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU4.html",
+      "found_by": ["keyword:brandflyg", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B38",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "8",
+      "datum": "2019-02-27",
+      "titel": "Kamerabevakning i kollektivtrafiken - ett enklare förfarande",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B38.html",
+      "found_by": ["keyword:brandflyg", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903203",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "203",
+      "datum": "2022-03-30",
+      "titel": "Utvecklingen på it-området när det gäller integritet och ny teknik",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903203.html",
+      "found_by": ["keyword:MSB"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU8",
+      "datum": "2022-03-25",
+      "titel": "Luftfartsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU8.html",
+      "found_by": ["keyword:brandflyg"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU18",
+      "datum": "2022-03-22",
+      "titel": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU18.html",
+      "found_by": ["keyword:skogsbränder"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903107",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "107",
+      "datum": "2022-02-07",
+      "titel": "Riksrevisionens rapport om statens suicidpreventiva arbete",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903107.html",
+      "found_by": ["keyword:MSB"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FöU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU1",
+      "datum": "2021-12-02",
+      "titel": "Utgiftsområde 6 Försvar och samhällets krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU1.html",
+      "found_by": ["keyword:skogsbränder"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FöU3",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FöU3",
+      "datum": "2021-11-11",
+      "titel": "Riksrevisionens rapport om projektbidrag från anslag 2:4 Krisberedskap",
+      "organ": "FöU",
+      "url": "https://data.riksdagen.se/dokument/H901FöU3.html",
+      "found_by": ["keyword:MSB"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90348",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "48",
+      "datum": "2021-11-02",
+      "titel": "Kompletterande bestämmelser till EU:s förordningar inom sammanhållningspolitiken",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90348.html",
+      "found_by": ["keyword:skogsbränder"],
+      "score": 1
+    }
+  ]
+}

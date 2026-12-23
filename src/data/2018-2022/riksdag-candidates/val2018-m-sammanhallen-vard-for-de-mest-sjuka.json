@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-m-sammanhallen-vard-for-de-mest-sjuka",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:multisjuka äldre",
+    "keyword:sammanhållen vård",
+    "keyword:vårdkedja",
+    "keyword:äldre",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": ["keyword:multisjuka äldre", "keyword:sammanhållen vård", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:vårdkedja", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SoU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU11",
+      "datum": "2020-05-20",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU11.html",
+      "found_by": ["keyword:vårdkedja", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB322",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "22",
+      "datum": "2022-05-20",
+      "titel": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "found_by": ["keyword:vårdkedja", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU17",
+      "datum": "2022-05-12",
+      "titel": "E-hälsa m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU17.html",
+      "found_by": ["keyword:sammanhållen vård", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B393",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "93",
+      "datum": "2021-11-26",
+      "titel": "Från delar till helhet - En reform för samordnade, behovsanpassade och personcentrerade insatser till personer med samsjuklighet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B393.html",
+      "found_by": ["keyword:sammanhållen vård", "keyword:vårdkedja"],
+      "score": 2
+    },
+    {
+      "dok_id": "ZZB36",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "6",
+      "datum": "2021-01-28",
+      "titel": "God och nära vård - Rätt stöd till psykisk hälsa ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/ZZB36.html",
+      "found_by": ["keyword:multisjuka äldre", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU12",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU12",
+      "datum": "2020-05-29",
+      "titel": "Kompetensförsörjning och prioriteringar inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU12.html",
+      "found_by": ["keyword:vårdkedja", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703164",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "164",
+      "datum": "2020-05-28",
+      "titel": "Inriktningen för en nära och tillgänglig vård - en primärvårdsreform",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703164.html",
+      "found_by": ["keyword:multisjuka äldre", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SoU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU1",
+      "datum": "2019-12-13",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "found_by": ["keyword:multisjuka äldre", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B342",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "42",
+      "datum": "2019-10-01",
+      "titel": "Digifysiskt vårdval - Tillgänglig primärvård baserad på behov och kontinuitet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B342.html",
+      "found_by": ["keyword:multisjuka äldre", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B329",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "29",
+      "datum": "2019-06-05",
+      "titel": "God och nära vård ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B329.html",
+      "found_by": ["keyword:multisjuka äldre", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU1",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU1.html",
+      "found_by": ["keyword:multisjuka äldre", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU25",
+      "datum": "2022-06-14",
+      "titel": "En samlad strategi för alkohol-, narkotika-, dopnings- och tobakspolitiken samt spel om pengar 2022–2025",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU25.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU37",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU37",
+      "datum": "2022-06-13",
+      "titel": "Vård av unga vid Statens institutionsstyrelses särskilda ungdomshem",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU37.html",
+      "found_by": ["keyword:vårdkedja"],
+      "score": 1
+    }
+  ]
+}

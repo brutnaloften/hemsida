@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-hojda-anslag-innovativ-miljoteknik",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:miljöteknik",
+    "keyword:forskning",
+    "keyword:innovation",
+    "keyword:klimatteknik",
+    "all-keywords",
+    "committee:MJU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU19",
+      "datum": "2022-04-29",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU19.html",
+      "found_by": ["keyword:miljöteknik", "keyword:klimatteknik", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801NU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU21",
+      "datum": "2021-04-30",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU21.html",
+      "found_by": ["keyword:klimatteknik", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UbU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU16",
+      "datum": "2021-04-21",
+      "titel": "Forskning, frihet, framtid – kunskap och innovation för Sverige",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU16.html",
+      "found_by": ["keyword:forskning", "keyword:innovation"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803133",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "133",
+      "datum": "2021-03-22",
+      "titel": "Nationell strategi för hållbar regional utveckling i hela landet 2021-2030",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803133.html",
+      "found_by": ["keyword:klimatteknik", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801MJU11",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "MJU11",
+      "datum": "2021-02-24",
+      "titel": "Vattenvård",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H801MJU11.html",
+      "found_by": ["all-keywords", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801NU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU13",
+      "datum": "2021-02-12",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU13.html",
+      "found_by": ["keyword:klimatteknik", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80360",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "60",
+      "datum": "2020-12-17",
+      "titel": "Forskning, frihet, framtid - kunskap och innovation för Sverige",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80360.html",
+      "found_by": ["keyword:forskning", "keyword:innovation"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703185",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "185",
+      "datum": "2020-06-17",
+      "titel": "Riksrevisionens rapport om samverkansprogram och strategiska innovationsprogram",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703185.html",
+      "found_by": ["keyword:klimatteknik", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU16",
+      "datum": "2020-06-03",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "found_by": ["keyword:miljöteknik", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70318",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "18",
+      "datum": "2019-10-02",
+      "titel": "Arbetet i frågor som rör Kina",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70318.html",
+      "found_by": ["keyword:klimatteknik", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU7",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU7",
+      "datum": "2019-03-22",
+      "titel": "Näringspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU7.html",
+      "found_by": ["keyword:klimatteknik", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601MJU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "MJU4",
+      "datum": "2019-02-07",
+      "titel": "Klimatpolitik",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H601MJU4.html",
+      "found_by": ["keyword:miljöteknik", "committee:MJU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU1",
+      "datum": "2018-12-14",
+      "titel": "Utgiftsområde 24 Näringsliv",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU1.html",
+      "found_by": ["keyword:klimatteknik", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU25",
+      "datum": "2022-05-06",
+      "titel": "Ändrad nedsättning av förmånsvärdet för miljöanpassade bilar",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU25.html",
+      "found_by": ["keyword:miljöteknik"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU20",
+      "datum": "2022-04-29",
+      "titel": "Forskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU20.html",
+      "found_by": ["keyword:forskning"],
+      "score": 1
+    }
+  ]
+}

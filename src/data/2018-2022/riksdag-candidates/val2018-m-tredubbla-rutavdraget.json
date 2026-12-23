@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-m-tredubbla-rutavdraget",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:rutavdrag",
+    "keyword:skattereduktion",
+    "keyword:hushållsnära tjänster",
+    "keyword:tak",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H8B35",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "5",
+      "datum": "2020-01-31",
+      "titel": "Fler ruttjänster och höjt tak för rutavdraget",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B35.html",
+      "found_by": [
+        "keyword:rutavdrag",
+        "keyword:hushållsnära tjänster",
+        "keyword:tak",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SkU20",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU20",
+      "datum": "2019-05-27",
+      "titel": "Höjt tak för RUT-avdrag",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU20.html",
+      "found_by": ["keyword:hushållsnära tjänster", "keyword:tak", "all-keywords", "committee:SkU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": ["keyword:rutavdrag", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B352",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "52",
+      "datum": "2020-09-16",
+      "titel": "Rutavdrag för äldre",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B352.html",
+      "found_by": ["keyword:rutavdrag", "keyword:hushållsnära tjänster", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H703177",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "177",
+      "datum": "2020-06-16",
+      "titel": "Riksrevisionens rapport om rutavdraget",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703177.html",
+      "found_by": ["keyword:rutavdrag", "keyword:hushållsnära tjänster", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H60389",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "89",
+      "datum": "2019-04-09",
+      "titel": "Höjt tak för rutavdrag",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60389.html",
+      "found_by": ["keyword:rutavdrag", "keyword:tak", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9B355",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "55",
+      "datum": "2021-07-01",
+      "titel": "Mikroföretagarkonto - schabloniserad inkomstbeskattning för de minsta företagen",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B355.html",
+      "found_by": ["keyword:hushållsnära tjänster", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU18",
+      "datum": "2021-03-29",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU18.html",
+      "found_by": ["keyword:rutavdrag", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU6",
+      "datum": "2020-10-20",
+      "titel": "Skattereduktion för boende i vissa glest befolkade områden – regional skattereduktion",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU6.html",
+      "found_by": ["keyword:skattereduktion", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU2",
+      "datum": "2020-10-15",
+      "titel": "Riksrevisionens rapport om RUT-avdraget",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU2.html",
+      "found_by": ["keyword:hushållsnära tjänster", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B331",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "31",
+      "datum": "2019-06-03",
+      "titel": "F-skattesystemet - en översyn",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B331.html",
+      "found_by": ["keyword:hushållsnära tjänster", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU10",
+      "datum": "2019-03-18",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU10.html",
+      "found_by": ["keyword:hushållsnära tjänster", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB168",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "68",
+      "datum": "2022-06-16",
+      "titel": "En översyn av vissa skatteförfaranderegler för att motverka fusk och arbetslivskriminalitet ",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB168.html",
+      "found_by": ["keyword:rutavdrag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU29",
+      "datum": "2022-06-02",
+      "titel": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU29.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU24",
+      "datum": "2022-05-06",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU24.html",
+      "found_by": ["keyword:skattereduktion"],
+      "score": 1
+    }
+  ]
+}

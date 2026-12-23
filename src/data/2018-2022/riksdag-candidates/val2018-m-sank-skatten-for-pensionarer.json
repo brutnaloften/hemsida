@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-m-sank-skatten-for-pensionarer",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:pensionärsskatt",
+    "keyword:förhöjt grundavdrag",
+    "keyword:pension",
+    "keyword:skatteskillnad",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SfU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU25",
+      "datum": "2022-05-23",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU25.html",
+      "found_by": ["keyword:förhöjt grundavdrag", "keyword:pension", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SkU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU6",
+      "datum": "2020-10-20",
+      "titel": "Skattereduktion för boende i vissa glest befolkade områden – regional skattereduktion",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU6.html",
+      "found_by": ["keyword:förhöjt grundavdrag", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903181",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "181",
+      "datum": "2022-03-22",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903181.html",
+      "found_by": ["keyword:förhöjt grundavdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU12",
+      "datum": "2022-02-18",
+      "titel": "Pensioner",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU12.html",
+      "found_by": ["keyword:pensionärsskatt", "keyword:pension"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SkU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU2",
+      "datum": "2021-10-12",
+      "titel": "Tillfällig skattereduktion för arbetsinkomster för att hantera ökade arbetskostnader till följd av pandemin",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU2.html",
+      "found_by": ["keyword:pensionärsskatt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU35",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU35",
+      "datum": "2021-05-07",
+      "titel": "Uppsägning av skatteavtalet mellan Sverige och Portugal",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU35.html",
+      "found_by": ["keyword:pension", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803101",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "101",
+      "datum": "2021-04-15",
+      "titel": "Årsredovisning för staten 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803101.html",
+      "found_by": ["keyword:förhöjt grundavdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU18",
+      "datum": "2021-03-29",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU18.html",
+      "found_by": ["keyword:pensionärsskatt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B369",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "69",
+      "datum": "2021-01-01",
+      "titel": "Äldre har aldrig varit yngre - allt fler kan och vill arbeta längre",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B369.html",
+      "found_by": ["keyword:förhöjt grundavdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU20",
+      "datum": "2020-04-27",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU20.html",
+      "found_by": ["keyword:skatteskillnad", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703101",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "101",
+      "datum": "2020-04-15",
+      "titel": "Årsredovisning för staten 2019",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703101.html",
+      "found_by": ["keyword:förhöjt grundavdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU6",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU6",
+      "datum": "2019-11-06",
+      "titel": "Ändring i skatteavtalet mellan Sverige och Portugal",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU6.html",
+      "found_by": ["keyword:pension", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU22",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU22",
+      "datum": "2019-05-02",
+      "titel": "Pensioner",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU22.html",
+      "found_by": ["keyword:pensionärsskatt", "keyword:pension"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603101",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "101",
+      "datum": "2019-04-15",
+      "titel": "Årsredovisning för staten 2018",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603101.html",
+      "found_by": ["keyword:förhöjt grundavdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B42",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "2",
+      "datum": "2019-02-08",
+      "titel": "Höjda åldersgränser i pensionssystemet och i andra trygghetssystem ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B42.html",
+      "found_by": ["keyword:förhöjt grundavdrag", "all-keywords"],
+      "score": 2
+    }
+  ]
+}

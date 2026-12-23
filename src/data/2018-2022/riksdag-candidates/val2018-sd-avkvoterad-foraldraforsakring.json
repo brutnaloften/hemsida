@@ -1,0 +1,220 @@
+{
+  "promise_id": "val2018-sd-avkvoterad-foraldraforsakring",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:föräldraförsäkring",
+    "keyword:pappamånader",
+    "keyword:reserverade dagar",
+    "keyword:kvotering",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701SfU18",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU18",
+      "datum": "2020-04-03",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU18.html",
+      "found_by": [
+        "keyword:pappamånader",
+        "keyword:reserverade dagar",
+        "keyword:kvotering",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H601SfU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU11",
+      "datum": "2018-11-16",
+      "titel": "Föräldrapenning för fler familjekonstellationer och reserverad grundnivå",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU11.html",
+      "found_by": [
+        "keyword:föräldraförsäkring",
+        "keyword:pappamånader",
+        "keyword:reserverade dagar",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H901SfU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU18",
+      "datum": "2022-04-29",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU18.html",
+      "found_by": [
+        "keyword:föräldraförsäkring",
+        "keyword:reserverade dagar",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SfU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU17",
+      "datum": "2021-03-12",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU17.html",
+      "found_by": [
+        "keyword:föräldraförsäkring",
+        "keyword:reserverade dagar",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901AU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU14",
+      "datum": "2022-06-14",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU14.html",
+      "found_by": ["keyword:pappamånader", "keyword:reserverade dagar", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SfU3",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU3",
+      "datum": "2020-12-09",
+      "titel": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU3.html",
+      "found_by": ["keyword:föräldraförsäkring", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B346d2",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346d2.html",
+      "found_by": ["keyword:pappamånader", "keyword:reserverade dagar", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SfU21",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU21",
+      "datum": "2019-05-02",
+      "titel": "Ekonomisk familjepolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU21.html",
+      "found_by": ["keyword:reserverade dagar", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU3",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU3",
+      "datum": "2021-12-08",
+      "titel": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU3.html",
+      "found_by": ["keyword:föräldraförsäkring", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU6",
+      "datum": "2021-10-22",
+      "titel": "Justerad indragningsbestämmelse inom underhållsstödet",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU6.html",
+      "found_by": ["keyword:pappamånader", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU3",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU3",
+      "datum": "2019-12-10",
+      "titel": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU3.html",
+      "found_by": ["keyword:föräldraförsäkring", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU14",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU14",
+      "datum": "2019-06-14",
+      "titel": "Riksrevisionens rapport om jämställdhetsintegrering av integrationspolitiken",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU14.html",
+      "found_by": ["keyword:pappamånader", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU8",
+      "datum": "2019-03-22",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU8.html",
+      "found_by": ["keyword:pappamånader", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SfU3",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU3",
+      "datum": "2018-12-14",
+      "titel": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU3.html",
+      "found_by": ["keyword:föräldraförsäkring", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:föräldraförsäkring"],
+      "score": 1
+    }
+  ]
+}

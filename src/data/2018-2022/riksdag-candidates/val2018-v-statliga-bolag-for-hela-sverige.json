@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-v-statliga-bolag-for-hela-sverige",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:statliga bolag",
+    "keyword:ägarstyrning",
+    "keyword:landsbygd",
+    "keyword:samhällsuppdrag",
+    "all-keywords",
+    "committee:NU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU4",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU4",
+      "datum": "2021-12-22",
+      "titel": "2021 års redogörelse för bolag med statligt ägande",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU4.html",
+      "found_by": [
+        "keyword:statliga bolag",
+        "keyword:ägarstyrning",
+        "keyword:samhällsuppdrag",
+        "all-keywords",
+        "committee:NU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801NU4",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "NU4",
+      "datum": "2020-12-18",
+      "titel": "2020 års redogörelse för företag med statligt ägande",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H801NU4.html",
+      "found_by": [
+        "keyword:statliga bolag",
+        "keyword:samhällsuppdrag",
+        "all-keywords",
+        "committee:NU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H701NU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU4",
+      "datum": "2019-12-19",
+      "titel": "Statliga företag",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU4.html",
+      "found_by": ["keyword:statliga bolag", "all-keywords", "committee:NU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901TU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU6",
+      "datum": "2022-02-07",
+      "titel": "Digitaliserings- och postfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU6.html",
+      "found_by": ["keyword:samhällsuppdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H90331",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "31",
+      "datum": "2021-10-21",
+      "titel": "Riksrevisionens rapport om hållbart företagande och styrning av de statligt ägda bolagen",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90331.html",
+      "found_by": ["keyword:ägarstyrning", "keyword:samhällsuppdrag"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B325",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "25",
+      "datum": "2021-04-09",
+      "titel": "Struktur för ökad motståndskraft ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B325.html",
+      "found_by": ["keyword:statliga bolag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703140",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "140",
+      "datum": "2020-06-16",
+      "titel": "2020 års redogörelse för företag med statligt ägande",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703140.html",
+      "found_by": ["keyword:samhällsuppdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701NU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU13",
+      "datum": "2020-03-19",
+      "titel": "Regional tillväxtpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU13.html",
+      "found_by": ["keyword:statliga bolag", "keyword:landsbygd"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU9",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU9",
+      "datum": "2019-03-28",
+      "titel": "Återköpsprogram av aktier i Telia Company AB",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU9.html",
+      "found_by": ["all-keywords", "committee:NU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU8",
+      "datum": "2019-03-22",
+      "titel": "Regional tillväxtpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU8.html",
+      "found_by": ["keyword:statliga bolag", "keyword:landsbygd"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU4",
+      "datum": "2019-02-18",
+      "titel": "Statliga företag",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU4.html",
+      "found_by": ["keyword:statliga bolag", "committee:NU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:samhällsuppdrag"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903130",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "130",
+      "datum": "2022-05-31",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903130.html",
+      "found_by": ["keyword:ägarstyrning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU19",
+      "datum": "2022-04-29",
+      "titel": "Handelspolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU19.html",
+      "found_by": ["committee:NU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU9",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU9",
+      "datum": "2022-04-07",
+      "titel": "Fjärde järnvägspaketet och andra järnvägsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU9.html",
+      "found_by": ["keyword:samhällsuppdrag"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-c-snabbare-avtrappning-i-a-kassan",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:arbetslöshetsförsäkring",
+    "keyword:avtrappning",
+    "keyword:a-kassa",
+    "keyword:ersättningsnivå",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU2",
+      "datum": "2021-12-14",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU2.html",
+      "found_by": [
+        "keyword:arbetslöshetsförsäkring",
+        "keyword:avtrappning",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901AU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU6",
+      "datum": "2021-12-09",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU6.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801AU5",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU5",
+      "datum": "2020-12-10",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU5.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801AU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU2",
+      "datum": "2020-12-10",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU2.html",
+      "found_by": ["keyword:avtrappning", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701AU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU4",
+      "datum": "2019-12-12",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU4.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601AU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU6",
+      "datum": "2019-03-22",
+      "titel": "Arbetsmarknad och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU6.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H60351",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "51",
+      "datum": "2019-02-19",
+      "titel": "Riksrevisionens rapport om arbetslöshetskassorna, IAF och arbetslöshetsförsäkringen",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60351.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "keyword:ersättningsnivå", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SkU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU24",
+      "datum": "2022-05-06",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU24.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "keyword:a-kassa"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU14",
+      "datum": "2021-04-30",
+      "titel": "Undantag för deltidsbrandmän vid beräkning av arbetslöshetsersättning",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU14.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "keyword:a-kassa"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU40",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU40",
+      "datum": "2021-01-28",
+      "titel": "Extra ändringsbudget för 2021 - Stöd till företag, medel för vaccinering och andra åtgärder med anledning av coronaviruset",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU40.html",
+      "found_by": ["keyword:a-kassa", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FiU56",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU56",
+      "datum": "2020-04-07",
+      "titel": "Extra ändringsbudget för 2020 - Förändringar i arbetslöshetsförsäkringen och studiestödet samt andra åtgärder med anledning av coronaviruset",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU56.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU11",
+      "datum": "2019-04-16",
+      "titel": "Riksrevisionens rapport om arbetslöshetskassorna, IAF och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU11.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "keyword:a-kassa"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903272",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "272",
+      "datum": "2022-08-02",
+      "titel": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "found_by": ["keyword:avtrappning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903280",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "280",
+      "datum": "2022-07-26",
+      "titel": "Förvalsalternativet inom premiepensionen",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903280.html",
+      "found_by": ["keyword:avtrappning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU30",
+      "datum": "2022-06-16",
+      "titel": "Snabbare och enklare verkställighet av myndighetsbeslut",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU30.html",
+      "found_by": ["keyword:a-kassa"],
+      "score": 1
+    }
+  ]
+}

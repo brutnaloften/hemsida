@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-sd-koppling-till-sveriges-historia",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:historia",
+    "keyword:kulturarv",
+    "keyword:identitet",
+    "all-keywords",
+    "committee:KrU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903264",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "264",
+      "datum": "2022-06-27",
+      "titel": "Redovisning av fördelning av medel från Allmänna arvsfonden under budgetåret 2021",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903264.html",
+      "found_by": ["keyword:historia", "keyword:kulturarv", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901KrU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU6",
+      "datum": "2022-04-25",
+      "titel": "Kulturarvsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU6.html",
+      "found_by": ["keyword:kulturarv", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801KrU6",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU6",
+      "datum": "2021-04-26",
+      "titel": "Kulturarvsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU6.html",
+      "found_by": ["keyword:kulturarv", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601KrU7",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KrU7",
+      "datum": "2019-03-08",
+      "titel": "Kulturarvsfrågor",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H601KrU7.html",
+      "found_by": ["keyword:kulturarv", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601KrU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KrU6",
+      "datum": "2019-02-04",
+      "titel": "En ny europeisk agenda för kultur",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H601KrU6.html",
+      "found_by": ["keyword:kulturarv", "all-keywords", "committee:KrU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903157",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "157",
+      "datum": "2022-03-22",
+      "titel": "Tydligare krav på fristående förskolor, skolor och fritidshem med konfessionell inriktning",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903157.html",
+      "found_by": ["keyword:kulturarv", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803105",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "105",
+      "datum": "2021-03-23",
+      "titel": "Ungdomspolitisk skrivelse",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803105.html",
+      "found_by": ["keyword:historia", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B358",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "58",
+      "datum": "2019-12-18",
+      "titel": "Härifrån till evigheten. En långsiktig arkivpolitik för förvaltning och kulturarv ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B358.html",
+      "found_by": ["keyword:kulturarv", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:historia"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU34",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU34",
+      "datum": "2022-06-09",
+      "titel": "Registrering av kontantkort – förbättrad tillgång till uppgifter för brottsbekämpande myndigheter",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU34.html",
+      "found_by": ["keyword:identitet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903162",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "162",
+      "datum": "2022-03-22",
+      "titel": "Elevhälsa och stärkt utbildning för elever med intellektuell funktionsnedsättning",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903162.html",
+      "found_by": ["keyword:historia"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU32",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU32",
+      "datum": "2022-03-18",
+      "titel": "Minoritetsfrågor",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU32.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90375",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "75",
+      "datum": "2022-03-15",
+      "titel": "Riksdagens skrivelser till regeringen – åtgärder under 2021",
+      "organ": "Statsrådsberedningen",
+      "url": "https://data.riksdagen.se/dokument/H90375.html",
+      "found_by": ["keyword:historia"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU8",
+      "datum": "2022-02-10",
+      "titel": "Riksrevisionens rapport om att komma till Sverige som anhörig",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU8.html",
+      "found_by": ["keyword:identitet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU7",
+      "datum": "2022-02-04",
+      "titel": "Väg- och fordonsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU7.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

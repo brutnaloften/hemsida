@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-v-skatt-pa-finansiella-transaktioner",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:transaktionsskatt",
+    "keyword:finansiella transaktioner",
+    "keyword:spekulation",
+    "keyword:Tobinskatt",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["keyword:spekulation", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB314",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "14",
+      "datum": "2022-03-30",
+      "titel": "Sänk tröskeln till en god bostad ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB314.html",
+      "found_by": ["keyword:spekulation", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803101",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "101",
+      "datum": "2021-04-15",
+      "titel": "Årsredovisning för staten 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803101.html",
+      "found_by": ["keyword:finansiella transaktioner", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU19",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU19",
+      "datum": "2021-03-31",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU19.html",
+      "found_by": ["keyword:spekulation", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703178",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "178",
+      "datum": "2020-06-16",
+      "titel": "Kompletterande bestämmelser till utträdesavtalet mellan Förenade kungariket och EU i fråga om medborgarnas rättigheter",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703178.html",
+      "found_by": ["keyword:finansiella transaktioner", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703101",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "101",
+      "datum": "2020-04-15",
+      "titel": "Årsredovisning för staten 2019",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703101.html",
+      "found_by": ["keyword:finansiella transaktioner", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU21",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU21",
+      "datum": "2020-03-20",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU21.html",
+      "found_by": ["keyword:spekulation", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B45",
+      "doktyp": "ds",
+      "rm": "2020",
+      "beteckning": "5",
+      "datum": "2020-02-17",
+      "titel": "Kompletterande bestämmelser till utträdesavtalet mellan Förenade kungariket och EU i fråga om medborgarnas rättigheter",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B45.html",
+      "found_by": ["keyword:finansiella transaktioner", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603101",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "101",
+      "datum": "2019-04-15",
+      "titel": "Årsredovisning för staten 2018",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603101.html",
+      "found_by": ["keyword:finansiella transaktioner", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:finansiella transaktioner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903171",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "171",
+      "datum": "2022-03-22",
+      "titel": "Tryggare bostadsrätt",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903171.html",
+      "found_by": ["keyword:spekulation"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU6",
+      "datum": "2021-11-18",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2020",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU6.html",
+      "found_by": ["keyword:spekulation"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B375",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "75",
+      "datum": "2021-09-23",
+      "titel": "En god kommunal hushållning ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B375.html",
+      "found_by": ["keyword:spekulation"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801UU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU10",
+      "datum": "2021-07-02",
+      "titel": "Verksamheten i Europeiska unionen under 2020",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU10.html",
+      "found_by": ["keyword:finansiella transaktioner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H803119",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "119",
+      "datum": "2021-03-16",
+      "titel": "En ny fastighetsmäklarlag - förstärkt tillsyn över fastighetsmäklarbranschen",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803119.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

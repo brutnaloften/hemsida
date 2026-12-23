@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-avskaffa-kostnadsfri-vard-illegala-invandrare",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:vård för papperslösa",
+    "keyword:tandvård",
+    "keyword:utan tillstånd",
+    "keyword:sjukvård",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SoU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU16",
+      "datum": "2021-05-27",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU16.html",
+      "found_by": ["keyword:vård för papperslösa", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SoU13",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU13",
+      "datum": "2021-02-25",
+      "titel": "Frågor om psykisk hälsa",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU13.html",
+      "found_by": ["keyword:vård för papperslösa", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SoU11",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU11",
+      "datum": "2020-05-20",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU11.html",
+      "found_by": ["keyword:vård för papperslösa", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["keyword:sjukvård", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "ZZB38d2",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "8",
+      "datum": "2021-03-02",
+      "titel": "När behovet får styra - ett tandvårdssystem för en mer jämlik tandhälsa, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/ZZB38d2.html",
+      "found_by": ["keyword:vård för papperslösa", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU1",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU1",
+      "datum": "2020-12-11",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU1.html",
+      "found_by": ["keyword:sjukvård", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903286",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "286",
+      "datum": "2022-09-13",
+      "titel": "Bolags rörlighet över gränserna inom EU",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903286.html",
+      "found_by": ["keyword:utan tillstånd"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB1108",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "108",
+      "datum": "2022-07-07",
+      "titel": "Stärkt stöd till tandvård för våldsutsatta och ökad kontroll över tandvårdssektorn",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB1108.html",
+      "found_by": ["keyword:tandvård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903257",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "257",
+      "datum": "2022-06-16",
+      "titel": "En ny biobankslag",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903257.html",
+      "found_by": ["keyword:tandvård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903260",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "260",
+      "datum": "2022-06-16",
+      "titel": "Ökad kontroll i hälso- och sjukvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903260.html",
+      "found_by": ["keyword:sjukvård"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB333",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "33",
+      "datum": "2022-06-14",
+      "titel": "Om prövning och omprövning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB333.html",
+      "found_by": ["keyword:utan tillstånd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU37",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU37",
+      "datum": "2022-06-13",
+      "titel": "Vård av unga vid Statens institutionsstyrelses särskilda ungdomshem",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU37.html",
+      "found_by": ["keyword:tandvård"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU17",
+      "datum": "2022-05-12",
+      "titel": "E-hälsa m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU17.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU14",
+      "datum": "2022-04-11",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "found_by": ["keyword:sjukvård"],
+      "score": 1
+    }
+  ]
+}

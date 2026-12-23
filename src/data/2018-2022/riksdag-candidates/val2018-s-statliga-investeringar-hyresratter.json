@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-s-statliga-investeringar-hyresratter",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:investeringsstöd",
+    "keyword:hyresrätter",
+    "keyword:studentbostäder",
+    "keyword:äldreboenden",
+    "all-keywords",
+    "committee:CU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801CU7",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU7",
+      "datum": "2021-02-05",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU7.html",
+      "found_by": [
+        "keyword:hyresrätter",
+        "keyword:studentbostäder",
+        "all-keywords",
+        "committee:CU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901CU5",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU5",
+      "datum": "2022-04-22",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU5.html",
+      "found_by": ["keyword:hyresrätter", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701CU9",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU9",
+      "datum": "2020-02-13",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU9.html",
+      "found_by": ["keyword:hyresrätter", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701CU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "CU1",
+      "datum": "2019-11-29",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H701CU1.html",
+      "found_by": ["keyword:investeringsstöd", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601CU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU11",
+      "datum": "2019-04-04",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU11.html",
+      "found_by": ["keyword:studentbostäder", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601CU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU8",
+      "datum": "2019-02-27",
+      "titel": "Hyresrätt m.m.",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU8.html",
+      "found_by": ["keyword:hyresrätter", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601CU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "CU1",
+      "datum": "2018-12-13",
+      "titel": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H601CU1.html",
+      "found_by": ["keyword:investeringsstöd", "all-keywords", "committee:CU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901CU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU10",
+      "datum": "2022-03-25",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU10.html",
+      "found_by": ["keyword:hyresrätter", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU46",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU46",
+      "datum": "2021-04-06",
+      "titel": "Ändringar i statens budget för 2021 – Stöd till äldreomsorgen med anledning av coronaviruset",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU46.html",
+      "found_by": ["keyword:investeringsstöd", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803105",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "105",
+      "datum": "2021-03-23",
+      "titel": "Ungdomspolitisk skrivelse",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803105.html",
+      "found_by": ["keyword:hyresrätter", "keyword:studentbostäder"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803102",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "102",
+      "datum": "2021-03-19",
+      "titel": "Riksrevisionens rapport om statliga stöd med delat myndighetsansvar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803102.html",
+      "found_by": ["keyword:investeringsstöd", "keyword:studentbostäder"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801CU9",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "CU9",
+      "datum": "2021-03-12",
+      "titel": "Bostadspolitik",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H801CU9.html",
+      "found_by": ["keyword:studentbostäder", "committee:CU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60334",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "34",
+      "datum": "2019-01-16",
+      "titel": "Riksrevisionens rapport om investeringsstödet till särskilda boenden för äldre",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60334.html",
+      "found_by": ["keyword:äldreboenden", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": ["keyword:äldreboenden"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["keyword:studentbostäder"],
+      "score": 1
+    }
+  ]
+}

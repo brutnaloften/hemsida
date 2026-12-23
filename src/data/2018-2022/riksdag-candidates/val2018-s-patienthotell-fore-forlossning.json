@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-s-patienthotell-fore-forlossning",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:patienthotell",
+    "keyword:förlossning",
+    "keyword:glesbygd",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SoU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU17",
+      "datum": "2021-06-03",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU17.html",
+      "found_by": ["keyword:patienthotell", "keyword:förlossning", "all-keywords", "committee:SoU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SoU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SoU1",
+      "datum": "2019-12-13",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "found_by": ["keyword:patienthotell", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "HAB335",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "35",
+      "datum": "2022-06-17",
+      "titel": "Tryggare i vårdyrket - en översyn av vissa frågor inom utbildning till sjuksköterska och barnmorska ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB335.html",
+      "found_by": ["keyword:patienthotell", "keyword:förlossning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU14",
+      "datum": "2022-04-11",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "found_by": ["keyword:patienthotell", "keyword:förlossning"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B329",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "29",
+      "datum": "2019-06-05",
+      "titel": "God och nära vård ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B329.html",
+      "found_by": ["keyword:patienthotell", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H6B377",
+      "doktyp": "sou",
+      "rm": "2018",
+      "beteckning": "77",
+      "datum": "2018-11-01",
+      "titel": "Framtidens specialistsjuksköterska - ny roll, nya möjligheter",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H6B377.html",
+      "found_by": ["keyword:patienthotell", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903248",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "248",
+      "datum": "2022-06-07",
+      "titel": "Riksrevisionens rapport om statens finansiering av kommunerna",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903248.html",
+      "found_by": ["keyword:glesbygd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903228",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "228",
+      "datum": "2022-04-19",
+      "titel": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk ",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903228.html",
+      "found_by": ["keyword:glesbygd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903168",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "168",
+      "datum": "2022-03-22",
+      "titel": "En ökad differentiering av strandskyddet",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903168.html",
+      "found_by": ["keyword:glesbygd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903159",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "159",
+      "datum": "2022-03-22",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903159.html",
+      "found_by": ["keyword:glesbygd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903158",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "158",
+      "datum": "2022-03-22",
+      "titel": "Ett mer likvärdigt skolval",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903158.html",
+      "found_by": ["keyword:glesbygd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90372",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "72",
+      "datum": "2021-12-14",
+      "titel": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90372.html",
+      "found_by": ["keyword:glesbygd"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B378",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "78",
+      "datum": "2021-10-08",
+      "titel": "Börja med barnen! Följa upp hälsa och dela information för en god och nära vård ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B378.html",
+      "found_by": ["keyword:förlossning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B334",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "34",
+      "datum": "2021-05-04",
+      "titel": "Börja med barnen! Sammanhållen god och nära vård för barn och unga ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B334.html",
+      "found_by": ["keyword:förlossning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801UbU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UbU16",
+      "datum": "2021-04-21",
+      "titel": "Forskning, frihet, framtid – kunskap och innovation för Sverige",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H801UbU16.html",
+      "found_by": ["keyword:förlossning"],
+      "score": 1
+    }
+  ]
+}

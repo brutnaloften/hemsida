@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-s-handslag-mot-aldres-ensamhet",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:ensamhet",
+    "keyword:äldre",
+    "keyword:civilsamhället",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SoU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU13",
+      "datum": "2022-03-21",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU13.html",
+      "found_by": ["keyword:ensamhet", "keyword:äldre", "all-keywords", "committee:SoU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H801KrU5",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "KrU5",
+      "datum": "2021-03-05",
+      "titel": "Det civila samhället, inklusive trossamfund",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H801KrU5.html",
+      "found_by": ["keyword:ensamhet", "keyword:civilsamhället", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601KrU15",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "KrU15",
+      "datum": "2019-04-15",
+      "titel": "Civila samhället inklusive trossamfund",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H601KrU15.html",
+      "found_by": ["keyword:ensamhet", "keyword:civilsamhället", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903272",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "272",
+      "datum": "2022-08-02",
+      "titel": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "found_by": ["keyword:civilsamhället", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU16",
+      "datum": "2022-05-09",
+      "titel": "Folkhälsofrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU16.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU35",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU35",
+      "datum": "2021-03-26",
+      "titel": "Grönbok om åldrande – Främja solidaritet och ansvar mellan generationerna",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU35.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801FiU43",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU43",
+      "datum": "2021-02-12",
+      "titel": "Extra ändringsbudget för 2021 - Förlängda ersättningar på sjukförsäkringsområdet, stöd till företag och andra åtgärder med anledning av coronaviruset",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU43.html",
+      "found_by": ["keyword:civilsamhället", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU13",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU13",
+      "datum": "2019-03-18",
+      "titel": "Äldrefrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU13.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU4",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU4",
+      "datum": "2018-10-31",
+      "titel": "Biståndsbedömt trygghetsboende för äldre",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU4.html",
+      "found_by": ["keyword:ensamhet", "keyword:äldre"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU29",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU29",
+      "datum": "2022-06-13",
+      "titel": "Sjukersättning till äldre i förvärvsarbetande ålder",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU29.html",
+      "found_by": ["keyword:äldre"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU39",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU39",
+      "datum": "2022-04-26",
+      "titel": "Extra ändringsbudget för 2022 – Tillfälligt sänkt skatt på bensin och diesel samt hantering av överskott av vaccindoser",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU39.html",
+      "found_by": ["keyword:civilsamhället"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903231",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "231",
+      "datum": "2022-04-19",
+      "titel": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903231.html",
+      "found_by": ["keyword:ensamhet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903220",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "220",
+      "datum": "2022-04-12",
+      "titel": "Sjukersättning till äldre i förvärvsarbetande ålder",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903220.html",
+      "found_by": ["keyword:äldre"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KrU1",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KrU1",
+      "datum": "2021-11-29",
+      "titel": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "organ": "KrU",
+      "url": "https://data.riksdagen.se/dokument/H901KrU1.html",
+      "found_by": ["keyword:ensamhet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H803211",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "211",
+      "datum": "2021-06-22",
+      "titel": "Redovisning av fördelning av medel från Allmänna arvsfonden under budgetåret 2020",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803211.html",
+      "found_by": ["keyword:ensamhet"],
+      "score": 1
+    }
+  ]
+}

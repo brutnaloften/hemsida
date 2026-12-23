@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-s-heltid-som-norm-offentlig-sektor",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:heltid",
+    "keyword:deltid",
+    "keyword:välfärden",
+    "keyword:kommuner",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU12",
+      "datum": "2022-06-07",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "found_by": ["keyword:heltid", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:heltid", "keyword:deltid", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:heltid", "keyword:deltid", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901UbU25",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU25",
+      "datum": "2022-06-09",
+      "titel": "Dimensionering av gymnasial utbildning för bättre kompetensförsörjning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU25.html",
+      "found_by": ["keyword:välfärden", "keyword:kommuner"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901UbU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU20",
+      "datum": "2022-04-29",
+      "titel": "Forskning",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU20.html",
+      "found_by": ["keyword:välfärden", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903175",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "175",
+      "datum": "2022-03-22",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903175.html",
+      "found_by": ["keyword:heltid", "keyword:deltid"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903151",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "151",
+      "datum": "2022-03-16",
+      "titel": "Genomförande av arbetsvillkorsdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903151.html",
+      "found_by": ["keyword:heltid", "keyword:deltid"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80396",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "96",
+      "datum": "2021-03-02",
+      "titel": "Dröjsmålstalan vid erkännande av yrkeskvalifikationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80396.html",
+      "found_by": ["keyword:heltid", "keyword:deltid"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SfU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU31",
+      "datum": "2022-06-16",
+      "titel": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU31.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901MJU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "MJU28",
+      "datum": "2022-06-13",
+      "titel": "Tidigt kommunalt ställningstagande till vindkraft",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H901MJU28.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["keyword:välfärden"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903248",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "248",
+      "datum": "2022-06-07",
+      "titel": "Riksrevisionens rapport om statens finansiering av kommunerna",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903248.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU24",
+      "datum": "2022-06-01",
+      "titel": "Förskola för fler barn",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU24.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU28",
+      "datum": "2022-05-30",
+      "titel": "Idéburen välfärd",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU28.html",
+      "found_by": ["keyword:välfärden"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU36",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU36",
+      "datum": "2022-05-13",
+      "titel": "Val och beslut i kommuner och regioner",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU36.html",
+      "found_by": ["keyword:kommuner"],
+      "score": 1
+    }
+  ]
+}

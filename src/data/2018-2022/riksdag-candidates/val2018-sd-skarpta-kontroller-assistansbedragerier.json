@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-skarpta-kontroller-assistansbedragerier",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:assistansfusk",
+    "keyword:bedrägeri",
+    "keyword:läkarlegitimation",
+    "keyword:IVO",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H9B388",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "88",
+      "datum": "2022-01-01",
+      "titel": "Ett förbättrat system mot arbetskraftsexploatering m.m. ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B388.html",
+      "found_by": ["keyword:assistansfusk", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903285",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "285",
+      "datum": "2022-09-07",
+      "titel": "Riksrevisionens rapport om den statliga lönegarantin",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903285.html",
+      "found_by": ["keyword:bedrägeri"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903266",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "266",
+      "datum": "2022-06-28",
+      "titel": "Riksrevisionens rapport om digitala läkarbesök och hyrläkare i sjukskrivningsprocessen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903266.html",
+      "found_by": ["keyword:IVO"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903257",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "257",
+      "datum": "2022-06-16",
+      "titel": "En ny biobankslag",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903257.html",
+      "found_by": ["keyword:IVO"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903260",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "260",
+      "datum": "2022-06-16",
+      "titel": "Ökad kontroll i hälso- och sjukvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903260.html",
+      "found_by": ["keyword:IVO"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB322",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "22",
+      "datum": "2022-05-20",
+      "titel": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "found_by": ["keyword:läkarlegitimation"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": ["keyword:assistansfusk"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903177",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "177",
+      "datum": "2022-03-21",
+      "titel": "Sammanhållen vård- och omsorgsdokumentation",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903177.html",
+      "found_by": ["keyword:IVO"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903178",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "178",
+      "datum": "2022-03-21",
+      "titel": "Barnets bästa när vård enligt LVU upphör – lex lilla hjärtat",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903178.html",
+      "found_by": ["keyword:IVO"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903105",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "105",
+      "datum": "2022-02-11",
+      "titel": "Riksrevisionens rapport om polisens och åklagarnas arbete mot internetrelaterade sexuella övergrepp mot barn",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903105.html",
+      "found_by": ["keyword:bedrägeri"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903107",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "107",
+      "datum": "2022-02-07",
+      "titel": "Riksrevisionens rapport om statens suicidpreventiva arbete",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903107.html",
+      "found_by": ["keyword:IVO"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B383",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "83",
+      "datum": "2021-10-26",
+      "titel": "Belastningsregisterkontroll och avskiljande av studenter ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B383.html",
+      "found_by": ["keyword:läkarlegitimation"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU2",
+      "datum": "2021-09-21",
+      "titel": "Utbetalning av ersättning för personlig assistans endast vid tillstånd",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU2.html",
+      "found_by": ["keyword:IVO"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801JuU41",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU41",
+      "datum": "2021-06-11",
+      "titel": "Åtgärder för att förbättra polisens effektivitet",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU41.html",
+      "found_by": ["keyword:bedrägeri"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801JuU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU14",
+      "datum": "2021-04-23",
+      "titel": "En ny straffbestämmelse som skyddar betalningsverktyg",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU14.html",
+      "found_by": ["keyword:bedrägeri"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-v-flygskatt",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:flygskatt",
+    "keyword:skatt på flygresor",
+    "keyword:flyg",
+    "keyword:klimat",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU15",
+      "datum": "2022-04-07",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU15.html",
+      "found_by": ["keyword:flygskatt", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SkU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU20",
+      "datum": "2021-03-29",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU20.html",
+      "found_by": ["keyword:flygskatt", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SkU22",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU22",
+      "datum": "2020-04-27",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU22.html",
+      "found_by": ["keyword:flygskatt", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:flyg", "keyword:klimat"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801TU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "TU14",
+      "datum": "2021-05-28",
+      "titel": "Luftfartsfrågor",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H801TU14.html",
+      "found_by": ["keyword:flygskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803135",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "135",
+      "datum": "2021-03-23",
+      "titel": "Reduktionsplikt för flygfotogen",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803135.html",
+      "found_by": ["keyword:flygskatt", "keyword:flyg"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60399",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "99",
+      "datum": "2019-04-10",
+      "titel": "Vårändringsbudget för 2019",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60399.html",
+      "found_by": ["keyword:skatt på flygresor", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H603100",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "100",
+      "datum": "2019-04-10",
+      "titel": "2019 års ekonomiska vårproposition",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H603100.html",
+      "found_by": ["keyword:skatt på flygresor", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU12",
+      "datum": "2019-03-08",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU12.html",
+      "found_by": ["keyword:flygskatt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FiU1",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU1",
+      "datum": "2018-09-24",
+      "titel": "Statens budget 2019 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU1.html",
+      "found_by": ["keyword:flygskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903236",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "236",
+      "datum": "2022-06-08",
+      "titel": "Resultatskrivelse om utvecklingssamarbete och humanitärt bistånd genom multilaterala organisationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903236.html",
+      "found_by": ["keyword:klimat"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903130",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "130",
+      "datum": "2022-05-31",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903130.html",
+      "found_by": ["keyword:klimat"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:flygskatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU16",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU16",
+      "datum": "2022-04-07",
+      "titel": "Mervärdesskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU16.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU34",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU34",
+      "datum": "2022-03-17",
+      "titel": "Subsidiaritetsprövning av kommissionens förslag till ett omarbetat direktiv om byggnaders energiprestanda",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU34.html",
+      "found_by": ["keyword:klimat"],
+      "score": 1
+    }
+  ]
+}

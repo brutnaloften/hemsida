@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-s-hojd-skatt-storbanker",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:bankskatt",
+    "keyword:storbanker",
+    "keyword:finansiell verksamhet",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU11",
+      "datum": "2021-12-13",
+      "titel": "Riskskatt för kreditinstitut",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU11.html",
+      "found_by": ["keyword:bankskatt", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9B342",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "42",
+      "datum": "2021-06-01",
+      "titel": "Stärkta åtgärder mot penningtvätt och finansiering av terrorism ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B342.html",
+      "found_by": ["keyword:storbanker", "keyword:finansiell verksamhet", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90326",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "26",
+      "datum": "2021-10-28",
+      "titel": "Riskskatt för kreditinstitut",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90326.html",
+      "found_by": ["keyword:bankskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU19",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU19",
+      "datum": "2021-03-31",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU19.html",
+      "found_by": ["keyword:bankskatt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B352",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "52",
+      "datum": "2019-12-09",
+      "titel": "Sverige och bankunionen ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B352.html",
+      "found_by": ["keyword:finansiell verksamhet", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903130",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "130",
+      "datum": "2022-05-31",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903130.html",
+      "found_by": ["keyword:storbanker"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU22",
+      "datum": "2022-04-05",
+      "titel": "Finansiell stabilitet och finansmarknadsfrågor",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU22.html",
+      "found_by": ["keyword:storbanker"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9031d3",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2022-01-01",
+      "titel": "Budgetpropositionen för 2022 - Utgiftsområde 2 Samhällsekonomi och finansförvaltning",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9031d3.html",
+      "found_by": ["keyword:storbanker"],
+      "score": 1
+    },
+    {
+      "dok_id": "H9B344",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "44",
+      "datum": "2022-01-01",
+      "titel": "Tillgänglighetsdirektivet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B344.html",
+      "found_by": ["keyword:storbanker"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU2",
+      "datum": "2021-12-14",
+      "titel": "Utgiftsområde 2 Samhällsekonomi och finansförvaltning",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU2.html",
+      "found_by": ["keyword:storbanker"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801FiU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU21",
+      "datum": "2021-06-18",
+      "titel": "Vårändringsbudget för 2021 samt extra ändringsbudget – förstärkt nedsättning av arbetsgivaravgifterna för 19–23-åringar under juni–augusti 2021",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU21.html",
+      "found_by": ["keyword:bankskatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801FiU24",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU24",
+      "datum": "2021-06-11",
+      "titel": "Utvärdering av penningpolitiken för perioden 2018–2020",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU24.html",
+      "found_by": ["keyword:bankskatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H801FiU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "FiU20",
+      "datum": "2021-06-11",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H801FiU20.html",
+      "found_by": ["keyword:bankskatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H803206",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "206",
+      "datum": "2021-06-07",
+      "titel": "Kompletterande bestämmelser till EU:s förordning om gräsrotsfinansiering",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803206.html",
+      "found_by": ["keyword:finansiell verksamhet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H803130",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "130",
+      "datum": "2021-05-27",
+      "titel": "Redovisning av AP-fondernas verksamhet t.o.m. 2020",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803130.html",
+      "found_by": ["keyword:storbanker"],
+      "score": 1
+    }
+  ]
+}

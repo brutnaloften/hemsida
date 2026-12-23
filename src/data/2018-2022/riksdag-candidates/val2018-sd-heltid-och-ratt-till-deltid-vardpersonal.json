@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-heltid-och-ratt-till-deltid-vardpersonal",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:heltid",
+    "keyword:deltid",
+    "keyword:vårdpersonal",
+    "keyword:arbetstid",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU12",
+      "datum": "2022-06-07",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "found_by": ["keyword:heltid", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901AU10",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU10",
+      "datum": "2022-03-31",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU10.html",
+      "found_by": ["keyword:arbetstid", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903175",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "175",
+      "datum": "2022-03-22",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903175.html",
+      "found_by": ["keyword:heltid", "keyword:deltid", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701AU10",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU10",
+      "datum": "2020-03-26",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU10.html",
+      "found_by": ["keyword:arbetstid", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601AU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU10",
+      "datum": "2019-05-03",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU10.html",
+      "found_by": ["keyword:arbetstid", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901AU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU14",
+      "datum": "2022-06-14",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU14.html",
+      "found_by": ["keyword:arbetstid", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:heltid", "keyword:deltid"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903151",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "151",
+      "datum": "2022-03-16",
+      "titel": "Genomförande av arbetsvillkorsdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903151.html",
+      "found_by": ["keyword:heltid", "keyword:deltid"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:heltid", "keyword:deltid"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU11",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU11",
+      "datum": "2021-06-04",
+      "titel": "En god arbetsmiljö för framtiden – regeringens arbetsmiljöstrategi 2021–2025 m.m.",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU11.html",
+      "found_by": ["keyword:arbetstid", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80396",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "96",
+      "datum": "2021-03-02",
+      "titel": "Dröjsmålstalan vid erkännande av yrkeskvalifikationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80396.html",
+      "found_by": ["keyword:heltid", "keyword:deltid"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903266",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "266",
+      "datum": "2022-06-28",
+      "titel": "Riksrevisionens rapport om digitala läkarbesök och hyrläkare i sjukskrivningsprocessen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903266.html",
+      "found_by": ["keyword:vårdpersonal"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB331",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "31",
+      "datum": "2022-06-07",
+      "titel": "Rätt och lätt - ett förbättrat regelverk för VAB",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB331.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU23",
+      "datum": "2022-04-12",
+      "titel": "Straffrättsliga frågor",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU23.html",
+      "found_by": ["keyword:vårdpersonal"],
+      "score": 1
+    }
+  ]
+}

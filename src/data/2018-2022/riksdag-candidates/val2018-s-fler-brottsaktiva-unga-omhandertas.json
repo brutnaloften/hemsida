@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-s-fler-brottsaktiva-unga-omhandertas",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:LVU",
+    "keyword:omhändertagande",
+    "keyword:unga lagöverträdare",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H701JuU34",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU34",
+      "datum": "2020-06-05",
+      "titel": "Ungdomsövervakning",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU34.html",
+      "found_by": ["keyword:LVU", "keyword:omhändertagande", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SoU33",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU33",
+      "datum": "2022-05-19",
+      "titel": "Barnets bästa när vård enligt LVU upphör – lex lilla hjärtat",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU33.html",
+      "found_by": ["keyword:LVU", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901JuU27",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU27",
+      "datum": "2022-04-29",
+      "titel": "Unga lagöverträdare",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU27.html",
+      "found_by": ["keyword:unga lagöverträdare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801JuU28",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "JuU28",
+      "datum": "2021-06-03",
+      "titel": "Unga lagöverträdare",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H801JuU28.html",
+      "found_by": ["keyword:unga lagöverträdare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SoU19",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU19",
+      "datum": "2021-02-04",
+      "titel": "Frågor om placerade barn och unga",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU19.html",
+      "found_by": ["keyword:LVU", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703118",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "118",
+      "datum": "2020-03-17",
+      "titel": "Ungdomsövervakning",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703118.html",
+      "found_by": ["keyword:unga lagöverträdare", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701JuU30",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "JuU30",
+      "datum": "2020-02-20",
+      "titel": "Unga lagöverträdare",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H701JuU30.html",
+      "found_by": ["keyword:LVU", "keyword:unga lagöverträdare"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU20",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU20",
+      "datum": "2019-06-04",
+      "titel": "Omedelbart omhändertagande av barn i vissa internationella situationer",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU20.html",
+      "found_by": ["keyword:omhändertagande", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SoU9",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU9",
+      "datum": "2019-04-15",
+      "titel": "Socialtjänst- och barnfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU9.html",
+      "found_by": ["all-keywords", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU37",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU37",
+      "datum": "2022-06-13",
+      "titel": "Vård av unga vid Statens institutionsstyrelses särskilda ungdomshem",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU37.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901JuU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "JuU21",
+      "datum": "2022-05-20",
+      "titel": "Tillfälligt omhändertagande av villkorligt frigivna och skyddstillsynsdömda",
+      "organ": "JuU",
+      "url": "https://data.riksdagen.se/dokument/H901JuU21.html",
+      "found_by": ["keyword:omhändertagande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU18",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU18",
+      "datum": "2022-05-16",
+      "titel": "Socialtjänstfrågor – barn och unga",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU18.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903230",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "230",
+      "datum": "2022-04-19",
+      "titel": "Vård av unga vid Statens institutionsstyrelses särskilda ungdomshem",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903230.html",
+      "found_by": ["keyword:LVU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901TU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "TU13",
+      "datum": "2022-04-08",
+      "titel": "Omhändertagande och återkallelse av förarbevis för vattenskoter",
+      "organ": "TU",
+      "url": "https://data.riksdagen.se/dokument/H901TU13.html",
+      "found_by": ["keyword:omhändertagande"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903189",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "189",
+      "datum": "2022-03-22",
+      "titel": "Ökad rättssäkerhet och snabbare verkställighet i internationella familjemål",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903189.html",
+      "found_by": ["keyword:LVU"],
+      "score": 1
+    }
+  ]
+}

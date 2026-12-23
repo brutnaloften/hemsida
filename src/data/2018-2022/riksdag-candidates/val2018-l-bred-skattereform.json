@@ -1,0 +1,209 @@
+{
+  "promise_id": "val2018-l-bred-skattereform",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:skattereform",
+    "keyword:skatteväxling",
+    "keyword:skattesystemet",
+    "keyword:miljöskatter",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": [
+        "keyword:skattereform",
+        "keyword:skatteväxling",
+        "keyword:miljöskatter",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 5
+    },
+    {
+      "dok_id": "H801SkU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU18",
+      "datum": "2021-03-29",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU18.html",
+      "found_by": [
+        "keyword:skattereform",
+        "keyword:skatteväxling",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SkU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU15",
+      "datum": "2022-04-07",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU15.html",
+      "found_by": ["keyword:miljöskatter", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901FiU8",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU8",
+      "datum": "2021-10-01",
+      "titel": "Riksrevisionens granskning av miljöskatter på lång sikt",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU8.html",
+      "found_by": ["keyword:skatteväxling", "keyword:miljöskatter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H803167",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "167",
+      "datum": "2021-04-06",
+      "titel": "Riksrevisionens granskning av miljöskatter på lång sikt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803167.html",
+      "found_by": ["keyword:skatteväxling", "keyword:miljöskatter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H80337",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "37",
+      "datum": "2020-10-20",
+      "titel": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80337.html",
+      "found_by": ["keyword:skatteväxling", "keyword:miljöskatter", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SkU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU20",
+      "datum": "2020-04-27",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU20.html",
+      "found_by": ["keyword:skattereform", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H70365",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "65",
+      "datum": "2019-12-18",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70365.html",
+      "found_by": ["keyword:skattereform", "keyword:skatteväxling", "keyword:miljöskatter"],
+      "score": 3
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:skattesystemet", "keyword:miljöskatter"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU14",
+      "datum": "2020-11-26",
+      "titel": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU14.html",
+      "found_by": ["keyword:skatteväxling", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701MJU16",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "MJU16",
+      "datum": "2020-06-03",
+      "titel": "En samlad politik för klimatet - klimatpolitisk handlingsplan",
+      "organ": "MJU",
+      "url": "https://data.riksdagen.se/dokument/H701MJU16.html",
+      "found_by": ["keyword:skatteväxling", "keyword:miljöskatter"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701FiU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "FiU1",
+      "datum": "2019-11-22",
+      "titel": "Statens budget 2020 Rambeslutet",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H701FiU1.html",
+      "found_by": ["keyword:miljöskatter", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903248",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "248",
+      "datum": "2022-06-07",
+      "titel": "Riksrevisionens rapport om statens finansiering av kommunerna",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903248.html",
+      "found_by": ["keyword:skatteväxling"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU30",
+      "datum": "2022-06-07",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU30.html",
+      "found_by": ["keyword:skattesystemet"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    }
+  ]
+}

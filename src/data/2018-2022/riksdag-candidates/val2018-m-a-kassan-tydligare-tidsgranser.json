@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-m-a-kassan-tydligare-tidsgranser",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:arbetslöshetsförsäkring",
+    "keyword:a-kassa",
+    "keyword:ersättningsperiod",
+    "keyword:omställning",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901AU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU6",
+      "datum": "2021-12-09",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU6.html",
+      "found_by": [
+        "keyword:arbetslöshetsförsäkring",
+        "keyword:omställning",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801AU14",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU14",
+      "datum": "2021-04-30",
+      "titel": "Undantag för deltidsbrandmän vid beräkning av arbetslöshetsersättning",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU14.html",
+      "found_by": [
+        "keyword:arbetslöshetsförsäkring",
+        "keyword:a-kassa",
+        "all-keywords",
+        "committee:AU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901AU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU12",
+      "datum": "2022-06-07",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "found_by": ["keyword:omställning", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901AU2",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU2",
+      "datum": "2021-12-14",
+      "titel": "Utgiftsområde 14 Arbetsmarknad och arbetsliv",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU2.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801AU5",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU5",
+      "datum": "2020-12-10",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU5.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701AU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "AU4",
+      "datum": "2019-12-12",
+      "titel": "Arbetsmarknadspolitik och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H701AU4.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SkU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU24",
+      "datum": "2022-05-06",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU24.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "keyword:a-kassa"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B337",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "37",
+      "datum": "2020-06-17",
+      "titel": "Ett nytt regelverk för arbetslöshetsförsäkringen ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B337.html",
+      "found_by": ["keyword:ersättningsperiod", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU11",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU11",
+      "datum": "2019-04-16",
+      "titel": "Riksrevisionens rapport om arbetslöshetskassorna, IAF och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU11.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "keyword:a-kassa"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU6",
+      "datum": "2019-03-22",
+      "titel": "Arbetsmarknad och arbetslöshetsförsäkringen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU6.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60351",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "51",
+      "datum": "2019-02-19",
+      "titel": "Riksrevisionens rapport om arbetslöshetskassorna, IAF och arbetslöshetsförsäkringen",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60351.html",
+      "found_by": ["keyword:arbetslöshetsförsäkring", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB177",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "77",
+      "datum": "2022-06-17",
+      "titel": "En nationell bioekonomistrategi - ett verktyg för den gröna industriella omställningen",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB177.html",
+      "found_by": ["keyword:omställning"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU30",
+      "datum": "2022-06-16",
+      "titel": "Snabbare och enklare verkställighet av myndighetsbeslut",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU30.html",
+      "found_by": ["keyword:a-kassa"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB167",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "67",
+      "datum": "2022-06-16",
+      "titel": "Ekonomiska styrmedel för att främja omställningen till en cirkulär ekonomi",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB167.html",
+      "found_by": ["keyword:omställning"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB410",
+      "doktyp": "ds",
+      "rm": "2022",
+      "beteckning": "10",
+      "datum": "2022-06-08",
+      "titel": "Ett flexiblare karensvillkor i arbetslöshetsförsäkringen ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB410.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

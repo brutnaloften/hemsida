@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-c-mindre-administration-i-varden",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:administration",
+    "keyword:vårdpersonal",
+    "keyword:dokumentation",
+    "all-keywords",
+    "committee:SoU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SoU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU19",
+      "datum": "2022-04-22",
+      "titel": "Socialtjänstens arbete m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU19.html",
+      "found_by": ["keyword:dokumentation", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903177",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "177",
+      "datum": "2022-03-21",
+      "titel": "Sammanhållen vård- och omsorgsdokumentation",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903177.html",
+      "found_by": ["keyword:vårdpersonal", "keyword:dokumentation", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SoU17",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SoU17",
+      "datum": "2021-06-03",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H801SoU17.html",
+      "found_by": ["keyword:administration", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SoU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SoU8",
+      "datum": "2019-05-10",
+      "titel": "Hälso- och sjukvårdsfrågor",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "found_by": ["keyword:dokumentation", "all-keywords", "committee:SoU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903266",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "266",
+      "datum": "2022-06-28",
+      "titel": "Riksrevisionens rapport om digitala läkarbesök och hyrläkare i sjukskrivningsprocessen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903266.html",
+      "found_by": ["keyword:vårdpersonal", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU14",
+      "datum": "2022-04-11",
+      "titel": "Kompetensförsörjning inom hälso- och sjukvården m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU14.html",
+      "found_by": ["keyword:vårdpersonal", "committee:SoU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9035",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "5",
+      "datum": "2021-09-21",
+      "titel": "Ett förenklat upphandlingsregelverk",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9035.html",
+      "found_by": ["keyword:dokumentation", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80389",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "89",
+      "datum": "2021-02-18",
+      "titel": "Riksrevisionens rapport om granskning av statens styrning av äldreomsorgen",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80389.html",
+      "found_by": ["keyword:vårdpersonal", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703164",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "164",
+      "datum": "2020-05-28",
+      "titel": "Inriktningen för en nära och tillgänglig vård - en primärvårdsreform",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703164.html",
+      "found_by": ["keyword:vårdpersonal", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU30",
+      "datum": "2022-06-08",
+      "titel": "Sammanhållen vård- och omsorgsdokumentation",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU30.html",
+      "found_by": ["keyword:dokumentation"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU15",
+      "datum": "2022-06-08",
+      "titel": "Hälso- och sjukvårdens organisation m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU15.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UbU23",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UbU23",
+      "datum": "2022-06-02",
+      "titel": "Validering för kompetensöverföring och livslångt lärande",
+      "organ": "UbU",
+      "url": "https://data.riksdagen.se/dokument/H901UbU23.html",
+      "found_by": ["keyword:dokumentation"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SoU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU17",
+      "datum": "2022-05-12",
+      "titel": "E-hälsa m.m.",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU17.html",
+      "found_by": ["committee:SoU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU22",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU22",
+      "datum": "2022-04-26",
+      "titel": "Höjd omsättningsgräns för befrielse från mervärdesskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU22.html",
+      "found_by": ["keyword:administration"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU19",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU19",
+      "datum": "2022-04-12",
+      "titel": "Arbetskraftsinvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU19.html",
+      "found_by": ["keyword:administration"],
+      "score": 1
+    }
+  ]
+}

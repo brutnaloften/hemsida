@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-ratt-till-heltid-offentlig-sektor",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:rätt till heltid",
+    "keyword:heltid",
+    "keyword:offentlig sektor",
+    "keyword:deltid",
+    "all-keywords",
+    "committee:AU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903176",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "176",
+      "datum": "2022-03-22",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "found_by": ["keyword:heltid", "keyword:offentlig sektor", "keyword:deltid", "all-keywords"],
+      "score": 4
+    },
+    {
+      "dok_id": "H601AU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU10",
+      "datum": "2019-05-03",
+      "titel": "Arbetsmiljö och arbetstid",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU10.html",
+      "found_by": ["keyword:rätt till heltid", "all-keywords", "committee:AU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901AU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU12",
+      "datum": "2022-06-07",
+      "titel": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "found_by": ["keyword:heltid", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903175",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "175",
+      "datum": "2022-03-22",
+      "titel": "Genomförande av balansdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903175.html",
+      "found_by": ["keyword:heltid", "keyword:deltid"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903151",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "151",
+      "datum": "2022-03-16",
+      "titel": "Genomförande av arbetsvillkorsdirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903151.html",
+      "found_by": ["keyword:heltid", "keyword:deltid"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU7",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU7",
+      "datum": "2022-02-17",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU7.html",
+      "found_by": ["all-keywords", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B417",
+      "doktyp": "ds",
+      "rm": "2021",
+      "beteckning": "17",
+      "datum": "2022-01-01",
+      "titel": "En reformerad arbetsrätt - för flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B417.html",
+      "found_by": ["keyword:rätt till heltid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B352",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "52",
+      "datum": "2022-01-01",
+      "titel": "Vilja välja vård och omsorg - En hållbar kompetensförsörjning inom vård och omsorg om äldre",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B352.html",
+      "found_by": ["keyword:rätt till heltid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:heltid", "keyword:deltid"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801AU10",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "AU10",
+      "datum": "2021-03-25",
+      "titel": "Jämställdhet och åtgärder mot diskriminering",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H801AU10.html",
+      "found_by": ["keyword:rätt till heltid", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80396",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "96",
+      "datum": "2021-03-02",
+      "titel": "Dröjsmålstalan vid erkännande av yrkeskvalifikationer",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80396.html",
+      "found_by": ["keyword:heltid", "keyword:deltid"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU12",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU12",
+      "datum": "2019-06-04",
+      "titel": "Anställningsskyddet förlängs tills arbetstagaren fyllt 69 år",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU12.html",
+      "found_by": ["all-keywords", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601AU9",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "AU9",
+      "datum": "2019-05-03",
+      "titel": "Arbetsrätt",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H601AU9.html",
+      "found_by": ["keyword:rätt till heltid", "committee:AU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601FiU3",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "FiU3",
+      "datum": "2018-12-18",
+      "titel": "Utgiftsområde 25 Allmänna bidrag till kommuner",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H601FiU3.html",
+      "found_by": ["keyword:rätt till heltid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901FiU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU20",
+      "datum": "2022-06-10",
+      "titel": "Riktlinjer för den ekonomiska politiken",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU20.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-c-kvalificering-till-valfardssystemen",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:kvalificering",
+    "keyword:bosättningstid",
+    "keyword:socialförsäkring",
+    "keyword:välfärdssystem",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H801SfU21",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU21",
+      "datum": "2021-04-19",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU21.html",
+      "found_by": [
+        "keyword:kvalificering",
+        "keyword:socialförsäkring",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU17",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU17",
+      "datum": "2022-05-09",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU17.html",
+      "found_by": ["keyword:kvalificering", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU12",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU12",
+      "datum": "2022-02-18",
+      "titel": "Pensioner",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU12.html",
+      "found_by": ["keyword:bosättningstid", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SfU20",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU20",
+      "datum": "2019-05-02",
+      "titel": "Socialförsäkringsfrågor",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU20.html",
+      "found_by": ["keyword:socialförsäkring", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903237",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "237",
+      "datum": "2022-04-19",
+      "titel": "Borttagande av regler för tillgodoräknande av försäkringstid i vissa situationer",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903237.html",
+      "found_by": ["keyword:bosättningstid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU16",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU16",
+      "datum": "2021-03-12",
+      "titel": "Pensioner",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU16.html",
+      "found_by": ["keyword:bosättningstid", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SfU2",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU2",
+      "datum": "2020-12-09",
+      "titel": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU2.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B332",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "32",
+      "datum": "2020-06-05",
+      "titel": "Grundpension Några anslutande frågor",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B332.html",
+      "found_by": ["keyword:bosättningstid", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H7B359d6",
+      "doktyp": "sou",
+      "rm": "2019",
+      "beteckning": "59",
+      "datum": "2019-12-12",
+      "titel": "Samlade åtgärder för korrekta utbetalningar från välfärdssystemen - Rapport 4 Bilagedel",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B359d6.html",
+      "found_by": ["keyword:välfärdssystem", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SfU1",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU1",
+      "datum": "2019-12-12",
+      "titel": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU1.html",
+      "found_by": ["all-keywords", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903280",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "280",
+      "datum": "2022-07-26",
+      "titel": "Förvalsalternativet inom premiepensionen",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903280.html",
+      "found_by": ["keyword:socialförsäkring"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901FiU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "FiU21",
+      "datum": "2022-06-14",
+      "titel": "Vårändringsbudget för 2022 samt extra ändringsbudget om stöd till Ukraina",
+      "organ": "FiU",
+      "url": "https://data.riksdagen.se/dokument/H901FiU21.html",
+      "found_by": ["keyword:bosättningstid"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SfU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU30",
+      "datum": "2022-06-13",
+      "titel": "Borttagande av regler för tillgodoräknande av försäkringstid",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU30.html",
+      "found_by": ["keyword:bosättningstid"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903238",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "238",
+      "datum": "2022-05-05",
+      "titel": "Anpassningar till EU:s marknadskontrollförordning – del 2",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903238.html",
+      "found_by": ["keyword:kvalificering"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903231",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "231",
+      "datum": "2022-04-19",
+      "titel": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903231.html",
+      "found_by": ["keyword:kvalificering"],
+      "score": 1
+    }
+  ]
+}

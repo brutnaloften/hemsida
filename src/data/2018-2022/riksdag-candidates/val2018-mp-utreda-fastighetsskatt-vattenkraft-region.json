@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-mp-utreda-fastighetsskatt-vattenkraft-region",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:fastighetsskatt",
+    "keyword:vattenkraft",
+    "keyword:återföring",
+    "keyword:regioner",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901NU11",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU11",
+      "datum": "2022-02-17",
+      "titel": "Regional utveckling",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU11.html",
+      "found_by": ["keyword:vattenkraft", "keyword:återföring", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903264",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "264",
+      "datum": "2022-06-27",
+      "titel": "Redovisning av fördelning av medel från Allmänna arvsfonden under budgetåret 2021",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903264.html",
+      "found_by": ["keyword:återföring", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701NU14",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU14",
+      "datum": "2020-04-17",
+      "titel": "Energipolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU14.html",
+      "found_by": ["keyword:vattenkraft", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701NU13",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "NU13",
+      "datum": "2020-03-19",
+      "titel": "Regional tillväxtpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H701NU13.html",
+      "found_by": ["keyword:återföring", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601NU8",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "NU8",
+      "datum": "2019-03-22",
+      "titel": "Regional tillväxtpolitik",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H601NU8.html",
+      "found_by": ["keyword:återföring", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901SoU28",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SoU28",
+      "datum": "2022-06-08",
+      "titel": "Borttagande av bosättningsprincipen vid sprututbyte",
+      "organ": "SoU",
+      "url": "https://data.riksdagen.se/dokument/H901SoU28.html",
+      "found_by": ["keyword:regioner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901NU21",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "NU21",
+      "datum": "2022-05-13",
+      "titel": "Genomförande av elmarknadsdirektivet när det gäller nätverksamhet",
+      "organ": "NU",
+      "url": "https://data.riksdagen.se/dokument/H901NU21.html",
+      "found_by": ["keyword:vattenkraft"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901KU36",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "KU36",
+      "datum": "2022-05-13",
+      "titel": "Val och beslut i kommuner och regioner",
+      "organ": "KU",
+      "url": "https://data.riksdagen.se/dokument/H901KU36.html",
+      "found_by": ["keyword:regioner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901CU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "CU13",
+      "datum": "2022-04-22",
+      "titel": "Hushållningen med mark- och vattenområden",
+      "organ": "CU",
+      "url": "https://data.riksdagen.se/dokument/H901CU13.html",
+      "found_by": ["keyword:vattenkraft"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU15",
+      "datum": "2022-04-20",
+      "titel": "Mänskliga rättigheter i länder och regioner m.m.",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU15.html",
+      "found_by": ["keyword:regioner"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903228",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "228",
+      "datum": "2022-04-19",
+      "titel": "Skattelättnad för arbetsresor – ett enklare och färdmedelsneutralt regelverk ",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903228.html",
+      "found_by": ["keyword:fastighetsskatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H90398",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "98",
+      "datum": "2022-04-19",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90398.html",
+      "found_by": ["keyword:fastighetsskatt"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["all-keywords"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU15",
+      "datum": "2022-04-07",
+      "titel": "Punktskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU15.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    }
+  ]
+}

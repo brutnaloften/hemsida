@@ -1,0 +1,208 @@
+{
+  "promise_id": "val2018-kd-slopa-sarskild-loneskatt-over-65",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:särskild löneskatt",
+    "keyword:äldre arbetskraft",
+    "keyword:arbetsgivaravgifter",
+    "keyword:65 år",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H803162",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "162",
+      "datum": "2021-03-30",
+      "titel": "Riksrevisionens rapport om särskild löneskatt för äldre",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803162.html",
+      "found_by": [
+        "keyword:särskild löneskatt",
+        "keyword:äldre arbetskraft",
+        "keyword:65 år",
+        "all-keywords"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H601SkU18",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU18",
+      "datum": "2019-05-14",
+      "titel": "Avskaffad särskild löneskatt för äldre",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU18.html",
+      "found_by": [
+        "keyword:särskild löneskatt",
+        "keyword:äldre arbetskraft",
+        "all-keywords",
+        "committee:SkU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H903181",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "181",
+      "datum": "2022-03-22",
+      "titel": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903181.html",
+      "found_by": ["keyword:äldre arbetskraft", "keyword:65 år", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H8B369",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "69",
+      "datum": "2021-01-01",
+      "titel": "Äldre har aldrig varit yngre - allt fler kan och vill arbeta längre",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B369.html",
+      "found_by": ["keyword:äldre arbetskraft", "keyword:65 år", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H7B42",
+      "doktyp": "ds",
+      "rm": "2019",
+      "beteckning": "2",
+      "datum": "2019-02-08",
+      "titel": "Höjda åldersgränser i pensionssystemet och i andra trygghetssystem ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H7B42.html",
+      "found_by": ["keyword:äldre arbetskraft", "keyword:65 år", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H90313",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "13",
+      "datum": "2021-09-21",
+      "titel": "Riksrevisionens rapport om arbetssökande över 55 år",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90313.html",
+      "found_by": ["keyword:äldre arbetskraft", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801SkU31",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU31",
+      "datum": "2021-05-28",
+      "titel": "Riksrevisionens rapport om särskild löneskatt för äldre",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU31.html",
+      "found_by": ["keyword:särskild löneskatt", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H80398",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "98",
+      "datum": "2021-04-15",
+      "titel": "Redovisning av skatteutgifter 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80398.html",
+      "found_by": ["keyword:särskild löneskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803118",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "118",
+      "datum": "2021-03-16",
+      "titel": "Tillfällig nedsättning av arbetsgivaravgifter för upp till två anställda",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803118.html",
+      "found_by": ["keyword:särskild löneskatt", "keyword:arbetsgivaravgifter"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B352",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "52",
+      "datum": "2020-09-16",
+      "titel": "Rutavdrag för äldre",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B352.html",
+      "found_by": ["keyword:65 år", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU20",
+      "datum": "2020-04-27",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU20.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H60382",
+      "doktyp": "prop",
+      "rm": "2018/19",
+      "beteckning": "82",
+      "datum": "2019-03-26",
+      "titel": "Avskaffad särskild löneskatt för äldre",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H60382.html",
+      "found_by": ["keyword:särskild löneskatt", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB341",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "41",
+      "datum": "2022-06-28",
+      "titel": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "found_by": ["keyword:65 år"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU30",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU30",
+      "datum": "2022-06-07",
+      "titel": "Redovisning av skatteutgifter 2022",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU30.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU14",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU14",
+      "datum": "2022-04-27",
+      "titel": "Företag, kapital och fastighet",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU14.html",
+      "found_by": ["committee:SkU"],
+      "score": 1
+    }
+  ]
+}

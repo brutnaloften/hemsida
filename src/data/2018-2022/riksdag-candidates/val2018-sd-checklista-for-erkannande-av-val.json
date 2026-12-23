@@ -1,0 +1,198 @@
+{
+  "promise_id": "val2018-sd-checklista-for-erkannande-av-val",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:valobservation",
+    "keyword:demokratiska val",
+    "keyword:korruption",
+    "keyword:kriterier",
+    "all-keywords",
+    "committee:UU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H903170",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "170",
+      "datum": "2022-03-22",
+      "titel": "Sveriges ordförandeskap i Organisationen för säkerhet och samarbete i Europa (OSSE) under 2021",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903170.html",
+      "found_by": ["keyword:valobservation", "keyword:demokratiska val", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901UU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU15",
+      "datum": "2022-04-20",
+      "titel": "Mänskliga rättigheter i länder och regioner m.m.",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU15.html",
+      "found_by": ["keyword:demokratiska val", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B396",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "96",
+      "datum": "2021-12-15",
+      "titel": "Säkerhet och tillgänglighet vid val ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B396.html",
+      "found_by": ["keyword:valobservation", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UU12",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU12",
+      "datum": "2021-06-01",
+      "titel": "Organisationen för säkerhet och samarbete i Europa (OSSE)",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU12.html",
+      "found_by": ["keyword:valobservation", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H801UU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "UU15",
+      "datum": "2021-04-16",
+      "titel": "Mellanöstern",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H801UU15.html",
+      "found_by": ["keyword:demokratiska val", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803147",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "147",
+      "datum": "2021-03-23",
+      "titel": "Verksamheten inom Organisationen för säkerhet och samarbete i Europa (OSSE) under andra halvåret 2019 och hela kalenderåret 2020",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803147.html",
+      "found_by": ["keyword:valobservation", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701UU7",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UU7",
+      "datum": "2020-05-08",
+      "titel": "Organisationen för säkerhet och samarbete i Europa (OSSE)",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H701UU7.html",
+      "found_by": ["all-keywords", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701UU8",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "UU8",
+      "datum": "2020-05-08",
+      "titel": "Europarådet",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H701UU8.html",
+      "found_by": ["all-keywords", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70334",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "34",
+      "datum": "2019-10-30",
+      "titel": "Verksamheten inom Europarådets ministerkommitté m.m. under helåret 2018 och första halvåret 2019",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70334.html",
+      "found_by": ["keyword:valobservation", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70325",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "25",
+      "datum": "2019-10-29",
+      "titel": "Verksamheten inom Organisationen för säkerhet och samarbete i Europa (OSSE) under helåret 2018 och första halvåret 2019",
+      "organ": "Utrikesdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70325.html",
+      "found_by": ["keyword:valobservation", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UU6",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UU6",
+      "datum": "2019-04-05",
+      "titel": "Europarådet",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H601UU6.html",
+      "found_by": ["all-keywords", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UU5",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UU5",
+      "datum": "2019-04-04",
+      "titel": "Organisationen för säkerhet och samarbete i Europa (OSSE)",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H601UU5.html",
+      "found_by": ["keyword:valobservation", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601UU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "UU10",
+      "datum": "2019-01-25",
+      "titel": "Verksamheten i Europeiska unionen under 2018",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H601UU10.html",
+      "found_by": ["all-keywords", "committee:UU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB1112",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "112",
+      "datum": "2022-07-07",
+      "titel": "Åtgärder mot otillåten påverkan och korruption",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB1112.html",
+      "found_by": ["keyword:korruption"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903140",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "140",
+      "datum": "2022-06-21",
+      "titel": "2022 års redogörelse för företag med statligt ägande ",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903140.html",
+      "found_by": ["keyword:korruption"],
+      "score": 1
+    }
+  ]
+}

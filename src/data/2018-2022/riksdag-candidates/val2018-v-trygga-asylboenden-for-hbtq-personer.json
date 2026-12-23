@@ -1,0 +1,203 @@
+{
+  "promise_id": "val2018-v-trygga-asylboenden-for-hbtq-personer",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:asylboende",
+    "keyword:hbtq",
+    "keyword:Migrationsverket",
+    "keyword:mottagande",
+    "all-keywords",
+    "committee:SfU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SfU20",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU20",
+      "datum": "2022-04-22",
+      "titel": "Migration, asylpolitik och anhöriginvandring",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU20.html",
+      "found_by": ["keyword:asylboende", "keyword:mottagande", "all-keywords", "committee:SfU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H901SfU15",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU15",
+      "datum": "2022-04-04",
+      "titel": "Riksrevisionens rapport om neddragningar hos Migrationsverket 2017–2020",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU15.html",
+      "found_by": [
+        "keyword:asylboende",
+        "keyword:Migrationsverket",
+        "all-keywords",
+        "committee:SfU"
+      ],
+      "score": 4
+    },
+    {
+      "dok_id": "H801SfU20",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU20",
+      "datum": "2021-04-09",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU20.html",
+      "found_by": ["keyword:asylboende", "keyword:mottagande", "all-keywords", "committee:SfU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H701SfU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU20",
+      "datum": "2020-04-24",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU20.html",
+      "found_by": ["keyword:asylboende", "keyword:mottagande", "all-keywords", "committee:SfU"],
+      "score": 4
+    },
+    {
+      "dok_id": "H90382",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "82",
+      "datum": "2022-01-20",
+      "titel": "Riksrevisionens rapport om neddragningarna hos Migrationsverket 2017-2020",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H90382.html",
+      "found_by": ["keyword:asylboende", "keyword:Migrationsverket", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SfU15",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SfU15",
+      "datum": "2021-03-12",
+      "titel": "Uppenbart ogrundade ansökningar och fastställande av säkra ursprungsländer",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H801SfU15.html",
+      "found_by": ["keyword:Migrationsverket", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H701SfU4",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SfU4",
+      "datum": "2019-12-12",
+      "titel": "Utgiftsområde 8 Migration",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H701SfU4.html",
+      "found_by": ["keyword:asylboende", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H601SfU16",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SfU16",
+      "datum": "2019-04-03",
+      "titel": "Migration och asylpolitik",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H601SfU16.html",
+      "found_by": ["keyword:asylboende", "all-keywords", "committee:SfU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H901SfU31",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SfU31",
+      "datum": "2022-06-16",
+      "titel": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "organ": "SfU",
+      "url": "https://data.riksdagen.se/dokument/H901SfU31.html",
+      "found_by": ["keyword:Migrationsverket", "committee:SfU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H901AU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "AU13",
+      "datum": "2022-05-03",
+      "titel": "Riksrevisionens rapport om bosättningslagen",
+      "organ": "AU",
+      "url": "https://data.riksdagen.se/dokument/H901AU13.html",
+      "found_by": ["keyword:Migrationsverket", "keyword:mottagande"],
+      "score": 2
+    },
+    {
+      "dok_id": "H70310",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "10",
+      "datum": "2019-09-24",
+      "titel": "Ett socialt hållbart eget boende för asylsökande",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H70310.html",
+      "found_by": ["keyword:asylboende", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H903272",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "272",
+      "datum": "2022-08-02",
+      "titel": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "organ": "Kulturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "found_by": ["keyword:hbtq"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903267",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "267",
+      "datum": "2022-06-30",
+      "titel": "Fördjupad uppföljning av arbetet med att förebygga och bekämpa mäns våld mot kvinnor",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903267.html",
+      "found_by": ["keyword:hbtq"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901UU6",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "UU6",
+      "datum": "2022-04-20",
+      "titel": "Internationellt utvecklingsbistånd",
+      "organ": "UU",
+      "url": "https://data.riksdagen.se/dokument/H901UU6.html",
+      "found_by": ["keyword:hbtq"],
+      "score": 1
+    },
+    {
+      "dok_id": "HAB116",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "16",
+      "datum": "2022-03-17",
+      "titel": "Tilläggsdirektiv till Ett ordnat initialt mottagande av asylsökande (Ju 2021:12)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HAB116.html",
+      "found_by": ["keyword:mottagande"],
+      "score": 1
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "promise_id": "val2018-sd-aterstallt-och-utokat-rot",
+  "searched_at": "2026-12-23",
+  "window": {
+    "from": "2018-09-10",
+    "tom": "2022-09-30"
+  },
+  "queries": [
+    "keyword:ROT-avdrag",
+    "keyword:skattereduktion",
+    "keyword:byggtjänster",
+    "all-keywords",
+    "committee:SkU"
+  ],
+  "candidates": [
+    {
+      "dok_id": "H901SkU13",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU13",
+      "datum": "2022-03-10",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU13.html",
+      "found_by": ["keyword:ROT-avdrag", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H801SkU18",
+      "doktyp": "bet",
+      "rm": "2020/21",
+      "beteckning": "SkU18",
+      "datum": "2021-03-29",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H801SkU18.html",
+      "found_by": ["keyword:ROT-avdrag", "all-keywords", "committee:SkU"],
+      "score": 3
+    },
+    {
+      "dok_id": "H80337",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "37",
+      "datum": "2020-10-20",
+      "titel": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H80337.html",
+      "found_by": ["keyword:ROT-avdrag", "keyword:skattereduktion", "all-keywords"],
+      "score": 3
+    },
+    {
+      "dok_id": "H903101",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "101",
+      "datum": "2022-04-19",
+      "titel": "Årsredovisning för staten 2021",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903101.html",
+      "found_by": ["keyword:ROT-avdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9031",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "1",
+      "datum": "2021-09-20",
+      "titel": "Budgetpropositionen för 2022",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "found_by": ["keyword:ROT-avdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H9B355",
+      "doktyp": "sou",
+      "rm": "2021",
+      "beteckning": "55",
+      "datum": "2021-07-01",
+      "titel": "Mikroföretagarkonto - schabloniserad inkomstbeskattning för de minsta företagen",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H9B355.html",
+      "found_by": ["keyword:byggtjänster", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H803200",
+      "doktyp": "prop",
+      "rm": "2020/21",
+      "beteckning": "200",
+      "datum": "2021-05-25",
+      "titel": "Tillfällig skattereduktion för arbetsinkomster för att hantera ökade arbetskostnader till följd av pandemin.",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H803200.html",
+      "found_by": ["keyword:skattereduktion", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H8B346d2",
+      "doktyp": "sou",
+      "rm": "2020",
+      "beteckning": "46",
+      "datum": "2020-08-07",
+      "titel": "En gemensam angelägenhet, del 2",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/H8B346d2.html",
+      "found_by": ["keyword:byggtjänster", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H703177",
+      "doktyp": "prop",
+      "rm": "2019/20",
+      "beteckning": "177",
+      "datum": "2020-06-16",
+      "titel": "Riksrevisionens rapport om rutavdraget",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H703177.html",
+      "found_by": ["keyword:ROT-avdrag", "all-keywords"],
+      "score": 2
+    },
+    {
+      "dok_id": "H701SkU20",
+      "doktyp": "bet",
+      "rm": "2019/20",
+      "beteckning": "SkU20",
+      "datum": "2020-04-27",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H701SkU20.html",
+      "found_by": ["keyword:ROT-avdrag", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU20",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU20",
+      "datum": "2019-05-27",
+      "titel": "Höjt tak för RUT-avdrag",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU20.html",
+      "found_by": ["all-keywords", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "H601SkU10",
+      "doktyp": "bet",
+      "rm": "2018/19",
+      "beteckning": "SkU10",
+      "datum": "2019-03-18",
+      "titel": "Inkomstskatt",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H601SkU10.html",
+      "found_by": ["keyword:ROT-avdrag", "committee:SkU"],
+      "score": 2
+    },
+    {
+      "dok_id": "HAB336",
+      "doktyp": "sou",
+      "rm": "2022",
+      "beteckning": "36",
+      "datum": "2022-06-17",
+      "titel": "Arbetslivskriminalitet ",
+      "organ": "",
+      "url": "https://data.riksdagen.se/dokument/HAB336.html",
+      "found_by": ["keyword:byggtjänster"],
+      "score": 1
+    },
+    {
+      "dok_id": "H901SkU24",
+      "doktyp": "bet",
+      "rm": "2021/22",
+      "beteckning": "SkU24",
+      "datum": "2022-05-06",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "SkU",
+      "url": "https://data.riksdagen.se/dokument/H901SkU24.html",
+      "found_by": ["keyword:skattereduktion"],
+      "score": 1
+    },
+    {
+      "dok_id": "H903126",
+      "doktyp": "prop",
+      "rm": "2021/22",
+      "beteckning": "126",
+      "datum": "2022-03-08",
+      "titel": "Skattereduktion för avgift till arbetslöshetskassa",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H903126.html",
+      "found_by": ["keyword:skattereduktion"],
+      "score": 1
+    }
+  ]
+}
