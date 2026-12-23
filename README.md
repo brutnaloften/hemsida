@@ -35,3 +35,10 @@ Skript för att hämta och länka Riksdagens dokument ligger i `tools/` (se [`do
 ## Deploy
 
 The site is automatically deployed to GitHub Pages on every push to `main`.
+
+## Licens
+
+- Källkoden och dokumentationen: [PolyForm Noncommercial 1.0.0](LICENSE-CODE.md).
+- Data (`src/data/`) samt texterna och grafiken på sajten: [CC BY-NC 4.0](LICENSE-DATA.txt). Redaktioner får dessutom använda uppgifter och grafik i sin journalistik, även i kommersiella medier, om Brutna Löften anges som källa.
+
+Material från andra (citat ur valmanifest och avtal, riksdagens och regeringens dokument, statistik från SCB, budgetsiffror från Statskontoret, typsnitt och andra beroenden) omfattas inte. Se [LICENSE.md](LICENSE.md).
