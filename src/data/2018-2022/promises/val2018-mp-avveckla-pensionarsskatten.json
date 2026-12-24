@@ -17,9 +17,9 @@
   "committee": "SkU",
   "keywords": ["pensionärsskatt", "skatt på pension", "jobbskatteavdrag", "förhöjt grundavdrag"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i september 2019 fram budgetpropositionen för 2020, som tog upp en del av löftet. En ändring i inkomstskattelagen trädde i kraft den 1 januari 2020 och täcker en del av löftet om att avveckla pensionärsskatten.",
+    "reasoning": "Regeringen lade i september 2019 fram en budgetproposition med en första ändring i inkomstskattelagen, som trädde i kraft 1 januari 2020 och täckte en del av löftet. I september 2020 lade regeringen fram en ny budgetproposition som täcker hela löftet. Lagen som genomför löftet trädde i kraft den 1 januari 2021 och ändrar inkomstskattelagen.",
     "date": "2026-12-24",
     "history": [
       {
@@ -57,6 +57,26 @@
       "url": "https://svenskforfattningssamling.se/doc/20191164.html",
       "relevance": "partial",
       "note": "Pensionärsskatten avvecklas inte helt. Texten visar ingen full utjämning av beskattningen mellan pension och lön, och övriga ändringar (skiktgräns, avdrag, skattereduktion) rör inte löftet."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

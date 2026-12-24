@@ -17,10 +17,78 @@
   "committee": "SkU",
   "keywords": ["pensionärsskatt", "förhöjt grundavdrag", "pension", "skatteskillnad"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "I december 2018 antog riksdagen budgeten från M och KD, som sänkte skatten för alla pensionärer från 2019 mer än regeringen hade föreslagit. Regeringen föreslog sedan ytterligare sänkningar genom ett högre grundavdrag i budgetpropositionerna för 2020 och 2021. Efter den sista ändringen, som trädde i kraft den 1 januari 2021, beskattas pension och lön lika enligt skatteutskottet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H6031",
+      "designation": "Prop. 2018/19:1",
+      "title": "Budgetpropositionen för 2019",
+      "date": "2018-11-15",
+      "url": "https://data.riksdagen.se/dokument/H6031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2018-2086",
+      "designation": "SFS 2018:2086",
+      "title": "Lag (2018:2086) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2019-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20182086.html",
+      "relevance": "partial",
+      "note": "Lagen sänkte skatten för pensionärer från 2019, men skillnaden mot lön togs bort helt först från 2021."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H7031",
+      "designation": "Prop. 2019/20:1",
+      "title": "Budgetpropositionen för 2020",
+      "date": "2019-09-18",
+      "url": "https://data.riksdagen.se/dokument/H7031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1164",
+      "designation": "SFS 2019:1164",
+      "title": "Lag (2019:1164) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191164.html",
+      "relevance": "partial",
+      "note": "Lagen sänkte skatten för pensionärer från 2020, men skillnaden mot lön togs bort helt först från 2021."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

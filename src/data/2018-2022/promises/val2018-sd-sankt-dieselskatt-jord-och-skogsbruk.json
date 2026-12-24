@@ -19,7 +19,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En utredning i juli 2021 motverkar löftet genom att föreslå att dieselskatteåterbetalningen för jord- och skogsbruk trappas ut till 2030. Riksdagen beslutade i juni 2022 om en retroaktivt sänkt dieselskatt för jord-, skogs- och vattenbruk från 1 januari 2022. Ändringar i lagen om skatt på energi trädde i kraft i juni, juli och september 2022 och täcker en del av löftet.",
+    "reasoning": "Riksdagen beslutade i juni 2019 att lättnaden i koldioxidskatten på diesel i jord-, skogs- och vattenbruk varaktigt skulle öka från 1 430 till 1 930 kronor per kubikmeter från den 1 juli 2019, ungefär 50 öre per liter. I juni 2022 beslutade riksdagen om ytterligare sänkningar som var tillfälliga, retroaktivt från januari 2022. En utredning i juli 2021 motverkar löftet genom att föreslå att återbetalningen av dieselskatt trappas ned till 2030. Sänkningarna är måttliga eller tillfälliga, så löftet om en kraftig sänkning är delvis uppfyllt.",
     "date": "2026-12-24",
     "history": [
       {
@@ -30,6 +30,36 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H60394",
+      "designation": "Prop. 2018/19:94",
+      "title": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
+      "date": "2019-04-09",
+      "url": "https://data.riksdagen.se/dokument/H60394.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SkU22",
+      "designation": "Bet. 2018/19:SkU22",
+      "title": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
+      "date": "2019-06-04",
+      "url": "https://data.riksdagen.se/dokument/H601SkU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-447",
+      "designation": "SFS 2019:447",
+      "title": "Lag (2019:447) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019447.html",
+      "relevance": "partial",
+      "note": "Sänkningen är ungefär 50 öre per liter, inte någon kraftig sänkning av dieselskatten."
+    },
     {
       "kind": "sou",
       "dok_id": "H9B367",

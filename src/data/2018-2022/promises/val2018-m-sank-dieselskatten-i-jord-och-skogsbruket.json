@@ -17,9 +17,9 @@
   "committee": "SkU",
   "keywords": ["dieselskatt", "jordbruksdiesel", "skogsbruk", "skattenedsättning"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2019 att öka skattebefrielsen för diesel i jord-, skogs- och vattenbruk från den 1 juli 2019. En utredning i juli 2021 motverkar löftet genom att föreslå att återbetalningen av dieselskatt fasas ut till 2030. Regeringen föreslog i juni 2022 en utökad nedsättning av koldioxid- och energiskatten på sådan diesel, retroaktivt från den 1 januari 2022, och riksdagen beslutade om det samma månad. Sänkningarna 2022 är tillfälliga och täcker bara en del av löftet.",
+    "reasoning": "Regeringen föreslog i april 2019, och riksdagen beslutade i juni 2019, att skattelättnaden på diesel i jord-, skogs- och vattenbruk skulle öka. Lagen som genomför löftet trädde i kraft den 1 juli 2019. Riksdagen beslutade i juni 2022 om ytterligare sänkt dieselskatt, retroaktivt från januari 2022. En utredning i juli 2021 motverkar löftet genom att föreslå att skatteåterbetalningen avvecklas till 2030.",
     "date": "2026-12-24",
     "history": [
       {
@@ -37,12 +37,47 @@
   },
   "evidence": [
     {
+      "kind": "prop",
+      "dok_id": "H60394",
+      "designation": "Prop. 2018/19:94",
+      "title": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
+      "date": "2019-04-09",
+      "url": "https://data.riksdagen.se/dokument/H60394.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H601SkU22",
       "designation": "Bet. 2018/19:SkU22",
       "title": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
       "date": "2019-06-04",
       "url": "https://data.riksdagen.se/dokument/H601SkU22.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "no",
+        "C": "yes",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "yes"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
+        "votering_id": "7b8f945f-3943-46ac-ab49-2dbec1e28c1d"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-447",
+      "designation": "SFS 2019:447",
+      "title": "Lag (2019:447) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019447.html",
       "relevance": "full",
       "note": null
     },

@@ -23,12 +23,59 @@
     "sjukpenning"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen la fram budgetpropositioner i september 2019 och september 2020, och ändringar i inkomstskattelagen trädde i kraft 1 januari 2020 och 1 januari 2021. Riksdagen konstaterade i april 2021 att det höjda grundavdraget från 2021 till stor del har slutit skatteklyftan mellan arbetsinkomst och pension. Det motsvarar en del av löftet, den som rör pensionärer.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H7031",
+      "designation": "Prop. 2019/20:1",
+      "title": "Budgetpropositionen för 2020",
+      "date": "2019-09-18",
+      "url": "https://data.riksdagen.se/dokument/H7031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1164",
+      "designation": "SFS 2019:1164",
+      "title": "Lag (2019:1164) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191164.html",
+      "relevance": "partial",
+      "note": "Lagen minskade skillnaden bara för pensionärer, inte för sjuka och arbetslösa."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "partial",
+      "note": "Skillnaden i skatt togs bort för pensionärer, men sjuka och arbetslösa betalar fortfarande högre skatt än de som arbetar."
+    },
     {
       "kind": "bet",
       "dok_id": "H801SkU18",

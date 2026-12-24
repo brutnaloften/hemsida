@@ -17,9 +17,9 @@
   "committee": "SkU",
   "keywords": ["pensionärsskatt", "skatt på pension", "förhöjt grundavdrag"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i september 2019 fram budgetpropositionen för 2020. En ändring i inkomstskattelagen trädde i kraft den 1 januari 2020 och täcker en del av löftet om att avskaffa skillnaden i beskattning mellan lön och pension.",
+    "reasoning": "Regeringen lade i september 2019 fram budgetförslaget för 2020, och en första ändring i inkomstskattelagen trädde i kraft 2020-01-01. Därefter lade regeringen i september 2020 fram budgetförslaget för 2021. Lagen som genomför löftet trädde i kraft den 1 januari 2021 och är en ändring i inkomstskattelagen som täcker hela löftet.",
     "date": "2026-12-24",
     "history": [
       {
@@ -57,6 +57,26 @@
       "url": "https://svenskforfattningssamling.se/doc/20191164.html",
       "relevance": "partial",
       "note": "Lagen minskade skillnaden från 2020. Enligt skatteutskottet togs den bort först med höjningen 2021 (SFS 2020:1068)."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "full",
+      "note": null
     }
   ]
 }

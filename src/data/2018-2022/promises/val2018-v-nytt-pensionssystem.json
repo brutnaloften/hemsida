@@ -17,39 +17,12 @@
   "committee": "SfU",
   "keywords": ["pensionssystemet", "pensionsöverenskommelsen", "allmän pension", "pensionsreform"],
   "verdict": {
-    "value": "partially_fulfilled",
-    "assessedBy": "ai",
-    "reasoning": "Regeringen lade i september 2020 fram budgetpropositionen för 2021. En ändring i socialförsäkringsbalken, som trädde i kraft den 1 februari 2021, inför ett inkomstpensionstillägg inom det nuvarande pensionssystemet från september 2021. Systemet ersätts inte, så det täcker bara en liten del av löftet. Ett riksdagsbeslut i maj 2022 om höjda åldersgränser motverkar löftet, eftersom det bygger vidare på det nuvarande systemet.",
-    "date": "2026-12-24",
-    "history": [
-      {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-12-23"
-      }
-    ]
+    "value": "unassessed",
+    "reasoning": "",
+    "date": "2026-12-23",
+    "history": []
   },
   "evidence": [
-    {
-      "kind": "prop",
-      "dok_id": "H8031",
-      "designation": "Prop. 2020/21:1",
-      "title": "Budgetpropositionen för 2021",
-      "date": "2020-09-21",
-      "url": "https://data.riksdagen.se/dokument/H8031.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "sfs",
-      "dok_id": "sfs-2020-1239",
-      "designation": "SFS 2020:1239",
-      "title": "Lag (2020:1239) om ändring i socialförsäkringsbalken",
-      "date": "2021-02-01",
-      "url": "https://svenskforfattningssamling.se/doc/20201239.html",
-      "relevance": "partial",
-      "note": "Lagen river inte upp pensionssystemet och ersätter det inte med ett nytt system. Den ger bara ett tillägg i det befintliga systemet och tar inte upp orättvisor mot utrikesfödda eller kvinnor i systemets grundstruktur."
-    },
     {
       "kind": "bet",
       "dok_id": "H901SfU25",

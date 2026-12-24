@@ -390,5 +390,117 @@
     "stage": "definitive",
     "reason": "The Riksdag adopted Prop. 2021/22:134, including the rules meant to counter kompetensutvisningar for minor errors (as for the M promise on this document).",
     "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-c-lika-skatt-pa-pension-och-lon",
+    "dok_id": "H7031",
+    "label": "partial",
+    "stage": "preparatory",
+    "reason": "The budget bill for 2020 (Prop. 2019/20:1) is the proposition behind SFS 2019:1164 (raised förhöjt grundavdrag for people 65+). Linked so the law reaches the promise; the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-c-lika-skatt-pa-pension-och-lon",
+    "dok_id": "H8031",
+    "label": "match",
+    "stage": "preparatory",
+    "reason": "The budget bill for 2021 (Prop. 2020/21:1) is the proposition behind SFS 2020:1068 (Förarbeten in the SFS register); its store text is an errata sheet, so the link judge never saw the measure. Linked so the law reaches the promise; the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-l-avskaffa-skatteskillnaden-mellan-lon-och-pension",
+    "dok_id": "H6031",
+    "label": "partial",
+    "stage": "preparatory",
+    "reason": "The budget bill for 2019 (Prop. 2018/19:1) is the proposition behind SFS 2018:2086 (raised förhöjt grundavdrag for people 65+ from 2019). Linked so the law reaches the promise; the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-l-avskaffa-skatteskillnaden-mellan-lon-och-pension",
+    "dok_id": "H7031",
+    "label": "partial",
+    "stage": "preparatory",
+    "reason": "The budget bill for 2020 (Prop. 2019/20:1) is the proposition behind SFS 2019:1164 (raised förhöjt grundavdrag for people 65+). Linked so the law reaches the promise; the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-l-avskaffa-skatteskillnaden-mellan-lon-och-pension",
+    "dok_id": "H8031",
+    "label": "match",
+    "stage": "preparatory",
+    "reason": "The budget bill for 2021 (Prop. 2020/21:1) is the proposition behind SFS 2020:1068 (Förarbeten in the SFS register); its store text is an errata sheet, so the link judge never saw the measure. Linked so the law reaches the promise; the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-m-sank-skatten-for-pensionarer",
+    "dok_id": "H6031",
+    "label": "partial",
+    "stage": "preparatory",
+    "reason": "The budget bill for 2019 (Prop. 2018/19:1) is the proposition behind SFS 2018:2086 (raised förhöjt grundavdrag for people 65+ from 2019). Linked so the law reaches the promise; the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-m-sank-skatten-for-pensionarer",
+    "dok_id": "H7031",
+    "label": "partial",
+    "stage": "preparatory",
+    "reason": "The budget bill for 2020 (Prop. 2019/20:1) is the proposition behind SFS 2019:1164 (raised förhöjt grundavdrag for people 65+). Linked so the law reaches the promise; the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-m-sank-skatten-for-pensionarer",
+    "dok_id": "H8031",
+    "label": "match",
+    "stage": "preparatory",
+    "reason": "The budget bill for 2021 (Prop. 2020/21:1) is the proposition behind SFS 2020:1068 (Förarbeten in the SFS register); its store text is an errata sheet, so the link judge never saw the measure. Linked so the law reaches the promise; the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-v-lika-skatt-vid-lika-inkomst",
+    "dok_id": "H7031",
+    "label": "partial",
+    "stage": "preparatory",
+    "reason": "The budget bill for 2020 (Prop. 2019/20:1) is the proposition behind SFS 2019:1164 (raised förhöjt grundavdrag for people 65+). Linked so the law reaches the promise; the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-v-lika-skatt-vid-lika-inkomst",
+    "dok_id": "H8031",
+    "label": "partial",
+    "stage": "preparatory",
+    "reason": "The budget bill for 2021 (Prop. 2020/21:1) is the proposition behind SFS 2020:1068 (Förarbeten in the SFS register); its store text is an errata sheet, so the link judge never saw the measure. Linked so the law reaches the promise; the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-s-samma-skatt-lon-och-pension-2020",
+    "dok_id": "H8031",
+    "label": "match",
+    "stage": "preparatory",
+    "reason": "The budget bill for 2021 (Prop. 2020/21:1) is the proposition behind SFS 2020:1068 (Förarbeten in the SFS register); its store text is an errata sheet, so the link judge never saw the measure. Linked so the law reaches the promise; the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-mp-avveckla-pensionarsskatten",
+    "dok_id": "H8031",
+    "label": "match",
+    "stage": "preparatory",
+    "reason": "The budget bill for 2021 (Prop. 2020/21:1) is the proposition behind SFS 2020:1068 (Förarbeten in the SFS register); its store text is an errata sheet, so the link judge never saw the measure. Linked so the law reaches the promise; the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-m-sank-dieselskatten-i-jord-och-skogsbruket",
+    "dok_id": "H60394",
+    "label": "match",
+    "stage": "preparatory",
+    "reason": "Prop. 2018/19:94 proposes SFS 2019:447: from 1 July 2019 the koldioxidskatt relief on diesel in farm, forestry and aquaculture machines rises permanently from 1 430 to 1 930 kr per m3. Never linked (keyword miss); the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-sd-sankt-dieselskatt-jord-och-skogsbruk",
+    "dok_id": "H60394",
+    "label": "partial",
+    "stage": "preparatory",
+    "reason": "Prop. 2018/19:94 proposes SFS 2019:447: from 1 July 2019 the koldioxidskatt relief on diesel in farm, forestry and aquaculture machines rises permanently from 1 430 to 1 930 kr per m3. Never linked (keyword miss); the law label is in tools/sfs-overrides.json.",
+    "date": "2026-12-24"
   }
 ]

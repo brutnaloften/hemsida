@@ -17,9 +17,9 @@
   "committee": "SkU",
   "keywords": ["pensionärsskatt", "skatt på pension", "grundavdrag", "pensionärer"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i november 2018 fram budgetpropositionen för 2019, och från den 1 januari 2019 sänktes skatten för den som fyllt 65 år genom ett höjt grundavdrag. Fler sådana sänkningar följde med budgetarna för 2020 och 2021, från den 1 januari 2020 respektive den 1 januari 2021. Skillnaden i skatt mellan pension och lön finns ändå kvar, så lagarna täcker bara en del av löftet.",
+    "reasoning": "I december 2018 antog riksdagen budgeten från M och KD, som sänkte skatten för pensionärer från 2019 mer än regeringen hade föreslagit. Regeringen föreslog sedan ytterligare sänkningar i budgetpropositionerna för 2020 och 2021. Den sista ändringen i inkomstskattelagen trädde i kraft den 1 januari 2021, och enligt skatteutskottet är skillnaden i skatt mellan pension och lön därmed borttagen.",
     "date": "2026-12-24",
     "history": [
       {
@@ -77,7 +77,7 @@
       "title": "Budgetpropositionen för 2021",
       "date": "2020-09-21",
       "url": "https://data.riksdagen.se/dokument/H8031.html",
-      "relevance": "partial",
+      "relevance": "full",
       "note": null
     },
     {
@@ -87,8 +87,8 @@
       "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
       "date": "2021-01-01",
       "url": "https://svenskforfattningssamling.se/doc/20201068.html",
-      "relevance": "partial",
-      "note": "Pensionärsskatten slopas inte helt. Texten visar ingen full utjämning av skatten på pension och lön. Resten av lagen gäller andra frågor, som rut-avdrag och grön teknik."
+      "relevance": "full",
+      "note": null
     }
   ]
 }

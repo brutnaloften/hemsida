@@ -1516,14 +1516,14 @@
     "missing_sv": "Skattesatserna sänks inte och värnskatten finns kvar. Lagen höjer bara skiktgränsen för statlig inkomstskatt, så lägre marginalskatt gäller bara inkomster mellan den gamla och den nya gränsen."
   },
   "val2018-kd-hojt-bostadstillagg-pensionarer::sfs-2021-1244": {
-    "label": "weaker",
-    "reason": "Read in Bet. 2021/22:SfU2: the konsumtionsstöd is raised by 200 kr (340 to 540) for unmarried and 100 kr (170 to 270) for married; the judge read the new totals 540/270 as the increase. The law also raises the rent cap to 7 500 kr, which adds at most a few hundred kronor and only for rents above 7 000 kr. Clearly below +500/+300.",
-    "missing_sv": "Konsumtionsstödet höjs med 200 kronor för ogifta och 100 kronor för gifta, inte med 500 respektive 300 kronor. Det högre bostadskostnadstaket ger mer bara till dem med hyra över 7 000 kronor."
+    "label": "partial",
+    "reason": "Read in Bet. 2021/22:SfU2: konsumtionsstödet rises from 340 to 540 kr a month for ogifta and from 170 to 270 kr for gifta from 2022. One of three steps; together with SFS 2022:934 and 2022:1031 it reaches +500 for ogifta and +250 for gifta.",
+    "missing_sv": "Lagen höjer konsumtionsstödet med 200 kronor för ogifta och 100 kronor för gifta. Fler höjningar följde 2022."
   },
   "val2018-kd-hojt-bostadstillagg-pensionarer::sfs-2022-1031": {
-    "label": "weaker",
-    "reason": "Read in Prop. 2021/22:269, avsnitt 5.2: the konsumtionsstöd is raised by 100 kr to 840 kr (unmarried) and by 50 kr to 420 kr (married), plus a higher fribelopp. The judge took the totals 840/420 for the raise. +100/+50 is far below the promised +500/+300.",
-    "missing_sv": "Lagen höjer konsumtionsstödet med 100 kronor för ogifta och 50 kronor för gifta, plus ett högre fribelopp. Det är långt från de utlovade 500 respektive 300 kronorna i månaden."
+    "label": "partial",
+    "reason": "Read in the law: konsumtionsstödet rises to 840 kr for ogifta and 420 kr for gifta (102 kap. 22 § SFB). With SFS 2021:1244 and 2022:934 that is +500 kr for ogifta, as promised, and +250 kr for gifta against the promised +300, so partial. Replaces the review slice label weaker.",
+    "missing_sv": "Sammanlagt höjdes konsumtionsstödet med 500 kronor för ogifta, som utlovat, men med 250 kronor för gifta i stället för 300."
   },
   "val2018-kd-hojt-hyrestak-bostadstillagg::sfs-2022-1031": {
     "label": "none",
@@ -1643,8 +1643,8 @@
     "reason": "Read in SFS 2018:1937: it makes public bodies' websites and apps accessible to their users, implementing the web accessibility directive. It places no duty on employers and has nothing to do with adapting working life so that everyone can work. Wrong subject."
   },
   "val2018-v-nytt-pensionssystem::sfs-2020-1239": {
-    "label": "weaker",
-    "reason": "Read in the law: the new 74 a kap. adds an inkomstpensionstillägg on top of the existing income pension (override precedent: a supplement outside the system). It moves towards less disadvantage for low earners but keeps the system, so it is clearly weaker than tearing it up and replacing it."
+    "label": "none",
+    "reason": "SFS 2020:1239 adds an inkomstpensionstillägg inside the existing pension system. The promise is to tear up and replace the system, so a top-up within it is a different measure, not partial delivery. Replaces the review slice label weaker."
   },
   "val2018-v-offentligt-pensionssparande-utan-klimatfarliga-placeringar::sfs-2022-1547": {
     "label": "none",
@@ -1989,5 +1989,88 @@
   "val2018-sd-hojt-tak-bostadstillagg-sjukersattning::sfs-2021-1244": {
     "label": "full",
     "reason": "Read in the law text: 102 kap. 22 § SFB raises the housing-cost ceiling for bostadstillägg to people under 65 (sjuk- and aktivitetsersättning) to 7 500 kr / 3 750 kr a month. Confirms the judge's medium full."
+  },
+  "val2018-sd-slopa-pensionarsskatten::sfs-2020-1068": {
+    "label": "full",
+    "reason": "Read in the law: 63 kap. 3 a § ITL (förhöjt grundavdrag for people 65+) is raised again from 2021, and Bet. 2020/21:SkU18 says the difference in tax between wages and pension 'i princip har tagits bort' and 'den s.k. skatteklyftan nu har slutits'. Same label as the verified overrides on januari-ta-bort-hogre-skatt-for-pensionarer and val2018-kd-slopa-pensionarsskatten."
+  },
+  "val2018-mp-avveckla-pensionarsskatten::sfs-2020-1068": {
+    "label": "full",
+    "reason": "Read in the law: 63 kap. 3 a § ITL (förhöjt grundavdrag for people 65+) is raised again from 2021, and Bet. 2020/21:SkU18 says the difference in tax between wages and pension 'i princip har tagits bort' and 'den s.k. skatteklyftan nu har slutits'. Same label as the verified overrides on januari-ta-bort-hogre-skatt-for-pensionarer and val2018-kd-slopa-pensionarsskatten."
+  },
+  "val2018-c-lika-skatt-pa-pension-och-lon::sfs-2020-1068": {
+    "label": "full",
+    "reason": "Read in the law: 63 kap. 3 a § ITL (förhöjt grundavdrag for people 65+) is raised again from 2021, and Bet. 2020/21:SkU18 says the difference in tax between wages and pension 'i princip har tagits bort' and 'den s.k. skatteklyftan nu har slutits'. Same label as the verified overrides on januari-ta-bort-hogre-skatt-for-pensionarer and val2018-kd-slopa-pensionarsskatten."
+  },
+  "val2018-c-lika-skatt-pa-pension-och-lon::sfs-2019-1164": {
+    "label": "partial",
+    "reason": "Read in the law: a further raise of the förhöjt grundavdrag for people 65+ (63 kap. 3 a § ITL), one of the steps that narrowed the tax gap between pension and wages; the gap was closed only by SFS 2020:1068 from 2021 (Bet. 2020/21:SkU18). Same label as on the KD and SD promises.",
+    "missing_sv": "Lagen minskade skillnaden i skatt mellan pension och lön från 2020, men den togs bort helt först från 2021."
+  },
+  "val2018-l-avskaffa-skatteskillnaden-mellan-lon-och-pension::sfs-2020-1068": {
+    "label": "full",
+    "reason": "Read in the law: 63 kap. 3 a § ITL (förhöjt grundavdrag for people 65+) is raised again from 2021, and Bet. 2020/21:SkU18 says the difference in tax between wages and pension 'i princip har tagits bort' and 'den s.k. skatteklyftan nu har slutits'. Same label as the verified overrides on januari-ta-bort-hogre-skatt-for-pensionarer and val2018-kd-slopa-pensionarsskatten."
+  },
+  "val2018-l-avskaffa-skatteskillnaden-mellan-lon-och-pension::sfs-2019-1164": {
+    "label": "partial",
+    "reason": "Read in the law: a further raise of the förhöjt grundavdrag for people 65+ (63 kap. 3 a § ITL), one of the steps that narrowed the tax gap between pension and wages; the gap was closed only by SFS 2020:1068 from 2021 (Bet. 2020/21:SkU18). Same label as on the KD and SD promises.",
+    "missing_sv": "Lagen minskade skillnaden i skatt mellan pension och lön från 2020, men den togs bort helt först från 2021."
+  },
+  "val2018-l-avskaffa-skatteskillnaden-mellan-lon-och-pension::sfs-2018-2086": {
+    "label": "partial",
+    "reason": "Read in the law: a further raise of the förhöjt grundavdrag for people 65+ (63 kap. 3 a § ITL), one of the steps that narrowed the tax gap between pension and wages; the gap was closed only by SFS 2020:1068 from 2021 (Bet. 2020/21:SkU18). Same label as on the KD and SD promises.",
+    "missing_sv": "Lagen minskade skillnaden i skatt mellan pension och lön från 2019, men den togs bort helt först från 2021."
+  },
+  "val2018-m-sank-skatten-for-pensionarer::sfs-2020-1068": {
+    "label": "full",
+    "reason": "Read in the law: 63 kap. 3 a § ITL (förhöjt grundavdrag for people 65+) is raised again from 2021, and Bet. 2020/21:SkU18 says the difference in tax between wages and pension 'i princip har tagits bort' and 'den s.k. skatteklyftan nu har slutits'. Same label as the verified overrides on januari-ta-bort-hogre-skatt-for-pensionarer and val2018-kd-slopa-pensionarsskatten. The promise is lower tax for all pensioners and equal taxation of pension and wages; the förhöjt grundavdrag applies to everyone aged 65+."
+  },
+  "val2018-m-sank-skatten-for-pensionarer::sfs-2019-1164": {
+    "label": "partial",
+    "reason": "Read in the law: a further raise of the förhöjt grundavdrag for people 65+ (63 kap. 3 a § ITL), one of the steps that narrowed the tax gap between pension and wages; the gap was closed only by SFS 2020:1068 from 2021 (Bet. 2020/21:SkU18). Same label as on the KD and SD promises.",
+    "missing_sv": "Lagen sänkte skatten för pensionärer från 2020, men skillnaden mot lön togs bort helt först från 2021."
+  },
+  "val2018-m-sank-skatten-for-pensionarer::sfs-2018-2086": {
+    "label": "partial",
+    "reason": "Read in the law: a further raise of the förhöjt grundavdrag for people 65+ (63 kap. 3 a § ITL), one of the steps that narrowed the tax gap between pension and wages; the gap was closed only by SFS 2020:1068 from 2021 (Bet. 2020/21:SkU18). Same label as on the KD and SD promises.",
+    "missing_sv": "Lagen sänkte skatten för pensionärer från 2019, men skillnaden mot lön togs bort helt först från 2021."
+  },
+  "val2018-s-samma-skatt-lon-och-pension-2020::sfs-2020-1068": {
+    "label": "full",
+    "reason": "Read in the law: 63 kap. 3 a § ITL (förhöjt grundavdrag for people 65+) is raised again from 2021, and Bet. 2020/21:SkU18 says the difference in tax between wages and pension 'i princip har tagits bort' and 'den s.k. skatteklyftan nu har slutits'. Same label as the verified overrides on januari-ta-bort-hogre-skatt-for-pensionarer and val2018-kd-slopa-pensionarsskatten. Delivered one year after the 2020 the promise names, as in the januari precedent."
+  },
+  "val2018-v-lika-skatt-vid-lika-inkomst::sfs-2020-1068": {
+    "label": "partial",
+    "reason": "Read in the law: 63 kap. 3 a § ITL is raised again from 2021, closing the tax gap between pension and wages (Bet. 2020/21:SkU18). The promise also covers sick and unemployed people, whose benefits keep paying more tax than wages, so partial.",
+    "missing_sv": "Skillnaden i skatt togs bort för pensionärer, men sjuka och arbetslösa betalar fortfarande högre skatt än de som arbetar."
+  },
+  "val2018-v-lika-skatt-vid-lika-inkomst::sfs-2019-1164": {
+    "label": "partial",
+    "reason": "Read in the law: a further raise of the förhöjt grundavdrag for people 65+ (63 kap. 3 a § ITL), one of the steps that narrowed the tax gap between pension and wages; the gap was closed only by SFS 2020:1068 from 2021 (Bet. 2020/21:SkU18). Same label as on the KD and SD promises. Pensioners only; the promise also covers sick and unemployed people.",
+    "missing_sv": "Lagen minskade skillnaden bara för pensionärer, inte för sjuka och arbetslösa."
+  },
+  "val2018-l-farre-ska-betala-statlig-skatt::sfs-2018-2086": {
+    "label": "partial",
+    "reason": "Read in Bet. 2018/19:FiU1: the adopted M-KD proposal raises the nedre skiktgräns to 490 700 kr for 2019 'inklusive den årliga uppräkningen', a raise above the yearly indexation, so fewer pay state income tax. The promise asks for 'betydligt färre'; one raise of the threshold is partial. Corrects the judge note, which called it only the yearly uppräkning.",
+    "missing_sv": "Skiktgränsen höjdes en gång, för 2019, utöver den årliga uppräkningen. Lagen visar inte hur många färre som betalar statlig skatt."
+  },
+  "val2018-m-avskaffa-overindexeringen-av-bensinskatten::sfs-2019-447": {
+    "label": "partial",
+    "reason": "Read in Prop. 2018/19:94: for 1 July-31 December 2019 the yearly indexation of the petrol and diesel tax uses only actual KPI changes, without the two-point GDP add-on, which lowers the energy tax on petrol from 1 July 2019. Temporary, so partial. Corrects the judge note, which had the direction backwards.",
+    "missing_sv": "Överindexeringen slopas bara för andra halvåret 2019 och inte permanent."
+  },
+  "val2018-kd-hojt-bostadstillagg-pensionarer::sfs-2022-934": {
+    "label": "partial",
+    "reason": "Read in Prop. 2021/22:180: konsumtionsstödet rises from 540 to 740 kr for ogifta and from 270 to 370 kr for gifta. The second of three steps.",
+    "missing_sv": "Lagen höjer konsumtionsstödet med 200 kronor för ogifta och 100 kronor för gifta."
+  },
+  "val2018-m-sank-dieselskatten-i-jord-och-skogsbruket::sfs-2019-447": {
+    "label": "full",
+    "reason": "Read in Prop. 2018/19:94: from 1 July 2019 the befrielse från koldioxidskatt for diesel in arbetsmaskiner and vessels in yrkesmässig jordbruks-, skogsbruks- och vattenbruksverksamhet rises permanently from 1 430 to 1 930 kr per m3 (2 430 kr for the rest of 2019). A permanent cut in the tax on such diesel, which is what the promise asks."
+  },
+  "val2018-sd-sankt-dieselskatt-jord-och-skogsbruk::sfs-2019-447": {
+    "label": "partial",
+    "reason": "Read in Prop. 2018/19:94: the koldioxidskatt relief on farm and forestry diesel rises permanently from 1 430 to 1 930 kr per m3 from 1 July 2019. A real but moderate cut, about 50 öre a litre; the promise asks for a sharp ('kraftigt') cut, so partial.",
+    "missing_sv": "Sänkningen är ungefär 50 öre per liter, inte någon kraftig sänkning av dieselskatten."
   }
 }
