@@ -482,16 +482,22 @@ export interface CoverageJudge {
   judge(prompt: string, instructions: string): Promise<JudgeResult>;
 }
 
+/** `maxTurns` marks an Agent SDK `error_max_turns`: that one request ran out of turns, nothing else is wrong. */
 export class JudgeError extends Error {
   status: number | null | undefined;
-  constructor(message: string, status?: number | null) {
+  maxTurns: boolean;
+  constructor(message: string, status?: number | null, maxTurns = false) {
     super(message);
     this.name = 'JudgeError';
     this.status = status;
+    this.maxTurns = maxTurns;
   }
 }
+/** Rate limits, overload, server errors and running out of turns: skip the request, a re-run retries it. */
 export function isTransientJudgeError(err: unknown): boolean {
-  const s = err instanceof JudgeError ? err.status : undefined;
+  if (!(err instanceof JudgeError)) return false;
+  if (err.maxTurns) return true;
+  const s = err.status;
   return typeof s === 'number' && (s === 429 || s === 529 || s >= 500);
 }
 
@@ -522,6 +528,7 @@ export function parseClaudeCoverage(message: ClaudeMessage): JudgeResult {
     throw new JudgeError(
       `claude: ${message.subtype} (status ${message.api_error_status ?? '-'}): ${detail}`,
       message.api_error_status,
+      message.subtype === 'error_max_turns',
     );
   }
   const parsed = coverageSchema.safeParse(message.structured_output);
@@ -704,7 +711,7 @@ export interface SfsRequest {
   estimated_cost_usd: number;
 }
 export interface RunSummary {
-  /** `incomplete`: finished, but some requests were skipped on transient errors. */
+  /** `incomplete`: finished, but some requests were skipped on transient errors or error_max_turns. */
   status: 'complete' | 'incomplete' | 'budget_exceeded' | 'failed';
   error?: string;
   total: number;
@@ -792,7 +799,7 @@ export async function runRequests(
   await Promise.all(Array.from({ length: n }, () => worker()));
   if (s.skipped > 0 && s.status === 'complete') {
     s.status = 'incomplete';
-    s.error = `${s.skipped} request(s) skipped on transient API errors; re-run to retry them`;
+    s.error = `${s.skipped} request(s) skipped on transient errors (429/529/5xx/error_max_turns); re-run to retry them`;
   }
   return s;
 }

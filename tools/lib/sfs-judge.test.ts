@@ -459,6 +459,32 @@ describe('runRequests', () => {
     });
     expect(f.status).toBe('failed');
   });
+  it('skips an error_max_turns request and judges the rest', async () => {
+    const fake = createFakeCoverageJudge();
+    const cache = createMemoryCoverageCache();
+    const s = await runRequests([mk('a', 0.01), mk('b', 0.01)], {
+      judge: {
+        kind: 'x',
+        judge: async (prompt, instructions) => {
+          if (!prompt.endsWith(' a')) return fake.judge(prompt, instructions);
+          return parseClaudeCoverage({
+            subtype: 'error_max_turns',
+            is_error: true,
+            errors: ['Reached maximum number of turns (3)'],
+            modelUsage: {},
+            usage: { input_tokens: 0 },
+          });
+        },
+      },
+      instructions: 'i',
+      cache,
+      maxCostUsd: 1,
+      concurrency: 1,
+    });
+    expect(s).toMatchObject({ status: 'incomplete', sent: 1, skipped: 1 });
+    expect(s.error).toMatch(/error_max_turns/);
+    expect(cache.has(mk('a', 0.01).key)).toBe(false);
+  });
   it('estimates a positive cost', () => {
     expect(estimateCostUsd('x'.repeat(3000), 'y'.repeat(3000))).toBeGreaterThan(0);
   });
