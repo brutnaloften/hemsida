@@ -25,7 +25,7 @@
  * --ids-file <file> restricts the run to the promise ids in that JSON array (e.g. apply-links
  * --touched-out's output).
  * --skipped-out <file> (hemsida-hmf2) writes the JSON array of promise ids, from among the ones
- * `--ids-file`/`--id-prefix`/`--only` selected for THIS run, that still do NOT have a usable (cached,
+ * `--ids-file`/`--id-prefix`/`--only`/`--pin` selected for THIS run, that still do NOT have a usable (cached,
  * validator-passing) reasoning text once the run ends — i.e. ids still on apply-links' mechanical
  * placeholder, whether because this run gave up on them (4 rejected attempts) or never got to them
  * (budget_exceeded) or they were never attempted at all this run. A caller tracks this explicitly
@@ -41,6 +41,9 @@
  * without a hash get one from the first non-dry run in which their key still matches.
  * --dry-run writes neither the pins file, the reasoning cache nor a promise file; with --pin it only
  * validates the text (and reports the counts as if it had been pinned).
+ * --pin limits the whole run to the pinned promise: no other promise's text, pin or cache entry is
+ * written (hemsida-cmjf), and --summary-out and --skipped-out count only that promise. It is therefore
+ * rejected together with --repin-stale or an --only that names another promise.
  * A run only ever adds or updates pins: the whole file is read and written back, so pins of other
  * promises and terms are kept.
  * By default runs through the local Claude Code login (Agent SDK), refuses an API key like the other
@@ -133,6 +136,16 @@ const maxCostUsd = values['max-cost'] !== undefined ? Number(values['max-cost'])
 if (maxCostUsd !== undefined && (!Number.isFinite(maxCostUsd) || maxCostUsd <= 0))
   throw new Error('--max-cost must be positive');
 
+// --pin is a one-promise operation; without this a pin run went on to write model texts for every
+// other selected promise (hemsida-cmjf).
+if (values.pin && values.only && values.only !== values.pin)
+  throw new Error(`--pin ${values.pin} and --only ${values.only} name different promises`);
+if (values.pin && values['repin-stale'])
+  throw new Error(
+    '--repin-stale covers every selected promise, so it cannot be combined with --pin',
+  );
+const only = values.pin ?? values.only;
+
 // --summary-out carries this invocation's own { status, cost_usd, sent, cached, skipped } so a shared
 // CI run-budget ledger can read real spend regardless of how the run ended. The try/finally starts
 // here, right after argument validation, so EVERY failure past this point (a missing/malformed --run
@@ -201,7 +214,7 @@ async function run(): Promise<void> {
   const jobs: Job[] = [];
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     if (!file.replace(/\.json$/, '').startsWith(values['id-prefix']!)) continue;
-    if (values.only && file !== `${values.only}.json`) continue;
+    if (only && file !== `${only}.json`) continue;
     if (idsFile && !idsFile.has(file.replace(/\.json$/, ''))) continue;
     const rawPromise = loadJson(resolve(dir, file)) as { verdict: unknown };
     const p = promiseSchema.parse(rawPromise);
