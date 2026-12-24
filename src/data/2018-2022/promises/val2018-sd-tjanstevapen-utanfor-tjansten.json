@@ -17,10 +17,38 @@
   "committee": "JuU",
   "keywords": ["tjänstevapen", "polisens befogenheter", "polislagen", "vapen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i september 2021 fram ett förslag om att polisen ska få söka efter vapen och andra farliga föremål i gemensamma utrymmen i flerbostadshus. Riksdagen biföll förslaget i oktober 2021 och gav regeringen ett tillkännagivande om att utreda samma befogenhet i privata lägenhetsförråd. Dokumenten gäller delen om ökade befogenheter för polisen.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H803216",
+      "designation": "Prop. 2020/21:216",
+      "title": "Nya regler om husrannsakan för att söka efter vapen och andra farliga föremål",
+      "date": "2021-09-07",
+      "url": "https://data.riksdagen.se/dokument/H803216.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU2",
+      "designation": "Bet. 2021/22:JuU2",
+      "title": "Nya regler om husrannsakan för att söka efter vapen och andra farliga föremål",
+      "date": "2021-10-21",
+      "url": "https://data.riksdagen.se/dokument/H901JuU2.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

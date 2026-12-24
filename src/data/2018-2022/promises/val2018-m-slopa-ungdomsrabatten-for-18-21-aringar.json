@@ -17,10 +17,68 @@
   "committee": "JuU",
   "keywords": ["ungdomsrabatt", "unga lagöverträdare", "straffmätning", "18-21 år"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i december 2018 att straffrabatten bara ska gälla under 18 år. Regeringen lade i september 2021 fram en proposition om att ungdom inte ska beaktas vid allvarliga brott för 18–20-åringar, och riksdagen beslutade det i november 2021. Riksdagen uppmanade i maj 2022 regeringen att slopa rabatten för alla brott för 18–20-åringar.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H6B385",
+      "designation": "SOU 2018:85",
+      "title": "Slopad straffrabatt för unga myndiga",
+      "date": "2018-12-18",
+      "url": "https://data.riksdagen.se/dokument/H6B385.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU30",
+      "designation": "Bet. 2019/20:JuU30",
+      "title": "Unga lagöverträdare",
+      "date": "2020-02-20",
+      "url": "https://data.riksdagen.se/dokument/H701JuU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90317",
+      "designation": "Prop. 2021/22:17",
+      "title": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "date": "2021-09-23",
+      "url": "https://data.riksdagen.se/dokument/H90317.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU5",
+      "designation": "Bet. 2021/22:JuU5",
+      "title": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "date": "2021-11-12",
+      "url": "https://data.riksdagen.se/dokument/H901JuU5.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU27",
+      "designation": "Bet. 2021/22:JuU27",
+      "title": "Unga lagöverträdare",
+      "date": "2022-04-29",
+      "url": "https://data.riksdagen.se/dokument/H901JuU27.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

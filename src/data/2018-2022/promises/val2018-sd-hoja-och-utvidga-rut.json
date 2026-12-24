@@ -17,10 +17,48 @@
   "committee": "SkU",
   "keywords": ["RUT-avdrag", "skattereduktion", "hushållsnära tjänster"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i juni 2019 att höja RUT-avdragets tak från 25 000 till 50 000 kronor för personer under 65 år. En statlig utredning från januari 2020 föreslår fyra nya tjänster och ett tak på 75 000 kronor. En utredning från september 2020 gäller särskilda tjänster för personer över 65 år.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601SkU20",
+      "designation": "Bet. 2018/19:SkU20",
+      "title": "Höjt tak för RUT-avdrag",
+      "date": "2019-05-27",
+      "url": "https://data.riksdagen.se/dokument/H601SkU20.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B35",
+      "designation": "SOU 2020:5",
+      "title": "Fler ruttjänster och höjt tak för rutavdraget",
+      "date": "2020-01-31",
+      "url": "https://data.riksdagen.se/dokument/H8B35.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B352",
+      "designation": "SOU 2020:52",
+      "title": "Rutavdrag för äldre",
+      "date": "2020-09-16",
+      "url": "https://data.riksdagen.se/dokument/H8B352.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,48 @@
   "committee": "UbU",
   "keywords": ["ämnesbetyg", "kursbetyg", "gymnasieskola", "betyg"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Betygsutredningen föreslog i augusti 2020 att ämnesbetyg ska ersätta kursbetyg i gymnasieskolan, gymnasiesärskolan och komvux. Regeringen lade i oktober 2021 fram ett förslag med samma innehåll. Riksdagen biföll det i februari 2022. Enligt beslutet ska ämnesbetygen gälla utbildning som påbörjas efter den 30 juni 2025.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B343",
+      "designation": "SOU 2020:43",
+      "title": "Bygga, bedöma, betygssätta - betyg som bättre motsvarar elevernas kunskaper",
+      "date": "2020-08-20",
+      "url": "https://data.riksdagen.se/dokument/H8B343.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90336",
+      "designation": "Prop. 2021/22:36",
+      "title": "Ämnesbetyg - betygen ska bättre spegla elevers kunskaper",
+      "date": "2021-10-19",
+      "url": "https://data.riksdagen.se/dokument/H90336.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU7",
+      "designation": "Bet. 2021/22:UbU7",
+      "title": "Ämnesbetyg – betygen ska bättre spegla elevers kunskaper",
+      "date": "2022-02-04",
+      "url": "https://data.riksdagen.se/dokument/H901UbU7.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

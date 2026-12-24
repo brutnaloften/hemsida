@@ -17,10 +17,38 @@
   "committee": "AU",
   "keywords": ["utbildningsplikt", "nyanlända", "etableringsprogrammet", "grundskoleutbildning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2021 fram ett förslag om utbildningsplikt för nyanlända i etableringsprogrammet som har kort utbildning. Riksdagen beslutade i februari 2022 om en ändring i skollagen som gör att kommunerna ska erbjuda dessa personer en sammanhållen utbildning inom komvux. Det gäller bara en del av löftet: deltagare i etableringsprogrammet med kort utbildning.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H90351",
+      "designation": "Prop. 2021/22:51",
+      "title": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
+      "date": "2021-11-03",
+      "url": "https://data.riksdagen.se/dokument/H90351.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU9",
+      "designation": "Bet. 2021/22:UbU9",
+      "title": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
+      "date": "2022-01-26",
+      "url": "https://data.riksdagen.se/dokument/H901UbU9.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

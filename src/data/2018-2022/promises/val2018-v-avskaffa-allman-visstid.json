@@ -17,10 +17,58 @@
   "committee": "AU",
   "keywords": ["allmän visstidsanställning", "LAS", "visstidsanställningar", "anställningsskydd"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Två statliga utredningar, från februari 2019 och juni 2020, tog upp frågor kring visstidsanställningar. Det gällde bland annat att tid mellan korta anställningar ska räknas och att företrädesrätt till fast jobb ska komma tidigare. Regeringen föreslog i mars 2022 att särskild visstidsanställning ersätter allmän visstidsanställning, och riksdagen biföll reformen av anställningsskyddslagen i juni 2022. Dessa dokument gäller själva bytet av anställningsform.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B35",
+      "designation": "SOU 2019:5",
+      "title": "Tid för trygghet",
+      "date": "2019-02-01",
+      "url": "https://data.riksdagen.se/dokument/H7B35.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B330",
+      "designation": "SOU 2020:30",
+      "title": "En moderniserad arbetsrätt",
+      "date": "2020-06-02",
+      "url": "https://data.riksdagen.se/dokument/H8B330.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903176",
+      "designation": "Prop. 2021/22:176",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU12",
+      "designation": "Bet. 2021/22:AU12",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-06-07",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

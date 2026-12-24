@@ -17,10 +17,58 @@
   "committee": "AU",
   "keywords": ["mertid", "deltid", "sysselsättningsgrad", "företrädesrätt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram två propositioner: en om att arbetsgivare ska ge skriftligt svar när en anställd vill ha högre sysselsättningsgrad, och en om att anställning gäller heltid om inget annat avtalats, samt om turordning och omställningstid vid minskad sysselsättningsgrad. Riksdagen fattade beslut om dem i maj och juni 2022. Dokumenten täcker delar av löftet om en tjänst som motsvarar arbetstiden.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903151",
+      "designation": "Prop. 2021/22:151",
+      "title": "Genomförande av arbetsvillkorsdirektivet",
+      "date": "2022-03-16",
+      "url": "https://data.riksdagen.se/dokument/H903151.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903176",
+      "designation": "Prop. 2021/22:176",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU11",
+      "designation": "Bet. 2021/22:AU11",
+      "title": "Genomförande av arbetsvillkorsdirektivet",
+      "date": "2022-05-03",
+      "url": "https://data.riksdagen.se/dokument/H901AU11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU12",
+      "designation": "Bet. 2021/22:AU12",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-06-07",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

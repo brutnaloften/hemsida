@@ -23,10 +23,38 @@
     "ekonomisk brottslighet"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i juni 2020 om ett stärkt skydd vid utstationering av arbetstagare, med likabehandling och bättre kontroll, vilket gäller social dumpning. I juni 2022 lämnade en statlig delegation ett delbetänkande om arbetslivskriminalitet, med en definition och en första bild av omfattningen. Dokumenten gäller delar av löftet: utstationering och arbetslivskriminalitet, inklusive svartarbete.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701AU14",
+      "designation": "Bet. 2019/20:AU14",
+      "title": "Mer likabehandling och ett stärkt skydd vid utstationering",
+      "date": "2020-06-05",
+      "url": "https://data.riksdagen.se/dokument/H701AU14.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB336",
+      "designation": "SOU 2022:36",
+      "title": "Arbetslivskriminalitet",
+      "date": "2022-06-17",
+      "url": "https://data.riksdagen.se/dokument/HAB336.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,38 @@
   "committee": "SoU",
   "keywords": ["gårdsförsäljning", "alkohollagen", "Systembolaget", "detaljhandelsmonopol"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i november 2020 en utredare i uppdrag att analysera hur gårdsförsäljning av alkoholdrycker kan införas i hela landet och att föreslå lagstiftning. I december 2021 lade utredningen fram förslag om småskalig gårdsförsäljning, med gränser för mängd och producentstorlek samt krav på besök, och med lagtext. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B1118",
+      "designation": "Dir. 2020:118",
+      "title": "Gårdsförsäljning av alkoholhaltiga drycker",
+      "date": "2020-11-12",
+      "url": "https://data.riksdagen.se/dokument/H8B1118.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B395",
+      "designation": "SOU 2021:95",
+      "title": "En möjlighet till småskalig gårdsförsäljning av alkoholdrycker",
+      "date": "2021-12-10",
+      "url": "https://data.riksdagen.se/dokument/H9B395.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

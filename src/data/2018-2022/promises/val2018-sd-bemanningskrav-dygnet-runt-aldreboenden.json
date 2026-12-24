@@ -17,10 +17,38 @@
   "committee": "SoU",
   "keywords": ["bemanning", "äldreboenden", "särskilt boende", "äldreomsorg"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Coronakommissionen rekommenderade i december 2020 att riksdag och regering ser över vilken bemanning som räcker på äldreboenden och att sjuksköterskekompetens som regel finns på plats dygnet runt. I juni 2022 föreslog en utredning en äldreomsorgslag och att kommunerna ska säkra sjuksköterskebedömning dygnet runt. Dokumenten gäller bara sjuksköterskenärvaron, och de visar förslag, inget beslut.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B380",
+      "designation": "SOU 2020:80",
+      "title": "Äldreomsorgen under pandemin",
+      "date": "2020-12-15",
+      "url": "https://data.riksdagen.se/dokument/H8B380.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB341",
+      "designation": "SOU 2022:41",
+      "title": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer",
+      "date": "2022-06-28",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

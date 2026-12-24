@@ -17,10 +17,28 @@
   "committee": "SoU",
   "keywords": ["barnhälsovård", "ungdomsmottagning", "barn- och ungdomshälsovård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i maj 2021 sitt betänkande om en sammanhållen och nära vård för barn och unga. Den föreslår ett nationellt hälsoprogram för 0–20 år, starkare hälsofrämjande arbete och bättre samordning mellan barnhälsovård, elevhälsa och ungdomsmottagningar. Dokumentet gäller en del av löftet och visar förslag, inget beslut.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H9B334",
+      "designation": "SOU 2021:34",
+      "title": "Börja med barnen! Sammanhållen god och nära vård för barn och unga",
+      "date": "2021-05-04",
+      "url": "https://data.riksdagen.se/dokument/H9B334.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

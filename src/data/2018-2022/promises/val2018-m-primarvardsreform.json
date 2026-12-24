@@ -17,10 +17,48 @@
   "committee": "SoU",
   "keywords": ["primärvårdsreform", "nära vård", "vårdcentral", "primärvård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i maj 2020 fram ett förslag om en primärvårdsreform med ny definition av primärvård och ett grundläggande uppdrag i hälso- och sjukvårdslagen. Riksdagen fattade beslut om inriktningen i november 2020 och beslutade i april 2022 om en reform med listning, fast läkarkontakt och primärvården som bas i vården.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H703164",
+      "designation": "Prop. 2019/20:164",
+      "title": "Inriktningen för en nära och tillgänglig vård - en primärvårdsreform",
+      "date": "2020-05-28",
+      "url": "https://data.riksdagen.se/dokument/H703164.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU2",
+      "designation": "Bet. 2020/21:SoU2",
+      "title": "Inriktningen för en nära och tillgänglig vård - en primärvårdsreform",
+      "date": "2020-11-18",
+      "url": "https://data.riksdagen.se/dokument/H801SoU2.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU22",
+      "designation": "Bet. 2021/22:SoU22",
+      "title": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "date": "2022-04-01",
+      "url": "https://data.riksdagen.se/dokument/H901SoU22.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

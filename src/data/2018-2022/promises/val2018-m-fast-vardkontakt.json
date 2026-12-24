@@ -17,10 +17,38 @@
   "committee": "SoU",
   "keywords": ["fast vårdkontakt", "fast läkarkontakt", "kontinuitet", "primärvård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i oktober 2019 att patienter ska listas hos en vårdgivare och att regionerna ska kräva att patienten knyts till en namngiven läkare, helst även ett vårdteam. Riksdagen biföll i april 2022 en primärvårdsreform där patienter väljer vårdgivare genom listning, med målet att ge en fast läkarkontakt. Reformen gäller främst fast läkarkontakt.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B342",
+      "designation": "SOU 2019:42",
+      "title": "Digifysiskt vårdval - Tillgänglig primärvård baserad på behov och kontinuitet",
+      "date": "2019-10-01",
+      "url": "https://data.riksdagen.se/dokument/H7B342.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU22",
+      "designation": "Bet. 2021/22:SoU22",
+      "title": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "date": "2022-04-01",
+      "url": "https://data.riksdagen.se/dokument/H901SoU22.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

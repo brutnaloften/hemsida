@@ -17,10 +17,48 @@
   "committee": "AU",
   "keywords": ["visstidsanställningar", "objektiva skäl", "LAS", "anställningsskydd"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från februari 2019 behandlade otrygga visstidsanställningar och föreslog bland annat att tiden mellan upprepade korta anställningar ska räknas som anställningstid. Regeringen lade i mars 2022 fram ett förslag om att ersätta allmän visstid med särskild visstidsanställning, och riksdagen biföll en ändring av lagen om anställningsskydd i juni 2022. Dokumenten täcker den del av löftet som gäller att avskaffa allmän visstid.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B35",
+      "designation": "SOU 2019:5",
+      "title": "Tid för trygghet",
+      "date": "2019-02-01",
+      "url": "https://data.riksdagen.se/dokument/H7B35.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903176",
+      "designation": "Prop. 2021/22:176",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU12",
+      "designation": "Bet. 2021/22:AU12",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-06-07",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -22,5 +22,36 @@
     "date": "2026-12-23",
     "history": []
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601SfU4",
+      "designation": "Bet. 2018/19:SfU4",
+      "title": "Utgiftsområde 8 Migration",
+      "date": "2018-12-14",
+      "url": "https://data.riksdagen.se/dokument/H601SfU4.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU4",
+      "designation": "Bet. 2019/20:SfU4",
+      "title": "Utgiftsområde 8 Migration",
+      "date": "2019-12-12",
+      "url": "https://data.riksdagen.se/dokument/H701SfU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU4",
+      "designation": "Bet. 2021/22:SfU4",
+      "title": "Utgiftsområde 8 Migration",
+      "date": "2021-12-10",
+      "url": "https://data.riksdagen.se/dokument/H901SfU4.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

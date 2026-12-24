@@ -22,10 +22,28 @@
     "förvaltningskultur"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Tillitsdelegationen lämnade i juni 2020 ett betänkande om en gemensam grundutbildning för alla statsanställda. Det innehåller förslag om en obligatorisk introduktionsutbildning, med ett råd, ansvariga myndigheter och ett stegvis införande. Dokumentet visar förslag, inget beslut, och gäller själva introduktionsutbildningen.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B340",
+      "designation": "SOU 2020:40",
+      "title": "En gemensam utbildning inom statsförvaltningen",
+      "date": "2020-06-24",
+      "url": "https://data.riksdagen.se/dokument/H8B340.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

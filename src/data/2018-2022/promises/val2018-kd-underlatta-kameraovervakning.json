@@ -17,10 +17,98 @@
   "committee": "JuU",
   "keywords": ["kameraövervakning", "kamerabevakning", "tillstånd", "kamerabevakningslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i februari 2019 ett enklare förfarande för kamerabevakning i kollektivtrafiken. Riksdagen godkände i november 2019 en lagändring som tar bort tillståndskravet för polisen, Säpo, Kustbevakningen och Tullverket. I juni 2020 godkände riksdagen att kravet tas bort i kollektivtrafik, på flygplatser och apotek. I mars 2022 uppmanade riksdagen regeringen att underlätta bevakning på sjukhus och ge kommuner och regioner samma möjligheter som polisen.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B38",
+      "designation": "SOU 2019:8",
+      "title": "Kamerabevakning i kollektivtrafiken - ett enklare förfarande",
+      "date": "2019-02-27",
+      "url": "https://data.riksdagen.se/dokument/H7B38.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU12",
+      "designation": "Bet. 2018/19:JuU12",
+      "title": "Processrättsliga frågor",
+      "date": "2019-03-29",
+      "url": "https://data.riksdagen.se/dokument/H601JuU12.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H603147",
+      "designation": "Prop. 2018/19:147",
+      "title": "Kamerabevakning i brottsbekämpningen - ett enklare förfarande",
+      "date": "2019-06-25",
+      "url": "https://data.riksdagen.se/dokument/H603147.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU5",
+      "designation": "Bet. 2019/20:JuU5",
+      "title": "Kamerabevakning i brottsbekämpningen  -  ett enklare förfarande",
+      "date": "2019-11-07",
+      "url": "https://data.riksdagen.se/dokument/H701JuU5.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703109",
+      "designation": "Prop. 2019/20:109",
+      "title": "Kamerabevakning i kollektivtrafik och apotek - ett enklare förfarande",
+      "date": "2020-03-10",
+      "url": "https://data.riksdagen.se/dokument/H703109.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU27",
+      "designation": "Bet. 2019/20:JuU27",
+      "title": "Processrättsliga frågor",
+      "date": "2020-04-29",
+      "url": "https://data.riksdagen.se/dokument/H701JuU27.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU36",
+      "designation": "Bet. 2019/20:JuU36",
+      "title": "Kamerabevakning i kollektivtrafik och apotek - ett enklare förfarande",
+      "date": "2020-06-05",
+      "url": "https://data.riksdagen.se/dokument/H701JuU36.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU24",
+      "designation": "Bet. 2021/22:JuU24",
+      "title": "Processrättsliga frågor",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H901JuU24.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

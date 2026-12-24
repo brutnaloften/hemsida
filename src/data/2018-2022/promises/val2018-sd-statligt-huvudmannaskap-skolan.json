@@ -17,10 +17,28 @@
   "committee": "UbU",
   "keywords": ["förstatligande", "huvudmannaskap", "skola", "kommunalisering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen utfärdade i mars 2022 tilläggsdirektiv till utredningen om ett statligt huvudmannaskap för skolan. Utredningen ska ta fram underlag för att staten ska bli huvudman för skolan, och den får också presentera alternativ till en förstatligning. Dokumentet visar ett utredningsuppdrag, inget beslut om att staten ska bli huvudman.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HAB111",
+      "designation": "Dir. 2022:11",
+      "title": "Tilläggsdirektiv till Utredningen om ett statligt huvudmannaskap för skolan (U 2020:07)",
+      "date": "2022-03-10",
+      "url": "https://data.riksdagen.se/dokument/HAB111.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

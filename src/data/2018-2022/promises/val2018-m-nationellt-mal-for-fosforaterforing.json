@@ -17,10 +17,38 @@
   "committee": "MJU",
   "keywords": ["fosforåterföring", "slam", "miljömål", "kretslopp"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning om slamhantering föreslog i januari 2020 att reningsverk över en viss storlek ska återvinna minst 60 procent av fosforn i slammet. Miljömålsberedningens utredning från januari 2021 föreslog ett nytt etappmål om hur stor andel fosfor och kväve från gödsel, avlopp och matavfall som ska återföras till livsmedelsproduktion till 2030. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B33",
+      "designation": "SOU 2020:3",
+      "title": "Hållbar slamhantering",
+      "date": "2020-01-17",
+      "url": "https://data.riksdagen.se/dokument/H8B33.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B383",
+      "designation": "SOU 2020:83",
+      "title": "Havet och människan",
+      "date": "2021-01-15",
+      "url": "https://data.riksdagen.se/dokument/H8B383.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

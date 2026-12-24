@@ -17,10 +17,38 @@
   "committee": "AU",
   "keywords": ["arbetsplatsinspektioner", "svartarbete", "arbetslivskriminalitet", "kontroller"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "I januari 2021 presenterades en departementspromemoria om att myndigheter ska fortsätta samverka mot arbetslivskriminalitet, bland annat med gemensamma kontroller under samordning av Arbetsmiljöverket. I juni 2022 gav regeringen en utredare i uppdrag att se över reglerna om personalliggare och Skatteverkets kontrollbesök. Dokumenten gäller kontroller mot fusk och svartarbete, en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "H9B41",
+      "designation": "Ds 2021:1",
+      "title": "Myndigheter i samverkan mot arbetslivskriminalitet",
+      "date": "2021-01-12",
+      "url": "https://data.riksdagen.se/dokument/H9B41.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HAB168",
+      "designation": "Dir. 2022:68",
+      "title": "En översyn av vissa skatteförfaranderegler för att motverka fusk och arbetslivskriminalitet",
+      "date": "2022-06-16",
+      "url": "https://data.riksdagen.se/dokument/HAB168.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

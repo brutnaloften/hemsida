@@ -17,10 +17,38 @@
   "committee": "SfU",
   "keywords": ["sjukersättning", "förtidspension", "arbetsförmåga", "Försäkringskassan"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2022 fram ett förslag om enklare regler för sjukersättning till äldre försäkrade med högst fem år kvar till pensionsåldern. Riksdagen biföll förslaget i juni 2022. Det gäller bara en del av löftet: lättnader för äldre i bedömningen av arbetsförmåga och rehabiliteringskrav.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903220",
+      "designation": "Prop. 2021/22:220",
+      "title": "Sjukersättning till äldre i förvärvsarbetande ålder",
+      "date": "2022-04-12",
+      "url": "https://data.riksdagen.se/dokument/H903220.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU29",
+      "designation": "Bet. 2021/22:SfU29",
+      "title": "Sjukersättning till äldre i förvärvsarbetande ålder",
+      "date": "2022-06-13",
+      "url": "https://data.riksdagen.se/dokument/H901SfU29.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

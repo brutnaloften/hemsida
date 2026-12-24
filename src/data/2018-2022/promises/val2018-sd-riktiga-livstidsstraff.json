@@ -17,10 +17,58 @@
   "committee": "JuU",
   "keywords": ["livstidsstraff", "tidsbestämning", "påföljd", "farliga brottslingar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i juni 2019 fram ett förslag om att livstids fängelse för mord ska användas betydligt oftare, och riksdagen biföll det i november 2019. I november 2020 beslutade riksdagen om ett tillkännagivande till regeringen om livstidsstraff vid mord på nära anhörig eller inom organiserad brottslighet. En utredning föreslog i augusti 2021 skärpta straff för gängbrott.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H603138",
+      "designation": "Prop. 2018/19:138",
+      "title": "Straffet för mord",
+      "date": "2019-06-11",
+      "url": "https://data.riksdagen.se/dokument/H603138.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU4",
+      "designation": "Bet. 2019/20:JuU4",
+      "title": "Straffet för mord",
+      "date": "2019-10-23",
+      "url": "https://data.riksdagen.se/dokument/H701JuU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU31",
+      "designation": "Bet. 2020/21:JuU31",
+      "title": "Omständigheter som särskilt ska beaktas som skäl för livstids fängelse för mord",
+      "date": "2020-10-20",
+      "url": "https://data.riksdagen.se/dokument/H801JuU31.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B368",
+      "designation": "SOU 2021:68",
+      "title": "Skärpta straff för brott i kriminella nätverk",
+      "date": "2021-08-25",
+      "url": "https://data.riksdagen.se/dokument/H9B368.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

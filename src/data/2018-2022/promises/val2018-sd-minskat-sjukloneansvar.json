@@ -17,10 +17,38 @@
   "committee": "SfU",
   "keywords": ["sjuklöneansvar", "sjuklön", "småföretag", "arbetsgivare"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2020 om budgeten för ekonomisk trygghet vid sjukdom, inklusive 4,6 miljarder kronor till ersättning för höga sjuklönekostnader, som framför allt kommer småföretag till del. I mars 2022 gav regeringen en utredning i uppdrag att se över sjuklöneansvaret och överväga mindre arbetsgivares behov av ersättning. Dokumenten visar budgetmedel och ett utredningsuppdrag.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU1",
+      "designation": "Bet. 2020/21:SfU1",
+      "title": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "date": "2020-12-11",
+      "url": "https://data.riksdagen.se/dokument/H801SfU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HAB123",
+      "designation": "Dir. 2022:23",
+      "title": "Översyn av karens och sjuklön",
+      "date": "2022-03-24",
+      "url": "https://data.riksdagen.se/dokument/HAB123.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

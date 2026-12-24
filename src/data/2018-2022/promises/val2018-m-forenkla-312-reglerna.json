@@ -17,10 +17,48 @@
   "committee": "SkU",
   "keywords": ["3:12-reglerna", "fåmansföretag", "generationsskifte", "ägarskifte"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2019 fram ett förslag om nya skatteregler som ska göra det lättare att överlåta fåmansföretag mellan närstående, och riksdagen biföll det i maj 2019. Det gäller ägarskiftesdelen av löftet. Ett förslag i oktober 2021 motverkar löftet genom att skärpa fåmansföretagsdefinitionen för att stoppa kringgåenden via stiftelser.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H60354",
+      "designation": "Prop. 2018/19:54",
+      "title": "Nya skatteregler för ägarskiften mellan närstående i fåmansföretag",
+      "date": "2019-03-12",
+      "url": "https://data.riksdagen.se/dokument/H60354.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SkU17",
+      "designation": "Bet. 2018/19:SkU17",
+      "title": "Nya skatteregler för ägarskiften mellan närstående i fåmansföretag",
+      "date": "2019-04-26",
+      "url": "https://data.riksdagen.se/dokument/H601SkU17.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90327",
+      "designation": "Prop. 2021/22:27",
+      "title": "Komplettering av den utvidgade fåmansföretagsdefinitionen",
+      "date": "2021-10-19",
+      "url": "https://data.riksdagen.se/dokument/H90327.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

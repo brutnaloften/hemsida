@@ -22,5 +22,26 @@
     "date": "2026-12-23",
     "history": []
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B138",
+      "designation": "Dir. 2020:38",
+      "title": "Nytt miljöstyrande system för godstransporter på väg",
+      "date": "2020-04-16",
+      "url": "https://data.riksdagen.se/dokument/H8B138.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB313",
+      "designation": "SOU 2022:13",
+      "title": "Godstransporter på väg - vissa frågeställningar kring ett nytt miljöstyrande system",
+      "date": "2022-04-01",
+      "url": "https://data.riksdagen.se/dokument/HAB313.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

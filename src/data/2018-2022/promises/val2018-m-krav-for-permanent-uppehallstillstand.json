@@ -17,10 +17,38 @@
   "committee": "SfU",
   "keywords": ["permanent uppehållstillstånd", "språkkrav", "försörjningskrav", "utlänningslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2021 fram ett förslag om att permanent uppehållstillstånd tidigast ska kunna ges efter tre år med tidsbegränsat tillstånd och om vissa särskilda krav är uppfyllda, bland annat att personen kan försörja sig. Riksdagen sa ja till förslaget i juni 2021. Riksdagen beslutade samtidigt, på utskottets eget initiativ, om krav på kunskaper i svenska och samhällskunskap för permanent uppehållstillstånd.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H803191",
+      "designation": "Prop. 2020/21:191",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-04-29",
+      "url": "https://data.riksdagen.se/dokument/H803191.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU28",
+      "designation": "Bet. 2020/21:SfU28",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-06-21",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

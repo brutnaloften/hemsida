@@ -17,10 +17,38 @@
   "committee": "SfU",
   "keywords": ["karensdag", "karensavdrag", "sjuklön", "förskola"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2020 fram en extra ändringsbudget med anledning av coronaviruset. Riksdagen sa ja till den i april 2020 och gav därmed regeringen möjlighet att göra undantag från karensavdraget vid extraordinära händelser. Det är en tillfällig och generell möjlighet, en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H703132",
+      "designation": "Prop. 2019/20:132",
+      "title": "Extra ändringsbudget för 2020 – Åtgärder med anledning av coronaviruset",
+      "date": "2020-03-19",
+      "url": "https://data.riksdagen.se/dokument/H703132.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701FiU51",
+      "designation": "Bet. 2019/20:FiU51",
+      "title": "Extra ändringsbudget för 2020 - Stöd vid korttidsarbete och andra åtgärder med anledning av coronaviruset",
+      "date": "2020-03-30",
+      "url": "https://data.riksdagen.se/dokument/H701FiU51.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

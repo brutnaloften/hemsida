@@ -23,10 +23,28 @@
     "arbetslöshetsförsäkring"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i juni 2020 fram ett förslag om ett nytt regelverk för arbetslöshetsförsäkringen, med inkomstbaserad ersättning och särskilda beräkningsregler för företagare och kombinatörer så att fler kan få ersättning. Dokumentet gäller bara arbetslöshetsförsäkringen, som är en del av den sociala tryggheten för den som startar eget, och visar förslag men inget beslut.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B337",
+      "designation": "SOU 2020:37",
+      "title": "Ett nytt regelverk för arbetslöshetsförsäkringen",
+      "date": "2020-06-17",
+      "url": "https://data.riksdagen.se/dokument/H8B337.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

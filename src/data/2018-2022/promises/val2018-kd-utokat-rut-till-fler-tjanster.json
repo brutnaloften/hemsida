@@ -17,10 +17,38 @@
   "committee": "SkU",
   "keywords": ["RUT-avdrag", "hushållsnära tjänster", "skattereduktion"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från januari 2020 föreslog fyra nya tjänster inom RUT-avdraget (tvätt, möblering och montering, transport till återbruk eller förvaring samt tillsyn av bostad) och ett högre tak. En andra utredning från september 2020 föreslog fler tjänster, till exempel sällskap, matlagning, djurvård och mer trädgårdsarbete, men bara för personer från 65 år. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B35",
+      "designation": "SOU 2020:5",
+      "title": "Fler ruttjänster och höjt tak för rutavdraget",
+      "date": "2020-01-31",
+      "url": "https://data.riksdagen.se/dokument/H8B35.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B352",
+      "designation": "SOU 2020:52",
+      "title": "Rutavdrag för äldre",
+      "date": "2020-09-16",
+      "url": "https://data.riksdagen.se/dokument/H8B352.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,38 @@
   "committee": "MJU",
   "keywords": ["farligt avfall", "tillsyn", "miljötillsyn", "avfallsförordningen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om bättre tillsyn på miljöområdet, bland annat en tydligare definition av tillsyn, tillsynsvägledning och möjlighet för länsstyrelsen att ingripa mot kommuner som försummar tillsynen. Riksdagen beslutade i juni 2020 om förslaget. Dokumenten gäller tillsyn på miljöområdet generellt, alltså en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H703137",
+      "designation": "Prop. 2019/20:137",
+      "title": "Förbättrad tillsyn på miljöområdet",
+      "date": "2020-03-24",
+      "url": "https://data.riksdagen.se/dokument/H703137.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701MJU19",
+      "designation": "Bet. 2019/20:MJU19",
+      "title": "En förbättrad tillsyn på miljöområdet och livsmedelspolitik",
+      "date": "2020-06-09",
+      "url": "https://data.riksdagen.se/dokument/H701MJU19.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

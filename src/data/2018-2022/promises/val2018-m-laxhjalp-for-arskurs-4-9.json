@@ -17,10 +17,48 @@
   "committee": "UbU",
   "keywords": ["läxhjälp", "årskurs 4-9", "grundskolan", "stödundervisning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2020 att höja statsbidraget för läxhjälp och undervisning under skollov med 170 miljoner kronor 2021 och 100 miljoner 2022 och 2023. En utredning föreslog i april 2021 studietid för alla elever i årskurs 4–9. I juni 2022 beslutade riksdagen om en ändring i skollagen. Den innebär att eleverna i årskurs 4–9 erbjuds minst två timmars extra studietid i veckan från hösten 2022, där de kan få läxhjälp.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801UbU1",
+      "designation": "Bet. 2020/21:UbU1",
+      "title": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "date": "2020-12-10",
+      "url": "https://data.riksdagen.se/dokument/H801UbU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B330",
+      "designation": "SOU 2021:30",
+      "title": "Kampen om tiden - mer tid till lärande",
+      "date": "2021-04-27",
+      "url": "https://data.riksdagen.se/dokument/H9B330.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU30",
+      "designation": "Bet. 2021/22:UbU30",
+      "title": "Mer tid till lärande, extra studietid och utökad lovskola",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901UbU30.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

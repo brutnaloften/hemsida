@@ -17,10 +17,48 @@
   "committee": "SoU",
   "keywords": ["LSS", "personlig assistans", "assistansersättning", "funktionsnedsättning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i mars 2022 om ett betänkande om stöd till personer med funktionsnedsättning, där flera motioner avslogs men riksdagen ställde sig bakom uppmaningar om bredare assistansberättigande hjälpmoment och om statligt ansvar för personlig assistans. Regeringen lade samma månad fram ett förslag om att utvidga personlig assistans för personer med psykisk funktionsnedsättning, och riksdagen fattade beslut om det i juni 2022. Dokumenten gäller delar av löftet, främst assistansen.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU12",
+      "designation": "Bet. 2021/22:SoU12",
+      "title": "Stöd till personer med funktionsnedsättning",
+      "date": "2022-03-07",
+      "url": "https://data.riksdagen.se/dokument/H901SoU12.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903214",
+      "designation": "Prop. 2021/22:214",
+      "title": "Stärkt rätt till personlig assistans – grundläggande behov för personer som har en psykisk funktionsnedsättning och ökad rättssäkerhet för barn",
+      "date": "2022-03-28",
+      "url": "https://data.riksdagen.se/dokument/H903214.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU34",
+      "designation": "Bet. 2021/22:SoU34",
+      "title": "Stärkt rätt till personlig assistans – grundläggande behov för personer som har en psykisk funktionsnedsättning och ökad rättssäkerhet för barn",
+      "date": "2022-06-13",
+      "url": "https://data.riksdagen.se/dokument/H901SoU34.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

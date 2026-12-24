@@ -22,10 +22,28 @@
     "arbetskraftsexploatering"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i november 2021 ett nytt brott, exploatering av utländsk arbetskraft, riktat mot oseriösa arbetsgivare. Straffet är fängelse i högst två år, och vid grovt brott högst fyra år. Utredningen föreslår också ett brott för att ta betalt för jobberbjudanden. Dokumentet visar förslag, inget beslut.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H9B388",
+      "designation": "SOU 2021:88",
+      "title": "Ett förbättrat system mot arbetskraftsexploatering m.m.",
+      "date": "2021-11-02",
+      "url": "https://data.riksdagen.se/dokument/H9B388.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

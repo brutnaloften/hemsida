@@ -17,10 +17,38 @@
   "committee": "SkU",
   "keywords": ["särskild löneskatt", "äldre arbetskraft", "arbetsgivaravgifter", "65 år"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2019 fram ett förslag om att ta bort den särskilda löneskatten på 6,15 procent för personer som fyllt 65 år. Riksdagen biföll förslaget i maj 2019 och beslutade ändra lagen om särskild löneskatt så att skatten för äldre slopas, med start den 1 juli 2019.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H60382",
+      "designation": "Prop. 2018/19:82",
+      "title": "Avskaffad särskild löneskatt för äldre",
+      "date": "2019-03-26",
+      "url": "https://data.riksdagen.se/dokument/H60382.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SkU18",
+      "designation": "Bet. 2018/19:SkU18",
+      "title": "Avskaffad särskild löneskatt för äldre",
+      "date": "2019-05-14",
+      "url": "https://data.riksdagen.se/dokument/H601SkU18.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

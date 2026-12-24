@@ -17,10 +17,78 @@
   "committee": "SkU",
   "keywords": ["Tullverket", "befogenheter", "stöldgods", "utförsel"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i september 2020 om utvidgad förundersökningsrätt för Tullverket och uppmanade regeringen att ge tullen rätt att stoppa och beslagta misstänkt stöldgods. I juni 2021 beslutade riksdagen om utökade möjligheter för tullen att ingripa mot brott vid tullkontroller. En utredning föreslog i september 2022 en ny tullbefogenhetslag med bredare befogenheter, bland annat att stoppa fordon.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU2",
+      "designation": "Bet. 2020/21:JuU2",
+      "title": "Utvidgad förundersökningsrätt för Tullverket",
+      "date": "2020-09-24",
+      "url": "https://data.riksdagen.se/dokument/H801JuU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU12",
+      "designation": "Bet. 2020/21:SkU12",
+      "title": "Tullfrågor och Tullverkets utökade möjligheter att besluta om postspärrar",
+      "date": "2021-01-22",
+      "url": "https://data.riksdagen.se/dokument/H801SkU12.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803192",
+      "designation": "Prop. 2020/21:192",
+      "title": "Tullverket ges en utökad möjlighet att ingripa mot brott",
+      "date": "2021-05-06",
+      "url": "https://data.riksdagen.se/dokument/H803192.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU37",
+      "designation": "Bet. 2020/21:JuU37",
+      "title": "Tullverket ges en utökad möjlighet att ingripa mot brott",
+      "date": "2021-06-17",
+      "url": "https://data.riksdagen.se/dokument/H801JuU37.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SkU1",
+      "designation": "Bet. 2021/22:SkU1",
+      "title": "Utgiftsområde 3 Skatt, tull och exekution",
+      "date": "2021-12-07",
+      "url": "https://data.riksdagen.se/dokument/H901SkU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB348",
+      "designation": "SOU 2022:48",
+      "title": "Tullverkets rättsliga befogenheter i en ny tid",
+      "date": "2022-09-05",
+      "url": "https://data.riksdagen.se/dokument/HAB348.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

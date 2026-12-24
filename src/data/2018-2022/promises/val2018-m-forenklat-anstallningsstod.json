@@ -22,10 +22,38 @@
     "extratjänster"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om etableringsjobb, en ny form av subventionerad anställning, och om att ta bort en lag om nystartsjobb. Riksdagen beslutade i maj 2020 i frågan. Dessa steg gäller en del av löftet, nämligen anställningssubventionerna.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H703117",
+      "designation": "Prop. 2019/20:117",
+      "title": "Förutsättningar för etableringsjobb och vissa frågor om kontroll inom den arbetsmarknadspolitiska verksamheten",
+      "date": "2020-03-17",
+      "url": "https://data.riksdagen.se/dokument/H703117.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701AU12",
+      "designation": "Bet. 2019/20:AU12",
+      "title": "Förutsättningar för etableringsjobb och vissa frågor om kontroll inom den arbetsmarknadspolitiska verksamheten",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H701AU12.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

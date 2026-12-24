@@ -17,10 +17,28 @@
   "committee": "SkU",
   "keywords": ["personaloptioner", "kvalificerade personaloptioner", "startup", "beskattning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i oktober 2021 fram en proposition om utvidgade skatteregler för personaloptioner. Förslaget innebär att reglerna ska gälla företag med färre än 150 anställda och en omsättning under 280 miljoner kronor, att styrelseledamöter omfattas, att hanteringen förenklas och att reglerna kan användas inom koncerner. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H90325",
+      "designation": "Prop. 2021/22:25",
+      "title": "Utvidgade regler om lättnad i beskattningen av personaloptioner i vissa fall",
+      "date": "2021-10-19",
+      "url": "https://data.riksdagen.se/dokument/H90325.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

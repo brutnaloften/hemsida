@@ -17,10 +17,38 @@
   "committee": "UbU",
   "keywords": ["konfessionella skolor", "religiösa friskolor", "konfessionsfri", "skollagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i januari 2020 fram förslag om stopp för nya fristående skolor med konfessionell inriktning och om strängare regler för religiösa inslag. Riksdagen beslutade i juni 2022 om skärpta krav på sådana skolor: tillstånd, konfessionella inslag avskilda från övrig utbildning och frivilligt deltagande. Dokumenten gäller reglerna för konfessionella skolor, en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B364",
+      "designation": "SOU 2019:64",
+      "title": "Nya regler för skolor med konfessionell inriktning",
+      "date": "2020-01-08",
+      "url": "https://data.riksdagen.se/dokument/H7B364.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU29",
+      "designation": "Bet. 2021/22:UbU29",
+      "title": "Tydligare krav på fristående förskolor, skolor och fritidshem med konfessionell inriktning",
+      "date": "2022-06-08",
+      "url": "https://data.riksdagen.se/dokument/H901UbU29.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -22,10 +22,38 @@
     "skyddsbehov"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2021 fram ett förslag om ändrade regler i utlänningslagen, där uppehållstillstånd görs tidsbegränsade och knyts till särskilda grunder. Riksdagen beslutade i juni 2021 om reglerna: tidsbegränsade tillstånd som huvudregel och permanenta tillstånd som kräver särskilda villkor. Dokumenten gäller bara en del av löftet, kopplingen mellan tillstånd och grund.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H803191",
+      "designation": "Prop. 2020/21:191",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-04-29",
+      "url": "https://data.riksdagen.se/dokument/H803191.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU28",
+      "designation": "Bet. 2020/21:SfU28",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-06-21",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

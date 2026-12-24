@@ -17,10 +17,68 @@
   "committee": "KU",
   "keywords": ["presstöd", "mediestöd", "dagstidningar", "lokaljournalistik"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i april 2020 extra presstöd i vårändringsbudgeten, och riksdagen godkände i maj tillfälliga ändringar, bland annat förskottsutbetalning av driftsstöd. I december 2020 beslutade riksdagen om högre stöd till distribution, 20 öre per exemplar. En promemoria från juni 2022 visar ett förslag om ett nytt mediestöd från 2024.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H70399",
+      "designation": "Prop. 2019/20:99",
+      "title": "Vårändringsbudget för 2020",
+      "date": "2020-04-15",
+      "url": "https://data.riksdagen.se/dokument/H70399.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701KU13",
+      "designation": "Bet. 2019/20:KU13",
+      "title": "Godkännande av tillfälliga ändringar i presstödet",
+      "date": "2020-05-08",
+      "url": "https://data.riksdagen.se/dokument/H701KU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701FiU21",
+      "designation": "Bet. 2019/20:FiU21",
+      "title": "Vårändringsbudget för 2020",
+      "date": "2020-06-16",
+      "url": "https://data.riksdagen.se/dokument/H701FiU21.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801KU1",
+      "designation": "Bet. 2020/21:KU1",
+      "title": "Utgiftsområde 1 Rikets styrelse",
+      "date": "2020-12-01",
+      "url": "https://data.riksdagen.se/dokument/H801KU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "HAB414",
+      "designation": "Ds 2022:14",
+      "title": "Mediestödsutredningen redovisar i denna promemoria sitt förslag om hur stödet till nyhetsmedier ska utformas från 2024",
+      "date": "2022-06-27",
+      "url": "https://data.riksdagen.se/dokument/HAB414.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

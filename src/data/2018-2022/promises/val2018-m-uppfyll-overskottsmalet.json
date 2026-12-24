@@ -22,5 +22,26 @@
     "date": "2026-12-23",
     "history": []
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601FiU1",
+      "designation": "Bet. 2018/19:FiU1",
+      "title": "Statens budget 2019 Rambeslutet",
+      "date": "2018-12-12",
+      "url": "https://data.riksdagen.se/dokument/H601FiU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701FiU20",
+      "designation": "Bet. 2019/20:FiU20",
+      "title": "Riktlinjer för den ekonomiska politiken",
+      "date": "2020-06-11",
+      "url": "https://data.riksdagen.se/dokument/H701FiU20.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

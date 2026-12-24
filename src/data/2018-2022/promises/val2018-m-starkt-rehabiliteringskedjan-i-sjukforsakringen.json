@@ -17,10 +17,78 @@
   "committee": "SfU",
   "keywords": ["rehabiliteringskedjan", "sjukförsäkring", "sjukpenning", "återgång i arbete"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Två statliga utredningar lade i januari och april 2020 fram förslag om ändringar i rehabiliteringskedjan och sjukförsäkringen, bland annat mer flexibel delvis sjukpenning. Riksdagen beslutade i mars 2021 om regler som gör att arbetsförmågan efter dag 180 kan prövas senare, och i oktober 2021 om en lagändring om bedömningen efter dag 180. Dokumenten gäller bedömningen av arbetsförmågan i rehabiliteringskedjan, en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B36",
+      "designation": "SOU 2020:6",
+      "title": "En begriplig och trygg sjukförsäkring",
+      "date": "2020-01-31",
+      "url": "https://data.riksdagen.se/dokument/H8B36.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B326",
+      "designation": "SOU 2020:26",
+      "title": "En sjukförsäkring anpassad efter individen",
+      "date": "2020-04-29",
+      "url": "https://data.riksdagen.se/dokument/H8B326.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU10",
+      "designation": "Bet. 2020/21:SfU10",
+      "title": "Riksrevisionens rapport om vägen till arbete efter nekad sjukpenning",
+      "date": "2020-11-30",
+      "url": "https://data.riksdagen.se/dokument/H801SfU10.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80378",
+      "designation": "Prop. 2020/21:78",
+      "title": "Extra ändringsbudget för 2021 - Vissa ändrade regler inom sjukförsäkringen",
+      "date": "2021-01-12",
+      "url": "https://data.riksdagen.se/dokument/H80378.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU41",
+      "designation": "Bet. 2020/21:FiU41",
+      "title": "Extra ändringsbudget för 2021 – Vissa ändrade regler inom sjukförsäkringen",
+      "date": "2021-02-26",
+      "url": "https://data.riksdagen.se/dokument/H801FiU41.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU5",
+      "designation": "Bet. 2021/22:SfU5",
+      "title": "Angiven yrkesgrupp – åtgärder för en begriplig sjukförsäkring",
+      "date": "2021-10-22",
+      "url": "https://data.riksdagen.se/dokument/H901SfU5.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

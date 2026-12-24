@@ -17,10 +17,68 @@
   "committee": "JuU",
   "keywords": ["utvisning på grund av brott", "utlänningar", "grova brott", "utvisning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen uttalade 2019 att utvisning på grund av brott bör användas i fler fall. Efter en utredning 2020–2021 lade regeringen i april 2022 fram ett förslag om skärpta regler, bland annat lägre straffgränser. Riksdagen beslutade i juni 2022 om skärpningen och bad regeringen utreda obligatorisk prövning av utvisning. Dokumenten gäller skärpta utvisningsregler, alltså en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601SfU16",
+      "designation": "Bet. 2018/19:SfU16",
+      "title": "Migration och asylpolitik",
+      "date": "2019-04-03",
+      "url": "https://data.riksdagen.se/dokument/H601SfU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B144",
+      "designation": "Dir. 2020:44",
+      "title": "Skärpta regler för utvisning på grund av brott",
+      "date": "2020-04-30",
+      "url": "https://data.riksdagen.se/dokument/H8B144.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B361",
+      "designation": "SOU 2021:61",
+      "title": "Utvisning på grund av brott - ett skärpt regelverk",
+      "date": "2021-06-30",
+      "url": "https://data.riksdagen.se/dokument/H9B361.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903224",
+      "designation": "Prop. 2021/22:224",
+      "title": "Utvisning på grund av brott – ett skärpt regelverk",
+      "date": "2022-04-07",
+      "url": "https://data.riksdagen.se/dokument/H903224.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU28",
+      "designation": "Bet. 2021/22:SfU28",
+      "title": "Utvisning på grund av brott – ett skärpt regelverk",
+      "date": "2022-06-08",
+      "url": "https://data.riksdagen.se/dokument/H901SfU28.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

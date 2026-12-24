@@ -23,10 +23,28 @@
     "humanitära visum"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i juni 2019 en kommitté i uppdrag att analysera den framtida migrationspolitiken. Kommittén ska bland annat undersöka hur fler kan komma på säkra och lagliga vägar, även nya vägar utöver vidarebosättning, och ta hänsyn till arbetet inom EU. Direktivet gäller alltså en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B132",
+      "designation": "Dir. 2019:32",
+      "title": "Den framtida svenska migrationspolitiken",
+      "date": "2019-06-14",
+      "url": "https://data.riksdagen.se/dokument/H7B132.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

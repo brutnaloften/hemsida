@@ -22,5 +22,36 @@
     "date": "2026-12-23",
     "history": []
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801TU14",
+      "designation": "Bet. 2020/21:TU14",
+      "title": "Luftfartsfrågor",
+      "date": "2021-05-28",
+      "url": "https://data.riksdagen.se/dokument/H801TU14.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901TU4",
+      "designation": "Bet. 2021/22:TU4",
+      "title": "Det nationella basutbudet av flygplatser",
+      "date": "2021-11-26",
+      "url": "https://data.riksdagen.se/dokument/H901TU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H9B425",
+      "designation": "Ds 2021:25",
+      "title": "Bromma flygplats - underlag för avveckling av drift och verksamhet",
+      "date": "2022-01-01",
+      "url": "https://data.riksdagen.se/dokument/H9B425.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

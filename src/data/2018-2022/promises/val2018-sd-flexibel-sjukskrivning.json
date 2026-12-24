@@ -17,10 +17,38 @@
   "committee": "SfU",
   "keywords": ["flexibel sjukskrivning", "sjukpenning", "sjukskrivning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i april 2020 att deltidssjukpenning ska kunna beviljas med andra arbetstidsupplägg än lika stor minskning varje dag. Riksdagen beslutade i december 2021 om budgeten för ekonomisk trygghet vid sjukdom, vilket omfattar delad sjukpenning med ojämn arbetstidsfördelning och möjlighet att skjuta upp prövningen mot normalt arbete till dag 550. Det är delar av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B326",
+      "designation": "SOU 2020:26",
+      "title": "En sjukförsäkring anpassad efter individen",
+      "date": "2020-04-29",
+      "url": "https://data.riksdagen.se/dokument/H8B326.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU1",
+      "designation": "Bet. 2021/22:SfU1",
+      "title": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "date": "2021-12-10",
+      "url": "https://data.riksdagen.se/dokument/H901SfU1.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

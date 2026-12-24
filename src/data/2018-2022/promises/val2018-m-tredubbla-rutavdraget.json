@@ -17,10 +17,48 @@
   "committee": "SkU",
   "keywords": ["rutavdrag", "skattereduktion", "hushållsnära tjänster", "tak"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i april 2019 att taket för rutavdraget höjs från 25 000 till 50 000 kronor, som ett första steg. Riksdagen biföll förslaget i juni 2019. En statlig utredning föreslog i januari 2020 att taket höjs till 75 000 kronor per person och år från den 1 januari 2021. Dokumenten visar ett beslut om ett första steg och ett utredningsförslag om 75 000 kronor.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H60389",
+      "designation": "Prop. 2018/19:89",
+      "title": "Höjt tak för rutavdrag",
+      "date": "2019-04-09",
+      "url": "https://data.riksdagen.se/dokument/H60389.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SkU20",
+      "designation": "Bet. 2018/19:SkU20",
+      "title": "Höjt tak för RUT-avdrag",
+      "date": "2019-05-27",
+      "url": "https://data.riksdagen.se/dokument/H601SkU20.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B35",
+      "designation": "SOU 2020:5",
+      "title": "Fler ruttjänster och höjt tak för rutavdraget",
+      "date": "2020-01-31",
+      "url": "https://data.riksdagen.se/dokument/H8B35.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

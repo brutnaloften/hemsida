@@ -17,10 +17,38 @@
   "committee": "AU",
   "keywords": ["fristående aktörer", "matchning", "arbetsförmedling", "kompletterande aktörer"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En departementspromemoria föreslog lagändringar för en reformerad arbetsmarknadspolitik, där fristående aktörer ska sköta matchning och andra insatser åt Arbetsförmedlingen. Regeringen lade fram förslag om bättre informationsutbyte mellan Arbetsförmedlingen och leverantörerna av insatserna, och riksdagen sa ja till dem i juni 2022. Lagändringarna gäller tystnadsplikt och sekretess i det arbetet, en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "H9B427",
+      "designation": "Ds 2021:27",
+      "title": "Vissa lagförslag med anledning av en reformerad arbetsmarknadspolitisk verksamhet",
+      "date": "2022-01-01",
+      "url": "https://data.riksdagen.se/dokument/H9B427.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU15",
+      "designation": "Bet. 2021/22:AU15",
+      "title": "Förbättrade förutsättningar för den arbetsmarknadspolitiska verksamheten",
+      "date": "2022-06-14",
+      "url": "https://data.riksdagen.se/dokument/H901AU15.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,38 @@
   "committee": "SfU",
   "keywords": ["EBO", "eget boende", "asylsökande", "trångboddhet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i september 2019 fram ett förslag om att ändra reglerna för asylsökandes eget boende, så att möjligheten att bo på egen hand begränsas i socioekonomiskt utsatta områden. Riksdagen beslutade i november 2019 att godta förslaget och ändra lagen om mottagande av asylsökande. Trångboddhet är ett av flera problem som ändringen riktar in sig på.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H70310",
+      "designation": "Prop. 2019/20:10",
+      "title": "Ett socialt hållbart eget boende för asylsökande",
+      "date": "2019-09-24",
+      "url": "https://data.riksdagen.se/dokument/H70310.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU11",
+      "designation": "Bet. 2019/20:SfU11",
+      "title": "Ett socialt hållbart eget boende för asylsökande",
+      "date": "2019-11-27",
+      "url": "https://data.riksdagen.se/dokument/H701SfU11.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

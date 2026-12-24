@@ -17,10 +17,48 @@
   "committee": "SoU",
   "keywords": ["hemsjukvård", "äldre", "nära vård", "hälso- och sjukvårdslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i maj 2020 fram en proposition om en primärvårdsreform med en ny definition av primärvård och ett grunduppdrag, och riksdagen beslutade om den i november 2020. En statlig utredning från juni 2022 föreslog stärkt kommunal primärvård för äldre, med sjuksköterska dygnet runt, fast läkarkontakt och vård i hemmet när det passar. Dokumenten gäller en del av löftet: närmare vård i allmänhet och äldres vård.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H703164",
+      "designation": "Prop. 2019/20:164",
+      "title": "Inriktningen för en nära och tillgänglig vård - en primärvårdsreform",
+      "date": "2020-05-28",
+      "url": "https://data.riksdagen.se/dokument/H703164.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU2",
+      "designation": "Bet. 2020/21:SoU2",
+      "title": "Inriktningen för en nära och tillgänglig vård - en primärvårdsreform",
+      "date": "2020-11-18",
+      "url": "https://data.riksdagen.se/dokument/H801SoU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB341",
+      "designation": "SOU 2022:41",
+      "title": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer",
+      "date": "2022-06-28",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,68 @@
   "committee": "JuU",
   "keywords": ["straffskärpning", "minimistraff", "återfall", "grova brott"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i maj 2020 att be regeringen höja minimistraffen för bland annat våldtäkt och grov stöld samt införa ett nytt inbrottsstöldsbrott. Riksdagen beslutade i november 2021 att slopa straffrabatten för unga myndiga vid allvarlig brottslighet och i juni 2022 om skärpta straff för våldtäkt och andra sexualbrott, inklusive högre minimistraff. Detta täcker bara delar av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU26",
+      "designation": "Bet. 2019/20:JuU26",
+      "title": "Straffrättsliga frågor",
+      "date": "2020-04-29",
+      "url": "https://data.riksdagen.se/dokument/H701JuU26.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90317",
+      "designation": "Prop. 2021/22:17",
+      "title": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "date": "2021-09-23",
+      "url": "https://data.riksdagen.se/dokument/H90317.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU5",
+      "designation": "Bet. 2021/22:JuU5",
+      "title": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "date": "2021-11-12",
+      "url": "https://data.riksdagen.se/dokument/H901JuU5.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903231",
+      "designation": "Prop. 2021/22:231",
+      "title": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H903231.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU41",
+      "designation": "Bet. 2021/22:JuU41",
+      "title": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "date": "2022-06-10",
+      "url": "https://data.riksdagen.se/dokument/H901JuU41.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,38 @@
   "committee": "SkU",
   "keywords": ["rutavdrag", "fler tjänster", "hushållsnära tjänster", "enkla jobb"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen sa i juni 2019 ja till regeringens förslag att höja taket för rutavdraget från 25 000 till 50 000 kronor per person och år. En statlig utredning föreslog i september 2020 fler tjänster i rutavdraget för personer från 65 år, bland annat sällskap, matlagning, djurpassning och mer trädgårdsarbete. Utredningens förslag gäller en del av löftet om fler tjänster.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601SkU20",
+      "designation": "Bet. 2018/19:SkU20",
+      "title": "Höjt tak för RUT-avdrag",
+      "date": "2019-05-27",
+      "url": "https://data.riksdagen.se/dokument/H601SkU20.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B352",
+      "designation": "SOU 2020:52",
+      "title": "Rutavdrag för äldre",
+      "date": "2020-09-16",
+      "url": "https://data.riksdagen.se/dokument/H8B352.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

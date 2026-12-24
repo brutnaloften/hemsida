@@ -17,10 +17,38 @@
   "committee": "AU",
   "keywords": ["heltid", "deltid", "vårdpersonal", "arbetstid"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag som genomför EU:s arbetsvillkorsdirektiv. Arbetsgivare ska ge skriftligt svar när en anställd begär högre sysselsättningsgrad eller en annan anställningsform. Riksdagen beslutade om förslaget i maj 2022. Det gäller anställda i allmänhet och rör alltså bara en del av löftet om heltid och deltid för vårdpersonal.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903151",
+      "designation": "Prop. 2021/22:151",
+      "title": "Genomförande av arbetsvillkorsdirektivet",
+      "date": "2022-03-16",
+      "url": "https://data.riksdagen.se/dokument/H903151.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU11",
+      "designation": "Bet. 2021/22:AU11",
+      "title": "Genomförande av arbetsvillkorsdirektivet",
+      "date": "2022-05-03",
+      "url": "https://data.riksdagen.se/dokument/H901AU11.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

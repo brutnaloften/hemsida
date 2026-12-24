@@ -17,10 +17,78 @@
   "committee": "SfU",
   "keywords": ["bostadstillägg", "pensionärer", "BTP", "garantipension"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen sa i oktober 2019 ja till regeringens förslag om ett högre tak för bostadskostnaden i bostadstillägget, och i december 2019 till budgetens höjning av bostadstillägget från 2020. I december 2021 antog riksdagen budgeten från M, KD och SD, med en extra höjning av bostadstillägget från augusti 2022. Regeringen föreslog sedan att bostadstillägget höjs med 200 kronor i månaden för ogifta och 100 kronor för gifta, och riksdagen sa ja till det i juni 2022. Höjningarna är lägre än de utlovade 500 och 300 kronorna.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU7",
+      "designation": "Bet. 2019/20:SfU7",
+      "title": "Förbättrat grundskydd för pensionärer",
+      "date": "2019-10-11",
+      "url": "https://data.riksdagen.se/dokument/H701SfU7.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU2",
+      "designation": "Bet. 2019/20:SfU2",
+      "title": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+      "date": "2019-12-10",
+      "url": "https://data.riksdagen.se/dokument/H701SfU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU2",
+      "designation": "Bet. 2021/22:SfU2",
+      "title": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+      "date": "2021-12-08",
+      "url": "https://data.riksdagen.se/dokument/H901SfU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU12",
+      "designation": "Bet. 2021/22:SfU12",
+      "title": "Pensioner",
+      "date": "2022-02-18",
+      "url": "https://data.riksdagen.se/dokument/H901SfU12.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903180",
+      "designation": "Prop. 2021/22:180",
+      "title": "Höjt bostadstillägg till pensionärer och höjt minimibelopp vid fastställande av avgifter enligt socialtjänstlagen",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903180.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU26",
+      "designation": "Bet. 2021/22:SfU26",
+      "title": "Höjt bostadstillägg till pensionärer och höjt minimibelopp vid fastställande av avgifter enligt socialtjänstlagen",
+      "date": "2022-06-08",
+      "url": "https://data.riksdagen.se/dokument/H901SfU26.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

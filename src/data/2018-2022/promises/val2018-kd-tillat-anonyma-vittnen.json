@@ -22,5 +22,46 @@
     "date": "2026-12-23",
     "history": []
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU12",
+      "designation": "Bet. 2018/19:JuU12",
+      "title": "Processrättsliga frågor",
+      "date": "2019-03-29",
+      "url": "https://data.riksdagen.se/dokument/H601JuU12.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU25",
+      "designation": "Bet. 2020/21:JuU25",
+      "title": "Processrättsliga frågor",
+      "date": "2021-04-30",
+      "url": "https://data.riksdagen.se/dokument/H801JuU25.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B335",
+      "designation": "SOU 2021:35",
+      "title": "En stärkt rättsprocess och en ökad lagföring",
+      "date": "2021-05-25",
+      "url": "https://data.riksdagen.se/dokument/H9B335.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU6",
+      "designation": "Bet. 2021/22:JuU6",
+      "title": "Utökade möjligheter att använda tidiga förhör",
+      "date": "2021-11-11",
+      "url": "https://data.riksdagen.se/dokument/H901JuU6.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

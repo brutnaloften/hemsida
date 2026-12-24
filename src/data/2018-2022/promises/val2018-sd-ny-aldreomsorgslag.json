@@ -17,10 +17,28 @@
   "committee": "SoU",
   "keywords": ["äldreomsorgslag", "socialtjänstlagen", "skälig levnadsnivå", "äldreomsorg"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i juni 2022 en egen äldreomsorgslag som kompletterar socialtjänstlagen, med krav på delaktighet och kvalitet. Den delen av löftet, en ny äldreomsorgslag, täcks av utredningens förslag. Dokumentet visar ett förslag, inget beslut.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HAB341",
+      "designation": "SOU 2022:41",
+      "title": "Nästa steg, ökad kvalitet och jämlikhet i vård och omsorg för äldre personer",
+      "date": "2022-06-28",
+      "url": "https://data.riksdagen.se/dokument/HAB341.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

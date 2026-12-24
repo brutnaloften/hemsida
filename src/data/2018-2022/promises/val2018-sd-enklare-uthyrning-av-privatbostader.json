@@ -17,10 +17,38 @@
   "committee": "CU",
   "keywords": ["andrahandsuthyrning", "privatuthyrning", "uthyrning", "hyreslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i juni 2021 fram ett förslag om stärkt skydd för hyresgäster, med ändringar i lagen om uthyrning av egen bostad. Riksdagen sa i november 2021 ja till en del av förslaget, bland annat att hyran vid privatuthyrning också ska kunna bestämmas efter lägenhetens bruksvärde. Riksdagen avslog förslaget att ta bort hyresvärdens rätt att säga upp ett tidsbegränsat avtal i förtid. Dokumenten gäller en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H803201",
+      "designation": "Prop. 2020/21:201",
+      "title": "Stärkt skydd för hyresgäster",
+      "date": "2021-06-01",
+      "url": "https://data.riksdagen.se/dokument/H803201.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901CU2",
+      "designation": "Bet. 2021/22:CU2",
+      "title": "Stärkt skydd för hyresgäster",
+      "date": "2021-11-15",
+      "url": "https://data.riksdagen.se/dokument/H901CU2.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,48 @@
   "committee": "UbU",
   "keywords": ["förskola", "rätt till förskola", "försörjningsstöd", "social rörlighet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i november 2020 bland annat direktinskrivning i förskolan och uppsökande verksamhet, så att fler barn går i förskola för bättre språkutveckling i svenska. Regeringen lade i mars 2022 fram ett förslag om förskola för fler barn, och riksdagen biföll det i juni 2022. Kommunerna ska kontakta vårdnadshavare och erbjuda förskola bland annat till barn som bott kort tid i Sverige. Dokumenten gäller en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B367",
+      "designation": "SOU 2020:67",
+      "title": "Förskola för alla barn - för bättre språkutveckling i svenska",
+      "date": "2020-11-23",
+      "url": "https://data.riksdagen.se/dokument/H8B367.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903132",
+      "designation": "Prop. 2021/22:132",
+      "title": "Förskola för fler barn",
+      "date": "2022-03-08",
+      "url": "https://data.riksdagen.se/dokument/H903132.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU24",
+      "designation": "Bet. 2021/22:UbU24",
+      "title": "Förskola för fler barn",
+      "date": "2022-06-01",
+      "url": "https://data.riksdagen.se/dokument/H901UbU24.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,58 @@
   "committee": "KU",
   "keywords": ["grundlagsutredning", "regeringsformen", "domstolarnas oberoende", "lagprövning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i juni 2019 att regeringen ska tillsätta en parlamentarisk kommitté för att stärka egendomsskyddet i grundlagen. Regeringen gav i februari 2020 en utredning i uppdrag att se över skyddet för demokratin och domstolarnas oberoende. En utredning om grundlagsskadestånd lades fram i augusti 2020. I november 2021 antog riksdagen budgeten från M, KD och SD, och i december 2021 beslutade riksdagen om 10 miljoner kronor till en utredning om individens rättigheter, äganderätten och domstolarnas oberoende.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601KU27",
+      "designation": "Bet. 2018/19:KU27",
+      "title": "Fri- och rättigheter, m.m.",
+      "date": "2019-06-12",
+      "url": "https://data.riksdagen.se/dokument/H601KU27.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B111",
+      "designation": "Dir. 2020:11",
+      "title": "Förstärkt skydd för demokratin och domstolarnas oberoende",
+      "date": "2020-02-13",
+      "url": "https://data.riksdagen.se/dokument/H8B111.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B344",
+      "designation": "SOU 2020:44",
+      "title": "Grundlagsskadestånd - ett rättighetsskydd för enskilda",
+      "date": "2020-08-20",
+      "url": "https://data.riksdagen.se/dokument/H8B344.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901KU1",
+      "designation": "Bet. 2021/22:KU1",
+      "title": "Utgiftsområde 1 Rikets styrelse",
+      "date": "2021-11-26",
+      "url": "https://data.riksdagen.se/dokument/H901KU1.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

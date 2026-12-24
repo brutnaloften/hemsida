@@ -17,10 +17,48 @@
   "committee": "SoU",
   "keywords": ["LSS", "huvudmannaskap", "personlig assistans", "funktionsnedsättning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i januari 2019 att staten ska ta över ansvaret för personlig assistans, medan övriga LSS-insatser stannar hos kommunerna. Riksdagen beslutade i november 2020 att regeringen skyndsamt ska utreda ett statligt helhetsansvar för personlig assistans. Regeringen gav i september 2021 en utredare i uppdrag att utreda statligt huvudmannaskap för personlig assistans. Dokumenten gäller bara personlig assistans.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H6B388",
+      "designation": "SOU 2018:88",
+      "title": "Översyn av insatser enligt LSS",
+      "date": "2019-01-10",
+      "url": "https://data.riksdagen.se/dokument/H6B388.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU10",
+      "designation": "Bet. 2020/21:SoU10",
+      "title": "Huvudmannaskap för personlig assistans",
+      "date": "2020-11-20",
+      "url": "https://data.riksdagen.se/dokument/H801SoU10.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H9B176",
+      "designation": "Dir. 2021:76",
+      "title": "Statligt huvudmannaskap för personlig assistans",
+      "date": "2021-09-23",
+      "url": "https://data.riksdagen.se/dokument/H9B176.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

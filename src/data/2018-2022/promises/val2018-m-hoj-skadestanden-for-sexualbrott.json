@@ -17,10 +17,38 @@
   "committee": "JuU",
   "keywords": ["skadestånd", "kränkningsersättning", "sexualbrott", "brottsoffer"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om högre kränkningsersättning till brottsoffer, bland dem de som utsatts för sexualbrott. Riksdagen beslutade i maj 2022 om ändringar i skadeståndslagen som gör det möjligt att höja kränkningsersättningen för särskilt integritetskränkande handlingar. Ändringarna gäller brottsoffer generellt och täcker en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903198",
+      "designation": "Prop. 2021/22:198",
+      "title": "Stärkt rätt till skadestånd för brottsoffer",
+      "date": "2022-03-24",
+      "url": "https://data.riksdagen.se/dokument/H903198.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901CU20",
+      "designation": "Bet. 2021/22:CU20",
+      "title": "Stärkt rätt till skadestånd för brottsoffer",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901CU20.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

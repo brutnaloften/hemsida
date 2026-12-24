@@ -17,10 +17,48 @@
   "committee": "SfU",
   "keywords": ["kvalificering", "socialförsäkringar", "bosättningsbaserade förmåner", "nyanlända"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i december 2019 en grundpension kopplad till bosättningstid och arbetsbaserad försäkringstid. I juni 2020 föreslog en ny utredning att regeln som räknar bosättningstid i ett tidigare hemland som försäkringstid för grundpension och sjukersättning tas bort. Riksdagen beslutade i juni 2021 att tidsbegränsade uppehållstillstånd blir huvudregel och att permanent tillstånd kräver självförsörjning samt kunskaper i svenska och samhällskunskap. Dokumenten gäller pension, sjukersättning och uppehållstillstånd.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B353",
+      "designation": "SOU 2019:53",
+      "title": "Grundpension",
+      "date": "2019-12-09",
+      "url": "https://data.riksdagen.se/dokument/H7B353.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B332",
+      "designation": "SOU 2020:32",
+      "title": "Grundpension Några anslutande frågor",
+      "date": "2020-06-05",
+      "url": "https://data.riksdagen.se/dokument/H8B332.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU28",
+      "designation": "Bet. 2020/21:SfU28",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-06-21",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }
