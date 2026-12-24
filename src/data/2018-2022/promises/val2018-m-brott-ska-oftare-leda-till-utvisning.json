@@ -17,10 +17,38 @@
   "committee": "JuU",
   "keywords": ["utvisning på grund av brott", "utlänningslagen", "utländska medborgare", "brott"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2022 fram ett förslag om att ändra utlänningslagen och brottsbalken så att fler utländska medborgare kan utvisas på grund av brott. Riksdagen godkände förslaget i juni 2022 och gav dessutom regeringen i uppdrag att se över obligatorisk utvisningsprövning och undanröja hinder för att verkställa utvisningar.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903224",
+      "designation": "Prop. 2021/22:224",
+      "title": "Utvisning på grund av brott – ett skärpt regelverk",
+      "date": "2022-04-07",
+      "url": "https://data.riksdagen.se/dokument/H903224.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU28",
+      "designation": "Bet. 2021/22:SfU28",
+      "title": "Utvisning på grund av brott – ett skärpt regelverk",
+      "date": "2022-06-08",
+      "url": "https://data.riksdagen.se/dokument/H901SfU28.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

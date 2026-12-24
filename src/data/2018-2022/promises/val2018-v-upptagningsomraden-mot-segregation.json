@@ -17,10 +17,28 @@
   "committee": "UbU",
   "keywords": ["skolsegregation", "skolval", "upptagningsområde", "närhetsprincipen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i april 2020 en rätt till skolplacering i rimlig närhet till hemmet. Den öppnar också för geografiskt urval genom strategiskt dragna upptagningsområden för att minska skolsegregationen, inom ramen för ett gemensamt skolval. Dokumentet visar förslag från en utredning och gäller en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B328",
+      "designation": "SOU 2020:28",
+      "title": "En mer likvärdig skola - minskad skolsegregation och förbättrad resurstilldelning",
+      "date": "2020-04-27",
+      "url": "https://data.riksdagen.se/dokument/H8B328.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,38 @@
   "committee": "SkU",
   "keywords": ["jobbskatteavdrag", "äldre", "arbete efter pension", "skattereduktion"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i oktober 2020 fram ett förslag om en skattereduktion för förvärvsinkomster på 1 500 kronor för 2021, som fungerar som ett jobbskatteavdrag. Riksdagen fattade beslut om förslaget i november 2020. Skattereduktionen gäller alla som arbetar, äldre inräknade, och är därför en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H80337",
+      "designation": "Prop. 2020/21:37",
+      "title": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "date": "2020-10-20",
+      "url": "https://data.riksdagen.se/dokument/H80337.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU14",
+      "designation": "Bet. 2020/21:SkU14",
+      "title": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "date": "2020-11-26",
+      "url": "https://data.riksdagen.se/dokument/H801SkU14.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

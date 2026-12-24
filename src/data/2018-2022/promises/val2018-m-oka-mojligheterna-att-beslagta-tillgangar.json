@@ -17,10 +17,48 @@
   "committee": "JuU",
   "keywords": ["förverkande", "beslag", "brottsvinster", "utvidgat förverkande"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i september 2020 fram ett förslag om kompletterande bestämmelser till EU:s regler om ömsesidigt erkännande av beslut om frysning och förverkande, och riksdagen fattade beslut om det i november 2020. I april 2022 riktade riksdagen ett tillkännagivande till regeringen om att förverkande av kriminellas tillgångar måste förbättras, med en begäran om utredning av omvänd bevisbörda. Dokumenten gäller EU-samarbetet och en uppmaning till regeringen.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H703198",
+      "designation": "Prop. 2019/20:198",
+      "title": "Kompletterande bestämmelser till EU:s förordning om ömsesidigt erkännande av beslut om frysning och beslut om förverkande",
+      "date": "2020-09-01",
+      "url": "https://data.riksdagen.se/dokument/H703198.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU9",
+      "designation": "Bet. 2020/21:JuU9",
+      "title": "Kompletterande bestämmelser till EU:s förordning om ömsesidigt erkännande av beslut om frysning och beslut om förverkande",
+      "date": "2020-11-05",
+      "url": "https://data.riksdagen.se/dokument/H801JuU9.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU44",
+      "designation": "Bet. 2021/22:JuU44",
+      "title": "Nya verktyg mot gängkriminaliteten",
+      "date": "2022-04-21",
+      "url": "https://data.riksdagen.se/dokument/H901JuU44.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

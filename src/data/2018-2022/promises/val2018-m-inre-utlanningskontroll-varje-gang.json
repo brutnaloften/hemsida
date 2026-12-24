@@ -17,10 +17,48 @@
   "committee": "SfU",
   "keywords": ["inre utlänningskontroll", "polisen", "utlänningslagen", "återvändande"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om att Polismyndigheten och Migrationsverket ska få ta foto och fingeravtryck vid inre utlänningskontroll. Riksdagen biföll det i maj 2021. En utredning föreslog i november 2021 en ny grund för fler inre kontroller i gränsnära områden. Dokumenten gäller verktygen vid kontrollerna och de gränsnära områdena.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H803159",
+      "designation": "Prop. 2020/21:159",
+      "title": "Vissa identitetsfrågor inom utlänningsrätten",
+      "date": "2021-03-23",
+      "url": "https://data.riksdagen.se/dokument/H803159.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU24",
+      "designation": "Bet. 2020/21:SfU24",
+      "title": "Vissa identitetsfrågor inom utlänningsrätten",
+      "date": "2021-05-12",
+      "url": "https://data.riksdagen.se/dokument/H801SfU24.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B392",
+      "designation": "SOU 2021:92",
+      "title": "Åtgärder i gränsnära områden",
+      "date": "2021-11-30",
+      "url": "https://data.riksdagen.se/dokument/H9B392.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

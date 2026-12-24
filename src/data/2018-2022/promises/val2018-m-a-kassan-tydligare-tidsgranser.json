@@ -17,10 +17,38 @@
   "committee": "AU",
   "keywords": ["arbetslöshetsförsäkring", "a-kassa", "ersättningsperiod", "omställning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i juni 2020 fram förslag på en ny lag för arbetslöshetsförsäkringen, utformad som en omställningsförsäkring. Ersättningsperioderna skulle vara 66–300 dagar, och ersättningen trappas ned över tid. Riksdagen beslutade i juni 2022 om ett omställningspaket med ändringar i arbetslöshetsförsäkringen och nytt omställnings- och kompetensstöd. Det beslutet gäller omställningsdelen av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B337",
+      "designation": "SOU 2020:37",
+      "title": "Ett nytt regelverk för arbetslöshetsförsäkringen",
+      "date": "2020-06-17",
+      "url": "https://data.riksdagen.se/dokument/H8B337.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU12",
+      "designation": "Bet. 2021/22:AU12",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-06-07",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

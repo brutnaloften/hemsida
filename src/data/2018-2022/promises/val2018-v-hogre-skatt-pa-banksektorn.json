@@ -22,10 +22,38 @@
     "beskattning av banker"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om en riskskatt på kreditinstitut. Skattesatsen skulle höjas från 0,05 till 0,06 procent 2023. Riksdagen biföll förslaget i december 2021 och beslutade om en ny lag om riskskatt. Skatten gäller stora banker och tas ut på skulder över 150 miljarder kronor. Dokumenten gäller löftet om ökat skatteuttag från banksektorn.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H90326",
+      "designation": "Prop. 2021/22:26",
+      "title": "Riskskatt för kreditinstitut",
+      "date": "2021-10-28",
+      "url": "https://data.riksdagen.se/dokument/H90326.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SkU11",
+      "designation": "Bet. 2021/22:SkU11",
+      "title": "Riskskatt för kreditinstitut",
+      "date": "2021-12-13",
+      "url": "https://data.riksdagen.se/dokument/H901SkU11.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

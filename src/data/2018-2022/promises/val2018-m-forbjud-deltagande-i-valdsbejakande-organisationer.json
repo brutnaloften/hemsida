@@ -22,10 +22,68 @@
     "föreningsfrihet"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i juli 2019 en utredare i uppdrag att överväga straffansvar för deltagande i rasistiska organisationer, och utredningen lade i maj 2021 fram ett sådant förslag. Riksdagen beslutade i januari 2020 om straff för samröre med terroristorganisation, och därefter i juni 2021 och maj 2022 om tillkännagivanden om att göra deltagande i terroristorganisation straffbart. Dokumenten gäller rasistiska och terroristorganisationer, alltså en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H7B139",
+      "designation": "Dir. 2019:39",
+      "title": "Förbud mot rasistiska organisationer",
+      "date": "2019-07-04",
+      "url": "https://data.riksdagen.se/dokument/H7B139.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU13",
+      "designation": "Bet. 2019/20:JuU13",
+      "title": "Ett särskilt straffansvar för samröre med en terroristorganisation",
+      "date": "2020-01-22",
+      "url": "https://data.riksdagen.se/dokument/H701JuU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B327",
+      "designation": "SOU 2021:27",
+      "title": "Ett förbud mot rasistiska organisationer",
+      "date": "2021-05-04",
+      "url": "https://data.riksdagen.se/dokument/H9B327.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU29",
+      "designation": "Bet. 2020/21:JuU29",
+      "title": "Terrorism",
+      "date": "2021-06-03",
+      "url": "https://data.riksdagen.se/dokument/H801JuU29.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU31",
+      "designation": "Bet. 2021/22:JuU31",
+      "title": "En samlad straffrättslig terrorismlagstiftning",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901JuU31.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

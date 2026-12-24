@@ -17,10 +17,38 @@
   "committee": "JuU",
   "keywords": ["hedersbrott", "hedersförtryck", "brottsrubricering", "brottsbalken"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om ett nytt brott i brottsbalken, hedersförtryck, med strängare straffskala för upprepade hedersmotiverade brott. Riksdagen biföll förslaget i april 2022. Beslutet inför en särskild brottsrubricering för hedersrelaterad brottslighet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903138",
+      "designation": "Prop. 2021/22:138",
+      "title": "Ett särskilt brott för hedersförtryck",
+      "date": "2022-03-01",
+      "url": "https://data.riksdagen.se/dokument/H903138.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU17",
+      "designation": "Bet. 2021/22:JuU17",
+      "title": "Ett särskilt brott för hedersförtryck",
+      "date": "2022-04-21",
+      "url": "https://data.riksdagen.se/dokument/H901JuU17.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

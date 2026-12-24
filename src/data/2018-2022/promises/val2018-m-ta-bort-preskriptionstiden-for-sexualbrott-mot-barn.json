@@ -17,10 +17,58 @@
   "committee": "JuU",
   "keywords": ["preskription", "sexualbrott mot barn", "avskaffad preskription", "brottsbalken"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen uppmanade regeringen i april 2019 att se över preskriptionen för vissa sexualbrott. Regeringen föreslog i januari 2020 att preskriptionen slopas för våldtäkt och könsstympning av barn, och riksdagen biföll det i mars 2020. En utredning från december 2021 föreslog att preskriptionen slopas för brott med livstidsstraff. Det gäller bara en del av löftet, eftersom övriga sexualbrott mot barn omfattas av andra regler.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU11",
+      "designation": "Bet. 2018/19:JuU11",
+      "title": "Straffrättsliga frågor",
+      "date": "2019-04-05",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70369",
+      "designation": "Prop. 2019/20:69",
+      "title": "Barnpornografibrottet och preskription av brott mot barn",
+      "date": "2020-01-28",
+      "url": "https://data.riksdagen.se/dokument/H70369.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU22",
+      "designation": "Bet. 2019/20:JuU22",
+      "title": "Barnpornografibrottet och preskription av brott mot barn",
+      "date": "2020-03-26",
+      "url": "https://data.riksdagen.se/dokument/H701JuU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B390",
+      "designation": "SOU 2021:90",
+      "title": "En översyn av den straffrättsliga regleringen om preskription",
+      "date": "2021-12-01",
+      "url": "https://data.riksdagen.se/dokument/H9B390.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

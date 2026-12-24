@@ -17,10 +17,28 @@
   "committee": "SfU",
   "keywords": ["medborgarskap", "språktest", "samhällskunskapstest", "medborgarskapslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i januari 2021 ett betänkande om krav på kunskaper i svenska och samhällskunskap för svenskt medborgarskap. Utredningen föreslår ett lagfäst kunskapskrav och ett nytt medborgarskapsprov. Dokumentet visar förslag, inget beslut.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "ZZB32",
+      "designation": "SOU 2021:2",
+      "title": "Krav på kunskaper i svenska och samhällskunskap för svenskt medborgarskap",
+      "date": "2021-01-13",
+      "url": "https://data.riksdagen.se/dokument/ZZB32.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

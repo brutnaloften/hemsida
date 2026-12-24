@@ -17,10 +17,48 @@
   "committee": "JuU",
   "keywords": ["djurplågeri", "straffskärpning", "djurskydd", "brottsbalken"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i februari 2020 ett nytt brott, grovt djurplågeri, med fängelse i sex månader till fyra år. Regeringen lade i oktober 2021 fram en proposition med samma förslag. Riksdagen biföll propositionen i februari 2022, och ändringen i brottsbalken innebär skärpta straff för djurplågeri.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B37",
+      "designation": "SOU 2020:7",
+      "title": "Brott mot djur - Skärpta straff och ett mer effektivt sanktionssystem",
+      "date": "2020-02-11",
+      "url": "https://data.riksdagen.se/dokument/H8B37.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90318",
+      "designation": "Prop. 2021/22:18",
+      "title": "Brott mot djur - skärpta straff och ett mer effektivt sanktionssystem",
+      "date": "2021-10-07",
+      "url": "https://data.riksdagen.se/dokument/H90318.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU12",
+      "designation": "Bet. 2021/22:MJU12",
+      "title": "Brott mot djur – skärpta straff och ett mer effektivt sanktionssystem",
+      "date": "2022-01-27",
+      "url": "https://data.riksdagen.se/dokument/H901MJU12.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

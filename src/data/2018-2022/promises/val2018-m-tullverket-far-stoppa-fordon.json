@@ -17,10 +17,68 @@
   "committee": "JuU",
   "keywords": ["Tullverket", "befogenheter", "stöldgods", "utförsel", "fordon"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i september 2020 om utökad förundersökningsrätt för Tullverket och bad regeringen ge Tullverket rätt att stoppa och beslagta misstänkt stöldgods. Regeringen lade i maj 2021 fram ett förslag om vidgade befogenheter att ingripa mot brott, och riksdagen biföll det i juni 2021. En utredning från september 2022 föreslår en generell rätt för tulltjänstemän att stoppa fordon.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU2",
+      "designation": "Bet. 2020/21:JuU2",
+      "title": "Utvidgad förundersökningsrätt för Tullverket",
+      "date": "2020-09-24",
+      "url": "https://data.riksdagen.se/dokument/H801JuU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803192",
+      "designation": "Prop. 2020/21:192",
+      "title": "Tullverket ges en utökad möjlighet att ingripa mot brott",
+      "date": "2021-05-06",
+      "url": "https://data.riksdagen.se/dokument/H803192.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU37",
+      "designation": "Bet. 2020/21:JuU37",
+      "title": "Tullverket ges en utökad möjlighet att ingripa mot brott",
+      "date": "2021-06-17",
+      "url": "https://data.riksdagen.se/dokument/H801JuU37.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SkU1",
+      "designation": "Bet. 2021/22:SkU1",
+      "title": "Utgiftsområde 3 Skatt, tull och exekution",
+      "date": "2021-12-07",
+      "url": "https://data.riksdagen.se/dokument/H901SkU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB348",
+      "designation": "SOU 2022:48",
+      "title": "Tullverkets rättsliga befogenheter i en ny tid",
+      "date": "2022-09-05",
+      "url": "https://data.riksdagen.se/dokument/HAB348.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

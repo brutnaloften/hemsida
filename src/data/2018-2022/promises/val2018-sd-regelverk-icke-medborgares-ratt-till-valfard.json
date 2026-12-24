@@ -17,10 +17,38 @@
   "committee": "SfU",
   "keywords": ["icke-medborgare", "välfärd", "rätt till förmåner", "medborgarskap"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i december 2019 en ny grundpension som kräver stark anknytning till Sverige, mätt i bosättningstid. I juni 2020 lade en ny utredning fram förslag om bosättningsbaserade regler för grundpension och grundersättning, bland annat att tid i tidigare hemland inte längre ska räknas. Dokumenten visar förslag, inget beslut, och gäller bara några enskilda förmåner.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B353",
+      "designation": "SOU 2019:53",
+      "title": "Grundpension",
+      "date": "2019-12-09",
+      "url": "https://data.riksdagen.se/dokument/H7B353.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B332",
+      "designation": "SOU 2020:32",
+      "title": "Grundpension Några anslutande frågor",
+      "date": "2020-06-05",
+      "url": "https://data.riksdagen.se/dokument/H8B332.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

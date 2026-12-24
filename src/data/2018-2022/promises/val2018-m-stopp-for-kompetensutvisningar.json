@@ -17,10 +17,58 @@
   "committee": "SfU",
   "keywords": ["kompetensutvisningar", "arbetskraftsinvandring", "arbetstillstånd", "förlängning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen riktade i mars 2020 ett tillkännagivande till regeringen om nya direktiv till utredningen om arbetskraftsinvandring för att stoppa kompetensutvisningar. Utredningen föreslog i februari 2021 bland annat att tillstånd ska kunna förlängas och att återkallelse får underlåtas vid mindre fel. Regeringen lade i februari 2022 fram ett förslag om skärpta och förbättrade regler, och riksdagen sa ja till det i april 2022, med regler som ska motverka kompetensutvisningar vid mindre fel.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU25",
+      "designation": "Bet. 2019/20:SfU25",
+      "title": "Nya direktiv till utredningen om arbetskraftsinvandring",
+      "date": "2020-03-26",
+      "url": "https://data.riksdagen.se/dokument/H701SfU25.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "ZZB35",
+      "designation": "SOU 2021:5",
+      "title": "Ett förbättrat system för arbetskraftsinvandring",
+      "date": "2021-02-03",
+      "url": "https://data.riksdagen.se/dokument/ZZB35.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903134",
+      "designation": "Prop. 2021/22:134",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-02-24",
+      "url": "https://data.riksdagen.se/dokument/H903134.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU22",
+      "designation": "Bet. 2021/22:SfU22",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H901SfU22.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

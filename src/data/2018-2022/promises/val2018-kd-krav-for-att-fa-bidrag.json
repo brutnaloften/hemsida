@@ -17,10 +17,38 @@
   "committee": "AU",
   "keywords": ["etableringsersättning", "försörjningsstöd", "aktivitetskrav", "sfi"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i december 2020 en språkplikt: den som behöver ska delta i sfi för att ha rätt till försörjningsstöd. Riksdagen sa ja till förslaget i början av 2021. Beslutet gäller kravet på svenskundervisning, en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H80355",
+      "designation": "Prop. 2020/21:55",
+      "title": "Språkplikt - deltagande i vuxenutbildning i svenska för invandrare (sfi) för rätt till försörjningsstöd",
+      "date": "2020-12-08",
+      "url": "https://data.riksdagen.se/dokument/H80355.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU21",
+      "designation": "Bet. 2020/21:SoU21",
+      "title": "Språkplikt – deltagande i vuxenutbildning i svenska för invandrare (sfi) för rätt till försörjningsstöd",
+      "date": "2021-02-24",
+      "url": "https://data.riksdagen.se/dokument/H801SoU21.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

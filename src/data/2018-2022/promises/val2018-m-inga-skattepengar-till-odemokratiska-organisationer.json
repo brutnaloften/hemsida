@@ -17,10 +17,38 @@
   "committee": "KU",
   "keywords": ["demokrativillkor", "statsbidrag", "civilsamhället", "organisationer"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i juni 2019 förslag om ett gemensamt demokrativillkor för statliga bidrag till civilsamhället, med regler om återkrav. I augusti 2022 lade regeringen fram en proposition om demokrativillkor för stöd från Allmänna arvsfonden och till trossamfund. Där anges också att samma villkor ska gälla annat statligt stöd till civilsamhället.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B335",
+      "designation": "SOU 2019:35",
+      "title": "Demokrativillkor för bidrag till civilsamhället",
+      "date": "2019-06-17",
+      "url": "https://data.riksdagen.se/dokument/H7B335.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903272",
+      "designation": "Prop. 2021/22:272",
+      "title": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "date": "2022-08-02",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

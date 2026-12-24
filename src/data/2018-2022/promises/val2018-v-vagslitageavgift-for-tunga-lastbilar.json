@@ -17,10 +17,38 @@
   "committee": "SkU",
   "keywords": ["vägslitageskatt", "kilometerskatt", "tunga lastbilar", "vägslitageavgift"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen gav i april 2020 en utredning i uppdrag att analysera ett nytt avståndsbaserat, miljöstyrande system för tunga lastbilar som fångar bland annat vägslitage. I april 2022 lämnade utredningen förslag på en avståndsbaserad skatt som varierar efter bland annat avgasklass, vikt och koldioxidklass. Dokumenten visar förslag, inget beslut.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "H8B138",
+      "designation": "Dir. 2020:38",
+      "title": "Nytt miljöstyrande system för godstransporter på väg",
+      "date": "2020-04-16",
+      "url": "https://data.riksdagen.se/dokument/H8B138.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB313",
+      "designation": "SOU 2022:13",
+      "title": "Godstransporter på väg - vissa frågeställningar kring ett nytt miljöstyrande system",
+      "date": "2022-04-01",
+      "url": "https://data.riksdagen.se/dokument/HAB313.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

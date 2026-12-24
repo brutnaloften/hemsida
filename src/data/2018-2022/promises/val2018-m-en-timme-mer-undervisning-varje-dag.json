@@ -17,10 +17,38 @@
   "committee": "UbU",
   "keywords": ["undervisningstid", "timplan", "lågstadiet", "grundskolan"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om frivillig extra studietid, minst två timmar i veckan, i årskurs 4–9 och mer lovskola för årskurs 9. Riksdagen biföll förslaget i maj 2022. Betänkandet tar också upp att Skolverket ska förbereda en extra timme undervisning per dag i lågstadiet. Dokumenten gäller en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903111",
+      "designation": "Prop. 2021/22:111",
+      "title": "Mer tid till lärande – extra studietid och utökad lovskola",
+      "date": "2022-03-01",
+      "url": "https://data.riksdagen.se/dokument/H903111.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU30",
+      "designation": "Bet. 2021/22:UbU30",
+      "title": "Mer tid till lärande, extra studietid och utökad lovskola",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901UbU30.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

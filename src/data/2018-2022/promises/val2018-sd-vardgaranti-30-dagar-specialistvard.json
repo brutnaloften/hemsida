@@ -17,10 +17,28 @@
   "committee": "SoU",
   "keywords": ["vårdgaranti", "väntetid", "specialistvård", "psykisk ohälsa barn"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från maj 2022 gick igenom vårdgarantin. Den föreslog högst 60 dagar till specialistbedömning och 90 dagar till behandling, alltså längre tider än löftets 30 dagar. Utredningen avstyrkte lagstiftning om 14-dagarsgarantin och om särskilda garantier, och BUP-målet 30+30 dagar behölls som ett mål. Dokumentet är ett förslag från en utredning.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HAB322",
+      "designation": "SOU 2022:22",
+      "title": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

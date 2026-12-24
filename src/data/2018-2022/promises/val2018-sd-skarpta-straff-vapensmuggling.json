@@ -22,10 +22,38 @@
     "minimistraff"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i september 2020 fram ett förslag om särskilda, strängare brott för smuggling av vapen och explosiva varor, och om att höja maxstraffet för de allvarligaste vapenbrotten från sex till sju år. Riksdagen biföll propositionen i november 2020. Dokumenten gäller vapensmuggling och straffskärpningar, en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H703200",
+      "designation": "Prop. 2019/20:200",
+      "title": "En strängare syn på hantering av vapen och explosiva varor",
+      "date": "2020-09-01",
+      "url": "https://data.riksdagen.se/dokument/H703200.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU5",
+      "designation": "Bet. 2020/21:JuU5",
+      "title": "En strängare syn på hantering av vapen och explosiva varor",
+      "date": "2020-10-27",
+      "url": "https://data.riksdagen.se/dokument/H801JuU5.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

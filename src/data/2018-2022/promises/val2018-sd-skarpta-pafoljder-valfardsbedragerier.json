@@ -17,10 +17,48 @@
   "committee": "SfU",
   "keywords": ["bidragsbrott", "välfärdsbrott", "socialförsäkring", "bedrägeri"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i juni 2019 fram ett förslag om att höja maxstraffet för grovt bidragsbrott från fyra till sex år och att utvidga bidragsbrottslagen. Riksdagen fattade beslut i frågan i oktober 2019. Det täcker den del av löftet som gäller strängare straff. I juni 2021 beslutade riksdagen också om ett tillkännagivande om ökat samarbete mellan myndigheter mot bidragsfusk.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H603132",
+      "designation": "Prop. 2018/19:132",
+      "title": "Ett starkare skydd för välfärdssystemen",
+      "date": "2019-06-03",
+      "url": "https://data.riksdagen.se/dokument/H603132.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU8",
+      "designation": "Bet. 2019/20:SfU8",
+      "title": "Ett starkare skydd för välfärdssystemen",
+      "date": "2019-10-11",
+      "url": "https://data.riksdagen.se/dokument/H701SfU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU41",
+      "designation": "Bet. 2020/21:JuU41",
+      "title": "Åtgärder för att förbättra polisens effektivitet",
+      "date": "2021-06-11",
+      "url": "https://data.riksdagen.se/dokument/H801JuU41.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

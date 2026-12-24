@@ -22,10 +22,28 @@
     "upphandlingslagen"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "I november 2019 lades ett förslag i en departementspromemoria om att statligt ägda bolag ska kräva kollektivavtalsvillkor, eller lägsta nivåer enligt centrala avtal, av leverantörer vid inköp över tröskelvärdet. Dokumentet visar ett förslag, inget beslut. Det gäller bara bolag med statligt ägande, alltså en del av löftet om all offentlig upphandling.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "H7B425",
+      "designation": "Ds 2019:25",
+      "title": "Krav på arbetsrättsliga villkor vid inköp för bolag med statligt ägande",
+      "date": "2019-11-25",
+      "url": "https://data.riksdagen.se/dokument/H7B425.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

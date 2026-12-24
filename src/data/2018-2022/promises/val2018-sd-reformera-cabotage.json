@@ -17,10 +17,58 @@
   "committee": "TU",
   "keywords": ["cabotage", "åkerier", "yrkestrafik", "godstransporter"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om EU:s mobilitetspaket, med utstationeringsregler som gäller cabotage. En utredning föreslog i april 2022 att gränspassagedata ska användas för bättre kontroll av cabotage. Riksdagen biföll förslaget i maj 2022 och beslutade i juni 2022 om utökad klampning, så att sanktionsavgifter från utländska åkerier betalas. Dokumenten gäller utstationering, kontroll och sanktioner kring cabotage, alltså en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903166",
+      "designation": "Prop. 2021/22:166",
+      "title": "Genomförande av mobilitetspaketet",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903166.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB313",
+      "designation": "SOU 2022:13",
+      "title": "Godstransporter på väg - vissa frågeställningar kring ett nytt miljöstyrande system",
+      "date": "2022-04-01",
+      "url": "https://data.riksdagen.se/dokument/HAB313.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901TU15",
+      "designation": "Bet. 2021/22:TU15",
+      "title": "Yrkestrafik och taxi",
+      "date": "2022-05-12",
+      "url": "https://data.riksdagen.se/dokument/H901TU15.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901TU20",
+      "designation": "Bet. 2021/22:TU20",
+      "title": "Klampning av fordon",
+      "date": "2022-06-15",
+      "url": "https://data.riksdagen.se/dokument/H901TU20.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

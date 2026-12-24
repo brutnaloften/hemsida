@@ -17,10 +17,38 @@
   "committee": "AU",
   "keywords": ["kollektivavtal", "utstationering", "lex Laval", "svenska modellen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i juni 2019 hur ändringarna i EU:s utstationeringsdirektiv ska genomföras. Utländska arbetsgivare skulle följa svenska kollektivavtalsvillkor, och fack skulle kunna vidta stridsåtgärder. Riksdagen beslutade i juni 2020 om lagändringar för likabehandling och skydd vid utstationering. Detta gäller utstationerade arbetstagare, alltså en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B325",
+      "designation": "SOU 2019:25",
+      "title": "Genomförande av ändringar i utstationeringsdirektivet",
+      "date": "2019-06-04",
+      "url": "https://data.riksdagen.se/dokument/H7B325.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701AU14",
+      "designation": "Bet. 2019/20:AU14",
+      "title": "Mer likabehandling och ett stärkt skydd vid utstationering",
+      "date": "2020-06-05",
+      "url": "https://data.riksdagen.se/dokument/H701AU14.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

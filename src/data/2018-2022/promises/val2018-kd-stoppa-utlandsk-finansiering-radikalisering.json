@@ -22,10 +22,48 @@
     "statsbidrag till trossamfund"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i juni 2019 demokrativillkor för statliga bidrag till civilsamhället. Riksdagen beslutade i juni 2022 om ett tillkännagivande om en utredning av åtgärder mot utländsk finansiering av religiös verksamhet som sprider extremism. I augusti 2022 la regeringen fram ett förslag om demokrativillkor för stöd till trossamfund och civilsamhället.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B335",
+      "designation": "SOU 2019:35",
+      "title": "Demokrativillkor för bidrag till civilsamhället",
+      "date": "2019-06-17",
+      "url": "https://data.riksdagen.se/dokument/H7B335.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901KU29",
+      "designation": "Bet. 2021/22:KU29",
+      "title": "Fri- och rättigheter m.m.",
+      "date": "2022-06-01",
+      "url": "https://data.riksdagen.se/dokument/H901KU29.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903272",
+      "designation": "Prop. 2021/22:272",
+      "title": "Statens stöd till trossamfund samt demokrativillkor vid stöd till civilsamhället",
+      "date": "2022-08-02",
+      "url": "https://data.riksdagen.se/dokument/H903272.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

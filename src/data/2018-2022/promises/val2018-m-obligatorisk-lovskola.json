@@ -22,5 +22,26 @@
     "date": "2026-12-23",
     "history": []
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801UbU1",
+      "designation": "Bet. 2020/21:UbU1",
+      "title": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "date": "2020-12-10",
+      "url": "https://data.riksdagen.se/dokument/H801UbU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B330",
+      "designation": "SOU 2021:30",
+      "title": "Kampen om tiden - mer tid till lärande",
+      "date": "2021-04-27",
+      "url": "https://data.riksdagen.se/dokument/H9B330.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,58 @@
   "committee": "UbU",
   "keywords": ["språkförskola", "förskola", "nyanlända barn", "svenska språket"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "I december 2018 antog riksdagen M- och KD-reservationen till budgeten, med ett tillkännagivande om en utredning av obligatorisk språkförskola för nyanlända barn från tre år och 100 miljoner kronor för 2019. En utredning föreslog i november 2020 att barn ska erbjudas förskola från tre års ålder. Regeringen föreslog i mars 2022, och riksdagen beslutade i juni 2022, att kommunerna ska kontakta vårdnadshavare, erbjuda förskola till barn som bott kort tid i Sverige och reservera en förskoleplats för barn som ska fylla tre år.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601UbU1",
+      "designation": "Bet. 2018/19:UbU1",
+      "title": "Utgiftsområde 16 Utbildning och universitetsforskning",
+      "date": "2018-12-17",
+      "url": "https://data.riksdagen.se/dokument/H601UbU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B367",
+      "designation": "SOU 2020:67",
+      "title": "Förskola för alla barn - för bättre språkutveckling i svenska",
+      "date": "2020-11-23",
+      "url": "https://data.riksdagen.se/dokument/H8B367.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903132",
+      "designation": "Prop. 2021/22:132",
+      "title": "Förskola för fler barn",
+      "date": "2022-03-08",
+      "url": "https://data.riksdagen.se/dokument/H903132.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU24",
+      "designation": "Bet. 2021/22:UbU24",
+      "title": "Förskola för fler barn",
+      "date": "2022-06-01",
+      "url": "https://data.riksdagen.se/dokument/H901UbU24.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

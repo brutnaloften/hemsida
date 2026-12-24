@@ -17,10 +17,68 @@
   "committee": "JuU",
   "keywords": ["blåljuspersonal", "våld mot tjänsteman", "straffskärpning", "blåljussabotage"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i april 2019 att regeringen snabbt ska återkomma med ett lagförslag om ett stärkt straffrättsligt skydd för blåljuspersonal. I november 2019 biföll riksdagen regeringens förslag om ett nytt brott, sabotage mot blåljusverksamhet, och en strängare straffskala för grovt våld mot tjänsteman. Riksdagen begärde i april 2022 ett eget brott för våld mot tjänsteman med minst sex månaders fängelse.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU11",
+      "designation": "Bet. 2018/19:JuU11",
+      "title": "Straffrättsliga frågor",
+      "date": "2019-04-05",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H603155",
+      "designation": "Prop. 2018/19:155",
+      "title": "Ett stärkt straffrättsligt skydd för blåljusverksamhet och myndighetsutövning",
+      "date": "2019-07-09",
+      "url": "https://data.riksdagen.se/dokument/H603155.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU8",
+      "designation": "Bet. 2019/20:JuU8",
+      "title": "Ett stärkt straffrättsligt skydd för blåljusverksamhet och myndighetsutövning",
+      "date": "2019-11-11",
+      "url": "https://data.riksdagen.se/dokument/H701JuU8.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU24",
+      "designation": "Bet. 2020/21:JuU24",
+      "title": "Straffrättsliga frågor",
+      "date": "2021-06-02",
+      "url": "https://data.riksdagen.se/dokument/H801JuU24.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU23",
+      "designation": "Bet. 2021/22:JuU23",
+      "title": "Straffrättsliga frågor",
+      "date": "2022-04-12",
+      "url": "https://data.riksdagen.se/dokument/H901JuU23.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

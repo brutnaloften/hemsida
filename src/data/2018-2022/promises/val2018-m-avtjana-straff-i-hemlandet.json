@@ -22,10 +22,88 @@
     "hemland"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i april 2019 att personer som inte bor i Sverige främst ska avtjäna straffet i hemlandet. Under 2019–2022 följde förslag om snabbare överföring av straffverkställighet, främst till EU-länder, och riksdagen biföll sådana ändringar i maj 2020. I maj 2021 och april 2022 uppmanade riksdagen regeringen att utländska medborgare som huvudregel ska avtjäna straffet i hemlandet och att överföringarna ska öka markant.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU13",
+      "designation": "Bet. 2018/19:JuU13",
+      "title": "Kriminalvårdsfrågor",
+      "date": "2019-04-15",
+      "url": "https://data.riksdagen.se/dokument/H601JuU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H7B49",
+      "designation": "Ds 2019:9",
+      "title": "En effektivare hantering av ärenden om överförande av straffverkställighet",
+      "date": "2019-05-17",
+      "url": "https://data.riksdagen.se/dokument/H7B49.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70389",
+      "designation": "Prop. 2019/20:89",
+      "title": "En effektivare hantering av ärenden om överförande av straffverkställighet",
+      "date": "2020-03-17",
+      "url": "https://data.riksdagen.se/dokument/H70389.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU40",
+      "designation": "Bet. 2019/20:JuU40",
+      "title": "En effektivare hantering av ärenden om överförande av straffverkställighet",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H701JuU40.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU26",
+      "designation": "Bet. 2020/21:JuU26",
+      "title": "Kriminalvårdsfrågor",
+      "date": "2021-05-06",
+      "url": "https://data.riksdagen.se/dokument/H801JuU26.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU25",
+      "designation": "Bet. 2021/22:JuU25",
+      "title": "Kriminalvårdsfrågor",
+      "date": "2022-04-06",
+      "url": "https://data.riksdagen.se/dokument/H901JuU25.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903273",
+      "designation": "Prop. 2021/22:273",
+      "title": "Förbättrad hantering av ärenden om överförande av straffverkställighet",
+      "date": "2022-07-12",
+      "url": "https://data.riksdagen.se/dokument/H903273.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

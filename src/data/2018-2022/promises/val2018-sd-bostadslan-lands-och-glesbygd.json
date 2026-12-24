@@ -17,10 +17,28 @@
   "committee": "CU",
   "keywords": ["bostadslån", "landsbygd", "glesbygd", "kreditgaranti"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från mars 2022 pekade på att ett statligt topplån behövs för att stödja allmännyttiga aktörer som bygger på landsbygden. Det gäller bara en del av löftet, nämligen lån till dem som bygger bostäder. Dokumentet visar ett förslag från en utredning, inget beslut.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HAB314",
+      "designation": "SOU 2022:14",
+      "title": "Sänk tröskeln till en god bostad",
+      "date": "2022-03-30",
+      "url": "https://data.riksdagen.se/dokument/HAB314.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

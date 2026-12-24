@@ -17,10 +17,48 @@
   "committee": "UbU",
   "keywords": ["studiemedel", "åldersgräns", "CSN", "omställning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om att höja övre åldersgränsen för studiemedel från 56 till 60 år och justera lånetrappan. Riksdagen godkände förslaget i maj 2021, med höjda gränser även för återbetalning, avskrivning och studiestartsstöd. Budgetbeslutet i december 2020 hade redan beräknat medel från 2022.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H801UbU2",
+      "designation": "Bet. 2020/21:UbU2",
+      "title": "Utgiftsområde 15 Studiestöd",
+      "date": "2020-12-10",
+      "url": "https://data.riksdagen.se/dokument/H801UbU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803122",
+      "designation": "Prop. 2020/21:122",
+      "title": "Bättre studiestöd högre upp i åldrarna",
+      "date": "2021-03-17",
+      "url": "https://data.riksdagen.se/dokument/H803122.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801UbU17",
+      "designation": "Bet. 2020/21:UbU17",
+      "title": "Bättre studiestöd högre upp i åldrarna",
+      "date": "2021-05-21",
+      "url": "https://data.riksdagen.se/dokument/H801UbU17.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

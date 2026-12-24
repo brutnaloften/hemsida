@@ -17,10 +17,78 @@
   "committee": "JuU",
   "keywords": ["tillträdesförbud", "butiksstölder", "handeln", "trakasserier"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Efter ett förslag i en departementspromemoria i januari 2019 uppmanade riksdagen i april 2019 regeringen att snabbt återkomma med ett lagförslag om tillträdesförbud till butiker. Regeringen lade fram ett sådant förslag i november 2020, och riksdagen biföll det i januari 2021. Förbudet gäller risk för brott eller allvarlig trakasseri i butik. Under 2022 utvidgades lagen till badanläggningar och bibliotek.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "ds",
+      "dok_id": "H7B41",
+      "designation": "Ds 2019:1",
+      "title": "Straffrättsliga åtgärder mot tillgreppsbrott och vissa andra brott",
+      "date": "2019-01-23",
+      "url": "https://data.riksdagen.se/dokument/H7B41.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU11",
+      "designation": "Bet. 2018/19:JuU11",
+      "title": "Straffrättsliga frågor",
+      "date": "2019-04-05",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80352",
+      "designation": "Prop. 2020/21:52",
+      "title": "Tillträdesförbud till butik och förstärkt straffrättsligt skydd mot tillgreppsbrottslighet",
+      "date": "2020-11-24",
+      "url": "https://data.riksdagen.se/dokument/H80352.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU13",
+      "designation": "Bet. 2020/21:JuU13",
+      "title": "Tillträdesförbud till butik och förstärkt straffrättsligt skydd mot tillgreppsbrottslighet",
+      "date": "2021-01-21",
+      "url": "https://data.riksdagen.se/dokument/H801JuU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903108",
+      "designation": "Prop. 2021/22:108",
+      "title": "Tillträdesförbud till badanläggningar och bibliotek",
+      "date": "2022-02-08",
+      "url": "https://data.riksdagen.se/dokument/H903108.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU18",
+      "designation": "Bet. 2021/22:JuU18",
+      "title": "Tillträdesförbud till badanläggningar och bibliotek",
+      "date": "2022-04-07",
+      "url": "https://data.riksdagen.se/dokument/H901JuU18.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

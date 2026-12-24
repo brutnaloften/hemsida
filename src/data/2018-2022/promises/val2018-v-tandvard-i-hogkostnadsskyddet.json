@@ -17,10 +17,28 @@
   "committee": "SoU",
   "keywords": ["tandvård", "högkostnadsskydd", "tandvårdsstöd", "tandvårdsreform"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i mars 2021 sitt betänkande om ett tandvårdssystem för en mer jämlik tandhälsa. Utredningen ser tandhälsan som en del av den allmänna hälsan och beräknar kostnaderna för fyra modeller för ett högkostnadsskydd som ligger närmare hälso- och sjukvårdens. Dokumentet visar förslag från en utredning och gäller en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "ZZB38d2",
+      "designation": "SOU 2021:8",
+      "title": "När behovet får styra - ett tandvårdssystem för en mer jämlik tandhälsa, del 2",
+      "date": "2021-03-02",
+      "url": "https://data.riksdagen.se/dokument/ZZB38d2.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

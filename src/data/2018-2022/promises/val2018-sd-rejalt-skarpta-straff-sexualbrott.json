@@ -17,10 +17,88 @@
   "committee": "JuU",
   "keywords": ["sexualbrott", "våldtäkt", "straffskärpning", "brottsbalken"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen gav 2019 och 2020 regeringen tillkännagivanden om att se över straffskalorna för sexualbrott och höja minimistraffet för våldtäkt till tre år. I april 2020 beslutade riksdagen också om ett högre minimistraff för grovt barnpornografibrott. Regeringen lade i april 2022 fram en proposition om kraftigt höjda minimistraff för bland annat våldtäkt, sexuella övergrepp och sexuella handlingar mot barn, och riksdagen biföll förslaget i juni 2022.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU11",
+      "designation": "Bet. 2018/19:JuU11",
+      "title": "Straffrättsliga frågor",
+      "date": "2019-04-05",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU22",
+      "designation": "Bet. 2019/20:JuU22",
+      "title": "Barnpornografibrottet och preskription av brott mot barn",
+      "date": "2020-03-26",
+      "url": "https://data.riksdagen.se/dokument/H701JuU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU26",
+      "designation": "Bet. 2019/20:JuU26",
+      "title": "Straffrättsliga frågor",
+      "date": "2020-04-29",
+      "url": "https://data.riksdagen.se/dokument/H701JuU26.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU35",
+      "designation": "Bet. 2020/21:JuU35",
+      "title": "Barn som bevittnar brott",
+      "date": "2021-05-24",
+      "url": "https://data.riksdagen.se/dokument/H801JuU35.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU23",
+      "designation": "Bet. 2021/22:JuU23",
+      "title": "Straffrättsliga frågor",
+      "date": "2022-04-12",
+      "url": "https://data.riksdagen.se/dokument/H901JuU23.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903231",
+      "designation": "Prop. 2021/22:231",
+      "title": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H903231.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU41",
+      "designation": "Bet. 2021/22:JuU41",
+      "title": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "date": "2022-06-10",
+      "url": "https://data.riksdagen.se/dokument/H901JuU41.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

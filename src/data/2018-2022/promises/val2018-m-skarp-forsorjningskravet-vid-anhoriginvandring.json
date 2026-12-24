@@ -17,10 +17,38 @@
   "committee": "SfU",
   "keywords": ["försörjningskrav", "anhöriginvandring", "familjeåterförening", "utlänningslagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2021 fram ett förslag om ändrade regler i utlänningslagen, bland annat om försörjningskravet vid anhöriginvandring. Riksdagen biföll förslaget i juni 2021. Det slopar undantaget från försörjningskravet när anknytningspersonen har alternativt skydd och skärper kraven för personer med tidsbegränsade tillstånd. Skärpningen gäller vissa grupper.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H803191",
+      "designation": "Prop. 2020/21:191",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-04-29",
+      "url": "https://data.riksdagen.se/dokument/H803191.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU28",
+      "designation": "Bet. 2020/21:SfU28",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-06-21",
+      "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

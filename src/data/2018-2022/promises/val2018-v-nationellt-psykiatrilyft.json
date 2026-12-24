@@ -17,10 +17,68 @@
   "committee": "SoU",
   "keywords": ["psykiatri", "psykisk ohälsa", "psykiatrisk vård", "nationell satsning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2019 om en budget som bland annat avsätter drygt 2 miljarder kronor till psykiatri, med en miljard till vuxen- och barnpsykiatri och 300 miljoner extra till barn- och ungdomspsykiatrin. Våren 2020 lade regeringen fram ett förslag om regler som minskar användningen av tvångsåtgärder mot barn i psykiatrisk tvångsvård, och riksdagen beslutade om det i maj. Två utredningar 2021 föreslog ansvar för psykisk ohälsa i primärvården och en reform för samsjuklighet. Dessa gäller delar av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701SoU1",
+      "designation": "Bet. 2019/20:SoU1",
+      "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "date": "2019-12-13",
+      "url": "https://data.riksdagen.se/dokument/H701SoU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70384",
+      "designation": "Prop. 2019/20:84",
+      "title": "Förbättringar för barn inom den psykiatriska tvångsvården",
+      "date": "2020-03-02",
+      "url": "https://data.riksdagen.se/dokument/H70384.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SoU15",
+      "designation": "Bet. 2019/20:SoU15",
+      "title": "Förbättringar för barn inom den psykiatriska tvångsvården",
+      "date": "2020-05-07",
+      "url": "https://data.riksdagen.se/dokument/H701SoU15.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "ZZB36",
+      "designation": "SOU 2021:6",
+      "title": "God och nära vård - Rätt stöd till psykisk hälsa",
+      "date": "2021-01-28",
+      "url": "https://data.riksdagen.se/dokument/ZZB36.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B393",
+      "designation": "SOU 2021:93",
+      "title": "Från delar till helhet - En reform för samordnade, behovsanpassade och personcentrerade insatser till personer med samsjuklighet",
+      "date": "2021-11-26",
+      "url": "https://data.riksdagen.se/dokument/H9B393.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

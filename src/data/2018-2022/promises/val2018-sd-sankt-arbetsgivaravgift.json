@@ -17,10 +17,58 @@
   "committee": "SkU",
   "keywords": ["arbetsgivaravgift", "socialavgifter", "småföretag", "skatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i januari 2021 en tillfälligt nedsatt arbetsgivaravgift för unga mellan 18 och 22 år, och riksdagen beslutade om detta i februari 2021. I februari 2022 föreslog regeringen en förstärkt nedsättning för 19–23-åringar sommaren 2022, och riksdagen beslutade om den i mars 2022. Dokumenten gäller bara avgiften för unga, alltså en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H80383",
+      "designation": "Prop. 2020/21:83",
+      "title": "Extra ändringsbudget för 2021 - Förstärkta stöd till företag, nedsättning av arbetsgivaravgifter för unga och andra åtgärder med anledning av coronaviruset",
+      "date": "2021-01-19",
+      "url": "https://data.riksdagen.se/dokument/H80383.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU42",
+      "designation": "Bet. 2020/21:FiU42",
+      "title": "Extra ändringsbudget för 2021 - Förstärkta stöd till företag, nedsättning av arbetsgivaravgifter för unga och andra åtgärder med anledning av coronaviruset",
+      "date": "2021-02-02",
+      "url": "https://data.riksdagen.se/dokument/H801FiU42.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90397",
+      "designation": "Prop. 2021/22:97",
+      "title": "Förstärkt nedsättning av arbetsgivaravgifter för 19-23-åringar under sommaren 2022",
+      "date": "2022-02-01",
+      "url": "https://data.riksdagen.se/dokument/H90397.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU21",
+      "designation": "Bet. 2021/22:SfU21",
+      "title": "Förstärkt nedsättning av arbetsgivaravgifter för 19–23-åringar under sommaren 2022",
+      "date": "2022-03-18",
+      "url": "https://data.riksdagen.se/dokument/H901SfU21.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

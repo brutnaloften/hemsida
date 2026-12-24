@@ -17,10 +17,48 @@
   "committee": "SoU",
   "keywords": ["LSS", "grundläggande behov", "personlig assistans", "assistansersättning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lade i januari 2019 fram förslag på en ny LSS och ett tydligare innehåll i de grundläggande behoven för personlig assistans, med val av assistent. Regeringen föreslog i mars 2022 en stärkt rätt till personlig assistans för personer med psykisk funktionsnedsättning, och riksdagen fattade beslut om detta i juni 2022. Det gäller en del av löftet, de grundläggande behoven.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H6B388",
+      "designation": "SOU 2018:88",
+      "title": "Översyn av insatser enligt LSS",
+      "date": "2019-01-10",
+      "url": "https://data.riksdagen.se/dokument/H6B388.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903214",
+      "designation": "Prop. 2021/22:214",
+      "title": "Stärkt rätt till personlig assistans – grundläggande behov för personer som har en psykisk funktionsnedsättning och ökad rättssäkerhet för barn",
+      "date": "2022-03-28",
+      "url": "https://data.riksdagen.se/dokument/H903214.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU34",
+      "designation": "Bet. 2021/22:SoU34",
+      "title": "Stärkt rätt till personlig assistans – grundläggande behov för personer som har en psykisk funktionsnedsättning och ökad rättssäkerhet för barn",
+      "date": "2022-06-13",
+      "url": "https://data.riksdagen.se/dokument/H901SoU34.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,38 @@
   "committee": "NU",
   "keywords": ["alunskiffer", "minerallagen", "gruvdrift", "förbud"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att förbjuda utvinning av kol, olja och naturgas och att skärpa reglerna för alunskiffer. Riksdagen biföll förslaget i maj 2022. För alunskiffer gäller ändringen i minerallagen ett krav på lämplighet vid bearbetningskoncession, alltså skärpta regler. Förbudet gäller kol, olja och naturgas, så dokumenten täcker bara en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903150",
+      "designation": "Prop. 2021/22:150",
+      "title": "Förbud mot utvinning av kol, olja och naturgas och skärpta regler för utvinning i alunskiffer",
+      "date": "2022-03-15",
+      "url": "https://data.riksdagen.se/dokument/H903150.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901NU23",
+      "designation": "Bet. 2021/22:NU23",
+      "title": "Förbud mot utvinning av kol, olja och naturgas och skärpta regler för utvinning i alunskiffer",
+      "date": "2022-05-19",
+      "url": "https://data.riksdagen.se/dokument/H901NU23.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

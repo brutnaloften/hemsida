@@ -17,10 +17,38 @@
   "committee": "SoU",
   "keywords": ["papperslösa", "nödbistånd", "vård till papperslösa", "utan tillstånd"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen riktade i mars 2022 ett tillkännagivande till regeringen om ett förbud mot att kommuner ger ekonomiskt stöd till utlänningar som vistas i Sverige utan tillstånd. I juli 2022 gav regeringen en utredare i uppdrag att kartlägga frågan och föreslå hur ett sådant förbud kan utformas. Dokumenten gäller det ekonomiska stödet, en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU16",
+      "designation": "Bet. 2021/22:SfU16",
+      "title": "Utlänningar i Sverige utan tillstånd",
+      "date": "2022-03-18",
+      "url": "https://data.riksdagen.se/dokument/H901SfU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HAB1124",
+      "designation": "Dir. 2022:124",
+      "title": "Öka drivkrafter och möjligheter till arbete i försörjningsstödet och bryta långvarigt biståndsmottagande",
+      "date": "2022-07-14",
+      "url": "https://data.riksdagen.se/dokument/HAB1124.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

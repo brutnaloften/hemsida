@@ -17,10 +17,48 @@
   "committee": "MJU",
   "keywords": ["äganderätt", "utredning", "skogsbruk", "markägare"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i juni 2019 att regeringen ska tillsätta en parlamentarisk kommitté för att se över det grundlagsskyddade äganderättsskyddet. I november 2020 lade en statlig utredning fram ett betänkande om äganderätt och naturvård i skogen. Riksdagen biföll i mars 2022 en proposition om stärkt äganderätt i skogen. Dokumenten gäller delar av löftet, främst skogen.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601KU27",
+      "designation": "Bet. 2018/19:KU27",
+      "title": "Fri- och rättigheter, m.m.",
+      "date": "2019-06-12",
+      "url": "https://data.riksdagen.se/dokument/H601KU27.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B373d3",
+      "designation": "SOU 2020:73",
+      "title": "Stärkt äganderätt, flexibla skyddsformer och naturvård i skogen, del 2.2",
+      "date": "2020-11-30",
+      "url": "https://data.riksdagen.se/dokument/H8B373d3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU18",
+      "designation": "Bet. 2021/22:MJU18",
+      "title": "Stärkt äganderätt, flexibla skyddsformer och ökade incitament för naturvården i skogen med frivillighet som grund",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H901MJU18.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

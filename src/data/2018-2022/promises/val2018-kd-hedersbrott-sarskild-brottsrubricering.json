@@ -17,10 +17,58 @@
   "committee": "JuU",
   "keywords": ["hedersbrott", "hedersrelaterat våld", "brottsrubricering", "brottsbalken"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen avslog i maj 2020 motioner om ett särskilt brott i väntan på en utredning. Utredningen föreslog i oktober 2020 ett särskilt hedersbrott i brottsbalken. Regeringen föreslog i mars 2022 ett nytt brott, hedersförtryck, med egen strängare straffskala (1–6 år). Riksdagen biföll förslaget i april 2022 och beslutade att föra in brottet i brottsbalken.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU23",
+      "designation": "Bet. 2019/20:JuU23",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H701JuU23.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H8B357",
+      "designation": "SOU 2020:57",
+      "title": "Ett särskilt hedersbrott",
+      "date": "2020-10-08",
+      "url": "https://data.riksdagen.se/dokument/H8B357.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903138",
+      "designation": "Prop. 2021/22:138",
+      "title": "Ett särskilt brott för hedersförtryck",
+      "date": "2022-03-01",
+      "url": "https://data.riksdagen.se/dokument/H903138.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU17",
+      "designation": "Bet. 2021/22:JuU17",
+      "title": "Ett särskilt brott för hedersförtryck",
+      "date": "2022-04-21",
+      "url": "https://data.riksdagen.se/dokument/H901JuU17.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

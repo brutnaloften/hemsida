@@ -17,10 +17,48 @@
   "committee": "SkU",
   "keywords": ["drivmedelsskatt", "bensinskatt", "dieselskatt", "energiskatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2019 fram ett förslag om högre skattelättnad på diesel för jord-, skogsbruk och vattenbruk och om att frysa en uppräkning av bensin- och dieselskatten under andra halvåret 2019. Riksdagen beslutade om detta i juni 2019. I april 2022 beslutade riksdagen om en tillfälligt sänkt energiskatt på bensin och diesel. Dessa steg täcker bara en del av löftet om en generell sänkning.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H60394",
+      "designation": "Prop. 2018/19:94",
+      "title": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
+      "date": "2019-04-09",
+      "url": "https://data.riksdagen.se/dokument/H60394.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601SkU22",
+      "designation": "Bet. 2018/19:SkU22",
+      "title": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
+      "date": "2019-05-27",
+      "url": "https://data.riksdagen.se/dokument/H601SkU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU39",
+      "designation": "Bet. 2021/22:FiU39",
+      "title": "Extra ändringsbudget för 2022 – Tillfälligt sänkt skatt på bensin och diesel samt hantering av överskott av vaccindoser",
+      "date": "2022-04-26",
+      "url": "https://data.riksdagen.se/dokument/H901FiU39.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,48 @@
   "committee": "SkU",
   "keywords": ["inkomstskatt", "jobbskatteavdrag", "skattesänkning", "arbetsinkomst"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i oktober 2020 fram ett förslag om en skattereduktion på 1 500 kronor för 2021 för personer med förvärvsinkomst. Riksdagen beslutade i november 2020 om en skattereduktion för förvärvsinkomster. I oktober 2021 beslutade riksdagen om en tillfällig skattereduktion för arbetsinkomster 2021–2022, som är störst i förhållande till inkomsten för låginkomsttagare. Dessa gäller delar av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H80337",
+      "designation": "Prop. 2020/21:37",
+      "title": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "date": "2020-10-20",
+      "url": "https://data.riksdagen.se/dokument/H80337.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU14",
+      "designation": "Bet. 2020/21:SkU14",
+      "title": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
+      "date": "2020-11-26",
+      "url": "https://data.riksdagen.se/dokument/H801SkU14.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SkU2",
+      "designation": "Bet. 2021/22:SkU2",
+      "title": "Tillfällig skattereduktion för arbetsinkomster för att hantera ökade arbetskostnader till följd av pandemin",
+      "date": "2021-10-12",
+      "url": "https://data.riksdagen.se/dokument/H901SkU2.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

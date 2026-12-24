@@ -17,10 +17,58 @@
   "committee": "SoU",
   "keywords": ["patienträtt", "patientlag", "fritt vårdval", "vårdgivare"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen gav i maj 2019 regeringen ett tillkännagivande om att utvidga patientlagen så att patienter kan välja vårdgivare i slutenvården i andra regioner. En utredning från oktober 2019 föreslog listning i primärvården som grund för vårdval, med vårdgarantin knuten till vald vårdgivare. Riksdagen biföll en primärvårdsreform i april 2022, och en utredning i maj 2022 föreslog en utvidgad vårdgaranti. Dokumenten täcker valfriheten och delar av patientens rättsliga ställning.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601SoU8",
+      "designation": "Bet. 2018/19:SoU8",
+      "title": "Hälso- och sjukvårdsfrågor",
+      "date": "2019-05-10",
+      "url": "https://data.riksdagen.se/dokument/H601SoU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H7B342",
+      "designation": "SOU 2019:42",
+      "title": "Digifysiskt vårdval - Tillgänglig primärvård baserad på behov och kontinuitet",
+      "date": "2019-10-01",
+      "url": "https://data.riksdagen.se/dokument/H7B342.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU22",
+      "designation": "Bet. 2021/22:SoU22",
+      "title": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "date": "2022-04-01",
+      "url": "https://data.riksdagen.se/dokument/H901SoU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB322",
+      "designation": "SOU 2022:22",
+      "title": "Vägen till ökad tillgänglighet - delaktighet, tidiga insatser och inom lagens ram",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/HAB322.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

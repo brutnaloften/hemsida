@@ -17,10 +17,38 @@
   "committee": "SoU",
   "keywords": ["fast läkarkontakt", "primärvård", "vårdcentral", "patientlagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2021 fram ett förslag om en primärvårdsreform där patienter listar sig hos en vårdgivare i primärvården och reglerna om fast läkarkontakt förtydligas. Riksdagen biföll reformen i april 2022. Beslutet ger en lagfäst rätt till fast läkarkontakt i primärvården, med målet att varje patient ska vara listad hos en egen fast läkarkontakt.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H90372",
+      "designation": "Prop. 2021/22:72",
+      "title": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "date": "2021-12-14",
+      "url": "https://data.riksdagen.se/dokument/H90372.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SoU22",
+      "designation": "Bet. 2021/22:SoU22",
+      "title": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "date": "2022-04-01",
+      "url": "https://data.riksdagen.se/dokument/H901SoU22.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,38 @@
   "committee": "UU",
   "keywords": ["återvändande", "återtagandeavtal", "EU", "bilaterala avtal"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning lämnade i juni 2021 förslag om skärpta utvisningsregler vid brott och om åtgärder för att verkställa utvisningsbeslut mer effektivt. Riksdagen beslutade i mars 2022 att uppmana regeringen att hitta lösningar och sluta återtagandeavtal med ursprungsländer, vilket hör till den bilaterala delen av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H9B361",
+      "designation": "SOU 2021:61",
+      "title": "Utvisning på grund av brott - ett skärpt regelverk",
+      "date": "2021-06-30",
+      "url": "https://data.riksdagen.se/dokument/H9B361.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU16",
+      "designation": "Bet. 2021/22:SfU16",
+      "title": "Utlänningar i Sverige utan tillstånd",
+      "date": "2022-03-18",
+      "url": "https://data.riksdagen.se/dokument/H901SfU16.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

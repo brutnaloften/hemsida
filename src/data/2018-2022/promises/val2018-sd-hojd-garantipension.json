@@ -17,10 +17,48 @@
   "committee": "SfU",
   "keywords": ["garantipension", "pension", "grundskydd", "pensionärer"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i maj 2019 fram ett förslag om att höja garantipensionen med cirka 200 kronor i månaden. Riksdagen biföll förslaget i oktober 2019, med höjning från 2020. I december 2019 beslutade riksdagen om 1 411 miljoner kronor till garantipensionen för 2020 för att finansiera höjningen.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H603134",
+      "designation": "Prop. 2018/19:134",
+      "title": "Förbättrat grundskydd för pensionärer",
+      "date": "2019-05-28",
+      "url": "https://data.riksdagen.se/dokument/H603134.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU7",
+      "designation": "Bet. 2019/20:SfU7",
+      "title": "Förbättrat grundskydd för pensionärer",
+      "date": "2019-10-11",
+      "url": "https://data.riksdagen.se/dokument/H701SfU7.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU2",
+      "designation": "Bet. 2019/20:SfU2",
+      "title": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+      "date": "2019-12-10",
+      "url": "https://data.riksdagen.se/dokument/H701SfU2.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

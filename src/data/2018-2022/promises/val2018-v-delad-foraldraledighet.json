@@ -22,10 +22,48 @@
     "reserverade dagar"
   ],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i november 2018 om föräldrapenning för fler familjekonstellationer. Beslutet motverkar löftet, eftersom förslaget om reserverade dagar på grundnivå avslogs. Regeringen föreslog i mars 2022 att 90 dagar på grundnivå reserveras för varje förälder, och riksdagen beslutade om det i juni 2022. Det gäller en del av löftet: en begränsad reservation av dagar, medan övriga dagar kan överlåtas.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601SfU11",
+      "designation": "Bet. 2018/19:SfU11",
+      "title": "Föräldrapenning för fler familjekonstellationer och reserverad grundnivå",
+      "date": "2018-11-16",
+      "url": "https://data.riksdagen.se/dokument/H601SfU11.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903175",
+      "designation": "Prop. 2021/22:175",
+      "title": "Genomförande av balansdirektivet",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903175.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU14",
+      "designation": "Bet. 2021/22:AU14",
+      "title": "Genomförande av balansdirektivet",
+      "date": "2022-06-14",
+      "url": "https://data.riksdagen.se/dokument/H901AU14.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

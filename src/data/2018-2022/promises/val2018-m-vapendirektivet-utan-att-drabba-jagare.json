@@ -17,10 +17,98 @@
   "committee": "JuU",
   "keywords": ["vapendirektivet", "vapenlagen", "jägare", "sportskyttar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen gav 2019 och 2020 regeringen flera tillkännagivanden om lättnader för jägare och sportskyttar och om att EU:s vapendirektiv ska genomföras på miniminivå. I januari 2021 avslog riksdagen regeringens lagförslag om genomförandet, eftersom det gick längre än direktivet kräver. Riksdagen biföll i februari 2022 en lagändring som tar bort det särskilda tillståndskravet för ljuddämpare och upprepade i maj 2022 kravet på miniminivå. Samma månad gav regeringen en utredare i uppdrag att genomföra ändringarna på miniminivå.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU29",
+      "designation": "Bet. 2018/19:JuU29",
+      "title": "Vapenfrågor",
+      "date": "2019-06-11",
+      "url": "https://data.riksdagen.se/dokument/H601JuU29.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU17",
+      "designation": "Bet. 2019/20:JuU17",
+      "title": "Reglering av vapenmagasin",
+      "date": "2020-04-03",
+      "url": "https://data.riksdagen.se/dokument/H701JuU17.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU33",
+      "designation": "Bet. 2019/20:JuU33",
+      "title": "Vapenfrågor",
+      "date": "2020-05-29",
+      "url": "https://data.riksdagen.se/dokument/H701JuU33.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU11",
+      "designation": "Bet. 2020/21:JuU11",
+      "title": "Genomförande av 2017 års ändringsdirektiv till EU:s vapendirektiv",
+      "date": "2021-01-21",
+      "url": "https://data.riksdagen.se/dokument/H801JuU11.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU30",
+      "designation": "Bet. 2020/21:JuU30",
+      "title": "Vapenfrågor",
+      "date": "2021-06-03",
+      "url": "https://data.riksdagen.se/dokument/H801JuU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU11",
+      "designation": "Bet. 2021/22:JuU11",
+      "title": "Lättnader i tillståndsplikten för ljuddämpare",
+      "date": "2022-02-03",
+      "url": "https://data.riksdagen.se/dokument/H901JuU11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU28",
+      "designation": "Bet. 2021/22:JuU28",
+      "title": "Vapenfrågor",
+      "date": "2022-04-22",
+      "url": "https://data.riksdagen.se/dokument/H901JuU28.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HAB140",
+      "designation": "Dir. 2022:40",
+      "title": "Genomförande av ändringarna i EU:s vapendirektiv och en översyn av vapenlagstiftningen",
+      "date": "2022-05-12",
+      "url": "https://data.riksdagen.se/dokument/HAB140.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

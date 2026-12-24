@@ -22,5 +22,46 @@
     "date": "2026-12-23",
     "history": []
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H601JuU11",
+      "designation": "Bet. 2018/19:JuU11",
+      "title": "Straffrättsliga frågor",
+      "date": "2019-04-05",
+      "url": "https://data.riksdagen.se/dokument/H601JuU11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU8",
+      "designation": "Bet. 2019/20:JuU8",
+      "title": "Ett stärkt straffrättsligt skydd för blåljusverksamhet och myndighetsutövning",
+      "date": "2019-11-11",
+      "url": "https://data.riksdagen.se/dokument/H701JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HAB32",
+      "designation": "SOU 2022:2",
+      "title": "En skärpt syn på brott mot journalister och utövare av vissa samhällsnyttiga funktioner",
+      "date": "2022-02-02",
+      "url": "https://data.riksdagen.se/dokument/HAB32.html",
+      "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU23",
+      "designation": "Bet. 2021/22:JuU23",
+      "title": "Straffrättsliga frågor",
+      "date": "2022-04-12",
+      "url": "https://data.riksdagen.se/dokument/H901JuU23.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

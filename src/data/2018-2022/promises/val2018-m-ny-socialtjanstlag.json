@@ -17,10 +17,38 @@
   "committee": "SoU",
   "keywords": ["socialtjänstlag", "ny socialtjänstlag", "socialtjänsten", "lagstiftning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i augusti 2020 att en ny socialtjänstlag ska ersätta den nuvarande, med ny struktur, nya definitioner och nya mål. Riksdagen beslutade i juni 2021 om ett tillkännagivande: regeringen bör snabbt ta fram en ny socialtjänstlag anpassad till nya krav, med utredningen som grund. Dokumenten visar förslag och ett uppdrag till regeringen.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B347",
+      "designation": "SOU 2020:47",
+      "title": "Hållbar socialtjänst - En ny socialtjänstlag",
+      "date": "2020-08-26",
+      "url": "https://data.riksdagen.se/dokument/H8B347.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU24",
+      "designation": "Bet. 2020/21:SoU24",
+      "title": "Socialtjänst- och barnfrågor",
+      "date": "2021-06-07",
+      "url": "https://data.riksdagen.se/dokument/H801SoU24.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

@@ -17,10 +17,68 @@
   "committee": "AU",
   "keywords": ["rätt till heltid", "heltid som norm", "deltid", "ofrivillig deltid"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En utredning från februari 2019 föreslog skydd mot ofrivillig deltid. En utredning från juni 2021 rekommenderade heltid som norm inom äldreomsorgen. En departementspromemoria föreslog sedan att anställningsavtal ska gälla heltid som huvudregel, och regeringen lade fram det i en proposition i mars 2022. Riksdagen biföll förslaget i juni 2022 som en del av en bredare reform av arbetsrätten.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H7B35",
+      "designation": "SOU 2019:5",
+      "title": "Tid för trygghet",
+      "date": "2019-02-01",
+      "url": "https://data.riksdagen.se/dokument/H7B35.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "H9B352",
+      "designation": "SOU 2021:52",
+      "title": "Vilja välja vård och omsorg - En hållbar kompetensförsörjning inom vård och omsorg om äldre",
+      "date": "2021-06-16",
+      "url": "https://data.riksdagen.se/dokument/H9B352.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "ds",
+      "dok_id": "H9B417",
+      "designation": "Ds 2021:17",
+      "title": "En reformerad arbetsrätt - för flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-01-01",
+      "url": "https://data.riksdagen.se/dokument/H9B417.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903176",
+      "designation": "Prop. 2021/22:176",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU12",
+      "designation": "Bet. 2021/22:AU12",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-06-07",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

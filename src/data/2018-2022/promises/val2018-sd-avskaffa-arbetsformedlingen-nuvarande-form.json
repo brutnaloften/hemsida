@@ -17,10 +17,38 @@
   "committee": "AU",
   "keywords": ["Arbetsförmedlingen", "reformering", "fristående aktörer", "matchning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning från juni 2020 analyserade hur kommuner kan vara utförare av tjänster åt Arbetsförmedlingen. I juni 2022 beslutade riksdagen om ändringar som stöder en reform där fler arbetsmarknadstjänster utförs av externa aktörer på myndighetens uppdrag. Dokumenten gäller delen om att öppna för fler aktörer.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B341",
+      "designation": "SOU 2020:41",
+      "title": "Kommuner som utförare av tjänster åt Arbetsförmedlingen - en analys av de rättsliga förutsättningarna",
+      "date": "2020-06-26",
+      "url": "https://data.riksdagen.se/dokument/H8B341.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU15",
+      "designation": "Bet. 2021/22:AU15",
+      "title": "Förbättrade förutsättningar för den arbetsmarknadspolitiska verksamheten",
+      "date": "2022-06-14",
+      "url": "https://data.riksdagen.se/dokument/H901AU15.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }

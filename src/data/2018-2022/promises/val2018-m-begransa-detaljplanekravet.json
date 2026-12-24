@@ -17,10 +17,48 @@
   "committee": "CU",
   "keywords": ["detaljplanekrav", "översiktsplan", "plan- och bygglagen", "planprocess"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2019 fram ett förslag om en utvecklad översiktsplanering, med bland annat planeringsstrategi, tydligare innehållskrav och en digital standard. Riksdagen beslutade om det i februari 2020. Det gäller första delen av löftet. Ett förslag i april 2021 motverkar löftet genom att projekt med betydande miljöpåverkan ska hanteras genom detaljplan.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H70352",
+      "designation": "Prop. 2019/20:52",
+      "title": "En utvecklad översiktsplanering",
+      "date": "2019-12-11",
+      "url": "https://data.riksdagen.se/dokument/H70352.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701CU7",
+      "designation": "Bet. 2019/20:CU7",
+      "title": "En utvecklad översiktsplanering",
+      "date": "2020-02-11",
+      "url": "https://data.riksdagen.se/dokument/H701CU7.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803174",
+      "designation": "Prop. 2020/21:174",
+      "title": "Genomförandet av MKB-direktivet i plan- och bygglagen",
+      "date": "2021-04-13",
+      "url": "https://data.riksdagen.se/dokument/H803174.html",
+      "relevance": "contradicts",
+      "note": null
+    }
+  ]
 }

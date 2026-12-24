@@ -17,10 +17,38 @@
   "committee": "FöU",
   "keywords": ["psykologiskt försvar", "ny myndighet", "påverkansoperationer", "totalförsvar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "En statlig utredning föreslog i maj 2020 att en ny myndighet ska inrättas för att utveckla och samordna det psykologiska försvaret, med uppgifter, ledning och placering. Riksdagen sa i december 2020 ja till regeringens förslag om totalförsvaret 2021–2025, där regeringen anger att den avser att inrätta myndigheten 2022 för att leda och samordna arbetet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "H8B329",
+      "designation": "SOU 2020:29",
+      "title": "En ny myndighet för att stärka det psykologiska försvaret",
+      "date": "2020-05-27",
+      "url": "https://data.riksdagen.se/dokument/H8B329.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FöU4",
+      "designation": "Bet. 2020/21:FöU4",
+      "title": "Totalförsvaret 2021-2025",
+      "date": "2020-12-09",
+      "url": "https://data.riksdagen.se/dokument/H801FöU4.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

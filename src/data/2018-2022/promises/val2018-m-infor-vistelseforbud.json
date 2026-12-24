@@ -17,10 +17,58 @@
   "committee": "JuU",
   "keywords": ["vistelseförbud", "kontaktförbud", "villkorlig frigivning", "gängkriminalitet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen biföll i april 2020 en uppmaning till regeringen att återkomma med ett förslag om vistelseförbud, och i mars 2021 och april 2022 kom liknande uppmaningar, då om vistelseförbud för återfallsförbrytare i kriminella grupper och för gängkriminella. Regeringen lade i januari 2021 fram en proposition om utökad kontroll av skyddstillsynsdömda, med förbud att vistas på vissa platser och fotboja, och riksdagen sa ja till den i mars 2021. Dokumenten visar uppmaningar och en snävare regel för skyddstillsynsdömda.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU26",
+      "designation": "Bet. 2019/20:JuU26",
+      "title": "Straffrättsliga frågor",
+      "date": "2020-04-29",
+      "url": "https://data.riksdagen.se/dokument/H701JuU26.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80385",
+      "designation": "Prop. 2020/21:85",
+      "title": "Utökade kontroll- och stödmöjligheter avseende skyddstillsynsdömda",
+      "date": "2021-01-26",
+      "url": "https://data.riksdagen.se/dokument/H80385.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU22",
+      "designation": "Bet. 2020/21:JuU22",
+      "title": "Utökade kontroll- och stödmöjligheter avseende skyddstillsynsdömda",
+      "date": "2021-03-18",
+      "url": "https://data.riksdagen.se/dokument/H801JuU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU44",
+      "designation": "Bet. 2021/22:JuU44",
+      "title": "Nya verktyg mot gängkriminaliteten",
+      "date": "2022-04-21",
+      "url": "https://data.riksdagen.se/dokument/H901JuU44.html",
+      "relevance": "partial",
+      "note": null
+    }
+  ]
 }
