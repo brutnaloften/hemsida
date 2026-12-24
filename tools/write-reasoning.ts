@@ -38,7 +38,11 @@
  * changes the key changes, the pin is reported as stale and the model writes a new text.
  * After a deliberate change of the instructions (every key changes) --repin-stale re-keys the pins
  * whose evidence hash (stored in the pin) is unchanged and that still pass the validator. Pins
- * without a hash get one from the first non-dry run in which their key still matches. A dry run never writes the pins file.
+ * without a hash get one from the first non-dry run in which their key still matches.
+ * --dry-run writes neither the pins file, the reasoning cache nor a promise file; with --pin it only
+ * validates the text (and reports the counts as if it had been pinned).
+ * A run only ever adds or updates pins: the whole file is read and written back, so pins of other
+ * promises and terms are kept.
  * By default runs through the local Claude Code login (Agent SDK), refuses an API key like the other
  * claude tools; see --judge above for the billed alternative.
  * Results are cached in tools/out/reasoning-cache by hash of model, prompt version, promise and
@@ -153,7 +157,7 @@ async function run(): Promise<void> {
   const judgementBy = new Map(rows.map((r) => [`${r.promise_id}:${r.document_id}`, r.judgement]));
 
   const cacheDir = resolve(root, 'tools/out/reasoning-cache');
-  mkdirSync(cacheDir, { recursive: true });
+  if (!values['dry-run']) mkdirSync(cacheDir, { recursive: true });
   const dir = resolve(root, 'src/data', values.term!, 'promises');
 
   // hemsida-5n3 (code review round 1 rework): NEVER the bare `riksdag-<term>` freshness watermark —
@@ -274,8 +278,10 @@ async function run(): Promise<void> {
     );
     if (problems.length > 0) throw new Error(`pinned text rejected: ${problems.join(', ')}`);
     pins[values.pin] = { key: job.key, reasoning: values.text, evidence: job.evidence };
-    writeJson(pinsPath, pins);
+    if (!values['dry-run']) writeJsonAtomic(pinsPath, pins);
   }
+  // Pinned texts a dry run would have put in the cache, by key.
+  const dryRunTexts = new Map<string, string>();
   for (const job of jobs) {
     const id = job.file.replace(/\.json$/, '');
     const pin = pins[id];
@@ -284,7 +290,7 @@ async function run(): Promise<void> {
     if (status === 'fresh' && pin.evidence === undefined && !values['dry-run']) {
       // Pins written before the evidence hash existed: record it while the key still proves they are current.
       pins[id] = { ...pin, evidence: job.evidence };
-      writeJson(pinsPath, pins);
+      writeJsonAtomic(pinsPath, pins);
     }
     if (status === 'rekey' && values['repin-stale']) {
       // After a deliberate change of the instructions: keep the hand text if it still passes the rules.
@@ -304,7 +310,7 @@ async function run(): Promise<void> {
       }
       if (!values['dry-run']) {
         pins[id] = { key: job.key, reasoning: pin.reasoning, evidence: job.evidence };
-        writeJson(pinsPath, pins);
+        writeJsonAtomic(pinsPath, pins);
       }
       console.log(`pin for ${id} re-keyed`);
     } else if (status !== 'fresh') {
@@ -322,15 +328,17 @@ async function run(): Promise<void> {
       job.completeThrough,
     );
     if (problems.length > 0) throw new Error(`pin for ${id} rejected: ${problems.join(', ')}`);
-    writeJsonAtomic(cachePath(job.key), { reasoning: pin.reasoning });
+    if (values['dry-run']) dryRunTexts.set(job.key, pin.reasoning);
+    else writeJsonAtomic(cachePath(job.key), { reasoning: pin.reasoning });
   }
   const limit = values.limit ? Number(values.limit) : jobs.length;
   const todo = jobs.slice(0, limit);
   // A cached text that no longer passes the rules (they get stricter) is written again.
   const cachedText = (j: Job): string | undefined =>
-    existsSync(cachePath(j.key))
+    dryRunTexts.get(j.key) ??
+    (existsSync(cachePath(j.key))
       ? reasoningSchema.parse(JSON.parse(readFileSync(cachePath(j.key), 'utf8'))).reasoning
-      : undefined;
+      : undefined);
   const usable = (j: Job): boolean => isReasoningCached(cachedText(j), j);
   const uncached = todo.filter((j) => !usable(j));
   const cachedCount = todo.length - uncached.length;
