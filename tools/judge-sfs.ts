@@ -86,6 +86,7 @@ import {
   planSfsPairs,
   renderTier1,
   trimSfsText,
+  MAX_SFS_TEXT_CHARS,
   runRequests,
   type CoverageCache,
   type SfsRequest,
@@ -358,7 +359,12 @@ async function run(): Promise<void> {
       propTexts,
       betProposal,
       lawSections,
-      sfsText: pair.outside ? trimSfsText(sfsTexts.get(pair.sfs_key) ?? '') : undefined,
+      sfsText: pair.outside
+        ? trimSfsText(sfsTexts.get(pair.sfs_key) ?? '', MAX_SFS_TEXT_CHARS, [
+            ...(promise.keywords ?? []),
+            promise.title,
+          ])
+        : undefined,
     });
     return {
       pair,
