@@ -2595,10 +2595,20 @@
   },
   "val2022-m-obligatorisk-samhallsorientering-prov::sfs-2026-447": {
     "label": "partial",
-    "reason": "Read in the law: 11 § p. 6 and 13 § make a passed medborgarskapsprov in samhällskunskap a condition for citizenship, but nothing makes civic orientation compulsory, half of the promise. (hemsida-gcjo)"
+    "reason": "Read in the law: 11 § p. 6 and 13 § make a passed medborgarskapsprov in samhällskunskap a condition for citizenship, but nothing makes civic orientation compulsory, half of the promise. (hemsida-gcjo)",
+    "missing_sv": "Lagen gör inte samhällsorienteringen obligatorisk, den inför bara provet som krav för medborgarskap."
   },
   "val2022-m-utoka-undervisningstiden-lagstadiet::sfs-2025-729": {
     "label": "none",
     "reason": "Read in the law: the ten-year grundskola turns förskoleklassen into year 1 (10 kap. 3 § skollagen); the 534 added hours in 10 kap. 5 § replace the time förskoleklassen already had, so lågstadiet gets no extra hour a day (hemsida-gcjo)."
+  },
+  "val2022-l-eget-team-av-omvardnadspersonal-i-hemtjansten::sfs-2025-400": {
+    "label": "none",
+    "reason": "Read in the law: the only part on the topic is 10 kap. 7 § (fast omsorgskontakt in hemtjänsten), which re-enacts 4 kap. 2 b § of the old SoL from SFS 2022:388 (in force 2022-07-01, before the term). Nothing new was delivered in the term, and one contact person is not an own team (review of PR #498, hemsida-gcjo)."
+  },
+  "val2022-v-avskaffa-marknadsskolan::sfs-2026-1634": {
+    "label": "weaker",
+    "reason": "Read in the law: 2 a kap. 16-21 §§ skollagen bring in a ban on value transfers in three cases (five years after a new school opens, three years after a change of owner, after a sanction) and stricter approval rules; a temporary, case-bound form of removing profit from schools (review of PR #498, hemsida-gcjo).",
+    "missing_sv": "Friskolor, det fria skolvalet och skolpengen finns kvar, och förbudet mot värdeöverföringar är tillfälligt och gäller bara i vissa fall."
   }
 }
