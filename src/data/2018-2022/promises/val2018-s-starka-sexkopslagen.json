@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["sexköp", "sexköpslagen", "prostitution"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i november 2019 om straffrättsliga åtgärder mot köp av sexuell handling med barn. I juni 2021 redogjorde riksdagen för en utredning om att höja minimistraffet för köp av sexuell tjänst från böter till fängelse. Regeringen lade i april 2022 fram ett förslag om skärpt syn på våldtäkt och andra sexuella kränkningar, och riksdagen beslutade om det i juni 2022. Lagen som genomför löftet trädde i kraft den 1 augusti 2022.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -52,6 +59,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H903231",
+      "designation": "Prop. 2021/22:231",
+      "title": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H903231.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901JuU41",
       "designation": "Bet. 2021/22:JuU41",
@@ -59,6 +76,16 @@
       "date": "2022-06-10",
       "url": "https://data.riksdagen.se/dokument/H901JuU41.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1043",
+      "designation": "SFS 2022:1043",
+      "title": "Lag (2022:1043) om ändring i brottsbalken",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221043.html",
+      "relevance": "full",
       "note": null
     }
   ]

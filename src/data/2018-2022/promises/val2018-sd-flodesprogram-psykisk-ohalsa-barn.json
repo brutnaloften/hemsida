@@ -17,7 +17,7 @@
   "committee": "SoU",
   "keywords": ["psykisk ohälsa", "barn och unga", "vårdpaket", "BUP"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning föreslog i maj 2021 ett nationellt hälsovårdsprogram för 0–20-åringar och sex steg för barn med psykisk ohälsa. I maj 2022 rekommenderade en ny utredning nationellt kunskapsstöd för hela vårdkedjan, en väg in och stegvis vård. Dokumenten gäller vården av barn och unga med psykisk ohälsa och visar förslag från utredningar, en del av löftet.",
     "date": "2026-12-24",
@@ -26,6 +26,12 @@
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i maj 2021 ett nationellt hälsovårdsprogram för 0–20-åringar och sex steg för barn med psykisk ohälsa. I maj 2022 rekommenderade en ny utredning nationellt kunskapsstöd för hela vårdkedjan, en väg in och stegvis vård. Dokumenten gäller vården av barn och unga med psykisk ohälsa och visar förslag från utredningar, en del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },

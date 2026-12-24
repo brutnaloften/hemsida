@@ -17,7 +17,7 @@
   "committee": "SkU",
   "keywords": ["vägslitageskatt", "kilometerskatt", "tunga lastbilar", "vägslitageavgift"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen gav i april 2020 en utredning i uppdrag att analysera ett nytt avståndsbaserat, miljöstyrande system för tunga lastbilar som fångar bland annat vägslitage. I april 2022 lämnade utredningen förslag på en avståndsbaserad skatt som varierar efter bland annat avgasklass, vikt och koldioxidklass. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-24",
@@ -26,6 +26,12 @@
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i april 2020 en utredning i uppdrag att analysera ett nytt avståndsbaserat, miljöstyrande system för tunga lastbilar som fångar bland annat vägslitage. I april 2022 lämnade utredningen förslag på en avståndsbaserad skatt som varierar efter bland annat avgasklass, vikt och koldioxidklass. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-12-24"
       }
     ]
   },

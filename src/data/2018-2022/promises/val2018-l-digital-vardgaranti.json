@@ -17,14 +17,20 @@
   "committee": "SoU",
   "keywords": ["digital vård", "vårdgaranti", "e-hälsa", "tillgänglighet"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning lade i oktober 2019 fram ett förslag om ett \"digifysiskt\" vårdval, där patienten når samma vårdgivare digitalt eller fysiskt. Utredningen rekommenderar att regionerna kräver att vårdgivare erbjuder både digital och fysisk tillgång. Dokumenten visar förslag, inget beslut, och gäller en del av löftet.",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lade i oktober 2019 fram ett förslag om ett \"digifysiskt\" vårdval, där patienten når samma vårdgivare digitalt eller fysiskt. Utredningen rekommenderar att regionerna kräver att vårdgivare erbjuder både digital och fysisk tillgång. Dokumenten visar förslag, inget beslut, och gäller en del av löftet.",
         "date": "2026-12-23"
       }
     ]

@@ -17,14 +17,20 @@
   "committee": "NU",
   "keywords": ["energigas", "biogas", "fossilgas", "reduktionsplikt"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning lämnade i december 2019 en rapport om biogas. Den innehåller förslag på ekonomiska styrmedel, bland annat produktionsstöd, ett mål på 10 TWh biogas till 2030 och ett stödpaket för förnybara gaser. Det täcker en del av löftet: stöd till förnybar gas. Dokumenten visar förslag, inget beslut.",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lämnade i december 2019 en rapport om biogas. Den innehåller förslag på ekonomiska styrmedel, bland annat produktionsstöd, ett mål på 10 TWh biogas till 2030 och ett stödpaket för förnybara gaser. Det täcker en del av löftet: stöd till förnybar gas. Dokumenten visar förslag, inget beslut.",
         "date": "2026-12-23"
       }
     ]

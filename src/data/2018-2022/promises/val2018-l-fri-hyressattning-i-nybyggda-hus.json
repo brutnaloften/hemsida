@@ -17,14 +17,20 @@
   "committee": "CU",
   "keywords": ["fri hyressättning", "marknadshyror", "nyproduktion", "hyreslagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning lämnade i juni 2021 ett betänkande om fri hyressättning vid nyproduktion. Den föreslår en ny lag där hyresvärd och hyresgäst fritt kommer överens om hyran i nybyggda lägenheter. Dokumentet visar ett förslag, inget beslut, och gäller den åtgärd som löftet beskriver.",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lämnade i juni 2021 ett betänkande om fri hyressättning vid nyproduktion. Den föreslår en ny lag där hyresvärd och hyresgäst fritt kommer överens om hyran i nybyggda lägenheter. Dokumentet visar ett förslag, inget beslut, och gäller den åtgärd som löftet beskriver.",
         "date": "2026-12-23"
       }
     ]
