@@ -138,12 +138,61 @@ export interface LawCandidate {
   hits: string[];
 }
 
+/** A (promise, document) keyword pair from `keywordCandidates`. */
+export interface KeywordCandidate {
+  promise_id: string;
+  /** The key of the matched text in the map given. */
+  key: string;
+  /** The promise keywords found in that text. */
+  hits: string[];
+}
+
 /**
- * (promise, law) candidates by keyword: a pair is proposed when at least `minHits` of the promise's
- * keywords occur in the law's text and are rare in the laws given, so a word that most laws contain
- * (svenska, tillsyn, ersättning, skatt) never proposes a pair. A keyword is rare when at most
- * `maxShare` of the laws (but never fewer than three laws) contain it; generic keywords (skatt, lag,
- * ...) never count. `skip` holds `<promise>::<law>` ids already judged or already evidence.
+ * (promise, text) candidates by keyword over any set of lower-cased texts (laws, directives): a pair
+ * is proposed when at least `minHits` of the promise's keywords occur in the text and are rare in
+ * the texts given, so a word that most of them contain never proposes a pair. A keyword is rare
+ * when at most `maxShare` of the texts (but never fewer than three) contain it; generic keywords
+ * (skatt, lag, ...) never count. `skip` holds `<promise>::<key>` ids already judged or evidence.
+ */
+export function keywordCandidates(
+  promises: readonly CandidatePromise[],
+  lowered: ReadonlyMap<string, string>,
+  skip: ReadonlySet<string> = new Set(),
+  minHits = 1,
+  maxShare = 0.05,
+): KeywordCandidate[] {
+  const entries = [...lowered];
+  const maxDf = Math.max(3, Math.ceil(entries.length * maxShare));
+  const hitsOf = new Map<string, Set<string>>();
+  const textsWith = (k: string): Set<string> => {
+    let set = hitsOf.get(k);
+    if (!set) {
+      set = new Set(entries.filter(([, lower]) => keywordHits(lower, k)).map(([key]) => key));
+      hitsOf.set(k, set);
+    }
+    return set;
+  };
+  const rare = (k: string): boolean => {
+    const words = contentWords(k);
+    if (words.length === 1 && GENERIC.has(stem(words[0]!))) return false;
+    return textsWith(k).size <= maxDf;
+  };
+  const out: KeywordCandidate[] = [];
+  for (const p of promises) {
+    const keywords = p.keywords.filter((k) => contentWords(k).length > 0 && rare(k));
+    for (const [key] of entries) {
+      if (skip.has(`${p.id}::${key}`)) continue;
+      const hits = keywords.filter((k) => textsWith(k).has(key));
+      if (hits.length === 0 || hits.length < minHits) continue;
+      out.push({ promise_id: p.id, key, hits });
+    }
+  }
+  return out;
+}
+
+/**
+ * (promise, law) candidates by keyword (`keywordCandidates` over each law's title, omfattning and
+ * PDF text). `skip` holds `<promise>::<law>` ids already judged or already evidence.
  */
 export function lawCandidates(
   promises: readonly CandidatePromise[],
@@ -152,34 +201,15 @@ export function lawCandidates(
   minHits = 1,
   maxShare = 0.05,
 ): LawCandidate[] {
-  const lowered = [...laws].map(
-    ([key, { law, text }]) =>
-      [key, `${law.title}\n${law.omfattning ?? ''}\n${text}`.toLowerCase()] as const,
+  const lowered = new Map(
+    [...laws].map(
+      ([key, { law, text }]) =>
+        [key, `${law.title}\n${law.omfattning ?? ''}\n${text}`.toLowerCase()] as const,
+    ),
   );
-  const maxDf = Math.max(3, Math.ceil(lowered.length * maxShare));
-  const hitsOf = new Map<string, Set<string>>();
-  const lawsWith = (k: string): Set<string> => {
-    let set = hitsOf.get(k);
-    if (!set) {
-      set = new Set(lowered.filter(([, lower]) => keywordHits(lower, k)).map(([key]) => key));
-      hitsOf.set(k, set);
-    }
-    return set;
-  };
-  const rare = (k: string): boolean => {
-    const words = contentWords(k);
-    if (words.length === 1 && GENERIC.has(stem(words[0]!))) return false;
-    return lawsWith(k).size <= maxDf;
-  };
-  const out: LawCandidate[] = [];
-  for (const p of promises) {
-    const keywords = p.keywords.filter((k) => contentWords(k).length > 0 && rare(k));
-    for (const [key] of lowered) {
-      if (skip.has(`${p.id}::${key}`)) continue;
-      const hits = keywords.filter((k) => lawsWith(k).has(key));
-      if (hits.length === 0 || hits.length < minHits) continue;
-      out.push({ promise_id: p.id, law: key, hits });
-    }
-  }
-  return out;
+  return keywordCandidates(promises, lowered, skip, minHits, maxShare).map((c) => ({
+    promise_id: c.promise_id,
+    law: c.key,
+    hits: c.hits,
+  }));
 }
