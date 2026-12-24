@@ -13,6 +13,8 @@
 
 import { isRiksdagEvidence, promiseSchema } from './schema.ts';
 import type { PromiseRecord } from './schema.ts';
+import type { LawCheck } from './term-end-law-check.ts';
+import { lawCheckLines } from './term-end-law-check.ts';
 import { absenceSentences } from './write-reasoning.ts';
 
 export type SweepAction =
@@ -171,6 +173,8 @@ export interface SweepReport {
   items: SweepItem[];
   /** Specific act due within the term and evidently not carried out; empty until one is identified. */
   unfulfilledCandidates: { id: string; act: string; why: string }[];
+  /** Outside-law check of the legislative promises to be expired (set by the CLI). */
+  lawCheck?: LawCheck;
 }
 
 const bump = (m: Record<string, number>, k: string) => (m[k] = (m[k] ?? 0) + 1);
@@ -315,6 +319,14 @@ export function renderMarkdown(r: SweepReport): string {
     );
   }
   out.push(
+    ...(r.lawCheck
+      ? [
+          '## Outside-law check (legislative promises to be expired)',
+          '',
+          ...lawCheckLines(r.lawCheck),
+          '',
+        ]
+      : []),
     '## (c) unfulfilled candidates',
     '',
     r.unfulfilledCandidates.length === 0

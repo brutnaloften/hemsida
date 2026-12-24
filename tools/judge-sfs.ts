@@ -49,8 +49,9 @@ import { type StepSummary, writeStepSummary } from './lib/run-budget.ts';
 import { loadStore } from './lib/riksdag-ingest.ts';
 import { parseRiksdagText } from './lib/riksdag-text.ts';
 import { extractTier1 } from './lib/riksdag-tier1.ts';
-import { isRiksdagEvidence, promiseSchema } from './lib/schema.ts';
-import { isBudgetBill, lawCandidates, lawsInScope, type LawScope } from './lib/sfs-law-text.ts';
+import { promiseSchema } from './lib/schema.ts';
+import { readLawTexts } from './lib/sfs-law-text-files.ts';
+import { isBudgetBill, lawsInScope, type LawScope } from './lib/sfs-law-text.ts';
 import { sfsStoreSchema } from './lib/sfs-register.ts';
 import {
   SFS_JUDGE_INSTRUCTIONS,
@@ -69,7 +70,8 @@ import {
   splitByEarlierRun,
   type SfsResult,
   judgeKey,
-  planOutsidePairs,
+  linkedDokIds,
+  planOutsideLawPairs,
   planSfsPairs,
   renderTier1,
   trimSfsText,
@@ -173,20 +175,14 @@ async function run(): Promise<void> {
   let pairs: ReturnType<typeof planSfsPairs>;
   if (outsideScope) {
     // Every promise of the term decides which propositions are linked, not only the selected ones.
-    const linked = new Set<string>();
-    for (const f of readdirSync(promiseDir).filter((x) => x.endsWith('.json'))) {
-      const p = promiseSchema.parse(loadJson(resolve(promiseDir, f)));
-      for (const e of p.evidence) if (isRiksdagEvidence(e)) linked.add(e.dok_id);
-    }
+    const linked = linkedDokIds(
+      readdirSync(promiseDir)
+        .filter((x) => x.endsWith('.json'))
+        .map((f) => promiseSchema.parse(loadJson(resolve(promiseDir, f)))),
+    );
     const lawKeys = lawsInScope(sfs, docs, linked, outsideScope);
-    const withText = new Map<string, { law: (typeof sfs.laws)[string]; text: string }>();
-    for (const key of lawKeys) {
-      const file = resolve(sfsTextDir, `${key}.txt`);
-      if (!existsSync(file)) continue;
-      const text = readFileSync(file, 'utf8');
-      sfsTexts.set(key, text);
-      withText.set(key, { law: sfs.laws[key]!, text });
-    }
+    const withText = readLawTexts(sfsTextDir, sfs, lawKeys);
+    for (const [key, { text }] of withText) sfsTexts.set(key, text);
     if (withText.size < lawKeys.length) {
       console.warn(
         `warning: ${lawKeys.length - withText.size} of ${lawKeys.length} laws in scope have no text in ${sfsTextDir} (run tools/fetch-sfs-text.ts --scope ${outsideScope})`,
@@ -199,15 +195,7 @@ async function run(): Promise<void> {
         (!values['id-prefix'] || p.id.startsWith(values['id-prefix'])) &&
         (!values.only || p.id === values.only),
     );
-    // A law already reached through a linked proposition is the ordinary planner's pair.
-    const reached = new Set(planSfsPairs(selected, sfs, docs).map((p) => p.id));
-    const candidates = lawCandidates(
-      selected.map((p) => ({ id: p.id, keywords: p.keywords ?? [] })),
-      withText,
-      reached,
-      Number(values['min-hits']),
-    );
-    pairs = planOutsidePairs(candidates, selected, sfs, docs);
+    pairs = planOutsideLawPairs(selected, sfs, docs, withText, Number(values['min-hits']));
     if (limit !== undefined) pairs = pairs.slice(0, limit);
     console.log(
       `--outside-laws ${outsideScope}: ${withText.size} laws with text, ${selected.length} promises, ${pairs.length} keyword candidates`,

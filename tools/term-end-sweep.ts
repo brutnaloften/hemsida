@@ -3,8 +3,16 @@
  * report, changing no promise file.
  *   node --experimental-strip-types tools/term-end-sweep.ts [--term 2022-2026] [--date YYYY-MM-DD]
  *     [--id-prefix tido-]
- *     [--out-dir tools/out] [--apply [--base origin/main] [--allow-failure-wording]]
+ *     [--out-dir tools/out] [--root <repo>]
+ *     [--apply [--base origin/main] [--allow-failure-wording] [--allow-unjudged-laws]]
  *
+ * Outside-law check (hemsida-vju3): a legislative promise that would expire must have no keyword
+ * candidate from `judge-sfs --outside-laws all-outside` that no sfs-judge run has judged. It reads
+ * sfs-store, riksdag-store, sfs-text and sfs-judge-runs under --out-dir. The dry run lists such
+ * pairs; `--apply` refuses while there are any, or while the check cannot be completed (a missing
+ * store, a law in scope without text), unless --allow-unjudged-laws.
+ *
+ * --root overrides the repo root (promise files and the git base ref).
  * --id-prefix limits the whole run (report and --apply) to promises whose id starts with it.
  *
  * Report: tools/out/term-end-sweep-<term>.json and .md (per-promise list + grouped summary).
@@ -22,6 +30,7 @@ import { parseArgs } from 'node:util';
 import { writeJsonAtomic } from './lib/json.ts';
 import { promiseSchema } from './lib/schema.ts';
 import type { PromiseRecord } from './lib/schema.ts';
+import { checkOutsideLaws, lawCheckBlocks, lawCheckLines } from './lib/term-end-law-check.ts';
 import {
   applyVerdict,
   buildReport,
@@ -32,18 +41,21 @@ import {
   withIdPrefix,
 } from './lib/term-end-sweep.ts';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({
   options: {
     term: { type: 'string', default: '2022-2026' },
     'id-prefix': { type: 'string' },
     date: { type: 'string', default: new Date().toISOString().slice(0, 10) },
-    'out-dir': { type: 'string', default: resolve(root, 'tools/out') },
+    root: { type: 'string', default: repoRoot },
+    'out-dir': { type: 'string', default: resolve(repoRoot, 'tools/out') },
     apply: { type: 'boolean', default: false },
     base: { type: 'string', default: 'origin/main' },
     'allow-failure-wording': { type: 'boolean', default: false },
+    'allow-unjudged-laws': { type: 'boolean', default: false },
   },
 });
+const root = resolve(values.root!);
 const term = values.term!;
 const date = values.date!;
 const baseRef = values.base!;
@@ -57,6 +69,16 @@ const loaded = files.map((f) => {
   return { id: promise.id, file, promise };
 });
 const promises = withIdPrefix(loaded, values['id-prefix']);
+const outDir = resolve(values['out-dir']!);
+/** The check over the legislative promises among the ones the sweep would expire. */
+const lawCheckOf = (ids: readonly string[]) =>
+  checkOutsideLaws({
+    term,
+    outDir,
+    // Every promise of the term decides which propositions are linked, not only the swept ones.
+    promises: loaded.map((x) => x.promise),
+    expiring: new Set(ids),
+  });
 
 if (!values.apply) {
   const report = buildReport(
@@ -64,7 +86,11 @@ if (!values.apply) {
     promises.map((x) => x.promise),
     date,
   );
-  const outDir = resolve(values['out-dir']!);
+  report.lawCheck = lawCheckOf(
+    report.items
+      .filter((i) => i.action === 'expire' || i.action === 'expire_inquiry_only')
+      .map((i) => i.id),
+  );
   mkdirSync(outDir, { recursive: true });
   writeJsonAtomic(join(outDir, `term-end-sweep-${term}.json`), report);
   writeFileSync(join(outDir, `term-end-sweep-${term}.md`), renderMarkdown(report));
@@ -77,6 +103,7 @@ if (!values.apply) {
   for (const [g, c] of Object.entries(report.keepGroups)) console.log(`    ${g}: ${c}`);
   console.log(`  failure-implying reasoning (expired):    ${report.counts.failureImplying}`);
   console.log(`  unfulfilled candidates:                  ${report.counts.unfulfilledCandidates}`);
+  for (const line of lawCheckLines(report.lawCheck)) console.log(`  ${line}`);
   console.log(`report: ${join(outDir, `term-end-sweep-${term}.md`)}`);
   process.exit(0);
 }
@@ -104,6 +131,18 @@ if (flagged.length > 0 && !values['allow-failure-wording']) {
   );
   for (const x of flagged) console.error(`  ${x.promise.id}`);
   process.exit(1);
+}
+
+const lawCheck = lawCheckOf(swept.map((x) => x.promise.id));
+if (lawCheckBlocks(lawCheck)) {
+  const allowed = values['allow-unjudged-laws'];
+  console.error(
+    allowed
+      ? 'applying despite the outside-law check (--allow-unjudged-laws):'
+      : 'refusing to apply: the outside-law check did not pass (judge the pairs with judge-sfs --outside-laws all-outside and apply them, or pass --allow-unjudged-laws):',
+  );
+  for (const line of lawCheckLines(lawCheck)) console.error(`  ${line}`);
+  if (!allowed) process.exit(1);
 }
 
 let written = 0;

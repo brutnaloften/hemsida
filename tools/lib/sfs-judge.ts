@@ -10,6 +10,8 @@ import type Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billing.ts';
 import { createClient } from './claude.ts';
+import { isRiksdagEvidence, type PromiseRecord } from './schema.ts';
+import { lawCandidates } from './sfs-law-text.ts';
 import type { SfsLaw, SfsStore } from './sfs-register.ts';
 import { sha256, stableJson } from './score/plan.ts';
 
@@ -226,6 +228,40 @@ export function planOutsidePairs(
     });
   }
   return pairs.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+/** Every document that is Riksdag evidence on any of the promises (what counts as "linked"). */
+export function linkedDokIds(promises: readonly Pick<PromiseRecord, 'evidence'>[]): Set<string> {
+  return new Set(
+    promises.flatMap((p) => p.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id)),
+  );
+}
+
+/**
+ * The keyword candidates of `--outside-laws` for these promises: legislative, not already
+ * `fulfilled`, against every law in `laws` (the in-scope laws that have their own text), minus the
+ * pairs the ordinary planner reaches through a linked proposition. Shared by `judge-sfs` and the
+ * term-end sweep's check (hemsida-vju3), so the two cannot drift apart.
+ */
+export function planOutsideLawPairs(
+  promises: readonly PromiseRecord[],
+  sfs: Pick<SfsStore, 'laws' | 'byProp'>,
+  docs: readonly PlannableDoc[],
+  laws: ReadonlyMap<string, { law: SfsLaw; text: string }>,
+  minHits = 1,
+): SfsPair[] {
+  const selected = promises.filter(
+    (p) => p.type === 'legislative' && p.verdict.value !== 'fulfilled',
+  );
+  // A law already reached through a linked proposition is the ordinary planner's pair.
+  const reached = new Set(planSfsPairs(selected, sfs, docs).map((p) => p.id));
+  const candidates = lawCandidates(
+    selected.map((p) => ({ id: p.id, keywords: p.keywords ?? [] })),
+    laws,
+    reached,
+    minHits,
+  );
+  return planOutsidePairs(candidates, selected, sfs, docs);
 }
 
 // ---- prompt ----
