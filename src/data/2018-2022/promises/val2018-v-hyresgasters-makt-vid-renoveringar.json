@@ -23,9 +23,9 @@
     "standardhöjande åtgärder"
   ],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Regeringen lade i april 2019 fram ett förslag om fler tillval för hyresgäster, och riksdagen beslutade om det i juni 2019. Ändringen i jordabalken trädde i kraft den 2 oktober 2019 och täcker en del av löftet. Ett riksdagsbeslut i november 2021 motverkar löftet genom att avslå regeringens förslag om skydd för hyresgäster vid renoveringar.",
     "date": "2026-12-24",
     "history": [
       {
@@ -36,6 +36,36 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H603108",
+      "designation": "Prop. 2018/19:108",
+      "title": "Fler tillval för hyresgäster",
+      "date": "2019-04-09",
+      "url": "https://data.riksdagen.se/dokument/H603108.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601CU18",
+      "designation": "Bet. 2018/19:CU18",
+      "title": "Fler tillval för hyresgäster",
+      "date": "2019-06-07",
+      "url": "https://data.riksdagen.se/dokument/H601CU18.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-533",
+      "designation": "SFS 2019:533",
+      "title": "Lag (2019:533) om ändring i jordabalken",
+      "date": "2019-10-02",
+      "url": "https://svenskforfattningssamling.se/doc/2019533.html",
+      "relevance": "partial",
+      "note": "Lagen ger inte hyresgäster ökad makt över hyresnivåerna vid renoveringar, till exempel genom inflytande över hyreshöjningar efter ombyggnad eller renovering, och den hindrar inte att hyran blir för dyr."
+    },
     {
       "kind": "bet",
       "dok_id": "H901CU2",

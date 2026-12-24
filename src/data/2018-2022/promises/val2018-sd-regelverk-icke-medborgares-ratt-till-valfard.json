@@ -17,9 +17,9 @@
   "committee": "SfU",
   "keywords": ["icke-medborgare", "välfärd", "rätt till förmåner", "medborgarskap"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i december 2019 en ny grundpension som kräver stark anknytning till Sverige, mätt i bosättningstid. I juni 2020 lade en ny utredning fram förslag om bosättningsbaserade regler för grundpension och grundersättning, bland annat att tid i tidigare hemland inte längre ska räknas. Dokumenten visar förslag, inget beslut, och gäller bara några enskilda förmåner.",
+    "reasoning": "Två statliga utredningar föreslog 2019 och 2020 att grundpension och grundersättning ska bygga på tid i Sverige, och att möjligheten att tillgodoräkna bosättningstid från tidigare hemland tas bort. Regeringen lade fram ett förslag i april 2022 och riksdagen beslutade i juni 2022. Ändringarna i socialförsäkringsbalken trädde i kraft den 2 december 2022 och rör bara vissa förmåner.",
     "date": "2026-12-24",
     "history": [
       {
@@ -55,6 +55,46 @@
       "url": "https://data.riksdagen.se/dokument/H8B332.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903237",
+      "designation": "Prop. 2021/22:237",
+      "title": "Borttagande av regler för tillgodoräknande av försäkringstid i vissa situationer",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H903237.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU30",
+      "designation": "Bet. 2021/22:SfU30",
+      "title": "Borttagande av regler för tillgodoräknande av försäkringstid",
+      "date": "2022-06-13",
+      "url": "https://data.riksdagen.se/dokument/H901SfU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1266",
+      "designation": "SFS 2022:1266",
+      "title": "Lag (2022:1266) om ändring i socialförsäkringsbalken",
+      "date": "2022-12-02",
+      "url": "https://svenskforfattningssamling.se/doc/20221266.html",
+      "relevance": "partial",
+      "note": "Lagen är ingen övergripande reglering av icke-medborgares rätt till skattefinansierad välfärd. Den gäller bara garantipension och omställningspension, och de som redan får förmånerna berörs inte."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1267",
+      "designation": "SFS 2022:1267",
+      "title": "Lag (2022:1267) om ändring i lagen (2010:111) om införande av socialförsäkringsbalken",
+      "date": "2022-12-02",
+      "url": "https://svenskforfattningssamling.se/doc/20221267.html",
+      "relevance": "partial",
+      "note": "Ett övergripande, tydligt regelverk för icke-medborgares rätt till skattefinansierad välfärd saknas. Lagen rör bara två pensionsförmåner, och bosättningstid i tidigare hemland tillgodoräknas fortfarande för sjukersättning och aktivitetsersättning."
     }
   ]
 }

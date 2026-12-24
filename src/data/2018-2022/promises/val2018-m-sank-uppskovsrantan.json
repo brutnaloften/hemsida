@@ -17,9 +17,9 @@
   "committee": "SkU",
   "keywords": ["uppskov", "uppskovsränta", "kapitalvinstskatt", "bostadsförsäljning"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Regeringen lade i september 2020 fram ett förslag i budgetpropositionen för 2021 om att sänka räntan på uppskov med kapitalvinstskatt vid bostadsförsäljning. Riksdagen beslutade därefter om en ändring i inkomstskattelagen som genomför löftet. Lagen som genomför löftet trädde i kraft den 1 januari 2021.",
     "date": "2026-12-24",
     "history": [
       {
@@ -29,5 +29,26 @@
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "full",
+      "note": null
+    }
+  ]
 }

@@ -17,9 +17,9 @@
   "committee": "SkU",
   "keywords": ["småföretag", "skattesänkning", "regelförenkling", "digitalisering"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Regeringen lade i april 2019 fram en vårändringsbudget och riksdagen beslutade om den i juni 2019. En lag om särskild beräkning av vissa avgifter för enmansföretag trädde i kraft 1 augusti 2019, och en liknande lag för arbetsgivare 6 april 2020. De täcker bara en del av löftet, nämligen lägre avgifter för små företag. Riksdagen behandlade även förenkling och digitalisering för företag.",
     "date": "2026-12-24",
     "history": [
       {
@@ -37,6 +37,66 @@
       "promises": ["januari-forenkla-beskattning-och-regler-mikroforetag"],
       "outcome": "weakened",
       "note": "Avtalet förenklar beskattningen och reglerna för mikroföretag, men lovar ingen sänkt skatt för dem."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H60399",
+      "designation": "Prop. 2018/19:99",
+      "title": "Vårändringsbudget för 2019",
+      "date": "2019-04-10",
+      "url": "https://data.riksdagen.se/dokument/H60399.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601FiU21",
+      "designation": "Bet. 2018/19:FiU21",
+      "title": "Vårändringsbudget för 2019",
+      "date": "2019-06-18",
+      "url": "https://data.riksdagen.se/dokument/H601FiU21.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-477",
+      "designation": "SFS 2019:477",
+      "title": "Lag (2019:477) om ändring i lagen (2016:1053) om särskild beräkning av vissa avgifter för enmansföretag under åren 2017-2021",
+      "date": "2019-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019477.html",
+      "relevance": "partial",
+      "note": "Lagen sänker inte skatten generellt för de minsta företagen och ändrar inte inkomstskatten. Den gäller bara avgifter vid en första anställning i enmansföretag, och inte digitalisering eller förenklad administration."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703151",
+      "designation": "Prop. 2019/20:151",
+      "title": "Extra ändringsbudget för 2020 - Ytterligare åtgärder på skatteområdet med anledning av coronaviruset",
+      "date": "2020-03-30",
+      "url": "https://data.riksdagen.se/dokument/H703151.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701FiU55",
+      "designation": "Bet. 2019/20:FiU55",
+      "title": "Extra ändringsbudget för 2020 - Ytterligare åtgärder på skatteområdet med anledning av coronaviruset",
+      "date": "2020-04-02",
+      "url": "https://data.riksdagen.se/dokument/H701FiU55.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-202",
+      "designation": "SFS 2020:202",
+      "title": "Lag (2020:202) om särskild beräkning av vissa avgifter för arbetsgivare",
+      "date": "2020-04-06",
+      "url": "https://svenskforfattningssamling.se/doc/2020202.html",
+      "relevance": "partial",
+      "note": "Ingen permanent skattesänkning för de minsta företagen; lagen är en tidsbegränsad krisåtgärd (upphör i juni 2020) och gäller inte företagsbeskattning i övrigt."
     },
     {
       "kind": "bet",

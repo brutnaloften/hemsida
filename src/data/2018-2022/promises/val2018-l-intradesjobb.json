@@ -25,7 +25,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om etableringsjobb, ett subventionerat jobb för nyanlända och långtidsarbetslösa. Riksdagen biföll det i maj 2020. En ändring i lagen om statlig ålderspensionsavgift trädde i kraft 1 oktober 2020. Etableringsjobben bygger på ett statligt stöd och täcker en del av löftet om inträdesjobb.",
+    "reasoning": "Riksdagen beslutade i maj 2020 om etableringsjobb, ett subventionerat jobb för nyanlända och långtidsarbetslösa. En ändring i lagen om statlig ålderspensionsavgift trädde i kraft 1 oktober 2020. Efter ett förslag i mars 2021 och ett riksdagsbeslut i maj trädde en lag om tillfälligt nedsatta arbetsgivaravgifter för upp till två anställda i kraft 1 juli 2021. Dessa täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
@@ -73,6 +73,36 @@
       "url": "https://svenskforfattningssamling.se/doc/2020478.html",
       "relevance": "partial",
       "note": "Lagen inför inte själva anställningsformen, den lägre ingångslönen eller något generellt avskaffande av arbetsgivaravgifter för unga och nyanlända. Den reglerar bara pensionsavgiften för den statliga ersättningen."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803118",
+      "designation": "Prop. 2020/21:118",
+      "title": "Tillfällig nedsättning av arbetsgivaravgifter för upp till två anställda",
+      "date": "2021-03-16",
+      "url": "https://data.riksdagen.se/dokument/H803118.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU22",
+      "designation": "Bet. 2020/21:SfU22",
+      "title": "Tillfällig nedsättning av arbetsgivaravgifter för upp till två anställda",
+      "date": "2021-05-12",
+      "url": "https://data.riksdagen.se/dokument/H801SfU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-423",
+      "designation": "SFS 2021:423",
+      "title": "Lag (2021:423) om särskild beräkning av vissa avgifter för arbetsgivare",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021423.html",
+      "relevance": "partial",
+      "note": "Ingen ny anställningsform (inträdesjobb) med lägre ingångslön införs, och nedsättningen riktas inte till unga och nyanlända utan till företag som anställer sin första eller andra person; den är dessutom tillfällig och bara delvis avskaffad."
     }
   ]
 }

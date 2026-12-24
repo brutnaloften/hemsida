@@ -17,9 +17,9 @@
   "committee": "JuU",
   "keywords": ["kontaktförbud", "särskilt utvidgat kontaktförbud", "brottsoffer", "fredad zon"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "En statlig utredning i oktober 2020 motverkar löftet. Den föreslog att området för särskilt utvidgat kontaktförbud ska vara oförändrat, eftersom skyddet redan kan omfatta så stort område som behövs. Riksdagen beslutade i juni 2021 om elektronisk övervakning vid utvidgade kontaktförbud. En ändring i lagen om kontaktförbud trädde i kraft 1 januari 2022 och täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
@@ -57,6 +57,36 @@
       "url": "https://data.riksdagen.se/dokument/H801JuU27.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803217",
+      "designation": "Prop. 2020/21:217",
+      "title": "Skärpta straff för våld och andra kränkningar i nära relationer",
+      "date": "2021-07-27",
+      "url": "https://data.riksdagen.se/dokument/H803217.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU8",
+      "designation": "Bet. 2021/22:JuU8",
+      "title": "Skärpta straff för våld och andra kränkningar i nära relationer",
+      "date": "2021-11-11",
+      "url": "https://data.riksdagen.se/dokument/H901JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1109",
+      "designation": "SFS 2021:1109",
+      "title": "Lag (2021:1109) om ändring i lagen (1988:688) om kontaktförbud",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211109.html",
+      "relevance": "partial",
+      "note": "Lagen utvidgar inte själva zonens omfattning generellt, och den innehåller ingen allmän utvidgning av den fredade zonen utöver lättare förutsättningar och skärpt tillsyn och straff."
     }
   ]
 }
