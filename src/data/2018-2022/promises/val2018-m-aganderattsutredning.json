@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2019 att regeringen ska tillsätta en parlamentarisk kommitté för att se över det grundlagsskyddade äganderättsskyddet. I november 2020 lade en statlig utredning fram ett betänkande om äganderätt och naturvård i skogen. Riksdagen biföll i mars 2022 en proposition om stärkt äganderätt i skogen. Dokumenten gäller delar av löftet, främst skogen.",
+    "reasoning": "Regeringen gav i juli 2019 en särskild utredare i uppdrag att se över äganderätten, skyddsformer och naturvård i skogen. I maj 2020 följde ett uppdrag om en översyn av artskyddsförordningen med fokus på markägares rättigheter. Utredningen lämnade en delredovisning i november 2020, och riksdagen beslutade i mars 2022 om skogsägares äganderätt och frivillig naturvård. Stegen gäller främst skogen.",
     "date": "2026-12-24",
     "history": [
       {
@@ -37,6 +37,26 @@
       "title": "Fri- och rättigheter, m.m.",
       "date": "2019-06-12",
       "url": "https://data.riksdagen.se/dokument/H601KU27.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B146",
+      "designation": "Dir. 2019:46",
+      "title": "Stärkt äganderätt, flexibla skyddsformer och naturvård i skogen",
+      "date": "2019-07-18",
+      "url": "https://data.riksdagen.se/dokument/H7B146.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B158",
+      "designation": "Dir. 2020:58",
+      "title": "Översyn av artskyddsförordningen",
+      "date": "2020-05-20",
+      "url": "https://data.riksdagen.se/dokument/H8B158.html",
       "relevance": "partial",
       "note": null
     },

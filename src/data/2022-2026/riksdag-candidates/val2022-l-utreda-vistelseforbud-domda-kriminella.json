@@ -12,9 +12,71 @@
     "keyword:utsatta områden",
     "keyword:kriminella",
     "all-keywords",
-    "committee:JuU"
+    "committee:JuU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB174",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "74",
+      "datum": "2023-06-01",
+      "titel": "Tilläggsdirektiv till Utredningen om ett förstärkt samhällsskydd och en minskad risk för återfall i brott (Ju 2022:10)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB174.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1119",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "119",
+      "datum": "2023-08-10",
+      "titel": "Moderna och ändamålsenliga regler för förvar",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1119.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HDB182",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "82",
+      "datum": "2025-09-11",
+      "titel": "En starkare nödvärnsrätt och ett effektivare tillträdesförbud",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB182.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB1102",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "102",
+      "datum": "2026-08-27",
+      "titel": "Barnfrid - förstärkta åtgärder mot sexuella kränkningar av barn och barnpornografibrott",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB1102.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB136",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "36",
+      "datum": "2023-03-09",
+      "titel": "Tilläggsdirektiv till Utredningen om en översyn av kontaktförbudslagstiftningen (Ju 2022:14)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB136.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HB0357",
       "doktyp": "prop",
@@ -60,7 +122,7 @@
       "titel": "Riktade insatser mot kriminella organisationer - En särlagstiftning för gängkriminella",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HEB167.html",
-      "found_by": ["keyword:kriminella"],
+      "found_by": ["keyword:kriminella", "dir-pass", "dir-pass-screened"],
       "score": 1
     },
     {

@@ -19,7 +19,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav den 20 augusti 2026 tilläggsdirektiv till utredningen om riktade insatser mot kriminella organisationer. Utredaren fick nya uppgifter som gäller företagsbot för företag som används som brottsverktyg, högre straff för ekonomisk brottslighet och begränsad vinst från brottsberättelser. Uppgifterna rör gängens inkomster och täcker en del av löftet. Löftet bedöms därför som delvis uppfyllt.",
+    "reasoning": "Regeringen tillsatte en utredning genom ett direktiv den 2 juli 2026. Utredningen fick i uppdrag att se över riktade insatser mot gängkriminella personer och företag: rödflaggning, spärrar mot bidrag och ekonomiska kontroller, bland annat mot penningtvätt. Den 20 augusti 2026 beslutade regeringen om ett tilläggsdirektiv till samma utredning.",
     "date": "2026-11-25",
     "history": [
       {
@@ -36,6 +36,16 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HEB167",
+      "designation": "Dir. 2026:67",
+      "title": "Riktade insatser mot kriminella organisationer - En särlagstiftning för gängkriminella",
+      "date": "2026-07-02",
+      "url": "https://data.riksdagen.se/dokument/HEB167.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "dir",
       "dok_id": "HEB194",

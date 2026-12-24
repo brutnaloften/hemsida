@@ -11,9 +11,35 @@
     "keyword:investeringar",
     "keyword:skatt på arbete",
     "all-keywords",
-    "committee:SkU"
+    "committee:SkU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "H7B1101",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "101",
+      "datum": "2019-12-17",
+      "titel": "Översyn av relevant lagstiftning för att uppnå Sveriges klimatmål",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B1101.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB144",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "44",
+      "datum": "2022-05-25",
+      "titel": "Förenklade regler för utdelning och kapitalvinst på andelar i fåmansföretag",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB144.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
     {
       "dok_id": "H901SkU13",
       "doktyp": "bet",

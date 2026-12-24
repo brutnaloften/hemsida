@@ -11,9 +11,58 @@
     "keyword:ungdomsbrottslighet",
     "keyword:påföljder",
     "all-keywords",
-    "committee:JuU"
+    "committee:JuU",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB194",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "94",
+      "datum": "2023-06-22",
+      "titel": "Ersättningsregler med brottsoffret i fokus",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB194.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1121",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "121",
+      "datum": "2023-08-18",
+      "titel": "Översyn av socionomexamen för att motverka ungdomskriminalitet",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1121.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB113",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "13",
+      "datum": "2024-02-01",
+      "titel": "En reform av den statliga barn- och ungdomsvården för en trygg och kvalitativ vård",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB113.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB132",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "32",
+      "datum": "2024-03-21",
+      "titel": "Tilläggsdirektiv till Utredningen om en översyn av socionomexamen för att motverka ungdomskriminalitet (U 2023:04)",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB132.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HA01JuU15",
       "doktyp": "bet",

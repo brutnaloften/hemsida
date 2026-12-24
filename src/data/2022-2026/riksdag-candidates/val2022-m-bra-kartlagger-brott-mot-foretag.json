@@ -12,9 +12,82 @@
     "keyword:företagare",
     "all-keywords",
     "committee:JuU",
-    "widen:brott mot företag|näringslivets brottsutsatthet|brottsutsatta företagare"
+    "widen:brott mot företag|näringslivets brottsutsatthet|brottsutsatta företagare",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HCB158",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "58",
+      "datum": "2024-06-13",
+      "titel": "En översyn av hästnäringen - för företagande, kompetensförsörjning och inkludering",
+      "organ": "LI-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB158.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB119",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "19",
+      "datum": "2023-02-09",
+      "titel": "Stärkt konkurrenskraft för livsmedelsproducenter och ett starkt djurskydd ",
+      "organ": "Landsbygds- och infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB119.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB175",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "75",
+      "datum": "2023-06-01",
+      "titel": "Moderniserade skatteregler för ett flexibelt arbetsliv - tjänsteställets placering och avdrag för ökade levnadskostnader",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB175.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1128",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "128",
+      "datum": "2023-09-07",
+      "titel": "Tilläggsdirektiv till Kommittén om förenklad beskattning av ägare till fåmansföretag (Fi 2022:04)",
+      "organ": "Fi-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1128.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1157",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "157",
+      "datum": "2023-11-16",
+      "titel": "Översyn av jordförvärvslagen i syfte att främja sysselsättning och boende på landsbygden samt underlätta för ägarskiften i jordbruksföretag",
+      "organ": "LI-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1157.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1170",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "170",
+      "datum": "2023-12-14",
+      "titel": "En översyn av kontrollorganisationen och finansieringen av kontroll i livsmedelskedjan för att förenkla för företag",
+      "organ": "LI-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1170.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD01CU4",
       "doktyp": "bet",

@@ -10,9 +10,83 @@
     "keyword:miljöbalken",
     "keyword:planering",
     "all-keywords",
-    "committee:CU"
+    "committee:CU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "H7B146",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "46",
+      "datum": "2019-07-18",
+      "titel": "Stärkt äganderätt, flexibla skyddsformer och naturvård i skogen",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B146.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B186",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "86",
+      "datum": "2020-08-20",
+      "titel": "En modern och effektiv miljöprövning",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B186.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB161",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "61",
+      "datum": "2022-06-07",
+      "titel": "Tilläggsdirektiv till Utredningen om en hållbar försörjning av innovationskritiska metaller och mineral (N 2021:01)",
+      "organ": "N-dep",
+      "url": "https://data.riksdagen.se/dokument/HAB161.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B141",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "41",
+      "datum": "2019-07-04",
+      "titel": "Översyn av strandskyddet",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B141.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B196",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "96",
+      "datum": "2019-12-05",
+      "titel": "Ett producentansvar för textil",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B196.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B1101",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "101",
+      "datum": "2019-12-17",
+      "titel": "Översyn av relevant lagstiftning för att uppnå Sveriges klimatmål",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B1101.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "H901CU25",
       "doktyp": "bet",

@@ -26,10 +26,10 @@
     "Polismyndigheten"
   ],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning lämnade i maj 2024 ett brett förslag till ny vapenlag, där straffreglerna delas upp mellan lagliga vapeninnehavare och illegala vapen. I maj 2025 föreslog en annan utredning en ny nationell myndighet för viltförvaltning, med en flytt av vapenlicensprövningen från Polismyndigheten som alternativ. Dokumenten visar förslag, inget beslut, och täcker bara en del av löftet.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen vidgade i mars 2023 vapenutredningen och gav den i uppdrag att dela upp vapenlagens straffbestämmelser mellan legala innehavare och illegala vapen. I juli 2023 tillsattes en utredning om en ny jakt- och viltvårdsmyndighet som ska ta över licensprövningen från polisen. Betänkanden kom i maj 2024 om vapenlagstiftning och i maj 2025 om en ny myndighet för viltförvaltning.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -41,10 +41,36 @@
         "assessedBy": "ai",
         "reasoning": "En statlig utredning lämnade i maj 2024 ett brett förslag till ny vapenlag, där straffreglerna delas upp mellan lagliga vapeninnehavare och illegala vapen. I maj 2025 föreslog en annan utredning en ny nationell myndighet för viltförvaltning, med en flytt av vapenlicensprövningen från Polismyndigheten som alternativ. Dokumenten visar förslag, inget beslut, och täcker bara en del av löftet.",
         "date": "2026-11-11"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lämnade i maj 2024 ett brett förslag till ny vapenlag, där straffreglerna delas upp mellan lagliga vapeninnehavare och illegala vapen. I maj 2025 föreslog en annan utredning en ny nationell myndighet för viltförvaltning, med en flytt av vapenlicensprövningen från Polismyndigheten som alternativ. Dokumenten visar förslag, inget beslut, och täcker bara en del av löftet.",
+        "date": "2026-11-25"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB150",
+      "designation": "Dir. 2023:50",
+      "title": "Tilläggsdirektiv till 2022 års vapenutredning (Ju 2022:04)",
+      "date": "2023-03-30",
+      "url": "https://data.riksdagen.se/dokument/HBB150.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB1108",
+      "designation": "Dir. 2023:108",
+      "title": "En ny jakt- och viltvårdsmyndighet",
+      "date": "2023-07-06",
+      "url": "https://data.riksdagen.se/dokument/HBB1108.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "sou",
       "dok_id": "HCB331",
@@ -66,12 +92,32 @@
       "note": null
     },
     {
+      "kind": "dir",
+      "dok_id": "HCB1105",
+      "designation": "Dir. 2024:105",
+      "title": "Tilläggsdirektiv till Utredningen om en ny jakt- och viltvårdsmyndighet (LI 2023:06)",
+      "date": "2024-11-07",
+      "url": "https://data.riksdagen.se/dokument/HCB1105.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "sou",
       "dok_id": "HDB350",
       "designation": "SOU 2025:50",
       "title": "En ny nationell myndighet för viltförvaltning",
       "date": "2025-05-08",
       "url": "https://data.riksdagen.se/dokument/HDB350.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HEB1106",
+      "designation": "Dir. 2026:106",
+      "title": "Ytterligare förenklingar för legala vapenägare",
+      "date": "2026-09-03",
+      "url": "https://data.riksdagen.se/dokument/HEB1106.html",
       "relevance": "partial",
       "note": null
     }

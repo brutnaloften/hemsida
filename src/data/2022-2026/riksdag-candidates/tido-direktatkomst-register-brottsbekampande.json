@@ -32,9 +32,83 @@
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB111",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "11",
+      "datum": "2023-01-26",
+      "titel": "Tilläggsdirektiv till Utredningen om förbättrade möjligheter att utbyta information med brottsbekämpande myndigheter (Ju 2022:03)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB111.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1146",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "146",
+      "datum": "2023-10-19",
+      "titel": "Förbättrade möjligheter till informationsutbyte mellan myndigheter",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1146.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB145",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "45",
+      "datum": "2024-05-08",
+      "titel": "Förbättring och förenkling av samverkan mellan myndigheter och andra aktörer för ett effektivt arbete för djur- och folkhälsa",
+      "organ": "LI-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB145.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB199",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "99",
+      "datum": "2026-08-27",
+      "titel": "Ett mer ändamålsenligt regelverk för behandling av personuppgifter inom hälso- och sjukvården",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB199.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB158",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "58",
+      "datum": "2023-04-20",
+      "titel": "Högre produktivitetstillväxt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB158.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB165",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "65",
+      "datum": "2023-05-11",
+      "titel": "Förbättrat informationsutbyte och en mer ändamålsenlig lagreglering för den arbetsmarknadspolitiska verksamheten ",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB165.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD01UU24",
       "doktyp": "bet",

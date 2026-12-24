@@ -29,9 +29,47 @@
     "score:tido-corpus-claude-v1-shard-16-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HCB139",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "39",
+      "datum": "2024-04-11",
+      "titel": "Rättsliga biträden och rättegångskostnader - skärpt kostnadskontroll, ökat förtroende för offentliga försvarare och stärkta rättigheter för enskilda",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB139.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB113",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "13",
+      "datum": "2024-02-01",
+      "titel": "En reform av den statliga barn- och ungdomsvården för en trygg och kvalitativ vård",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB113.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB121",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "21",
+      "datum": "2026-03-26",
+      "titel": "En förändrad kommunal revision",
+      "organ": "Fi-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB121.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD03262",
       "doktyp": "prop",
@@ -211,7 +249,12 @@
       "titel": "Nationell samordnare för frågor om religiös konversion i asylprocessen",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HEB1100.html",
-      "found_by": ["keyword:asylprocessen", "score:tido-corpus-claude-v1-shard-13-of-20"],
+      "found_by": [
+        "keyword:asylprocessen",
+        "score:tido-corpus-claude-v1-shard-13-of-20",
+        "dir-pass",
+        "dir-pass-screened"
+      ],
       "score": 1,
       "relevance": 0.6
     },
@@ -302,7 +345,7 @@
       "titel": "Anpassning av det svenska regelverket för beviljande av asyl och asylförfarandet till miniminivån enligt EU-rätten",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HBB1137.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-4-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.55
     },
@@ -354,7 +397,7 @@
       "titel": "Tilläggsdirektiv till Utredningen om anpassning av det svenska regelverket för beviljande av asyl och asylförfarandet till miniminivån enligt EU-rätten (Ju 2023:18)",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HCB1115.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-8-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.6
     },

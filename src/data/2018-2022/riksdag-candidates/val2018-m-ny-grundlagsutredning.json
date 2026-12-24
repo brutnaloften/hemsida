@@ -11,9 +11,83 @@
     "keyword:domstolarnas oberoende",
     "keyword:lagprövning",
     "all-keywords",
-    "committee:KU"
+    "committee:KU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "H7B144",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "44",
+      "datum": "2019-07-18",
+      "titel": "Ställföreträdarskap att lita på - en översyn av reglerna om gode män och förvaltare",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B144.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B182",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "82",
+      "datum": "2019-11-14",
+      "titel": "Europeiska åklagarmyndigheten (Eppo) - åtgärder för ett svenskt deltagande",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B182.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B158",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "58",
+      "datum": "2020-05-20",
+      "titel": "Översyn av artskyddsförordningen",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B158.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H9B116",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "16",
+      "datum": "2021-03-11",
+      "titel": "Prövningsprocesser och regelverk för en hållbar försörjning av innovationskritiska metaller och mineral",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9B116.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H9B180",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "80",
+      "datum": "2021-09-30",
+      "titel": "En översyn av regleringen om krigsdelegationen, var riksmötet hålls och regeringens normgivningskompetens i allvarliga fredstida kriser",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9B180.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H9B195",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "95",
+      "datum": "2021-10-28",
+      "titel": "Sveriges internationella adoptionsverksamhet - lärdomar och vägen framåt",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9B195.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "H901KU30",
       "doktyp": "bet",

@@ -29,9 +29,70 @@
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HEB1105",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "105",
+      "datum": "2026-09-03",
+      "titel": "Åtgärder för att förebygga och förhindra allvarliga våldsdåd i skolmiljöer",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB1105.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HDB131",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "31",
+      "datum": "2025-03-20",
+      "titel": "Ökade insatser för att motverka hedersrelaterat våld och förtryck i förskolan, skolan och fritidshemmet",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB131.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB122",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "22",
+      "datum": "2023-02-09",
+      "titel": "Tilläggsdirektiv till utredningen om att säkerheten i skolan ska förbättras (U 2022:04)",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB122.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB149",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "49",
+      "datum": "2023-03-30",
+      "titel": "Tilläggsdirektiv till 2022 års penningtvättsutredning (Fi 2022:13)",
+      "organ": "Fi-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB149.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB164",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "64",
+      "datum": "2023-05-11",
+      "titel": "Säkerhetspolisens informationshantering",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB164.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HB01KrU7",
       "doktyp": "bet",
@@ -429,7 +490,7 @@
       "titel": "Religiös radikalisering med fokus på politisk islam - konsekvenser för demokratin, integration och utanförskap",
       "organ": "A-dep",
       "url": "https://data.riksdagen.se/dokument/HEB153.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-13-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-13-of-20", "dir-pass"],
       "score": 1,
       "relevance": 0.85
     },

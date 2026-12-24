@@ -12,9 +12,59 @@
     "keyword:offentlig service",
     "all-keywords",
     "committee:FiU",
-    "widen:skatteutjämningssystemet|Utjämningskommittén|kommunalekonomisk utjämning"
+    "widen:skatteutjämningssystemet|Utjämningskommittén|kommunalekonomisk utjämning",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB173",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "73",
+      "datum": "2023-06-01",
+      "titel": "Ett helt eller delvis statligt huvudmannaskap för hälso- och sjukvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB173.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1153",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "153",
+      "datum": "2023-11-02",
+      "titel": "En nationell skolpengsnorm för ökad likvärdighet",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1153.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB169",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "69",
+      "datum": "2024-07-11",
+      "titel": "Den framtida regionala utvecklingspolitiken och landsbygdspolitiken",
+      "organ": "LI-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB169.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB171",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "71",
+      "datum": "2026-07-09",
+      "titel": "Ett ökat statligt ansvarstagande för den rättspsykiatriska vården",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB171.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
     {
       "dok_id": "HBB156",
       "doktyp": "dir",

@@ -27,9 +27,59 @@
     "score:tido-corpus-claude-v1-shard-16-of-20",
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HDB1103",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "103",
+      "datum": "2025-11-27",
+      "titel": "Tydligare ansvar och högre kvalitet i komvux",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB1103.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB13",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "3",
+      "datum": "2023-01-19",
+      "titel": "Översyn av vissa frågor inom det suicidpreventiva området",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB13.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB121",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "21",
+      "datum": "2023-02-09",
+      "titel": "Tilläggsdirektiv till Arbetsskadeutredningen (S 2021:11)",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB121.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB142",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "42",
+      "datum": "2023-03-30",
+      "titel": "Tilläggsdirektiv till Utredningen om en förbättrad arbetsmarknadsetablering för utrikes födda kvinnor (Ju 2022:05)",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB142.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD01AU9",
       "doktyp": "bet",
@@ -110,7 +160,7 @@
       "titel": "Åtgärder mot långtidsarbetslöshet",
       "organ": "A-dep",
       "url": "https://data.riksdagen.se/dokument/HEB188.html",
-      "found_by": ["keyword:långtidsarbetslösa", "all-keywords"],
+      "found_by": ["keyword:långtidsarbetslösa", "all-keywords", "dir-pass", "dir-pass-screened"],
       "score": 2,
       "relevance": 0.3
     },
@@ -396,7 +446,7 @@
       "titel": "Tilläggsdirektiv till Utredningen om drivkrafter och möjligheter i försörjningsstödet (S 2022:16)",
       "organ": "S-dep",
       "url": "https://data.riksdagen.se/dokument/HBB170.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-17-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-17-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.95
     },

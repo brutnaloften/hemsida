@@ -26,19 +26,35 @@
     "kriminell klan"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning lade i april 2025 fram förslag om att återinföra ett vandelskrav i utlänningslagen, med vidare grunder för att neka eller återkalla uppehållstillstånd och för avvisning. Riksdagen biföll i juni 2026 ett betänkande om skärpta vandelskrav för uppehållstillstånd. Båda dokumenten täcker bara en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 20 november 2023. Utredaren fick i uppdrag att se över utlänningslagen så att fler kan nekas eller få uppehållstillstånd återkallade, eller nekas inresa, på grund av brister i levnadssättet, jämföra med andra länder och tidigare svensk rätt samt lämna författningsförslag. En statlig utredning lämnade den 1 april 2025 ett betänkande om skärpta och tydligare krav på vandel.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lade i april 2025 fram förslag om att återinföra ett vandelskrav i utlänningslagen, med vidare grunder för att neka eller återkalla uppehållstillstånd och för avvisning. Riksdagen biföll i juni 2026 ett betänkande om skärpta vandelskrav för uppehållstillstånd. Båda dokumenten täcker bara en del av löftet.",
+        "date": "2026-11-11"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB1158",
+      "designation": "Dir. 2023:158",
+      "title": "Skärpta krav på hederligt levnadssätt och ökade möjligheter till återkallelse av uppehållstillstånd",
+      "date": "2023-11-20",
+      "url": "https://data.riksdagen.se/dokument/HBB1158.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "sou",
       "dok_id": "HDB333",

@@ -28,9 +28,35 @@
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB1161",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "161",
+      "datum": "2023-11-30",
+      "titel": "En modern exportkontroll av krigsmateriel i ljuset av ett svenskt Natomedlemskap",
+      "organ": "UD-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1161.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB175",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "75",
+      "datum": "2024-08-29",
+      "titel": "En stärkt tillsyn av tivolin och en översyn av vissa uppgifter som utförs av Polismyndigheten",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB175.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD03141",
       "doktyp": "prop",
@@ -269,7 +295,12 @@
       "titel": "Ytterligare förenklingar för legala vapenägare",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HEB1106.html",
-      "found_by": ["keyword:vapenlicens", "score:tido-corpus-claude-v1-shard-20-of-20"],
+      "found_by": [
+        "keyword:vapenlicens",
+        "score:tido-corpus-claude-v1-shard-20-of-20",
+        "dir-pass",
+        "dir-pass-screened"
+      ],
       "score": 1,
       "relevance": 0.75
     },
@@ -295,7 +326,7 @@
       "titel": "Tilläggsdirektiv till Utredningen om en ny jakt- och viltvårdsmyndighet (LI 2023:06)",
       "organ": "LI-dep",
       "url": "https://data.riksdagen.se/dokument/HCB1105.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-2-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-2-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.85
     },
@@ -321,7 +352,7 @@
       "titel": "Tilläggsdirektiv till 2022 års vapenutredning (Ju 2022:04)",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HBB150.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-3-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-3-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.6
     },
@@ -373,7 +404,7 @@
       "titel": "En ny jakt- och viltvårdsmyndighet",
       "organ": "Landsbygds- och infrastrukturdepartementet",
       "url": "https://data.riksdagen.se/dokument/HBB1108.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-5-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-5-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.95
     },

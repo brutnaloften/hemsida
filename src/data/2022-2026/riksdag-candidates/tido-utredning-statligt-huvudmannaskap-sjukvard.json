@@ -32,9 +32,71 @@
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB163",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "63",
+      "datum": "2023-05-11",
+      "titel": "Kommunal anslutning till Utbetalningsmyndighetens verksamhet",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB163.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB198",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "98",
+      "datum": "2023-06-22",
+      "titel": "Stärkt medicinsk kompetens i kommunal hälso- och sjukvård",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB198.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1111",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "111",
+      "datum": "2023-07-06",
+      "titel": "Utveckla lärar- och förskollärarutbildningarna ",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB1111.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1112",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "112",
+      "datum": "2023-07-06",
+      "titel": "Skärpta regler för unga lagöverträdare",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB1112.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1153",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "153",
+      "datum": "2023-11-02",
+      "titel": "En nationell skolpengsnorm för ökad likvärdighet",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1153.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HDB362d2",
       "doktyp": "sou",
@@ -271,7 +333,7 @@
       "titel": "Ett helt eller delvis statligt huvudmannaskap för hälso- och sjukvården",
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HBB173.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-1-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-1-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.97
     },

@@ -26,19 +26,45 @@
     "kompetensförsörjning"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning från december 2024 föreslog ett språkkrav i socialtjänstlagen för personal i äldreomsorgen, tillsammans med stödinsatser för att personalen ska nå kravet. Regeringen lade i januari 2026 fram ett förslag om en språkkunskapsplikt i socialtjänstlagen. Riksdagen fattade beslut om förslaget i mars 2026. Propositionen och beslutet täcker en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 30 mars 2023. Utredaren fick i uppdrag att analysera och föreslå hur ett språkkrav för personal i äldreomsorgen kan utformas och införas, och vilka stödinsatser som kan hjälpa personalen att nå kravet. I juli 2024 förlängdes tiden för uppdraget genom tilläggsdirektiv. I december 2024 lämnade en statlig utredning ett betänkande om ett språkkrav.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning från december 2024 föreslog ett språkkrav i socialtjänstlagen för personal i äldreomsorgen, tillsammans med stödinsatser för att personalen ska nå kravet. Regeringen lade i januari 2026 fram ett förslag om en språkkunskapsplikt i socialtjänstlagen. Riksdagen fattade beslut om förslaget i mars 2026. Propositionen och beslutet täcker en del av löftet.",
+        "date": "2026-11-11"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB144",
+      "designation": "Dir. 2023:44",
+      "title": "Språkkrav för personal i äldreomsorgen",
+      "date": "2023-03-30",
+      "url": "https://data.riksdagen.se/dokument/HBB144.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HCB166",
+      "designation": "Dir. 2024:66",
+      "title": "Tilläggsdirektiv till Utredningen om språkkrav för personal i äldreomsorgen (S 2023:03)",
+      "date": "2024-07-04",
+      "url": "https://data.riksdagen.se/dokument/HCB166.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "sou",
       "dok_id": "HCB378",

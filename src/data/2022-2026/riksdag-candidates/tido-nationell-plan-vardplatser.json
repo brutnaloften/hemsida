@@ -29,9 +29,82 @@
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
     "score:tido-corpus-claude-v1-shard-20-of-20",
-    "widen:vårdplatser|vårdplatsbrist|platser i sjukvården|nationell plan vård"
+    "widen:vårdplatser|vårdplatsbrist|platser i sjukvården|nationell plan vård",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB173",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "73",
+      "datum": "2023-06-01",
+      "titel": "Ett helt eller delvis statligt huvudmannaskap för hälso- och sjukvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB173.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB13",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "3",
+      "datum": "2023-01-19",
+      "titel": "Översyn av vissa frågor inom det suicidpreventiva området",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB13.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB198",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "98",
+      "datum": "2023-06-22",
+      "titel": "Stärkt medicinsk kompetens i kommunal hälso- och sjukvård",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB198.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB118",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "18",
+      "datum": "2024-02-08",
+      "titel": "Stärkt trygghet och säkerhet för barn och unga i hem för vård eller boende",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB118.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB150",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "50",
+      "datum": "2024-05-23",
+      "titel": "Bättre styrning för en tillgänglig och jämlik hälso- och sjukvård med god kontinuitet",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB150.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB182",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "82",
+      "datum": "2024-09-12",
+      "titel": "En översyn av vissa frågor om dokumentation, begränsningar och tillsyn avseende läkemedelsförskrivningar",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB182.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HEB138",
       "doktyp": "dir",

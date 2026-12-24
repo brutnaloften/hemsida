@@ -25,9 +25,34 @@
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "widen:Ringhals 1 och 2|återstart av reaktorer|avvecklade reaktorer|kärnkraftsreaktorer ersättning"
+    "widen:Ringhals 1 och 2|återstart av reaktorer|avvecklade reaktorer|kärnkraftsreaktorer ersättning",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HCB198",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "98",
+      "datum": "2024-10-24",
+      "titel": "Styrmedel för att bidra till en utfasning av fossila bränslen och att nå Sveriges klimatåtaganden i EU",
+      "organ": "KN-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB198.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HDB161",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "61",
+      "datum": "2025-06-12",
+      "titel": "En breddad finansiering av kulturområdet",
+      "organ": "Ku-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB161.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HDB189",
       "doktyp": "dir",
@@ -38,7 +63,8 @@
       "organ": "KN-dep",
       "url": "https://data.riksdagen.se/dokument/HDB189.html",
       "found_by": [
-        "widen:Ringhals 1 och 2|återstart av reaktorer|avvecklade reaktorer|kärnkraftsreaktorer ersättning"
+        "widen:Ringhals 1 och 2|återstart av reaktorer|avvecklade reaktorer|kärnkraftsreaktorer ersättning",
+        "dir-pass"
       ],
       "score": 10
     },

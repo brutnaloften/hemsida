@@ -30,19 +30,55 @@
     "barns brottslighet"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "I november 2024 presenterades en departementspromemoria med förslag om tidiga insatser och krav på vårdnadshavare, till exempel föreläggande, vite och allvarssamtal. I mars 2025 föreslog en statlig utredning högre skadeståndsansvar för föräldrar. Regeringen lade i mars 2026 fram en proposition om det, och riksdagen beslutade i maj 2026. Dokumenten täcker bara delar av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "Regeringen tillsatte en utredning genom ett direktiv den 22 juni 2023. Utredaren fick i uppdrag att skärpa vårdnadshavares skadeståndsansvar för brott som barn begår. Två direktiv följde den 29 juni och den 30 november 2023, om tvångsmedel mot barn och unga och om vård enligt LVU. En statlig utredning lämnade den 19 mars 2025 ett betänkande om ersättningsregler med brottsoffret i fokus. Direktiven täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "I november 2024 presenterades en departementspromemoria med förslag om tidiga insatser och krav på vårdnadshavare, till exempel föreläggande, vite och allvarssamtal. I mars 2025 föreslog en statlig utredning högre skadeståndsansvar för föräldrar. Regeringen lade i mars 2026 fram en proposition om det, och riksdagen beslutade i maj 2026. Dokumenten täcker bara delar av löftet.",
+        "date": "2026-11-11"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB194",
+      "designation": "Dir. 2023:94",
+      "title": "Ersättningsregler med brottsoffret i fokus",
+      "date": "2023-06-22",
+      "url": "https://data.riksdagen.se/dokument/HBB194.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB1102",
+      "designation": "Dir. 2023:102",
+      "title": "Utökade möjligheter att använda tvångsmedel mot barn och unga",
+      "date": "2023-06-29",
+      "url": "https://data.riksdagen.se/dokument/HBB1102.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB1160",
+      "designation": "Dir. 2023:160",
+      "title": "Stärkt barnrättsperspektiv i LVU och en översyn av grunderna för vård",
+      "date": "2023-11-30",
+      "url": "https://data.riksdagen.se/dokument/HBB1160.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "ds",
       "dok_id": "HCB430",

@@ -11,9 +11,22 @@
     "keyword:reavinstskatt",
     "keyword:fastighetsavgift",
     "all-keywords",
-    "committee:SkU"
+    "committee:SkU",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "H7B126",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "26",
+      "datum": "2019-06-05",
+      "titel": "Utvidgningar av rutavdraget",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B126.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "H701SkU18",
       "doktyp": "bet",

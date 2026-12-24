@@ -11,9 +11,70 @@
     "keyword:produktinformation",
     "all-keywords",
     "committee:MJU",
-    "widen:cirkulär ekonomi|ekodesign"
+    "widen:cirkulär ekonomi|ekodesign",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "H7B115",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "15",
+      "datum": "2019-04-18",
+      "titel": "Skatt på skadliga kemikalier i kläder och skor",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B115.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B118",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "18",
+      "datum": "2019-04-25",
+      "titel": "Tilläggsdirektiv till Spelmarknadsutredningen (Fi 2018:03)",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B118.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B146",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "46",
+      "datum": "2019-07-18",
+      "titel": "Stärkt äganderätt, flexibla skyddsformer och naturvård i skogen",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B146.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B155",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "55",
+      "datum": "2019-09-12",
+      "titel": "Skatt för att minska negativa miljöeffekter av engångsartiklar",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B155.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B196",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "96",
+      "datum": "2019-12-05",
+      "titel": "Ett producentansvar för textil",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B196.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HAB167",
       "doktyp": "dir",
@@ -23,7 +84,7 @@
       "titel": "Ekonomiska styrmedel för att främja omställningen till en cirkulär ekonomi",
       "organ": "Finansdepartementet",
       "url": "https://data.riksdagen.se/dokument/HAB167.html",
-      "found_by": ["widen:cirkulär ekonomi|ekodesign"],
+      "found_by": ["widen:cirkulär ekonomi|ekodesign", "dir-pass"],
       "score": 10
     },
     {

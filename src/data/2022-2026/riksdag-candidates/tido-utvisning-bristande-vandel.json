@@ -29,9 +29,71 @@
     "score:tido-corpus-claude-v1-shard-16-of-20",
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HCB142",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "42",
+      "datum": "2024-05-02",
+      "titel": "Skärpt regelverk om utvisning på grund av brott",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB142.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1115",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "115",
+      "datum": "2023-07-20",
+      "titel": "En översyn av straffskalorna samt ett reformerat och mer rättvist påföljdssystem",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB1115.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1119",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "119",
+      "datum": "2023-08-10",
+      "titel": "Moderna och ändamålsenliga regler för förvar",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1119.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1126",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "126",
+      "datum": "2023-08-30",
+      "titel": "Tilläggsdirektiv till Utredningen om stärkt återvändandeverksamhet (Ju 2022:12)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1126.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1129",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "129",
+      "datum": "2023-09-07",
+      "titel": "Skärpta krav för att förvärva svenskt medborgarskap",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1129.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD01SfU36",
       "doktyp": "bet",
@@ -344,7 +406,7 @@
       "titel": "Skärpta krav på hederligt levnadssätt och ökade möjligheter till återkallelse av uppehållstillstånd",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HBB1158.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-9-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-9-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.8
     },

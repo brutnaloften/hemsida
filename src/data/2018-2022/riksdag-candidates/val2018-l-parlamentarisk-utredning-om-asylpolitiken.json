@@ -11,9 +11,83 @@
     "keyword:asylpolitik",
     "keyword:kommitté",
     "all-keywords",
-    "committee:SfU"
+    "committee:SfU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "H7B132",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "32",
+      "datum": "2019-06-14",
+      "titel": "Den framtida svenska migrationspolitiken",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B132.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B18",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "8",
+      "datum": "2020-02-06",
+      "titel": "Åtgärder för att attrahera internationell kompetens och motverka utnyttjande av arbetskraftsinvandrare",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B18.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B144",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "44",
+      "datum": "2020-04-30",
+      "titel": "Skärpta regler för utvisning på grund av brott",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B144.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H9B171",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "71",
+      "datum": "2021-09-16",
+      "titel": "Ett ordnat initialt mottagande av asylsökande",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9B171.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB179",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "79",
+      "datum": "2022-06-22",
+      "titel": "Språk- och samhällskunskapskrav för permanent uppehållstillstånd",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB179.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB190",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "90",
+      "datum": "2022-06-30",
+      "titel": "En behovsprövad arbetskraftsinvandring",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB190.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "H901SfU20",
       "doktyp": "bet",

@@ -22,7 +22,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2020 om ändringar i miljöbalken som genomför EU:s avfallsdirektiv, bland annat tydligare regler för när avfall upphör att vara avfall. En statlig utredning föreslog i april 2021 \"frival\" för företags avfall. Regeringen lade i april 2022 fram ändringar i miljöbalken, som riksdagen beslutade i juni 2022. Dokumenten täcker bara delar av löftet.",
+    "reasoning": "Regeringen gav 2019–2021 flera utredningar uppdrag att se över delar av avfallsreglerna: producentansvar för textil, pantsystem för småelektronik och undantag från avfallsskatt. Riksdagen beslutade i juni 2020 om genomförande av EU-direktiv på avfallsområdet. En utredning om ägande av avfall kom i april 2021, och riksdagen beslutade i juni 2022 om propositionen \"Ordning och reda på avfallet\". Dokumenten täcker bara delar av löftet.",
     "date": "2026-12-23",
     "history": [
       {
@@ -34,12 +34,42 @@
   },
   "evidence": [
     {
+      "kind": "dir",
+      "dok_id": "H7B196",
+      "designation": "Dir. 2019:96",
+      "title": "Ett producentansvar för textil",
+      "date": "2019-12-05",
+      "url": "https://data.riksdagen.se/dokument/H7B196.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B161",
+      "designation": "Dir. 2020:61",
+      "title": "Pantsystem för småelektronik",
+      "date": "2020-06-04",
+      "url": "https://data.riksdagen.se/dokument/H8B161.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H701MJU20",
       "designation": "Bet. 2019/20:MJU20",
       "title": "Genomförande av EU-direktiv på avfallsområdet",
       "date": "2020-06-09",
       "url": "https://data.riksdagen.se/dokument/H701MJU20.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H9B15",
+      "designation": "Dir. 2021:5",
+      "title": "Undantag från avfallsskatt och avfallsförbränningsskatt",
+      "date": "2021-02-04",
+      "url": "https://data.riksdagen.se/dokument/H9B15.html",
       "relevance": "partial",
       "note": null
     },

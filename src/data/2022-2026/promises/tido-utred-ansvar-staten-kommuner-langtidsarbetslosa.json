@@ -20,10 +20,10 @@
   "committee": "AU",
   "keywords": ["ansvarsfördelning", "långtidsarbetslösa", "kommunerna", "Arbetsförmedlingen"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning lades fram i februari 2025 under titeln \"Stärkta drivkrafter och möjligheter för biståndsmottagare\". Utredningen hade i uppdrag, bland annat genom ett tilläggsdirektiv från 2023, att klargöra och analysera ansvarsfördelningen mellan staten och kommunerna för långtidsarbetslösa. Det är en del av en bredare utredning om försörjningsstöd, så dokumentet täcker bara en del av löftet.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen beslutade den 8 juni 2023 om ett tilläggsdirektiv till utredningen om drivkrafter och möjligheter i försörjningsstödet. Utredningen fick i uppdrag att analysera för- och nackdelar med ansvarsfördelningen mellan staten och kommunerna för att långtidsarbetslösa ska komma i arbete. Den 26 februari 2025 kom ett betänkande om stärkta drivkrafter för biståndsmottagare, som täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -35,10 +35,26 @@
         "assessedBy": "ai",
         "reasoning": "En statlig utredning lades fram i februari 2025 under titeln \"Stärkta drivkrafter och möjligheter för biståndsmottagare\". Utredningen hade i uppdrag, bland annat genom ett tilläggsdirektiv från 2023, att klargöra och analysera ansvarsfördelningen mellan staten och kommunerna för långtidsarbetslösa. Det är en del av en bredare utredning om försörjningsstöd, så dokumentet täcker bara en del av löftet.",
         "date": "2026-11-11"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lades fram i februari 2025 under titeln \"Stärkta drivkrafter och möjligheter för biståndsmottagare\". Utredningen hade i uppdrag, bland annat genom ett tilläggsdirektiv från 2023, att klargöra och analysera ansvarsfördelningen mellan staten och kommunerna för långtidsarbetslösa. Det är en del av en bredare utredning om försörjningsstöd, så dokumentet täcker bara en del av löftet.",
+        "date": "2026-11-25"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB170",
+      "designation": "Dir. 2023:70",
+      "title": "Tilläggsdirektiv till Utredningen om drivkrafter och möjligheter i försörjningsstödet (S 2022:16)",
+      "date": "2023-06-08",
+      "url": "https://data.riksdagen.se/dokument/HBB170.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "sou",
       "dok_id": "HDB315",

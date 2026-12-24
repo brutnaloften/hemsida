@@ -11,9 +11,83 @@
     "keyword:myndighetssamverkan",
     "keyword:brottsbekämpning",
     "all-keywords",
-    "committee:KU"
+    "committee:KU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB163",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "63",
+      "datum": "2023-05-11",
+      "titel": "Kommunal anslutning till Utbetalningsmyndighetens verksamhet",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB163.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB126",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "26",
+      "datum": "2024-02-22",
+      "titel": "Tilläggsdirektiv till Delegationen mot arbetslivskriminalitet (A 2021:04)",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB126.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB156",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "56",
+      "datum": "2024-06-05",
+      "titel": "En god arbetsmiljö för ett förändrat arbetsliv",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB156.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB169",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "69",
+      "datum": "2024-07-11",
+      "titel": "Den framtida regionala utvecklingspolitiken och landsbygdspolitiken",
+      "organ": "LI-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB169.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB1106",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "106",
+      "datum": "2024-11-07",
+      "titel": "Tilläggsdirektiv till Utredningen om ett förbättrat informationsutbyte och en mer ändamålsenlig lagreglering för den arbetsmarknadspolitiska verksamheten (A 2023:01)",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB1106.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB125",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "25",
+      "datum": "2026-04-01",
+      "titel": "Bättre möjligheter till delgivning och stärkt skydd för uppgifter om enskilda i förundersökningar",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB125.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HC01JuU9",
       "doktyp": "bet",

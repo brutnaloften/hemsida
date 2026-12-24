@@ -19,7 +19,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav den 26 januari 2023 en utredare tilläggsdirektiv att föreslå en ny huvudregel i sekretesslagstiftningen om informationsutbyte med brottsbekämpande myndigheter och att ta bort begränsningar för elektroniskt utbyte. Direktivet gäller delen av löftet som handlar om att myndigheter ska kunna dela uppgifter för att förebygga och klara upp brott, och täcker en del av löftet om en total översyn. Löftet bedöms därför som delvis uppfyllt.",
+    "reasoning": "Regeringen beslutade den 26 januari 2023 om tilläggsdirektiv till utredningen om bättre möjligheter att utbyta information med brottsbekämpande myndigheter. Den 11 maj 2023 gav regeringen en utredning i uppdrag att analysera reglerna om sekretess och informationsutbyte mellan kommuner och Utbetalningsmyndigheten, för att motverka bidragsbrott. Direktiven gäller bara delar av löftet.",
     "date": "2026-11-25",
     "history": [
       {
@@ -51,6 +51,16 @@
       "title": "Tilläggsdirektiv till Utredningen om förbättrade möjligheter att utbyta information med brottsbekämpande myndigheter (Ju 2022:03)",
       "date": "2023-01-26",
       "url": "https://data.riksdagen.se/dokument/HBB111.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB163",
+      "designation": "Dir. 2023:63",
+      "title": "Kommunal anslutning till Utbetalningsmyndighetens verksamhet",
+      "date": "2023-05-11",
+      "url": "https://data.riksdagen.se/dokument/HBB163.html",
       "relevance": "partial",
       "note": null
     },

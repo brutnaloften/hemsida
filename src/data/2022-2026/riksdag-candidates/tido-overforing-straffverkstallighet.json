@@ -30,9 +30,70 @@
     "score:tido-corpus-claude-v1-shard-16-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HDB110",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "10",
+      "datum": "2025-02-13",
+      "titel": "Nationell samordnare för Kriminalvårdens expansion",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB110.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HDB180",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "80",
+      "datum": "2025-08-28",
+      "titel": "En översyn av häkteslagen och fängelselagen i syfte att underlätta för Kriminalvårdens expansion",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB180.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB136",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "36",
+      "datum": "2026-05-21",
+      "titel": "Tilläggsdirektiv till Utredningen om nationell samordnare för Kriminalvårdens expansion (Ju 2025:03)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB136.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB13",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "3",
+      "datum": "2023-01-19",
+      "titel": "Översyn av vissa frågor inom det suicidpreventiva området",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB13.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB122",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "22",
+      "datum": "2023-02-09",
+      "titel": "Tilläggsdirektiv till utredningen om att säkerheten i skolan ska förbättras (U 2022:04)",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB122.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HA01JuU13",
       "doktyp": "bet",
@@ -236,7 +297,7 @@
       "titel": "En stärkt hälso- och sjukvård inom Kriminalvården",
       "organ": "S-dep",
       "url": "https://data.riksdagen.se/dokument/HEB1119.html",
-      "found_by": ["keyword:Kriminalvården"],
+      "found_by": ["keyword:Kriminalvården", "dir-pass"],
       "score": 1,
       "relevance": 0
     },

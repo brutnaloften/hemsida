@@ -11,9 +11,83 @@
     "keyword:skatteavdrag",
     "keyword:skattereduktion",
     "all-keywords",
-    "committee:SkU"
+    "committee:SkU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HAB168",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "68",
+      "datum": "2022-06-16",
+      "titel": "En översyn av vissa skatteförfaranderegler för att motverka fusk och arbetslivskriminalitet ",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB168.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B126",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "26",
+      "datum": "2019-06-05",
+      "titel": "Utvidgningar av rutavdraget",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B126.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H9B15",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "5",
+      "datum": "2021-02-04",
+      "titel": "Undantag från avfallsskatt och avfallsförbränningsskatt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9B15.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "ZZB15",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "5",
+      "datum": "2021-02-04",
+      "titel": "Undantag från avfallsskatt och avfallsförbränningsskatt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/ZZB15.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H9B197",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "97",
+      "datum": "2021-10-28",
+      "titel": "En uppföljning av de nya skattereglerna för företagssektorn",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9B197.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB128",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "28",
+      "datum": "2022-04-07",
+      "titel": "Tilläggsdirektiv till utredningen En uppföljning av de nya skattereglerna för företagssektorn (Fi 2021:07)",
+      "organ": "Fi-dep",
+      "url": "https://data.riksdagen.se/dokument/HAB128.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "H901SkU13",
       "doktyp": "bet",

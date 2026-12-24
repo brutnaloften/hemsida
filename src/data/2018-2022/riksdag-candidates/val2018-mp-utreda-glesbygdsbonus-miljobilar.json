@@ -11,9 +11,83 @@
     "keyword:elbilspremie",
     "keyword:landsbygd",
     "all-keywords",
-    "committee:TU"
+    "committee:TU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "H7B141",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "41",
+      "datum": "2019-07-04",
+      "titel": "Översyn av strandskyddet",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B141.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B146",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "46",
+      "datum": "2019-07-18",
+      "titel": "Stärkt äganderätt, flexibla skyddsformer och naturvård i skogen",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B146.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B148",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "48",
+      "datum": "2019-08-08",
+      "titel": "Ett nationellt biljettsystem för all kollektivtrafik i hela Sverige",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B148.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B186",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "86",
+      "datum": "2019-11-21",
+      "titel": "Kommuners medverkan i den statliga arbetsmarknadspolitiken",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B186.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B1106",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "106",
+      "datum": "2019-12-19",
+      "titel": "Utfasning av fossila drivmedel och förbud mot försäljning av nya bensin- och dieseldrivna bilar",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B1106.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B14",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "4",
+      "datum": "2020-01-23",
+      "titel": "Ett förenklat och effektivt regelverk för bland annat bygglov",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B14.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "H9B348",
       "doktyp": "sou",

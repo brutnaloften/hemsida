@@ -20,10 +20,10 @@
   "committee": "FiU",
   "keywords": ["kommunalt utjämningssystem", "högskattekommuner", "kommunalekonomi", "utjämning"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Utjämningskommittén lämnade i juli 2024 sitt betänkande \"Nätt och jämnt\", en bred översyn av det kommunalekonomiska utjämningssystemet. Det innehåller även en analys av orsakerna till höga skattesatser och förslag på åtgärder mot dem. Dokumenten visar ett utredningsbetänkande, inget beslut.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen beslutade den 20 april 2023 om ett tilläggsdirektiv till Utjämningskommittén med uppdrag att föreslå åtgärder mot höga och ökande skattesatser och mot negativa effekter av inkomstutjämningen. Den 8 februari 2024 beslutade regeringen om ett nytt tilläggsdirektiv som förlängde tiden till den 3 juli 2024. Den 5 juli 2024 kom två statliga betänkanden, \"Nätt och jämnt\" och \"Nätt och jämnt, del 2\".",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -35,10 +35,36 @@
         "assessedBy": "ai",
         "reasoning": "Utjämningskommittén lämnade i juli 2024 sitt betänkande \"Nätt och jämnt\", en bred översyn av det kommunalekonomiska utjämningssystemet. Det innehåller även en analys av orsakerna till höga skattesatser och förslag på åtgärder mot dem. Dokumenten visar ett utredningsbetänkande, inget beslut.",
         "date": "2026-11-11"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Utjämningskommittén lämnade i juli 2024 sitt betänkande \"Nätt och jämnt\", en bred översyn av det kommunalekonomiska utjämningssystemet. Det innehåller även en analys av orsakerna till höga skattesatser och förslag på åtgärder mot dem. Dokumenten visar ett utredningsbetänkande, inget beslut.",
+        "date": "2026-11-25"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB156",
+      "designation": "Dir. 2023:56",
+      "title": "Tilläggsdirektiv till Utjämningskommittén (Fi 2022:03)",
+      "date": "2023-04-20",
+      "url": "https://data.riksdagen.se/dokument/HBB156.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HCB117",
+      "designation": "Dir. 2024:17",
+      "title": "Tilläggsdirektiv till Utjämningskommittén (Fi 2022:03)",
+      "date": "2024-02-08",
+      "url": "https://data.riksdagen.se/dokument/HCB117.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "sou",
       "dok_id": "HCB350",

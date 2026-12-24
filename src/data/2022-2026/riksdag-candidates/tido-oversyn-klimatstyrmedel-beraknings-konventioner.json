@@ -29,9 +29,71 @@
     "score:tido-corpus-claude-v1-shard-16-of-20",
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB178",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "78",
+      "datum": "2023-06-08",
+      "titel": "Förenklade och förkortade tillståndsprocesser enligt miljöbalken",
+      "organ": "Klimat- och näringslivsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB178.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HDB13",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "3",
+      "datum": "2025-01-23",
+      "titel": "Tilläggsdirektiv till Miljömålsberedningen (M 2010:04) om utformningen av svenska etappmål till 2030",
+      "organ": "KN-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB13.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB1112",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "112",
+      "datum": "2026-09-03",
+      "titel": "Främjande av industrins klimatomställning och konkurrenskraft",
+      "organ": "KN-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB1112.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB116",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "16",
+      "datum": "2024-02-01",
+      "titel": "En robust skogspolitik som ser skogen som en resurs",
+      "organ": "LI-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB116.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB1108",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "108",
+      "datum": "2024-11-14",
+      "titel": "Utveckla och stärka det svenska internationella klimatarbetet",
+      "organ": "KN-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB1108.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD031",
       "doktyp": "prop",
@@ -396,7 +458,7 @@
       "titel": "Styrmedel för att bidra till en utfasning av fossila bränslen och att nå Sveriges klimatåtaganden i EU",
       "organ": "KN-dep",
       "url": "https://data.riksdagen.se/dokument/HCB198.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-20-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-20-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.6
     }

@@ -27,9 +27,59 @@
     "score:tido-corpus-claude-v1-shard-16-of-20",
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB173",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "73",
+      "datum": "2023-06-01",
+      "titel": "Ett helt eller delvis statligt huvudmannaskap för hälso- och sjukvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB173.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1153",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "153",
+      "datum": "2023-11-02",
+      "titel": "En nationell skolpengsnorm för ökad likvärdighet",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1153.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB169",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "69",
+      "datum": "2024-07-11",
+      "titel": "Den framtida regionala utvecklingspolitiken och landsbygdspolitiken",
+      "organ": "LI-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB169.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB171",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "71",
+      "datum": "2026-07-09",
+      "titel": "Ett ökat statligt ansvarstagande för den rättspsykiatriska vården",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB171.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD01FiU26",
       "doktyp": "bet",
@@ -268,7 +318,7 @@
       "titel": "Tilläggsdirektiv till Utjämningskommittén (Fi 2022:03)",
       "organ": "Fi-dep",
       "url": "https://data.riksdagen.se/dokument/HCB117.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-1-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-1-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.9
     },
@@ -320,7 +370,7 @@
       "titel": "Tilläggsdirektiv till Utjämningskommittén (Fi 2022:03)",
       "organ": "Fi-dep",
       "url": "https://data.riksdagen.se/dokument/HBB156.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-5-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-5-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.95
     },
