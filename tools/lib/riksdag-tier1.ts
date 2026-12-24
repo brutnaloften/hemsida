@@ -36,6 +36,8 @@ export interface Tier1Doc {
   stage: Tier1Stage;
   /** Only for bet. */
   outcome?: BetOutcome;
+  /** Only for a decided bet: what the chamber actually decided, see `chamberDecision`. */
+  chamber?: ChamberDecision;
   structure: Structure;
   sections: Tier1Section[];
   est_tokens: number;
@@ -54,6 +56,66 @@ export function betDecisionText(raw: string): string | null {
       raw,
     );
   return m ? decodeEntities(m[1]!).replace(/\s+/g, ' ').trim() || null : null;
+}
+
+/** A committee point (`utskottsforslag`) where the chamber did not adopt the committee's proposal. */
+export interface ChamberOverride {
+  punkt: string;
+  rubrik: string;
+  /** The point's `vinnare` as the API gives it: `reservation 2`, `ovrigtyrkande`, `Avslagen`. */
+  winner: string;
+}
+export interface ChamberDecision {
+  /** The chamber's decision (`rdbeslut`), e.g. "Kammaren biföll dels reservation 2 under punkt 3, ...". */
+  text: string;
+  overrides: ChamberOverride[];
+}
+
+/** `vinnare` values meaning the committee's proposal under that point was not what the chamber decided. */
+const OVERRIDING_WINNER = /^(reservation \d+|ovrigtyrkande|avslagen)$/i;
+/** The plain decision: the chamber followed the committee on every point. */
+const PLAIN_DECISION = /^Kammaren biföll utskottets förslag\.?$/;
+
+/**
+ * What the chamber actually decided on a betänkande (hemsida-x1oh), or null before a decision. The
+ * committee's proposal (`förslag till riksdagsbeslut`) is only a proposal: under a point where a
+ * reservation won ("Kammaren biföll dels reservation 2 under punkt 3, dels i övrigt utskottets
+ * förslag"), the committee's text under that point is NOT the Riksdag's decision -- a tillkännagivande
+ * the committee proposed fell, or one it rejected was made. The structured signal is each
+ * `utskottsforslag`'s `vinnare` (`utskottet` when the committee won); the `rdbeslut` text is kept
+ * as well because it also carries decisions with no point of their own (a bill sent back to rest
+ * as vilande, "Kammaren beslutade att återförvisa ..."). Point 0 is a procedural motion (e.g. an
+ * återförvisning yrkande), not a committee proposal, and is skipped.
+ */
+export function chamberDecision(raw: string): ChamberDecision | null {
+  let text = '';
+  for (const block of raw.split('<uppgift>').slice(1)) {
+    const body = block.split('</uppgift>')[0] ?? '';
+    if (body.match(/<kod>([^<]*)<\/kod>/)?.[1] !== 'rdbeslut') continue;
+    text = decodeEntities(body.match(/<text>([^<]*)<\/text>/)?.[1] ?? '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (text) break;
+  }
+  if (!text) return null;
+  const overrides: ChamberOverride[] = [];
+  for (const block of raw.split('<utskottsforslag>').slice(1)) {
+    const body = block.split('</utskottsforslag>')[0] ?? '';
+    const field = (k: string) =>
+      decodeEntities(body.match(new RegExp(`<${k}>([^<]*)</${k}>`))?.[1] ?? '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    const punkt = field('punkt');
+    const winner = field('vinnare');
+    if (!punkt || punkt === '0' || !OVERRIDING_WINNER.test(winner)) continue;
+    overrides.push({ punkt, rubrik: field('rubrik'), winner });
+  }
+  return { text, overrides };
+}
+
+/** Whether the chamber's decision departs from the committee's proposal anywhere (or says more than that). */
+export function chamberDeparts(c: ChamberDecision | undefined): c is ChamberDecision {
+  return !!c && (c.overrides.length > 0 || !PLAIN_DECISION.test(c.text));
 }
 
 export function classifyOutcome(decision: string | null): BetOutcome {
@@ -122,6 +184,64 @@ export function extractBet(raw: string): { sections: Tier1Section[]; structure: 
     used += tokensOf(text);
   }
   return { sections: capped, structure: ps.some((p) => p.section) ? 'headings' : 'none' };
+}
+
+/** A reservation heading in a betänkande: "Digitala nationella prov, punkt 3 (S, C, V, MP)". */
+const RESERVATION_HEADING = /,\s*punkt\s+(\d+)\s*\(/i;
+/** Each winning reservation's text is capped to this many characters. */
+export const WINNING_RESERVATION_CHARS = 2500;
+
+/**
+ * The text of each reservation the chamber adopted instead of the committee's proposal (hemsida-x1oh),
+ * as tier-1 sections. The committee's sections alone say nothing of what was decided under such a
+ * point, so the reservation's own "Förslag till riksdagsbeslut" and "Ställningstagande" are kept.
+ * Reservations are numbered by position in the "Reservationer" chapter; a reservation whose heading
+ * does not name the expected point is not used (the numbering is then not trusted).
+ */
+export function winningReservations(
+  raw: string,
+  overrides: readonly ChamberOverride[],
+): Tier1Section[] {
+  const wanted = overrides
+    .map((o) => ({ n: Number(/^reservation (\d+)$/i.exec(o.winner)?.[1]), punkt: o.punkt }))
+    .filter((w) => Number.isInteger(w.n) && w.n > 0);
+  if (!wanted.length) return [];
+  const all = annotateParagraphs(parseRiksdagText(raw), 'bet');
+  const start = all.findIndex((p) => p.heading && /^reservation(er|en)?$/i.test(p.text));
+  if (start < 0) return [];
+  const end = all.findIndex(
+    (p, i) => i > start && p.heading && /^särskil(da|t) yttrande/i.test(p.text),
+  );
+  const chapter = all.slice(start + 1, end < 0 ? undefined : end);
+  // Usually a heading; some budget betänkanden give it as a numbered paragraph ("1.Riktlinjerna ..., punkt 1 (M, KD)").
+  const heads = chapter.flatMap((p, i) =>
+    RESERVATION_HEADING.test(p.text) && (p.heading || /^\d+\.\s*\S/.test(p.text)) ? [i] : [],
+  );
+  const section = (n: number, label: string, from: number, to: number): Tier1Section => {
+    const text = chapter
+      .slice(from, to)
+      .map((p) => p.text)
+      .join('\n')
+      .slice(0, WINNING_RESERVATION_CHARS);
+    return {
+      heading: `Reservation ${n}, bifallen av kammaren i stället för utskottets förslag: ${label}`,
+      text,
+      est_tokens: tokensOf(text),
+    };
+  };
+  // A betänkande with a single reservation often has no per-point heading: the chapter is the reservation.
+  if (!heads.length && wanted.length === 1 && wanted[0]!.n === 1) {
+    return chapter.length ? [section(1, all[start]!.text, 0, chapter.length)] : [];
+  }
+  const out: Tier1Section[] = [];
+  for (const w of wanted) {
+    const at = heads[w.n - 1];
+    if (at === undefined) continue;
+    const head = chapter[at]!;
+    if (RESERVATION_HEADING.exec(head.text)?.[1] !== w.punkt) continue;
+    out.push(section(w.n, head.text, at + 1, heads[w.n] ?? chapter.length));
+  }
+  return out;
 }
 
 // --- sou / ds / prop ---------------------------------------------------------------------------
@@ -304,10 +424,15 @@ export function extractConverted(
 
 export function extractTier1(dokId: string, doktyp: string, raw: string): Tier1Doc {
   let outcome: BetOutcome | undefined;
+  let chamber: ChamberDecision | null = null;
   let r: { sections: Tier1Section[]; structure: Structure };
   if (doktyp === 'bet') {
     outcome = classifyOutcome(betDecisionText(raw));
+    chamber = chamberDecision(raw);
     r = extractBet(raw);
+    // What the chamber adopted instead of the committee goes first, so a token cut never drops it.
+    const won = chamber ? winningReservations(raw, chamber.overrides) : [];
+    if (won.length) r = { ...r, sections: [...won, ...r.sections] };
   } else if (doktyp === 'dir') {
     const text = parseRiksdagText(raw)
       .map((p) => p.text)
@@ -322,6 +447,7 @@ export function extractTier1(dokId: string, doktyp: string, raw: string): Tier1D
     doktyp,
     stage: stageOf(doktyp, outcome),
     ...(outcome ? { outcome } : {}),
+    ...(chamber ? { chamber } : {}),
     structure: r.structure,
     sections: r.sections,
     est_tokens: r.sections.reduce((n, s) => n + s.est_tokens, 0),

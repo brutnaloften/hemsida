@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { HD01SOU1_TEXT } from '../riksdag-text.fixtures.ts';
 import { createFileCache, createMemoryCache } from './cache.ts';
 import { linkConfigSchema, parseLinkConfig, type LinkConfig } from './config.ts';
-import { candidatePairs, loadLinkInputs, renderEvidence } from './inputs.ts';
+import { candidatePairs, chamberLines, loadLinkInputs, renderEvidence } from './inputs.ts';
 import {
   createApiJudge,
   createFakeJudge,
@@ -634,6 +634,46 @@ describe('evidence and inputs', () => {
     expect(cut).toHaveLength(100);
     expect(cut).toContain('avkortat');
     expect(renderEvidence({ ...doc, sections: [] }, 'T', 1000)).toContain('ingen utdragen text');
+  });
+
+  it('says in the header where the chamber did not follow the committee (hemsida-x1oh)', () => {
+    const doc = {
+      dok_id: 'H901UbU7',
+      doktyp: 'bet',
+      outcome: 'bifall' as const,
+      chamber: {
+        text: 'Kammaren biföll dels reservation 2 under punkt 3, dels i övrigt utskottets förslag.',
+        overrides: [
+          { punkt: '3', rubrik: 'Digitala nationella prov', winner: 'reservation 2' },
+          { punkt: '5', rubrik: '', winner: 'Avslagen' },
+          { punkt: '6', rubrik: 'Budget', winner: 'ovrigtyrkande' },
+        ],
+      },
+      sections: [{ heading: 'Förslag', text: 'a', est_tokens: 1 }],
+    };
+    const text = renderEvidence(doc, 'Titel', 5000);
+    expect(text).toContain(
+      'Beslut: bifall\nKammarens beslut: Kammaren biföll dels reservation 2 under punkt 3',
+    );
+    expect(text).toContain(
+      'OBS: Under punkt 3 (Digitala nationella prov) blev utskottets förslag inte riksdagens beslut; kammaren biföll reservation 2 i stället.',
+    );
+    expect(text).toContain(
+      'Under punkt 5 blev utskottets förslag inte riksdagens beslut; kammaren avslog utskottets förslag.',
+    );
+    expect(text).toContain('kammaren biföll ett annat yrkande än utskottets');
+    // A plain decision adds nothing, so the evidence text (and its cache keys) stay as before.
+    expect(chamberLines({ text: 'Kammaren biföll utskottets förslag.', overrides: [] })).toEqual(
+      [],
+    );
+    expect(chamberLines(undefined)).toEqual([]);
+    expect(
+      renderEvidence(
+        { ...doc, chamber: { text: 'Kammaren biföll utskottets förslag.', overrides: [] } },
+        'Titel',
+        5000,
+      ),
+    ).toBe(renderEvidence({ ...doc, chamber: undefined }, 'Titel', 5000));
   });
 
   it('picks candidates best-first, filters by relevance, type and prefix', () => {

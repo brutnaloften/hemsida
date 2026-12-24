@@ -9,7 +9,7 @@ import { z } from 'zod';
 import { evalFileSchema, type EvalFile } from '../../../src/schema/eval.ts';
 import { briefPath, briefSchema, renderBrief } from '../eval-brief.ts';
 import { candidateFileSchema, CANDIDATE_DOKTYPER } from '../riksdag-candidates.ts';
-import { extractTier1, type Tier1Doc } from '../riksdag-tier1.ts';
+import { chamberDeparts, extractTier1, type Tier1Doc } from '../riksdag-tier1.ts';
 import type { LinkConfig } from './config.ts';
 import type { LinkPair, LinkPromise } from './plan.ts';
 
@@ -33,7 +33,7 @@ const TRUNCATION_MARK = '\n[... utdraget avkortat ...]';
  * betänkande), then the tier-1 sections, cut at `maxChars`. Pure.
  */
 export function renderEvidence(
-  doc: Pick<Tier1Doc, 'dok_id' | 'doktyp' | 'outcome' | 'sections'>,
+  doc: Pick<Tier1Doc, 'dok_id' | 'doktyp' | 'outcome' | 'sections' | 'chamber'>,
   title: string,
   maxChars: number,
 ): string {
@@ -42,6 +42,7 @@ export function renderEvidence(
     `Titel: ${title}`,
     `Dokument-id: ${doc.dok_id}`,
     ...(doc.outcome && doc.outcome !== 'unknown' ? [`Beslut: ${doc.outcome}`] : []),
+    ...chamberLines(doc.chamber),
   ].join('\n');
   const body = doc.sections.length
     ? doc.sections.map((s) => (s.heading ? `## ${s.heading}\n${s.text}` : s.text)).join('\n\n')
@@ -50,6 +51,28 @@ export function renderEvidence(
   return text.length <= maxChars
     ? text
     : text.slice(0, maxChars - TRUNCATION_MARK.length) + TRUNCATION_MARK;
+}
+
+/**
+ * Header lines for a betänkande where the chamber did not simply follow the committee (hemsida-x1oh).
+ * The extract below shows the committee's own proposal, which reads as decided; without these lines a
+ * judge labelled a tillkännagivande the chamber voted down (a reservation won under that point) as
+ * `match`. Nothing is added when the chamber adopted the committee's proposal throughout, so those
+ * documents keep their evidence text (and their judgement cache keys) unchanged.
+ */
+export function chamberLines(chamber: Tier1Doc['chamber']): string[] {
+  if (!chamberDeparts(chamber)) return [];
+  return [
+    `Kammarens beslut: ${chamber.text}`,
+    ...chamber.overrides.map((o) => {
+      const won = /^reservation /i.test(o.winner)
+        ? `kammaren biföll ${o.winner.toLowerCase()} i stället`
+        : /^avslagen$/i.test(o.winner)
+          ? 'kammaren avslog utskottets förslag'
+          : 'kammaren biföll ett annat yrkande än utskottets';
+      return `OBS: Under punkt ${o.punkt}${o.rubrik ? ` (${o.rubrik})` : ''} blev utskottets förslag inte riksdagens beslut; ${won}. Det utskottet föreslår under den punkten är alltså inte beslutat.`;
+    }),
+  ];
 }
 
 function evalPairs(file: EvalFile, prefix: string): LinkPair[] {
