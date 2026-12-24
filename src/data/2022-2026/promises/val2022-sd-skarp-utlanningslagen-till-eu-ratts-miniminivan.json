@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i december 2025 längre förvar, fler tvångsmedel och utvisning av medlemmar i kriminella nätverk. Riksdagen beslutade i juni 2026 om slopade permanenta uppehållstillstånd, skärpta regler om uppsikt och förvar, stärkt återvändande samt strängare utvisning på grund av brott. Besluten gäller delar av utlänningslagen.",
+    "reasoning": "Regeringen lade i november 2023 fram ett förslag om ändringar i reglerna om säkerhetsärenden, och riksdagen beslutade om det i januari 2024. Ändringen i utlänningslagen trädde i kraft den 1 mars 2024. En utredning föreslog i december 2025 skärpningar. I juni 2026 beslutade riksdagen om utmönstring av permanent uppehållstillstånd, skärpta regler om uppsikt och förvar, återvändande och utvisning på grund av brott. Varje dokument täcker en del av löftet.",
     "date": "2026-11-24",
     "history": [
       {
@@ -37,6 +37,36 @@
       "promises": ["tido-asylregler-miniminivan-eu-ratten"],
       "outcome": "included",
       "note": "Avtalet anger att lagstiftningen för asylmottagande och anknytande regelverk anpassas så att den inte är mer generös än EU-rätten kräver."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB0336",
+      "designation": "Prop. 2023/24:36",
+      "title": "Vissa ändringar i regelverket om säkerhetsärenden enligt utlänningslagen",
+      "date": "2023-11-07",
+      "url": "https://data.riksdagen.se/dokument/HB0336.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SfU8",
+      "designation": "Bet. 2023/24:SfU8",
+      "title": "Vissa ändringar i regelverket om säkerhetsärenden enligt utlänningslagen",
+      "date": "2024-01-25",
+      "url": "https://data.riksdagen.se/dokument/HB01SfU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-28",
+      "designation": "SFS 2024:28",
+      "title": "Lag (2024:28) om ändring i utlänningslagen (2005:716)",
+      "date": "2024-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202428.html",
+      "relevance": "partial",
+      "note": "Löftet om en generell skärpning av utlänningslagen till strängast möjliga nivå enligt EU-rätten genomförs inte; lagen gäller bara säkerhetsrelaterade ärenden."
     },
     {
       "kind": "sou",

@@ -17,15 +17,21 @@
   "committee": "NU",
   "keywords": ["kärnkraft", "regelverk", "tillståndsprocess", "miljöbalken", "kärntekniklagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i november 2023 en utredare i uppdrag att se över och modernisera regelverken för ny kärnkraft, bland annat kärntekniklagen, miljöbalken, avgifter, avfall och skyddszoner. Riksdagen beslutade i juni 2026 om ändringar i bland annat kärntekniklagen som anpassar säkerhets- och strålskyddskraven för utvinning och bearbetning av kärnämnen. Det beslutet gäller en del av löftet.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen tillsatte en utredning om ny kärnkraft i november 2023. Riksdagen beslutade i oktober 2025 att ta bort förbudet mot utvinning av uran, och ändringen i miljöbalken trädde i kraft den 1 januari 2026. Riksdagen beslutade också i juni 2026 om nya krav för kärnämnen, och en lagändring om kärnteknisk verksamhet trädde i kraft den 1 augusti 2026. Dessa ändringar täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i november 2023 en utredare i uppdrag att se över och modernisera regelverken för ny kärnkraft, bland annat kärntekniklagen, miljöbalken, avgifter, avfall och skyddszoner. Riksdagen beslutade i juni 2026 om ändringar i bland annat kärntekniklagen som anpassar säkerhets- och strålskyddskraven för utvinning och bearbetning av kärnämnen. Det beslutet gäller en del av löftet.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -54,6 +60,46 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HC03203",
+      "designation": "Prop. 2024/25:203",
+      "title": "Förbudet mot utvinning av uran tas bort",
+      "date": "2025-09-02",
+      "url": "https://data.riksdagen.se/dokument/HC03203.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01NU7",
+      "designation": "Bet. 2025/26:NU7",
+      "title": "Förbudet mot utvinning av uran tas bort",
+      "date": "2025-10-23",
+      "url": "https://data.riksdagen.se/dokument/HD01NU7.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1043",
+      "designation": "SFS 2025:1043",
+      "title": "Lag (2025:1043) om ändring i miljöbalken",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251043.html",
+      "relevance": "partial",
+      "note": "Någon bredare modernisering av regelverken för kärnkraft (till exempel kärntekniklagen, tillståndsprocesser för nybyggnation) ingår inte i lagen."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03167",
+      "designation": "Prop. 2025/26:167",
+      "title": "Kärnämneskontroll och bedömningar av överensstämmelse med säkerhets- och strålskyddskrav i verksamhet med strålning",
+      "date": "2026-03-10",
+      "url": "https://data.riksdagen.se/dokument/HD03167.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01NU27",
       "designation": "Bet. 2025/26:NU27",
@@ -62,6 +108,26 @@
       "url": "https://data.riksdagen.se/dokument/HD01NU27.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01FöU19",
+      "designation": "Bet. 2025/26:FöU19",
+      "title": "Kärnämneskontroll och bedömningar av överensstämmelse med säkerhets- och strålskyddskrav i verksamhet med strålning",
+      "date": "2026-06-10",
+      "url": "https://data.riksdagen.se/dokument/HD01FöU19.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1365",
+      "designation": "SFS 2026:1365",
+      "title": "Lag (2026:1365) om ändring i lagen (1984:3) om kärnteknisk verksamhet",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261365.html",
+      "relevance": "partial",
+      "note": "Någon bred modernisering av hela regelverket för kärnkraft genomförs inte; lagen täcker bara bedömning av överensstämmelse och anpassning till kärnämneskontrollförordningen."
     }
   ]
 }

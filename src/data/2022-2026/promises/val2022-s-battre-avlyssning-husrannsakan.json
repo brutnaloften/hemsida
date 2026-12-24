@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i september 2023 om utökad användning av hemliga tvångsmedel som avlyssning, och under 2024 om fler verktyg för att hitta efterlysta personer och förebygga allvarliga brott. I maj 2026 beslutade riksdagen om ansiktsigenkänning i realtid och om tvångsmedel vid utredning av brott av unga, och regeringen gav en utredning i uppdrag att se över Säkerhetspolisens verktyg.",
+    "reasoning": "Riksdagen beslutade i september 2023 om hemliga tvångsmedel mot allvarliga brott. Under 2024 och 2025 följde beslut om bland annat preventiva tvångsmedel och hemlig dataavläsning, och ändringar i rättegångsbalken och dataavläsningslagen trädde i kraft 2024, 2025 och 2026. Flera av dokumenten täcker bara en del av löftet.",
     "date": "2026-11-24",
     "history": [
       {
@@ -41,6 +41,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HB03108",
+      "designation": "Prop. 2023/24:108",
+      "title": "Bättre möjligheter att verkställa frihetsberövanden",
+      "date": "2024-03-19",
+      "url": "https://data.riksdagen.se/dokument/HB03108.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HB01JuU26",
       "designation": "Bet. 2023/24:JuU26",
@@ -59,6 +69,86 @@
       "url": "https://data.riksdagen.se/dokument/HB01JuU24.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-327",
+      "designation": "SFS 2024:327",
+      "title": "Lag (2024:327) om ändring i rättegångsbalken",
+      "date": "2024-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024327.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller ingen generell utökning av avlyssning eller husrannsakan för polisen, utan bara ett snävt verktyg för att lokalisera eftersökta personer."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC0351",
+      "designation": "Prop. 2024/25:51",
+      "title": "Hemlig dataavläsning mot allvarliga brott",
+      "date": "2024-11-12",
+      "url": "https://data.riksdagen.se/dokument/HC0351.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU21",
+      "designation": "Bet. 2024/25:JuU21",
+      "title": "Hemlig dataavläsning mot allvarliga brott",
+      "date": "2025-02-21",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU21.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-123",
+      "designation": "SFS 2025:123",
+      "title": "Lag (2025:123) om dels fortsatt giltighet av lagen (2020:62) om hemlig dataavläsning, dels ändring i samma lag",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025123.html",
+      "relevance": "partial",
+      "note": "Lagen ändrar inte reglerna om husrannsakan och ger inte bredare möjligheter till avlyssning i allmänhet, som hemlig avlyssning av elektronisk kommunikation enligt rättegångsbalken. Den rör bara hemlig dataavläsning."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03208",
+      "designation": "Prop. 2024/25:208",
+      "title": "Ett mer heltäckande straffansvar vid angrepp på företagshemligheter",
+      "date": "2025-09-08",
+      "url": "https://data.riksdagen.se/dokument/HC03208.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU6",
+      "designation": "Bet. 2025/26:CU6",
+      "title": "Ett mer heltäckande straffansvar vid angrepp på företagshemligheter",
+      "date": "2025-11-20",
+      "url": "https://data.riksdagen.se/dokument/HD01CU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1282",
+      "designation": "SFS 2025:1282",
+      "title": "Lag (2025:1282) om ändring i rättegångsbalken",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251282.html",
+      "relevance": "partial",
+      "note": "Lagen ger inte generellt bättre möjligheter till avlyssning och husrannsakan för polisen. Husrannsakan berörs inte alls, och avlyssning utökas bara för ett smalt brottsområde."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1283",
+      "designation": "SFS 2025:1283",
+      "title": "Lag (2025:1283) om ändring i lagen (2007:979) om åtgärder för att förhindra vissa särskilt allvarliga brott",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251283.html",
+      "relevance": "partial",
+      "note": "Lagen ger inte en generell förbättring av polisens möjligheter till avlyssning och husrannsakan, utan bara en snäv utvidgning till ett enskilt brott med koppling till främmande makt."
     },
     {
       "kind": "bet",

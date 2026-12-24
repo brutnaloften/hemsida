@@ -17,20 +17,36 @@
   "committee": "KU",
   "keywords": ["public service", "grundlag", "sveriges radio", "sveriges television"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i oktober 2025 om en ny lag om public service med riktlinjer för verksamheten 2026–2033. Lagen är en vanlig lag, medan löftet gäller grundlagsskydd.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen lade i maj 2025 fram ett förslag om en ny lag om public service och riktlinjer för 2026–2033. Riksdagen beslutade i oktober 2025 i linje med förslaget, och lagen om public service trädde i kraft den 2 december 2025. Dokumenten täcker en del av löftet om att grundlagsskydda public service.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Riksdagen beslutade i oktober 2025 om en ny lag om public service med riktlinjer för verksamheten 2026–2033. Lagen är en vanlig lag, medan löftet gäller grundlagsskydd, och därför kan vi inte bedöma löftet utifrån den.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i oktober 2025 om en ny lag om public service med riktlinjer för verksamheten 2026–2033. Lagen är en vanlig lag, medan löftet gäller grundlagsskydd.",
+        "date": "2026-11-25"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HC03166",
+      "designation": "Prop. 2024/25:166",
+      "title": "En lag om public service och riktlinjer för verksamheten 2026–2033",
+      "date": "2025-05-22",
+      "url": "https://data.riksdagen.se/dokument/HC03166.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "HD01KrU2",
@@ -40,6 +56,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01KrU2.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-986",
+      "designation": "SFS 2025:986",
+      "title": "Lag (2025:986) om public service",
+      "date": "2025-12-02",
+      "url": "https://svenskforfattningssamling.se/doc/2025986.html",
+      "relevance": "partial",
+      "note": "Lagen är inte ett grundlagsskydd. Den är en vanlig lag och ändrar ingen grundlag, till exempel yttrandefrihetsgrundlagen eller regeringsformen, så den har inte det skydd mot ändringar som en grundlag ger."
     }
   ]
 }

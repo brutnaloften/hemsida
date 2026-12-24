@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i september 2023 att hemliga tvångsmedel ska få användas i större utsträckning än tidigare. I maj 2024 kom en ny lag om hemliga tvångsmedel för att spåra efterlysta personer, och i september 2025 ett beslut som gäller misstänkta under 15 år. Regeringen gav 2025 och 2026 en utredare i uppdrag att se över reglerna, bland annat tillstånd knutna till person.",
+    "reasoning": "Riksdagen beslutade i september 2023 om en proposition om hemliga tvångsmedel för att förhindra och utreda allvarliga brott. Därefter beslutade riksdagen i maj 2024 och i september 2025 om ytterligare tvångsmedelsregler, bland annat när barn under 15 år begår brott. Regeringen gav i februari 2025 en utredning i uppdrag att se över hemliga och preventiva tvångsmedel, och två lagändringar trädde i kraft 1 januari 2026.",
     "date": "2026-11-24",
     "history": [
       {
@@ -69,6 +69,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HC03208",
+      "designation": "Prop. 2024/25:208",
+      "title": "Ett mer heltäckande straffansvar vid angrepp på företagshemligheter",
+      "date": "2025-09-08",
+      "url": "https://data.riksdagen.se/dokument/HC03208.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01JuU2",
       "designation": "Bet. 2025/26:JuU2",
@@ -77,6 +87,36 @@
       "url": "https://data.riksdagen.se/dokument/HD01JuU2.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU6",
+      "designation": "Bet. 2025/26:CU6",
+      "title": "Ett mer heltäckande straffansvar vid angrepp på företagshemligheter",
+      "date": "2025-11-20",
+      "url": "https://data.riksdagen.se/dokument/HD01CU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1282",
+      "designation": "SFS 2025:1282",
+      "title": "Lag (2025:1282) om ändring i rättegångsbalken",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251282.html",
+      "relevance": "partial",
+      "note": "Någon bred utvidgning av de brott som hemliga tvångsmedel kan användas för genomförs inte. Lagen gäller bara ett fåtal nya brott med koppling till främmande makt, och den gäller inte övriga hemliga tvångsmedel i vidare mening."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1283",
+      "designation": "SFS 2025:1283",
+      "title": "Lag (2025:1283) om ändring i lagen (2007:979) om åtgärder för att förhindra vissa särskilt allvarliga brott",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251283.html",
+      "relevance": "partial",
+      "note": "Lagen utvidgar inte användningen av hemliga tvångsmedel till fler brott i allmänhet. Den lägger bara till ett enda nytt brott, med krav på främmande makt, i en lag om förhindrande av särskilt allvarliga brott."
     },
     {
       "kind": "dir",

@@ -17,15 +17,21 @@
   "committee": "CU",
   "keywords": ["hyressättning", "bruksvärde", "marknadshyror", "hyresgäster"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att göra hyressättningen vid privatuthyrning mer anpassad till hur efterfrågad bostaden är och ge parternas överenskomna hyra större genomslag. Riksdagen biföll i november 2025 ett betänkande om en förbättrad modell för presumtionshyra, med ett nytt skiljeförfarande för begynnelsehyror och hyresjusteringar. Dokumenten gäller privatuthyrning och presumtionshyra, alltså en del av löftet.",
-    "date": "2026-11-23",
+    "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att se över privatuthyrning och presumtionshyror. Riksdagen beslutade i november 2025 om en förbättrad modell för presumtionshyra. Regeringen lade i mars 2026 fram ett förslag om en mer flexibel hyresmarknad, och riksdagen beslutade om det i maj 2026. En lag om privatuthyrning trädde i kraft 1 juli 2026 och täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att göra hyressättningen vid privatuthyrning mer anpassad till hur efterfrågad bostaden är och ge parternas överenskomna hyra större genomslag. Riksdagen biföll i november 2025 ett betänkande om en förbättrad modell för presumtionshyra, med ett nytt skiljeförfarande för begynnelsehyror och hyresjusteringar. Dokumenten gäller privatuthyrning och presumtionshyra, alltså en del av löftet.",
+        "date": "2026-11-23"
       }
     ]
   },
@@ -57,6 +63,36 @@
       "url": "https://data.riksdagen.se/dokument/HD01CU5.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03187",
+      "designation": "Prop. 2025/26:187",
+      "title": "En mer flexibel hyresmarknad",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03187.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU31",
+      "designation": "Bet. 2025/26:CU31",
+      "title": "En mer flexibel hyresmarknad",
+      "date": "2026-05-08",
+      "url": "https://data.riksdagen.se/dokument/HD01CU31.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-772",
+      "designation": "SFS 2026:772",
+      "title": "Privatuthyrningslag (2026:772)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026772.html",
+      "relevance": "partial",
+      "note": "Lagen ändrar inte hyressättningen på hyresmarknaden i stort, till exempel bruksvärdessystemet för vanliga hyresrätter. Den gäller bara privatpersoner som hyr ut sin bostad, och texten säger inte uttryckligen att potentiella hyresgästers värdering ska ges större vikt."
     }
   ]
 }

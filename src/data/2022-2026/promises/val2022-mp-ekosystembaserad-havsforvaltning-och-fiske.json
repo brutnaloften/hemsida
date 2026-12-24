@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i juni 2024 fram en proposition om havspolitik där ett ekosystembaserat synsätt stärks och hållbart fiske ingår i havsarbetet. Riksdagen biföll i november 2024 inriktningen med en utvecklad ekosystembaserad havsförvaltning. Dokumenten gäller bara den delen av löftet: ekosystembaserad förvaltning.",
+    "reasoning": "Regeringen lämnade i juni 2024 ett förslag om skydd av havet, minskad övergödning och hållbart fiske, och i oktober 2024 ett om naturvårdshänsyn vid fiske i Natura 2000-områden. Riksdagen beslutade om båda (nov 2024, jan 2025). I januari 2025 kom förslag om förbud mot bottentrålning i skyddade områden, som riksdagen beslutade om i mars 2025. Två ändringar i fiskelagen trädde i kraft 1 mars och 1 juni 2025. Dokumenten täcker en del av löftet.",
     "date": "2026-11-15",
     "history": [
       {
@@ -41,6 +41,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HC0324",
+      "designation": "Prop. 2024/25:24",
+      "title": "Naturvårdshänsyn vid fiske i havet för att skydda Natura 2000-områden",
+      "date": "2024-10-08",
+      "url": "https://data.riksdagen.se/dokument/HC0324.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HC01MJU5",
       "designation": "Bet. 2024/25:MJU5",
@@ -49,6 +59,56 @@
       "url": "https://data.riksdagen.se/dokument/HC01MJU5.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01MJU6",
+      "designation": "Bet. 2024/25:MJU6",
+      "title": "Naturvårdshänsyn vid fiske i havet för att skydda Natura 2000-områden",
+      "date": "2025-01-16",
+      "url": "https://data.riksdagen.se/dokument/HC01MJU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC0381",
+      "designation": "Prop. 2024/25:81",
+      "title": "Förbud mot bottentrålning i marina skyddade områden",
+      "date": "2025-01-21",
+      "url": "https://data.riksdagen.se/dokument/HC0381.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-43",
+      "designation": "SFS 2025:43",
+      "title": "Lag (2025:43) om ändring i fiskelagen (1993:787)",
+      "date": "2025-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202543.html",
+      "relevance": "partial",
+      "note": "Att ekosystemen sätter gränser för fångad mängd fisk, en generell ekosystembaserad havsförvaltning och en övergång till skonsamma fiskemetoder genomförs inte."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01MJU13",
+      "designation": "Bet. 2024/25:MJU13",
+      "title": "Förbud mot bottentrålning i marina skyddade områden",
+      "date": "2025-03-20",
+      "url": "https://data.riksdagen.se/dokument/HC01MJU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-271",
+      "designation": "SFS 2025:271",
+      "title": "Lag (2025:271) om ändring i fiskelagen (1993:787)",
+      "date": "2025-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025271.html",
+      "relevance": "partial",
+      "note": "Att ekosystemen sätter gränserna för fångad mängd fisk, en generell ekosystembaserad havsförvaltning och en övergång till skonsamma fiskemetoder utanför vissa skyddade områden; lagen är dessutom bara ett bemyndigande, inget faktiskt förbud."
     }
   ]
 }

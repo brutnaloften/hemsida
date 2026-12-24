@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i november 2024 en utredning om tvångsvård för barn (LVU) tilläggsuppdrag att överväga längre och obligatorisk uppföljning efter placeringar. Riksdagen beslutade i maj 2026 om bättre tvångsmedel för att utreda brott av barn under straffmyndighetsåldern. I augusti 2026 beslutade riksdagen om skärpta regler för unga lagöverträdare, bland annat samordnade bestämmelser för socialtjänsten.",
+    "reasoning": "Regeringen lade i februari 2023 fram ett förslag om sänkt åldersgräns för öppna insatser till barn utan vårdnadshavarens samtycke. Riksdagen beslutade om det i maj 2023, och en ändring i socialtjänstlagen trädde i kraft den 1 juli 2023. Regeringen gav i november 2024 tilläggsdirektiv till en utredning om barnrättsperspektiv i LVU. Riksdagen fattade beslut i maj och augusti 2026 om regler för unga lagöverträdare. Dokumenten täcker en del av löftet.",
     "date": "2026-11-15",
     "history": [
       {
@@ -37,6 +37,36 @@
       "promises": ["tido-mellantvang-socialtjanstlagen", "tido-lvu-anvands-oftare"],
       "outcome": "included",
       "note": "Avtalet ger socialtjänsten utökade befogenheter till tidiga och obligatoriska insatser och använder LVU oftare."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HA0364",
+      "designation": "Prop. 2022/23:64",
+      "title": "En sänkt åldersgräns för öppna insatser till barn utan vårdnadshavarens samtycke",
+      "date": "2023-02-21",
+      "url": "https://data.riksdagen.se/dokument/HA0364.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01SoU26",
+      "designation": "Bet. 2022/23:SoU26",
+      "title": "En sänkt åldersgräns för öppna insatser till barn utan vårdnadshavarens samtycke",
+      "date": "2023-05-17",
+      "url": "https://data.riksdagen.se/dokument/HA01SoU26.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-292",
+      "designation": "SFS 2023:292",
+      "title": "Lag (2023:292) om ändring i socialtjänstlagen (2001:453)",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023292.html",
+      "relevance": "partial",
+      "note": "Lagen är inte riktad särskilt mot barn och unga som begår brott och innehåller inga egentliga tvingande åtgärder, eftersom barnet måste samtycka. Insatserna är frivilliga för barnet och gäller bara barn från 12 år."
     },
     {
       "kind": "dir",
