@@ -59,6 +59,15 @@ The steps above only reach a law through a proposition already linked as evidenc
 
 Read the law text for every `full` before applying (the judge still errs towards `full` for a law that shares a bill with the real measure) and correct a wrong label in `tools/sfs-overrides.json`. The keyword filter is a recall aid, not a guarantee: a promise whose keywords do not appear in the law text is not proposed.
 
+### Laws related through a promise's own betänkande or a sibling promise (`hemsida-sxt4.29`)
+
+The ordinary SFS step reaches a law only through a proposition linked on the promise itself, and the law-side pass only covers laws of budget bills and of propositions no promise links. A law of a proposition that some other promise links fell between the two. In the 2018-2022 review this left promises unassessed although they carried the deciding betänkande as `full` evidence (`val2018-sd-slopad-sarskild-loneskatt-aldre` has Bet. 2018/19:SkU18 but not Prop. 2018/19:82, whose law SFS 2019:326 fulfils the C and KD versions of the same promise). `planRelatedLawPairs` (`tools/lib/sfs-judge.ts`) plans those pairs for every legislative promise not already `fulfilled`:
+
+- **evidence:** a law whose deciding betänkande, or whose proposition, is full or partial evidence on the promise;
+- **sibling:** a law that is full or partial `sfs` evidence on a sibling promise of the term. A sibling has a near-identical title (`titleSimilarity` at least 2/3: the smaller share of each title's content words found in the other, with prefix matching and action words such as "inför", "skärpta" or "sänkt" left out) or shares a full or partial bet/prop with the promise.
+
+Pre-term acts and pairs the ordinary step already reaches are left out. `judge-sfs.ts --related-laws [--id-prefix p] [--ids a,b] --name <run>` judges them on the proposition text (or the law's own SFS text for a budget-bill law, when fetched). Results are marked `outside` with the law's propositions, so `apply-links ... --sfs-run <...>,<run>` links the proposition when the law delivers, exactly as for the law-side pass. The term-end sweep's law check requires these pairs to be judged too, next to the ordinary and the outside pairs, so a term must run this step before its sweep. It is meant to be rerun on any term (2022-2026 and the januari- promises have not been checked with it yet).
+
 ### Directive pass for inquiry promises (`hemsida-koba`)
 
 An inquiry promise is `fulfilled` once its kommittédirektiv exists, but the link judge only sees a directive that the keyword search or a scoring run proposed for that promise (in 2018-2022, five directives were first found by hand). The directive pass pairs every directive of the term with the inquiry promises that are not fulfilled, before any term-end sweep is trusted:

@@ -32,6 +32,10 @@
  * (tools/fetch-sfs-text.ts first), for every legislative promise not already fulfilled; the prompt
  * carries that text. Results are marked `outside`, and apply-links links the law's proposition when
  * the law delivers (docs/riksdag-linking.md, "Laws outside linked propositions").
+ * --related-laws plans pairs for laws a promise is related to but does not reach through its own
+ * linked propositions (planRelatedLawPairs, hemsida-sxt4.29): laws whose deciding betänkande or
+ * proposition is evidence on the promise, and laws that are evidence on a sibling promise (a near-
+ * identical title, or a shared full/partial bet/prop). Marked `outside` like the law-side pairs.
  * Pairs: legislative promises x laws reached through a proposition already linked as evidence
  * (tools/out/sfs-store from ingest-sfs.ts). Runs through the local Claude Code login (refuses an API
  * key). Judgements are cached in <out-dir>/sfs-judge-cache by hash of model, template version and
@@ -72,6 +76,7 @@ import {
   judgeKey,
   linkedDokIds,
   planOutsideLawPairs,
+  planRelatedLawPairs,
   planSfsPairs,
   renderTier1,
   trimSfsText,
@@ -104,6 +109,7 @@ const { values } = parseArgs({
     'summary-out': { type: 'string' },
     'promises-root': { type: 'string' },
     'outside-laws': { type: 'string' },
+    'related-laws': { type: 'boolean', default: false },
     'min-hits': { type: 'string', default: '1' },
   },
 });
@@ -170,6 +176,9 @@ async function run(): Promise<void> {
   if (outsideScope && values.recheck) {
     throw new Error('--outside-laws cannot be combined with --recheck');
   }
+  if (values['related-laws'] && (outsideScope || values.recheck)) {
+    throw new Error('--related-laws cannot be combined with --outside-laws or --recheck');
+  }
   const sfsTextDir = resolve(outDir, 'sfs-text');
   const sfsTexts = new Map<string, string>();
   let pairs: ReturnType<typeof planSfsPairs>;
@@ -199,6 +208,26 @@ async function run(): Promise<void> {
     if (limit !== undefined) pairs = pairs.slice(0, limit);
     console.log(
       `--outside-laws ${outsideScope}: ${withText.size} laws with text, ${selected.length} promises, ${pairs.length} keyword candidates`,
+    );
+  } else if (values['related-laws']) {
+    // Siblings are looked up among every promise of the term, not only the selected (--ids) ones.
+    const all = readdirSync(promiseDir)
+      .filter((x) => x.endsWith('.json'))
+      .map((f) => promiseSchema.parse(loadJson(resolve(promiseDir, f))));
+    const selected = promises.filter(
+      (p) =>
+        (!values['id-prefix'] || p.id.startsWith(values['id-prefix'])) &&
+        (!values.only || p.id === values.only),
+    );
+    pairs = planRelatedLawPairs(selected, all, sfs, docs, { startYear: termStartYear(term) });
+    if (limit !== undefined) pairs = pairs.slice(0, limit);
+    // A budget-bill law has no usable proposition text: its own SFS text stands in when fetched.
+    for (const [key, { text }] of readLawTexts(sfsTextDir, sfs, [
+      ...new Set(pairs.map((p) => p.sfs_key)),
+    ]))
+      sfsTexts.set(key, text);
+    console.log(
+      `--related-laws: ${selected.length} promises, ${pairs.length} pairs (laws of their own betänkanden/propositions and of sibling promises)`,
     );
   } else {
     pairs = planSfsPairs(promises, sfs, docs, {

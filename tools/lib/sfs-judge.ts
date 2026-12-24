@@ -11,7 +11,7 @@ import { z } from 'zod';
 import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billing.ts';
 import { createClient } from './claude.ts';
 import { isRiksdagEvidence, type PromiseRecord } from './schema.ts';
-import { lawCandidates } from './sfs-law-text.ts';
+import { lawCandidates, predatesTerm } from './sfs-law-text.ts';
 import type { SfsLaw, SfsStore } from './sfs-register.ts';
 import { sha256, stableJson } from './score/plan.ts';
 
@@ -261,6 +261,165 @@ export function planOutsideLawPairs(
     reached,
     minHits,
   );
+  return planOutsidePairs(candidates, selected, sfs, docs);
+}
+
+/** Words of a promise title that say nothing about its topic (`titleSimilarity`). */
+const TITLE_STOP = new Set([
+  'inom',
+  'samt',
+  'eller',
+  'från',
+  'till',
+  'över',
+  'under',
+  'genom',
+  'alla',
+  'fler',
+  'mera',
+  'inte',
+  'vissa',
+  'både',
+  'andra',
+  'sina',
+  'sitt',
+  'större',
+  'bättre',
+  'mindre',
+  'högre',
+  'lägre',
+  'kraftigt',
+  'rejält',
+  // the action of the promise, not its topic
+  'inför',
+  'införa',
+  'införs',
+  'skärp',
+  'skärpt',
+  'skärpta',
+  'skärpa',
+  'höjt',
+  'höjd',
+  'höjda',
+  'sänk',
+  'sänkt',
+  'sänkta',
+  'sänka',
+  'slopa',
+  'slopad',
+  'slopat',
+  'avskaffa',
+  'stärk',
+  'stärka',
+  'stärkt',
+  'ökad',
+  'ökat',
+  'ökade',
+  'utöka',
+  'utökad',
+]);
+function titleWords(title: string): string[] {
+  return [
+    ...new Set(
+      (title.toLowerCase().match(/[a-zåäöéü]+/g) ?? []).filter(
+        (w) => w.length >= 4 && !TITLE_STOP.has(w),
+      ),
+    ),
+  ];
+}
+/** Two words are the same when they share a prefix of 6 letters (or the whole shorter word, 4+). */
+function sameWord(a: string, b: string): boolean {
+  let k = 0;
+  while (k < a.length && k < b.length && a[k] === b[k]) k++;
+  return k >= 4 && k >= Math.min(6, a.length, b.length);
+}
+
+/**
+ * How alike two promise titles are: the smaller of the shares of each title's content words found in
+ * the other (crude prefix matching, so "särskild" matches "särskilda"). 1 = the same words.
+ */
+export function titleSimilarity(a: string, b: string): number {
+  const wa = titleWords(a);
+  const wb = titleWords(b);
+  if (wa.length === 0 || wb.length === 0) return 0;
+  const share = (x: string[], y: string[]) =>
+    x.filter((w) => y.some((v) => sameWord(w, v))).length / x.length;
+  return Math.min(share(wa, wb), share(wb, wa));
+}
+
+/** Titles at least this alike make two promises siblings (`planRelatedLawPairs`). */
+export const SIBLING_TITLE_SIMILARITY = 2 / 3;
+
+/**
+ * Laws a promise is related to without being reached through one of its own linked propositions
+ * (the gap found in the 2018-2022 term-end sweep review, hemsida-sxt4.29), for legislative promises
+ * not already `fulfilled`:
+ * - **evidence**: a law whose deciding betänkande, or whose proposition, is Riksdag evidence on the
+ *   promise itself (relevance full or partial). A promise often carries the betänkande but not the
+ *   proposition, and the ordinary planner reaches laws only through propositions.
+ * - **sibling**: a law that is `sfs` evidence (full or partial) on a sibling promise of the term. A
+ *   sibling has a title at least `minTitleSimilarity` alike (another party's version of the same
+ *   promise), or shares a full or partial bet/prop with the promise.
+ * Acts from before `startYear` are left out, and so are pairs the ordinary planner already reaches.
+ * Pairs come out as outside pairs (`planOutsidePairs`: the law's own propositions as `prop_ids`), so
+ * `apply-links` links the proposition when the law is judged to deliver. Shared by `judge-sfs
+ * --related-laws` and the term-end sweep's law check. Sorted by id.
+ */
+export function planRelatedLawPairs(
+  targets: readonly PromiseRecord[],
+  allPromises: readonly PromiseRecord[],
+  sfs: Pick<SfsStore, 'laws' | 'byProp'>,
+  docs: readonly PlannableDoc[],
+  opts: { startYear: number; minTitleSimilarity?: number },
+): SfsPair[] {
+  const minSim = opts.minTitleSimilarity ?? SIBLING_TITLE_SIMILARITY;
+  const refOf = new Map(docs.map((d) => [d.dok_id, `${d.rm}:${d.beteckning}`]));
+  const lawsByBet = new Map<string, string[]>();
+  const lawsByProp = new Map<string, string[]>();
+  for (const [key, law] of Object.entries(sfs.laws)) {
+    if (predatesTerm(law, opts.startYear)) continue;
+    for (const b of law.bets) lawsByBet.set(b, [...(lawsByBet.get(b) ?? []), key]);
+    for (const p of law.props) {
+      const ref = refOf.get(p) ?? p;
+      lawsByProp.set(ref, [...(lawsByProp.get(ref) ?? []), key]);
+    }
+  }
+  const counts = (e: { relevance?: string }) => e.relevance === 'full' || e.relevance === 'partial';
+  const ownDocs = (p: PromiseRecord) =>
+    p.evidence
+      .filter(isRiksdagEvidence)
+      .filter((e) => (e.kind === 'bet' || e.kind === 'prop') && counts(e));
+  const sfsLaws = (p: PromiseRecord) =>
+    p.evidence
+      .filter(isRiksdagEvidence)
+      .filter((e) => e.kind === 'sfs' && counts(e) && sfs.laws[e.dok_id])
+      .map((e) => e.dok_id);
+  const withLaws = allPromises.filter((p) => sfsLaws(p).length > 0);
+
+  const selected = targets.filter(
+    (p) => p.type === 'legislative' && p.verdict.value !== 'fulfilled',
+  );
+  const reached = new Set(planSfsPairs(selected, sfs, docs).map((p) => p.id));
+  const candidates: { promise_id: string; law: string }[] = [];
+  for (const p of selected) {
+    const laws = new Set<string>();
+    const own = ownDocs(p);
+    for (const e of own) {
+      const ref = refOf.get(e.dok_id) ?? e.designation.replace(/^(Bet|Prop)\.\s*/, '');
+      for (const k of (e.kind === 'bet' ? lawsByBet : lawsByProp).get(ref) ?? []) laws.add(k);
+    }
+    const ownIds = new Set(own.map((e) => e.dok_id));
+    for (const s of withLaws) {
+      if (s.id === p.id) continue;
+      const sibling =
+        titleSimilarity(p.title, s.title) >= minSim || ownDocs(s).some((e) => ownIds.has(e.dok_id));
+      if (sibling) for (const k of sfsLaws(s)) laws.add(k);
+    }
+    for (const k of laws) {
+      if (predatesTerm(sfs.laws[k]!, opts.startYear)) continue;
+      if (!reached.has(`${p.id}::${k}`)) candidates.push({ promise_id: p.id, law: k });
+    }
+  }
   return planOutsidePairs(candidates, selected, sfs, docs);
 }
 

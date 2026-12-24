@@ -1,7 +1,12 @@
 /**
- * Before the term-end sweep expires a legislative promise (hemsida-vju3): is there a law outside its
- * linked propositions that keyword-matches it (`judge-sfs --outside-laws all-outside`) and that no
- * sfs-judge run has judged? Such a promise may have been delivered by a law nobody has looked at.
+ * Before the term-end sweep expires a legislative promise (hemsida-vju3): is there a law that may
+ * deliver it and that no sfs-judge run has judged? Such a promise may have been delivered by a law
+ * nobody has looked at. Three kinds of pair count:
+ * - `linked`: a law of a proposition linked on the promise (the ordinary `judge-sfs` pairs);
+ * - `outside`: a law outside the linked propositions that keyword-matches the promise
+ *   (`judge-sfs --outside-laws all-outside`);
+ * - `related`: a law whose betänkande or proposition is evidence on the promise, or that is evidence
+ *   on a sibling promise (`judge-sfs --related-laws`, `planRelatedLawPairs`; hemsida-sxt4.29).
  */
 import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -10,9 +15,15 @@ import type { StoreDocument } from './apply-links.ts';
 import { loadJson } from './json.ts';
 import { loadStore } from './riksdag-ingest.ts';
 import type { PromiseRecord } from './schema.ts';
-import { linkedDokIds, planOutsideLawPairs } from './sfs-judge.ts';
+import {
+  linkedDokIds,
+  planOutsideLawPairs,
+  planRelatedLawPairs,
+  planSfsPairs,
+  type SfsPair,
+} from './sfs-judge.ts';
 import { readLawTexts } from './sfs-law-text-files.ts';
-import { lawsInScope, termStartYear } from './sfs-law-text.ts';
+import { lawsInScope, predatesTerm, termStartYear } from './sfs-law-text.ts';
 import { sfsStoreSchema } from './sfs-register.ts';
 
 export interface LawCheck {
@@ -20,8 +31,13 @@ export interface LawCheck {
   unavailable?: string;
   /** Laws in scope with no text file: they were not matched against any promise. */
   lawsWithoutText: string[];
-  /** Keyword candidates no sfs-judge run has judged. */
-  unjudged: { promise_id: string; sfs_key: string; title: string }[];
+  /** Candidate pairs no sfs-judge run has judged. */
+  unjudged: {
+    promise_id: string;
+    sfs_key: string;
+    title: string;
+    via: 'linked' | 'outside' | 'related';
+  }[];
 }
 
 /**
@@ -70,19 +86,31 @@ export function checkOutsideLaws(opts: {
 
   const sfs = sfsStoreSchema.parse(loadJson(sfsPath));
   const docs = Object.values(loadStore(storePath, term).documents) as StoreDocument[];
-  const keys = lawsInScope(sfs, docs, linkedDokIds(promises), 'all-outside', termStartYear(term));
+  const startYear = termStartYear(term);
+  const keys = lawsInScope(sfs, docs, linkedDokIds(promises), 'all-outside', startYear);
   const laws = readLawTexts(resolve(outDir, 'sfs-text'), sfs, keys);
   const judged = judgedPairIds(outDir);
-  return {
-    lawsWithoutText: keys.filter((k) => !laws.has(k)),
-    unjudged: planOutsideLawPairs(targets, sfs, docs, laws)
-      .filter((p) => !judged.has(p.id))
-      .map((p) => ({
+  const seen = new Set<string>();
+  const unjudged: LawCheck['unjudged'] = [];
+  const add = (pairs: readonly SfsPair[], via: LawCheck['unjudged'][number]['via']) => {
+    for (const p of pairs) {
+      if (judged.has(p.id) || seen.has(p.id)) continue;
+      seen.add(p.id);
+      unjudged.push({
         promise_id: p.promise_id,
         sfs_key: p.sfs_key,
         title: sfs.laws[p.sfs_key]!.title,
-      })),
+        via,
+      });
+    }
   };
+  add(
+    planSfsPairs(targets, sfs, docs).filter((p) => !predatesTerm(sfs.laws[p.sfs_key]!, startYear)),
+    'linked',
+  );
+  add(planOutsideLawPairs(targets, sfs, docs, laws), 'outside');
+  add(planRelatedLawPairs(targets, promises, sfs, docs, { startYear }), 'related');
+  return { lawsWithoutText: keys.filter((k) => !laws.has(k)), unjudged };
 }
 
 /** True when `--apply` must not go ahead on its own. */
@@ -95,8 +123,8 @@ export function lawCheckLines(c: LawCheck): string[] {
   if (c.unavailable !== undefined) return [`outside-law check not run: ${c.unavailable}`];
   const promises = new Set(c.unjudged.map((u) => u.promise_id)).size;
   return [
-    `unjudged outside-law candidates: ${c.unjudged.length} pairs on ${promises} promises`,
-    ...c.unjudged.map((u) => `- ${u.promise_id}: ${u.sfs_key} (${u.title})`),
+    `unjudged law candidates: ${c.unjudged.length} pairs on ${promises} promises (${(['linked', 'outside', 'related'] as const).map((v) => `${v} ${c.unjudged.filter((u) => u.via === v).length}`).join(', ')})`,
+    ...c.unjudged.map((u) => `- ${u.promise_id}: ${u.sfs_key} (${u.title}) [${u.via}]`),
     ...(c.lawsWithoutText.length > 0
       ? [
           `laws in scope without text (not checked; run tools/fetch-sfs-text.ts --scope all-outside): ${c.lawsWithoutText.length}: ${c.lawsWithoutText.slice(0, 20).join(', ')}${c.lawsWithoutText.length > 20 ? ', ...' : ''}`,

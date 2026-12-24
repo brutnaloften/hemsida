@@ -6,8 +6,10 @@
  *     [--out-dir tools/out] [--root <repo>]
  *     [--apply [--base origin/main] [--allow-failure-wording] [--allow-unjudged-laws]]
  *
- * Outside-law check (hemsida-vju3): a legislative promise that would expire must have no keyword
- * candidate from `judge-sfs --outside-laws all-outside` that no sfs-judge run has judged. It reads
+ * Outside-law check (hemsida-vju3, widened in hemsida-sxt4.29): a legislative promise that would
+ * expire must have no unjudged law pair: ordinary (its linked propositions), related (`judge-sfs
+ * --related-laws`: its own betänkanden/propositions and sibling promises) or a keyword candidate from
+ * `judge-sfs --outside-laws all-outside`. It reads
  * sfs-store, riksdag-store, sfs-text and sfs-judge-runs under --out-dir. The dry run lists such
  * pairs; `--apply` refuses while there are any, or while the check cannot be completed (a missing
  * store, a law in scope without text), unless --allow-unjudged-laws.
