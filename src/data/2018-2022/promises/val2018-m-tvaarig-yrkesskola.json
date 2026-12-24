@@ -17,17 +17,10 @@
   "committee": "UbU",
   "keywords": ["yrkesskola", "yrkesutbildning", "svenska", "nyanlända"],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i april 2019 att uppmana regeringen att utreda en tvåårig yrkesskola på gymnasienivå inom det ordinarie skolsystemet. En utredning i juni 2022 utgick från det tillkännagivandet och kom fram till att yrkespaket inom yrkesintroduktion redan svarar mot syftet. Den föreslog en definition av yrkespaket i skollagen, vilket rör en del av löftet.",
-    "date": "2026-12-24",
-    "history": [
-      {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-12-23"
-      }
-    ]
+    "value": "unassessed",
+    "reasoning": "",
+    "date": "2026-12-23",
+    "history": []
   },
   "evidence": [
     {
@@ -38,16 +31,6 @@
       "date": "2019-03-15",
       "url": "https://data.riksdagen.se/dokument/H601UbU11.html",
       "relevance": "full",
-      "note": null
-    },
-    {
-      "kind": "sou",
-      "dok_id": "HAB334",
-      "designation": "SOU 2022:34",
-      "title": "I mål - vägar vidare för att fler unga ska nå målen med sin gymnasieutbildning",
-      "date": "2022-06-07",
-      "url": "https://data.riksdagen.se/dokument/HAB334.html",
-      "relevance": "partial",
       "note": null
     }
   ]

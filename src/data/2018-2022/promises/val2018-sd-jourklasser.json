@@ -17,38 +17,10 @@
   "committee": "UbU",
   "keywords": ["jourklasser", "ordning i skolan", "disciplin", "skollagen"],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att stärka skolans arbete med trygghet och studiero. Riksdagen biföll det i juni 2022. Personalen fick befogenhet att direkt ingripa för ordning och säkerhet, och rektorns möjligheter till tillfällig placering och avstängning vidgades. Det gäller lärarnas befogenheter vid ordningsproblem, en del av löftet.",
-    "date": "2026-12-24",
-    "history": [
-      {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-12-23"
-      }
-    ]
+    "value": "unassessed",
+    "reasoning": "",
+    "date": "2026-12-23",
+    "history": []
   },
-  "evidence": [
-    {
-      "kind": "prop",
-      "dok_id": "H903160",
-      "designation": "Prop. 2021/22:160",
-      "title": "Skolans arbete med trygghet och studiero",
-      "date": "2022-03-22",
-      "url": "https://data.riksdagen.se/dokument/H903160.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "bet",
-      "dok_id": "H901UbU28",
-      "designation": "Bet. 2021/22:UbU28",
-      "title": "Skolans arbete med trygghet och studiero",
-      "date": "2022-06-02",
-      "url": "https://data.riksdagen.se/dokument/H901UbU28.html",
-      "relevance": "partial",
-      "note": null
-    }
-  ]
+  "evidence": []
 }

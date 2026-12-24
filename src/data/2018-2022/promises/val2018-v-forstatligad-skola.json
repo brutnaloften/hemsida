@@ -17,38 +17,10 @@
   "committee": "UbU",
   "keywords": ["förstatligande", "huvudmannaskap", "skolans styrning", "kommunalisering"],
   "verdict": {
-    "value": "in_progress",
-    "assessedBy": "ai",
-    "reasoning": "En statlig utredning från april 2020 föreslog mer central styrning av skolan, bland annat ett nationellt skolval som Skolverket driver och ett större statligt bidrag till skolornas finansiering. Kommunerna behåller dock ansvaret för att anordna skolan. En utredning från juni 2020 föreslog att Skolverket ska sätta regionala ramar för gymnasie- och vuxenutbildning, medan kommunerna fortsatt styr lokalt. Dokumenten visar förslag, inget beslut.",
-    "date": "2026-12-24",
-    "history": [
-      {
-        "value": "unassessed",
-        "reasoning": "",
-        "date": "2026-12-23"
-      }
-    ]
+    "value": "unassessed",
+    "reasoning": "",
+    "date": "2026-12-23",
+    "history": []
   },
-  "evidence": [
-    {
-      "kind": "sou",
-      "dok_id": "H8B328",
-      "designation": "SOU 2020:28",
-      "title": "En mer likvärdig skola - minskad skolsegregation och förbättrad resurstilldelning",
-      "date": "2020-04-27",
-      "url": "https://data.riksdagen.se/dokument/H8B328.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "sou",
-      "dok_id": "H8B333",
-      "designation": "SOU 2020:33",
-      "title": "Gemensamt ansvar - en modell för planering och dimensionering av gymnasial utbildning",
-      "date": "2020-06-08",
-      "url": "https://data.riksdagen.se/dokument/H8B333.html",
-      "relevance": "partial",
-      "note": null
-    }
-  ]
+  "evidence": []
 }
