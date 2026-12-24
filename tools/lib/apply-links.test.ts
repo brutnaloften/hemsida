@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { isRiksdagEvidence, promiseSchema } from './schema.ts';
 import {
   applyLinks,
+  decidedAfterTerm,
   applyLinksIncremental,
   designationOf,
   evidenceFor,
@@ -2709,5 +2710,60 @@ describe('a deciding betänkande judged contradicts (hemsida-sxt4.8 review)', ()
     const b1 = out.evidence.find((e) => isRiksdagEvidence(e) && e.dok_id === 'B1');
     expect(b1 && isRiksdagEvidence(b1) && b1.relevance).toBe('contradicts');
     expect(out.verdict.value).toBe('in_progress');
+  });
+});
+
+describe('laws decided after the term (hemsida-vi01)', () => {
+  it('reads the riksmöte of the decision', () => {
+    expect(decidedAfterTerm({ rskr: ['2021/22:400'] }, '2018-2022')).toBe(false);
+    expect(decidedAfterTerm({ rskr: ['2022/23:36'] }, '2018-2022')).toBe(true);
+    expect(decidedAfterTerm({ rskr: ['2022/23:36'] }, '2022-2026')).toBe(false);
+    expect(decidedAfterTerm({ rskr: ['2026/27:3'] }, '2022-2026')).toBe(true);
+    // A vilande constitutional amendment is decided by the second Riksdag.
+    expect(decidedAfterTerm({ rskr: ['2021/22:222', '2022/23:11'] }, '2018-2022')).toBe(true);
+    // Without an rskr the betänkande decides; with neither the law is not treated as late.
+    expect(decidedAfterTerm({ rskr: [], bets: ['2022/23:CU2'] }, '2018-2022')).toBe(true);
+    expect(decidedAfterTerm({}, '2018-2022')).toBe(false);
+  });
+
+  const inTerm = {
+    sfs: '2026:100',
+    title: 'Lag (2026:100) om X',
+    ikraft: '2026-07-01',
+    rskr: ['2025/26:1'],
+  };
+  const late = { ...inTerm, sfs: '2027:5', ikraft: '2027-01-01', rskr: ['2026/27:1'] };
+  const laws = { 'sfs-2026-100': inTerm, 'sfs-2027-5': late };
+  const sfsFor = (keys: string[], lateLabel: SfsLabel = 'full'): SfsInput => ({
+    laws,
+    byProp: { P1: keys },
+    judgements: sfsJudgements(
+      keys.map((key) => ({
+        id: `tido-x::${key}`,
+        label: key === 'sfs-2027-5' ? lateLabel : 'partial',
+        confidence: 'high' as const,
+        missing_sv: 'En del saknas.',
+      })),
+    ),
+  });
+  const run = (sfs: SfsInput, promise: typeof base = base) =>
+    applyLinks(promise, [pair('P1')], docs, '2026-12-01', new Map(), sfs)!;
+
+  it('ignores a late law, both as evidence and for the verdict', () => {
+    const only = run(sfsFor(['sfs-2027-5']));
+    expect(only.verdict.value).toBe('in_progress');
+    expect(only.evidence.map((e) => e.kind)).toEqual(['prop']);
+    const mixed = run(sfsFor(['sfs-2026-100', 'sfs-2027-5']));
+    expect(mixed.verdict.value).toBe('partially_fulfilled');
+    expect(mixed.evidence.filter((e) => e.kind === 'sfs')).toHaveLength(1);
+  });
+
+  it('drops an sfs entry an earlier run wrote, also in incremental mode', () => {
+    const before = run({ ...sfsFor(['sfs-2027-5']), laws: { 'sfs-2027-5': inTerm } });
+    expect(before.evidence.some((e) => e.kind === 'sfs')).toBe(true);
+    const promise = promiseSchema.parse({ ...base, ...before });
+    const after = run(sfsFor(['sfs-2027-5']), promise);
+    expect(after.verdict.value).toBe('in_progress');
+    expect(after.evidence.some((e) => e.kind === 'sfs')).toBe(false);
   });
 });

@@ -20,10 +20,10 @@
   "committee": "CU",
   "keywords": ["hyresförhandling", "skiljedom", "hyresrätt", "förhandlingslagen"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen presenterade i juli 2021 en promemoria och i juli 2022 en proposition om ett oberoende tvistlösningsförfarande med särskild skiljeman och tidsgränser med skadestånd vid hyresförhandlingar. Den 1 januari 2023 trädde två lagar i kraft: en om tvistlösning vid vissa kollektiva hyresförhandlingar och en ändring i hyresförhandlingslagen. Lagarna täcker en del av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen presenterade i juli 2021 ett förslag om ett oberoende tvistlösningsförfarande för hyresförhandlingar, där en särskild skiljeman utses av hyresnämnden. Förslaget innehöll också tidsgränser för förhandlingarna med skadestånd. I juli 2022 lade regeringen fram en proposition med samma innehåll. Båda dokumenten täcker hela löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -34,6 +34,12 @@
         "value": "in_progress",
         "assessedBy": "ai",
         "reasoning": "Regeringen presenterade i juli 2021 ett förslag om ett oberoende tvistlösningsförfarande för de årliga hyresförhandlingarna, där en särskild skiljeman utses av hyresnämnden. Förslaget innehöll även tidsgränser med skadestånd. I juli 2022 lade regeringen fram en proposition med samma innehåll. Dokumenten täcker hela löftet.",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen presenterade i juli 2021 en promemoria och i juli 2022 en proposition om ett oberoende tvistlösningsförfarande med särskild skiljeman och tidsgränser med skadestånd vid hyresförhandlingar. Den 1 januari 2023 trädde två lagar i kraft: en om tvistlösning vid vissa kollektiva hyresförhandlingar och en ändring i hyresförhandlingslagen. Lagarna täcker en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -58,26 +64,6 @@
       "url": "https://data.riksdagen.se/dokument/H903277.html",
       "relevance": "full",
       "note": null
-    },
-    {
-      "kind": "sfs",
-      "dok_id": "sfs-2022-1657",
-      "designation": "SFS 2022:1657",
-      "title": "Lag (2022:1657) om tvistlösning inom ramen för vissa kollektiva hyresförhandlingar",
-      "date": "2023-01-01",
-      "url": "https://svenskforfattningssamling.se/doc/20221657.html",
-      "relevance": "partial",
-      "note": "Förfarandet förutsätter att parterna avtalat om det och är delvis dispositivt, så det är inte ett obligatoriskt skiljedomsförfarande. Tidsgränserna för förhandlingarna och sanktionerna för att inte inställa sig eller bryta mot förhandlingsskyldigheten finns i ändringarna i hyresförhandlingslagen, inte i den här lagen."
-    },
-    {
-      "kind": "sfs",
-      "dok_id": "sfs-2022-1658",
-      "designation": "SFS 2022:1658",
-      "title": "Lag (2022:1658) om ändring i hyresförhandlingslagen (1978:304)",
-      "date": "2023-01-01",
-      "url": "https://svenskforfattningssamling.se/doc/20221658.html",
-      "relevance": "partial",
-      "note": "Det oberoende skiljedomsförfarandet som avgör en rimlig årlig hyreshöjning vid tvist finns i en annan lag (lagen om tvistlösning), inte i den här lagen."
     }
   ]
 }
