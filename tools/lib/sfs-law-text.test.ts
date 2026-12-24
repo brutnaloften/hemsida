@@ -5,7 +5,9 @@ import {
   lawCandidates,
   lawsInScope,
   lawTextFromPages,
+  predatesTerm,
   sfsPdfUrl,
+  termStartYear,
 } from './sfs-law-text.ts';
 import { planOutsidePairs, buildPrompt, collectResults, trimSfsText } from './sfs-judge.ts';
 import type { SfsLaw } from './sfs-register.ts';
@@ -82,14 +84,37 @@ describe('lawsInScope', () => {
   };
   it('picks budget laws, laws of unlinked propositions, or both', () => {
     const linked = new Set(['HC0350']);
-    expect(lawsInScope(sfs, docs, linked, 'budget')).toEqual(['sfs-2024-1', 'sfs-2024-3']);
-    expect(lawsInScope(sfs, docs, linked, 'unlinked')).toEqual(['sfs-2024-1']);
-    expect(lawsInScope(sfs, docs, new Set(), 'unlinked')).toEqual([
+    expect(lawsInScope(sfs, docs, linked, 'budget', 2022)).toEqual(['sfs-2024-1', 'sfs-2024-3']);
+    expect(lawsInScope(sfs, docs, linked, 'unlinked', 2022)).toEqual(['sfs-2024-1']);
+    expect(lawsInScope(sfs, docs, new Set(), 'unlinked', 2022)).toEqual([
       'sfs-2024-1',
       'sfs-2024-2',
       'sfs-2024-3',
     ]);
-    expect(lawsInScope(sfs, docs, linked, 'all-outside')).toEqual(['sfs-2024-1', 'sfs-2024-3']);
+    expect(lawsInScope(sfs, docs, linked, 'all-outside', 2022)).toEqual([
+      'sfs-2024-1',
+      'sfs-2024-3',
+    ]);
+  });
+  it('leaves out acts from before the term, which a law of the term only repeals', () => {
+    const withOld = {
+      laws: { ...sfs.laws, 'sfs-1921-628': law('1921:628', ['HC0399']) },
+    };
+    expect(lawsInScope(withOld, docs, new Set(), 'all-outside', 2022)).not.toContain(
+      'sfs-1921-628',
+    );
+    expect(lawsInScope(withOld, docs, new Set(), 'all-outside', 1920)).toContain('sfs-1921-628');
+  });
+});
+
+describe('termStartYear and predatesTerm', () => {
+  it('reads the first year of a term and compares the SFS year with it', () => {
+    expect(termStartYear('2018-2022')).toBe(2018);
+    expect(() => termStartYear('2018')).toThrow();
+    expect(predatesTerm({ sfs: '1985:706' }, 2018)).toBe(true);
+    expect(predatesTerm({ sfs: '2017:1200' }, 2018)).toBe(true);
+    // an act from the election year itself may belong to the new Riksdag
+    expect(predatesTerm({ sfs: '2018:1951' }, 2018)).toBe(false);
   });
 });
 
@@ -100,6 +125,12 @@ describe('sfsPdfUrl', () => {
       'https://svenskforfattningssamling.se/sites/default/files/sfs/2022-12/SFS2022-1847.pdf',
     );
     expect(sfsPdfUrl('<p>no link</p>', 'https://x/doc/1.html')).toBeNull();
+  });
+  it('also takes the regulations/ folder some republished acts use', () => {
+    const html = '<a href="../sites/default/files/regulations/2024-10/SFS2022-607.pdf">pdf</a>';
+    expect(sfsPdfUrl(html, 'https://svenskforfattningssamling.se/doc/2022607.html')).toBe(
+      'https://svenskforfattningssamling.se/sites/default/files/regulations/2024-10/SFS2022-607.pdf',
+    );
   });
 });
 

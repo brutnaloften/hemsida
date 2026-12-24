@@ -21,7 +21,13 @@ import { promiseSchema, isRiksdagEvidence } from './lib/schema.ts';
 import { extractPdfPages } from './lib/pdf-extract.ts';
 import { defaultStorePath, loadStore } from './lib/riksdag-ingest.ts';
 import { sfsStoreSchema } from './lib/sfs-register.ts';
-import { lawsInScope, lawTextFromPages, sfsPdfUrl, type LawScope } from './lib/sfs-law-text.ts';
+import {
+  lawsInScope,
+  lawTextFromPages,
+  sfsPdfUrl,
+  termStartYear,
+  type LawScope,
+} from './lib/sfs-law-text.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const USER_AGENT =
@@ -53,7 +59,7 @@ for (const f of readdirSync(promisesDir).filter((x) => x.endsWith('.json'))) {
   const p = promiseSchema.parse(JSON.parse(readFileSync(resolve(promisesDir, f), 'utf8')));
   for (const e of p.evidence) if (isRiksdagEvidence(e)) linked.add(e.dok_id);
 }
-let keys = lawsInScope(sfs, Object.values(store.documents), linked, scope);
+let keys = lawsInScope(sfs, Object.values(store.documents), linked, scope, termStartYear(term));
 if (values.limit) keys = keys.slice(0, Number.parseInt(values.limit, 10));
 
 const outDir = resolve(root, 'tools/out/sfs-text');

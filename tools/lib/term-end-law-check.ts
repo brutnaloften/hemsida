@@ -12,7 +12,7 @@ import { loadStore } from './riksdag-ingest.ts';
 import type { PromiseRecord } from './schema.ts';
 import { linkedDokIds, planOutsideLawPairs } from './sfs-judge.ts';
 import { readLawTexts } from './sfs-law-text-files.ts';
-import { lawsInScope } from './sfs-law-text.ts';
+import { lawsInScope, termStartYear } from './sfs-law-text.ts';
 import { sfsStoreSchema } from './sfs-register.ts';
 
 export interface LawCheck {
@@ -70,7 +70,7 @@ export function checkOutsideLaws(opts: {
 
   const sfs = sfsStoreSchema.parse(loadJson(sfsPath));
   const docs = Object.values(loadStore(storePath, term).documents) as StoreDocument[];
-  const keys = lawsInScope(sfs, docs, linkedDokIds(promises), 'all-outside');
+  const keys = lawsInScope(sfs, docs, linkedDokIds(promises), 'all-outside', termStartYear(term));
   const laws = readLawTexts(resolve(outDir, 'sfs-text'), sfs, keys);
   const judged = judgedPairIds(outDir);
   return {

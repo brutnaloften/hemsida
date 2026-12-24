@@ -51,7 +51,7 @@ import { parseRiksdagText } from './lib/riksdag-text.ts';
 import { extractTier1 } from './lib/riksdag-tier1.ts';
 import { promiseSchema } from './lib/schema.ts';
 import { readLawTexts } from './lib/sfs-law-text-files.ts';
-import { isBudgetBill, lawsInScope, type LawScope } from './lib/sfs-law-text.ts';
+import { isBudgetBill, lawsInScope, termStartYear, type LawScope } from './lib/sfs-law-text.ts';
 import { sfsStoreSchema } from './lib/sfs-register.ts';
 import {
   SFS_JUDGE_INSTRUCTIONS,
@@ -180,7 +180,7 @@ async function run(): Promise<void> {
         .filter((x) => x.endsWith('.json'))
         .map((f) => promiseSchema.parse(loadJson(resolve(promiseDir, f)))),
     );
-    const lawKeys = lawsInScope(sfs, docs, linked, outsideScope);
+    const lawKeys = lawsInScope(sfs, docs, linked, outsideScope, termStartYear(term));
     const withText = readLawTexts(sfsTextDir, sfs, lawKeys);
     for (const [key, { text }] of withText) sfsTexts.set(key, text);
     if (withText.size < lawKeys.length) {
