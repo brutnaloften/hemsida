@@ -30,6 +30,9 @@
  *    medium fulls need confirmation before they can count. Never `broken`. Overrides (tools/sfs-overrides.json)
  *    replace the judge's label for a promise/law pair before any of this, because a lone `full` is not
  *    fully reliable;
+ *  - a law the Riksdag decided after the promise's term ended (`decidedAfterTerm`, from the law's
+ *    `rskr`, else its `bets`) is ignored: no sfs entry, no part in the verdict, and as an outside law
+ *    it links nothing;
  *  - INQUIRY promises (`type: inquiry`, "utreda X") are met once the inquiry exists, so no law is
  *    looked for: `fulfilled` when a linked kommittédirektiv (dir) is judged `match` at `high`
  *    confidence (the directive sets up the whole inquiry the promise asks for), `partially_fulfilled`
@@ -245,6 +248,25 @@ export interface SfsLawInfo {
   sfs: string;
   title: string;
   ikraft: string | null;
+  /** Riksdagsskrivelser (`2022/23:36`): the riksmöte in which the Riksdag decided the law. */
+  rskr?: readonly string[];
+  /** Betänkanden (`2022/23:CU2`), read only when there is no rskr. */
+  bets?: readonly string[];
+}
+
+/**
+ * Whether the Riksdag decided the law after `term` (`2018-2022`) ended, i.e. in the riksmöte that
+ * opened after the election (`2022/23`) or later. The last decision counts: a constitutional
+ * amendment adopted as vilande before the election is decided by the next Riksdag. A law with no
+ * rskr and no betänkande is not treated as late.
+ */
+export function decidedAfterTerm(
+  law: Pick<SfsLawInfo, 'rskr' | 'bets'>,
+  term: PromiseRecord['term'],
+): boolean {
+  const end = Number(term.split('-')[1]);
+  const refs = law.rskr?.length ? law.rskr : (law.bets ?? []);
+  return refs.some((ref) => Number(ref.slice(0, 4)) >= end);
 }
 
 /** Inputs for the SFS rules; `judgements` is keyed `<promise_id>::<law key>` (see `sfsJudgements`). */
@@ -394,6 +416,7 @@ function sfsOutcome(
   planning: readonly RiksdagEvidence[],
   sfs: SfsInput,
   rejected: ReadonlySet<string>,
+  term: PromiseRecord['term'],
 ): SfsOutcome {
   const seen = new Map<string, SfsLinked>();
   const pending: RiksdagEvidence[] = [];
@@ -413,6 +436,8 @@ function sfsOutcome(
       const law = sfs.laws[key];
       const judgement = sfs.judgements.get(`${promiseId}::${key}`);
       if (!law || !judgement || judgement.label === 'none') continue;
+      // Decided by the next term's Riksdag: not a delivery of this term.
+      if (decidedAfterTerm(law, term)) continue;
       if (!law.ikraft) {
         undated++;
         continue;
@@ -748,7 +773,13 @@ export function applyLinks(
     useSfs &&
     (sfs!.byProp[propId] ?? []).some((k) => {
       const j = sfs!.judgements.get(`${promise.id}::${k}`);
-      return !rejected.has(k) && !!j && j.label !== 'none';
+      const law = sfs!.laws[k];
+      return (
+        !rejected.has(k) &&
+        !!j &&
+        j.label !== 'none' &&
+        !(law && decidedAfterTerm(law, promise.term))
+      );
     });
   const actionPlanning = planning.filter((e) => !isBudgetProp(e.doc) || deliversLaw(e.doc.dok_id));
   // A document working against the promise is evidence on any eligible promise, but a full/partial
@@ -850,7 +881,7 @@ export function applyLinks(
     const planning = riksdag.filter(
       (e) => ['dir', 'sou', 'ds'].includes(e.kind) && isSupporting(e),
     );
-    const o = sfsOutcome(promise.id, props, planning, sfs!, rejected);
+    const o = sfsOutcome(promise.id, props, planning, sfs!, rejected, promise.term);
     if (o.laws.length > 0) outcome = o;
   }
   const sfsEntries = outcome ? outcome.laws.map(sfsEvidence) : [];
@@ -1156,7 +1187,8 @@ const RELEVANCE_RANK: Record<RiksdagEvidence['relevance'], number> = {
  * longer links its law to a proposition, `isSkrivelse` filtered a hand-curated `skr`/`mot` entry
  * out, or any other mismatch
  * between what `applyLinks`'s pipeline can reconstruct and what is committed) is carried through
- * unchanged, UNLESS it is on the rejection list or is a `contradicts` entry whose document this run's
+ * unchanged, UNLESS it is on the rejection list, is an `sfs` entry whose law was decided after the
+ * promise's term (`decidedAfterTerm`), or is a `contradicts` entry whose document this run's
  * own `onlyRejectsMotions` check would also drop (a legitimate removal, not a side effect of
  * `--incremental`). A document only in the result (a genuinely new one this run found) is kept as
  * computed.
@@ -1166,6 +1198,7 @@ function reconcileCommittedRiksdagEvidence(
   resultEvidence: readonly Evidence[],
   docs: ReadonlyMap<string, StoreDocument>,
   rejected: ReadonlySet<string>,
+  laws: SfsInput['laws'] = {},
 ): Evidence[] {
   const committedRiksdag = promise.evidence.filter(isRiksdagEvidence);
   const resultRiksdag = resultEvidence.filter(isRiksdagEvidence);
@@ -1175,6 +1208,8 @@ function reconcileCommittedRiksdagEvidence(
   for (const committed of committedRiksdag) {
     handled.add(committed.dok_id);
     if (rejected.has(committed.dok_id)) continue;
+    const law = committed.kind === 'sfs' ? laws[committed.dok_id] : undefined;
+    if (law && decidedAfterTerm(law, promise.term)) continue;
     const fresh = resultByDocId.get(committed.dok_id);
     if (!fresh) {
       const doc = docs.get(committed.dok_id);
@@ -1328,7 +1363,13 @@ export function applyLinksIncremental(
     decidedBets,
   );
   if (!result) return null;
-  const evidence = reconcileCommittedRiksdagEvidence(promise, result.evidence, docs, rejected);
+  const evidence = reconcileCommittedRiksdagEvidence(
+    promise,
+    result.evidence,
+    docs,
+    rejected,
+    sfs?.laws,
+  );
   if (
     result.verdict.value === promise.verdict.value &&
     sameEvidenceSet(evidence, promise.evidence)

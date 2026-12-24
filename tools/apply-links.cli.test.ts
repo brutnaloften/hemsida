@@ -182,6 +182,36 @@ describe('apply-links CLI', () => {
     expect(after.evidence.map((e) => (e as { dok_id?: string }).dok_id)).toContain('D1');
   });
 
+  it('does not let an outside law decided after the term link its proposition (hemsida-vi01)', () => {
+    const t = setup();
+    const store = t.write('late-store.json', {
+      laws: { 'sfs-2026-100': { ...laws['sfs-2026-100'], rskr: ['2026/27:1'] } },
+      byProp: { P1: ['sfs-2026-100'] },
+    });
+    const outside = t.write('outside.json', {
+      results: [
+        {
+          ...judgement('full'),
+          promise_id: 'tido-x',
+          sfs: '2026:100',
+          outside: true,
+          prop_ids: ['P1'],
+        },
+      ],
+    });
+    t.write('tools/out/link-runs/r1/results.json', [
+      {
+        promise_id: 'tido-x',
+        document_id: 'P1',
+        judgement: { label: 'no_match', stage: 'background', confidence: 'high', reason: 'r' },
+        proposed: false,
+      },
+    ]);
+    t.write('src/data/2022-2026/promises/tido-x.json', base);
+    t.run([outside], '--sfs-store', store);
+    expect(JSON.parse(readFileSync(t.file, 'utf8'))).toEqual(JSON.parse(JSON.stringify(base)));
+  });
+
   it('merges comma separated --sfs-run files, the later judgement replacing the earlier', () => {
     const t = setup();
     const none = t.results('none-run', 'none');

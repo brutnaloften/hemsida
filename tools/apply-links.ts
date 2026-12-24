@@ -42,6 +42,7 @@ import { parseArgs } from 'node:util';
 import {
   applyLinks,
   applyLinksIncremental,
+  decidedAfterTerm,
   decidedBetsFor,
   isDowngrade,
   mergeRunPairs,
@@ -278,7 +279,11 @@ if (values['sfs-store']) {
       outside?: boolean;
       prop_ids?: string[];
     }[]
-  ).filter((r) => r.outside);
+  ).filter((r) => {
+    // A law the next term's Riksdag decided links nothing (see decidedAfterTerm).
+    const law = sfsStore.laws[r.id.split('::')[1]!];
+    return r.outside && !(law && decidedAfterTerm(law, values.term!));
+  });
   if (outside.length > 0) pairsBy = withOutsideLawPairs(pairsBy, outside, sfs.judgements);
 }
 
