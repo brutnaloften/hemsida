@@ -453,3 +453,69 @@ describe('write-reasoning.ts CLI --complete-through / completeness marker', () =
     expect(result.stderr).toMatch(/pinned text rejected: claims there is no decision/);
   });
 });
+
+describe('write-reasoning CLI --pin', () => {
+  const PINNED_TEXT = 'Regeringen lade i maj 2026 fram ett förslag till riksdagen.';
+  // Pins of other terms' promises, which a run for one term never builds a job for.
+  const OTHER_PINS = {
+    'val2018-ett-lofte': { key: 'a', reasoning: 'En text.', evidence: 'b' },
+    'januari-ett-annat-lofte': { key: 'c', reasoning: 'En annan text.' },
+  };
+
+  function setupPins(): { scratchRoot: string; args: string[]; pinsPath: string } {
+    const { scratchRoot, runName } = setupLinkRun();
+    mkdirSync(join(scratchRoot, 'tools'), { recursive: true });
+    const pinsPath = join(scratchRoot, 'tools/reasoning-pins.json');
+    writeFileSync(pinsPath, JSON.stringify(OTHER_PINS, null, 2) + '\n');
+    const args = [
+      '--root',
+      scratchRoot,
+      '--run',
+      runName,
+      '--term',
+      '2022-2026',
+      '--only',
+      PROMISE_ID,
+      '--pin',
+      PROMISE_ID,
+      '--text',
+      PINNED_TEXT,
+    ];
+    return { scratchRoot, args, pinsPath };
+  }
+
+  const promisePath = (scratchRoot: string) =>
+    join(scratchRoot, 'src/data/2022-2026/promises', `${PROMISE_ID}.json`);
+
+  it('keeps the pins of other promises and terms', () => {
+    const { scratchRoot, args, pinsPath } = setupPins();
+    const res = run(args);
+    expect(res.status, res.stderr).toBe(0);
+    const pins = JSON.parse(readFileSync(pinsPath, 'utf8'));
+    expect(pins).toMatchObject(OTHER_PINS);
+    expect(pins[PROMISE_ID].reasoning).toBe(PINNED_TEXT);
+    expect(Object.keys(pins)).toHaveLength(3);
+    expect(readFileSync(promisePath(scratchRoot), 'utf8')).toContain(PINNED_TEXT);
+  });
+
+  it('writes nothing on a dry run', () => {
+    const { scratchRoot, args, pinsPath } = setupPins();
+    const pinsBefore = readFileSync(pinsPath, 'utf8');
+    const promiseBefore = readFileSync(promisePath(scratchRoot), 'utf8');
+    const res = run([...args, '--dry-run']);
+    expect(res.status, res.stderr).toBe(0);
+    expect(res.stdout).toContain('1 cached, 0 to write');
+    expect(readFileSync(pinsPath, 'utf8')).toBe(pinsBefore);
+    expect(readFileSync(promisePath(scratchRoot), 'utf8')).toBe(promiseBefore);
+    expect(existsSync(join(scratchRoot, 'tools/out/reasoning-cache'))).toBe(false);
+  });
+
+  it('still rejects a bad text on a dry run', () => {
+    const { args, pinsPath } = setupPins();
+    const pinsBefore = readFileSync(pinsPath, 'utf8');
+    const res = run([...args.slice(0, -1), 'Se Prop. 2026/27:9.', '--dry-run']);
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toContain('pinned text rejected');
+    expect(readFileSync(pinsPath, 'utf8')).toBe(pinsBefore);
+  });
+});
