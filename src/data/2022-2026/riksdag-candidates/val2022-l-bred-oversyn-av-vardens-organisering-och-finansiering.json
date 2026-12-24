@@ -12,9 +12,71 @@
     "keyword:regioner",
     "keyword:utredning",
     "all-keywords",
-    "committee:SoU"
+    "committee:SoU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB158",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "58",
+      "datum": "2023-04-20",
+      "titel": "Högre produktivitetstillväxt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB158.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1106",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "106",
+      "datum": "2023-06-29",
+      "titel": "Stärkt beredskap inför framtida pandemier",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB1106.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB126",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "26",
+      "datum": "2026-04-01",
+      "titel": "Stärkt ledarskap inom äldreomsorgen",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB126.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB171",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "71",
+      "datum": "2026-07-09",
+      "titel": "Ett ökat statligt ansvarstagande för den rättspsykiatriska vården",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB171.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB1105",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "105",
+      "datum": "2026-09-03",
+      "titel": "Åtgärder för att förebygga och förhindra allvarliga våldsdåd i skolmiljöer",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB1105.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HEB190",
       "doktyp": "dir",

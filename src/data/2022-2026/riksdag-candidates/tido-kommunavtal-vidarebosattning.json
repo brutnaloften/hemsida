@@ -23,9 +23,34 @@
     "score:tido-corpus-claude-v1-shard-16-of-20",
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB1137",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "137",
+      "datum": "2023-10-02",
+      "titel": "Anpassning av det svenska regelverket för beviljande av asyl och asylförfarandet till miniminivån enligt EU-rätten",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1137.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1101",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "101",
+      "datum": "2023-06-29",
+      "titel": "Tilläggsdirektiv till Utredningen om en målstyrd integrationspolitik (Ju 2022:05)",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1101.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HC01SfU18",
       "doktyp": "bet",

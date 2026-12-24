@@ -28,9 +28,35 @@
     "score:tido-corpus-claude-v1-shard-16-of-20",
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
-    "score:tido-corpus-claude-v1-shard-19-of-20"
+    "score:tido-corpus-claude-v1-shard-19-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HCB140",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "40",
+      "datum": "2024-04-18",
+      "titel": "Stärkt skydd för domstolarnas och domarnas oberoende",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB140.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB1141",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "141",
+      "datum": "2022-12-19",
+      "titel": "Anonyma vittnen",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB1141.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD01KU34",
       "doktyp": "bet",
@@ -294,7 +320,7 @@
       "titel": "Förändringar i abortlagstiftningen",
       "organ": "Socialdepartementet",
       "url": "https://data.riksdagen.se/dokument/HBB189.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-3-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-3-of-20", "dir-pass"],
       "score": 1,
       "relevance": 0.88
     },
@@ -398,7 +424,7 @@
       "titel": "Några frågor om grundläggande fri- och rättigheter",
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HBB183.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-9-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-9-of-20", "dir-pass"],
       "score": 1,
       "relevance": 0.9
     },
@@ -450,7 +476,7 @@
       "titel": "Tilläggsdirektiv till 2020 års grundlagskommitté (Ju 2020:04)",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HBB18.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-12-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-12-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.6
     },
@@ -554,7 +580,7 @@
       "titel": "Grundlagsskydd för rätten till domstolsprövning",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HEB156.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-18-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-18-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.6
     }

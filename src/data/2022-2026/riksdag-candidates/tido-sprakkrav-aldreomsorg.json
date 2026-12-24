@@ -31,9 +31,47 @@
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB1147",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "147",
+      "datum": "2023-10-19",
+      "titel": "Välfärdsteknik inom socialtjänsten och verksamhet enligt LSS",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1147.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HDB1103",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "103",
+      "datum": "2025-11-27",
+      "titel": "Tydligare ansvar och högre kvalitet i komvux",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB1103.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB155",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "55",
+      "datum": "2026-06-25",
+      "titel": "Stärkt ställning för det svenska språket",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB155.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD01SoU26",
       "doktyp": "bet",
@@ -149,7 +187,7 @@
       "titel": "Ökad trygghet och möjlighet att välja kön på personal som utför insatser i äldreomsorgen",
       "organ": "S-dep",
       "url": "https://data.riksdagen.se/dokument/HEB147.html",
-      "found_by": ["keyword:äldreomsorg", "keyword:omsorgspersonal"],
+      "found_by": ["keyword:äldreomsorg", "keyword:omsorgspersonal", "dir-pass"],
       "score": 2,
       "relevance": 0.03
     },
@@ -238,7 +276,9 @@
       "found_by": [
         "keyword:språkkrav",
         "all-keywords",
-        "score:tido-corpus-claude-v1-shard-14-of-20"
+        "score:tido-corpus-claude-v1-shard-14-of-20",
+        "dir-pass",
+        "dir-pass-screened"
       ],
       "score": 2,
       "relevance": 0.97
@@ -538,7 +578,7 @@
       "titel": "Tilläggsdirektiv till Utredningen om språkkrav för personal i äldreomsorgen (S 2023:03)",
       "organ": "S-dep",
       "url": "https://data.riksdagen.se/dokument/HCB166.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-18-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-18-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.95
     },

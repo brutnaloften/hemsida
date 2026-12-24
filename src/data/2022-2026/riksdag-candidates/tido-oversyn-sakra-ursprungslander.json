@@ -24,9 +24,34 @@
     "score:tido-corpus-claude-v1-shard-14-of-20",
     "score:tido-corpus-claude-v1-shard-15-of-20",
     "score:tido-corpus-claude-v1-shard-16-of-20",
-    "score:tido-corpus-claude-v1-shard-18-of-20"
+    "score:tido-corpus-claude-v1-shard-18-of-20",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB1137",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "137",
+      "datum": "2023-10-02",
+      "titel": "Anpassning av det svenska regelverket för beviljande av asyl och asylförfarandet till miniminivån enligt EU-rätten",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1137.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB1100",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "100",
+      "datum": "2026-08-27",
+      "titel": "Nationell samordnare för frågor om religiös konversion i asylprocessen",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB1100.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD03262",
       "doktyp": "prop",

@@ -28,9 +28,82 @@
     "score:tido-corpus-claude-v1-shard-15-of-20",
     "score:tido-corpus-claude-v1-shard-16-of-20",
     "score:tido-corpus-claude-v1-shard-17-of-20",
-    "score:tido-corpus-claude-v1-shard-18-of-20"
+    "score:tido-corpus-claude-v1-shard-18-of-20",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HCB168",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "68",
+      "datum": "2024-07-11",
+      "titel": "Skärpta villkor för anhöriginvandring",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB168.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB125",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "25",
+      "datum": "2023-02-16",
+      "titel": "Tilläggsdirektiv till Utredningen om en behovsprövad arbetskraftsinvandring (Ju 2022:11)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB125.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB158",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "58",
+      "datum": "2023-04-20",
+      "titel": "Högre produktivitetstillväxt",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB158.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB181",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "81",
+      "datum": "2023-06-08",
+      "titel": "Skatteregler som gynnar forskning och utveckling - en översyn av FoU-avdraget och expertskattereglerna",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB181.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1149",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "149",
+      "datum": "2023-10-19",
+      "titel": "En ny modell för kvalificering till socialförsäkring och ekonomiskt bistånd för nyanlända och icke-medborgare",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1149.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1164",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "164",
+      "datum": "2023-12-07",
+      "titel": "Förstärkt AI-förmåga i Sverige",
+      "organ": "Fi-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1164.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD01SfU23",
       "doktyp": "bet",

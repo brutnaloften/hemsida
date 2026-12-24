@@ -28,7 +28,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning beskrev i februari 2023 omfattningen av arbetslivskriminalitet. En ny utredning i mars 2025 föreslog bland annat en lönelag för utländska arbetstagare och en sanktionsavgift för arbetsgivare. Regeringen lade i december 2025 fram förslag om nya brott och skärpta sanktioner mot arbetsgivare, och riksdagen beslutade om detta i mars 2026. Dokumenten täcker en del av löftet.",
+    "reasoning": "En statlig utredning lämnade i februari 2023 en bedömning av arbetslivskriminalitetens omfattning och lärdomar från Danmark och Finland. Ytterligare en utredning om arbetslivskriminalitet kom i mars 2025. Regeringen lade i december 2025 fram ett förslag om nya regler för arbetskraftsinvandring, och riksdagen beslutade i mars 2026. I juli 2026 gavs direktiv om att förbättra myndigheters möjligheter att behandla personuppgifter. Dokumenten täcker bara en del av löftet.",
     "date": "2026-11-11",
     "history": [
       {
@@ -76,6 +76,16 @@
       "title": "Nya regler för arbetskraftsinvandring",
       "date": "2026-03-11",
       "url": "https://data.riksdagen.se/dokument/HD01SfU12.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HEB170",
+      "designation": "Dir. 2026:70",
+      "title": "Förbättrade möjligheter att behandla personuppgifter för att motverka felaktiga utbetalningar och missbruk av myndigheters processer",
+      "date": "2026-07-09",
+      "url": "https://data.riksdagen.se/dokument/HEB170.html",
       "relevance": "partial",
       "note": null
     }

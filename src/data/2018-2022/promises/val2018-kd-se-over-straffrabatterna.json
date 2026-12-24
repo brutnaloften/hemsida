@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["straffrabatter", "mängdrabatt", "ungdomsrabatt", "straffmätning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte en utredning genom ett direktiv den 30 april 2020 om skärpta utvisningsregler. Den fick kartlägga problem med straffnedsättning på grund av utvisning och överväga att åklagare kan begära ny påföljd när utvisning inte kan verkställas. Genom ett direktiv den 22 juli 2021 fick en utredning i uppdrag att föreslå en skärpt syn på straffrabatten vid flera brott.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -41,6 +48,26 @@
       "date": "2020-02-20",
       "url": "https://data.riksdagen.se/dokument/H701JuU30.html",
       "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H8B144",
+      "designation": "Dir. 2020:44",
+      "title": "Skärpta regler för utvisning på grund av brott",
+      "date": "2020-04-30",
+      "url": "https://data.riksdagen.se/dokument/H8B144.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H9B156",
+      "designation": "Dir. 2021:56",
+      "title": "En skärpt syn på flerfaldig brottslighet",
+      "date": "2021-07-22",
+      "url": "https://data.riksdagen.se/dokument/H9B156.html",
+      "relevance": "partial",
       "note": null
     },
     {

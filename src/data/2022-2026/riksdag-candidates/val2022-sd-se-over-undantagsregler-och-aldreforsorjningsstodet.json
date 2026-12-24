@@ -10,9 +10,47 @@
     "keyword:äldreförsörjningsstöd",
     "keyword:nyanlända",
     "all-keywords",
-    "committee:SfU"
+    "committee:SfU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB1149",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "149",
+      "datum": "2023-10-19",
+      "titel": "En ny modell för kvalificering till socialförsäkring och ekonomiskt bistånd för nyanlända och icke-medborgare",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1149.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB142",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "42",
+      "datum": "2023-03-30",
+      "titel": "Tilläggsdirektiv till Utredningen om en förbättrad arbetsmarknadsetablering för utrikes födda kvinnor (Ju 2022:05)",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB142.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB165",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "65",
+      "datum": "2023-05-11",
+      "titel": "Förbättrat informationsutbyte och en mer ändamålsenlig lagreglering för den arbetsmarknadspolitiska verksamheten ",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB165.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HA01SfU2",
       "doktyp": "bet",
@@ -154,7 +192,7 @@
       "titel": "Tilläggsdirektiv till Utredningen om en förbättrad samhällsorientering för nyanlända (A 2023:06)",
       "organ": "A-dep",
       "url": "https://data.riksdagen.se/dokument/HCB189.html",
-      "found_by": ["keyword:nyanlända"],
+      "found_by": ["keyword:nyanlända", "dir-pass"],
       "score": 1
     },
     {
@@ -166,7 +204,7 @@
       "titel": "Ett nytt system för bosättning för vissa nyanlända",
       "organ": "A-dep",
       "url": "https://data.riksdagen.se/dokument/HCB122.html",
-      "found_by": ["keyword:nyanlända"],
+      "found_by": ["keyword:nyanlända", "dir-pass"],
       "score": 1
     },
     {
@@ -178,7 +216,7 @@
       "titel": "En förbättrad samhällsorientering för nyanlända",
       "organ": "A-dep",
       "url": "https://data.riksdagen.se/dokument/HBB1169.html",
-      "found_by": ["keyword:nyanlända"],
+      "found_by": ["keyword:nyanlända", "dir-pass"],
       "score": 1
     },
     {

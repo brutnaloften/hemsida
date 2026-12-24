@@ -30,9 +30,83 @@
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
     "score:tido-corpus-claude-v1-shard-20-of-20",
-    "widen:kompetensförsörjning hälso- och sjukvård|behov av vårdpersonal|läkare sjuksköterskor utbildning behov"
+    "widen:kompetensförsörjning hälso- och sjukvård|behov av vårdpersonal|läkare sjuksköterskor utbildning behov",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB1116",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "116",
+      "datum": "2023-07-27",
+      "titel": "En långsiktigt hållbar personalförsörjning av det civila försvaret",
+      "organ": "Fö-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1116.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB173",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "73",
+      "datum": "2023-06-01",
+      "titel": "Ett helt eller delvis statligt huvudmannaskap för hälso- och sjukvården",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB173.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1133",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "133",
+      "datum": "2023-09-21",
+      "titel": "Fortsatt utveckling av registret nationell läkemedelslista",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1133.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1143",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "143",
+      "datum": "2023-10-12",
+      "titel": "Polisens beredskap",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1143.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1148",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "148",
+      "datum": "2023-10-19",
+      "titel": "Behörighet och yrkesreglering inom hälso- och sjukvård och tandvård",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1148.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1168",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "168",
+      "datum": "2023-12-07",
+      "titel": "En översyn av den statliga lönegarantin",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1168.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD01SoU32",
       "doktyp": "bet",

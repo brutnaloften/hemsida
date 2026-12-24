@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen presenterade i februari 2019 en promemoria med förslag om en riktålder och höjda åldersgränser i pensionssystemet. Riksdagen beslutade i oktober 2019 om en riktålder och en högre lägsta uttagsålder, som ett första steg i pensionsöverenskommelsen. Dokumenten gäller den del av löftet som handlar om längre arbetsliv.",
+    "reasoning": "Regeringen gav i oktober 2018 en utredare i uppdrag att se över hur garantipensionen är utformad, och uppdraget utvidgades i oktober 2019. En promemoria i februari 2019 gällde höjda åldersgränser i pensionssystemet, och riksdagen fattade i oktober 2019 beslut om en riktålder för pensionssystemet. Dokumenten gäller delar av pensionssystemet: garantipensionen och åldersgränserna.",
     "date": "2026-12-23",
     "history": [
       {
@@ -39,6 +39,16 @@
       "note": null
     },
     {
+      "kind": "dir",
+      "dok_id": "H6B1106",
+      "designation": "Dir. 2018:106",
+      "title": "Översyn av garantipensionens konstruktion ur ett internationellt perspektiv",
+      "date": "2018-10-04",
+      "url": "https://data.riksdagen.se/dokument/H6B1106.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "ds",
       "dok_id": "H7B42",
       "designation": "Ds 2019:2",
@@ -55,6 +65,16 @@
       "title": "En riktålder för höjda pensioner och följsamhet till ett längre liv",
       "date": "2019-10-11",
       "url": "https://data.riksdagen.se/dokument/H701SfU5.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B175",
+      "designation": "Dir. 2019:75",
+      "title": "Tilläggsdirektiv till Garantipensionsutredningen (S 2018:14)",
+      "date": "2019-10-31",
+      "url": "https://data.riksdagen.se/dokument/H7B175.html",
       "relevance": "partial",
       "note": null
     }

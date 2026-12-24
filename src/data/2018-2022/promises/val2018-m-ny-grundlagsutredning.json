@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2019 att regeringen ska tillsätta en parlamentarisk kommitté för att stärka egendomsskyddet i grundlagen. Regeringen gav i februari 2020 en utredning i uppdrag att se över skyddet för demokratin och domstolarnas oberoende. En utredning om grundlagsskadestånd lades fram i augusti 2020. I november 2021 antog riksdagen budgeten från M, KD och SD, och i december 2021 beslutade riksdagen om 10 miljoner kronor till en utredning om individens rättigheter, äganderätten och domstolarnas oberoende.",
+    "reasoning": "Riksdagen beslutade i juni 2019 om ett förslag om fri- och rättigheter. Regeringen gav i februari 2020 en utredare i uppdrag att se över skyddet för demokratin och domstolarnas oberoende, och i augusti 2020 kom en utredning om skadestånd vid kränkta grundlagsskyddade rättigheter. I september 2021 gavs ett uppdrag om krigsdelegationen och regeringens normgivning vid kriser. Dessa steg gäller delar av löftet.",
     "date": "2026-12-24",
     "history": [
       {
@@ -57,6 +57,16 @@
       "title": "Grundlagsskadestånd - ett rättighetsskydd för enskilda",
       "date": "2020-08-20",
       "url": "https://data.riksdagen.se/dokument/H8B344.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H9B180",
+      "designation": "Dir. 2021:80",
+      "title": "En översyn av regleringen om krigsdelegationen, var riksmötet hålls och regeringens normgivningskompetens i allvarliga fredstida kriser",
+      "date": "2021-09-30",
+      "url": "https://data.riksdagen.se/dokument/H9B180.html",
       "relevance": "partial",
       "note": null
     },

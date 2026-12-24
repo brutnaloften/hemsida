@@ -25,9 +25,82 @@
     "score:tido-corpus-claude-v1-shard-16-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB1119",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "119",
+      "datum": "2023-08-10",
+      "titel": "Moderna och ändamålsenliga regler för förvar",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1119.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1138",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "138",
+      "datum": "2023-10-05",
+      "titel": "Tilläggsdirektiv till Utredningen om stärkt stöd till tandvård för våldsutsatta och ökad kontroll över tandvårdssektorn (S 2022:12)",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1138.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB147",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "47",
+      "datum": "2024-05-23",
+      "titel": "Tilläggsdirektiv till Utredningen om ett ordnat initialt mottagande av asylsökande (Ju 2021:12)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB147.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1137",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "137",
+      "datum": "2023-10-02",
+      "titel": "Anpassning av det svenska regelverket för beviljande av asyl och asylförfarandet till miniminivån enligt EU-rätten",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1137.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1149",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "149",
+      "datum": "2023-10-19",
+      "titel": "En ny modell för kvalificering till socialförsäkring och ekonomiskt bistånd för nyanlända och icke-medborgare",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1149.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1151",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "151",
+      "datum": "2023-10-26",
+      "titel": "Översyn av incitamentsstrukturerna för frivillig återvandring",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1151.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HA01SfU15",
       "doktyp": "bet",

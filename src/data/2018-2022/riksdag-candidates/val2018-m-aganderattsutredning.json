@@ -11,9 +11,83 @@
     "keyword:skogsbruk",
     "keyword:markägare",
     "all-keywords",
-    "committee:MJU"
+    "committee:MJU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "H7B146",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "46",
+      "datum": "2019-07-18",
+      "titel": "Stärkt äganderätt, flexibla skyddsformer och naturvård i skogen",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B146.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B158",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "58",
+      "datum": "2020-05-20",
+      "titel": "Översyn av artskyddsförordningen",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B158.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB1126",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "126",
+      "datum": "2022-08-04",
+      "titel": "Tilläggsdirektiv till Miljömålsberedningen (M 2010:04) om en strategi för hur Sverige ska leva upp till EU:s åtaganden inom biologisk mångfald respektive nettoupptag av växthusgaser från markanvändningssektorn (LULUCF)",
+      "organ": "M-dep",
+      "url": "https://data.riksdagen.se/dokument/HAB1126.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B141",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "41",
+      "datum": "2019-07-04",
+      "titel": "Översyn av strandskyddet",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B141.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B126",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "26",
+      "datum": "2020-03-12",
+      "titel": "Skärpning av regelverket för när utvinning av metaller och mineral från alunskiffer får ske",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B126.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H9B135",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "35",
+      "datum": "2021-05-20",
+      "titel": "En ny renskötsellagstiftning - det samiska folkets rätt till renskötsel, jakt och fiske",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9B135.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
     {
       "dok_id": "H901MJU24",
       "doktyp": "bet",

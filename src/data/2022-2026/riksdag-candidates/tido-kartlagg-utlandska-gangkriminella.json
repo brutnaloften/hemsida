@@ -26,9 +26,46 @@
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella"
+    "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB1151",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "151",
+      "datum": "2023-10-26",
+      "titel": "Översyn av incitamentsstrukturerna för frivillig återvandring",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1151.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HDB122",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "22",
+      "datum": "2025-03-06",
+      "titel": "Säkrare verifiering av identitet",
+      "organ": "Fi-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB122.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB174",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "74",
+      "datum": "2023-06-01",
+      "titel": "Tilläggsdirektiv till Utredningen om ett förstärkt samhällsskydd och en minskad risk för återfall i brott (Ju 2022:10)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB174.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD01SfU33",
       "doktyp": "bet",
@@ -67,7 +104,8 @@
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HCB142.html",
       "found_by": [
-        "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella"
+        "widen:utländska medborgare gängkriminalitet|utvisning på grund av brott gängkriminella|kartläggning gängkriminella",
+        "dir-pass"
       ],
       "score": 10
     },
@@ -215,7 +253,7 @@
       "titel": "Tilläggsdirektiv till utredningen om riktade insatser mot kriminella organisationer - en särlagstiftning för gängkriminella (Ju 2026:11)",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HEB194.html",
-      "found_by": ["keyword:gängkriminella"],
+      "found_by": ["keyword:gängkriminella", "dir-pass"],
       "score": 1,
       "relevance": 0.03
     },
@@ -241,7 +279,7 @@
       "titel": "Riktade insatser mot kriminella organisationer - En särlagstiftning för gängkriminella",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HEB167.html",
-      "found_by": ["keyword:gängkriminella"],
+      "found_by": ["keyword:gängkriminella", "dir-pass"],
       "score": 1,
       "relevance": 0.1
     },

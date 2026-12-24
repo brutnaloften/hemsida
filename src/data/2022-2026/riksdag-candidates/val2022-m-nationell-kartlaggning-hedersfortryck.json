@@ -12,9 +12,59 @@
     "keyword:utbredning",
     "all-keywords",
     "committee:SoU",
-    "widen:hedersförtryckets utbredning|kartläggning hedersrelaterat våld och förtryck|hedersförtryck"
+    "widen:hedersförtryckets utbredning|kartläggning hedersrelaterat våld och förtryck|hedersförtryck",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HEB1113",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "113",
+      "datum": "2026-09-03",
+      "titel": "Kvinnofrid - förstärkta åtgärder mot mäns våld mot kvinnor",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB1113.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB142",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "42",
+      "datum": "2023-03-30",
+      "titel": "Tilläggsdirektiv till Utredningen om en förbättrad arbetsmarknadsetablering för utrikes födda kvinnor (Ju 2022:05)",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB142.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB172",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "72",
+      "datum": "2023-06-01",
+      "titel": "En minskad administrativ börda för förskollärare och lärare",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB172.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB185",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "85",
+      "datum": "2023-06-15",
+      "titel": "En översyn av de osjälvständiga brottsformerna",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB185.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HDB131",
       "doktyp": "dir",
@@ -39,7 +89,9 @@
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HDB115.html",
       "found_by": [
-        "widen:hedersförtryckets utbredning|kartläggning hedersrelaterat våld och förtryck|hedersförtryck"
+        "widen:hedersförtryckets utbredning|kartläggning hedersrelaterat våld och förtryck|hedersförtryck",
+        "dir-pass",
+        "dir-pass-screened"
       ],
       "score": 10
     },
@@ -148,7 +200,7 @@
       "titel": "Stärkt stöd till personer som utsätts för hedersrelaterat våld och förtryck",
       "organ": "A-dep",
       "url": "https://data.riksdagen.se/dokument/HEB1103.html",
-      "found_by": ["keyword:hedersrelaterat våld"],
+      "found_by": ["keyword:hedersrelaterat våld", "dir-pass"],
       "score": 1
     },
     {

@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2023 fram ett förslag om preventiva vistelseförbud, alltså förbud mot att vistas i bestämda områden för personer som främjar brottslighet. Riksdagen fattade beslut om förslaget i januari 2024. Båda stegen gäller löftet om att pröva vistelseförbud som ett sätt att motverka kriminalitet i utsatta områden.",
+    "reasoning": "Regeringen gav i juni 2023 en utredning tilläggsdirektiv att föreslå en ny påföljd med förbud att vistas på vissa platser, med danska opholdsforbud som förebild. Regeringen lade i december 2023 fram ett förslag om preventiva vistelseförbud, och riksdagen beslutade om det i januari 2024. Senare uppdrag från september 2025 och juli 2026 gäller ändringar i vistelseförbuden och begränsningar för gängkriminellas rörelser.",
     "date": "2026-11-12",
     "history": [
       {
@@ -37,6 +37,16 @@
       "promises": ["tido-vistelseforbud"],
       "outcome": "included",
       "note": "Avtalet inför vistelseförbud enligt dansk modell, bl.a. för gängrelaterade och hedersrelaterade brott, i stället för att bara pröva det."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HBB174",
+      "designation": "Dir. 2023:74",
+      "title": "Tilläggsdirektiv till Utredningen om ett förstärkt samhällsskydd och en minskad risk för återfall i brott (Ju 2022:10)",
+      "date": "2023-06-01",
+      "url": "https://data.riksdagen.se/dokument/HBB174.html",
+      "relevance": "partial",
+      "note": null
     },
     {
       "kind": "prop",
@@ -72,6 +82,26 @@
         "rubrik": "Regeringens lagförslag",
         "votering_id": "83367492-f8f8-419d-89f0-ff08fd6957f5"
       }
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HDB182",
+      "designation": "Dir. 2025:82",
+      "title": "En starkare nödvärnsrätt och ett effektivare tillträdesförbud",
+      "date": "2025-09-11",
+      "url": "https://data.riksdagen.se/dokument/HDB182.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HEB167",
+      "designation": "Dir. 2026:67",
+      "title": "Riktade insatser mot kriminella organisationer - En särlagstiftning för gängkriminella",
+      "date": "2026-07-02",
+      "url": "https://data.riksdagen.se/dokument/HEB167.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

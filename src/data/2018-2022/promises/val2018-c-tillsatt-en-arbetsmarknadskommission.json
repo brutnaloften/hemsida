@@ -17,10 +17,17 @@
   "committee": "AU",
   "keywords": ["arbetsmarknadskommission", "arbetsrätt", "konflikträtt", "småföretag"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i april 2019 direktiv till en särskild utredning om en moderniserad arbetsrätt. Utredningen ska titta på små företags flexibilitet och på balansen för personer med olika anställningsformer. Det hör till den del av löftet som handlar om små företag och trygghet för dem med otrygga anställningar.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,16 @@
       "promises": ["januari-reformera-las"],
       "outcome": "weakened",
       "note": "Avtalet tillsätter en utredning om LAS med hänsyn till små företag, men ingen kommission om konflikträtten."
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B117",
+      "designation": "Dir. 2019:17",
+      "title": "En moderniserad arbetsrätt",
+      "date": "2019-04-25",
+      "url": "https://data.riksdagen.se/dokument/H7B117.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }

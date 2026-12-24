@@ -11,9 +11,83 @@
     "keyword:förpackningar",
     "keyword:servicenivå",
     "all-keywords",
-    "committee:MJU"
+    "committee:MJU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "H7B196",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "96",
+      "datum": "2019-12-05",
+      "titel": "Ett producentansvar för textil",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B196.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B153",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "53",
+      "datum": "2019-09-05",
+      "titel": "En EU-anpassad lagstiftning om läkemedel för djur",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B153.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B161",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "61",
+      "datum": "2020-06-04",
+      "titel": "Pantsystem för småelektronik",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B161.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B1101",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "101",
+      "datum": "2020-10-01",
+      "titel": "Finansiering av den samhällsomfattande posttjänsten",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B1101.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H9B112",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "12",
+      "datum": "2021-02-18",
+      "titel": "Ändamålsenligt utlämnande av läkemedelsstatistik",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9B112.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "ZZB112",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "12",
+      "datum": "2021-02-18",
+      "titel": "Ändamålsenligt utlämnande av läkemedelsstatistik",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/ZZB112.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "H901MJU15",
       "doktyp": "bet",

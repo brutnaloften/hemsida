@@ -11,9 +11,83 @@
     "keyword:utredning",
     "keyword:organiserad brottslighet",
     "all-keywords",
-    "committee:JuU"
+    "committee:JuU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HEB167",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "67",
+      "datum": "2026-07-02",
+      "titel": "Riktade insatser mot kriminella organisationer - En särlagstiftning för gängkriminella",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB167.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB1141",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "141",
+      "datum": "2022-12-19",
+      "titel": "Anonyma vittnen",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB1141.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB174",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "74",
+      "datum": "2023-06-01",
+      "titel": "Tilläggsdirektiv till Utredningen om ett förstärkt samhällsskydd och en minskad risk för återfall i brott (Ju 2022:10)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB174.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB194",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "94",
+      "datum": "2023-06-22",
+      "titel": "Ersättningsregler med brottsoffret i fokus",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB194.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1102",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "102",
+      "datum": "2023-06-29",
+      "titel": "Utökade möjligheter att använda tvångsmedel mot barn och unga",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB1102.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1112",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "112",
+      "datum": "2023-07-06",
+      "titel": "Skärpta regler för unga lagöverträdare",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB1112.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HEB194",
       "doktyp": "dir",

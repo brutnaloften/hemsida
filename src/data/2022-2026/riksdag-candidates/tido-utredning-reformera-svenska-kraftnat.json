@@ -23,9 +23,83 @@
     "score:tido-corpus-claude-v1-shard-12-of-20",
     "score:tido-corpus-claude-v1-shard-13-of-20",
     "score:tido-corpus-claude-v1-shard-15-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HEB183",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "83",
+      "datum": "2026-07-23",
+      "titel": "Framtidens elnätsavgifter och indelning på två nivåer av elnäten i Sverige",
+      "organ": "KN-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB183.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB112",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "12",
+      "datum": "2024-01-25",
+      "titel": "Ett elsystem med tydligt systemansvar, hög leveranssäkerhet och långsiktiga planeringsförutsättningar",
+      "organ": "KN-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB112.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB150",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "50",
+      "datum": "2023-03-30",
+      "titel": "Tilläggsdirektiv till 2022 års vapenutredning (Ju 2022:04)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB150.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB161",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "61",
+      "datum": "2023-05-04",
+      "titel": "En ordnad prövning av havsbaserad vindkraft",
+      "organ": "Klimat- och näringslivsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB161.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1132",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "132",
+      "datum": "2023-09-14",
+      "titel": "En översyn av mindre myndigheters uppgifter och organisering",
+      "organ": "Fi-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1132.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1150",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "150",
+      "datum": "2023-10-26",
+      "titel": "Översyn av underrättelseverksamheten",
+      "organ": "Fö-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1150.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD03240",
       "doktyp": "prop",

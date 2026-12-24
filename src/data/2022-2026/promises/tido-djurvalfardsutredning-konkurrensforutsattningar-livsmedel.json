@@ -26,10 +26,10 @@
     "konkurrenskraft"
   ],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning presenterades i augusti 2024. Den analyserar hur konkurrenskraften för svensk animalieproduktion kan stärkas samtidigt som de höga kraven på djurhållning behålls, och tar upp EU:s jordbruksstöd och regler. Utredningen behandlar den fråga som löftet vill få översedd. Dokumentet visar förslag, inget beslut.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen tillsatte utredningen genom ett direktiv den 9 februari 2023. Den fick i uppdrag att analysera och föreslå hur konkurrensvillkoren för svenska livsmedelsproducenter kan balanseras med fortsatt höga djurhållningskrav, inom EU-rätten och jordbrukspolitiken. I juni 2024 kom ett tilläggsdirektiv, och i augusti 2024 lämnades ett betänkande om animalieproduktion med hög konkurrenskraft och gott djurskydd.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -41,10 +41,36 @@
         "assessedBy": "ai",
         "reasoning": "En statlig utredning presenterades i augusti 2024. Den analyserar hur konkurrenskraften för svensk animalieproduktion kan stärkas samtidigt som de höga kraven på djurhållning behålls, och tar upp EU:s jordbruksstöd och regler. Utredningen täcker hela löftet, men dokumenten visar förslag, inget beslut.",
         "date": "2026-11-11"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning presenterades i augusti 2024. Den analyserar hur konkurrenskraften för svensk animalieproduktion kan stärkas samtidigt som de höga kraven på djurhållning behålls, och tar upp EU:s jordbruksstöd och regler. Utredningen behandlar den fråga som löftet vill få översedd. Dokumentet visar förslag, inget beslut.",
+        "date": "2026-11-25"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HBB119",
+      "designation": "Dir. 2023:19",
+      "title": "Stärkt konkurrenskraft för livsmedelsproducenter och ett starkt djurskydd",
+      "date": "2023-02-09",
+      "url": "https://data.riksdagen.se/dokument/HBB119.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HCB160",
+      "designation": "Dir. 2024:60",
+      "title": "Tilläggsdirektiv till Utredningen om stärkt konkurrenskraft för livsmedelsproducenter och ett starkt djurskydd (LI 2023:01)",
+      "date": "2024-06-20",
+      "url": "https://data.riksdagen.se/dokument/HCB160.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "sou",
       "dok_id": "HCB356",
@@ -53,6 +79,16 @@
       "date": "2024-08-29",
       "url": "https://data.riksdagen.se/dokument/HCB356.html",
       "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HEB177",
+      "designation": "Dir. 2026:77",
+      "title": "Tillväxtagenda för en hållbar och robust svensk livsmedelsproduktion 2045",
+      "date": "2026-07-21",
+      "url": "https://data.riksdagen.se/dokument/HEB177.html",
+      "relevance": "partial",
       "note": null
     }
   ]

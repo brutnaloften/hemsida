@@ -19,7 +19,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen tillsatte en utredning genom ett direktiv den 1 juni 2023 med uppdrag att ta fram ett beslutsunderlag om ett helt eller delvis statligt huvudmannaskap för hälso- och sjukvården. Uppdraget omfattar både organisering och finansiering, bland annat resursfördelning, och gäller den regionfinansierade vården. Direktivet täcker en del av löftet om en bred översyn. Löftet bedöms därför som delvis uppfyllt.",
+    "reasoning": "Regeringen tillsatte en utredning genom ett direktiv den 1 juni 2023 om ett helt eller delvis statligt huvudmannaskap för hälso- och sjukvården. Den 9 juli 2026 tillsatte regeringen ytterligare en utredning genom ett direktiv, som ska se över organisering och finansiering av den rättspsykiatriska vården med ökat statligt ansvar. Direktiven gäller delar av vården.",
     "date": "2026-11-25",
     "history": [
       {
@@ -55,6 +55,16 @@
       "title": "Ett helt eller delvis statligt huvudmannaskap för hälso- och sjukvården",
       "date": "2023-06-01",
       "url": "https://data.riksdagen.se/dokument/HBB173.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HEB171",
+      "designation": "Dir. 2026:71",
+      "title": "Ett ökat statligt ansvarstagande för den rättspsykiatriska vården",
+      "date": "2026-07-09",
+      "url": "https://data.riksdagen.se/dokument/HEB171.html",
       "relevance": "partial",
       "note": null
     }

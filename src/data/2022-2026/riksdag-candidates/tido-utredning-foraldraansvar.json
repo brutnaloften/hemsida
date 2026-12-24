@@ -28,9 +28,71 @@
     "score:tido-corpus-claude-v1-shard-15-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB1112",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "112",
+      "datum": "2023-07-06",
+      "titel": "Skärpta regler för unga lagöverträdare",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB1112.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1121",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "121",
+      "datum": "2023-08-18",
+      "titel": "Översyn av socionomexamen för att motverka ungdomskriminalitet",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1121.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1160",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "160",
+      "datum": "2023-11-30",
+      "titel": "Stärkt barnrättsperspektiv i LVU och en översyn av grunderna för vård",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1160.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB1105",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "105",
+      "datum": "2026-09-03",
+      "titel": "Åtgärder för att förebygga och förhindra allvarliga våldsdåd i skolmiljöer",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB1105.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1102",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "102",
+      "datum": "2023-06-29",
+      "titel": "Utökade möjligheter att använda tvångsmedel mot barn och unga",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB1102.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
     {
       "dok_id": "HD03295",
       "doktyp": "prop",
@@ -389,7 +451,7 @@
       "titel": "Ersättningsregler med brottsoffret i fokus",
       "organ": "Justitiedepartementet",
       "url": "https://data.riksdagen.se/dokument/HBB194.html",
-      "found_by": ["score:tido-corpus-claude-v1-shard-10-of-20"],
+      "found_by": ["score:tido-corpus-claude-v1-shard-10-of-20", "dir-pass", "dir-pass-screened"],
       "score": 1,
       "relevance": 0.85
     },

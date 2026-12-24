@@ -28,9 +28,82 @@
     "score:tido-corpus-claude-v1-shard-17-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HEB153",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "53",
+      "datum": "2026-06-16",
+      "titel": "Religiös radikalisering med fokus på politisk islam - konsekvenser för demokratin, integration och utanförskap",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB153.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HDB131",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "31",
+      "datum": "2025-03-20",
+      "titel": "Ökade insatser för att motverka hedersrelaterat våld och förtryck i förskolan, skolan och fritidshemmet",
+      "organ": "U-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB131.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB1103",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "103",
+      "datum": "2026-08-27",
+      "titel": "Stärkt stöd till personer som utsätts för hedersrelaterat våld och förtryck",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB1103.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB142",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "42",
+      "datum": "2023-03-30",
+      "titel": "Tilläggsdirektiv till Utredningen om en förbättrad arbetsmarknadsetablering för utrikes födda kvinnor (Ju 2022:05)",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB142.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB183",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "83",
+      "datum": "2023-06-15",
+      "titel": "Några frågor om grundläggande fri- och rättigheter",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB183.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1169",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "169",
+      "datum": "2023-12-14",
+      "titel": "En förbättrad samhällsorientering för nyanlända",
+      "organ": "A-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB1169.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HB01JuU18",
       "doktyp": "bet",

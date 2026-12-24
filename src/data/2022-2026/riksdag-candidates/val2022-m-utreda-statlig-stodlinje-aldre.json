@@ -12,9 +12,46 @@
     "keyword:stöd",
     "all-keywords",
     "committee:JuU",
-    "widen:stödlinje äldre brottsoffer|äldre brottsoffer|brottsutsatta äldre"
+    "widen:stödlinje äldre brottsoffer|äldre brottsoffer|brottsutsatta äldre",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB177",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "77",
+      "datum": "2023-06-08",
+      "titel": "Ett stärkt stöd till anhöriga till långvarigt eller allvarligt sjuka",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB177.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB148",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "48",
+      "datum": "2026-06-11",
+      "titel": "Stärkt skydd för barn mot våld i digitala miljöer",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB148.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB1118",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "118",
+      "datum": "2026-09-03",
+      "titel": "Skydda barn och unga vuxna från spel om pengar",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB1118.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HC01JuU30",
       "doktyp": "bet",
@@ -120,7 +157,7 @@
       "titel": "Barnfrid - förstärkta åtgärder mot sexuella kränkningar av barn och barnpornografibrott",
       "organ": "Ju-dep",
       "url": "https://data.riksdagen.se/dokument/HEB1102.html",
-      "found_by": ["keyword:brottsoffer", "keyword:stöd"],
+      "found_by": ["keyword:brottsoffer", "keyword:stöd", "dir-pass"],
       "score": 2
     },
     {

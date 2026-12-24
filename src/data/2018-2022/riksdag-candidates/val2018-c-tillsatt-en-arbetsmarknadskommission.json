@@ -11,9 +11,83 @@
     "keyword:konflikträtt",
     "keyword:småföretag",
     "all-keywords",
-    "committee:AU"
+    "committee:AU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "H7B117",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "17",
+      "datum": "2019-04-25",
+      "titel": "En moderniserad arbetsrätt",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B117.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B160",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "60",
+      "datum": "2019-09-19",
+      "titel": "Nya regler om företagsrekonstruktion",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B160.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B148",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "48",
+      "datum": "2020-04-30",
+      "titel": "Enklare regelverk för mikroföretagande och en modernare bokföringslag",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B148.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B171",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "71",
+      "datum": "2020-06-25",
+      "titel": "Tydligt, enkelt och förutsägbart - Företagares trygghetssystem",
+      "organ": "Näringsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B171.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B124",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "24",
+      "datum": "2019-05-29",
+      "titel": "Genomförande av visselblåsardirektivet",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B124.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B141",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "41",
+      "datum": "2019-07-04",
+      "titel": "Översyn av strandskyddet",
+      "organ": "Miljödepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B141.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "H901AU7",
       "doktyp": "bet",

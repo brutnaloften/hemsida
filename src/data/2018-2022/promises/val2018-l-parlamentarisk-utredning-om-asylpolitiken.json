@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["parlamentarisk utredning", "migrationspolitik", "asylpolitik", "kommitté"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen tillsatte den 14 juni 2019 en parlamentarisk kommitté genom ett kommittédirektiv. Kommittén fick i uppdrag att utforma den framtida svenska migrations- och asylpolitiken, bland annat vilka typer av uppehållstillstånd som ska finnas och hur anhöriginvandring ska regleras, med målet en varaktig ordning med brett stöd i riksdagen.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -29,6 +36,16 @@
       "date": "2019-01-11",
       "promises": ["januari-parlamentarisk-kommitte-migrationspolitik"],
       "outcome": "included",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "H7B132",
+      "designation": "Dir. 2019:32",
+      "title": "Den framtida svenska migrationspolitiken",
+      "date": "2019-06-14",
+      "url": "https://data.riksdagen.se/dokument/H7B132.html",
+      "relevance": "full",
       "note": null
     }
   ]

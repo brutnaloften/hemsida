@@ -11,9 +11,83 @@
     "keyword:etableringsersättning",
     "keyword:jämställdhet",
     "all-keywords",
-    "committee:SoU"
+    "committee:SoU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HAB1124",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "124",
+      "datum": "2022-07-14",
+      "titel": "Öka drivkrafter och möjligheter till arbete i försörjningsstödet och bryta långvarigt biståndsmottagande",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB1124.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B165",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "65",
+      "datum": "2019-09-26",
+      "titel": "Tilläggsdirektiv till utredningen Stärkt kvalitet och likvärdighet inom komvux för elever med svenska som andraspråk (KLIVA) (U 2018:06)",
+      "organ": "Utbildningsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B165.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B153",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "53",
+      "datum": "2020-05-07",
+      "titel": "En socialt hållbar bostadsförsörjning",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B153.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H9B164",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "64",
+      "datum": "2021-08-26",
+      "titel": "Förutsättningar för en ny kollektivavtalad arbetslöshetsförsäkring",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9B164.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB136",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "36",
+      "datum": "2022-04-28",
+      "titel": "En ändamålsenlig kommunalekonomisk utjämning",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB136.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HAB156",
+      "doktyp": "dir",
+      "rm": "2022",
+      "beteckning": "56",
+      "datum": "2022-06-22",
+      "titel": "Motverka social dumpning",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HAB156.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "H901SoU19",
       "doktyp": "bet",

@@ -29,9 +29,83 @@
     "score:tido-corpus-claude-v1-shard-16-of-20",
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB1102",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "102",
+      "datum": "2023-06-29",
+      "titel": "Utökade möjligheter att använda tvångsmedel mot barn och unga",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB1102.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB149",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "49",
+      "datum": "2024-05-23",
+      "titel": "Stärkt skydd mot utlänningar som utgör kvalificerade säkerhetshot eller som har koppling till kriminella nätverk",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB149.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB142",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "42",
+      "datum": "2026-06-04",
+      "titel": "En förbättrad psykiatrisk tvångslagstiftning",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB142.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB183",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "83",
+      "datum": "2023-06-15",
+      "titel": "Några frågor om grundläggande fri- och rättigheter",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB183.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB193",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "93",
+      "datum": "2023-06-22",
+      "titel": "Tilläggsdirektiv till Utredningen om ett ordnat initialt mottagande av asylsökande (Ju 2021:12)",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB193.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB1108",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "108",
+      "datum": "2023-07-06",
+      "titel": "En ny jakt- och viltvårdsmyndighet",
+      "organ": "Landsbygds- och infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB1108.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD03263",
       "doktyp": "prop",

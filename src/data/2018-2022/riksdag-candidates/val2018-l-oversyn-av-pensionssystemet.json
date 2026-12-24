@@ -11,9 +11,83 @@
     "keyword:översyn",
     "keyword:allmän pension",
     "all-keywords",
-    "committee:SfU"
+    "committee:SfU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "H6B1106",
+      "doktyp": "dir",
+      "rm": "2018",
+      "beteckning": "106",
+      "datum": "2018-10-04",
+      "titel": "Översyn av garantipensionens konstruktion ur ett internationellt perspektiv",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H6B1106.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B117",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "17",
+      "datum": "2019-04-25",
+      "titel": "En moderniserad arbetsrätt",
+      "organ": "Arbetsmarknadsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B117.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B126",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "26",
+      "datum": "2019-06-05",
+      "titel": "Utvidgningar av rutavdraget",
+      "organ": "Finansdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B126.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B148",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "48",
+      "datum": "2019-08-08",
+      "titel": "Ett nationellt biljettsystem för all kollektivtrafik i hela Sverige",
+      "organ": "Infrastrukturdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B148.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B175",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "75",
+      "datum": "2019-10-31",
+      "titel": "Tilläggsdirektiv till Garantipensionsutredningen (S 2018:14)",
+      "organ": "Socialdepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B175.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B18",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "8",
+      "datum": "2020-02-06",
+      "titel": "Åtgärder för att attrahera internationell kompetens och motverka utnyttjande av arbetskraftsinvandrare",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B18.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "H901FiU21",
       "doktyp": "bet",

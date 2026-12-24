@@ -25,9 +25,82 @@
     "score:tido-corpus-claude-v1-shard-15-of-20",
     "score:tido-corpus-claude-v1-shard-16-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
-    "score:tido-corpus-claude-v1-shard-20-of-20"
+    "score:tido-corpus-claude-v1-shard-20-of-20",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HDB189",
+      "doktyp": "dir",
+      "rm": "2025",
+      "beteckning": "89",
+      "datum": "2025-10-02",
+      "titel": "Ersättning vid avveckling av kärnkraftsreaktorer till följd av politiska beslut",
+      "organ": "KN-dep",
+      "url": "https://data.riksdagen.se/dokument/HDB189.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB183",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "83",
+      "datum": "2026-07-23",
+      "titel": "Framtidens elnätsavgifter och indelning på två nivåer av elnäten i Sverige",
+      "organ": "KN-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB183.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HBB161",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "61",
+      "datum": "2023-05-04",
+      "titel": "En ordnad prövning av havsbaserad vindkraft",
+      "organ": "Klimat- och näringslivsdepartementet",
+      "url": "https://data.riksdagen.se/dokument/HBB161.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB163",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "63",
+      "datum": "2026-06-25",
+      "titel": "Motståndskraft mot infiltration och otillåten påverkan i kommuner, regioner och näringsliv",
+      "organ": "Ju-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB163.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB1112",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "112",
+      "datum": "2026-09-03",
+      "titel": "Främjande av industrins klimatomställning och konkurrenskraft",
+      "organ": "KN-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB1112.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB1118",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "118",
+      "datum": "2026-09-03",
+      "titel": "Skydda barn och unga vuxna från spel om pengar",
+      "organ": "S-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB1118.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD03240",
       "doktyp": "prop",

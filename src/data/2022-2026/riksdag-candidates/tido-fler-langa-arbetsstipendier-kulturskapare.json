@@ -24,9 +24,58 @@
     "score:tido-corpus-claude-v1-shard-18-of-20",
     "score:tido-corpus-claude-v1-shard-19-of-20",
     "score:tido-corpus-claude-v1-shard-20-of-20",
-    "widen:arbetsstipendier|konstnärspolitik|Konstnärsnämnden|stöd till konstnärer"
+    "widen:arbetsstipendier|konstnärspolitik|Konstnärsnämnden|stöd till konstnärer",
+    "dir-pass"
   ],
   "candidates": [
+    {
+      "dok_id": "HBB155",
+      "doktyp": "dir",
+      "rm": "2023",
+      "beteckning": "55",
+      "datum": "2023-04-20",
+      "titel": "Tilläggsdirektiv till Kultursamverkansutredningen (Ku 2022:04)",
+      "organ": "Ku-dep",
+      "url": "https://data.riksdagen.se/dokument/HBB155.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HCB110",
+      "doktyp": "dir",
+      "rm": "2024",
+      "beteckning": "10",
+      "datum": "2024-01-25",
+      "titel": "En översyn av den nationella filmpolitiken",
+      "organ": "Ku-dep",
+      "url": "https://data.riksdagen.se/dokument/HCB110.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB132",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "32",
+      "datum": "2026-05-21",
+      "titel": "En nationell samordnare för svenska språkmodeller",
+      "organ": "Ku-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB132.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "HEB150",
+      "doktyp": "dir",
+      "rm": "2026",
+      "beteckning": "50",
+      "datum": "2026-06-11",
+      "titel": "En översyn av Visit Sweden AB och Svenska institutets uppgifter och organisering",
+      "organ": "KN-dep",
+      "url": "https://data.riksdagen.se/dokument/HEB150.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "HD01UU5",
       "doktyp": "bet",

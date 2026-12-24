@@ -11,9 +11,83 @@
     "keyword:ungdomsrabatt",
     "keyword:straffmätning",
     "all-keywords",
-    "committee:JuU"
+    "committee:JuU",
+    "dir-pass",
+    "dir-pass-screened"
   ],
   "candidates": [
+    {
+      "dok_id": "H9B156",
+      "doktyp": "dir",
+      "rm": "2021",
+      "beteckning": "56",
+      "datum": "2021-07-22",
+      "titel": "En skärpt syn på flerfaldig brottslighet",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H9B156.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H7B185",
+      "doktyp": "dir",
+      "rm": "2019",
+      "beteckning": "85",
+      "datum": "2019-11-21",
+      "titel": "En stärkt rättsprocess och en ökad lagföring",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H7B185.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B144",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "44",
+      "datum": "2020-04-30",
+      "titel": "Skärpta regler för utvisning på grund av brott",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B144.html",
+      "found_by": ["dir-pass", "dir-pass-screened"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B154",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "54",
+      "datum": "2020-05-14",
+      "titel": "Ett förstärkt straffrättsligt skydd för vissa samhällsnyttiga funktioner och några andra straffrättsliga frågor",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B154.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B162",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "62",
+      "datum": "2020-06-11",
+      "titel": "Straffrättsliga åtgärder mot brott i kriminella nätverk",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B162.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
+    {
+      "dok_id": "H8B175",
+      "doktyp": "dir",
+      "rm": "2020",
+      "beteckning": "75",
+      "datum": "2020-07-09",
+      "titel": "Tilläggsdirektiv till 2020 års sexualbrottsutredning (Ju 2020:02)",
+      "organ": "Justitiedepartementet",
+      "url": "https://data.riksdagen.se/dokument/H8B175.html",
+      "found_by": ["dir-pass"],
+      "score": 10
+    },
     {
       "dok_id": "H901JuU27",
       "doktyp": "bet",
