@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["Kriminalvården", "sluten ungdomsvård", "unga lagöverträdare", "SiS"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i april 2019, mars 2020, juni 2021 och maj 2022 om tillkännagivanden till regeringen om att en särskild enhet inom Kriminalvården ska ta över ansvaret för unga som begår grova brott. Riksdagen beslutade också i juni 2020 om ungdomsövervakning, en ny påföljd som Kriminalvården verkställer, och i april 2021 om en översyn av sluten ungdomsvård. Dokumenten visar uppmaningar till regeringen och en ny påföljd i Kriminalvårdens regi.",
+    "reasoning": "Riksdagen gav 2019–2022 regeringen i flera beslut i uppdrag att skapa en särskild enhet inom Kriminalvården för unga som begår grova brott. Riksdagen beslutade i juni 2020 om ungdomsövervakning, en ny påföljd som Kriminalvården verkställer. Lagen om detta trädde i kraft 1 januari 2021 och täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i april 2019, mars 2020, juni 2021 och maj 2022 om tillkännagivanden till regeringen om att en särskild enhet inom Kriminalvården ska ta över ansvaret för unga som begår grova brott. Riksdagen beslutade också i juni 2020 om ungdomsövervakning, en ny påföljd som Kriminalvården verkställer, och i april 2021 om en översyn av sluten ungdomsvård. Dokumenten visar uppmaningar till regeringen och en ny påföljd i Kriminalvårdens regi.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -69,6 +75,16 @@
       "url": "https://data.riksdagen.se/dokument/H701JuU34.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-616",
+      "designation": "SFS 2020:616",
+      "title": "Lag (2020:616) om verkställighet av ungdomsövervakning",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020616.html",
+      "relevance": "partial",
+      "note": "Ingen särskild enhet inom Kriminalvården inrättas, och ansvaret tas inte över från socialtjänsten för alla 15–17-åringar som begår grova brott. Det gäller bara en ny mellanpåföljd, och ungdomsvård och ungdomstjänst ligger kvar som tidigare."
     },
     {
       "kind": "bet",

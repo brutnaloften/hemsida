@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i november 2018 att föräldrapenning och föräldraledighet ska gälla även för en förälders sambo, utan krav på äktenskap eller gemensamma barn. Det rör en del av löftet. En statlig utredning från juli 2022 gick igenom reglerna om föräldraskap och lade förslag om bredare adoptionsmöjligheter och om familjer med fler än två vuxna med föräldraansvar.",
+    "reasoning": "Riksdagen beslutade i november 2018 att föräldrapenning och föräldraledighet ska gälla även för en förälders sambo, vilket betänkandet beskriver som en modernisering. Regeringen lade i april 2021 fram ett förslag om modernare regler för bekräftelse av föräldraskap, och riksdagen beslutade om det i juni 2021. Ändringar i föräldrabalken trädde i kraft 1 januari 2022. En utredning om föräldraskap lämnade i juli 2022 förslag som täcker hela löftet.",
     "date": "2026-12-23",
     "history": [
       {
@@ -47,6 +47,36 @@
       "url": "https://data.riksdagen.se/dokument/H601SfU11.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803176",
+      "designation": "Prop. 2020/21:176",
+      "title": "Modernare regler för bekräftelse av föräldraskap, faderskapsundersökningar och för att åstadkomma könsneutral föräldraskapspresumtion",
+      "date": "2021-04-13",
+      "url": "https://data.riksdagen.se/dokument/H803176.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801CU16",
+      "designation": "Bet. 2020/21:CU16",
+      "title": "Modernare regler för bekräftelse av föräldraskap, faderskapsundersökningar och för att åstadkomma könsneutral föräldraskapspresumtion",
+      "date": "2021-06-16",
+      "url": "https://data.riksdagen.se/dokument/H801CU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-783",
+      "designation": "SFS 2021:783",
+      "title": "Lag (2021:783) om ändring i föräldrabalken",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021783.html",
+      "relevance": "partial",
+      "note": "Lagen är en del av en bredare modernisering och tar inte upp andra frågor för stjärnfamiljer, till exempel vårdnad, umgänge eller rättsligt stöd för styvföräldrar och andra familjekonstellationer."
     },
     {
       "kind": "sou",

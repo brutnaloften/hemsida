@@ -17,21 +17,78 @@
   "committee": "SoU",
   "keywords": ["yrkeslegitimation", "undersköterska", "legitimation", "vårdyrke"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i april 2021 fram ett förslag om att reglera undersköterskeyrket, och riksdagen beslutade om det i juni 2021. Ändringar i tre lagar om patientsäkerhet, socialtjänst och stöd till funktionshindrade trädde i kraft 1 juli 2023. De täcker bara en del av löftet om yrkeslegitimation.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H803175",
+      "designation": "Prop. 2020/21:175",
+      "title": "Stärkt kompetens i vård och omsorg - reglering av undersköterskeyrket",
+      "date": "2021-04-13",
+      "url": "https://data.riksdagen.se/dokument/H803175.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SoU30",
+      "designation": "Bet. 2020/21:SoU30",
+      "title": "Stärkt kompetens i vård och omsorg – reglering av undersköterskeyrket",
+      "date": "2021-06-08",
+      "url": "https://data.riksdagen.se/dokument/H801SoU30.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "H901SoU24",
       "designation": "Bet. 2021/22:SoU24",
       "title": "En fast omsorgskontakt i hemtjänsten",
-      "date": "2022-04-25",
+      "date": "2022-05-04",
       "url": "https://data.riksdagen.se/dokument/H901SoU24.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-737",
+      "designation": "SFS 2021:737",
+      "title": "Lag (2021:737) om ändring i lagen (1993:387) om stöd och service till vissa funktionshindrade",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021737.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara LSS-verksamhet; skyddet i hälso- och sjukvården och socialtjänstlagen och själva bevisutfärdandet finns i andra lagar, och det är en skyddad titel snarare än full yrkeslegitimation."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-738",
+      "designation": "SFS 2021:738",
+      "title": "Lag (2021:738) om ändring i socialtjänstlagen (2001:453)",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021738.html",
+      "relevance": "partial",
+      "note": "Själva systemet med bevis om rätt att använda yrkestiteln och hälso- och sjukvårdens verksamhet finns i patientsäkerhetslagen. Skyddet för LSS-verksamhet ligger i en annan lag. Det är en skyddad yrkestitel och inte en legitimation med tillsyn i full mening."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-739",
+      "designation": "SFS 2021:739",
+      "title": "Lag (2021:739) om ändring i patientsäkerhetslagen (2010:659)",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021739.html",
+      "relevance": "partial",
+      "note": "Lagen inför en skyddad yrkestitel och inte en legitimation. Titeln är inte personlig och kan inte återkallas, till skillnad från en legitimation."
     }
   ]
 }

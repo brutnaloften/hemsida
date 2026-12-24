@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["anhöriginvandring", "försörjningskrav", "släktskap", "DNA-test"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2021 fram ett förslag som skärper försörjningskravet vid anhöriginvandring, så att den som bor i Sverige också ska kunna försörja anhöriga. Riksdagen fattade beslut om förslaget i juni 2021. I mars 2022 riktade riksdagen ett tillkännagivande till regeringen om att DNA-analys ska vara huvudregel vid anhöriginvandring, vilket gäller släktskapskontrollerna.",
+    "reasoning": "Regeringen föreslog i april 2021 ett skärpt försörjningskrav vid anhöriginvandring, och riksdagen beslutade om det i juni 2021. Ändringen i utlänningslagen trädde i kraft 20 juli 2021 och rör försörjningskravet, alltså en del av löftet. I mars 2022 uppmanade riksdagen regeringen att göra DNA-analys till huvudregel vid anhöriginvandring, vilket rör skärpta släktskapskontroller.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2021 fram ett förslag som skärper försörjningskravet vid anhöriginvandring, så att den som bor i Sverige också ska kunna försörja anhöriga. Riksdagen fattade beslut om förslaget i juni 2021. I mars 2022 riktade riksdagen ett tillkännagivande till regeringen om att DNA-analys ska vara huvudregel vid anhöriginvandring, vilket gäller släktskapskontrollerna.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-765",
+      "designation": "SFS 2021:765",
+      "title": "Lag (2021:765) om ändring i utlänningslagen (2005:716)",
+      "date": "2021-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/2021765.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga synliga åtgärder för skärpta kontroller av släktskap, och försörjningskravets exakta utformning och undantag framgår inte av den text som visas."
     },
     {
       "kind": "bet",

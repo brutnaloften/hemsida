@@ -17,14 +17,20 @@
   "committee": "UbU",
   "keywords": ["sfi", "svenska för invandrare", "närvaro", "etableringsprogrammet"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i november 2021 fram ett förslag om en sammanhållen utbildning för nyanlända med utbildningsplikt, med sfi och minst 23 timmar i veckan. Riksdagen fattade beslut om förslaget i januari 2022. Dokumenten gäller kravet på att delta i utbildningen, alltså en del av löftet om ökade krav i integrationsinsatserna.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i november 2021 fram ett förslag om en sammanhållen utbildning för nyanlända med utbildningsplikt, med sfi och minst 23 timmars studier i veckan. Riksdagen beslutade om det i februari 2022, och ändringen i skollagen trädde i kraft den 1 augusti 2022. Lagen täcker en del av löftet: kravet på att delta i utbildningen.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i november 2021 fram ett förslag om en sammanhållen utbildning för nyanlända med utbildningsplikt, med sfi och minst 23 timmar i veckan. Riksdagen fattade beslut om förslaget i januari 2022. Dokumenten gäller kravet på att delta i utbildningen, alltså en del av löftet om ökade krav i integrationsinsatserna.",
         "date": "2026-12-23"
       }
     ]
@@ -53,10 +59,20 @@
       "dok_id": "H901UbU9",
       "designation": "Bet. 2021/22:UbU9",
       "title": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
-      "date": "2022-01-26",
+      "date": "2022-02-02",
       "url": "https://data.riksdagen.se/dokument/H901UbU9.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-109",
+      "designation": "SFS 2022:109",
+      "title": "Lag (2022:109) om ändring i skollagen (2010:800)",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022109.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga generella skärpta krav på närvaro och resultat i sfi för alla sfi-elever, och inga resultatkrav framgår av texten."
     }
   ]
 }

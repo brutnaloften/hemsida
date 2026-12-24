@@ -17,15 +17,21 @@
   "committee": "SkU",
   "keywords": ["personaloptioner", "kvalificerade personaloptioner", "startup", "beskattning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2021 fram en proposition om utvidgade skatteregler för personaloptioner. Förslaget innebär att reglerna ska gälla företag med färre än 150 anställda och en omsättning under 280 miljoner kronor, att styrelseledamöter omfattas, att hanteringen förenklas och att reglerna kan användas inom koncerner. Dokumenten visar förslag, inget beslut.",
+    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om att utvidga reglerna om lättnad i beskattningen av personaloptioner, så att fler företag och styrelseledamöter omfattas och hanteringen blir enklare. Lagen som genomför löftet trädde i kraft den 1 januari 2022. Den ändrar inkomstskattelagen och täcker hela löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2021 fram en proposition om utvidgade skatteregler för personaloptioner. Förslaget innebär att reglerna ska gälla företag med färre än 150 anställda och en omsättning under 280 miljoner kronor, att styrelseledamöter omfattas, att hanteringen förenklas och att reglerna kan användas inom koncerner. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -37,6 +43,16 @@
       "title": "Utvidgade regler om lättnad i beskattningen av personaloptioner i vissa fall",
       "date": "2021-10-19",
       "url": "https://data.riksdagen.se/dokument/H90325.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1161",
+      "designation": "SFS 2021:1161",
+      "title": "Lag (2021:1161) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211161.html",
       "relevance": "full",
       "note": null
     }

@@ -17,15 +17,21 @@
   "committee": "SkU",
   "keywords": ["3:12-reglerna", "fåmansföretag", "generationsskifte", "ägarskifte"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2019 fram ett förslag om nya skatteregler som ska göra det lättare att överlåta fåmansföretag mellan närstående, och riksdagen biföll det i maj 2019. Det gäller ägarskiftesdelen av löftet. Ett förslag i oktober 2021 motverkar löftet genom att skärpa fåmansföretagsdefinitionen för att stoppa kringgåenden via stiftelser.",
+    "reasoning": "Regeringen lade i mars 2019 fram ett förslag om att underlätta ägarskiften mellan närstående i fåmansföretag, och riksdagen biföll det i maj 2019. Ändringen i inkomstskattelagen trädde i kraft 1 juli 2019 och täcker en del av löftet, nämligen ägarskiftena och generationsväxlingarna. En proposition i oktober 2021 motverkar löftet genom att utvidga fåmansföretagsdefinitionen och utomståenderegeln för att stoppa kringgående via stiftelser.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2019 fram ett förslag om nya skatteregler som ska göra det lättare att överlåta fåmansföretag mellan närstående, och riksdagen biföll det i maj 2019. Det gäller ägarskiftesdelen av löftet. Ett förslag i oktober 2021 motverkar löftet genom att skärpa fåmansföretagsdefinitionen för att stoppa kringgåenden via stiftelser.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -45,10 +51,20 @@
       "dok_id": "H601SkU17",
       "designation": "Bet. 2018/19:SkU17",
       "title": "Nya skatteregler för ägarskiften mellan närstående i fåmansföretag",
-      "date": "2019-04-26",
+      "date": "2019-05-08",
       "url": "https://data.riksdagen.se/dokument/H601SkU17.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-307",
+      "designation": "SFS 2019:307",
+      "title": "Lag (2019:307) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019307.html",
+      "relevance": "partial",
+      "note": "Lagen förenklar inte 3:12-reglerna i stort och ger inga bredare lättnader för generationsväxlingar. Den är en avgränsad åtgärd för vissa ägarskiften, med villkor, och skärper dessutom reglerna om indirekt ägande."
     },
     {
       "kind": "prop",

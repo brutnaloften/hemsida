@@ -22,15 +22,21 @@
     "skyddsbehov"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2021 fram ett förslag om ändrade regler i utlänningslagen, där uppehållstillstånd görs tidsbegränsade och knyts till särskilda grunder. Riksdagen beslutade i juni 2021 om reglerna: tidsbegränsade tillstånd som huvudregel och permanenta tillstånd som kräver särskilda villkor. Dokumenten gäller bara en del av löftet, kopplingen mellan tillstånd och grund.",
+    "reasoning": "Regeringen lade i april 2021 fram ett förslag om ändrade regler i utlänningslagen. Riksdagen beslutade i juni 2021 att tidsbegränsade uppehållstillstånd ska vara huvudregel och att permanenta tillstånd ska kopplas till särskilda krav. Ändringarna trädde i kraft den 20 juli 2021 och täcker en del av löftet om att knyta tillstånd till tydliga grunder.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2021 fram ett förslag om ändrade regler i utlänningslagen, där uppehållstillstånd görs tidsbegränsade och knyts till särskilda grunder. Riksdagen beslutade i juni 2021 om reglerna: tidsbegränsade tillstånd som huvudregel och permanenta tillstånd som kräver särskilda villkor. Dokumenten gäller bara en del av löftet, kopplingen mellan tillstånd och grund.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -54,6 +60,16 @@
       "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-765",
+      "designation": "SFS 2021:765",
+      "title": "Lag (2021:765) om ändring i utlänningslagen (2005:716)",
+      "date": "2021-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/2021765.html",
+      "relevance": "partial",
+      "note": "Lagen inför ingen regel om att uppehållstillstånd ska återkallas när grunden upphör. Den gör tidsbegränsade tillstånd till huvudregel, så att grunden prövas på nytt först när tillståndet ska förlängas."
     }
   ]
 }

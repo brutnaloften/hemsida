@@ -17,14 +17,20 @@
   "committee": "MJU",
   "keywords": ["återvinning", "producentansvar", "avfall"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i december 2019 en utredare i uppdrag att föreslå ett producentansvar för textil, och utredningen lade i december 2020 fram förslag med bindande mål för återvinning av textilavfall. Riksdagen beslutade i juni 2020, september 2021 och juni 2022 om ändringar i miljöbalken som genomför EU:s avfalls- och engångsplastdirektiv, bland annat producentansvar för förpackningar. Dokumenten gäller delar av löftet: textil och producentansvar.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i juni 2020 att genomföra EU:s ändrade avfallsdirektiv i miljöbalken, och ändringar trädde i kraft 1 augusti 2020. Nya ändringar i miljöbalken följde 1 november 2021 och 1 januari 2023, bland annat om producentansvar. De täcker en del av löftet, eftersom de främst genomför EU-regler.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i december 2019 en utredare i uppdrag att föreslå ett producentansvar för textil, och utredningen lade i december 2020 fram förslag med bindande mål för återvinning av textilavfall. Riksdagen beslutade i juni 2020, september 2021 och juni 2022 om ändringar i miljöbalken som genomför EU:s avfalls- och engångsplastdirektiv, bland annat producentansvar för förpackningar. Dokumenten gäller delar av löftet: textil och producentansvar.",
         "date": "2026-12-23"
       }
     ]
@@ -53,6 +59,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H703156",
+      "designation": "Prop. 2019/20:156",
+      "title": "Genomförande av EU-direktiv på avfallsområdet",
+      "date": "2020-04-21",
+      "url": "https://data.riksdagen.se/dokument/H703156.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H701MJU20",
       "designation": "Bet. 2019/20:MJU20",
@@ -61,6 +77,26 @@
       "url": "https://data.riksdagen.se/dokument/H701MJU20.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-601",
+      "designation": "SFS 2020:601",
+      "title": "Lag (2020:601) om ändring i miljöbalken",
+      "date": "2020-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020601.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga konkreta kvantitativa krav på ökad återvinning, till exempel nya återvinningsmål eller högre materialåtervinningsnivåer. Sådana krav kan bara komma via föreskrifter eller andra författningar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-603",
+      "designation": "SFS 2020:603",
+      "title": "Lag (2020:603) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2020-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020603.html",
+      "relevance": "partial",
+      "note": "Generella krav på ökad återvinning i övrigt, till exempel återvinningsmål, krav på hushållsavfall eller förpackningar, genomförs inte av den här lagen."
     },
     {
       "kind": "sou",
@@ -93,6 +129,16 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-881",
+      "designation": "SFS 2021:881",
+      "title": "Lag (2021:881) om ändring i miljöbalken",
+      "date": "2021-11-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021881.html",
+      "relevance": "partial",
+      "note": "Lagen ställer inte själv några konkreta krav på ökad återvinning, till exempel återvinningsnivåer eller mål. Sådana krav ska komma i föreskrifter på lägre nivå."
+    },
+    {
       "kind": "prop",
       "dok_id": "H903219",
       "designation": "Prop. 2021/22:219",
@@ -111,6 +157,16 @@
       "url": "https://data.riksdagen.se/dokument/H901MJU26.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1100",
+      "designation": "SFS 2022:1100",
+      "title": "Lag (2022:1100) om ändring i miljöbalken",
+      "date": "2023-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221100.html",
+      "relevance": "partial",
+      "note": "Inga uttryckliga krav på ökad återvinning, till exempel högre återvinningsmål eller återvinningsnivåer, framgår av lagen."
     }
   ]
 }

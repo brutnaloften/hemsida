@@ -17,14 +17,20 @@
   "committee": "AU",
   "keywords": ["samhällsorientering", "sfi", "obligatorisk", "nyanlända", "etablering"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i november 2021 fram ett förslag om utbildningsplikt för nyanlända i etableringsprogrammet, med svenska för invandrare och samhällsorientering. Riksdagen beslutade i januari 2022 att kommuner ska erbjuda en sammanhållen utbildning inom kommunal vuxenutbildning för vissa nyanlända. Det gäller en avgränsad grupp, de med kort utbildning som inte kan matchas till arbete.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog i november 2021 en utbildningsplikt med svenska och samhällsorientering för vissa nyanlända i etableringsprogrammet. Riksdagen biföll förslaget i februari 2022. Kommunerna ska då erbjuda en sammanhållen vuxenutbildning som kombinerar svenska med andra ämnen. En ändring i skollagen trädde i kraft den 1 augusti 2022 och täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i november 2021 fram ett förslag om utbildningsplikt för nyanlända i etableringsprogrammet, med svenska för invandrare och samhällsorientering. Riksdagen beslutade i januari 2022 att kommuner ska erbjuda en sammanhållen utbildning inom kommunal vuxenutbildning för vissa nyanlända. Det gäller en avgränsad grupp, de med kort utbildning som inte kan matchas till arbete.",
         "date": "2026-12-23"
       }
     ]
@@ -56,10 +62,20 @@
       "dok_id": "H901UbU9",
       "designation": "Bet. 2021/22:UbU9",
       "title": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
-      "date": "2022-01-26",
+      "date": "2022-02-02",
       "url": "https://data.riksdagen.se/dokument/H901UbU9.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-109",
+      "designation": "SFS 2022:109",
+      "title": "Lag (2022:109) om ändring i skollagen (2010:800)",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022109.html",
+      "relevance": "partial",
+      "note": "Obligatoriet gäller bara en delmängd av nyanlända (de med kort utbildning som inte bedöms kunna matchas mot arbete), och lagen visar inte att utbildningen i svenska och samhällskunskap är obligatorisk för alla nyanlända eller att den startar tidigt."
     }
   ]
 }

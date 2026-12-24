@@ -17,10 +17,17 @@
   "committee": "AU",
   "keywords": ["a-kassa", "arbetslöshetsförsäkring", "taket i a-kassan", "avgiftsfri"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i juni 2020 om en extra ändringsbudget med tillfälligt höjd högsta ersättning i arbetslöshetsförsäkringen. Regeringen föreslog i mars 2022 en skattereduktion för avgiften till arbetslöshetskassan. Riksdagen beslutade om den i maj 2022, och ändringen i inkomstskattelagen trädde i kraft den 1 juli 2022. Dessa åtgärder täcker en del av löftet om en stärkt och avgiftsfri försäkring.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -32,6 +39,36 @@
       "url": "https://data.riksdagen.se/dokument/H701FiU60.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903126",
+      "designation": "Prop. 2021/22:126",
+      "title": "Skattereduktion för avgift till arbetslöshetskassa",
+      "date": "2022-03-08",
+      "url": "https://data.riksdagen.se/dokument/H903126.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SkU24",
+      "designation": "Bet. 2021/22:SkU24",
+      "title": "Skattereduktion för avgift till arbetslöshetskassa",
+      "date": "2022-05-06",
+      "url": "https://data.riksdagen.se/dokument/H901SkU24.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-445",
+      "designation": "SFS 2022:445",
+      "title": "Lag (2022:445) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022445.html",
+      "relevance": "partial",
+      "note": "Lagen gör inte arbetslöshetsförsäkringen avgiftsfri och höjer inte ersättningen till 1 200 kronor per dag."
     }
   ]
 }

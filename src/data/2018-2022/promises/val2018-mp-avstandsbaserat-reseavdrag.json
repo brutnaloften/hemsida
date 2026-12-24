@@ -56,7 +56,22 @@
       "date": "2022-06-02",
       "url": "https://data.riksdagen.se/dokument/H901SkU29.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Skattelättnad för arbetsresor - ett enklare och färdmedelsneutralt regelverk",
+        "votering_id": "4f9f764f-43c1-41c3-96da-b31d36ebb940"
+      }
     }
   ]
 }

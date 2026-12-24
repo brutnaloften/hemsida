@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["kamerabevakning", "kamerabevakningslagen", "trygghet"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i juni 2019 fram ett förslag om att ta bort tillståndskravet för polisens, Tullverkets, Kustbevakningens och Säkerhetspolisens kamerabevakning. Riksdagen beslutade om ändringen i november 2019. I mars 2022 uppmanade riksdagen regeringen att ge kommuner och regioner samma möjlighet som polisen att sätta upp kameror på allmän plats. Dokumenten gäller kamerabevakningen.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i november 2019 att ta bort tillståndskravet för polisens och andra brottsbekämpande myndigheters kamerabevakning. Ändringen i kamerabevakningslagen trädde i kraft 1 januari 2020 och täcker en del av löftet: ökad kamerabevakning. Riksdagen riktade i mars 2022 också ett tillkännagivande till regeringen om kommuners och regioners kameror.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i juni 2019 fram ett förslag om att ta bort tillståndskravet för polisens, Tullverkets, Kustbevakningens och Säkerhetspolisens kamerabevakning. Riksdagen beslutade om ändringen i november 2019. I mars 2022 uppmanade riksdagen regeringen att ge kommuner och regioner samma möjlighet som polisen att sätta upp kameror på allmän plats. Dokumenten gäller kamerabevakningen.",
         "date": "2026-12-23"
       }
     ]
@@ -57,6 +63,16 @@
       "url": "https://data.riksdagen.se/dokument/H701JuU5.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1163",
+      "designation": "SFS 2019:1163",
+      "title": "Lag (2019:1163) om ändring i kamerabevakningslagen (2018:1200)",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191163.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara vissa brottsbekämpande myndigheter och innehåller inget om bättre samverkan eller om ökad kamerabevakning specifikt i centrum och affärsområden, och inte heller om kommuner eller näringsidkare."
     },
     {
       "kind": "bet",

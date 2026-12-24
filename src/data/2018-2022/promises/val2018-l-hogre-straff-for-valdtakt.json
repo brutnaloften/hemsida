@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["våldtäkt", "sexualbrott", "straffskärpning", "brottsbalken"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen uppmanade regeringen vid flera tillfällen, bland annat i april 2019, april 2020 och april 2022, att föreslå att minimistraffet för våldtäkt höjs från två till tre år. Regeringen lade i april 2022 fram ett förslag om det, och riksdagen biföll förslaget i juni 2022.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen uppmanade regeringen i april 2019, maj 2020 och april 2022 att föreslå ett höjt minimistraff för våldtäkt. Regeringen lade i april 2022 fram ett förslag om att höja minimistraffet från två till tre år, och riksdagen biföll det i juni 2022. Lagen som genomför löftet trädde i kraft den 1 augusti 2022.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen uppmanade regeringen vid flera tillfällen, bland annat i april 2019, april 2020 och april 2022, att föreslå att minimistraffet för våldtäkt höjs från två till tre år. Regeringen lade i april 2022 fram ett förslag om det, och riksdagen biföll förslaget i juni 2022.",
         "date": "2026-12-23"
       }
     ]
@@ -53,7 +59,7 @@
       "dok_id": "H701JuU26",
       "designation": "Bet. 2019/20:JuU26",
       "title": "Straffrättsliga frågor",
-      "date": "2020-04-29",
+      "date": "2020-05-13",
       "url": "https://data.riksdagen.se/dokument/H701JuU26.html",
       "relevance": "full",
       "note": null
@@ -85,6 +91,16 @@
       "title": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
       "date": "2022-06-10",
       "url": "https://data.riksdagen.se/dokument/H901JuU41.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1043",
+      "designation": "SFS 2022:1043",
+      "title": "Lag (2022:1043) om ändring i brottsbalken",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221043.html",
       "relevance": "full",
       "note": null
     }

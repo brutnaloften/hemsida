@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["förnybar energi", "energiskatt", "solel", "energiforskning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2019 om anslag till bland annat förnybar energi, solcellsstöd och energiforskning. I maj 2021 beslutade riksdagen om utökad befrielse från energiskatt för egenproducerad el, och ändringen i lagen om skatt på energi trädde i kraft 1 juli 2021. Dokumenten täcker bara en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -40,6 +47,56 @@
       "url": "https://data.riksdagen.se/dokument/H701NU3.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte ökad energiforskning och inte någon generell skattesänkning på miljövänlig energi. Den täcker bara skattereduktion för installation av grön teknik för fysiska personer."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803113",
+      "designation": "Prop. 2020/21:113",
+      "title": "Utökad befrielse från energiskatt för egenproducerad el",
+      "date": "2021-03-16",
+      "url": "https://data.riksdagen.se/dokument/H803113.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU25",
+      "designation": "Bet. 2020/21:SkU25",
+      "title": "Utökad befrielse från energiskatt för egenproducerad el",
+      "date": "2021-05-18",
+      "url": "https://data.riksdagen.se/dokument/H801SkU25.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-411",
+      "designation": "SFS 2021:411",
+      "title": "Lag (2021:411) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021411.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inget om ökad energiforskning och täcker bara egenproducerad el, inte lägre skatt på miljövänlig energi i stort."
     }
   ]
 }

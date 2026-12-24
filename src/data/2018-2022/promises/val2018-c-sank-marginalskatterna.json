@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["marginalskatt", "statlig inkomstskatt", "brytpunkt", "värnskatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2018 fram budgetpropositionen för 2019. En ändring i inkomstskattelagen trädde i kraft den 1 januari 2019. Både propositionen och lagändringen täcker bara en del av löftet om att sänka marginalskatterna.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["januari-omfattande-skattereform", "januari-avskaffa-varnskatten"],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H6031",
+      "designation": "Prop. 2018/19:1",
+      "title": "Budgetpropositionen för 2019",
+      "date": "2018-11-15",
+      "url": "https://data.riksdagen.se/dokument/H6031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2018-2086",
+      "designation": "SFS 2018:2086",
+      "title": "Lag (2018:2086) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2019-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20182086.html",
+      "relevance": "partial",
+      "note": "Skattesatserna sänks inte och värnskatten finns kvar. Lagen höjer bara skiktgränsen för statlig inkomstskatt, så lägre marginalskatt gäller bara inkomster mellan den gamla och den nya gränsen."
     }
   ]
 }

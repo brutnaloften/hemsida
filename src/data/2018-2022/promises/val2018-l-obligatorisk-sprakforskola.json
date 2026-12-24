@@ -17,14 +17,20 @@
   "committee": "UbU",
   "keywords": ["språkförskola", "förskola", "nyanlända barn", "svenska språket"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En utredning föreslog i november 2020 att kommuner ska erbjuda nyanlända barn förskoleplats. Regeringen lade fram ett förslag i mars 2022, och riksdagen beslutade i juni 2022 att kommunerna ska erbjuda reserverade förskoleplatser och nå ut till vårdnadshavare. Det täcker en del av löftet: kommunens erbjudande är obligatoriskt, men barnens deltagande är det inte.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog i mars 2022 att kommunerna ska erbjuda nyanlända barn reserverade förskoleplatser, och riksdagen biföll det i juni 2022. Ändringen i skollagen trädde i kraft den 1 juli 2022. Den innebär en skyldighet för kommunen att erbjuda plats och nå ut till vårdnadshavare, men ingen skyldighet för barnet att gå, så löftet täcks delvis.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En utredning föreslog i november 2020 att kommuner ska erbjuda nyanlända barn förskoleplats. Regeringen lade fram ett förslag i mars 2022, och riksdagen beslutade i juni 2022 att kommunerna ska erbjuda reserverade förskoleplatser och nå ut till vårdnadshavare. Det täcker en del av löftet: kommunens erbjudande är obligatoriskt, men barnens deltagande är det inte.",
         "date": "2026-12-23"
       }
     ]
@@ -67,6 +73,16 @@
       "url": "https://data.riksdagen.se/dokument/H901UbU24.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-833",
+      "designation": "SFS 2022:833",
+      "title": "Lag (2022:833) om ändring i skollagen (2010:800)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022833.html",
+      "relevance": "partial",
+      "note": "Förskolan blir inte obligatorisk för barnen. Det är ett erbjudande som vårdnadshavarna kan avstå från, och ingen skyldighet att delta införs."
     }
   ]
 }

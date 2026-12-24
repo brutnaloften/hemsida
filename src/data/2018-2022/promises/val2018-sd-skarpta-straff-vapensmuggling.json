@@ -22,15 +22,21 @@
     "minimistraff"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i september 2020 fram ett förslag om särskilda, strängare brott för smuggling av vapen och explosiva varor, och om att höja maxstraffet för de allvarligaste vapenbrotten från sex till sju år. Riksdagen biföll propositionen i november 2020. Dokumenten gäller vapensmuggling och straffskärpningar, en del av löftet.",
+    "reasoning": "Regeringen lade i september 2020 fram ett förslag om egna, strängare smugglingsbrott för vapen och explosiva varor. Förslaget innebar också att maxstraffet för de allvarligaste vapenbrotten höjdes från sex till sju år. Riksdagen fattade beslut i ärendet i november 2020, och ändringen i lagen om straff för smuggling trädde i kraft den 1 december 2020. Lagen täcker en del av löftet, den som gäller vapensmuggling.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i september 2020 fram ett förslag om särskilda, strängare brott för smuggling av vapen och explosiva varor, och om att höja maxstraffet för de allvarligaste vapenbrotten från sex till sju år. Riksdagen biföll propositionen i november 2020. Dokumenten gäller vapensmuggling och straffskärpningar, en del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -50,10 +56,20 @@
       "dok_id": "H801JuU5",
       "designation": "Bet. 2020/21:JuU5",
       "title": "En strängare syn på hantering av vapen och explosiva varor",
-      "date": "2020-10-27",
+      "date": "2020-11-04",
       "url": "https://data.riksdagen.se/dokument/H801JuU5.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-901",
+      "designation": "SFS 2020:901",
+      "title": "Lag (2020:901) om ändring i lagen (2000:1225) om straff för smuggling",
+      "date": "2020-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020901.html",
+      "relevance": "partial",
+      "note": "Lagen höjer minimistraffet för grov smuggling av vapen och explosiva varor, men höjer inte minimistraffen för gränsöverskridande brottslighet i övrigt."
     }
   ]
 }

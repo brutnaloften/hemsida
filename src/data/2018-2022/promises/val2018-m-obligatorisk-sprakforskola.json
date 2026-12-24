@@ -17,15 +17,21 @@
   "committee": "UbU",
   "keywords": ["språkförskola", "förskola", "nyanlända barn", "svenska språket"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "I december 2018 antog riksdagen M- och KD-reservationen till budgeten, med ett tillkännagivande om en utredning av obligatorisk språkförskola för nyanlända barn från tre år och 100 miljoner kronor för 2019. En utredning föreslog i november 2020 att barn ska erbjudas förskola från tre års ålder. Regeringen föreslog i mars 2022, och riksdagen beslutade i juni 2022, att kommunerna ska kontakta vårdnadshavare, erbjuda förskola till barn som bott kort tid i Sverige och reservera en förskoleplats för barn som ska fylla tre år.",
+    "reasoning": "Riksdagen beslutade i juni 2022 att kommuner ska erbjuda barn som nyligen kommit till Sverige en reserverad förskoleplats. Ändringen i skollagen trädde i kraft 1 juli 2022. Det är ett erbjudande och ingen skyldighet att gå, så lagen täcker bara en del av löftet om obligatorisk språkförskola.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "I december 2018 antog riksdagen M- och KD-reservationen till budgeten, med ett tillkännagivande om en utredning av obligatorisk språkförskola för nyanlända barn från tre år och 100 miljoner kronor för 2019. En utredning föreslog i november 2020 att barn ska erbjudas förskola från tre års ålder. Regeringen föreslog i mars 2022, och riksdagen beslutade i juni 2022, att kommunerna ska kontakta vårdnadshavare, erbjuda förskola till barn som bott kort tid i Sverige och reservera en förskoleplats för barn som ska fylla tre år.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -69,6 +75,16 @@
       "url": "https://data.riksdagen.se/dokument/H901UbU24.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-833",
+      "designation": "SFS 2022:833",
+      "title": "Lag (2022:833) om ändring i skollagen (2010:800)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022833.html",
+      "relevance": "partial",
+      "note": "Förskolan blir inte obligatorisk för barn till nyanlända: det är ett erbjudande som vårdnadshavarna kan avstå från, och det finns ingen skyldighet för barnet att gå."
     }
   ]
 }

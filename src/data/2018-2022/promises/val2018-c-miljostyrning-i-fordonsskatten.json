@@ -17,14 +17,20 @@
   "committee": "SkU",
   "keywords": ["fordonsskatt", "koldioxidutsläpp", "miljöstyrning", "vägtrafikskatt"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2020 fram ett förslag om högre malus, alltså högre fordonsskatt, för nya bensin- och dieselbilar i bonus–malus-systemet. Riksdagen biföll förslaget i februari 2021, med en ändring i vägtrafikskattelagen som höjer koldioxidbeloppet i malus för nya lätta bensin- och dieselfordon. Det stärker miljöstyrningen i fordonsskatten för nya fordon.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i december 2020 fram ett förslag om högre malus, alltså högre fordonsskatt, för nya bensin- och dieselbilar. Riksdagen biföll förslaget i mars 2021. Lagen som genomför löftet trädde i kraft den 1 april 2021 och höjer koldioxidbeloppet i malus för nya lätta bensin- och dieselfordon, vilket ökar miljöstyrningen i fordonsskatten.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i december 2020 fram ett förslag om högre malus, alltså högre fordonsskatt, för nya bensin- och dieselbilar i bonus–malus-systemet. Riksdagen biföll förslaget i februari 2021, med en ändring i vägtrafikskattelagen som höjer koldioxidbeloppet i malus för nya lätta bensin- och dieselfordon. Det stärker miljöstyrningen i fordonsskatten för nya fordon.",
         "date": "2026-12-23"
       }
     ]
@@ -53,8 +59,33 @@
       "dok_id": "H801SkU16",
       "designation": "Bet. 2020/21:SkU16",
       "title": "Förstärkt och förenklad miljöstyrning i bonus–malus-systemet",
-      "date": "2021-02-11",
+      "date": "2021-03-03",
       "url": "https://data.riksdagen.se/dokument/H801SkU16.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "no",
+        "L": "yes",
+        "KD": "abstain",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Förstärkt och förenklad miljöstyrning i bonus-malus-systemet",
+        "votering_id": "9ec8b366-27e1-40b2-ade8-5d0874a610d4"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-164",
+      "designation": "SFS 2021:164",
+      "title": "Lag (2021:164) om ändring i vägtrafikskattelagen (2006:227)",
+      "date": "2021-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021164.html",
       "relevance": "full",
       "note": null
     }

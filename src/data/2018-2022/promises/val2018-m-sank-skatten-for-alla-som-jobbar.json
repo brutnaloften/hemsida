@@ -17,19 +17,45 @@
   "committee": "SkU",
   "keywords": ["inkomstskatt", "jobbskatteavdrag", "skattesänkning", "arbetsinkomst"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2020 fram ett förslag om en skattereduktion på 1 500 kronor för 2021 för personer med förvärvsinkomst. Riksdagen beslutade i december 2020 om en skattereduktion för förvärvsinkomster. I oktober 2021 beslutade riksdagen om en tillfällig skattereduktion för arbetsinkomster 2021–2022, som är störst i förhållande till inkomsten för låginkomsttagare. Dessa gäller delar av löftet.",
+    "reasoning": "Jobbskatteavdraget förstärktes från januari 2019 med upp till omkring 2 520 kronor om året. Regeringen föreslog i oktober 2020 en skattereduktion för förvärvsinkomster på 1 500 kronor om året, och riksdagen beslutade om den i december 2020. I oktober 2021 beslutade riksdagen om en tillfällig skattereduktion för arbetsinkomster mellan 60 000 och 500 000 kronor, som regeringen hade föreslagit i maj 2021. Sänkningarna är långt från de utlovade 500 kronorna i månaden och täcker bara en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2020 fram ett förslag om en skattereduktion på 1 500 kronor för 2021 för personer med förvärvsinkomst. Riksdagen beslutade i december 2020 om en skattereduktion för förvärvsinkomster. I oktober 2021 beslutade riksdagen om en tillfällig skattereduktion för arbetsinkomster 2021–2022, som är störst i förhållande till inkomsten för låginkomsttagare. Dessa gäller delar av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H6031",
+      "designation": "Prop. 2018/19:1",
+      "title": "Budgetpropositionen för 2019",
+      "date": "2018-11-15",
+      "url": "https://data.riksdagen.se/dokument/H6031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2018-2086",
+      "designation": "SFS 2018:2086",
+      "title": "Lag (2018:2086) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2019-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20182086.html",
+      "relevance": "partial",
+      "note": "Jobbskatteavdraget förstärktes med upp till omkring 2 520 kronor om året, långt från de 500 kronor i månaden som utlovades."
+    },
     {
       "kind": "prop",
       "dok_id": "H80337",
@@ -45,8 +71,28 @@
       "dok_id": "H801SkU14",
       "designation": "Bet. 2020/21:SkU14",
       "title": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
-      "date": "2020-11-26",
+      "date": "2020-12-02",
       "url": "https://data.riksdagen.se/dokument/H801SkU14.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1166",
+      "designation": "SFS 2020:1166",
+      "title": "Lag (2020:1166) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201166.html",
+      "relevance": "partial",
+      "note": "Lagen ger 1 500 kronor om året, inte 500 kronor i månaden (6 000 kronor om året) för ett vanligt heltidsjobb."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803200",
+      "designation": "Prop. 2020/21:200",
+      "title": "Tillfällig skattereduktion för arbetsinkomster för att hantera ökade arbetskostnader till följd av pandemin.",
+      "date": "2021-05-25",
+      "url": "https://data.riksdagen.se/dokument/H803200.html",
       "relevance": "partial",
       "note": null
     },
@@ -59,6 +105,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SkU2.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-930",
+      "designation": "SFS 2021:930",
+      "title": "Lag (2021:930) om tillfällig skattereduktion för arbetsinkomster",
+      "date": "2021-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021930.html",
+      "relevance": "partial",
+      "note": "Sänkningen är tillfällig och långt under 500 kronor i månaden för ett heltidsjobb (6 000 kronor per år). Den gäller inte alla som arbetar, eftersom inkomster under 60 000 kronor och över 500 000 kronor är uteslutna. Lagen är motiverad av pandemin och inte av löftets mål."
     }
   ]
 }

@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["bostadstillägg", "pensionärer", "BTP", "garantipension"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen sa i oktober 2019 ja till regeringens förslag om ett högre tak för bostadskostnaden i bostadstillägget, och i december 2019 till budgetens höjning av bostadstillägget från 2020. I december 2021 antog riksdagen budgeten från M, KD och SD, med en extra höjning av bostadstillägget från augusti 2022. Regeringen föreslog sedan att bostadstillägget höjs med 200 kronor i månaden för ogifta och 100 kronor för gifta, och riksdagen sa ja till det i juni 2022. Höjningarna är lägre än de utlovade 500 och 300 kronorna.",
+    "reasoning": "Konsumtionsstödet i pensionärernas bostadstillägg höjdes i tre steg. Riksdagen beslutade i december 2021 att det från januari 2022 skulle gå från 340 till 540 kronor i månaden för ogifta och från 170 till 270 kronor för gifta. I juni 2022 beslutade riksdagen om två höjningar till, som trädde i kraft i juli 2022, först till 740 respektive 370 kronor och sedan till 840 respektive 420 kronor. Ogifta fick alltså de utlovade 500 kronorna mer, men gifta fick 250 kronor i stället för 300, så löftet är delvis uppfyllt.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen sa i oktober 2019 ja till regeringens förslag om ett högre tak för bostadskostnaden i bostadstillägget, och i december 2019 till budgetens höjning av bostadstillägget från 2020. I december 2021 antog riksdagen budgeten från M, KD och SD, med en extra höjning av bostadstillägget från augusti 2022. Regeringen föreslog sedan att bostadstillägget höjs med 200 kronor i månaden för ogifta och 100 kronor för gifta, och riksdagen sa ja till det i juni 2022. Höjningarna är lägre än de utlovade 500 och 300 kronorna.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -51,6 +57,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H9031",
+      "designation": "Prop. 2021/22:1",
+      "title": "Budgetpropositionen för 2022",
+      "date": "2021-09-20",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901SfU2",
       "designation": "Bet. 2021/22:SfU2",
@@ -59,6 +75,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SfU2.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1244",
+      "designation": "SFS 2021:1244",
+      "title": "Lag (2021:1244) om ändring i socialförsäkringsbalken",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211244.html",
+      "relevance": "partial",
+      "note": "Lagen höjer konsumtionsstödet med 200 kronor för ogifta och 100 kronor för gifta. Fler höjningar följde 2022."
     },
     {
       "kind": "bet",
@@ -89,6 +115,46 @@
       "url": "https://data.riksdagen.se/dokument/H901SfU26.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903269",
+      "designation": "Prop. 2021/22:269",
+      "title": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "date": "2022-06-17",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU49",
+      "designation": "Bet. 2021/22:FiU49",
+      "title": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "date": "2022-06-21",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-934",
+      "designation": "SFS 2022:934",
+      "title": "Lag (2022:934) om ändring i socialförsäkringsbalken",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022934.html",
+      "relevance": "partial",
+      "note": "Lagen höjer konsumtionsstödet med 200 kronor för ogifta och 100 kronor för gifta."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1031",
+      "designation": "SFS 2022:1031",
+      "title": "Lag (2022:1031) om ändring i socialförsäkringsbalken",
+      "date": "2022-07-15",
+      "url": "https://svenskforfattningssamling.se/doc/20221031.html",
+      "relevance": "partial",
+      "note": "Sammanlagt höjdes konsumtionsstödet med 500 kronor för ogifta, som utlovat, men med 250 kronor för gifta i stället för 300."
     }
   ]
 }

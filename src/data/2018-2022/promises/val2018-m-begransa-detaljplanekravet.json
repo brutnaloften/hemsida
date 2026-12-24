@@ -17,15 +17,21 @@
   "committee": "CU",
   "keywords": ["detaljplanekrav", "översiktsplan", "plan- och bygglagen", "planprocess"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2019 fram ett förslag om en utvecklad översiktsplanering, med bland annat planeringsstrategi, tydligare innehållskrav och en digital standard. Riksdagen beslutade om det i februari 2020. Det gäller första delen av löftet. Ett förslag i april 2021 motverkar löftet genom att projekt med betydande miljöpåverkan ska hanteras genom detaljplan.",
+    "reasoning": "Regeringen föreslog i december 2019 att översiktsplaneringen skulle utvecklas med en planeringsstrategi, tydligare krav på innehåll och en digital standard. Riksdagen beslutade om detta i februari 2020, och en ändring i plan- och bygglagen trädde i kraft 1 april 2020. Den täcker en del av löftet. Ett förslag i april 2021 motverkar löftet genom att projekt med betydande miljöpåverkan ska hanteras genom detaljplan, vilket vidgar detaljplankravet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i december 2019 fram ett förslag om en utvecklad översiktsplanering, med bland annat planeringsstrategi, tydligare innehållskrav och en digital standard. Riksdagen beslutade om det i februari 2020. Det gäller första delen av löftet. Ett förslag i april 2021 motverkar löftet genom att projekt med betydande miljöpåverkan ska hanteras genom detaljplan.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "url": "https://data.riksdagen.se/dokument/H701CU7.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-76",
+      "designation": "SFS 2020:76",
+      "title": "Lag (2020:76) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2020-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/202076.html",
+      "relevance": "partial",
+      "note": "Lagen begränsar inte kravet på detaljplan; inga ändringar som minskar när detaljplan krävs framgår av texten."
     },
     {
       "kind": "prop",

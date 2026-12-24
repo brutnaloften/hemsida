@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["ungdomsrabatt", "unga lagöverträdare", "straffmätning", "18-21 år"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i december 2018 att straffrabatten bara ska gälla under 18 år. Regeringen lade i september 2021 fram en proposition om att ungdom inte ska beaktas vid allvarliga brott för 18–20-åringar, och riksdagen beslutade det i november 2021. Riksdagen uppmanade i maj 2022 regeringen att slopa rabatten för alla brott för 18–20-åringar.",
+    "reasoning": "Regeringen lade i september 2021 fram ett förslag om att ungdom inte ska väga som mildrande vid straffmätning för 18–20-åringar som begår allvarliga brott. Riksdagen godkände det i november 2021, och lagändringen i brottsbalken trädde i kraft den 2 januari 2022. Lagen täcker bara allvarlig brottslighet, alltså en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i december 2018 att straffrabatten bara ska gälla under 18 år. Regeringen lade i september 2021 fram en proposition om att ungdom inte ska beaktas vid allvarliga brott för 18–20-åringar, och riksdagen beslutade det i november 2021. Riksdagen uppmanade i maj 2022 regeringen att slopa rabatten för alla brott för 18–20-åringar.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -69,6 +75,16 @@
       "url": "https://data.riksdagen.se/dokument/H901JuU5.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1103",
+      "designation": "SFS 2021:1103",
+      "title": "Lag (2021:1103) om ändring i brottsbalken",
+      "date": "2022-01-02",
+      "url": "https://svenskforfattningssamling.se/doc/20211103.html",
+      "relevance": "partial",
+      "note": "Ungdomsreduktionen finns kvar för 18–20-åringar vid mindre allvarliga brott, med straffvärde under ett år, så den slopas inte helt."
     },
     {
       "kind": "bet",

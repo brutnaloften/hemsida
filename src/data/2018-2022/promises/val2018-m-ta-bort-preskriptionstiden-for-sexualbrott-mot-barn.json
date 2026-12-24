@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen uppmanade regeringen i april 2019 att se över preskriptionen för vissa sexualbrott. Regeringen föreslog i januari 2020 att preskriptionen slopas för våldtäkt och könsstympning av barn, och riksdagen biföll det i april 2020. En utredning från december 2021 föreslog att preskriptionen slopas för brott med livstidsstraff. Det gäller bara en del av löftet, eftersom övriga sexualbrott mot barn omfattas av andra regler.",
+    "reasoning": "Riksdagen uppmanade i april 2019 regeringen att slopa eller förlänga preskriptionen för vissa sexualbrott. Regeringen föreslog i januari 2020 att preskriptionen slopas för våldtäkt och könsstympning av barn. Riksdagen biföll det i april 2020, och en ändring i brottsbalken trädde i kraft 1 maj 2020. En utredning från december 2021 behandlar preskription för livstidsbrott. Dokumenten täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
@@ -55,10 +55,20 @@
       "dok_id": "H701JuU22",
       "designation": "Bet. 2019/20:JuU22",
       "title": "Barnpornografibrottet och preskription av brott mot barn",
-      "date": "2020-03-26",
+      "date": "2020-04-01",
       "url": "https://data.riksdagen.se/dokument/H701JuU22.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-173",
+      "designation": "SFS 2020:173",
+      "title": "Lag (2020:173) om ändring i brottsbalken",
+      "date": "2020-05-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020173.html",
+      "relevance": "partial",
+      "note": "Övriga sexualbrott mot barn (t.ex. sexuellt övergrepp mot barn, sexuellt utnyttjande, barnpornografibrott) omfattas inte av avskaffandet av preskription."
     },
     {
       "kind": "sou",

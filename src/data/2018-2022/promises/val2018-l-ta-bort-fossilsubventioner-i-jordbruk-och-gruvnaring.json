@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i maj 2021 att slopa nedsättningen av energiskatt på bränslen för uppvärmning och fasta motorer i jordbruk, skogsbruk, vattenbruk och industri. En utredning från juli 2021 föreslog att dieselskatteåterbetalningen i jordbruket trappas ned till 2030, med kompensation. Besluten gäller jordbruket. Riksdagsbeslut 2019 och 2022 samt ett regeringsförslag i juni 2022 motverkar löftet genom att öka dieselskattenedsättningen för jordbruket.",
+    "reasoning": "Riksdagen beslutade i maj 2021 att slopa energiskattenedsättningen på bränslen för uppvärmning och stationära motorer i jordbruk, skogsbruk, vattenbruk och industri. Lagändringar trädde i kraft 1 juli 2021 och 1 januari 2022. En utredning i juli 2021 föreslog att dieselstödet i jordbruket fasas ut till 2030. Beslut i juni 2019 och april 2022 samt ett förslag i juni 2022 motverkar löftet genom att utöka dieselskattelättnaden för jordbruket.",
     "date": "2026-12-23",
     "history": [
       {
@@ -43,9 +43,19 @@
       "dok_id": "H601SkU22",
       "designation": "Bet. 2018/19:SkU22",
       "title": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
-      "date": "2019-05-27",
+      "date": "2019-06-04",
       "url": "https://data.riksdagen.se/dokument/H601SkU22.html",
       "relevance": "contradicts",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80397",
+      "designation": "Prop. 2020/21:97",
+      "title": "Slopad nedsättning av energiskatt på bränslen i vissa sektorer",
+      "date": "2021-03-16",
+      "url": "https://data.riksdagen.se/dokument/H80397.html",
+      "relevance": "partial",
       "note": null
     },
     {
@@ -59,6 +69,16 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-409",
+      "designation": "SFS 2021:409",
+      "title": "Lag (2021:409) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021409.html",
+      "relevance": "partial",
+      "note": "Subventionerna tas inte bort helt i denna lag (35 procent kvarstår; slopandet 1 januari 2022 ligger i den andra lagen), och gruvnäringen nämns inte särskilt."
+    },
+    {
       "kind": "sou",
       "dok_id": "H9B367",
       "designation": "SOU 2021:67",
@@ -67,6 +87,16 @@
       "url": "https://data.riksdagen.se/dokument/H9B367.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-410",
+      "designation": "SFS 2021:410",
+      "title": "Lag (2021:410) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021410.html",
+      "relevance": "partial",
+      "note": "Bränsleförbrukning med fullständig skattebefrielse, till exempel i metallurgiska och mineralogiska processer, berörs inte. Lagen tar inte heller bort andra riktade fossilstöd, till exempel nedsatt skatt på diesel i arbetsmaskiner, och ingen särskild gruvnäringsåtgärd nämns."
     },
     {
       "kind": "bet",

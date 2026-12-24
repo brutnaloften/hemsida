@@ -17,19 +17,55 @@
   "committee": "JuU",
   "keywords": ["tjänstevapen", "polisens befogenheter", "polislagen", "vapen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i september 2021 fram ett förslag om att polisen ska få söka efter vapen och andra farliga föremål i gemensamma utrymmen i flerbostadshus. Riksdagen biföll förslaget i oktober 2021 och gav regeringen ett tillkännagivande om att utreda samma befogenhet i privata lägenhetsförråd. Dokumenten gäller delen om ökade befogenheter för polisen.",
+    "reasoning": "Regeringen lade i september 2021 fram ett förslag om att polisen ska få söka efter vapen och farliga föremål i gemensamma utrymmen i flerbostadshus. Riksdagen beslutade i oktober 2021 i enlighet med förslaget, och ändringen i polislagen trädde i kraft den 1 december 2021. Lagen ger polisen ökade befogenheter, vilket täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i september 2021 fram ett förslag om att polisen ska få söka efter vapen och andra farliga föremål i gemensamma utrymmen i flerbostadshus. Riksdagen biföll förslaget i oktober 2021 och gav regeringen ett tillkännagivande om att utreda samma befogenhet i privata lägenhetsförråd. Dokumenten gäller delen om ökade befogenheter för polisen.",
+        "date": "2026-12-24"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H60316",
+      "designation": "Prop. 2018/19:16",
+      "title": "En ny kustbevakningslag",
+      "date": "2018-11-27",
+      "url": "https://data.riksdagen.se/dokument/H60316.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H601FöU4",
+      "designation": "Bet. 2018/19:FöU4",
+      "title": "En ny kustbevakningslag",
+      "date": "2019-02-08",
+      "url": "https://data.riksdagen.se/dokument/H601FöU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-37",
+      "designation": "SFS 2019:37",
+      "title": "Lag (2019:37) om ändring i polislagen (1984:387)",
+      "date": "2019-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/201937.html",
+      "relevance": "partial",
+      "note": "Inget om att göra det lättare för poliser att bära tjänstevapen utanför tjänsten, och endast en begränsad utökning av polisens befogenheter."
+    },
     {
       "kind": "prop",
       "dok_id": "H803216",
@@ -49,6 +85,16 @@
       "url": "https://data.riksdagen.se/dokument/H901JuU2.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1013",
+      "designation": "SFS 2021:1013",
+      "title": "Lag (2021:1013) om ändring i polislagen (1984:387)",
+      "date": "2021-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211013.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inget som gör det lättare för poliser att bära tjänstevapen utanför tjänsten, och den ger inga bredare ökade befogenheter än denna avgränsade eftersökningsbefogenhet."
     }
   ]
 }

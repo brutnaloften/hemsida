@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["kontantkort", "registrering", "elektronisk kommunikation"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En promemoria från juni 2020 föreslog att kontantkort måste registreras och att abonnenten ska identifieras. Regeringen lade i mars 2022 fram en proposition om detta. Riksdagen biföll förslaget i juni 2022. Dokumenten gäller registrering av uppgifter om kontantkortsinnehavare.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog i en promemoria i juni 2020 och i en proposition i mars 2022 att kontantkort ska registreras med kontroll av abonnentens identitet. Riksdagen biföll förslaget i juni 2022. Lagen som genomför löftet trädde i kraft den 1 augusti 2022 och innebär att kontantkort till mobiltelefoner måste registreras.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En promemoria från juni 2020 föreslog att kontantkort måste registreras och att abonnenten ska identifieras. Regeringen lade i mars 2022 fram en proposition om detta. Riksdagen biföll förslaget i juni 2022. Dokumenten gäller registrering av uppgifter om kontantkortsinnehavare.",
         "date": "2026-12-23"
       }
     ]
@@ -65,6 +71,31 @@
       "title": "Registrering av kontantkort – förbättrad tillgång till uppgifter för brottsbekämpande myndigheter",
       "date": "2022-06-09",
       "url": "https://data.riksdagen.se/dokument/H901JuU34.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "no",
+        "C": "yes",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "yes"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Registrering av kontantkort - förbättrad tillgång till uppgifter för brottsbekämpande myndigheter",
+        "votering_id": "2b96d63c-50b1-4ec4-9d58-497e48685551"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1086",
+      "designation": "SFS 2022:1086",
+      "title": "Lag (2022:1086) om ändring i lagen (2022:482) om elektronisk kommunikation",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221086.html",
       "relevance": "full",
       "note": null
     }

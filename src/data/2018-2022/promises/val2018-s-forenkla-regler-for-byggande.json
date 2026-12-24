@@ -17,14 +17,20 @@
   "committee": "CU",
   "keywords": ["plan- och bygglagen", "byggregler", "detaljplan", "markanvisning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning lade i december 2019 fram förslag om enklare och mer förutsägbara byggregler och en tydligare byggprocess. Regeringen föreslog i april 2022 att certifierade byggprojekteringsföretag ska införas, och riksdagen fattade beslut om det i juni 2022. Det gäller regelförenkling och snabbare byggprocess, men bara en del av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i januari 2020 om större komplementbostadshus, och ändringen i plan- och bygglagen trädde i kraft den 1 mars 2020. I juni 2022 beslutade riksdagen om certifierade byggprojekteringsföretag, och den lagändringen trädde i kraft den 1 augusti 2022. Lagarna täcker bara delar av löftet om enklare regler och snabbare byggprocesser.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lade i december 2019 fram förslag om enklare och mer förutsägbara byggregler och en tydligare byggprocess. Regeringen föreslog i april 2022 att certifierade byggprojekteringsföretag ska införas, och riksdagen fattade beslut om det i juni 2022. Det gäller regelförenkling och snabbare byggprocess, men bara en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -39,6 +45,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H70331",
+      "designation": "Prop. 2019/20:31",
+      "title": "Större komplementbostadshus",
+      "date": "2019-10-23",
+      "url": "https://data.riksdagen.se/dokument/H70331.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "sou",
       "dok_id": "H7B368",
       "designation": "SOU 2019:68",
@@ -47,6 +63,26 @@
       "url": "https://data.riksdagen.se/dokument/H7B368.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701CU6",
+      "designation": "Bet. 2019/20:CU6",
+      "title": "Större komplementbostadshus",
+      "date": "2020-01-15",
+      "url": "https://data.riksdagen.se/dokument/H701CU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-13",
+      "designation": "SFS 2020:13",
+      "title": "Lag (2020:13) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2020-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202013.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller ingen bredare förenkling av byggreglerna, ingen frigörelse av mer mark och inga generella åtgärder för att snabba på byggprocesserna."
     },
     {
       "kind": "prop",
@@ -67,6 +103,16 @@
       "url": "https://data.riksdagen.se/dokument/H901CU35.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1084",
+      "designation": "SFS 2022:1084",
+      "title": "Lag (2022:1084) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221084.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte en generell förenkling av byggreglerna eller frigörande av mer mark, och den gäller bara frivillig användning vid nybyggnad av vissa bostadshus."
     }
   ]
 }

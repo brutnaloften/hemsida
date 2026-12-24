@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2019 fram ett förslag om hemlig dataavläsning, ett tvångsmedel för att komma runt kryptering. Riksdagen beslutade i februari 2020 om en lag som låter brottsbekämpande myndigheter läsa information som annars är oåtkomlig, bland annat krypterad kommunikation. En utredning föreslog i april 2022 att hemliga tvångsmedel som dataavläsning och avlyssning av elektronisk kommunikation ska få användas i större utsträckning. Dokumenten gäller myndigheter i allmänhet, och Säkerhetspolisen är en av dem.",
+    "reasoning": "Regeringen lade i december 2019 fram ett förslag om hemlig dataavläsning, ett hemligt tvångsmedel för att ta sig förbi kryptering. Riksdagen beslutade i februari 2020 om lagen, och den trädde i kraft 1 april 2020. Den låter brottsbekämpande myndigheter läsa information som annars inte är åtkomlig. En utredning från april 2022 föreslog ytterligare utökade hemliga tvångsmedel. Dokumenten täcker en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
@@ -57,6 +57,16 @@
       "url": "https://data.riksdagen.se/dokument/H701JuU19.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-62",
+      "designation": "SFS 2020:62",
+      "title": "Lag (2020:62) om hemlig dataavläsning",
+      "date": "2020-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/202062.html",
+      "relevance": "partial",
+      "note": "Lagen är ett generellt tvångsmedel för flera myndigheter med krav på tillstånd och proportionalitet, och inte en särskild möjlighet för Säkerhetspolisen att läsa krypterad trafik. Den är dessutom tidsbegränsad."
     },
     {
       "kind": "sou",

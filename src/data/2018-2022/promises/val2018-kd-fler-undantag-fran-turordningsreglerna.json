@@ -17,15 +17,21 @@
   "committee": "AU",
   "keywords": ["turordningsregler", "LAS", "anställningsskydd", "undantag"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i juni 2020 fler undantag från turordningsreglerna: upp till fem anställda skulle kunna undantas, hos alla arbetsgivare. Regeringen lade i mars 2022 fram ett förslag om att alla arbetsgivare får undanta tre anställda. Riksdagen biföll reformen i juni 2022, men den gäller turordning bara som en del av ett bredare paket.",
+    "reasoning": "En statlig utredning föreslog i juni 2020 att fler arbetstagare kan undantas från turordningsreglerna. Regeringen föreslog i mars 2022 att alla arbetsgivare, oavsett storlek, får undanta tre anställda, och riksdagen biföll reformen i juni 2022. Lagen som genomför löftet trädde i kraft den 30 juni 2022.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i juni 2020 fler undantag från turordningsreglerna: upp till fem anställda skulle kunna undantas, hos alla arbetsgivare. Regeringen lade i mars 2022 fram ett förslag om att alla arbetsgivare får undanta tre anställda. Riksdagen biföll reformen i juni 2022, men den gäller turordning bara som en del av ett bredare paket.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -58,6 +64,16 @@
       "date": "2022-06-07",
       "url": "https://data.riksdagen.se/dokument/H901AU12.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-835",
+      "designation": "SFS 2022:835",
+      "title": "Lag (2022:835) om ändring i lagen (1982:80) om anställningsskydd",
+      "date": "2022-06-30",
+      "url": "https://svenskforfattningssamling.se/doc/2022835.html",
+      "relevance": "full",
       "note": null
     }
   ]

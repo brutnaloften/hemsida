@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["sexualbrott mot barn", "straffskärpning", "brottsbalken", "våldtäkt mot barn"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen gav 2019 regeringen i uppdrag att se över straffskalorna för sexualbrott, och beslutade i november 2019 om skärpta straff för köp av sexuell handling av barn. I mars 2020 beslutade riksdagen om högre minimistraff för grovt barnpornografibrott. Regeringen föreslog i april 2022 högre minimistraff för bland annat våldtäkt mot barn och sexuellt övergrepp mot barn, och riksdagen biföll förslaget i juni 2022.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i april 2022 fram ett förslag om högre minimistraff för bland annat våldtäkt mot barn, sexuellt övergrepp mot barn och köp av sexuell handling av barn. Riksdagen biföll förslaget i juni 2022. Lagen som genomför löftet trädde i kraft den 1 augusti 2022.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen gav 2019 regeringen i uppdrag att se över straffskalorna för sexualbrott, och beslutade i november 2019 om skärpta straff för köp av sexuell handling av barn. I mars 2020 beslutade riksdagen om högre minimistraff för grovt barnpornografibrott. Regeringen föreslog i april 2022 högre minimistraff för bland annat våldtäkt mot barn och sexuellt övergrepp mot barn, och riksdagen biföll förslaget i juni 2022.",
         "date": "2026-12-23"
       }
     ]
@@ -69,6 +75,16 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-806",
+      "designation": "SFS 2019:806",
+      "title": "Lag (2019:806) om ändring i brottsbalken",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019806.html",
+      "relevance": "partial",
+      "note": "Straffhöjningar för övriga sexualbrott mot barn, till exempel våldtäkt mot barn, sexuellt övergrepp mot barn och sexuellt utnyttjande av barn, ingår inte."
+    },
+    {
       "kind": "prop",
       "dok_id": "H70369",
       "designation": "Prop. 2019/20:69",
@@ -83,10 +99,20 @@
       "dok_id": "H701JuU22",
       "designation": "Bet. 2019/20:JuU22",
       "title": "Barnpornografibrottet och preskription av brott mot barn",
-      "date": "2020-03-26",
+      "date": "2020-04-01",
       "url": "https://data.riksdagen.se/dokument/H701JuU22.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-173",
+      "designation": "SFS 2020:173",
+      "title": "Lag (2020:173) om ändring i brottsbalken",
+      "date": "2020-05-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020173.html",
+      "relevance": "partial",
+      "note": "Lagen höjer inte straffen för sexualbrott mot barn generellt, till exempel våldtäkt mot barn eller sexuellt utnyttjande av barn. Avskaffad preskription ligger inte i denna lag."
     },
     {
       "kind": "bet",
@@ -115,6 +141,16 @@
       "title": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
       "date": "2022-06-10",
       "url": "https://data.riksdagen.se/dokument/H901JuU41.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1043",
+      "designation": "SFS 2022:1043",
+      "title": "Lag (2022:1043) om ändring i brottsbalken",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221043.html",
       "relevance": "full",
       "note": null
     }

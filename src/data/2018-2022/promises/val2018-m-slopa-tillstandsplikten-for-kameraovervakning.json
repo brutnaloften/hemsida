@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["kameraövervakning", "tillståndsplikt", "kamerabevakningslagen", "polisen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen uppmanade i april 2019 regeringen att slopa tillståndskravet för polisens kameraövervakning. I juni 2019 föreslog regeringen att Polismyndigheten, Säkerhetspolisen, Kustbevakningen och Tullverket ska få kamerabevaka utan tillstånd, och riksdagen biföll förslaget i november 2019. Ett förslag från mars 2020, som riksdagen biföll i juni, gäller kollektivtrafik, flygplatser och apotek.",
+    "reasoning": "Riksdagen riktade i april 2019 en uppmaning till regeringen om att slopa tillståndskravet, och regeringen lade i juni 2019 fram ett förslag om det. Riksdagen biföll förslaget i november 2019. Lagen som genomför löftet trädde i kraft den 1 januari 2020 och innebär att Polismyndigheten, Säkerhetspolisen, Kustbevakningen och Tullverket får kameraövervaka utan tillstånd.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen uppmanade i april 2019 regeringen att slopa tillståndskravet för polisens kameraövervakning. I juni 2019 föreslog regeringen att Polismyndigheten, Säkerhetspolisen, Kustbevakningen och Tullverket ska få kamerabevaka utan tillstånd, och riksdagen biföll förslaget i november 2019. Ett förslag från mars 2020, som riksdagen biföll i juni, gäller kollektivtrafik, flygplatser och apotek.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -35,7 +41,7 @@
       "dok_id": "H601JuU12",
       "designation": "Bet. 2018/19:JuU12",
       "title": "Processrättsliga frågor",
-      "date": "2019-03-29",
+      "date": "2019-04-03",
       "url": "https://data.riksdagen.se/dokument/H601JuU12.html",
       "relevance": "full",
       "note": null
@@ -57,6 +63,16 @@
       "title": "Kamerabevakning i brottsbekämpningen  -  ett enklare förfarande",
       "date": "2019-11-07",
       "url": "https://data.riksdagen.se/dokument/H701JuU5.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1163",
+      "designation": "SFS 2019:1163",
+      "title": "Lag (2019:1163) om ändring i kamerabevakningslagen (2018:1200)",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191163.html",
       "relevance": "full",
       "note": null
     },

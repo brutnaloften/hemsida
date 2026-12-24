@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["grovt vapenbrott", "vapenlagen", "straffskärpning", "illegala vapen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen riktade i juni 2019 ett tillkännagivande till regeringen om att snabbt komma med förslag om strängare straff för vapenbrott och vapensmuggling. Regeringen lade i september 2020 fram en proposition om att maxstraffet för synnerligen grovt vapenbrott höjs från 6 till 7 år. Riksdagen godkände den i oktober 2020 och beslutade om strängare straff för grova vapenbrott och vapensmuggling.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen bad i juni 2019 regeringen att snabbt återkomma med strängare straff för vapenbrott. Regeringen lade i september 2020 fram ett förslag, och riksdagen godkände det i november 2020. Lagändringarna höjer maxstraffet för synnerligen grovt vapenbrott från sex till sju år och skärper straffen för grova former av vapenbrott och vapensmuggling. Lagen som genomför löftet trädde i kraft den 1 december 2020.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen riktade i juni 2019 ett tillkännagivande till regeringen om att snabbt komma med förslag om strängare straff för vapenbrott och vapensmuggling. Regeringen lade i september 2020 fram en proposition om att maxstraffet för synnerligen grovt vapenbrott höjs från 6 till 7 år. Riksdagen godkände den i oktober 2020 och beslutade om strängare straff för grova vapenbrott och vapensmuggling.",
         "date": "2026-12-23"
       }
     ]
@@ -73,10 +79,40 @@
       "dok_id": "H801JuU5",
       "designation": "Bet. 2020/21:JuU5",
       "title": "En strängare syn på hantering av vapen och explosiva varor",
-      "date": "2020-10-27",
+      "date": "2020-11-04",
       "url": "https://data.riksdagen.se/dokument/H801JuU5.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-900",
+      "designation": "SFS 2020:900",
+      "title": "Lag (2020:900) om ändring i vapenlagen (1996:67)",
+      "date": "2020-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020900.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-901",
+      "designation": "SFS 2020:901",
+      "title": "Lag (2020:901) om ändring i lagen (2000:1225) om straff för smuggling",
+      "date": "2020-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020901.html",
+      "relevance": "partial",
+      "note": "Själva höjningen av straffen för grovt vapenbrott i vapenlagen ligger i en annan lag i propositionen, och därmed inte i denna lag."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-903",
+      "designation": "SFS 2020:903",
+      "title": "Lag (2020:903) om ändring i lagen (2010:1011) om brandfarliga och explosiva varor",
+      "date": "2020-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020903.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara explosiva varor. Den omfattar inte vapenbrott enligt vapenlagen eller smuggling av vapen, som regleras i andra lagar i propositionen."
     }
   ]
 }

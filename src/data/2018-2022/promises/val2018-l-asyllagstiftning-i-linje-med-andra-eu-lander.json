@@ -17,14 +17,20 @@
   "committee": "SfU",
   "keywords": ["asyllagstiftning", "utlänningslagen", "EU-miniminivå", "uppehållstillstånd"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2019 att förlänga lagen om tillfälliga begränsningar av uppehållstillstånd, som anpassar svenska regler till EU-rättens miniminivå. Regeringen föreslog i april 2021 ändringar i utlänningslagen så att reglerna inte väsentligen avviker från andra EU-länders. Riksdagen biföll i juni 2021 en permanent reform med bland annat tidsbegränsade tillstånd.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i juni 2021 om ändrade regler i utlänningslagen, bland annat tidsbegränsade uppehållstillstånd, så att regelverket inte väsentligen avviker från andra EU-länders. Ändringar i utlänningslagen trädde i kraft den 1 maj och den 20 juli 2021. Lagändringarna täcker en del av löftet om att anpassa asyllagstiftningen till andra EU-länder.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i juni 2019 att förlänga lagen om tillfälliga begränsningar av uppehållstillstånd, som anpassar svenska regler till EU-rättens miniminivå. Regeringen föreslog i april 2021 ändringar i utlänningslagen så att reglerna inte väsentligen avviker från andra EU-länders. Riksdagen biföll i juni 2021 en permanent reform med bland annat tidsbegränsade tillstånd.",
         "date": "2026-12-23"
       }
     ]
@@ -53,6 +59,26 @@
     },
     {
       "kind": "prop",
+      "dok_id": "H80371",
+      "designation": "Prop. 2020/21:71",
+      "title": "Uppenbart ogrundade ansökningar och fastställande av säkra ursprungsländer",
+      "date": "2020-12-17",
+      "url": "https://data.riksdagen.se/dokument/H80371.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SfU15",
+      "designation": "Bet. 2020/21:SfU15",
+      "title": "Uppenbart ogrundade ansökningar och fastställande av säkra ursprungsländer",
+      "date": "2021-03-12",
+      "url": "https://data.riksdagen.se/dokument/H801SfU15.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
       "dok_id": "H803191",
       "designation": "Prop. 2020/21:191",
       "title": "Ändrade regler i utlänningslagen",
@@ -60,6 +86,16 @@
       "url": "https://data.riksdagen.se/dokument/H803191.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-223",
+      "designation": "SFS 2021:223",
+      "title": "Lag (2021:223) om ändring i utlänningslagen (2005:716)",
+      "date": "2021-05-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021223.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte någon bredare anpassning av svensk asyllagstiftning till andra EU-länders nivå, utan bara en enskild del om säkra ursprungsländer och uppenbart ogrundade ansökningar."
     },
     {
       "kind": "bet",
@@ -70,6 +106,16 @@
       "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-765",
+      "designation": "SFS 2021:765",
+      "title": "Lag (2021:765) om ändring i utlänningslagen (2005:716)",
+      "date": "2021-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/2021765.html",
+      "relevance": "partial",
+      "note": "Löftet om anpassning i väntan på gemensamma EU-regler är brett. Lagen täcker bara utlänningslagens regler om uppehållstillstånd och anhöriginvandring, inte andra delar av asyllagstiftningen, till exempel asylprocessen och mottagandet."
     }
   ]
 }

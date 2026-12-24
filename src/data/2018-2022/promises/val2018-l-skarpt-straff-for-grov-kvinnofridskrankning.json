@@ -22,14 +22,20 @@
     "brottsbalken"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2021 att be regeringen höja minimistraffet för grov kvinnofridskränkning till ett års fängelse. I juli 2021 lade regeringen fram en proposition som höjer minimistraffet från nio månader till ett år. Betänkandet från november 2021 om samma proposition visar avslag på motioner om bland annat besöksförbud.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen riktade i juni 2021 en uppmaning till regeringen om att höja minimistraffet för grov kvinnofridskränkning, och regeringen föreslog i juli 2021 att det höjs från nio månader till ett år i fängelse. Lagen som genomför löftet trädde i kraft den 1 januari 2022 och skärper straffet för grov kvinnofridskränkning.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i juni 2021 att be regeringen höja minimistraffet för grov kvinnofridskränkning till ett års fängelse. I juli 2021 lade regeringen fram en proposition som höjer minimistraffet från nio månader till ett år. Betänkandet från november 2021 om samma proposition visar avslag på motioner om bland annat besöksförbud.",
         "date": "2026-12-23"
       }
     ]
@@ -70,6 +76,16 @@
       "title": "Skärpta straff för våld och andra kränkningar i nära relationer",
       "date": "2021-11-11",
       "url": "https://data.riksdagen.se/dokument/H901JuU8.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1108",
+      "designation": "SFS 2021:1108",
+      "title": "Lag (2021:1108) om ändring i brottsbalken",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211108.html",
       "relevance": "full",
       "note": null
     }

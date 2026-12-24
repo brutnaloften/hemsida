@@ -17,14 +17,20 @@
   "committee": "UbU",
   "keywords": ["studiemedel", "åldersgräns", "CSN", "livslångt lärande"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i december 2020 om anslag för studiestöd utifrån att åldersgränserna för studiemedel och studiestartsstöd ska höjas från 2022. Regeringen föreslog i mars 2021 att övre åldersgränsen för studiemedel höjs från 56 till 60 år. Riksdagen biföll förslaget i maj 2021, med motsvarande höjning av åldrarna för återbetalning och avskrivning.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog i mars 2021 att åldersgränsen för studiemedel skulle höjas från 56 till 60 år. Riksdagen biföll förslaget i maj 2021, med motsvarande höjningar av åldrarna för återbetalning och avskrivning. Lagen som genomför löftet trädde i kraft den 1 oktober 2021 och innebär att man kan få studiemedel upp till 60 års ålder.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i december 2020 om anslag för studiestöd utifrån att åldersgränserna för studiemedel och studiestartsstöd ska höjas från 2022. Regeringen föreslog i mars 2021 att övre åldersgränsen för studiemedel höjs från 56 till 60 år. Riksdagen biföll förslaget i maj 2021, med motsvarande höjning av åldrarna för återbetalning och avskrivning.",
         "date": "2026-12-23"
       }
     ]
@@ -65,6 +71,16 @@
       "title": "Bättre studiestöd högre upp i åldrarna",
       "date": "2021-05-21",
       "url": "https://data.riksdagen.se/dokument/H801UbU17.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-475",
+      "designation": "SFS 2021:475",
+      "title": "Lag (2021:475) om ändring i studiestödslagen (1999:1395)",
+      "date": "2021-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021475.html",
       "relevance": "full",
       "note": null
     }

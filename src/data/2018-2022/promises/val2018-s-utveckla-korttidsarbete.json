@@ -17,14 +17,20 @@
   "committee": "AU",
   "keywords": ["korttidsarbete", "korttidspermittering", "stöd vid korttidsarbete"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i maj 2020 att stödet vid korttidsarbete tillfälligt förstärks, med arbetstidsminskning på upp till 80 procent, skärpt kontroll och omkring 75 miljarder kronor i anslag, och riksdagen biföll förslaget samma månad. I september 2021 föreslog regeringen en möjlighet att göra en ny anmälan om avstämning av stödet och ett förfarande för påminnelser. Åtgärderna utvecklar systemet, men den del av löftet som gäller validering, utbildning och kompetensutveckling för dem som deltar behandlas i mindre grad i dokumenten.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen och riksdagen ändrade stödet vid korttidsarbete flera gånger under pandemin. En lag om tillfällig förstärkning av stödet trädde i kraft i juni 2020, och ändringar i den ordinarie lagen följde i januari och november 2021. Dokumenten täcker bara en del av löftet: de rör stödsystemets regler och utformning, bland annat en tillfälligt högre nivå på stödet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i maj 2020 att stödet vid korttidsarbete tillfälligt förstärks, med arbetstidsminskning på upp till 80 procent, skärpt kontroll och omkring 75 miljarder kronor i anslag, och riksdagen biföll förslaget samma månad. I september 2021 föreslog regeringen en möjlighet att göra en ny anmälan om avstämning av stödet och ett förfarande för påminnelser. Åtgärderna utvecklar systemet, men den del av löftet som gäller validering, utbildning och kompetensutveckling för dem som deltar behandlas i mindre grad i dokumenten.",
         "date": "2026-12-23"
       }
     ]
@@ -37,6 +43,36 @@
       "promises": ["januari-forstark-stodet-for-korttidsarbete"],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703132",
+      "designation": "Prop. 2019/20:132",
+      "title": "Extra ändringsbudget för 2020 – Åtgärder med anledning av coronaviruset",
+      "date": "2020-03-19",
+      "url": "https://data.riksdagen.se/dokument/H703132.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701FiU51",
+      "designation": "Bet. 2019/20:FiU51",
+      "title": "Extra ändringsbudget för 2020 - Stöd vid korttidsarbete och andra åtgärder med anledning av coronaviruset",
+      "date": "2020-04-02",
+      "url": "https://data.riksdagen.se/dokument/H701FiU51.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-207",
+      "designation": "SFS 2020:207",
+      "title": "Lag (2020:207) om ändring i lagen (2013:948) om stöd vid korttidsarbete",
+      "date": "2020-04-07",
+      "url": "https://svenskforfattningssamling.se/doc/2020207.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inget som säkrar tillgång till validering, utbildning eller annan kompetensutveckling för dem som deltar i korttidsarbete."
     },
     {
       "kind": "prop",
@@ -59,6 +95,66 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-375",
+      "designation": "SFS 2020:375",
+      "title": "Lag (2020:375) om tillfällig förstärkning av stöd vid korttidsarbete",
+      "date": "2020-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020375.html",
+      "relevance": "partial",
+      "note": "Lagen säkrar inte tillgång till validering, utbildning eller kompetensutveckling för deltagarna, och den utvecklar inte systemet permanent, eftersom den är tidsbegränsad till maj–juli 2020."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1248",
+      "designation": "SFS 2020:1248",
+      "title": "Lag (2020:1248) om ändring i lagen (2013:948) om stöd vid korttidsarbete",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201248.html",
+      "relevance": "partial",
+      "note": "Ingen generell utveckling av stödsystemet i övrigt, och ingen skyldighet eller garanti att alla deltagare får tillgång till validering, utbildning eller kompetensutveckling; kompetensinsatser är frivilliga och ersättningen är begränsad."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80383",
+      "designation": "Prop. 2020/21:83",
+      "title": "Extra ändringsbudget för 2021 - Förstärkta stöd till företag, nedsättning av arbetsgivaravgifter för unga och andra åtgärder med anledning av coronaviruset",
+      "date": "2021-01-19",
+      "url": "https://data.riksdagen.se/dokument/H80383.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU42",
+      "designation": "Bet. 2020/21:FiU42",
+      "title": "Extra ändringsbudget för 2021 - Förstärkta stöd till företag, nedsättning av arbetsgivaravgifter för unga och andra åtgärder med anledning av coronaviruset",
+      "date": "2021-02-02",
+      "url": "https://data.riksdagen.se/dokument/H801FiU42.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-54",
+      "designation": "SFS 2021:54",
+      "title": "Lag (2021:54) om stöd vid korttidsarbete i vissa fall",
+      "date": "2021-02-15",
+      "url": "https://svenskforfattningssamling.se/doc/202154.html",
+      "relevance": "partial",
+      "note": "Lagen är tidsbegränsad och utvecklar inte systemet permanent. Den innehåller inget om att säkra validering, utbildning eller annan kompetensutveckling för deltagarna."
+    },
+    {
       "kind": "prop",
       "dok_id": "H90314",
       "designation": "Prop. 2021/22:14",
@@ -77,6 +173,16 @@
       "url": "https://data.riksdagen.se/dokument/H901NU6.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-938",
+      "designation": "SFS 2021:938",
+      "title": "Lag (2021:938) om ändring i lagen (2013:948) om stöd vid korttidsarbete",
+      "date": "2021-11-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021938.html",
+      "relevance": "partial",
+      "note": "Lagen säkrar inte tillgång till validering, utbildning eller annan kompetensutveckling för deltagarna och utvecklar inte stödet i övrigt, till exempel nivåer eller villkor."
     }
   ]
 }

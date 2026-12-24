@@ -17,15 +17,21 @@
   "committee": "SkU",
   "keywords": ["drivmedelsskatt", "bensinskatt", "dieselskatt", "energiskatt"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2019 fram ett förslag om högre skattelättnad på diesel för jord-, skogsbruk och vattenbruk och om att frysa en uppräkning av bensin- och dieselskatten under andra halvåret 2019. Riksdagen beslutade om detta i juni 2019. I april 2022 beslutade riksdagen om en tillfälligt sänkt energiskatt på bensin och diesel. Dessa steg täcker bara en del av löftet om en generell sänkning.",
+    "reasoning": "Regeringen föreslog i april 2019 en större skattelättnad på diesel i jord-, skogs- och vattenbruk och att den extra BNP-baserade uppräkningen av skatten på bensin och diesel skulle slopas under andra halvåret 2019. Riksdagen beslutade om detta i juni 2019, och lagen trädde i kraft den 1 juli 2019. I april 2022 beslutade riksdagen om en tillfälligt sänkt skatt på bensin och diesel. Ingen av åtgärderna är en generell och bestående sänkning av drivmedelsskatten, så de täcker bara en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2019 fram ett förslag om högre skattelättnad på diesel för jord-, skogsbruk och vattenbruk och om att frysa en uppräkning av bensin- och dieselskatten under andra halvåret 2019. Riksdagen beslutade om detta i juni 2019. I april 2022 beslutade riksdagen om en tillfälligt sänkt energiskatt på bensin och diesel. Dessa steg täcker bara en del av löftet om en generell sänkning.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -45,10 +51,20 @@
       "dok_id": "H601SkU22",
       "designation": "Bet. 2018/19:SkU22",
       "title": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
-      "date": "2019-05-27",
+      "date": "2019-06-04",
       "url": "https://data.riksdagen.se/dokument/H601SkU22.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-447",
+      "designation": "SFS 2019:447",
+      "title": "Lag (2019:447) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019447.html",
+      "relevance": "partial",
+      "note": "Sänkningen gäller bara andra halvåret 2019 och är ingen varaktig, generell sänkning av skatten på bensin och diesel."
     },
     {
       "kind": "bet",

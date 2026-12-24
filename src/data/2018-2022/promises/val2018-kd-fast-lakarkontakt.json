@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["fast läkarkontakt", "primärvård", "vårdcentral", "patientlagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2021 fram ett förslag om en primärvårdsreform där patienter listar sig hos en vårdgivare i primärvården och reglerna om fast läkarkontakt förtydligas. Riksdagen biföll reformen i april 2022. Beslutet ger en lagfäst rätt till fast läkarkontakt i primärvården, med målet att varje patient ska vara listad hos en egen fast läkarkontakt.",
+    "reasoning": "Regeringen lade i december 2021 fram en primärvårdsreform om listning hos vårdcentral och regler om fast läkarkontakt. Riksdagen biföll reformen i april 2022. Två lagändringar, i patientlagen och i hälso- och sjukvårdslagen, trädde i kraft 1 juli 2022 och ger en laglig rätt till fast läkarkontakt i primärvården. De täcker bara en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i december 2021 fram ett förslag om en primärvårdsreform där patienter listar sig hos en vårdgivare i primärvården och reglerna om fast läkarkontakt förtydligas. Riksdagen biföll reformen i april 2022. Beslutet ger en lagfäst rätt till fast läkarkontakt i primärvården, med målet att varje patient ska vara listad hos en egen fast läkarkontakt.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -49,6 +55,26 @@
       "url": "https://data.riksdagen.se/dokument/H901SoU22.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-272",
+      "designation": "SFS 2022:272",
+      "title": "Lag (2022:272) om ändring i patientlagen (2014:821)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022272.html",
+      "relevance": "partial",
+      "note": "Lagen garanterar inte att alla har en fast läkarkontakt. Den ger en valmöjlighet inom vårdvalssystemen i primärvården och ålägger inte någon skyldighet att tilldela alla en läkare."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-273",
+      "designation": "SFS 2022:273",
+      "title": "Lag (2022:273) om ändring i hälso- och sjukvårdslagen (2017:30)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022273.html",
+      "relevance": "partial",
+      "note": "Lagen garanterar inte att alla har en fast läkarkontakt. Den ger en rätt att välja och få tillgång till en, och ingen skyldighet att se till att varje person faktiskt har en."
     }
   ]
 }

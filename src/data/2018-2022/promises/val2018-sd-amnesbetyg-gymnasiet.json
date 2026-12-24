@@ -17,15 +17,21 @@
   "committee": "UbU",
   "keywords": ["ämnesbetyg", "kursbetyg", "gymnasieskola", "betyg"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Betygsutredningen föreslog i augusti 2020 att ämnesbetyg ska ersätta kursbetyg i gymnasieskolan, gymnasiesärskolan och komvux. Regeringen lade i oktober 2021 fram ett förslag med samma innehåll. Riksdagen biföll det i februari 2022. Enligt beslutet ska ämnesbetygen gälla utbildning som påbörjas efter den 30 juni 2025.",
+    "reasoning": "Betygsutredningen föreslog i augusti 2020 att ämnesbetyg ska ersätta kursbetyg i gymnasieskolan. Regeringen lade i oktober 2021 fram ett förslag om detta, och riksdagen biföll det i februari 2022. Lagen som genomför löftet trädde i kraft den 15 juli 2022 och gäller utbildning som påbörjas efter den 30 juni 2025.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Betygsutredningen föreslog i augusti 2020 att ämnesbetyg ska ersätta kursbetyg i gymnasieskolan, gymnasiesärskolan och komvux. Regeringen lade i oktober 2021 fram ett förslag med samma innehåll. Riksdagen biföll det i februari 2022. Enligt beslutet ska ämnesbetygen gälla utbildning som påbörjas efter den 30 juni 2025.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -57,6 +63,16 @@
       "title": "Ämnesbetyg – betygen ska bättre spegla elevers kunskaper",
       "date": "2022-02-04",
       "url": "https://data.riksdagen.se/dokument/H901UbU7.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-147",
+      "designation": "SFS 2022:147",
+      "title": "Lag (2022:147) om ändring i skollagen (2010:800)",
+      "date": "2022-07-15",
+      "url": "https://svenskforfattningssamling.se/doc/2022147.html",
       "relevance": "full",
       "note": null
     }

@@ -17,14 +17,20 @@
   "committee": "SoU",
   "keywords": ["språkplikt", "sfi", "försörjningsstöd", "asylsökande"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2020 fram ett förslag om att den som får försörjningsstöd ska delta i svenska för invandrare (sfi) för att räknas som tillgänglig för arbete. Riksdagen biföll förslaget i februari 2021 och ändrade socialtjänstlagen. I juni 2021 angav riksdagen att kravet gällt sedan 1 april 2021. Dokumenten gäller den del av löftet som rör försörjningsstöd.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog i december 2020 en språkplikt, och riksdagen biföll förslaget i mars 2021. Ändringen i socialtjänstlagen trädde i kraft 1 april 2021: den som får försörjningsstöd måste delta i svenska för invandrare för att räknas som tillgänglig för arbetsmarknaden. Det täcker försörjningsstödsdelen av löftet, en del av det.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i december 2020 fram ett förslag om att den som får försörjningsstöd ska delta i svenska för invandrare (sfi) för att räknas som tillgänglig för arbete. Riksdagen biföll förslaget i februari 2021 och ändrade socialtjänstlagen. I juni 2021 angav riksdagen att kravet gällt sedan 1 april 2021. Dokumenten gäller den del av löftet som rör försörjningsstöd.",
         "date": "2026-12-23"
       }
     ]
@@ -53,10 +59,20 @@
       "dok_id": "H801SoU21",
       "designation": "Bet. 2020/21:SoU21",
       "title": "Språkplikt – deltagande i vuxenutbildning i svenska för invandrare (sfi) för rätt till försörjningsstöd",
-      "date": "2021-02-24",
+      "date": "2021-03-03",
       "url": "https://data.riksdagen.se/dokument/H801SoU21.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-159",
+      "designation": "SFS 2021:159",
+      "title": "Lag (2021:159) om ändring i socialtjänstlagen (2001:453)",
+      "date": "2021-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021159.html",
+      "relevance": "partial",
+      "note": "Språkplikten för asylsökande saknas, och för försörjningsstödstagare gäller den bara vid behov och med undantag för godtagbara skäl, utan en generell skyldighet."
     },
     {
       "kind": "bet",

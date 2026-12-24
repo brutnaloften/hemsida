@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["sexualbrott", "våldtäkt", "straffskärpning", "brottsbalken"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen gav 2019 och 2020 regeringen tillkännagivanden om att se över straffskalorna för sexualbrott och höja minimistraffet för våldtäkt till tre år. I april 2020 beslutade riksdagen också om ett högre minimistraff för grovt barnpornografibrott. Regeringen lade i april 2022 fram en proposition om kraftigt höjda minimistraff för bland annat våldtäkt, sexuella övergrepp och sexuella handlingar mot barn, och riksdagen biföll förslaget i juni 2022.",
+    "reasoning": "Riksdagen beslutade i juni 2022 att skärpa straffen för bland annat våldtäkt, sexuella övergrepp, sexualbrott mot barn och köp av sexuella tjänster, med nya brott och straffskalor. Lagen som genomför löftet trädde i kraft den 1 augusti 2022 och ändrar brottsbalken.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen gav 2019 och 2020 regeringen tillkännagivanden om att se över straffskalorna för sexualbrott och höja minimistraffet för våldtäkt till tre år. I april 2020 beslutade riksdagen också om ett högre minimistraff för grovt barnpornografibrott. Regeringen lade i april 2022 fram en proposition om kraftigt höjda minimistraff för bland annat våldtäkt, sexuella övergrepp och sexuella handlingar mot barn, och riksdagen biföll förslaget i juni 2022.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -45,7 +51,7 @@
       "dok_id": "H701JuU22",
       "designation": "Bet. 2019/20:JuU22",
       "title": "Barnpornografibrottet och preskription av brott mot barn",
-      "date": "2020-03-26",
+      "date": "2020-04-01",
       "url": "https://data.riksdagen.se/dokument/H701JuU22.html",
       "relevance": "partial",
       "note": null
@@ -55,7 +61,7 @@
       "dok_id": "H701JuU26",
       "designation": "Bet. 2019/20:JuU26",
       "title": "Straffrättsliga frågor",
-      "date": "2020-04-29",
+      "date": "2020-05-13",
       "url": "https://data.riksdagen.se/dokument/H701JuU26.html",
       "relevance": "partial",
       "note": null
@@ -97,6 +103,16 @@
       "title": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
       "date": "2022-06-10",
       "url": "https://data.riksdagen.se/dokument/H901JuU41.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1043",
+      "designation": "SFS 2022:1043",
+      "title": "Lag (2022:1043) om ändring i brottsbalken",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221043.html",
       "relevance": "full",
       "note": null
     }

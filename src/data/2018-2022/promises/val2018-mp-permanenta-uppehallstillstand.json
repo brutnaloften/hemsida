@@ -54,7 +54,22 @@
       "date": "2019-06-13",
       "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
       "relevance": "contradicts",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "abstain",
+        "C": "yes",
+        "M": "no",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "2",
+        "rubrik": "Förlängning och ändring av tillfälliga lagen m.m.",
+        "votering_id": "14b2658f-31f9-44c7-8107-a53ed1c0d9a6"
+      }
     },
     {
       "kind": "prop",

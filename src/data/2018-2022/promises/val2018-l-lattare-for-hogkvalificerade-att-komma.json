@@ -22,14 +22,20 @@
     "uppehållstillstånd"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i mars 2020 att regeringen ska ge utredningen om arbetskraftsinvandring nya direktiv, bland annat om att locka internationell kompetens. Regeringen föreslog i februari 2022 ett nytt uppehållstillstånd för vissa högkvalificerade som söker arbete eller undersöker att starta företag. Riksdagen biföll förslaget i april 2022 och ändrade reglerna om tillstånd för att söka arbete. Det gäller en del av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i februari 2022 fram ett förslag om ett nytt uppehållstillstånd för vissa högkvalificerade personer som vill söka arbete eller undersöka möjligheten att starta företag. Riksdagen biföll förslaget i april 2022. Lagen om ändring i utlänningslagen, som genomför löftet, trädde i kraft den 1 juni 2022.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i mars 2020 att regeringen ska ge utredningen om arbetskraftsinvandring nya direktiv, bland annat om att locka internationell kompetens. Regeringen föreslog i februari 2022 ett nytt uppehållstillstånd för vissa högkvalificerade som söker arbete eller undersöker att starta företag. Riksdagen biföll förslaget i april 2022 och ändrade reglerna om tillstånd för att söka arbete. Det gäller en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -48,7 +54,7 @@
       "dok_id": "H701SfU25",
       "designation": "Bet. 2019/20:SfU25",
       "title": "Nya direktiv till utredningen om arbetskraftsinvandring",
-      "date": "2020-03-26",
+      "date": "2020-04-01",
       "url": "https://data.riksdagen.se/dokument/H701SfU25.html",
       "relevance": "partial",
       "note": null
@@ -71,6 +77,16 @@
       "date": "2022-04-19",
       "url": "https://data.riksdagen.se/dokument/H901SfU22.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-303",
+      "designation": "SFS 2022:303",
+      "title": "Lag (2022:303) om ändring i utlänningslagen (2005:716)",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022303.html",
+      "relevance": "full",
       "note": null
     }
   ]

@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["utvisning på grund av brott", "utlänningslagen", "utländska medborgare", "påföljd"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2022 fram ett förslag om att utvisning på grund av brott ska bli möjlig i fler fall, bland annat genom lägre straffgränser och högre krav på hur väl etablerad personen är. Riksdagen biföll förslaget i juni 2022 och riktade samtidigt en uppmaning till regeringen om att införa obligatorisk prövning av utvisning vid brott.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i april 2022 fram ett förslag om skärpta regler för utvisning på grund av brott, och riksdagen biföll det i juni 2022. Lagen som genomför löftet trädde i kraft den 1 augusti 2022. Den ändrar utlänningslagen så att utvisning kan prövas och ske i fler fall än tidigare.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2022 fram ett förslag om att utvisning på grund av brott ska bli möjlig i fler fall, bland annat genom lägre straffgränser och högre krav på hur väl etablerad personen är. Riksdagen biföll förslaget i juni 2022 och riktade samtidigt en uppmaning till regeringen om att införa obligatorisk prövning av utvisning vid brott.",
         "date": "2026-12-23"
       }
     ]
@@ -55,6 +61,16 @@
       "title": "Utvisning på grund av brott – ett skärpt regelverk",
       "date": "2022-06-08",
       "url": "https://data.riksdagen.se/dokument/H901SfU28.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1015",
+      "designation": "SFS 2022:1015",
+      "title": "Lag (2022:1015) om ändring i utlänningslagen (2005:716)",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221015.html",
       "relevance": "full",
       "note": null
     }

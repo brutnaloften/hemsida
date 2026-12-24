@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i september 2020 om utökad förundersökningsrätt för Tullverket och bad regeringen ge Tullverket rätt att stoppa och beslagta misstänkt stöldgods. Regeringen lade i maj 2021 fram ett förslag om vidgade befogenheter att ingripa mot brott, och riksdagen biföll det i juni 2021. En utredning från september 2022 föreslår en generell rätt för tulltjänstemän att stoppa fordon.",
+    "reasoning": "Riksdagen beslutade i september 2020 att Tullverkets förundersökningsrätt utvidgas. Regeringen föreslog i maj 2021 vidare befogenheter att ingripa mot brott, och riksdagen biföll det i juni 2021. En lag om ändring i smugglingslagen trädde i kraft 1 augusti 2021 och ger tulltjänstemän rätt att ingripa vid misstänkt stöldgods under tullkontroller. En utredning föreslog 2022 en allmän rätt att stoppa fordon.",
     "date": "2026-12-24",
     "history": [
       {
@@ -59,6 +59,16 @@
       "url": "https://data.riksdagen.se/dokument/H801JuU37.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-761",
+      "designation": "SFS 2021:761",
+      "title": "Lag (2021:761) om ändring i lagen (2000:1225) om straff för smuggling",
+      "date": "2021-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021761.html",
+      "relevance": "partial",
+      "note": "Texten visar ingen uttrycklig rätt att stoppa och undersöka fordon med misstänkt stöldgods, och ingripandena är villkorade av Polismyndighetens godkännande."
     },
     {
       "kind": "bet",

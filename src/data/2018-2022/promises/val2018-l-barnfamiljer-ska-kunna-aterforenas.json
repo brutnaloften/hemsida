@@ -17,14 +17,20 @@
   "committee": "SfU",
   "keywords": ["familjeåterförening", "anhöriginvandring", "barnfamiljer", "tillfälliga lagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i maj 2019 fram ett förslag som ger både flyktingar och personer med alternativt skyddsbehov rätt till anhöriginvandring. Riksdagen beslutade i juni 2019 att utvidga möjligheten för anhöriga att återförenas för vissa som har skyddsbehov. Detta gäller en del av löftet. Ett beslut i juni 2021 motverkar löftet genom att kräva välgrundade utsikter till långvarig vistelse och ta bort undantaget från försörjningskravet.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog i maj 2019 att den tillfälliga asyllagen förlängs och att familjeåterförening utvidgas. Riksdagen beslutade det i juni 2019. Lagen trädde i kraft 20 juli 2019 och låter alternativt skyddsbehövande med goda utsikter till permanent tillstånd ta hit anhöriga, vilket täcker en del av löftet. Ett beslut i juni 2021 motverkar löftet genom krav på välgrundade utsikter till långvarig vistelse och borttaget undantag från försörjningskravet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i maj 2019 fram ett förslag som ger både flyktingar och personer med alternativt skyddsbehov rätt till anhöriginvandring. Riksdagen beslutade i juni 2019 att utvidga möjligheten för anhöriga att återförenas för vissa som har skyddsbehov. Detta gäller en del av löftet. Ett beslut i juni 2021 motverkar löftet genom att kräva välgrundade utsikter till långvarig vistelse och ta bort undantaget från försörjningskravet.",
         "date": "2026-12-23"
       }
     ]
@@ -57,6 +63,16 @@
       "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-481",
+      "designation": "SFS 2019:481",
+      "title": "Lag (2019:481) om dels fortsatt giltighet av lagen (2016:752) om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige, dels ändring i samma lag",
+      "date": "2019-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/2019481.html",
+      "relevance": "partial",
+      "note": "Lagen förlänger de tillfälliga begränsningarna till 2021 och gör ingen generell eller särskild möjlighet för alla barnfamiljer att återförenas. Texten visar inte att alla barnfamiljer omfattas."
     },
     {
       "kind": "bet",

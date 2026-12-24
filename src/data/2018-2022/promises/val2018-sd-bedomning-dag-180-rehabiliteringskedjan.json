@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["rehabiliteringskedjan", "dag 180", "normalt förekommande arbete", "sjukpenning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i januari 2021 att prövningen mot normalt förekommande arbete vid dag 180 skjuts upp för den som väntas återgå till sin arbetsgivare senast dag 365. Riksdagen beslutade om detta i mars 2021. I oktober 2021 godkände riksdagen en lagändring så att prövningen efter dag 180 sker mot en angiven yrkesgrupp med normalt förekommande jobb i stället för mot hela arbetsmarknaden.",
+    "reasoning": "Riksdagen beslutade i mars 2021 om ändrade regler i sjukförsäkringen, och lagen trädde i kraft den 15 mars 2021. Den skjuter upp prövningen mot normalt förekommande arbete när personen sannolikt kan återgå till sin arbetsgivare senast dag 365, vilket täcker en del av löftet. I oktober 2021 beslutade riksdagen om en ändring där prövningen efter dag 180 sker mot en angiven yrkesgrupp.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i januari 2021 att prövningen mot normalt förekommande arbete vid dag 180 skjuts upp för den som väntas återgå till sin arbetsgivare senast dag 365. Riksdagen beslutade om detta i mars 2021. I oktober 2021 godkände riksdagen en lagändring så att prövningen efter dag 180 sker mot en angiven yrkesgrupp med normalt förekommande jobb i stället för mot hela arbetsmarknaden.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -45,10 +51,20 @@
       "dok_id": "H801FiU41",
       "designation": "Bet. 2020/21:FiU41",
       "title": "Extra ändringsbudget för 2021 – Vissa ändrade regler inom sjukförsäkringen",
-      "date": "2021-02-26",
+      "date": "2021-03-03",
       "url": "https://data.riksdagen.se/dokument/H801FiU41.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-160",
+      "designation": "SFS 2021:160",
+      "title": "Lag (2021:160) om ändring i socialförsäkringsbalken",
+      "date": "2021-03-15",
+      "url": "https://svenskforfattningssamling.se/doc/2021160.html",
+      "relevance": "partial",
+      "note": "Ingen generell prövning mot yrken inom den försäkrades kompetensområde i stället för hela arbetsmarknaden fram till dag 365. Ändringen gäller bara dem som väntas återgå till sin arbetsgivare, och den innebär att prövningen skjuts upp, inte att den ändras."
     },
     {
       "kind": "bet",

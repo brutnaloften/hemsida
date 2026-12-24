@@ -22,15 +22,21 @@
     "skyddsbehövande"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2019 att förlänga den tillfälliga lagen, där tidsbegränsade uppehållstillstånd är huvudregel för den som får skydd. Regeringen föreslog i april 2021 ändrade regler i utlänningslagen med samma huvudregel och permanent tillstånd först efter minst tre år. Riksdagen biföll förslaget i juni 2021: tre år för flyktingar och 13 månader för alternativt skyddsbehövande.",
+    "reasoning": "Riksdagen beslutade i juni 2019 att förlänga den tillfälliga lagen, där tidsbegränsade uppehållstillstånd är huvudregel för den som får skydd. Regeringen lade i april 2021 fram ett förslag om ändrade regler i utlänningslagen, och riksdagen biföll det i juni 2021. Lagen som genomför löftet trädde i kraft den 20 juli 2021. Tillfälliga tillstånd är huvudregel, och permanent tillstånd kan komma först efter att krav är uppfyllda.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i juni 2019 att förlänga den tillfälliga lagen, där tidsbegränsade uppehållstillstånd är huvudregel för den som får skydd. Regeringen föreslog i april 2021 ändrade regler i utlänningslagen med samma huvudregel och permanent tillstånd först efter minst tre år. Riksdagen biföll förslaget i juni 2021: tre år för flyktingar och 13 månader för alternativt skyddsbehövande.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -62,6 +68,16 @@
       "title": "Ändrade regler i utlänningslagen",
       "date": "2021-06-21",
       "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-765",
+      "designation": "SFS 2021:765",
+      "title": "Lag (2021:765) om ändring i utlänningslagen (2005:716)",
+      "date": "2021-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/2021765.html",
       "relevance": "full",
       "note": null
     }

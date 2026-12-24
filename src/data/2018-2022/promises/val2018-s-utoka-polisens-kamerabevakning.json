@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["kamerabevakning", "polisen", "tillståndsplikt"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i juni 2019 fram ett förslag om att ta bort tillståndskravet för polisens kamerabevakning, och riksdagen biföll ändringarna i november 2019. De gäller även Säpo, Kustbevakningen och Tullverket. Våren 2020 föreslog regeringen och beslutade riksdagen att tillståndskravet tas bort i kollektivtrafik, på flygplatser och apotek, vilket rör andra aktörer än polisen.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog i juni 2019 att polisens kamerabevakning inte längre ska kräva tillstånd, för att polisen lättare ska kunna bekämpa och utreda brott. Riksdagen biföll i november 2019 ändringen, som även gäller Säpo, Kustbevakningen och Tullverket. Lagen som genomför löftet trädde i kraft den 1 januari 2020.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i juni 2019 fram ett förslag om att ta bort tillståndskravet för polisens kamerabevakning, och riksdagen biföll ändringarna i november 2019. De gäller även Säpo, Kustbevakningen och Tullverket. Våren 2020 föreslog regeringen och beslutade riksdagen att tillståndskravet tas bort i kollektivtrafik, på flygplatser och apotek, vilket rör andra aktörer än polisen.",
         "date": "2026-12-23"
       }
     ]
@@ -65,6 +71,16 @@
       "title": "Kamerabevakning i brottsbekämpningen  -  ett enklare förfarande",
       "date": "2019-11-07",
       "url": "https://data.riksdagen.se/dokument/H701JuU5.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1163",
+      "designation": "SFS 2019:1163",
+      "title": "Lag (2019:1163) om ändring i kamerabevakningslagen (2018:1200)",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191163.html",
       "relevance": "full",
       "note": null
     },

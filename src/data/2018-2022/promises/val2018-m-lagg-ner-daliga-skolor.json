@@ -17,15 +17,21 @@
   "committee": "UbU",
   "keywords": ["Skolinspektionen", "stänga skolor", "friskolor", "kommunala skolor"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i november 2021 fram ett förslag om att Skolinspektionen ska kunna stänga skolor med allvarliga brister, även kommunala. Riksdagen beslutade om det i februari 2022, så att kommunala och fristående skolor får samma regler. I juni 2022 beslutade riksdagen också att godkännanden kan återkallas för olämpliga huvudmän bland konfessionella friskolor, en snäv del av löftet.",
+    "reasoning": "Regeringen föreslog i november 2021 att Skolinspektionen ska kunna stänga skolor med allvarliga brister, även kommunala. Riksdagen beslutade om det i februari 2022. En ändring i skollagen trädde i kraft 1 juli 2022. Den ger Skolinspektionen möjlighet att förbjuda verksamhet eller återkalla godkännanden, med likartade regler för kommunala och fristående skolor. Det täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i november 2021 fram ett förslag om att Skolinspektionen ska kunna stänga skolor med allvarliga brister, även kommunala. Riksdagen beslutade om det i februari 2022, så att kommunala och fristående skolor får samma regler. I juni 2022 beslutade riksdagen också att godkännanden kan återkallas för olämpliga huvudmän bland konfessionella friskolor, en snäv del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -45,7 +51,7 @@
       "dok_id": "H901UbU10",
       "designation": "Bet. 2021/22:UbU10",
       "title": "Utökade möjligheter att stänga skolor med allvarliga brister",
-      "date": "2022-01-25",
+      "date": "2022-02-02",
       "url": "https://data.riksdagen.se/dokument/H901UbU10.html",
       "relevance": "partial",
       "note": null
@@ -59,6 +65,16 @@
       "url": "https://data.riksdagen.se/dokument/H901UbU29.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-115",
+      "designation": "SFS 2022:115",
+      "title": "Lag (2022:115) om ändring i skollagen (2010:800)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022115.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller ingen skyldighet att lägga ner skolor som år efter år inte förbättras. Den ger bara möjlighet att ingripa vid allvarliga missförhållanden efter föreläggande och sätter inget generellt kvalitetskriterium för nedläggning."
     }
   ]
 }

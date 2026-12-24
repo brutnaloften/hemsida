@@ -22,15 +22,21 @@
     "reserverade dagar"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i november 2018 om föräldrapenning för fler familjekonstellationer. Beslutet motverkar löftet, eftersom förslaget om reserverade dagar på grundnivå avslogs. Regeringen föreslog i mars 2022 att 90 dagar på grundnivå reserveras för varje förälder, och riksdagen beslutade om det i juni 2022. Det gäller en del av löftet: en begränsad reservation av dagar, medan övriga dagar kan överlåtas.",
+    "reasoning": "Ett riksdagsbeslut i november 2018 motverkar löftet. Riksdagen avslog då regeringens förslag att reservera dagar med föräldrapenning på grundnivå. Regeringen föreslog i mars 2022, och riksdagen beslutade i juni 2022, att 90 dagar på grundnivå reserveras för varje förälder. Ändringen i socialförsäkringsbalken trädde i kraft den 2 augusti 2022 och täcker en del av löftet genom en begränsad reservation av dagar.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i november 2018 om föräldrapenning för fler familjekonstellationer. Beslutet motverkar löftet, eftersom förslaget om reserverade dagar på grundnivå avslogs. Regeringen föreslog i mars 2022 att 90 dagar på grundnivå reserveras för varje förälder, och riksdagen beslutade om det i juni 2022. Det gäller en del av löftet: en begränsad reservation av dagar, medan övriga dagar kan överlåtas.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -64,6 +70,16 @@
       "url": "https://data.riksdagen.se/dokument/H901AU14.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1291",
+      "designation": "SFS 2022:1291",
+      "title": "Lag (2022:1291) om ändring i socialförsäkringsbalken",
+      "date": "2022-08-02",
+      "url": "https://svenskforfattningssamling.se/doc/20221291.html",
+      "relevance": "partial",
+      "note": "De 90 reserverade dagarna fanns redan för föräldrapenning på sjukpenningnivå; lagen utvidgar bara reserveringen till dagar på grundnivå, och antalet reserverade dagar ökar inte."
     }
   ]
 }

@@ -17,15 +17,21 @@
   "committee": "AU",
   "keywords": ["rätt till heltid", "heltid som norm", "deltid", "ofrivillig deltid"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En utredning från februari 2019 föreslog skydd mot ofrivillig deltid. En utredning från juni 2021 rekommenderade heltid som norm inom äldreomsorgen. En departementspromemoria föreslog sedan att anställningsavtal ska gälla heltid som huvudregel, och regeringen lade fram det i en proposition i mars 2022. Riksdagen biföll förslaget i juni 2022 som en del av en bredare reform av arbetsrätten.",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att anställningsavtal ska gälla heltid om inget annat avtalats. Riksdagen beslutade om förslaget i juni 2022, och ändringen i anställningsskyddslagen trädde i kraft den 30 juni 2022. Lagen täcker en del av löftet, eftersom heltid som norm är en av flera delar i den större arbetsrättsreformen.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En utredning från februari 2019 föreslog skydd mot ofrivillig deltid. En utredning från juni 2021 rekommenderade heltid som norm inom äldreomsorgen. En departementspromemoria föreslog sedan att anställningsavtal ska gälla heltid som huvudregel, och regeringen lade fram det i en proposition i mars 2022. Riksdagen biföll förslaget i juni 2022 som en del av en bredare reform av arbetsrätten.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -79,6 +85,16 @@
       "url": "https://data.riksdagen.se/dokument/H901AU12.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-835",
+      "designation": "SFS 2022:835",
+      "title": "Lag (2022:835) om ändring i lagen (1982:80) om anställningsskydd",
+      "date": "2022-06-30",
+      "url": "https://svenskforfattningssamling.se/doc/2022835.html",
+      "relevance": "partial",
+      "note": "Texten visar ingen generell rättighet till heltid för redan deltidsanställda. Heltid blir en utgångsregel som parterna kan avtala bort, och kollektivavtal kan avvika från 7 a och 7 b §§."
     }
   ]
 }

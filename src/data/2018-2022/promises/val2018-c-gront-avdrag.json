@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["grönt avdrag", "ROT-avdrag", "solceller", "skattereduktion"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i september 2020 fram budgetpropositionen för 2021. Från 1 januari 2021 började lagar gälla om skattereduktion för installation av grön teknik och om ändringar i inkomstskattelagen. I maj 2021 beslutade riksdagen om utökad skattebefrielse för egenproducerad el, till exempel solel. Dessa delar täcker en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,36 @@
       "promises": ["januari-avdrag-for-gron-teknik"],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1066",
+      "designation": "SFS 2020:1066",
+      "title": "Lag (2020:1066) om förfarandet vid skattereduktion för installation av grön teknik",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201066.html",
+      "relevance": "partial",
+      "note": "Avdraget gäller bara solceller, batterilager och laddpunkter och är lägre än ett dubbelt ROT-avdrag: för solceller ges 15 procent av kostnaden, för lagring och laddning 50 procent."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "partial",
+      "note": "Avdraget är begränsat till vissa installationer av grön teknik och är inte uttryckligen ett dubbelt ROT-avdrag. Nivåerna är lägre än dubbla ROT, och bredare klimatsmarta investeringar i hemmet täcks inte."
     },
     {
       "kind": "bet",

@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["garantipension", "grundskydd", "bostadstillägg", "pension"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i oktober 2019 att höja garantipensionen och taket för bostadstillägget från 2020, och finansierade det i december 2019. Därefter höjdes bostadstillägget ytterligare i budgeten för 2022. Lagen som genomför löftet trädde i kraft den 15 juli 2022.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -44,6 +51,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H9031",
+      "designation": "Prop. 2021/22:1",
+      "title": "Budgetpropositionen för 2022",
+      "date": "2021-09-20",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901SfU2",
       "designation": "Bet. 2021/22:SfU2",
@@ -51,6 +68,46 @@
       "date": "2021-12-08",
       "url": "https://data.riksdagen.se/dokument/H901SfU2.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1244",
+      "designation": "SFS 2021:1244",
+      "title": "Lag (2021:1244) om ändring i socialförsäkringsbalken",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211244.html",
+      "relevance": "partial",
+      "note": "Lagen ändrar inte garantipensionen eller äldreförsörjningsstödet direkt, och texten visar inte att åtgärden riktar sig specifikt till garantipensionärer eller att grundskyddet förbättras i hela sin bredd."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903269",
+      "designation": "Prop. 2021/22:269",
+      "title": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "date": "2022-06-17",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU49",
+      "designation": "Bet. 2021/22:FiU49",
+      "title": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "date": "2022-06-21",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1031",
+      "designation": "SFS 2022:1031",
+      "title": "Lag (2022:1031) om ändring i socialförsäkringsbalken",
+      "date": "2022-07-15",
+      "url": "https://svenskforfattningssamling.se/doc/20221031.html",
+      "relevance": "full",
       "note": null
     }
   ]

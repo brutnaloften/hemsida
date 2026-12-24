@@ -17,15 +17,21 @@
   "committee": "CU",
   "keywords": ["gemensam vårdnad", "enskild vårdnad", "vårdnadstvist", "föräldrabalken"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om att en domstol ska kunna besluta om gemensam vårdnad när det är bäst för barnet, även om båda föräldrarna motsätter sig det. Riksdagen biföll förslaget i maj 2021. Dokumenten gäller själva åtgärden i löftet.",
+    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om att domstolen ska kunna döma till gemensam vårdnad när det är bäst för barnet, även om båda föräldrarna motsätter sig det. Riksdagen beslutade i maj 2021 i enlighet med förslaget. Lagen som genomför löftet trädde i kraft den 1 juli 2021.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2021 fram ett förslag om att en domstol ska kunna besluta om gemensam vårdnad när det är bäst för barnet, även om båda föräldrarna motsätter sig det. Riksdagen biföll förslaget i maj 2021. Dokumenten gäller själva åtgärden i löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -47,6 +53,16 @@
       "title": "Ett stärkt barnrättsperspektiv i vårdnadstvister",
       "date": "2021-05-21",
       "url": "https://data.riksdagen.se/dokument/H801CU17.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-528",
+      "designation": "SFS 2021:528",
+      "title": "Lag (2021:528) om ändring i föräldrabalken",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021528.html",
       "relevance": "full",
       "note": null
     }

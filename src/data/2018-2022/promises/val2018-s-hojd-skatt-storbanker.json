@@ -17,14 +17,20 @@
   "committee": "SkU",
   "keywords": ["bankskatt", "storbanker", "finansiell verksamhet"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om en ny riskskatt för stora kreditinstitut med skulder över 150 miljarder kronor, med en skattesats på 0,05 procent som höjs till 0,06 procent. Riksdagen biföll förslaget i december 2021. Skatteutskottet skriver i sitt betänkande att beskattningen av systemviktiga institut bör öka. Dokumenten gäller höjd beskattning av storbanker.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om en riskskatt för stora kreditinstitut, och riksdagen biföll det i december 2021. Lagen innebär att banker och andra kreditinstitut med skulder över 150 miljarder kronor betalar en särskild skatt. Lagen som genomför löftet trädde i kraft den 1 januari 2022. En ändring av lagen trädde i kraft den 1 januari 2023.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om en ny riskskatt för stora kreditinstitut med skulder över 150 miljarder kronor, med en skattesats på 0,05 procent som höjs till 0,06 procent. Riksdagen biföll förslaget i december 2021. Skatteutskottet skriver i sitt betänkande att beskattningen av systemviktiga institut bör öka. Dokumenten gäller höjd beskattning av storbanker.",
         "date": "2026-12-23"
       }
     ]
@@ -57,6 +63,26 @@
       "url": "https://data.riksdagen.se/dokument/H901SkU11.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1256",
+      "designation": "SFS 2021:1256",
+      "title": "Lag (2021:1256) om riskskatt för kreditinstitut",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211256.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1257",
+      "designation": "SFS 2021:1257",
+      "title": "Lag (2021:1257) om ändring i lagen (2021:1256) om riskskatt för kreditinstitut",
+      "date": "2023-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211257.html",
+      "relevance": "partial",
+      "note": "Själva införandet av riskskatten (gränsvärde, beskattningsunderlag) ligger i en annan lag; denna lag är bara en höjning av skattesatsen, och ingen nivå på höjningen anges i löftet."
     }
   ]
 }

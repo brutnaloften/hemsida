@@ -17,14 +17,20 @@
   "committee": "UbU",
   "keywords": ["särskilt stöd", "undervisningsgrupp", "skollagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i juni 2020 en reglering av kommunala resursskolor i skollagen. Regeringen lade i mars 2022 fram ett förslag om att reglera resursskolor, med placering efter ansökan och som en form av särskilt stöd, och riksdagen beslutade om detta i maj 2022. Det gäller stöd i mindre grupp genom resursskolor, och riksdagen bad också om en utredning om finansiering.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att reglera resursskolor i skollagen, med plats genom ansökan och som en form av särskilt stöd. Riksdagen beslutade i juni 2022 i linje med det, och ändringen i skollagen trädde i kraft den 2 juli 2022. Lagen täcker bara en del av löftet: stöd i en mindre grupp genom resursskolor.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i juni 2020 en reglering av kommunala resursskolor i skollagen. Regeringen lade i mars 2022 fram ett förslag om att reglera resursskolor, med placering efter ansökan och som en form av särskilt stöd, och riksdagen beslutade om detta i maj 2022. Det gäller stöd i mindre grupp genom resursskolor, och riksdagen bad också om en utredning om finansiering.",
         "date": "2026-12-23"
       }
     ]
@@ -63,10 +69,20 @@
       "dok_id": "H901UbU31",
       "designation": "Bet. 2021/22:UbU31",
       "title": "Resursskolor och tilläggsbelopp för särskilt stöd",
-      "date": "2022-05-20",
+      "date": "2022-06-01",
       "url": "https://data.riksdagen.se/dokument/H901UbU31.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-724",
+      "designation": "SFS 2022:724",
+      "title": "Lag (2022:724) om ändring i skollagen (2010:800)",
+      "date": "2022-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/2022724.html",
+      "relevance": "partial",
+      "note": "Lagen gör inte generellt särskilt stöd i mindre undervisningsgrupp lättare att få, till exempel genom lägre krav i skolans ordinarie stödregler. Den gäller bara resursskolor."
     }
   ]
 }

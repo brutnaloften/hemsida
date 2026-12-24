@@ -17,15 +17,21 @@
   "committee": "SkU",
   "keywords": ["bensinskatt", "överindexering", "drivmedelsskatt", "energiskatt"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2019 fram ett förslag om att skatten på bensin och diesel under andra halvåret 2019 bara ska räknas upp med inflationen, utan det extra påslaget på 2 procentenheter. Riksdagen beslutade i juni 2019 i enlighet med förslaget. Det gäller endast 1 juli–31 december 2019, alltså en tillfällig åtgärd.",
+    "reasoning": "Regeringen föreslog i april 2019 att skatten på bensin och diesel andra halvåret 2019 bara skulle räknas om med inflationen, utan det extra påslaget. Riksdagen beslutade om detta i juni 2019 och lagen trädde i kraft 1 juli 2019. Därefter följde liknande beslut om pausad indexering, med lagar som trädde i kraft 1 januari 2021 och 1 november 2021. Lagarna täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2019 fram ett förslag om att skatten på bensin och diesel under andra halvåret 2019 bara ska räknas upp med inflationen, utan det extra påslaget på 2 procentenheter. Riksdagen beslutade i juni 2019 i enlighet med förslaget. Det gäller endast 1 juli–31 december 2019, alltså en tillfällig åtgärd.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -45,10 +51,80 @@
       "dok_id": "H601SkU22",
       "designation": "Bet. 2018/19:SkU22",
       "title": "Befrielse från koldioxid- och energiskatt och förändrad omräkning av skatt för diesel och bensin",
-      "date": "2019-05-27",
+      "date": "2019-06-04",
       "url": "https://data.riksdagen.se/dokument/H601SkU22.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-447",
+      "designation": "SFS 2019:447",
+      "title": "Lag (2019:447) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019447.html",
+      "relevance": "partial",
+      "note": "Överindexeringen slopas bara för andra halvåret 2019 och inte permanent."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80329",
+      "designation": "Prop. 2020/21:29",
+      "title": "Pausad BNP-indexering för drivmedel",
+      "date": "2020-10-22",
+      "url": "https://data.riksdagen.se/dokument/H80329.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU13",
+      "designation": "Bet. 2020/21:SkU13",
+      "title": "Pausad BNP-indexering för drivmedel",
+      "date": "2020-11-26",
+      "url": "https://data.riksdagen.se/dokument/H801SkU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1155",
+      "designation": "SFS 2020:1155",
+      "title": "Lag (2020:1155) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201155.html",
+      "relevance": "partial",
+      "note": "Lagen avskaffar inte överindexeringen permanent: från 2022 gäller fortfarande ett årligt tillägg på två procentenheter för bensin och diesel, och någon faktisk sänkning av bensinskatten framgår inte."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803196",
+      "designation": "Prop. 2020/21:196",
+      "title": "Pausad BNP-indexering av skatten på bensin och diesel för 2022",
+      "date": "2021-05-18",
+      "url": "https://data.riksdagen.se/dokument/H803196.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU37",
+      "designation": "Bet. 2020/21:SkU37",
+      "title": "Pausad BNP-indexering av skatten på bensin och diesel för 2022",
+      "date": "2021-09-28",
+      "url": "https://data.riksdagen.se/dokument/H801SkU37.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-882",
+      "designation": "SFS 2021:882",
+      "title": "Lag (2021:882) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2021-11-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021882.html",
+      "relevance": "partial",
+      "note": "Avskaffandet är bara tillfälligt (gäller t.o.m. 31 oktober 2022) och gäller ett enda år, inte permanent. Det är inte heller någon faktisk sänkning av bensinskatten."
     }
   ]
 }
