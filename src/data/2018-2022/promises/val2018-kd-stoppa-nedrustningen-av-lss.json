@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["LSS", "personlig assistans", "assistansersättning", "funktionsnedsättning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i mars 2022 om ett betänkande om stöd till personer med funktionsnedsättning, där flera motioner avslogs men riksdagen ställde sig bakom uppmaningar om bredare assistansberättigande hjälpmoment och om statligt ansvar för personlig assistans. Regeringen lade samma månad fram ett förslag om att utvidga personlig assistans för personer med psykisk funktionsnedsättning, och riksdagen fattade beslut om det i juni 2022. Dokumenten gäller delar av löftet, främst assistansen.",
+    "reasoning": "Riksdagen beslutade i juni 2022 om en ändring i lagen om stöd och service till vissa funktionshindrade (LSS), efter ett regeringsförslag från mars 2022. Ändringen, som trädde i kraft 1 januari 2023, ger personer med psykisk funktionsnedsättning bredare rätt till personlig assistans och stärker rättssäkerheten för barn. Den täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i mars 2022 om ett betänkande om stöd till personer med funktionsnedsättning, där flera motioner avslogs men riksdagen ställde sig bakom uppmaningar om bredare assistansberättigande hjälpmoment och om statligt ansvar för personlig assistans. Regeringen lade samma månad fram ett förslag om att utvidga personlig assistans för personer med psykisk funktionsnedsättning, och riksdagen fattade beslut om det i juni 2022. Dokumenten gäller delar av löftet, främst assistansen.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -59,6 +65,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SoU34.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1227",
+      "designation": "SFS 2022:1227",
+      "title": "Lag (2022:1227) om ändring i lagen (1993:387) om stöd och service till vissa funktionshindrade",
+      "date": "2023-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221227.html",
+      "relevance": "partial",
+      "note": "Lagen återupprättar inte LSS som frihetsreform i bred mening och stoppar inte nedrustningen generellt, utan ersätter bara det borttagna grundläggande behovet för personer med psykisk funktionsnedsättning."
     }
   ]
 }

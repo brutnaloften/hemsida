@@ -17,14 +17,20 @@
   "committee": "SfU",
   "keywords": ["tillfälliga lagen", "uppehållstillstånd", "asyllagen", "utlänningslagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i maj 2019 att den tillfälliga lagen om begränsningar av uppehållstillstånd skulle förlängas till juli 2021, och riksdagen beslutade om förlängningen i juni 2019. Ett riksdagsbeslut i december 2020 om försörjningskravet gäller bara en del av löftet. Ett förslag i april 2021 motverkar löftet genom att lagen skulle upphöra i juli 2021 och ersättas av permanenta ändringar i utlänningslagen.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog i maj 2019 att den tillfälliga asyllagen skulle förlängas till juli 2021. Riksdagen beslutade om det i juni 2019, och förlängningen trädde i kraft den 20 juli 2019. Den täcker en del av löftet. I december 2020 uppmanade riksdagen regeringen att avstå från att lätta på kraven för permanent uppehållstillstånd. Ett förslag i april 2021 motverkar löftet genom att lagen upphör att gälla den 20 juli 2021 och ersätts av permanenta ändringar i utlänningslagen.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i maj 2019 att den tillfälliga lagen om begränsningar av uppehållstillstånd skulle förlängas till juli 2021, och riksdagen beslutade om förlängningen i juni 2019. Ett riksdagsbeslut i december 2020 om försörjningskravet gäller bara en del av löftet. Ett förslag i april 2021 motverkar löftet genom att lagen skulle upphöra i juli 2021 och ersättas av permanenta ändringar i utlänningslagen.",
         "date": "2026-12-23"
       }
     ]
@@ -59,7 +65,32 @@
       "date": "2019-06-13",
       "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "abstain",
+        "C": "yes",
+        "M": "no",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "2",
+        "rubrik": "Förlängning och ändring av tillfälliga lagen m.m.",
+        "votering_id": "14b2658f-31f9-44c7-8107-a53ed1c0d9a6"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-481",
+      "designation": "SFS 2019:481",
+      "title": "Lag (2019:481) om dels fortsatt giltighet av lagen (2016:752) om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige, dels ändring i samma lag",
+      "date": "2019-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/2019481.html",
+      "relevance": "partial",
+      "note": "Lagen förlängdes, men en av dess centrala begränsningar togs bort: alternativt skyddsbehövande fick åter rätt till familjeåterförening."
     },
     {
       "kind": "bet",

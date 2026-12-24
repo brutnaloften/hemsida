@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["straffskärpning", "minimistraff", "återfall", "grova brott"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i maj 2020 att be regeringen höja minimistraffen för bland annat våldtäkt och grov stöld samt införa ett nytt inbrottsstöldsbrott. Riksdagen beslutade i november 2021 att slopa straffrabatten för unga myndiga vid allvarlig brottslighet och i juni 2022 om skärpta straff för våldtäkt och andra sexualbrott, inklusive högre minimistraff. Detta täcker bara delar av löftet.",
+    "reasoning": "Riksdagen beslutade i maj 2020 om ett tillkännagivande till regeringen om högre minimistraff för bland annat våldtäkt och grov stöld. I november 2021 beslutade riksdagen att slopa straffrabatten för unga myndiga vid allvarlig brottslighet, och lagen trädde i kraft i januari 2022. Skärpta minimistraff för våldtäkt och andra sexuella kränkningar trädde i kraft i augusti 2022. Lagarna täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i maj 2020 att be regeringen höja minimistraffen för bland annat våldtäkt och grov stöld samt införa ett nytt inbrottsstöldsbrott. Riksdagen beslutade i november 2021 att slopa straffrabatten för unga myndiga vid allvarlig brottslighet och i juni 2022 om skärpta straff för våldtäkt och andra sexualbrott, inklusive högre minimistraff. Detta täcker bara delar av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -35,7 +41,7 @@
       "dok_id": "H701JuU26",
       "designation": "Bet. 2019/20:JuU26",
       "title": "Straffrättsliga frågor",
-      "date": "2020-04-29",
+      "date": "2020-05-13",
       "url": "https://data.riksdagen.se/dokument/H701JuU26.html",
       "relevance": "partial",
       "note": null
@@ -61,6 +67,16 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1103",
+      "designation": "SFS 2021:1103",
+      "title": "Lag (2021:1103) om ändring i brottsbalken",
+      "date": "2022-01-02",
+      "url": "https://svenskforfattningssamling.se/doc/20211103.html",
+      "relevance": "partial",
+      "note": "Lagen höjer inga minimistraff och inför ingen allmän, bred straffskärpning för alla brottstyper eller åldersgrupper; den gäller bara unga vuxna 18–20 år."
+    },
+    {
       "kind": "prop",
       "dok_id": "H903231",
       "designation": "Prop. 2021/22:231",
@@ -79,6 +95,16 @@
       "url": "https://data.riksdagen.se/dokument/H901JuU41.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1043",
+      "designation": "SFS 2022:1043",
+      "title": "Lag (2022:1043) om ändring i brottsbalken",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221043.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte breda straffskärpningar över brottsbalken i övrigt (t.ex. våldsbrott, egendomsbrott) och inte särskilt höjda minimistraff för upprepade brott."
     }
   ]
 }

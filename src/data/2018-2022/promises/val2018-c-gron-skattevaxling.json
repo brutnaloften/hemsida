@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["grön skatteväxling", "miljöskatter", "skatt på arbete", "koldioxidskatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2019 att sänka skatten på bensin och diesel, vilket motverkar löftet. Riksdagen införde en skatt på plastbärkassar i januari 2020 och en skattereduktion för förvärvsinkomster i december 2020. Efter ett regeringsförslag i mars 2021 beslutade riksdagen i maj att slopa nedsättningen av energiskatt på bränslen i vissa sektorer. Lagändringarna trädde i kraft 1 juli 2021 och 1 januari 2022. Tillsammans täcker de delar av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -36,7 +43,7 @@
       "dok_id": "H701SkU15",
       "designation": "Bet. 2019/20:SkU15",
       "title": "Sänkt skatt på drivmedel",
-      "date": "2019-11-28",
+      "date": "2019-12-04",
       "url": "https://data.riksdagen.se/dokument/H701SkU15.html",
       "relevance": "contradicts",
       "note": null
@@ -56,10 +63,50 @@
       "dok_id": "H801SkU14",
       "designation": "Bet. 2020/21:SkU14",
       "title": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
-      "date": "2020-11-26",
+      "date": "2020-12-02",
       "url": "https://data.riksdagen.se/dokument/H801SkU14.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80397",
+      "designation": "Prop. 2020/21:97",
+      "title": "Slopad nedsättning av energiskatt på bränslen i vissa sektorer",
+      "date": "2021-03-16",
+      "url": "https://data.riksdagen.se/dokument/H80397.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU24",
+      "designation": "Bet. 2020/21:SkU24",
+      "title": "Slopad nedsättning av energiskatt på bränslen i vissa sektorer",
+      "date": "2021-05-11",
+      "url": "https://data.riksdagen.se/dokument/H801SkU24.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-409",
+      "designation": "SFS 2021:409",
+      "title": "Lag (2021:409) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021409.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte en kraftig skatteväxling i stort: den slopar inte nedsättningen helt (det sker först 2022 i en annan lag) och den innehåller ingen sänkning av skatten på jobb och företag."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-410",
+      "designation": "SFS 2021:410",
+      "title": "Lag (2021:410) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021410.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller ingen kraftig bred höjning av skatter på miljöskadliga utsläpp och ingen motsvarande sänkning av skatten på jobb och företag; själva växlingen saknas."
     }
   ]
 }

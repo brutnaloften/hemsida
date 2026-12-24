@@ -22,14 +22,20 @@
     "uppehållstillstånd"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i maj 2019 att den tillfälliga lagen förlängs, med rätt till familjeåterförening för både flyktingar och alternativt skyddsbehövande. Riksdagen beslutade i juni 2019 om förlängningen och utökade möjligheten för vissa skyddsbehövande, men begränsningar låg kvar. Ändrade regler i utlänningslagen från april och juni 2021 motverkar löftet genom att skärpa kraven, bland annat försörjningskrav.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i juni 2019 att förlänga den tillfälliga asyllagen och samtidigt utöka möjligheten till familjeåterförening för personer med alternativt skyddsbehov. Lagen trädde i kraft 20 juli 2019 och täcker en del av löftet. Ett förslag i april 2021 och ett riksdagsbeslut i juni 2021 motverkar löftet genom att skärpa reglerna, bland annat med krav på försörjning.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i maj 2019 att den tillfälliga lagen förlängs, med rätt till familjeåterförening för både flyktingar och alternativt skyddsbehövande. Riksdagen beslutade i juni 2019 om förlängningen och utökade möjligheten för vissa skyddsbehövande, men begränsningar låg kvar. Ändrade regler i utlänningslagen från april och juni 2021 motverkar löftet genom att skärpa kraven, bland annat försörjningskrav.",
         "date": "2026-12-23"
       }
     ]
@@ -62,6 +68,16 @@
       "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-481",
+      "designation": "SFS 2019:481",
+      "title": "Lag (2019:481) om dels fortsatt giltighet av lagen (2016:752) om tillfälliga begränsningar av möjligheten att få uppehållstillstånd i Sverige, dels ändring i samma lag",
+      "date": "2019-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/2019481.html",
+      "relevance": "partial",
+      "note": "Lagen förlänger de tillfälliga begränsningarna till 2021 i stället för att återinföra den generella möjligheten till familjeåterförening. Rätten gäller bara vissa grupper och villkor, och barn som återser sina föräldrar nämns inte särskilt."
     },
     {
       "kind": "prop",

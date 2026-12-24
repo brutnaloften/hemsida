@@ -17,19 +17,35 @@
   "committee": "CU",
   "keywords": ["könsneutral", "föräldrabalken", "föräldraskap", "hbtq"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2021 om könsneutrala regler för föräldraskapspresumtion och moderniserade regler för bekräftelse av föräldraskap i föräldrabalken. Regeringen lade i mars 2022 fram ett förslag om jämlika föräldraskapsregler i internationella situationer, och riksdagen beslutade om nya regler i juni 2022. Dokumenten gäller föräldraskap, en del av familjelagstiftningen.",
+    "reasoning": "Riksdagen beslutade i juni 2021 om en könsneutral föräldraskapspresumtion och modernare regler för bekräftelse av föräldraskap. Ändringarna i föräldrabalken trädde i kraft den 1 januari 2022. Nya regler om föräldraskap i internationella situationer trädde i kraft den 1 augusti 2022. Lagarna täcker en del av löftet om könsneutral familjelagstiftning.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i juni 2021 om könsneutrala regler för föräldraskapspresumtion och moderniserade regler för bekräftelse av föräldraskap i föräldrabalken. Regeringen lade i mars 2022 fram ett förslag om jämlika föräldraskapsregler i internationella situationer, och riksdagen beslutade om nya regler i juni 2022. Dokumenten gäller föräldraskap, en del av familjelagstiftningen.",
+        "date": "2026-12-24"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H803176",
+      "designation": "Prop. 2020/21:176",
+      "title": "Modernare regler för bekräftelse av föräldraskap, faderskapsundersökningar och för att åstadkomma könsneutral föräldraskapspresumtion",
+      "date": "2021-04-13",
+      "url": "https://data.riksdagen.se/dokument/H803176.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "H801CU16",
@@ -39,6 +55,16 @@
       "url": "https://data.riksdagen.se/dokument/H801CU16.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-783",
+      "designation": "SFS 2021:783",
+      "title": "Lag (2021:783) om ändring i föräldrabalken",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021783.html",
+      "relevance": "partial",
+      "note": "Hela familjelagstiftningen görs inte könsneutral; lagen ändrar bara föräldrabalkens föräldraskapsregler och inte övrig familjelagstiftning, och begrepp som far, mor och moder finns kvar."
     },
     {
       "kind": "prop",
@@ -59,6 +85,26 @@
       "url": "https://data.riksdagen.se/dokument/H901CU28.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1322",
+      "designation": "SFS 2022:1322",
+      "title": "Lag (2022:1322) om ändring i lagen (1985:367) om internationella faderskapsfrågor",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221322.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte en helt könsneutral familjelagstiftning i stort. Den gäller bara internationella situationer, och de nationella reglerna i föräldrabalken och andra familjerättsliga lagar ändras inte. Sambor omfattas inte av presumtionen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1324",
+      "designation": "SFS 2022:1324",
+      "title": "Lag (2022:1324) om ändring i lagen (1979:1001) om erkännande av nordiska faderskapsavgöranden",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221324.html",
+      "relevance": "partial",
+      "note": "Resten av en helt könsneutral familjelagstiftning, till exempel de materiella föräldraskapsreglerna i föräldrabalken och andra familjerättsliga lagar, genomförs inte av den här lagen."
     }
   ]
 }

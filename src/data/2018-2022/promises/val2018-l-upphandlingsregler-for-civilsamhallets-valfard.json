@@ -17,14 +17,20 @@
   "committee": "FiU",
   "keywords": ["idéburen välfärd", "upphandling", "IOP", "civilsamhälle"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i december 2019 ändringar i upphandlingsreglerna så att idéburna aktörer får bättre möjlighet att delta i välfärden. Regeringen lade i mars 2022 fram ett förslag om register och reserverade upphandlingar, och riksdagen beslutade i maj 2022 om en registreringslag och ändringar i LOU och LOV. Dokumenten gäller upphandlingsdelen av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i juni 2022 om nya regler för idéburen välfärd, och de trädde i kraft den 1 januari 2023. Lagarna inför ett register för idéburna organisationer och låter myndigheter reservera upphandlingar av välfärdstjänster för dem. Det täcker upphandlingsdelen av löftet, alltså en del av det.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i december 2019 ändringar i upphandlingsreglerna så att idéburna aktörer får bättre möjlighet att delta i välfärden. Regeringen lade i mars 2022 fram ett förslag om register och reserverade upphandlingar, och riksdagen beslutade i maj 2022 om en registreringslag och ändringar i LOU och LOV. Dokumenten gäller upphandlingsdelen av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -49,6 +55,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H9035",
+      "designation": "Prop. 2021/22:5",
+      "title": "Ett förenklat upphandlingsregelverk",
+      "date": "2021-09-21",
+      "url": "https://data.riksdagen.se/dokument/H9035.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901FiU14",
       "designation": "Bet. 2021/22:FiU14",
@@ -57,6 +73,16 @@
       "url": "https://data.riksdagen.se/dokument/H901FiU14.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1110",
+      "designation": "SFS 2021:1110",
+      "title": "Lag (2021:1110) om ändring i lagen (2016:1145) om offentlig upphandling",
+      "date": "2022-02-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211110.html",
+      "relevance": "partial",
+      "note": "Lagen riktar sig inte särskilt till civilsamhällets aktörer och innehåller inga skatteregler. Den nämner inte heller någon åtgärd för att öka civilsamhällets möjlighet att bidra till välfärden."
     },
     {
       "kind": "prop",
@@ -73,10 +99,40 @@
       "dok_id": "H901FiU28",
       "designation": "Bet. 2021/22:FiU28",
       "title": "Idéburen välfärd",
-      "date": "2022-05-30",
+      "date": "2022-06-02",
       "url": "https://data.riksdagen.se/dokument/H901FiU28.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-900",
+      "designation": "SFS 2022:900",
+      "title": "Lag (2022:900) om registrering av idéburna organisationer",
+      "date": "2023-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022900.html",
+      "relevance": "partial",
+      "note": "Själva upphandlingsregeln (reserverad upphandling) ligger i ändringarna i LOU och valfrihetslagen, inte i denna lag, och några skatteregler som underlättar för civilsamhället ingår inte."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-901",
+      "designation": "SFS 2022:901",
+      "title": "Lag (2022:901) om ändring i lagen (2008:962) om valfrihetssystem",
+      "date": "2023-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022901.html",
+      "relevance": "partial",
+      "note": "Skatteregler för civilsamhället ingår inte, och inte heller reglerna om upphandling enligt LOU eller registreringen av idéburna organisationer, som ligger i andra lagar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-902",
+      "designation": "SFS 2022:902",
+      "title": "Lag (2022:902) om ändring i lagen (2016:1145) om offentlig upphandling",
+      "date": "2023-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022902.html",
+      "relevance": "partial",
+      "note": "Skattereglerna ingår inte, och upphandlingsändringen är en möjlighet (inte skyldighet) som gäller bara vissa tjänster och idéburna organisationer med vissa villkor."
     }
   ]
 }

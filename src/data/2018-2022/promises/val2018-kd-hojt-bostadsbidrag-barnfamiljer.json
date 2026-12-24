@@ -17,10 +17,108 @@
   "committee": "SfU",
   "keywords": ["bostadsbidrag", "barnfamiljer", "ekonomisk utsatthet", "barnfattigdom"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i maj 2020 ett tillfälligt tilläggsbidrag till barnfamiljer med bostadsbidrag, och riksdagen beslutade om det i juni 2020. Bidraget gällde andra halvåret 2020 och förlängdes sedan till andra halvåret 2021 och andra halvåret 2022, efter riksdagsbeslut i juni 2021 och juni 2022. Höjningen var tillfällig varje gång, och någon varaktig höjning av bostadsbidraget blev det inte. Det täcker en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H703167",
+      "designation": "Prop. 2019/20:167",
+      "title": "Extra ändringsbudget för 2020 – Stöd till hälso- och sjukvården, utbildningsinsatser och andra åtgärder med anledning av coronaviruset",
+      "date": "2020-05-20",
+      "url": "https://data.riksdagen.se/dokument/H703167.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701FiU60",
+      "designation": "Bet. 2019/20:FiU60",
+      "title": "Extra ändringsbudget för 2020 - Stöd till hälso- och sjukvården, utbildningsinsatser och andra åtgärder med anledning av coronaviruset",
+      "date": "2020-06-02",
+      "url": "https://data.riksdagen.se/dokument/H701FiU60.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-431",
+      "designation": "SFS 2020:431",
+      "title": "Lag (2020:431) om ändring i socialförsäkringsbalken",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020431.html",
+      "relevance": "partial",
+      "note": "Tilläggsbidraget var tillfälligt och gällde bara andra halvåret 2020. Någon varaktig höjning av bostadsbidraget för barnfamiljer med låga inkomster blev det inte."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80399",
+      "designation": "Prop. 2020/21:99",
+      "title": "Vårändringsbudget för 2021",
+      "date": "2021-04-15",
+      "url": "https://data.riksdagen.se/dokument/H80399.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU21",
+      "designation": "Bet. 2020/21:FiU21",
+      "title": "Vårändringsbudget för 2021 samt extra ändringsbudget – förstärkt nedsättning av arbetsgivaravgifterna för 19–23-åringar under juni–augusti 2021",
+      "date": "2021-06-18",
+      "url": "https://data.riksdagen.se/dokument/H801FiU21.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-585",
+      "designation": "SFS 2021:585",
+      "title": "Lag (2021:585) om ändring i socialförsäkringsbalken",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021585.html",
+      "relevance": "partial",
+      "note": "Tilläggsbidraget var tillfälligt och gällde bara andra halvåret 2021. Någon varaktig höjning av bostadsbidraget för barnfamiljer med låga inkomster blev det inte."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903269",
+      "designation": "Prop. 2021/22:269",
+      "title": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "date": "2022-06-17",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU49",
+      "designation": "Bet. 2021/22:FiU49",
+      "title": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "date": "2022-06-21",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1041",
+      "designation": "SFS 2022:1041",
+      "title": "Lag (2022:1041) om ändring i socialförsäkringsbalken",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221041.html",
+      "relevance": "partial",
+      "note": "Tilläggsbidraget var tillfälligt och gällde bara andra halvåret 2022. Någon varaktig höjning av bostadsbidraget för barnfamiljer med låga inkomster blev det inte."
+    }
+  ]
 }

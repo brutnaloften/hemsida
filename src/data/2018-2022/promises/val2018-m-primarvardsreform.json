@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["primärvårdsreform", "nära vård", "vårdcentral", "primärvård"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i maj 2020 fram ett förslag om en primärvårdsreform med ny definition av primärvård och ett grundläggande uppdrag i hälso- och sjukvårdslagen. Riksdagen fattade beslut om inriktningen i november 2020 och beslutade i april 2022 om en reform med listning, fast läkarkontakt och primärvården som bas i vården.",
+    "reasoning": "Regeringen lade i maj 2020 fram ett förslag om en primärvårdsreform, och riksdagen beslutade om det i november 2020. En lagändring i hälso- och sjukvårdslagen trädde i kraft 1 juli 2021. Riksdagen beslutade i april 2022 om en ytterligare reform kring listning och fast läkarkontakt. Lagen täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i maj 2020 fram ett förslag om en primärvårdsreform med ny definition av primärvård och ett grundläggande uppdrag i hälso- och sjukvårdslagen. Riksdagen fattade beslut om inriktningen i november 2020 och beslutade i april 2022 om en reform med listning, fast läkarkontakt och primärvården som bas i vården.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "url": "https://data.riksdagen.se/dokument/H801SoU2.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1043",
+      "designation": "SFS 2020:1043",
+      "title": "Lag (2020:1043) om ändring i hälso- och sjukvårdslagen (2017:30)",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201043.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte hela primärvårdsreformen eller den faktiska utbyggnaden av den nära vården (resurser, vårdval, bemanning m.m.); den ger bara lagstöd för definition och grunduppdrag."
     },
     {
       "kind": "bet",

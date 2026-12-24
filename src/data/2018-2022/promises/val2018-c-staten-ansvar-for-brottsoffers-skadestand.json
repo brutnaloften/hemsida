@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["skadestånd", "brottsoffer", "brottsskadeersättning", "Brottsoffermyndigheten"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i april 2020 att inget grundavdrag ska göras när brottsskadeersättning bestäms, vilket ger brottsoffer mer ersättning från staten. Regeringen lade i mars 2022 fram ett förslag om stärkt rätt till skadestånd, bland annat högre kränkningsersättning, en ny anhörigersättning och förtur för skadestånd vid löneutmätning. Riksdagen fattade beslut om detta i maj 2022. Dokumenten täcker en del av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i april 2020 att inget grundavdrag ska göras när brottsskadeersättning bestäms. Regeringen lade i mars 2022 fram ett förslag om stärkt rätt till skadestånd för brottsoffer, bland annat högre kränkningsersättning, en ny anhörigersättning och förtur för skadestånd vid löneutmätning, och riksdagen beslutade om det i maj 2022. Ändringarna trädde i kraft den 1 juli 2022. De stärker brottsoffrens rätt till ersättning, men löftet om att staten ska ansvara för att skadestånden betalas ut är bara delvis uppfyllt.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i april 2020 att inget grundavdrag ska göras när brottsskadeersättning bestäms, vilket ger brottsoffer mer ersättning från staten. Regeringen lade i mars 2022 fram ett förslag om stärkt rätt till skadestånd, bland annat högre kränkningsersättning, en ny anhörigersättning och förtur för skadestånd vid löneutmätning. Riksdagen fattade beslut om detta i maj 2022. Dokumenten täcker en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -50,6 +56,36 @@
     },
     {
       "kind": "prop",
+      "dok_id": "H803170",
+      "designation": "Prop. 2020/21:170",
+      "title": "Barn som bevittnar brott",
+      "date": "2021-04-06",
+      "url": "https://data.riksdagen.se/dokument/H803170.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU35",
+      "designation": "Bet. 2020/21:JuU35",
+      "title": "Barn som bevittnar brott",
+      "date": "2021-05-24",
+      "url": "https://data.riksdagen.se/dokument/H801JuU35.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-398",
+      "designation": "SFS 2021:398",
+      "title": "Lag (2021:398) om ändring i lagen (1999:997) om särskild företrädare för barn",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021398.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara barn som har en särskild företrädare, och staten tar inte över ansvaret för att betala ut eller driva in skadestånd till brottsoffer."
+    },
+    {
+      "kind": "prop",
       "dok_id": "H903198",
       "designation": "Prop. 2021/22:198",
       "title": "Stärkt rätt till skadestånd för brottsoffer",
@@ -67,6 +103,26 @@
       "url": "https://data.riksdagen.se/dokument/H901CU20.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-753",
+      "designation": "SFS 2022:753",
+      "title": "Lag (2022:753) om ändring i utsökningsbalken",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022753.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga bredare offentliga garantier för att brottsoffer får sitt skadestånd, till exempel att staten betalar ut eller driver in skadestånd. Höjda ersättningsnivåer och anhörigersättning ligger i andra lagar i propositionen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-755",
+      "designation": "SFS 2022:755",
+      "title": "Lag (2022:755) om ändring i brottsskadelagen (2014:322)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022755.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga bredare åtgärder för att det offentliga ska ta ett större ansvar för att brottsoffer faktiskt får sitt skadestånd, till exempel i fråga om indrivning eller utlägg av staten. De centrala förändringarna av skadestånd och utmätning ligger i andra lagar."
     }
   ]
 }

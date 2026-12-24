@@ -17,15 +17,21 @@
   "committee": "SkU",
   "keywords": ["rutavdrag", "fler tjänster", "hushållsnära tjänster", "enkla jobb"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen sa i juni 2019 ja till regeringens förslag att höja taket för rutavdraget från 25 000 till 50 000 kronor per person och år. En statlig utredning föreslog i september 2020 fler tjänster i rutavdraget för personer från 65 år, bland annat sällskap, matlagning, djurpassning och mer trädgårdsarbete. Utredningens förslag gäller en del av löftet om fler tjänster.",
+    "reasoning": "Riksdagen beslutade i juni 2019 att höja taket för rutavdraget. I september 2020 lade regeringen fram budgetpropositionen för 2021, som enligt kopplingen täcker löftet. Lagen som genomför löftet ändrar inkomstskattelagen så att rutavdraget omfattar fler tjänster. Lagen som genomför löftet trädde i kraft den 1 januari 2021.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen sa i juni 2019 ja till regeringens förslag att höja taket för rutavdraget från 25 000 till 50 000 kronor per person och år. En statlig utredning föreslog i september 2020 fler tjänster i rutavdraget för personer från 65 år, bland annat sällskap, matlagning, djurpassning och mer trädgårdsarbete. Utredningens förslag gäller en del av löftet om fler tjänster.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -35,7 +41,7 @@
       "dok_id": "H601SkU20",
       "designation": "Bet. 2018/19:SkU20",
       "title": "Höjt tak för RUT-avdrag",
-      "date": "2019-05-27",
+      "date": "2019-06-04",
       "url": "https://data.riksdagen.se/dokument/H601SkU20.html",
       "relevance": "partial",
       "note": null
@@ -48,6 +54,26 @@
       "date": "2020-09-16",
       "url": "https://data.riksdagen.se/dokument/H8B352.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "full",
       "note": null
     }
   ]

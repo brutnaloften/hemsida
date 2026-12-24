@@ -17,12 +17,29 @@
   "committee": "SfU",
   "keywords": ["underhållsstöd", "indexering", "ensamstående föräldrar", "Försäkringskassan"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2020 att höja underhållsstödet med 100–150 kronor per barn och månad, och en lagändring trädde i kraft 1 juni 2021. I oktober 2021 beslutade riksdagen att indragningen av stödet skjuts från sex till tolv månaders utbetalningar, vilket gäller från 1 juli 2022. Lagarna täcker en del av löftet: att stödet stärks.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "H801SfU3",
@@ -30,6 +47,26 @@
       "title": "Utgiftsområde 12 Ekonomisk trygghet för familjer och barn",
       "date": "2020-12-09",
       "url": "https://data.riksdagen.se/dokument/H801SfU3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1271",
+      "designation": "SFS 2020:1271",
+      "title": "Lag (2020:1271) om ändring i socialförsäkringsbalken",
+      "date": "2021-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201271.html",
+      "relevance": "partial",
+      "note": "Ingen mekanism för indexering efter den allmänna prisutvecklingen; lagen anger bara fasta belopp."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H9031",
+      "designation": "Prop. 2021/22:1",
+      "title": "Budgetpropositionen för 2022",
+      "date": "2021-09-20",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
       "relevance": "partial",
       "note": null
     },
@@ -42,6 +79,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SfU6.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1268",
+      "designation": "SFS 2021:1268",
+      "title": "Lag (2021:1268) om ändring i socialförsäkringsbalken",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211268.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller ingen indexering av underhållsstödet efter den allmänna prisutvecklingen; beloppen är fasta i lagtexten."
     }
   ]
 }

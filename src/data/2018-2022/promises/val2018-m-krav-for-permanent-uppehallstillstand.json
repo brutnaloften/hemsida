@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["permanent uppehållstillstånd", "språkkrav", "försörjningskrav", "utlänningslagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2021 fram ett förslag om att permanent uppehållstillstånd tidigast ska kunna ges efter tre år med tidsbegränsat tillstånd och om vissa särskilda krav är uppfyllda, bland annat att personen kan försörja sig. Riksdagen sa ja till förslaget i juni 2021. Riksdagen beslutade samtidigt, på utskottets eget initiativ, om krav på kunskaper i svenska och samhällskunskap för permanent uppehållstillstånd.",
+    "reasoning": "Regeringen lade i april 2021 fram ett förslag om att permanent uppehållstillstånd tidigast ska kunna ges efter tre år med tidsbegränsat tillstånd och om vissa särskilda krav är uppfyllda, bland annat att personen kan försörja sig. Riksdagen sa ja till förslaget i juni 2021, och lagen med kravet på egen försörjning trädde i kraft den 20 juli 2021. Riksdagen beslutade samtidigt, på utskottets eget initiativ, om krav på kunskaper i svenska och samhällskunskap, ett krav som skulle genomföras senare. Löftet är därför delvis uppfyllt.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2021 fram ett förslag om att permanent uppehållstillstånd tidigast ska kunna ges efter tre år med tidsbegränsat tillstånd och om vissa särskilda krav är uppfyllda, bland annat att personen kan försörja sig. Riksdagen sa ja till förslaget i juni 2021. Riksdagen beslutade samtidigt, på utskottets eget initiativ, om krav på kunskaper i svenska och samhällskunskap för permanent uppehållstillstånd.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-765",
+      "designation": "SFS 2021:765",
+      "title": "Lag (2021:765) om ändring i utlänningslagen (2005:716)",
+      "date": "2021-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/2021765.html",
+      "relevance": "partial",
+      "note": "Lagen ställer krav på egen försörjning för permanent uppehållstillstånd, men inget krav på kunskaper i svenska; regeringen skrev att den skulle återkomma med förslag om språkkrav."
     }
   ]
 }

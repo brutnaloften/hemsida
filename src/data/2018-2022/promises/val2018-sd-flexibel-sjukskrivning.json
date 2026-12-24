@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["flexibel sjukskrivning", "sjukpenning", "sjukskrivning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i april 2020 att deltidssjukpenning ska kunna beviljas med andra arbetstidsupplägg än lika stor minskning varje dag. Riksdagen beslutade i december 2021 om budgeten för ekonomisk trygghet vid sjukdom, vilket omfattar delad sjukpenning med ojämn arbetstidsfördelning och möjlighet att skjuta upp prövningen mot normalt arbete till dag 550. Det är delar av löftet.",
+    "reasoning": "En statlig utredning föreslog i april 2020 att deltidssjukpenning ska kunna ges med en annan arbetstidsfördelning än lika stor minskning varje dag. Regeringen la i september 2021 fram budgetpropositionen för 2022, och riksdagen beslutade i december 2021 om förslaget. Lagen som genomför löftet trädde i kraft den 1 januari 2022. Den utökar möjligheten till flexibel sjukskrivning i socialförsäkringsbalken.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i april 2020 att deltidssjukpenning ska kunna beviljas med andra arbetstidsupplägg än lika stor minskning varje dag. Riksdagen beslutade i december 2021 om budgeten för ekonomisk trygghet vid sjukdom, vilket omfattar delad sjukpenning med ojämn arbetstidsfördelning och möjlighet att skjuta upp prövningen mot normalt arbete till dag 550. Det är delar av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -41,6 +47,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H9031",
+      "designation": "Prop. 2021/22:1",
+      "title": "Budgetpropositionen för 2022",
+      "date": "2021-09-20",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901SfU1",
       "designation": "Bet. 2021/22:SfU1",
@@ -48,6 +64,16 @@
       "date": "2021-12-10",
       "url": "https://data.riksdagen.se/dokument/H901SfU1.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1240",
+      "designation": "SFS 2021:1240",
+      "title": "Lag (2021:1240) om ändring i socialförsäkringsbalken",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211240.html",
+      "relevance": "full",
       "note": null
     }
   ]

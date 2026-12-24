@@ -17,14 +17,20 @@
   "committee": "SkU",
   "keywords": ["särskild löneskatt", "äldre", "arbetsgivaravgifter", "äldre arbetskraft"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2019 fram ett förslag om att avskaffa den särskilda löneskatten för personer som fyllt 65 år, både på lön och aktiv näringsverksamhet, med start 1 juli 2019. Riksdagen biföll förslaget i maj 2019 och ändrade därmed lagen. Dokumenten gäller själva avskaffandet av skatten.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i mars 2019 fram ett förslag om att ta bort den särskilda löneskatten för personer som fyllt 65. Riksdagen biföll förslaget i maj 2019. Lagen som genomför löftet trädde i kraft den 1 juli 2019 och avskaffar skatten på löner och aktiv näringsverksamhet för äldre.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2019 fram ett förslag om att avskaffa den särskilda löneskatten för personer som fyllt 65 år, både på lön och aktiv näringsverksamhet, med start 1 juli 2019. Riksdagen biföll förslaget i maj 2019 och ändrade därmed lagen. Dokumenten gäller själva avskaffandet av skatten.",
         "date": "2026-12-23"
       }
     ]
@@ -55,6 +61,16 @@
       "title": "Avskaffad särskild löneskatt för äldre",
       "date": "2019-05-14",
       "url": "https://data.riksdagen.se/dokument/H601SkU18.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-326",
+      "designation": "SFS 2019:326",
+      "title": "Lag (2019:326) om ändring i lagen (1990:659) om särskild löneskatt på vissa förvärvsinkomster",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019326.html",
       "relevance": "full",
       "note": null
     }

@@ -17,14 +17,20 @@
   "committee": "UbU",
   "keywords": ["studiemedel", "åldersgräns", "omställning", "vidareutbildning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i september 2018 ett högre fribelopp för studerande över 40 år. Riksdagen beslutade i maj 2021, efter ett regeringsförslag i mars, att höja åldersgränsen för studiemedel från 56 till 60 år, med följdändringar för studiestartsstöd. I juni 2022 beslutade riksdagen om omställningsstudiestöd, ett nytt stöd för vuxna som vill vidareutbilda sig, och ändringar i studiestödslagen.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i maj 2021 att höja åldersgränserna i studiemedelssystemet, bland annat övre gränsen från 56 till 60 år. Ändringarna i studiestödslagen och lagen om studiestartsstöd trädde i kraft 1 oktober 2021. Riksdagen beslutade också i juni 2022 om omställningsstudiestöd för vuxna i arbetslivet, som gäller från 30 juni 2022. Det täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i september 2018 ett högre fribelopp för studerande över 40 år. Riksdagen beslutade i maj 2021, efter ett regeringsförslag i mars, att höja åldersgränsen för studiemedel från 56 till 60 år, med följdändringar för studiestartsstöd. I juni 2022 beslutade riksdagen om omställningsstudiestöd, ett nytt stöd för vuxna som vill vidareutbilda sig, och ändringar i studiestödslagen.",
         "date": "2026-12-23"
       }
     ]
@@ -79,6 +85,26 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-475",
+      "designation": "SFS 2021:475",
+      "title": "Lag (2021:475) om ändring i studiestödslagen (1999:1395)",
+      "date": "2021-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021475.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga andra generösare villkor, som högre bidrag eller lånebelopp, och den är en åldersjustering snarare än ett bredare paket för vidareutbildning och omskolning."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-476",
+      "designation": "SFS 2021:476",
+      "title": "Lag (2021:476) om ändring i lagen (2017:527) om studiestartsstöd",
+      "date": "2021-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021476.html",
+      "relevance": "partial",
+      "note": "Lagen ändrar inte själva studiemedelssystemet (högre åldersgräns för studiemedel, lånetrappan, återbetalning) och innehåller inga andra generösare villkor; dessa ligger i studiestödslagen."
+    },
+    {
       "kind": "prop",
       "dok_id": "H903176",
       "designation": "Prop. 2021/22:176",
@@ -97,6 +123,26 @@
       "url": "https://data.riksdagen.se/dokument/H901AU12.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-856",
+      "designation": "SFS 2022:856",
+      "title": "Lag (2022:856) om omställningsstudiestöd",
+      "date": "2022-06-30",
+      "url": "https://svenskforfattningssamling.se/doc/2022856.html",
+      "relevance": "partial",
+      "note": "Lagen gör inte villkoren inom det reguljära studiemedelssystemet mer generösa och riktar sig inte specifikt till högre åldrar. Stödet ges i mån av tillgång på medel och kräver omfattande förvärvsarbete."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-864",
+      "designation": "SFS 2022:864",
+      "title": "Lag (2022:864) om ändring i lagen (2022:856) om omställningsstudiestöd",
+      "date": "2025-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022864.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte själva huvudreformen, det vill säga det nya omställningsstudiestödet i övrigt, och den ändrar inte villkoren i det reguljära studiemedelssystemet (studiestödslagen) för äldre studerande."
     }
   ]
 }

@@ -17,14 +17,20 @@
   "committee": "SoU",
   "keywords": ["LSS", "personlig assistans", "assistansersättning", "funktionsnedsättning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att ändra LSS så att grundläggande behov av personlig assistans för personer med psykisk funktionsnedsättning förtydligas, och om ökad rättssäkerhet för barn. Riksdagen fattade beslut om förslaget i juni 2022. Dokumenten gäller bara denna del av löftet, assistansen.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att förtydliga LSS när det gäller grundläggande behov av personlig assistans för personer med psykisk funktionsnedsättning, samt ökad rättssäkerhet för barn. Riksdagen beslutade i juni 2022 i enlighet med det, och ändringen trädde i kraft den 1 januari 2023. Lagen täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att ändra LSS så att grundläggande behov av personlig assistans för personer med psykisk funktionsnedsättning förtydligas, och om ökad rättssäkerhet för barn. Riksdagen fattade beslut om förslaget i juni 2022. Dokumenten gäller bara denna del av löftet, assistansen.",
         "date": "2026-12-23"
       }
     ]
@@ -60,6 +66,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SoU34.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1227",
+      "designation": "SFS 2022:1227",
+      "title": "Lag (2022:1227) om ändring i lagen (1993:387) om stöd och service till vissa funktionshindrade",
+      "date": "2023-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221227.html",
+      "relevance": "partial",
+      "note": "Lagen är en avgränsad ändring av personlig assistans och förtydligar inte LSS i övrigt. Den innehåller också ett föräldraavdrag för barn, som snarare begränsar stödet."
     }
   ]
 }

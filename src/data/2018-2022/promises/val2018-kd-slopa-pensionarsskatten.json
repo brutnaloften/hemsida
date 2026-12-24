@@ -17,18 +17,85 @@
   "committee": "SkU",
   "keywords": ["pensionärsskatt", "skatt på pension", "grundavdrag", "inkomstskatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i flera budgetpropositioner, från hösten 2018 till hösten 2020, fram förslag om ändrad inkomstskatt för pensionärer. Riksdagen beslutade om lagändringar som höjde grundavdraget för äldre och gjorde att skatten på lön och pension jämnades ut. Lagen som genomför löftet trädde i kraft den 1 januari 2021.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H6031",
+      "designation": "Prop. 2018/19:1",
+      "title": "Budgetpropositionen för 2019",
+      "date": "2018-11-15",
+      "url": "https://data.riksdagen.se/dokument/H6031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2018-2086",
+      "designation": "SFS 2018:2086",
+      "title": "Lag (2018:2086) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2019-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20182086.html",
+      "relevance": "partial",
+      "note": "Lagen slopar inte skillnaden i beskattning mellan lön och pension helt. Jobbskatteavdraget gäller fortfarande bara dem under 65 år, och inget i texten säger att pensionärsskatten är helt avskaffad."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H7031",
+      "designation": "Prop. 2019/20:1",
+      "title": "Budgetpropositionen för 2020",
+      "date": "2019-09-18",
+      "url": "https://data.riksdagen.se/dokument/H7031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1164",
+      "designation": "SFS 2019:1164",
+      "title": "Lag (2019:1164) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191164.html",
+      "relevance": "partial",
+      "note": "Pensionärsskatten slopas inte helt. Texten visar inte att skillnaden i beskattning mellan lön och pension upphör. Övriga ändringar (skiktgräns, avdrag för utländska avgifter, elektronisk betalning för hushållsarbete) rör inte löftet."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "H801SkU18",
       "designation": "Bet. 2020/21:SkU18",
       "title": "Inkomstskatt",
-      "date": "2021-03-29",
+      "date": "2021-04-08",
       "url": "https://data.riksdagen.se/dokument/H801SkU18.html",
       "relevance": "partial",
       "note": null

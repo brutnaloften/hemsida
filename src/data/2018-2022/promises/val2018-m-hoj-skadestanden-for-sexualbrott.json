@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["skadestånd", "kränkningsersättning", "sexualbrott", "brottsoffer"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om högre kränkningsersättning till brottsoffer, bland dem de som utsatts för sexualbrott. Riksdagen beslutade i maj 2022 om ändringar i skadeståndslagen som gör det möjligt att höja kränkningsersättningen för särskilt integritetskränkande handlingar. Ändringarna gäller brottsoffer generellt och täcker en del av löftet.",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om högre kränkningsersättning till brottsoffer. Riksdagen biföll det i maj 2022, och ändringar i skadeståndslagen trädde i kraft den 1 juli 2022. De gör det möjligt att höja ersättningen för särskilt integritetskränkande handlingar. Det gäller brottsoffer generellt, vilket omfattar sexualbrott, och täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2022 fram ett förslag om högre kränkningsersättning till brottsoffer, bland dem de som utsatts för sexualbrott. Riksdagen beslutade i maj 2022 om ändringar i skadeståndslagen som gör det möjligt att höja kränkningsersättningen för särskilt integritetskränkande handlingar. Ändringarna gäller brottsoffer generellt och täcker en del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "url": "https://data.riksdagen.se/dokument/H901CU20.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-754",
+      "designation": "SFS 2022:754",
+      "title": "Lag (2022:754) om ändring i skadeståndslagen (1972:207)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022754.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga särskilda höjda belopp eller regler specifikt för sexualbrott, och själva nivåhöjningen sker genom rättstillämpning, inte genom fastställda belopp i lagtexten."
     }
   ]
 }

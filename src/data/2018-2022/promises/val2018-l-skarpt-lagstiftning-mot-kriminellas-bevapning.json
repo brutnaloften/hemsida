@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["vapenbrott", "vapenlagen", "illegala vapen", "explosiva varor"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2019 ett tillkännagivande om att regeringen ska återkomma med förslag om strängare straff för vapenbrott och vapensmuggling. I juli 2019 lades en departementspromemoria fram med förslag om högre straff för synnerligen grovt vapenbrott och ett särskilt brott för vapensmuggling. I maj 2020 beslutade riksdagen om ett tillkännagivande om att vapensmuggling ska bli ett eget brott.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen uppmanade regeringen 2019 att återkomma med skärpta straff för vapenbrott och vapensmuggling. År 2020 uppmanade den regeringen att göra vapensmuggling till ett eget brott. Från 1 mars 2021 gäller ändrade lagar som ger Tullverket utökade möjligheter att besluta om postspärrar. Från 1 augusti 2021 gäller skärpt kontroll över explosiva varor. Lagarna täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i juni 2019 ett tillkännagivande om att regeringen ska återkomma med förslag om strängare straff för vapenbrott och vapensmuggling. I juli 2019 lades en departementspromemoria fram med förslag om högre straff för synnerligen grovt vapenbrott och ett särskilt brott för vapensmuggling. I maj 2020 beslutade riksdagen om ett tillkännagivande om att vapensmuggling ska bli ett eget brott.",
         "date": "2026-12-23"
       }
     ]
@@ -67,6 +73,86 @@
       "url": "https://data.riksdagen.se/dokument/H701JuU33.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80349",
+      "designation": "Prop. 2020/21:49",
+      "title": "Utökade möjligheter för Tullverket att besluta om postspärrar",
+      "date": "2020-11-17",
+      "url": "https://data.riksdagen.se/dokument/H80349.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801SkU12",
+      "designation": "Bet. 2020/21:SkU12",
+      "title": "Tullfrågor och Tullverkets utökade möjligheter att besluta om postspärrar",
+      "date": "2021-01-22",
+      "url": "https://data.riksdagen.se/dokument/H801SkU12.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-44",
+      "designation": "SFS 2021:44",
+      "title": "Lag (2021:44) om ändring i lagen (1996:701) om Tullverkets befogenheter vid Sveriges gräns mot ett annat land inom Europeiska unionen",
+      "date": "2021-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202144.html",
+      "relevance": "partial",
+      "note": "Lagen är begränsad till Tullverkets kontroll av försändelser från andra EU-länder och innehåller inga bredare skärpningar mot kriminellas beväpning, såsom straff, vapenlagstiftning eller inhemsk tillgång till vapen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-45",
+      "designation": "SFS 2021:45",
+      "title": "Lag (2021:45) om ändring i tullagen (2016:253)",
+      "date": "2021-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202145.html",
+      "relevance": "partial",
+      "note": "Lagen täcker bara införsel via post och kurir från tredjeland (EU-försändelser regleras i en annan lag) och inte kriminellas beväpning i övrigt, till exempel innehav, hantering eller straffskärpningar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-47",
+      "designation": "SFS 2021:47",
+      "title": "Lag (2021:47) om ändring i postlagen (2010:1045)",
+      "date": "2021-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202147.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte själva befogenheten för Tullverket att besluta om postspärr, och den är en begränsad del av en bredare skärpning mot kriminellas beväpning (t.ex. straff, vapenlagstiftning)."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803158",
+      "designation": "Prop. 2020/21:158",
+      "title": "Skärpt kontroll över explosiva varor",
+      "date": "2021-03-30",
+      "url": "https://data.riksdagen.se/dokument/H803158.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FöU9",
+      "designation": "Bet. 2020/21:FöU9",
+      "title": "Skärpt kontroll över explosiva varor",
+      "date": "2021-05-28",
+      "url": "https://data.riksdagen.se/dokument/H801FöU9.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-657",
+      "designation": "SFS 2021:657",
+      "title": "Lag (2021:657) om ändring i lagen (2010:1011) om brandfarliga och explosiva varor",
+      "date": "2021-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021657.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte skjutvapen eller annan kriminell beväpning i övrigt, utan bara explosiva varor och brandfarliga varor."
     }
   ]
 }

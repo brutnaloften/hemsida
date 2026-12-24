@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["karensdag", "karensavdrag", "sjuklön", "sjukförsäkring"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om att personer som får karensavdrag ska kunna få sjukpenning, och om undantag från karens vid extraordinära händelser i fredstid. Riksdagen beslutade i april 2020 om den extra ändringsbudgeten. Det gäller en tillfällig, begränsad åtgärd och täcker bara en del av löftet.",
+    "reasoning": "Regeringen föreslog i mars 2020 att regeringen tillfälligt ska kunna ge sjukpenning till personer som får karensavdrag, vid extraordinära händelser i fredstid. Riksdagen beslutade om detta i april 2020, och ändringen i socialförsäkringsbalken trädde i kraft den 7 april 2020. Lagen täcker en del av löftet: undantag från karensen i särskilda situationer.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2020 fram ett förslag om att personer som får karensavdrag ska kunna få sjukpenning, och om undantag från karens vid extraordinära händelser i fredstid. Riksdagen beslutade i april 2020 om den extra ändringsbudgeten. Det gäller en tillfällig, begränsad åtgärd och täcker bara en del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -45,10 +51,20 @@
       "dok_id": "H701FiU51",
       "designation": "Bet. 2019/20:FiU51",
       "title": "Extra ändringsbudget för 2020 - Stöd vid korttidsarbete och andra åtgärder med anledning av coronaviruset",
-      "date": "2020-03-30",
+      "date": "2020-04-02",
       "url": "https://data.riksdagen.se/dokument/H701FiU51.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-189",
+      "designation": "SFS 2020:189",
+      "title": "Lag (2020:189) om ändring i socialförsäkringsbalken",
+      "date": "2020-04-07",
+      "url": "https://svenskforfattningssamling.se/doc/2020189.html",
+      "relevance": "partial",
+      "note": "Karensdagen avskaffas inte generellt och permanent; lagen ger bara en tillfällig bemyndigandemöjlighet vid extraordinära händelser och ändrar inte själva karensreglerna."
     }
   ]
 }

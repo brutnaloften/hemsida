@@ -17,14 +17,20 @@
   "committee": "CU",
   "keywords": ["föräldrabalken", "könsneutral", "stjärnfamiljer", "föräldraskap"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2021 om ändringar i föräldrabalken, bland annat en könsneutral föräldraskapspresumtion. Regeringen lade i mars 2022 fram ett förslag om jämlika föräldraskapsregler i internationella situationer, och riksdagen fattade beslut om det i juni 2022. Dokumenten gäller delar av löftet: könsneutralt föräldraskap för kvinnliga par.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i juni 2021 om ändringar i föräldrabalken, bland annat en könsneutral föräldraskapspresumtion. Lagen trädde i kraft 1 januari 2022. I augusti 2022 trädde ändringar i kraft om föräldraskap i internationella situationer. Det är steg mot könsneutrala regler, men de täcker bara en del av löftet om en hel könsneutral föräldrabalk.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i juni 2021 om ändringar i föräldrabalken, bland annat en könsneutral föräldraskapspresumtion. Regeringen lade i mars 2022 fram ett förslag om jämlika föräldraskapsregler i internationella situationer, och riksdagen fattade beslut om det i juni 2022. Dokumenten gäller delar av löftet: könsneutralt föräldraskap för kvinnliga par.",
         "date": "2026-12-23"
       }
     ]
@@ -39,6 +45,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H803176",
+      "designation": "Prop. 2020/21:176",
+      "title": "Modernare regler för bekräftelse av föräldraskap, faderskapsundersökningar och för att åstadkomma könsneutral föräldraskapspresumtion",
+      "date": "2021-04-13",
+      "url": "https://data.riksdagen.se/dokument/H803176.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H801CU16",
       "designation": "Bet. 2020/21:CU16",
@@ -47,6 +63,16 @@
       "url": "https://data.riksdagen.se/dokument/H801CU16.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-783",
+      "designation": "SFS 2021:783",
+      "title": "Lag (2021:783) om ändring i föräldrabalken",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021783.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte en helt könsneutral föräldrabalk, eftersom begrepp som far och mor finns kvar. Inga ytterligare stärkta rättigheter för stjärnfamiljer än föräldraskapspresumtionen framgår."
     },
     {
       "kind": "prop",
@@ -67,6 +93,26 @@
       "url": "https://data.riksdagen.se/dokument/H901CU28.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1322",
+      "designation": "SFS 2022:1322",
+      "title": "Lag (2022:1322) om ändring i lagen (1985:367) om internationella faderskapsfrågor",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221322.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte en generell könsneutral föräldrabalk och rör inte de nationella reglerna i föräldrabalken eller andra familjekonstellationer (till exempel fler än två föräldrar)."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1324",
+      "designation": "SFS 2022:1324",
+      "title": "Lag (2022:1324) om ändring i lagen (1979:1001) om erkännande av nordiska faderskapsavgöranden",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221324.html",
+      "relevance": "partial",
+      "note": "Någon allmän könsneutral föräldrabalk och stärkta rättigheter för stjärnfamiljer genomförs inte. Lagen gäller bara erkännande av nordiska avgöranden i internationella situationer."
     }
   ]
 }

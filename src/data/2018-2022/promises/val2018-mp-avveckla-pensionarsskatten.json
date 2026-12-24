@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["pensionärsskatt", "skatt på pension", "jobbskatteavdrag", "förhöjt grundavdrag"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i september 2019 fram budgetpropositionen för 2020, som tog upp en del av löftet. En ändring i inkomstskattelagen trädde i kraft den 1 januari 2020 och täcker en del av löftet om att avveckla pensionärsskatten.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,26 @@
       "promises": ["januari-ta-bort-hogre-skatt-for-pensionarer"],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H7031",
+      "designation": "Prop. 2019/20:1",
+      "title": "Budgetpropositionen för 2020",
+      "date": "2019-09-18",
+      "url": "https://data.riksdagen.se/dokument/H7031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1164",
+      "designation": "SFS 2019:1164",
+      "title": "Lag (2019:1164) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191164.html",
+      "relevance": "partial",
+      "note": "Pensionärsskatten avvecklas inte helt. Texten visar ingen full utjämning av beskattningen mellan pension och lön, och övriga ändringar (skiktgräns, avdrag, skattereduktion) rör inte löftet."
     }
   ]
 }

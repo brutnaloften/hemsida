@@ -17,14 +17,20 @@
   "committee": "UbU",
   "keywords": ["avstängning", "omplacering", "skollagen", "disciplinära åtgärder"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om skollagsändringar som ger rektorn större möjligheter att besluta om avstängning och tillfällig placering av elever. Riksdagen biföll förslaget i juni 2022. Det gäller trygghet och studiero i stort och är inte riktat särskilt mot elever som hotat eller utsatt andra för våld, så det täcker en del av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om ändringar i skollagen som ger rektorn större möjlighet att stänga av elever och placera dem tillfälligt inom eller utanför skolenheten. Riksdagen biföll förslaget i juni 2022. Lagen som genomför löftet trädde i kraft den 1 augusti 2022.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2022 fram ett förslag om skollagsändringar som ger rektorn större möjligheter att besluta om avstängning och tillfällig placering av elever. Riksdagen biföll förslaget i juni 2022. Det gäller trygghet och studiero i stort och är inte riktat särskilt mot elever som hotat eller utsatt andra för våld, så det täcker en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -56,6 +62,16 @@
       "date": "2022-06-02",
       "url": "https://data.riksdagen.se/dokument/H901UbU28.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-940",
+      "designation": "SFS 2022:940",
+      "title": "Lag (2022:940) om ändring i skollagen (2010:800)",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022940.html",
+      "relevance": "full",
       "note": null
     }
   ]

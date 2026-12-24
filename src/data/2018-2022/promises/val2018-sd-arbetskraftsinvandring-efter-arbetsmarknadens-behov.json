@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["arbetskraftsinvandring", "arbetstillstånd", "bristyrken", "utlänningslagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i april 2020 att regeringen skulle ge utredningen om arbetskraftsinvandring nya direktiv om hårdare straff för oseriösa arbetsgivare och ett anställningsavtal vid ansökan. Regeringen lade i februari 2022 fram skärpta regler, och riksdagen biföll dem i april 2022. Det gäller krav på anställningsavtal och kontroll av anställningsvillkor. Det rör delen om att förhindra kringgående av svenska villkor.",
+    "reasoning": "Regeringen lade i februari 2022 fram ett förslag om skärpta regler för arbetskraftsinvandring, bland annat krav på anställningsavtal och kontroll av anställningsvillkor. Riksdagen biföll det i april 2022, och ändringarna i utlänningslagen trädde i kraft den 1 juni 2022. De täcker en del av löftet: skydd mot att arbetsgivare kringgår svenska arbetsvillkor.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i april 2020 att regeringen skulle ge utredningen om arbetskraftsinvandring nya direktiv om hårdare straff för oseriösa arbetsgivare och ett anställningsavtal vid ansökan. Regeringen lade i februari 2022 fram skärpta regler, och riksdagen biföll dem i april 2022. Det gäller krav på anställningsavtal och kontroll av anställningsvillkor. Det rör delen om att förhindra kringgående av svenska villkor.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -35,7 +41,7 @@
       "dok_id": "H701SfU25",
       "designation": "Bet. 2019/20:SfU25",
       "title": "Nya direktiv till utredningen om arbetskraftsinvandring",
-      "date": "2020-03-26",
+      "date": "2020-04-01",
       "url": "https://data.riksdagen.se/dokument/H701SfU25.html",
       "relevance": "partial",
       "note": null
@@ -59,6 +65,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SfU22.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-303",
+      "designation": "SFS 2022:303",
+      "title": "Lag (2022:303) om ändring i utlänningslagen (2005:716)",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022303.html",
+      "relevance": "partial",
+      "note": "Lagen gör inte den svenska arbetsmarknadens behov generellt styrande för arbetskraftsinvandringen (t.ex. behovsprövning eller andra styrande kriterier), och den innehåller även reformer som går åt andra håll, som ett nytt tillstånd för att söka arbete."
     }
   ]
 }

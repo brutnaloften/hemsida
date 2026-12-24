@@ -17,15 +17,21 @@
   "committee": "AU",
   "keywords": ["rätt till heltid", "heltid", "offentlig sektor", "deltid"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att anställningsavtal som huvudregel ska gälla på heltid, med turordning och omställningstid när en arbetsgivare sänker sysselsättningsgraden. Riksdagen biföll förslaget i juni 2022. Reglerna gäller hela arbetsmarknaden och rör den del av löftet som handlar om rätt till heltid.",
+    "reasoning": "Regeringen föreslog i mars 2022 att anställningar ska gälla på heltid om inget annat avtalas, med regler om turordning och omställningstid vid minskad sysselsättningsgrad. Riksdagen beslutade om förslaget i juni 2022, och en ändring i anställningsskyddslagen trädde i kraft den 30 juni 2022. Den gäller hela arbetsmarknaden och täcker bara en del av löftet om heltid i offentlig sektor.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att anställningsavtal som huvudregel ska gälla på heltid, med turordning och omställningstid när en arbetsgivare sänker sysselsättningsgraden. Riksdagen biföll förslaget i juni 2022. Reglerna gäller hela arbetsmarknaden och rör den del av löftet som handlar om rätt till heltid.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "url": "https://data.riksdagen.se/dokument/H901AU12.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-835",
+      "designation": "SFS 2022:835",
+      "title": "Lag (2022:835) om ändring i lagen (1982:80) om anställningsskydd",
+      "date": "2022-06-30",
+      "url": "https://svenskforfattningssamling.se/doc/2022835.html",
+      "relevance": "partial",
+      "note": "En faktisk rätt för redan deltidsanställda i offentlig sektor att få heltid saknas. Deltid kan avtalas, och lagen är inte särskilt riktad mot offentlig sektor."
     }
   ]
 }

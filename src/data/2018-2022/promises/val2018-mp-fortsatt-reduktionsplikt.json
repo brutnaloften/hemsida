@@ -17,14 +17,20 @@
   "committee": "MJU",
   "keywords": ["reduktionsplikt", "biodrivmedel", "inblandning", "drivmedelslagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i mars och april 2021 att reduktionsplikten skulle gälla flygfotogen och att nivåerna för bensin och diesel skulle höjas till 2030. Riksdagen beslutade om flygfotogen i maj 2021 och om höjda nivåer för bensin och diesel i juni 2021. Ett förslag i maj 2022 och ett riksdagsbeslut i juni 2022 motverkar löftet genom att pausa höjningen av reduktionsplikten för bensin och diesel 2023.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen godkände i juni 2021 regeringens förslag om höjda reduktionsnivåer för bensin och diesel till 2030. En ändring av lagen om reduktion av växthusgasutsläpp från fossila drivmedel trädde i kraft 1 augusti 2021 och täcker en del av löftet. Ett förslag i maj 2022, som riksdagen biföll i juni 2022, motverkar löftet genom att pausa höjningen av reduktionsplikten 2023.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i mars och april 2021 att reduktionsplikten skulle gälla flygfotogen och att nivåerna för bensin och diesel skulle höjas till 2030. Riksdagen beslutade om flygfotogen i maj 2021 och om höjda nivåer för bensin och diesel i juni 2021. Ett förslag i maj 2022 och ett riksdagsbeslut i juni 2022 motverkar löftet genom att pausa höjningen av reduktionsplikten för bensin och diesel 2023.",
         "date": "2026-12-23"
       }
     ]
@@ -59,6 +65,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H803181",
+      "designation": "Prop. 2020/21:181",
+      "title": "Tidsfrister och kontaktpunkt för att främja tillförsel av förnybar energi",
+      "date": "2021-04-20",
+      "url": "https://data.riksdagen.se/dokument/H803181.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H801MJU20",
       "designation": "Bet. 2020/21:MJU20",
@@ -76,7 +92,42 @@
       "date": "2021-06-11",
       "url": "https://data.riksdagen.se/dokument/H801MJU23.html",
       "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "793542a9-d8e3-4a96-804b-98b5861da50b"
+      }
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801NU27",
+      "designation": "Bet. 2020/21:NU27",
+      "title": "Tidsfrister och kontaktpunkt för att främja tillförsel av förnybar energi",
+      "date": "2021-06-15",
+      "url": "https://data.riksdagen.se/dokument/H801NU27.html",
+      "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-747",
+      "designation": "SFS 2021:747",
+      "title": "Lag (2021:747) om ändring i lagen (2017:1201) om reduktion av växthusgasutsläpp från vissa fossila drivmedel",
+      "date": "2021-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021747.html",
+      "relevance": "partial",
+      "note": "Lagen är en justering av den befintliga reduktionsplikten och innebär inte något nytt eller fullständigt genomförande av att bygga vidare på plikten. Propositionens sammanfattning beskriver inte själva reduktionspliktsändringarna."
     },
     {
       "kind": "prop",
@@ -96,7 +147,22 @@
       "date": "2022-06-20",
       "url": "https://data.riksdagen.se/dokument/H901MJU31.html",
       "relevance": "contradicts",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "abstain",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Pausad höjning av reduktionsplikten för bensin och diesel 2023",
+        "votering_id": "6fb8f4a1-3518-42ea-bc5e-7e41dbe02aff"
+      }
     }
   ]
 }

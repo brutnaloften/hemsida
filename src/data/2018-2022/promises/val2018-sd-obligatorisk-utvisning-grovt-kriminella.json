@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["utvisning på grund av brott", "utlänningar", "grova brott", "utvisning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen uttalade 2019 att utvisning på grund av brott bör användas i fler fall. Efter en utredning 2020–2021 lade regeringen i april 2022 fram ett förslag om skärpta regler, bland annat lägre straffgränser. Riksdagen beslutade i juni 2022 om skärpningen och bad regeringen utreda obligatorisk prövning av utvisning. Dokumenten gäller skärpta utvisningsregler, alltså en del av löftet.",
+    "reasoning": "Riksdagen biföll i juni 2022 regeringens förslag om skärpta regler för utvisning på grund av brott, och ändringen i utlänningslagen trädde i kraft den 1 augusti 2022. Reglerna gör det lättare att utvisa utlänningar som begått brott, bland annat med lägre straffgränser. Lagen täcker en del av löftet, eftersom utvisning enligt dokumenten inte blivit obligatorisk för grova brott.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen uttalade 2019 att utvisning på grund av brott bör användas i fler fall. Efter en utredning 2020–2021 lade regeringen i april 2022 fram ett förslag om skärpta regler, bland annat lägre straffgränser. Riksdagen beslutade i juni 2022 om skärpningen och bad regeringen utreda obligatorisk prövning av utvisning. Dokumenten gäller skärpta utvisningsregler, alltså en del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -79,6 +85,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SfU28.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1015",
+      "designation": "SFS 2022:1015",
+      "title": "Lag (2022:1015) om ändring i utlänningslagen (2005:716)",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221015.html",
+      "relevance": "partial",
+      "note": "Utvisningen blir inte obligatorisk för alla som döms för grova brott. Utvisning bygger fortfarande på en bedömning av brottets allvar och utlänningens etablering, med undantag."
     }
   ]
 }

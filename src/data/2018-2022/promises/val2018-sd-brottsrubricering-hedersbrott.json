@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["hedersbrott", "hedersförtryck", "brottsrubricering", "brottsbalken"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om ett nytt brott i brottsbalken, hedersförtryck, med strängare straffskala för upprepade hedersmotiverade brott. Riksdagen biföll förslaget i april 2022. Beslutet inför en särskild brottsrubricering för hedersrelaterad brottslighet.",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om ett nytt brott i brottsbalken, hedersförtryck, för upprepade hedersmotiverade kränkningar. Riksdagen biföll förslaget i april 2022. Lagen som genomför löftet trädde i kraft den 1 juni 2022 och ger hedersrelaterad brottslighet en egen brottsrubricering.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2022 fram ett förslag om ett nytt brott i brottsbalken, hedersförtryck, med strängare straffskala för upprepade hedersmotiverade brott. Riksdagen biföll förslaget i april 2022. Beslutet inför en särskild brottsrubricering för hedersrelaterad brottslighet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -47,6 +53,16 @@
       "title": "Ett särskilt brott för hedersförtryck",
       "date": "2022-04-21",
       "url": "https://data.riksdagen.se/dokument/H901JuU17.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-310",
+      "designation": "SFS 2022:310",
+      "title": "Lag (2022:310) om ändring i brottsbalken",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022310.html",
       "relevance": "full",
       "note": null
     }

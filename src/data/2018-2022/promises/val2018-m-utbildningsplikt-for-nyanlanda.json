@@ -17,15 +17,21 @@
   "committee": "AU",
   "keywords": ["utbildningsplikt", "nyanlända", "etableringsprogrammet", "grundskoleutbildning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i november 2021 fram ett förslag om utbildningsplikt för nyanlända i etableringsprogrammet som har kort utbildning. Riksdagen beslutade i februari 2022 om en ändring i skollagen som gör att kommunerna ska erbjuda dessa personer en sammanhållen utbildning inom komvux. Det gäller bara en del av löftet: deltagare i etableringsprogrammet med kort utbildning.",
+    "reasoning": "Regeringen lade i november 2021 fram ett förslag om utbildningsplikt för nyanlända i etableringsprogrammet med kort utbildning. Riksdagen beslutade i februari 2022 att kommuner ska erbjuda dem en sammanhållen komvuxutbildning. Ändringen i skollagen trädde i kraft 1 augusti 2022 och gäller den gruppen, alltså en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i november 2021 fram ett förslag om utbildningsplikt för nyanlända i etableringsprogrammet som har kort utbildning. Riksdagen beslutade i februari 2022 om en ändring i skollagen som gör att kommunerna ska erbjuda dessa personer en sammanhållen utbildning inom komvux. Det gäller bara en del av löftet: deltagare i etableringsprogrammet med kort utbildning.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -45,10 +51,20 @@
       "dok_id": "H901UbU9",
       "designation": "Bet. 2021/22:UbU9",
       "title": "En sammanhållen utbildning för nyanlända som har utbildningsplikt",
-      "date": "2022-01-26",
+      "date": "2022-02-02",
       "url": "https://data.riksdagen.se/dokument/H901UbU9.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-109",
+      "designation": "SFS 2022:109",
+      "title": "Lag (2022:109) om ändring i skollagen (2010:800)",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022109.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara nyanlända i etableringsprogrammet med kort utbildning som inte kan matchas mot arbete, inte alla nyanlända som saknar grundskoleutbildning."
     }
   ]
 }

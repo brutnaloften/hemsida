@@ -17,10 +17,17 @@
   "committee": "FiU",
   "keywords": ["AP-fonderna", "fossila innehav", "pensionsfonder", "hållbara investeringar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram förslag om ett upphandlat fondtorg för premiepensionen och om ett nytt mål för Sjätte AP-fondens placeringar. Riksdagen beslutade i maj och juni 2022, och två lagar trädde i kraft 20 juni och 1 juli 2022. Lagarna rör upphandling av premiepensionsfonder och Sjätte AP-fonden, alltså en del av löftet om pensionsfonder och offentliga placeringar.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,66 @@
       "promises": ["januari-utvardera-ap-fondernas-placeringsregler"],
       "outcome": "weakened",
       "note": "Avtalet utvärderar om AP-fondernas nya placeringsregler minskar placeringarna i fossil energi, men fasar inte ut dem."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903179",
+      "designation": "Prop. 2021/22:179",
+      "title": "Ett bättre premiepensionssystem",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903179.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903146",
+      "designation": "Prop. 2021/22:146",
+      "title": "Ett nytt mål för Sjätte AP-fondens placeringsverksamhet",
+      "date": "2022-03-23",
+      "url": "https://data.riksdagen.se/dokument/H903146.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU24",
+      "designation": "Bet. 2021/22:SfU24",
+      "title": "Ett bättre premiepensionssystem",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901SfU24.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU33",
+      "designation": "Bet. 2021/22:FiU33",
+      "title": "Ett nytt mål för Sjätte AP-fondens placeringsverksamhet",
+      "date": "2022-06-01",
+      "url": "https://data.riksdagen.se/dokument/H901FiU33.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-760",
+      "designation": "SFS 2022:760",
+      "title": "Lag (2022:760) om upphandling av fonder till premiepensionens fondtorg",
+      "date": "2022-06-20",
+      "url": "https://svenskforfattningssamling.se/doc/2022760.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inget krav på att fasa ut fossila innehav, och den omfattar inte AP-fonderna eller andra offentliga finansiella placeringar. Den innehåller inte heller någon omställning till investeringar i förnybar energi."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-787",
+      "designation": "SFS 2022:787",
+      "title": "Lag (2022:787) om ändring i lagen (2000:193) om Sjätte AP-fonden",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022787.html",
+      "relevance": "partial",
+      "note": "Lagen kräver ingen utfasning av fossila innehav, gäller bara Sjätte AP-fonden och inte övriga pensionsfonder eller offentliga placeringar, och innehåller inget krav på övergång till förnybar energi."
     }
   ]
 }

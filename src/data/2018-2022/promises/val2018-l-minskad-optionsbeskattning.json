@@ -22,14 +22,20 @@
     "kvalificerade personaloptioner"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2021 fram en proposition om utvidgade lättnadsregler för beskattning av personaloptioner. Förslaget innebär bland annat högre gränser för antal anställda och omsättning samt att styrelseledamöter omfattas. Det är ett steg mot lägre beskattning av personaloptioner.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i oktober 2021 fram ett förslag om att utvidga de förmånliga skattereglerna för personaloptioner, bland annat med högre gränser för antal anställda och omsättning samt så att styrelseledamöter omfattas. Lagen som genomför löftet trädde i kraft den 1 januari 2022 och lättar beskattningen av personaloptioner.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2021 fram en proposition om utvidgade lättnadsregler för beskattning av personaloptioner. Förslaget innebär bland annat högre gränser för antal anställda och omsättning samt att styrelseledamöter omfattas. Det är ett steg mot lägre beskattning av personaloptioner.",
         "date": "2026-12-23"
       }
     ]
@@ -50,6 +56,16 @@
       "title": "Utvidgade regler om lättnad i beskattningen av personaloptioner i vissa fall",
       "date": "2021-10-19",
       "url": "https://data.riksdagen.se/dokument/H90325.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1161",
+      "designation": "SFS 2021:1161",
+      "title": "Lag (2021:1161) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211161.html",
       "relevance": "full",
       "note": null
     }

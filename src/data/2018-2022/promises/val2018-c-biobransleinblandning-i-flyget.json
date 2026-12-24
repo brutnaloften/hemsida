@@ -17,14 +17,20 @@
   "committee": "MJU",
   "keywords": ["reduktionsplikt", "flygbränsle", "biojet", "inblandning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om att de som levererar flygfotogen ska blanda in biobränsle. Kravet skulle börja på 0,8 procent 2021 och öka till 27 procent 2030. Riksdagen biföll förslaget i maj 2021. Dokumenten gäller själva kravet på inblandning av biobränsle i flygbränslet.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om att bränsleleverantörer ska blanda in biobränsle i flygfotogen, från 0,8 procent 2021 till 27 procent 2030. Riksdagen biföll förslaget i maj 2021. Lagen som genomför löftet trädde i kraft den 1 juli 2021.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2021 fram ett förslag om att de som levererar flygfotogen ska blanda in biobränsle. Kravet skulle börja på 0,8 procent 2021 och öka till 27 procent 2030. Riksdagen biföll förslaget i maj 2021. Dokumenten gäller själva kravet på inblandning av biobränsle i flygbränslet.",
         "date": "2026-12-23"
       }
     ]
@@ -55,6 +61,16 @@
       "title": "Reduktionsplikt för flygfotogen",
       "date": "2021-05-06",
       "url": "https://data.riksdagen.se/dokument/H801MJU20.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-412",
+      "designation": "SFS 2021:412",
+      "title": "Lag (2021:412) om ändring i lagen (2017:1201) om reduktion av växthusgasutsläpp genom inblandning av biodrivmedel i bensin och dieselbränslen",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021412.html",
       "relevance": "full",
       "note": null
     }

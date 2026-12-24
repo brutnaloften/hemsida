@@ -17,14 +17,20 @@
   "committee": "SkU",
   "keywords": ["bonus-malus", "klimatbonus", "fordonsskatt", "miljöbilar"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i december 2019 om medel till klimatbonus och en ny premie för ellastbilar. I februari 2021 och april 2022 beslutade riksdagen att skärpa straffavgiften för nya lätta bensin- och dieselfordon, först genom höjd fordonsskatt och sedan genom lägre koldioxidgränser. Dokumenten gäller bonusen och straffavgiften för lätta fordon.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i mars 2021 att höja malusdelen i bonus-malus, alltså fordonsskatten för nya bensin- och dieselbilar, och ändringen i vägtrafikskattelagen trädde i kraft 1 april 2021. I april 2022 beslutade riksdagen om lägre koldioxidgränser, och den lagändringen trädde i kraft 1 juni 2022. Lagarna gäller malusen för lätta fordon, alltså en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i december 2019 om medel till klimatbonus och en ny premie för ellastbilar. I februari 2021 och april 2022 beslutade riksdagen att skärpa straffavgiften för nya lätta bensin- och dieselfordon, först genom höjd fordonsskatt och sedan genom lägre koldioxidgränser. Dokumenten gäller bonusen och straffavgiften för lätta fordon.",
         "date": "2026-12-23"
       }
     ]
@@ -73,10 +79,20 @@
       "dok_id": "H801SkU16",
       "designation": "Bet. 2020/21:SkU16",
       "title": "Förstärkt och förenklad miljöstyrning i bonus–malus-systemet",
-      "date": "2021-02-11",
+      "date": "2021-03-03",
       "url": "https://data.riksdagen.se/dokument/H801SkU16.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-164",
+      "designation": "SFS 2021:164",
+      "title": "Lag (2021:164) om ändring i vägtrafikskattelagen (2006:227)",
+      "date": "2021-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021164.html",
+      "relevance": "partial",
+      "note": "Bonusdelen för köpare av bil eller lastbil med låg miljöpåverkan ingår inte i lagen, och den gäller bara lätta fordon, inte lastbilar."
     },
     {
       "kind": "prop",
@@ -97,6 +113,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SkU20.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-349",
+      "designation": "SFS 2022:349",
+      "title": "Lag (2022:349) om ändring i vägtrafikskattelagen (2006:227)",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022349.html",
+      "relevance": "partial",
+      "note": "Lagen ändrar inte bonusen för den som köper bil eller lastbil med mindre miljöpåverkan, och den omfattar inte tunga lastbilar."
     }
   ]
 }

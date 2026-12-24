@@ -22,14 +22,20 @@
     "erkännande av utländska äktenskap"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i november 2018 om ett förbud mot att erkänna utländska barnäktenskap. Regeringen föreslog i mars 2020 ett nytt brott, barnäktenskapsbrott, och ett utreseförbud för att stoppa att barn förs utomlands för att giftas bort. Riksdagen fattade beslut i maj 2020. I mars 2021 följde ett förslag om att inte erkänna utländska månggiften, och riksdagen beslutade om det i maj 2021.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i november 2018 om ett förbud mot att erkänna utländska barnäktenskap. Regeringen föreslog i mars 2020 ett nytt brott, barnäktenskapsbrott, och ett utreseförbud, och riksdagen beslutade om det i maj 2020. Ändringarna trädde i kraft den 1 juli 2020. I maj 2021 beslutade riksdagen om förbud mot att erkänna utländska månggiften. Åtgärderna täpper till flera luckor i lagen, och löftet är delvis uppfyllt.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i november 2018 om ett förbud mot att erkänna utländska barnäktenskap. Regeringen föreslog i mars 2020 ett nytt brott, barnäktenskapsbrott, och ett utreseförbud för att stoppa att barn förs utomlands för att giftas bort. Riksdagen fattade beslut i maj 2020. I mars 2021 följde ett förslag om att inte erkänna utländska månggiften, och riksdagen beslutade om det i maj 2021.",
         "date": "2026-12-23"
       }
     ]
@@ -75,6 +81,36 @@
       "url": "https://data.riksdagen.se/dokument/H701JuU23.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-349",
+      "designation": "SFS 2020:349",
+      "title": "Lag (2020:349) om ändring i brottsbalken",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020349.html",
+      "relevance": "partial",
+      "note": "Utreseförbudet och passreglerna som ska skydda barn från att föras utomlands ligger i andra lagar i propositionen. Det framgår inte att denna lag ensam täpper till alla luckor, till exempel i äktenskapsrätten."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-351",
+      "designation": "SFS 2020:351",
+      "title": "Lag (2020:351) om ändring i passlagen (1978:302)",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020351.html",
+      "relevance": "partial",
+      "note": "Själva kriminaliseringen av barnäktenskap, straffskärpningen, utreseförbudets införande i LVU och andra luckor i lagstiftningen mot barn- och tvångsäktenskap genomförs inte i denna lag."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-352",
+      "designation": "SFS 2020:352",
+      "title": "Lag (2020:352) om ändring i lagen (1990:52) med särskilda bestämmelser om vård av unga",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020352.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte hela åtagandet att täppa igen luckorna mot barn- och tvångsäktenskap, till exempel straffbestämmelsen om barnäktenskapsbrott, och den täcker inte tvångsäktenskap bland vuxna."
     },
     {
       "kind": "prop",

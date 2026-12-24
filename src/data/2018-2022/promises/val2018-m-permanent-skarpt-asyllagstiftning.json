@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["asyllagstiftning", "tillfälliga lagen", "utlänningslagen", "EU-miniminivå"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2019 att förlänga den tillfälliga asyllagen till juli 2021. Regeringen lade i april 2021 fram ett förslag om permanenta ändringar i utlänningslagen, med tidsbegränsade uppehållstillstånd som huvudregel och regler som ligger nära andra EU-länders. Riksdagen biföll förslaget i juni 2021, vilket ersätter den tillfälliga lagen med permanenta regler.",
+    "reasoning": "Regeringen lade i april 2021 fram ett förslag om permanenta ändringar i utlänningslagen, med tidsbegränsade tillstånd som huvudregel och regler nära andra EU-länders. Riksdagen beslutade i juni 2021 i enlighet med förslaget. Lagen som genomför löftet trädde i kraft den 20 juli 2021 och ersätter den tillfälliga asyllagen med permanenta, skärpta regler.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i juni 2019 att förlänga den tillfälliga asyllagen till juli 2021. Regeringen lade i april 2021 fram ett förslag om permanenta ändringar i utlänningslagen, med tidsbegränsade uppehållstillstånd som huvudregel och regler som ligger nära andra EU-länders. Riksdagen biföll förslaget i juni 2021, vilket ersätter den tillfälliga lagen med permanenta regler.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -57,6 +63,16 @@
       "title": "Ändrade regler i utlänningslagen",
       "date": "2021-06-21",
       "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-765",
+      "designation": "SFS 2021:765",
+      "title": "Lag (2021:765) om ändring i utlänningslagen (2005:716)",
+      "date": "2021-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/2021765.html",
       "relevance": "full",
       "note": null
     }

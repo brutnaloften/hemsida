@@ -22,14 +22,20 @@
     "utlänningslagen"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Ett förslag i maj 2019 och ett riksdagsbeslut i juni 2019 motverkar löftet genom att förlänga den tillfälliga lagen och avslå motioner om att återinföra ömmande omständigheter. I juni 2019 fick en kommitté i uppdrag att överväga en ny humanitär grund. I april 2021 föreslog regeringen ett tillstånd för vuxna med särskild anknytning till Sverige vid särskilt ömmande omständigheter. Riksdagen beslutade om regler om humanitära skäl i juni 2021.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i juni 2019 att förlänga den tillfälliga lagen och avslog motioner om att återinföra tillstånd vid ömmande omständigheter, vilket motverkar löftet. Regeringen föreslog i april 2021 ett tillstånd för vuxna med särskild anknytning till Sverige vid särskilt ömmande omständigheter. Ändringar i utlänningslagen trädde i kraft den 20 juli 2021 och täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Ett förslag i maj 2019 och ett riksdagsbeslut i juni 2019 motverkar löftet genom att förlänga den tillfälliga lagen och avslå motioner om att återinföra ömmande omständigheter. I juni 2019 fick en kommitté i uppdrag att överväga en ny humanitär grund. I april 2021 föreslog regeringen ett tillstånd för vuxna med särskild anknytning till Sverige vid särskilt ömmande omständigheter. Riksdagen beslutade om regler om humanitära skäl i juni 2021.",
         "date": "2026-12-23"
       }
     ]
@@ -61,7 +67,22 @@
       "date": "2019-06-13",
       "url": "https://data.riksdagen.se/dokument/H601SfU26.html",
       "relevance": "contradicts",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "abstain",
+        "C": "yes",
+        "M": "no",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "2",
+        "rubrik": "Förlängning och ändring av tillfälliga lagen m.m.",
+        "votering_id": "14b2658f-31f9-44c7-8107-a53ed1c0d9a6"
+      }
     },
     {
       "kind": "dir",
@@ -92,6 +113,16 @@
       "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-765",
+      "designation": "SFS 2021:765",
+      "title": "Lag (2021:765) om ändring i utlänningslagen (2005:716)",
+      "date": "2021-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/2021765.html",
+      "relevance": "partial",
+      "note": "Själva återinförandet sker genom att den tillfälliga lagen upphör (en annan lag), och lagen ger inte generellt tillstånd vid särskilt ömmande omständigheter utan bara för vuxna med särskild anknytning efter vistelse med uppehållstillstånd samt barn enligt bedömning."
     }
   ]
 }

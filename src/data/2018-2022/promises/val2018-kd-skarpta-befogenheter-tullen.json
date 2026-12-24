@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i september 2020 om utvidgad förundersökningsrätt för Tullverket och uppmanade regeringen att ge tullen rätt att stoppa och beslagta misstänkt stöldgods. I juni 2021 beslutade riksdagen om utökade möjligheter för tullen att ingripa mot brott vid tullkontroller. En utredning föreslog i september 2022 en ny tullbefogenhetslag med bredare befogenheter, bland annat att stoppa fordon.",
+    "reasoning": "Riksdagen beslutade 2020 om utökad förundersökningsrätt för Tullverket och bad regeringen ge tullen rätt att stoppa misstänkt stöldgods. I juni 2021 beslutade riksdagen om vidare befogenheter att ingripa mot brott, och en lag om det trädde i kraft 1 augusti 2021. En ny lag om tvångsmedel följde 2022. Lagen verkar täcka löftet, men det är obekräftat.",
     "date": "2026-12-24",
     "history": [
       {
@@ -71,6 +71,16 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-761",
+      "designation": "SFS 2021:761",
+      "title": "Lag (2021:761) om ändring i lagen (2000:1225) om straff för smuggling",
+      "date": "2021-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021761.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901SkU1",
       "designation": "Bet. 2021/22:SkU1",
@@ -79,6 +89,36 @@
       "url": "https://data.riksdagen.se/dokument/H901SkU1.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903119",
+      "designation": "Prop. 2021/22:119",
+      "title": "Modernare regler för användningen av tvångsmedel",
+      "date": "2022-02-15",
+      "url": "https://data.riksdagen.se/dokument/H903119.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU15",
+      "designation": "Bet. 2021/22:JuU15",
+      "title": "Modernare regler för användningen av tvångsmedel",
+      "date": "2022-04-07",
+      "url": "https://data.riksdagen.se/dokument/H901JuU15.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-322",
+      "designation": "SFS 2022:322",
+      "title": "Lag (2022:322) om ändring i lagen (2000:1225) om straff för smuggling",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022322.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller ingen särskild befogenhet att stoppa eller hålla kvar misstänkt stöldgods och är inte inriktad på stöldgods. Befogenheterna gäller smugglingsbrott och därmed bara en del av löftet."
     },
     {
       "kind": "sou",

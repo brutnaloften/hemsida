@@ -17,14 +17,20 @@
   "committee": "SfU",
   "keywords": ["rehabilitering", "företagshälsovård", "sjukförsäkring"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i januari 2021 fram en proposition om ändrade regler i sjukförsäkringen: en mer flexibel rehabiliteringskedja och 250 miljoner kronor extra till sjukpenning och rehabilitering. Riksdagen beslutade i februari 2021 i enlighet med propositionen. Det gäller bara en del av löftet, nämligen återgång i arbete inom sjukförsäkringen.",
-    "date": "2026-12-23",
+    "reasoning": "En lag om koordineringsinsatser för sjukskrivna patienter trädde i kraft 1 februari 2020. Riksdagen beslutade i maj 2020 om ändringar om rehabiliteringsersättning och vårdbidrag, och de trädde i kraft 1 juli 2020. I mars 2021 beslutade riksdagen om en mer flexibel rehabiliteringskedja i sjukförsäkringen och 250 miljoner kronor extra. Ändringen trädde i kraft 15 mars 2021. Dessa lagar täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i januari 2021 fram en proposition om ändrade regler i sjukförsäkringen: en mer flexibel rehabiliteringskedja och 250 miljoner kronor extra till sjukpenning och rehabilitering. Riksdagen beslutade i februari 2021 i enlighet med propositionen. Det gäller bara en del av löftet, nämligen återgång i arbete inom sjukförsäkringen.",
         "date": "2026-12-23"
       }
     ]
@@ -37,6 +43,56 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H7031",
+      "designation": "Prop. 2019/20:1",
+      "title": "Budgetpropositionen för 2020",
+      "date": "2019-09-18",
+      "url": "https://data.riksdagen.se/dokument/H7031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1297",
+      "designation": "SFS 2019:1297",
+      "title": "Lag (2019:1297) om koordineringsinsatser för sjukskrivna patienter",
+      "date": "2020-02-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191297.html",
+      "relevance": "partial",
+      "note": "Lagen stärker inte rätten till företagshälsovård och ändrar inte rehabiliteringsrätten i övrigt (t.ex. arbetsgivarens rehabiliteringsansvar); den innehåller bara koordineringsinsatser inom hälso- och sjukvården."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703126",
+      "designation": "Prop. 2019/20:126",
+      "title": "Några frågor om rehabiliteringsersättning och vårdbidrag",
+      "date": "2020-03-24",
+      "url": "https://data.riksdagen.se/dokument/H703126.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU23",
+      "designation": "Bet. 2019/20:SfU23",
+      "title": "Några frågor om rehabiliteringsersättning och vårdbidrag",
+      "date": "2020-05-19",
+      "url": "https://data.riksdagen.se/dokument/H701SfU23.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-427",
+      "designation": "SFS 2020:427",
+      "title": "Lag (2020:427) om ändring i socialförsäkringsbalken",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020427.html",
+      "relevance": "partial",
+      "note": "Lagen stärker inte rätten till rehabilitering i övrigt och säger ingenting om företagshälsovård."
     },
     {
       "kind": "prop",
@@ -53,10 +109,20 @@
       "dok_id": "H801FiU41",
       "designation": "Bet. 2020/21:FiU41",
       "title": "Extra ändringsbudget för 2021 – Vissa ändrade regler inom sjukförsäkringen",
-      "date": "2021-02-26",
+      "date": "2021-03-03",
       "url": "https://data.riksdagen.se/dokument/H801FiU41.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-160",
+      "designation": "SFS 2021:160",
+      "title": "Lag (2021:160) om ändring i socialförsäkringsbalken",
+      "date": "2021-03-15",
+      "url": "https://svenskforfattningssamling.se/doc/2021160.html",
+      "relevance": "partial",
+      "note": "Lagen stärker inte rätten till företagshälsovård och ger ingen generell rätt till rehabilitering. Den ändrar bara bedömningsreglerna i sjukpenningen."
     }
   ]
 }

@@ -17,14 +17,20 @@
   "committee": "SkU",
   "keywords": ["plastpåsar", "plastpåseskatt", "nedskräpning", "punktskatt"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i november 2019 fram ett förslag om en skatt på plastbärkassar: 3 kronor per kasse och 30 öre för tunna, små kassar. Riksdagen biföll förslaget i januari 2020 och godkände en ny lag om skatt på plastbärkassar, som syftar till att minska användningen.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i november 2019 fram ett förslag om skatt på plastbärkassar, och riksdagen biföll det i januari 2020. Lagen innebär en skatt på 3 kronor per plastbärkasse, med lägre skatt på tunna, små påsar, för att minska användningen. Lagen som genomför löftet trädde i kraft den 1 mars 2020.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i november 2019 fram ett förslag om en skatt på plastbärkassar: 3 kronor per kasse och 30 öre för tunna, små kassar. Riksdagen biföll förslaget i januari 2020 och godkände en ny lag om skatt på plastbärkassar, som syftar till att minska användningen.",
         "date": "2026-12-23"
       }
     ]
@@ -55,6 +61,31 @@
       "title": "Skatt på plastbärkassar",
       "date": "2020-01-23",
       "url": "https://data.riksdagen.se/dokument/H701SkU13.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "no",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Skatt på plastbärkassar",
+        "votering_id": "70d3dc8e-3c65-475c-956f-40589df9e605"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-32",
+      "designation": "SFS 2020:32",
+      "title": "Lag (2020:32) om skatt på plastbärkassar",
+      "date": "2020-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202032.html",
       "relevance": "full",
       "note": null
     }

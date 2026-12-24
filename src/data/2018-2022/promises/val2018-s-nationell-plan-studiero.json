@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i april 2019 att regeringen ska låta skolor ge skriftligt ordningsomdöme i betygen, en åtgärd för studiero och trygghet. I maj 2021 kom en departementspromemoria med titeln nationell plan för trygghet och studiero. Regeringen lade i mars 2022 fram ett förslag om bland annat mobilregler och befogenheter för personalen, och riksdagen biföll det i juni 2022.",
+    "reasoning": "Riksdagen beslutade i maj 2019 att skolor ska kunna ge ett skriftligt ordningsomdöme i terminsbetyget, en åtgärd för studiero och trygghet. Regeringen presenterade i maj 2021 ett förslag till en nationell plan för trygghet och studiero. I mars 2022 föreslog regeringen åtgärder om bland annat studiero, personalens befogenheter, mobiltelefoner och tillsyn. Riksdagen biföll dem i juni 2022.",
     "date": "2026-12-23",
     "history": [
       {
@@ -43,7 +43,7 @@
       "dok_id": "H601UbU8",
       "designation": "Bet. 2018/19:UbU8",
       "title": "Grundläggande om utbildningen",
-      "date": "2019-04-08",
+      "date": "2019-05-02",
       "url": "https://data.riksdagen.se/dokument/H601UbU8.html",
       "relevance": "partial",
       "note": null
@@ -76,7 +76,22 @@
       "date": "2022-06-02",
       "url": "https://data.riksdagen.se/dokument/H901UbU28.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "abstain",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "abstain",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Lagförslaget",
+        "votering_id": "f734e049-bfba-4d93-9573-263b526bb460"
+      }
     }
   ]
 }

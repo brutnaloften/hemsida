@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["djurplågeri", "straffskärpning", "djurskydd", "brottsbalken"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i februari 2020 ett nytt brott, grovt djurplågeri, med fängelse i sex månader till fyra år. Regeringen lade i oktober 2021 fram en proposition med samma förslag. Riksdagen biföll propositionen i februari 2022, och ändringen i brottsbalken innebär skärpta straff för djurplågeri.",
+    "reasoning": "En statlig utredning föreslog i februari 2020 skärpta straff för djurplågeri, och regeringen lade fram ett förslag i oktober 2021. Riksdagen biföll förslaget i februari 2022. Lagen som genomför löftet trädde i kraft den 1 juli 2022. Den ändrar brottsbalken och inför brottet grovt djurplågeri med ett straff på mellan sex månader och fyra års fängelse.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i februari 2020 ett nytt brott, grovt djurplågeri, med fängelse i sex månader till fyra år. Regeringen lade i oktober 2021 fram en proposition med samma förslag. Riksdagen biföll propositionen i februari 2022, och ändringen i brottsbalken innebär skärpta straff för djurplågeri.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -55,8 +61,18 @@
       "dok_id": "H901MJU12",
       "designation": "Bet. 2021/22:MJU12",
       "title": "Brott mot djur – skärpta straff och ett mer effektivt sanktionssystem",
-      "date": "2022-01-27",
+      "date": "2022-02-02",
       "url": "https://data.riksdagen.se/dokument/H901MJU12.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-116",
+      "designation": "SFS 2022:116",
+      "title": "Lag (2022:116) om ändring i brottsbalken",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022116.html",
       "relevance": "full",
       "note": null
     }

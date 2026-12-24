@@ -17,14 +17,20 @@
   "committee": "UbU",
   "keywords": ["mobbning", "omplacering", "skollagen", "disciplinära åtgärder"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen presenterade i maj 2021 en promemoria om att göra tillfällig placering och avstängning av elever enklare. I mars 2022 lade den fram en proposition som gav rektor större möjligheter att besluta om det, och riksdagen biföll den i juni 2022. Det gäller tillfälliga åtgärder, alltså bara en del av löftet om att flytta elever som mobbar.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen presenterade i maj 2021 ett förslag om att göra tillfällig placering och avstängning av elever enklare. Riksdagen beslutade i juni 2022 att ge rektorer något större befogenheter att placera elever tillfälligt inom eller utanför skolenheten och att stänga av dem. Ändringen i skollagen trädde i kraft 1 augusti 2022 och täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen presenterade i maj 2021 en promemoria om att göra tillfällig placering och avstängning av elever enklare. I mars 2022 lade den fram en proposition som gav rektor större möjligheter att besluta om det, och riksdagen biföll den i juni 2022. Det gäller tillfälliga åtgärder, alltså bara en del av löftet om att flytta elever som mobbar.",
         "date": "2026-12-23"
       }
     ]
@@ -67,6 +73,16 @@
       "url": "https://data.riksdagen.se/dokument/H901UbU28.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-940",
+      "designation": "SFS 2022:940",
+      "title": "Lag (2022:940) om ändring i skollagen (2010:800)",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022940.html",
+      "relevance": "partial",
+      "note": "Lagen riktar sig inte särskilt mot mobbare och ger inget generellt enklare permanent skolbyte. Den ändrar ordningsåtgärder i stort, och texten visar inte att mobbning är grunden för att flytta en elev."
     }
   ]
 }

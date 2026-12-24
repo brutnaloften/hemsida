@@ -17,15 +17,21 @@
   "committee": "AU",
   "keywords": ["etableringsersättning", "försörjningsstöd", "aktivitetskrav", "sfi"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i december 2020 en språkplikt: den som behöver ska delta i sfi för att ha rätt till försörjningsstöd. Riksdagen sa ja till förslaget i början av 2021. Beslutet gäller kravet på svenskundervisning, en del av löftet.",
+    "reasoning": "Regeringen lade i december 2020 fram ett förslag om språkplikt, där man ska delta i svenska för invandrare (sfi) för att ha rätt till försörjningsstöd. Riksdagen biföll förslaget i mars 2021, och ändringen i socialtjänstlagen trädde i kraft den 1 april 2021. Den täcker svenskundervisningen, alltså en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i december 2020 en språkplikt: den som behöver ska delta i sfi för att ha rätt till försörjningsstöd. Riksdagen sa ja till förslaget i början av 2021. Beslutet gäller kravet på svenskundervisning, en del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -45,10 +51,20 @@
       "dok_id": "H801SoU21",
       "designation": "Bet. 2020/21:SoU21",
       "title": "Språkplikt – deltagande i vuxenutbildning i svenska för invandrare (sfi) för rätt till försörjningsstöd",
-      "date": "2021-02-24",
+      "date": "2021-03-03",
       "url": "https://data.riksdagen.se/dokument/H801SoU21.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-159",
+      "designation": "SFS 2021:159",
+      "title": "Lag (2021:159) om ändring i socialtjänstlagen (2001:453)",
+      "date": "2021-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021159.html",
+      "relevance": "partial",
+      "note": "Krav på samhällsorientering saknas, och arbetskravet är redan gällande rätt (stå till arbetsmarknadens förfogande). Godtagbara skäl ger undantag, och lagen gäller bara försörjningsstöd, inte bidrag i allmänhet."
     }
   ]
 }

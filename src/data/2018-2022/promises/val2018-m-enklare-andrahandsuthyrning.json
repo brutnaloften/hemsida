@@ -17,15 +17,21 @@
   "committee": "CU",
   "keywords": ["andrahandsuthyrning", "hyreslagen", "privatuthyrning", "bostadsrätt"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i april 2019 åtgärder mot handel med hyreskontrakt, och riksdagen beslutade i juni 2019 om tak för hyran vid andrahandsuthyrning och straffansvar för överpriser, vilket motverkar löftet. I juni 2021 föreslog regeringen ändrade regler för privatuthyrning av egna bostäder. Riksdagen sa i november 2021 ja till att hyran vid privatuthyrning också ska kunna bestämmas efter bruksvärdet, och nej till förslaget att ta bort privatpersoners rätt att säga upp ett hyresavtal i förtid.",
+    "reasoning": "I juni 2019 beslutade riksdagen om tak för hyran vid andrahandsuthyrning och straffansvar för överpriser, vilket motverkar löftet. I november 2021 sa riksdagen ja till regeringens förslag att hyran vid privatuthyrning av egen bostad ska kunna bestämmas efter bruksvärdet, men nej till att ta bort privatpersoners rätt att säga upp avtalet i förtid. Ändringen trädde i kraft den 1 januari 2022 och gäller bara uthyrning av egen bostad, så den täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i april 2019 åtgärder mot handel med hyreskontrakt, och riksdagen beslutade i juni 2019 om tak för hyran vid andrahandsuthyrning och straffansvar för överpriser, vilket motverkar löftet. I juni 2021 föreslog regeringen ändrade regler för privatuthyrning av egna bostäder. Riksdagen sa i november 2021 ja till att hyran vid privatuthyrning också ska kunna bestämmas efter bruksvärdet, och nej till förslaget att ta bort privatpersoners rätt att säga upp ett hyresavtal i förtid.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -69,6 +75,16 @@
       "url": "https://data.riksdagen.se/dokument/H901CU2.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1102",
+      "designation": "SFS 2021:1102",
+      "title": "Lag (2021:1102) om ändring i lagen (2012:978) om uthyrning av egen bostad",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211102.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara privatpersoners uthyrning av egen bostad, inte andrahandsuthyrning av hyresrätter, och den enda lättnaden är att hyran får bestämmas efter bruksvärdet."
     }
   ]
 }

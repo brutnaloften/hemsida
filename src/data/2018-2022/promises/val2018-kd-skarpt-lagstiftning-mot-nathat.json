@@ -17,10 +17,48 @@
   "committee": "JuU",
   "keywords": ["näthat", "olaga integritetsintrång", "trakasserier", "kränkningar på nätet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i december 2020 fram ett förslag om en särskild straffbestämmelse för uppmaning till självmord. Riksdagen beslutade i mars 2021 i enlighet med förslaget, och ändringen i brottsbalken trädde i kraft den 1 maj 2021. Lagen täcker en del av löftet om skärpt lagstiftning mot trakasserier och kränkningar på nätet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H80374",
+      "designation": "Prop. 2020/21:74",
+      "title": "En särskild straffbestämmelse för uppmaning till självmord",
+      "date": "2020-12-22",
+      "url": "https://data.riksdagen.se/dokument/H80374.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU21",
+      "designation": "Bet. 2020/21:JuU21",
+      "title": "En särskild straffbestämmelse för uppmaning till självmord",
+      "date": "2021-03-17",
+      "url": "https://data.riksdagen.se/dokument/H801JuU21.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-225",
+      "designation": "SFS 2021:225",
+      "title": "Lag (2021:225) om ändring i brottsbalken",
+      "date": "2021-05-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021225.html",
+      "relevance": "partial",
+      "note": "Lagen är inte en generell skärpning av lagstiftningen mot trakasserier och kränkningar på nätet. Den gäller bara påverkan att begå självmord och inte nätspecifika trakasserier eller kränkningar i övrigt."
+    }
+  ]
 }

@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["LSS", "personlig assistans", "funktionsnedsättning", "assistansersättning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om stärkt rätt till personlig assistans för personer med psykisk funktionsnedsättning, med ökad rättssäkerhet för barn. Riksdagen beslutade i juni 2022 om förslaget. Det gäller en del av löftet: ändringen vänder delvis tidigare domar, men förslaget innehåller också ett föräldraavdrag för barn.",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om stärkt rätt till personlig assistans för personer med psykisk funktionsnedsättning och ökad rättssäkerhet för barn. Riksdagen beslutade om förslaget i juni 2022, och lagändringen trädde i kraft den 1 januari 2023. Den ändrar LSS på en punkt och täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2022 fram ett förslag om stärkt rätt till personlig assistans för personer med psykisk funktionsnedsättning, med ökad rättssäkerhet för barn. Riksdagen beslutade i juni 2022 om förslaget. Det gäller en del av löftet: ändringen vänder delvis tidigare domar, men förslaget innehåller också ett föräldraavdrag för barn.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SoU34.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1227",
+      "designation": "SFS 2022:1227",
+      "title": "Lag (2022:1227) om ändring i lagen (1993:387) om stöd och service till vissa funktionshindrade",
+      "date": "2023-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221227.html",
+      "relevance": "partial",
+      "note": "Lagen återställer inte LSS i sin helhet till de ursprungliga intentionerna; den rör bara en avgränsad del av personlig assistans, och föräldraavdraget för barn går åt motsatt håll."
     }
   ]
 }

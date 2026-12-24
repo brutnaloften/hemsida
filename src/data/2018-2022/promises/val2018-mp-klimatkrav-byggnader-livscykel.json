@@ -22,14 +22,20 @@
     "gränsvärden"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om klimatdeklaration för nya byggnader. Riksdagen beslutade i juni 2021 att införa ett obligatoriskt krav på sådan deklaration, vilket gäller byggskedet och är ett krav på redovisning av klimatpåverkan. Det täcker en del av löftet; minimikrav på klimatpåverkan utifrån ett livscykelperspektiv är något som deklarationerna senare kan användas till.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om klimatdeklaration för nya byggnader. Riksdagen beslutade i juni 2021 att införa kravet, och lagen trädde i kraft den 1 januari 2022. Lagen innebär att byggherrar måste deklarera byggnadens klimatpåverkan under byggskedet. Det är ett krav på redovisning och täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2021 fram ett förslag om klimatdeklaration för nya byggnader. Riksdagen beslutade i juni 2021 att införa ett obligatoriskt krav på sådan deklaration, vilket gäller byggskedet och är ett krav på redovisning av klimatpåverkan. Det täcker en del av löftet; minimikrav på klimatpåverkan utifrån ett livscykelperspektiv är något som deklarationerna senare kan användas till.",
         "date": "2026-12-23"
       }
     ]
@@ -62,6 +68,16 @@
       "url": "https://data.riksdagen.se/dokument/H801CU23.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-787",
+      "designation": "SFS 2021:787",
+      "title": "Lag (2021:787) om klimatdeklaration för byggnader",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021787.html",
+      "relevance": "partial",
+      "note": "Lagen ställer inga minimikrav eller gränsvärden för byggnaders klimatpåverkan, bara deklarationsplikt. Den omfattar inte heller ombyggnad och har flera undantag (t.ex. byggnader under 100 kvm, industri och privatpersoner)."
     }
   ]
 }

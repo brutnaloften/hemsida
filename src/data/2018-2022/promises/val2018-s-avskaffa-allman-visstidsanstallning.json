@@ -17,14 +17,20 @@
   "committee": "AU",
   "keywords": ["allmän visstidsanställning", "anställningsskydd", "LAS", "visstid"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att särskild visstidsanställning ska ersätta allmän visstidsanställning i anställningsskyddslagen. Riksdagens utskott föreslog i juni 2022 bifall till förslaget. En statlig utredning i juni 2020 motverkar löftet genom att behålla allmän visstidsanställning och stärka den med företrädesrätt till fasta jobb.",
-    "date": "2026-12-23",
+    "reasoning": "En utredning i juni 2020 motverkar löftet genom att behålla allmän visstidsanställning och stärka den. Regeringen föreslog i mars 2022 att särskild visstidsanställning skulle ersätta den, och riksdagen biföll förslaget i juni 2022. Ändringen i anställningsskyddslagen trädde i kraft den 30 juni 2022. Den täcker en del av löftet, eftersom allmän visstidsanställning ersätts av en ny anställningsform.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2022 fram ett förslag om att särskild visstidsanställning ska ersätta allmän visstidsanställning i anställningsskyddslagen. Riksdagens utskott föreslog i juni 2022 bifall till förslaget. En statlig utredning i juni 2020 motverkar löftet genom att behålla allmän visstidsanställning och stärka den med företrädesrätt till fasta jobb.",
         "date": "2026-12-23"
       }
     ]
@@ -67,6 +73,16 @@
       "url": "https://data.riksdagen.se/dokument/H901AU12.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-835",
+      "designation": "SFS 2022:835",
+      "title": "Lag (2022:835) om ändring i lagen (1982:80) om anställningsskydd",
+      "date": "2022-06-30",
+      "url": "https://svenskforfattningssamling.se/doc/2022835.html",
+      "relevance": "partial",
+      "note": "Lagen behåller en tidsbegränsad anställningsform utan krav på särskilt skäl, särskild visstidsanställning, som ersätter den allmänna visstidsanställningen men i stort sett fungerar på samma sätt, med kortare tid innan den övergår till en tillsvidareanställning."
     }
   ]
 }

@@ -17,14 +17,20 @@
   "committee": "SkU",
   "keywords": ["arbetsgivaravgifter", "första jobbet", "första anställda", "nedsättning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i september 2020 att den sänkta arbetsgivaravgiften för enmansföretagens första anställda skulle bli permanent. I mars 2021 föreslog den en tillfällig nedsättning för ett företags första en eller två anställda, från juli 2021 till och med 2022, och riksdagen biföll den i maj 2021. Båda åtgärderna sänker avgifterna för den första anställda men tar bort dem bara delvis, och den andra är tillfällig. Löftet gällde också människors första jobb, vilket åtgärderna gäller i mindre grad. Arbetet pågår alltså, men bara en del av löftet har genomförts.",
-    "date": "2026-12-23",
+    "reasoning": "Lagar trädde i kraft i flera steg. Från 1 januari 2021 gäller fortsatt särskild avgiftsberäkning för enmansföretag. Från februari 2021 gäller särskild beräkning av arbetsgivaravgifter för 18–22-åringar, och den ändrades i juni 2021. Från 1 juli 2021 gäller särskild avgiftsberäkning för arbetsgivare, efter riksdagens beslut i maj om tillfälligt lägre avgifter för upp till två anställda. Lagarna täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i september 2020 att den sänkta arbetsgivaravgiften för enmansföretagens första anställda skulle bli permanent. I mars 2021 föreslog den en tillfällig nedsättning för ett företags första en eller två anställda, från juli 2021 till och med 2022, och riksdagen biföll den i maj 2021. Båda åtgärderna sänker avgifterna för den första anställda men tar bort dem bara delvis, och den andra är tillfällig. Löftet gällde också människors första jobb, vilket åtgärderna gäller i mindre grad. Arbetet pågår alltså, men bara en del av löftet har genomförts.",
         "date": "2026-12-23"
       }
     ]
@@ -59,6 +65,46 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1058",
+      "designation": "SFS 2020:1058",
+      "title": "Lag (2020:1058) om dels fortsatt giltighet av lagen (2016:1053) om särskild beräkning av vissa avgifter för enmansföretag under åren 2017- 2021, dels ändring i samma lag",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201058.html",
+      "relevance": "partial",
+      "note": "Avgifterna slopas inte helt, och lagen gäller bara vissa enmansföretag. Den gäller inte människors första jobb (t.ex. unga) och ger ingen generell nedsättning för företag som anställer sin första medarbetare."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80383",
+      "designation": "Prop. 2020/21:83",
+      "title": "Extra ändringsbudget för 2021 - Förstärkta stöd till företag, nedsättning av arbetsgivaravgifter för unga och andra åtgärder med anledning av coronaviruset",
+      "date": "2021-01-19",
+      "url": "https://data.riksdagen.se/dokument/H80383.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU42",
+      "designation": "Bet. 2020/21:FiU42",
+      "title": "Extra ändringsbudget för 2021 - Förstärkta stöd till företag, nedsättning av arbetsgivaravgifter för unga och andra åtgärder med anledning av coronaviruset",
+      "date": "2021-02-02",
+      "url": "https://data.riksdagen.se/dokument/H801FiU42.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-55",
+      "designation": "SFS 2021:55",
+      "title": "Lag (2021:55) om särskild beräkning av arbetsgivaravgifter och allmän löneavgift för personer som vid årets ingång fyllt 18 men inte 23 år",
+      "date": "2021-02-06",
+      "url": "https://svenskforfattningssamling.se/doc/202155.html",
+      "relevance": "partial",
+      "note": "Ingen full slopning av arbetsgivaravgifter för första jobbet eller första anställda; ingen koppling till första anställningen eller företagets första medarbetare."
+    },
+    {
       "kind": "prop",
       "dok_id": "H803118",
       "designation": "Prop. 2020/21:118",
@@ -77,6 +123,46 @@
       "url": "https://data.riksdagen.se/dokument/H801SfU22.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803202",
+      "designation": "Prop. 2020/21:202",
+      "title": "Extra ändringsbudget för 2021 - Förstärkt nedsättning av arbetsgivaravgifterna för 19-23-åringar under juni-augusti 2021",
+      "date": "2021-05-25",
+      "url": "https://data.riksdagen.se/dokument/H803202.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801FiU21",
+      "designation": "Bet. 2020/21:FiU21",
+      "title": "Vårändringsbudget för 2021 samt extra ändringsbudget – förstärkt nedsättning av arbetsgivaravgifterna för 19–23-åringar under juni–augusti 2021",
+      "date": "2021-06-18",
+      "url": "https://data.riksdagen.se/dokument/H801FiU21.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-591",
+      "designation": "SFS 2021:591",
+      "title": "Lag (2021:591) om ändring i lagen (2021:55) om särskild beräkning av arbetsgivaravgifter och allmän löneavgift för personer som fyllt 18 men inte 23 år",
+      "date": "2021-06-19",
+      "url": "https://svenskforfattningssamling.se/doc/2021591.html",
+      "relevance": "partial",
+      "note": "Full slopning av arbetsgivaravgifterna för människors första jobb och för företags första anställda saknas. Lagen är en tillfällig sänkning för åldersgruppen och inte kopplad till första jobbet eller första anställningen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-423",
+      "designation": "SFS 2021:423",
+      "title": "Lag (2021:423) om särskild beräkning av vissa avgifter för arbetsgivare",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021423.html",
+      "relevance": "partial",
+      "note": "Avgifterna slopas inte helt, utan bara nedsätts. Lagen gäller bara tillfälligt och inte människors första jobb (ingen ungdomsdel). Den gäller bara växa-företag med högst en anställd."
     }
   ]
 }

@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["fotboja", "elektronisk övervakning", "kontaktförbud", "villkorlig frigivning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2019 fram ett förslag om fotboja för villkorligt frigivna, och riksdagen biföll det i maj 2019. I januari 2021 kom ett nytt förslag om utökad fotboja för villkorligt frigivna och skyddstillsynsdömda, som riksdagen behandlade i mars 2021. I maj 2021 riktade riksdagen ett tillkännagivande till regeringen om fotboja vid kontaktförbud.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i maj 2019 om utökad övervakning med fotboja under villkorlig frigivning, och lagändringen trädde i kraft 1 juli 2020. En ny lagändring om fotboja för villkorligt frigivna och skyddstillsynsdömda trädde i kraft 1 maj 2021. Lagarna täcker den del av löftet som gäller villkorligt frigivna. I juni 2021 uppmanade riksdagen även regeringen att möjliggöra fotboja vid kontaktförbud.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2019 fram ett förslag om fotboja för villkorligt frigivna, och riksdagen biföll det i maj 2019. I januari 2021 kom ett nytt förslag om utökad fotboja för villkorligt frigivna och skyddstillsynsdömda, som riksdagen behandlade i mars 2021. I maj 2021 riktade riksdagen ett tillkännagivande till regeringen om fotboja vid kontaktförbud.",
         "date": "2026-12-23"
       }
     ]
@@ -59,6 +65,16 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-464",
+      "designation": "SFS 2019:464",
+      "title": "Lag (2019:464) om ändring i brottsbalken",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019464.html",
+      "relevance": "partial",
+      "note": "Lagen utökar inte möjligheten till fotboja för personer med kontaktförbud."
+    },
+    {
       "kind": "prop",
       "dok_id": "H80385",
       "designation": "Prop. 2020/21:85",
@@ -79,11 +95,21 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-249",
+      "designation": "SFS 2021:249",
+      "title": "Lag (2021:249) om ändring i brottsbalken",
+      "date": "2021-05-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021249.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte fotboja vid kontaktförbud, eftersom den gäller brottsbalken och inte kontaktförbudslagstiftningen."
+    },
+    {
       "kind": "bet",
       "dok_id": "H801JuU27",
       "designation": "Bet. 2020/21:JuU27",
       "title": "Våldsbrott och brottsoffer",
-      "date": "2021-05-21",
+      "date": "2021-06-09",
       "url": "https://data.riksdagen.se/dokument/H801JuU27.html",
       "relevance": "partial",
       "note": null

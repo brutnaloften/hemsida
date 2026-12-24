@@ -17,12 +17,29 @@
   "committee": "SkU",
   "keywords": ["uppskov", "uppskovsränta", "kapitalvinstskatt", "bostadsförsäljning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i mars 2020 ett högre tak för uppskov med kapitalvinstskatt. Riksdagen beslutade i maj 2020 om en höjning till 3 000 000 kronor. Samtidigt avslog den motioner om att ta bort taket, vilket motverkar löftet. Lagändringen trädde i kraft den 1 juli 2020 och täcker en del av löftet genom att taket höjdes.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H70394",
+      "designation": "Prop. 2019/20:94",
+      "title": "Höjt tak för uppskov med kapitalvinst vid avyttring av privatbostad",
+      "date": "2020-03-17",
+      "url": "https://data.riksdagen.se/dokument/H70394.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "H701SkU18",
@@ -31,7 +48,32 @@
       "date": "2020-05-04",
       "url": "https://data.riksdagen.se/dokument/H701SkU18.html",
       "relevance": "contradicts",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "no",
+        "C": "yes",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "yes"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Höjt tak för uppskov med kapitalvinst vid avyttring av privatbostad",
+        "votering_id": "65bf6cf8-8705-46d2-914c-98cf66a88887"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-321",
+      "designation": "SFS 2020:321",
+      "title": "Lag (2020:321) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020321.html",
+      "relevance": "partial",
+      "note": "Taket tas inte bort permanent; ett tak på 3 miljoner kronor per bostad kvarstår."
     }
   ]
 }

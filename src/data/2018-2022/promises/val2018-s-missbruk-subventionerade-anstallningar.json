@@ -17,14 +17,20 @@
   "committee": "AU",
   "keywords": ["subventionerade anställningar", "felaktiga utbetalningar", "Arbetsförmedlingen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "I juni 2019 presenterades en promemoria med förslag för att motverka felaktiga utbetalningar vid subventionerade anställningar. I mars 2020 lade regeringen fram en proposition om bättre kontroll, bland annat att banker och försäkringsbolag ska lämna uppgifter till Arbetsförmedlingen. Riksdagen biföll förslaget i maj 2020. Dokumenten gäller kontrolldelen av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog 2020 bättre kontroll av subventionerade anställningar, och riksdagen beslutade i maj 2020 om lagarna. De trädde i kraft den 1 oktober 2020 och innebär bland annat att banker och försäkringsbolag ska lämna uppgifter till Arbetsförmedlingen. Lagarna täcker kontrolldelen av löftet, alltså en del av det.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "I juni 2019 presenterades en promemoria med förslag för att motverka felaktiga utbetalningar vid subventionerade anställningar. I mars 2020 lade regeringen fram en proposition om bättre kontroll, bland annat att banker och försäkringsbolag ska lämna uppgifter till Arbetsförmedlingen. Riksdagen biföll förslaget i maj 2020. Dokumenten gäller kontrolldelen av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -67,6 +73,36 @@
       "url": "https://data.riksdagen.se/dokument/H701AU12.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-474",
+      "designation": "SFS 2020:474",
+      "title": "Lag (2020:474) om skyldighet för kreditinstitut och försäkringsgivare att lämna vissa uppgifter till Arbetsförmedlingen",
+      "date": "2020-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020474.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga skärpta straff eller sanktioner för missbruk av subventionerade anställningar, och den reglerar bara uppgiftsskyldighet för kreditinstitut och försäkringsgivare, inte kontroll i övrigt."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-480",
+      "designation": "SFS 2020:480",
+      "title": "Lag (2020:480) om ändring i lagen (2000:625) om arbetsmarknadspolitiska program",
+      "date": "2020-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020480.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga skärpta straff eller sanktioner för missbruk och gäller bara etableringsjobb, inte subventionerade anställningar generellt. Själva kontrollåtgärderna kräver också föreskrifter."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-481",
+      "designation": "SFS 2020:481",
+      "title": "Lag (2020:481) om ändring i lagen (2002:546) om behandling av personuppgifter i den arbetsmarknadspolitiska verksamheten",
+      "date": "2020-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020481.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga skärpta straff för missbruk. Den reglerar inte heller själva kontrollen av subventionerade anställningar, bara rätten att behandla personuppgifter för kontrolländamål."
     }
   ]
 }

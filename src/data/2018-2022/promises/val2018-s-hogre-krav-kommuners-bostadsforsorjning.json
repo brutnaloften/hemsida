@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i mars 2022 en ny bostadsförsörjningslag med kommunala handlingsplaner och regler som gör allmännyttan till ett tydligt kommunalt verktyg. Riksdagen beslutade i april 2022 att kommunernas riktlinjer för bostadsförsörjning ska bygga på en analys av otillfredsställda bostadsbehov, vilket gäller planeringsdelen. Användningen av de allmännyttiga bostadsföretagen täcks bara av utredningens förslag.",
+    "reasoning": "Regeringen lade i januari 2022 fram ett förslag om bättre underlag för bostadsmarknaden. I mars 2022 föreslog en statlig utredning en ny bostadsförsörjningslag med kommunala handlingsplaner och regler som gör allmännyttan till ett kommunalt verktyg. Riksdagen beslutade i april 2022 att kommunernas riktlinjer ska bygga på en analys av bostadsbehov. Ändringen i lagen om kommunernas bostadsförsörjningsansvar trädde i kraft 1 oktober 2022 och täcker en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
@@ -36,6 +36,16 @@
       "date": "2019-01-11",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90395",
+      "designation": "Prop. 2021/22:95",
+      "title": "Ett bättre underlag för åtgärder på bostadsmarknaden",
+      "date": "2022-01-25",
+      "url": "https://data.riksdagen.se/dokument/H90395.html",
+      "relevance": "partial",
       "note": null
     },
     {
@@ -57,6 +67,16 @@
       "url": "https://data.riksdagen.se/dokument/H901CU17.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-385",
+      "designation": "SFS 2022:385",
+      "title": "Lag (2022:385) om ändring i lagen (2000:1383) om kommunernas bostadsförsörjningsansvar",
+      "date": "2022-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022385.html",
+      "relevance": "partial",
+      "note": "Lagen säger inget om att kommunerna ska använda sina allmännyttiga bostadsföretag, och den inför inga nya skyldigheter att faktiskt bygga eller genomföra planerna. Kraven gäller analysen bakom riktlinjerna."
     }
   ]
 }

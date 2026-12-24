@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["vistelseförbud", "kontaktförbud", "villkorlig frigivning", "gängkriminalitet"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen biföll i maj 2020 en uppmaning till regeringen att återkomma med ett förslag om vistelseförbud, och i mars 2021 och april 2022 kom liknande uppmaningar, då om vistelseförbud för återfallsförbrytare i kriminella grupper och för gängkriminella. Regeringen lade i januari 2021 fram en proposition om utökad kontroll av skyddstillsynsdömda, med förbud att vistas på vissa platser och fotboja, och riksdagen sa ja till den i mars 2021. Dokumenten visar uppmaningar och en snävare regel för skyddstillsynsdömda.",
+    "reasoning": "Riksdagen beslutade i maj 2020 att regeringen ska återkomma med ett förslag om vistelseförbud. En ändring i brottsbalken trädde i kraft 1 maj 2021 och handlar om kontroll och stöd för skyddstillsynsdömda, bland annat villkor om var de får vistas, med elektronisk övervakning. Den täcker bara en del av löftet, eftersom den gäller en snävare grupp än dömda kriminella i allmänhet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen biföll i maj 2020 en uppmaning till regeringen att återkomma med ett förslag om vistelseförbud, och i mars 2021 och april 2022 kom liknande uppmaningar, då om vistelseförbud för återfallsförbrytare i kriminella grupper och för gängkriminella. Regeringen lade i januari 2021 fram en proposition om utökad kontroll av skyddstillsynsdömda, med förbud att vistas på vissa platser och fotboja, och riksdagen sa ja till den i mars 2021. Dokumenten visar uppmaningar och en snävare regel för skyddstillsynsdömda.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -35,7 +41,7 @@
       "dok_id": "H701JuU26",
       "designation": "Bet. 2019/20:JuU26",
       "title": "Straffrättsliga frågor",
-      "date": "2020-04-29",
+      "date": "2020-05-13",
       "url": "https://data.riksdagen.se/dokument/H701JuU26.html",
       "relevance": "full",
       "note": null
@@ -59,6 +65,16 @@
       "url": "https://data.riksdagen.se/dokument/H801JuU22.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-249",
+      "designation": "SFS 2021:249",
+      "title": "Lag (2021:249) om ändring i brottsbalken",
+      "date": "2021-05-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021249.html",
+      "relevance": "partial",
+      "note": "Lagen inför inget generellt vistelseförbud för dömda kriminella med återvändande förbud till deras gamla kvarter; det gäller bara övervakade under skyddstillsyn eller villkorlig frigivning och beslutas som en individuell föreskrift."
     },
     {
       "kind": "bet",

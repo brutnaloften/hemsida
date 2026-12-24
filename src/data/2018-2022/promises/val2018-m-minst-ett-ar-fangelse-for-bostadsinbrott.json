@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["bostadsinbrott", "straffskärpning", "stöld", "brottsbalken"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen uppmanade regeringen i april 2019 och igen i maj 2020 att snabbt återkomma med ett förslag om brottet inbrottsstöld med minst ett års fängelse. Regeringen föreslog i november 2020 att stöld efter inbrott i en bostad ska ge fängelse i lägst ett och högst sex år. Riksdagen sa ja till förslaget i januari 2021.",
+    "reasoning": "Riksdagen uppmanade regeringen 2019 och 2020 att snabbt återkomma med ett förslag om ett nytt brott, inbrottsstöld, med minst ett års fängelse. Regeringen lade fram förslaget i november 2020 och riksdagen antog det i januari 2021. Lagen som genomför löftet trädde i kraft den 1 mars 2021 och straffet för inbrottsstöld i bostad är fängelse i lägst ett år.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen uppmanade regeringen i april 2019 och igen i maj 2020 att snabbt återkomma med ett förslag om brottet inbrottsstöld med minst ett års fängelse. Regeringen föreslog i november 2020 att stöld efter inbrott i en bostad ska ge fängelse i lägst ett och högst sex år. Riksdagen sa ja till förslaget i januari 2021.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -45,7 +51,7 @@
       "dok_id": "H701JuU26",
       "designation": "Bet. 2019/20:JuU26",
       "title": "Straffrättsliga frågor",
-      "date": "2020-04-29",
+      "date": "2020-05-13",
       "url": "https://data.riksdagen.se/dokument/H701JuU26.html",
       "relevance": "full",
       "note": null
@@ -67,6 +73,16 @@
       "title": "Tillträdesförbud till butik och förstärkt straffrättsligt skydd mot tillgreppsbrottslighet",
       "date": "2021-01-21",
       "url": "https://data.riksdagen.se/dokument/H801JuU13.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-35",
+      "designation": "SFS 2021:35",
+      "title": "Lag (2021:35) om ändring i brottsbalken",
+      "date": "2021-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202135.html",
       "relevance": "full",
       "note": null
     }

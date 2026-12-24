@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["kameraövervakning", "kamerabevakning", "tillstånd", "kamerabevakningslagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i februari 2019 ett enklare förfarande för kamerabevakning i kollektivtrafiken. Riksdagen godkände i november 2019 en lagändring som tar bort tillståndskravet för polisen, Säpo, Kustbevakningen och Tullverket. I juni 2020 godkände riksdagen att kravet tas bort i kollektivtrafik, på flygplatser och apotek. I mars 2022 uppmanade riksdagen regeringen att underlätta bevakning på sjukhus och ge kommuner och regioner samma möjligheter som polisen.",
+    "reasoning": "Riksdagen beslutade i november 2019 om ett enklare förfarande, och en ändring i kamerabevakningslagen började gälla 1 januari 2020. Polisen, Säpo, Kustbevakningen och Tullverket behöver därmed inte längre tillstånd. En ny ändring började gälla 1 augusti 2020 och gäller kollektivtrafik, flygplatser och apotek. Lagarna täcker alltså bara en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i februari 2019 ett enklare förfarande för kamerabevakning i kollektivtrafiken. Riksdagen godkände i november 2019 en lagändring som tar bort tillståndskravet för polisen, Säpo, Kustbevakningen och Tullverket. I juni 2020 godkände riksdagen att kravet tas bort i kollektivtrafik, på flygplatser och apotek. I mars 2022 uppmanade riksdagen regeringen att underlätta bevakning på sjukhus och ge kommuner och regioner samma möjligheter som polisen.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -45,7 +51,7 @@
       "dok_id": "H601JuU12",
       "designation": "Bet. 2018/19:JuU12",
       "title": "Processrättsliga frågor",
-      "date": "2019-03-29",
+      "date": "2019-04-03",
       "url": "https://data.riksdagen.se/dokument/H601JuU12.html",
       "relevance": "full",
       "note": null
@@ -69,6 +75,16 @@
       "url": "https://data.riksdagen.se/dokument/H701JuU5.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1163",
+      "designation": "SFS 2019:1163",
+      "title": "Lag (2019:1163) om ändring i kamerabevakningslagen (2018:1200)",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191163.html",
+      "relevance": "partial",
+      "note": "Förenklingen gäller bara fyra myndigheter; privata aktörer, kommuner och andra verksamheter får inte enklare regler för kameraövervakning."
     },
     {
       "kind": "prop",
@@ -99,6 +115,16 @@
       "url": "https://data.riksdagen.se/dokument/H701JuU36.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-519",
+      "designation": "SFS 2020:519",
+      "title": "Lag (2020:519) om ändring i kamerabevakningslagen (2018:1200)",
+      "date": "2020-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020519.html",
+      "relevance": "partial",
+      "note": "Lagen gör inte kamerabevakning enklare i allmänhet. Tillståndskravet kvarstår för övrig bevakning och undantagen gäller bara vissa miljöer och syften."
     },
     {
       "kind": "bet",

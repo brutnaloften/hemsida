@@ -17,14 +17,20 @@
   "committee": "UbU",
   "keywords": ["läxhjälp", "läxhjälpsgaranti", "skollagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i februari 2020 en utredare i uppdrag att föreslå en läxhjälpsgaranti. Utredningen föreslog i april 2021 i stället två timmars studietid i veckan för alla elever i årskurs 4–9. Riksdagen beslutade i maj 2022 om extra studietid med läxhjälp i årskurs 4–9, och i december 2020 beslutade den om ökat statsbidrag för läxhjälp.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen gav i februari 2020 en utredare uppdraget att föreslå en läxhjälpsgaranti. Utredningen föreslog i april 2021 extra studietid, och regeringen lade i mars 2022 fram ett förslag om minst två timmars frivillig studietid i veckan med läxhjälp för elever i årskurs 4–9. Riksdagen biföll det i juni 2022. Lagen som genomför löftet trädde i kraft den 1 juli 2022.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2020 en utredare i uppdrag att föreslå en läxhjälpsgaranti. Utredningen föreslog i april 2021 i stället två timmars studietid i veckan för alla elever i årskurs 4–9. Riksdagen beslutade i maj 2022 om extra studietid med läxhjälp i årskurs 4–9, och i december 2020 beslutade den om ökat statsbidrag för läxhjälp.",
         "date": "2026-12-23"
       }
     ]
@@ -83,9 +89,19 @@
       "dok_id": "H901UbU30",
       "designation": "Bet. 2021/22:UbU30",
       "title": "Mer tid till lärande, extra studietid och utökad lovskola",
-      "date": "2022-05-20",
+      "date": "2022-06-01",
       "url": "https://data.riksdagen.se/dokument/H901UbU30.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-730",
+      "designation": "SFS 2022:730",
+      "title": "Lag (2022:730) om ändring i skollagen (2010:800)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022730.html",
+      "relevance": "full",
       "note": null
     }
   ]

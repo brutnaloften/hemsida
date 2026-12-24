@@ -17,10 +17,48 @@
   "committee": "FiU",
   "keywords": ["AP-fonderna", "placeringsregler", "fossila placeringar", "hållbara investeringar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om ett nytt mål för Sjätte AP-fondens placeringsverksamhet, och riksdagen beslutade om det i juni 2022. Ändringen i lagen om Sjätte AP-fonden trädde i kraft den 1 juli 2022. Dokumenten täcker bara en del av löftet, nämligen målet för just Sjätte AP-fonden.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903146",
+      "designation": "Prop. 2021/22:146",
+      "title": "Ett nytt mål för Sjätte AP-fondens placeringsverksamhet",
+      "date": "2022-03-23",
+      "url": "https://data.riksdagen.se/dokument/H903146.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU33",
+      "designation": "Bet. 2021/22:FiU33",
+      "title": "Ett nytt mål för Sjätte AP-fondens placeringsverksamhet",
+      "date": "2022-06-01",
+      "url": "https://data.riksdagen.se/dokument/H901FiU33.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-787",
+      "designation": "SFS 2022:787",
+      "title": "Lag (2022:787) om ändring i lagen (2000:193) om Sjätte AP-fonden",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022787.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inget krav på att fonden ska upphöra med fossila placeringar, inga uttryckliga krav på produktiva och samhällsnyttiga investeringar och inget krav att respektera internationella åtaganden."
+    }
+  ]
 }

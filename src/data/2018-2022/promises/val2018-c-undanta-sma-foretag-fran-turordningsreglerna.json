@@ -17,14 +17,20 @@
   "committee": "AU",
   "keywords": ["turordningsregler", "LAS", "anställningsskydd", "småföretag"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i juni 2020 bredare undantag från turordningsreglerna, för upp till fem anställda hos alla arbetsgivare. Regeringen lade i mars 2022 fram ett förslag om att alla arbetsgivare, oavsett storlek, kan undanta tre anställda från turordningen vid uppsägning på grund av arbetsbrist. Riksdagen beslutade i juni 2022 om ändringar i LAS, bland annat turordningen. Dokumenten gäller undantag för tre anställda hos alla arbetsgivare, alltså en del av löftet om små företag.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog i mars 2022 att alla arbetsgivare, oavsett storlek, ska kunna undanta tre anställda från turordningen vid uppsägning på grund av arbetsbrist. Riksdagen beslutade i juni 2022 om ändringar i anställningsskyddslagen, bland annat om turordning, och lagändringen trädde i kraft den 30 juni 2022. Det täcker en del av löftet om små företag.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i juni 2020 bredare undantag från turordningsreglerna, för upp till fem anställda hos alla arbetsgivare. Regeringen lade i mars 2022 fram ett förslag om att alla arbetsgivare, oavsett storlek, kan undanta tre anställda från turordningen vid uppsägning på grund av arbetsbrist. Riksdagen beslutade i juni 2022 om ändringar i LAS, bland annat turordningen. Dokumenten gäller undantag för tre anställda hos alla arbetsgivare, alltså en del av löftet om små företag.",
         "date": "2026-12-23"
       }
     ]
@@ -67,6 +73,16 @@
       "url": "https://data.riksdagen.se/dokument/H901AU12.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-835",
+      "designation": "SFS 2022:835",
+      "title": "Lag (2022:835) om ändring i lagen (1982:80) om anställningsskydd",
+      "date": "2022-06-30",
+      "url": "https://svenskforfattningssamling.se/doc/2022835.html",
+      "relevance": "partial",
+      "note": "Små företag undantas inte som grupp från turordningsreglerna i LAS; undantaget är begränsat till tre arbetstagare och gäller alla arbetsgivare, inte specifikt små företag."
     }
   ]
 }

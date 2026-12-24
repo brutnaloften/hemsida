@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["garantipension", "bostadstillägg", "pensionärer", "låg lön"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2020 om medel till ett nytt inkomstpensionstillägg för den som arbetat ett helt arbetsliv med låg lön. Lagen om ändring i socialförsäkringsbalken, som genomför löftet, trädde i kraft den 1 februari 2021. Tillägget höjer pensionen för personer med låg lön under hela arbetslivet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -52,6 +59,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H801SfU2",
       "designation": "Bet. 2020/21:SfU2",
@@ -60,6 +77,46 @@
       "url": "https://data.riksdagen.se/dokument/H801SfU2.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1239",
+      "designation": "SFS 2020:1239",
+      "title": "Lag (2020:1239) om ändring i socialförsäkringsbalken",
+      "date": "2021-02-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201239.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903269",
+      "designation": "Prop. 2021/22:269",
+      "title": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "date": "2022-06-17",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU49",
+      "designation": "Bet. 2021/22:FiU49",
+      "title": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "date": "2022-06-21",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1031",
+      "designation": "SFS 2022:1031",
+      "title": "Lag (2022:1031) om ändring i socialförsäkringsbalken",
+      "date": "2022-07-15",
+      "url": "https://svenskforfattningssamling.se/doc/20221031.html",
+      "relevance": "partial",
+      "note": "Lagen riktar sig till garantipension och bostadstillägg, inte specifikt till den som arbetat ett helt arbetsliv med låg lön. Det framgår inte att höjningen uppgår till upp mot 5 000 kronor per år."
     }
   ]
 }

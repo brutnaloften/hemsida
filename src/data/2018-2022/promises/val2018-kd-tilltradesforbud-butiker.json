@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["tillträdesförbud", "butiksstölder", "handeln", "trakasserier"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Efter ett förslag i en departementspromemoria i januari 2019 uppmanade riksdagen i april 2019 regeringen att snabbt återkomma med ett lagförslag om tillträdesförbud till butiker. Regeringen lade fram ett sådant förslag i november 2020, och riksdagen biföll det i januari 2021. Förbudet gäller risk för brott eller allvarlig trakasseri i butik. Under 2022 utvidgades lagen till badanläggningar och bibliotek.",
+    "reasoning": "Regeringen lade i november 2020 fram ett förslag om tillträdesförbud till butik för den som riskerar att begå brott eller trakassera någon allvarligt. Riksdagen biföll förslaget i januari 2021. Lagen som genomför löftet trädde i kraft den 1 mars 2021. Brott mot förbudet kan ge böter eller fängelse.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Efter ett förslag i en departementspromemoria i januari 2019 uppmanade riksdagen i april 2019 regeringen att snabbt återkomma med ett lagförslag om tillträdesförbud till butiker. Regeringen lade fram ett sådant förslag i november 2020, och riksdagen biföll det i januari 2021. Förbudet gäller risk för brott eller allvarlig trakasseri i butik. Under 2022 utvidgades lagen till badanläggningar och bibliotek.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -68,6 +74,16 @@
       "date": "2021-01-21",
       "url": "https://data.riksdagen.se/dokument/H801JuU13.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-34",
+      "designation": "SFS 2021:34",
+      "title": "Lag (2021:34) om tillträdesförbud till butiker, badanläggningar och bibliotek",
+      "date": "2021-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202134.html",
+      "relevance": "full",
       "note": null
     },
     {

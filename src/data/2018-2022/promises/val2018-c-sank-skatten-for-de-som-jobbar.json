@@ -17,14 +17,20 @@
   "committee": "SkU",
   "keywords": ["inkomstskatt", "jobbskatteavdrag", "skattesänkning", "arbetsinkomst"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2020 fram ett förslag om skattereduktion för förvärvsinkomster, och riksdagen beslutade om den i november 2020. I oktober 2020 beslutade riksdagen också om en regional skattereduktion för boende i glest befolkade områden, och i oktober 2021 om en tillfällig skattereduktion för arbetsinkomster 2021–2022. De två sistnämnda gäller bara en del av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i november 2018 fram budgetpropositionen för 2019, och en ändring i inkomstskattelagen började gälla den 1 januari 2019. Riksdagen beslutade i december 2020 om en skattereduktion för förvärvsinkomster, som gällde från den 1 januari 2021. I oktober 2021 beslutade riksdagen om en tillfällig skattereduktion för arbetsinkomster på högst 2 250 kronor, som trädde i kraft den 1 december 2021. Sänkningarna är små, avgränsade eller tillfälliga, så löftet är bara delvis uppfyllt.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2020 fram ett förslag om skattereduktion för förvärvsinkomster, och riksdagen beslutade om den i november 2020. I oktober 2020 beslutade riksdagen också om en regional skattereduktion för boende i glest befolkade områden, och i oktober 2021 om en tillfällig skattereduktion för arbetsinkomster 2021–2022. De två sistnämnda gäller bara en del av löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -40,6 +46,26 @@
       ],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H6031",
+      "designation": "Prop. 2018/19:1",
+      "title": "Budgetpropositionen för 2019",
+      "date": "2018-11-15",
+      "url": "https://data.riksdagen.se/dokument/H6031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2018-2086",
+      "designation": "SFS 2018:2086",
+      "title": "Lag (2018:2086) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2019-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20182086.html",
+      "relevance": "partial",
+      "note": "Lagen är ett enskilt skattesänkningssteg och genomför inte någon bredare eller fullständig sänkning av skatten för alla som arbetar; löftet har ingen angiven omfattning."
     },
     {
       "kind": "bet",
@@ -66,9 +92,29 @@
       "dok_id": "H801SkU14",
       "designation": "Bet. 2020/21:SkU14",
       "title": "Skattereduktion för förvärvsinkomster och utvidgad tidsgräns för expertskatt",
-      "date": "2020-11-26",
+      "date": "2020-12-02",
       "url": "https://data.riksdagen.se/dokument/H801SkU14.html",
       "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1166",
+      "designation": "SFS 2020:1166",
+      "title": "Lag (2020:1166) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201166.html",
+      "relevance": "partial",
+      "note": "Lagen innebär ingen bestående, generell skattesänkning för alla som arbetar. Reduktionen är ett litet fast belopp för 2021 med en inkomstgräns, och expertlättnaden gäller bara en snäv grupp."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803200",
+      "designation": "Prop. 2020/21:200",
+      "title": "Tillfällig skattereduktion för arbetsinkomster för att hantera ökade arbetskostnader till följd av pandemin.",
+      "date": "2021-05-25",
+      "url": "https://data.riksdagen.se/dokument/H803200.html",
+      "relevance": "partial",
       "note": null
     },
     {
@@ -80,6 +126,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SkU2.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-930",
+      "designation": "SFS 2021:930",
+      "title": "Lag (2021:930) om tillfällig skattereduktion för arbetsinkomster",
+      "date": "2021-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021930.html",
+      "relevance": "partial",
+      "note": "Skattesänkningen är tillfällig, begränsad till vissa inkomstnivåer och högst 2 250 kronor, så den är ingen permanent och generell skattesänkning för alla som arbetar."
     }
   ]
 }

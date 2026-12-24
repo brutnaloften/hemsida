@@ -17,14 +17,20 @@
   "committee": "SfU",
   "keywords": ["kvalificering", "bosättningstid", "socialförsäkring", "välfärdssystem"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i juni 2020 att tid som bott i ett tidigare hemland inte längre ska räknas som försäkringstid, och kopplade grundpension till försäkringstid. Riksdagen riktade i februari 2022 ett tillkännagivande till regeringen om garantipensionen. Regeringen la i april 2022 fram en proposition om samma sak för garantipension och omställningspension, och riksdagen fattade beslut i juni 2022. Dokumenten gäller bara pensioner.",
-    "date": "2026-12-23",
+    "reasoning": "En utredning föreslog i juni 2020 att reglerna om att tillgodoräkna bosättningstid i tidigare hemland som försäkringstid skulle tas bort. Regeringen lade fram ett sådant förslag i april 2022, och riksdagen beslutade om det i juni 2022. Ändringarna i socialförsäkringsbalken trädde i kraft i december 2022 och gäller garantipension och omställningspension, alltså en del av välfärdssystemen.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i juni 2020 att tid som bott i ett tidigare hemland inte längre ska räknas som försäkringstid, och kopplade grundpension till försäkringstid. Riksdagen riktade i februari 2022 ett tillkännagivande till regeringen om garantipensionen. Regeringen la i april 2022 fram en proposition om samma sak för garantipension och omställningspension, och riksdagen fattade beslut i juni 2022. Dokumenten gäller bara pensioner.",
         "date": "2026-12-23"
       }
     ]
@@ -77,6 +83,26 @@
       "url": "https://data.riksdagen.se/dokument/H901SfU30.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1266",
+      "designation": "SFS 2022:1266",
+      "title": "Lag (2022:1266) om ändring i socialförsäkringsbalken",
+      "date": "2022-12-02",
+      "url": "https://svenskforfattningssamling.se/doc/20221266.html",
+      "relevance": "partial",
+      "note": "Lagen inför ingen allmän kvalificering genom arbete och bosättningstid för välfärdssystemen i stort; den rör bara garantipension, och sjukersättning och aktivitetsersättning i form av garantiersättning berörs inte."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1267",
+      "designation": "SFS 2022:1267",
+      "title": "Lag (2022:1267) om ändring i lagen (2010:111) om införande av socialförsäkringsbalken",
+      "date": "2022-12-02",
+      "url": "https://svenskforfattningssamling.se/doc/20221267.html",
+      "relevance": "partial",
+      "note": "Lagen inför ingen generell kvalificering för full tillgång till välfärdssystemen genom arbete och bosättningstid; den rör bara garantipension och omställningspension och inte övriga förmåner."
     }
   ]
 }

@@ -17,14 +17,20 @@
   "committee": "UbU",
   "keywords": ["betyg", "årskurs fyra", "tidigare betyg", "kunskapsuppföljning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i november 2020 fram ett förslag om att rektorer ska kunna besluta om betyg från årskurs 4, som ersätter försöksverksamheten. Riksdagen biföll förslaget i februari 2021 och ändrade skollagen. Det gäller valfritt för varje skola, så det täcker en del av löftet om betyg från årskurs fyra.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog i november 2020 att rektorer ska få besluta om betyg från årskurs 4. Riksdagen biföll förslaget i mars 2021. En ändring i skollagen trädde i kraft den 1 april 2021 och gör det möjligt att sätta betyg från årskurs 4. Det är frivilligt för varje skola, så lagen täcker bara en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i november 2020 fram ett förslag om att rektorer ska kunna besluta om betyg från årskurs 4, som ersätter försöksverksamheten. Riksdagen biföll förslaget i februari 2021 och ändrade skollagen. Det gäller valfritt för varje skola, så det täcker en del av löftet om betyg från årskurs fyra.",
         "date": "2026-12-23"
       }
     ]
@@ -53,10 +59,35 @@
       "dok_id": "H801UbU9",
       "designation": "Bet. 2020/21:UbU9",
       "title": "Möjlighet till betyg från årskurs 4",
-      "date": "2021-02-26",
+      "date": "2021-03-03",
       "url": "https://data.riksdagen.se/dokument/H801UbU9.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "no",
+        "C": "yes",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "yes"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Möjlighet till betyg från årskurs 4",
+        "votering_id": "5c480ff0-bfa3-4597-8cba-e706fd766fb8"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-191",
+      "designation": "SFS 2021:191",
+      "title": "Lag (2021:191) om ändring i skollagen (2010:800)",
+      "date": "2021-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021191.html",
+      "relevance": "partial",
+      "note": "Lagen inför inte betyg från årskurs fyra generellt. Det blir ett frivilligt beslut för varje rektor, och betyg från årskurs fyra är inte obligatoriskt för alla skolor."
     }
   ]
 }

@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["garantipension", "pension", "pensionärer", "pensionsgruppen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i oktober 2019 att höja garantipensionen och underströk att det ska löna sig att ha arbetat. Regeringen lade i juni 2022 fram en extra ändringsbudget, och riksdagen beslutade om den några dagar senare. En ändring i socialförsäkringsbalken trädde i kraft den 15 juli 2022 och täcker en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -42,6 +49,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H903269",
+      "designation": "Prop. 2021/22:269",
+      "title": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "date": "2022-06-17",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901FiU49",
       "designation": "Bet. 2021/22:FiU49",
@@ -50,6 +67,16 @@
       "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1031",
+      "designation": "SFS 2022:1031",
+      "title": "Lag (2022:1031) om ändring i socialförsäkringsbalken",
+      "date": "2022-07-15",
+      "url": "https://svenskforfattningssamling.se/doc/20221031.html",
+      "relevance": "partial",
+      "note": "Texten visar inte tydligt någon särskild åtgärd för att säkerställa att det lönar sig att ha arbetat utöver avtrappningsreglerna, och en bred höjning av garantipensionen i hela omfattningen framgår inte fullt ut."
     }
   ]
 }

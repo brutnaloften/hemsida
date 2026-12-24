@@ -17,14 +17,20 @@
   "committee": "MJU",
   "keywords": ["elbilar", "biobränslen", "reduktionsplikt", "bonus-malus"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2021 fram ett förslag om högre krav på inblandning av förnybara bränslen i bensin och diesel till 2030. Riksdagen biföll förslaget i juni 2021. Det gäller biobränslen och andra förnybara bränslen, medan delen om fler elbilar inte täcks av dokumenten.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i september 2020 fram budgetpropositionen för 2021, och i april 2021 ett förslag om högre reduktionsplikt för bensin och diesel till 2030. Riksdagen beslutade om det i juni 2021, vilket ger mer biobränslen och andra förnybara bränslen. I maj 2022 beslutade riksdagen om ändrad nedsättning av förmånsvärdet för miljöanpassade bilar, och ändringen i inkomstskattelagen trädde i kraft 1 juli 2022. Dokumenten täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2021 fram ett förslag om högre krav på inblandning av förnybara bränslen i bensin och diesel till 2030. Riksdagen biföll förslaget i juni 2021. Det gäller biobränslen och andra förnybara bränslen, medan delen om fler elbilar inte täcks av dokumenten.",
         "date": "2026-12-23"
       }
     ]
@@ -41,6 +47,26 @@
       ],
       "outcome": "included",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1045",
+      "designation": "SFS 2020:1045",
+      "title": "Lag (2020:1045) om ändring i lagen (1994:1776) om skatt på energi",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201045.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga nya styrmedel för fler elbilar och ingen tydlig utökning av stödet till förnybara bränslen. Den består mest av justeringar av befintliga skattebefrielser och statsstödsregler."
     },
     {
       "kind": "prop",
@@ -61,6 +87,36 @@
       "url": "https://data.riksdagen.se/dokument/H801MJU23.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903173",
+      "designation": "Prop. 2021/22:173",
+      "title": "Ändrad nedsättning av förmånsvärdet för miljöanpassade bilar",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903173.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SkU25",
+      "designation": "Bet. 2021/22:SkU25",
+      "title": "Ändrad nedsättning av förmånsvärdet för miljöanpassade bilar",
+      "date": "2022-05-06",
+      "url": "https://data.riksdagen.se/dokument/H901SkU25.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-479",
+      "designation": "SFS 2022:479",
+      "title": "Lag (2022:479) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022479.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga styrmedel för biobränslen eller andra förnybara bränslen, och den är bara ett enskilt styrmedel (förmånsvärde) i fordonsomställningen. Dessutom utesluts elhybrider och etanolbilar."
     }
   ]
 }

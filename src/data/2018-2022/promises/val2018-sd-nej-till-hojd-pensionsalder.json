@@ -61,7 +61,22 @@
       "date": "2022-05-23",
       "url": "https://data.riksdagen.se/dokument/H901SfU25.html",
       "relevance": "contradicts",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "abstain",
+        "C": "yes",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Justerade åldersgränser i pensionssystemet och i kringliggande system",
+        "votering_id": "49b32f44-166c-4793-9533-7e548c6b29db"
+      }
     }
   ]
 }

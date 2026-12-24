@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["terrororganisation", "samröre", "terroristbrott", "kriminalisering"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i oktober 2019 fram ett förslag om straffansvar för samröre med en terroristorganisation, och en utredning föreslog i november 2019 en ny terroristbrottslag. Riksdagen beslutade i januari 2020 om straffansvar för samröre och ändrade lagen om finansiering av grov brottslighet. Riksdagen beslutade i maj 2022 om en ny terroristbrottslag med hårdare straff för finansiering. Deltagande i terrororganisation och bredare samröre har riksdagen bett regeringen gå vidare med.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i januari 2020 om ett särskilt straffansvar för samröre med en terroristorganisation, och ändringar i lagen om finansiering av särskilt allvarlig brottslighet trädde i kraft 1 mars 2020. Den nya terroristbrottslagen trädde i kraft 1 juli 2022 och innehåller finansiering av terrorism med strängare straff. Lagarna täcker en del av löftet, eftersom deltagande och bredare samröre lämnades åt regeringen att utreda.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2019 fram ett förslag om straffansvar för samröre med en terroristorganisation, och en utredning föreslog i november 2019 en ny terroristbrottslag. Riksdagen beslutade i januari 2020 om straffansvar för samröre och ändrade lagen om finansiering av grov brottslighet. Riksdagen beslutade i maj 2022 om en ny terroristbrottslag med hårdare straff för finansiering. Deltagande i terrororganisation och bredare samröre har riksdagen bett regeringen gå vidare med.",
         "date": "2026-12-23"
       }
     ]
@@ -69,6 +75,26 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-14",
+      "designation": "SFS 2020:14",
+      "title": "Lag (2020:14) om ändring i lagen (2010:299) om straff för offentlig uppmaning, rekrytering och utbildning avseende terroristbrott och annan särskilt allvarlig brottslighet",
+      "date": "2020-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202014.html",
+      "relevance": "partial",
+      "note": "Straffansvaret gäller bara definierade former av samröre som är ägnade att främja, stärka eller understödja organisationen. Det finns inget generellt förbud mot stöd eller samröre eller mot deltagande i en terroristorganisation. Den bredare finansieringen av organisationer ändras i en annan lag i propositionen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-15",
+      "designation": "SFS 2020:15",
+      "title": "Lag (2020:15) om ändring i lagen (2002:444) om straff för finansiering av särskilt allvarlig brottslighet i vissa fall",
+      "date": "2020-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202015.html",
+      "relevance": "partial",
+      "note": "Själva kriminaliseringen av stöd och samröre med terroristorganisationer ligger i en annan lag (2010:299) och genomförs inte här. Finansiering av terrororganisationer i övrigt täcks inte av denna ändring."
+    },
+    {
       "kind": "bet",
       "dok_id": "H801JuU29",
       "designation": "Bet. 2020/21:JuU29",
@@ -97,6 +123,16 @@
       "url": "https://data.riksdagen.se/dokument/H901JuU31.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-666",
+      "designation": "SFS 2022:666",
+      "title": "Terroristbrottslag (2022:666)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022666.html",
+      "relevance": "partial",
+      "note": "Lagen samlar och för över brott som redan fanns, bland annat samröresbrottet från 2020, och samröre är fortfarande begränsat till vissa uppräknade stödhandlingar. Något brott för deltagande i en terroristorganisation införs inte."
     }
   ]
 }

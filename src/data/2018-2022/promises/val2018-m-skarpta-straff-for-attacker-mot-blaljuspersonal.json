@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["blåljuspersonal", "våld mot tjänsteman", "straffskärpning", "blåljussabotage"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i april 2019 att regeringen snabbt ska återkomma med ett lagförslag om ett stärkt straffrättsligt skydd för blåljuspersonal. I november 2019 biföll riksdagen regeringens förslag om ett nytt brott, sabotage mot blåljusverksamhet, och en strängare straffskala för grovt våld mot tjänsteman. Riksdagen begärde i april 2022 ett eget brott för våld mot tjänsteman med minst sex månaders fängelse.",
+    "reasoning": "Riksdagen beslutade i april 2019 att regeringen skulle återkomma med ett förslag om ett starkare straffrättsligt skydd för blåljuspersonal. Regeringen lade i juli 2019 fram ett förslag om ett nytt brott, sabotage mot blåljusverksamhet, och en strängare straffskala för grovt våld mot tjänsteman. Riksdagen biföll det i november 2019. Lagen som genomför löftet trädde i kraft den 1 januari 2020.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i april 2019 att regeringen snabbt ska återkomma med ett lagförslag om ett stärkt straffrättsligt skydd för blåljuspersonal. I november 2019 biföll riksdagen regeringens förslag om ett nytt brott, sabotage mot blåljusverksamhet, och en strängare straffskala för grovt våld mot tjänsteman. Riksdagen begärde i april 2022 ett eget brott för våld mot tjänsteman med minst sex månaders fängelse.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -57,6 +63,16 @@
       "title": "Ett stärkt straffrättsligt skydd för blåljusverksamhet och myndighetsutövning",
       "date": "2019-11-11",
       "url": "https://data.riksdagen.se/dokument/H701JuU8.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1162",
+      "designation": "SFS 2019:1162",
+      "title": "Lag (2019:1162) om ändring i brottsbalken",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191162.html",
       "relevance": "full",
       "note": null
     },
