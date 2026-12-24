@@ -17,15 +17,21 @@
   "committee": "MJU",
   "keywords": ["äganderätt", "utredning", "skogsbruk", "markägare"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juli 2019 en särskild utredare i uppdrag att se över äganderätten, skyddsformer och naturvård i skogen. I maj 2020 följde ett uppdrag om en översyn av artskyddsförordningen med fokus på markägares rättigheter. Utredningen lämnade en delredovisning i november 2020, och riksdagen beslutade i mars 2022 om skogsägares äganderätt och frivillig naturvård. Stegen gäller främst skogen.",
+    "reasoning": "Regeringen gav i juli 2019 en särskild utredare i uppdrag att se över äganderätten, skyddsformer och naturvård i skogen. I maj 2020 följde ett uppdrag om en översyn av artskyddsförordningen med fokus på markägares rättigheter. I mars 2022 beslutade riksdagen om skogsägares äganderätt och frivillig naturvård. Uppdraget om äganderätten gäller skogen, en av de gröna näringarna, så det täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juli 2019 en särskild utredare i uppdrag att se över äganderätten, skyddsformer och naturvård i skogen. I maj 2020 följde ett uppdrag om en översyn av artskyddsförordningen med fokus på markägares rättigheter. Utredningen lämnade en delredovisning i november 2020, och riksdagen beslutade i mars 2022 om skogsägares äganderätt och frivillig naturvård. Stegen gäller främst skogen.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -47,7 +53,7 @@
       "title": "Stärkt äganderätt, flexibla skyddsformer och naturvård i skogen",
       "date": "2019-07-18",
       "url": "https://data.riksdagen.se/dokument/H7B146.html",
-      "relevance": "full",
+      "relevance": "partial",
       "note": null
     },
     {
