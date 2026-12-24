@@ -17,10 +17,10 @@
   "committee": "KU",
   "keywords": ["public service", "SVT", "SR", "UR", "oberoende", "radio- och tv-lagen"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i februari 2023 en parlamentarisk kommitté i uppdrag att föreslå en lag om public service som värnar SVT, SR och URs oberoende och integritet. I maj 2024 lade utredningen fram ett förslag om en ny lag där krav på oberoende och självständighet skrivs in direkt. Dokumenten visar förslag, inget beslut.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen tillsatte en utredning i februari 2023, som lämnade sitt betänkande i maj 2024. Efter en proposition i maj 2025 beslutade riksdagen i oktober 2025 om en ny lag om public service. Den trädde i kraft 2 december 2025, tillsammans med en ändring i radio- och tv-lagen som bara täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i februari 2023 en parlamentarisk kommitté i uppdrag att föreslå en lag om public service som värnar SVT, SR och URs oberoende och integritet. I maj 2024 lade utredningen fram ett förslag om en ny lag där krav på oberoende och självständighet skrivs in direkt. Dokumenten visar förslag, inget beslut.",
         "date": "2026-11-15"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2023 en parlamentarisk kommitté i uppdrag att föreslå en lag om public service som värnar SVT, SR och URs oberoende och integritet. I maj 2024 lade utredningen fram ett förslag om en ny lag där krav på oberoende och självständighet skrivs in direkt. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -63,6 +69,46 @@
       "url": "https://data.riksdagen.se/dokument/HCB334.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03166",
+      "designation": "Prop. 2024/25:166",
+      "title": "En lag om public service och riktlinjer för verksamheten 2026–2033",
+      "date": "2025-05-22",
+      "url": "https://data.riksdagen.se/dokument/HC03166.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01KrU2",
+      "designation": "Bet. 2025/26:KrU2",
+      "title": "En lag om public service och riktlinjer för verksamheten 2026–2033",
+      "date": "2025-10-16",
+      "url": "https://data.riksdagen.se/dokument/HD01KrU2.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-986",
+      "designation": "SFS 2025:986",
+      "title": "Lag (2025:986) om public service",
+      "date": "2025-12-02",
+      "url": "https://svenskforfattningssamling.se/doc/2025986.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-990",
+      "designation": "SFS 2025:990",
+      "title": "Lag (2025:990) om ändring i radio- och tv-lagen (2010:696)",
+      "date": "2025-12-02",
+      "url": "https://svenskforfattningssamling.se/doc/2025990.html",
+      "relevance": "partial",
+      "note": "Resten av skyddet för oberoendet, till exempel bestämmelser om styrelseutseende och finansiering, ligger i den nya lagen om public service och inte i den här lagen. Ändringarna här är till stor del följdändringar."
     }
   ]
 }

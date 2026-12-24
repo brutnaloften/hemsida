@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i april 2026 en utredare i uppdrag att se över obligatorisk ledarskapsutbildning och möjliga krav på medicinsk kompetens för chefer i äldreomsorgen. Riksdagen beslutade i april 2026 om ändringar i socialtjänstlagen, bland annat en fast omsorgskontakt i särskilda boenden. Dokumenten gäller bara delar av löftet: chefernas ledarskap och ändringar i den befintliga lagen.",
+    "reasoning": "Regeringen lade i september 2025 fram en proposition om nästa steg för en god och nära vård, och riksdagen beslutade om den i februari 2026. I april 2026 gav regeringen direktiv om stärkt ledarskap inom äldreomsorgen, och riksdagen beslutade om stärkta insatser för äldre. En ändring i hälso- och sjukvårdslagen trädde i kraft 1 juli 2026. Dokumenten täcker en del av löftet.",
     "date": "2026-11-24",
     "history": [
       {
@@ -30,6 +30,26 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HD0319",
+      "designation": "Prop. 2025/26:19",
+      "title": "Nästa steg för en god och nära vård",
+      "date": "2025-09-30",
+      "url": "https://data.riksdagen.se/dokument/HD0319.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU23",
+      "designation": "Bet. 2025/26:SoU23",
+      "title": "Nästa steg för en god och nära vård",
+      "date": "2026-02-06",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU23.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "dir",
       "dok_id": "HEB126",
@@ -49,6 +69,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01SoU25.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-214",
+      "designation": "SFS 2026:214",
+      "title": "Lag (2026:214) om ändring i hälso- och sjukvårdslagen (2017:30)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026214.html",
+      "relevance": "partial",
+      "note": "Någon ny, samlad äldreomsorgslag som säkerställer lika bra omsorg i hela landet saknas; lagen är bara en ändring i hälso- och sjukvårdslagen och kräver inte sjuksköterska på plats dygnet runt."
     }
   ]
 }

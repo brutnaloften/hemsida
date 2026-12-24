@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i februari 2026 snabbare tillståndsprövning för förnybar energi och riksdagen beslutade om det i april 2026. Åtta lagändringar, bland annat i miljöbalken, ellagen och plan- och bygglagen, trädde i kraft 1 juli 2026 och gäller tillståndsprocesser för förnybar energi, en del av löftet om el i allmänhet. Ett riksdagsbeslut i februari 2026 motverkar löftet genom att kritisera EU-kommissionens förslag om påskyndade tillstånd. I augusti 2026 fick Miljötillståndsutredningen tilläggsdirektiv.",
+    "reasoning": "Regeringen lade i maj 2024 fram ett förslag om effektivare miljöprövning. Riksdagen beslutade om det i oktober 2024, och en ändring i miljöbalken trädde i kraft i januari 2025. Efter ett förslag i februari 2026 om tillståndsprövning för förnybar energi beslutade riksdagen i april 2026, och flera lagar trädde i kraft 1 juli 2026. Riksdagens beslut i februari 2026 om subsidiaritetsprövning av ett EU-förslag om tillståndsförfaranden motverkar löftet. Dokumenten täcker en del av löftet.",
     "date": "2026-11-24",
     "history": [
       {
@@ -30,6 +30,36 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HB03152",
+      "designation": "Prop. 2023/24:152",
+      "title": "Steg på vägen mot en mer effektiv miljöprövning",
+      "date": "2024-05-28",
+      "url": "https://data.riksdagen.se/dokument/HB03152.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01MJU4",
+      "designation": "Bet. 2024/25:MJU4",
+      "title": "Steg på vägen mot en mer effektiv miljöprövning",
+      "date": "2024-10-18",
+      "url": "https://data.riksdagen.se/dokument/HC01MJU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-963",
+      "designation": "SFS 2024:963",
+      "title": "Lag (2024:963) om ändring i miljöbalken",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024963.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara miljöprövning enligt miljöbalken. Den visar inte att tillståndsprocesserna för elproduktion snabbas upp, och den har inga särskilda krav på handläggningstider eller regler om elproduktion."
+    },
     {
       "kind": "prop",
       "dok_id": "HD03118",

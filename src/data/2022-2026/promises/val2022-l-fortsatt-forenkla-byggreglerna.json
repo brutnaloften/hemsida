@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i maj 2025 om lättnader i tillgänglighetskraven för studentbostäder. I april 2026 beslutade den om ändringar som effektiviserar byggprocessen, och i maj 2026 om undantag från plan- och bygglagen för kriminalvårdsanstalter och häkten. I juli 2026 gav regeringen en utredare i uppdrag att föreslå ändringar, främst om buller, för bostadsbyggande nära militära riksintresseområden.",
+    "reasoning": "Regeringen lade i mars 2025 fram ett förslag om lättnader i byggkraven för studentbostäder, och riksdagen beslutade om det i maj 2025. En ändring i plan- och bygglagen trädde i kraft 1 juli 2025. I mars 2026 kom förslag om en effektivare byggprocess, enklare regler vid ändring av byggnader och snabbare utbyggnad av kriminalvårdsanstalter. Riksdagen beslutade om dem i april–maj 2026, och två lagändringar trädde i kraft 1 juli 2026. Dokumenten täcker bara delar av löftet.",
     "date": "2026-11-24",
     "history": [
       {
@@ -39,12 +39,62 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HC03132",
+      "designation": "Prop. 2024/25:132",
+      "title": "Lättnader i byggkraven för studentbostäder",
+      "date": "2025-03-18",
+      "url": "https://data.riksdagen.se/dokument/HC03132.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HC01CU19",
       "designation": "Bet. 2024/25:CU19",
       "title": "Lättnader i byggkraven för studentbostäder",
       "date": "2025-05-15",
       "url": "https://data.riksdagen.se/dokument/HC01CU19.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-519",
+      "designation": "SFS 2025:519",
+      "title": "Lag (2025:519) om ändring i plan-och bygglagen (2010:900)",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025519.html",
+      "relevance": "partial",
+      "note": "Löftet om att fortsätta förenkla byggreglerna i stort genomförs inte; lagen gäller bara studentbostäder och ingen bredare förenkling av regelverket."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03172",
+      "designation": "Prop. 2025/26:172",
+      "title": "Effektiv och säker byggprocess",
+      "date": "2026-03-10",
+      "url": "https://data.riksdagen.se/dokument/HD03172.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03180",
+      "designation": "Prop. 2025/26:180",
+      "title": "Förenklade regler vid ändring av en byggnad",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03180.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03209",
+      "designation": "Prop. 2025/26:209",
+      "title": "En snabbare utbyggnad av kriminalvårdsanstalter och häkten",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03209.html",
       "relevance": "partial",
       "note": null
     },
@@ -69,6 +119,36 @@
       "note": null
     },
     {
+      "kind": "bet",
+      "dok_id": "HD01CU39",
+      "designation": "Bet. 2025/26:CU39",
+      "title": "Förenklade regler vid ändring av en byggnad",
+      "date": "2026-05-19",
+      "url": "https://data.riksdagen.se/dokument/HD01CU39.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-504",
+      "designation": "SFS 2026:504",
+      "title": "Lag (2026:504) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026504.html",
+      "relevance": "partial",
+      "note": "Lagen förenklar inte byggreglerna generellt, till exempel för bostäder eller andra byggnadstyper, utan gäller bara kriminalvårdsanstalter och häkten."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-712",
+      "designation": "SFS 2026:712",
+      "title": "Lag (2026:712) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026712.html",
+      "relevance": "partial",
+      "note": "Lagen är ingen bred förenkling av byggreglerna. Den skärper delvis kraven (obligatorisk sakkunnigkontroll, avfallshanteringsplan, underhållskrav) och täcker inte övriga förenklingar av byggreglerna."
+    },
+    {
       "kind": "dir",
       "dok_id": "HEB174",
       "designation": "Dir. 2026:74",
@@ -77,6 +157,16 @@
       "url": "https://data.riksdagen.se/dokument/HEB174.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-746",
+      "designation": "SFS 2026:746",
+      "title": "Lag (2026:746) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026746.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara ombyggnads- och ändringsreglerna, inte en bred, fortsatt förenkling av byggreglerna i övrigt (t.ex. bygglovsprocess, tekniska krav för nybyggnad)."
     }
   ]
 }

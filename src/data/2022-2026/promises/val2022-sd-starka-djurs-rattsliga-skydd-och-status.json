@@ -17,15 +17,21 @@
   "committee": "MJU",
   "keywords": ["djurskydd", "djurs rättsliga ställning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i februari 2023 en utredare uppdrag som rör livsmedelsproducenters konkurrenskraft och ett starkt djurskydd. I juni 2023 föreslog en utredning obligatorisk kamerabevakning på slakterier för bättre djurskydd. Det är en enskild åtgärd och en del av löftet om djurs rättsliga skydd.",
-    "date": "2026-11-23",
+    "reasoning": "Regeringen gav i februari 2023 en utredare i uppdrag att se över djurskydd och livsmedelsproducenters konkurrenskraft, och en utredning om kamerabevakning för bättre djurskydd kom i juni 2023. Riksdagen beslutade om djurskydd i mars 2024 och om hundar i mars 2026. En ändring i djurskyddslagen trädde i kraft den 1 maj 2026 och täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2023 en utredare uppdrag som rör livsmedelsproducenters konkurrenskraft och ett starkt djurskydd. I juni 2023 föreslog en utredning obligatorisk kamerabevakning på slakterier för bättre djurskydd. Det är en enskild åtgärd och en del av löftet om djurs rättsliga skydd.",
+        "date": "2026-11-23"
       }
     ]
   },
@@ -67,6 +73,36 @@
       "url": "https://data.riksdagen.se/dokument/HB01MJU11.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0357",
+      "designation": "Prop. 2025/26:57",
+      "title": "Hund under kontroll",
+      "date": "2025-11-18",
+      "url": "https://data.riksdagen.se/dokument/HD0357.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01MJU15",
+      "designation": "Bet. 2025/26:MJU15",
+      "title": "Hund under kontroll",
+      "date": "2026-03-11",
+      "url": "https://data.riksdagen.se/dokument/HD01MJU15.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-297",
+      "designation": "SFS 2026:297",
+      "title": "Lag (2026:297) om ändring i djurskyddslagen (2018:1192)",
+      "date": "2026-05-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026297.html",
+      "relevance": "partial",
+      "note": "Lagen stärker bara möjligheten att omhänderta och avliva djur som far illa, inte djurs rättsliga status i stort."
     }
   ]
 }

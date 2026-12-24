@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i mars och augusti 2026 tilläggsdirektiv till Miljötillståndsutredningen om effektivare och snabbare miljöprövning. Riksdagen beslutade i juni 2026 om en ny myndighet för miljöprövning och om förenklade regler för skogsbruket, bland annat kortare väntetid vid avverkningsanmälan. Dokumenten gäller kortare tillståndstider och regler för skogsbruk, en del av jordbruket.",
+    "reasoning": "Regeringen lade i februari 2026 fram ett förslag om sysselsättning och boende på landsbygden, och riksdagen beslutade om det i april. I mars och augusti 2026 gavs tilläggsdirektiv till utredningen om miljötillstånd. Riksdagen beslutade i juni om en ny myndighet för miljöprövning och om ett tydligare regelverk för skogsbruk. En ändring i jordförvärvslagen trädde i kraft 1 juli 2026. Dokumenten täcker delar av löftet.",
     "date": "2026-11-24",
     "history": [
       {
@@ -39,12 +39,32 @@
       "note": "Avtalet utreder förenklad miljötillståndsprövning generellt, inte särskilt för jordbruket."
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03131",
+      "designation": "Prop. 2025/26:131",
+      "title": "Sysselsättning och boende på landsbygden",
+      "date": "2026-02-24",
+      "url": "https://data.riksdagen.se/dokument/HD03131.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "dir",
       "dok_id": "HEB119",
       "designation": "Dir. 2026:19",
       "title": "Tilläggsdirektiv till Miljötillståndsutredningen (KN 2023:02)",
       "date": "2026-03-26",
       "url": "https://data.riksdagen.se/dokument/HEB119.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU23",
+      "designation": "Bet. 2025/26:CU23",
+      "title": "Sysselsättning och boende på landsbygden",
+      "date": "2026-04-09",
+      "url": "https://data.riksdagen.se/dokument/HD01CU23.html",
       "relevance": "partial",
       "note": null
     },
@@ -67,6 +87,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01MJU29.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-596",
+      "designation": "SFS 2026:596",
+      "title": "Lag (2026:596) om ändring i jordförvärvslagen (1979:230)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026596.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte någon bred minskning av antalet regler för jordbruket och inte heller kortare handläggningstider för miljötillstånd."
     },
     {
       "kind": "dir",

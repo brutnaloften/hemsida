@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2026 om skärpta straffskalor, bland annat i bidragsbrottslagen, och om begränsade socialförsäkringsförmåner för vissa som avtjänar fängelsestraff. I augusti beslutade riksdagen om ett nytt påföljdssystem med generellt skärpta straff. I september 2026 gav regeringen en utredning i uppdrag att se över straffansvar för illegal arbetskraft.",
+    "reasoning": "Regeringen lade i mars 2026 fram ett förslag om bidragsspärr och sanktionsavgift i socialförsäkringen, och riksdagen beslutade om det i maj. I juni beslutade riksdagen om begränsad rätt till förmåner för den som avtjänar fängelsestraff i kontrollerat boende, och om dubbla straff för brott i kriminella nätverk. Riksdagen beslutade i augusti om ett nytt påföljdssystem. Varje dokument täcker en del av löftet.",
     "date": "2026-11-24",
     "history": [
       {
@@ -37,6 +37,26 @@
       "promises": ["tido-skarp-bidragsbrottslagen-foretagsstod"],
       "outcome": "included",
       "note": "Avtalet anger att bidragsbrottslagen skärps och även ska omfatta stöd till företag."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03210",
+      "designation": "Prop. 2025/26:210",
+      "title": "Bidragsspärr och sanktionsavgift i socialförsäkringen",
+      "date": "2026-03-19",
+      "url": "https://data.riksdagen.se/dokument/HD03210.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU26",
+      "designation": "Bet. 2025/26:SfU26",
+      "title": "Bidragsspärr och sanktionsavgift i socialförsäkringen",
+      "date": "2026-05-19",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU26.html",
+      "relevance": "partial",
+      "note": null
     },
     {
       "kind": "bet",
@@ -57,6 +77,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-726",
+      "designation": "SFS 2026:726",
+      "title": "Lag (2026:726) om ändring i lagen (2008:145) om statligt tandvårdsstöd",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026726.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara tandvårdsstödet och vårdgivare, inte övriga välfärdssystem eller enskilda mottagare, och den ändrar inte straffen (straffrättsliga påföljder) för fusk."
     },
     {
       "kind": "bet",

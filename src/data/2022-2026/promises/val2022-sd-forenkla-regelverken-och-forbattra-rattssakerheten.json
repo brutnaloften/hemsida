@@ -19,7 +19,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2026 fram ett förslag om enklare skogsregler och bättre rättssäkerhet, bland annat en enda domstol för överklaganden. Riksdagen biföll det i juni 2026, och ändringar i miljöbalken, skogsvårdslagen och sekretesslagen träder i kraft 1 januari 2027. De täcker bara skogsbruket, alltså en del av löftet.",
+    "reasoning": "Regeringen lade i februari 2026 fram ett förslag om sysselsättning och boende på landsbygden, och riksdagen beslutade om det i april. En ändring i jordförvärvslagen trädde i kraft 1 juli 2026. Riksdagen beslutade i juni om ett tydligare regelverk för skogsbruk, med ändringar i miljöbalken, skogsvårdslagen och sekretesslagen som träder i kraft 1 januari 2027. Dokumenten täcker en del av löftet.",
     "date": "2026-11-24",
     "history": [
       {
@@ -36,6 +36,26 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03131",
+      "designation": "Prop. 2025/26:131",
+      "title": "Sysselsättning och boende på landsbygden",
+      "date": "2026-02-24",
+      "url": "https://data.riksdagen.se/dokument/HD03131.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU23",
+      "designation": "Bet. 2025/26:CU23",
+      "title": "Sysselsättning och boende på landsbygden",
+      "date": "2026-04-09",
+      "url": "https://data.riksdagen.se/dokument/HD01CU23.html",
+      "relevance": "partial",
       "note": null
     },
     {
@@ -57,6 +77,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01MJU29.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-596",
+      "designation": "SFS 2026:596",
+      "title": "Lag (2026:596) om ändring i jordförvärvslagen (1979:230)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026596.html",
+      "relevance": "partial",
+      "note": "Den breda förenklingen av regelverken för jord- och skogsbruk och den allmänna förbättringen av rättssäkerheten genomförs inte, utan bara ett enskilt undantag."
     },
     {
       "kind": "sfs",

@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i maj 2026 om ändringar i plan- och bygglagen med bredare användning av tillfälliga bygglov och möjlighet till tillfälliga undantag, men för kriminalvårdsanstalter och häkten. Regeringen gav i juni 2026 en utredning i uppdrag att modernisera hushållningsbestämmelserna och riksintressesystemet för den nationella fysiska planeringen.",
+    "reasoning": "Regeringen lade i mars 2025 fram ett förslag om lättnader i byggkraven för studentbostäder, och riksdagen beslutade om det i maj 2025. En ändring i plan- och bygglagen trädde i kraft 1 juli 2025. I mars 2026 kom förslag om byggprocessen, ändringar av byggnader och snabbare utbyggnad av kriminalvårdsanstalter, och riksdagen beslutade om dem i april–maj 2026. Två lagändringar trädde i kraft 1 juli 2026 och en tredje träder i kraft 1 januari 2027. Dokumenten täcker delar av löftet.",
     "date": "2026-11-24",
     "history": [
       {
@@ -39,12 +39,92 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HC03132",
+      "designation": "Prop. 2024/25:132",
+      "title": "Lättnader i byggkraven för studentbostäder",
+      "date": "2025-03-18",
+      "url": "https://data.riksdagen.se/dokument/HC03132.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01CU19",
+      "designation": "Bet. 2024/25:CU19",
+      "title": "Lättnader i byggkraven för studentbostäder",
+      "date": "2025-05-15",
+      "url": "https://data.riksdagen.se/dokument/HC01CU19.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-519",
+      "designation": "SFS 2025:519",
+      "title": "Lag (2025:519) om ändring i plan-och bygglagen (2010:900)",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025519.html",
+      "relevance": "partial",
+      "note": "Lagen rör bara studentbostäder och därmed inte de bredare förenklingarna av regler och processer för planering och byggnation som löftet omfattar."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03172",
+      "designation": "Prop. 2025/26:172",
+      "title": "Effektiv och säker byggprocess",
+      "date": "2026-03-10",
+      "url": "https://data.riksdagen.se/dokument/HD03172.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03180",
+      "designation": "Prop. 2025/26:180",
+      "title": "Förenklade regler vid ändring av en byggnad",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03180.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03209",
+      "designation": "Prop. 2025/26:209",
+      "title": "En snabbare utbyggnad av kriminalvårdsanstalter och häkten",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03209.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU24",
+      "designation": "Bet. 2025/26:CU24",
+      "title": "Effektiv och säker byggprocess",
+      "date": "2026-04-24",
+      "url": "https://data.riksdagen.se/dokument/HD01CU24.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01CU25",
       "designation": "Bet. 2025/26:CU25",
       "title": "En snabbare utbyggnad av kriminalvårdsanstalter och häkten",
       "date": "2026-05-06",
       "url": "https://data.riksdagen.se/dokument/HD01CU25.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01CU39",
+      "designation": "Bet. 2025/26:CU39",
+      "title": "Förenklade regler vid ändring av en byggnad",
+      "date": "2026-05-19",
+      "url": "https://data.riksdagen.se/dokument/HD01CU39.html",
       "relevance": "partial",
       "note": null
     },
@@ -57,6 +137,36 @@
       "url": "https://data.riksdagen.se/dokument/HEB152.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-504",
+      "designation": "SFS 2026:504",
+      "title": "Lag (2026:504) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026504.html",
+      "relevance": "partial",
+      "note": "Den generella anpassningen och förenklingen av regler och processer för planering och byggnation i övrigt (andra byggnadstyper och plansystemet) genomförs inte."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-712",
+      "designation": "SFS 2026:712",
+      "title": "Lag (2026:712) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026712.html",
+      "relevance": "partial",
+      "note": "Lagen rör bara kontroll, ansvar och underhåll vid byggande, inte planering (detaljplaner) eller en bred förenkling av regler och processer, och den innehåller även skärpta krav som inte är förenklingar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-746",
+      "designation": "SFS 2026:746",
+      "title": "Lag (2026:746) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026746.html",
+      "relevance": "partial",
+      "note": "Löftet om att anpassa och förenkla regler och processer för planering och byggnation i stort, till exempel detaljplaneprocessen och bygglovsprocessen, genomförs inte; lagen rör bara kraven vid ändring och ombyggnad av byggnader."
     }
   ]
 }

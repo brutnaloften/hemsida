@@ -17,10 +17,10 @@
   "committee": "KU",
   "keywords": ["public service", "grundlag", "oberoende"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i februari 2023 en kommitté i uppdrag att föreslå en lag som tryggar public service oberoende, utan förslag om ändringar i grundlagen. I maj 2024 föreslog utredningen en ny public service-lag med oberoende som grundprincip. Dokumenten visar förslag i vanlig lag, inget beslut, och gäller bara en del av löftet.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen tillsatte en utredning i februari 2023 om villkoren för ett oberoende public service, och utredningen lämnade sitt betänkande i maj 2024. Regeringen lade fram en proposition i maj 2025, riksdagen beslutade i oktober 2025 och lagen om public service trädde i kraft den 2 december 2025. Det är en vanlig lag och ingen grundlag ändras. Regeringen skrev i propositionen att det inte fanns förutsättningar att föreslå grundlagsändringar. Löftet är delvis uppfyllt bara därför att lagen skriver in kravet på oberoende i lag.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i februari 2023 en kommitté i uppdrag att föreslå en lag som tryggar public service oberoende, utan förslag om ändringar i grundlagen. I maj 2024 föreslog utredningen en ny public service-lag med oberoende som grundprincip. Dokumenten visar förslag i vanlig lag, inget beslut, och gäller bara en del av löftet.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2023 en kommitté i uppdrag att föreslå en lag som tryggar public service oberoende, utan förslag om ändringar i grundlagen. I maj 2024 föreslog utredningen en ny public service-lag med oberoende som grundprincip. Dokumenten visar förslag i vanlig lag, inget beslut, och gäller bara en del av löftet.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -55,6 +61,36 @@
       "url": "https://data.riksdagen.se/dokument/HCB334.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03166",
+      "designation": "Prop. 2024/25:166",
+      "title": "En lag om public service och riktlinjer för verksamheten 2026–2033",
+      "date": "2025-05-22",
+      "url": "https://data.riksdagen.se/dokument/HC03166.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01KrU2",
+      "designation": "Bet. 2025/26:KrU2",
+      "title": "En lag om public service och riktlinjer för verksamheten 2026–2033",
+      "date": "2025-10-16",
+      "url": "https://data.riksdagen.se/dokument/HD01KrU2.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-986",
+      "designation": "SFS 2025:986",
+      "title": "Lag (2025:986) om public service",
+      "date": "2025-12-02",
+      "url": "https://svenskforfattningssamling.se/doc/2025986.html",
+      "relevance": "partial",
+      "note": "Skyddet finns inte i grundlagen (regeringsformen eller yttrandefrihetsgrundlagen). Lagen är en vanlig lag som riksdagen kan ändra med enkel majoritet."
     }
   ]
 }

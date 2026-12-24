@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i februari och mars 2026 skärpta krav för socialförsäkringen och för medborgarskap, och riksdagen beslutade om båda i april och maj. Två ändringar i medborgarskapslagen trädde i kraft 6 juni 2026, ändringar i socialförsäkringsbalken träder i kraft 1 januari 2027 och en ändring i medborgarskapslagen 1 oktober 2027. Lagarna gäller villkor för medborgarskap och bosättningsbaserade förmåner. I juni 2026 gavs direktiv om ett krav att kvalificera sig för förmåner vid bosättning i Sverige.",
+    "reasoning": "Regeringen lade i mars 2024 fram ett förslag om ändringar i medborgarskapslagen, och riksdagen beslutade om det i maj 2024. Lagändringar trädde i kraft i oktober 2024 och i juni 2026, efter nya förslag om skärpta krav för medborgarskap och kvalificering till socialförsäkringen. En lag om socialförsäkringen träder i kraft den 1 januari 2027 och en om medborgarskap den 1 oktober 2027. Dokumenten täcker var och en en del av löftet.",
     "date": "2026-11-24",
     "history": [
       {
@@ -42,6 +42,46 @@
       ],
       "outcome": "weakened",
       "note": "Avtalet anger att en återgång till längre hemvisttid (minst åtta år), krav på egenförsörjning och skärpta krav på hederlig vandel för medborgarskap ska utredas och föreslås, och att en utredning ska föreslå en modell för kvalificering till välfärdsförmåner för nyanlända."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB03107",
+      "designation": "Prop. 2023/24:107",
+      "title": "Ändringar i medborgarskapslagen",
+      "date": "2024-03-19",
+      "url": "https://data.riksdagen.se/dokument/HB03107.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SfU15",
+      "designation": "Bet. 2023/24:SfU15",
+      "title": "Ändringar i medborgarskapslagen",
+      "date": "2024-05-22",
+      "url": "https://data.riksdagen.se/dokument/HB01SfU15.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-423",
+      "designation": "SFS 2024:423",
+      "title": "Lag (2024:423) om ändring i lagen (2001:82) om svenskt medborgarskap",
+      "date": "2024-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024423.html",
+      "relevance": "partial",
+      "note": "Skärpta villkor för medborgarskap genom ansökan (naturalisation, t.ex. hemvisttid och språk-/samhällskunskapskrav) och åtgärder som höjer tröskeln till skattefinansierad välfärd ingår inte."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-424",
+      "designation": "SFS 2024:424",
+      "title": "Lag (2024:424) om ändring i lagen (2014:481) om ändring i lagen (2001:82) om svenskt medborgarskap",
+      "date": "2024-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024424.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte huvuddelen av skärpningen av medborgarskapsvillkoren (ändringarna i själva medborgarskapslagen, t.ex. naturalisation) och inte den höjda tröskeln för att ta del av skattefinansierad välfärd."
     },
     {
       "kind": "prop",
