@@ -1023,6 +1023,24 @@ function applyInquiry(
 }
 
 /**
+ * The `decidedBets` to apply to `promise`: the confirmed ones plus its committed betänkanden whose
+ * status is unknown (`known` is false: no fetched XML, e.g. a partial local cache). A committed
+ * `bet` entry already records a decision, so a cache gap must not remove it. One whose XML is read
+ * and shows no decision is not added (hemsida-itie), and neither is an uncommitted unknown one.
+ */
+export function decidedBetsFor(
+  promise: PromiseRecord,
+  decidedBets: ReadonlySet<string>,
+  known: (dokId: string) => boolean,
+): ReadonlySet<string> {
+  const unknown = promise.evidence
+    .filter(isRiksdagEvidence)
+    .filter((e) => e.kind === 'bet' && !known(e.dok_id))
+    .map((e) => e.dok_id);
+  return unknown.length ? new Set([...decidedBets, ...unknown]) : decidedBets;
+}
+
+/**
  * `--incremental`: turn the Riksdag evidence already committed on `promise` into judged pairs, as if
  * an earlier run had proposed them, so `applyLinks` treats them as already decided rather than
  * recomputing from only this run's (partial) judgements. `minConfidence` (the run's `min_confidence`

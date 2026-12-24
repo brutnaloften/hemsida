@@ -118,7 +118,7 @@ function setup() {
   const verdict = () => (JSON.parse(readFileSync(file, 'utf8')) as typeof base).verdict.value;
   const results = (name: string, label: 'full' | 'none') =>
     write(`${name}.json`, { results: [judgement(label)] });
-  return { run, verdict, results, root, file };
+  return { run, verdict, results, root, file, write };
 }
 
 describe('apply-links CLI', () => {
@@ -685,5 +685,58 @@ describe('apply-links CLI, outside laws and --reopen-expired', () => {
     const t = outsideSetup('none');
     t.run('--reopen-expired');
     expect(t.read().verdict.value).toBe('expired');
+  });
+});
+
+describe('apply-links committed bet evidence', () => {
+  const bet: StoreDocument = { ...prop, dok_id: 'B1', doktyp: 'bet', beteckning: 'FiU1' };
+  const betPair = { ...linkPair, document_id: 'B1', stage: 'definitive' as const };
+
+  // A full-mode rerun of an AI verdict that judged the committed bet again.
+  function run(xml: string | null): string[] {
+    const { root, write } = setup();
+    write('tools/out/riksdag-store/2022-2026.json', {
+      version: 1,
+      term: '2022-2026',
+      cursors: {},
+      next_seq: 3,
+      documents: { P1: prop, B1: bet },
+    });
+    write('tools/out/link-runs/r1/results.json', [
+      { promise_id: 'tido-x', document_id: 'P1', judgement: linkPair, proposed: true },
+      { promise_id: 'tido-x', document_id: 'B1', judgement: betPair, proposed: true },
+    ]);
+    const path = join(root, 'src/data/2022-2026/promises/tido-x.json');
+    const docs = new Map([
+      ['P1', prop],
+      ['B1', bet],
+    ]);
+    const committed = applyLinks(base, [linkPair, betPair], docs, '2026-11-01')!;
+    write('src/data/2022-2026/promises/tido-x.json', { ...base, ...committed });
+    if (xml !== null) {
+      mkdirSync(join(root, 'tools/out/riksdag-text'), { recursive: true });
+      writeFileSync(join(root, 'tools/out/riksdag-text/B1.xml'), xml);
+    }
+    execFileSync('node', [
+      '--experimental-strip-types',
+      join(import.meta.dirname, 'apply-links.ts'),
+      '--root',
+      root,
+      '--run',
+      'r1',
+      '--today',
+      '2026-11-20',
+    ]);
+    return promiseSchema
+      .parse(JSON.parse(readFileSync(path, 'utf-8')))
+      .evidence.map((e) => ('dok_id' in e ? e.dok_id : ''));
+  }
+
+  it('keeps it when its XML is not in the local cache', () => {
+    expect(run(null)).toContain('B1');
+  });
+
+  it('drops it when its XML shows no decision', () => {
+    expect(run('<dokument><doktyp>bet</doktyp></dokument>')).not.toContain('B1');
   });
 });
