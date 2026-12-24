@@ -17,10 +17,17 @@
   "committee": "AU",
   "keywords": ["inträdesjobb", "nyanlända", "ingångslön", "arbetsgivaravgifter"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om etableringsjobb, en subventionerad anställning för nyanlända och långtidsarbetslösa, och riksdagen biföll det i maj 2020. Ändringar i lagen om arbetsmarknadspolitiska program och i lagen om statlig ålderspensionsavgift trädde i kraft 1 oktober 2020. De täcker en del av löftet om inträdesjobb.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -32,6 +39,16 @@
       "note": "Avtalet inför etableringsjobb med lägre lön enligt arbetsmarknadens parters modell och ett ingångsavdrag för nyanlända, inte inträdesjobb som sådana."
     },
     {
+      "kind": "prop",
+      "dok_id": "H703117",
+      "designation": "Prop. 2019/20:117",
+      "title": "Förutsättningar för etableringsjobb och vissa frågor om kontroll inom den arbetsmarknadspolitiska verksamheten",
+      "date": "2020-03-17",
+      "url": "https://data.riksdagen.se/dokument/H703117.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H701AU12",
       "designation": "Bet. 2019/20:AU12",
@@ -39,7 +56,42 @@
       "date": "2020-05-14",
       "url": "https://data.riksdagen.se/dokument/H701AU12.html",
       "relevance": "full",
-      "note": null
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "yes",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Regeringens lagförslag",
+        "votering_id": "b5d74924-03b0-435c-9b39-b4f5b334661e"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-478",
+      "designation": "SFS 2020:478",
+      "title": "Lag (2020:478) om ändring i lagen (1998:676) om statlig ålderspensionsavgift",
+      "date": "2020-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020478.html",
+      "relevance": "partial",
+      "note": "Lagen inför inte själva inträdesjobbet/etableringsjobbet, den lägre ingångslönen eller subventionens utformning; det ligger i andra lagar och förordningar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-480",
+      "designation": "SFS 2020:480",
+      "title": "Lag (2020:480) om ändring i lagen (2000:625) om arbetsmarknadspolitiska program",
+      "date": "2020-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020480.html",
+      "relevance": "partial",
+      "note": "Lagen själv inför inte den lägre ingångslönen eller befrielsen från arbetsgivaravgifter för anställda nyanlända, och den skapar inte själva subventionen. Det regleras i andra lagar eller förordningar."
     }
   ]
 }

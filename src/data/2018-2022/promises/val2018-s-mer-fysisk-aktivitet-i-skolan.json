@@ -17,14 +17,20 @@
   "committee": "UbU",
   "keywords": ["idrott och hälsa", "fysisk aktivitet", "timplan"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning lade i maj 2021 fram förslag om en ny årskurs 1 i grundskolan, där undervisningen och schemat ska innehålla mycket fysisk aktivitet och tid utomhus. Dokumentet visar förslag, inget beslut. Det gäller bara det första skolåret, alltså en del av löftet om skolan.",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lade i maj 2021 fram förslag om en ny årskurs 1 i grundskolan, där undervisningen och schemat ska innehålla mycket fysisk aktivitet och tid utomhus. Dokumentet visar förslag, inget beslut. Det gäller bara det första skolåret, alltså en del av löftet om skolan.",
         "date": "2026-12-23"
       }
     ]

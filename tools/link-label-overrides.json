@@ -502,5 +502,13 @@
     "stage": "preparatory",
     "reason": "Prop. 2018/19:94 proposes SFS 2019:447: from 1 July 2019 the koldioxidskatt relief on diesel in farm, forestry and aquaculture machines rises permanently from 1 430 to 1 930 kr per m3. Never linked (keyword miss); the law label is in tools/sfs-overrides.json.",
     "date": "2026-12-24"
+  },
+  {
+    "promise_id": "val2018-s-starka-sexkopslagen",
+    "dok_id": "H903231",
+    "label": "match",
+    "stage": "preparatory",
+    "reason": "Read in Prop. 2021/22:231 (section 8.7 'Skärpt straff för köp av sexuell tjänst'): 'Straffminimum för köp av sexuell tjänst höjs från böter till fängelse', after the review in tilläggsdirektiv Dir. 2020:75. This is the review and strengthening of the sex purchase law the promise asks for. Never linked (the keyword 'sexköpslagen' does not occur in the documents); the law label is in tools/sfs-overrides.json. Found in the term-end sweep's spot check (hemsida-sxt4.29).",
+    "date": "2026-12-24"
   }
 ]

@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["LVU", "tvångsvård", "skolfrånvaro", "barn i fara"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2021 fram ett förslag om att stärka barnrättsperspektivet i vårdnadstvister. Riksdagen beslutade om det i maj 2021, och en ändring i föräldrabalken trädde i kraft den 1 juli 2021. Dokumenten täcker bara en del av löftet om fler alternativ till tvångsomhändertagande.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,36 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803150",
+      "designation": "Prop. 2020/21:150",
+      "title": "Ett stärkt barnrättsperspektiv i vårdnadstvister",
+      "date": "2021-03-23",
+      "url": "https://data.riksdagen.se/dokument/H803150.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801CU17",
+      "designation": "Bet. 2020/21:CU17",
+      "title": "Ett stärkt barnrättsperspektiv i vårdnadstvister",
+      "date": "2021-05-21",
+      "url": "https://data.riksdagen.se/dokument/H801CU17.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-528",
+      "designation": "SFS 2021:528",
+      "title": "Lag (2021:528) om ändring i föräldrabalken",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021528.html",
+      "relevance": "partial",
+      "note": "Lagen ger ingen möjlighet att ingripa med tvång för att garantera barnets skolgång och inga andra alternativ till tvångsomhändertagande enligt LVU."
     }
   ]
 }

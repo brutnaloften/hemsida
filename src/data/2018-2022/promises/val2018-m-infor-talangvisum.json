@@ -17,10 +17,58 @@
   "committee": "SfU",
   "keywords": ["talangvisum", "högkvalificerad arbetskraft", "uppehållstillstånd", "kompetens"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i februari 2022 fram förslag om skärpta och förbättrade regler för arbetskraftsinvandring. Riksdagen beslutade i april 2022 bland annat om ett uppehållstillstånd för arbetssökande. En ändring i utlänningslagen trädde i kraft den 1 juni 2022. Det täcker en del av löftet om ett talangvisum för personer med särskild utbildning eller expertis.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903134",
+      "designation": "Prop. 2021/22:134",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-02-24",
+      "url": "https://data.riksdagen.se/dokument/H903134.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU22",
+      "designation": "Bet. 2021/22:SfU22",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H901SfU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU30",
+      "designation": "Bet. 2021/22:JuU30",
+      "title": "Nytt regelverk för kvalificerade säkerhetsärenden",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901JuU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-303",
+      "designation": "SFS 2022:303",
+      "title": "Lag (2022:303) om ändring i utlänningslagen (2005:716)",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022303.html",
+      "relevance": "partial",
+      "note": "Tillståndet är inget visum och omfattar inte alla med särskild utbildning eller expertis, utan bara de med examen på avancerad nivå. Expertis utan sådan examen och ett egentligt talangvisum saknas."
+    }
+  ]
 }

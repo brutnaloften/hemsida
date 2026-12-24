@@ -17,14 +17,20 @@
   "committee": "MJU",
   "keywords": ["engångsplast", "engångsartiklar", "nedskräpning", "plastdirektivet"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning lade i augusti 2020 fram ett förslag om en skatt på engångsartiklar i plast, närmare bestämt muggar och matlådor, för att minska användningen och nedskräpningen. Dokumentet visar ett förslag, inget beslut, och gäller bara en del av löftet om att fasa ut engångsartiklar i plast.",
-    "date": "2026-12-23",
+    "reasoning": "Riksdagen beslutade i januari 2020 om en skatt på plastbärkassar, och lagen trädde i kraft 1 mars 2020. En utredning föreslog i augusti 2020 en skatt på engångsmuggar och matlådor. Riksdagen beslutade i september 2021 om producentansvar och straffansvar för nedskräpning, och lagändringen i miljöbalken trädde i kraft 1 november 2021. Dessa åtgärder täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lade i augusti 2020 fram ett förslag om en skatt på engångsartiklar i plast, närmare bestämt muggar och matlådor, för att minska användningen och nedskräpningen. Dokumentet visar ett förslag, inget beslut, och gäller bara en del av löftet om att fasa ut engångsartiklar i plast.",
         "date": "2026-12-23"
       }
     ]
@@ -43,6 +49,36 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H70347",
+      "designation": "Prop. 2019/20:47",
+      "title": "Skatt på plastbärkassar",
+      "date": "2019-11-26",
+      "url": "https://data.riksdagen.se/dokument/H70347.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SkU13",
+      "designation": "Bet. 2019/20:SkU13",
+      "title": "Skatt på plastbärkassar",
+      "date": "2020-01-23",
+      "url": "https://data.riksdagen.se/dokument/H701SkU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-32",
+      "designation": "SFS 2020:32",
+      "title": "Lag (2020:32) om skatt på plastbärkassar",
+      "date": "2020-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202032.html",
+      "relevance": "partial",
+      "note": "Lagen fasar inte ut engångsartiklar i plast generellt. Den gäller bara plastbärkassar, inte andra engångsartiklar som bestick, muggar eller förpackningar, och den innebär ingen utfasning eller förbud utan bara beskattning."
+    },
+    {
       "kind": "sou",
       "dok_id": "H8B348",
       "designation": "SOU 2020:48",
@@ -51,6 +87,36 @@
       "url": "https://data.riksdagen.se/dokument/H8B348.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803198",
+      "designation": "Prop. 2020/21:198",
+      "title": "Producentansvar och straffansvar för nedskräpning",
+      "date": "2021-05-25",
+      "url": "https://data.riksdagen.se/dokument/H803198.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901MJU4",
+      "designation": "Bet. 2021/22:MJU4",
+      "title": "Producentansvar och straffansvar för nedskräpning",
+      "date": "2021-09-16",
+      "url": "https://data.riksdagen.se/dokument/H901MJU4.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-881",
+      "designation": "SFS 2021:881",
+      "title": "Lag (2021:881) om ändring i miljöbalken",
+      "date": "2021-11-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021881.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inget faktiskt förbud eller någon utfasning av engångsartiklar i plast. Det krävs föreskrifter på förordningsnivå, och de ingår inte i lagen."
     }
   ]
 }

@@ -17,14 +17,20 @@
   "committee": "CU",
   "keywords": ["bygglov", "plan- och bygglagen", "gård", "landsbygdsföretag"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning föreslog i juni 2021 att bygglov inte ska krävas för ekonomibyggnader utanför detaljplan. Den föreslog också undantag för att inreda lokaler, till exempel ett kafé i ett växthus, upp till 50 kvadratmeter utanför detaljplan. Dokumenten visar förslag, inget beslut. De gäller en del av löftet: kafé och ekonomibyggnader.",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i juni 2021 att bygglov inte ska krävas för ekonomibyggnader utanför detaljplan. Den föreslog också undantag för att inreda lokaler, till exempel ett kafé i ett växthus, upp till 50 kvadratmeter utanför detaljplan. Dokumenten visar förslag, inget beslut. De gäller en del av löftet: kafé och ekonomibyggnader.",
         "date": "2026-12-23"
       }
     ]

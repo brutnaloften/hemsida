@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["kommunmottagande", "bosättningslagen", "asylsökande", "eget boende"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen slog i maj 2022 fast att alla kommuner ska ta ansvar för att ta emot nyanlända. Regeringen föreslog i slutet av maj åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande. Riksdagen beslutade om det i juni, och en ändring i lagen om mottagande av asylsökande trädde i kraft 1 juli 2022. Dokumenten gäller bosättning av personer med uppehållstillstånd, alltså en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -32,6 +39,36 @@
       "url": "https://data.riksdagen.se/dokument/H901AU13.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903250",
+      "designation": "Prop. 2021/22:250",
+      "title": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "date": "2022-05-25",
+      "url": "https://data.riksdagen.se/dokument/H903250.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU31",
+      "designation": "Bet. 2021/22:SfU31",
+      "title": "Åtgärder för en jämnare fördelning av boende för vissa skyddsbehövande",
+      "date": "2022-06-16",
+      "url": "https://data.riksdagen.se/dokument/H901SfU31.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1006",
+      "designation": "SFS 2022:1006",
+      "title": "Lag (2022:1006) om ändring i lagen (1994:137) om mottagande av asylsökande m.fl.",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221006.html",
+      "relevance": "partial",
+      "note": "Lagen gör inte mottagandet obligatoriskt för alla kommuner och gäller bara personer med tillfälligt skydd, inte asylsökande i allmänhet."
     }
   ]
 }

@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["lovskola", "obligatorisk", "årskurs 6-9", "gymnasiebehörighet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2020 om bidrag till undervisning under skollov. I juni 2022 beslutade den om utökad lovskola med frivilligt deltagande. En ändring i skollagen trädde i kraft den 1 juli 2022 och utökar lovskolan, vilket täcker en del av löftet. En utredning i april 2021 motverkar löftet genom att föreslå frivillig lovskola i stället för obligatorisk.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -42,6 +49,36 @@
       "url": "https://data.riksdagen.se/dokument/H9B330.html",
       "relevance": "contradicts",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903111",
+      "designation": "Prop. 2021/22:111",
+      "title": "Mer tid till lärande – extra studietid och utökad lovskola",
+      "date": "2022-03-01",
+      "url": "https://data.riksdagen.se/dokument/H903111.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU30",
+      "designation": "Bet. 2021/22:UbU30",
+      "title": "Mer tid till lärande, extra studietid och utökad lovskola",
+      "date": "2022-06-01",
+      "url": "https://data.riksdagen.se/dokument/H901UbU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-730",
+      "designation": "SFS 2022:730",
+      "title": "Lag (2022:730) om ändring i skollagen (2010:800)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022730.html",
+      "relevance": "partial",
+      "note": "Lovskolan är ett erbjudande och inte obligatorisk, och den gäller bara årskurs 9, inte årskurs 6–9. Den extra studietiden är frivillig och är inte lovskola."
     }
   ]
 }

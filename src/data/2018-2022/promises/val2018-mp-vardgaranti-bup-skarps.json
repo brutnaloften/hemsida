@@ -17,14 +17,20 @@
   "committee": "SoU",
   "keywords": ["vårdgaranti", "BUP", "barn- och ungdomspsykiatri", "väntetider"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning lämnade i juni 2021 förslag om att skärpa den allmänna vårdgarantin: vården ska agera i rimlig tid, ge en tid eller besked om att garantin inte kan hållas och ge mer information. Förslagen gäller vårdgarantin generellt och därmed bara en del av löftet. Dokumenten visar förslag, inget beslut.",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lämnade i juni 2021 förslag om att skärpa den allmänna vårdgarantin: vården ska agera i rimlig tid, ge en tid eller besked om att garantin inte kan hållas och ge mer information. Förslagen gäller vårdgarantin generellt och därmed bara en del av löftet. Dokumenten visar förslag, inget beslut.",
         "date": "2026-12-23"
       }
     ]

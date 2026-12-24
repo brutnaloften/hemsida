@@ -30,27 +30,50 @@ export function isBudgetBill(d: PropDoc): boolean {
   return /ändringsbudget|ekonomiska vårproposition/i.test(d.titel ?? '');
 }
 
-export type LawScope = 'budget' | 'unlinked' | 'all-outside';
+export type LawScope = 'budget' | 'unlinked' | 'all-outside' | 'all';
+export const LAW_SCOPES: readonly LawScope[] = ['budget', 'unlinked', 'all-outside', 'all'];
+
+/** The first calendar year of a term id such as `2018-2022`. */
+export function termStartYear(term: string): number {
+  const m = /^(\d{4})-\d{4}$/.exec(term);
+  if (!m) throw new Error(`not a term id: ${term}`);
+  return Number(m[1]);
+}
+
+/**
+ * True when the act's SFS number is from a year before the term began, so it was issued before
+ * the term and cannot deliver a promise of it. The SFS register lists such acts under a term's
+ * propositions when a law of the term repeals them (e.g. the old coin ordinances that Prop.
+ * 2020/21:127 repealed); svenskforfattningssamling.se has no page for most of them.
+ */
+export function predatesTerm(law: Pick<SfsLaw, 'sfs'>, startYear: number): boolean {
+  return Number(law.sfs.split(':')[0]) < startYear;
+}
 
 /**
  * Keys of the laws in scope: `budget` = every law of a budget bill; `unlinked` = every law none of
- * whose propositions is evidence on any promise of the term; `all-outside` = both. Sorted.
+ * whose propositions is evidence on any promise of the term; `all-outside` = both; `all` = every law
+ * of the term (a whole-corpus recall screen, hemsida-sxt4.29). Acts whose SFS
+ * year is before `termStartYear` (`termStartYear(term)`) are never in scope (`predatesTerm`). Sorted.
  */
 export function lawsInScope(
   sfs: Pick<SfsStore, 'laws'>,
   props: readonly PropDoc[],
   linkedProps: ReadonlySet<string>,
   scope: LawScope,
+  startYear: number,
 ): string[] {
   const budget = new Set(props.filter(isBudgetBill).map((d) => d.dok_id));
   const out: string[] = [];
   for (const [key, law] of Object.entries(sfs.laws)) {
+    if (predatesTerm(law, startYear)) continue;
     const isBudget = law.props.some((p) => budget.has(p));
     const isUnlinked = !law.props.some((p) => linkedProps.has(p));
     if (
       (scope === 'budget' && isBudget) ||
       (scope === 'unlinked' && isUnlinked) ||
-      (scope === 'all-outside' && (isBudget || isUnlinked))
+      (scope === 'all-outside' && (isBudget || isUnlinked)) ||
+      scope === 'all'
     ) {
       out.push(key);
     }
@@ -60,11 +83,12 @@ export function lawsInScope(
 
 /**
  * The PDF of the act from its svenskforfattningssamling.se page (`/doc/<nr>.html` links
- * `../sites/default/files/sfs/<yyyy-mm>/SFS<yyyy>-<nr>.pdf`), as an absolute URL; null when the page
- * has no such link.
+ * `../sites/default/files/sfs/<yyyy-mm>/SFS<yyyy>-<nr>.pdf`, or for some acts republished in 2024
+ * `../sites/default/files/regulations/<yyyy-mm>/SFS<yyyy>-<nr>.pdf`), as an absolute URL; null when
+ * the page has no such link.
  */
 export function sfsPdfUrl(html: string, pageUrl: string): string | null {
-  const m = /href="([^"]*\/sfs\/[^"]*\.pdf)"/i.exec(html);
+  const m = /href="([^"]*\/(?:sfs|regulations)\/[^"]*\.pdf)"/i.exec(html);
   return m ? new URL(m[1]!, pageUrl).toString() : null;
 }
 

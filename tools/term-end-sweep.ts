@@ -2,14 +2,17 @@
  * Term-end sweep (hemsida-0tp). Default is a DRY RUN: computes what the sweep would do and writes a
  * report, changing no promise file.
  *   node --experimental-strip-types tools/term-end-sweep.ts [--term 2022-2026] [--date YYYY-MM-DD]
- *     [--id-prefix tido-]
+ *     [--id-prefix tido-] [--law-scope all-outside|all]
  *     [--out-dir tools/out] [--root <repo>]
  *     [--apply [--base origin/main] [--allow-failure-wording] [--allow-unjudged-laws]]
  *
- * Outside-law check (hemsida-vju3): a legislative promise that would expire must have no keyword
- * candidate from `judge-sfs --outside-laws all-outside` that no sfs-judge run has judged. It reads
+ * Outside-law check (hemsida-vju3, widened in hemsida-sxt4.29): a legislative promise that would
+ * expire must have no unjudged law pair: ordinary (its linked propositions), related (`judge-sfs
+ * --related-laws`: its own betänkanden/propositions and sibling promises) or a keyword candidate from
+ * `judge-sfs --outside-laws all-outside`. It reads
  * sfs-store, riksdag-store, sfs-text and sfs-judge-runs under --out-dir. The dry run lists such
- * pairs; `--apply` refuses while there are any, or while the check cannot be completed (a missing
+ * pairs; `--law-scope all` widens the keyword candidates to every law of the term (after a
+ * whole-corpus screen with `judge-sfs --outside-laws all`). `--apply` refuses while there are any, or while the check cannot be completed (a missing
  * store, a law in scope without text), unless --allow-unjudged-laws.
  *
  * --root overrides the repo root (promise files and the git base ref).
@@ -53,6 +56,7 @@ const { values } = parseArgs({
     base: { type: 'string', default: 'origin/main' },
     'allow-failure-wording': { type: 'boolean', default: false },
     'allow-unjudged-laws': { type: 'boolean', default: false },
+    'law-scope': { type: 'string', default: 'all-outside' },
   },
 });
 const root = resolve(values.root!);
@@ -70,6 +74,10 @@ const loaded = files.map((f) => {
 });
 const promises = withIdPrefix(loaded, values['id-prefix']);
 const outDir = resolve(values['out-dir']!);
+const lawScope = values['law-scope'];
+if (lawScope !== 'all-outside' && lawScope !== 'all') {
+  throw new Error('--law-scope must be all-outside or all');
+}
 /** The check over the legislative promises among the ones the sweep would expire. */
 const lawCheckOf = (ids: readonly string[]) =>
   checkOutsideLaws({
@@ -78,6 +86,7 @@ const lawCheckOf = (ids: readonly string[]) =>
     // Every promise of the term decides which propositions are linked, not only the swept ones.
     promises: loaded.map((x) => x.promise),
     expiring: new Set(ids),
+    lawScope,
   });
 
 if (!values.apply) {

@@ -17,14 +17,20 @@
   "committee": "CU",
   "keywords": ["bruksvärdessystemet", "lägesfaktor", "hyressättning", "hyreslagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning föreslog i juli 2021 lagändringar som ger läge och kvalitet större vikt när hyran sätts. Utredningen konstaterade att äldre hyreshus ofta har platta hyresstrukturer. Förslaget gäller hela det befintliga beståndet, alltså en bredare krets än äldre hus, och hur mycket hyrorna påverkas avgörs i förhandlingarna mellan parterna. Förslaget är ett första steg mot löftet.",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i juli 2021 lagändringar som ger läge och kvalitet större vikt när hyran sätts. Utredningen konstaterade att äldre hyreshus ofta har platta hyresstrukturer. Förslaget gäller hela det befintliga beståndet, alltså en bredare krets än äldre hus, och hur mycket hyrorna påverkas avgörs i förhandlingarna mellan parterna. Förslaget är ett första steg mot löftet.",
         "date": "2026-12-23"
       }
     ]

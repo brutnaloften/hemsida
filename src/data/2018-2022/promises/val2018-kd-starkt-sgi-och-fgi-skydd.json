@@ -17,7 +17,7 @@
   "committee": "SfU",
   "keywords": ["SGI", "FGI", "sjukpenninggrundande inkomst", "föräldrapenning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning lade i december 2021 fram förslag om nya regler för hur SGI fastställs för egenföretagare. Den föreslår också en karensdag som huvudregel och en bättre sammanhållen inkomstgrund. Dokumentet täcker bara en del av löftet, den som gäller SGI för företagare. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-24",
@@ -26,6 +26,12 @@
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lade i december 2021 fram förslag om nya regler för hur SGI fastställs för egenföretagare. Den föreslår också en karensdag som huvudregel och en bättre sammanhållen inkomstgrund. Dokumentet täcker bara en del av löftet, den som gäller SGI för företagare. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-12-24"
       }
     ]
   },

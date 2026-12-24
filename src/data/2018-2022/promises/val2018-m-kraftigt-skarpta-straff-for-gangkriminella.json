@@ -17,10 +17,17 @@
   "committee": "JuU",
   "keywords": ["gängkriminalitet", "straffskärpning", "organiserad brottslighet", "skjutningar"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen bad 2019 regeringen skärpa straffen för vapenbrott och vapensmuggling för att motverka kriminella gäng. Från 1 januari 2020 till 1 juli 2022 trädde flera lagändringar i kraft, bland annat ett stärkt skydd för blåljusverksamhet och från 1 december 2020 strängare regler om vapen, smuggling och explosiva varor. Lagarna täcker en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -34,6 +41,36 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H603155",
+      "designation": "Prop. 2018/19:155",
+      "title": "Ett stärkt straffrättsligt skydd för blåljusverksamhet och myndighetsutövning",
+      "date": "2019-07-09",
+      "url": "https://data.riksdagen.se/dokument/H603155.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU8",
+      "designation": "Bet. 2019/20:JuU8",
+      "title": "Ett stärkt straffrättsligt skydd för blåljusverksamhet och myndighetsutövning",
+      "date": "2019-11-11",
+      "url": "https://data.riksdagen.se/dokument/H701JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1162",
+      "designation": "SFS 2019:1162",
+      "title": "Lag (2019:1162) om ändring i brottsbalken",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191162.html",
+      "relevance": "partial",
+      "note": "Lagen riktar sig inte specifikt mot gängkriminella och innehåller ingen generell eller kraftig straffskärpning för gängbrottslighet i övrigt, till exempel vapenbrott, grova våldsbrott eller brott i kriminella nätverk."
+    },
+    {
       "kind": "bet",
       "dok_id": "H701JuU26",
       "designation": "Bet. 2019/20:JuU26",
@@ -44,6 +81,86 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H703200",
+      "designation": "Prop. 2019/20:200",
+      "title": "En strängare syn på hantering av vapen och explosiva varor",
+      "date": "2020-09-01",
+      "url": "https://data.riksdagen.se/dokument/H703200.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU5",
+      "designation": "Bet. 2020/21:JuU5",
+      "title": "En strängare syn på hantering av vapen och explosiva varor",
+      "date": "2020-11-04",
+      "url": "https://data.riksdagen.se/dokument/H801JuU5.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H80352",
+      "designation": "Prop. 2020/21:52",
+      "title": "Tillträdesförbud till butik och förstärkt straffrättsligt skydd mot tillgreppsbrottslighet",
+      "date": "2020-11-24",
+      "url": "https://data.riksdagen.se/dokument/H80352.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-900",
+      "designation": "SFS 2020:900",
+      "title": "Lag (2020:900) om ändring i vapenlagen (1996:67)",
+      "date": "2020-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020900.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara vapenbrott och riktar sig inte specifikt mot gängkriminella. Den innehåller inga generella eller kraftiga straffskärpningar för gängkriminalitet i övrigt."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-901",
+      "designation": "SFS 2020:901",
+      "title": "Lag (2020:901) om ändring i lagen (2000:1225) om straff för smuggling",
+      "date": "2020-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020901.html",
+      "relevance": "partial",
+      "note": "Lagen är inte en generell kraftig straffskärpning för gängkriminella. Den gäller bara vapen- och explosivsmuggling och innehåller ingen gängrelaterad straffskärpning i övrigt."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-903",
+      "designation": "SFS 2020:903",
+      "title": "Lag (2020:903) om ändring i lagen (2010:1011) om brandfarliga och explosiva varor",
+      "date": "2020-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020903.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara explosiva varor och riktar sig inte specifikt mot gängkriminella; den omfattar inte övriga skärpta straff för gängkriminalitet i stort."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H801JuU13",
+      "designation": "Bet. 2020/21:JuU13",
+      "title": "Tillträdesförbud till butik och förstärkt straffrättsligt skydd mot tillgreppsbrottslighet",
+      "date": "2021-01-21",
+      "url": "https://data.riksdagen.se/dokument/H801JuU13.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-35",
+      "designation": "SFS 2021:35",
+      "title": "Lag (2021:35) om ändring i brottsbalken",
+      "date": "2021-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202135.html",
+      "relevance": "partial",
+      "note": "Lagen riktar sig inte specifikt mot gängkriminella och innebär ingen kraftig straffskärpning för gängbrottslighet i övrigt, till exempel våldsbrott, vapenbrott eller brott i kriminella nätverk."
+    },
+    {
       "kind": "bet",
       "dok_id": "H801JuU24",
       "designation": "Bet. 2020/21:JuU24",
@@ -52,6 +169,106 @@
       "url": "https://data.riksdagen.se/dokument/H801JuU24.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803217",
+      "designation": "Prop. 2020/21:217",
+      "title": "Skärpta straff för våld och andra kränkningar i nära relationer",
+      "date": "2021-07-27",
+      "url": "https://data.riksdagen.se/dokument/H803217.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90317",
+      "designation": "Prop. 2021/22:17",
+      "title": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "date": "2021-09-23",
+      "url": "https://data.riksdagen.se/dokument/H90317.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU8",
+      "designation": "Bet. 2021/22:JuU8",
+      "title": "Skärpta straff för våld och andra kränkningar i nära relationer",
+      "date": "2021-11-11",
+      "url": "https://data.riksdagen.se/dokument/H901JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU5",
+      "designation": "Bet. 2021/22:JuU5",
+      "title": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "date": "2021-11-12",
+      "url": "https://data.riksdagen.se/dokument/H901JuU5.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1108",
+      "designation": "SFS 2021:1108",
+      "title": "Lag (2021:1108) om ändring i brottsbalken",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211108.html",
+      "relevance": "partial",
+      "note": "Ingen kraftig straffskärpning riktad mot gängkriminella eller gängbrottslighet; lagen gäller brott i nära relationer och höjer bara minimistraffet måttligt."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1103",
+      "designation": "SFS 2021:1103",
+      "title": "Lag (2021:1103) om ändring i brottsbalken",
+      "date": "2022-01-02",
+      "url": "https://svenskforfattningssamling.se/doc/20211103.html",
+      "relevance": "partial",
+      "note": "Lagen riktar sig inte specifikt mot gängkriminella och höjer inte straffskalorna generellt. Den gäller bara unga vuxna 18–20 år."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903186",
+      "designation": "Prop. 2021/22:186",
+      "title": "En stärkt rättsprocess och en ökad lagföring",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903186.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU35",
+      "designation": "Bet. 2021/22:JuU35",
+      "title": "En stärkt rättsprocess och en ökad lagföring",
+      "date": "2022-06-02",
+      "url": "https://data.riksdagen.se/dokument/H901JuU35.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU46",
+      "designation": "Bet. 2021/22:JuU46",
+      "title": "Stärkt sekretess i domstol för kontaktuppgifter till enskilda",
+      "date": "2022-06-16",
+      "url": "https://data.riksdagen.se/dokument/H901JuU46.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-792",
+      "designation": "SFS 2022:792",
+      "title": "Lag (2022:792) om ändring i brottsbalken",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022792.html",
+      "relevance": "partial",
+      "note": "Lagen är inte riktad mot gängkriminella som grupp och innehåller inga generella kraftiga straffskärpningar för gängbrott. Den gäller bara brott mot rättsprocessen."
     }
   ]
 }

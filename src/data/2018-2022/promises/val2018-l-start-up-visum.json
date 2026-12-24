@@ -17,14 +17,20 @@
   "committee": "SfU",
   "keywords": ["start-up-visum", "entreprenörer", "uppehållstillstånd", "företagare"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i februari 2021 ett nytt uppehållstillstånd på upp till nio månader för högkvalificerade personer som vill söka arbete eller undersöka möjligheten att starta företag i Sverige. Det liknar ett start-up-visum men är snävare, eftersom det kräver examen på avancerad nivå och gäller sökandet efter arbete eller ett eget företag. Förslaget är ett första steg mot löftet.",
-    "date": "2026-12-23",
+    "reasoning": "En utredning föreslog i februari 2021 ett tillstånd på upp till nio månader för högkvalificerade som söker jobb eller undersöker att starta företag. Riksdagen beslutade i april 2022 om ett uppehållstillstånd för arbetssökande och permanenta tillstånd för företagare. Ändringen i utlänningslagen trädde i kraft 1 juni 2022 och täcker en del av löftet om start-up-visum.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i februari 2021 ett nytt uppehållstillstånd på upp till nio månader för högkvalificerade personer som vill söka arbete eller undersöka möjligheten att starta företag i Sverige. Det liknar ett start-up-visum men är snävare, eftersom det kräver examen på avancerad nivå och gäller sökandet efter arbete eller ett eget företag. Förslaget är ett första steg mot löftet.",
         "date": "2026-12-23"
       }
     ]
@@ -47,6 +53,46 @@
       "url": "https://data.riksdagen.se/dokument/ZZB35.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903134",
+      "designation": "Prop. 2021/22:134",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-02-24",
+      "url": "https://data.riksdagen.se/dokument/H903134.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU22",
+      "designation": "Bet. 2021/22:SfU22",
+      "title": "Skärpta och förbättrade regler om arbetskraftsinvandring",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H901SfU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU30",
+      "designation": "Bet. 2021/22:JuU30",
+      "title": "Nytt regelverk för kvalificerade säkerhetsärenden",
+      "date": "2022-05-20",
+      "url": "https://data.riksdagen.se/dokument/H901JuU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-303",
+      "designation": "SFS 2022:303",
+      "title": "Lag (2022:303) om ändring i utlänningslagen (2005:716)",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022303.html",
+      "relevance": "partial",
+      "note": "Tillståndet gäller bara personer med examen på avancerad nivå och högst nio månader. Det är inget fristående start-up-visum för entreprenörer i allmänhet, och det kallas inte start-up-visum."
     }
   ]
 }

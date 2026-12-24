@@ -17,7 +17,7 @@
   "committee": "TU",
   "keywords": ["järnvägsunderhåll", "Trafikverket", "statlig regi", "upphandling av underhåll"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning från 31 mars 2020 föreslog att Trafikverket tar över basunderhållet i egen regi för en begränsad del av kontrakten, ungefär 8 av 34, plus några tekniska. Utredningen anger också att återförstatligande inte alltid är bättre. Dokumentet gäller alltså en del av löftet och visar förslag, inget beslut.",
     "date": "2026-12-24",
@@ -26,6 +26,12 @@
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning från 31 mars 2020 föreslog att Trafikverket tar över basunderhållet i egen regi för en begränsad del av kontrakten, ungefär 8 av 34, plus några tekniska. Utredningen anger också att återförstatligande inte alltid är bättre. Dokumentet gäller alltså en del av löftet och visar förslag, inget beslut.",
+        "date": "2026-12-24"
       }
     ]
   },

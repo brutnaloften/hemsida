@@ -17,10 +17,17 @@
   "committee": "SkU",
   "keywords": ["plastpåsar", "plastpåseskatt", "nedskräpning", "miljöskatt"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i november 2019 fram ett förslag om skatt på plastbärkassar, och riksdagen beslutade i januari 2020 att införa den. Skatten är 3 kronor per kasse, 30 öre för de tunnaste, för att minska användningen av plastpåsar. Lagen som genomför löftet trädde i kraft den 1 mars 2020.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -32,12 +39,47 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H70347",
+      "designation": "Prop. 2019/20:47",
+      "title": "Skatt på plastbärkassar",
+      "date": "2019-11-26",
+      "url": "https://data.riksdagen.se/dokument/H70347.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H701SkU13",
       "designation": "Bet. 2019/20:SkU13",
       "title": "Skatt på plastbärkassar",
       "date": "2020-01-23",
       "url": "https://data.riksdagen.se/dokument/H701SkU13.html",
+      "relevance": "full",
+      "note": null,
+      "votes": {
+        "S": "yes",
+        "V": "yes",
+        "C": "yes",
+        "M": "no",
+        "L": "yes",
+        "KD": "yes",
+        "MP": "yes",
+        "SD": "no"
+      },
+      "vote_point": {
+        "punkt": "1",
+        "rubrik": "Skatt på plastbärkassar",
+        "votering_id": "70d3dc8e-3c65-475c-956f-40589df9e605"
+      }
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-32",
+      "designation": "SFS 2020:32",
+      "title": "Lag (2020:32) om skatt på plastbärkassar",
+      "date": "2020-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202032.html",
       "relevance": "full",
       "note": null
     }

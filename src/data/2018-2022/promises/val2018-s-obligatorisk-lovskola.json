@@ -17,10 +17,17 @@
   "committee": "UbU",
   "keywords": ["lovskola", "gymnasiebehörighet", "skollagen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om extra studietid och utökad lovskola. Riksdagen beslutade i juni 2022 att lovskolan utökas med 25 timmar för elever i årskurs 9 som riskerar att inte bli behöriga till gymnasiet. Ändringar i skollagen trädde i kraft den 1 juli 2022. Det är samma målgrupp som löftet gäller, men det täcker bara en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -32,6 +39,36 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H90336",
+      "designation": "Prop. 2021/22:36",
+      "title": "Ämnesbetyg - betygen ska bättre spegla elevers kunskaper",
+      "date": "2021-10-19",
+      "url": "https://data.riksdagen.se/dokument/H90336.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901UbU7",
+      "designation": "Bet. 2021/22:UbU7",
+      "title": "Ämnesbetyg – betygen ska bättre spegla elevers kunskaper",
+      "date": "2022-02-04",
+      "url": "https://data.riksdagen.se/dokument/H901UbU7.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903111",
+      "designation": "Prop. 2021/22:111",
+      "title": "Mer tid till lärande – extra studietid och utökad lovskola",
+      "date": "2022-03-01",
+      "url": "https://data.riksdagen.se/dokument/H903111.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901UbU30",
       "designation": "Bet. 2021/22:UbU30",
@@ -40,6 +77,26 @@
       "url": "https://data.riksdagen.se/dokument/H901UbU30.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-146",
+      "designation": "SFS 2022:146",
+      "title": "Lag (2022:146) om ändring i skollagen (2010:800)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022146.html",
+      "relevance": "partial",
+      "note": "Lovskolan är ett erbjudande, inte obligatorisk för eleven, och gäller bara efter årskurs 8. Lagen innehåller ingen skyldighet för eleven att delta."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-730",
+      "designation": "SFS 2022:730",
+      "title": "Lag (2022:730) om ändring i skollagen (2010:800)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022730.html",
+      "relevance": "partial",
+      "note": "Lovskolan görs inte obligatorisk för eleverna: den ska erbjudas, och deltagandet är inte ett krav. Den gäller bara årskurs 9, inte alla barn som riskerar att inte bli behöriga."
     }
   ]
 }

@@ -17,12 +17,59 @@
   "committee": "SoU",
   "keywords": ["assistansfusk", "bedrägeri", "läkarlegitimation", "IVO"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i juni 2019 fram ett förslag om ett starkare skydd för välfärdssystemen, och riksdagen beslutade om det i oktober 2019. Ändringar i bidragsbrottslagen trädde i kraft 1 januari 2020. Därefter infördes regler om personlig assistans, som trädde i kraft 1 november 2021 och skärper kontrollen inom just det området. Lagarna täcker en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H603132",
+      "designation": "Prop. 2018/19:132",
+      "title": "Ett starkare skydd för välfärdssystemen",
+      "date": "2019-06-03",
+      "url": "https://data.riksdagen.se/dokument/H603132.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU8",
+      "designation": "Bet. 2019/20:SfU8",
+      "title": "Ett starkare skydd för välfärdssystemen",
+      "date": "2019-10-11",
+      "url": "https://data.riksdagen.se/dokument/H701SfU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-652",
+      "designation": "SFS 2019:652",
+      "title": "Lag (2019:652) om ändring i bidragsbrottslagen (2007:612)",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019652.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga skärpta kontroller i allmänhet mot bedrägerier och ingenting om att läkarlegitimationer oftare ska återkallas vid bedrägerier eller andra brott."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803205",
+      "designation": "Prop. 2020/21:205",
+      "title": "Utbetalning av ersättning för personlig assistans endast vid tillstånd",
+      "date": "2021-06-03",
+      "url": "https://data.riksdagen.se/dokument/H803205.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "H801JuU41",
@@ -42,6 +89,26 @@
       "url": "https://data.riksdagen.se/dokument/H901SoU2.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-877",
+      "designation": "SFS 2021:877",
+      "title": "Lag (2021:877) om ändring i lagen (1993:387) om stöd och service till vissa funktionshindrade",
+      "date": "2021-11-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021877.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte oftare återkallade läkarlegitimationer vid bedrägerier eller andra brott, och den är begränsad till assistansområdet och inte till bedrägerikontroller i stort."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-878",
+      "designation": "SFS 2021:878",
+      "title": "Lag (2021:878) om ändring i socialförsäkringsbalken",
+      "date": "2021-11-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021878.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte återkallelse av läkarlegitimationer vid bedrägerier eller andra brott, och den gäller bara personlig assistans, inte bedrägerikontroller i stort."
     }
   ]
 }

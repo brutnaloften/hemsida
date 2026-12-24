@@ -17,10 +17,17 @@
   "committee": "SfU",
   "keywords": ["bostadstillägg för pensionärer", "BTP", "pensionärer", "pension"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i december 2018 om medel för att höja bostadskostnadstaket till 7 000 kronor, och en ändring i socialförsäkringsbalken trädde i kraft i december 2019. Därefter höjdes taket till 7 500 kronor från januari 2022, och en höjning av konsumtionsstödet beslutades i juni 2022. Lagarna täcker en del av löftet.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,6 +37,36 @@
       "title": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
       "date": "2018-12-14",
       "url": "https://data.riksdagen.se/dokument/H601SfU2.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H603134",
+      "designation": "Prop. 2018/19:134",
+      "title": "Förbättrat grundskydd för pensionärer",
+      "date": "2019-05-28",
+      "url": "https://data.riksdagen.se/dokument/H603134.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701SfU7",
+      "designation": "Bet. 2019/20:SfU7",
+      "title": "Förbättrat grundskydd för pensionärer",
+      "date": "2019-10-11",
+      "url": "https://data.riksdagen.se/dokument/H701SfU7.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-651",
+      "designation": "SFS 2019:651",
+      "title": "Lag (2019:651) om ändring i socialförsäkringsbalken",
+      "date": "2019-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019651.html",
       "relevance": "full",
       "note": null
     },
@@ -44,12 +81,42 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H9031",
+      "designation": "Prop. 2021/22:1",
+      "title": "Budgetpropositionen för 2022",
+      "date": "2021-09-20",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901SfU2",
       "designation": "Bet. 2021/22:SfU2",
       "title": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
       "date": "2021-12-08",
       "url": "https://data.riksdagen.se/dokument/H901SfU2.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1244",
+      "designation": "SFS 2021:1244",
+      "title": "Lag (2021:1244) om ändring i socialförsäkringsbalken",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211244.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903180",
+      "designation": "Prop. 2021/22:180",
+      "title": "Höjt bostadstillägg till pensionärer och höjt minimibelopp vid fastställande av avgifter enligt socialtjänstlagen",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903180.html",
       "relevance": "full",
       "note": null
     },
@@ -62,6 +129,46 @@
       "url": "https://data.riksdagen.se/dokument/H901SfU26.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903269",
+      "designation": "Prop. 2021/22:269",
+      "title": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "date": "2022-06-17",
+      "url": "https://data.riksdagen.se/dokument/H903269.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901FiU49",
+      "designation": "Bet. 2021/22:FiU49",
+      "title": "Extra ändringsbudget för 2022 – Vårändringsbudget för 2022 och stöd till Ukraina",
+      "date": "2022-06-21",
+      "url": "https://data.riksdagen.se/dokument/H901FiU49.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-934",
+      "designation": "SFS 2022:934",
+      "title": "Lag (2022:934) om ändring i socialförsäkringsbalken",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022934.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1031",
+      "designation": "SFS 2022:1031",
+      "title": "Lag (2022:1031) om ändring i socialförsäkringsbalken",
+      "date": "2022-07-15",
+      "url": "https://svenskforfattningssamling.se/doc/20221031.html",
+      "relevance": "partial",
+      "note": "Texten visar inte hur stor höjningen är jämfört med löftets omfattning, och den anger inget om en bredare eller större höjning av bostadstillägget. Det är en begränsad höjning för en delmängd."
     }
   ]
 }

@@ -17,7 +17,7 @@
   "committee": "JuU",
   "keywords": ["häktning", "presumtion för häktning", "gängkriminella", "rättegångsbalken"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen gav i juni 2020 en utredare i uppdrag att föreslå en presumtion för häktning när allvarliga brott som rån, grov misshandel och grov utpressning begås i kriminella nätverk. Dokumentet är ett utredningsdirektiv och visar inget beslut. Det gäller en del av löftet: häktning vid allvarliga brott i kriminella nätverk.",
     "date": "2026-12-24",
@@ -26,6 +26,12 @@
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2020 en utredare i uppdrag att föreslå en presumtion för häktning när allvarliga brott som rån, grov misshandel och grov utpressning begås i kriminella nätverk. Dokumentet är ett utredningsdirektiv och visar inget beslut. Det gäller en del av löftet: häktning vid allvarliga brott i kriminella nätverk.",
+        "date": "2026-12-24"
       }
     ]
   },

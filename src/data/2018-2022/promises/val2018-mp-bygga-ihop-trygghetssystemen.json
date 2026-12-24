@@ -17,14 +17,20 @@
   "committee": "SfU",
   "keywords": ["sjukförsäkring", "arbetslöshetsförsäkring", "trygghetssystem", "samordning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning lämnade i december 2021 ett betänkande om trygghetssystemen för företagare. Den föreslår att inkomstunderlaget i sjuk- och arbetslöshetsförsäkringen samordnas och att handläggningen förenklas. Dokumentet visar förslag, inget beslut, och gäller bara egenföretagare, alltså en del av löftet.",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lämnade i december 2021 ett betänkande om trygghetssystemen för företagare. Den föreslår att inkomstunderlaget i sjuk- och arbetslöshetsförsäkringen samordnas och att handläggningen förenklas. Dokumentet visar förslag, inget beslut, och gäller bara egenföretagare, alltså en del av löftet.",
         "date": "2026-12-23"
       }
     ]

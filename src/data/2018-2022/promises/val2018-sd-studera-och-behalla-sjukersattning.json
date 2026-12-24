@@ -17,7 +17,7 @@
   "committee": "SfU",
   "keywords": ["sjukersättning", "studier", "vilande sjukersättning", "studiemedel"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning lämnade i augusti 2021 sitt betänkande om en reformerad sjukförsäkring. Den pekar ut att sjukersättningen stoppas helt vid deltidsstudier som ett hinder och behandlar hur studier ska bli lättare att förena med sjukersättning. Dokumentet visar utredningens förslag, inget beslut.",
     "date": "2026-12-24",
@@ -26,6 +26,12 @@
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lämnade i augusti 2021 sitt betänkande om en reformerad sjukförsäkring. Den pekar ut att sjukersättningen stoppas helt vid deltidsstudier som ett hinder och behandlar hur studier ska bli lättare att förena med sjukersättning. Dokumentet visar utredningens förslag, inget beslut.",
+        "date": "2026-12-24"
       }
     ]
   },

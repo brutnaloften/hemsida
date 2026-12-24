@@ -17,10 +17,17 @@
   "committee": "FöU",
   "keywords": ["ubåtar", "Jas Gripen", "marinen", "flygvapnet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-23",
-    "history": []
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "date": "2026-12-24",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-23"
+      }
+    ]
   },
   "evidence": []
 }

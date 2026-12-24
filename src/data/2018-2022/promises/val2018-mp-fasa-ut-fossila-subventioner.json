@@ -22,14 +22,20 @@
     "skattebefrielse"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning föreslog i juli 2021 att skatteåterbetalningen på diesel för jord-, skogs- och vattenbruk fasas ut till 2030, tillsammans med kompensation i form av ett jordbruksavdrag. Det gäller en nationell subvention. Riksdagen beslutade i juni 2022 om retroaktivt sänkt dieselskatt för samma branscher, vilket motverkar löftet.",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i juli 2021 att skatteåterbetalningen på diesel för jord-, skogs- och vattenbruk fasas ut till 2030, tillsammans med kompensation i form av ett jordbruksavdrag. Det gäller en nationell subvention. Riksdagen beslutade i juni 2022 om retroaktivt sänkt dieselskatt för samma branscher, vilket motverkar löftet.",
         "date": "2026-12-23"
       }
     ]

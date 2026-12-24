@@ -17,7 +17,7 @@
   "committee": "MJU",
   "keywords": ["fosforåterföring", "slam", "miljömål", "kretslopp"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning om slamhantering föreslog i januari 2020 att reningsverk över en viss storlek ska återvinna minst 60 procent av fosforn i slammet. Miljömålsberedningens utredning från januari 2021 föreslog ett nytt etappmål om hur stor andel fosfor och kväve från gödsel, avlopp och matavfall som ska återföras till livsmedelsproduktion till 2030. Dokumenten visar förslag, inget beslut.",
     "date": "2026-12-24",
@@ -26,6 +26,12 @@
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning om slamhantering föreslog i januari 2020 att reningsverk över en viss storlek ska återvinna minst 60 procent av fosforn i slammet. Miljömålsberedningens utredning från januari 2021 föreslog ett nytt etappmål om hur stor andel fosfor och kväve från gödsel, avlopp och matavfall som ska återföras till livsmedelsproduktion till 2030. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-12-24"
       }
     ]
   },
