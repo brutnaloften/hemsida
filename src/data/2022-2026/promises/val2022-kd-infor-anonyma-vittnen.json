@@ -17,10 +17,10 @@
   "committee": "JuU",
   "keywords": ["anonyma vittnen", "vittnesskydd", "rättegång", "fällande domar"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i december 2022 en särskild utredare i uppdrag att föreslå ett system med anonyma vittnen, inklusive de lagändringar som behövs. Direktivet gäller hela den utlovade åtgärden men är ett beredningssteg: dokumenten visar ett utredningsuppdrag, inget beslut om att införa anonyma vittnen.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen gav i december 2022 en utredare i uppdrag att se över anonyma vittnen. I oktober 2024 lade regeringen fram ett lagförslag, och riksdagen beslutade i november 2024 i enlighet med det. Lagen om anonyma vittnen i brottmål innebär att vittnen i brottmål kan få vara anonyma. Lagen som genomför löftet trädde i kraft den 1 januari 2025.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i december 2022 en särskild utredare i uppdrag att föreslå ett system med anonyma vittnen, inklusive de lagändringar som behövs. Direktivet gäller hela den utlovade åtgärden men är ett beredningssteg: dokumenten visar ett utredningsuppdrag, inget beslut om att införa anonyma vittnen.",
         "date": "2026-11-15"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i december 2022 en särskild utredare i uppdrag att föreslå ett system med anonyma vittnen, inklusive de lagändringar som behövs. Direktivet gäller hela den utlovade åtgärden men är ett beredningssteg: dokumenten visar ett utredningsuppdrag, inget beslut om att införa anonyma vittnen.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -51,6 +57,36 @@
       "title": "Anonyma vittnen",
       "date": "2022-12-19",
       "url": "https://data.riksdagen.se/dokument/HAB1141.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC0320",
+      "designation": "Prop. 2024/25:20",
+      "title": "Anonyma vittnen",
+      "date": "2024-10-01",
+      "url": "https://data.riksdagen.se/dokument/HC0320.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU6",
+      "designation": "Bet. 2024/25:JuU6",
+      "title": "Anonyma vittnen",
+      "date": "2024-11-21",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU6.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-1180",
+      "designation": "SFS 2024:1180",
+      "title": "Lag (2024:1180) om anonyma vittnen i brottmål",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20241180.html",
       "relevance": "full",
       "note": null
     }

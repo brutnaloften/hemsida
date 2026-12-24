@@ -17,16 +17,22 @@
   "committee": "SfU",
   "keywords": ["a-kassa", "medlemskap", "arbetslöshetsförsäkring"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Löftet gäller att kravet på medlemskap i en a-kassa avskaffas.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen lade i april 2024 fram ett förslag om en arbetslöshetsförsäkring baserad på inkomster, och riksdagen beslutade om det i juni 2024. Lagen om arbetslöshetsförsäkring trädde i kraft den 1 oktober 2025. Dokumenten täcker bara en del av löftet om att avskaffa kravet på a-kassemedlemskap.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller att kravet på medlemskap i en a-kassa avskaffas.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -38,6 +44,36 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB03128",
+      "designation": "Prop. 2023/24:128",
+      "title": "En arbetslöshetsförsäkring baserad på inkomster",
+      "date": "2024-04-09",
+      "url": "https://data.riksdagen.se/dokument/HB03128.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01AU9",
+      "designation": "Bet. 2023/24:AU9",
+      "title": "En arbetslöshetsförsäkring baserad på inkomster",
+      "date": "2024-06-03",
+      "url": "https://data.riksdagen.se/dokument/HB01AU9.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-506",
+      "designation": "SFS 2024:506",
+      "title": "Lag (2024:506) om arbetslöshetsförsäkring",
+      "date": "2025-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024506.html",
+      "relevance": "partial",
+      "note": "Medlemskap eller anslutning till a-kassa spelar fortfarande roll: högre ersättningsnivåer (60 och 80 procent) kräver medlemskap eller anslutning. Medlemskapets betydelse är alltså inte helt avskaffad."
     }
   ]
 }

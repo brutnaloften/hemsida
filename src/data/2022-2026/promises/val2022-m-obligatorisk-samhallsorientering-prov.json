@@ -17,10 +17,10 @@
   "committee": "SfU",
   "keywords": ["samhällsorientering", "prov", "medborgarskap", "integration"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning lade i maj 2025 fram förslag om ett nationellt skriftligt prov i slutet av samhällsorienteringen och om att kursen blir obligatorisk för personer som får ersättning kopplad till deltagande. Dokumentet gäller en del av löftet och visar förslag, inget beslut.",
-    "date": "2026-11-25",
+    "reasoning": "En statlig utredning föreslog i maj 2025 en reformerad samhällsorientering. Regeringen lade i mars 2026 fram ett förslag om skärpta krav för svenskt medborgarskap, och riksdagen beslutade om det i april 2026. En ändring i medborgarskapslagen trädde i kraft i juni 2026 och täcker en del av löftet. En annan ändring är beslutad och träder i kraft i oktober 2027.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "En statlig utredning lade i maj 2025 fram förslag om ett nationellt skriftligt prov i slutet av samhällsorienteringen och om att kursen blir obligatorisk för personer som får ersättning kopplad till deltagande. Dokumentet gäller en del av löftet och visar förslag, inget beslut.",
         "date": "2026-11-15"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lade i maj 2025 fram förslag om ett nationellt skriftligt prov i slutet av samhällsorienteringen och om att kursen blir obligatorisk för personer som får ersättning kopplad till deltagande. Dokumentet gäller en del av löftet och visar förslag, inget beslut.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -56,6 +62,46 @@
       "url": "https://data.riksdagen.se/dokument/HDB355.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03175",
+      "designation": "Prop. 2025/26:175",
+      "title": "Skärpta krav för svenskt medborgarskap",
+      "date": "2026-03-12",
+      "url": "https://data.riksdagen.se/dokument/HD03175.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU28",
+      "designation": "Bet. 2025/26:SfU28",
+      "title": "Skärpta krav för svenskt medborgarskap",
+      "date": "2026-04-28",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU28.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-447",
+      "designation": "SFS 2026:447",
+      "title": "Lag (2026:447) om ändring i lagen (2001:82) om svenskt medborgarskap",
+      "date": "2026-06-06",
+      "url": "https://svenskforfattningssamling.se/doc/2026447.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-448",
+      "designation": "SFS 2026:448",
+      "title": "Lag (2026:448) om ändring i lagen (2001:82) om svenskt medborgarskap",
+      "date": "2027-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026448.html",
+      "relevance": "partial",
+      "note": "Själva grundkravet på kunskaper som villkor för medborgarskap och inrättandet av provet ligger i andra lagar i propositionen. Lagen innehåller inte heller någon obligatorisk samhällsorientering. Den har undantag och alternativ till provet och träder i kraft först 2027."
     }
   ]
 }

@@ -17,20 +17,36 @@
   "committee": "SkU",
   "keywords": ["grönt avdrag", "solpaneler", "flerfamiljshus", "energi"],
   "verdict": {
-    "value": "expired",
-    "reasoning": "Betänkandet gäller kortare tillståndsprocesser för förnybar energi enligt ett EU-direktiv, bland annat bygglovsfrihet för solceller på fasad upp till en viss storlek. Reglerna gäller byggnader i allmänhet. Betänkandet handlar om tillståndsprocesser, medan löftet gällde att bredda det gröna avdraget. Dokumentet kan därför inte ligga till grund för ett omdöme.",
-    "date": "2026-11-25",
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i februari 2026 fram ett förslag om tillståndsprövning enligt förnybartdirektivet, och riksdagen beslutade om det i april 2026. En ändring i plan- och bygglagen trädde i kraft den 1 juli 2026. Dokumenten täcker bara en del av löftet, som också gäller att bredda det gröna avdraget.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Betänkandet gäller kortare tillståndsprocesser för förnybar energi enligt ett EU-direktiv, bland annat bygglovsfrihet för solceller på fasad upp till en viss storlek. Reglerna gäller byggnader i allmänhet. Betänkandet handlar om tillståndsprocesser, medan löftet gällde att bredda det gröna avdraget. Dokumentet kan därför inte ligga till grund för ett omdöme.",
         "date": "2026-11-02"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Betänkandet gäller kortare tillståndsprocesser för förnybar energi enligt ett EU-direktiv, bland annat bygglovsfrihet för solceller på fasad upp till en viss storlek. Reglerna gäller byggnader i allmänhet. Betänkandet handlar om tillståndsprocesser, medan löftet gällde att bredda det gröna avdraget. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2026-11-25"
       }
-    ],
-    "assessedBy": "ai"
+    ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HD03118",
+      "designation": "Prop. 2025/26:118",
+      "title": "Tillståndsprövning enligt förnybartdirektivet",
+      "date": "2026-02-05",
+      "url": "https://data.riksdagen.se/dokument/HD03118.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "HD01NU18",
@@ -40,6 +56,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01NU18.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-406",
+      "designation": "SFS 2026:406",
+      "title": "Lag (2026:406) om ändring i plan- och bygglagen (2010:900)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026406.html",
+      "relevance": "partial",
+      "note": "Lagen breddar eller skalar inte upp det gröna avdraget och riktar sig inte specifikt till solpaneler på flerfamiljshus."
     }
   ]
 }

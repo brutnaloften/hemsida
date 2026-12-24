@@ -17,18 +17,24 @@
   "committee": "SkU",
   "keywords": ["skatt på låga löner", "jobbskatteavdrag", "1 000 kronor", "inkomstskatt"],
   "verdict": {
-    "value": "expired",
-    "reasoning": "Överenskommelsen har lägre skatt för låg- och medelinkomsttagare under mandatperioden men anger inget belopp på 1 000 kronor i månaden. Betänkandet gäller budgetens ramar och beskriver ingen skattesänkning med det beloppet för de lägsta lönerna. Dokumentet kan därför inte ligga till grund för ett omdöme.",
-    "date": "2026-11-25",
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade fram förslag om sänkt skatt på arbetsinkomster och pension i budgetarbetet hösten 2023, 2024 och 2025, och riksdagen beslutade om budgetramarna i november varje år. Ändringar i inkomstskattelagen trädde i kraft 1 januari 2024, 2025 och 2026. Lagarna sänker skatten på arbetsinkomster, vilket täcker en del av löftet om lägre skatt på de lägsta lönerna.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Överenskommelsen har lägre skatt för låg- och medelinkomsttagare under mandatperioden men anger inget belopp på 1 000 kronor i månaden. Betänkandet gäller budgetens ramar och beskriver ingen skattesänkning med det beloppet för de lägsta lönerna. Dokumentet kan därför inte ligga till grund för ett omdöme.",
         "date": "2022-08-08"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Överenskommelsen har lägre skatt för låg- och medelinkomsttagare under mandatperioden men anger inget belopp på 1 000 kronor i månaden. Betänkandet gäller budgetens ramar och beskriver ingen skattesänkning med det beloppet för de lägsta lönerna. Dokumentet kan därför inte ligga till grund för ett omdöme.",
+        "date": "2026-11-25"
       }
-    ],
-    "assessedBy": "ai"
+    ]
   },
   "evidence": [
     {
@@ -43,6 +49,46 @@
       "note": "Avtalet har lägre skatt för låg- och medelinkomsttagare under mandatperioden, men anger inget belopp på 1 000 kronor i månaden."
     },
     {
+      "kind": "prop",
+      "dok_id": "HB0313",
+      "designation": "Prop. 2023/24:13",
+      "title": "Vissa förslag om sänkt skatt på arbetsinkomster och pension",
+      "date": "2023-09-28",
+      "url": "https://data.riksdagen.se/dokument/HB0313.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01FiU1",
+      "designation": "Bet. 2023/24:FiU1",
+      "title": "Statens budget 2024 - Rambeslutet",
+      "date": "2023-11-24",
+      "url": "https://data.riksdagen.se/dokument/HB01FiU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-757",
+      "designation": "SFS 2023:757",
+      "title": "Lag (2023:757) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023757.html",
+      "relevance": "partial",
+      "note": "Texten visar inte att skattesänkningen särskilt riktas mot de lägsta lönerna eller att den uppgår till minst 1 000 kronor i månaden (12 000 kronor per år), och den är bara ett steg på vägen."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC031",
+      "designation": "Prop. 2024/25:1",
+      "title": "Budgetpropositionen för 2025",
+      "date": "2024-09-19",
+      "url": "https://data.riksdagen.se/dokument/HC031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HC01FiU1",
       "designation": "Bet. 2024/25:FiU1",
@@ -51,6 +97,46 @@
       "url": "https://data.riksdagen.se/dokument/HC01FiU1.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-1131",
+      "designation": "SFS 2024:1131",
+      "title": "Lag (2024:1131) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20241131.html",
+      "relevance": "partial",
+      "note": "Texten visar inte att skattesänkningen för de lägsta lönerna når minst 1 000 kronor i månaden, och den sägs inte vara permanent i den nivån. Löftet gäller på sikt, så detta är bara ett steg."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0332",
+      "designation": "Prop. 2025/26:32",
+      "title": "Sänkt skatt på arbetsinkomster, pension och sjuk- och aktivitetsersättning",
+      "date": "2025-10-16",
+      "url": "https://data.riksdagen.se/dokument/HD0332.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01FiU1",
+      "designation": "Bet. 2025/26:FiU1",
+      "title": "Statens budget 2026 - Rambeslutet",
+      "date": "2025-11-21",
+      "url": "https://data.riksdagen.se/dokument/HD01FiU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1376",
+      "designation": "SFS 2025:1376",
+      "title": "Lag (2025:1376) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251376.html",
+      "relevance": "partial",
+      "note": "Ingen permanent skattesänkning på minst 1 000 kronor i månaden för de lägsta lönerna; ändringarna riktas till låga och medelhöga inkomster med i genomsnitt ca 3 800 kronor per år."
     }
   ]
 }
