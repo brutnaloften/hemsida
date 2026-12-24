@@ -321,6 +321,46 @@ export function sfsJudgements(
 }
 
 /**
+ * Propositions reached from the law side (hemsida-nha5): an `outside` SFS judgement (`judge-sfs
+ * --outside-laws`, a budget-bill law or a law of a proposition no promise links) that, after the
+ * overrides, says the law delivers (`full`, `partial` or `weaker`, confidence above low) links the
+ * law's own propositions to the promise as if the link judge had said so (`match` for a full law,
+ * `partial` otherwise; stage `preparatory`), so the ordinary rules then add the law and its deciding
+ * betänkande. A proposition that already has a proposed pair for the promise is left alone; a
+ * `no_match` pair (common for a budget bill, whose store text has no law text) is replaced.
+ */
+export function withOutsideLawPairs(
+  pairsBy: ReadonlyMap<string, readonly JudgedPair[]>,
+  outside: readonly { id: string; promise_id: string; sfs: string; prop_ids?: string[] }[],
+  judgements: ReadonlyMap<string, SfsJudgement>,
+): Map<string, JudgedPair[]> {
+  const out = new Map([...pairsBy].map(([k, v]) => [k, [...v]]));
+  for (const r of outside) {
+    const j = judgements.get(r.id);
+    if (!j || j.label === 'none' || j.confidence === 'low') continue;
+    for (const propId of r.prop_ids ?? []) {
+      const list = out.get(r.promise_id) ?? [];
+      if (list.some((p) => p.document_id === propId && p.proposed && p.label !== 'no_match')) {
+        continue;
+      }
+      out.set(r.promise_id, [
+        ...list.filter((p) => p.document_id !== propId),
+        {
+          promise_id: r.promise_id,
+          document_id: propId,
+          label: j.label === 'full' ? 'match' : 'partial',
+          stage: 'preparatory',
+          confidence: j.confidence,
+          proposed: true,
+          reason: `Reached from the law side: SFS ${r.sfs} judged ${j.label} on its own text.`,
+        },
+      ]);
+    }
+  }
+  return out;
+}
+
+/**
  * Merge the results of several SFS judge runs (earlier first): a judgement for the same
  * `<promise>::<sfs-key>` id in a later run replaces the earlier one, the rest are kept. One
  * documented command can then reproduce judgements spread over a main run and later re-judgements.
@@ -520,6 +560,22 @@ export function isDowngrade(prev: string, next: string): boolean {
 export function verdictProgressRank(value: string): number {
   return PROGRESS_RANK[value] ?? 0;
 }
+
+/**
+ * The verdict an `expired` promise had before the term-end sweep (the last history entry; an
+ * empty history means `unassessed`), for `apply-links --reopen-expired` (hemsida-nha5): a law
+ * found only after the sweep (a budget-bill law the link step never reached) is judged against
+ * the verdict the sweep replaced. Any other verdict is returned as it is.
+ */
+export function preExpiryVerdict(verdict: PromiseRecord['verdict']): PromiseRecord['verdict'] {
+  if (verdict.value !== 'expired') return verdict;
+  const last = verdict.history.at(-1);
+  if (!last) return { value: 'unassessed', reasoning: '', date: verdict.date, history: [] };
+  return { ...last, history: verdict.history.slice(0, -1) } as PromiseRecord['verdict'];
+}
+
+/** Verdicts `--reopen-expired` may replace `expired` with: only a delivered law reopens one. */
+export const REOPENS_EXPIRED: ReadonlySet<string> = new Set(['fulfilled', 'partially_fulfilled']);
 
 /** Whether `id` is selected by the `--ids` / `--exclude` options (empty `only` selects all). */
 export function selectedId(

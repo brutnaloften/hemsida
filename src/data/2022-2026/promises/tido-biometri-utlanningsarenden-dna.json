@@ -32,7 +32,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i augusti 2023 en utredning tilläggsdirektiv om bland annat biometri. I juni 2026 beslutade riksdagen att fingeravtryck och fotografier får användas mer i utlänningsärenden och i ärenden om medborgarskap, och att fingeravtryck i medborgarskapsärenden får tas från sex års ålder. Lagarna trädde i kraft den 13 juli 2026. Löftet nämner även dna. Utredningen bedömde att det inte var proportionerligt att använda dna i större utsträckning. Besluten om fingeravtryck och fotografier gäller därför en del av löftet.",
+    "reasoning": "Riksdagen beslutade i januari 2025 om biometri i brottsbekämpningen, och ändringar i utlänningsdatalagen och polisens personuppgiftslag trädde i kraft 1 juli 2025. Efter riksdagens beslut i juni 2026 om stärkt återvändandeverksamhet trädde fyra lagändringar om medborgarskap, utlänningar, utlänningsdata och polisens personuppgifter i kraft 13 juli 2026. Lagarna täcker en del av löftet.",
     "date": "2026-12-23",
     "history": [
       {
@@ -56,12 +56,72 @@
   },
   "evidence": [
     {
+      "kind": "prop",
+      "dok_id": "HC0337",
+      "designation": "Prop. 2024/25:37",
+      "title": "Biometri i brottsbekämpningen",
+      "date": "2024-10-15",
+      "url": "https://data.riksdagen.se/dokument/HC0337.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "sou",
       "dok_id": "HCB380",
       "designation": "SOU 2024:80",
       "title": "Vissa åtgärder för stärkt återvändandeverksamhet och utlänningskontroll",
       "date": "2024-11-26",
       "url": "https://data.riksdagen.se/dokument/HCB380.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU18",
+      "designation": "Bet. 2024/25:JuU18",
+      "title": "Biometri i brottsbekämpningen",
+      "date": "2025-01-31",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU18.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03176",
+      "designation": "Prop. 2024/25:176",
+      "title": "Anpassning av svensk rätt till den reviderade VIS-förordningen",
+      "date": "2025-05-27",
+      "url": "https://data.riksdagen.se/dokument/HC03176.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-132",
+      "designation": "SFS 2025:132",
+      "title": "Lag (2025:132) om ändring i utlänningsdatalagen (2016:27)",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025132.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte tilläggsdirektivet till Ju 2022:12. Den ökar inte insamlingen av biometriska uppgifter, inklusive DNA, om tredjelandsmedborgare. Den sänker inte åldersgränsen. Den ger inte heller kontroll av fingeravtryck och bild mot identitetshandlingar eller en central databas vid myndighetskontakt."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-135",
+      "designation": "SFS 2025:135",
+      "title": "Lag (2025:135) om ändring i lagen (2018:1693) om polisens behandling av personuppgifter inom brottsdatalagens område",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025135.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte insamling av DNA och andra biometriska uppgifter från alla tredjelandsmedborgare som ansöker om uppehållstillstånd, inte sänkt åldersgräns för inhämtning och inte generell kontroll av fingeravtryck och bild mot identitetshandlingar eller en central databas vid myndighetskontakt. Tilläggsdirektivet till utredningen är inte heller en lagändring."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU5",
+      "designation": "Bet. 2025/26:SfU5",
+      "title": "Anpassning av svensk rätt till den reviderade VIS-förordningen",
+      "date": "2025-10-07",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU5.html",
       "relevance": "partial",
       "note": null
     },

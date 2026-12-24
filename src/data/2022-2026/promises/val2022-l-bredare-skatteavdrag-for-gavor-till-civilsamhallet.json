@@ -25,7 +25,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Utredningar föreslog 2024–2026 bland annat en skattereduktion för juridiska personers gåvor, momsundantag för livsmedelsdonationer och avdrag för företags sponsring. Enligt riksdagens beslut i mars 2026 utvidgades gåvoskattereduktionen den 1 januari 2026 till att gälla juridiska personers gåvor. Det täcker en del av löftet.",
+    "reasoning": "Flera statliga utredningar om skatteincitament för gåvor, sponsring och donation av livsmedel lades fram mellan december 2024 och januari 2026. Regeringen presenterade budgetpropositionen för 2026 i september 2025, och riksdagen beslutade i mars 2026 om en proposition om inkomstskatt. En ändring i inkomstskattelagen trädde i kraft 1 januari 2026. Lagen verkar täcka löftet, men det är obekräftat.",
     "date": "2026-11-24",
     "history": [
       {
@@ -62,6 +62,26 @@
       "date": "2025-03-25",
       "url": "https://data.riksdagen.se/dokument/HDB330.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD031",
+      "designation": "Prop. 2025/26:1",
+      "title": "Budgetpropositionen för 2026",
+      "date": "2025-09-22",
+      "url": "https://data.riksdagen.se/dokument/HD031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1361",
+      "designation": "SFS 2025:1361",
+      "title": "Lag (2025:1361) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251361.html",
+      "relevance": "full",
       "note": null
     },
     {

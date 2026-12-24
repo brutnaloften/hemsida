@@ -272,3 +272,96 @@ describe('judge-sfs.ts CLI --summary-out / --ci-api-billing gate', () => {
     expect(summary.sent).toBe(0);
   });
 });
+
+// hemsida-nha5: --outside-laws plans pairs from the law side, for a budget-bill law no promise links.
+describe('judge-sfs.ts CLI --outside-laws', () => {
+  function addBudgetLaw(
+    outDir: string,
+    text: string,
+    title = 'Lag (2023:200) om ändring i socialtjänstlagen',
+  ) {
+    const storePath = join(outDir, 'riksdag-store', '2022-2026.json');
+    const store = JSON.parse(readFileSync(storePath, 'utf8'));
+    store.documents.HX031 = {
+      seq: 2,
+      dok_id: 'HX031',
+      doktyp: 'prop',
+      // not the setup's 2022/23:1, or both documents would be one bill
+      rm: '2023/24',
+      beteckning: '1',
+      titel: 'Budgetpropositionen för 2024',
+      datum: '2022-11-08',
+      organ: '',
+      url: 'https://data.riksdagen.se/dokument/HX031.html',
+      text: 'Rättelseblad',
+    };
+    writeFileSync(storePath, JSON.stringify(store));
+    const sfsPath = join(outDir, 'sfs-store', '2022-2026.json');
+    const sfs = JSON.parse(readFileSync(sfsPath, 'utf8'));
+    sfs.laws['sfs-2023-200'] = {
+      sfs: '2023:200',
+      title,
+      base_sfs: '2001:453',
+      omfattning: 'ändr. 4 kap. 4 §',
+      ikraft: '2023-07-01',
+      props: ['HX031'],
+      bets: [],
+      rskr: [],
+      url: 'https://example.com/sfs-2023-200',
+    };
+    sfs.byProp.HX031 = ['sfs-2023-200'];
+    writeFileSync(sfsPath, JSON.stringify(sfs));
+    mkdirSync(join(outDir, 'sfs-text'), { recursive: true });
+    writeFileSync(join(outDir, 'sfs-text', 'sfs-2023-200.txt'), text);
+  }
+
+  it('judges a keyword-matched budget-bill law and marks the result outside', () => {
+    const { outDir } = setup();
+    addBudgetLaw(outDir, 'Ett aktivitetskrav ska gälla för den som får försörjningsstöd.');
+    const result = run([
+      '--out-dir',
+      outDir,
+      '--only',
+      PROMISE_ID,
+      '--outside-laws',
+      'budget',
+      '--judge',
+      'fake',
+      '--name',
+      'outside',
+    ]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toMatch(/--outside-laws budget: 1 laws with text, 1 promises, 1 keyword/);
+    const out = JSON.parse(
+      readFileSync(join(outDir, 'sfs-judge-runs', 'outside', 'results.json'), 'utf8'),
+    );
+    expect(out.results).toHaveLength(1);
+    expect(out.results[0]).toMatchObject({
+      id: `${PROMISE_ID}::sfs-2023-200`,
+      outside: true,
+      prop_ids: ['HX031'],
+    });
+  });
+
+  it('proposes nothing when no rare keyword is in the law text', () => {
+    const { outDir } = setup();
+    addBudgetLaw(
+      outDir,
+      'Skattesatsen för energi höjs.',
+      'Lag (2023:200) om ändring i lagen om skatt på energi',
+    );
+    const result = run([
+      '--out-dir',
+      outDir,
+      '--only',
+      PROMISE_ID,
+      '--outside-laws',
+      'budget',
+      '--judge',
+      'fake',
+      '--dry-run',
+    ]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toMatch(/0 keyword candidates/);
+  });
+});

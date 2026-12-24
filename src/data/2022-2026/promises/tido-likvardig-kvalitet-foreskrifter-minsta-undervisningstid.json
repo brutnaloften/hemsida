@@ -28,7 +28,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i juli 2024 fram ett förslag om stärkta skolbibliotek, och riksdagen beslutade i november 2024 om ändringar i skollagen och bibliotekslagen om skolbibliotek. Två lagändringar i skollagen trädde i kraft 1 juli 2025. De täcker en del av löftet, nämligen tillgång till skolbibliotek.",
+    "reasoning": "Regeringen lade i oktober 2023 fram ett förslag om stärkt tillgång till läromedel, och riksdagen beslutade om det i december 2023. Ändringen i skollagen trädde i kraft i juli 2024. Därefter följde ett förslag om stärkta skolbibliotek, som riksdagen beslutade om i november 2024, och två ändringar i skollagen trädde i kraft i juli 2025. Dessa täcker en del av löftet.",
     "date": "2026-11-11",
     "history": [
       {
@@ -45,6 +45,36 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HB0321",
+      "designation": "Prop. 2023/24:21",
+      "title": "Stärkt tillgång till läromedel",
+      "date": "2023-10-03",
+      "url": "https://data.riksdagen.se/dokument/HB0321.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01UbU6",
+      "designation": "Bet. 2023/24:UbU6",
+      "title": "Stärkt tillgång till läromedel",
+      "date": "2023-12-11",
+      "url": "https://data.riksdagen.se/dokument/HB01UbU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-951",
+      "designation": "SFS 2023:951",
+      "title": "Lag (2023:951) om ändring i skollagen (2010:800)",
+      "date": "2024-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023951.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte föreskrifter om minsta garanterad undervisningstid eller om tillgång till skolbibliotek, laborationsutrustning, skolgårdar och elevhälsa, och den innehåller inget myndighetsuppdrag om föreskrifter för likvärdig kvalitet."
+    },
     {
       "kind": "prop",
       "dok_id": "HB03164",

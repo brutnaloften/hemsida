@@ -26,15 +26,21 @@
     "felaktiga utbetalningar"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2022 fram ett förslag om Utbetalningsmyndigheten och ett transaktionskonto. Riksdagen biföll det i juni 2023 och lagen om transaktionskonto trädde i kraft 1 januari 2024. Lagen omfattar utbetalningar från vissa statliga myndigheter, en del av löftet om alla utbetalningar från statlig och kommunal nivå. En utredning i februari 2025 föreslår att kommuner och regioner ansluts, vilket hör till löftets övriga del.",
-    "date": "2026-11-11",
+    "reasoning": "Regeringen lade i december 2022 fram ett förslag om Utbetalningsmyndigheten, och riksdagen beslutade i juni 2023 i frågan. En lag om transaktionskonto vid myndigheten trädde i kraft 1 januari 2024. Efter ett kommunalt utredningsförslag 2025 och riksdagsbeslut i maj 2026 trädde två ändringslagar om granskning av utbetalningar och uppgiftsskyldighet i kraft 1 juli 2026. De täcker en del av löftet.",
+    "date": "2026-12-23",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i december 2022 fram ett förslag om Utbetalningsmyndigheten och ett transaktionskonto. Riksdagen biföll det i juni 2023 och lagen om transaktionskonto trädde i kraft 1 januari 2024. Lagen omfattar utbetalningar från vissa statliga myndigheter, en del av löftet om alla utbetalningar från statlig och kommunal nivå. En utredning i februari 2025 föreslår att kommuner och regioner ansluts, vilket hör till löftets övriga del.",
+        "date": "2026-11-11"
       }
     ]
   },
@@ -78,6 +84,46 @@
       "url": "https://data.riksdagen.se/dokument/HDB320.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03161",
+      "designation": "Prop. 2025/26:161",
+      "title": "Förbättrade förutsättningar för kommuner att motverka felaktiga utbetalningar från välfärdssystemen",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03161.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01FiU43",
+      "designation": "Bet. 2025/26:FiU43",
+      "title": "Förbättrade förutsättningar för kommuner att motverka felaktiga utbetalningar från välfärdssystemen",
+      "date": "2026-05-07",
+      "url": "https://data.riksdagen.se/dokument/HD01FiU43.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-754",
+      "designation": "SFS 2026:754",
+      "title": "Lag (2026:754) om ändring i lagen (2023:455) om Utbetalningsmyndighetens granskning av utbetalningar",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026754.html",
+      "relevance": "partial",
+      "note": "Ingen ny myndighet inrättas, myndigheten ansvarar inte för alla utbetalningar från kommunal och statlig nivå och inget transaktionskonto för välfärdsutbetalningar införs."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-755",
+      "designation": "SFS 2026:755",
+      "title": "Lag (2026:755) om ändring i lagen (2023:456) om skyldighet att lämna uppgifter till Utbetalningsmyndigheten",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026755.html",
+      "relevance": "partial",
+      "note": "Ingen ny myndighet inrättas, myndigheten ansvarar inte för alla utbetalningar från kommunal och statlig nivå och inget transaktionskonto för välfärdsutbetalningar införs."
     }
   ]
 }
