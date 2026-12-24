@@ -17,9 +17,9 @@
   "committee": "JuU",
   "keywords": ["villkorlig frigivning", "fängelsestraff", "kriminalvård", "brottsbalken"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Riksdagen bad 2019 och 2021 regeringen att ta bort huvudregeln om villkorlig frigivning efter två tredjedelar. Den 1 maj 2021 trädde en lag i kraft som kopplar villkorlig frigivning tydligare till deltagande i återfallsförebyggande åtgärder. Lagen täcker bara en del av löftet, och ändringen är snävare än ett avskaffande av den automatiska frigivningen.",
     "date": "2026-12-24",
     "history": [
       {
@@ -41,6 +41,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H80318",
+      "designation": "Prop. 2020/21:18",
+      "title": "En tydligare koppling mellan villkorlig frigivning och deltagande i återfallsförebyggande åtgärder",
+      "date": "2020-09-29",
+      "url": "https://data.riksdagen.se/dokument/H80318.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H801JuU8",
       "designation": "Bet. 2020/21:JuU8",
@@ -49,6 +59,16 @@
       "url": "https://data.riksdagen.se/dokument/H801JuU8.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-74",
+      "designation": "SFS 2021:74",
+      "title": "Lag (2021:74) om ändring i brottsbalken",
+      "date": "2021-05-01",
+      "url": "https://svenskforfattningssamling.se/doc/202174.html",
+      "relevance": "partial",
+      "note": "Lagen avskaffar inte den automatiska frigivningen efter två tredjedelar av straffet; frigivningen finns kvar som huvudregel och kan bara skjutas upp vid bristande deltagande eller misskötsamhet."
     },
     {
       "kind": "bet",

@@ -17,9 +17,9 @@
   "committee": "SfU",
   "keywords": ["grundskydd", "bostadstillägg för pensionärer", "äldreförsörjningsstöd"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Riksdagen beslutade i oktober 2019 om höjd garantipension och ett högre tak för bostadstillägget från 2020, och en ändring i socialförsäkringsbalken trädde i kraft 1 december 2019. Efter fler budgetbeslut trädde en lag om höjt bostadstillägg till pensionärer i kraft 1 juli 2022. Dessa steg täcker en del av löftet om ett starkare grundskydd.",
     "date": "2026-12-24",
     "history": [
       {
@@ -39,12 +39,32 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H603134",
+      "designation": "Prop. 2018/19:134",
+      "title": "Förbättrat grundskydd för pensionärer",
+      "date": "2019-05-28",
+      "url": "https://data.riksdagen.se/dokument/H603134.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H701SfU7",
       "designation": "Bet. 2019/20:SfU7",
       "title": "Förbättrat grundskydd för pensionärer",
       "date": "2019-10-11",
       "url": "https://data.riksdagen.se/dokument/H701SfU7.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-651",
+      "designation": "SFS 2019:651",
+      "title": "Lag (2019:651) om ändring i socialförsäkringsbalken",
+      "date": "2019-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019651.html",
       "relevance": "full",
       "note": null
     },
@@ -67,6 +87,56 @@
       "url": "https://data.riksdagen.se/dokument/H801SfU2.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H9031",
+      "designation": "Prop. 2021/22:1",
+      "title": "Budgetpropositionen för 2022",
+      "date": "2021-09-20",
+      "url": "https://data.riksdagen.se/dokument/H9031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1244",
+      "designation": "SFS 2021:1244",
+      "title": "Lag (2021:1244) om ändring i socialförsäkringsbalken",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211244.html",
+      "relevance": "partial",
+      "note": "Lagen ändrar inte garantipensionen eller äldreförsörjningsstödet och visar inte att hela grundskyddet stärks. Texten innehåller bara bostadstilläggets delar."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903180",
+      "designation": "Prop. 2021/22:180",
+      "title": "Höjt bostadstillägg till pensionärer och höjt minimibelopp vid fastställande av avgifter enligt socialtjänstlagen",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903180.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU26",
+      "designation": "Bet. 2021/22:SfU26",
+      "title": "Höjt bostadstillägg till pensionärer och höjt minimibelopp vid fastställande av avgifter enligt socialtjänstlagen",
+      "date": "2022-06-08",
+      "url": "https://data.riksdagen.se/dokument/H901SfU26.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-934",
+      "designation": "SFS 2022:934",
+      "title": "Lag (2022:934) om ändring i socialförsäkringsbalken",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022934.html",
+      "relevance": "partial",
+      "note": "Höjningen är inte särskilt riktad till de allra fattigaste pensionärerna, och andra delar av grundskyddet, som garantipensionen, ändras inte."
     }
   ]
 }

@@ -17,9 +17,9 @@
   "committee": "SkU",
   "keywords": ["bonus malus", "klimatbonus", "fordonsskatt", "miljöbilar"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Riksdagen beslutade i mars 2021 att höja malusen, alltså koldioxidavgiften, på bensin- och dieselbilar med höga utsläpp de första tre åren. Lagen trädde i kraft 1 april 2021. I april 2022 beslutade riksdagen att sänka koldioxidgränserna för malus, och den ändringen trädde i kraft 1 juni 2022. Lagarna stärker systemet och dess självfinansiering, men de täcker bara en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
@@ -39,12 +39,42 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H80368",
+      "designation": "Prop. 2020/21:68",
+      "title": "Förstärkt och förenklad miljöstyrning i bonus-malus-systemet",
+      "date": "2020-12-17",
+      "url": "https://data.riksdagen.se/dokument/H80368.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H801SkU16",
       "designation": "Bet. 2020/21:SkU16",
       "title": "Förstärkt och förenklad miljöstyrning i bonus–malus-systemet",
       "date": "2021-03-03",
       "url": "https://data.riksdagen.se/dokument/H801SkU16.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-164",
+      "designation": "SFS 2021:164",
+      "title": "Lag (2021:164) om ändring i vägtrafikskattelagen (2006:227)",
+      "date": "2021-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021164.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inte själva bonusen för miljövänliga bilar eller någon förenkling av systemet, och visar inte att avgiften finansierar bonusen."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90391",
+      "designation": "Prop. 2021/22:91",
+      "title": "Skärpt miljöstyrning i bonus-malus-systemet",
+      "date": "2022-02-01",
+      "url": "https://data.riksdagen.se/dokument/H90391.html",
       "relevance": "partial",
       "note": null
     },
@@ -57,6 +87,16 @@
       "url": "https://data.riksdagen.se/dokument/H901SkU20.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-349",
+      "designation": "SFS 2022:349",
+      "title": "Lag (2022:349) om ändring i vägtrafikskattelagen (2006:227)",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022349.html",
+      "relevance": "partial",
+      "note": "Lagen förstärker eller förenklar inte bonusen för miljövänliga bilar och innehåller ingen förenkling av systemet. Den ändrar bara malus-avgiften."
     }
   ]
 }

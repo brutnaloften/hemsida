@@ -23,9 +23,9 @@
     "nyanlända"
   ],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om etableringsjobb, ett subventionerat jobb för nyanlända och långtidsarbetslösa. Riksdagen biföll det i maj 2020. En ändring i lagen om statlig ålderspensionsavgift trädde i kraft 1 oktober 2020. Etableringsjobben bygger på ett statligt stöd och täcker en del av löftet om inträdesjobb.",
     "date": "2026-12-24",
     "history": [
       {
@@ -45,6 +45,16 @@
       "note": "Avtalet inför etableringsjobb med lägre lön enligt arbetsmarknadens parters modell och ett ingångsavdrag för unga utan gymnasieutbildning och nyanlända, inte inträdesjobb som sådana."
     },
     {
+      "kind": "prop",
+      "dok_id": "H703117",
+      "designation": "Prop. 2019/20:117",
+      "title": "Förutsättningar för etableringsjobb och vissa frågor om kontroll inom den arbetsmarknadspolitiska verksamheten",
+      "date": "2020-03-17",
+      "url": "https://data.riksdagen.se/dokument/H703117.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H701AU12",
       "designation": "Bet. 2019/20:AU12",
@@ -53,6 +63,16 @@
       "url": "https://data.riksdagen.se/dokument/H701AU12.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-478",
+      "designation": "SFS 2020:478",
+      "title": "Lag (2020:478) om ändring i lagen (1998:676) om statlig ålderspensionsavgift",
+      "date": "2020-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020478.html",
+      "relevance": "partial",
+      "note": "Lagen inför inte själva anställningsformen, den lägre ingångslönen eller något generellt avskaffande av arbetsgivaravgifter för unga och nyanlända. Den reglerar bara pensionsavgiften för den statliga ersättningen."
     }
   ]
 }

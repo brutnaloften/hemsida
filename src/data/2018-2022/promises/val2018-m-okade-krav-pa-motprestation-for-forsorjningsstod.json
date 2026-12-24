@@ -17,9 +17,9 @@
   "committee": "SoU",
   "keywords": ["försörjningsstöd", "motprestation", "aktivitetskrav", "socialtjänstlagen"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Regeringen lade i december 2020 fram ett förslag om språkplikt, och riksdagen beslutade i mars 2021 att godkänna det. Ändringen i socialtjänstlagen trädde i kraft den 1 april 2021. Den innebär att man för att få försörjningsstöd ska delta i svenska för invandrare, sfi. Det är ett konkret krav på motprestation och täcker en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
@@ -31,6 +31,16 @@
   },
   "evidence": [
     {
+      "kind": "prop",
+      "dok_id": "H80355",
+      "designation": "Prop. 2020/21:55",
+      "title": "Språkplikt - deltagande i vuxenutbildning i svenska för invandrare (sfi) för rätt till försörjningsstöd",
+      "date": "2020-12-08",
+      "url": "https://data.riksdagen.se/dokument/H80355.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H801SoU21",
       "designation": "Bet. 2020/21:SoU21",
@@ -39,6 +49,16 @@
       "url": "https://data.riksdagen.se/dokument/H801SoU21.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-159",
+      "designation": "SFS 2021:159",
+      "title": "Lag (2021:159) om ändring i socialtjänstlagen (2001:453)",
+      "date": "2021-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021159.html",
+      "relevance": "partial",
+      "note": "Någon generell skärpning av motprestationskraven för försörjningsstöd, till exempel krav på aktivitet eller deltagande i arbetsmarknadsåtgärder, ingår inte; bara språkkravet, som till stor del kodifierar gällande praxis."
     }
   ]
 }

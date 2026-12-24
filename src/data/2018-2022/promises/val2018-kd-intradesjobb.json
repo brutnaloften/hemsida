@@ -17,9 +17,9 @@
   "committee": "AU",
   "keywords": ["inträdesjobb", "ingångslön", "arbetsgivaravgifter", "nyanlända"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Regeringen lade i mars 2020 fram ett förslag om etableringsjobb, och riksdagen beslutade i maj 2020 om lagändringar för det. Ändringarna i lagarna om arbetsmarknadspolitiska program och om statlig ålderspensionsavgift trädde i kraft 1 oktober 2020. Etableringsjobb är en statligt subventionerad anställning för nyanlända och långtidsarbetslösa, och liknar inträdesjobb men täcker bara en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
@@ -31,6 +31,16 @@
   },
   "evidence": [
     {
+      "kind": "prop",
+      "dok_id": "H703117",
+      "designation": "Prop. 2019/20:117",
+      "title": "Förutsättningar för etableringsjobb och vissa frågor om kontroll inom den arbetsmarknadspolitiska verksamheten",
+      "date": "2020-03-17",
+      "url": "https://data.riksdagen.se/dokument/H703117.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H701AU12",
       "designation": "Bet. 2019/20:AU12",
@@ -39,6 +49,26 @@
       "url": "https://data.riksdagen.se/dokument/H701AU12.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-478",
+      "designation": "SFS 2020:478",
+      "title": "Lag (2020:478) om ändring i lagen (1998:676) om statlig ålderspensionsavgift",
+      "date": "2020-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020478.html",
+      "relevance": "partial",
+      "note": "Lagen ininför inte själva anställningsformen, den lägre ingångslönen eller målgruppsavgränsningen (nyanlända och unga utan gymnasieexamen). Den ändrar bara avgiftsregeln för ersättningen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-480",
+      "designation": "SFS 2020:480",
+      "title": "Lag (2020:480) om ändring i lagen (2000:625) om arbetsmarknadspolitiska program",
+      "date": "2020-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020480.html",
+      "relevance": "partial",
+      "note": "Lagen själv ininför inte anställningsformen, den lägre ingångslönen, slopade arbetsgivaravgifter eller en målgrupp av nyanlända och unga utan gymnasieexamen."
     }
   ]
 }

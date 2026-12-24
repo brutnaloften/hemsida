@@ -17,9 +17,9 @@
   "committee": "JuU",
   "keywords": ["moralpoliser", "hedersförtryck", "kriminalisering", "flickors frihet"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Regeringen lade i mars 2022 fram ett förslag om ett nytt brott, hedersförtryck, och riksdagen beslutade om det i april 2022. Lagen om ändring i brottsbalken trädde i kraft den 1 juni 2022. Brottet gäller kontroll av människors liv som sker med hedersmotiv, vilket täcker en del av löftet om moralpoliser.",
     "date": "2026-12-24",
     "history": [
       {
@@ -31,6 +31,16 @@
   },
   "evidence": [
     {
+      "kind": "prop",
+      "dok_id": "H903138",
+      "designation": "Prop. 2021/22:138",
+      "title": "Ett särskilt brott för hedersförtryck",
+      "date": "2022-03-01",
+      "url": "https://data.riksdagen.se/dokument/H903138.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901JuU17",
       "designation": "Bet. 2021/22:JuU17",
@@ -39,6 +49,16 @@
       "url": "https://data.riksdagen.se/dokument/H901JuU17.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-310",
+      "designation": "SFS 2022:310",
+      "title": "Lag (2022:310) om ändring i brottsbalken",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022310.html",
+      "relevance": "partial",
+      "note": "Ett specifikt brott för så kallade moralpoliser som begränsar flickors och kvinnors vardag finns inte; brottet kräver hedersmotiv och upprepade brottsliga gärningar."
     }
   ]
 }

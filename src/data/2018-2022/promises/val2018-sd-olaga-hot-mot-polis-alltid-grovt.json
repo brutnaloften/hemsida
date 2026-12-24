@@ -17,9 +17,9 @@
   "committee": "JuU",
   "keywords": ["hot mot tjänsteman", "olaga hot", "polis", "straffskärpning"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Riksdagen beslutade i november 2019 om ett stärkt straffrättsligt skydd för blåljusverksamhet. Lagändringen trädde i kraft 1 januari 2020. Den skärper straffskalan för grovt våld mot tjänsteman och inför brottet sabotage mot blåljusverksamhet, vilket täcker en del av löftet. En utredning i februari 2022 motverkar löftet genom att föreslå att straffet för våld eller hot mot tjänsteman lämnas oförändrat.",
     "date": "2026-12-24",
     "history": [
       {
@@ -41,6 +41,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H603155",
+      "designation": "Prop. 2018/19:155",
+      "title": "Ett stärkt straffrättsligt skydd för blåljusverksamhet och myndighetsutövning",
+      "date": "2019-07-09",
+      "url": "https://data.riksdagen.se/dokument/H603155.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H701JuU8",
       "designation": "Bet. 2019/20:JuU8",
@@ -49,6 +59,16 @@
       "url": "https://data.riksdagen.se/dokument/H701JuU8.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1162",
+      "designation": "SFS 2019:1162",
+      "title": "Lag (2019:1162) om ändring i brottsbalken",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191162.html",
+      "relevance": "partial",
+      "note": "Olaga hot mot polis bedöms inte alltid som grovt brott, och straffet för hot mot tjänsteman i allmänhet (inte bara grovt brott) skärps inte."
     },
     {
       "kind": "sou",

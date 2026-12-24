@@ -17,9 +17,9 @@
   "committee": "JuU",
   "keywords": ["straffskärpning", "våldsbrott", "sexualbrott", "brottsbalken"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Riksdagen beslutade i juni 2022 om skärpta straff för våldtäkt och andra sexuella kränkningar. Ändringar i brottsbalken har trätt i kraft sedan 2020, bland annat om våld i nära relationer och ett nytt brott för hedersförtryck, som började gälla i juni 2022. Lagarna gäller sexualbrott och vissa våldsbrott, alltså en del av löftet.",
     "date": "2026-12-24",
     "history": [
       {
@@ -51,12 +51,142 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H603155",
+      "designation": "Prop. 2018/19:155",
+      "title": "Ett stärkt straffrättsligt skydd för blåljusverksamhet och myndighetsutövning",
+      "date": "2019-07-09",
+      "url": "https://data.riksdagen.se/dokument/H603155.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H603157",
+      "designation": "Prop. 2018/19:157",
+      "title": "Straffrättsliga åtgärder mot utnyttjande av barn genom köp av sexuell handling",
+      "date": "2019-07-16",
+      "url": "https://data.riksdagen.se/dokument/H603157.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU7",
+      "designation": "Bet. 2019/20:JuU7",
+      "title": "Straffrättsliga åtgärder mot utnyttjande av barn genom köp av sexuell handling",
+      "date": "2019-11-08",
+      "url": "https://data.riksdagen.se/dokument/H701JuU7.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU8",
+      "designation": "Bet. 2019/20:JuU8",
+      "title": "Ett stärkt straffrättsligt skydd för blåljusverksamhet och myndighetsutövning",
+      "date": "2019-11-11",
+      "url": "https://data.riksdagen.se/dokument/H701JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-1162",
+      "designation": "SFS 2019:1162",
+      "title": "Lag (2019:1162) om ändring i brottsbalken",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20191162.html",
+      "relevance": "partial",
+      "note": "Lagen höjer inte straffen för vålds- och sexualbrott i allmänhet. Den innehåller inga skärpningar för sexualbrott och ingen generell höjning för våldsbrott."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-806",
+      "designation": "SFS 2019:806",
+      "title": "Lag (2019:806) om ändring i brottsbalken",
+      "date": "2020-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019806.html",
+      "relevance": "partial",
+      "note": "Höjda straff för övriga vålds- och sexualbrott, eftersom lagen bara gäller ett enskilt brott och inga våldsbrott."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H70369",
+      "designation": "Prop. 2019/20:69",
+      "title": "Barnpornografibrottet och preskription av brott mot barn",
+      "date": "2020-01-28",
+      "url": "https://data.riksdagen.se/dokument/H70369.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H703131",
+      "designation": "Prop. 2019/20:131",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-03-24",
+      "url": "https://data.riksdagen.se/dokument/H703131.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU22",
+      "designation": "Bet. 2019/20:JuU22",
+      "title": "Barnpornografibrottet och preskription av brott mot barn",
+      "date": "2020-04-01",
+      "url": "https://data.riksdagen.se/dokument/H701JuU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H701JuU29",
       "designation": "Bet. 2019/20:JuU29",
       "title": "Våldsbrott och brottsoffer",
       "date": "2020-04-24",
       "url": "https://data.riksdagen.se/dokument/H701JuU29.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-173",
+      "designation": "SFS 2020:173",
+      "title": "Lag (2020:173) om ändring i brottsbalken",
+      "date": "2020-05-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020173.html",
+      "relevance": "partial",
+      "note": "Inga generella straffhöjningar för vålds- och sexualbrott i övrigt, till exempel misshandel, våldtäkt mot vuxna eller andra sexualbrott."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU23",
+      "designation": "Bet. 2019/20:JuU23",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H701JuU23.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-349",
+      "designation": "SFS 2020:349",
+      "title": "Lag (2020:349) om ändring i brottsbalken",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020349.html",
+      "relevance": "partial",
+      "note": "Någon generell straffhöjning för vålds- och sexualbrott ingår inte, och straffskalorna för dessa brott ändras inte."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803170",
+      "designation": "Prop. 2020/21:170",
+      "title": "Barn som bevittnar brott",
+      "date": "2021-04-06",
+      "url": "https://data.riksdagen.se/dokument/H803170.html",
       "relevance": "partial",
       "note": null
     },
@@ -81,12 +211,112 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-397",
+      "designation": "SFS 2021:397",
+      "title": "Lag (2021:397) om ändring i brottsbalken",
+      "date": "2021-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2021397.html",
+      "relevance": "partial",
+      "note": "Lagen höjer inte straffskalorna för själva vålds- och sexualbrotten generellt. Den kriminaliserar bara en ny gärning, att barn bevittnar sådana brott."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H803217",
+      "designation": "Prop. 2020/21:217",
+      "title": "Skärpta straff för våld och andra kränkningar i nära relationer",
+      "date": "2021-07-27",
+      "url": "https://data.riksdagen.se/dokument/H803217.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H90317",
+      "designation": "Prop. 2021/22:17",
+      "title": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "date": "2021-09-23",
+      "url": "https://data.riksdagen.se/dokument/H90317.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU8",
+      "designation": "Bet. 2021/22:JuU8",
+      "title": "Skärpta straff för våld och andra kränkningar i nära relationer",
+      "date": "2021-11-11",
+      "url": "https://data.riksdagen.se/dokument/H901JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU5",
+      "designation": "Bet. 2021/22:JuU5",
+      "title": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "date": "2021-11-12",
+      "url": "https://data.riksdagen.se/dokument/H901JuU5.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1108",
+      "designation": "SFS 2021:1108",
+      "title": "Lag (2021:1108) om ändring i brottsbalken",
+      "date": "2022-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20211108.html",
+      "relevance": "partial",
+      "note": "Straffhöjningar för vålds- och sexualbrott i stort, till exempel misshandel, våldtäkt och andra sexualbrott, ingår inte. Bara fridskränkningsbrotten omfattas."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1103",
+      "designation": "SFS 2021:1103",
+      "title": "Lag (2021:1103) om ändring i brottsbalken",
+      "date": "2022-01-02",
+      "url": "https://svenskforfattningssamling.se/doc/20211103.html",
+      "relevance": "partial",
+      "note": "Lagen höjer inte straffskalorna för vålds- och sexualbrott generellt. Den gäller bara unga vuxna lagöverträdare och rör inte brottstyperna som sådana."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903138",
+      "designation": "Prop. 2021/22:138",
+      "title": "Ett särskilt brott för hedersförtryck",
+      "date": "2022-03-01",
+      "url": "https://data.riksdagen.se/dokument/H903138.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903186",
+      "designation": "Prop. 2021/22:186",
+      "title": "En stärkt rättsprocess och en ökad lagföring",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903186.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901JuU23",
       "designation": "Bet. 2021/22:JuU23",
       "title": "Straffrättsliga frågor",
       "date": "2022-04-12",
       "url": "https://data.riksdagen.se/dokument/H901JuU23.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903231",
+      "designation": "Prop. 2021/22:231",
+      "title": "Skärpt syn på våldtäkt och andra sexuella kränkningar",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H903231.html",
       "relevance": "partial",
       "note": null
     },
@@ -101,6 +331,26 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-310",
+      "designation": "SFS 2022:310",
+      "title": "Lag (2022:310) om ändring i brottsbalken",
+      "date": "2022-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022310.html",
+      "relevance": "partial",
+      "note": "Lagen höjer inte straffen generellt för vålds- och sexualbrott. Straffskalorna för de befintliga brotten ändras inte, och lagen gäller bara hedersrelaterade upprepade gärningar."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU35",
+      "designation": "Bet. 2021/22:JuU35",
+      "title": "En stärkt rättsprocess och en ökad lagföring",
+      "date": "2022-06-02",
+      "url": "https://data.riksdagen.se/dokument/H901JuU35.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901JuU41",
       "designation": "Bet. 2021/22:JuU41",
@@ -109,6 +359,36 @@
       "url": "https://data.riksdagen.se/dokument/H901JuU41.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901JuU46",
+      "designation": "Bet. 2021/22:JuU46",
+      "title": "Stärkt sekretess i domstol för kontaktuppgifter till enskilda",
+      "date": "2022-06-16",
+      "url": "https://data.riksdagen.se/dokument/H901JuU46.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-792",
+      "designation": "SFS 2022:792",
+      "title": "Lag (2022:792) om ändring i brottsbalken",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022792.html",
+      "relevance": "partial",
+      "note": "Lagen höjer inte straffen för vålds- och sexualbrott i allmänhet, som misshandel, våldtäkt eller andra brott mot person."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1043",
+      "designation": "SFS 2022:1043",
+      "title": "Lag (2022:1043) om ändring i brottsbalken",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221043.html",
+      "relevance": "partial",
+      "note": "Straffhöjningar för våldsbrott (t.ex. misshandel, mord, olaga hot) ingår inte, och alla sexualbrott får inte höjda straff."
     }
   ]
 }

@@ -23,9 +23,9 @@
     "kvalificering"
   ],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "reasoning": "Riksdagen beslutade i februari 2022 att uppmana regeringen att ta bort flyktingundantaget i garantipensionen. Regeringen lade fram ett förslag i april 2022 och riksdagen beslutade i juni 2022. Lagändringarna trädde i kraft den 2 december 2022 och tar bort reglerna om att försäkringstid från hemlandet räknas för garantipensionen. De täcker alltså en del av löftet, garantipensionen.",
     "date": "2026-12-24",
     "history": [
       {
@@ -57,6 +57,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H903237",
+      "designation": "Prop. 2021/22:237",
+      "title": "Borttagande av regler för tillgodoräknande av försäkringstid i vissa situationer",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H903237.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901SfU30",
       "designation": "Bet. 2021/22:SfU30",
@@ -65,6 +75,26 @@
       "url": "https://data.riksdagen.se/dokument/H901SfU30.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1266",
+      "designation": "SFS 2022:1266",
+      "title": "Lag (2022:1266) om ändring i socialförsäkringsbalken",
+      "date": "2022-12-02",
+      "url": "https://svenskforfattningssamling.se/doc/20221266.html",
+      "relevance": "partial",
+      "note": "Undantaget för flyktingar i sjuk- och aktivitetsersättning (garantiersättning) tas inte bort, eftersom bosättningstid i tidigare hemland fortsatt ska tillgodoräknas där."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1267",
+      "designation": "SFS 2022:1267",
+      "title": "Lag (2022:1267) om ändring i lagen (2010:111) om införande av socialförsäkringsbalken",
+      "date": "2022-12-02",
+      "url": "https://svenskforfattningssamling.se/doc/20221267.html",
+      "relevance": "partial",
+      "note": "Undantaget för flyktingar i sjuk- och aktivitetsersättning (garantiersättning) tas inte bort; regeringen bedömer att det ska behållas. Dessutom påverkas inte de som redan får förmånerna."
     }
   ]
 }
