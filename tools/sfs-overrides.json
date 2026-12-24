@@ -1046,5 +1046,13 @@
   "val2022-sd-utvisa-terrordomda::sfs-2024-28": {
     "label": "none",
     "reason": "SFS 2024:28 lets Migrationsverket revoke a residence permit or främlingspass in security cases where the person can be assumed to engage in terror-linked activity (7 kap. 3 §, 2 kap. 1 d §). It says nothing about expelling people convicted of terror crimes and nothing about revoking citizenship, which is the promise; the judge's own note says so. The judge (Sonnet, outside-law pass hemsida-x9bi) said partial."
+  },
+  "val2022-s-skarpta-straff-upprepade-brott-och-understodjare::sfs-2025-1344": {
+    "label": "none",
+    "reason": "SFS 2025:1344 (3 a §, 4 § andra stycket) extends näringsförbud to people who took part in organised or systematic crime. Näringsförbud is a ban on business activity, not a straff: no straffskala or påföljd changes, which is what the promise asks for; the judge's own missing note says so. The judge (Sonnet, outside-law pass hemsida-x9bi) said partial; code review of PR #485."
+  },
+  "val2022-sd-skarp-straffen-for-fusk-inom-valfardssystemen::sfs-2026-724": {
+    "label": "none",
+    "reason": "SFS 2026:724 introduces an administrative sanctionsavgift and bidragsspärr, not a harsher straff for benefit fraud, which is what the promise asks for. The judge (Sonnet, outside-law pass hemsida-x9bi) said partial; code review of PR #485."
   }
 }

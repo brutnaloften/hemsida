@@ -17,21 +17,15 @@
   "committee": "JuU",
   "keywords": ["straff", "återfall", "organiserad brottslighet", "understödja"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i augusti 2025 fram ett förslag om att det ska bli lättare att meddela näringsförbud när någon dömts för brott. Riksdagen beslutade om det i november 2025, och lagändringen trädde i kraft den 1 januari 2026. Lagen täcker en del av löftet, eftersom den gäller näringsförbud på grund av brott.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i april 2023 att införa ett nytt brott i terroristbrottslagen: att delta i en terroristorganisation på ett sätt som stödjer den. Det gäller bara stöd till terroristorganisationer. I juli 2024 lämnade en statlig utredning förslag om hårdare straff för upprepad och allvarlig brottslighet, bland annat säkerhetsstraff och strängare regler om återfall. Utredningen är ett förslag.",
+    "date": "2026-11-15",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
-      },
-      {
-        "value": "in_progress",
-        "assessedBy": "ai",
-        "reasoning": "Riksdagen beslutade i april 2023 att införa ett nytt brott i terroristbrottslagen: att delta i en terroristorganisation på ett sätt som stödjer den. Det gäller bara stöd till terroristorganisationer. I juli 2024 lämnade en statlig utredning förslag om hårdare straff för upprepad och allvarlig brottslighet, bland annat säkerhetsstraff och strängare regler om återfall. Utredningen är ett förslag.",
-        "date": "2026-11-15"
       }
     ]
   },
@@ -55,36 +49,6 @@
       "url": "https://data.riksdagen.se/dokument/HCB348.html",
       "relevance": "partial",
       "note": null
-    },
-    {
-      "kind": "prop",
-      "dok_id": "HC03201",
-      "designation": "Prop. 2024/25:201",
-      "title": "Utvidgade möjligheter att meddela näringsförbud på grund av brott",
-      "date": "2025-08-26",
-      "url": "https://data.riksdagen.se/dokument/HC03201.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "bet",
-      "dok_id": "HD01CU4",
-      "designation": "Bet. 2025/26:CU4",
-      "title": "Utvidgade möjligheter att meddela näringsförbud på grund av brott",
-      "date": "2025-11-14",
-      "url": "https://data.riksdagen.se/dokument/HD01CU4.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "sfs",
-      "dok_id": "sfs-2025-1344",
-      "designation": "SFS 2025:1344",
-      "title": "Lag (2025:1344) om ändring i lagen (2014:836) om näringsförbud",
-      "date": "2026-01-01",
-      "url": "https://svenskforfattningssamling.se/doc/20251344.html",
-      "relevance": "partial",
-      "note": "Inga skärpta straffskalor eller påföljder i brottsbalken för upprepade och allvarliga brott eller för den som understödjer organiserad kriminalitet; endast näringsförbud som tilläggssanktion."
     }
   ]
 }
