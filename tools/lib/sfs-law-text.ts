@@ -237,3 +237,102 @@ export function lawCandidates(
     hits: c.hits,
   }));
 }
+
+/** The cut marker a shortened law text carries (also between excerpts of a long law). */
+export const CUT_MARKER = '[... avkortat ...]';
+
+/** Chars kept from the start of a long law (title, the "dels att" list of changed paragraphs). */
+const EXCERPT_HEAD_CHARS = 3000;
+/** Chars kept from the end of a long law (ikraftträdande, transitional provisions). */
+const EXCERPT_TAIL_CHARS = 1500;
+/** Chars of context kept on each side of a promise term found in the middle of a long law. */
+const EXCERPT_WINDOW_CHARS = 900;
+
+/**
+ * Stems of the content words in `phrases` (promise keywords and title), generic words left out,
+ * for picking the parts of a long law that concern the promise (`excerptLawText`).
+ */
+export function promiseTermStems(phrases: readonly string[]): string[] {
+  const out = new Set<string>();
+  for (const phrase of phrases)
+    for (const w of contentWords(phrase)) {
+      const s = stem(w);
+      if (!GENERIC.has(s)) out.add(s);
+    }
+  return [...out].sort();
+}
+
+/**
+ * A law text cut to at most about `max` chars for a judge prompt (hemsida-m4hj). A text that fits
+ * is returned unchanged. A longer one used to be cut at `max`, so a relevant paragraph far into a
+ * long budget-bill law (65 kap. 5 § in a 20-page ITL amendment) was never seen and the pair was
+ * judged `none`. Now the start and the end of the law are kept, and from the middle the windows
+ * around the promise's terms (`stems`, `promiseTermStems`), the windows with the most distinct terms
+ * first, printed in document order with the cut marker between excerpts. Without any term hit in
+ * the middle the old head cut is kept, so the prompt (and its cache key) is unchanged.
+ */
+export function excerptLawText(text: string, stems: readonly string[], max: number): string {
+  if (text.length <= max) return text;
+  const headCut = text.slice(0, max) + '\n' + CUT_MARKER;
+  const headEnd = Math.min(EXCERPT_HEAD_CHARS, Math.floor(max / 3));
+  const tailStart = Math.max(
+    headEnd,
+    text.length - Math.min(EXCERPT_TAIL_CHARS, Math.floor(max / 6)),
+  );
+  const lower = text.toLowerCase();
+  const hits: { pos: number; stem: string }[] = [];
+  for (const s of stems) {
+    const re = new RegExp(`(^|[^a-zåäöéü])${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'g');
+    for (const m of lower.matchAll(re)) {
+      const pos = m.index + m[1]!.length;
+      if (pos >= headEnd && pos < tailStart) hits.push({ pos, stem: s });
+    }
+  }
+  if (hits.length === 0) return headCut;
+  hits.sort((a, b) => a.pos - b.pos);
+  // Merge overlapping windows around the hits.
+  const windows: { start: number; end: number; stems: Set<string> }[] = [];
+  for (const h of hits) {
+    const start = Math.max(headEnd, h.pos - EXCERPT_WINDOW_CHARS);
+    const end = Math.min(tailStart, h.pos + EXCERPT_WINDOW_CHARS);
+    const last = windows[windows.length - 1];
+    if (last && start <= last.end) {
+      last.end = Math.max(last.end, end);
+      last.stems.add(h.stem);
+    } else windows.push({ start, end, stems: new Set([h.stem]) });
+  }
+  let budget = max - headEnd - (text.length - tailStart);
+  const ranked = windows
+    .map((w, i) => ({ ...w, i }))
+    .sort((a, b) => b.stems.size - a.stems.size || a.i - b.i);
+  const chosen: { start: number; end: number }[] = [];
+  for (const w of ranked) {
+    if (budget <= 0) break;
+    const end = Math.min(w.end, w.start + budget);
+    chosen.push({ start: w.start, end });
+    budget -= end - w.start;
+  }
+  chosen.sort((a, b) => a.start - b.start);
+  // What the windows leave of the budget lengthens the head (the law's first paragraphs); a window
+  // the longer head then covers gives its share back, until nothing changes.
+  let head = headEnd + Math.max(0, budget);
+  for (;;) {
+    const covered = chosen
+      .filter((c) => c.start < head)
+      .reduce((n, c) => n + Math.min(c.end, head) - c.start, 0);
+    const next = Math.min(tailStart, headEnd + Math.max(0, budget) + covered);
+    if (next <= head) break;
+    head = next;
+  }
+  const parts: string[] = [text.slice(0, Math.min(head, tailStart))];
+  let at = Math.min(head, tailStart);
+  for (const c of chosen) {
+    if (c.end <= at) continue;
+    if (c.start > at) parts.push(CUT_MARKER);
+    parts.push(text.slice(Math.max(c.start, at), c.end));
+    at = c.end;
+  }
+  if (tailStart > at) parts.push(CUT_MARKER);
+  parts.push(text.slice(Math.max(tailStart, at)));
+  return parts.join('\n');
+}

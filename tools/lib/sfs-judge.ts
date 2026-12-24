@@ -11,7 +11,7 @@ import { z } from 'zod';
 import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billing.ts';
 import { createClient } from './claude.ts';
 import { isRiksdagEvidence, type PromiseRecord } from './schema.ts';
-import { lawCandidates, predatesTerm } from './sfs-law-text.ts';
+import { excerptLawText, lawCandidates, predatesTerm, promiseTermStems } from './sfs-law-text.ts';
 import type { SfsLaw, SfsStore } from './sfs-register.ts';
 import { sha256, stableJson } from './score/plan.ts';
 
@@ -1101,7 +1101,15 @@ export function resultsWithFileVersion(
 /** Most of an outside law's SFS text the prompt carries (`--outside-laws`). */
 export const MAX_SFS_TEXT_CHARS = 14000;
 
-/** An outside law's SFS text cut for the prompt, marked when cut. */
-export function trimSfsText(text: string, max = MAX_SFS_TEXT_CHARS): string {
-  return text.length <= max ? text : text.slice(0, max) + '\n[... avkortat ...]';
+/**
+ * An outside law's SFS text cut for the prompt, marked when cut. A long law keeps its start, its end
+ * and the parts around the promise's terms (`terms`: its keywords and title, `excerptLawText`), so
+ * the paragraph that concerns the promise is not lost behind the cut (hemsida-m4hj).
+ */
+export function trimSfsText(
+  text: string,
+  max = MAX_SFS_TEXT_CHARS,
+  terms: readonly string[] = [],
+): string {
+  return excerptLawText(text, promiseTermStems(terms), max);
 }

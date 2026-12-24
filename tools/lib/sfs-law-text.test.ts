@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CUT_MARKER,
+  excerptLawText,
   isBudgetBill,
   keywordHits,
   lawCandidates,
   lawsInScope,
   lawTextFromPages,
   predatesTerm,
+  promiseTermStems,
   sfsPdfUrl,
   termStartYear,
 } from './sfs-law-text.ts';
@@ -260,5 +263,53 @@ describe('outside prompt and results', () => {
       { 'sfs-2024-1': law('2024:1', ['HC031']) },
     );
     expect(plain[0]).not.toHaveProperty('outside');
+  });
+});
+
+describe('excerptLawText (hemsida-m4hj)', () => {
+  const filler = (n: number, word = 'prisbasbelopp') =>
+    Array.from({ length: n }, () => word).join(' ');
+  const long =
+    'Lag om ändring i inkomstskattelagen dels att 65 kap. 5 § ska ha följande lydelse. ' +
+    filler(1500) +
+    ' 65 kap. 5 § Den statliga inkomstskatten är 20 procent av den del som överstiger skiktgränsen. ' +
+    filler(1500) +
+    ' Denna lag träder i kraft den 1 januari 2020.';
+
+  it('returns a text that fits unchanged', () => {
+    expect(excerptLawText('kort lagtext', ['skiktg'], 100)).toBe('kort lagtext');
+  });
+  it('keeps the old head cut when no promise term occurs past the head', () => {
+    expect(excerptLawText(long, ['uppskov'], 2000)).toBe(long.slice(0, 2000) + '\n' + CUT_MARKER);
+    expect(trimSfsText(long, 2000)).toBe(long.slice(0, 2000) + '\n' + CUT_MARKER);
+  });
+  it('keeps the paragraph with the promise terms that a head cut loses', () => {
+    expect(long.slice(0, 6000)).not.toContain('skiktgränsen');
+    const out = excerptLawText(long, promiseTermStems(['skiktgräns', 'värnskatt']), 6000);
+    expect(out).toContain('20 procent av den del som överstiger skiktgränsen');
+    expect(out.startsWith('Lag om ändring i inkomstskattelagen')).toBe(true);
+    expect(out).toContain('träder i kraft den 1 januari 2020.');
+    expect(out).toContain(CUT_MARKER);
+    expect(out.length).toBeLessThan(6000 + 3 * (CUT_MARKER.length + 2));
+  });
+  it('prefers the window with the most distinct terms when the budget is short', () => {
+    const text =
+      'Rubrik. ' +
+      filler(400) +
+      ' ENSAM uppskov. ' +
+      filler(400) +
+      ' BÅDA uppskov och schablonintäkt. ' +
+      filler(400) +
+      ' Slut.';
+    const out = excerptLawText(text, promiseTermStems(['uppskov', 'schablonintäkt']), 2400);
+    expect(out).toContain('BÅDA uppskov och schablonintäkt');
+    expect(out).not.toContain('ENSAM');
+  });
+  it('builds stems from keywords and title without generic words', () => {
+    expect(promiseTermStems(['Skatt på uppskov', 'Sänkt uppskovsränta'])).toEqual([
+      'sänkt',
+      'uppsk',
+      'uppskovsrän',
+    ]);
   });
 });
