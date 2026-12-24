@@ -34,6 +34,39 @@ const base = promiseSchema.parse({
   verdict: { value: 'unassessed', reasoning: '', date: '2022-10-14' },
 });
 
+describe('betänkanden decided after the term (hemsida-rk7x)', () => {
+  const lateDocs = new Map([...docs, ['B9', { ...doc('B9', 'bet', '2026-11-25'), rm: '2026/27' }]]);
+  const decidedBy = new Map([['P1', ['B9']]]);
+  const ids = (r: { evidence: unknown[] }) =>
+    r.evidence.map((e) => (e as { dok_id: string }).dok_id).sort();
+
+  it('adds neither a judged nor a deciding late betänkande as evidence', () => {
+    const judged = applyLinks(
+      base,
+      [pair('P1'), pair('B9', { stage: 'definitive' })],
+      lateDocs,
+      '2026-12-01',
+    )!;
+    expect(ids(judged)).toEqual(['P1']);
+    const deciding = applyLinks(base, [pair('P1')], lateDocs, '2026-12-01', decidedBy)!;
+    expect(ids(deciding)).toEqual(['P1']);
+    expect(deciding.verdict.value).toBe('in_progress');
+  });
+
+  it('drops a committed late betänkande in applyLinksIncremental', () => {
+    const before = applyLinks(base, [pair('P1'), pair('B1')], docs, '2026-12-01')!;
+    const promise = promiseSchema.parse({
+      ...base,
+      ...before,
+      evidence: before.evidence.map((e) =>
+        e.kind === 'bet' ? { ...e, dok_id: 'B9', designation: 'Bet. 2026/27:SoU3' } : e,
+      ),
+    });
+    const after = applyLinksIncremental(promise, [], lateDocs, '2026-12-02')!;
+    expect(ids(after)).toEqual(['P1']);
+  });
+});
+
 const doc = (dok_id: string, doktyp: string, datum: string, beteckning = '1'): StoreDocument => ({
   dok_id,
   doktyp,

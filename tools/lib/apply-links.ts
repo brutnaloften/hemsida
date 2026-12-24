@@ -32,7 +32,7 @@
  *    fully reliable;
  *  - a law the Riksdag decided after the promise's term ended (`decidedAfterTerm`, from the law's
  *    `rskr`, else its `bets`) is ignored: no sfs entry, no part in the verdict, and as an outside law
- *    it links nothing;
+ *    it links nothing; a betänkande from a riksmöte after the term is not evidence either;
  *  - INQUIRY promises (`type: inquiry`, "utreda X") are met once the inquiry exists, so no law is
  *    looked for: `fulfilled` when a linked kommittédirektiv (dir) is judged `match` at `high`
  *    confidence (the directive sets up the whole inquiry the promise asks for), `partially_fulfilled`
@@ -714,6 +714,9 @@ export function applyLinks(
   // decided), so unrelated tests are unaffected.
   const notYetDecidedBet = (doc: StoreDocument): boolean =>
     doc.doktyp === 'bet' && decidedBets !== undefined && !decidedBets.has(doc.dok_id);
+  // Nor is a decision of the next term's Riksdag evidence on this term's promise.
+  const lateBet = (doc: StoreDocument): boolean =>
+    doc.doktyp === 'bet' && decidedAfterTerm({ bets: [doc.rm] }, promise.term);
 
   const byDoc = new Map<string, { pair: JudgedPair; doc: StoreDocument }>();
   const against = new Map<string, { pair: JudgedPair; doc: StoreDocument }>();
@@ -726,7 +729,7 @@ export function applyLinks(
     const doc = docs.get(pair.document_id);
     if (!doc || !['dir', 'sou', 'ds', 'prop', 'bet'].includes(doc.doktyp) || isSkrivelse(doc))
       continue;
-    if (notYetDecidedBet(doc)) continue;
+    if (notYetDecidedBet(doc) || lateBet(doc)) continue;
     if (pair.label === 'contradicts') {
       if (pair.notContradiction || falseContradiction(pair, doc)) {
         rejectedMotions.add(doc.dok_id);
@@ -753,7 +756,7 @@ export function applyLinks(
       // A deciding betänkande judged to work against the promise (the Riksdag rejected the bill, or
       // the part of it the promise is about) stays `contradicts`; it is not support by inheritance.
       if (against.has(betId)) continue;
-      if (notYetDecidedBet(bet)) continue;
+      if (notYetDecidedBet(bet) || lateBet(bet)) continue;
       byDoc.set(bet.dok_id, {
         pair: { ...pair, document_id: betId, stage: 'definitive' },
         doc: bet,
@@ -1188,7 +1191,7 @@ const RELEVANCE_RANK: Record<RiksdagEvidence['relevance'], number> = {
  * out, or any other mismatch
  * between what `applyLinks`'s pipeline can reconstruct and what is committed) is carried through
  * unchanged, UNLESS it is on the rejection list, is an `sfs` entry whose law was decided after the
- * promise's term (`decidedAfterTerm`), or is a `contradicts` entry whose document this run's
+ * promise's term or a `bet` from a riksmöte after it (`decidedAfterTerm`), or is a `contradicts` entry whose document this run's
  * own `onlyRejectsMotions` check would also drop (a legitimate removal, not a side effect of
  * `--incremental`). A document only in the result (a genuinely new one this run found) is kept as
  * computed.
@@ -1210,6 +1213,9 @@ function reconcileCommittedRiksdagEvidence(
     if (rejected.has(committed.dok_id)) continue;
     const law = committed.kind === 'sfs' ? laws[committed.dok_id] : undefined;
     if (law && decidedAfterTerm(law, promise.term)) continue;
+    // `Bet. 2026/27:SoU3`: the riksmöte is in the designation, so no store document is needed.
+    const betRm = committed.kind === 'bet' ? committed.designation.replace(/^Bet\. /, '') : null;
+    if (betRm && decidedAfterTerm({ bets: [betRm] }, promise.term)) continue;
     const fresh = resultByDocId.get(committed.dok_id);
     if (!fresh) {
       const doc = docs.get(committed.dok_id);
