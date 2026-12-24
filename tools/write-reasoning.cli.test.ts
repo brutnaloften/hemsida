@@ -510,6 +510,48 @@ describe('write-reasoning CLI --pin', () => {
     expect(existsSync(join(scratchRoot, 'tools/out/reasoning-cache'))).toBe(false);
   });
 
+  it('writes only the pinned promise when --only is omitted', () => {
+    const { scratchRoot, args } = setupPins();
+    const otherId = 'tido-pin-unrelated';
+    const otherPath = join(scratchRoot, 'src/data/2022-2026/promises', `${otherId}.json`);
+    const pinned = JSON.parse(readFileSync(promisePath(scratchRoot), 'utf8'));
+    writeFileSync(otherPath, JSON.stringify({ ...pinned, id: otherId }));
+    const otherBefore = readFileSync(otherPath, 'utf8');
+    const { dir, path: summaryOut } = tmpSummaryPath();
+    const skippedOut = join(dir, 'skipped.json');
+    const withoutOnly = args.filter((a, i) => a !== '--only' && args[i - 1] !== '--only');
+    // The fake judge would write a text for the other promise if the run reached it.
+    const res = run([
+      ...withoutOnly,
+      '--judge',
+      'fake',
+      '--summary-out',
+      summaryOut,
+      '--skipped-out',
+      skippedOut,
+    ]);
+    expect(res.status, res.stderr).toBe(0);
+    expect(res.stdout).toContain('1 promises, 1 cached, 0 to write');
+    expect(readSummary(summaryOut)).toMatchObject({ sent: 0, total: 1 });
+    expect(JSON.parse(readFileSync(skippedOut, 'utf8'))).toEqual([]);
+    expect(readFileSync(promisePath(scratchRoot), 'utf8')).toContain(PINNED_TEXT);
+    expect(readFileSync(otherPath, 'utf8')).toBe(otherBefore);
+  });
+
+  it.each([
+    [['--only', 'tido-another-promise'], 'name different promises'],
+    [['--repin-stale'], 'cannot be combined with --pin'],
+  ])('rejects --pin with %j, writing nothing', (extra, message) => {
+    const { scratchRoot, args, pinsPath } = setupPins();
+    const pinsBefore = readFileSync(pinsPath, 'utf8');
+    const promiseBefore = readFileSync(promisePath(scratchRoot), 'utf8');
+    const res = run([...args, ...extra]);
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toContain(message);
+    expect(readFileSync(pinsPath, 'utf8')).toBe(pinsBefore);
+    expect(readFileSync(promisePath(scratchRoot), 'utf8')).toBe(promiseBefore);
+  });
+
   it('still rejects a bad text on a dry run', () => {
     const { args, pinsPath } = setupPins();
     const pinsBefore = readFileSync(pinsPath, 'utf8');
