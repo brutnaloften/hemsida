@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { isRiksdagEvidence, promiseSchema } from './schema.ts';
 import {
   applyLinks,
-  decidedAfterTerm,
   applyLinksIncremental,
+  decidedAfterTerm,
   designationOf,
   evidenceFor,
   explainApplyLinksNoChange,
@@ -2758,12 +2758,40 @@ describe('laws decided after the term (hemsida-vi01)', () => {
     expect(mixed.evidence.filter((e) => e.kind === 'sfs')).toHaveLength(1);
   });
 
-  it('drops an sfs entry an earlier run wrote, also in incremental mode', () => {
-    const before = run({ ...sfsFor(['sfs-2027-5']), laws: { 'sfs-2027-5': inTerm } });
+  it('drops an sfs entry an earlier run wrote', () => {
+    const before = run({
+      ...sfsFor(['sfs-2027-5']),
+      laws: { 'sfs-2027-5': { ...late, rskr: inTerm.rskr } },
+    });
     expect(before.evidence.some((e) => e.kind === 'sfs')).toBe(true);
     const promise = promiseSchema.parse({ ...base, ...before });
     const after = run(sfsFor(['sfs-2027-5']), promise);
     expect(after.verdict.value).toBe('in_progress');
     expect(after.evidence.some((e) => e.kind === 'sfs')).toBe(false);
   });
+
+  it.each([[[]], [[pair('P1')]]])(
+    'drops a committed late sfs entry in applyLinksIncremental (pairs: %j)',
+    (pairs) => {
+      const keys = ['sfs-2026-100', 'sfs-2027-5'];
+      const before = run({
+        ...sfsFor(keys),
+        laws: { ...laws, 'sfs-2027-5': { ...late, rskr: inTerm.rskr } },
+      });
+      const promise = promiseSchema.parse({ ...base, ...before });
+      const after = applyLinksIncremental(
+        promise,
+        pairs,
+        docs,
+        '2026-12-02',
+        new Map(),
+        sfsFor(keys),
+      )!;
+      expect(after.evidence.map((e) => (e as { dok_id: string }).dok_id).sort()).toEqual([
+        'P1',
+        'sfs-2026-100',
+      ]);
+      promiseSchema.parse({ ...base, ...after });
+    },
+  );
 });

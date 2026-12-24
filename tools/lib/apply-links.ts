@@ -1187,7 +1187,8 @@ const RELEVANCE_RANK: Record<RiksdagEvidence['relevance'], number> = {
  * longer links its law to a proposition, `isSkrivelse` filtered a hand-curated `skr`/`mot` entry
  * out, or any other mismatch
  * between what `applyLinks`'s pipeline can reconstruct and what is committed) is carried through
- * unchanged, UNLESS it is on the rejection list or is a `contradicts` entry whose document this run's
+ * unchanged, UNLESS it is on the rejection list, is an `sfs` entry whose law was decided after the
+ * promise's term (`decidedAfterTerm`), or is a `contradicts` entry whose document this run's
  * own `onlyRejectsMotions` check would also drop (a legitimate removal, not a side effect of
  * `--incremental`). A document only in the result (a genuinely new one this run found) is kept as
  * computed.
@@ -1197,6 +1198,7 @@ function reconcileCommittedRiksdagEvidence(
   resultEvidence: readonly Evidence[],
   docs: ReadonlyMap<string, StoreDocument>,
   rejected: ReadonlySet<string>,
+  laws: SfsInput['laws'] = {},
 ): Evidence[] {
   const committedRiksdag = promise.evidence.filter(isRiksdagEvidence);
   const resultRiksdag = resultEvidence.filter(isRiksdagEvidence);
@@ -1206,6 +1208,8 @@ function reconcileCommittedRiksdagEvidence(
   for (const committed of committedRiksdag) {
     handled.add(committed.dok_id);
     if (rejected.has(committed.dok_id)) continue;
+    const law = committed.kind === 'sfs' ? laws[committed.dok_id] : undefined;
+    if (law && decidedAfterTerm(law, promise.term)) continue;
     const fresh = resultByDocId.get(committed.dok_id);
     if (!fresh) {
       const doc = docs.get(committed.dok_id);
@@ -1359,7 +1363,13 @@ export function applyLinksIncremental(
     decidedBets,
   );
   if (!result) return null;
-  const evidence = reconcileCommittedRiksdagEvidence(promise, result.evidence, docs, rejected);
+  const evidence = reconcileCommittedRiksdagEvidence(
+    promise,
+    result.evidence,
+    docs,
+    rejected,
+    sfs?.laws,
+  );
   if (
     result.verdict.value === promise.verdict.value &&
     sameEvidenceSet(evidence, promise.evidence)
