@@ -3,7 +3,7 @@
  * never reaches (hemsida-nha5): the laws of budget and ändringsbudget bills, and/or the laws of
  * propositions no promise links.
  *   node --experimental-strip-types tools/fetch-sfs-text.ts [--term 2022-2026]
- *     [--scope budget|unlinked|all-outside] [--python <path>] [--limit N] [--dry-run]
+ *     [--scope budget|unlinked|all-outside|all] [--python <path>] [--limit N] [--dry-run]
  *
  * Reads tools/out/sfs-store/<term>.json and the term's riksdag store, fetches each law's page and
  * PDF once (sequential, 1 request/s, raw files cached in tools/out/sfs-text/raw/), extracts the PDF
@@ -22,6 +22,7 @@ import { extractPdfPages } from './lib/pdf-extract.ts';
 import { defaultStorePath, loadStore } from './lib/riksdag-ingest.ts';
 import { sfsStoreSchema } from './lib/sfs-register.ts';
 import {
+  LAW_SCOPES,
   lawsInScope,
   lawTextFromPages,
   sfsPdfUrl,
@@ -45,8 +46,8 @@ const { values } = parseArgs({
 });
 const term = values.term!;
 const scope = values.scope as LawScope;
-if (!['budget', 'unlinked', 'all-outside'].includes(scope)) {
-  throw new Error('--scope must be budget, unlinked or all-outside');
+if (!LAW_SCOPES.includes(scope)) {
+  throw new Error(`--scope must be one of ${LAW_SCOPES.join(', ')}`);
 }
 
 const sfs = sfsStoreSchema.parse(

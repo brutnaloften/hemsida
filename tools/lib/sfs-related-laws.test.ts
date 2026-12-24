@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PromiseRecord } from './schema.ts';
-import { planRelatedLawPairs, titleSimilarity } from './sfs-judge.ts';
+import { planRelatedLawPairs, sharedKeywords, titleSimilarity } from './sfs-judge.ts';
 import type { SfsLaw } from './sfs-register.ts';
 
 const law = (sfs: string, props: string[], bets: string[]): SfsLaw => ({
@@ -41,11 +41,12 @@ const prom = (
   id: string,
   title: string,
   evidence: ReturnType<typeof ev>[],
-  extra: { type?: string; verdict?: string } = {},
+  extra: { type?: string; verdict?: string; keywords?: string[] } = {},
 ) =>
   ({
     id,
     title,
+    keywords: extra.keywords ?? [],
     type: extra.type ?? 'legislative',
     description: 'd',
     verdict: { value: extra.verdict ?? 'unassessed' },
@@ -70,6 +71,25 @@ describe('titleSimilarity', () => {
     ).toBeLessThan(2 / 3);
     expect(titleSimilarity('Inför ett bidragstak', 'Införa språkplikt')).toBeLessThan(2 / 3);
     expect(titleSimilarity('', 'x')).toBe(0);
+  });
+});
+
+describe('titleSimilarity with "tas bort"', () => {
+  it('treats "X tas bort" like "Avskaffa X"', () => {
+    expect(titleSimilarity('Värnskatten tas bort', 'Avskaffa värnskatten')).toBe(1);
+  });
+});
+
+describe('sharedKeywords', () => {
+  it('counts keyword phrases that match word by word, inflections included', () => {
+    expect(
+      sharedKeywords(
+        ['värnskatt', 'statlig inkomstskatt', 'brytpunkt'],
+        ['värnskatten', 'statlig inkomstskatt'],
+      ),
+    ).toBe(2);
+    expect(sharedKeywords(['statlig inkomstskatt'], ['inkomstskatt'])).toBe(0);
+    expect(sharedKeywords([], ['x'])).toBe(0);
   });
 });
 
@@ -107,6 +127,41 @@ describe('planRelatedLawPairs', () => {
       { startYear: 2018 },
     );
     expect(pairs.map((p) => p.id)).toEqual(['t::sfs-2019-326', 't::sfs-2020-32', 't::sfs-2020-99']);
+  });
+
+  it('takes the laws of a sibling with two shared keywords or a shared inquiry', () => {
+    const target = prom('t', 'Talangvisum', [ev('sou', 'S1', 'SOU 2021:1', 'partial')], {
+      keywords: ['uppehållstillstånd', 'högkvalificerade', 'arbetskraft'],
+    });
+    const byKeywords = prom(
+      's1',
+      'Lättare för högkvalificerade att komma',
+      [ev('sfs', 'sfs-2020-32', 'SFS 2020:32')],
+      {
+        keywords: [
+          'högkvalificerad',
+          'uppehållstillstånd för att söka arbete',
+          'uppehållstillstånd',
+        ],
+      },
+    );
+    const oneKeyword = prom('s2', 'Annat', [ev('sfs', 'sfs-2020-99', 'SFS 2020:99')], {
+      keywords: ['arbetskraft'],
+    });
+    const sharedSou = prom('s3', 'Helt annat', [
+      ev('sou', 'S1', 'SOU 2021:1'),
+      ev('sfs', 'sfs-2019-326', 'SFS 2019:326'),
+    ]);
+    const pairs = planRelatedLawPairs(
+      [target],
+      [target, byKeywords, oneKeyword, sharedSou],
+      sfs,
+      docs,
+      {
+        startYear: 2018,
+      },
+    );
+    expect(pairs.map((p) => p.id)).toEqual(['t::sfs-2019-326', 't::sfs-2020-32']);
   });
 
   it('skips pairs the ordinary planner reaches, contradicting evidence, and fulfilled or non-legislative targets', () => {

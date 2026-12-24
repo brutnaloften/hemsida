@@ -4,7 +4,7 @@
  * nobody has looked at. Three kinds of pair count:
  * - `linked`: a law of a proposition linked on the promise (the ordinary `judge-sfs` pairs);
  * - `outside`: a law outside the linked propositions that keyword-matches the promise
- *   (`judge-sfs --outside-laws all-outside`);
+ *   (`judge-sfs --outside-laws all-outside`, or every law of the term with `lawScope: 'all'`);
  * - `related`: a law whose betänkande or proposition is evidence on the promise, or that is evidence
  *   on a sibling promise (`judge-sfs --related-laws`, `planRelatedLawPairs`; hemsida-sxt4.29).
  */
@@ -74,8 +74,14 @@ export function checkOutsideLaws(opts: {
   promises: readonly PromiseRecord[];
   /** Ids of the promises the sweep would expire. */
   expiring: ReadonlySet<string>;
+  /**
+   * Laws whose keyword candidates must be judged: `all-outside` (default) or `all`, after a
+   * whole-corpus screen (`judge-sfs --outside-laws all`).
+   */
+  lawScope?: 'all-outside' | 'all';
 }): LawCheck {
   const { term, outDir, promises, expiring } = opts;
+  const lawScope = opts.lawScope ?? 'all-outside';
   const targets = promises.filter((p) => expiring.has(p.id) && p.type === 'legislative');
   const none: LawCheck = { lawsWithoutText: [], unjudged: [] };
   if (targets.length === 0) return none;
@@ -87,7 +93,7 @@ export function checkOutsideLaws(opts: {
   const sfs = sfsStoreSchema.parse(loadJson(sfsPath));
   const docs = Object.values(loadStore(storePath, term).documents) as StoreDocument[];
   const startYear = termStartYear(term);
-  const keys = lawsInScope(sfs, docs, linkedDokIds(promises), 'all-outside', startYear);
+  const keys = lawsInScope(sfs, docs, linkedDokIds(promises), lawScope, startYear);
   const laws = readLawTexts(resolve(outDir, 'sfs-text'), sfs, keys);
   const judged = judgedPairIds(outDir);
   const seen = new Set<string>();
@@ -127,7 +133,7 @@ export function lawCheckLines(c: LawCheck): string[] {
     ...c.unjudged.map((u) => `- ${u.promise_id}: ${u.sfs_key} (${u.title}) [${u.via}]`),
     ...(c.lawsWithoutText.length > 0
       ? [
-          `laws in scope without text (not checked; run tools/fetch-sfs-text.ts --scope all-outside): ${c.lawsWithoutText.length}: ${c.lawsWithoutText.slice(0, 20).join(', ')}${c.lawsWithoutText.length > 20 ? ', ...' : ''}`,
+          `laws in scope without text (not checked; run tools/fetch-sfs-text.ts --scope <the check's law scope>): ${c.lawsWithoutText.length}: ${c.lawsWithoutText.slice(0, 20).join(', ')}${c.lawsWithoutText.length > 20 ? ', ...' : ''}`,
         ]
       : []),
   ];

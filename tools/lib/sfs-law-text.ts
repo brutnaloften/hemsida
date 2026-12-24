@@ -30,7 +30,8 @@ export function isBudgetBill(d: PropDoc): boolean {
   return /ändringsbudget|ekonomiska vårproposition/i.test(d.titel ?? '');
 }
 
-export type LawScope = 'budget' | 'unlinked' | 'all-outside';
+export type LawScope = 'budget' | 'unlinked' | 'all-outside' | 'all';
+export const LAW_SCOPES: readonly LawScope[] = ['budget', 'unlinked', 'all-outside', 'all'];
 
 /** The first calendar year of a term id such as `2018-2022`. */
 export function termStartYear(term: string): number {
@@ -51,7 +52,8 @@ export function predatesTerm(law: Pick<SfsLaw, 'sfs'>, startYear: number): boole
 
 /**
  * Keys of the laws in scope: `budget` = every law of a budget bill; `unlinked` = every law none of
- * whose propositions is evidence on any promise of the term; `all-outside` = both. Acts whose SFS
+ * whose propositions is evidence on any promise of the term; `all-outside` = both; `all` = every law
+ * of the term (a whole-corpus recall screen, hemsida-sxt4.29). Acts whose SFS
  * year is before `termStartYear` (`termStartYear(term)`) are never in scope (`predatesTerm`). Sorted.
  */
 export function lawsInScope(
@@ -70,7 +72,8 @@ export function lawsInScope(
     if (
       (scope === 'budget' && isBudget) ||
       (scope === 'unlinked' && isUnlinked) ||
-      (scope === 'all-outside' && (isBudget || isUnlinked))
+      (scope === 'all-outside' && (isBudget || isUnlinked)) ||
+      scope === 'all'
     ) {
       out.push(key);
     }

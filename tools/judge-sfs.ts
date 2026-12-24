@@ -26,7 +26,7 @@
  * whose earlier result is from another template version (a changed template changes the input); the
  * rest keep their earlier result. Each prompt includes the law's
  * own lagtext/författningskommentar from the proposition text when it can be found.
- * --outside-laws budget|unlinked|all-outside [--min-hits N] plans pairs for laws the linked
+ * --outside-laws budget|unlinked|all-outside|all [--min-hits N] plans pairs for laws the linked
  * propositions never reach instead (hemsida-nha5): the laws of budget/ändringsbudget bills and/or of
  * propositions no promise links, proposed by keyword from the law's own text in tools/out/sfs-text
  * (tools/fetch-sfs-text.ts first), for every legislative promise not already fulfilled; the prompt
@@ -55,7 +55,13 @@ import { parseRiksdagText } from './lib/riksdag-text.ts';
 import { extractTier1 } from './lib/riksdag-tier1.ts';
 import { promiseSchema } from './lib/schema.ts';
 import { readLawTexts } from './lib/sfs-law-text-files.ts';
-import { isBudgetBill, lawsInScope, termStartYear, type LawScope } from './lib/sfs-law-text.ts';
+import {
+  isBudgetBill,
+  LAW_SCOPES,
+  lawsInScope,
+  termStartYear,
+  type LawScope,
+} from './lib/sfs-law-text.ts';
 import { sfsStoreSchema } from './lib/sfs-register.ts';
 import {
   SFS_JUDGE_INSTRUCTIONS,
@@ -169,8 +175,8 @@ async function run(): Promise<void> {
 
   const limit = values.limit ? Number(values.limit) : undefined;
   const outsideScope = values['outside-laws'] as LawScope | undefined;
-  if (outsideScope && !['budget', 'unlinked', 'all-outside'].includes(outsideScope)) {
-    throw new Error('--outside-laws must be budget, unlinked or all-outside');
+  if (outsideScope && !LAW_SCOPES.includes(outsideScope)) {
+    throw new Error(`--outside-laws must be one of ${LAW_SCOPES.join(', ')}`);
   }
   // --pairs-from is allowed: a cheap screening run, then the non-none pairs re-judged by a stronger model.
   if (outsideScope && values.recheck) {

@@ -317,6 +317,9 @@ const TITLE_STOP = new Set([
   'ökade',
   'utöka',
   'utökad',
+  // "X tas bort" is "avskaffa X"
+  'bort',
+  'tags',
 ]);
 function titleWords(title: string): string[] {
   return [
@@ -349,6 +352,21 @@ export function titleSimilarity(a: string, b: string): number {
 
 /** Titles at least this alike make two promises siblings (`planRelatedLawPairs`). */
 export const SIBLING_TITLE_SIMILARITY = 2 / 3;
+/** This many shared keywords make two promises siblings (`planRelatedLawPairs`). */
+export const SIBLING_SHARED_KEYWORDS = 2;
+
+/** Two keyword phrases are the same when they have as many words and each pair is `sameWord`. */
+function sameKeyword(a: string, b: string): boolean {
+  const wa = a.toLowerCase().match(/[a-zåäöéü0-9]+/g) ?? [];
+  const wb = b.toLowerCase().match(/[a-zåäöéü0-9]+/g) ?? [];
+  if (wa.length === 0 || wa.length !== wb.length) return false;
+  return wa.every((w, i) => w === wb[i] || sameWord(w, wb[i]!));
+}
+
+/** How many of `a`'s keywords have a match among `b`'s (`sameKeyword`). */
+export function sharedKeywords(a: readonly string[], b: readonly string[]): number {
+  return a.filter((k) => b.some((l) => sameKeyword(k, l))).length;
+}
 
 /**
  * Laws a promise is related to without being reached through one of its own linked propositions
@@ -358,8 +376,9 @@ export const SIBLING_TITLE_SIMILARITY = 2 / 3;
  *   promise itself (relevance full or partial). A promise often carries the betänkande but not the
  *   proposition, and the ordinary planner reaches laws only through propositions.
  * - **sibling**: a law that is `sfs` evidence (full or partial) on a sibling promise of the term. A
- *   sibling has a title at least `minTitleSimilarity` alike (another party's version of the same
- *   promise), or shares a full or partial bet/prop with the promise.
+ *   sibling (any promise of the term, other sources included) has a title at least
+ *   `minTitleSimilarity` alike (another party's version of the same promise), shares at least
+ *   `minSharedKeywords` keywords, or shares a full or partial dir/sou/ds/bet/prop with the promise.
  * Acts from before `startYear` are left out, and so are pairs the ordinary planner already reaches.
  * Pairs come out as outside pairs (`planOutsidePairs`: the law's own propositions as `prop_ids`), so
  * `apply-links` links the proposition when the law is judged to deliver. Shared by `judge-sfs
@@ -370,9 +389,10 @@ export function planRelatedLawPairs(
   allPromises: readonly PromiseRecord[],
   sfs: Pick<SfsStore, 'laws' | 'byProp'>,
   docs: readonly PlannableDoc[],
-  opts: { startYear: number; minTitleSimilarity?: number },
+  opts: { startYear: number; minTitleSimilarity?: number; minSharedKeywords?: number },
 ): SfsPair[] {
   const minSim = opts.minTitleSimilarity ?? SIBLING_TITLE_SIMILARITY;
+  const minKeywords = opts.minSharedKeywords ?? SIBLING_SHARED_KEYWORDS;
   const refOf = new Map(docs.map((d) => [d.dok_id, `${d.rm}:${d.beteckning}`]));
   const lawsByBet = new Map<string, string[]>();
   const lawsByProp = new Map<string, string[]>();
@@ -389,6 +409,13 @@ export function planRelatedLawPairs(
     p.evidence
       .filter(isRiksdagEvidence)
       .filter((e) => (e.kind === 'bet' || e.kind === 'prop') && counts(e));
+  /** Documents that make two promises siblings when both carry them. */
+  const sharedKinds = new Set(['dir', 'sou', 'ds', 'bet', 'prop']);
+  const siblingDocs = (p: PromiseRecord) =>
+    p.evidence
+      .filter(isRiksdagEvidence)
+      .filter((e) => sharedKinds.has(e.kind) && counts(e))
+      .map((e) => e.dok_id);
   const sfsLaws = (p: PromiseRecord) =>
     p.evidence
       .filter(isRiksdagEvidence)
@@ -408,11 +435,13 @@ export function planRelatedLawPairs(
       const ref = refOf.get(e.dok_id) ?? e.designation.replace(/^(Bet|Prop)\.\s*/, '');
       for (const k of (e.kind === 'bet' ? lawsByBet : lawsByProp).get(ref) ?? []) laws.add(k);
     }
-    const ownIds = new Set(own.map((e) => e.dok_id));
+    const ownIds = new Set(siblingDocs(p));
     for (const s of withLaws) {
       if (s.id === p.id) continue;
       const sibling =
-        titleSimilarity(p.title, s.title) >= minSim || ownDocs(s).some((e) => ownIds.has(e.dok_id));
+        titleSimilarity(p.title, s.title) >= minSim ||
+        sharedKeywords(p.keywords ?? [], s.keywords ?? []) >= minKeywords ||
+        siblingDocs(s).some((id) => ownIds.has(id));
       if (sibling) for (const k of sfsLaws(s)) laws.add(k);
     }
     for (const k of laws) {
