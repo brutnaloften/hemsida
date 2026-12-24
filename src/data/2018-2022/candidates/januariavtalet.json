@@ -336,7 +336,7 @@
       "id": "januari-familjevecka",
       "term": "2018-2022",
       "title": "Införandet av en familjevecka påbörjas",
-      "description": "Föräldrar som arbetar och har barn mellan 4 och 16 år får tre lediga dagar per år inom föräldraförsäkringen, att ta ut när barnen inte kan vara i skolan på grund av lov, planeringsdagar och liknande. Ensamma vårdnadshavare får sex dagar. Fullt utbyggd ska reformen omfatta fem dagar. Punkt 8 i avtalet.",
+      "description": "Föräldrar som arbetar och har barn mellan 4 och 16 år får tre lediga dagar var inom ramen för föräldraförsäkringen, att ta ut när barnen inte kan vara i skolan på grund av lov, planeringsdagar och liknande. Ensamma vårdnadshavare får sex dagar. Fullt utbyggd ska reformen omfatta fem dagar. Punkt 8 i avtalet.",
       "source": {
         "id": "januariavtalet",
         "page": 2,
@@ -2352,7 +2352,7 @@
       "id": "januari-utred-miljostyrande-system-godstransporter",
       "term": "2018-2022",
       "title": "Ett nytt miljöstyrande system för godstransporter utreds",
-      "description": "Ett nytt miljöstyrande system, i stället för eurovinjetten, utreds. Tidplan i avtalet: utredningen tillsätts våren 2019. Punkt 28 i avtalet.",
+      "description": "Ett nytt miljöstyrande system för godstransporter utreds. Tidplan i avtalet: utredningen tillsätts våren 2019. Punkt 28 i avtalet.",
       "source": {
         "id": "januariavtalet",
         "page": 6,
@@ -3446,7 +3446,7 @@
       "id": "januari-okad-andel-cykelresor",
       "term": "2018-2022",
       "title": "Andelen som reser med cykel ska öka",
-      "description": "Andelen som reser med cykel ska öka. Bilpooler ska också stimuleras. Punkt 36 i avtalet.",
+      "description": "Andelen som reser med cykel ska öka. Punkt 36 i avtalet.",
       "source": {
         "id": "januariavtalet",
         "page": 8,
@@ -3462,11 +3462,44 @@
       "type": "outcome",
       "area": "Infrastruktur och transporter",
       "committee": "TU",
-      "keywords": ["cykel", "cykling", "bilpooler", "hållbara resor"],
+      "keywords": ["cykel", "cykling", "hållbara resor"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p1-8",
+    "ministry": "Infrastrukturdepartementet",
+    "promise": {
+      "id": "januari-stimulera-bilpooler",
+      "term": "2018-2022",
+      "title": "Bilpooler ska stimuleras",
+      "description": "Bilpooler ska stimuleras. Punkt 36 i avtalet.",
+      "source": {
+        "id": "januariavtalet",
+        "page": 8,
+        "quote": "Bilpooler ska stimuleras."
+      },
+      "parties": ["S", "C", "L", "MP"],
+      "roles": {
+        "S": "government",
+        "C": "support",
+        "L": "support",
+        "MP": "government"
+      },
+      "type": "vague",
+      "area": "Infrastruktur och transporter",
+      "committee": "TU",
+      "keywords": ["bilpool", "bildelning"],
+      "verdict": {
+        "value": "not_assessable",
+        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "date": "2026-12-24",
         "history": []
       },
       "evidence": []
@@ -3908,7 +3941,7 @@
       "id": "januari-hallbara-fiskbestand-i-eu",
       "term": "2018-2022",
       "title": "Pådrivande i EU för hållbara fiskbestånd",
-      "description": "Sverige är pådrivande i EU för ett starkare samarbete som anpassar fångstkvoter och fångstmetoder för att uppnå hållbara fiskbestånd. Subventioner som leder till överfiske ska fasas ut, samtidigt som det hållbara småskaliga fiskets konkurrenskraft värnas. Punkt 39 i avtalet.",
+      "description": "Sverige är pådrivande i EU för ett starkare samarbete som anpassar fångstkvoter och fångstmetoder för att uppnå hållbara fiskbestånd. Punkt 39 i avtalet.",
       "source": {
         "id": "januariavtalet",
         "page": 9,
@@ -3924,11 +3957,44 @@
       "type": "other_action",
       "area": "Utrikes, bistånd och EU",
       "committee": "MJU",
-      "keywords": ["fiskekvoter", "EU:s fiskeripolitik", "fiskbestånd", "överfiske"],
+      "keywords": ["fiskekvoter", "EU:s fiskeripolitik", "fiskbestånd"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p9-16",
+    "ministry": "Miljödepartementet",
+    "promise": {
+      "id": "januari-fasa-ut-subventioner-som-leder-till-overfiske",
+      "term": "2018-2022",
+      "title": "Fasa ut subventioner som leder till överfiske",
+      "description": "Subventioner som leder till överfiske fasas ut, samtidigt som det hållbara småskaliga fiskets konkurrenskraft värnas. Punkt 39 i avtalet.",
+      "source": {
+        "id": "januariavtalet",
+        "page": 9,
+        "quote": "Subventioner som leder till överfiske ska fasas ut, samtidigt som det hållbara småskaliga fiskets konkurrenskraft värnas."
+      },
+      "parties": ["S", "C", "L", "MP"],
+      "roles": {
+        "S": "government",
+        "C": "support",
+        "L": "support",
+        "MP": "government"
+      },
+      "type": "other_action",
+      "area": "Utrikes, bistånd och EU",
+      "committee": "MJU",
+      "keywords": ["överfiske", "fiskesubventioner", "småskaligt fiske"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-24",
         "history": []
       },
       "evidence": []
@@ -4218,13 +4284,13 @@
         "L": "support",
         "MP": "government"
       },
-      "type": "vague",
+      "type": "other_action",
       "area": "Migration och integration",
       "committee": "AU",
       "keywords": ["etableringsersättning", "krav", "aktivitetskrav"],
       "verdict": {
-        "value": "not_assessable",
-        "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
+        "value": "unassessed",
+        "reasoning": "",
         "date": "2026-12-23",
         "history": []
       },
@@ -5517,7 +5583,7 @@
       "id": "januari-stod-till-elever-med-sarskilda-behov",
       "term": "2018-2022",
       "title": "Resursskolor, särskolan och stöd till elever med NPF stärks",
-      "description": "Resursskolor utvecklas, särskolan stärks, skolans kunskap om och stöd för barn med neuropsykiatriska svårigheter ökar, specialpedagogiken byggs ut och fler speciallärare och lärare i svenska som andraspråk fortbildas. Det investeras också i goda lärmiljöer och små grupper i förskola och fritidshem. Punkt 52 i avtalet.",
+      "description": "Resursskolor utvecklas, särskolan stärks, skolans kunskap om och stöd för barn med neuropsykiatriska svårigheter ökar och specialpedagogiken byggs ut. Punkt 52 i avtalet.",
       "source": {
         "id": "januariavtalet",
         "page": 12,
@@ -5533,11 +5599,77 @@
       "type": "vague",
       "area": "Skola och utbildning",
       "committee": "UbU",
-      "keywords": ["resursskolor", "särskolan", "NPF", "specialpedagogik", "speciallärare"],
+      "keywords": ["resursskolor", "särskolan", "NPF", "specialpedagogik"],
       "verdict": {
         "value": "not_assessable",
         "reasoning": "Löftet är så allmänt formulerat att det inte går att bedöma mot objektiva kriterier. Bedömningen gjordes vid import av avtalet.",
         "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p9-16",
+    "ministry": "Utbildningsdepartementet",
+    "promise": {
+      "id": "januari-fortbildning-speciallarare-och-svenska-som-andrasprak",
+      "term": "2018-2022",
+      "title": "Fortbildning för fler speciallärare och lärare i svenska som andraspråk",
+      "description": "Fler speciallärare och lärare i svenska som andraspråk får fortbildning. Punkt 52 i avtalet.",
+      "source": {
+        "id": "januariavtalet",
+        "page": 12,
+        "quote": "Fler speciallärare och lärare i svenska som andraspråk ska fortbildas."
+      },
+      "parties": ["S", "C", "L", "MP"],
+      "roles": {
+        "S": "government",
+        "C": "support",
+        "L": "support",
+        "MP": "government"
+      },
+      "type": "other_action",
+      "area": "Skola och utbildning",
+      "committee": "UbU",
+      "keywords": ["speciallärare", "svenska som andraspråk", "fortbildning", "Skolverket"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-24",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p9-16",
+    "ministry": "Utbildningsdepartementet",
+    "promise": {
+      "id": "januari-larmiljoer-och-sma-grupper-forskola-fritids",
+      "term": "2018-2022",
+      "title": "Goda lärmiljöer och små grupper i förskola och fritidshem",
+      "description": "Förskola och fritidshem får investeringar i goda lärmiljöer och små grupper. Punkt 52 i avtalet.",
+      "source": {
+        "id": "januariavtalet",
+        "page": 12,
+        "quote": "Investera i goda lärmiljöer och små grupper i förskola och fritidshem."
+      },
+      "parties": ["S", "C", "L", "MP"],
+      "roles": {
+        "S": "government",
+        "C": "support",
+        "L": "support",
+        "MP": "government"
+      },
+      "type": "budget",
+      "area": "Skola och utbildning",
+      "committee": "UbU",
+      "keywords": ["lärmiljö", "barngrupper", "förskola", "fritidshem"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-24",
         "history": []
       },
       "evidence": []
@@ -5615,8 +5747,8 @@
     "promise": {
       "id": "januari-fler-lararassistenter",
       "term": "2018-2022",
-      "title": "Resurser för fler lärarassistenter och nationella riktlinjer för avlastning",
-      "description": "Resurser tillförs för att anställa fler lärarassistenter, och nationella riktlinjer tas fram för hur lärarassistenter, socionomer och andra yrkesgrupper kan avlasta lärarna. Tidplan i avtalet: riktlinjerna genom uppdrag till Skolverket efter vårändringsbudgeten 2019. Punkt 53 i avtalet.",
+      "title": "Resurser för fler lärarassistenter",
+      "description": "Resurser tillförs för att anställa fler lärarassistenter. Punkt 53 i avtalet.",
       "source": {
         "id": "januariavtalet",
         "page": 12,
@@ -5632,11 +5764,44 @@
       "type": "budget",
       "area": "Skola och utbildning",
       "committee": "UbU",
-      "keywords": ["lärarassistenter", "avlastning", "statsbidrag", "Skolverket"],
+      "keywords": ["lärarassistenter", "statsbidrag"],
       "verdict": {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23",
+        "history": []
+      },
+      "evidence": []
+    }
+  },
+  {
+    "chunk": "p9-16",
+    "ministry": "Utbildningsdepartementet",
+    "promise": {
+      "id": "januari-riktlinjer-for-avlastning-av-larare",
+      "term": "2018-2022",
+      "title": "Nationella riktlinjer för att avlasta lärarna",
+      "description": "Nationella riktlinjer tas fram för hur lärarassistenter, socionomer och andra yrkesgrupper kan avlasta lärarna. Tidplan i avtalet: uppdrag till Skolverket efter vårändringsbudgeten 2019. Punkt 53 i avtalet.",
+      "source": {
+        "id": "januariavtalet",
+        "page": 12,
+        "quote": "Nationella riktlinjer tas fram för hur lärarassistenter, socionomer och andra yrkesgrupper ska kunna avlasta lärarna"
+      },
+      "parties": ["S", "C", "L", "MP"],
+      "roles": {
+        "S": "government",
+        "C": "support",
+        "L": "support",
+        "MP": "government"
+      },
+      "type": "other_action",
+      "area": "Skola och utbildning",
+      "committee": "UbU",
+      "keywords": ["lärarassistenter", "riktlinjer", "avlasta lärarna", "Skolverket"],
+      "verdict": {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-24",
         "history": []
       },
       "evidence": []
