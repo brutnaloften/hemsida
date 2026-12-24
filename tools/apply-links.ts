@@ -42,6 +42,7 @@ import { parseArgs } from 'node:util';
 import {
   applyLinks,
   applyLinksIncremental,
+  decidedBetsFor,
   isDowngrade,
   mergeRunPairs,
   mergeSfsResults,
@@ -376,6 +377,9 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     evidence: [...datedEvidence],
     verdict: reopen ? preExpiryVerdict(parsed.verdict) : parsed.verdict,
   };
+  const promiseDecidedBets = decidedBetsFor(promise, decidedBets, (dokId) =>
+    betDecidedKnown.has(dokId),
+  );
   let applied = values.incremental
     ? applyLinksIncremental(
         promise,
@@ -387,7 +391,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         rejectedBy.get(id) ?? new Set(),
         dirOverrides,
         incrementalMinConfidence,
-        decidedBets,
+        promiseDecidedBets,
       )
     : applyLinks(
         promise,
@@ -398,7 +402,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         sfs,
         rejectedBy.get(id) ?? new Set(),
         dirOverrides,
-        decidedBets,
+        promiseDecidedBets,
       );
   if (!applied && datedEvidence !== parsed.evidence && !reopen)
     applied = { evidence: promise.evidence, verdict: promise.verdict };
