@@ -17,10 +17,10 @@
   "committee": "UbU",
   "keywords": ["auktoritet", "lärare", "rektorer", "studiero", "ordning och reda"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen beslutade i november 2023 ett utredningsuppdrag om trygghet och studiero i skolan. Utredaren ska se över hur rektorers och lärares ansvar och befogenheter kan stärkas, bland annat att tydliggöra hur personal kan upprätthålla ordning, ta bort dokumentationskrav vid utvisning ur undervisningen och göra det lättare att hantera störningar. Dokumentet är ett direktiv, inget beslut om ändrade regler.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen gav i november 2023 direktiv om en utredning om trygghet och studiero i skolan. Riksdagen beslutade i maj och juni 2025 om förslag om bland annat Skolor mot brott, och en ändring i skollagen trädde i kraft 1 juli 2025. Efter ett riksdagsbeslut i maj 2026 om bättre förutsättningar för trygghet och studiero trädde en ny ändring i skollagen i kraft 1 augusti 2026. Lagändringarna genomför en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen beslutade i november 2023 ett utredningsuppdrag om trygghet och studiero i skolan. Utredaren ska se över hur rektorers och lärares ansvar och befogenheter kan stärkas, bland annat att tydliggöra hur personal kan upprätthålla ordning, ta bort dokumentationskrav vid utvisning ur undervisningen och göra det lättare att hantera störningar. Dokumentet är ett direktiv, inget beslut om ändrade regler.",
         "date": "2026-11-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen beslutade i november 2023 ett utredningsuppdrag om trygghet och studiero i skolan. Utredaren ska se över hur rektorers och lärares ansvar och befogenheter kan stärkas, bland annat att tydliggöra hur personal kan upprätthålla ordning, ta bort dokumentationskrav vid utvisning ur undervisningen och göra det lättare att hantera störningar. Dokumentet är ett direktiv, inget beslut om ändrade regler.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -54,6 +60,76 @@
       "title": "Varaktigt förbättrad trygghet och studiero i skolan",
       "date": "2023-11-02",
       "url": "https://data.riksdagen.se/dokument/HBB1154.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03160",
+      "designation": "Prop. 2024/25:160",
+      "title": "Skolor mot brott",
+      "date": "2025-04-16",
+      "url": "https://data.riksdagen.se/dokument/HC03160.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01UbU21",
+      "designation": "Bet. 2024/25:UbU21",
+      "title": "Skolor mot brott",
+      "date": "2025-05-23",
+      "url": "https://data.riksdagen.se/dokument/HC01UbU21.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01UbU17",
+      "designation": "Bet. 2024/25:UbU17",
+      "title": "En tioårig grundskola",
+      "date": "2025-06-09",
+      "url": "https://data.riksdagen.se/dokument/HC01UbU17.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-625",
+      "designation": "SFS 2025:625",
+      "title": "Lag (2025:625) om ändring i skollagen (2010:800)",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025625.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga nya ingripandebefogenheter för lärare i stökiga situationer (utöver att särskilt utsedda personer kan undersöka/omhänderta), och inget om att generellt stärka lärares auktoritet."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03193",
+      "designation": "Prop. 2025/26:193",
+      "title": "Bättre förutsättningar för trygghet och studiero i skolan",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03193.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU22",
+      "designation": "Bet. 2025/26:UbU22",
+      "title": "Bättre förutsättningar för trygghet och studiero i skolan",
+      "date": "2026-05-22",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU22.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1198",
+      "designation": "SFS 2026:1198",
+      "title": "Lag (2026:1198) om ändring i skollagen (2010:800)",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261198.html",
       "relevance": "full",
       "note": null
     }

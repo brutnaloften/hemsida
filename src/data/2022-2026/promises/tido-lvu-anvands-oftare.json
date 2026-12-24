@@ -26,10 +26,10 @@
     "hedersförtryck"
   ],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i november 2023 en utredning i uppdrag att föreslå vidare grunder för vård enligt LVU, bland annat vid hedersförtryck och hem med kopplingar till organiserad brottslighet. I april 2025 la utredningen fram förslag om detta. I februari 2026 kom ett nytt förslag om bland annat enklare akuta omhändertaganden, som täcker en del av löftet. Dokumenten visar förslag, inget beslut.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen gav i november 2023 direktiv om en översyn av LVU, och en utredning föreslog i april 2025 ändringar. Regeringen lade i juni 2026 fram en proposition, och riksdagen beslutade i augusti 2026 om en ny lag om omhändertagande för vård av barn och unga. Lagen träder i kraft 1 januari 2027 och täcker en del av löftet.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -41,6 +41,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i november 2023 en utredning i uppdrag att föreslå vidare grunder för vård enligt LVU, bland annat vid hedersförtryck och hem med kopplingar till organiserad brottslighet. I april 2025 la utredningen fram förslag om detta. I februari 2026 kom ett nytt förslag om bland annat enklare akuta omhändertaganden, som täcker en del av löftet. Dokumenten visar förslag, inget beslut.",
         "date": "2026-11-11"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i november 2023 en utredning i uppdrag att föreslå vidare grunder för vård enligt LVU, bland annat vid hedersförtryck och hem med kopplingar till organiserad brottslighet. I april 2025 la utredningen fram förslag om detta. I februari 2026 kom ett nytt förslag om bland annat enklare akuta omhändertaganden, som täcker en del av löftet. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -74,6 +80,46 @@
       "url": "https://data.riksdagen.se/dokument/HEB38.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03294",
+      "designation": "Prop. 2025/26:294",
+      "title": "För barns rättigheter och trygghet – en ny lag om omhändertagande för vård av barn och unga",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03294.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU38",
+      "designation": "Bet. 2025/26:SoU38",
+      "title": "För barns rättigheter och trygghet – en ny lag om omhändertagande för vård av barn och unga",
+      "date": "2026-08-07",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU38.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU41",
+      "designation": "Bet. 2025/26:JuU41",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2026-08-12",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU41.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1600",
+      "designation": "SFS 2026:1600",
+      "title": "Lag (2026:1600) om omhändertagande för vård av barn och unga",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261600.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inget krav eller mål om att LVU faktiskt ska användas oftare; den är i stora delar en redaktionell omarbetning av LVU och säkerställer inte ökad tillämpning."
     }
   ]
 }

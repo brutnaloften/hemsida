@@ -17,16 +17,22 @@
   "committee": "SfU",
   "keywords": ["föräldraförsäkring", "reserverade månader", "föräldradagar"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen har beslutat om anslagen för utgiftsområdet för ekonomisk trygghet för familjer och barn för budgetåren 2023, 2024 och 2026. Besluten gäller utgiftsområdet i sin helhet, och löftet gäller att göra föräldraförsäkringen flexibel och familjevänlig, så för en bedömning behövs ett beslut om föräldraförsäkringens regler.",
-    "date": "2026-11-25",
+    "reasoning": "Riksdagen beslutade i december 2022 och december 2023 om budgetförslag för ekonomisk trygghet för familjer och barn. Ändringar i socialförsäkringsbalken trädde i kraft 1 januari 2024, och ändringar i föräldraledighetslagen 1 juli 2024. Dessa lagändringar täcker en del av löftet om en flexibel och familjevänlig föräldraförsäkring.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Riksdagen har beslutat om anslagen för utgiftsområdet för ekonomisk trygghet för familjer och barn för budgetåren 2023, 2024 och 2026. Besluten gäller utgiftsområdet i sin helhet, och löftet gäller att göra föräldraförsäkringen flexibel och familjevänlig, så för en bedömning behövs ett beslut om föräldraförsäkringens regler.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen har beslutat om anslagen för utgiftsområdet för ekonomisk trygghet för familjer och barn för budgetåren 2023, 2024 och 2026. Besluten gäller utgiftsområdet i sin helhet, och löftet gäller att göra föräldraförsäkringen flexibel och familjevänlig, så för en bedömning behövs ett beslut om föräldraförsäkringens regler.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -50,6 +56,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HB031",
+      "designation": "Prop. 2023/24:1",
+      "title": "Budgetpropositionen för 2024",
+      "date": "2023-09-20",
+      "url": "https://data.riksdagen.se/dokument/HB031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HB01SfU3",
       "designation": "Bet. 2023/24:SfU3",
@@ -58,6 +74,26 @@
       "url": "https://data.riksdagen.se/dokument/HB01SfU3.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-905",
+      "designation": "SFS 2023:905",
+      "title": "Lag (2023:905) om ändring i socialförsäkringsbalken",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023905.html",
+      "relevance": "partial",
+      "note": "Löftet om en bred, flexibel och familjevänlig föräldraförsäkring är mycket allmänt formulerat, och lagen innehåller bara vissa delar (överlåtelse och samtidigt uttag). Övriga reformer av föräldraförsäkringen, till exempel andra regler om ersättning och uttag, ingår inte."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-906",
+      "designation": "SFS 2023:906",
+      "title": "Lag (2023:906) om ändring i föräldraledighetslagen (1995:584)",
+      "date": "2024-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023906.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte en bredare reform av föräldraförsäkringen (t.ex. ändrade dagar, nivåer eller överlåtelseregler i socialförsäkringsbalken) och ingen helhet av en flexibel och familjevänlig föräldraförsäkring."
     },
     {
       "kind": "bet",

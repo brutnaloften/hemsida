@@ -17,10 +17,10 @@
   "committee": "JuU",
   "keywords": ["straffmyndighetsålder", "ungdomskriminalitet"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att överväga en lägre straffmyndighetsålder och, om det är lämpligt, lägga fram de lagförslag som behövs. Uppdraget ingår i ett bredare arbete om skärpta regler för unga lagöverträdare. Dokumentet är ett utredningsdirektiv och visar inget beslut om att sänka åldern.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att se över skärpta regler för unga lagöverträdare. I juni 2026 lade regeringen fram en proposition, och riksdagen beslutade om den i augusti 2026. Sedan den 10 september 2026 kan en 14-åring dömas till straff för brott där straffet är lägst fyra års fängelse. Lagen genomför en del av löftet om att sänka straffmyndighetsåldern.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att överväga en lägre straffmyndighetsålder och, om det är lämpligt, lägga fram de lagförslag som behövs. Uppdraget ingår i ett bredare arbete om skärpta regler för unga lagöverträdare. Dokumentet är ett utredningsdirektiv och visar inget beslut om att sänka åldern.",
         "date": "2026-11-12"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att överväga en lägre straffmyndighetsålder och, om det är lämpligt, lägga fram de lagförslag som behövs. Uppdraget ingår i ett bredare arbete om skärpta regler för unga lagöverträdare. Dokumentet är ett utredningsdirektiv och visar inget beslut om att sänka åldern.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -53,6 +59,36 @@
       "url": "https://data.riksdagen.se/dokument/HBB1112.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03293",
+      "designation": "Prop. 2025/26:293",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03293.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU41",
+      "designation": "Bet. 2025/26:JuU41",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2026-08-12",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU41.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1528",
+      "designation": "SFS 2026:1528",
+      "title": "Lag (2026:1528) om ändring i brottsbalken",
+      "date": "2026-09-10",
+      "url": "https://svenskforfattningssamling.se/doc/20261528.html",
+      "relevance": "partial",
+      "note": "Åldern sänks inte generellt för alla brott, och sänkningen är tidsbegränsad till fem år (den andra lagen, som tar bort den, träder i kraft 2031)."
     }
   ]
 }

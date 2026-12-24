@@ -26,10 +26,10 @@
     "bidragsberoende"
   ],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning lade i februari 2025 fram ett förslag på en modell för bidragstak. Enligt förslaget ska försörjningsstödet begränsas till 80 procent av disponibel inkomst vid en lön på 22 000 kronor. Utredningen täcker bara en del av löftet, och dokumenten visar förslag, inget beslut. Utredningen rekommenderar att taket införs efter individualisering.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen lade i mars 2026 fram förslag om reformerat försörjningsstöd med bidragstak och om aktivitetskrav, och riksdagen beslutade om båda i maj 2026. En ändring i socialtjänstlagen trädde i kraft 1 juli 2026 och täcker en del av löftet. En ytterligare ändring i socialtjänstlagen är beslutad och träder i kraft 1 januari 2027.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -41,6 +41,12 @@
         "assessedBy": "ai",
         "reasoning": "En statlig utredning lade i februari 2025 fram ett förslag på en modell för bidragstak. Enligt förslaget ska försörjningsstödet begränsas till 80 procent av disponibel inkomst vid en lön på 22 000 kronor. Utredningen täcker bara en del av löftet, och dokumenten visar förslag, inget beslut. Utredningen rekommenderar att taket införs efter individualisering.",
         "date": "2026-11-11"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lade i februari 2025 fram ett förslag på en modell för bidragstak. Enligt förslaget ska försörjningsstödet begränsas till 80 procent av disponibel inkomst vid en lön på 22 000 kronor. Utredningen täcker bara en del av löftet, och dokumenten visar förslag, inget beslut. Utredningen rekommenderar att taket införs efter individualisering.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -54,6 +60,66 @@
       "url": "https://data.riksdagen.se/dokument/HDB315.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03201",
+      "designation": "Prop. 2025/26:201",
+      "title": "Reformerat försörjningsstöd – bidragstak och ökade möjligheter till arbete",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03201.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03207",
+      "designation": "Prop. 2025/26:207",
+      "title": "Aktivitetskrav för mottagare av försörjningsstöd",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03207.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU29",
+      "designation": "Bet. 2025/26:SoU29",
+      "title": "Aktivitetskrav för mottagare av försörjningsstöd",
+      "date": "2026-05-20",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU29.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU30",
+      "designation": "Bet. 2025/26:SoU30",
+      "title": "Reformerat försörjningsstöd – bidragstak och ökade möjligheter till arbete",
+      "date": "2026-05-20",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-730",
+      "designation": "SFS 2026:730",
+      "title": "Lag (2026:730) om ändring i socialtjänstlagen (2025:400)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026730.html",
+      "relevance": "partial",
+      "note": "Lagen genomför varken lägre skatt för låg- och medelinkomsttagare eller något bidragstak som säkerställer att bidrag aldrig ger högre inkomst än arbete."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-897",
+      "designation": "SFS 2026:897",
+      "title": "Lag (2026:897) om ändring i socialtjänstlagen (2025:400)",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026897.html",
+      "relevance": "partial",
+      "note": "Den sänkta skatten för låg- och medelinkomsttagare ingår inte. Texten visar inte heller ett fullständigt bidragstak i lagen eller ett aktivitetskrav i hela Sverige. Riksnormens nya beräkning och begränsningen för större hushåll syns inte i den avkortade lagtexten."
     }
   ]
 }

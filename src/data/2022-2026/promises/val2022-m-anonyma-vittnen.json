@@ -17,10 +17,10 @@
   "committee": "JuU",
   "keywords": ["anonyma vittnen", "vittnen", "rättegång", "vittnesskydd"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i december 2022 en utredare i uppdrag att föreslå ett system med anonyma vittnen, så att fler vågar vittna. I oktober 2023 lade utredningen fram ett förslag om en ny lag som gör det möjligt att höra vittnen anonymt i brottmål. Dokumenten visar uppdrag och förslag, inget beslut.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen tillsatte en utredning i december 2022, som lämnade sitt betänkande i oktober 2023. I oktober 2024 lade regeringen fram en proposition och riksdagen beslutade i november 2024 i enlighet med den. Lagen som genomför löftet om anonyma vittnen i brottmål trädde i kraft den 1 januari 2025, tillsammans med en följdändring i rättegångsbalken.",
+    "date": "2026-12-24",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i december 2022 en utredare i uppdrag att föreslå ett system med anonyma vittnen, så att fler vågar vittna. I oktober 2023 lade utredningen fram ett förslag om en ny lag som gör det möjligt att höra vittnen anonymt i brottmål. Dokumenten visar uppdrag och förslag, inget beslut.",
         "date": "2026-11-15"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i december 2022 en utredare i uppdrag att föreslå ett system med anonyma vittnen, så att fler vågar vittna. I oktober 2023 lade utredningen fram ett förslag om en ny lag som gör det möjligt att höra vittnen anonymt i brottmål. Dokumenten visar uppdrag och förslag, inget beslut.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -63,6 +69,46 @@
       "url": "https://data.riksdagen.se/dokument/HBB367.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC0320",
+      "designation": "Prop. 2024/25:20",
+      "title": "Anonyma vittnen",
+      "date": "2024-10-01",
+      "url": "https://data.riksdagen.se/dokument/HC0320.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU6",
+      "designation": "Bet. 2024/25:JuU6",
+      "title": "Anonyma vittnen",
+      "date": "2024-11-21",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU6.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-1180",
+      "designation": "SFS 2024:1180",
+      "title": "Lag (2024:1180) om anonyma vittnen i brottmål",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20241180.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-1181",
+      "designation": "SFS 2024:1181",
+      "title": "Lag (2024:1181) om ändring i rättegångsbalken",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20241181.html",
+      "relevance": "partial",
+      "note": "Själva möjligheten att höra vittnen anonymt, med villkor och beslutsförfarande, finns i den separata lagen (2024:1180) om anonyma vittnen i brottmål, inte i denna lag."
     }
   ]
 }
