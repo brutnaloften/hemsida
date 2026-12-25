@@ -288,6 +288,7 @@ async function run(): Promise<void> {
       job.nonLegislative,
       job.souVerifiedFromDir,
       job.completeThrough,
+      job.prompt,
     );
     if (problems.length > 0) throw new Error(`pinned text rejected: ${problems.join(', ')}`);
     pins[values.pin] = { key: job.key, reasoning: values.text, evidence: job.evidence };
@@ -316,6 +317,7 @@ async function run(): Promise<void> {
         job.nonLegislative,
         job.souVerifiedFromDir,
         job.completeThrough,
+        job.prompt,
       );
       if (problems.length > 0) {
         console.warn(`pin for ${id} not carried over: ${problems.join(', ')}`);
@@ -339,6 +341,7 @@ async function run(): Promise<void> {
       job.nonLegislative,
       job.souVerifiedFromDir,
       job.completeThrough,
+      job.prompt,
     );
     if (problems.length > 0) throw new Error(`pin for ${id} rejected: ${problems.join(', ')}`);
     if (values['dry-run']) dryRunTexts.set(job.key, pin.reasoning);

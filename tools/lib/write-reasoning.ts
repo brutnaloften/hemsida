@@ -636,6 +636,30 @@ export function absenceSentences(text: string): string[] {
     .filter((x) => ABSENCE_CLAIM.test(x) || TIDO_ABSENCE_EXTRA.test(x));
 }
 
+/** The reasoning prompt (promise and documents) is itself about AI, so the text may say the word. */
+const AI_SUBJECT =
+  /(?<![\p{L}])AI(?![\p{L}])|[Aa]rtificiell\p{L}*\s+[Ii]ntelligens|[Aa]rtificial\s+[Ii]ntelligence/u;
+
+/**
+ * The text speaking of its own author. Rejected even when the subject is AI, where a bare "AI" or
+ * "AI-modell" may be what the documents describe.
+ */
+const AI_SELF_REFERENCE =
+  /(?<![\p{L}])(?:skriven|skrivet|gjord|gjort|sammanfattad|bedömd|bedömt|framtagen|genererad|skapad|författad)\s+av\s+(?:en\s+)?AI(?:-(?:språk)?modell|-assistent)?(?![\p{L}-])|(?<![\p{L}])AI-(?:(?:baserad|genererad)\s+)?bedömning|(?:^|[.!?]\s+)Som\s+(?:en\s+)?AI(?:-(?:språk)?modell|-assistent)?(?![\p{L}-])/iu;
+
+/** Words for the writer or the text itself; with "AI" in the same sentence it is a self-reference. */
+const WRITER_OR_TEXT =
+  /(?<![\p{L}])(?:jag|mig|min|texten|motiveringen|sammanfattningen|bedömningen)(?![\p{L}])/iu;
+
+function refersToItselfAsAi(text: string): boolean {
+  return (
+    AI_SELF_REFERENCE.test(text) ||
+    text
+      .split(/(?<=[.!?])\s+/)
+      .some((s) => /(?<![\p{L}])AI(?![\p{L}])/u.test(s) && WRITER_OR_TEXT.test(s))
+  );
+}
+
 /**
  * Rejects text that name-drops documents or breaks the rules the prompt sets. `lawInForce` says that
  * an SFS item with an in-force date on or before today is among the evidence; only then may the text
@@ -657,6 +681,9 @@ export function absenceSentences(text: string): string[] {
  * is for the specific sentence the prompt licensed, not for any mention of the register. Defaults to
  * `undefined`, so every existing caller (and every cached text written before this parameter existed)
  * keeps the exact same, stricter behaviour.
+ *
+ * `prompt` (hemsida-nrpw) is the job's own reasoning prompt. When it is about AI, the text may
+ * mention AI as a subject; a reference to its own author is still rejected. Without it, any "AI" is.
  */
 export function reasoningProblems(
   text: string,
@@ -667,6 +694,7 @@ export function reasoningProblems(
   nonLegislative = false,
   souVerifiedFromDir = false,
   completeThrough?: string,
+  prompt?: string,
 ): string[] {
   const problems: string[] = [];
   // No text may claim absence (hemsida-6vh); manifesto texts used a narrower rule until hemsida-9ql.
@@ -711,7 +739,8 @@ export function reasoningProblems(
     text.split(/(?<=[.!?])\s+/).some((x) => IN_FORCE_CLAIM.test(x.replace(NEGATED_IN_FORCE, '')))
   )
     problems.push('claims a law is in force');
-  if (/\bAI\b|AI-modell/.test(text)) problems.push('mentions AI');
+  if (refersToItselfAsAi(text) || (/\bAI\b|AI-modell/.test(text) && !AI_SUBJECT.test(prompt ?? '')))
+    problems.push('mentions AI');
   if (/fler dokument|kan finnas/i.test(text)) problems.push('adds a completeness caveat');
   if (STILL_PENDING_CLAIM.test(text)) problems.push('claims something is still being prepared');
   // The model only sees linked documents, so it cannot know that nothing else was decided or proposed.
@@ -777,6 +806,7 @@ export function isReasoningCached(
     | 'nonLegislative'
     | 'souVerifiedFromDir'
     | 'completeThrough'
+    | 'prompt'
   >,
 ): boolean {
   return (
@@ -790,6 +820,7 @@ export function isReasoningCached(
       job.nonLegislative,
       job.souVerifiedFromDir,
       job.completeThrough,
+      job.prompt,
     ).length === 0
   );
 }
@@ -1154,6 +1185,7 @@ export async function runReasoningJobs(
             job.nonLegislative,
             job.souVerifiedFromDir,
             job.completeThrough,
+            job.prompt,
           );
           if (problems.length === 0) {
             opts.writeCache(job.key, result.reasoning);
