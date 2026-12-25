@@ -17,15 +17,21 @@
   "committee": "NU",
   "keywords": ["vindkraft", "kommuner", "kommunalt incitament", "vindkraftsersättning"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i november 2022 en utredning i uppdrag att föreslå starkare ekonomiska incitament för kommuner som tar emot vindkraft. I april 2026 la regeringen fram ett förslag om intäktsdelning, och riksdagen biföll det i maj 2026. Lagen trädde i kraft 1 juli 2026 och ger pengar till boende nära vindkraftverk, alltså en del av löftet.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen beslutade i november 2022 tilläggsdirektiv till utredningen om stärkta incitament för kommuner att medverka till utbyggd vindkraft. Enligt direktivet ska förslagen finansieras av dem som driver vindkraftverken. I april 2026 skrev regeringen i en proposition om vindkraft i kommuner att ersättningen till kommuner med vindkraft bör vara långsiktig och att pengar ur budgeten för 2025 och 2026 har fördelats till berörda kommuner. Riksdagen avslog i juni 2026 motioner om andra lösningar för ersättning till kommunerna.",
+    "date": "2026-12-25",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i november 2022 en utredning i uppdrag att föreslå starkare ekonomiska incitament för kommuner som tar emot vindkraft. I april 2026 la regeringen fram ett förslag om intäktsdelning, och riksdagen biföll det i maj 2026. Lagen trädde i kraft 1 juli 2026 och ger pengar till boende nära vindkraftverk, alltså en del av löftet.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -59,16 +65,6 @@
       "url": "https://data.riksdagen.se/dokument/HD01NU20.html",
       "relevance": "partial",
       "note": null
-    },
-    {
-      "kind": "sfs",
-      "dok_id": "sfs-2026-1113",
-      "designation": "SFS 2026:1113",
-      "title": "Lag (2026:1113) om intäktsdelning från vindkraftsanläggningar",
-      "date": "2026-07-01",
-      "url": "https://svenskforfattningssamling.se/doc/20261113.html",
-      "relevance": "partial",
-      "note": "Stödet går till närboende fastighetsägare och inte till kommuner som medverkar till vindkraftsutbyggnad, och det är inte ett stöd till kommuner."
     }
   ]
 }
