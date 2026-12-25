@@ -583,7 +583,7 @@ const stillCited = selected.flatMap((p) =>
 );
 if (stillCited.length > 0) {
   console.warn(
-    `\n${stillCited.length} evidence entries are rejected or blocked for their promise but still cited (nothing removed; rerun with --sfs-store and --sfs-run, or check by hand):\n${stillCited.join('\n')}`,
+    `\n${stillCited.length} evidence entries are rejected or blocked for their promise but still cited (nothing removed; ${sfs ? 'check by hand' : 'rerun with --sfs-store and --sfs-run, or check by hand'}):\n${stillCited.join('\n')}`,
   );
 }
 if (values['touched-out']) writeJson(resolve(values['touched-out']), touched.slice().sort());

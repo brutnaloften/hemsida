@@ -211,7 +211,10 @@ export function extractToc(raw: string): TocEntry[] {
     // alone in a cell or not; with it, a sub-entry ("8.3.4") would read as a top-level section.
     let nonEmpty = cells.filter((c) => c !== '');
     if (nonEmpty.length > 0) {
-      const first = nonEmpty[0]!.replace(/^(Prop|Skr)\. \d{4}\/\d{2}:\d+\s*(?=\d|Bilaga|$)/, '');
+      const first = nonEmpty[0]!.replace(
+        /^(Prop|Skr)\. \d{4}\/\d{2}:\d+(?!\d)\s*(?=\d|Bilaga|$)/,
+        '',
+      );
       nonEmpty = first === '' ? nonEmpty.slice(1) : [first, ...nonEmpty.slice(1)];
     }
     if (nonEmpty.length === 0) {

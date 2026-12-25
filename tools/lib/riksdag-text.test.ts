@@ -455,6 +455,16 @@ describe('PDF-to-HTML sections (SOU, Ds, prop)', () => {
     ]);
   });
 
+  it('does not cut a section number out of the running header (hemsida-dbm)', () => {
+    const toc = SOU_PDF_TOC.replace('>Sammanfattning ', '>Prop. 2021/22:286 Sammanfattning ');
+    expect(toc).not.toBe(SOU_PDF_TOC);
+    expect(extractToc(toc)[0]).toEqual({
+      number: null,
+      title: 'Prop. 2021/22:286 Sammanfattning',
+      page: 3,
+    });
+  });
+
   it('drops the ToC page and sets section from the ToC, synthesising missing headings', () => {
     const paras = annotateParagraphs(parseRiksdagText(SOU_PDF_TOC), 'sou');
     const sec = (start: string) => paras.find((p) => p.text.startsWith(start))?.section;
