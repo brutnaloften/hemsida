@@ -5,7 +5,7 @@
  * bill). The judge sets no verdict; its labels feed apply-links (docs/data-model.md, "Rules for setting
  * a verdict from evidence"). Pure helpers and the judge implementations; tools/judge-sfs.ts does the I/O.
  */
-import { query } from '@anthropic-ai/claude-agent-sdk';
+import { isolatedQuery } from './isolated-query.ts';
 import type Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billing.ts';
@@ -744,13 +744,10 @@ export function createClaudeCoverageJudge(model: string): CoverageJudge {
   return {
     kind: 'claude',
     async judge(prompt, instructions) {
-      for await (const message of query({
+      for await (const message of isolatedQuery({
         prompt,
         options: {
           model,
-          settingSources: [],
-          tools: [],
-          strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
           maxTurns: 3, // structured output occasionally needs a second turn (error_max_turns at 1)
           thinking: { type: 'disabled' },
           systemPrompt: instructions,

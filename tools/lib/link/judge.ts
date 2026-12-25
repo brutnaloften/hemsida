@@ -4,7 +4,7 @@
  * implementing `Judge` and registering it in `createJudge`. Nothing here sets a verdict: judgements are
  * proposals that feed the evidence step.
  */
-import { query } from '@anthropic-ai/claude-agent-sdk';
+import { isolatedQuery } from '../isolated-query.ts';
 import type Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { evalLabelSchema, evalStageSchema } from '../../../src/schema/eval.ts';
@@ -133,13 +133,10 @@ export function createClaudeJudge(model: string): Judge {
     kind: 'claude',
     async judge(input) {
       const prompt = `${promiseBlock(input.promise)}\n\n${evidenceBlock(input.evidence)}`;
-      for await (const message of query({
+      for await (const message of isolatedQuery({
         prompt,
         options: {
           model,
-          settingSources: [], // no CLAUDE.md / project settings bleeding into the prompt
-          tools: [],
-          strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
           maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
           thinking: { type: 'disabled' },
           systemPrompt: input.instructions,
