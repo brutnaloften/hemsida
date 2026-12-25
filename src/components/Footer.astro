@@ -1,5 +1,6 @@
 ---
 import { REPO_URL } from '@/lib/repo';
+import { webSubmissions } from '@/lib/web-submission-site';
 ---
 
 <footer class="bg-muted/40 border-t">
@@ -15,6 +16,13 @@ import { REPO_URL } from '@/lib/repo';
       <a href="om-metoden/#licens" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
         Licens
       </a>
+      {
+        webSubmissions.enabled && (
+          <a href="integritet/" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            Integritet
+          </a>
+        )
+      }
       <a
         href={REPO_URL}
         aria-label="GitHub"

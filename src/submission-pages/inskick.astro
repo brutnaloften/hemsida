@@ -1,0 +1,37 @@
+---
+// Routed only while web submissions are on (astro.config.mjs, src/lib/web-submission-config.mjs).
+// The reply link puts its secret in this page's fragment (/inskick/#412.<token>). What is
+// guaranteed: browsers do not send a fragment in requests or Referer headers, `privateUrl` drops the
+// analytics script here, the island removes the fragment from the address bar (history.replaceState)
+// before Turnstile can load, and it sends the token only in POST bodies to the Worker. The browser's
+// history may still hold the link the visitor opened.
+import Layout from '../layouts/Layout.astro';
+import SubmissionStatus from '../components/submission/SubmissionStatus';
+import { webSubmissions } from '../lib/web-submission-site';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const link = 'underline underline-offset-2 hover:text-foreground';
+---
+
+<Layout
+  title="Dina inskick – Brutna Löften"
+  description="Se hur det har gått för ett inskick till Brutna Löften."
+  privateUrl
+>
+  <article class="container mx-auto max-w-2xl space-y-6 px-4 py-8 md:px-6 md:py-12">
+    <h1 class="text-2xl font-bold tracking-tight md:text-4xl">Inskick</h1>
+    <SubmissionStatus
+      client:load
+      apiUrl={webSubmissions.apiUrl}
+      turnstileSiteKey={webSubmissions.turnstileSiteKey}
+    />
+    <noscript>
+      <p class="text-sm">Sidan behöver JavaScript för att visa läget för ett inskick.</p>
+    </noscript>
+    <p class="text-xs text-muted-foreground">
+      <a href={`${base}om-metoden/#skicka-in`} class={link}>Så granskar vi inskicken</a>
+      {' · '}
+      <a href={`${base}integritet/`} class={link}>Integritet</a>
+    </p>
+  </article>
+</Layout>

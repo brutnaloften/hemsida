@@ -14,11 +14,15 @@ export function publishedDefaultTerm(dataDir) {
 }
 
 /**
- * Leaves out the redirect stubs, /budget/ and the default term's start page (canonical is `/`).
+ * Leaves out the redirect stubs, /budget/, the default term's start page (canonical is `/`) and
+ * the submission status page /inskick/ (noindex; its URL can carry a reply link's secret).
  * @param {string} page absolute URL
  * @param {string | undefined} defaultTerm
  */
 export function isSitemapPage(page, defaultTerm) {
   const { pathname } = new URL(page);
-  return !/^\/(search|partier|budget\/?$)(\/|$)/.test(pathname) && pathname !== `/${defaultTerm}/`;
+  return (
+    !/^\/(search|partier|inskick|budget\/?$)(\/|$)/.test(pathname) &&
+    pathname !== `/${defaultTerm}/`
+  );
 }

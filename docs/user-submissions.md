@@ -590,6 +590,50 @@ issue cannot render a link or image, autolink a URL, add a cross-reference to an
 timeline, or smuggle `@`/`#` back in as an HTML entity. NFKC folds all of it back, so the quote
 locator is unaffected.
 
+## 12. Web submissions: the site (`hemsida-9as6`)
+
+Phase 2b: the forms, receipt, status page and privacy page, all behind one build-time switch,
+`WEB_SUBMISSIONS_ENABLED` in `src/lib/web-submission-config.mjs` (off). While it is off, nothing on
+the built site changes: `/skicka-in/`, `/inskick/` and `/integritet/` are not routed at all (the
+`web-submission-pages` integration in `astro.config.mjs` injects them only when it is on) and every
+entry point keeps its GitHub Issue Form link. Launch is one PR that sets the switch to `true` and
+fills in `TURNSTILE_SITE_KEY` after the owner setup in `worker/README.md`; the build refuses to run
+with the switch on and no site key. Locally, `PUBLIC_WEB_SUBMISSIONS=true pnpm dev` turns it on
+with Cloudflare's always-passing test key, and `PUBLIC_SUBMISSION_API_URL` points it at a local
+`wrangler dev`.
+
+With the switch on:
+
+- **Promise page:** "Föreslå en källa" opens an inline evidence form (React island
+  `src/components/submission/SubmissionForm.tsx`, hydrated when opened), promise fixed.
+- **`/skicka-in/`:** the new-promise form. Parties and sources are those of the current term,
+  chosen with the pipeline's own rules (`src/lib/submission-form-data.ts`, checked against
+  `tools/lib/submission/sources.ts`); `?parti=<code>` preselects a party, which the party page's
+  "Saknas ett löfte?" link uses (current term only). The navbar and the Löften page link here.
+- **Check and send:** a summary of what becomes public, the confirmation checkbox, the Turnstile
+  widget (loaded only at this step) and the send button. Errors map the Worker's codes to Swedish
+  (`src/lib/web-submission.ts`); `invalid` shows the parser's own `problems`. If `/health` says
+  closed, or the Worker cannot be reached, the form shows the GitHub route instead.
+- **Receipt:** the number and the reply link `/inskick/#<number>.<token>`, with copy and follow
+  buttons. The number and token are also kept in `localStorage` (`brutnaloften:inskick:v1`) for
+  the "Dina inskick" list on `/inskick/`; no server stores the list.
+- **`/inskick/`** (`SubmissionStatus.tsx`): with a reply link it shows the latest state and reason
+  and offers the actions the Worker allows (send other documents, retry, withdraw); with `?nr=` it
+  shows the public status only; without either, the device's list. The reasons map
+  `OUTCOME_REASONS` to fixed sentences; no comment text is shown.
+- **The token** travels only in the URL fragment, which browsers do not send in requests or
+  Referer headers. `/inskick/` is rendered with `privateUrl` (`Layout.astro`): no analytics
+  script, `noindex`, `referrer: no-referrer`, and it is left out of the sitemap. The island drops
+  the fragment with `history.replaceState` as soon as it has read it, before Turnstile can load,
+  and keeps the token in memory; the device list opens entries with buttons, not token links. The
+  token is saved in `localStorage` only on the device that submitted. The API client sends it only
+  in POST bodies, with `credentials: 'omit'` and `referrerPolicy: 'no-referrer'`. Browser history
+  may still hold the link the visitor opened, and `/integritet/` says so.
+- **`/integritet/`** names the controller (Pear Programming, `src/lib/publisher.ts`) and describes
+  what the Worker, the islands and the site's own `localStorage` keys store, as pseudonymous data, and says plainly that withdrawal hides the text but cannot erase every copy. Change it whenever one
+  of them changes. The footer links it, and `om-metoden#skicka-in` describes the web flow with the
+  GitHub form as the secondary route.
+
 ## Out of scope (for now)
 
 Same as the original design doc: rate limiting beyond the confirmation gate and the cost caps, and

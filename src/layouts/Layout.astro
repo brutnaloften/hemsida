@@ -26,6 +26,11 @@ interface Props {
   image?: string;
   /** Renders the period bar under the header; set on term-dependent pages only. */
   period?: { kind: PageKind; term: string; param?: string; subtitles?: Record<string, string> };
+  /**
+   * A page whose URL can carry a secret (the reply link of /inskick/, docs/user-submissions.md):
+   * no analytics script, no Referer on links out, and kept out of search engines.
+   */
+  privateUrl?: boolean;
 }
 
 const {
@@ -34,6 +39,7 @@ const {
   image,
   jsonLd = [],
   period,
+  privateUrl = false,
   term,
   title = 'Brutna Löften',
   description = 'En databas över svenska partiers politiska löften. Vi följer dem genom riksdagens dokument och ser om de blir av.',
@@ -61,6 +67,8 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={imageUrl} />
     <meta name="theme-color" content="#ffe14d" />
+    {privateUrl && <meta name="referrer" content="no-referrer" />}
+    {privateUrl && <meta name="robots" content="noindex" />}
     {
       feed && (
         <link
@@ -84,7 +92,7 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
     {
-      import.meta.env.PROD && (
+      import.meta.env.PROD && !privateUrl && (
         <script
           defer
           src="https://analytics.xn--brutnalften-xfb.se/script.js"

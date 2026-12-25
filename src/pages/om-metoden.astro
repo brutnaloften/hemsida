@@ -16,6 +16,7 @@ import { PUBLISHER } from "../lib/publisher";
 import { REPO_URL } from "../lib/repo";
 import { getTerms } from "../lib/term-data";
 import { termOfFilePath } from "../lib/terms";
+import { webSubmissions } from "../lib/web-submission-site";
 
 const sources = (await getCollection("sources")).map((e) => e.data);
 const entries = await getCollection("promises");
@@ -281,6 +282,52 @@ const stages = [
       </p>
     </section>
 
+    {webSubmissions.enabled ? (
+    <section id="skicka-in" class="space-y-3 scroll-mt-20">
+      <h2 class="text-xl font-semibold">Skicka in belägg eller löften</h2>
+      <p>
+        Du kan föreslå ett dokument från riksdagen som belägg för ett löfte, med formuläret på
+        löftets sida, eller <a href="skicka-in/" class="underline underline-offset-4 hover:text-foreground"
+          >föreslå ett löfte</a
+        > som vi har missat. Du behöver inget konto, men det du skickar in blir offentligt.
+      </p>
+      <ol class="list-decimal space-y-2 pl-5">
+        <li>
+          Du fyller i formuläret och ser hur inskicket kommer att visas. Du kryssar i att du förstår
+          att det blir offentligt, gör en säkerhetskontroll och skickar in.
+        </li>
+        <li>
+          Inskicket blir ett offentligt ärende på GitHub. Där syns inte vem som har skickat in det.
+        </li>
+        <li>
+          Två oberoende AI-modeller går automatiskt igenom inskicket. Den ena tar fram förslaget och
+          den andra kontrollerar det mot källan.
+        </li>
+        <li>
+          Godkänns det blir det en pull request, alltså ett ändringsförslag. Det publiceras på sajten
+          först när förslaget har slagits samman.
+        </li>
+      </ol>
+      <p>
+        När du har skickat in får du en personlig länk. Med den kan du följa inskicket, se skälet
+        om det avvisas, skicka andra dokument och dra tillbaka inskicket.
+      </p>
+      <p>
+        Bara dokument från riksdagen (direktiv, utredningar, propositioner och betänkanden) kan skickas
+        in som belägg. Ett nytt löfte måste gälla den pågående mandatperioden och styrkas med ett
+        ordagrant citat ur en källa som redan är registrerad för perioden. Ingenting publiceras utan ett
+        citat som går att hitta i källan. Ett nytt löfte läggs in som &quot;Inte bedömt&quot;.
+      </p>
+      <p>
+        Har du ett GitHub-konto kan du också{" "}
+        <a href={suggestPromiseUrl()} class="underline underline-offset-4 hover:text-foreground"
+          >skicka in direkt på GitHub</a
+        >. Då bekräftar du inskicket genom att kryssa i en ruta i ärendet, och svaret kommer i
+        ärendet. Hur vi hanterar uppgifterna i ett inskick står på sidan om{" "}
+        <a href="integritet/" class="underline underline-offset-4 hover:text-foreground">integritet</a>.
+      </p>
+    </section>
+    ) : (
     <section id="skicka-in" class="space-y-3 scroll-mt-20">
       <h2 class="text-xl font-semibold">Skicka in belägg eller löften</h2>
       <p>
@@ -313,6 +360,7 @@ const stages = [
         ett inskick får du en förklaring i ärendet.
       </p>
     </section>
+    )}
 
     <section class="space-y-3">
       <h2 class="text-xl font-semibold">Rapportera fel</h2>
