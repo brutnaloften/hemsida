@@ -48,6 +48,7 @@ import type {
   RelabelStage,
 } from './types.ts';
 import { CLAUDE_MAX_TURNS } from '../score/scorer.ts';
+import { MIN_QUOTE_LENGTH } from '../quote-length.ts';
 
 /** Default model for the RELABEL call: the producer model (claude-sonnet-5-5), the one that wrote
  * the original evidence/reasoning the review flagged — NEVER the reviewer model (design R-2vi),
@@ -539,14 +540,10 @@ export function relabelCacheKey(
  * confidence), without re-deriving the ranking independently. */
 export const CONFIDENCE_RANK: Record<ReviewConfidence, number> = { low: 0, medium: 1, high: 2 };
 
-/** A quote shorter than this cannot establish a `match`/`partial` label on its own (the prompt asks
- * for "about 40-400 characters"; code review round 1 on this bead: with no lower bound, a one-word
- * "quote" like "Riksdagen" verifies against almost any document, including one that actually
- * REJECTS the promise — see the `false_decision_claim` repro in the review comment). Measured AFTER
- * `collapseWhitespace` (round 3: measuring the raw, un-collapsed quote let padding — repeated
- * spaces, a newline, a run of non-breaking spaces — inflate a real 9-character quote like
- * "Riksdagen" past the floor, since the padding vanishes for the actual substring match anyway). */
-export const MIN_QUOTE_LENGTH = 40;
+// `MIN_QUOTE_LENGTH` lives in the dependency-free `../quote-length.ts` (so the submission issue
+// parser can run in a Cloudflare Worker without pulling in this module's SDK imports); re-exported
+// here for the existing importers.
+export { MIN_QUOTE_LENGTH };
 
 function collapseWhitespace(s: string): string {
   return s.replace(/\s+/g, ' ').trim();

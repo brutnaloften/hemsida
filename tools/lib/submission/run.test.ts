@@ -282,6 +282,7 @@ describe('processSubmission', () => {
       deps,
     );
     expect(outcome.action).toBe('reject');
+    expect(outcome.reject_reason).toBe('promise_not_found');
     expect(outcome.reasons.join(' ')).toMatch(/kunde inte hittas/);
     expect(outcome.spend.spent_usd).toBe(0);
   });
@@ -292,6 +293,7 @@ describe('processSubmission', () => {
     const deps = fakeDeps(dir);
     const outcome = await processSubmission({ issueNumber: 2, issueBody: 'not a form body' }, deps);
     expect(outcome.action).toBe('reject');
+    expect(outcome.reject_reason).toBe('invalid_submission');
     expect(outcome.reasons.length).toBeGreaterThan(0);
   });
 
@@ -326,6 +328,7 @@ describe('processSubmission', () => {
       deps,
     );
     expect(outcome.action).toBe('reject');
+    expect(outcome.reject_reason).toBe('already_known');
     expect(outcome.spend.spent_usd).toBe(0);
     expect(outcome.reasons.join(' ')).toMatch(/redan/);
     const comment = renderIssueComment(outcome);
@@ -360,6 +363,7 @@ describe('processSubmission', () => {
       deps,
     );
     expect(outcome.action).toBe('reject');
+    expect(outcome.reject_reason).toBe('already_known');
     expect(outcome.spend.spent_usd).toBe(0);
     expect(outcome.reasons.join(' ')).toMatch(/avvisats tidigare/);
   });
@@ -388,6 +392,7 @@ describe('processSubmission', () => {
       deps,
     );
     expect(outcome.action).toBe('reject');
+    expect(outcome.reject_reason).toBe('promise_not_drafted');
     expect(outcome.spend.spent_usd).toBe(0);
     expect(outcome.reasons.join(' ')).toMatch(/hittades inte ordagrant/);
   });

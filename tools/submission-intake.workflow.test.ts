@@ -21,8 +21,10 @@ describe('submission-intake.yml', () => {
 
   it('gates the job on the user-submission label', () => {
     const jobsBlock = yaml.slice(yaml.indexOf('\njobs:'));
+    // `if: >` folded scalar since hemsida-taop (the web-App skip clause follows; its behaviour is
+    // evaluated in tools/submission-web.workflow.test.ts).
     expect(jobsBlock).toMatch(
-      /if:\s*contains\(github\.event\.issue\.labels\.\*\.name,\s*'user-submission'\)/,
+      /if:\s*>?\s*contains\(github\.event\.issue\.labels\.\*\.name,\s*'user-submission'\)/,
     );
   });
 

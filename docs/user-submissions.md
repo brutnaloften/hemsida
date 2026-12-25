@@ -491,8 +491,68 @@ detail would need a fresh run of the same method against the current `src/data/2
 tree (which has since changed), so it would not reproduce byte-for-byte the original 16-pair
 sample.
 
+## 10. Web submissions: the pipeline contract (`hemsida-taop`)
+
+Phase 1 of `docs/design/submission-flow.md`: everything the pipeline needs so a Cloudflare Worker
+can later file submissions on a visitor's behalf through a GitHub App. No Worker, App or repo
+variable exists yet, and the path below is **inert until the owner sets
+`SUBMISSION_WEB_BOT_LOGIN`**.
+
+**The issue body.** `tools/lib/submission/issue.ts`'s `renderSubmissionIssueBody(submission)` is
+the inverse of `parseSubmissionIssue`: it renders the Issue Form's own `### <label>` layout and
+verifies the round trip itself, returning `{ body, submission }` where `submission` is exactly what
+the pipeline will parse back (show that one to the visitor as "what will be published"). It refuses
+control, bidi and invisible characters; collapses the quote to one line; swaps `#`, `@`, `<` and `>`
+in the quote and in Övrigt for their fullwidth forms (no field injection, mentions, issue links or
+HTML comments; NFKC folds them back, so `locateQuote` still finds the quote); caps Övrigt at 500
+characters; and accepts a `url` ref only as a plain http(s) URL or a source id. Anything that would
+parse back differently is refused, not filed. `issue.ts` (and `outcome-marker.ts`,
+`web-author.ts`) import nothing but `zod` and each other, no `node:*` and no model SDK, so the
+Worker can import them; a test walks the import graph to keep it that way.
+
+**Who may skip the checkbox.** An issue authored by the web App (`user.type == 'Bot'` and
+`user.login == vars.SUBMISSION_WEB_BOT_LOGIN`, an App's `<slug>[bot]` login, which no person can
+register) and labelled `user-submission` plus `web-submission`:
+
+- `submission-intake.yml` skips it (no checkbox to post; the visitor confirmed on the site).
+- `submission-process.yml` starts on its `issues: opened` event. The `gate` job re-fetches the
+  issue and checks it with `tools/lib/submission/web-author.ts`'s `isWebSubmissionIssue`, which is
+  false for an unset, empty or malformed variable and refuses `github-actions[bot]` and GitHub's
+  own Apps as the configured login. That check replaces `isGenuineConfirmation` for this path
+  only; everything after `gate` is unchanged. The `edited` path refuses App-authored issues, so
+  the two cannot be confused.
+- `tools/submission-web.workflow.test.ts` evaluates the real `if:` expressions
+  (`tools/lib/gha-expression.ts`, GitHub's expression semantics) to show that with the variable
+  absent or empty an App-opened issue never starts `gate` and intake treats it like any other
+  issue, and that once set only the exact App, open, with both labels, gets through.
+
+**Outcome markers.** Every pipeline comment about a submission's fate ends with
+`<!-- submission-outcome v1 state=<state> reason=<reason> -->`
+(`tools/lib/submission/outcome-marker.ts`): `renderIssueComment` (from `reject_reason` on the
+outcome, set by `run.ts` on every rejection), the inline refusals in `submission-process.yml`, and
+the review comment, cap/budget refusals and escalation in `submission-review.yml`. States are
+`proposal`, `rejected`, `needs_human` and `deferred`; "received" (no marker yet) and "published"
+(issue closed as completed by the merged PR) come from the issue itself. A reader maps the pair to a
+fixed Swedish sentence and never renders comment text. The trust rules are in the module doc; in
+short: only `github-actions[bot]` comments count (both login spellings, type `Bot` when known),
+only the last valid marker in a comment, latest comment wins, unknown values are ignored.
+
+**Room for submitter replies.** A later feature may let a submitter answer feedback through the
+Worker, which would post issue comments as the web App. Those stay untrusted data under the rules
+above without any change: the App is not a marker author, no submission workflow listens to issue
+comments, and `submission-review-trigger.yml` ignores Bot-authored PR comments (all three asserted
+in `submission-web.workflow.test.ts`). Such comments should carry their own reserved
+`<!-- submission-reply v1 -->` marker. Letting a reply trigger anything would be a deliberate new
+trigger with its own caps, not a side effect.
+
+**Owner checks before turning it on (phase 2).** Create the `web-submission` label, set
+`SUBMISSION_WEB_BOT_LOGIN`, and confirm with a test submission that the App-created issue's
+`issues: opened` payload already carries both labels (they are set in the create call, so it
+should).
+
 ## Out of scope (for now)
 
-Same as the original design doc: a custom web UI/backend for submissions, rate limiting beyond the
-confirmation gate and the cost caps, and email/notification integration beyond GitHub's own. Media
-or news articles as a (weaker) evidence tier is tracked separately as `hemsida-eejt`.
+Same as the original design doc: rate limiting beyond the confirmation gate and the cost caps, and
+email/notification integration beyond GitHub's own. The web front end is designed in
+`docs/design/submission-flow.md` and built in phases (section 10 above is phase 1). Media or news
+articles as a (weaker) evidence tier is tracked separately as `hemsida-eejt`.

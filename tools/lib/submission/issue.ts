@@ -9,15 +9,21 @@
  * file itself, so the two can never drift silently. Field ids are stable (also used by the
  * site's prefill links in a later bead) and must not be renamed.
  *
+ * `renderSubmissionIssueBody` (bottom of this file) is the inverse, for web submissions: it renders a
+ * `Submission` into that same layout and checks the round trip itself (bead hemsida-taop,
+ * docs/design/submission-flow.md section 4.2). The module stays free of Node APIs and of the model
+ * SDKs (`MIN_QUOTE_LENGTH` comes from the leaf `../quote-length.ts`) so a Cloudflare Worker can
+ * import it; `issue.test.ts` checks that.
+ *
  * `parseSubmissionIssue` does no network I/O and resolves nothing against real data — it only
  * classifies each source line as `{ kind: 'riksdag', dokId }` or `{ kind: 'url', url }` by regex.
  * Actually fetching/resolving a `dokId` or `url` is the source-resolution bead's job
  * (hemsida-fngu.4).
  */
 import { PARTIES } from '../../../src/schema/promise.ts';
-import { MIN_QUOTE_LENGTH } from '../data-review/retry-judge.ts';
-import type { ParseSubmissionResult, SourceRef } from './types.ts';
-import { MAX_SOURCE_REFS } from './types.ts';
+import { MIN_QUOTE_LENGTH } from '../quote-length.ts';
+import type { ParseSubmissionResult, SourceRef, Submission } from './types.ts';
+import { MAX_SOURCE_REFS, submissionSchema } from './types.ts';
 
 type PartyCode = (typeof PARTIES)[number];
 
@@ -85,6 +91,13 @@ export const MAX_QUOTE_LENGTH = 2000;
 export const MAX_BODY_BYTES = 20 * 1024;
 
 const GITHUB_NO_RESPONSE = '_No response_';
+
+/** UTF-8 byte length without Node's `Buffer`, so this module also runs in a Cloudflare Worker
+ * (docs/design/submission-flow.md, section 4.2 item 1). */
+const UTF8 = new TextEncoder();
+function utf8ByteLength(s: string): number {
+  return UTF8.encode(s).length;
+}
 
 function collapseWhitespace(s: string): string {
   return s.replace(/\s+/g, ' ').trim();
@@ -283,7 +296,7 @@ function resolveQuoteField(raw: string | undefined, problems: string[]): string 
  * shown to humans only (design S-2).
  */
 export function parseSubmissionIssue(body: string): ParseSubmissionResult {
-  if (Buffer.byteLength(body, 'utf8') > MAX_BODY_BYTES) {
+  if (utf8ByteLength(body) > MAX_BODY_BYTES) {
     return { ok: false, problems: ['Inskicket är för stort (max 20 kB).'] };
   }
 
@@ -312,4 +325,179 @@ export function parseSubmissionIssue(body: string): ParseSubmissionResult {
   }
 
   return { ok: false, problems };
+}
+
+// ---------------------------------------------------------------------------
+// Renderer: the issue body a web submission is filed with (bead hemsida-taop)
+// ---------------------------------------------------------------------------
+
+/** Longest "Övrigt" text the web form accepts (docs/design/submission-flow.md, section 4.1). The
+ * GitHub Issue Form has no such limit; only the renderer enforces it. */
+export const MAX_WEB_NOTES_LENGTH = 500;
+
+/**
+ * Characters a rendered value may never contain: C0/C1 control characters other than tab and
+ * newline, Unicode bidi controls (which make text read differently from how it parses; the same
+ * set `./untrusted.ts`'s `escapeHtml` strips, plus U+061C), zero-width and other invisible format
+ * characters, and the line/paragraph separators, which JavaScript's `\s` treats as whitespace but
+ * the parser's line split does not.
+ */
+const FORBIDDEN_CHARS_RE =
+  /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u061C\u200B-\u200F\u2028-\u202E\u2060-\u2069\uFEFF]/;
+
+/**
+ * Neutralises the characters that let a value change what GitHub renders or does: `#` (a `###`
+ * line would start a new field for the parser, `#123` links another issue), `@` (mentions notify
+ * people), and `<`/`>` (raw HTML, including `<!-- ... -->` comments that could imitate the
+ * pipeline's hidden markers). Each is swapped for its fullwidth form, which Unicode NFKC folds back
+ * to the ASCII character, so the quote locator (`./promise-draft.ts`'s `locateQuote`, which
+ * compares after `normalizeText`'s NFKC step) still finds the quote in the source.
+ */
+function neutralizeMarkup(s: string): string {
+  return s.replace(/[#@<>]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0xfee0));
+}
+
+/** A source line the renderer accepts as a `url` ref: an http(s) URL without whitespace, `@`,
+ * `<` or `>`, or a source id slug (`src/data/sources/<id>.json`). Anything else could not have
+ * been typed into the web form's controls. */
+function isRenderableUrlRef(value: string): boolean {
+  if (/^[a-z0-9][a-z0-9-]{0,99}$/.test(value)) return true;
+  if (/[\s@<>]/.test(value)) return false;
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  return url.protocol === 'https:' || url.protocol === 'http:';
+}
+
+export type RenderSubmissionResult =
+  | {
+      ok: true;
+      /** The issue body to file, in the Issue Form's own `### <label>` layout. */
+      body: string;
+      /** The submission as the pipeline will parse it back from `body` (the quote collapsed to one
+       * line, markup characters swapped for their fullwidth forms). Show THIS to the visitor as
+       * "what will be published". */
+      submission: Submission;
+    }
+  | { ok: false; problems: string[] };
+
+function sameSubmission(a: Submission, b: Submission): boolean {
+  if (a.type !== b.type) return false;
+  const refsEqual =
+    a.refs.length === b.refs.length &&
+    a.refs.every((r, i) => {
+      const o = b.refs[i]!;
+      if (r.kind === 'riksdag') return o.kind === 'riksdag' && o.dokId === r.dokId;
+      return o.kind === 'url' && o.url === r.url;
+    });
+  if (!refsEqual || a.notes !== b.notes) return false;
+  if (a.type === 'evidence') return b.type === 'evidence' && a.promiseId === b.promiseId;
+  return b.type === 'promise' && a.party === b.party && a.quote === b.quote;
+}
+
+function field(id: FieldId, value: string | undefined): string {
+  return `### ${FIELD_LABELS[id]}\n\n${value ?? GITHUB_NO_RESPONSE}`;
+}
+
+/**
+ * Renders a submission into the exact issue body a GitHub Issue Form would produce, for the web
+ * submission Worker to file through its GitHub App (docs/design/submission-flow.md, section 4.2
+ * items 1-2). This is the contract between Worker and pipeline: `parseSubmissionIssue(body)`
+ * always yields `submission` again, which the renderer verifies itself before returning, so a
+ * value that would parse differently (a field-injection attempt, a `_No response_` notes text, a
+ * URL the parser would reclassify) is refused rather than filed.
+ *
+ * Hardening, field by field (tests in `issue.test.ts`):
+ *  - every value: control, bidi and invisible characters are refused (`FORBIDDEN_CHARS_RE`);
+ *  - quote: collapsed to one line (the locator and both length checks are whitespace-insensitive),
+ *    then `#`, `@`, `<`, `>` neutralised (`neutralizeMarkup`), so it can never start a field
+ *    heading, mention anyone, link an issue, or carry an HTML comment;
+ *  - notes (Övrigt): line breaks kept, the same four characters neutralised on every line, at most
+ *    `MAX_WEB_NOTES_LENGTH` characters;
+ *  - source lines: a `riksdag` ref renders as its bare `dok_id`; a `url` ref must be a plain
+ *    http(s) URL or a source id slug (`isRenderableUrlRef`);
+ *  - the whole body: at most `MAX_BODY_BYTES`, like the parser.
+ *
+ * Pure and total: never throws, never does I/O. Problems are Swedish sentences, like the parser's.
+ */
+export function renderSubmissionIssueBody(input: Submission): RenderSubmissionResult {
+  const shape = submissionSchema.safeParse(input);
+  if (!shape.success) {
+    return { ok: false, problems: ['Inskicket har inte rätt form.'] };
+  }
+  const submission = shape.data;
+  const problems: string[] = [];
+
+  const notesRaw = submission.notes?.replace(/\r\n?/g, '\n').trim();
+  const quoteRaw = submission.type === 'promise' ? submission.quote : undefined;
+
+  if (quoteRaw !== undefined && FORBIDDEN_CHARS_RE.test(quoteRaw)) {
+    problems.push(`Fältet "${FIELD_LABELS.quote}" innehåller styrtecken eller osynliga tecken.`);
+  }
+  if (notesRaw !== undefined && FORBIDDEN_CHARS_RE.test(notesRaw)) {
+    problems.push(`Fältet "${FIELD_LABELS.notes}" innehåller styrtecken eller osynliga tecken.`);
+  }
+  if (notesRaw !== undefined && notesRaw.length > MAX_WEB_NOTES_LENGTH) {
+    problems.push(`Fältet "${FIELD_LABELS.notes}" får vara högst ${MAX_WEB_NOTES_LENGTH} tecken.`);
+  }
+  for (const ref of submission.refs) {
+    if (ref.kind === 'url' && (FORBIDDEN_CHARS_RE.test(ref.url) || !isRenderableUrlRef(ref.url))) {
+      problems.push('En källa är varken en länk eller ett känt id för en källa.');
+      break;
+    }
+  }
+  if (problems.length > 0) return { ok: false, problems };
+
+  const notes =
+    notesRaw === undefined || notesRaw === ''
+      ? undefined
+      : notesRaw
+          .split('\n')
+          .map((line) => neutralizeMarkup(line.trimEnd()))
+          .join('\n');
+  const refs = submission.refs;
+  const sourceLines = refs.map((r) => (r.kind === 'riksdag' ? r.dokId : r.url)).join('\n');
+
+  let expected: Submission;
+  let body: string;
+  if (submission.type === 'evidence') {
+    expected = { type: 'evidence', promiseId: submission.promiseId, refs, notes };
+    body = [
+      field('submission_type', SUBMISSION_TYPE_LABELS.evidence),
+      field('promise', submission.promiseId),
+      field('party', undefined),
+      field('source_urls', sourceLines),
+      field('quote', undefined),
+      field('notes', notes),
+    ].join('\n\n');
+  } else {
+    const quote = neutralizeMarkup(collapseWhitespace(submission.quote));
+    expected = { type: 'promise', party: submission.party, refs, quote, notes };
+    body = [
+      field('submission_type', SUBMISSION_TYPE_LABELS.promise),
+      field('promise', undefined),
+      field('party', PARTY_DISPLAY_NAMES[submission.party]),
+      field('source_urls', sourceLines),
+      field('quote', quote),
+      field('notes', notes),
+    ].join('\n\n');
+  }
+
+  if (utf8ByteLength(body) > MAX_BODY_BYTES) {
+    return { ok: false, problems: ['Inskicket är för stort (max 20 kB).'] };
+  }
+
+  // The contract itself: the pipeline must read back exactly what the visitor was shown.
+  const parsed = parseSubmissionIssue(body);
+  if (!parsed.ok) return { ok: false, problems: parsed.problems };
+  if (!sameSubmission(parsed.submission, expected)) {
+    return {
+      ok: false,
+      problems: ['Inskicket kunde inte återges oförändrat. Kontrollera fälten och försök igen.'],
+    };
+  }
+  return { ok: true, body, submission: expected };
 }

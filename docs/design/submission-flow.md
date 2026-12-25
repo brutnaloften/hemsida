@@ -1,5 +1,10 @@
 # Submitting without a GitHub account
 
+Status: phase 1 (section 5, step 1) is built in bead `hemsida-taop`; as built, see
+`docs/user-submissions.md` section 10. Differences from the text below: the outcome reason codes
+are the closed list in `tools/lib/submission/outcome-marker.ts`, and the renderer neutralises
+`#`/`@`/`<`/`>` with fullwidth forms in the quote too, instead of escaping.
+
 Bead: `hemsida-g0pz` (design only; the owner approves before anything is built). Builds on epic
 `hemsida-fngu` (`docs/user-submissions.md`) and its red-team report
 (`docs/security/submission-red-team-2026-12.md`). Cloudflare facts below were checked against

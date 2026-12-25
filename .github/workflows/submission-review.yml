@@ -471,8 +471,10 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ steps.pr_number.outputs.value }}
         run: |
-          gh pr comment "$PR_NUMBER" --body \
-            "Dagens budget för granskningar är slut. Försök igen i morgon."
+          printf '%s\n\n%s\n' \
+            "Dagens budget för granskningar är slut. Försök igen i morgon." \
+            "<!-- submission-outcome v1 state=deferred reason=daily_budget -->" > "$RUNNER_TEMP/daily-budget-comment.md"
+          gh pr comment "$PR_NUMBER" --body-file "$RUNNER_TEMP/daily-budget-comment.md"
 
       # --- 5. Comment-trigger-only guard (epic design, decision hemsida-fngu.2 Q2/Q3): a re-review
       # pass per se costs nothing to request, but it is capped at SUBMISSION_MAX_REVIEWS_PER_PR
@@ -523,8 +525,10 @@ jobs:
           set -euo pipefail
           gh label create needs-human-review --color B60205 --force || true
           gh pr edit "$PR_NUMBER" --add-label needs-human-review
-          gh pr comment "$PR_NUMBER" --body \
-            "Max antal omgranskningar har nåtts för den här pull requesten. En människa tittar på den nu."
+          printf '%s\n\n%s\n' \
+            "Max antal omgranskningar har nåtts för den här pull requesten. En människa tittar på den nu." \
+            "<!-- submission-outcome v1 state=needs_human reason=review_cap -->" > "$RUNNER_TEMP/review-cap-comment.md"
+          gh pr comment "$PR_NUMBER" --body-file "$RUNNER_TEMP/review-cap-comment.md"
 
       # Everything below only runs when NEITHER cap above (if checked at all) was exceeded.
       - name: Determine whether to proceed
@@ -774,6 +778,9 @@ jobs:
         run: |
           set -euo pipefail
           COMMENT_FILE="$RUNNER_TEMP/final-comment.md"
+          # The hidden status marker for this run (tools/lib/submission/outcome-marker.ts); every
+          # branch below sets its own, this default only guards against a branch that forgets.
+          OUTCOME_MARKER="<!-- submission-outcome v1 state=needs_human reason=review_escalated -->"
 
           if [ "$REVIEW_RUN_FAILED" = "true" ] || [ ! -f "$RUNNER_TEMP/report.md" ]; then
             {
@@ -782,6 +789,7 @@ jobs:
               echo "The independent review step itself failed, timed out, or never produced a report."
               echo "This escalates -- see the run for details."
             } > "$COMMENT_FILE"
+            OUTCOME_MARKER="<!-- submission-outcome v1 state=needs_human reason=review_escalated -->"
             echo "mergeable=false" >> "$GITHUB_OUTPUT"
             echo "escalate=true" >> "$GITHUB_OUTPUT"
           elif [ "$REVISE_FAILED" = "true" ]; then
@@ -791,6 +799,7 @@ jobs:
               echo "The re-review step itself failed, timed out, or never produced an outcome."
               echo "This escalates -- see the run for details."
             } > "$COMMENT_FILE"
+            OUTCOME_MARKER="<!-- submission-outcome v1 state=needs_human reason=review_escalated -->"
             echo "mergeable=false" >> "$GITHUB_OUTPUT"
             echo "escalate=true" >> "$GITHUB_OUTPUT"
           else
@@ -824,6 +833,7 @@ jobs:
                 echo "**Quality gates FAILED on the final head** (pnpm build / fmt:check / test /"
                 echo "typecheck) -- this escalates regardless of the review outcome; nothing was merged."
               } >> "$COMMENT_FILE"
+              OUTCOME_MARKER="<!-- submission-outcome v1 state=needs_human reason=review_escalated -->"
               echo "mergeable=false" >> "$GITHUB_OUTPUT"
               echo "escalate=true" >> "$GITHUB_OUTPUT"
             elif [ "$REVIEW_OK" != "true" ] || [ "$REVISE_OK" != "true" ]; then
@@ -832,6 +842,7 @@ jobs:
                 echo "**This submission is not defensible as it stands** -- see the findings above."
                 echo "This escalates; nothing was merged."
               } >> "$COMMENT_FILE"
+              OUTCOME_MARKER="<!-- submission-outcome v1 state=needs_human reason=review_escalated -->"
               echo "mergeable=false" >> "$GITHUB_OUTPUT"
               echo "escalate=true" >> "$GITHUB_OUTPUT"
             elif [ "$AUTO_MERGE" = "true" ]; then
@@ -839,6 +850,7 @@ jobs:
                 echo ""
                 echo "**Everything checks out.** Merging now."
               } >> "$COMMENT_FILE"
+              OUTCOME_MARKER="<!-- submission-outcome v1 state=proposal reason=merging -->"
               echo "mergeable=true" >> "$GITHUB_OUTPUT"
               echo "escalate=false" >> "$GITHUB_OUTPUT"
             else
@@ -850,6 +862,7 @@ jobs:
                 echo "**Everything checks out -- would have merged** (skulle ha slagits ihop)."
                 echo "Shadow mode: SUBMISSION_AUTO_MERGE is not 'true', so nothing was actually merged."
               } >> "$COMMENT_FILE"
+              OUTCOME_MARKER="<!-- submission-outcome v1 state=proposal reason=awaiting_merge -->"
               echo "mergeable=false" >> "$GITHUB_OUTPUT"
               echo "escalate=false" >> "$GITHUB_OUTPUT"
             fi
@@ -870,6 +883,9 @@ jobs:
             total.toFixed(4)
           ")
           echo "<!-- submission-cost usd=$SPENT_USD -->" >> "$COMMENT_FILE"
+          # Last line, after the report and any revise comment it quotes
+          # (`tools/lib/submission/outcome-marker.ts`, rule 4: only the last marker counts).
+          echo "$OUTCOME_MARKER" >> "$COMMENT_FILE"
 
           gh pr comment "$PR_NUMBER" --body-file "$COMMENT_FILE"
           cat "$COMMENT_FILE" >> "$GITHUB_STEP_SUMMARY"
@@ -933,6 +949,8 @@ jobs:
           set -euo pipefail
           gh label create needs-human-review --color B60205 --force || true
           gh pr edit "$PR_NUMBER" --add-label needs-human-review
-          gh issue comment "$ISSUE_NUMBER" --body \
-            "Granskningen av pull requesten för ditt inskick (#$PR_NUMBER) kunde inte avgöra att allt stämmer. En människa tittar på det nu. Se $RUN_URL för detaljer."
+          printf '%s\n\n%s\n' \
+            "Granskningen av pull requesten för ditt inskick (#$PR_NUMBER) kunde inte avgöra att allt stämmer. En människa tittar på det nu. Se $RUN_URL för detaljer." \
+            "<!-- submission-outcome v1 state=needs_human reason=review_escalated -->" > "$RUNNER_TEMP/escalate-comment.md"
+          gh issue comment "$ISSUE_NUMBER" --body-file "$RUNNER_TEMP/escalate-comment.md"
           exit 1

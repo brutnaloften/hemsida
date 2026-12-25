@@ -52,7 +52,19 @@ jobs:
   validate:
     # Only the issue form's own label applies this workflow to it (S-6); every other issue in the
     # repo is untouched.
-    if: contains(github.event.issue.labels.*.name, 'user-submission')
+    #
+    # Web submissions (bead hemsida-taop, docs/design/submission-flow.md section 4.2 item 3): an
+    # issue opened by the web-submission GitHub App has no checkbox to post, because the visitor
+    # confirmed on the site; `submission-process.yml` takes it straight from `issues: opened`. The
+    # App is identified only by `vars.SUBMISSION_WEB_BOT_LOGIN`. While that variable is unset the
+    # skip clause below is always false (`'' != ''`), so this job behaves exactly as before for
+    # every issue, an App-authored one included (`tools/submission-web.workflow.test.ts`
+    # evaluates this expression to prove it).
+    if: >
+      contains(github.event.issue.labels.*.name, 'user-submission') &&
+      !(vars.SUBMISSION_WEB_BOT_LOGIN != '' &&
+        github.event.issue.user.type == 'Bot' &&
+        github.event.issue.user.login == vars.SUBMISSION_WEB_BOT_LOGIN)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
