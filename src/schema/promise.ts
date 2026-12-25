@@ -165,7 +165,8 @@ const riksdagEvidenceSchema = z
     url: z.url(),
     /**
      * `contradicts` marks a document that works against the promise ("Motverkar"). It is shown in
-     * the timeline but never counts toward a verdict (see checkVerdictEvidence).
+     * the timeline but never counts toward a verdict, except where it documents `broken`
+     * (see checkVerdictEvidence).
      */
     relevance: z.enum(['full', 'partial', 'contradicts']),
     note: z.string().nullable().default(null),
@@ -446,8 +447,9 @@ function citesDesignation(text: string, designation: string): boolean {
 /**
  * Evidence-to-verdict constraints for the CURRENT verdict (history entries are not checked; they
  * were judged against the evidence available at the time). Only Riksdag evidence counts, and a
- * `contradicts` entry never qualifies a verdict, with one exception: the party's own contrary motion
- * for `broken` on an opposition-only budget promise; `agreement` evidence never qualifies; `budget` evidence only through the budget verdict rule; `statistic` evidence only through the statistic verdict rule. See "Verdict" in docs/data-model.md.
+ * `contradicts` entry never qualifies a verdict, with two exceptions, both only for `broken`: the
+ * party's own contrary motion on an opposition-only budget promise, and a cited law (`sfs`) that
+ * does the opposite of a promise with a government or support party; `agreement` evidence never qualifies; `budget` evidence only through the budget verdict rule; `statistic` evidence only through the statistic verdict rule. See "Verdict" in docs/data-model.md.
  */
 function checkVerdictEvidence(
   p: {
@@ -463,8 +465,8 @@ function checkVerdictEvidence(
   ctx: z.core.$RefinementCtx,
 ): void {
   const { value, reasoning } = p.verdict;
-  // A document that works against the promise never qualifies a verdict (the one exception, an
-  // opposition party's own contrary motion for `broken`, is checked separately below).
+  // A document that works against the promise never qualifies a verdict; the two exceptions, both
+  // for `broken`, are checked separately below.
   const riksdag = p.evidence.filter(isRiksdagEvidence).filter((e) => e.relevance !== 'contradicts');
   const fail = (message: string) =>
     ctx.addIssue({ code: 'custom', path: ['verdict', 'value'], message });
@@ -518,6 +520,17 @@ function checkVerdictEvidence(
     p.parties.length > 0 &&
     p.parties.every((x) => p.roles[x] === 'opposition');
   const ownAct = oppositionOnlyBudget ? riksdag.filter((e) => e.kind === 'mot') : [];
+  // A law that does the opposite of a promise is naturally tagged `contradicts`. It can document
+  // `broken` only for a promise with a government or support party: government acts never break an
+  // opposition party's promise (docs/data-model.md, "Documents that work against a promise").
+  const hasGoverningParty = Object.values(p.roles).some(
+    (r) => r === 'government' || r === 'support',
+  );
+  const contraryLaws = hasGoverningParty
+    ? p.evidence
+        .filter(isRiksdagEvidence)
+        .filter((e) => e.kind === 'sfs' && e.relevance === 'contradicts')
+    : [];
 
   if (
     value === 'in_progress' &&
@@ -618,9 +631,9 @@ function checkVerdictEvidence(
     // A recorded vote alone proves nothing: nearly every decided bet has one, and `yes`/`no` answer
     // the committee's proposal, so the schema cannot tell which way a party went on the promise.
     // The reasoning has to name the document, a vote's betänkande included.
-    if (!riksdag.some((e) => citesDesignation(reasoning, e.designation))) {
+    if (![...riksdag, ...contraryLaws].some((e) => citesDesignation(reasoning, e.designation))) {
       fail(
-        'verdict broken requires reasoning that cites the designation of a Riksdag evidence entry: the betänkande with the contrary vote, or the document documenting the reversal',
+        'verdict broken requires reasoning that cites the designation of a Riksdag evidence entry: the betänkande with the contrary vote, or the document documenting the reversal (a contradicts entry counts only if it is a law (sfs) and the promise has a government or support party)',
       );
     }
   }
