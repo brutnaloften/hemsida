@@ -185,6 +185,9 @@ export class SubmissionStoreLogic {
       expiresAt: input.nowMs + REPLY_RECORD_DAYS * DAY_MS,
     };
     await this.kv.put(`tok:${input.tokenKey}`, record);
+    // Also here, not only in `registerIssue`: a reply link must never point at an issue the status
+    // index does not know, even if the separate registration call failed.
+    await this.setIssueInfo(input.issue, { known: true }, input.nowMs);
   }
 
   async getReplyRecord(tokenKey: string, nowMs: number): Promise<ReplyRecord | null> {
@@ -242,6 +245,7 @@ export class SubmissionStoreLogic {
     record.pending = null;
     await this.kv.put(`tok:${input.tokenKey}`, record);
     await this.setIssueInfo(input.previousIssue, { supersededBy: input.newIssue }, input.nowMs);
+    await this.setIssueInfo(input.newIssue, { known: true }, input.nowMs);
   }
 
   /** Records that the Worker filed `issue` (`IssueInfo.known`). */

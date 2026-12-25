@@ -138,7 +138,7 @@ describe('POST /submit', () => {
       party: 'M',
       refs: [{ kind: 'url', url: 'tidoavtalet' }],
     });
-    expect(h.github.issues.get(401)!.title).toBe('Inskick: nytt löfte (Moderaterna)');
+    expect(h.github.issues.get(401)!.title).toBe('Inskick: nytt löfte från Moderaterna');
   });
 
   it('refuses avoidable rejections before Turnstile and GitHub', async () => {
@@ -378,7 +378,9 @@ describe('the reply link', () => {
     const { number: second } = await body(res);
     const issue = h.github.issues.get(second)!;
     expect(
-      issue.body!.startsWith(`Kompletterar inskick #${number} med fler dokument.\n\n### `),
+      issue.body!.startsWith(
+        `Det här inskicket kompletterar inskick #${number} med fler dokument.\n\n### `,
+      ),
     ).toBe(true);
     expect(issue.title).toBe('Inskick: nytt belägg för tido-test-lofte (komplettering)');
     const parsed = parseSubmissionIssue(issue.body!);
@@ -457,7 +459,7 @@ describe('the reply link', () => {
     expect(original.state_reason).toBe('not_planned');
     const again = h.github.issues.get(second)!;
     expect(again.body!.split('\n\n')[0]).toBe(
-      `Nytt försök med inskick #${number}, som fick vänta på grund av dagens budget.`,
+      `Det här är ett nytt försök med inskick #${number}, som fick vänta på grund av dagens budget.`,
     );
     const a = parseSubmissionIssue(original.body!);
     const b = parseSubmissionIssue(again.body!);
@@ -544,6 +546,20 @@ describe('the reply link', () => {
     );
     expect(res.status).toBe(422);
     expect(h.turnstile.calls).toHaveLength(1);
+  });
+
+  it('keeps the reply link and status working when the separate registration fails', async () => {
+    const h = harness();
+    h.failOps.add('registerIssue');
+    const { number, token } = await submitEvidence(h);
+    expect((await h.app(get(`/status/${number}`))).status).toBe(200);
+    h.github.pipelineSays(number, REJECTED);
+    const res = await h.app(
+      post('/submission/reply', { token, documents: ['HB0009'], turnstileToken: turnstileToken() }),
+    );
+    expect(res.status).toBe(201);
+    const { number: second } = await body(res);
+    expect((await body(await h.app(post('/submission', { token })))).status.number).toBe(second);
   });
 
   it('still answers 201 when the store fails after the follow-up issue exists', async () => {

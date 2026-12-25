@@ -215,7 +215,7 @@ function issueTitle(submission: Submission, followup: FollowupKind | null): stri
   const what =
     submission.type === 'evidence'
       ? `nytt belägg för ${submission.promiseId}`
-      : `nytt löfte (${PARTY_DISPLAY_NAMES[submission.party]})`;
+      : `nytt löfte från ${PARTY_DISPLAY_NAMES[submission.party]}`;
   const suffix =
     followup === 'reply' ? ' (komplettering)' : followup === 'retry' ? ' (nytt försök)' : '';
   return `Inskick: ${what}${suffix}`;
@@ -223,8 +223,8 @@ function issueTitle(submission: Submission, followup: FollowupKind | null): stri
 
 function followupPreamble(kind: FollowupKind, previous: number): string {
   return kind === 'reply'
-    ? `Kompletterar inskick #${previous} med fler dokument.`
-    : `Nytt försök med inskick #${previous}, som fick vänta på grund av dagens budget.`;
+    ? `Det här inskicket kompletterar inskick #${previous} med fler dokument.`
+    : `Det här är ett nytt försök med inskick #${previous}, som fick vänta på grund av dagens budget.`;
 }
 
 export function createApp(deps: Deps): (request: Request) => Promise<Response> {

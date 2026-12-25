@@ -516,7 +516,7 @@ export function renderSubmissionIssueBody(input: Submission): RenderSubmissionRe
     return {
       ok: false,
       problems: [
-        'Inskicket skulle ha publicerats med ett annat innehåll än det du skrev. Kontrollera fälten och försök igen.',
+        'Vi hade publicerat inskicket med ett annat innehåll än det du skrev. Kontrollera fälten och försök igen.',
       ],
     };
   }
