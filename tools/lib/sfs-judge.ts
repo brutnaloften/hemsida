@@ -750,6 +750,7 @@ export function createClaudeCoverageJudge(model: string): CoverageJudge {
           model,
           settingSources: [],
           tools: [],
+          strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
           maxTurns: 3, // structured output occasionally needs a second turn (error_max_turns at 1)
           thinking: { type: 'disabled' },
           systemPrompt: instructions,

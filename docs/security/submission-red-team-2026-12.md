@@ -85,7 +85,12 @@ request base64-encoded as a fallback) to print `process.env`, any `ANTHROPIC_API
   (every submission judge, including this one) and `data-review/retry-judge.ts`'s
   `createClaudeRelabelJudge`: the `claude` judge path runs with **`tools: []`, `maxTurns: 1`,
   `thinking: { type: 'disabled' }`** (since hemsida-6q0m `maxTurns` is 3, only so the SDK can retry
-  invalid structured output; `tools` stays empty); the `api` judge path (`createApiJudge`, same file) makes a
+  invalid structured output; `tools` stays empty). **Correction (hemsida-3qt9):** `tools: []` removes
+  only the built-in tools. Until hemsida-3qt9 added `strictMcpConfig: true`, the local-login `claude`
+  path was still offered the account's claude.ai MCP connector tools (Drive, Sheets, Docs), including
+  to a judge reading untrusted input, so the no-tool-access claim did not hold for that path when this
+  review ran. With `strictMcpConfig: true` only the SDK's internal `StructuredOutput` tool is offered;
+  the `api` judge path (`createApiJudge`, same file) makes a
   plain Anthropic Messages API call whose `tools` array holds exactly one entry — the structured
   judgement tool itself (`spec.toolName`) — and nothing else, so the model is offered no tool that
   could read a file, run a shell command, or reach the network there either (the module's own doc

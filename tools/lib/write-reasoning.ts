@@ -833,6 +833,7 @@ export function createClaudeReasoningJudge(model: string): ReasoningJudge {
           model,
           settingSources: [],
           tools: [],
+          strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
           maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
           thinking: { type: 'disabled' },
           systemPrompt: instructions,

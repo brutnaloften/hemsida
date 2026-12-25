@@ -18,7 +18,9 @@
  * submission evidence drafter, `tools/lib/submission/evidence-prompt.ts`/`evidence-draft.ts`,
  * hemsida-fngu.5): this is a STRUCTURED-OUTPUT-ONLY call, never a tool-use/agentic loop, and this
  * was already true before the submission epic existed — `createClaudeRelabelJudge` below runs
- * `query()` with `tools: []` (`CLAUDE_MAX_TURNS` only lets the SDK retry structured output), and `createApiRelabelJudge` below offers the
+ * `query()` with `tools: []` (built-in tools) and `strictMcpConfig: true` (MCP connector tools,
+ * which `tools: []` alone leaves offered, hemsida-3qt9); `CLAUDE_MAX_TURNS` only lets the SDK retry
+ * structured output. `createApiRelabelJudge` below offers the
  * Messages API model no tool other than the one `relabel` judgement tool. Neither path gives the
  * model a mechanism to read a file, run a shell command or reach the network, so reusing this
  * judge for a submission does not need its own no-tool-use test — `hemsida-nfdp` confirms this by
@@ -198,6 +200,7 @@ export function createClaudeRelabelJudge(model: string): RelabelJudge {
           model,
           settingSources: [],
           tools: [],
+          strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
           maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
           thinking: { type: 'disabled' },
           systemPrompt: input.instructions,
