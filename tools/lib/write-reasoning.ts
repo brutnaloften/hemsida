@@ -638,14 +638,27 @@ export function absenceSentences(text: string): string[] {
 
 /** The reasoning prompt (promise and documents) is itself about AI, so the text may say the word. */
 const AI_SUBJECT =
-  /(?<![\p{L}])AI(?![\p{L}])|artificiell\p{L}*\s+intelligens|artificial\s+intelligence/u;
+  /(?<![\p{L}])AI(?![\p{L}])|[Aa]rtificiell\p{L}*\s+[Ii]ntelligens|[Aa]rtificial\s+[Ii]ntelligence/u;
 
 /**
  * The text speaking of its own author. Rejected even when the subject is AI, where a bare "AI" or
  * "AI-modell" may be what the documents describe.
  */
 const AI_SELF_REFERENCE =
-  /(?<![\p{L}])(?:skriven|skrivet|gjord|gjort|sammanfattad|bedömd|bedömt|framtagen)\s+av\s+(?:en\s+)?AI(?:-modell|-assistent)?(?![\p{L}-])|(?<![\p{L}])AI-bedömning|(?:^|[.!?]\s+)Som\s+(?:en\s+)?AI(?:-modell|-assistent)?(?![\p{L}-])/iu;
+  /(?<![\p{L}])(?:skriven|skrivet|gjord|gjort|sammanfattad|bedömd|bedömt|framtagen|genererad|skapad|författad)\s+av\s+(?:en\s+)?AI(?:-(?:språk)?modell|-assistent)?(?![\p{L}-])|(?<![\p{L}])AI-(?:(?:baserad|genererad)\s+)?bedömning|(?:^|[.!?]\s+)Som\s+(?:en\s+)?AI(?:-(?:språk)?modell|-assistent)?(?![\p{L}-])/iu;
+
+/** Words for the writer or the text itself; with "AI" in the same sentence it is a self-reference. */
+const WRITER_OR_TEXT =
+  /(?<![\p{L}])(?:jag|mig|min|texten|motiveringen|sammanfattningen|bedömningen)(?![\p{L}])/iu;
+
+function refersToItselfAsAi(text: string): boolean {
+  return (
+    AI_SELF_REFERENCE.test(text) ||
+    text
+      .split(/(?<=[.!?])\s+/)
+      .some((s) => /(?<![\p{L}])AI(?![\p{L}])/u.test(s) && WRITER_OR_TEXT.test(s))
+  );
+}
 
 /**
  * Rejects text that name-drops documents or breaks the rules the prompt sets. `lawInForce` says that
@@ -726,10 +739,7 @@ export function reasoningProblems(
     text.split(/(?<=[.!?])\s+/).some((x) => IN_FORCE_CLAIM.test(x.replace(NEGATED_IN_FORCE, '')))
   )
     problems.push('claims a law is in force');
-  if (
-    AI_SELF_REFERENCE.test(text) ||
-    (/\bAI\b|AI-modell/.test(text) && !AI_SUBJECT.test(prompt ?? ''))
-  )
+  if (refersToItselfAsAi(text) || (/\bAI\b|AI-modell/.test(text) && !AI_SUBJECT.test(prompt ?? '')))
     problems.push('mentions AI');
   if (/fler dokument|kan finnas/i.test(text)) problems.push('adds a completeness caveat');
   if (STILL_PENDING_CLAIM.test(text)) problems.push('claims something is still being prepared');

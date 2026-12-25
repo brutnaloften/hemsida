@@ -242,8 +242,27 @@ describe('write-reasoning', () => {
       'Gjord av en AI-modell.',
       'Det är en AI-bedömning.',
       'Som en AI kan jag säga att regeringen lade fram ett förslag.',
+      'Jag är en AI-modell och kan ha fel.',
+      'Jag är en AI.',
+      'Enligt mig, som är en AI, har regeringen lagt fram ett förslag.',
+      'Texten är genererad av AI.',
+      'Den här motiveringen är AI-genererad.',
+      'Texten är skriven av en AI-språkmodell.',
+      'Bedömningen gjordes av AI.',
+      'Sammanfattningen har tagits fram av en AI.',
+      'Det är en AI-baserad bedömning.',
+      'Genererad av AI.',
     ])
       expect(problems(self, aboutAi), self).toContain('mentions AI');
+    for (const subject of [
+      'Regeringen lade i mars 2027 fram en strategi för AI i offentlig förvaltning.',
+      'Förslaget gäller märkning av AI-genererat innehåll.',
+      'Utredningen ska minska hindren för att använda AI i vården.',
+      'Regeringen vill att svenska AI-modeller tränas på myndigheternas texter.',
+      'Ministern gav ett uppdrag om AI-baserade verktyg i skolan.',
+    ])
+      expect(problems(subject, aboutAi), subject).toEqual([]);
+    expect(problems(text, 'Löfte: Artificiell intelligens i skolan')).toEqual([]);
     expect(isReasoningCached(text, { ...jobFlags, prompt: aboutAi })).toBe(true);
     expect(isReasoningCached(text, { ...jobFlags, prompt: 'Löfte: vägar' })).toBe(false);
   });
