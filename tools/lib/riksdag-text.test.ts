@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -108,6 +108,7 @@ describe('annotateParagraphs', () => {
 
 describe('createTextFetcher', () => {
   const ok = (body: string) => new Response(body, { status: 200 });
+  const complete = '<dokumentstatus><dokument><doktyp>prop</doktyp></dokument></dokumentstatus>';
 
   it('fetches once, caches, and spaces requests', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'rt-'));
@@ -119,18 +120,18 @@ describe('createTextFetcher', () => {
       sleep: async (ms) => void sleeps.push(ms),
       fetch: (async (url: string) => {
         calls.push(url);
-        return ok('<x/>');
+        return ok(complete);
       }) as unknown as typeof fetch,
     });
-    expect(await fetcher('HD01SoU1')).toBe('<x/>');
-    expect(await fetcher('HD01SoU1')).toBe('<x/>');
+    expect(await fetcher('HD01SoU1')).toBe(complete);
+    expect(await fetcher('HD01SoU1')).toBe(complete);
     await fetcher('HC01SoU1');
     expect(calls).toEqual([
       'https://data.riksdagen.se/dokument/HD01SoU1.text',
       'https://data.riksdagen.se/dokument/HC01SoU1.text',
     ]);
     expect(sleeps.length).toBeGreaterThan(0);
-    expect(readFileSync(join(dir, 'HD01SoU1.xml'), 'utf8')).toBe('<x/>');
+    expect(readFileSync(join(dir, 'HD01SoU1.xml'), 'utf8')).toBe(complete);
   });
 
   it('accepts ids with Swedish letters (FöU) and URL-encodes them', async () => {
@@ -140,10 +141,10 @@ describe('createTextFetcher', () => {
       sleep: async () => undefined,
       fetch: (async (url: string) => {
         calls.push(url);
-        return ok('<x/>');
+        return ok(complete);
       }) as unknown as typeof fetch,
     });
-    expect(await fetcher('HD01FöU1')).toBe('<x/>');
+    expect(await fetcher('HD01FöU1')).toBe(complete);
     expect(calls).toEqual(['https://data.riksdagen.se/dokument/HD01F%C3%B6U1.text']);
   });
 
@@ -155,6 +156,56 @@ describe('createTextFetcher', () => {
     });
     expect(await fetcher('NOPE')).toBeNull();
     await expect(fetcher('../x')).rejects.toThrow('Bad dok_id');
+  });
+
+  it('does not cache a first fetch that is cut short, and retries it (hemsida-9hji)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const full =
+      '<dokumentstatus><dokument><doktyp>bet</doktyp></dokument>' +
+      '<dokuppgift><uppgift><kod>rdbeslut</kod><text>beslut</text></uppgift></dokuppgift>' +
+      '<dokreferens></dokreferens></dokumentstatus>';
+    const truncated = full.slice(0, full.indexOf('<dokreferens>'));
+    const bodies = [truncated, full];
+    const fetcher = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async () => ok(bodies.shift()!)) as unknown as typeof fetch,
+    });
+    expect(await fetcher('HB01UU1')).toBe(full);
+    expect(readFileSync(join(dir, 'HB01UU1.xml'), 'utf8')).toBe(full);
+  });
+
+  it('throws and caches nothing when every first fetch is incomplete (hemsida-9hji)', async () => {
+    for (const broken of [
+      '<dokumentstatus><dokument><doktyp>bet</doktyp></dokument><dokuppgift>',
+      '<dokumentstatus></dokumentstatus>',
+      '<html>Server Error</html>',
+    ]) {
+      const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+      let calls = 0;
+      const fetcher = createTextFetcher({
+        cacheDir: dir,
+        sleep: async () => undefined,
+        fetch: (async () => {
+          calls++;
+          return ok(broken);
+        }) as unknown as typeof fetch,
+      });
+      await expect(fetcher('HB01UU1')).rejects.toThrow('Incomplete response');
+      expect(calls).toBe(3);
+      expect(existsSync(join(dir, 'HB01UU1.xml'))).toBe(false);
+    }
+  });
+
+  it('returns null for an empty body without caching it (hemsida-9hji)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const fetcher = createTextFetcher({
+      cacheDir: dir,
+      sleep: async () => undefined,
+      fetch: (async () => ok('')) as unknown as typeof fetch,
+    });
+    expect(await fetcher('HB01UU1')).toBeNull();
+    expect(existsSync(join(dir, 'HB01UU1.xml'))).toBe(false);
   });
 
   it('refetches a cached document when refetchIf says so (hemsida-ber9), then updates the cache', async () => {
