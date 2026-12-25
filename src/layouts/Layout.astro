@@ -144,24 +144,39 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
       });
     </script>
     <script>
-      // One popup for every AI tag, placed under the tag that is hovered, focused or tapped and kept
-      // inside the viewport with a 16px gutter. Delegated listeners: the tags are not hydrated.
+      // One popup for every AI tag, placed under the tag that is hovered, focused or tapped (above it
+      // when there is only room there) and kept inside the viewport with a 16px side gutter. Delegated
+      // listeners: the tags need no handlers of their own, whether they are static HTML or rendered by
+      // a React island.
       import { AI_WARNING_ID } from "../components/ui/ai-tag";
 
       const GUTTER = 16;
       const popup = document.getElementById(AI_WARNING_ID)!;
       const tagOf = (node: EventTarget | null) => (node as Element | null)?.closest?.(".ai-tag");
       let anchor: Element | null = null;
+      const place = () => {
+        if (popup.hidden || !anchor) return;
+        // A list re-render can remove the tag the popup belongs to.
+        if (!anchor.isConnected) {
+          popup.hidden = true;
+          return;
+        }
+        const r = anchor.getBoundingClientRect();
+        const { clientWidth: vw, clientHeight: vh } = document.documentElement;
+        const left = Math.max(GUTTER, Math.min(r.left, vw - GUTTER - popup.offsetWidth));
+        // The site header is fixed and covers whatever is above its lower edge.
+        const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+        const height = popup.offsetHeight;
+        const above = r.bottom + height > vh && r.top - height >= headerBottom;
+        popup.style.left = `${Math.round(left + window.scrollX)}px`;
+        popup.style.top = `${Math.round((above ? r.top - height : r.bottom) + window.scrollY)}px`;
+      };
       const show = (e: Event) => {
         const tag = tagOf(e.target);
         if (!tag) return;
         anchor = tag;
         popup.hidden = false;
-        const r = tag.getBoundingClientRect();
-        const vw = document.documentElement.clientWidth;
-        const left = Math.max(GUTTER, Math.min(r.left, vw - GUTTER - popup.offsetWidth));
-        popup.style.left = `${Math.round(left + window.scrollX)}px`;
-        popup.style.top = `${Math.round(r.bottom + window.scrollY)}px`;
+        place();
       };
       // Stay open while the pointer or focus moves between a tag and the popup.
       const hide = (e: MouseEvent | FocusEvent) => {
@@ -184,6 +199,8 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
         else show(e);
         closeOnClick = false;
       });
+      // Also fires on orientation change.
+      window.addEventListener("resize", place);
       document.addEventListener("mouseover", show);
       document.addEventListener("focusin", show);
       document.addEventListener("mouseout", hide);
