@@ -19,7 +19,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i april 2023 om ett särskilt straffansvar för deltagande i en terroristorganisation. Regeringen lade i januari 2026 fram ett förslag om säkerhetsförvaring, en tidsobestämd frihetsberövande påföljd, och riksdagen beslutade om det i mars 2026. Ändringen i brottsbalken trädde i kraft 15 april 2026 och täcker en del av löftet om skärpta straff.",
+    "reasoning": "Riksdagen beslutade i april 2023 om en särskild straffbestämmelse för deltagande i en terroristorganisation, och ändringen i terroristbrottslagen trädde i kraft i juni 2023. Därefter trädde ändringar i brottsbalken i kraft i januari, april, juli och augusti 2026, bland annat skärpta regler för villkorlig frigivning och dubbla straff för brott i kriminella nätverk. Lagarna täcker en del av löftet.",
     "date": "2026-12-25",
     "history": [
       {
@@ -37,6 +37,16 @@
   },
   "evidence": [
     {
+      "kind": "prop",
+      "dok_id": "HA0373",
+      "designation": "Prop. 2022/23:73",
+      "title": "En särskild straffbestämmelse för deltagande i en terroristorganisation",
+      "date": "2023-03-09",
+      "url": "https://data.riksdagen.se/dokument/HA0373.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HA01JuU20",
       "designation": "Bet. 2022/23:JuU20",
@@ -47,6 +57,16 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-227",
+      "designation": "SFS 2023:227",
+      "title": "Lag (2023:227) om ändring i terroristbrottslagen (2022:666)",
+      "date": "2023-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023227.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffen för upprepade och allvarliga brott i allmänhet och gäller inte organiserad kriminalitet utöver terroristorganisationer."
+    },
+    {
       "kind": "sou",
       "dok_id": "HCB348",
       "designation": "SOU 2024:48",
@@ -55,6 +75,36 @@
       "url": "https://data.riksdagen.se/dokument/HCB348.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0334",
+      "designation": "Prop. 2025/26:34",
+      "title": "Skärpta regler för villkorlig frigivning",
+      "date": "2025-10-16",
+      "url": "https://data.riksdagen.se/dokument/HD0334.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU8",
+      "designation": "Bet. 2025/26:JuU8",
+      "title": "Skärpta regler för villkorlig frigivning",
+      "date": "2025-11-28",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1414",
+      "designation": "SFS 2025:1414",
+      "title": "Lag (2025:1414) om ändring i brottsbalken",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251414.html",
+      "relevance": "partial",
+      "note": "Lagen ändrar inga straffskalor. Den skärper verkställigheten av fängelsestraff, men innehåller inga skärpta straff för den som understödjer organiserad kriminalitet."
     },
     {
       "kind": "prop",
@@ -77,6 +127,26 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03181",
+      "designation": "Prop. 2025/26:181",
+      "title": "Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03181.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03218",
+      "designation": "Prop. 2025/26:218",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-04-09",
+      "url": "https://data.riksdagen.se/dokument/HD03218.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "sfs",
       "dok_id": "sfs-2026-253",
       "designation": "SFS 2026:253",
@@ -85,6 +155,46 @@
       "url": "https://svenskforfattningssamling.se/doc/2026253.html",
       "relevance": "partial",
       "note": "Lagen skärper inte straffen för upprepade brott i allmänhet och inte för den som understödjer organiserad kriminalitet."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU38",
+      "designation": "Bet. 2025/26:JuU38",
+      "title": "Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott",
+      "date": "2026-05-27",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU38.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU42",
+      "designation": "Bet. 2025/26:JuU42",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-924",
+      "designation": "SFS 2026:924",
+      "title": "Lag (2026:924) om ändring i brottsbalken",
+      "date": "2026-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/2026924.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga skärpta straff specifikt för den som understödjer organiserad kriminalitet, och skärpningen för allvarliga brott är begränsad till återfall."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1318",
+      "designation": "SFS 2026:1318",
+      "title": "Lag (2026:1318) om ändring i brottsbalken",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261318.html",
+      "relevance": "partial",
+      "note": "Texten visar ingen särskild straffskärpning för upprepad brottslighet som sådan utöver det högre gemensamma straffet. Den visar inte heller att allt som understödjer organiserad kriminalitet täcks, till exempel stöd utan eget brott."
     }
   ]
 }
