@@ -287,13 +287,13 @@ if (values['sfs-store']) {
   ) as Record<string, SfsOverride>;
   const stale = (sfsResults as readonly { label: string; template_version?: string }[]).filter(
     (r) =>
-      (r.label === 'full' || r.label === 'partial') &&
+      (r.label === 'full' || r.label === 'partial' || r.label === 'weaker') &&
       r.template_version !== SFS_JUDGE_TEMPLATE_VERSION &&
       r.template_version !== SFS_RECHECK_TEMPLATE_VERSION,
   );
   if (stale.length > 0) {
     console.warn(
-      `warning: ${stale.length} full/partial judgements come from an older template version`,
+      `warning: ${stale.length} full/partial/weaker judgements come from an older template version`,
     );
   }
   // Laws whose Förarbeten cite the wrong proposition are reached through the real one too.
@@ -499,16 +499,14 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     const otherEvidence = promise.evidence.filter((e) => !isRiksdagEvidence(e));
     applied = { evidence: [...otherEvidence, ...mergedRiksdag], verdict: promise.verdict };
   }
-  const verdict = rebaseVerdict(applied.verdict, baseVerdict(file), values.today!);
-  const next = promiseSchema.parse({ ...(raw as object), ...applied, verdict });
+  const { later, ...written } = applied;
+  const verdict = rebaseVerdict(written.verdict, baseVerdict(file), values.today!);
+  const next = promiseSchema.parse({ ...(raw as object), ...written, verdict });
   changed++;
   touched.push(id);
   entries += applied.evidence.length - promise.evidence.length;
   if (values.list) {
-    const later = /(nyare dokument|Nyare dokument)/.test(next.verdict.reasoning)
-      ? ' [later doc]'
-      : '';
-    console.log(`${id}: ${next.verdict.value}${later}`);
+    console.log(`${id}: ${next.verdict.value}${later ? ' [later doc]' : ''}`);
     if (later) {
       for (const e of next.evidence.filter(isRiksdagEvidence)) {
         console.log(`    ${e.date} ${e.designation} ${e.relevance} ${e.title.slice(0, 100)}`);

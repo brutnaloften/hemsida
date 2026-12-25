@@ -128,4 +128,26 @@ describe('tools/relevance-overrides.json', () => {
       ).toBe(true);
     }
   });
+
+  // A hand edit of a committed entry that leaves its override behind would be undone by the next rerun.
+  it('agrees with every committed evidence entry it names', () => {
+    const overrides = relevanceOverridesSchema.parse(
+      JSON.parse(readFileSync(resolve(root, 'tools/relevance-overrides.json'), 'utf-8')),
+    );
+    const promises = new Map<string, { dok_id?: string; relevance?: string; note?: string }[]>();
+    for (const term of readdirSync(resolve(root, 'src/data'))) {
+      const dir = resolve(root, 'src/data', term, 'promises');
+      if (!existsSync(dir)) continue;
+      for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+        const { id, evidence } = JSON.parse(readFileSync(resolve(dir, file), 'utf-8'));
+        promises.set(id, evidence ?? []);
+      }
+    }
+    const differing = Object.entries(overrides).filter(([key, o]) => {
+      const [id, dokId] = key.split('::') as [string, string];
+      const entry = promises.get(id)?.find((e) => e.dok_id === dokId);
+      return entry && (entry.relevance !== o.relevance || (entry.note ?? null) !== o.note);
+    });
+    expect(differing.map(([key]) => key)).toEqual([]);
+  });
 });

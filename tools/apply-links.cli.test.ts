@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -132,6 +132,31 @@ describe('apply-links CLI', () => {
     expect(evidence).toContainEqual(
       expect.objectContaining({ dok_id: 'P1', relevance: 'partial', note: 'Bara en del.' }),
     );
+  });
+
+  it('warns about a weaker judgement from an older template version (hemsida-gwb)', () => {
+    const t = setup();
+    const old = t.write('old.json', {
+      results: [{ ...judgement('full'), label: 'weaker', template_version: 'old' }],
+    });
+    const out = spawnSync(
+      'node',
+      [
+        '--experimental-strip-types',
+        join(import.meta.dirname, 'apply-links.ts'),
+        '--root',
+        t.root,
+        '--run',
+        'r1',
+        '--dry-run',
+        '--sfs-store',
+        join(t.root, 'sfs-store.json'),
+        '--sfs-run',
+        old,
+      ],
+      { encoding: 'utf8' },
+    );
+    expect(out.stderr).toContain('1 full/partial/weaker judgements come from an older template');
   });
 
   it('keeps a supplemented law the SFS store does not link, on a full rerun (hemsida-iax)', () => {

@@ -874,6 +874,45 @@ describe('applyLinks with SFS', () => {
     );
   });
 
+  it('says why, not that a part is missing, when only an undated law blocks fulfilled', () => {
+    const r = run(
+      sfsFor(
+        { P1: ['sfs-2026-100', 'sfs-2026-200'] },
+        { 'sfs-2026-100': ['full', 'high'], 'sfs-2026-200': ['full', 'high'] },
+      ),
+    )!;
+    expect(r.verdict.value).toBe('partially_fulfilled');
+    expect(r.verdict.reasoning).toContain('saknar uppgift om när den träder i kraft');
+    expect(r.verdict.reasoning).not.toContain('bara en del av löftet');
+    valid(r);
+  });
+
+  it('writes a gap text that several laws share only once', () => {
+    const r = run(
+      sfsFor(
+        { P1: ['sfs-2026-100', 'sfs-2026-101'] },
+        { 'sfs-2026-100': ['partial', 'high'], 'sfs-2026-101': ['partial', 'high'] },
+        {
+          'tido-x::sfs-2026-101': {
+            label: 'partial',
+            reason: 'r',
+            missing_sv: 'reglerna  gäller bara en del',
+          },
+        },
+      ),
+    )!;
+    expect(r.verdict.reasoning.match(/gäller bara en del/g)).toHaveLength(1);
+  });
+
+  it('returns the planning documents newer than the enacted proposition as `later`', () => {
+    const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+    const later = new Map([...sdocs, ['D9', doc('D9', 'dir', '2026-10-01', '9')]]);
+    const r = applyLinks(base, [pair('P1'), pair('D9')], later, today, new Map(), sfs)!;
+    expect(r.verdict.value).toBe('in_progress');
+    expect(r.later?.map((e) => e.dok_id)).toEqual(['D9']);
+    expect(run(sfs)!.later).toBeUndefined();
+  });
+
   it('sets fulfilled for a law judged full at high confidence that is in force', () => {
     const r = run(sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] }))!;
     expect(r.verdict.value).toBe('fulfilled');
