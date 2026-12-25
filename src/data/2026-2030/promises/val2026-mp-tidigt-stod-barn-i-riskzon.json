@@ -25,7 +25,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i september 2026 en utredare i uppdrag att analysera och föreslå hur skola, socialtjänst, sjukvård, polis och civilsamhälle kan samverka för att tidigt upptäcka riskfaktorer för våld i skolmiljöer. Samma månad kom en departementspromemoria med förslag om stärkt samverkan, där regionen och barn- och ungdomspsykiatrin tas med. I oktober 2026 föreslog en utredning bättre förebyggande arbete och informationsutbyte kring barn i utsatta miljöer.",
+    "reasoning": "I augusti 2026 föreslog en utredning bättre förebyggande arbete och informationsutbyte kring barn i utsatta miljöer. Regeringen gav i september 2026 en utredare i uppdrag att analysera och föreslå hur skola, socialtjänst, sjukvård, polis och civilsamhälle kan samverka för att tidigt upptäcka riskfaktorer för våld i skolmiljöer. Samma månad kom en departementspromemoria med förslag om stärkt samverkan, där regionen och barn- och ungdomspsykiatrin tas med.",
     "date": "2026-12-14",
     "history": [
       {
@@ -36,6 +36,16 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "sou",
+      "dok_id": "HEB353",
+      "designation": "SOU 2026:53",
+      "title": "Parallella samhällsstrukturer",
+      "date": "2026-08-19",
+      "url": "https://data.riksdagen.se/dokument/HEB353.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "dir",
       "dok_id": "HEB1105",
@@ -54,16 +64,6 @@
       "date": "2026-09-03",
       "url": "https://data.riksdagen.se/dokument/HEB418.html",
       "relevance": "full",
-      "note": null
-    },
-    {
-      "kind": "sou",
-      "dok_id": "HEB353",
-      "designation": "SOU 2026:53",
-      "title": "Parallella samhällsstrukturer",
-      "date": "2026-10-07",
-      "url": "https://data.riksdagen.se/dokument/HEB353.html",
-      "relevance": "partial",
       "note": null
     }
   ]
