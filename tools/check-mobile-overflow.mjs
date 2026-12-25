@@ -27,7 +27,8 @@ const paths = [];
     const p = join(dir, f);
     if (statSync(p).isDirectory()) walk(p);
     else if (f === 'index.html' && !readFileSync(p, 'utf8').includes('http-equiv="refresh"'))
-      paths.push('/' + dir.slice(root.length + 1));
+      // With the trailing slash: the site has trailingSlash 'always', so preview 404s without it.
+      paths.push(dir === root ? '/' : `${dir.slice(root.length)}/`);
   }
 })(root);
 
@@ -45,17 +46,26 @@ let pageProblem = null;
 page.on('pageerror', (e) => (pageProblem = `page error: ${e.message}`));
 page.on('crash', () => (pageProblem = 'page crashed'));
 
-/** Popup of the n-th AI tag, opened with `open`, as a rect plus the overflow it causes. */
+/** Close the shared popup, so one left open by an earlier step cannot pass for this one. */
+const closePopup = () =>
+  page.evaluate(() => {
+    const popup = document.getElementById('ai-warning');
+    if (popup) popup.hidden = true;
+  });
+
+/** The shared popup, opened from the n-th AI tag with `open`, as a rect plus the overflow it causes. */
 const measureTag = (n, open, block) =>
   page.evaluate(
     async ([n, open, block]) => {
       const tag = document.querySelectorAll('.ai-tag')[n];
       const anchor = tag.firstElementChild;
-      const popup = tag.lastElementChild;
+      // One popup for all tags, rendered by Layout.astro (AI_WARNING_ID in ai-tag.tsx).
+      const popup = document.getElementById('ai-warning');
       // Scroll first, then open: the popup must follow the tag, not sit at its unscrolled position.
       anchor.scrollIntoView({ block, inline: 'nearest' });
       if (open === 'focus') anchor.focus({ preventScroll: true });
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      if (!popup) return { shown: false, over: 0 };
       const r = popup.getBoundingClientRect();
       const out = {
         left: r.left,
@@ -98,6 +108,7 @@ for (const [i, path] of paths.entries()) {
       ['hover', 'center'],
       ['focus', 'start'],
     ]) {
+      await closePopup();
       if (how === 'hover') {
         await page
           .locator('.ai-tag')
@@ -111,7 +122,7 @@ for (const [i, path] of paths.entries()) {
       if (how === 'hover') await page.mouse.move(0, 0);
       tagsChecked++;
       const label = `${path} (AI tag #${n}, ${how}, scrolled to ${block})`;
-      if (!m.shown) fail(`${label}: popup not shown`);
+      if (!m.shown) fail(`${label}: popup #ai-warning not shown`);
       else if (m.left < -0.5 || m.right > m.vw + 0.5)
         fail(
           `${label}: popup spans ${m.left.toFixed(0)}..${m.right.toFixed(0)}, viewport 0..${m.vw}`,
@@ -124,7 +135,8 @@ for (const [i, path] of paths.entries()) {
         fail(
           `${label}: popup is not directly below its tag (gap ${(m.top - m.anchorY).toFixed(0)}px)`,
         );
-      if (m.over > 0) fail(`${label}: opening it makes the page ${m.over}px too wide`);
+      if (m.over > Math.max(over, 0))
+        fail(`${label}: opening it makes the page ${m.over}px too wide`);
     }
   }
   if (pageProblem) fail(`${path}: ${pageProblem}`);
