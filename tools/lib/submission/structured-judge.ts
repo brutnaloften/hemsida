@@ -13,8 +13,10 @@
  * hemsida-oc1c: `StructuredJudgeError` still carries `cost_usd` from the response's own `usage`).
  *
  * Secret isolation (epic S-11(e)): this is a STRUCTURED-OUTPUT-ONLY call, never a tool-use/agentic
- * loop. The `claude` path runs with `tools: []` and `thinking: { type: 'disabled' }` (the turns up to
- * `CLAUDE_MAX_TURNS` only let the SDK retry structured output that failed validation);
+ * loop. The `claude` path runs with `tools: []` (removes the built-in tools), `strictMcpConfig: true`
+ * (without it the local login's MCP connector tools are still offered, hemsida-3qt9), so only the
+ * SDK's internal `StructuredOutput` tool remains, and `thinking: { type: 'disabled' }` (the turns up
+ * to `CLAUDE_MAX_TURNS` only let the SDK retry structured output that failed validation);
  * the `api` path's Messages API call offers the model no tool other than the one judgement tool
  * named by `spec.toolName`. The model therefore has no mechanism to read a file, run a shell
  * command or reach the network, whether or not it "wants to" -- confirmed by the "no agentic loop"
@@ -139,6 +141,7 @@ export function createStructuredJudgeFactory<TContext, TOutput>(
             settingSources: [],
             // No tool-use/agentic loop (epic S-11(e)): a structured-output-only call.
             tools: [],
+            strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
             maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
             thinking: { type: 'disabled' },
             systemPrompt: input.instructions,

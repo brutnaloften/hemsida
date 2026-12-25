@@ -159,6 +159,7 @@ export function createClaudeScorer(model: string): Scorer {
           model,
           settingSources: [], // no CLAUDE.md / project settings bleeding into the scoring prompt
           tools: [], // pure completion: no built-in tools sent or callable
+          strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
           // Structured output comes back through an SDK-internal tool call; when the first attempt does not
           // validate the SDK needs another turn to retry, and with 1 the request fails as error_max_turns.
           maxTurns: CLAUDE_MAX_TURNS,

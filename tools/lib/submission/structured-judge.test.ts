@@ -64,7 +64,7 @@ describe('createFakeJudge', () => {
 });
 
 describe('createClaudeJudge', () => {
-  it('calls query() with tools: [], maxTurns: 3 and settingSources: [] -- no agentic loop (epic S-11(e))', async () => {
+  it('calls query() with tools: [], strictMcpConfig, maxTurns: 3 and settingSources: [] -- no agentic loop (epic S-11(e))', async () => {
     queryMock.mockReset();
     async function* fakeResultStream() {
       yield {
@@ -85,6 +85,7 @@ describe('createClaudeJudge', () => {
     expect(queryMock).toHaveBeenCalledTimes(1);
     const call = queryMock.mock.calls[0]?.[0] as { options: Record<string, unknown> };
     expect(call.options.tools).toEqual([]);
+    expect(call.options.strictMcpConfig).toBe(true);
     expect(call.options.maxTurns).toBe(3);
     expect(call.options.settingSources).toEqual([]);
     expect(res.output).toEqual({ title: 'x', confidence: 'high' });

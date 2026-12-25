@@ -139,6 +139,7 @@ export function createClaudeJudge(model: string): Judge {
           model,
           settingSources: [], // no CLAUDE.md / project settings bleeding into the prompt
           tools: [],
+          strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
           maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
           thinking: { type: 'disabled' },
           systemPrompt: input.instructions,
