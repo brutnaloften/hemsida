@@ -1,12 +1,12 @@
 ---
 import { AiTag } from '@/components/ui/ai-tag';
+import { inPageHref } from '@/lib/in-page-link';
 
 interface Props {
   ended: boolean;
 }
 const { ended } = Astro.props;
-// The layout sets <base href>, so an in-page link needs the page's own path.
-const guide = `${Astro.url.pathname}#lasanvisning`;
+const guide = inPageHref(Astro.url.pathname, 'lasanvisning');
 ---
 
 <div class="mt-6 flex items-start gap-3 rounded-lg border border-foreground p-4">
