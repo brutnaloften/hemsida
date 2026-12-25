@@ -38,9 +38,8 @@
     "reason": "The judge called it partial, but the law (a ten-year compulsory school) does not expand the timetable with a focus on Swedish and mathematics, which is what the promise asks for; the expansion for those subjects is only an inquiry proposal."
   },
   "tido-hemvisttid-atta-ar-medborgarskap::sfs-2026-447": {
-    "label": "partial",
-    "reason": "The judge (low confidence) wrote that the eight-year rule is not visible, but the proposition (HD03175) does mention eight years; the truncated law text only fails to show it, so the note must not claim the rule is absent. Kept partial because the law text itself does not confirm it.",
-    "missing_sv": "Det synliga lagtextutdraget visar inte om åttaårsgränsen för hemvisttid ingår i lagen, så hur stor del av löftet lagen täcker är obekräftat."
+    "label": "full",
+    "reason": "Read in the law own text (svenskforfattningssamling.se, tools/out/sfs-text): the new 11 § first paragraph 3 requires that the applicant \"har hemvist här i landet sedan åtta år, om inte annat följer av 11 a §\"; 11 a § keeps shorter periods only for Nordic citizens, former Swedes, stateless persons and some refugees. That is the eight-year rule in the normal case, which is the promise. The earlier partial override relied on a truncated extract that did not show the rule (hemsida-aihd)."
   },
   "tido-aterfall-straffas-hardare::sfs-2026-1320": {
     "label": "none",
@@ -2682,5 +2681,20 @@
     "label": "partial",
     "reason": "Label kept (partial). The judge note said the law text shows no guaranteed minimum of 15 hours a week; but 14 a § ties the offer to a child who \"ska erbjudas förskola enligt 4 §\", the allmän förskola of at least 525 timmar om året (8 kap. 4 § skollagen, quoted in Prop. 2021/22:132). The note now states that scope instead of an absence claim; the non-compulsory half (\"vårdnadshavare ... har möjlighet att avstå\", Prop. 2021/22:132) stays (hemsida-aihd).",
     "missing_sv": "Förskolan blir inte obligatorisk för barnen: kommunen ska erbjuda en plats, men vårdnadshavarna kan avstå. Platsen ges inom den allmänna förskolan, som omfattar minst 525 timmar om året."
+  },
+  "tido-aktivitetskrav-forsorjningsstod::sfs-2026-730": {
+    "label": "partial",
+    "reason": "Label kept (partial). The judge note said the text shows nothing about conditioning the full benefit or about the activities, but the law own text (tools/out/sfs-text) has both: 12 kap. 5 § \"Fortsatt försörjningsstöd ska nekas eller sättas ned\" when someone without good reason declines or stays away from activities under 4 a or 4 d §, and 6 a § lists the activities, including workplace-based ones. The three-month threshold and the exceptions in 4 a § remain the gap (hemsida-aihd).",
+    "missing_sv": "Kravet gäller inte alla som uppbär försörjningsstöd av arbetsmarknadsskäl: det finns en tremånadersgräns och flera undantag. Aktiviteterna ska motivera, stärka språket, förbättra jobbsökandet eller vara arbetsplatsförlagda, och den som utan godtagbart skäl uteblir kan få stödet nekat eller nedsatt."
+  },
+  "tido-skarpta-villkor-arbetskraftsinvandring-medianlon::sfs-2026-295": {
+    "label": "partial",
+    "reason": "Label kept (partial). The judge note said the text does not show a wage floor at the median wage, but the law own text (tools/out/sfs-text) sets it in 6 kap. 2 § first paragraph 1: \"lönen minst uppgår till 90 procent av medianlönen i Sverige\", and 9 § lets the government make exceptions from it. The gap is the 90 percent level and the exceptions, which the note now states (hemsida-aihd).",
+    "missing_sv": "Lönekravet är 90 procent av medianlönen, inte hela medianlönen, och regeringen får meddela undantag från lönekravet."
+  },
+  "tido-juridiskt-stod-brottsoffer::sfs-2023-312": {
+    "label": "partial",
+    "reason": "Label kept (partial). The judge note said the text does not show which sections of this law give the support; the law own text (tools/out/sfs-text) does: the new 32 b § makes lagen om målsägandebiträde and lagen om särskild företrädare för barn apply when an investigation under 31 § (a suspect under 15) is opened. A biträde is then appointed only on the conditions of those laws, which stays the gap (hemsida-aihd).",
+    "missing_sv": "Lagen gör lagen om målsägandebiträde och lagen om särskild företrädare för barn tillämpliga i utredningar om brott av barn under 15 år, men ett biträde förordnas bara när villkoren i de lagarna är uppfyllda, inte i alla fall."
   }
 }
