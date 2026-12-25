@@ -75,6 +75,28 @@ describe('samplePairs', () => {
   });
 });
 
+describe('score-only candidates', () => {
+  const scoreOnly = { ...doc(1000, 'prop', 1), found_by: ['score:run-a', 'score:run-b'] };
+
+  it('get their own stratum, apart from weak keyword hits', () => {
+    expect(stratumOf(scoreOnly)).toBe('prop|score-only');
+    expect(stratumOf(doc(1001, 'prop', 1))).toBe('prop|low');
+    expect(stratumOf({ ...scoreOnly, doktyp: 'ds' })).toBe('sou|score-only');
+  });
+  it('keep their score band when something else also found them', () => {
+    const both = { ...doc(1002, 'prop', 2), found_by: ['all-keywords', 'score:run-a'] };
+    expect(stratumOf(both)).toBe('prop|mid');
+  });
+  it('are sampled alongside the low band', () => {
+    const file: CandidateFile = {
+      ...files[0]!,
+      candidates: [scoreOnly, doc(1003, 'prop', 1), doc(1004, 'prop', 1)],
+    };
+    const picked = samplePairs(buildPool(promises, [file], types), 2, 1);
+    expect(picked.map((p) => stratumOf(p.doc)).sort()).toEqual(['prop|low', 'prop|score-only']);
+  });
+});
+
 describe('Navigator', () => {
   const mk = (labels: (string | null)[]) => labels.map((label) => ({ label }));
   it('skips labelled pairs and goes back to the previous one even if labelled', () => {

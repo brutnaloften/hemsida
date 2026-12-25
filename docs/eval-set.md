@@ -12,7 +12,10 @@ node --experimental-strip-types tools/prepare-eval-set.ts [--count 50] [--seed 2
 
 Samples pairs from `src/data/2022-2026/riksdag-candidates/` with a fixed seed, so the
 output is reproducible. Strata are document type (dir, sou/ds, prop, bet) times candidate
-score band (score 1 = likely negatives, 2-3, 4+). Picks go round-robin over the strata,
+score band (score 1 = likely negatives, 2-3, 4+). Entries that only a scoring run found (every
+`found_by` label is `score:<run>`, added by `tools/link-scores.ts`) form a band of their own,
+`score-only`: their score is a placeholder 1, and they are the pairs keyword search missed, so
+they must not count as likely negatives. Picks go round-robin over the strata,
 preferring promises and policy areas not yet used. Re-running keeps labels already entered
 for pairs that are sampled again. If a different `--count`/`--seed` would drop an
 already-labelled pair, the tool warns and refuses unless `--force` is given.
