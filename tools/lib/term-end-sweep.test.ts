@@ -20,7 +20,6 @@ const ev = (kind: string, extra: Record<string, unknown> = {}) => ({
   title: 'T',
   url: 'https://data.riksdagen.se/x',
   relevance: 'full',
-  confidence: 'high',
   note: 'n',
   ...extra,
 });

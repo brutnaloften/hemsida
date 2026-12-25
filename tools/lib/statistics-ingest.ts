@@ -48,7 +48,11 @@ export const xlsxSeriesConfigSchema = z.strictObject({
   source: z.enum(['migrationsverket', 'socialstyrelsen']),
   /** Free text stored as the series `table`: workbook name and sheet. */
   table: z.string().min(1),
-  files: z.array(z.strictObject({ period: z.string().regex(/^\d{4}$/), url: z.url() })).min(1),
+  files: z
+    .array(
+      z.strictObject({ period: z.string().regex(/^\d{4}$/), url: z.url({ protocol: /^https?$/ }) }),
+    )
+    .min(1),
   sheet: z.string().min(1),
   labelColumn: z.string().regex(/^[A-Z]{1,2}$/),
   rowLabel: z.string().min(1).optional(),

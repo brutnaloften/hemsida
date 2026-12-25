@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { slugify } from './common.ts';
+import { COMMITTEES, slugify } from './common.ts';
+import { COMMITTEE_NAMES } from './schema.ts';
 
 describe('slugify', () => {
   it('truncates at the last word boundary instead of mid-word', () => {
@@ -62,5 +63,11 @@ describe('slugify', () => {
     // giant unbroken token) doesn't occur in real promise titles.
     const input = 'x ' + 'b'.repeat(70);
     expect(slugify(input)).toBe('x');
+  });
+});
+
+describe('COMMITTEES', () => {
+  it('lists the same codes as the schema committee names used by the no_evidence check', () => {
+    expect([...COMMITTEES].sort()).toEqual(Object.keys(COMMITTEE_NAMES).sort());
   });
 });
