@@ -14,8 +14,16 @@
       "snippet": "BET 2025/26 SoU1 | 2025-12-03 | utskott/organ SoU | träffade sökningarna: keyword:förlossningsvård, keyword:förlossningsplan, keyword:barnmorsketeam, all-keywords, committee:SoU",
       "url": "https://data.riksdagen.se/dokument/HD01SoU1.html",
       "search_score": 5,
-      "label": "match",
-      "note": "Regeringen fortsätter satsa på mödravården som lovat men minskar investeringen kraftigt jämfört med tidigare år. Investering kanske redan har fått den effekt man ville ha."
+      "label": "no_match",
+      "note": "Regeringen fortsätter satsa på mödravården som lovat men minskar investeringen kraftigt jämfört med tidigare år. Investering kanske redan har fått den effekt man ville ha.",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The appropriation report continues existing funding for maternity care but decides no national childbirth plan, midwife-team measure or increase for it.",
+        "previous_label": "match"
+      }
     },
     {
       "id": "tido-nationell-forlossningsplan::HC01SoU1",
@@ -29,8 +37,16 @@
       "snippet": "BET 2024/25 SoU1 | 2024-12-04 | utskott/organ SoU | tillagd manuellt: föregående års motsvarighet till HD01SoU1, hittades inte av kandidatsökningen",
       "url": "https://data.riksdagen.se/dokument/HC01SoU1.html",
       "search_score": 1,
-      "label": "match",
-      "note": "Regeringen fortsätter satsa på mödravården som lovat men minskar investeringen lite jämfört med tidigare år."
+      "label": "no_match",
+      "note": "Regeringen fortsätter satsa på mödravården som lovat men minskar investeringen lite jämfört med tidigare år.",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The health budget keeps maternity and women's health funding at the previous level ('För 2025 avsätts motsvarande belopp') and only reports Socialstyrelsen's earlier partial report on a national maternity plan.",
+        "previous_label": "match"
+      }
     },
     {
       "id": "tido-utredning-reformera-svenska-kraftnat::HD01UbU31",
@@ -44,7 +60,14 @@
       "snippet": "BET 2025/26 UbU31 | 2026-06-11 | utskott/organ UbU | träffade sökningarna: keyword:myndighetsform",
       "url": "https://data.riksdagen.se/dokument/HD01UbU31.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "Report on ethics review of research; Svenska kraftnät is not mentioned."
+      }
     },
     {
       "id": "tido-ccs-minst-tva-auktioner::HB01MJU1",
@@ -59,7 +82,14 @@
       "url": "https://data.riksdagen.se/dokument/HB01MJU1.html",
       "search_score": 3,
       "label": "match",
-      "note": "Nämner inte specifikt 2 auktioner, men tilldelar pengarna som behövs"
+      "note": "Nämner inte specifikt 2 auktioner, men tilldelar pengarna som behövs",
+      "stage": "definitive",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The adopted budget funds driftstöd for bio-CCS through reverse auctions (15 MSEK and a 36 bn kr commitment authority 2026-2046)."
+      }
     },
     {
       "id": "tido-reform-elevhalsan-elevhalsogaranti::HCB130",
@@ -73,7 +103,14 @@
       "snippet": "DIR 2024 30 | 2024-03-07 | utskott/organ U-dep | träffade sökningarna: keyword:elevhälsa, keyword:elevhälsogaranti, keyword:vårduppdrag, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HCB130.html",
       "search_score": 4,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The inquiry is to strengthen elevhälsan's care mission, propose an elevhälsogaranti, review huvudmannaskap and improve cooperation with health care and social services."
+      }
     },
     {
       "id": "tido-projekt-hogstaligor-konkurrenskraft::HEB1122",
@@ -87,7 +124,14 @@
       "snippet": "DIR 2026 122 | 2026-09-03 | utskott/organ LI-dep | träffade sökningarna: keyword:konkurrenskraft",
       "url": "https://data.riksdagen.se/dokument/HEB1122.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "Directive on the competitiveness and climate transition of Swedish shipping; nothing on elite football or hockey."
+      }
     },
     {
       "id": "tido-oversyn-frihetsberovande-unga-hakning-kvarhallande::HBB1102",
@@ -101,7 +145,14 @@
       "snippet": "DIR 2023 102 | 2023-06-29 | utskott/organ Justitiedepartementet | träffade sökningarna: keyword:unga brottsmisstänkta, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HBB1102.html",
       "search_score": 2,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The directive orders a review of arrest and detention of under-18s and longer holding of young suspects until a guardian or social services can take over."
+      }
     },
     {
       "id": "tido-bistand-verktyg-mot-irreguljar-migration::HC031d8",
@@ -115,7 +166,14 @@
       "snippet": "PROP 2024/25 1 | 2024-09-19 | träffade sökningarna: keyword:biståndspolitik, keyword:irreguljär migration, keyword:grundorsaker, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HC031d8.html",
       "search_score": 4,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The aid chapter states that aid is to be focused on countering irregular migration and increasing return, with a new strategy for migration and return and conditionality."
+      }
     },
     {
       "id": "tido-public-service-oberoende-finansiering-tillstandsperiod::HD03121",
@@ -129,7 +187,14 @@
       "snippet": "PROP 2025/26 121 | 2026-02-19 | utskott/organ Försvarsdepartementet | träffade sökningarna: keyword:SVT",
       "url": "https://data.riksdagen.se/dokument/HD03121.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The document is about the National Audit Office report on environmental rescue at sea; Sveriges Radio appears only as a cited source."
+      }
     },
     {
       "id": "tido-mer-lonsamt-fran-bidrag-till-arbete::HA03100",
@@ -143,8 +208,16 @@
       "snippet": "PROP 2022/23 100 | 2023-04-17 | utskott/organ Finansdepartementet | träffade sökningarna: keyword:bidragssystem, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HA03100.html",
       "search_score": 2,
-      "label": "partial",
-      "note": "Innehåller förslag som sätter tak på bidrag."
+      "label": "no_match",
+      "note": "Innehåller förslag som sätter tak på bidrag.",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The spring fiscal policy bill only states guidelines and the intention to make a later benefit reform and tax cuts; no concrete measure is proposed.",
+        "previous_label": "partial"
+      }
     },
     {
       "id": "tido-begransa-ratten-till-tolk::HEB323",
@@ -158,7 +231,14 @@
       "snippet": "SOU 2026 23 | 2026-03-31 | träffade sökningarna: keyword:tolkavgift, keyword:offentligt finansierad tolk, keyword:tolkförmedling, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HEB323.html",
       "search_score": 4,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The SOU proposes that the individual as a main rule pays a 'tolkavgift' for public interpreting, which implements the core limitation promised; interpreter quality control is not the focus."
+      }
     },
     {
       "id": "tido-battre-villkor-sma-foretag-312-regler::HEB356",
@@ -172,7 +252,14 @@
       "snippet": "SOU 2026 56 | 2026-09-17 | träffade sökningarna: keyword:små och medelstora företag",
       "url": "https://data.riksdagen.se/dokument/HEB356.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "SOU implementing the EU corporate sustainability due diligence directive; it does not improve SME conditions or touch 3:12."
+      }
     },
     {
       "id": "tido-bevara-bromma-flygplats::HDB367",
@@ -186,7 +273,15 @@
       "snippet": "SOU 2025 67 | 2025-06-03 | träffade sökningarna: keyword:Bromma flygplats, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HDB367.html",
       "search_score": 2,
-      "label": "partial"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "SOU on Arlanda; 'Bromma flygplats ska därför bevaras' appears only in the appended directive as a statement of intent, with no measure or decision.",
+        "previous_label": "partial"
+      }
     },
     {
       "id": "tido-forslag-starka-pensionarernas-ekonomi::HD01SfU13",
@@ -200,7 +295,14 @@
       "snippet": "BET 2025/26 SfU13 | 2025-12-11 | utskott/organ SfU | träffade sökningarna: keyword:pension, keyword:pensionärernas ekonomi, all-keywords, committee:SfU",
       "url": "https://data.riksdagen.se/dokument/HD01SfU13.html",
       "search_score": 4,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The committee report on pensions only rejects motions."
+      }
     },
     {
       "id": "tido-lagre-administrativa-kostnader-foretag::HD01MJU29",
@@ -214,7 +316,15 @@
       "snippet": "BET 2025/26 MJU29 | 2026-06-09 | utskott/organ MJU | träffade sökningarna: keyword:regelförenkling",
       "url": "https://data.riksdagen.se/dokument/HD01MJU29.html",
       "search_score": 1,
-      "label": "match"
+      "label": "partial",
+      "stage": "definitive",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "low",
+        "reason": "The adopted forestry law narrows the consultation duty under miljöbalken and limits the landowner's cost of obtaining knowledge, reducing burdens for forest businesses only.",
+        "previous_label": "match"
+      }
     },
     {
       "id": "tido-allmanna-arvsfonden-inriktning::HD01KU1",
@@ -228,7 +338,15 @@
       "snippet": "BET 2025/26 KU1 | 2025-11-28 | utskott/organ KU | träffade sökningarna: keyword:resultatredovisning, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HD01KU1.html",
       "search_score": 2,
-      "label": "partial"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The budget report only reports the already introduced democracy condition for Allmänna arvsfonden; no inquiry into its use or distribution.",
+        "previous_label": "partial"
+      }
     },
     {
       "id": "tido-anhorigsatsning-kontaktperson-anhoriglinje::HBB177",
@@ -242,7 +360,14 @@
       "snippet": "DIR 2023 77 | 2023-06-08 | utskott/organ Socialdepartementet | träffade sökningarna: keyword:anhöriga, keyword:anhöriglinje, keyword:barn som anhöriga, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HBB177.html",
       "search_score": 4,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The inquiry is to propose a contact person, support for children as relatives, staff competence and a round-the-clock national helpline for relatives, which is every element of the promise."
+      }
     },
     {
       "id": "tido-djurvalfardsutredning-konkurrensforutsattningar-livsmedel::HEB1112",
@@ -256,7 +381,14 @@
       "snippet": "DIR 2026 112 | 2026-09-03 | utskott/organ KN-dep | träffade sökningarna: keyword:konkurrenskraft",
       "url": "https://data.riksdagen.se/dokument/HEB1112.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The directive concerns industrial climate transition and competitiveness, with nothing on food producers or animal welfare."
+      }
     },
     {
       "id": "tido-sprakkrav-aldreomsorg::HBB144",
@@ -270,7 +402,14 @@
       "snippet": "DIR 2023 44 | 2023-03-30 | utskott/organ Socialdepartementet | träffade sökningarna: keyword:språkkrav, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HBB144.html",
       "search_score": 2,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "Directive to analyse and propose how Swedish language requirements for elderly care staff can be regulated, including supporting measures."
+      }
     },
     {
       "id": "tido-parlamentarisk-kommitte-valsystem-gemensamma-valsedlar::HB0392",
@@ -284,7 +423,14 @@
       "snippet": "PROP 2023/24 92 | 2024-03-19 | utskott/organ Kulturdepartementet | träffade sökningarna: keyword:valsystem, keyword:valsedlar, keyword:Valmyndigheten, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HB0392.html",
       "search_score": 4,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "Bill on Sami Parliament elections; no parliamentary committee on the electoral system or joint ballot papers."
+      }
     },
     {
       "id": "tido-fler-langa-arbetsstipendier-kulturskapare::HD03170",
@@ -298,7 +444,14 @@
       "snippet": "PROP 2025/26 170 | 2026-03-10 | utskott/organ Socialdepartementet | träffade sökningarna: keyword:stipendier",
       "url": "https://data.riksdagen.se/dokument/HD03170.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The bill is about housing allowance; stipends appear only as income items, nothing on artists' work grants."
+      }
     },
     {
       "id": "tido-breddat-agande-boende-sparande-pension::HD03159",
@@ -312,7 +465,14 @@
       "snippet": "PROP 2025/26 159 | 2026-03-05 | utskott/organ Klimat- och näringslivsdepartementet | träffade sökningarna: keyword:bostadsägande, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HD03159.html",
       "search_score": 2,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The bill concerns an energy-efficiency target and the building energy performance directive, not broadened ownership."
+      }
     },
     {
       "id": "tido-oversyn-arvsratten-kusiner::HDB391",
@@ -326,7 +486,14 @@
       "snippet": "SOU 2025 91 | 2025-08-29 | träffade sökningarna: keyword:arvsrätt, keyword:arvsrätt för kusiner, keyword:arv, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HDB391.html",
       "search_score": 4,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "SOU from a broad review of inheritance and will rules that explicitly examined inheritance rights for cousins."
+      }
     },
     {
       "id": "tido-vidareutbildning-hogskolor-omstallningsuppdrag::HEB357",
@@ -340,7 +507,14 @@
       "snippet": "SOU 2026 57 | 2026-09-11 | träffade sökningarna: keyword:livslångt lärande",
       "url": "https://data.riksdagen.se/dokument/HEB357.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The academic freedom inquiry mentions lifelong learning only in references to earlier consultation; it proposes nothing on continuing education or the omställning mission."
+      }
     },
     {
       "id": "tido-utred-kommunala-utjamningssystemet::HCB350d2",
@@ -354,7 +528,14 @@
       "snippet": "SOU 2024 50 | 2024-07-05 | träffade sökningarna: keyword:högskattekommuner, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HCB350d2.html",
       "search_score": 2,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "This is the equalisation committee's report; supplementary directive 2023:56 (included) tasks it with proposing measures against high and rising municipal tax rates, alongside the system review."
+      }
     },
     {
       "id": "tido-statligt-ansvar-personlig-assistans::HB01SoU13",
@@ -368,7 +549,15 @@
       "snippet": "BET 2023/24 SoU13 | 2024-06-05 | utskott/organ SoU | träffade sökningarna: keyword:personlig assistans, keyword:assistansersättning, all-keywords, committee:SoU",
       "url": "https://data.riksdagen.se/dokument/HB01SoU13.html",
       "search_score": 4,
-      "label": "match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The report only describes the Huvudmannaskap inquiry (SOU 2023:9) as being prepared and rejects motions on state responsibility for personal assistance; its announcements concern other matters.",
+        "previous_label": "match"
+      }
     },
     {
       "id": "tido-regler-mot-godtycklig-nedstangning-karnkraft::HD01NU24",
@@ -382,7 +571,14 @@
       "snippet": "BET 2025/26 NU24 | 2026-06-05 | utskott/organ NU | träffade sökningarna: keyword:kärnkraft",
       "url": "https://data.riksdagen.se/dokument/HD01NU24.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The report removes coastal siting restrictions for nuclear plants; nothing on protection against politically forced closure or damages."
+      }
     },
     {
       "id": "tido-tydligare-kunskapsinriktning-styrdokument::HD01UbU8",
@@ -396,7 +592,15 @@
       "snippet": "BET 2025/26 UbU8 | 2026-02-09 | utskott/organ UbU | träffade sökningarna: keyword:kunskapsinriktning, all-keywords, committee:UbU",
       "url": "https://data.riksdagen.se/dokument/HD01UbU8.html",
       "search_score": 3,
-      "label": "match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The committee report rejects motions on general education issues and only notes ongoing curriculum work; no decision reforms the curricula.",
+        "previous_label": "match"
+      }
     },
     {
       "id": "tido-lojalitetsforklaring-medborgarskapsceremoni::HBB1129",
@@ -410,7 +614,14 @@
       "snippet": "DIR 2023 129 | 2023-09-07 | utskott/organ Ju-dep | träffade sökningarna: keyword:lojalitetsförklaring, keyword:medborgarskapssamtal, keyword:medborgarskapsceremoni, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HBB1129.html",
       "search_score": 4,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The directive tasks the inquiry with deciding on a mandatory medborgarskapssamtal, loyalty declaration or similar ceremony as the final step to citizenship."
+      }
     },
     {
       "id": "tido-forenkla-arbetsmarknadspolitiska-insatser::HEB1106",
@@ -424,7 +635,14 @@
       "snippet": "DIR 2026 106 | 2026-09-03 | utskott/organ Ju-dep | träffade sökningarna: keyword:förenkling",
       "url": "https://data.riksdagen.se/dokument/HEB1106.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "Directive on further simplifications for legal gun owners; it does not mention labour market measures."
+      }
     },
     {
       "id": "tido-forvaringsdom::HBB174",
@@ -438,7 +656,14 @@
       "snippet": "DIR 2023 74 | 2023-06-01 | utskott/organ Ju-dep | träffade sökningarna: keyword:återfall, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HBB174.html",
       "search_score": 2,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The supplementary directive asks the inquiry to consider and propose a new indeterminate custodial sanction for dangerous offenders, i.e. the preventive detention sentence."
+      }
     },
     {
       "id": "tido-ccs-styrmedel-cementfabriker-raffinaderier::HB0359",
@@ -452,7 +677,14 @@
       "snippet": "PROP 2023/24 59 | 2023-12-21 | utskott/organ Klimat- och näringslivsdepartementet | träffade sökningarna: keyword:CCS, keyword:CCU, keyword:lagringsplatser, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HB0359.html",
       "search_score": 4,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The climate action plan reports that Energimyndigheten has been tasked with proposing CCS/CCU policy instruments and SGU with investigating permanent storage sites, and backs further storage work."
+      }
     },
     {
       "id": "tido-oversyn-bosattningslagen-etableringsboende::HD031",
@@ -466,7 +698,15 @@
       "snippet": "PROP 2025/26 1 | 2025-09-22 | utskott/organ Finansdepartementet | träffade sökningarna: keyword:etableringsboende",
       "url": "https://data.riksdagen.se/dokument/HD031.html",
       "search_score": 1,
-      "label": "match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "low",
+        "reason": "The 2026 budget bill only announces in passing a new settlement system with time-limited etableringsboende and greater municipal influence, with no legislative proposal or appropriation for it in this document.",
+        "previous_label": "match"
+      }
     },
     {
       "id": "tido-reform-folkbildningsradet-medelstilldelning::HC03166",
@@ -480,7 +720,14 @@
       "snippet": "PROP 2024/25 166 | 2025-05-22 | utskott/organ Kulturdepartementet | träffade sökningarna: keyword:folkbildning, keyword:Folkbildningsrådet, keyword:medelstilldelning",
       "url": "https://data.riksdagen.se/dokument/HC03166.html",
       "search_score": 3,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The public service bill discusses folkbildning only as part of the broadcasters' remit, not the funding of folkbildning or Folkbildningsrådet."
+      }
     },
     {
       "id": "tido-forenklade-agarskiften-familjeforetag::HDB382",
@@ -495,7 +742,14 @@
       "url": "https://data.riksdagen.se/dokument/HDB382.html",
       "search_score": 4,
       "label": "partial",
-      "note": "Underlättar men bara för en specifik typ av företag (jordbruk)"
+      "note": "Underlättar men bara för en specifik typ av företag (jordbruk)",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The land acquisition inquiry proposes changes such as a wider relative exemption to ease ownership transfers, but only for agricultural property and not transfers to employees."
+      }
     },
     {
       "id": "tido-abortratt-skydd-regeringsformen::HEB358",
@@ -509,7 +763,14 @@
       "snippet": "SOU 2026 58 | 2026-09-30 | träffade sökningarna: keyword:grundlagsutredning",
       "url": "https://data.riksdagen.se/dokument/HEB358.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The Sami Truth Commission report has nothing on abortion rights (no mention of abort)."
+      }
     },
     {
       "id": "tido-konkurrenskraftiga-bolags-och-kapitalskatter::HCB329",
@@ -523,8 +784,16 @@
       "snippet": "SOU 2024 29 | 2024-04-29 | träffade sökningarna: keyword:kapitalskatt, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HCB329.html",
       "search_score": 2,
-      "label": "partial",
-      "note": "Det är bakgrund som eventuellt kan leda till ett beslut, men detta dokument i sig innehåller inga beslut."
+      "label": "no_match",
+      "note": "Det är bakgrund som eventuellt kan leda till ett beslut, men detta dokument i sig innehåller inga beslut.",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The Productivity Commission discusses capital and corporate taxation but makes no proposal to make those taxes more competitive and says it will return to the matter.",
+        "previous_label": "partial"
+      }
     },
     {
       "id": "tido-sjukforsakring-rehabilitering-avstamningstillfallen::HA01SfU1",
@@ -538,8 +807,16 @@
       "snippet": "BET 2022/23 SfU1 | 2022-12-13 | utskott/organ SfU | träffade sökningarna: keyword:rehabilitering, keyword:avstämningstillfällen, all-keywords, committee:SfU",
       "url": "https://data.riksdagen.se/dokument/HA01SfU1.html",
       "search_score": 4,
-      "label": "partial",
-      "note": "Minskar budgeten för sjukförsäkringar"
+      "label": "no_match",
+      "note": "Minskar budgeten för sjukförsäkringar",
+      "stage": "definitive",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The budget report continues sickness-insurance appropriations and only notes the government's intention on rehabilitation and check-points; no new measure is decided.",
+        "previous_label": "partial"
+      }
     },
     {
       "id": "tido-studie-nya-medielandskapet-opinionsbildning::HD01UU17",
@@ -553,7 +830,14 @@
       "snippet": "BET 2025/26 UU17 | 2026-06-08 | utskott/organ UU | träffade sökningarna: keyword:transparens",
       "url": "https://data.riksdagen.se/dokument/HD01UU17.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "Report on humanitarian aid; no mention of the media landscape, platforms or opinion formation."
+      }
     },
     {
       "id": "tido-elmarknad-utredning-likvardiga-spelregler::HD01NU25",
@@ -567,7 +851,15 @@
       "snippet": "BET 2025/26 NU25 | 2026-06-08 | utskott/organ NU | träffade sökningarna: keyword:elmarknaden, keyword:elmarknadsutredning",
       "url": "https://data.riksdagen.se/dokument/HD01NU25.html",
       "search_score": 2,
-      "label": "match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The report adopts new electricity market and line laws based on an earlier inquiry; it does not appoint a new market design inquiry on equal rules or priced ancillary services.",
+        "previous_label": "match"
+      }
     },
     {
       "id": "tido-sekretess-huvudregel-informationsdelning-brottsbekampning::HEB1104",
@@ -581,7 +873,15 @@
       "snippet": "DIR 2026 104 | 2026-09-03 | utskott/organ Ju-dep | träffade sökningarna: keyword:informationsutbyte",
       "url": "https://data.riksdagen.se/dokument/HEB1104.html",
       "search_score": 1,
-      "label": "match"
+      "label": "partial",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The inquiry is only to consider abolishing secrecy between authorities and sharing with private actors, which could yield a new main rule, but it is not a duty to share all relevant information with law enforcement.",
+        "previous_label": "match"
+      }
     },
     {
       "id": "tido-motverka-felaktig-lakemedelsforskrivning::HCB182",
@@ -595,7 +895,14 @@
       "snippet": "DIR 2024 82 | 2024-09-12 | utskott/organ S-dep | träffade sökningarna: keyword:läkemedelsförskrivning, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HCB182.html",
       "search_score": 2,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The directive's stated purpose is to counter incorrect prescribing (\"motverka felaktiga läkemedelsförskrivningar\"), including supervision, documentation and prescribing rights."
+      }
     },
     {
       "id": "tido-atgarder-mot-betygsinflation::HD03197",
@@ -609,7 +916,14 @@
       "snippet": "PROP 2025/26 197 | 2026-03-17 | utskott/organ Utbildningsdepartementet | träffade sökningarna: keyword:betygsinflation, keyword:betyg, keyword:nationella prov, keyword:betygssystem, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HD03197.html",
       "search_score": 5,
-      "label": "match"
+      "label": "match",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The bill introduces a new grading system and merit model tied to centrally marked national final tests, explicitly to counter 'betygsinflation'."
+      }
     },
     {
       "id": "tido-genomfor-sou-2021-92-granskontroller::HD03275",
@@ -623,7 +937,14 @@
       "snippet": "PROP 2025/26 275 | 2026-05-28 | utskott/organ Finansdepartementet | träffade sökningarna: keyword:gränsområden",
       "url": "https://data.riksdagen.se/dokument/HD03275.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "Extra amending budget on Ukraine support and household measures; nothing on SOU 2021:92 or internal border controls."
+      }
     },
     {
       "id": "tido-obligatorisk-samhallsintroduktion-och-samhallsorientering::HA031d14",
@@ -637,7 +958,14 @@
       "snippet": "PROP 2022/23 1 | 2022-11-08 | träffade sökningarna: keyword:nyanlända, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HA031d14.html",
       "search_score": 2,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The budget chapter only announces that an inquiry 'kommer att tillsättas' on mandatory samhällsintroduktion; this is a statement of intent without a decision or new funding for the measure."
+      }
     },
     {
       "id": "tido-drivkrafter-aldre-stanna-i-arbetslivet::HDB370",
@@ -651,7 +979,15 @@
       "snippet": "SOU 2025 70 | 2025-06-17 | träffade sökningarna: keyword:äldre på arbetsmarknaden, keyword:arbetsliv, keyword:förlängt arbetsliv, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HDB370.html",
       "search_score": 4,
-      "label": "match"
+      "label": "partial",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The inquiry proposes tying the LAS age limit to the pension target age plus two years, strengthening older workers' opportunity to stay, as one measure.",
+        "previous_label": "match"
+      }
     },
     {
       "id": "tido-utbyggd-laddinfrastruktur::HEB333",
@@ -665,7 +1001,15 @@
       "snippet": "SOU 2026 33 | 2026-05-28 | träffade sökningarna: all-keywords",
       "url": "https://data.riksdagen.se/dokument/HEB333.html",
       "search_score": 1,
-      "label": "match"
+      "label": "partial",
+      "stage": "preparatory",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The inquiry proposes coordinating charging-infrastructure support and targeting it at areas with weak profitability, covering part of the promised allocation and obstacle work.",
+        "previous_label": "match"
+      }
     },
     {
       "id": "tido-armslangds-avstand-kulturpolitiken::HEB331",
@@ -679,7 +1023,15 @@
       "snippet": "SOU 2026 31 | 2026-05-18 | träffade sökningarna: keyword:kulturstöd, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HEB331.html",
       "search_score": 2,
-      "label": "match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The culture investment inquiry is about private funding; arm's length is mentioned once as a property of a matching-fund design.",
+        "previous_label": "match"
+      }
     },
     {
       "id": "tido-isk-skattefri-grundniva-300000::HC01FiU1",
@@ -693,7 +1045,14 @@
       "snippet": "BET 2024/25 FiU1 | 2024-11-22 | utskott/organ FiU | träffade sökningarna: keyword:investeringssparkonto, keyword:skattefri grundnivå, keyword:sparande, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HC01FiU1.html",
       "search_score": 4,
-      "label": "match"
+      "label": "match",
+      "stage": "definitive",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "high",
+        "reason": "The adopted budget frame includes the tax-free ISK level of 150 000 kr from 2025 and 300 000 kr from 1 January 2026."
+      }
     },
     {
       "id": "tido-forbattrade-villkor-personaloptioner-forskningsincitament::HD01FiU1",
@@ -707,7 +1066,14 @@
       "snippet": "BET 2025/26 FiU1 | 2025-11-21 | utskott/organ FiU | träffade sökningarna: keyword:skatteregler",
       "url": "https://data.riksdagen.se/dokument/HD01FiU1.html",
       "search_score": 1,
-      "label": "no_match"
+      "label": "no_match",
+      "stage": "background",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The budget framework report mentions simplified 3:12 rules and skills supply generally but decides nothing on R&D incentives or personnel options; FoU-avdrag proposals appear only in a motion."
+      }
     },
     {
       "id": "tido-aterinfor-tjansteansvar-utredning::HD01JuU40",
@@ -721,7 +1087,14 @@
       "snippet": "BET 2025/26 JuU40 | 2026-06-11 | utskott/organ JuU | träffade sökningarna: keyword:tjänstemannaansvar, keyword:tjänstefel, all-keywords",
       "url": "https://data.riksdagen.se/dokument/HD01JuU40.html",
       "search_score": 3,
-      "label": "match"
+      "label": "match",
+      "stage": "definitive",
+      "review": {
+        "by": "claude-sonnet (subagent), blind, full document text",
+        "date": "2026-12-25",
+        "confidence": "medium",
+        "reason": "The adopted bill creates the new offence 'missbruk av offentlig ställning' covering all public activity and raises the minimum for gross misconduct, enacting the extended official liability that the promised inquiry was to prepare."
+      }
     }
   ]
 }

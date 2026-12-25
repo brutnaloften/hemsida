@@ -44,22 +44,36 @@ Cache key: sha256 of judge kind, model, `template_version`, the hash of `instruc
 
 ## Agreement on the eval set
 
-Measured on 2026-12-25 on the 51 hand-labelled pairs, through the `claude` judge kind on a subscription login (`hemsida-equ`). Configs: `eval-v1.json` (Haiku), `eval-sonnet-v1.json` and `eval-sonnet-v2.json` (Sonnet with the v1 prompt of the local link configs and the v2 prompt of the CI templates, which adds a rule for documents that only appropriate money). Relevance means `match` or `partial` against `no_match` (33 relevant and 18 `no_match` pairs, no hand `contradicts`). "Proposed" is what the committed thresholds (`match` or `partial`, confidence at least `medium`) accept.
+The 51 eval pairs were labelled again on 2026-12-25 (`hemsida-yorh`), because the first hand labels predate the rule for documents that only appropriate money and counted plain mentions as relevant. The current `label` and `stage` are a **model's** labels, not the user's: a Claude Sonnet subagent read each document's full text, without seeing the earlier labels or any model output, under the definitions in `docs/eval-set.md` plus the appropriation rule. Each pair's `review` holds its reason and confidence and, where the label changed, the hand label in `previous_label`. 16 of 51 changed (7 `match` and 5 `partial` to `no_match`, 4 `match` to `partial`), leaving 21 relevant (`match` or `partial`) and 30 `no_match` pairs, no `contradicts`. The labeller and the measured Sonnet judge are the same model family, so read the Sonnet figures as probably flattering; the older blind Opus baseline agrees with the new labels on relevance for 43 of 51 pairs (the old hand labels, 39).
 
-| Judge and prompt          | Exact label | Relevant found | False positives | Proposed: relevant / `no_match` | List-price cost (requests sent) |
-| ------------------------- | ----------- | -------------- | --------------- | ------------------------------- | ------------------------------- |
-| `claude-haiku-5-5`, v1    | 28/51       | 25/33          | 1               | 23 / 1                          | $0.14 (50)                      |
-| `claude-sonnet-5-5`, v1   | 29/51       | 29/33          | 1               | 20 / 1                          | $1.11 (32)                      |
-| `claude-sonnet-5-5`, v2   | 31/51       | 23/33          | 0               | 18 / 0                          | $1.85 (51)                      |
-| Blind baseline Haiku 5.5  | 30/51       | 31/33          | 1               |                                 |                                 |
-| Blind baseline Sonnet 5.5 | 33/51       | 31/33          | 2               |                                 |                                 |
-| Blind baseline Opus       | 32/51       | 28/33          | 1               |                                 |                                 |
+Recomputed through the `claude` judge kind from the cached judgements of `eval-v1.json` (Haiku), `eval-sonnet-v1.json` and `eval-sonnet-v2.json` (the v2 prompt of the CI templates adds the appropriation rule). "Proposed" is what the committed thresholds (`match` or `partial`, confidence at least `medium`) accept.
 
-The baselines (`model-labels.json`) read the full document text with an evidence brief; the harness judge reads only the tier-1 extract, so they are not a like-for-like comparison. The hand labels have no stage, so stage agreement is not measured. Each model ran once.
+| Judge and prompt          | Exact label | Relevant found | False positives | Stage | Proposed: relevant / `no_match` | List-price cost (first run) |
+| ------------------------- | ----------- | -------------- | --------------- | ----- | ------------------------------- | --------------------------- |
+| `claude-haiku-5-5`, v1    | 36/51       | 19/21          | 7               | 39/51 | 17 / 7                          | $0.14                       |
+| `claude-sonnet-5-5`, v1   | 34/51       | 21/21          | 9               | 41/51 | 16 / 5                          | $1.11                       |
+| `claude-sonnet-5-5`, v2   | 38/51       | 18/21          | 5               | 36/51 | 16 / 2                          | $1.85                       |
+| Blind baseline Haiku 5.5  | 27/51       | 20/21          | 12              |       |                                 |                             |
+| Blind baseline Sonnet 5.5 | 29/51       | 20/21          | 13              |       |                                 |                             |
+| Blind baseline Opus       | 37/51       | 21/21          | 8               | 40/51 |                                 |                             |
 
-**Model: `claude-sonnet-5-5`.** With the v1 prompt it finds four more relevant pairs than Haiku at the same false positive count. Haiku stays useful as a screen before Sonnet (`docs/riksdag-linking.md`, the directive pass). The v2 prompt trades recall for precision: the seven pairs that v1 calls relevant and v2 calls `no_match` are one hand `no_match` and six hand-relevant ones, all `partial` in v1. The v2 reasons for them are that the extract only mentions the topic, rejects motions or shows no funding or action for the promise. Some of the hand labels look generous under the current rules, so the recall figure for v2 is probably low, but that has not been re-labelled (`hemsida-yorh`).
+The baselines (`model-labels.json`) read the full document text with an evidence brief, but were made under the old definitions; the harness judge reads only the tier-1 extract. The three relevant pairs v2 misses (Bet. HB01MJU1, Prop. HC031d8, Bet. HC01FiU1) are ones where the labeller's support is text outside what the extract shows. Each model ran once.
 
-**Thresholds: unchanged** (`match` and `partial`, `min_confidence` `medium`). On this set `medium` does not buy precision: lowering it to `low` would accept 29 relevant and 1 `no_match` with Sonnet v1 (instead of 20 and 1), and 23 and 0 with v2 (instead of 18 and 0). The set is too small and too unlike a real run to loosen the threshold on: 30% of the Sonnet v1 `match`/`partial` judgements here are `low`, against 7% in `link-tido-sonnet-v1` (1,348 pairs), and 18 `no_match` pairs cannot estimate the false positive rate of the extra judgements. Evidence sets verdicts, so prefer precision.
+**Model: `claude-sonnet-5-5`, v2 prompt** (as in the CI templates). v2 has the fewest false positives and the most exact labels; it gives up three relevant pairs that v1 finds. Haiku stays useful as a screen before Sonnet (`docs/riksdag-linking.md`, the directive pass).
+
+### Does confidence separate right from wrong?
+
+`src/data/2022-2026/eval/confidence-pairs.json` holds 60 more pairs, labelled the same way: a seeded sample of 30 `low` and 30 `medium` confidence `partial`/`match` judgements from the v2 Sonnet run `link-zox-partial-screen-2022-2026-sonnet-v2` (`eval-confidence-sonnet-v2.json` reruns it). Share of accepted judgements the label calls relevant:
+
+| Judge confidence | Confidence sample (v2) | Eval set (v2) | Eval set (v1) |
+| ---------------- | ---------------------- | ------------- | ------------- |
+| `high`           |                        | 6/6           | 7/7           |
+| `medium`         | 12/29                  | 10/12         | 9/14          |
+| `low`            | 12/30                  | 2/5           | 5/9           |
+
+(29 and not 30 `medium`: the rerun judged one pair differently from the sampled run.)
+
+**Thresholds: unchanged** (`match` and `partial`, `min_confidence` `medium`). Raising to `high` would drop most relevant judgements. On the eval set `low` is less often right than `medium`, so lowering would cost precision; on the confidence sample the two are equal (about 40%), so there confidence says nothing and `min_confidence` only limits volume. Evidence sets verdicts, so prefer precision. The sample is not representative of an ordinary run: it was drawn from evidence already linked as partial and flagged by a Haiku screen, so its 40% is a figure for doubtful pairs, not the judge's precision in general.
 
 ## CI incremental runs
 

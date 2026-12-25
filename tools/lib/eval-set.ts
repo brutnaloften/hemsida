@@ -145,7 +145,9 @@ export function mergeLabels(fresh: EvalPair[], existing: EvalPair[]): EvalPair[]
   const old = new Map(existing.map((p) => [p.id, p]));
   return fresh.map((p) => {
     const prev = old.get(p.id);
-    return prev?.label ? { ...p, label: prev.label, stage: prev.stage, note: prev.note } : p;
+    return prev?.label
+      ? { ...p, label: prev.label, stage: prev.stage, note: prev.note, review: prev.review }
+      : p;
   });
 }
 

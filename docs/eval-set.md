@@ -4,6 +4,14 @@ Hand-labelled promise/document pairs used to choose the matcher model (Haiku vs 
 `hemsida-4np.5`). The set is `src/data/2022-2026/eval/pairs.json`; its Zod schema is
 `src/schema/eval.ts`.
 
+**Model labels since 2026-12-25 (`hemsida-yorh`).** The `label` and `stage` of the 51 pairs are now a model's, set
+blind under the definitions below plus the appropriation rule (a document that only appropriates money is `match` or
+`partial` only for new or increased funding or action; continuing funding is `no_match`, a cut the promise relies on is
+`contradicts`) and with mere mentions and rejected motions as `no_match`. A pair's `review` records who labelled it, the
+reason, and the replaced hand label (`previous_label`). The user's `note` is kept, so a note can argue for the earlier
+label. Relabelling a pair in the labeller removes its `review`. `confidence-pairs.json` holds 60 further model-labelled
+pairs for the confidence threshold (`docs/link-harness.md`, "Agreement on the eval set").
+
 ## Generate
 
 ```sh

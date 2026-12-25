@@ -132,6 +132,12 @@ describe('toEvalPair / mergeLabels', () => {
     expect(pair.id).toBe(`${pair.promise_id}::${pair.document_id}`);
     expect(pair.snippet).toContain('JuU');
   });
+  it('keeps the model review with the label', () => {
+    const review = { by: 'model', date: '2026-12-25', confidence: 'low' as const, reason: 'r' };
+    const merged = mergeLabels([pair], [{ ...pair, label: 'match', review }]);
+    expect(merged[0]!.review).toEqual(review);
+  });
+
   it('keeps existing labels on regeneration', () => {
     const merged = mergeLabels([pair], [{ ...pair, label: 'match', note: 'ok' }]);
     expect(merged[0]).toMatchObject({ label: 'match', note: 'ok' });
