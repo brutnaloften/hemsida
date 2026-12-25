@@ -17,8 +17,9 @@
   "committee": "JuU",
   "keywords": ["fotboja", "kontaktförbud", "brottsoffer", "elektronisk övervakning"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2025 fram ett förslag om utökat skydd vid kontaktförbud, och riksdagen beslutade om det i maj 2025. Ändringen i lagen om kontaktförbud trädde i kraft 1 juli 2025 och täcker en del av löftet. I augusti 2026 beslutade riksdagen även om elektronisk övervakning av barn och unga som ska vara hemma vissa tider enligt socialtjänsten.",
     "date": "2026-12-25",
     "history": [
       {
@@ -35,6 +36,36 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HC03123",
+      "designation": "Prop. 2024/25:123",
+      "title": "Kontaktförbud – ett utökat skydd för utsatta personer",
+      "date": "2025-03-18",
+      "url": "https://data.riksdagen.se/dokument/HC03123.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU31",
+      "designation": "Bet. 2024/25:JuU31",
+      "title": "Kontaktförbud – ett utökat skydd för utsatta personer",
+      "date": "2025-05-14",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU31.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-561",
+      "designation": "SFS 2025:561",
+      "title": "Lag (2025:561) om ändring i lagen (1988:688) om kontaktförbud",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025561.html",
+      "relevance": "partial",
+      "note": "Lagen är ett bredare paket (fler grunder, presumtion, husrannsakan, straff), och fotboja görs inte obligatoriskt eller möjligt i alla kontaktförbud; ändringen av fotbojan är bara en del av lagen."
+    },
     {
       "kind": "bet",
       "dok_id": "HD01JuU38",
