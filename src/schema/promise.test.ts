@@ -718,6 +718,11 @@ describe('promiseSchema', () => {
         const opp = { type, parties: ['S'], roles: { S: 'opposition' } };
         expect(ok(make('broken', 'Upphävdes genom SFS 2023:300.', [law], opp)), type).toBe(false);
       }
+      // nor one where no party has a recorded government or support role
+      for (const roles of [{}, { S: 'opposition' }]) {
+        const p = { parties: ['S', 'V'], roles };
+        expect(ok(make('broken', 'Upphävdes genom SFS 2023:300.', [law], p))).toBe(false);
+      }
     });
 
     it('broken is rejected without a cited document', () => {

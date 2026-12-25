@@ -521,14 +521,16 @@ function checkVerdictEvidence(
     p.parties.every((x) => p.roles[x] === 'opposition');
   const ownAct = oppositionOnlyBudget ? riksdag.filter((e) => e.kind === 'mot') : [];
   // A law that does the opposite of a promise is naturally tagged `contradicts`. It can document
-  // `broken`, but not against a promise made only by opposition parties: government acts never
-  // break those (docs/data-model.md, "Documents that work against a promise").
-  const oppositionOnly = p.parties.every((x) => p.roles[x] === 'opposition');
-  const contraryLaws = oppositionOnly
-    ? []
-    : p.evidence
+  // `broken` only for a promise with a government or support party: government acts never break an
+  // opposition party's promise (docs/data-model.md, "Documents that work against a promise").
+  const hasGoverningParty = Object.values(p.roles).some(
+    (r) => r === 'government' || r === 'support',
+  );
+  const contraryLaws = hasGoverningParty
+    ? p.evidence
         .filter(isRiksdagEvidence)
-        .filter((e) => e.kind === 'sfs' && e.relevance === 'contradicts');
+        .filter((e) => e.kind === 'sfs' && e.relevance === 'contradicts')
+    : [];
 
   if (
     value === 'in_progress' &&
