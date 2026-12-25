@@ -1,11 +1,13 @@
 /**
  * Deterministic stratified sampling of promise/document pairs for the hand-labelled
  * matcher eval set. Strata are document type (dir, sou/ds, prop, bet) times candidate
- * score band (low = likely negatives, mid, high). Picks go round-robin over strata;
+ * score band (low = likely negatives, mid, high), plus a separate `score-only` band for
+ * entries only a scoring run found (their `score` is always 1). Picks go round-robin over strata;
  * within a stratum, pairs whose promise and policy area are least used so far win, so the
  * set spreads over areas and does not repeat a promise. Ties break by a seeded shuffle.
  */
 import type { CandidateDocument, CandidateFile } from './riksdag-candidates.ts';
+import { isKeywordCandidate } from './score-link.ts';
 import type { EvalPair, EvalStage } from '../../src/schema/eval.ts';
 
 export interface EvalPromise {
@@ -49,7 +51,9 @@ export function scoreBand(score: number): 'low' | 'mid' | 'high' {
 
 export function stratumOf(doc: CandidateDocument): string {
   const type = doc.doktyp === 'ds' ? 'sou' : doc.doktyp;
-  return `${type}|${scoreBand(doc.score)}`;
+  // Score-only entries carry a placeholder score of 1, so it says nothing about their band.
+  const band = isKeywordCandidate(doc) ? scoreBand(doc.score) : 'score-only';
+  return `${type}|${band}`;
 }
 
 export function buildPool(
