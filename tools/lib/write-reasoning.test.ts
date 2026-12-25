@@ -795,6 +795,55 @@ describe('write-reasoning', () => {
   });
 });
 
+describe('absence claims about what is not set (hemsida-h6wq)', () => {
+  it.each([
+    'Ingen lägstanivå på 15 timmar är satt.',
+    'Något timkrav för den obligatoriska förskolan är inte fastställt.',
+    'Skyldigheten saknar lag i kraft.',
+    'Någon gräns har inte satts.',
+    'Lagen sätter inget golv för antalet timmar.',
+    'Något krav fastställs inte.',
+    'Delen om resurssvaga områden saknar egen post.',
+    'Texten visar ingen garanterad minsta omfattning.',
+    'Dokumentet anger inget belopp.',
+    'Det finns ingen antagen lag.',
+    'Dokumenten visar ingen författning om en förstärkt bonus.',
+    'Förslaget saknar krav på språk.',
+    'Förslaget, som saknar regler om sanktioner, gäller bara skolor.',
+    'Direktivet är ett uppdrag som saknar krav på språkkunskaper.',
+    'Dokumenten visar ingen lag eller finansiering för satsningen.',
+    'Dokumenten visar ingen lag eller något anslag.',
+    'Dokumenten visar ingen ändrad lag eller några pengar till kommunerna.',
+    'Något timkrav är ännu inte fastställt.',
+  ])('rejects "%s"', (sentence) => {
+    expect(absenceSentences(sentence)).toEqual([sentence]);
+    expect(reasoningProblems(sentence, [])).toContain('makes an absence claim');
+  });
+
+  it.each([
+    'Riksdagen satte en lägsta nivå på 15 timmar.',
+    'Nivån är fastställd i lagen.',
+    'Förslaget gäller personer som saknar lagligt stöd för att vistas i Sverige.',
+    'Barn som saknar svenska ska erbjudas förskola.',
+    'Dokumenten visar förslag, inget beslut.',
+    'Dokumenten visar ingen kopplad författning.',
+    'Dokumenten visar ingen författning kopplad till löftet.',
+    'Dokumenten visar ingen författning.',
+    'Det visar ingen ändrad lag eller något beslut om nya regler.',
+    'Dokumenten visar förslag men dokumenten visar ingen antagen lag.',
+    'Dokumenten visar ingen antagen eller ändrad lag.',
+    'Lagen inför inte bara skärpta straff utan också nya brott.',
+    'Förslaget anger inte bara ett tak utan också ett golv.',
+    'Riksdagen ställer sig inte bakom motionen.',
+    'Personer som saknar krav på visum omfattas.',
+    'Den nya lagen är inte bara reglerad i brottsbalken.',
+    'Det motverkar löftet genom att förorda att inget sådant krav införs.',
+    'Förslagen skärper befintliga brott men ett särskilt hedersbrott är ännu inte infört.',
+  ])('allows "%s"', (sentence) => {
+    expect(absenceSentences(sentence)).toEqual([]);
+  });
+});
+
 describe('pins', () => {
   const promise = { title: 'T', description: 'D' };
   const sfs: ReasoningItem = { ...item, kind: 'sfs', relevance: 'partial', note: 'gap list' };

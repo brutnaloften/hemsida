@@ -6,7 +6,10 @@ import {
   createFakeAbsenceAuditJudge,
   pickPassages,
   type AbsenceAuditJudge,
+  noteSentences,
+  promiseClaims,
 } from './absence-audit.ts';
+import type { PromiseRecord } from './schema.ts';
 
 describe('absence audit passages', () => {
   it('cleans stems', () => {
@@ -120,5 +123,48 @@ describe('createAbsenceAuditJudge', () => {
   it('builds the offline fake judge without any env gate', () => {
     const judge = createAbsenceAuditJudge('fake', 'claude-sonnet-5-5', {});
     expect(judge.kind).toBe('fake');
+  });
+});
+
+describe('noteSentences', () => {
+  it('takes every negated sentence and keeps abbreviations together', () => {
+    expect(
+      noteSentences(
+        'Lagen höjer straffet. Den höjer inte minimistraffet. Ingen regel om beslag (t.ex. bilar) införs.',
+      ),
+    ).toEqual(['Den höjer inte minimistraffet.', 'Ingen regel om beslag (t.ex. bilar) införs.']);
+  });
+});
+
+describe('promiseClaims', () => {
+  const evidence = (kind: string, dok_id: string, note: string | null) => ({
+    kind,
+    dok_id,
+    designation: dok_id,
+    note,
+  });
+  const promise = {
+    id: 'p',
+    title: 'T',
+    description: 'D',
+    verdict: { value: 'partially_fulfilled', assessedBy: 'ai', reasoning: 'Avgiften nämns inte.' },
+    evidence: [
+      evidence('prop', 'prop-1', 'Ingen avgift.'),
+      evidence('sfs', 'sfs-1', 'Lagen inför ingen avgift.'),
+      evidence('sfs', 'sfs-2', 'Lagen inför ingen avgift.'),
+    ],
+  } as unknown as PromiseRecord;
+
+  it('audits only the reasoning by default', () => {
+    expect(promiseClaims(promise).map((c) => [c.source, c.sentence])).toEqual([
+      ['reasoning', 'Avgiften nämns inte.'],
+    ]);
+  });
+
+  it('adds sfs notes once per sentence, checked against the other documents', () => {
+    const claims = promiseClaims(promise, { sfsNotes: true });
+    expect(claims.map((c) => c.source)).toEqual(['reasoning', 'sfs-note']);
+    expect(claims[1]!.sentence).toBe('Lagen inför ingen avgift.');
+    expect(claims[1]!.docs.map((d) => d.dok_id)).toEqual(['prop-1']);
   });
 });
