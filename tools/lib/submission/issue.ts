@@ -345,16 +345,32 @@ export const MAX_WEB_NOTES_LENGTH = 500;
 const FORBIDDEN_CHARS_RE =
   /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u061C\u200B-\u200F\u2028-\u202E\u2060-\u2069\uFEFF]/;
 
+/** The fullwidth form of a printable ASCII character (U+FF01-FF5E); NFKC folds it back. */
+function fullwidth(c: string): string {
+  return String.fromCharCode(c.charCodeAt(0) + 0xfee0);
+}
+
 /**
- * Neutralises the characters that let a value change what GitHub renders or does: `#` (a `###`
- * line would start a new field for the parser, `#123` links another issue), `@` (mentions notify
- * people), and `<`/`>` (raw HTML, including `<!-- ... -->` comments that could imitate the
- * pipeline's hidden markers). Each is swapped for its fullwidth form, which Unicode NFKC folds back
- * to the ASCII character, so the quote locator (`./promise-draft.ts`'s `locateQuote`, which
- * compares after `normalizeText`'s NFKC step) still finds the quote in the source.
+ * Neutralises what lets a value change what GitHub renders or does, by swapping characters for
+ * their fullwidth forms, which Unicode NFKC folds back to ASCII, so the quote locator
+ * (`./promise-draft.ts`'s `locateQuote`, which compares after `normalizeText`'s NFKC step) still
+ * finds the quote in the source:
+ *  - `#` (a `###` line would start a new field for the parser, `#123` links another issue), `@`
+ *    (mentions notify people), `<`/`>` (raw HTML, including `<!-- ... -->` comments that could
+ *    imitate the pipeline's hidden markers);
+ *  - `[`/`]` (Markdown links and images, including reference-style ones) and `&` (an HTML entity
+ *    such as `&#64;` would render as `@` or `#` again) (hemsida-aco0);
+ *  - the colon of `://` and the dot of `www.`, so no URL is autolinked, and a link to another
+ *    GitHub issue or PR cannot add a cross-reference to its timeline (hemsida-aco0);
+ *  - the letters of `GH-<digits>`, GitHub's other way of referring to an issue (hemsida-aco0).
+ * Idempotent: the output contains none of the patterns it replaces.
  */
 function neutralizeMarkup(s: string): string {
-  return s.replace(/[#@<>]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0xfee0));
+  return s
+    .replace(/[#@<>[\]&]/g, fullwidth)
+    .replace(/:\/\//g, `${fullwidth(':')}//`)
+    .replace(/\b(www)\./gi, (_m, w: string) => `${w}${fullwidth('.')}`)
+    .replace(/\b(gh)-(?=\d)/gi, (_m, gh: string) => `${[...gh].map(fullwidth).join('')}-`);
 }
 
 /** A source line the renderer accepts as a `url` ref: an http(s) URL without whitespace, `@`,
@@ -413,9 +429,9 @@ function field(id: FieldId, value: string | undefined): string {
  * Hardening, field by field (tests in `issue.test.ts`):
  *  - every value: control, bidi and invisible characters are refused (`FORBIDDEN_CHARS_RE`);
  *  - quote: collapsed to one line (the locator and both length checks are whitespace-insensitive),
- *    then `#`, `@`, `<`, `>` neutralised (`neutralizeMarkup`), so it can never start a field
- *    heading, mention anyone, link an issue, or carry an HTML comment;
- *  - notes (Övrigt): line breaks kept, the same four characters neutralised on every line, at most
+ *    then neutralised (`neutralizeMarkup`), so it can never start a field heading, mention anyone,
+ *    link or cross-reference an issue, render a link or image, or carry an HTML comment;
+ *  - notes (Övrigt): line breaks kept, neutralised the same way on every line, at most
  *    `MAX_WEB_NOTES_LENGTH` characters;
  *  - source lines: a `riksdag` ref renders as its bare `dok_id`; a `url` ref must be a plain
  *    http(s) URL or a source id slug (`isRenderableUrlRef`);
@@ -434,21 +450,24 @@ export function renderSubmissionIssueBody(input: Submission): RenderSubmissionRe
   const notesRaw = submission.notes?.replace(/\r\n?/g, '\n').trim();
   const quoteRaw = submission.type === 'promise' ? submission.quote : undefined;
 
+  const invisible = (label: string) =>
+    `Fältet "${label}" innehåller tecken som inte syns, ofta från en kopierad text. Skriv in texten på nytt och försök igen.`;
   if (quoteRaw !== undefined && FORBIDDEN_CHARS_RE.test(quoteRaw)) {
-    problems.push(`Fältet "${FIELD_LABELS.quote}" innehåller styrtecken eller osynliga tecken.`);
+    problems.push(invisible(FIELD_LABELS.quote));
   }
   if (notesRaw !== undefined && FORBIDDEN_CHARS_RE.test(notesRaw)) {
-    problems.push(`Fältet "${FIELD_LABELS.notes}" innehåller styrtecken eller osynliga tecken.`);
+    problems.push(invisible(FIELD_LABELS.notes));
   }
   if (notesRaw !== undefined && notesRaw.length > MAX_WEB_NOTES_LENGTH) {
     problems.push(`Fältet "${FIELD_LABELS.notes}" får vara högst ${MAX_WEB_NOTES_LENGTH} tecken.`);
   }
-  for (const ref of submission.refs) {
+  submission.refs.forEach((ref, i) => {
     if (ref.kind === 'url' && (FORBIDDEN_CHARS_RE.test(ref.url) || !isRenderableUrlRef(ref.url))) {
-      problems.push('En källa är varken en länk eller ett känt id för en källa.');
-      break;
+      problems.push(
+        `Källa ${i + 1} är varken en länk eller id:t för en källa som finns på sajten.`,
+      );
     }
-  }
+  });
   if (problems.length > 0) return { ok: false, problems };
 
   const notes =
@@ -496,7 +515,9 @@ export function renderSubmissionIssueBody(input: Submission): RenderSubmissionRe
   if (!sameSubmission(parsed.submission, expected)) {
     return {
       ok: false,
-      problems: ['Inskicket kunde inte återges oförändrat. Kontrollera fälten och försök igen.'],
+      problems: [
+        'Inskicket skulle ha publicerats med ett annat innehåll än det du skrev. Kontrollera fälten och försök igen.',
+      ],
     };
   }
   return { ok: true, body, submission: expected };

@@ -58,6 +58,7 @@ jobs:
           cache-dependency-path: |
             pnpm-lock.yaml
             tools/pnpm-lock.yaml
+            worker/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -81,3 +82,20 @@ jobs:
       - name: Type check tools
         working-directory: tools
         run: pnpm typecheck
+
+      # The web-submission Worker (worker/README.md). Its tests run in the root `pnpm test` above;
+      # here: its own dependencies, a type check against the Workers runtime types, and a wrangler
+      # dry-run bundle (no Cloudflare account or credential involved).
+      - name: Install Worker dependencies
+        working-directory: worker
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check Worker
+        working-directory: worker
+        run: pnpm typecheck
+
+      - name: Bundle Worker (dry run)
+        working-directory: worker
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: pnpm build

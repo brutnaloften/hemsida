@@ -5,6 +5,14 @@ Status: phase 1 (section 5, step 1) is built in bead `hemsida-taop`; as built, s
 are the closed list in `tools/lib/submission/outcome-marker.ts`, and the renderer neutralises
 `#`/`@`/`<`/`>` with fullwidth forms in the quote too, instead of escaping.
 
+Phase 2a (the Worker, section 5 step 2 minus the site) is built in bead `hemsida-pbqx`; as built, see
+`worker/README.md` (API, privacy, owner setup) and `docs/user-submissions.md` section 11.
+Differences from the text below: the burst limit is in the Durable Object, not the rate-limit
+binding (the binding is approximate per location, and its docs do not say it is on the Free plan);
+the owner approved a secret reply link in phase 2 (section 4.9), which replaces the phase 3 "Dra
+tillbaka" link; the renderer also neutralises Markdown links, entities, autolinks and `GH-N`
+references (`hemsida-aco0`).
+
 Bead: `hemsida-g0pz` (design only; the owner approves before anything is built). Builds on epic
 `hemsida-fngu` (`docs/user-submissions.md`) and its red-team report
 (`docs/security/submission-red-team-2026-12.md`). Cloudflare facts below were checked against
@@ -425,6 +433,33 @@ Nothing here can be done from this repository; each step needs the owner's accou
 4. **Privacy page details:** the controller name and contact address to publish.
 5. **Phase 3 only:** decide on email, upgrade to Workers Paid or pick a provider, and enable the
    App webhook.
+
+### 4.9 The reply link (owner decision on `hemsida-pbqx`)
+
+The receipt carries a secret link, so the submitter can follow up without an account, an email
+address or a database of people:
+
+- **The token** is 256 random bits, returned once by `POST /submit`. The site keeps it only in the
+  URL fragment and sends it only in `POST` bodies, so it reaches no access log. The Worker stores
+  only a hash of it (with the issue numbers and counters, for 365 days), never logs it and never
+  writes it to GitHub. Losing it leaves the public, read-only status by number.
+- **View:** the latest issue's state and reason code, and which actions are possible.
+- **Reply with more documents:** for an evidence submission the pipeline rejected, at most twice.
+  A reply files a new App-authored issue with the new document list for the same promise, so it
+  runs the whole pipeline again, inside the existing per-run and daily cost caps and the 90-day
+  memory. It is deliberately not a comment: comments by the App stay untrusted data and trigger
+  nothing (`docs/user-submissions.md` section 10, "Room for submitter replies"), so the trust rules
+  need no change and no new trigger exists. The new issue's first line links the earlier one.
+- **Retry** (`hemsida-aco0`): a submission deferred by the daily budget can be filed again from
+  12 hours after the budget comment, at most twice; the deferred issue is closed so it cannot run
+  twice.
+- **Withdraw:** in any state before a PR exists, the Worker replaces the text of every issue of
+  the submission with a fixed notice and closes them. Withdrawing after a PR exists needs the
+  review workflow to refuse the merge first, which is a separate bead.
+
+GDPR: the link adds no personal data (no account, no address); the stored hash and numbers are
+not linked to a person. Withdrawal gives the submitter erasure of their own text without asking the
+owner; GitHub keeps the edit history, which the owner can delete on request.
 
 ## 5. Phased plan
 

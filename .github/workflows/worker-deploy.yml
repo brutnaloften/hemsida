@@ -1,0 +1,94 @@
+name: Worker deploy
+
+# Deploys the web-submission Cloudflare Worker (`worker/`, docs/design/submission-flow.md section
+# 4.7; bead hemsida-pbqx) on a push to main that touches the Worker, the shared submission modules
+# it bundles, or the promise and source data its catalog is built from.
+#
+# INERT until the owner has set it up: the first step checks that both repository secrets
+# `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` exist, and every later step is skipped while
+# either is missing (the run then succeeds with a notice). Even once deployed, the Worker refuses
+# submissions until its own secrets are set with `wrangler secret put` and its `SUBMISSIONS_OPEN`
+# variable is "true" (worker/README.md, "Owner setup").
+#
+# Secret isolation (in line with the submission workflows, epic design S-11): this job sees only
+# the Cloudflare token (scoped to "Workers Scripts: Edit" on one account) and the account id. The
+# GitHub App's private key and the Turnstile secret are never GitHub secrets; they live only in the
+# Worker. `vars.SUBMISSION_WEB_BOT_LOGIN` (the App's public `<slug>[bot]` login, the same variable
+# the submission workflows use) is passed to the Worker as a plain variable.
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "worker/**"
+      - "tools/lib/submission/issue.ts"
+      - "tools/lib/submission/types.ts"
+      - "tools/lib/submission/outcome-marker.ts"
+      - "tools/lib/submission/web-author.ts"
+      - "tools/lib/quote-length.ts"
+      - "src/schema/**"
+      - "src/data/*/promises/**"
+      - "src/data/sources/**"
+      - ".github/workflows/worker-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check that the owner has set up Cloudflare
+        id: setup
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not set; the Worker is not deployed (worker/README.md, Owner setup)."
+          fi
+
+      - name: Checkout
+        if: steps.setup.outputs.ready == 'true'
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        if: steps.setup.outputs.ready == 'true'
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node
+        if: steps.setup.outputs.ready == 'true'
+        uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8 # 4.0.2
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: worker/pnpm-lock.yaml
+
+      # Only the Worker's own dependencies: the shared modules under tools/ and src/schema/ import
+      # nothing but zod, which wrangler.jsonc aliases to the Worker's own copy.
+      - name: Install Worker dependencies
+        if: steps.setup.outputs.ready == 'true'
+        working-directory: worker
+        run: pnpm install --frozen-lockfile
+
+      # wrangler.jsonc's build command regenerates src/generated/catalog.json from src/data first.
+      - name: Deploy
+        if: steps.setup.outputs.ready == 'true'
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WEB_BOT_LOGIN: ${{ vars.SUBMISSION_WEB_BOT_LOGIN }}
+          WRANGLER_SEND_METRICS: "false"
+        run: pnpm exec wrangler deploy --var "WEB_BOT_LOGIN:$WEB_BOT_LOGIN"
