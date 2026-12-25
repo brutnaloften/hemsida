@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["permission", "villkorlig frigivning", "gängkriminella", "kriminalvård"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Ett dokument i riksdagens register visar att åtgärden pågår: Dir. 2026:67 (Riktade insatser mot kriminella organisationer - En särlagstiftning för gängkriminella). Dokumentet behandlar bara en del av löftet. Riksdagen har även fattat beslut i Bet. 2025/26:JuU38 (Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott), men ingen SFS-författning är kopplad till löftet, så det bedöms inte som uppfyllt.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade i november 2025 om skärpt villkorlig frigivning, som gäller sedan 1 januari 2026. Frigivningen ska bland annat skjutas upp för den som avtjänar minst två år för brott i organiserad form, om det finns risk för nya allvarliga brott. I maj 2026 beslutade riksdagen om ändringar i fängelselagen, som gäller sedan 2 juli 2026. Vid permission ska koppling till en grupp som utövar allvarlig brottslighet särskilt vägas in, och en sådan vuxen intagen får aldrig permission tidigare än huvudregeln medger. Lagarna genomför en del av löftet.",
+    "date": "2026-12-25",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Ett dokument i riksdagens register visar att åtgärden pågår: Dir. 2026:67 (Riktade insatser mot kriminella organisationer - En särlagstiftning för gängkriminella). Dokumentet behandlar bara en del av löftet. Riksdagen har även fattat beslut i Bet. 2025/26:JuU38 (Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott), men ingen SFS-författning är kopplad till löftet, så det bedöms inte som uppfyllt.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -39,6 +45,46 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD0334",
+      "designation": "Prop. 2025/26:34",
+      "title": "Skärpta regler för villkorlig frigivning",
+      "date": "2025-10-16",
+      "url": "https://data.riksdagen.se/dokument/HD0334.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU8",
+      "designation": "Bet. 2025/26:JuU8",
+      "title": "Skärpta regler för villkorlig frigivning",
+      "date": "2025-11-28",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1414",
+      "designation": "SFS 2025:1414",
+      "title": "Lag (2025:1414) om ändring i brottsbalken",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251414.html",
+      "relevance": "partial",
+      "note": "Lagen har ingen särskild reglering för gängkriminella i fråga om villkorlig frigivning utöver brott i organiserad form. Den begränsar inte permission."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03181",
+      "designation": "Prop. 2025/26:181",
+      "title": "Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03181.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01JuU38",
       "designation": "Bet. 2025/26:JuU38",
@@ -49,14 +95,14 @@
       "note": null
     },
     {
-      "kind": "dir",
-      "dok_id": "HEB167",
-      "designation": "Dir. 2026:67",
-      "title": "Riktade insatser mot kriminella organisationer - En särlagstiftning för gängkriminella",
+      "kind": "sfs",
+      "dok_id": "sfs-2026-927",
+      "designation": "SFS 2026:927",
+      "title": "Lag (2026:927) om ändring i fängelselagen (2010:610)",
       "date": "2026-07-02",
-      "url": "https://data.riksdagen.se/dokument/HEB167.html",
+      "url": "https://svenskforfattningssamling.se/doc/2026927.html",
       "relevance": "partial",
-      "note": null
+      "note": "Lagen begränsar inte villkorlig frigivning för gängkriminella, och frigivningsförberedande åtgärder har ingen gängkoppling. Permissionsbegränsningen är en skyldighet att beakta och ett förbud mot tidig permission, inte ett förbud mot permission."
     }
   ]
 }

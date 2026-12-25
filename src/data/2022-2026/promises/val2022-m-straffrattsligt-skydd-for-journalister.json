@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i maj 2025 att stärka skyddet i brottsbalken för offentliganställda mot våld, hot och trakasserier. Det gäller offentliganställda i allmänhet, alltså en del av löftet. I juli 2026 gav regeringen en utredare i uppdrag att se över skyddet för förtroendevalda och det demokratiska samtalet.",
+    "reasoning": "Regeringen lade i april 2023 fram ett förslag om skärpt syn på brott mot journalister och vissa andra samhällsnyttiga funktioner. Riksdagen beslutade om förslaget i juni 2023. En ändring i brottsbalken trädde i kraft den 1 augusti 2023. Lagen verkar täcka löftet, men det är obekräftat.",
     "date": "2026-11-24",
     "history": [
       {
@@ -39,23 +39,33 @@
       "note": null
     },
     {
-      "kind": "bet",
-      "dok_id": "HC01JuU29",
-      "designation": "Bet. 2024/25:JuU29",
-      "title": "Ett starkare skydd för offentliganställda mot våld, hot och trakasserier m.m.",
-      "date": "2025-05-14",
-      "url": "https://data.riksdagen.se/dokument/HC01JuU29.html",
-      "relevance": "partial",
+      "kind": "prop",
+      "dok_id": "HA03106",
+      "designation": "Prop. 2022/23:106",
+      "title": "Skärpt syn på brott mot journalister och vissa andra samhällsnyttiga funktioner",
+      "date": "2023-04-25",
+      "url": "https://data.riksdagen.se/dokument/HA03106.html",
+      "relevance": "full",
       "note": null
     },
     {
-      "kind": "dir",
-      "dok_id": "HEB185",
-      "designation": "Dir. 2026:85",
-      "title": "Ett stärkt straffrättsligt skydd mot gärningar som skadar viktiga samhällsfunktioner och det demokratiska samtalet",
-      "date": "2026-07-30",
-      "url": "https://data.riksdagen.se/dokument/HEB185.html",
-      "relevance": "partial",
+      "kind": "bet",
+      "dok_id": "HA01JuU27",
+      "designation": "Bet. 2022/23:JuU27",
+      "title": "Skärpt syn på brott mot journalister och vissa andra samhällsnyttiga funktioner",
+      "date": "2023-06-14",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU27.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-494",
+      "designation": "SFS 2023:494",
+      "title": "Lag (2023:494) om ändring i brottsbalken",
+      "date": "2023-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023494.html",
+      "relevance": "full",
       "note": null
     }
   ]
