@@ -678,9 +678,20 @@ describe('promiseSchema', () => {
       expect(ok(make('fulfilled', 'Klart.', [agreement, ev('sfs')]))).toBe(true);
     });
 
-    it('broken is allowed with a bet that has votes', () => {
+    it('broken is allowed when reasoning cites the betänkande that was voted on', () => {
+      const bet = ev('bet', { designation: 'Bet. 2024/25:JuU1', votes: { S: 'no', M: 'yes' } });
+      expect(ok(make('broken', 'Partiet röstade emot i Bet. 2024/25:JuU1.', [bet]))).toBe(true);
+    });
+
+    it('broken is rejected on a recorded vote that the reasoning does not cite', () => {
       const bet = ev('bet', { votes: { S: 'no', M: 'yes' } });
-      expect(ok(make('broken', 'Riksdagen röstade nej.', [bet]))).toBe(true);
+      expect(ok(make('broken', 'Riksdagen röstade nej.', [bet]))).toBe(false);
+    });
+
+    it('broken is not satisfied by a longer designation with the same prefix', () => {
+      const bet = ev('bet', { designation: 'Bet. 2024/25:JuU1' });
+      expect(ok(make('broken', 'Se Bet. 2024/25:JuU10.', [bet]))).toBe(false);
+      expect(ok(make('broken', 'Se Bet. 2024/25:JuU10 och Bet. 2024/25:JuU1.', [bet]))).toBe(true);
     });
 
     it('broken is allowed when reasoning cites a Riksdag document that reversed it', () => {
@@ -688,7 +699,7 @@ describe('promiseSchema', () => {
       expect(ok(make('broken', 'Upphävdes genom Prop. 2024/25:10.', [prop]))).toBe(true);
     });
 
-    it('broken is rejected without a vote or a cited document', () => {
+    it('broken is rejected without a cited document', () => {
       expect(ok(make('broken', 'De gjorde tvärtom.', []))).toBe(false);
       expect(ok(make('broken', 'De gjorde tvärtom.', [ev('bet')]))).toBe(false);
       expect(ok(make('broken', 'De gjorde tvärtom.', [ev('prop')]))).toBe(false);

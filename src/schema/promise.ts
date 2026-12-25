@@ -433,6 +433,17 @@ export function isAnnualBudgetBillDesignation(designation: string): boolean {
 }
 
 /**
+ * True when the text cites the designation itself, not a longer one that starts with it
+ * ("Bet. 2022/23:SoU10" does not cite "Bet. 2022/23:SoU1").
+ */
+function citesDesignation(text: string, designation: string): boolean {
+  return text
+    .split(designation)
+    .slice(1)
+    .some((rest) => !/^\d/.test(rest));
+}
+
+/**
  * Evidence-to-verdict constraints for the CURRENT verdict (history entries are not checked; they
  * were judged against the evidence available at the time). Only Riksdag evidence counts, and a
  * `contradicts` entry never qualifies a verdict, with one exception: the party's own contrary motion
@@ -598,17 +609,18 @@ function checkVerdictEvidence(
       fail(
         "verdict broken on an opposition-only budget promise requires a mot entry with relevance contradicts (the party's own motion rejecting the targeted funding)",
       );
-    } else if (!contrary.some((e) => reasoning.includes(e.designation))) {
+    } else if (!contrary.some((e) => citesDesignation(reasoning, e.designation))) {
       fail(
         'verdict broken on an opposition-only budget promise requires reasoning that cites the designation of the contradicting mot entry',
       );
     }
   } else if (value === 'broken') {
-    const hasVote = riksdag.some((e) => e.kind === 'bet' && e.votes !== undefined);
-    const citesDocument = riksdag.some((e) => reasoning.includes(e.designation));
-    if (!hasVote && !citesDocument) {
+    // A recorded vote alone proves nothing: nearly every decided bet has one, and `yes`/`no` answer
+    // the committee's proposal, so the schema cannot tell which way a party went on the promise.
+    // The reasoning has to name the document, a vote's betänkande included.
+    if (!riksdag.some((e) => citesDesignation(reasoning, e.designation))) {
       fail(
-        'verdict broken requires a bet evidence entry with votes (a voting record), or reasoning that cites the designation of a Riksdag evidence entry documenting the reversal',
+        'verdict broken requires reasoning that cites the designation of a Riksdag evidence entry: the betänkande with the contrary vote, or the document documenting the reversal',
       );
     }
   }
