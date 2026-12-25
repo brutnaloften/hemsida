@@ -17,9 +17,9 @@
   "committee": "NU",
   "keywords": ["vindkraft", "kommuner", "kommunalt incitament", "vindkraftsersättning"],
   "verdict": {
-    "value": "expired",
+    "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen beslutade i november 2022 tilläggsdirektiv till utredningen om stärkta incitament för kommuner att medverka till utbyggd vindkraft. Enligt direktivet ska förslagen för att stärka kommunernas incitament finansieras av dem som driver vindkraftverken.",
+    "reasoning": "Regeringen beslutade i november 2022 tilläggsdirektiv till utredningen om stärkta incitament för kommuner att medverka till utbyggd vindkraft. Enligt direktivet ska förslagen finansieras av dem som driver vindkraftverken. I april 2026 skrev regeringen i en proposition om vindkraft i kommuner att ersättningen till kommuner med vindkraft bör vara långsiktig och att pengar ur budgeten för 2025 och 2026 har fördelats till berörda kommuner. Riksdagen avslog i juni 2026 motioner om andra lösningar för ersättning till kommunerna.",
     "date": "2026-12-25",
     "history": [
       {
@@ -44,6 +44,26 @@
       "date": "2022-11-24",
       "url": "https://data.riksdagen.se/dokument/HAB1135.html",
       "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03239",
+      "designation": "Prop. 2025/26:239",
+      "title": "Vindkraft i kommuner",
+      "date": "2026-04-14",
+      "url": "https://data.riksdagen.se/dokument/HD03239.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01NU20",
+      "designation": "Bet. 2025/26:NU20",
+      "title": "Vindkraft i kommuner",
+      "date": "2026-05-28",
+      "url": "https://data.riksdagen.se/dokument/HD01NU20.html",
+      "relevance": "partial",
       "note": null
     }
   ]
