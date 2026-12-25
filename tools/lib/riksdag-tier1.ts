@@ -49,8 +49,9 @@ export const FALLBACK_TOKENS = 6000;
 /**
  * Upper bound on one ToC section of a sou/ds/prop. A range runs to the next ToC entry, so appended matter
  * that the ToC does not list (a Riksrevisionen report behind a skrivelse's Sammanfattning) ends up in it.
- * Keep this well above the per-document cuts of the judges (the largest is 12 000 characters): a lower
- * value changes their input and with it their cache keys.
+ * Keep this well above the per-document cuts of the judges (the largest is link-pairs', 36 000
+ * characters: max_tokens times chars_per_token in the link configs): a lower value changes their input
+ * and with it their cache keys.
  */
 export const SECTION_CAP_TOKENS = 30_000;
 
