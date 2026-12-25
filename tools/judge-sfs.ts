@@ -62,7 +62,7 @@ import {
   termStartYear,
   type LawScope,
 } from './lib/sfs-law-text.ts';
-import { sfsStoreSchema } from './lib/sfs-register.ts';
+import { applySfsSupplements, sfsStoreSchema, sfsSupplementsSchema } from './lib/sfs-register.ts';
 import {
   SFS_JUDGE_INSTRUCTIONS,
   SFS_JUDGE_TEMPLATE_VERSION,
@@ -160,10 +160,21 @@ async function run(): Promise<void> {
   // Results written by this invocation carry the recheck version when the input was the larger section.
   const OUT_VERSION = recheck ? SFS_RECHECK_TEMPLATE_VERSION : SFS_JUDGE_TEMPLATE_VERSION;
 
-  const sfs = sfsStoreSchema.parse(loadJson(resolve(outDir, 'sfs-store', `${term}.json`)));
   const store = loadStore(resolve(outDir, 'riksdag-store', `${term}.json`), term);
   const docs = Object.values(store.documents) as StoreDocument[];
   const docById = new Map(docs.map((d) => [d.dok_id, d]));
+  // Laws the register gives no Förarbeten (tools/sfs-supplements.json) are added here as in
+  // apply-links, so a store ingested before a supplement was committed still reaches them.
+  const supplementsFile = resolve(root, 'tools/sfs-supplements.json');
+  const storedSfs = sfsStoreSchema.parse(loadJson(resolve(outDir, 'sfs-store', `${term}.json`)));
+  const sfs = {
+    ...storedSfs,
+    ...applySfsSupplements(
+      storedSfs,
+      existsSync(supplementsFile) ? sfsSupplementsSchema.parse(loadJson(supplementsFile)) : {},
+      docById,
+    ),
+  };
 
   const promiseDir = resolve(values['promises-root'] ?? root, 'src/data', term, 'promises');
   const ids = values.ids ? new Set(values.ids.split(',')) : undefined;
