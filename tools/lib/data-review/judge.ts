@@ -44,6 +44,7 @@ import type { ClaudeJudgeResult } from '../link/judge.ts';
 import { renderReviewContext, type ReviewContext } from './context.ts';
 import { REVIEW_TEMPLATE_VERSION } from './prompt.ts';
 import { findingCategorySchema, FINDING_CATEGORIES, type Finding } from './types.ts';
+import { CLAUDE_MAX_TURNS } from '../score/scorer.ts';
 
 export { isTransientJudgeError };
 
@@ -169,6 +170,7 @@ export function parseClaudeFileJudgement(message: ClaudeJudgeResult): FileJudgeR
     throw new JudgeError(
       `claude: ${message.subtype} (status ${message.api_error_status ?? '-'}): ${detail}`,
       message.api_error_status,
+      message.subtype === 'error_max_turns',
     );
   }
   const parsed = fileJudgementSchema.safeParse(message.structured_output);
@@ -208,7 +210,7 @@ export function createClaudeFileJudge(model: string): FileJudge {
           model,
           settingSources: [],
           tools: [],
-          maxTurns: 1,
+          maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
           thinking: { type: 'disabled' },
           systemPrompt: input.instructions,
           outputFormat: { type: 'json_schema', schema: FILE_JUDGEMENT_JSON_SCHEMA },

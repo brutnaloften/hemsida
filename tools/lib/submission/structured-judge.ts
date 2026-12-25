@@ -13,7 +13,8 @@
  * hemsida-oc1c: `StructuredJudgeError` still carries `cost_usd` from the response's own `usage`).
  *
  * Secret isolation (epic S-11(e)): this is a STRUCTURED-OUTPUT-ONLY call, never a tool-use/agentic
- * loop. The `claude` path runs with `tools: []`, `maxTurns: 1` and `thinking: { type: 'disabled' }`;
+ * loop. The `claude` path runs with `tools: []` and `thinking: { type: 'disabled' }` (the turns up to
+ * `CLAUDE_MAX_TURNS` only let the SDK retry structured output that failed validation);
  * the `api` path's Messages API call offers the model no tool other than the one judgement tool
  * named by `spec.toolName`. The model therefore has no mechanism to read a file, run a shell
  * command or reach the network, whether or not it "wants to" -- confirmed by the "no agentic loop"
@@ -27,6 +28,7 @@ import { assertCiApiBilling, costUsdFromUsage, priceForModel } from '../api-bill
 import { createClient } from '../claude.ts';
 import { isTransientJudgeError, JudgeError } from '../link/judge.ts';
 import type { ClaudeJudgeResult } from '../link/judge.ts';
+import { CLAUDE_MAX_TURNS } from '../score/scorer.ts';
 
 export { isTransientJudgeError };
 
@@ -110,6 +112,7 @@ export function createStructuredJudgeFactory<TContext, TOutput>(
       throw new JudgeError(
         `claude: ${message.subtype} (status ${message.api_error_status ?? '-'}): ${detail}`,
         message.api_error_status,
+        message.subtype === 'error_max_turns',
       );
     }
     const parsed = spec.schema.safeParse(message.structured_output);
@@ -136,7 +139,7 @@ export function createStructuredJudgeFactory<TContext, TOutput>(
             settingSources: [],
             // No tool-use/agentic loop (epic S-11(e)): a structured-output-only call.
             tools: [],
-            maxTurns: 1,
+            maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
             thinking: { type: 'disabled' },
             systemPrompt: input.instructions,
             outputFormat: { type: 'json_schema', schema: spec.jsonSchema },

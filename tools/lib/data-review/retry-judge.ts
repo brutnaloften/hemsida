@@ -18,7 +18,7 @@
  * submission evidence drafter, `tools/lib/submission/evidence-prompt.ts`/`evidence-draft.ts`,
  * hemsida-fngu.5): this is a STRUCTURED-OUTPUT-ONLY call, never a tool-use/agentic loop, and this
  * was already true before the submission epic existed — `createClaudeRelabelJudge` below runs
- * `query()` with `tools: []` and `maxTurns: 1`, and `createApiRelabelJudge` below offers the
+ * `query()` with `tools: []` (`CLAUDE_MAX_TURNS` only lets the SDK retry structured output), and `createApiRelabelJudge` below offers the
  * Messages API model no tool other than the one `relabel` judgement tool. Neither path gives the
  * model a mechanism to read a file, run a shell command or reach the network, so reusing this
  * judge for a submission does not need its own no-tool-use test — `hemsida-nfdp` confirms this by
@@ -45,6 +45,7 @@ import type {
   RelabelResult,
   RelabelStage,
 } from './types.ts';
+import { CLAUDE_MAX_TURNS } from '../score/scorer.ts';
 
 /** Default model for the RELABEL call: the producer model (claude-sonnet-5-5), the one that wrote
  * the original evidence/reasoning the review flagged — NEVER the reviewer model (design R-2vi),
@@ -157,6 +158,7 @@ export function parseClaudeRelabelJudgement(message: ClaudeJudgeResult): RawRela
     throw new JudgeError(
       `claude: ${message.subtype} (status ${message.api_error_status ?? '-'}): ${detail}`,
       message.api_error_status,
+      message.subtype === 'error_max_turns',
     );
   }
   const parsed = relabelOutputSchema.safeParse(message.structured_output);
@@ -196,7 +198,7 @@ export function createClaudeRelabelJudge(model: string): RelabelJudge {
           model,
           settingSources: [],
           tools: [],
-          maxTurns: 1,
+          maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
           thinking: { type: 'disabled' },
           systemPrompt: input.instructions,
           outputFormat: { type: 'json_schema', schema: RELABEL_JSON_SCHEMA },

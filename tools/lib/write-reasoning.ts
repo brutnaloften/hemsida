@@ -13,6 +13,7 @@ import { z } from 'zod';
 import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billing.ts';
 import { createClient } from './claude.ts';
 import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './submission/untrusted.ts';
+import { CLAUDE_MAX_TURNS } from './score/scorer.ts';
 
 export const REASONING_TEMPLATE_VERSION = 'v3';
 
@@ -832,7 +833,7 @@ export function createClaudeReasoningJudge(model: string): ReasoningJudge {
           model,
           settingSources: [],
           tools: [],
-          maxTurns: 1,
+          maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
           thinking: { type: 'disabled' },
           systemPrompt: instructions,
           outputFormat: { type: 'json_schema', schema: REASONING_JSON_SCHEMA },
