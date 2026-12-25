@@ -32,6 +32,7 @@ export async function getLofterData(term: string) {
         area: p.area,
         parties: p.parties,
         verdict: p.verdict.value,
+        ...(p.source.page !== undefined && { page: p.source.page }),
         ...(p.verdict.assessedBy && { assessedBy: p.verdict.assessedBy }),
         ...(latest?.outcome && { outcome: latest.outcome }),
         text: [p.description, p.keywords.join(' '), p.committee ?? '', TYPE_LABELS[p.type]]

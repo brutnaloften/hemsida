@@ -11,6 +11,7 @@ import {
   serializeFilters,
   toggleValue,
   type LofterRow,
+  type LofterSort,
 } from './lofter-filter';
 import { AREAS } from '@/schema/areas';
 
@@ -22,6 +23,7 @@ describe('lofter filters in the URL', () => {
       area: 'Energi',
       verdicts: ['fulfilled' as const],
       outcomes: ['included' as const],
+      sort: 'omrade' as const,
     };
     const parsed = parseFilters(serializeFilters(f));
     expect(parsed.q).toBe('skatt');
@@ -29,6 +31,7 @@ describe('lofter filters in the URL', () => {
     expect(parsed.area).toBe('Energi');
     expect(parsed.verdicts).toEqual(['fulfilled']);
     expect(parsed.outcomes).toEqual(['included']);
+    expect(parsed.sort).toBe('omrade');
   });
 
   it('serialises empty state to an empty string', () => {
@@ -40,6 +43,7 @@ describe('lofter filters in the URL', () => {
     expect(f.parties).toEqual(['M']);
     expect(f.area).toBe('');
     expect(f.verdicts).toEqual([]);
+    expect(parseFilters('?sortera=bogus').sort).toBe('');
   });
 
   it('reads ?q= from the start page', () => {
@@ -119,6 +123,24 @@ describe('searchRows', () => {
 
   it('keeps row order without a query', () => {
     expect(run({})).toEqual(['a', 'b']);
+  });
+
+  it('sorts by the chosen key', () => {
+    const mixed: LofterRow[] = [
+      { ...make('a', 'Öka', []), area: 'B', verdict: 'unassessed' },
+      { ...make('b', 'Ändra', []), area: 'C', verdict: 'fulfilled' },
+      { ...make('c', 'Åter', []), area: 'A', verdict: 'unassessed' },
+    ];
+    const sorted = (sort: LofterSort) =>
+      searchRows(new uFuzzy(), mixed, mixed.map(searchText), { ...EMPTY_FILTERS, sort }).map(
+        (r) => r.id,
+      );
+    // Swedish alphabet: Å, Ä, Ö.
+    expect(sorted('titel')).toEqual(['c', 'b', 'a']);
+    expect(sorted('omrade')).toEqual(['c', 'a', 'b']);
+    // Verdict order as in the sidebar; equal verdicts keep their row order.
+    expect(sorted('bedomning')).toEqual(['a', 'c', 'b']);
+    expect(mixed.map((r) => r.id)).toEqual(['a', 'b', 'c']);
   });
 
   it('applies the text query and the other filters together', () => {

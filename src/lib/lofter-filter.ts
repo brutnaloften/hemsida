@@ -1,7 +1,7 @@
 /**
  * Filter state of the Löften page and its (de)serialisation to the URL query string.
  * Pure functions so they can be tested without a DOM. Params: q, parti, omrade,
- * bedomning, overenskommelse (repeatable where several values are allowed).
+ * bedomning, overenskommelse (repeatable where several values are allowed), sortera.
  */
 import type uFuzzy from '@leeoniya/ufuzzy';
 import { AGREEMENT_OUTCOMES, PARTIES, VERDICTS, VERDICT_LABELS } from '@/schema/promise';
@@ -13,7 +13,12 @@ type Verdict = (typeof VERDICTS)[number];
 
 export const LOFTER_PAGE_SIZE = 50;
 
+/** Chosen list order; '' is the default (best match while searching, otherwise by title). */
+export const LOFTER_SORTS = ['titel', 'omrade', 'bedomning'] as const;
+export type LofterSort = '' | (typeof LOFTER_SORTS)[number];
+
 export interface LofterFilters {
+  sort: LofterSort;
   q: string;
   parties: string[];
   area: string;
@@ -27,6 +32,7 @@ export const EMPTY_FILTERS: LofterFilters = {
   area: '',
   verdicts: [],
   outcomes: [],
+  sort: '',
 };
 
 export interface FilterableRow {
@@ -41,6 +47,8 @@ export interface LofterRow extends FilterableRow {
   id: string;
   title: string;
   parties: string[];
+  /** Page of the source document the promise was taken from. */
+  page?: number;
   assessedBy?: 'ai' | 'human';
   /** Searchable text that is not shown in the list: description, keywords, committee, type. */
   text: string;
@@ -92,6 +100,7 @@ export function parseFilters(search: string): LofterFilters {
     area: (AREAS as readonly string[]).includes(area) ? area : '',
     verdicts: pick(p.getAll('bedomning'), VERDICTS),
     outcomes: pick(p.getAll('overenskommelse'), AGREEMENT_OUTCOMES),
+    sort: LOFTER_SORTS.find((s) => s === p.get('sortera')) ?? '',
   };
 }
 
@@ -103,6 +112,7 @@ export function serializeFilters(f: LofterFilters): string {
   if (f.area) p.set('omrade', f.area);
   for (const v of f.verdicts) p.append('bedomning', v);
   for (const v of f.outcomes) p.append('overenskommelse', v);
+  if (f.sort) p.set('sortera', f.sort);
   const s = p.toString();
   return s ? `?${s}` : '';
 }
@@ -127,8 +137,15 @@ export function matchesFilters(row: FilterableRow, f: LofterFilters): boolean {
   );
 }
 
+const compare: Record<Exclude<LofterSort, ''>, (a: LofterRow, b: LofterRow) => number> = {
+  titel: (a, b) => a.title.localeCompare(b.title, 'sv'),
+  omrade: (a, b) => a.area.localeCompare(b.area, 'sv'),
+  bedomning: (a, b) => VERDICTS.indexOf(a.verdict) - VERDICTS.indexOf(b.verdict),
+};
+
 /**
- * Rows matching the filters: best text match first when there is a query, otherwise in row order.
+ * Rows matching the filters. Without a chosen sort: best text match first when there is a query,
+ * otherwise in row order. A chosen sort keeps that order among equal rows.
  * `haystack` is `rows.map(searchText)`, passed in so the caller can memoise it.
  */
 export function searchRows(
@@ -144,7 +161,8 @@ export function searchRows(
     const hits = info && order ? order.map((i) => info.idx[i]!) : (idxs ?? []);
     ordered = hits.map((i) => rows[i]!);
   }
-  return ordered.filter((r) => matchesFilters(r, f));
+  const matched = ordered.filter((r) => matchesFilters(r, f));
+  return f.sort ? matched.sort(compare[f.sort]) : matched;
 }
 
 /** Toggle a value in a list, keeping the list free of duplicates. */

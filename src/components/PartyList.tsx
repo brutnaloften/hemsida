@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react';
-import { AgreementBadge } from '@/components/ui/agreement-badge';
+import { PromiseRow } from '@/components/PromiseRow';
 import { Input } from '@/components/ui/input';
-import { AiTag } from '@/components/ui/ai-tag';
-import { VerdictBadge } from '@/components/ui/verdict-badge';
 import {
   filterPartyRows,
   groupRows,
@@ -186,32 +184,17 @@ export default function PartyList({ rows, areas, agreement }: Props) {
             )}
             <ul className="divide-y rounded-md border">
               {g.rows.map((r) => (
-                <li
+                <PromiseRow
                   key={r.id}
-                  className="relative flex min-h-11 flex-col gap-2 px-3 py-2 hover:bg-accent sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-                >
-                  <span className="min-w-0">
-                    <a
-                      href={r.href}
-                      aria-describedby={`status-${r.id}`}
-                      className="block min-w-0 focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
-                    >
-                      <span className="block font-medium">{r.title}</span>
-                      {r.page !== undefined && (
-                        <span className="block text-xs text-muted-foreground">s. {r.page}</span>
-                      )}
-                    </a>
-                  </span>
-                  <span className="flex flex-wrap items-center gap-2 sm:justify-end">
-                    <span id={`status-${r.id}`} className="flex flex-wrap gap-2">
-                      {agreement && r.outcome && (
-                        <AgreementBadge outcome={r.outcome} source={agreement} />
-                      )}
-                      <VerdictBadge verdict={r.verdict} />
-                    </span>
-                    {r.assessedBy === 'ai' && <AiTag className="relative z-10" />}
-                  </span>
-                </li>
+                  id={r.id}
+                  href={r.href}
+                  title={r.title}
+                  page={r.page}
+                  verdict={r.verdict}
+                  assessedBy={r.assessedBy}
+                  outcome={r.outcome}
+                  agreement={agreement}
+                />
               ))}
             </ul>
           </section>

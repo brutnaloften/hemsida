@@ -1,10 +1,8 @@
 import uFuzzy from '@leeoniya/ufuzzy';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AgreementBadge } from '@/components/ui/agreement-badge';
+import { PromiseRow } from '@/components/PromiseRow';
 import { Input } from '@/components/ui/input';
 import { PartyChip } from '@/components/ui/party-chip';
-import { AiTag } from '@/components/ui/ai-tag';
-import { VerdictBadge } from '@/components/ui/verdict-badge';
 import { useDebounce } from '@/hooks/useDebounce';
 import {
   EMPTY_FILTERS,
@@ -18,7 +16,9 @@ import {
   type LofterCounts,
   type LofterFilters,
   type LofterRow,
+  type LofterSort,
 } from '@/lib/lofter-filter';
+import { cn } from '@/lib/utils';
 import { PARTY_NAMES } from '@/lib/promise-labels';
 import {
   AGREEMENT_OUTCOMES,
@@ -199,8 +199,9 @@ export default function LofterList({
   }));
 
   const active = hasActiveFilters(effective);
-  // Filtering needs the full list; until it is here, do not show matches from the first page only.
-  const waiting = active && !allRows;
+  // Filtering and sorting need the full list; until it is here, do not show results from the first
+  // page only.
+  const waiting = (active || effective.sort !== '') && !allRows;
   const visible = waiting ? [] : matched.slice(0, shown);
   const matchCount = allRows ? matched.length : total;
 
@@ -270,7 +271,7 @@ export default function LofterList({
             className="h-10 rounded-md border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
             onClick={() => {
               setInput('');
-              setFilters(EMPTY_FILTERS);
+              setFilters((f) => ({ ...EMPTY_FILTERS, sort: f.sort }));
               setShown(PAGE_SIZE);
             }}
           >
@@ -280,15 +281,31 @@ export default function LofterList({
       </form>
 
       <div>
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          {waiting
-            ? failed
-              ? ''
-              : 'Laddar löften…'
-            : active
-              ? `${matched.length} av ${total} löften`
-              : `${total} löften`}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm text-muted-foreground" aria-live="polite">
+            {waiting
+              ? failed
+                ? ''
+                : 'Laddar löften…'
+              : active
+                ? `${matched.length} av ${total} löften`
+                : `${total} löften`}
+          </p>
+          <label className="flex items-center gap-2 text-sm">
+            Sortera efter
+            <select
+              className={cn(selectClass, 'w-auto')}
+              // While not searching, title order is the default.
+              value={!searching && filters.sort === 'titel' ? '' : filters.sort}
+              onChange={(e) => update({ sort: e.target.value as LofterSort })}
+            >
+              <option value="">{searching ? 'Bästa träff' : 'Titel (A–Ö)'}</option>
+              {searching && <option value="titel">Titel (A–Ö)</option>}
+              <option value="omrade">Område</option>
+              <option value="bedomning">Bedömning</option>
+            </select>
+          </label>
+        </div>
         <div aria-live="polite">
           {elsewhere.map((t) => (
             <p key={t.id} className="mt-1 text-sm">
@@ -308,11 +325,18 @@ export default function LofterList({
         )}
         <ul className="mt-2 divide-y rounded-md border">
           {visible.map((r) => (
-            <li
+            <PromiseRow
               key={r.id}
-              className="relative flex min-h-11 flex-col gap-2 px-3 py-2 hover:bg-accent sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-            >
-              <span className="flex min-w-0 items-center gap-3">
+              id={r.id}
+              href={`${base}${promisePath(r.id)}`}
+              title={r.title}
+              area={r.area}
+              page={r.page}
+              verdict={r.verdict}
+              assessedBy={r.assessedBy}
+              outcome={r.outcome}
+              agreement={agreement}
+              leading={
                 <span className="flex shrink-0 gap-1">
                   {r.parties.map((p) => (
                     <PartyChip
@@ -324,25 +348,8 @@ export default function LofterList({
                     />
                   ))}
                 </span>
-                <a
-                  href={`${base}${promisePath(r.id)}`}
-                  aria-describedby={`status-${r.id}`}
-                  className="block min-w-0 focus-visible:outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
-                >
-                  <span className="block break-words font-medium">{r.title}</span>
-                  <span className="block text-xs text-muted-foreground">{r.area}</span>
-                </a>
-              </span>
-              <span className="flex flex-wrap items-center gap-2 sm:justify-end">
-                <span id={`status-${r.id}`} className="flex flex-wrap gap-2">
-                  {agreement && r.outcome && (
-                    <AgreementBadge outcome={r.outcome} source={agreement} />
-                  )}
-                  <VerdictBadge verdict={r.verdict} />
-                </span>
-                {r.assessedBy === 'ai' && <AiTag className="relative z-10" />}
-              </span>
-            </li>
+              }
+            />
           ))}
           {visible.length === 0 && !waiting && (
             <li className="px-3 py-6 text-center text-sm text-muted-foreground">
