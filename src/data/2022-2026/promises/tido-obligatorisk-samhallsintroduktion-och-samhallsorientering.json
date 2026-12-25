@@ -30,10 +30,10 @@
     "kommuner"
   ],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i december 2023 direktiv om en utredning, som i maj 2025 föreslog en reformerad samhällsorientering. I mars 2026 lade regeringen fram en proposition om en ny mottagandelag, och riksdagen beslutade om den i maj 2026. Mottagandelagen trädde i kraft den 1 oktober 2026 och täcker en del av löftet.",
-    "date": "2026-12-24",
+    "reasoning": "Regeringen gav i december 2023 en utredare i uppdrag att göra samhällsorienteringen obligatorisk och koppla den till ersättningar som etableringsersättning. I november 2024 föreslog regeringen att asylsökande ska vara skyldiga att delta i samhällsintroduktion. Riksdagen beslutade om det i januari 2025, och lagändringen trädde i kraft den 1 mars 2025. I maj 2025 föreslog ett betänkande att samhällsorienteringen blir en kurs i komvux med ett nationellt prov.",
+    "date": "2026-12-25",
     "history": [
       {
         "value": "unassessed",
@@ -51,6 +51,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i december 2023 en utredare i uppdrag att göra samhällsorienteringen obligatorisk, koppla den till ersättningar som etableringsersättning och låta den avslutas med ett skriftligt prov. I maj 2025 lade utredningen fram förslag om en nationell kursplan, ett nationellt prov och obligatorisk samhällsorientering kopplad till stöd. Dokumenten täcker bara en del av löftet och visar förslag, inget beslut.",
         "date": "2026-11-25"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i december 2023 direktiv om en utredning, som i maj 2025 föreslog en reformerad samhällsorientering. I mars 2026 lade regeringen fram en proposition om en ny mottagandelag, och riksdagen beslutade om den i maj 2026. Mottagandelagen trädde i kraft den 1 oktober 2026 och täcker en del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -66,6 +72,36 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HC0349",
+      "designation": "Prop. 2024/25:49",
+      "title": "En ny ordning för asylsökandes boende",
+      "date": "2024-11-07",
+      "url": "https://data.riksdagen.se/dokument/HC0349.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01SfU11",
+      "designation": "Bet. 2024/25:SfU11",
+      "title": "En ny ordning för asylsökandes boende",
+      "date": "2025-01-23",
+      "url": "https://data.riksdagen.se/dokument/HC01SfU11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-57",
+      "designation": "SFS 2025:57",
+      "title": "Lag (2025:57) om ändring i lagen (1994:137) om mottagande av asylsökande m.fl.",
+      "date": "2025-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202557.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara samhällsintroduktion för asylsökande. Samhällsorienteringen görs inte obligatorisk, och stöd som försörjningsstöd och etableringsersättning villkoras inte av deltagande. Lagen inför inte heller någon nationell läroplan, något avslutande prov i samhällskunskap eller förstärkt sfi."
+    },
+    {
       "kind": "sou",
       "dok_id": "HDB355",
       "designation": "SOU 2025:55",
@@ -74,36 +110,6 @@
       "url": "https://data.riksdagen.se/dokument/HDB355.html",
       "relevance": "partial",
       "note": null
-    },
-    {
-      "kind": "prop",
-      "dok_id": "HD03229",
-      "designation": "Prop. 2025/26:229",
-      "title": "En ny mottagandelag",
-      "date": "2026-03-31",
-      "url": "https://data.riksdagen.se/dokument/HD03229.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "bet",
-      "dok_id": "HD01SfU35",
-      "designation": "Bet. 2025/26:SfU35",
-      "title": "En ny mottagandelag",
-      "date": "2026-05-29",
-      "url": "https://data.riksdagen.se/dokument/HD01SfU35.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "sfs",
-      "dok_id": "sfs-2026-999",
-      "designation": "SFS 2026:999",
-      "title": "Mottagandelag (2026:999)",
-      "date": "2026-10-01",
-      "url": "https://svenskforfattningssamling.se/doc/2026999.html",
-      "relevance": "partial",
-      "note": "Lagen visar inte samhällsorientering som obligatorisk för dem med uppehållstillstånd. Den visar inte heller villkorade försörjningsstöd eller etableringsersättning, en nationell läroplan, ett avslutande prov i samhällskunskap eller SFI med yrkesutbildning i alla kommuner. Svenskundervisning är bara en möjlighet."
     }
   ]
 }
