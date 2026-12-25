@@ -2,6 +2,7 @@
  * Build the proposition -> SFS index for a term from Regeringskansliets SFS-register.
  *   node --experimental-strip-types tools/ingest-sfs.ts [--term 2022-2026] [--limit N]
  *     [--prop <dok_id>] [--dry-run] [--refresh] [--riksdag-store <path>] [--cache <dir>] [--out <dir>]
+ *     [--sfs-text <dir>]
  *
  * For every non-skrivelse proposition (budget propositions included) in tools/out/riksdag-store/<term>.json it runs
  * `/sfsr/adv?fritext=<rm>:<nr>`, fetches the register page of each hit once, and keeps the
@@ -9,17 +10,20 @@
  * second; every raw page is cached in tools/out/sfsr-cache/ so a re-run (or a resumed run) only
  * fetches what is missing (`--refresh` refetches the cached searches and register pages for propositions that had no
  * law in the previous store). Searches with more than 30 hits are read page by page; a single
- * hit comes back as the register page itself. Output: tools/out/sfs-store/<term>.json (gitignored). See
+ * hit comes back as the register page itself. A repeal-only act has no Ikraft in the register; its
+ * in-force date is read from its own text in --sfs-text (tools/out/sfs-text, from fetch-sfs-text)
+ * when that is cached, or from tools/sfs-supplements.json. Output: tools/out/sfs-store/<term>.json (gitignored). See
  * docs/riksdag-api.md ("SFS register").
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { isSkrivelse, type StoreDocument } from './lib/apply-links.ts';
-import { writeJsonAtomic } from './lib/json.ts';
+import { writeFileAtomic, writeJsonAtomic } from './lib/json.ts';
 import { defaultStorePath, loadStore } from './lib/riksdag-ingest.ts';
+import { isRepealOnly, repealDateFromText } from './lib/sfs-law-text.ts';
 import {
   applySfsSupplements,
   collectSearchHits,
@@ -55,6 +59,7 @@ const { values } = parseArgs({
     refresh: { type: 'boolean', default: false },
     'riksdag-store': { type: 'string' },
     cache: { type: 'string', default: resolve(root, 'tools/out/sfsr-cache') },
+    'sfs-text': { type: 'string', default: resolve(root, 'tools/out/sfs-text') },
     out: { type: 'string', default: resolve(root, 'tools/out/sfs-store') },
   },
 });
@@ -105,18 +110,28 @@ if (values.limit) {
 let lastStart = Number.NEGATIVE_INFINITY;
 let fetched = 0;
 
-/** Cached GET with a 1 request/s throttle and a few retries on 429/5xx. */
+/** Cache names refetched in this run, so `ignoreCache` refetches a page only once. */
 const refreshed = new Set<string>();
+/** Cached pages a dry run with `--refresh` would refetch (it reads the cached copy instead). */
+const wouldRefetch = new Set<string>();
 
-/** Cached GET; returns null for a page that is not cached in a dry run. `ignoreCache` refetches once per run. */
+/**
+ * Cached GET with a 1 request/s throttle and a few retries on 429/5xx. `ignoreCache` refetches a
+ * cached page once per run. A dry run never fetches: it reads a cached page even when `ignoreCache`
+ * is set (and counts it in `wouldRefetch`), and returns null for a page that is not cached.
+ */
 async function getPage(
   cacheName: string,
   url: string,
   ignoreCache = false,
 ): Promise<string | null> {
   const file = resolve(cacheDir, cacheName);
+  const cached = existsSync(file);
   const skipCache = ignoreCache && !refreshed.has(cacheName);
-  if (!skipCache && existsSync(file)) return readFileSync(file, 'utf8');
+  if (cached && (!skipCache || dryRun)) {
+    if (skipCache) wouldRefetch.add(cacheName);
+    return readFileSync(file, 'utf8');
+  }
   if (dryRun) return null;
   let delay = 2000;
   for (let attempt = 0; ; attempt++) {
@@ -135,7 +150,7 @@ async function getPage(
     if (res?.ok) {
       const text = await res.text();
       mkdirSync(cacheDir, { recursive: true });
-      writeFileSync(file, text);
+      writeFileAtomic(file, text);
       refreshed.add(cacheName);
       fetched++;
       return text;
@@ -157,6 +172,8 @@ const previous = existsSync(outPath)
 const laws: Record<string, SfsLaw> = {};
 const byProp: Record<string, string[]> = {};
 const registerEntries: BasedEntry[] = [];
+/** Dry run only: propositions whose search or register pages are not cached, so not counted. */
+const uncounted: string[] = [];
 
 for (const [i, d] of props.entries()) {
   const ref = `${d.rm}:${d.beteckning}`;
@@ -166,6 +183,7 @@ for (const [i, d] of props.entries()) {
   const searchHtml = await getPage(`adv-${safe}.html`, searchUrl(d.rm, d.beteckning), stale);
   if (searchHtml === null) {
     console.log(`[${i + 1}/${props.length}] ${d.dok_id} Prop. ${ref}: not cached (dry run)`);
+    uncounted.push(d.dok_id);
     continue;
   }
   const pageHtml = new Map<number, string>();
@@ -187,13 +205,18 @@ for (const [i, d] of props.entries()) {
   });
   if (missing) {
     console.log(`[${i + 1}/${props.length}] ${d.dok_id} Prop. ${ref}: pages not cached (dry run)`);
+    uncounted.push(d.dok_id);
     continue;
   }
   const pages: RegisterPage[] = [...search.direct];
   const hitCount = search.total;
+  let uncachedBases = 0;
   for (const base of search.bases) {
     const html = await getPage(`bet-${base.replace(':', '-')}.html`, registerUrl(base), stale);
-    if (html === null) continue;
+    if (html === null) {
+      uncachedBases++;
+      continue;
+    }
     if (html.includes('Inga träffar')) {
       console.warn(`  warning: register has no page for ${base} (hit of ${ref}), skipped`);
       continue;
@@ -214,8 +237,11 @@ for (const [i, d] of props.entries()) {
   if (keys.length) {
     for (const id of siblings.get(ref) ?? [d.dok_id]) byProp[id] = keys;
   }
+  // A dry run cannot tell "no law" from "law on a register page that is not cached".
+  if (uncachedBases > 0 && keys.length === 0) uncounted.push(d.dok_id);
   console.log(
-    `[${i + 1}/${props.length}] ${d.dok_id} Prop. ${ref}: ${hitCount} hits, ${keys.length} laws`,
+    `[${i + 1}/${props.length}] ${d.dok_id} Prop. ${ref}: ${hitCount} hits, ${keys.length} laws` +
+      (uncachedBases > 0 ? ` (${uncachedBases} register pages not cached, dry run)` : ''),
   );
 }
 
@@ -229,6 +255,18 @@ if (existsSync(supplementsFile)) {
   );
   Object.assign(laws, supplemented.laws);
   Object.assign(byProp, supplemented.byProp);
+}
+
+// A repeal-only act has no Ikraft in the register: its date is in its own text ("ska upphöra att
+// gälla vid utgången av december 2023"), read from fetch-sfs-text's cache when it is there.
+const sfsTextDir = resolve(values['sfs-text']!);
+const undatedRepeals: string[] = [];
+for (const [key, law] of Object.entries(laws)) {
+  if (law.ikraft || !isRepealOnly(law.omfattning)) continue;
+  const file = resolve(sfsTextDir, `${key}.txt`);
+  const date = existsSync(file) ? repealDateFromText(readFileSync(file, 'utf8')) : null;
+  if (date) laws[key] = { ...law, ikraft: date };
+  else undatedRepeals.push(`${law.sfs}${existsSync(file) ? ' (no date in text)' : ''}`);
 }
 
 // A law that cites several store propositions is reachable from each of them.
@@ -255,15 +293,29 @@ const store: SfsStore = sfsStoreSchema.parse({
   ),
 });
 
+const uncountedSet = new Set(uncounted);
 const covered = props.filter((d) => store.byProp[d.dok_id]).length;
+const without = props.filter((d) => !store.byProp[d.dok_id] && !uncountedSet.has(d.dok_id));
 console.log(
   `\n${Object.keys(store.laws).length} SFS numbers, ${covered}/${props.length} propositions with a law ` +
-    `(${props.length - covered} without), ${fetched} pages fetched`,
+    `(${without.length} without` +
+    (uncountedSet.size
+      ? `, ${uncountedSet.size} not counted: pages not cached in this dry run`
+      : '') +
+    `), ${fetched} pages fetched` +
+    (wouldRefetch.size ? `; --refresh would refetch ${wouldRefetch.size} cached pages` : ''),
 );
-const without = props.filter((d) => !store.byProp[d.dok_id]);
 if (without.length && without.length <= 60) {
   console.log(
     'Without any SFS: ' + without.map((d) => `${d.dok_id} (${d.rm}:${d.beteckning})`).join(', '),
+  );
+}
+
+if (undatedRepeals.length) {
+  console.log(
+    `\n${undatedRepeals.length} repeal-only acts without an in-force date (no Ikraft in the register, ` +
+      'no law text in --sfs-text; apply-links never shows an undated law): ' +
+      undatedRepeals.sort((a, b) => a.localeCompare(b, 'sv', { numeric: true })).join(', '),
   );
 }
 

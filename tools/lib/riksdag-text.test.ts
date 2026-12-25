@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -132,6 +132,8 @@ describe('createTextFetcher', () => {
     ]);
     expect(sleeps.length).toBeGreaterThan(0);
     expect(readFileSync(join(dir, 'HD01SoU1.xml'), 'utf8')).toBe(complete);
+    // Written through a temp file and renamed (hemsida-emv7): no temp file is left behind.
+    expect(readdirSync(dir).sort()).toEqual(['HC01SoU1.xml', 'HD01SoU1.xml']);
   });
 
   it('accepts ids with Swedish letters (FöU) and URL-encodes them', async () => {

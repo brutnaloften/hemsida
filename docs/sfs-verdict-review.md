@@ -210,7 +210,7 @@ Read against the proposition text (and the Ds or SOU where the gap turns on it).
 - tido-genomfor-sou-2021-92-granskontroller: stays partial (Prop. 2022/23:109 declined searching vehicles for persons).
 - tido-oversyn-osjalvstandiga-brottsformer: stays partial (Prop. 2025/26:49 declined the changes on underlåtenhet and medverkan).
 
-The reasoning texts are pinned in `tools/reasoning-pins.json`. The hand-added laws SFS 2023:867, 2023:872 and 2026:1686 have override entries, so an `apply-links` rerun keeps them; hand-added prop and bet entries pass through as unjudged evidence. The exception is SFS 2023:866, which stays hand-kept: it only repeals a provision "vid utgången av december 2023", so the SFS store has no in-force date for it (the date 2024-01-01 is entered by hand) and a rerun drops the entry.
+The reasoning texts are pinned in `tools/reasoning-pins.json`. The hand-added laws SFS 2023:867, 2023:872 and 2026:1686 have override entries, so an `apply-links` rerun keeps them; hand-added prop and bet entries pass through as unjudged evidence. SFS 2023:866 was at first the exception: it only repeals a provision "vid utgången av december 2023", so the register gives it no Ikraft and a rerun dropped the entry. It now has an in-force date of 2024-01-01 from `tools/sfs-supplements.json` and an override entry like the others (hemsida-8xp4). `ingest-sfs` also reads the date of a repeal-only act from its own text when `fetch-sfs-text` has cached it.
 
 ### Manifesto top-6 candidates for the unassessed legislative promises (hemsida-dl5.1)
 

@@ -541,9 +541,13 @@ export function reasoningKey(
 
 const NOT_DECIDED_CLAIM =
   /(inte|ännu inte|aldrig)\s+(har\s+)?(ännu\s+)?(beslutat|beslutats|antagit|antagits|fattat|lagts fram|lagt fram|biträtt|biföllit|biföllits|genomförts|genomfört)|inga\s+(beslut|förslag|författningar)|saknar\s+(beslut|förslag)|(inte|ej)\s+(ännu\s+)?(klart|beslutad|antagen)|\bingen\s+(lag|författning)\s+(har|finns)|ska\s+(ännu\s+)?(ta\s+ställning|behandla[sr]?|besluta[sr]?|prövas|avgöras)|väntar\s+(ännu\s+)?på|inväntar|\bhar\s+ännu\s+inte|\bännu\s+inte\s+(klart|avgjort)|återstår\s+(att\s+)?(besluta|fatta|anta)|\b(kvar|är)\s+(att\s+)?(besluta|behandla)/i;
-/** What an investigation was told to do ("utredaren ska ta ställning till") is not a pending decision. */
+/**
+ * What an investigation was told to do ("utredaren ska ta ställning till") is not a pending decision.
+ * Only "ta ställning" and "behandla" describe a mandate: "ska ännu …" and "ska besluta" are claims
+ * that a decision is still outstanding ("Kommittén ska besluta om saken"), so they are not exempt.
+ */
 const MANDATE_CLAUSE =
-  /(^|[,;]\s+)((?:men|och)\s+)?((?:utredning(?:en|arna)?|utredare(?:n)?|utredarna|kommitté(?:n|erna)?|uppdraget|direktivet)\s+ska\s+(?:ännu\s+)?(?:ta\s+ställning|behandla|besluta)\b)/gi;
+  /(^|[,;]\s+)((?:men|och)\s+)?((?:utredning(?:en|arna)?|utredare(?:n)?|utredarna|kommitté(?:n|erna)?|uppdraget|direktivet)\s+ska\s+(?:ta\s+ställning|behandla)\b)/gi;
 const NO_DECISION_NOUN = /\b(inte|ej)\s+(något|ett)\s+beslut|\binget\s+beslut/i;
 
 /**

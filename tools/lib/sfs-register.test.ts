@@ -160,6 +160,22 @@ describe('parseForarbeten, hand-typed variants', () => {
     expect(f.rskr).toEqual(['2004/05:300', '2004/05:358']);
     expect(f.other).toEqual([]);
   });
+
+  it('keeps the last item of a comma list ending in och (hemsida-au8)', () => {
+    const f = parseForarbeten(
+      'Prop. 2023/24:99, 100 och 101, bet. 2023/24:SfU1, SfU2 och SfU3, rskr. 2023/24:5, 6 och 7',
+    );
+    expect(f.props).toEqual(['2023/24:99', '2023/24:100', '2023/24:101']);
+    expect(f.bets).toEqual(['2023/24:SfU1', '2023/24:SfU2', '2023/24:SfU3']);
+    expect(f.rskr).toEqual(['2023/24:5', '2023/24:6', '2023/24:7']);
+    expect(f.other).toEqual([]);
+    // A directive number after a comma is not read as a reference.
+    expect(
+      parseForarbeten(
+        'Prop. 2023/24:30, bet. 2023/24:MJU6, rskr. 2023/24:122, direktiv (EU) 2020/2184',
+      ),
+    ).toMatchObject({ props: ['2023/24:30'], bets: ['2023/24:MJU6'], rskr: ['2023/24:122'] });
+  });
 });
 
 describe('classifySearchPage', () => {
@@ -301,6 +317,25 @@ describe('applySfsSupplements', () => {
       docs,
     );
     expect(out.laws['sfs-2026-253']!.props).toEqual(['P96', 'P95']);
+  });
+
+  it('fills the in-force date the register leaves empty on a repeal-only act (hemsida-8xp4)', () => {
+    const undated = {
+      ...linked,
+      sfs: '2026:253',
+      base_sfs: '1962:700',
+      omfattning: 'upph. 1 §',
+      ikraft: null,
+    };
+    const out = applySfsSupplements(
+      { laws: { 'sfs-2026-253': undated }, byProp: { P95: ['sfs-2026-253'] } },
+      supplement,
+      docs,
+    );
+    expect(out.laws['sfs-2026-253']).toMatchObject({
+      ikraft: '2026-04-15',
+      omfattning: 'upph. 1 §',
+    });
   });
 });
 

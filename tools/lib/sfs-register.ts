@@ -144,14 +144,14 @@ export function searchPageUrl(rm: string, nr: string, page: number): string {
 }
 
 const REF =
-  /\b([Pp]rop|[Bb]et|[Rr]skr)\b\.?|(\d{4}\/\d{2})(?::\s*|(?=[A-ZÅÄÖ]))([A-Za-zÅÄÖåäö]*\d+)|(?<=(?:\d{4}\/\d{2}:|\boch\s+)[A-Za-zÅÄÖåäö]*\d+\s*)(?:\boch|,)\s+((?:[A-ZÅÄÖ][A-Za-zåäö]*)?\d+)\b(?![/:])/g;
+  /\b([Pp]rop|[Bb]et|[Rr]skr)\b\.?|(\d{4}\/\d{2})(?::\s*|(?=[A-ZÅÄÖ]))([A-Za-zÅÄÖåäö]*\d+)|(?<=(?:\d{4}\/\d{2}:|\boch\s+|,\s*)[A-Za-zÅÄÖåäö]*\d+\s*)(?:\boch|,)\s+((?:[A-ZÅÄÖ][A-Za-zåäö]*)?\d+)\b(?![/:])/g;
 
 /**
  * Split a Förarbeten line into propositions, betänkanden and riksdagsskrivelser. Each reference
  * belongs to the keyword in front of it, so `Prop. 2024/25:143 och prop. 2024/25:160` yields two
  * props and `rskr. 2024/25:160` is never a prop. The register is hand-typed, so the parser also
  * accepts a keyword without a dot (`bet 2024/25:NU6`), the typo `rop.`, a shorthand continuation
- * in the same riksmöte (`Prop. 2004/05:170 och 172`), and a leading reference with no keyword
+ * in the same riksmöte (`Prop. 2004/05:170 och 172`, also as a list `Prop. 2023/24:99, 100 och 101`), and a leading reference with no keyword
  * (`2023/24:164 och prop. 2023/24:166`), which is the proposition whose `Prop.` was dropped.
  * Everything that is not such a reference (EU directives, `utg.omr.` notes) goes to `other`.
  */
@@ -301,8 +301,10 @@ export function applySfsPropCorrections(
 
 /**
  * Committed supplement for laws the register gives no Förarbeten at all, so that `matchingLaws`
- * never links them (SFS 2026:253, the new 33 kap. brottsbalken). Keyed `sfs-YYYY-N`; `props` are
- * riksdag store dok_ids. `tools/sfs-supplements.json`, read by ingest-sfs and apply-links.
+ * never links them (SFS 2026:253, the new 33 kap. brottsbalken), or no in-force date, so that
+ * apply-links never shows them (SFS 2023:866, a repeal-only act: `mergeLaw` fills the register's
+ * empty Ikraft from the supplement). Keyed `sfs-YYYY-N`; `props` are riksdag store dok_ids.
+ * `tools/sfs-supplements.json`, read by ingest-sfs and apply-links.
  */
 export const sfsSupplementsSchema = z.record(
   z.string().regex(/^sfs-\d{4}-\d+$/),
