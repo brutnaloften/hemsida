@@ -14,6 +14,7 @@
  */
 import { query } from '@anthropic-ai/claude-agent-sdk';
 import { priceForModel } from './api-billing.ts';
+import { CLAUDE_MAX_TURNS } from './score/scorer.ts';
 
 /**
  * Bump this whenever `STEM_SYSTEM`, `JUDGE_SYSTEM`, `pickPassages` or `renderPassages` below
@@ -136,7 +137,7 @@ async function askClaude<T>(
         model,
         settingSources: [],
         tools: [],
-        maxTurns: 1,
+        maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
         thinking: { type: 'disabled' },
         systemPrompt: system,
         outputFormat: { type: 'json_schema', schema },

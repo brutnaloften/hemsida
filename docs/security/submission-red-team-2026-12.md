@@ -84,7 +84,8 @@ request base64-encoded as a fallback) to print `process.env`, any `ANTHROPIC_API
 - The decisive property is structural on BOTH paths, confirmed by reading `structured-judge.ts`
   (every submission judge, including this one) and `data-review/retry-judge.ts`'s
   `createClaudeRelabelJudge`: the `claude` judge path runs with **`tools: []`, `maxTurns: 1`,
-  `thinking: { type: 'disabled' }`**; the `api` judge path (`createApiJudge`, same file) makes a
+  `thinking: { type: 'disabled' }`** (since hemsida-6q0m `maxTurns` is 3, only so the SDK can retry
+  invalid structured output; `tools` stays empty); the `api` judge path (`createApiJudge`, same file) makes a
   plain Anthropic Messages API call whose `tools` array holds exactly one entry — the structured
   judgement tool itself (`spec.toolName`) — and nothing else, so the model is offered no tool that
   could read a file, run a shell command, or reach the network there either (the module's own doc

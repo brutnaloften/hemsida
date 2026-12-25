@@ -11,8 +11,10 @@ import {
   parseApiFileJudgement,
   reviewCacheKey,
   type FileJudgeInput,
+  parseClaudeFileJudgement,
 } from './judge.ts';
 import type { Finding } from './types.ts';
+import { isTransientJudgeError } from '../link/judge.ts';
 
 const base = promiseSchema.parse({
   id: 'val2026-x',
@@ -267,5 +269,21 @@ describe('reviewCacheKey', () => {
     expect(a).toMatch(/^[0-9a-f]{64}$/);
     expect(a).not.toBe(b);
     expect(reviewCacheKey('api', 'claude-opus-5-5', 'rules-hash-a', 'system', ctx)).toBe(a);
+  });
+});
+
+describe('parseClaudeFileJudgement on error_max_turns', () => {
+  it('marks the error as transient', () => {
+    let error: unknown;
+    try {
+      parseClaudeFileJudgement({
+        subtype: 'error_max_turns',
+        is_error: true,
+        errors: ['max turns'],
+      } as unknown as Parameters<typeof parseClaudeFileJudgement>[0]);
+    } catch (e) {
+      error = e;
+    }
+    expect(isTransientJudgeError(error)).toBe(true);
   });
 });

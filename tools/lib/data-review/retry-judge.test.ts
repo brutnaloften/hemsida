@@ -10,8 +10,10 @@ import {
   RelabelJudgementError,
   verifyAndClamp,
   type RelabelDocument,
+  parseClaudeRelabelJudgement,
 } from './retry-judge.ts';
 import type { RelabelCandidate, RelabelInput, RelabelStage } from './types.ts';
+import { isTransientJudgeError } from '../link/judge.ts';
 
 const LONG_TEXT =
   'Riksdagen biföll förslaget om 1 445 000 kronor till fler bostäder i hela landet, enligt utskottets betänkande.';
@@ -858,5 +860,21 @@ describe('createRelabelJudge', () => {
     expect(() =>
       createRelabelJudge('fake', 'claude-sonnet-5-5', 'claude-opus-5-5', {}),
     ).not.toThrow();
+  });
+});
+
+describe('parseClaudeRelabelJudgement on error_max_turns', () => {
+  it('marks the error as transient', () => {
+    let error: unknown;
+    try {
+      parseClaudeRelabelJudgement({
+        subtype: 'error_max_turns',
+        is_error: true,
+        errors: ['max turns'],
+      } as unknown as Parameters<typeof parseClaudeRelabelJudgement>[0]);
+    } catch (e) {
+      error = e;
+    }
+    expect(isTransientJudgeError(error)).toBe(true);
   });
 });
