@@ -4,6 +4,7 @@
  * only recorded data. Approvals are not stored per verdict, so the page never claims one.
  */
 import { isRiksdagEvidence, type PromiseRecord } from '@/schema/promise';
+import { inPageHref } from '@/lib/in-page-link';
 import { EVIDENCE_KIND_LABELS } from '@/lib/promise-labels';
 import { uniqueDocuments, type ReviewRecord } from '@/lib/promise-page';
 
@@ -71,7 +72,7 @@ const heading = 'mt-4 font-semibold';
         {hasFigures && (
           <p class="mt-1">
             Budgetsiffror eller statistik finns under{' '}
-            <a href="#tidslinje" class={link}>Vad har hänt?</a>
+            <a href={inPageHref(Astro.url.pathname, 'tidslinje')} class={link}>Vad har hänt?</a>
           </p>
         )}
       </>

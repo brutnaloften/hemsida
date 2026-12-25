@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import PeriodBar from '../components/PeriodBar.astro';
 import { AI_TAG_WARNING, AI_WARNING_ID } from '../components/ui/ai-tag';
+import { inPageHref } from '../lib/in-page-link';
 import { serializeJsonLd, type JsonLd } from '../lib/seo';
 import type { PageKind } from '../lib/terms';
 import '../styles/globals.css';
@@ -101,10 +102,9 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
     </script>
   </head>
   <body>
-    <!-- The path is spelled out because <base> would send a bare "#innehall" to the start page. -->
     <a
       id="skip-link"
-      href={`${Astro.url.pathname}#innehall`}
+      href={inPageHref(Astro.url.pathname, 'innehall')}
       class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:border-2 focus:border-foreground focus:bg-background focus:px-4 focus:py-3 focus:text-sm focus:font-semibold"
     >
       Hoppa till innehållet
