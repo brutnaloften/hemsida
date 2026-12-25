@@ -25,6 +25,8 @@ export class FakeGitHub implements GitHubApi {
   next = 400;
   failCreate = false;
   failUpdate = false;
+  /** Pretend the issue has more comments than the Worker reads. */
+  commentsIncomplete = false;
 
   async createIssue(input: { title: string; body: string; labels: string[] }) {
     this.calls.push({ op: 'create', payload: input });
@@ -52,7 +54,10 @@ export class FakeGitHub implements GitHubApi {
 
   async listComments(number: number) {
     this.calls.push({ op: 'comments', number });
-    return structuredClone(this.comments.get(number) ?? []);
+    return {
+      comments: structuredClone(this.comments.get(number) ?? []),
+      complete: !this.commentsIncomplete,
+    };
   }
 
   async updateIssue(
@@ -111,6 +116,8 @@ export interface Harness {
   turnstile: { calls: Array<{ token: string; ip: string | null }>; accept: boolean };
   clock: { now: number };
   tokens: string[];
+  /** Store operations that throw, as a Durable Object outage would. */
+  failOps: Set<string>;
 }
 
 export function harness(overrides: Partial<Config> = {}, deps: Partial<Deps> = {}): Harness {
@@ -121,6 +128,7 @@ export function harness(overrides: Partial<Config> = {}, deps: Partial<Deps> = {
   const turnstile = { calls: [] as Array<{ token: string; ip: string | null }>, accept: true };
   const clock = { now: Date.parse('2026-12-25T12:00:00Z') };
   const tokens: string[] = [];
+  const failOps = new Set<string>();
   let tokenSeq = 0;
   const config: Config = {
     open: true,
@@ -135,10 +143,12 @@ export function harness(overrides: Partial<Config> = {}, deps: Partial<Deps> = {
     config,
     github,
     // Round-trip through JSON, as the Durable Object hop does.
-    store: async <T>(msg: StoreOp) =>
-      JSON.parse(
+    store: async <T>(msg: StoreOp) => {
+      if (failOps.has(msg.op)) throw new Error(`store ${msg.op} failed`);
+      return JSON.parse(
         JSON.stringify((await runStoreOp(logic, JSON.parse(JSON.stringify(msg)))) ?? null),
-      ) as T,
+      ) as T;
+    },
     verifyTurnstile: async (token, ip) => {
       turnstile.calls.push({ token, ip });
       return turnstile.accept;
@@ -153,7 +163,7 @@ export function harness(overrides: Partial<Config> = {}, deps: Partial<Deps> = {
     cache,
     ...deps,
   });
-  return { app, github, kv, cache, turnstile, clock, tokens };
+  return { app, github, kv, cache, turnstile, clock, tokens, failOps };
 }
 
 let ttSeq = 0;

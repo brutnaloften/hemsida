@@ -1,5 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createGitHubApi, resetTokenCache, signAppJwt } from './github.ts';
+import { quotaSubject } from './crypto.ts';
+import {
+  createGitHubApi,
+  lastPage,
+  MAX_COMMENT_PAGES,
+  resetTokenCache,
+  signAppJwt,
+} from './github.ts';
 import { SITEVERIFY_URL, createTurnstileVerifier } from './turnstile.ts';
 
 function b64urlJson(part: string): unknown {
@@ -132,5 +139,75 @@ describe('Turnstile siteverify', () => {
     expect(await verify('', null)).toBe(false);
     expect(await verify('x'.repeat(2049), null)).toBe(false);
     expect(f.seen).toEqual([]);
+  });
+});
+
+describe('comment paging', () => {
+  beforeEach(() => resetTokenCache());
+
+  async function api(totalPages: number) {
+    const { pem } = await keyPair();
+    const pages: number[] = [];
+    const fakeFetch = (async (url: string) => {
+      if (url.endsWith('/access_tokens')) {
+        return Response.json({ token: 't', expires_at: '2099-01-01T00:00:00Z' }, { status: 201 });
+      }
+      const page = Number(new URL(url).searchParams.get('page'));
+      pages.push(page);
+      const base = 'https://api.github.com/repositories/1/issues/5/comments?per_page=100';
+      const link =
+        totalPages > 1
+          ? `<${base}&page=${page + 1}>; rel="next", <${base}&page=${totalPages}>; rel="last"`
+          : '';
+      const batch = Array.from({ length: page < totalPages ? 100 : 1 }, (_, i) => ({
+        user: { login: 'x', type: 'User' },
+        body: `p${page}-${i}`,
+        created_at: '2026-12-25T00:00:00Z',
+      }));
+      return Response.json(batch, { headers: link ? { Link: link } : {} });
+    }) as typeof fetch;
+    const gh = createGitHubApi(
+      { appId: '1', privateKeyPem: pem, installationId: '9', repo: 'o/r' },
+      fakeFetch,
+    );
+    return { gh, pages };
+  }
+
+  it('reads every page while there are few', async () => {
+    const { gh, pages } = await api(3);
+    const { comments, complete } = await gh.listComments(5);
+    expect(complete).toBe(true);
+    expect(pages).toEqual([1, 2, 3]);
+    expect(comments.at(-1)!.body).toBe('p3-0');
+  });
+
+  it('reads the newest pages when spam pushes past the cap, and says so', async () => {
+    const { gh, pages } = await api(25);
+    const { comments, complete } = await gh.listComments(5);
+    expect(complete).toBe(false);
+    expect(pages).toEqual([1, ...Array.from({ length: MAX_COMMENT_PAGES }, (_, i) => 16 + i)]);
+    expect(comments[0]!.body).toBe('p16-0');
+    expect(comments.at(-1)!.body).toBe('p25-0');
+  });
+
+  it('parses the Link header', () => {
+    expect(lastPage(null)).toBe(1);
+    expect(
+      lastPage(
+        '<https://x/y?per_page=100&page=2>; rel="next", <https://x/y?per_page=100&page=7>; rel="last"',
+      ),
+    ).toBe(7);
+  });
+});
+
+describe('quotaSubject', () => {
+  it('keeps IPv4 and keys IPv6 on its /64', () => {
+    expect(quotaSubject('203.0.113.7')).toBe('203.0.113.7');
+    expect(quotaSubject('2001:db8:1:2::1')).toBe('2001:db8:1:2::/64');
+    expect(quotaSubject('2001:0db8:0001:0002:ffff:1:2:3')).toBe('2001:db8:1:2::/64');
+    expect(quotaSubject('2001:db8::1')).toBe('2001:db8:0:0::/64');
+    expect(quotaSubject('::ffff:198.51.100.4')).toBe('198.51.100.4');
+    expect(quotaSubject('::1')).toBe('0:0:0:0::/64');
+    expect(quotaSubject('not-an-ip')).toBe('not-an-ip');
   });
 });

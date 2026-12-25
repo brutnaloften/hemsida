@@ -140,6 +140,12 @@ budget), `withdrawn`, `superseded` (a reply or retry replaced it, see `supersede
 `tools/lib/submission/outcome-marker.ts`, or `null`. Only markers on `github-actions[bot]` comments
 count; no comment text is ever returned.
 
+`404` for any number the Worker did not file itself (its store keeps an index of those for 365
+days; after that, link to the GitHub issue). Unknown numbers never reach GitHub, so walking issue
+numbers cannot use up the App's rate limit; 404s are cached for 60 seconds too. The cache is per
+Cloudflare location, so after a withdrawal another location may show the old state for up to a
+minute.
+
 ### `POST /submission`
 
 `{ "token": "…" }` →
@@ -157,18 +163,23 @@ count; no comment text is ever returned.
 }
 ```
 
-`status` is that of the latest issue. The actions:
+`status` is that of the latest issue. No action is allowed once the pipeline has **ever** posted a
+`proposal` marker on the latest issue, even if a later marker says something else (an escalated
+review posts `needs_human` while the PR stays open), nor while the issue has more than 1000
+comments (older markers would be out of view). Otherwise:
 
 - `reply`: an evidence submission whose latest issue was rejected, at most 2 times.
 - `retry`: the latest issue was deferred by the daily budget, from `retryAt` on (12 hours after the
   pipeline's comment, since the budget is a rolling 24 hours), at most 2 times.
-- `withdraw`: any state except `proposal`, `published`, `superseded` and already withdrawn.
+- `withdraw`: `received`, `rejected`, `needs_human`, `deferred` or `closed`, never withdrawn before.
+  In `received` the pipeline may already be running on the original text and can still open a PR
+  (`hemsida-3oja`).
 
 ### `POST /submission/reply`
 
 `{ "token", "documents": [...], "notes"?, "turnstileToken" }` → `201 { "number", "issueUrl" }`.
-`documents` is the complete new list (prefill it with the previous one); it must differ from the
-previous list. Files a new issue for the same promise.
+`documents` is the complete new list (prefill it with the previous one); it must contain at least
+one document that was not in the previous list (else `422`). Files a new issue for the same promise.
 
 ### `POST /submission/retry`
 
@@ -178,8 +189,13 @@ and closes the deferred issue.
 ### `POST /submission/withdraw`
 
 `{ "token" }` → `{ "withdrawn": true, "issues": [412, 415] }`. Replaces the text of every issue of
-the submission with a fixed notice and closes them. GitHub keeps an issue's edit history; the owner
-can delete it on request (see the privacy page).
+the submission with a fixed notice and closes them.
+
+Withdrawal hides the text on the issue and closes it; it does not erase every copy. GitHub keeps
+the issue's edit history (visible to anyone who can read the repository), which the owner can
+delete on request. Copies already made cannot be recalled: the `issues: opened` notification
+emails GitHub sent to watchers, public mirrors of GitHub's event stream (GH Archive and similar)
+that recorded the original body, and any pipeline comment, PR body or cached page that quoted it.
 
 ## How follow-ups reach the pipeline
 
@@ -195,13 +211,19 @@ submissions.
 
 ## Privacy
 
-- IPs: only as `HMAC(IP_HASH_KEY, day + IP)` in the Durable Object; counters deleted after two
-  days by a daily alarm. No raw IP is stored.
-- Reply tokens: only a SHA-256 is stored, with the issue numbers, kind and counters; deleted after
-  365 days, after which the link stops working.
+What the Worker keeps is **pseudonymous personal data** under GDPR, not anonymous data: the
+controller holds the key, and a stored value can be tied back to a person by whoever has the IP or
+the reply link. Keep that in mind for the privacy page (`hemsida-9as6`).
+
+- IPs: only as `HMAC(IP_HASH_KEY, day + IP)` (IPv6 by its /64 prefix) in the Durable Object;
+  counters deleted after two days by a daily alarm. No raw IP is stored.
+- Reply tokens: only a SHA-256 is stored, with the person's own issue numbers, kind and counters;
+  deleted after 365 days, after which the link stops working. The per-issue index (filed by the
+  Worker, withdrawn, superseded) is kept as long.
 - No logging: the package has no `console` call (a test checks), and `observability` is off in
   `wrangler.jsonc`.
-- Submission text goes only to the public GitHub issue, as the visitor confirmed on the site.
+- Submission text goes only to the public GitHub issue, as the visitor confirmed on the site. See
+  `POST /submission/withdraw` above for what withdrawal can and cannot remove.
 
 ## Owner setup
 

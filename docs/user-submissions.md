@@ -575,9 +575,14 @@ retry is a new App-authored issue on the existing `issues: opened` path, not a c
 pipeline needed no change: the caps, daily ledger, 90-day memory and blind review all apply as for
 any submission, and App comments still trigger nothing. A follow-up issue starts with one line above
 the first `###` heading that links the earlier issue; `parseSubmissionIssue` ignores text before
-the first heading. Withdrawal replaces the body of every issue of the submission with a fixed notice
-and closes them; the `edited` events this causes are refused by both `submission-intake.yml` and
-`submission-process.yml`, which skip App-authored issues.
+the first heading. No reply-link action is allowed once the pipeline has ever posted a `proposal`
+marker on the issue (an escalated review posts `needs_human` while the PR is still open). Withdrawal
+replaces the body of every issue of the submission with a fixed notice and closes them; the
+`edited` events this causes are refused by both `submission-intake.yml` and
+`submission-process.yml`, which skip App-authored issues. It hides the text, it does not erase it:
+GitHub's edit history (the owner can delete it on request), notification emails already sent and
+public event mirrors keep the original (`worker/README.md`, "Privacy"). `GET /status` answers only
+for issues the Worker filed (an index in its store), so unknown numbers never reach GitHub.
 
 **Övrigt and the quote** (`hemsida-aco0`): besides `#`, `@`, `<` and `>`, the renderer now swaps
 `[`, `]` and `&` for their fullwidth forms and breaks `://`, `www.` and `GH-<digits>`, so a web

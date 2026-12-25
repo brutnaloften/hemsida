@@ -34,7 +34,7 @@ import {
 } from '../../tools/lib/submission/outcome-marker.ts';
 import type { Submission } from '../../tools/lib/submission/types.ts';
 import { WEB_SUBMISSION_LABEL } from '../../tools/lib/submission/web-author.ts';
-import { ipHash, replyTokenKey, sha256Hex } from './crypto.ts';
+import { ipHash, quotaSubject, replyTokenKey, sha256Hex } from './crypto.ts';
 import { GitHubError, type GhComment, type GhIssue, type GitHubApi } from './github.ts';
 import {
   buildEvidenceSubmission,
@@ -58,7 +58,13 @@ import {
   type ReserveResult,
   type StoreClient,
 } from './store.ts';
-import { allowedActions, deriveStatus, isWebIssue, type PublicStatus } from './status.ts';
+import {
+  allowedActions,
+  deriveStatus,
+  hadProposal,
+  isWebIssue,
+  type PublicStatus,
+} from './status.ts';
 import type { TurnstileVerifier } from './turnstile.ts';
 
 export interface Config {
@@ -250,7 +256,7 @@ export function createApp(deps: Deps): (request: Request) => Promise<Response> {
       op: 'reserve',
       args: {
         nowMs,
-        ipHash: await ipHash(config.ipHashKey, utcDay(nowMs), clientIp(request)),
+        ipHash: await ipHash(config.ipHashKey, utcDay(nowMs), quotaSubject(clientIp(request))),
         turnstileHash: await sha256Hex(`turnstile:v1:${turnstileToken}`),
         dupHash: await sha256Hex(`dup:v1:${body}`),
         limits: config.limits,
@@ -272,13 +278,25 @@ export function createApp(deps: Deps): (request: Request) => Promise<Response> {
     return rendered.body;
   }
 
+  /** Best effort: an unregistered issue only loses its public status by number. */
+  async function register(number: number): Promise<void> {
+    try {
+      await store({ op: 'registerIssue', args: { issue: number, nowMs: deps.now() } });
+      // A status read just before the issue existed may have cached a 404 for its number.
+      await forget([number]);
+    } catch {
+      // see above
+    }
+  }
+
   async function createIssue(
     title: string,
     body: string,
     reservation: Reservation,
   ): Promise<GhIssue> {
+    let issue: GhIssue;
     try {
-      return await github.createIssue({
+      issue = await github.createIssue({
         title,
         body,
         labels: [SUBMISSION_LABEL, WEB_SUBMISSION_LABEL],
@@ -288,6 +306,8 @@ export function createApp(deps: Deps): (request: Request) => Promise<Response> {
       if (err instanceof GitHubError) throw new HttpError('github');
       throw err;
     }
+    await register(issue.number);
+    return issue;
   }
 
   async function issueInfo(number: number): Promise<IssueInfo | null> {
@@ -297,26 +317,29 @@ export function createApp(deps: Deps): (request: Request) => Promise<Response> {
     });
   }
 
-  /** Status of one issue plus, for the retry rule, when its latest marker was posted. */
-  async function loadStatus(
-    number: number,
-  ): Promise<{ issue: GhIssue; comments: GhComment[]; status: PublicStatus } | null> {
+  /**
+   * Status of one issue the Worker filed, with its comments and whether they were all read. Any
+   * number the store does not know is refused before GitHub is asked anything.
+   */
+  async function loadStatus(number: number): Promise<{
+    issue: GhIssue;
+    comments: GhComment[];
+    complete: boolean;
+    status: PublicStatus;
+  } | null> {
+    const info = await issueInfo(number);
+    if (!info?.known) return null;
     let issue: GhIssue | null;
+    let listed: { comments: GhComment[]; complete: boolean };
     try {
       issue = await github.getIssue(number);
+      if (!issue || !isWebIssue(issue, config.webBotLogin)) return null;
+      listed = await github.listComments(number);
     } catch (err) {
       if (err instanceof GitHubError) throw new HttpError('github');
       throw err;
     }
-    if (!issue || !isWebIssue(issue, config.webBotLogin)) return null;
-    let comments: GhComment[];
-    try {
-      comments = await github.listComments(number);
-    } catch (err) {
-      if (err instanceof GitHubError) throw new HttpError('github');
-      throw err;
-    }
-    return { issue, comments, status: deriveStatus(issue, comments, await issueInfo(number)) };
+    return { issue, ...listed, status: deriveStatus(issue, listed.comments, info) };
   }
 
   function cacheKey(number: number): string {
@@ -356,10 +379,12 @@ export function createApp(deps: Deps): (request: Request) => Promise<Response> {
     const number = record.issues.at(-1)!;
     const loaded = await loadStatus(number);
     if (!loaded) throw new HttpError('not_found');
-    const actions = allowedActions(loaded.status, record, {
-      maxReplies: MAX_REPLIES,
-      maxRetries: MAX_RETRIES,
-    });
+    const actions = allowedActions(
+      loaded.status,
+      record,
+      { maxReplies: MAX_REPLIES, maxRetries: MAX_RETRIES },
+      { proposed: hadProposal(loaded.comments), complete: loaded.complete },
+    );
     let retryAt: number | null = null;
     if (actions.retry) {
       const since = deferredSince(loaded.comments);
@@ -408,7 +433,13 @@ export function createApp(deps: Deps): (request: Request) => Promise<Response> {
     const cached = await deps.cache?.match(key);
     if (cached) return cached;
     const loaded = await loadStatus(number);
-    if (!loaded) throw new HttpError('not_found');
+    if (!loaded) {
+      const missing = json({ error: 'not_found' }, 404, {
+        'Cache-Control': `public, max-age=${STATUS_CACHE_SECONDS}`,
+      });
+      if (deps.cache) await deps.cache.put(key, missing.clone());
+      return missing;
+    }
     const response = json(loaded.status, 200, {
       'Cache-Control': `public, max-age=${STATUS_CACHE_SECONDS}`,
     });
@@ -467,10 +498,16 @@ export function createApp(deps: Deps): (request: Request) => Promise<Response> {
       await store({ op: 'abortFollowup', args: { tokenKey: key, kind, nowMs: deps.now() } });
       throw err;
     }
-    await store({
-      op: 'completeFollowup',
-      args: { tokenKey: key, previousIssue: previous, newIssue: issue.number, nowMs: deps.now() },
-    });
+    // The new issue exists now: a store failure must not turn into an error the visitor answers
+    // by sending again. The pending flag then times out by itself (`PENDING_TIMEOUT_MS`).
+    try {
+      await store({
+        op: 'completeFollowup',
+        args: { tokenKey: key, previousIssue: previous, newIssue: issue.number, nowMs: deps.now() },
+      });
+    } catch {
+      // see above
+    }
     if (current.issue.state === 'open') {
       // A deferred issue left open could still be run by hand later, next to its replacement.
       // Best effort: the store already marks it superseded, so the status page is right even if
@@ -491,18 +528,16 @@ export function createApp(deps: Deps): (request: Request) => Promise<Response> {
       if (previous.type !== 'evidence') throw new HttpError('not_allowed');
       const refs = documentRefs(req.documents);
       if (!refs.ok) throw new HttpError('invalid', refs.problems);
-      const ids = (s: Submission) =>
-        s.refs
-          .map((r) => (r.kind === 'riksdag' ? r.dokId : r.url))
-          .sort()
-          .join(',');
+      const dokIds = (s: Submission) =>
+        new Set(s.refs.flatMap((r) => (r.kind === 'riksdag' ? [r.dokId] : [])));
+      const before = dokIds(previous);
       const next: Submission = {
         type: 'evidence',
         promiseId: previous.promiseId,
         refs: refs.refs,
         notes: req.notes === undefined || req.notes.trim() === '' ? undefined : req.notes,
       };
-      if (ids(next) === ids(previous)) {
+      if (![...dokIds(next)].some((id) => !before.has(id))) {
         throw new HttpError('invalid', [
           'Skicka med minst ett dokument som inte fanns med i det förra inskicket.',
         ]);

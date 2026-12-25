@@ -36,8 +36,12 @@ export interface GitHubApi {
   createIssue(input: { title: string; body: string; labels: string[] }): Promise<GhIssue>;
   /** null on 404 (or 410, a deleted issue). */
   getIssue(number: number): Promise<GhIssue | null>;
-  /** Comments in creation order, at most `MAX_COMMENT_PAGES` pages of 100. */
-  listComments(number: number): Promise<GhComment[]>;
+  /**
+   * The issue's comments in creation order. When there are more than `MAX_COMMENT_PAGES` pages of
+   * 100, only the NEWEST pages are returned and `complete` is false, so comment spam can push old
+   * comments out of view but never hide the pipeline's latest marker behind older ones.
+   */
+  listComments(number: number): Promise<{ comments: GhComment[]; complete: boolean }>;
   updateIssue(
     number: number,
     patch: { body?: string; state?: 'open' | 'closed'; state_reason?: 'not_planned' },
@@ -53,7 +57,13 @@ export class GitHubError extends Error {
 }
 
 const API = 'https://api.github.com';
-const MAX_COMMENT_PAGES = 3;
+export const MAX_COMMENT_PAGES = 10;
+
+/** The `rel="last"` page number of a GitHub `Link` header, or 1. */
+export function lastPage(link: string | null): number {
+  const m = link ? /<[^>]*[?&]page=(\d+)[^>]*>;\s*rel="last"/.exec(link) : null;
+  return m ? Number(m[1]) : 1;
+}
 
 export interface AppCredentials {
   appId: string;
@@ -174,15 +184,18 @@ export function createGitHubApi(
       return (await res.json()) as GhIssue;
     },
     async listComments(number) {
-      const out: GhComment[] = [];
-      for (let page = 1; page <= MAX_COMMENT_PAGES; page++) {
-        const res = await call('GET', `/issues/${number}/comments?per_page=100&page=${page}`);
+      const page = async (n: number) => {
+        const res = await call('GET', `/issues/${number}/comments?per_page=100&page=${n}`);
         if (!res.ok) throw new GitHubError(res.status, 'list comments failed');
-        const batch = (await res.json()) as GhComment[];
-        out.push(...batch);
-        if (batch.length < 100) break;
-      }
-      return out;
+        return { res, batch: (await res.json()) as GhComment[] };
+      };
+      const first = await page(1);
+      const last = lastPage(first.res.headers.get('Link'));
+      const complete = last <= MAX_COMMENT_PAGES;
+      const from = complete ? 2 : last - MAX_COMMENT_PAGES + 1;
+      const comments = complete ? [...first.batch] : [];
+      for (let n = from; n <= last; n++) comments.push(...(await page(n)).batch);
+      return { comments, complete };
     },
     async updateIssue(number, patch) {
       const res = await call('PATCH', `/issues/${number}`, patch);

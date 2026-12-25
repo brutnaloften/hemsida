@@ -10,7 +10,8 @@
  *  - recently filed submissions (`dup:`, by hash of the rendered body) for the 10-minute
  *    duplicate check;
  *  - reply-link records (`tok:`, keyed by a hash of the token, never the token) and a small
- *    per-issue index (`iss:`) that says which issue was withdrawn or superseded by a follow-up.
+ *    per-issue index (`iss:`) of every issue the Worker filed, and which of them was withdrawn or
+ *    superseded by a follow-up.
  *
  * Nothing here is personal data in clear: IPs arrive as a keyed, daily-rotated HMAC, tokens as a
  * hash, submissions as a hash. Counters, used-token and duplicate entries are deleted after two
@@ -66,6 +67,9 @@ export interface ReplyRecord {
 }
 
 export interface IssueInfo {
+  /** The Worker filed this issue itself. `GET /status` answers only for these, without asking
+   * GitHub about any other number (so walking issue numbers cannot drain the App's rate limit). */
+  known?: boolean;
   supersededBy?: number;
   withdrawn?: boolean;
   expiresAt: number;
@@ -240,6 +244,11 @@ export class SubmissionStoreLogic {
     await this.setIssueInfo(input.previousIssue, { supersededBy: input.newIssue }, input.nowMs);
   }
 
+  /** Records that the Worker filed `issue` (`IssueInfo.known`). */
+  async registerIssue(input: { issue: number; nowMs: number }): Promise<void> {
+    await this.setIssueInfo(input.issue, { known: true }, input.nowMs);
+  }
+
   async markWithdrawn(input: { tokenKey: string; nowMs: number }): Promise<number[]> {
     const record = await this.getReplyRecord(input.tokenKey, input.nowMs);
     if (!record) return [];
@@ -318,6 +327,7 @@ export type StoreOp =
   | { op: 'abortFollowup'; args: Parameters<SubmissionStoreLogic['abortFollowup']>[0] }
   | { op: 'completeFollowup'; args: Parameters<SubmissionStoreLogic['completeFollowup']>[0] }
   | { op: 'markWithdrawn'; args: Parameters<SubmissionStoreLogic['markWithdrawn']>[0] }
+  | { op: 'registerIssue'; args: Parameters<SubmissionStoreLogic['registerIssue']>[0] }
   | { op: 'getIssueInfo'; args: { issue: number; nowMs: number } };
 
 /** Runs one operation against the logic. Used by the Durable Object and by the in-memory store
@@ -340,6 +350,8 @@ export async function runStoreOp(logic: SubmissionStoreLogic, msg: StoreOp): Pro
       return logic.completeFollowup(msg.args);
     case 'markWithdrawn':
       return logic.markWithdrawn(msg.args);
+    case 'registerIssue':
+      return logic.registerIssue(msg.args);
     case 'getIssueInfo':
       return logic.getIssueInfo(msg.args.issue, msg.args.nowMs);
   }

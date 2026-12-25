@@ -20,6 +20,7 @@ import {
 const REJECTED = '<!-- submission-outcome v1 state=rejected reason=evidence_not_supported -->';
 const DEFERRED = '<!-- submission-outcome v1 state=deferred reason=daily_budget -->';
 const PROPOSAL = '<!-- submission-outcome v1 state=proposal reason=pr_opened -->';
+const ESCALATED = '<!-- submission-outcome v1 state=needs_human reason=review_escalated -->';
 
 async function body(res: Response): Promise<any> {
   return res.json();
@@ -200,6 +201,24 @@ describe('POST /submit', () => {
     expect(await body(full)).toEqual({ error: 'daily_limit' });
   });
 
+  it('counts an IPv6 client by its /64', async () => {
+    const h = harness();
+    const docs = ['HB0001', 'HB0002', 'HB0003', 'HB0004'];
+    for (let i = 0; i < 3; i++) {
+      await h.app(
+        post('/submit', evidence({ documents: [docs[i]] }), { ip: `2001:db8:1:2::${i + 1}` }),
+      );
+    }
+    const res = await h.app(
+      post('/submit', evidence({ documents: [docs[3]] }), { ip: '2001:db8:1:2:ffff:1:2:3' }),
+    );
+    expect(await body(res)).toEqual({ error: 'rate_limited' });
+    const other = await h.app(
+      post('/submit', evidence({ documents: [docs[3]] }), { ip: '2001:db8:1:3::1' }),
+    );
+    expect(other.status).toBe(201);
+  });
+
   it('refuses the same submission twice within ten minutes', async () => {
     const h = harness();
     await submitEvidence(h);
@@ -260,6 +279,28 @@ describe('GET /status/:number', () => {
     h.github.issues.get(number)!.state = 'closed';
     h.github.issues.get(number)!.state_reason = 'completed';
     expect((await body(await h.app(get(`/status/${number}`)))).state).toBe('published');
+  });
+
+  it('answers 404 for numbers the Worker did not file without asking GitHub', async () => {
+    const h = harness();
+    // A real web issue the store does not know (e.g. filed before a store reset) is not served.
+    await h.github.createIssue({
+      title: 't',
+      body: 'b',
+      labels: ['user-submission', 'web-submission'],
+    });
+    h.github.calls.length = 0;
+    for (const n of [1, 2, 401, 9999]) {
+      expect((await h.app(get(`/status/${n}`))).status).toBe(404);
+    }
+    expect(h.github.calls).toEqual([]);
+  });
+
+  it('does not keep a cached 404 for a number the Worker then files', async () => {
+    const h = harness();
+    expect((await h.app(get('/status/401'))).status).toBe(404);
+    await submitEvidence(h);
+    expect((await h.app(get('/status/401'))).status).toBe(200);
   });
 
   it('refuses issues the App did not open', async () => {
@@ -451,6 +492,69 @@ describe('the reply link', () => {
     expect((await h.app(post('/submission/withdraw', { token }))).status).toBe(409);
     const view = await body(await h.app(post('/submission', { token })));
     expect(view.actions).toEqual({ reply: false, retry: false, withdraw: false });
+  });
+
+  it('allows nothing once a proposal existed, even after the review escalated (open PR)', async () => {
+    const h = harness();
+    const { number, token } = await submitEvidence(h);
+    h.github.pipelineSays(number, PROPOSAL, '2026-12-25T10:00:00Z');
+    h.github.pipelineSays(number, ESCALATED, '2026-12-25T11:00:00Z');
+    const view = await body(await h.app(post('/submission', { token })));
+    expect(view.status.state).toBe('needs_human');
+    expect(view.actions).toEqual({ reply: false, retry: false, withdraw: false });
+    expect((await h.app(post('/submission/withdraw', { token }))).status).toBe(409);
+    // A later rejection does not reopen the follow-ups either.
+    h.github.pipelineSays(number, REJECTED, '2026-12-25T12:00:00Z');
+    expect(
+      (
+        await h.app(
+          post('/submission/reply', {
+            token,
+            documents: ['HB0009'],
+            turnstileToken: turnstileToken(),
+          }),
+        )
+      ).status,
+    ).toBe(409);
+    expect(h.github.calls.filter((c) => c.op === 'create')).toHaveLength(1);
+    expect(h.github.calls.some((c) => c.op === 'update')).toBe(false);
+    expect(h.github.issues.get(number)!.state).toBe('open');
+  });
+
+  it('allows nothing while older comments are out of view (comment spam)', async () => {
+    const h = harness();
+    const { number, token } = await submitEvidence(h);
+    h.github.pipelineSays(number, REJECTED);
+    h.github.commentsIncomplete = true;
+    const view = await body(await h.app(post('/submission', { token })));
+    expect(view.status.state).toBe('rejected');
+    expect(view.actions).toEqual({ reply: false, retry: false, withdraw: false });
+  });
+
+  it('refuses a reply whose documents are a subset of the previous ones', async () => {
+    const h = harness();
+    const { number, token } = await submitEvidence(h, { documents: ['HB03167', 'HD01FöU1'] });
+    h.github.pipelineSays(number, REJECTED);
+    const res = await h.app(
+      post('/submission/reply', {
+        token,
+        documents: ['HB03167'],
+        turnstileToken: turnstileToken(),
+      }),
+    );
+    expect(res.status).toBe(422);
+    expect(h.turnstile.calls).toHaveLength(1);
+  });
+
+  it('still answers 201 when the store fails after the follow-up issue exists', async () => {
+    const h = harness();
+    const { number, token } = await submitEvidence(h);
+    h.github.pipelineSays(number, REJECTED);
+    h.failOps.add('completeFollowup');
+    const res = await h.app(
+      post('/submission/reply', { token, documents: ['HB0009'], turnstileToken: turnstileToken() }),
+    );
+    expect(res.status).toBe(201);
   });
 
   it('does not withdraw a submission that already became a proposal', async () => {

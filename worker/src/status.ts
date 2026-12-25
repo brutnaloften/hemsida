@@ -13,7 +13,12 @@
  *     comments by the web App itself, or anyone else, never count);
  *  4. otherwise closed (by someone, for some other reason) or received.
  */
-import { latestOutcome, type OutcomeReason } from '../../tools/lib/submission/outcome-marker.ts';
+import {
+  isPipelineBotAuthor,
+  latestOutcome,
+  parseOutcomeMarker,
+  type OutcomeReason,
+} from '../../tools/lib/submission/outcome-marker.ts';
 import { isWebAppAuthor, WEB_SUBMISSION_LABEL } from '../../tools/lib/submission/web-author.ts';
 import type { GhComment, GhIssue } from './github.ts';
 import type { IssueInfo } from './store.ts';
@@ -88,21 +93,44 @@ export function deriveStatus(
   return { ...base, state: 'received', reason: null };
 }
 
+/**
+ * True when the pipeline has EVER said a PR exists for this issue (a trusted `proposal` marker on
+ * any `github-actions[bot]` comment), not only in its latest marker: `submission-review.yml`
+ * posts `needs_human`/`review_escalated` (or `review_cap`) on the issue while the PR stays open, and
+ * withdrawing or following up then would leave a live PR behind. Once true, no reply-link action is
+ * allowed (`allowedActions`).
+ */
+export function hadProposal(comments: readonly GhComment[]): boolean {
+  return comments.some(
+    (c) =>
+      isPipelineBotAuthor(c.user.login, c.user.type) &&
+      parseOutcomeMarker(c.body ?? '')?.state === 'proposal',
+  );
+}
+
 export interface AllowedActions {
   /** Send more documents: evidence submissions the pipeline refused, at most `MAX_REPLIES`. */
   reply: boolean;
   /** File it again: a submission deferred by the daily budget (hemsida-aco0). */
   retry: boolean;
-  /** Withdraw: anything that has not become a proposal or been published. */
+  /** Withdraw: anything that has never become a proposal or been published. */
   withdraw: boolean;
 }
 
+const NONE: AllowedActions = { reply: false, retry: false, withdraw: false };
+
+/**
+ * `history.proposed`: `hadProposal` on the issue's comments. `history.complete`: false when the
+ * issue has more comments than the Worker reads (`./github.ts`'s `MAX_COMMENT_PAGES`); then an
+ * older proposal marker could be out of view, so nothing is allowed (fail closed).
+ */
 export function allowedActions(
   status: PublicStatus,
   record: { kind: string; replies: number; retries: number; withdrawn: boolean },
   limits: { maxReplies: number; maxRetries: number },
+  history: { proposed: boolean; complete: boolean },
 ): AllowedActions {
-  if (record.withdrawn) return { reply: false, retry: false, withdraw: false };
+  if (record.withdrawn || history.proposed || !history.complete) return { ...NONE };
   const s = status.state;
   return {
     reply: record.kind === 'evidence' && s === 'rejected' && record.replies < limits.maxReplies,

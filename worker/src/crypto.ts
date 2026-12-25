@@ -57,3 +57,27 @@ export function replyTokenKey(token: string): Promise<string> {
 export function ipHash(secret: string, day: string, ip: string): Promise<string> {
   return hmacSha256Hex(secret, `ip:v1:${day}:${ip}`);
 }
+
+/**
+ * What the per-IP quotas count: an IPv4 address as is, an IPv6 address by its /64 prefix, since
+ * one IPv6 client (a home connection, a VPS) commonly controls a whole /64 and could otherwise
+ * rotate through it to dodge the per-IP limits. Anything unparseable is used as is.
+ */
+export function quotaSubject(ip: string): string {
+  if (!ip.includes(':')) return ip;
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(ip);
+  if (mapped) return mapped[1]!;
+  const zoneless = ip.split('%')[0]!.toLowerCase();
+  const [head, tail] = zoneless.split('::') as [string, string | undefined];
+  if (zoneless.split('::').length > 2) return ip;
+  const h = head === '' ? [] : head.split(':');
+  const t = tail === undefined || tail === '' ? [] : tail.split(':');
+  // An embedded IPv4 tail (::ffff:1.2.3.4) is in the last 64 bits; it does not affect the prefix.
+  const groups =
+    tail === undefined ? h : [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill('0'), ...t];
+  if (groups.length < 4 || groups.slice(0, 4).some((g) => !/^[0-9a-f]{1,4}$/.test(g))) return ip;
+  return `${groups
+    .slice(0, 4)
+    .map((g) => g.replace(/^0+(?=.)/, ''))
+    .join(':')}::/64`;
+}
