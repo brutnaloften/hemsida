@@ -98,10 +98,13 @@ export function withoutShownDocuments<T extends { evidence: RiksdagEvidence[] }>
  * Builds the timeline: the promise itself, then every agreement, Riksdag document, budget and
  * statistic entry in date order (same day: pipeline order), then a dashed "missing" step for every
  * pipeline stage without a document. A `not_assessable` promise gets no missing steps: there is
- * nothing to wait for. Never invents steps from the verdict.
+ * nothing to wait for. A contradicting document does not fill its stage, except the law (`sfs`)
+ * that does the opposite of a `broken` promise with a government or support party: that law is the
+ * contrary act, so no law is waited for. Never invents steps from the verdict.
  */
 export function buildTimelineSteps(
   promise: Pick<PromiseRecord, 'source' | 'evidence'> & {
+    roles?: PromiseRecord['roles'];
     verdict?: Pick<PromiseRecord['verdict'], 'value'>;
   },
   source: Source | undefined,
@@ -138,12 +141,18 @@ export function buildTimelineSteps(
       })),
   ].sort(byDate);
 
+  // Government acts never break an opposition-only promise, so there the law does not count.
+  const brokenByLaw =
+    promise.verdict?.value === 'broken' &&
+    Object.values(promise.roles ?? {}).some((r) => r === 'government' || r === 'support');
+  const fillsStage = (d: RiksdagEvidence) =>
+    d.relevance !== 'contradicts' || (brokenByLaw && d.kind === 'sfs');
+
   const missing: TimelineStep[] =
     promise.verdict?.value === 'not_assessable'
       ? []
-      : PIPELINE_STAGES.filter((stage) =>
-          // A document that works against the promise is shown but does not fill the stage.
-          docs.filter((d) => stageOf(d.kind) === stage).every((d) => d.relevance === 'contradicts'),
+      : PIPELINE_STAGES.filter(
+          (stage) => !docs.some((d) => stageOf(d.kind) === stage && fillsStage(d)),
         ).map((stage) => ({ type: 'missing', stage, label: MISSING_LABELS[stage] }));
 
   return [
