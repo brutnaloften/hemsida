@@ -11,12 +11,19 @@
  *      (several judge runs, comma separated, earliest first: a later run's judgement of the same
  *       promise/law replaces the earlier one)
  *      [--sfs-overrides tools/sfs-overrides.json]]
- *     [--incremental [--touched-out <file>]]
+ *     [--incremental [--touched-out <file>] [--refresh-sfs-notes]]
+ *                                   (--refresh-sfs-notes, only with --ids: an sfs entry whose
+ *                                    relevance is unchanged takes the new gap text from a corrected
+ *                                    override or re-judgement; off by default because committed notes
+ *                                    are often later hand rewrites, never used in CI)
  *     [--reopen-expired]            (an `expired` promise is recomputed from its pre-sweep verdict and
  *                                    written only when a law now makes it fulfilled or
  *                                    partially_fulfilled; see preExpiryVerdict)
  * Outside SFS judgements (`judge-sfs --outside-laws`) that say a law delivers link the law's own
- * proposition first (withOutsideLawPairs), so a budget-bill law reaches the promise.
+ * proposition first (withOutsideLawPairs), so a budget-bill law reaches the promise. A law that cites
+ * several propositions links only its budget bills and the propositions a link run judged on topic;
+ * the others are listed, and --outside-props-out <file> writes them as an eval-pairs file for
+ * `pnpm link-pairs`, whose run then goes in --run.
  * Budget promises are never touched, and a fulfilled / partially_fulfilled verdict is only recomputed
  * for legislative promises (with SFS input) and inquiry promises; elsewhere it is kept.
  * A run that would lower a fulfilled / partially_fulfilled verdict keeps it and lists it, unless
@@ -47,6 +54,7 @@ import {
   isDowngrade,
   mergeRunPairs,
   mergeSfsResults,
+  outsidePropsForJudging,
   rebaseVerdict,
   selectedId,
   sfsJudgements,
@@ -54,6 +62,7 @@ import {
   REOPENS_EXPIRED,
   withOutsideLawPairs,
   type JudgedPair,
+  type OutsideUnjudgedProp,
   type SfsInput,
   type SfsOverride,
   type StoreDocument,
@@ -96,12 +105,17 @@ const { values } = parseArgs({
     incremental: { type: 'boolean', default: false },
     'touched-out': { type: 'string' },
     'reopen-expired': { type: 'boolean', default: false },
+    'outside-props-out': { type: 'string' },
+    'refresh-sfs-notes': { type: 'boolean', default: false },
   },
 });
 const root = resolve(values.root!);
 if (!values.run) throw new Error('usage: apply-links.ts --run <name> [--dry-run]');
 if (values.incremental && values['allow-downgrade']) {
   throw new Error('--incremental and --allow-downgrade are mutually exclusive');
+}
+if (values['refresh-sfs-notes'] && !(values.incremental && values.ids)) {
+  throw new Error('--refresh-sfs-notes needs --incremental and --ids');
 }
 if (values['touched-out'] && !values.incremental) {
   throw new Error('--touched-out only makes sense with --incremental');
@@ -226,6 +240,8 @@ function currentlyDecidedOf(dokId: string): boolean | undefined {
 
 // SFS: laws reached through propositions plus the judge's coverage per (promise, law).
 let sfs: SfsInput | undefined;
+// Propositions of multi-proposition outside laws that no link run has judged (hemsida-iliq).
+const outsideUnjudged: OutsideUnjudgedProp[] = [];
 if (!!values['sfs-store'] !== !!values['sfs-run']) {
   throw new Error('--sfs-store and --sfs-run go together');
 }
@@ -284,7 +300,12 @@ if (values['sfs-store']) {
     const law = sfsStore.laws[r.id.split('::')[1]!];
     return r.outside && !(law && decidedAfterTerm(law, values.term!));
   });
-  if (outside.length > 0) pairsBy = withOutsideLawPairs(pairsBy, outside, sfs.judgements);
+  if (outside.length > 0) {
+    pairsBy = withOutsideLawPairs(pairsBy, outside, sfs.judgements, {
+      docs,
+      unjudged: outsideUnjudged,
+    });
+  }
 }
 
 // Committed rejection list (src/data/<term>/rejected-candidates.json, shared with the candidate search):
@@ -397,6 +418,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         dirOverrides,
         incrementalMinConfidence,
         promiseDecidedBets,
+        { refreshSfsNotes: values['refresh-sfs-notes'] },
       )
     : applyLinks(
         promise,
@@ -498,3 +520,34 @@ if (fulfilledRows.length > 0) {
   console.log(fulfilledRows.join('\n'));
 }
 if (values['touched-out']) writeJson(resolve(values['touched-out']), touched.slice().sort());
+// Only the selected promises (--id-prefix, --ids, --exclude) are reported, and no pair that is
+// already rejected (it could never become evidence whatever the link judge says).
+const unjudgedSelected = outsideUnjudged.filter(
+  (u) =>
+    u.promise_id.startsWith(values['id-prefix']!) &&
+    selectedId(u.promise_id, only, exclude) &&
+    !rejectedBy.get(u.promise_id)?.has(u.document_id),
+);
+if (unjudgedSelected.length > 0) {
+  console.warn(
+    `\n${unjudgedSelected.length} propositions of laws that cite several propositions were not linked from the law side, because no link run judged them (judge them with --outside-props-out and pnpm link-pairs):\n${unjudgedSelected.map((u) => `${u.promise_id} ${u.document_id} (${u.sfs_id.split('::')[1]})`).join('\n')}`,
+  );
+}
+if (values['outside-props-out']) {
+  const promises = new Map(
+    [...new Set(unjudgedSelected.map((u) => u.promise_id))].map((id) => [
+      id,
+      promiseSchema.parse(loadJson(resolve(dir, `${id}.json`))),
+    ]),
+  );
+  const file = outsidePropsForJudging(values.term!, unjudgedSelected, promises, docs);
+  const missing = unjudgedSelected.filter(
+    (u) => !file.pairs.some((p) => p.id === `${u.promise_id}::${u.document_id}`),
+  );
+  if (missing.length > 0) {
+    console.warn(
+      `warning: ${missing.length} unjudged propositions are not in the store and were left out of --outside-props-out: ${missing.map((u) => `${u.promise_id}::${u.document_id}`).join(', ')}`,
+    );
+  }
+  writeJson(resolve(values['outside-props-out']), file);
+}
