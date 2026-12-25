@@ -7,7 +7,10 @@
 //   node tools/check-mobile-overflow.mjs [--width 320] [--sample 1] [--base http://localhost:4321]
 // --sample N checks every Nth page (default 1 = all; try 20 for a quick pass).
 // --max-tags N opens at most N evenly spread AI tags per page (default 12).
+// --concurrency N checks N pages at a time (default: half the CPUs, at most 8).
+// Requests to other hosts than --base (analytics) are not resolved.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 
 const arg = (name, dflt) => {
@@ -18,6 +21,10 @@ const width = Number(arg('width', 320));
 const sample = Number(arg('sample', 1));
 const maxTags = Number(arg('max-tags', 12));
 const base = arg('base', 'http://localhost:4321');
+const concurrency = Math.max(
+  1,
+  Number(arg('concurrency', Math.min(8, Math.floor(availableParallelism() / 2)))) || 1,
+);
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 
 const root = 'dist';
@@ -32,8 +39,10 @@ const paths = [];
   }
 })(root);
 
-const browser = await chromium.launch();
-const page = await (await browser.newContext({ viewport: { width, height: 800 } })).newPage();
+// Keeps a slow third-party host from holding back the load event.
+const browser = await chromium.launch({
+  args: [`--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE ${new URL(base).hostname}`],
+});
 let failed = 0;
 let checked = 0;
 let tagsChecked = 0;
@@ -41,20 +50,42 @@ const fail = (msg) => {
   failed++;
   console.log(msg);
 };
-// Page errors and crashes are failures, not something to swallow.
-let pageProblem = null;
-page.on('pageerror', (e) => (pageProblem = `page error: ${e.message}`));
-page.on('crash', () => (pageProblem = 'page crashed'));
+
+/**
+ * Wait until the page can answer an interaction: islands hydrated (a re-render can blur a tag and
+ * close its popup) and the popup script's delegated listeners attached, probed with a synthetic
+ * focusin. A popup that never opens is left to the checks to report.
+ */
+const waitForScripts = async (page) => {
+  await page
+    .waitForFunction(
+      () => {
+        if (document.querySelector('astro-island[ssr]')) return false;
+        const tag = document.querySelector('.ai-tag');
+        const popup = document.getElementById('ai-warning');
+        if (!tag || !popup) return true;
+        tag.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+        const attached = !popup.hidden;
+        popup.hidden = true;
+        return attached;
+      },
+      undefined,
+      { timeout: 10_000, polling: 50 },
+    )
+    .catch((e) => {
+      if (e.name !== 'TimeoutError') throw e;
+    });
+};
 
 /** Close the shared popup, so one left open by an earlier step cannot pass for this one. */
-const closePopup = () =>
+const closePopup = (page) =>
   page.evaluate(() => {
     const popup = document.getElementById('ai-warning');
     if (popup) popup.hidden = true;
   });
 
 /** The shared popup, opened from the n-th AI tag with `open`, as a rect plus the overflow it causes. */
-const measureTag = (n, open, block) =>
+const measureTag = (page, n, open, block) =>
   page.evaluate(
     async ([n, open, block]) => {
       const tag = document.querySelectorAll('.ai-tag')[n];
@@ -84,15 +115,14 @@ const measureTag = (n, open, block) =>
     [n, open, block],
   );
 
-for (const [i, path] of paths.entries()) {
-  if (i % sample !== 0) continue;
-  pageProblem = null;
+const checkPage = async (page, state, path) => {
+  state.problem = null;
   const res = await page.goto(base + path, { waitUntil: 'load' });
   if (!res || res.status() >= 400) {
     fail(`${path}: HTTP ${res?.status()}`);
-    continue;
+    return;
   }
-  await page.waitForTimeout(50);
+  await waitForScripts(page);
   checked++;
   const over = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -108,7 +138,7 @@ for (const [i, path] of paths.entries()) {
       ['hover', 'center'],
       ['focus', 'start'],
     ]) {
-      await closePopup();
+      await closePopup(page);
       if (how === 'hover') {
         await page
           .locator('.ai-tag')
@@ -118,7 +148,7 @@ for (const [i, path] of paths.entries()) {
           }, block);
         await page.locator('.ai-tag').nth(n).hover();
       }
-      const m = await measureTag(n, how, block);
+      const m = await measureTag(page, n, how, block);
       if (how === 'hover') await page.mouse.move(0, 0);
       tagsChecked++;
       const label = `${path} (AI tag #${n}, ${how}, scrolled to ${block})`;
@@ -139,8 +169,21 @@ for (const [i, path] of paths.entries()) {
         fail(`${label}: opening it makes the page ${m.over}px too wide`);
     }
   }
-  if (pageProblem) fail(`${path}: ${pageProblem}`);
-}
+  if (state.problem) fail(`${path}: ${state.problem}`);
+};
+
+const queue = paths.filter((_, i) => i % sample === 0);
+let next = 0;
+// One context per worker, so each has its own mouse and focus.
+const worker = async () => {
+  const page = await (await browser.newContext({ viewport: { width, height: 800 } })).newPage();
+  // Page errors and crashes are failures, not something to swallow.
+  const state = { problem: null };
+  page.on('pageerror', (e) => (state.problem = `page error: ${e.message}`));
+  page.on('crash', () => (state.problem = 'page crashed'));
+  while (next < queue.length) await checkPage(page, state, queue[next++]);
+};
+await Promise.all(Array.from({ length: concurrency }, worker));
 await browser.close();
 console.log(
   `checked ${checked} pages and ${tagsChecked} AI-tag popups at ${width}px, ${failed} problems`,
