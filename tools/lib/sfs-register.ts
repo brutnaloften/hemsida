@@ -300,6 +300,89 @@ export function applySfsPropCorrections(
 }
 
 /**
+ * Committed supplement for laws the register gives no Förarbeten at all, so that `matchingLaws`
+ * never links them (SFS 2026:253, the new 33 kap. brottsbalken). Keyed `sfs-YYYY-N`; `props` are
+ * riksdag store dok_ids. `tools/sfs-supplements.json`, read by ingest-sfs and apply-links.
+ */
+export const sfsSupplementsSchema = z.record(
+  z.string().regex(/^sfs-\d{4}-\d+$/),
+  sfsLawSchema
+    .omit({ url: true })
+    .extend({ props: z.array(z.string()).min(1), reason: z.string().min(1) }),
+);
+export type SfsSupplements = z.infer<typeof sfsSupplementsSchema>;
+
+/**
+ * Add the supplemented laws to a store and make each reachable from its propositions (and every
+ * document sharing a proposition's `rm:beteckning`, as in a budget bill). A supplement with no
+ * proposition in `docs` belongs to another term and is skipped. If the register has since linked the
+ * law, its record wins and the lists are unioned. Returns new `laws` and `byProp`.
+ */
+export function applySfsSupplements(
+  store: Pick<SfsStore, 'laws' | 'byProp'>,
+  supplements: SfsSupplements,
+  docs: ReadonlyMap<string, { rm: string; beteckning: string; doktyp: string }>,
+): Pick<SfsStore, 'laws' | 'byProp'> {
+  const laws = { ...store.laws };
+  const byProp: Record<string, string[]> = Object.fromEntries(
+    Object.entries(store.byProp).map(([k, v]) => [k, [...v]]),
+  );
+  for (const [key, { reason: _reason, ...entry }] of Object.entries(supplements)) {
+    const refs = new Set(
+      entry.props.flatMap((id) => {
+        const d = docs.get(id);
+        return d ? [`${d.rm}:${d.beteckning}`] : [];
+      }),
+    );
+    if (refs.size === 0) continue;
+    const law: SfsLaw = { ...entry, url: sfsDocUrl(entry.sfs) };
+    laws[key] = laws[key] ? mergeLaw(laws[key], law) : law;
+    for (const [id, d] of docs) {
+      if (d.doktyp !== 'prop' || !refs.has(`${d.rm}:${d.beteckning}`)) continue;
+      const list = (byProp[id] ??= []);
+      if (!list.includes(key)) list.push(key);
+      list.sort();
+    }
+  }
+  return { laws, byProp };
+}
+
+/** A register entry and the base act whose page it was read from. */
+export type BasedEntry = RegisterEntry & { base_sfs: string };
+
+/** How far apart two SFS numbers of the same year may be to count as issued together. */
+export const SFS_NEIGHBOUR_RANGE = 5;
+
+/**
+ * Candidates for `tools/sfs-supplements.json`: amending acts with no Förarbeten that are numbered
+ * close to a law of a proposition and enter into force the same day, as acts of one bill do.
+ * `laws` are the linked laws; entries already among them are not listed. A hint to read, not a link.
+ */
+export function unsourcedNeighbours(
+  entries: readonly BasedEntry[],
+  laws: Readonly<Record<string, SfsLaw>>,
+): { entry: BasedEntry; near: SfsLaw[] }[] {
+  const number = (sfs: string) => sfs.split(':').map(Number) as [number, number];
+  const seen = new Set<string>();
+  const out: { entry: BasedEntry; near: SfsLaw[] }[] = [];
+  for (const entry of entries) {
+    const { props, bets, rskr } = entry.forarbeten;
+    if (props.length || bets.length || rskr.length) continue;
+    if (!entry.title.startsWith('Lag (') || !entry.ikraft) continue;
+    if (laws[sfsKey(entry.sfs)] || seen.has(entry.sfs)) continue;
+    const [year, n] = number(entry.sfs);
+    const near = Object.values(laws).filter((l) => {
+      const [y, m] = number(l.sfs);
+      return y === year && Math.abs(m - n) <= SFS_NEIGHBOUR_RANGE && l.ikraft === entry.ikraft;
+    });
+    if (near.length === 0) continue;
+    seen.add(entry.sfs);
+    out.push({ entry, near: near.sort((a, b) => number(a.sfs)[1] - number(b.sfs)[1]) });
+  }
+  return out.sort((a, b) => a.entry.sfs.localeCompare(b.entry.sfs, 'sv', { numeric: true }));
+}
+
+/**
  * Keep the entries of a register page that cite exactly `prop` (e.g. `2024/25:160`) as a
  * proposition, as law records. `resolveProp` maps a `rm:nr` reference to a store dok_id.
  */

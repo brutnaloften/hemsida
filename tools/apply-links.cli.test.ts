@@ -122,6 +122,29 @@ function setup() {
 }
 
 describe('apply-links CLI', () => {
+  it('keeps a supplemented law the SFS store does not link, on a full rerun (hemsida-iax)', () => {
+    const t = setup();
+    t.write('tools/sfs-supplements.json', {
+      'sfs-2026-101': {
+        sfs: '2026:101',
+        title: 'Lag (2026:101) om ändring i Y',
+        base_sfs: '1962:700',
+        omfattning: null,
+        ikraft: '2026-07-01',
+        props: ['P1'],
+        bets: [],
+        rskr: [],
+        reason: 'r',
+      },
+    });
+    t.write('tools/sfs-overrides.json', {
+      'tido-x::sfs-2026-101': { label: 'full', reason: 'r' },
+    });
+    t.run([t.results('full-run', 'full')]);
+    const { evidence } = JSON.parse(readFileSync(t.file, 'utf8')) as typeof base;
+    expect(evidence.map((e) => ('dok_id' in e ? e.dok_id : ''))).toContain('sfs-2026-101');
+  });
+
   it('keeps a fulfilled verdict that the runs would lower, and lowers it with --allow-downgrade', () => {
     const t = setup();
     const none = t.results('none-run', 'none');

@@ -21,6 +21,7 @@ import { isSkrivelse, type StoreDocument } from './lib/apply-links.ts';
 import { writeJsonAtomic } from './lib/json.ts';
 import { defaultStorePath, loadStore } from './lib/riksdag-ingest.ts';
 import {
+  applySfsSupplements,
   collectSearchHits,
   matchingLaws,
   mergeLaw,
@@ -31,6 +32,9 @@ import {
   SEARCH_PAGE_SIZE,
   sfsKey,
   sfsStoreSchema,
+  sfsSupplementsSchema,
+  unsourcedNeighbours,
+  type BasedEntry,
   type RegisterPage,
   type SfsLaw,
   type SfsStore,
@@ -152,6 +156,7 @@ const previous = existsSync(outPath)
   : undefined;
 const laws: Record<string, SfsLaw> = {};
 const byProp: Record<string, string[]> = {};
+const registerEntries: BasedEntry[] = [];
 
 for (const [i, d] of props.entries()) {
   const ref = `${d.rm}:${d.beteckning}`;
@@ -197,6 +202,9 @@ for (const [i, d] of props.entries()) {
   }
   const keys: string[] = [];
   for (const page of pages) {
+    for (const e of [page.base, ...page.amendments]) {
+      registerEntries.push({ ...e, base_sfs: page.base.sfs });
+    }
     for (const law of matchingLaws(page, ref, resolveProp)) {
       const key = sfsKey(law.sfs);
       laws[key] = laws[key] ? mergeLaw(laws[key], law) : law;
@@ -209,6 +217,18 @@ for (const [i, d] of props.entries()) {
   console.log(
     `[${i + 1}/${props.length}] ${d.dok_id} Prop. ${ref}: ${hitCount} hits, ${keys.length} laws`,
   );
+}
+
+// Laws the register gives no Förarbeten are added from the committed supplement.
+const supplementsFile = resolve(root, 'tools/sfs-supplements.json');
+if (existsSync(supplementsFile)) {
+  const supplemented = applySfsSupplements(
+    { laws, byProp },
+    sfsSupplementsSchema.parse(JSON.parse(readFileSync(supplementsFile, 'utf8'))),
+    new Map(docs.map((d) => [d.dok_id, d])),
+  );
+  Object.assign(laws, supplemented.laws);
+  Object.assign(byProp, supplemented.byProp);
 }
 
 // A law that cites several store propositions is reachable from each of them.
@@ -245,6 +265,20 @@ if (without.length && without.length <= 60) {
   console.log(
     'Without any SFS: ' + without.map((d) => `${d.dok_id} (${d.rm}:${d.beteckning})`).join(', '),
   );
+}
+
+const neighbours = unsourcedNeighbours(registerEntries, store.laws);
+if (neighbours.length) {
+  console.log(
+    `\n${neighbours.length} amending acts without Förarbeten next to a linked law ` +
+      '(read them; add real ones to tools/sfs-supplements.json):',
+  );
+  for (const { entry, near } of neighbours) {
+    console.log(
+      `  SFS ${entry.sfs} ${entry.title} (base ${entry.base_sfs}, in force ${entry.ikraft}); near ` +
+        near.map((l) => `SFS ${l.sfs} [${l.props.join(' ')}]`).join(', '),
+    );
+  }
 }
 
 if (dryRun) {

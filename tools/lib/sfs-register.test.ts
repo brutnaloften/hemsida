@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   applySfsPropCorrections,
+  applySfsSupplements,
   classifySearchPage,
   matchingLaws,
   mergeLaw,
@@ -13,6 +14,9 @@ import {
   sfsDocUrl,
   sfsKey,
   sfsPropCorrectionsSchema,
+  sfsSupplementsSchema,
+  unsourcedNeighbours,
+  type BasedEntry,
 } from './sfs-register.ts';
 import {
   ADV_SEARCH_HTML,
@@ -241,5 +245,94 @@ describe('applySfsPropCorrections', () => {
     expect(() =>
       sfsPropCorrectionsSchema.parse({ '2021:747': { prop: 'X', reason: 'r' } }),
     ).toThrow();
+  });
+});
+
+const supplement = {
+  'sfs-2026-253': {
+    sfs: '2026:253',
+    title: 'Lag (2026:253) om ändring i brottsbalken',
+    base_sfs: '1962:700',
+    omfattning: null,
+    ikraft: '2026-04-15',
+    props: ['P95'],
+    bets: ['2025/26:JuU27'],
+    rskr: ['2025/26:191'],
+    reason: 'No Förarbeten in the register.',
+  },
+};
+const linked: SfsLaw = {
+  sfs: '2026:252',
+  title: 'Lag (2026:252) om verkställighet',
+  base_sfs: '2026:252',
+  omfattning: null,
+  ikraft: '2026-04-15',
+  props: ['P95'],
+  bets: [],
+  rskr: [],
+  url: sfsDocUrl('2026:252'),
+};
+
+describe('applySfsSupplements', () => {
+  const store = { laws: { 'sfs-2026-252': linked }, byProp: { P95: ['sfs-2026-252'] } };
+  const doc = (beteckning: string) => ({ doktyp: 'prop', rm: '2025/26', beteckning });
+  const docs = new Map([
+    ['P95', doc('95')],
+    ['P95b', doc('95')],
+    ['P96', doc('96')],
+  ]);
+
+  it('adds the law and reaches it from every document of its proposition', () => {
+    const out = applySfsSupplements(store, sfsSupplementsSchema.parse(supplement), docs);
+    expect(out.laws['sfs-2026-253']).toMatchObject({ url: sfsDocUrl('2026:253'), props: ['P95'] });
+    expect(out.laws['sfs-2026-253']).not.toHaveProperty('reason');
+    expect(out.byProp.P95).toEqual(['sfs-2026-252', 'sfs-2026-253']);
+    expect(out.byProp.P95b).toEqual(['sfs-2026-253']);
+    expect(out.byProp.P96).toBeUndefined();
+    expect(store.byProp.P95).toEqual(['sfs-2026-252']);
+  });
+
+  it('skips a supplement of another term and unions one the register has since linked', () => {
+    expect(applySfsSupplements(store, supplement, new Map())).toEqual(store);
+    const registered = { ...linked, sfs: '2026:253', base_sfs: '1962:700', props: ['P96'] };
+    const out = applySfsSupplements(
+      { laws: { 'sfs-2026-253': registered }, byProp: {} },
+      supplement,
+      docs,
+    );
+    expect(out.laws['sfs-2026-253']!.props).toEqual(['P96', 'P95']);
+  });
+});
+
+describe('unsourcedNeighbours', () => {
+  const entry = (sfs: string, over: Partial<BasedEntry> = {}): BasedEntry => ({
+    sfs,
+    title: `Lag (${sfs}) om ändring i brottsbalken`,
+    base_sfs: '1962:700',
+    omfattning: null,
+    ikraft: '2026-04-15',
+    forarbeten: { props: [], bets: [], rskr: [], other: [] },
+    ...over,
+  });
+
+  it('lists an amending act without Förarbeten numbered next to a linked law', () => {
+    const out = unsourcedNeighbours([entry('2026:253'), entry('2026:253')], {
+      'sfs-2026-252': linked,
+    });
+    expect(out.map((o) => [o.entry.sfs, o.near.map((l) => l.sfs)])).toEqual([
+      ['2026:253', ['2026:252']],
+    ]);
+  });
+
+  it('leaves out sourced, distant, differently dated, linked and non-law entries', () => {
+    const others = [
+      entry('2026:251', { forarbeten: { props: ['2025/26:1'], bets: [], rskr: [], other: [] } }),
+      entry('2026:300'),
+      entry('2025:253'),
+      entry('2026:254', { ikraft: '2026-07-01' }),
+      entry('2026:255', { title: 'Förordning (2026:255) om ändring' }),
+      entry('2026:252'),
+    ];
+    expect(unsourcedNeighbours(others, { 'sfs-2026-252': linked })).toEqual([]);
   });
 });
