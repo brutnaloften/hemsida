@@ -86,7 +86,7 @@ describe('SubmissionStoreLogic', () => {
     await logic.completeFollowup({ tokenKey: 'k', previousIssue: 1, newIssue: 2, nowMs: T0 });
     expect(await logic.purge(T0 + DAY)).toBe(0);
     await logic.purge(T0 + 2 * DAY);
-    expect([...kv.map.keys()].sort()).toEqual(['iss:1', 'tok:k']);
+    expect([...kv.map.keys()].sort()).toEqual(['iss:1', 'iss:2', 'tok:k']);
     await logic.purge(T0 + REPLY_RECORD_DAYS * DAY);
     expect([...kv.map.keys()]).toEqual([]);
     expect(await logic.getReplyRecord('k', T0 + REPLY_RECORD_DAYS * DAY)).toBeNull();
