@@ -28,5 +28,5 @@ export const isRiksdag: (e: Evidence) => e is RiksdagEvidence = isRiksdagEvidenc
 
 /** Site-relative path (resolved against <base href>) of a promise's detail page. */
 export function promisePath(id: string): string {
-  return `lofte/${id}`;
+  return `lofte/${id}/`;
 }

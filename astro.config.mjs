@@ -13,6 +13,9 @@ export default defineConfig({
   output: 'static',
   site: 'https://brutnaloften.se',
   base: '/',
+  // GitHub Pages redirects a directory URL without the slash, so links must have it. This makes the
+  // dev server reject them too.
+  trailingSlash: 'always',
   // The share cards (src/pages/og) spend most of their time encoding PNGs off the main thread, so
   // rendering several pages at once cuts their build time several times over.
   build: { concurrency: 4 },

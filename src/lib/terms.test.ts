@@ -102,14 +102,14 @@ describe('labels and paths', () => {
   });
   it('builds term-scoped paths', () => {
     expect(termPagePath('start', '2022-2026')).toBe('2022-2026/');
-    expect(termPagePath('partier', '2022-2026')).toBe('2022-2026/partier');
-    expect(termPagePath('senaste', '2022-2026')).toBe('2022-2026/senaste');
-    expect(termPagePath('facit', '2022-2026')).toBe('2022-2026/facit');
-    expect(termPagePath('partyFacit', '2022-2026', 'MP')).toBe('2022-2026/facit/mp');
-    expect(termPagePath('party', '2022-2026', 'M')).toBe('2022-2026/partier/m');
-    expect(termPagePath('lofter', '2022-2026')).toBe('2022-2026/lofter');
+    expect(termPagePath('partier', '2022-2026')).toBe('2022-2026/partier/');
+    expect(termPagePath('senaste', '2022-2026')).toBe('2022-2026/senaste/');
+    expect(termPagePath('facit', '2022-2026')).toBe('2022-2026/facit/');
+    expect(termPagePath('partyFacit', '2022-2026', 'MP')).toBe('2022-2026/facit/mp/');
+    expect(termPagePath('party', '2022-2026', 'M')).toBe('2022-2026/partier/m/');
+    expect(termPagePath('lofter', '2022-2026')).toBe('2022-2026/lofter/');
     expect(termPagePath('agreement', '2022-2026', 'tidoavtalet')).toBe(
-      '2022-2026/overenskommelse/tidoavtalet',
+      '2022-2026/overenskommelse/tidoavtalet/',
     );
   });
   it('sorts terms and reads roles', () => {
@@ -131,16 +131,16 @@ describe('navTermHrefs', () => {
   it('links to the page term', () => {
     expect(navTermHrefs('/', '2022-2026', '2026-2030')).toEqual({
       start: '/2022-2026/',
-      partier: '/2022-2026/partier',
-      lofter: '/2022-2026/lofter',
+      partier: '/2022-2026/partier/',
+      lofter: '/2022-2026/lofter/',
     });
   });
 
   it('falls back to the default term without a page term', () => {
     expect(navTermHrefs('/x/', undefined, '2026-2030')).toEqual({
       start: '/x/',
-      partier: '/x/2026-2030/partier',
-      lofter: '/x/2026-2030/lofter',
+      partier: '/x/2026-2030/partier/',
+      lofter: '/x/2026-2030/lofter/',
     });
   });
 });

@@ -81,25 +81,25 @@ export function dataStatusLabel(info: TermInfo, terms: readonly TermInfo[]): str
   return info.complete ? 'Avslutad, alla löften genomgångna' : 'Pågående mandatperiod';
 }
 
-/** Site-relative path of a term-dependent page. */
+/** Site-relative path of a term-dependent page, with the trailing slash of its canonical URL. */
 export function termPagePath(kind: PageKind, term: string, param?: string): string {
   switch (kind) {
     case 'start':
       return `${term}/`;
     case 'partier':
-      return `${term}/partier`;
+      return `${term}/partier/`;
     case 'party':
-      return `${term}/partier/${(param ?? '').toLowerCase()}`;
+      return `${term}/partier/${(param ?? '').toLowerCase()}/`;
     case 'lofter':
-      return `${term}/lofter`;
+      return `${term}/lofter/`;
     case 'agreement':
-      return `${term}/overenskommelse/${param ?? ''}`;
+      return `${term}/overenskommelse/${param ?? ''}/`;
     case 'senaste':
-      return `${term}/senaste`;
+      return `${term}/senaste/`;
     case 'facit':
-      return `${term}/facit`;
+      return `${term}/facit/`;
     case 'partyFacit':
-      return `${term}/facit/${(param ?? '').toLowerCase()}`;
+      return `${term}/facit/${(param ?? '').toLowerCase()}/`;
   }
 }
 

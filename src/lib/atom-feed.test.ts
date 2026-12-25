@@ -40,6 +40,15 @@ describe('atom feed', () => {
     expect(xml).toContain('<updated>2026-12-01T00:00:00Z</updated>');
   });
 
+  it('keeps entry ids free of the trailing slash the link has', () => {
+    const xml = buildAtomFeed({
+      ...opts([change('a', '2026-12-01')]),
+      promiseUrl: (id) => `https://x.se/lofte/${id}/`,
+    });
+    expect(xml).toContain('<id>https://x.se/lofte/a#2026-12-01</id>');
+    expect(xml).toContain('href="https://x.se/lofte/a/"/>');
+  });
+
   it('gives a later change to the same promise a new id', () => {
     const a = buildAtomFeed(opts([change('a', '2026-12-01')]));
     const b = buildAtomFeed(opts([change('a', '2026-12-02')]));
