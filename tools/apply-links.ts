@@ -413,7 +413,11 @@ const selected = readdirSync(dir)
   .filter((f) => f.endsWith('.json'))
   .map((f) => f.replace(/\.json$/, ''))
   .filter((id) => id.startsWith(values['id-prefix']!) && selectedId(id, only, exclude))
-  .map((id) => promiseSchema.parse(loadJson(resolve(dir, `${id}.json`))));
+  // A file this run never processes may be invalid; it is left out of the report, not an error.
+  .flatMap((id) => {
+    const p = promiseSchema.safeParse(loadJson(resolve(dir, `${id}.json`)));
+    return p.success ? [p.data] : [];
+  });
 const evidenceAfter = new Map<string, PromiseRecord['evidence']>();
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   const id = file.replace(/\.json$/, '');
