@@ -1,6 +1,6 @@
 /**
  * Hand-checked corrections that `apply-links.ts` applies before any verdict rule runs, so a rerun
- * reproduces them. Both files are static data in git (tested in `link-overrides.test.ts`).
+ * reproduces them. The files are static data in git (tested in `link-overrides.test.ts`).
  *
  * - `tools/document-date-overrides.json`: the real date of a store document whose register date is
  *   wrong. data.riksdagen.se dates many SOUs to 1 January of the year after they were published
@@ -11,6 +11,11 @@
  *   from the document text. It replaces the judge's pair for that document, or adds one when the
  *   judge never saw the pair (for example a betänkande that came in only as the decision on a linked
  *   proposition, but rejected the part of it the promise is about).
+ * - `tools/relevance-overrides.json`, keyed `<promise_id>::<dok_id>`: a hand-set `relevance` and
+ *   `note` for one Riksdag evidence entry (not `sfs`, which `tools/sfs-overrides.json` covers). It
+ *   applies only to a document the run has a pair for (also a `--incremental` baseline pair and an
+ *   inherited deciding betänkande); it never adds one, since a document no run judged keeps its
+ *   committed entry anyway.
  */
 import { z } from 'zod/v4';
 import type { JudgedPair, StoreDocument } from './apply-links.ts';
@@ -61,6 +66,34 @@ export const linkLabelOverrideSchema = z.object({
 });
 export const linkLabelOverridesSchema = z.array(linkLabelOverrideSchema);
 export type LinkLabelOverride = z.infer<typeof linkLabelOverrideSchema>;
+
+export const relevanceOverridesSchema = z.record(
+  z.string().regex(/^[^:]+::[^:]+$/),
+  z.strictObject({
+    relevance: z.enum(['full', 'partial', 'contradicts']),
+    /** The Swedish note shown on the evidence entry, or null for none. */
+    note: z.string().min(1).nullable(),
+    /** Why (English). */
+    reason: z.string().min(1),
+  }),
+);
+export type RelevanceOverrides = z.infer<typeof relevanceOverridesSchema>;
+
+/**
+ * The pair as the hand-set relevance says: proposed, never `background`, carrying the note. The
+ * judge's confidence is kept, so an override cannot by itself fulfil an inquiry promise.
+ */
+export function withRelevanceOverride(pair: JudgedPair, overrides: RelevanceOverrides): JudgedPair {
+  const o = overrides[`${pair.promise_id}::${pair.document_id}`];
+  if (!o) return pair;
+  return {
+    ...pair,
+    label: o.relevance === 'full' ? 'match' : o.relevance,
+    stage: pair.stage === 'background' ? 'preparatory' : pair.stage,
+    proposed: true,
+    handSet: { note: o.note },
+  };
+}
 
 /**
  * Replace (or add) the pair for each overridden (promise, document), at high confidence and

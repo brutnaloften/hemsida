@@ -122,6 +122,18 @@ function setup() {
 }
 
 describe('apply-links CLI', () => {
+  it('applies tools/relevance-overrides.json to a rerun (hemsida-1ftr)', () => {
+    const t = setup();
+    t.write('tools/relevance-overrides.json', {
+      'tido-x::P1': { relevance: 'partial', note: 'Bara en del.', reason: 'r' },
+    });
+    t.run([t.results('full-run', 'full')]);
+    const { evidence } = JSON.parse(readFileSync(t.file, 'utf8')) as typeof base;
+    expect(evidence).toContainEqual(
+      expect.objectContaining({ dok_id: 'P1', relevance: 'partial', note: 'Bara en del.' }),
+    );
+  });
+
   it('keeps a supplemented law the SFS store does not link, on a full rerun (hemsida-iax)', () => {
     const t = setup();
     t.write('tools/sfs-supplements.json', {
