@@ -22,18 +22,24 @@
     "arbetskraftsdeltagande"
   ],
   "verdict": {
-    "value": "expired",
-    "reasoning": "Löftet gäller reformer av föräldraförsäkringen och flerbarnstillägget så att fler utrikes födda kvinnor kommer i arbete. Överenskommelsen utreder nya kvalificeringsregler för föräldrapenning och flerbarnstillägg för nyanlända, med ett annat syfte och en annan inriktning än löftet.",
-    "date": "2026-11-25",
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i februari 2026 fram ett förslag om kvalificering till socialförsäkringen, och riksdagen beslutade om det i maj 2026. Lagen träder i kraft den 1 januari 2027. Den som bosätter sig i Sverige får då föräldrapenning på grundnivå och lägstanivå och barnbidrag med flerbarnstillägg först efter fem års bosättning eller med en viss arbetsinkomst. Själva förmånerna reformeras inte, så lagen täcker bara en del av löftet.",
+    "date": "2026-12-25",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Överenskommelsen utreder nya kvalificeringsregler för föräldrapenning och flerbarnstillägg för nyanlända, men med ett annat syfte och en annan inriktning än löftet om fler utrikes födda kvinnor i arbete. Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
         "date": "2022-08-08"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller reformer av föräldraförsäkringen och flerbarnstillägget så att fler utrikes födda kvinnor kommer i arbete. Överenskommelsen utreder nya kvalificeringsregler för föräldrapenning och flerbarnstillägg för nyanlända, med ett annat syfte och en annan inriktning än löftet.",
+        "date": "2026-11-25"
       }
-    ],
-    "assessedBy": "ai"
+    ]
   },
   "evidence": [
     {
@@ -43,6 +49,36 @@
       "promises": [],
       "outcome": "not_addressed",
       "note": "Avtalet utreder nya kvalificeringsregler för bland annat föräldrapenning och flerbarnstillägg för nyanlända, men med ett annat syfte och en annan inriktning än L:s löfte om fler utrikes födda kvinnor i arbete."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03136",
+      "designation": "Prop. 2025/26:136",
+      "title": "Kvalificering till socialförsäkringen",
+      "date": "2026-02-23",
+      "url": "https://data.riksdagen.se/dokument/HD03136.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU21",
+      "designation": "Bet. 2025/26:SfU21",
+      "title": "Kvalificering till socialförsäkringen",
+      "date": "2026-05-06",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU21.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-853",
+      "designation": "SFS 2026:853",
+      "title": "Lag (2026:853) om ändring i socialförsäkringsbalken",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026853.html",
+      "relevance": "partial",
+      "note": "Lagen ändrar inte hur föräldraförsäkringen och flerbarnstillägget är utformade. Den gör föräldrapenning på grundnivå och lägstanivå och barnbidrag med flerbarnstillägg beroende av fem års bosättning eller en viss arbetsinkomst för den som bosätter sig i Sverige."
     }
   ]
 }

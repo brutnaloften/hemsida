@@ -17,10 +17,10 @@
   "committee": "SoU",
   "keywords": ["språkkrav", "hemtjänst", "äldreomsorg"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav den 30 mars 2023 en utredare i uppdrag att föreslå språkkrav för personal i äldreomsorgen, bland annat undersköterskor, vårdbiträden och personal i hemtjänsten. Uppdraget omfattar författningsförslag. Dokumentet visar ett utredningsuppdrag, inget beslut om lag.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen gav i mars 2023 en utredare i uppdrag att se över språkkrav för personal i äldreomsorgen. I januari 2026 lade regeringen fram ett förslag om ett språkkrav inom äldreomsorgen, och riksdagen beslutade om det i mars 2026. En ändring i socialtjänstlagen trädde i kraft 1 juli 2026 och täcker en del av löftet.",
+    "date": "2026-12-25",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav den 30 mars 2023 en utredare i uppdrag att föreslå språkkrav för personal i äldreomsorgen, bland annat undersköterskor, vårdbiträden och personal i hemtjänsten. Uppdraget omfattar författningsförslag. Dokumentet visar ett utredningsuppdrag, inget beslut om lag.",
         "date": "2026-11-15"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav den 30 mars 2023 en utredare i uppdrag att föreslå språkkrav för personal i äldreomsorgen, bland annat undersköterskor, vårdbiträden och personal i hemtjänsten. Uppdraget omfattar författningsförslag. Dokumentet visar ett utredningsuppdrag, inget beslut om lag.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -53,6 +59,36 @@
       "url": "https://data.riksdagen.se/dokument/HBB144.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0393",
+      "designation": "Prop. 2025/26:93",
+      "title": "Ett språkkrav inom äldreomsorgen",
+      "date": "2026-01-20",
+      "url": "https://data.riksdagen.se/dokument/HD0393.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU26",
+      "designation": "Bet. 2025/26:SoU26",
+      "title": "Ett språkkrav inom äldreomsorgen",
+      "date": "2026-03-19",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU26.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-342",
+      "designation": "SFS 2026:342",
+      "title": "Lag (2026:342) om ändring i socialtjänstlagen (2025:400)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026342.html",
+      "relevance": "partial",
+      "note": "Lagen ställer inget direkt, absolut språkkrav med fastställd nivå; kravet är en skyldighet att arbeta för att personalen har relevanta kunskaper, och kunskapsnivån preciseras först genom framtida föreskrifter."
     }
   ]
 }
