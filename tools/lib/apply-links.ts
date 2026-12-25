@@ -45,6 +45,7 @@
  *    `contradicts` ("Motverkar") on any eligible promise; it never counts toward the verdict, never
  *    pulls in a deciding betänkande, and a promise whose only evidence works against it stays
  *    `unassessed`;
+ *  - a committed deciding betänkande goes when its proposition is dropped (`orphanedDecidingBets`);
  *  - the betänkande that decided a linked proposition (from `decidedBy`, derived from the
  *    betänkande's own references, see decided-by.ts) is added as evidence with stage definitive --
  *    but ONLY once `decidedBets` confirms it actually is one (from `isBetDecided`, decided-by.ts: a
@@ -735,6 +736,45 @@ const INDIVIDUAL_VERDICTS: ReadonlySet<string> = new Set(['unfulfilled', 'abando
  * list for this promise (`rejected-candidates.json`): they never become evidence, existing entries
  * for them are dropped, and a promise left with no supporting planning evidence stays unassessed.
  */
+/**
+ * Committed deciding betänkanden that lose their reason to be evidence because this run drops the
+ * proposition they came with (hemsida-jd6). An inherited bet is never judged itself, so the
+ * "unjudged evidence is kept" rule would otherwise keep it for good. A bet is returned only when
+ * all of these hold: it is supporting evidence; this run accepts no pair of its own for it; it
+ * decides a committed proposition that `gone` says is being dropped and that it could have been
+ * inherited from (not a budget bill, at most `MAX_DECIDING_BETS` deciding betänkanden); none of the
+ * propositions it decides `stays`; and no hand-set relevance override names it. A bet whose
+ * proposition is not committed at all was judged on its own and is never returned.
+ */
+function orphanedDecidingBets(
+  promise: PromiseRecord,
+  decidedBy: ReadonlyMap<string, readonly string[]>,
+  run: {
+    accepted: (dokId: string) => boolean;
+    gone: (propId: string) => boolean;
+    stays: (propId: string) => boolean;
+  },
+  relevanceOverrides: RelevanceOverrides,
+): Set<string> {
+  const committed = promise.evidence.filter(isRiksdagEvidence);
+  const committedProps = new Map(
+    committed.filter((e) => e.kind === 'prop').map((e) => [e.dok_id, e]),
+  );
+  const out = new Set<string>();
+  for (const bet of committed) {
+    if (bet.kind !== 'bet' || bet.relevance === 'contradicts' || run.accepted(bet.dok_id)) continue;
+    if (relevanceOverrides[`${promise.id}::${bet.dok_id}`]) continue;
+    const props = [...decidedBy].filter(([, bets]) => bets.includes(bet.dok_id));
+    if (props.some(([prop]) => run.stays(prop))) continue;
+    const lost = props.some(([prop, bets]) => {
+      const e = committedProps.get(prop);
+      return !!e && !isBudgetPropEvidence(e) && bets.length <= MAX_DECIDING_BETS && run.gone(prop);
+    });
+    if (lost) out.add(bet.dok_id);
+  }
+  return out;
+}
+
 export function applyLinks(
   promise: PromiseRecord,
   rawPairs: readonly JudgedPair[],
@@ -894,9 +934,25 @@ export function applyLinks(
   // Evidence no judgement in this run mentions came from elsewhere (an earlier run, a hand edit):
   // only what the judge now rejects is dropped.
   // A `contradicts` entry written by an earlier run for a betänkande that only rejects motions goes too.
+  // A rerun drops a proposition it judged and no longer accepts; an unassessed promise keeps it.
+  const propGone = (id: string) =>
+    rejected.has(id) || (rerunAi && judged.has(id) && !byDoc.has(id));
+  const orphaned = orphanedDecidingBets(
+    promise,
+    decidedBy,
+    {
+      accepted: (id) => byDoc.has(id) || against.has(id),
+      gone: propGone,
+      stays: (id) =>
+        byDoc.has(id) || (!propGone(id) && existingRiksdag.some((e) => e.dok_id === id)),
+    },
+    relevanceOverrides,
+  );
   const existingKept = existingRiksdag.filter(
     (e) =>
-      !rejected.has(e.dok_id) && !(e.relevance === 'contradicts' && rejectedMotions.has(e.dok_id)),
+      !rejected.has(e.dok_id) &&
+      !orphaned.has(e.dok_id) &&
+      !(e.relevance === 'contradicts' && rejectedMotions.has(e.dok_id)),
   );
   const unjudged = existingKept.filter((e) => !judged.has(e.dok_id));
   const riksdag: RiksdagEvidence[] = rerunAi
@@ -1460,6 +1516,25 @@ export function applyLinksIncremental(
   /** Take a new non-empty gap note on an `sfs` entry whose relevance is unchanged (default off). */
   opts: { refreshSfsNotes?: boolean; relevanceOverrides?: RelevanceOverrides } = {},
 ): Applied | null {
+  // A committed proposition is only dropped here by the rejection list, and its deciding
+  // betänkande goes with it. This looks at this run's own pairs: the baseline pairs synthesized
+  // below would make every committed betänkande look judged.
+  const accepted = new Set(
+    rawPairs.filter((p) => p.proposed && p.label !== 'no_match').map((p) => p.document_id),
+  );
+  const orphaned = orphanedDecidingBets(
+    promise,
+    decidedBy,
+    {
+      accepted: (id) => accepted.has(id),
+      gone: (id) => rejected.has(id),
+      stays: (id) =>
+        !rejected.has(id) &&
+        (accepted.has(id) || promise.evidence.some((e) => isRiksdagEvidence(e) && e.dok_id === id)),
+    },
+    opts.relevanceOverrides ?? {},
+  );
+  const excluded = new Set([...rejected, ...orphaned]);
   const baselinePairs = synthesizeBaselinePairs(promise, docs, minConfidence);
   const pairs = [...baselinePairs, ...rawPairs];
   const combinedSfs: SfsInput | undefined = sfs
@@ -1475,7 +1550,7 @@ export function applyLinksIncremental(
     today,
     decidedBy,
     combinedSfs,
-    rejected,
+    excluded,
     dirOverrides,
     decidedBets,
     opts.relevanceOverrides,
@@ -1485,7 +1560,7 @@ export function applyLinksIncremental(
     promise,
     result.evidence,
     docs,
-    rejected,
+    excluded,
     sfs?.laws,
     opts.refreshSfsNotes ?? false,
   );

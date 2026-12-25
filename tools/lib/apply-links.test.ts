@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isRiksdagEvidence, promiseSchema } from './schema.ts';
+import { isRiksdagEvidence, promiseSchema, type PromiseRecord } from './schema.ts';
 import {
   applyLinks,
   applyLinksIncremental,
@@ -2926,5 +2926,58 @@ describe('relevance overrides (hemsida-1ftr)', () => {
       { relevanceOverrides: over('S1', 'partial') },
     );
     expect(after).toBeNull();
+  });
+});
+
+describe('a deciding betänkande whose proposition is dropped (hemsida-jd6)', () => {
+  const decidedBy = new Map([['P1', ['B1']]]);
+  const first = () => {
+    const applied = applyLinks(base, [pair('P1')], docs, '2026-09-20', decidedBy)!;
+    return promiseSchema.parse({ ...base, ...applied });
+  };
+  const ids = (a: { evidence: PromiseRecord['evidence'] } | null) =>
+    a!.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id);
+  const noMatch = pair('P1', { label: 'no_match' });
+
+  it('goes with the proposition when the judge now rejects it', () => {
+    const promise = first();
+    expect(ids(promise)).toEqual(['P1', 'B1']);
+    const out = applyLinks(promise, [noMatch], docs, '2026-09-21', decidedBy)!;
+    expect(ids(out)).toEqual([]);
+    expect(out.verdict.value).toBe('unassessed');
+  });
+
+  it('stays when it has an accepted judgement of its own', () => {
+    const out = applyLinks(first(), [noMatch, pair('B1')], docs, '2026-09-21', decidedBy);
+    expect(ids(out)).toEqual(['B1']);
+  });
+
+  it('stays when another proposition it decides is still evidence', () => {
+    const both = new Map([
+      ['P1', ['B1']],
+      ['S1', ['B1']],
+    ]);
+    const out = applyLinks(first(), [noMatch, pair('S1')], docs, '2026-09-21', both);
+    expect(ids(out)).toContain('B1');
+  });
+
+  it('stays when its proposition was never evidence, or has too many deciding bets', () => {
+    const promise = first();
+    const betOnly = { ...promise, evidence: promise.evidence.slice(-1) };
+    const rejected = new Set(['P1']);
+    expect(
+      ids(applyLinks(betOnly, [noMatch], docs, '2026-09-21', decidedBy, undefined, rejected)),
+    ).toEqual(['B1']);
+    const many = new Map([['P1', ['B1', 'x', 'y', 'z', 'w']]]);
+    expect(ids(applyLinks(promise, [noMatch], docs, '2026-09-21', many))).toEqual(['B1']);
+  });
+
+  it('goes in an incremental run only when the proposition is on the rejection list', () => {
+    const promise = first();
+    const run = (pairs: JudgedPair[], rejected = new Set<string>()) =>
+      applyLinksIncremental(promise, pairs, docs, '2026-09-21', decidedBy, undefined, rejected);
+    expect(run([noMatch, pair('S1')])!.evidence).toEqual(expect.arrayContaining(promise.evidence));
+    expect(ids(run([pair('S1')], new Set(['P1'])))).toEqual(['S1']);
+    expect(ids(run([pair('S1'), pair('B1')], new Set(['P1'])))).toContain('B1');
   });
 });
