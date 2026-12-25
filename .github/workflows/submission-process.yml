@@ -272,6 +272,15 @@ jobs:
         working-directory: tools
         run: pnpm install --frozen-lockfile
 
+      # A new promise's source is a PDF. The runner's system python has no pypdf (PEP 668 also blocks a
+      # system-wide pip install), so it goes into a venv that is put first on PATH: the extractor
+      # runs `python3 -I`, which ignores `pip --user` installs but sees a venv's packages.
+      - name: Install pypdf
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pdfvenv"
+          "$RUNNER_TEMP/pdfvenv/bin/pip" install --require-hashes -r tools/requirements-pdf.txt
+          echo "$RUNNER_TEMP/pdfvenv/bin" >> "$GITHUB_PATH"
+
       - name: Configure git identity
         run: |
           git config user.name "github-actions[bot]"

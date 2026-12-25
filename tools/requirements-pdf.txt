@@ -1,0 +1,4 @@
+# pypdf for tools/extract-pdf-pages.py on CI runners, which do not ship it. Installed into a venv
+# by the submission workflows with `pip install --require-hashes`. To bump: change the version and
+# take the wheel's sha256 from https://pypi.org/pypi/pypdf/<version>/json.
+pypdf==7.4.2 --hash=sha256:50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7
