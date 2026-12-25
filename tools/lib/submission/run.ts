@@ -62,7 +62,13 @@ import {
   rejectedCandidatesFileSchema,
   type RejectedCandidate,
 } from '../../../src/schema/rejected.ts';
-import { writeJsonAtomic } from '../json.ts';
+import { loadJson, writeJsonAtomic } from '../json.ts';
+import {
+  documentDateOverridesSchema,
+  withDocumentDates,
+  type DocumentDateOverride,
+} from '../link-overrides.ts';
+import type { StoreDocument } from '../apply-links.ts';
 import { parseSubmissionIssue } from './issue.ts';
 import {
   currentTermId,
@@ -176,6 +182,19 @@ function loadRejectedCandidates(root: string, term: string): RejectedCandidate[]
   const path = resolve(root, 'src/data', term, 'rejected-candidates.json');
   if (!existsSync(path)) return [];
   return rejectedCandidatesFileSchema.parse(JSON.parse(readFileSync(path, 'utf8')));
+}
+
+function loadDateOverrides(root: string): DocumentDateOverride[] {
+  const path = resolve(root, 'tools/document-date-overrides.json');
+  return existsSync(path) ? documentDateOverridesSchema.parse(loadJson(path)) : [];
+}
+
+function withItemDates<I extends { doc: StoreDocument }>(
+  items: readonly I[],
+  overrides: readonly DocumentDateOverride[],
+): I[] {
+  const docs = withDocumentDates(new Map(items.map((i) => [i.doc.dok_id, i.doc])), overrides);
+  return items.map((i) => ({ ...i, doc: docs.get(i.doc.dok_id)! }));
 }
 
 function repoRelative(root: string, absolutePath: string): string {
@@ -393,8 +412,13 @@ async function runEvidenceFlow(
   const quotes: string[] = [];
   const noteEnParts: string[] = [];
 
-  const riksdagItems = resolved.items.filter(
-    (i): i is Extract<ResolvedItem, { kind: 'riksdag' }> => i.kind === 'riksdag',
+  // The register date is wrong for some documents (tools/document-date-overrides.json); correct it
+  // before it reaches the evidence, as apply-links does.
+  const riksdagItems = withItemDates(
+    resolved.items.filter(
+      (i): i is Extract<ResolvedItem, { kind: 'riksdag' }> => i.kind === 'riksdag',
+    ),
+    loadDateOverrides(deps.root),
   );
 
   // Drafting (hemsida-gsk1): independent per document — each is judged against the promise as it

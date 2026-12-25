@@ -449,6 +449,43 @@ describe('processSubmission', () => {
     expect(outcome.spend.spent_usd).toBeGreaterThan(0);
   });
 
+  it('uses the date from document-date-overrides.json, not the register date', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
+    tmpDirs.push(dir);
+    writeTerm(dir);
+    writeBasePromise(dir, 'val2026-c-test', { type: 'legislative' });
+    writeFileSync(
+      resolve(dir, 'tools/document-date-overrides.json'),
+      JSON.stringify([{ dok_id: 'PR01', date: '2026-10-09', source: 'test' }]),
+    );
+    const deps = fakeFixtureDeps(
+      dir,
+      {
+        riksdagDocuments: {
+          PR01: {
+            doktyp: 'prop',
+            rm: '2026/27',
+            beteckning: '45',
+            titel: 'Proposition 1 om testlöftet',
+            datum: '2026-10-01',
+            dokument_url_html: 'https://data.riksdagen.se/dokument/PR01',
+            text: 'Regeringen föreslår åtgärder för att genomföra den första delen av testlöftet.',
+          },
+        },
+      },
+      { budget: createBudget(10) },
+    );
+    const outcome = await processSubmission(
+      { issueNumber: 14, issueBody: EVIDENCE_BODY('val2026-c-test', 'PR01') },
+      deps,
+    );
+    expect(outcome.action).toBe('open_pr');
+    const written = JSON.parse(
+      readFileSync(resolve(dir, 'src/data/2026-2030/promises/val2026-c-test.json'), 'utf8'),
+    );
+    expect(written.evidence.map((e: { date: string }) => e.date)).toEqual(['2026-10-09']);
+  });
+
   it('exceeding the cap partway through drafting the second document yields budget_exceeded, not an overspend', async () => {
     const fixtures: FakeSourceFixtures = {
       riksdagDocuments: {

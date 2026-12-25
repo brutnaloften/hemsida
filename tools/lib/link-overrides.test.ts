@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { JudgedPair } from './apply-links.ts';
@@ -86,5 +86,28 @@ describe('committed override files', () => {
     linkLabelOverridesSchema.parse(
       JSON.parse(readFileSync(resolve(root, 'tools/link-label-overrides.json'), 'utf8')),
     );
+  });
+});
+
+describe('committed evidence dates', () => {
+  // An added or changed override must be reapplied to the data in the same PR; `apply-links`
+  // applies overrides to what it writes, so tool output passes (hemsida-v7er).
+  it('match tools/document-date-overrides.json', () => {
+    const overrides = documentDateOverridesSchema.parse(
+      JSON.parse(readFileSync(resolve(root, 'tools/document-date-overrides.json'), 'utf8')),
+    );
+    const data = resolve(root, 'src/data');
+    const stale = readdirSync(data).flatMap((term) => {
+      const dir = resolve(data, term, 'promises');
+      if (!existsSync(dir)) return [];
+      return readdirSync(dir)
+        .filter((file) => file.endsWith('.json'))
+        .filter((file) => {
+          const { evidence } = JSON.parse(readFileSync(resolve(dir, file), 'utf8'));
+          return withEvidenceDates(evidence, overrides) !== evidence;
+        })
+        .map((file) => `${term}/${file}`);
+    });
+    expect(stale).toEqual([]);
   });
 });
