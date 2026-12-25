@@ -69,7 +69,9 @@
  *    replaced and the earlier verdict goes to history when its value changes), so a later backfill
  *    reaches them; any other verdict is left alone, which keeps hand edits safe.
  */
+import type { EvalFile } from '../../src/schema/eval.ts';
 import { findDirOverride, type DirOverride } from './dir-overrides.ts';
+import { isBudgetBill, type PropDoc } from './sfs-law-text.ts';
 import {
   isAnnualBudgetBillDesignation,
   isRiksdagEvidence,
@@ -342,6 +344,14 @@ export function sfsJudgements(
   return out;
 }
 
+/** A proposition of a multi-proposition outside law with no judged pair yet (`withOutsideLawPairs`). */
+export interface OutsideUnjudgedProp {
+  promise_id: string;
+  document_id: string;
+  /** The `<promise>::<law key>` judgement that reached the proposition. */
+  sfs_id: string;
+}
+
 /**
  * Propositions reached from the law side (hemsida-nha5): an `outside` SFS judgement (`judge-sfs
  * --outside-laws`, a budget-bill law or a law of a proposition no promise links) that, after the
@@ -350,19 +360,47 @@ export function sfsJudgements(
  * `partial` otherwise; stage `preparatory`), so the ordinary rules then add the law and its deciding
  * betänkande. A proposition that already has a proposed pair for the promise is left alone; a
  * `no_match` pair (common for a budget bill, whose store text has no law text) is replaced.
+ *
+ * A law that cites SEVERAL propositions (hemsida-iliq) says nothing about which of them carries the
+ * part that delivers: SFS 2026:1243 amends skollagen for Props 2025/26:194, 196, 197 and 198, and
+ * only the first three are about teachers' documentation. There a proposition is linked from the law
+ * side only when it is a budget bill (`isBudgetBill`: its store text has no law text for the link
+ * judge to read, so the law's own text is the only evidence there is); any other proposition of such
+ * a law needs its own judged pair. A proposed `match`/`partial` pair already counts as usual, a
+ * judged `no_match` keeps it out, and a proposition with no pair at all is left out and reported in
+ * `opts.unjudged`, so the link judge can read it (`apply-links --outside-props-out`). Without
+ * `opts.docs` no proposition is known to be a budget bill. A law with one proposition links it as
+ * before: that proposition is necessarily the one that carries the law.
  */
 export function withOutsideLawPairs(
   pairsBy: ReadonlyMap<string, readonly JudgedPair[]>,
   outside: readonly { id: string; promise_id: string; sfs: string; prop_ids?: string[] }[],
   judgements: ReadonlyMap<string, SfsJudgement>,
+  opts: {
+    docs?: ReadonlyMap<string, PropDoc>;
+    /** Filled with the propositions of multi-proposition laws that no pair judges yet. */
+    unjudged?: OutsideUnjudgedProp[];
+  } = {},
 ): Map<string, JudgedPair[]> {
   const out = new Map([...pairsBy].map(([k, v]) => [k, [...v]]));
   for (const r of outside) {
     const j = judgements.get(r.id);
     if (!j || j.label === 'none' || j.confidence === 'low') continue;
-    for (const propId of r.prop_ids ?? []) {
+    const propIds = [...new Set(r.prop_ids ?? [])];
+    for (const propId of propIds) {
       const list = out.get(r.promise_id) ?? [];
       if (list.some((p) => p.document_id === propId && p.proposed && p.label !== 'no_match')) {
+        continue;
+      }
+      const doc = opts.docs?.get(propId);
+      if (propIds.length > 1 && !(doc && isBudgetBill(doc))) {
+        const judged = list.some((p) => p.document_id === propId);
+        if (
+          !judged &&
+          !opts.unjudged?.some((u) => u.promise_id === r.promise_id && u.document_id === propId)
+        ) {
+          opts.unjudged?.push({ promise_id: r.promise_id, document_id: propId, sfs_id: r.id });
+        }
         continue;
       }
       out.set(r.promise_id, [
@@ -380,6 +418,45 @@ export function withOutsideLawPairs(
     }
   }
   return out;
+}
+
+/**
+ * The unjudged propositions of multi-proposition outside laws (`withOutsideLawPairs`) as an
+ * unlabelled eval-pairs file, for a `link-pairs` run (`inputs.pairs.kind: "eval-pairs"`). Its
+ * results then go in `apply-links --run`, so each proposition is linked on its own judgement.
+ */
+export function outsidePropsForJudging(
+  term: string,
+  unjudged: readonly OutsideUnjudgedProp[],
+  promises: ReadonlyMap<string, Pick<PromiseRecord, 'title' | 'description' | 'source'>>,
+  docs: ReadonlyMap<string, StoreDocument>,
+): EvalFile {
+  const pairs = [...unjudged]
+    .sort((a, b) =>
+      `${a.promise_id}::${a.document_id}`.localeCompare(`${b.promise_id}::${b.document_id}`),
+    )
+    .flatMap((u) => {
+      const p = promises.get(u.promise_id);
+      const d = docs.get(u.document_id);
+      if (!p || !d) return [];
+      return [
+        {
+          id: `${u.promise_id}::${u.document_id}`,
+          promise_id: u.promise_id,
+          promise_title: p.title,
+          promise_text: p.description,
+          promise_quote: p.source.quote ?? '',
+          document_id: u.document_id,
+          document_title: d.titel.trim(),
+          document_type: d.doktyp,
+          snippet: `${designationOf(d)}; one of several propositions behind ${u.sfs_id.split('::')[1]}`,
+          url: d.url,
+          search_score: 1,
+          label: null,
+        },
+      ];
+    });
+  return { term, seed: 0, pairs };
 }
 
 /**
@@ -1184,7 +1261,9 @@ const RELEVANCE_RANK: Record<RiksdagEvidence['relevance'], number> = {
  * covers part of it"), so it would read wrong next to a raised one (and a full SFS law's note from an
  * earlier, lower-relevance judgement could even read wrong next to a now-`fulfilled` verdict, a
  * combination the non-incremental path can never produce since `sfsEvidence` always nulls a full law's
- * note). A raise therefore takes the result's `note` along with its `relevance`; everything else
+ * note). A raise therefore takes the result's `note` along with its `relevance`. An `sfs` entry whose
+ * relevance stays the same takes the result's note when it is a new, non-empty gap text (this run's
+ * judgement or an override in tools/sfs-overrides.json rewrote it, hemsida-iliq); everything else
  * `applyLinks` never recomputes at all either way (`votes`, `vote_point`, `figures`) stays as
  * committed, raise or not. A committed entry missing from the result entirely (the SFS store no
  * longer links its law to a proposition, `isSkrivelse` filtered a hand-curated `skr`/`mot` entry
@@ -1227,7 +1306,17 @@ function reconcileCommittedRiksdagEvidence(
       continue;
     }
     if (RELEVANCE_RANK[fresh.relevance] <= RELEVANCE_RANK[committed.relevance]) {
-      reconciled.push(committed);
+      // An `sfs` note is the gap text of the judgement that won (`sfsEvidence`). With the
+      // relevance unchanged it is the committed note again (the baseline judgement carries it),
+      // unless this run's judgement or an override replaced it: then the new gap text is the one
+      // that describes the law (hemsida-iliq). An empty new note never wipes a committed one: an
+      // override without `missing_sv` has no gap text of its own in an incremental run.
+      const refreshNote =
+        committed.kind === 'sfs' &&
+        fresh.relevance === committed.relevance &&
+        !!fresh.note &&
+        fresh.note !== committed.note;
+      reconciled.push(refreshNote ? { ...committed, note: fresh.note } : committed);
       continue;
     }
     // Only relevance and note come from the result; everything else `applyLinks` never

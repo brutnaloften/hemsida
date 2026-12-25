@@ -212,6 +212,48 @@ describe('apply-links CLI', () => {
     expect(JSON.parse(readFileSync(t.file, 'utf8'))).toEqual(JSON.parse(JSON.stringify(base)));
   });
 
+  it('links only the judged propositions of a multi-proposition outside law and writes the rest for link-pairs (hemsida-iliq)', () => {
+    const t = setup();
+    const p2: StoreDocument = { ...prop, dok_id: 'P2', beteckning: '208', titel: 'Annat ämne' };
+    t.write('tools/out/riksdag-store/2022-2026.json', {
+      version: 1,
+      term: '2022-2026',
+      cursors: {},
+      next_seq: 3,
+      documents: { P1: prop, P2: p2 },
+    });
+    const store = t.write('multi-store.json', {
+      laws,
+      byProp: { P1: ['sfs-2026-100'], P2: ['sfs-2026-100'] },
+    });
+    const outside = t.write('outside.json', {
+      results: [
+        {
+          ...judgement('full'),
+          promise_id: 'tido-x',
+          sfs: '2026:100',
+          outside: true,
+          prop_ids: ['P1', 'P2'],
+        },
+      ],
+    });
+    t.write('src/data/2022-2026/promises/tido-x.json', base);
+    const pairsOut = join(t.root, 'outside-props.json');
+    t.run([outside], '--sfs-store', store, '--outside-props-out', pairsOut);
+    const after = JSON.parse(readFileSync(t.file, 'utf8')) as typeof base;
+    // P1 has its own proposed pair in r1, P2 has none: only P1 and the law become evidence.
+    expect(after.evidence.map((e) => (e as { dok_id?: string }).dok_id)).toEqual([
+      'P1',
+      'sfs-2026-100',
+    ]);
+    const written = JSON.parse(readFileSync(pairsOut, 'utf8')) as {
+      pairs: { id: string; document_title: string }[];
+    };
+    expect(written.pairs.map((p) => [p.id, p.document_title])).toEqual([
+      ['tido-x::P2', 'Annat ämne'],
+    ]);
+  });
+
   it('merges comma separated --sfs-run files, the later judgement replacing the earlier', () => {
     const t = setup();
     const none = t.results('none-run', 'none');
