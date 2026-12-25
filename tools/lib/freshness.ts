@@ -11,7 +11,7 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 export const freshnessEntrySchema = z.strictObject({
   /** URL of the upstream source the data was fetched from. */
-  source: z.url(),
+  source: z.url({ protocol: /^https?$/ }),
   /** Date (YYYY-MM-DD) of the last successful ingest run, whether or not the data changed. */
   fetchedAt: isoDate,
   /** Latest period the data covers: a year ("2025"), a month ("2026-09") or a date. */

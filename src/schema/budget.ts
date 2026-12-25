@@ -26,7 +26,7 @@ const statusByYearSchema = z.record(yearKeySchema, budgetStatusSchema);
 
 const fileInfoSchema = z.strictObject({
   /** Download URL of the zip. */
-  url: z.string().url(),
+  url: z.url({ protocol: /^https?$/ }),
   /** Release name as the file is titled by the publisher, e.g. "Årsutfall utgifter 1997 - 2025, definitivt". */
   release: z.string().min(1),
   /** Publisher status of the release, e.g. "Definitiv", "Preliminär 2". */
@@ -58,7 +58,7 @@ export function assertGovernmentsCoverYears(years: number[], governments: Govern
 }
 
 export const budgetMetaSchema = z.strictObject({
-  source: z.string().url(),
+  source: z.url({ protocol: /^https?$/ }),
   licence: z.literal('CC0-1.0'),
   /** Date (YYYY-MM-DD) the files were fetched. */
   fetched: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),

@@ -8,6 +8,12 @@
 import { z } from 'zod';
 import { AREAS } from './areas.ts';
 
+/**
+ * An absolute http(s) URL. Data URLs are rendered as hrefs on the site, so other schemes
+ * (`javascript:`, `data:`, `file:`) are rejected rather than trusted.
+ */
+export const httpUrl = z.url({ protocol: /^https?$/ });
+
 export const PARTIES = ['S', 'M', 'SD', 'C', 'V', 'KD', 'L', 'MP'] as const;
 export const partySchema = z.enum(PARTIES);
 
@@ -162,7 +168,7 @@ const riksdagEvidenceSchema = z
     designation: z.string().min(1),
     title: z.string().min(1),
     date: isoDate,
-    url: z.url(),
+    url: httpUrl,
     /**
      * `contradicts` marks a document that works against the promise ("Motverkar"). It is shown in
      * the timeline but never counts toward a verdict, except where it documents `broken`
@@ -178,6 +184,9 @@ const riksdagEvidenceSchema = z
       .optional(),
     figures: z.array(evidenceFigureSchema).optional(),
   })
+  // Strict like the other evidence kinds: a field of another kind (an agreement `outcome`, a budget
+  // `amounts`) is rejected rather than silently dropped.
+  .strict()
   .superRefine((e, ctx) => {
     if (e.vote_point !== undefined && e.votes === undefined) {
       ctx.addIssue({
@@ -420,6 +429,50 @@ const ISO_DATE_IN_TEXT = /\d{4}-\d{2}-\d{2}/;
 const MIN_SEARCH_NOTE_LENGTH = 30;
 
 /**
+ * The Riksdag committees by the abbreviation promises store in `committee`, with the full name a
+ * search note may use instead. Exported for tests.
+ */
+export const COMMITTEE_NAMES: Readonly<Record<string, string>> = {
+  AU: 'Arbetsmarknadsutskottet',
+  CU: 'Civilutskottet',
+  FiU: 'Finansutskottet',
+  FöU: 'Försvarsutskottet',
+  JuU: 'Justitieutskottet',
+  KrU: 'Kulturutskottet',
+  KU: 'Konstitutionsutskottet',
+  MJU: 'Miljö- och jordbruksutskottet',
+  NU: 'Näringsutskottet',
+  SfU: 'Socialförsäkringsutskottet',
+  SkU: 'Skatteutskottet',
+  SoU: 'Socialutskottet',
+  TU: 'Trafikutskottet',
+  UbU: 'Utbildningsutskottet',
+  UFöU: 'Sammansatta utrikes- och försvarsutskottet',
+  UU: 'Utrikesutskottet',
+};
+
+/**
+ * True when the text names the committee: its abbreviation as a whole word and in its own casing
+ * (so `SoU` is not found in "SOU 2023:12", and `AU` not inside another word; a digit may follow, as
+ * in "2023/24:SoU12"), or its full name in any casing and inflection ("Socialutskottets"). A
+ * committee value that is not a known abbreviation is matched as a case-insensitive substring.
+ */
+function namesCommittee(text: string, committee: string): boolean {
+  const lower = text.toLowerCase();
+  const full = COMMITTEE_NAMES[committee];
+  if (full === undefined) return lower.includes(committee.toLowerCase());
+  const abbrev = new RegExp(`(?<!\\p{L})${committee}(?!\\p{L})`, 'u');
+  // "Socialutskottet" -> "socialutskott", which also covers "socialutskottets"
+  return abbrev.test(text) || lower.includes(full.toLowerCase().replace(/et$/, ''));
+}
+
+/** "SoU (Socialutskottet)" for a known abbreviation, else the value itself. */
+function committeeLabel(committee: string): string {
+  const full = COMMITTEE_NAMES[committee];
+  return full === undefined ? committee : `${committee} (${full})`;
+}
+
+/**
  * The yearly budget bill (Prop. <rm>:1, e.g. "Prop. 2026/27:1"), as opposed to any other
  * proposition. Used to stop a budget-bill appropriation chapter from qualifying `in_progress` on
  * its own (hemsida-1ds7): most such chapters merely continue funding that was already there, not
@@ -639,16 +692,22 @@ function checkVerdictEvidence(
   }
   if (value === 'no_evidence') {
     const text = reasoning.toLowerCase();
-    const terms = [...(p.committee ? [p.committee] : []), ...p.keywords]
-      .map((t) => t.trim().toLowerCase())
-      .filter((t) => t !== '');
+    const committee = p.committee?.trim() || undefined;
+    const keywords = p.keywords.map((t) => t.trim()).filter((t) => t !== '');
     const problems: string[] = [];
     if (!ISO_DATE_IN_TEXT.test(reasoning)) problems.push('the date of the search (YYYY-MM-DD)');
-    if (terms.length > 0) {
-      if (!terms.some((t) => text.includes(t))) {
-        problems.push(
-          'what was searched (mention the committee or at least one of the promise keywords)',
-        );
+    if (committee !== undefined || keywords.length > 0) {
+      const found =
+        (committee !== undefined && namesCommittee(reasoning, committee)) ||
+        keywords.some((t) => text.includes(t.toLowerCase()));
+      if (!found) {
+        const expected = [
+          ...(committee !== undefined ? [`the committee ${committeeLabel(committee)}`] : []),
+          ...(keywords.length > 0
+            ? [`one of the keywords ${keywords.map((k) => JSON.stringify(k)).join(', ')}`]
+            : []),
+        ].join(' or ');
+        problems.push(`what was searched (mention ${expected})`);
       }
     } else if (reasoning.trim().length < MIN_SEARCH_NOTE_LENGTH) {
       problems.push(`what was searched (at least ${MIN_SEARCH_NOTE_LENGTH} characters)`);
@@ -776,8 +835,8 @@ export const sourceSchema = z
     kind: z.enum(['government_agreement', 'manifesto', 'speech', 'debate', 'other']),
     parties: z.array(partySchema).min(1),
     date: isoDate,
-    url: z.url(),
-    archive: z.url(),
+    url: httpUrl,
+    archive: httpUrl,
     /** Date the original `url` was found dead (404/gone); the archive copy is then preferred. */
     urlDeadAsOf: isoDate.optional(),
   })

@@ -317,7 +317,6 @@ describe('processSubmission', () => {
           date: '2026-11-01',
           url: 'https://data.riksdagen.se/dokument/H1A1',
           relevance: 'full',
-          confidence: 'high',
           note: 'test',
         },
       ],

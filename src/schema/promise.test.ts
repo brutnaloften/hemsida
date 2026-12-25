@@ -90,6 +90,24 @@ describe('promiseSchema', () => {
     expect(promiseSchema.safeParse(verdict('robot')).success).toBe(false);
   });
 
+  it('rejects a Riksdag evidence url that is not http(s)', () => {
+    const withUrl = (url: string) => ({
+      ...valid,
+      evidence: valid.evidence.map((e, i) => (i === 0 ? { ...e, url } : e)),
+    });
+    expect(promiseSchema.safeParse(withUrl('http://data.riksdagen.se/x')).success).toBe(true);
+    for (const url of ['javascript:alert(1)', 'data:text/html,x', 'file:///etc/passwd']) {
+      expect(promiseSchema.safeParse(withUrl(url)).success, url).toBe(false);
+    }
+  });
+
+  it('rejects fields of other evidence kinds on Riksdag evidence', () => {
+    for (const extra of [{ outcome: 'included' }, { promises: ['x'] }, { tier: 'ceiling' }]) {
+      const p = { ...valid, evidence: valid.evidence.map((e) => ({ ...e, ...extra })) };
+      expect(promiseSchema.safeParse(p).success, Object.keys(extra)[0]).toBe(false);
+    }
+  });
+
   it('rejects unknown verdict values', () => {
     const bad = { ...valid, verdict: { ...valid.verdict, value: 'Uppfyllt' } };
     expect(promiseSchema.safeParse(bad).success).toBe(false);
@@ -759,6 +777,38 @@ describe('promiseSchema', () => {
         expect(m.join()).toContain('what was searched');
       });
 
+      it('matches a committee abbreviation as a word in its own casing, or its full name', () => {
+        const sou = { committee: 'SoU', keywords: ['vårdköer'] };
+        for (const r of [
+          'Sökte 2026-10-01 bland SoU:s betänkanden utan träff.',
+          'Sökte 2026-10-01 bland 2023/24:SoU12 och senare, ingen träff.',
+          'Sökte 2026-10-01 i Socialutskottet utan träff.',
+          'Sökte 2026-10-01 bland socialutskottets betänkanden utan träff.',
+        ]) {
+          expect(ok(make('no_evidence', r, [], sou)), r).toBe(true);
+        }
+        for (const r of [
+          'Sökte 2026-10-01, bara SOU 2023:12 hittades.',
+          'Sökte 2026-10-01 i Souvenirutredningen utan träff.',
+        ]) {
+          expect(ok(make('no_evidence', r, [], sou)), r).toBe(false);
+        }
+        const au = { committee: 'AU', keywords: [] };
+        expect(ok(make('no_evidence', 'Sökte 2026-10-01 i AU utan träff.', [], au))).toBe(true);
+        expect(ok(make('no_evidence', 'Sökte 2026-10-01 i Australien.', [], au))).toBe(false);
+      });
+
+      it('names the expected committee and keywords in the error', () => {
+        const m = messages(
+          make('no_evidence', 'Sökte 2026-10-01 utan träff.', [], {
+            committee: 'SfU',
+            keywords: ['asyl', 'uppehållstillstånd'],
+          }),
+        ).join();
+        expect(m).toContain('SfU (Socialförsäkringsutskottet)');
+        expect(m).toContain('"asyl", "uppehållstillstånd"');
+      });
+
       it('falls back to a minimum length when the promise has no committee or keywords', () => {
         const base = { committee: undefined, keywords: [] };
         expect(ok(make('no_evidence', '2026-10-01 inget.', [], base))).toBe(false);
@@ -892,6 +942,8 @@ describe('sourceSchema', () => {
     expect(sourceSchema.safeParse({ ...src, kind: 'news' }).success).toBe(false);
     expect(sourceSchema.safeParse({ ...src, date: '14/10/2022' }).success).toBe(false);
     expect(sourceSchema.safeParse({ ...src, url: 'not a url' }).success).toBe(false);
+    expect(sourceSchema.safeParse({ ...src, url: 'javascript:alert(1)' }).success).toBe(false);
+    expect(sourceSchema.safeParse({ ...src, archive: 'data:text/html,x' }).success).toBe(false);
   });
 });
 
