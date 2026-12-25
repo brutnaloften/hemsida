@@ -103,5 +103,505 @@
     "relevance": "partial",
     "note": "Riksdagen ställde sig bakom inriktningen för totalförsvaret, där regeringen anger att den avser att inrätta myndigheten 2022. Själva myndigheten inrättades av regeringen, inte genom detta beslut.",
     "reason": "hemsida-16lu: Bet. 2020/21:FöU4 only welcomes the government's intention to set up the agency in 2022; for an other_action promise a full bet must be the act itself (docs/data-model.md, 'Other-action promises'). The same betänkande is partial on januari-myndighet-for-psykologiskt-forsvar; this aligns the two."
+  },
+  "tido-isk-skattefri-grundniva-300000::HC031": {
+    "relevance": "full",
+    "note": "Avsnitt 12.9 föreslår en skattefri grundnivå för sparande på investeringssparkonto: 150 000 kronor från 2025 och 300 000 kronor från 2026.",
+    "reason": "Note committed outside apply-links in PR 263; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "tido-litterara-klassiker-lasning-lastlistor::HDB319": {
+    "relevance": "partial",
+    "note": "Redovisar att Skolverket och Kulturrådet lämnade läslistor den 2 december 2024.",
+    "reason": "Note committed outside apply-links in PR 270; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "tido-sekretess-huvudregel-informationsdelning-brottsbekampning::HC0365": {
+    "relevance": "partial",
+    "note": null,
+    "reason": "Relevance changed from full to partial in PR 479 after the entry was first written, and no other override file covers it (hemsida-1tsb)."
+  },
+  "tido-skarpt-granskning-konfessionella-skolor::HD03292": {
+    "relevance": "partial",
+    "note": "Föreslår lättare återkallelse av godkännande och verksamhetsförbud vid allvarliga missförhållanden i friskolor samt samtal för Skolinspektionen med elever under 16 år.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "tido-skarpt-granskning-konfessionella-skolor::HDB337": {
+    "relevance": "partial",
+    "note": "Delbetänkande med förslag om skärpta villkor för friskolesektorn, bland annat skärpta sanktioner vid tillsyn.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "tido-sprakkrav-aldreomsorg::HD01SoU26": {
+    "relevance": "partial",
+    "note": null,
+    "reason": "Relevance changed from full to partial in PR 195 after the entry was first written, and no other override file covers it (hemsida-1tsb)."
+  },
+  "tido-starkt-beroendevard-langsiktig-plan::HD01SoU34": {
+    "relevance": "partial",
+    "note": null,
+    "reason": "Relevance changed from full to partial in PR 264 after the entry was first written, and no other override file covers it (hemsida-1tsb)."
+  },
+  "tido-transitcenter-hela-asylprocessen::HBB193": {
+    "relevance": "partial",
+    "note": "Utvidgar utredningen till att omhänderta delar av Tidöavtalet, med utgångspunkt att asylsökande under hela eller delar av asyltiden bor i särskilda center.",
+    "reason": "Note committed outside apply-links in PR 267; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "tido-transitcenter-hela-asylprocessen::HC0349": {
+    "relevance": "partial",
+    "note": "Asylsökande får som huvudregel ekonomiskt bistånd under asyltiden bara om de bor på det tilldelade asylboendet.",
+    "reason": "Note committed outside apply-links in PR 267; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-c-avskaffa-forstarkta-amorteringskravet::HD01FiU36": {
+    "relevance": "full",
+    "note": null,
+    "reason": "Relevance changed from partial to full in PR 264 after the entry was first written, and no other override file covers it (hemsida-1tsb)."
+  },
+  "val2022-c-sank-skatten-pa-jobb-och-foretagande::HB01SkU8": {
+    "relevance": "contradicts",
+    "note": "Uppräkningen av skiktgränsen för statlig inkomstskatt pausas för 2024.",
+    "reason": "Note committed outside apply-links in PR 267; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-c-sank-skatten-pa-jobb-och-foretagande::HB0327": {
+    "relevance": "contradicts",
+    "note": "Uppräkningen av skiktgränsen för statlig inkomstskatt pausas för 2024.",
+    "reason": "Note committed outside apply-links in PR 267; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-c-sank-skatten-pa-jobb-och-foretagande::HC0325": {
+    "relevance": "partial",
+    "note": "Utvidgar nedsättningen av arbetsgivaravgifterna för enmansföretag som anställer från en till två personer.",
+    "reason": "Note committed outside apply-links in PR 267; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-c-starkare-aganderatt::HD03230": {
+    "relevance": "partial",
+    "note": "Gäller ersättning vid inskränkningar till följd av artskyddet.",
+    "reason": "Note committed outside apply-links in PR 452; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-c-starkare-aganderatt::HDB32": {
+    "relevance": "partial",
+    "note": "Kommittén lade inget förslag till ändring av egendomsskyddet.",
+    "reason": "Note committed outside apply-links in PR 452; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-c-starkare-aganderatt::HEB354": {
+    "relevance": "partial",
+    "note": "Förslaget till ändring i regeringsformen är inte beslutat och föreslås börja gälla 2031.",
+    "reason": "Note committed outside apply-links in PR 452; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-c-starkare-diskrimineringsforbud::HDB32": {
+    "relevance": "partial",
+    "note": "Kommittén lade inget förslag om ett generellt grundlagsskydd mot diskriminering.",
+    "reason": "Note committed outside apply-links in PR 452; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-c-starkare-minoritetsskydd::HBB368d3": {
+    "relevance": "partial",
+    "note": "Gäller tornedalingar, kväner och lantalaiset. Förslagen finns i del 3.",
+    "reason": "Note committed outside apply-links in PR 452; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-c-starkare-minoritetsskydd::HCB33": {
+    "relevance": "partial",
+    "note": "Gäller den judiska minoriteten.",
+    "reason": "Note committed outside apply-links in PR 452; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-c-starkare-minoritetsskydd::HDB197": {
+    "relevance": "partial",
+    "note": "Gäller den judiska minoriteten.",
+    "reason": "Note committed outside apply-links in PR 452; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-kd-stark-foreningslivet-mentorskap-avhopparprogram::HDB153": {
+    "relevance": "partial",
+    "note": "Utredaren ska kartlägga kommunernas avhopparverksamheter, ta ställning till om kommunernas ansvar för stöd till avhoppare ska regleras särskilt i socialtjänstlagen och se över kontrollen av externa aktörer.",
+    "reason": "Note committed outside apply-links in PR 270; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-l-digital-valfrihetsreform-och-vardgaranti::HEB192": {
+    "relevance": "partial",
+    "note": "Direktivet säger att skillnaderna i vårdens tillgänglighet gäller både fysisk och digital tillgänglighet och ger en utredare i uppdrag att föreslå nationella principer för vårdutbudet och fler åtgärder mot regioner som inte uppfyller vårdgarantin. Det ställer inget krav på att digital tillgänglighet ska vara minst lika bra som fysisk.",
+    "reason": "Note committed outside apply-links in PR 263; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-l-lss-inspektion::HD0315": {
+    "relevance": "partial",
+    "note": "Ger Inspektionen för vård och omsorg bland annat sanktionsavgift och möjlighet att omedelbart förbjuda olovliga verksamheter inom assistansen.",
+    "reason": "Note committed outside apply-links in PR 270; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-l-lss-inspektion::HDB140": {
+    "relevance": "partial",
+    "note": "Utredaren ska analysera och föreslå en särskild inspektion (LSS-inspektion) för verksamhet enligt lagen om stöd och service till vissa funktionshindrade.",
+    "reason": "Note committed outside apply-links in PR 270; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-l-slopa-det-forhojda-amorteringskravet::HD01FiU36": {
+    "relevance": "full",
+    "note": null,
+    "reason": "Relevance changed from partial to full in PR 265 after the entry was first written, and no other override file covers it (hemsida-1tsb)."
+  },
+  "val2022-m-battre-beredskapslager::HA0345": {
+    "relevance": "partial",
+    "note": "Föreslår lagerhållningsskyldighet för öppenvårdsapotek och förtydligar att vården ska ha de sjukvårdsprodukter och den utrustning som behövs.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-battre-beredskapslager::HD03205": {
+    "relevance": "partial",
+    "note": "Gäller beredskapslager i livsmedelskedjan.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-forenkla-3-12-reglerna::HD01FiU1": {
+    "relevance": "full",
+    "note": "Skattereglerna för delägare i fåmansföretag förenklas och förbättras.",
+    "reason": "Note committed outside apply-links in PR 249; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-forenkla-3-12-reglerna::HD031": {
+    "relevance": "full",
+    "note": "Avsnitt 13.8 och bilaga 8: Enklare och bättre skatteregler för delägare i fåmansföretag.",
+    "reason": "Note committed outside apply-links in PR 249; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-granska-stanga-skolor-radikalisering-segregation::HD03292": {
+    "relevance": "partial",
+    "note": "Föreslår lättare återkallelse av godkännande och verksamhetsförbud vid allvarliga missförhållanden i friskolor samt samtal för Skolinspektionen med elever under 16 år.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-granska-stanga-skolor-radikalisering-segregation::HDB337": {
+    "relevance": "partial",
+    "note": "Delbetänkande med förslag om skärpta villkor för friskolesektorn, bland annat skärpta sanktioner vid tillsyn.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-nationell-strategi-mot-sjalvmord::HC01SoU7": {
+    "relevance": "partial",
+    "note": "Riksdagen lade regeringens strategi till handlingarna. Strategin har ett delmål om suicidprevention och ett delmål om barn och unga, men löftets särskilda fokus på barn och unga inom suicidpreventionen ryms bara delvis.",
+    "reason": "Note committed outside apply-links in PR 280; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-nationell-strategi-mot-sjalvmord::HD031d11": {
+    "relevance": "partial",
+    "note": "Regeringen föreslår att det nationella suicidpreventiva programmet ersätts av målen och delmålen i den nationella strategin för psykisk hälsa och suicidprevention.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-personalforsorjning-civilt-forsvar::HBB1116": {
+    "relevance": "partial",
+    "note": "Utredaren ska analysera och lämna förslag om hur personalbehoven inom det civila försvaret kan tryggas.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-personalforsorjning-civilt-forsvar::HD03302": {
+    "relevance": "partial",
+    "note": "Föreslår tydligare regler om krigsplacering, krigsorganisation och civilplikt i det civila försvaret; lagändringarna föreslås träda i kraft den 1 januari 2027.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-personalforsorjning-civilt-forsvar::HDB36": {
+    "relevance": "partial",
+    "note": "Betänkandet Plikten kallar! med förslag om en modern personalförsörjning av det civila försvaret.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-renodla-polisens-uppdrag::HCB175": {
+    "relevance": "partial",
+    "note": "Utredningen utgår från den sedan länge gällande ambitionen att renodla Polismyndighetens verksamhet.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-renodla-polisens-uppdrag::HDB3102": {
+    "relevance": "partial",
+    "note": "Föreslår att flera av Polismyndighetens uppgifter flyttas till andra myndigheter.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-renodla-polisens-uppdrag::HDB340": {
+    "relevance": "partial",
+    "note": "Föreslår att tillsynen över tivolianordningar flyttas till Konsumentverket.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-resursfordelning-hogskolan-kvalitet-genomstromning::HC01UbU15": {
+    "relevance": "partial",
+    "note": "Gäller förenade anställningar på högskolor och inte hur resurser fördelas.",
+    "reason": "Note committed outside apply-links in PR 265; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-resursfordelning-hogskolan-kvalitet-genomstromning::HC0360": {
+    "relevance": "partial",
+    "note": "Justerar modellen för kvalitetsbaserad fördelning av forskningsanslag. Gäller inte resurser till utbildning.",
+    "reason": "Note committed outside apply-links in PR 265; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-starka-forsvarsunderrattelseformagan::HCB359": {
+    "relevance": "partial",
+    "note": "Utredningens förslag om en modern och ändamålsenlig lagstiftning för signalspaning i försvarsunderrättelseverksamhet.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-starka-forsvarsunderrattelseformagan::HD03179": {
+    "relevance": "partial",
+    "note": "Föreslår en ny lag om signalspaning i försvarsunderrättelseverksamhet i krig eller krigsfara och ändringar i lagen om signalspaning i försvarsunderrättelseverksamhet.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-stod-mot-cyberattacker-foretag::HD03214": {
+    "relevance": "partial",
+    "note": "Föreslår regler om uppgiftsutbyte mellan myndigheter inom det nationella cybersäkerhetscentret; lagändringarna föreslås träda i kraft den 15 juli 2026.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-m-utveckla-cyberforsvaret::HC0334": {
+    "relevance": "partial",
+    "note": "Bedömer att det militära försvarets cyberförsvarsförmåga bör stärkas och anger en cyberförsvarsdivision i Försvarsmaktens krigsorganisation.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-dorr-ut-for-valdsutsatta::HB0331": {
+    "relevance": "partial",
+    "note": "Föreslår att skyddat boende regleras i socialtjänstlagen som en boendeinsats för den som behöver stöd och skydd till följd av hot, våld eller andra övergrepp.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-eu-utslappsratter-flyg-sjofart-klimattullar::HA03144": {
+    "relevance": "partial",
+    "note": "Föreslår regler som gör det möjligt att låta sjöfarten omfattas av utsläppshandelssystemet och ändrade regler för flyget i systemet.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-eu-utslappsratter-flyg-sjofart-klimattullar::HB0377": {
+    "relevance": "partial",
+    "note": "Kompletterande svenska bestämmelser till EU:s förordning om en mekanism för koldioxidjustering vid gränsen, klimattullen.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-hoj-studiestodet-och-forbattra-studenters-trygghet::HD01UbU2": {
+    "relevance": "contradicts",
+    "note": "Gäller studiestödet: riksdagen avslog förslag om höjda studiemedel, minskade medlen för det högre bidraget och avskaffade studiestartsstödet.",
+    "reason": "Note committed outside apply-links in PR 420; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-stang-minkfarmerna::HDB1106": {
+    "relevance": "partial",
+    "note": "Utredningstiden förlängs till den 30 april 2026.",
+    "reason": "Note committed outside apply-links in PR 267; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-stang-minkfarmerna::HDB130": {
+    "relevance": "full",
+    "note": "Uppdraget är att utforma ett förbud mot uppfödning och hållande av djur för pälsproduktion.",
+    "reason": "Note committed outside apply-links in PR 267; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-stang-minkfarmerna::HEB329": {
+    "relevance": "full",
+    "note": "Föreslår ett förbud i en ny paragraf i 2 kap. djurskyddslagen som träder i kraft den 1 juli 2027.",
+    "reason": "Note committed outside apply-links in PR 267; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-starkt-arbete-mot-hedersrelaterat-vald::HCB18": {
+    "relevance": "partial",
+    "note": "Utredaren ska bland annat ta ställning till skärpta straffskalor för hedersrelaterade brott och skärpta regler om utländska månggiften och fullmaktsäktenskap.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-starkt-arbete-mot-hedersrelaterat-vald::HD03213": {
+    "relevance": "partial",
+    "note": "Föreslår stärkt lagstiftning mot hedersrelaterat våld och förtryck.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-starkt-arbete-mot-hedersrelaterat-vald::HEB1103": {
+    "relevance": "partial",
+    "note": "Utredaren ska analysera och föreslå en funktion med hedersombud som vägleder den som utsätts för hedersrelaterat våld och förtryck.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-stoppa-finansieringen-av-kriminella-gang::HC03180": {
+    "relevance": "partial",
+    "note": "Föreslår en sekretessbrytande bestämmelse som låter myndigheter lämna uppgifter till varandra för att förebygga, förhindra eller upptäcka brottslig verksamhet.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-stoppa-finansieringen-av-kriminella-gang::HC038": {
+    "relevance": "partial",
+    "note": "Föreslår åtgärder mot brott i och genom företag: fler kontroller i Bolagsverkets register, kriminalisering av företagskapning och skärpt straff för brott mot målvaktsförbudet.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-mp-stoppa-finansieringen-av-kriminella-gang::HDB143": {
+    "relevance": "partial",
+    "note": "Utredaren ska föreslå ytterligare åtgärder för att Bolagsverket ska kunna arbeta mot brottslighet i företag.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-s-asylsokande-ska-inte-valja-bostadsort::HC01SfU11": {
+    "relevance": "partial",
+    "note": null,
+    "reason": "Relevance changed from full to partial in PR 278 after the entry was first written, and no other override file covers it (hemsida-1tsb)."
+  },
+  "val2022-s-asylsokande-ska-inte-valja-bostadsort::HC0349": {
+    "relevance": "partial",
+    "note": "Utgångspunkten är att asylsökande bor på Migrationsverkets boenden i stället för att ordna boende på egen hand.",
+    "reason": "Note committed outside apply-links in PR 267; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-s-mer-samarbete-polis-elevhalsa-socialtjanst-skola::HC03160": {
+    "relevance": "partial",
+    "note": "Föreslår att rektorn ska anmäla misstänkta brott av elever till Polismyndigheten och regler om skolans säkerhetsarbete.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-s-mer-samarbete-polis-elevhalsa-socialtjanst-skola::HCB387": {
+    "relevance": "partial",
+    "note": "Betänkandet om ökat uppgiftsutbyte i det brottsförebyggande arbetet utifrån skolans och socialtjänstens behov.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-s-sakra-tillgang-till-hogutbildad-arbetskraft-i-bristyrken::HC0318": {
+    "relevance": "partial",
+    "note": "Genomför blåkortsdirektivet för att attrahera högkvalificerade arbetstagare; möjligheten till lägre lönetröskel för vissa personkategorier utnyttjas inte.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-s-sakra-tillgang-till-hogutbildad-arbetskraft-i-bristyrken::HCB315": {
+    "relevance": "partial",
+    "note": "Utredningens förslag till nya regler för arbetskraftsinvandring.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-s-sakra-tillgang-till-hogutbildad-arbetskraft-i-bristyrken::HD0387": {
+    "relevance": "partial",
+    "note": "Skärper villkoren för arbetskraftsinvandring och främjar samtidigt invandring av högkvalificerad arbetskraft; vissa yrkesgrupper kan undantas från lönekravet.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-s-sla-mot-organiserad-brottslighets-finansiering::HC03180": {
+    "relevance": "partial",
+    "note": "Föreslår en sekretessbrytande bestämmelse som låter myndigheter lämna uppgifter till varandra för att förebygga, förhindra eller upptäcka brottslig verksamhet.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-s-sla-mot-organiserad-brottslighets-finansiering::HC038": {
+    "relevance": "partial",
+    "note": "Föreslår åtgärder mot brott i och genom företag: fler kontroller i Bolagsverkets register, kriminalisering av företagskapning och skärpt straff för brott mot målvaktsförbudet.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-s-sla-mot-organiserad-brottslighets-finansiering::HDB143": {
+    "relevance": "partial",
+    "note": "Utredaren ska föreslå ytterligare åtgärder för att Bolagsverket ska kunna arbeta mot brottslighet i företag.",
+    "reason": "Note committed outside apply-links in PR 273; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-s-stoppa-vapen-och-narkotika-vid-granserna::HB03132": {
+    "relevance": "partial",
+    "note": "Samlar och utökar Tullverkets befogenheter, bland annat att hålla kvar försändelser som kan innehålla narkotika eller skjutvapen.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-s-underlatta-energieffektivisering-i-hem::HD03159": {
+    "relevance": "partial",
+    "note": "Genomför byggnadsdirektivet med energirenoveringsplaner och utökade krav på energideklaration.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-s-vaxla-upp-tillsynen-av-sjukvarden::HDB141": {
+    "relevance": "partial",
+    "note": "Utredaren ska analysera utökade befogenheter och ökad tillgång till information för IVO i tillsynen över hälso- och sjukvården.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-aterupprata-allmanna-beredskapslager::HA0345": {
+    "relevance": "partial",
+    "note": "Föreslår lagerhållningsskyldighet för öppenvårdsapotek och förtydligar att vården ska ha de sjukvårdsprodukter och den utrustning som behövs.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-aterupprata-allmanna-beredskapslager::HD03205": {
+    "relevance": "partial",
+    "note": "Gäller beredskapslager i livsmedelskedjan.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-bekampa-fusk-och-bedragerier-inom-lss::HD0315": {
+    "relevance": "partial",
+    "note": "Föreslår utökade möjligheter för IVO att ingripa mot verksamheter enligt socialtjänstlagen och LSS som inte uppfyller kraven.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-bekampa-fusk-och-bedragerier-inom-lss::HDB140": {
+    "relevance": "partial",
+    "note": "Utredaren ska föreslå åtgärder mot välfärdsbrott inom personlig assistans, bland annat en särskild inspektion för LSS-verksamhet.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-bekampa-fusk-och-bedragerier-inom-lss::HEB1108": {
+    "relevance": "partial",
+    "note": "Förlänger utredningstiden för uppdraget om åtgärder mot välfärdsbrott inom personlig assistans.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-bevara-inrikesflyget-och-bromma-flygplats::HDB155": {
+    "relevance": "partial",
+    "note": "Utredaren ska utreda statens roll som ägare av flygplatser, det nationella basutbudet och hur kvarvarande verksamhet på Bromma flygplats bör hanteras.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-bevara-inrikesflyget-och-bromma-flygplats::HEB360": {
+    "relevance": "partial",
+    "note": "Föreslår att Bromma flygplats tillsvidare ingår i Swedavia och att en kontrollstation upprättas år 2033.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-forbattra-den-centrala-krisledningsformagan::HC03155": {
+    "relevance": "partial",
+    "note": "Föreslår ändringar i regeringsformen som ger riksdagen och regeringen bättre förutsättningar att fullgöra sina uppgifter i krig och svåra kriser.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-fordjupa-det-nordiska-forsvars-och-sakerhetssamarbetet::HD03220": {
+    "relevance": "partial",
+    "note": "Föreslår att upp till 1 200 svenska soldater får sättas in i Natos framskjutna närvaro i Finland.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-forebygga-invasiva-arter::HD0341": {
+    "relevance": "partial",
+    "note": "Föreslår straff för införsel av invasiva främmande arter i strid med ett nationellt förbud och befogenheter för Tullverket att kontrollera och omhänderta arter.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-forsvarsforbund-med-finland::HD03220": {
+    "relevance": "partial",
+    "note": "Föreslår att upp till 1 200 svenska soldater får sättas in i Natos framskjutna närvaro i Finland.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-minska-eus-inflytande-over-svensk-jaktpolitik::HCB111": {
+    "relevance": "partial",
+    "note": "Utredaren ska förbättra genomförandet av EU:s jaktregler och säkerställa att det gäller bara de arter som EU-reglerna omfattar.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-minska-eus-inflytande-over-svensk-jaktpolitik::HD03211": {
+    "relevance": "partial",
+    "note": "Föreslår förenklingar i jaktlagen, bland annat genom att förbättra genomförandet av EU-rättsliga regler på jaktområdet.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-minska-eus-inflytande-over-svensk-jaktpolitik::HDB3125": {
+    "relevance": "partial",
+    "note": "Utredningens förslag till en ny viltförvaltningslagstiftning.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-minska-eus-inflytande-over-svensk-jaktpolitik::HDB332": {
+    "relevance": "partial",
+    "note": "Föreslår att reglerna för skyddsjakt på klövvilt, som går längre än naturvårdsdirektiven kräver, förenklas.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-prioritera-svenska-spraket-inom-barnomsorgen::HCB1113": {
+    "relevance": "partial",
+    "note": "Utredaren ska föreslå en likvärdig förskola med obligatorisk språkförskola.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-prioritera-svenska-spraket-inom-barnomsorgen::HEB337": {
+    "relevance": "partial",
+    "note": "Utredningens förslag om förutsättningar för en likvärdig och språkutvecklande förskola.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-starka-eus-yttre-grans::HA0366": {
+    "relevance": "partial",
+    "note": "Anpassar svensk rätt till EU:s system för reseuppgifter och resetillstånd, som förbättrar in- och utresekontrollerna vid de yttre gränserna.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-starka-eus-yttre-grans::HD03262": {
+    "relevance": "partial",
+    "note": "Anpassar svensk rätt till EU:s migrations- och asylpakt, bland annat screeningförordningen för tredjelandsmedborgare vid de yttre gränserna.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-starka-hemvarnets-stallning::HC0334": {
+    "relevance": "partial",
+    "note": "Målsättningen är att Hemvärnet ska omfatta 26 000 personer år 2030.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-starka-konkurrenskraften-for-fjarr-och-kraftvarme::HA01FiU1": {
+    "relevance": "partial",
+    "note": "Riksdagens beslut om budgetens ram för 2023, som omfattar skatteändringarna för avfallsförbränning och kraftvärme.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-starka-konkurrenskraften-for-fjarr-och-kraftvarme::HA031": {
+    "relevance": "partial",
+    "note": "Budgetpropositionen föreslår att skatten på avfallsförbränning upphävs.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-starka-konkurrenskraften-for-fjarr-och-kraftvarme::HA0317": {
+    "relevance": "partial",
+    "note": "Föreslår att bränsle i kraftvärmeproduktion inom utsläppshandelssystemet befrias från koldioxidskatt.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-starkt-rattsvasende-mot-vald-mot-hbt-personer::HD03213": {
+    "relevance": "partial",
+    "note": "Föreslår stärkt straffrättslig lagstiftning mot hedersrelaterat våld och förtryck och beskriver att även hbtqi-personer kan drabbas.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-stoppa-hoghastighetsjarnvag-mellan-storstaderna::HC0328": {
+    "relevance": "full",
+    "note": "Regeringen konstaterar att riksdagens tillkännagivande om att säga nej till höghastighetsjärnväg är slutbehandlat och prioriterar upprustning av befintlig järnväg.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-trygghet-for-poliser-och-deras-familjer::HB03102": {
+    "relevance": "partial",
+    "note": "Föreslår att polisanställda som arbetar mot organiserad brottslighet i vissa fall kan använda en annan uppgift än namn, och sekretess för uppgifter om deras identitet.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-sd-trygghet-for-poliser-och-deras-familjer::HC03141": {
+    "relevance": "partial",
+    "note": "Föreslår ett starkare straffrättsligt skydd för offentliganställda mot våld, hot och trakasserier och stöd för att utelämna beslutsfattarens namn.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-v-kamp-mot-illegala-skjutvapen::HB03132": {
+    "relevance": "partial",
+    "note": "Utökar Tullverkets befogenheter, bland annat att hålla kvar försändelser som kan innehålla skjutvapen.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
+  },
+  "val2022-v-kamp-mot-illegala-skjutvapen::HD03141": {
+    "relevance": "partial",
+    "note": "Ny vapenlag som syftar till att motverka förekomsten av illegala vapen och den brottsliga användningen av vapen.",
+    "reason": "Note committed outside apply-links in PR 276; recorded from git history so a rerun keeps it (hemsida-1tsb)."
   }
 }

@@ -492,6 +492,8 @@ interface SfsOutcome {
   pending: RiksdagEvidence[];
   /** Linked dir/sou/ds dated after the newest proposition that has a law in force. */
   later: RiksdagEvidence[];
+  /** Number of judged laws with no in-force date; any such law blocks `fulfilled`. */
+  undated: number;
   value: 'fulfilled' | 'partially_fulfilled' | 'in_progress';
 }
 
@@ -547,7 +549,7 @@ function sfsOutcome(
     // A full below high confidence alone is unconfirmed: it neither fulfils nor partly fulfils.
     else if (fullHigh || partial) value = 'partially_fulfilled';
   }
-  return { laws, pending, later, value };
+  return { laws, pending, later, undated, value };
 }
 
 function sfsEvidence(l: SfsLinked): RiksdagEvidence {
@@ -567,6 +569,19 @@ function sfsEvidence(l: SfsLinked): RiksdagEvidence {
 const sfsList = (laws: readonly SfsLinked[]) =>
   laws.map((l) => `SFS ${l.law.sfs} (${l.law.title})`).join('; ');
 
+/** Gap texts of several laws, each said once: the same text with other case or end punctuation repeats. */
+function distinctGaps(texts: readonly string[]): string[] {
+  const byKey = new Map<string, string>();
+  for (const text of texts) {
+    const key = text
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .replace(/[\s.]+$/, '');
+    if (!byKey.has(key)) byKey.set(key, text);
+  }
+  return [...byKey.values()];
+}
+
 /** Placeholder sentences about the laws; write-reasoning replaces them with prose later. */
 function sfsReasoning(o: SfsOutcome, today: string): string {
   const inForce = o.laws.filter((l) => l.law.ikraft <= today);
@@ -582,15 +597,25 @@ function sfsReasoning(o: SfsOutcome, today: string): string {
       `${future.length === 1 ? 'Lagen' : 'Lagarna'} ${sfsList(future)} träder i kraft ${[...new Set(future.map((l) => l.law.ikraft))].join(', ')}.`,
     );
   }
-  const missing = o.laws.filter((l) => l.judgement.label !== 'full' && l.judgement.missing_sv);
+  const missing = distinctGaps(
+    o.laws.flatMap((l) =>
+      l.judgement.label !== 'full' && l.judgement.missing_sv ? [l.judgement.missing_sv] : [],
+    ),
+  );
+  // Every judged law delivers in full, and only a law without an in-force date holds it back.
+  const onlyUndated = o.undated > 0 && o.laws.every((l) => l.judgement.label === 'full');
   const plural = o.laws.length > 1;
   if (o.value === 'fulfilled') {
     out.push(
       `${plural ? 'Lagarna genomför' : 'Lagen genomför'} hela löftet, så det bedöms som uppfyllt.`,
     );
+  } else if (o.value === 'partially_fulfilled' && onlyUndated) {
+    out.push(
+      'En annan lag som rör löftet saknar uppgift om när den träder i kraft, så löftet bedöms bara som delvis uppfyllt.',
+    );
   } else if (o.value === 'partially_fulfilled') {
     out.push(
-      `${plural ? 'Lagarna genomför' : 'Lagen genomför'} bara en del av löftet${missing.length > 0 ? `: ${missing.map((l) => l.judgement.missing_sv).join(' ')}` : '.'} Det bedöms därför som delvis uppfyllt.`,
+      `${plural ? 'Lagarna genomför' : 'Lagen genomför'} bara en del av löftet${missing.length > 0 ? `: ${missing.join(' ')}` : '.'} Det bedöms därför som delvis uppfyllt.`,
     );
   } else if (o.laws.length > 0) {
     const why = [
@@ -615,6 +640,11 @@ function sfsReasoning(o: SfsOutcome, today: string): string {
 export interface Applied {
   evidence: Evidence[];
   verdict: PromiseRecord['verdict'];
+  /**
+   * Set when a dir/sou/ds dated after the newest enacted proposition holds a law-backed verdict at
+   * `in_progress`: those documents. Not part of the promise file.
+   */
+  later?: RiksdagEvidence[];
 }
 
 type VerdictEntry = PromiseRecord['verdict']['history'][number];
@@ -1061,6 +1091,7 @@ export function applyLinks(
   // Same value as before: update in place. A changed value moves the earlier verdict to history.
   const sameValue = rerunAi && promise.verdict.value === value;
   return {
+    ...(outcome && outcome.later.length > 0 ? { later: outcome.later } : {}),
     evidence,
     verdict: {
       value,
