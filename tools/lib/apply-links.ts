@@ -1170,6 +1170,63 @@ export function decidedBetsFor(
 }
 
 /**
+ * Committed deciding betänkanden that may have been left behind by a dropped proposition
+ * (hemsida-jd6). Report only: nothing is removed, because the evidence does not record whether a
+ * betänkande was inherited through `decidedBy` or judged on its own. Listed are supporting `bet`
+ * entries that survive the run (`after`), that no run passed accepts, and that decide a proposition
+ * which is rejected for the promise or was evidence before the run and no longer is, while none of
+ * the propositions they decide stays. Budget bills and bills with more than `MAX_DECIDING_BETS`
+ * deciding betänkanden never have a betänkande inherited, and a hand-set relevance override marks
+ * the entry as curated; none of these is listed.
+ */
+export function orphanedBetCandidates(
+  before: PromiseRecord,
+  after: readonly Evidence[],
+  opts: {
+    docs: ReadonlyMap<string, StoreDocument>;
+    decidedBy: ReadonlyMap<string, readonly string[]>;
+    /** The pairs of EVERY run passed, not only those `mergeRunPairs` keeps for the promise. */
+    runs: readonly (readonly JudgedPair[])[];
+    rejected?: ReadonlySet<string>;
+    relevanceOverrides?: RelevanceOverrides;
+  },
+): { bet: string; prop: string }[] {
+  const rejected = opts.rejected ?? new Set<string>();
+  const supporting = (xs: readonly Evidence[]) =>
+    new Set(
+      xs
+        .filter(isRiksdagEvidence)
+        .filter((e) => isSupporting(e) && !rejected.has(e.dok_id))
+        .map((e) => e.dok_id),
+    );
+  const accepted = new Set(
+    opts.runs
+      .flat()
+      .filter((p) => p.promise_id === before.id && p.proposed && p.label !== 'no_match')
+      .map((p) => p.document_id),
+  );
+  const committed = supporting(before.evidence);
+  const stays = supporting(after);
+  const out: { bet: string; prop: string }[] = [];
+  for (const e of after.filter(isRiksdagEvidence)) {
+    if (e.kind !== 'bet' || !stays.has(e.dok_id) || accepted.has(e.dok_id)) continue;
+    if (opts.relevanceOverrides?.[`${before.id}::${e.dok_id}`]) continue;
+    const props = [...opts.decidedBy].filter(([, bets]) => bets.includes(e.dok_id));
+    if (props.some(([prop]) => stays.has(prop))) continue;
+    const lost = props.find(([prop, bets]) => {
+      const doc = opts.docs.get(prop);
+      return (
+        bets.length <= MAX_DECIDING_BETS &&
+        !(doc && isBudgetProp(doc)) &&
+        (rejected.has(prop) || committed.has(prop))
+      );
+    });
+    if (lost) out.push({ bet: e.dok_id, prop: lost[0] });
+  }
+  return out;
+}
+
+/**
  * `--incremental`: turn the Riksdag evidence already committed on `promise` into judged pairs, as if
  * an earlier run had proposed them, so `applyLinks` treats them as already decided rather than
  * recomputing from only this run's (partial) judgements. `minConfidence` (the run's `min_confidence`

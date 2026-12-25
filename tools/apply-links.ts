@@ -54,6 +54,7 @@ import {
   decidedBetsFor,
   isDowngrade,
   mergeRunPairs,
+  orphanedBetCandidates,
   mergeSfsResults,
   outsidePropsForJudging,
   rebaseVerdict,
@@ -90,7 +91,12 @@ import {
 } from './lib/sfs-register.ts';
 import { loadJson, writeJson } from './lib/json.ts';
 import { defaultStorePath } from './lib/riksdag-ingest.ts';
-import { isRiksdagEvidence, promiseSchema, verdictSchema } from './lib/schema.ts';
+import {
+  isRiksdagEvidence,
+  promiseSchema,
+  verdictSchema,
+  type PromiseRecord,
+} from './lib/schema.ts';
 import { rejectedCandidatesFileSchema } from '../src/schema/rejected.ts';
 
 const { values } = parseArgs({
@@ -402,6 +408,17 @@ let changed = 0;
 const counts: Record<string, number> = {};
 const fulfilledRows: string[] = [];
 let entries = 0;
+// The selected promises as committed and as this run leaves them, for the orphaned betänkande report.
+const selected = readdirSync(dir)
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => f.replace(/\.json$/, ''))
+  .filter((id) => id.startsWith(values['id-prefix']!) && selectedId(id, only, exclude))
+  // A file this run never processes may be invalid; it is left out of the report, not an error.
+  .flatMap((id) => {
+    const p = promiseSchema.safeParse(loadJson(resolve(dir, `${id}.json`)));
+    return p.success ? [p.data] : [];
+  });
+const evidenceAfter = new Map<string, PromiseRecord['evidence']>();
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   const id = file.replace(/\.json$/, '');
   if (!id.startsWith(values['id-prefix']!) || !selectedId(id, only, exclude)) continue;
@@ -521,6 +538,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
       });
     fulfilledRows.push(`| ${id} | ${laws.join('; ')} |`);
   }
+  evidenceAfter.set(id, next.evidence);
   if (!values['dry-run']) writeJson(resolve(dir, file), next);
 }
 console.log(
@@ -539,6 +557,22 @@ if (kept.length > 0) {
 if (fulfilledRows.length > 0) {
   console.log(`\nFulfilled (law, relevance, judge confidence):\n| promise | laws |\n| --- | --- |`);
   console.log(fulfilledRows.join('\n'));
+}
+// Label overrides count as one more run.
+const everyRun = [...runPairs, [...pairsBy.values()].flat()];
+const orphans = selected.flatMap((p) =>
+  orphanedBetCandidates(p, evidenceAfter.get(p.id) ?? p.evidence, {
+    docs,
+    decidedBy,
+    runs: everyRun,
+    rejected: rejectedBy.get(p.id),
+    relevanceOverrides,
+  }).map((o) => `${p.id} ${o.bet} (decided ${o.prop})`),
+);
+if (orphans.length > 0) {
+  console.warn(
+    `\n${orphans.length} betänkanden decide a dropped proposition and no run passed accepts them (nothing removed; check each and remove by hand through rejected-candidates.json):\n${orphans.join('\n')}`,
+  );
 }
 if (values['touched-out']) writeJson(resolve(values['touched-out']), touched.slice().sort());
 // Only the selected promises (--id-prefix, --ids, --exclude) are reported, and no pair that is

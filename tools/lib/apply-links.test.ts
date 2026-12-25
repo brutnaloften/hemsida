@@ -9,6 +9,7 @@ import {
   explainApplyLinksNoChange,
   mergeRunPairs,
   mergeSfsJudgementsNeverLower,
+  orphanedBetCandidates,
   isDowngrade,
   rebaseVerdict,
   selectedId,
@@ -2926,5 +2927,56 @@ describe('relevance overrides (hemsida-1ftr)', () => {
       { relevanceOverrides: over('S1', 'partial') },
     );
     expect(after).toBeNull();
+  });
+});
+
+describe('orphanedBetCandidates (hemsida-jd6)', () => {
+  const decidedBy = new Map([['P1', ['B1']]]);
+  const promise = promiseSchema.parse({
+    ...base,
+    ...applyLinks(base, [pair('P1')], docs, '2026-09-20', decidedBy)!,
+  });
+  const after = applyLinks(promise, [pair('P1', { label: 'no_match' })], docs, '2026-09-21')!;
+  const find = (over: Partial<Parameters<typeof orphanedBetCandidates>[2]> = {}) =>
+    orphanedBetCandidates(promise, after.evidence, {
+      docs,
+      decidedBy,
+      runs: [[pair('P1', { label: 'no_match' })]],
+      ...over,
+    });
+
+  it('lists a deciding betänkande whose proposition is dropped, without removing it', () => {
+    expect(after.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id)).toEqual(['B1']);
+    expect(find()).toEqual([{ bet: 'B1', prop: 'P1' }]);
+  });
+
+  it('neither removes nor lists a betänkande accepted by an earlier run', () => {
+    const runs = [[pair('P1'), pair('B1')], [pair('P1', { label: 'no_match' })]];
+    const out = applyLinks(promise, mergeRunPairs(runs).get('tido-x')!, docs, '2026-09-21')!;
+    expect(out.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id)).toEqual(['B1']);
+    expect(find({ runs })).toEqual([]);
+  });
+
+  it('lists nothing while a decided proposition stays or the bill has many betänkanden', () => {
+    expect(
+      orphanedBetCandidates(promise, promise.evidence, {
+        docs,
+        decidedBy,
+        runs: [],
+      }),
+    ).toEqual([]);
+    expect(find({ decidedBy: new Map([['P1', ['B1', 'x', 'y', 'z', 'w']]]) })).toEqual([]);
+  });
+
+  it('lists the betänkande of a rejected proposition on a later run', () => {
+    const later = promiseSchema.parse({ ...promise, ...after });
+    expect(
+      orphanedBetCandidates(later, later.evidence, {
+        docs,
+        decidedBy,
+        runs: [],
+        rejected: new Set(['P1']),
+      }),
+    ).toEqual([{ bet: 'B1', prop: 'P1' }]);
   });
 });
