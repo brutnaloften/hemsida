@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["straff", "återfall", "organiserad brottslighet", "understödja"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i april 2023 att införa ett nytt brott i terroristbrottslagen: att delta i en terroristorganisation på ett sätt som stödjer den. Det gäller bara stöd till terroristorganisationer. I juli 2024 lämnade en statlig utredning förslag om hårdare straff för upprepad och allvarlig brottslighet, bland annat säkerhetsstraff och strängare regler om återfall. Utredningen är ett förslag.",
-    "date": "2026-11-15",
+    "reasoning": "Riksdagen beslutade i april 2023 om ett särskilt straffansvar för deltagande i en terroristorganisation. Regeringen lade i januari 2026 fram ett förslag om säkerhetsförvaring, en tidsobestämd frihetsberövande påföljd, och riksdagen beslutade om det i mars 2026. Ändringen i brottsbalken trädde i kraft 15 april 2026 och täcker en del av löftet om skärpta straff.",
+    "date": "2026-12-25",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i april 2023 att införa ett nytt brott i terroristbrottslagen: att delta i en terroristorganisation på ett sätt som stödjer den. Det gäller bara stöd till terroristorganisationer. I juli 2024 lämnade en statlig utredning förslag om hårdare straff för upprepad och allvarlig brottslighet, bland annat säkerhetsstraff och strängare regler om återfall. Utredningen är ett förslag.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -49,6 +55,36 @@
       "url": "https://data.riksdagen.se/dokument/HCB348.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0395",
+      "designation": "Prop. 2025/26:95",
+      "title": "Säkerhetsförvaring – en ny tidsobestämd frihetsberövande påföljd",
+      "date": "2026-01-22",
+      "url": "https://data.riksdagen.se/dokument/HD0395.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU27",
+      "designation": "Bet. 2025/26:JuU27",
+      "title": "Säkerhetsförvaring – en ny tidsobestämd frihetsberövande påföljd",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU27.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-253",
+      "designation": "SFS 2026:253",
+      "title": "Lag (2026:253) om ändring i brottsbalken",
+      "date": "2026-04-15",
+      "url": "https://svenskforfattningssamling.se/doc/2026253.html",
+      "relevance": "partial",
+      "note": "Lagen skärper inte straffen för upprepade brott i allmänhet och inte för den som understödjer organiserad kriminalitet."
     }
   ]
 }
