@@ -2731,5 +2731,30 @@
   "val2018-s-obligatorisk-lovskola::sfs-2022-146": {
     "label": "none",
     "reason": "hemsida-16lu: SFS 2022:146 (Prop. 2021/22:36, subject grades) only rewords the existing 10 kap. 23 a § lovskola offer (after year 8, minst 50 timmar, in force since 2017) to 'uppfylla betygskriterierna för betyget E'. It neither extends lovskola nor makes it compulsory, so it delivers nothing of the promise; SFS 2022:730 (the extended lovskola after year 9) stays partial."
+  },
+  "val2022-m-kvalificering-valfarden-nyanlanda::sfs-2026-1326": {
+    "label": "none",
+    "reason": "Read in Prop. 2025/26:215 (HD03215): the new act on bosättning för vissa nyanlända invandrare governs how municipalities are assigned newly arrived people and gives them a right to housing for 36 months, which can end early if the person is not in a labour-market programme without good reason. That is an activity condition on a housing arrangement, not a qualification to welfare through own work or permanent lawful residence. The related-laws judge called it partial at medium confidence."
+  },
+  "val2022-m-kvalificering-valfarden-nyanlanda::sfs-2026-447": {
+    "label": "none",
+    "reason": "Read in Prop. 2025/26:175 (HD03175): the act tightens the requirements for Swedish citizenship (longer residence, self-support, way of life, knowledge of Swedish and civics). Citizenship is not a welfare benefit and the act sets no qualification to any benefit, so it is not a weaker form of the promise. The related-laws judge called it weaker at medium confidence and itself said the law only regulates citizenship."
+  },
+  "val2022-m-kvalificering-valfarden-nyanlanda::sfs-2026-897": {
+    "label": "none",
+    "reason": "Read in Prop. 2025/26:201 (HD03201): the act is the bidragstak reform of socialtjänstlagen (riksnorm, benefit cap, läkarintyg). Its only related rule, the new 12 kap. 2 a §, limits ekonomiskt bistånd to acute needs for people who are not lawfully in Sweden. Newly arrived people with residence permits are lawfully in Sweden, so the act adds no qualification through work or residence for them. The related-laws judge called it weaker at medium confidence."
+  },
+  "val2022-s-skarpta-straff-upprepade-brott-och-understodjare::sfs-2026-1432": {
+    "label": "none",
+    "reason": "Read in Prop. 2025/26:267 (HD03267): the act amends the lag om särskild kontroll av vissa utlänningar (longer förvar for foreigners who are qualified security threats, clarified expulsion conditions) and sharpens penalties only for offences under that act itself. It does not sharpen penalties for repeated or serious crime in general or for those who support organised crime. The related-laws judge called it partial at low confidence."
+  },
+  "val2022-s-skarpta-straff-upprepade-brott-och-understodjare::sfs-2026-927": {
+    "label": "none",
+    "reason": "Read in Prop. 2025/26:181 (HD03181): the fängelselagen amendment only changes how a prison sentence is carried out (the inmate's behaviour and links to a group engaged in serious crime are weighed for permission, conditions on frigivningsförberedande åtgärder). It changes no penalty, scale or sentencing rule. The bill's penalty changes for återfall are in SFS 2026:924 (brottsbalken), which stays partial. The related-laws judge called it partial at medium confidence."
+  },
+  "val2022-s-skarpta-straff-upprepade-brott-och-understodjare::sfs-2025-1414": {
+    "label": "partial",
+    "reason": "Judge label partial at medium confidence kept; only the gap text is corrected. Read in Prop. 2025/26:34 (HD0334): besides raising the share of the sentence served before villkorlig frigivning to three quarters, the act makes the whole villkorligt medgivna friheten forfeit on återfall i brott during the prövotid and allows release to be deferred when there is a risk of relapse into serious crime. The judge's missing_sv said the act does not sharpen penalties for återfall, which the bill contradicts.",
+    "missing_sv": "Lagen ändrar inga straffskalor. Den skärper verkställigheten av fängelsestraff, men innehåller inga skärpta straff för den som understödjer organiserad kriminalitet."
   }
 }
