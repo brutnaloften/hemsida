@@ -87,7 +87,8 @@ export const dokumentstatusSkrAsProp = {
 };
 
 export const dokumentstatusSkrAsPropText =
-  'Regeringens skrivelse 2023/24:5 om en nationell strategi.';
+  '<dokumentstatus><dokument><doktyp>prop</doktyp>' +
+  '<text>Regeringens skrivelse 2023/24:5 om en nationell strategi.</text></dokument></dokumentstatus>';
 
 /** A `prop` with no `dokument_url_html`: paired with an empty-text fixture to exercise the
  * "document has no text" rejection. */

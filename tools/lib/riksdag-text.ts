@@ -605,24 +605,43 @@ export interface FetchTextOptions {
    * decision is the one case that does change over time (`tools/lib/decided-by.ts`'s
    * `isUndecidedBet`, hemsida-ber9) — callers that care pass that in, and once a document is no
    * longer flagged it is cached forever again, same as any other document. A refetch that fails
-   * (network error, 404, exhausted 429/5xx retries), returns a body that does not end in
-   * `</dokumentstatus>` (truncated -- `</dokument>` alone is NOT the end of the document: the
-   * `dokaktivitet`, `dokuppgift` and `dokreferens` sections, which carry `rdbeslut` and the
-   * `referens` blocks `propsHandledBy` reads, all come after it), or is not recognisable as a bet
-   * document at all (`isBetDecided`/`isUndecidedBet` both false, e.g. a complete-but-empty
-   * `<dokumentstatus></dokumentstatus>` response -- hemsida-iqds; a future `refetchIf` on a
-   * non-bet document type would need its own completeness check here) falls back to the existing
-   * cached copy instead of wiping or corrupting it; the next refetch attempt, on a later run,
-   * starts from that same good copy.
+   * (network error, 404, exhausted 429/5xx retries), returns an incomplete document
+   * (`isCompleteDocument`), or one that is not recognisable as a bet (`isBetDecided` and
+   * `isUndecidedBet` both false; a future `refetchIf` on a non-bet document type would need its
+   * own check here) falls back to the existing cached copy instead of wiping or corrupting it; the
+   * next refetch attempt, on a later run, starts from that same good copy.
    */
   refetchIf?: (dokId: string, cachedXml: string) => boolean;
 }
 
 /**
+ * Whether a `.text` response is a whole dokumentstatus document with a `<dokument>` in it.
+ * `</dokument>` alone is NOT the end: the `dokaktivitet`, `dokuppgift` (which carries `rdbeslut`)
+ * and `dokreferens` (the `referens` blocks `propsHandledBy` reads) sections all come after it, so
+ * a bet cut inside them would read as decided but with no propositions. The closing
+ * `</dokumentstatus>` cannot appear earlier, since embedded HTML is entity-escaped. The `<doktyp>`
+ * requirement rejects a complete but empty `<dokumentstatus></dokumentstatus>` (hemsida-iqds).
+ */
+function isCompleteDocument(xml: string): boolean {
+  const closeIdx = xml.indexOf('</dokument>');
+  return (
+    closeIdx !== -1 &&
+    /<doktyp>[^<]+<\/doktyp>/.test(xml.slice(0, closeIdx)) &&
+    xml.trimEnd().endsWith('</dokumentstatus>')
+  );
+}
+
+/** An SFS law's `.text` is plain text, not a dokumentstatus document. */
+const SFS_DOK_ID = /^sfs-\d{4}-\d+$/;
+
+/**
  * Fetches `<dok_id>.text` into the cache (gitignored `tools/out/riksdag-text/`) unless
  * already there (or `refetchIf` says the cached copy is stale). Requests are spaced
  * `minIntervalMs` apart (default 1000), retried on 429/5xx. Returns the raw response, or null
- * when the document has no text (404/empty).
+ * when the document has no text (404/empty, neither of which is cached). An incomplete response
+ * is never cached: a first fetch retries it and then throws, a refetch keeps the cached copy.
+ * A first fetch of an SFS law cannot be checked for truncation (plain text, no end marker); only
+ * markup such as an HTML error page is rejected.
  */
 export function createTextFetcher(
   options: FetchTextOptions,
@@ -678,40 +697,27 @@ export function createTextFetcher(
           if (fallback !== undefined) return fallback || null;
           throw err;
         }
-        // A refetch's response must be a complete document -- NOT just contain `</dokument>`,
-        // which is only the end of the <dokument> section; `dokaktivitet`, `dokuppgift` (which
-        // carries `rdbeslut`) and `dokreferens` (which carries the `referens` blocks
-        // `propsHandledBy` reads) all come after it, so a cut anywhere past `</dokument>` could
-        // still pass that check while dropping real content -- confirmed live: a response
-        // truncated inside `dokreferens`, after `rdbeslut`, would read as decided but with zero
-        // props, and (once written) never get refetched again (`isUndecidedBet` would see the
-        // decision and stop asking). The real end-of-document tag, `</dokumentstatus>`, cannot
-        // appear earlier: embedded HTML in the body is entity-escaped, so nothing inside the
-        // document can fake it.
-        //
-        // The `endsWith` check alone is not enough: a response that is complete but EMPTY (e.g.
-        // `<dokumentstatus></dokumentstatus>`, no `<dokument>` at all) also ends in
-        // `</dokumentstatus>`, so it would otherwise pass and overwrite a good cached copy -- and,
-        // once written, never get refetched again, since `isUndecidedBet` sees no `<dokument>` and
-        // returns false too (hemsida-iqds, found in code review; not observed live since the real
-        // API returns an HTML 404 for unknown ids, but worth closing defensively). Requiring
-        // `isBetDecided` or `isUndecidedBet` to recognise the document as a `bet` (decided or not)
-        // rejects that case as incomplete.
-        //
-        // This completeness check only applies to a refetch of an already-cached document
-        // (`fallback !== undefined`); a first-time, uncached fetch has no such check at all, so a
-        // first fetch of an already-decided bet that is cut short is cached permanently without its
-        // propositions -- a real, separate gap a future bead should address.
-        if (
-          fallback !== undefined &&
-          (!text.trimEnd().endsWith('</dokumentstatus>') ||
-            !(isBetDecided(text) || isUndecidedBet(text)))
-        ) {
-          return fallback || null;
+        // An empty body is "no text" but is never cached: it may just as well be a response cut off
+        // before its first byte, and a cached file is not fetched again.
+        if (text.trim() === '') return fallback || null;
+        // Anything written to the cache must be a complete document, since a cached copy is not
+        // fetched again (except a bet `refetchIf` still considers undecided). A refetch is only
+        // ever for a bet, so it must also be recognisable as one.
+        const complete =
+          fallback === undefined && SFS_DOK_ID.test(dokId)
+            ? !text.trimStart().startsWith('<')
+            : isCompleteDocument(text) &&
+              (fallback === undefined || isBetDecided(text) || isUndecidedBet(text));
+        if (!complete) {
+          if (fallback !== undefined) return fallback || null;
+          if (attempt >= 2) throw new Error(`Incomplete response for ${dokId}.text`);
+          await sleep(delay);
+          delay *= 2;
+          continue;
         }
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, text);
-        return text.trim() === '' ? null : text;
+        return text;
       }
       await res.body?.cancel().catch(() => undefined);
       if (res.status === 404) {

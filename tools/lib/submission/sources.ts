@@ -649,7 +649,8 @@ export interface FakeSourceFixtures {
  * A `SourceResolutionDeps` driven entirely by `fixtures`, for `tools/process-submission.ts`'s
  * `--fake` offline smoke mode: no real network access and no python/pypdf dependency. `cacheDir`
  * is a scratch directory (e.g. under `--root`); its riksdag-text and submission-cache
- * subdirectories are created and seeded here.
+ * subdirectories are created and seeded here. Document text is written straight into the cache,
+ * since a short fixture text would be rejected as an incomplete response if fetched.
  */
 export function createFakeSourceDeps(
   root: string,
@@ -667,6 +668,10 @@ export function createFakeSourceDeps(
     writeFileSync(resolve(submissionCacheDir, `${sourceId}.txt`), joinPages(pages));
   }
 
+  for (const [dokId, doc] of Object.entries(fixtures.riksdagDocuments ?? {})) {
+    writeFileSync(resolve(riksdagTextCacheDir, `${dokId}.xml`), doc.text ?? '');
+  }
+
   const fakeFetch = (async (input: string | URL | Request) => {
     const url = String(input instanceof Request ? input.url : input);
     const statusMatch = /\/dokumentstatus\/([^./]+)\.json$/.exec(url);
@@ -681,12 +686,6 @@ export function createFakeSourceDeps(
         }),
         { status: 200, headers: { 'content-type': 'application/json' } },
       );
-    }
-    const textMatch = /\/dokument\/([^./]+)\.text$/.exec(url);
-    if (textMatch) {
-      const doc = fixtures.riksdagDocuments?.[decodeURIComponent(textMatch[1]!)];
-      if (!doc) return new Response('', { status: 404 });
-      return new Response(doc.text ?? '', { status: 200 });
     }
     // Any other URL (a source PDF) is unreachable in fake mode: seed `fixtures.sourcePages`
     // instead, which is read straight from the cache before any fetch happens.

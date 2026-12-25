@@ -124,13 +124,15 @@ describe('termDateRange / termContaining / currentTermId', () => {
   });
 });
 
+const dirText =
+  '<dokumentstatus><dokument><doktyp>dir</doktyp><text>Direktivets text.</text></dokument></dokumentstatus>';
+
 describe('resolveSources: evidence submissions (riksdag refs)', () => {
   it('resolves a dir document to a StoreDocument plus its full text', async () => {
     const root = tmpRoot();
     const fetchMock = vi.fn(async (url: string) => {
       if (url.includes('/dokumentstatus/HBB11.json')) return jsonResponse(dokumentstatusDir);
-      if (url.includes('/dokument/HBB11.text'))
-        return new Response('Direktivets text.', { status: 200 });
+      if (url.includes('/dokument/HBB11.text')) return new Response(dirText, { status: 200 });
       return new Response('not found', { status: 404 });
     });
     const result = await resolveSources(
@@ -144,7 +146,7 @@ describe('resolveSources: evidence submissions (riksdag refs)', () => {
     expect(item.kind).toBe('riksdag');
     if (item.kind !== 'riksdag') throw new Error('expected riksdag item');
     expect(item.doc).toMatchObject({ dok_id: 'HBB11', doktyp: 'dir', rm: '2023', beteckning: '1' });
-    expect(item.text).toBe('Direktivets text.');
+    expect(item.text).toBe(dirText);
     expect(result.problems).toEqual([]);
   });
 
@@ -152,8 +154,7 @@ describe('resolveSources: evidence submissions (riksdag refs)', () => {
     const root = tmpRoot();
     const fetchMock = vi.fn(async (url: string) => {
       if (url.includes('/dokumentstatus/HBB11.json')) return jsonResponse(dokumentstatusDir);
-      if (url.includes('/dokument/HBB11.text'))
-        return new Response('Direktivets text.', { status: 200 });
+      if (url.includes('/dokument/HBB11.text')) return new Response(dirText, { status: 200 });
       if (url.includes('/dokumentstatus/SFS20247.json')) return jsonResponse(dokumentstatusSfs);
       if (url.includes('/dokumentstatus/UNKNOWN99.json'))
         return new Response('not found', { status: 404 });
@@ -238,8 +239,7 @@ describe('resolveSources: evidence submissions (riksdag refs)', () => {
     const root = tmpRoot();
     const fetchMock = vi.fn(async (url: string) => {
       if (url.includes('/dokumentstatus/HBB11.json')) return jsonResponse(dokumentstatusDir);
-      if (url.includes('/dokument/HBB11.text'))
-        return new Response('Direktivets text.', { status: 200 });
+      if (url.includes('/dokument/HBB11.text')) return new Response(dirText, { status: 200 });
       return new Response('not found', { status: 404 });
     });
     // issue.ts's resolveSourceLine extracts a bare dok_id out of a full
