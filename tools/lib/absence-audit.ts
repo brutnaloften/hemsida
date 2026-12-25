@@ -12,7 +12,7 @@
  * `eval-regrounding.ts`/`eval-data-review.ts` harness: this is a local-subscription-or-offline tool,
  * never billed per token in CI).
  */
-import { query } from '@anthropic-ai/claude-agent-sdk';
+import { isolatedQuery } from './isolated-query.ts';
 import { priceForModel } from './api-billing.ts';
 import { CLAUDE_MAX_TURNS } from './score/scorer.ts';
 
@@ -131,13 +131,10 @@ async function askClaude<T>(
   schema: Record<string, unknown>,
 ): Promise<T> {
   for (let attempt = 1; attempt <= 3; attempt++) {
-    for await (const message of query({
+    for await (const message of isolatedQuery({
       prompt,
       options: {
         model,
-        settingSources: [],
-        tools: [],
-        strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
         maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
         thinking: { type: 'disabled' },
         systemPrompt: system,

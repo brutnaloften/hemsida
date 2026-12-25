@@ -18,7 +18,7 @@
  * submission evidence drafter, `tools/lib/submission/evidence-prompt.ts`/`evidence-draft.ts`,
  * hemsida-fngu.5): this is a STRUCTURED-OUTPUT-ONLY call, never a tool-use/agentic loop, and this
  * was already true before the submission epic existed — `createClaudeRelabelJudge` below runs
- * `query()` with `tools: []` (built-in tools) and `strictMcpConfig: true` (MCP connector tools,
+ * `isolatedQuery`, which sets `tools: []` (built-in tools) and `strictMcpConfig: true` (MCP connector tools,
  * which `tools: []` alone leaves offered, hemsida-3qt9); `CLAUDE_MAX_TURNS` only lets the SDK retry
  * structured output. `createApiRelabelJudge` below offers the
  * Messages API model no tool other than the one `relabel` judgement tool. Neither path gives the
@@ -28,7 +28,7 @@
  * NEW no-agentic-loop assertions, which exist only for the genuinely new factory in
  * `tools/lib/submission/structured-judge.ts`.
  */
-import { query } from '@anthropic-ai/claude-agent-sdk';
+import { isolatedQuery } from '../isolated-query.ts';
 import type Anthropic from '@anthropic-ai/sdk';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
@@ -194,13 +194,10 @@ export function createClaudeRelabelJudge(model: string): RelabelJudge {
     kind: 'claude',
     async relabel(input) {
       const prompt = input.userMessage ?? buildRelabelUserMessage(input.input);
-      for await (const message of query({
+      for await (const message of isolatedQuery({
         prompt,
         options: {
           model,
-          settingSources: [],
-          tools: [],
-          strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
           maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
           thinking: { type: 'disabled' },
           systemPrompt: input.instructions,

@@ -33,7 +33,7 @@
  * against a budget (hemsida-bss6.3's `REVIEW_MAX_COST_USD`) can still count it — the exact gap
  * hemsida-oc1c found in `link-pairs`/`judge-sfs` must not be repeated here.
  */
-import { query } from '@anthropic-ai/claude-agent-sdk';
+import { isolatedQuery } from '../isolated-query.ts';
 import type Anthropic from '@anthropic-ai/sdk';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
@@ -204,13 +204,10 @@ export function createClaudeFileJudge(model: string): FileJudge {
     kind: 'claude',
     async judge(input) {
       const prompt = renderReviewContext(input.context);
-      for await (const message of query({
+      for await (const message of isolatedQuery({
         prompt,
         options: {
           model,
-          settingSources: [],
-          tools: [],
-          strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
           maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
           thinking: { type: 'disabled' },
           systemPrompt: input.instructions,

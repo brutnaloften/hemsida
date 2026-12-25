@@ -3,10 +3,11 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-// `tools: []` removes only the built-in tools: the local login's MCP connector tools are still
-// offered unless `strictMcpConfig: true` is set too (hemsida-3qt9). Judges read untrusted text, so
-// every Agent SDK `query()` call in tools/ must set both. A source scan, so a new caller is covered.
+// Judges read untrusted text, so every Agent SDK call in tools/ goes through `isolatedQuery`, which
+// forces the isolation options (lib/isolated-query.ts, tested there). A source scan, so a new
+// caller is covered.
 const toolsDir = fileURLToPath(new URL('.', import.meta.url));
+const WRAPPER = 'lib/isolated-query.ts';
 
 function sources(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -18,9 +19,11 @@ function sources(dir: string): string[] {
   });
 }
 
-const callers = sources(toolsDir)
-  .map((path) => ({ file: relative(toolsDir, path), source: readFileSync(path, 'utf8') }))
-  .filter(({ source }) => source.includes('@anthropic-ai/claude-agent-sdk'));
+const all = sources(toolsDir).map((path) => ({
+  file: relative(toolsDir, path),
+  source: readFileSync(path, 'utf8'),
+}));
+const callers = all.filter(({ source }) => /\bisolatedQuery\(\{/.test(source));
 
 const count = (source: string, pattern: RegExp) => source.match(pattern)?.length ?? 0;
 
@@ -29,10 +32,27 @@ describe('Agent SDK query() isolation', () => {
     expect(callers.length).toBeGreaterThan(0);
   });
 
-  it.each(callers)('$file offers no built-in or MCP tools', ({ source }) => {
-    const calls = count(source, /\bquery\(\{/g);
-    expect(calls).toBeGreaterThan(0);
-    expect(count(source, /^\s*tools: \[\],/gm)).toBe(calls);
-    expect(count(source, /^\s*strictMcpConfig: true,/gm)).toBe(calls);
+  it('only the wrapper imports the Agent SDK', () => {
+    const importers = all.filter(({ source }) =>
+      /['"]@anthropic-ai\/claude-agent-sdk['"]/.test(source),
+    );
+    expect(importers.map(({ file }) => file)).toEqual([WRAPPER]);
   });
+
+  it('the wrapper makes one query() call with settings, tools and MCP off', () => {
+    const { source } = all.find(({ file }) => file === WRAPPER)!;
+    expect(count(source, /\bquery\(\{/g)).toBe(1);
+    expect(source).toMatch(/^\s*settingSources: \[\],/m);
+    expect(source).toMatch(/^\s*tools: \[\],/m);
+    expect(source).toMatch(/^\s*strictMcpConfig: true,/m);
+    expect(source).toMatch(/^\s*mcpServers: \{\},/m);
+  });
+
+  it.each(callers.filter(({ file }) => file !== WRAPPER))(
+    '$file sets no isolation option of its own',
+    ({ source }) => {
+      expect(source).not.toMatch(/\bquery(<[^>]*>)?\(\{/);
+      expect(source).not.toMatch(/^\s*(settingSources|strictMcpConfig|mcpServers):/m);
+    },
+  );
 });

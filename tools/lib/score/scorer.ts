@@ -2,7 +2,7 @@
  * Scorer interface of the scoring harness (hemsida-vzn). A scorer answers many yes/no questions about one
  * text with a probability each. Add a provider by implementing `Scorer` and registering it in `createScorer`.
  */
-import { query } from '@anthropic-ai/claude-agent-sdk';
+import { isolatedQuery } from '../isolated-query.ts';
 import { z } from 'zod';
 import { askJev, JevError } from '../jev.ts';
 
@@ -153,13 +153,10 @@ export function createClaudeScorer(model: string): Scorer {
         additionalProperties: false,
       };
 
-      for await (const message of query({
+      for await (const message of isolatedQuery({
         prompt,
         options: {
           model,
-          settingSources: [], // no CLAUDE.md / project settings bleeding into the scoring prompt
-          tools: [], // pure completion: no built-in tools sent or callable
-          strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
           // Structured output comes back through an SDK-internal tool call; when the first attempt does not
           // validate the SDK needs another turn to retry, and with 1 the request fails as error_max_turns.
           maxTurns: CLAUDE_MAX_TURNS,

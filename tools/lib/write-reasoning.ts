@@ -5,7 +5,7 @@
  * describes them in words ("en proposition i mars 2026") and never repeats designations. Pure helpers;
  * tools/write-reasoning.ts does the model calls and file I/O.
  */
-import { query } from '@anthropic-ai/claude-agent-sdk';
+import { isolatedQuery } from './isolated-query.ts';
 import type Anthropic from '@anthropic-ai/sdk';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -827,13 +827,10 @@ export function createClaudeReasoningJudge(model: string): ReasoningJudge {
   return {
     kind: 'claude',
     async write(prompt, instructions) {
-      for await (const message of query({
+      for await (const message of isolatedQuery({
         prompt,
         options: {
           model,
-          settingSources: [],
-          tools: [],
-          strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
           maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
           thinking: { type: 'disabled' },
           systemPrompt: instructions,

@@ -13,7 +13,7 @@
  * hemsida-oc1c: `StructuredJudgeError` still carries `cost_usd` from the response's own `usage`).
  *
  * Secret isolation (epic S-11(e)): this is a STRUCTURED-OUTPUT-ONLY call, never a tool-use/agentic
- * loop. The `claude` path runs with `tools: []` (removes the built-in tools), `strictMcpConfig: true`
+ * loop. The `claude` path goes through `isolatedQuery`, which sets `tools: []` (removes the built-in tools), `strictMcpConfig: true`
  * (without it the local login's MCP connector tools are still offered, hemsida-3qt9), so only the
  * SDK's internal `StructuredOutput` tool remains, and `thinking: { type: 'disabled' }` (the turns up
  * to `CLAUDE_MAX_TURNS` only let the SDK retry structured output that failed validation);
@@ -23,7 +23,7 @@
  * assertions in structured-judge.test.ts, since this is new code (not inherited from an existing,
  * already-structured-output-only judge like `RelabelJudge`/`reviewCandidate`).
  */
-import { query } from '@anthropic-ai/claude-agent-sdk';
+import { isolatedQuery } from '../isolated-query.ts';
 import type Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { assertCiApiBilling, costUsdFromUsage, priceForModel } from '../api-billing.ts';
@@ -134,14 +134,10 @@ export function createStructuredJudgeFactory<TContext, TOutput>(
       kind: 'claude',
       async judge(input) {
         const prompt = spec.renderUserMessage(input.context);
-        for await (const message of query({
+        for await (const message of isolatedQuery({
           prompt,
           options: {
             model,
-            settingSources: [],
-            // No tool-use/agentic loop (epic S-11(e)): a structured-output-only call.
-            tools: [],
-            strictMcpConfig: true, // `tools: []` removes built-ins only, not MCP connectors
             maxTurns: CLAUDE_MAX_TURNS, // room for the SDK to retry structured output (see scorer.ts)
             thinking: { type: 'disabled' },
             systemPrompt: input.instructions,
