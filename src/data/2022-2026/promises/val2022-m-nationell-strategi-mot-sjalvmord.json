@@ -17,9 +17,10 @@
   "committee": "SoU",
   "keywords": ["självmord", "suicidprevention", "nationell strategi", "barn och unga"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-04",
+    "value": "expired",
+    "assessedBy": "ai",
+    "reasoning": "Mandatperioden löpte ut utan avgörande bedömning.",
+    "date": "2026-12-25",
     "history": [
       {
         "value": "unassessed",
@@ -29,9 +30,14 @@
       },
       {
         "value": "in_progress",
+        "assessedBy": "ai",
         "reasoning": "Regeringen lämnade i januari 2025 skrivelsen med en nationell strategi för psykisk hälsa och suicidprevention, och riksdagen lade den till handlingarna den 17 juni 2025. I budgetpropositionen för 2026 föreslår regeringen att det nationella suicidpreventiva programmet ersätts av strategins mål och delmål. Dokumenten gäller strategin och dess genomförande och täcker en del av löftet.",
-        "date": "2026-11-25",
-        "assessedBy": "ai"
+        "date": "2026-11-25"
+      },
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-04"
       }
     ]
   },
