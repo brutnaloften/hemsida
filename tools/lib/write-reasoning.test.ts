@@ -806,6 +806,10 @@ describe('absence claims about what is not set (hemsida-h6wq)', () => {
     'Delen om resurssvaga områden saknar egen post.',
     'Texten visar ingen garanterad minsta omfattning.',
     'Dokumentet anger inget belopp.',
+    'Det finns ingen antagen lag.',
+    'Dokumenten visar ingen författning om en förstärkt bonus.',
+    'Förslaget saknar krav på språk.',
+    'Något timkrav är ännu inte fastställt.',
   ])('rejects "%s"', (sentence) => {
     expect(absenceSentences(sentence)).toEqual([sentence]);
     expect(reasoningProblems(sentence, [])).toContain('makes an absence claim');
@@ -817,6 +821,19 @@ describe('absence claims about what is not set (hemsida-h6wq)', () => {
     'Förslaget gäller personer som saknar lagligt stöd för att vistas i Sverige.',
     'Barn som saknar svenska ska erbjudas förskola.',
     'Dokumenten visar förslag, inget beslut.',
+    'Dokumenten visar ingen kopplad författning.',
+    'Dokumenten visar ingen författning kopplad till löftet.',
+    'Dokumenten visar ingen författning.',
+    'Det visar ingen ändrad lag eller något beslut om nya regler.',
+    'Dokumenten visar förslag men dokumenten visar ingen antagen lag.',
+    'Dokumenten visar ingen antagen eller ändrad lag.',
+    'Lagen inför inte bara skärpta straff utan också nya brott.',
+    'Förslaget anger inte bara ett tak utan också ett golv.',
+    'Riksdagen ställer sig inte bakom motionen.',
+    'Personer som saknar krav på visum omfattas.',
+    'Den nya lagen är inte bara reglerad i brottsbalken.',
+    'Det motverkar löftet genom att förorda att inget sådant krav införs.',
+    'Förslagen skärper befintliga brott men ett särskilt hedersbrott är ännu inte infört.',
   ])('allows "%s"', (sentence) => {
     expect(absenceSentences(sentence)).toEqual([]);
   });

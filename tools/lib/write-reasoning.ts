@@ -605,20 +605,26 @@ export const ABSENCE_CLAIM =
 const SET_PARTICIPLE = String.raw`(?:satt|satts|satta|fastställd|fastställt|fastställda|fastställts|angiven|angivet|angivna|angetts|bestämd|bestämt|bestämda|bestämts|preciserad|preciserat|preciserade|preciserats|reglerad|reglerat|reglerade|reglerats|införd|infört|införda|införts|ställt|ställts|lagfäst|lagfästa|lagfästs)`;
 /** The present-tense forms of the same, passive ("sätts") and active ("sätter"). */
 const SET_PASSIVE = String.raw`(?:sätts|fastställs|preciseras|ställs|införs|lagfästs)`;
-const SET_ACTIVE = String.raw`(?:sätter|fastställer|ställer|inför|preciserar|anger|visar)`;
+/** Not "ställer sig inte bakom", which is a position and no missing rule. */
+const SET_ACTIVE = String.raw`(?:sätter|fastställer|ställer(?!\s+sig)|inför|preciserar|anger|visar)`;
 /** `\b` is ASCII-only here, so a word ending is spelled out. */
 const WORD_END = String.raw`(?![a-zåäö])`;
 /** Up to `n` words inside one clause. */
 const words = (n: number) => String.raw`(?:[^\s.,;:!?]+\s+){0,${n}}?`;
+/** "Förordar att inget sådant krav införs" says what a document argues for, not what is missing. */
+const NOT_ADVOCATED = String.raw`(?<!(?:förorda|förordar|förordade|föreslår|föreslog|vill|ville)\s+att\s+)`;
 const SET_ABSENCE = [
   // "ingen/inget/inga <noun phrase> är satt / sätts"
-  String.raw`\b(?:ingen|inget|inga)\s+(?!beslut)${words(8)}(?:(?:är|var|har|hade|blir|blev)\s+${words(2)}${SET_PARTICIPLE}|${SET_PASSIVE})${WORD_END}`,
-  // "... är inte fastställt", "har inte satts", "inte lagfäst"
-  String.raw`\b(?:inte|ej)\s+${words(2)}${SET_PARTICIPLE}${WORD_END}`,
+  String.raw`${NOT_ADVOCATED}\b(?:ingen|inget|inga)\s+(?!beslut)${words(8)}(?:(?:är|var|har|hade|blir|blev)\s+${words(2)}${SET_PARTICIPLE}|${SET_PASSIVE})${WORD_END}`,
+  // "... är inte fastställt", "har inte satts", "inte lagfäst"; not "inte bara reglerad", and not the
+  // status "ännu inte infört" that an in_progress text may state
+  String.raw`\b(?:inte|ej)\s+(?!bara\s)${words(2)}(?!(?<=ännu\s+(?:inte|ej)\s+)infö)${SET_PARTICIPLE}${WORD_END}`,
   // "... fastställs inte", "sätter ingen gräns", "visar inga regler"
-  String.raw`\b(?:${SET_PASSIVE}|${SET_ACTIVE})\s+${words(2)}(?:inte|ej|ingen|inget|inga)${WORD_END}(?!\s+beslut)`,
-  // "saknar lag i kraft", "saknar egen post"; not "personer som saknar lagligt uppehåll"
-  String.raw`\bsaknar\s+${words(2)}(?:lag|lagstöd|författning|krav|regel|regler|post|finansiering|i\s+kraft)${WORD_END}`,
+  String.raw`\b(?:${SET_PASSIVE}|${SET_ACTIVE})\s+${words(2)}(?:inte|ej|ingen|inget|inga)${WORD_END}(?!\s+(?:beslut|bara))`,
+  // "saknar lag i kraft", "saknar egen post"
+  String.raw`\bsaknar\s+${words(2)}(?:lag|lagstöd|författning|post|finansiering|i\s+kraft)${WORD_END}`,
+  // "förslaget saknar krav"; not "personer som saknar krav på visum"
+  String.raw`(?<!\bsom\s+)\bsaknar\s+${words(2)}(?:krav|regel|regler)${WORD_END}`,
 ];
 
 /**
@@ -654,9 +660,14 @@ const TIDO_ABSENCE_EXTRA = new RegExp(
 export function absenceSentences(text: string): string[] {
   // "Dokumenten visar förslag, inget beslut" says what the listed documents show; it stays allowed.
   const noDecision = /,?\s*(?:och\s+)?(?:(?:inte|ej)\s+(?:något|ett)\s+beslut|inget\s+beslut)/gi;
+  // Likewise "dokumenten visar ingen kopplad författning", the premise the in_progress prompt states.
+  // Only as a whole statement: "visar ingen författning om <topic>" is an absence claim.
+  const noLinkedLaw =
+    /(?<=\bvisar\s+)ingen\s+(?:(?:kopplad|antagen|ändrad)(?:\s+eller\s+(?:kopplad|antagen|ändrad))?\s+)?(?:författning|lag)(?:\s+(?:som\s+är\s+)?kopplad\s+till\s+löftet)?(?=\s*(?:[.,;!?]|$|eller\s))/gi;
   return text
     .split(/(?<=[.!?])\s+/)
     .map((x) => x.replace(noDecision, ''))
+    .map((x) => x.replace(noLinkedLaw, ''))
     .filter((x) => ABSENCE_CLAIM.test(x) || TIDO_ABSENCE_EXTRA.test(x));
 }
 

@@ -54,7 +54,7 @@ const cacheDir = resolve(root, 'tools/out/absence-audit');
 mkdirSync(cacheDir, { recursive: true });
 
 const claims: CorpusClaim[] = [];
-for (const term of values.term!.split(',')) {
+for (const term of values.term!.split(',').map((t) => t.trim())) {
   const dir = resolve(root, 'src/data', term, 'promises');
   for (const file of readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
