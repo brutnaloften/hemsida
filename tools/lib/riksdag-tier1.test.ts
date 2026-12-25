@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   betDecisionText,
+  chamberDecision,
+  chamberDeparts,
   classifyOutcome,
   bodyStartPage,
   extractBet,
@@ -11,6 +13,7 @@ import {
   parseToc,
   stageOf,
   wanted,
+  winningReservations,
 } from './riksdag-tier1.ts';
 
 const row = (nums: [string, number] | null, title: string, page: number) =>
@@ -242,5 +245,121 @@ describe('extractTier1', () => {
     const doc = extractTier1('X1', 'sou', converted);
     expect(doc).toMatchObject({ dok_id: 'X1', doktyp: 'sou', stage: 'preparatory' });
     expect(doc.est_tokens).toBe(doc.sections[0]!.est_tokens);
+  });
+});
+
+describe('chamber decision (hemsida-x1oh)', () => {
+  const rdbeslut = (text: string) =>
+    `<dokuppgift><uppgift><kod>rdbeslut</kod><namn>Riksdagens beslut</namn><text>${text}</text></uppgift></dokuppgift>`;
+  const point = (punkt: string, rubrik: string, vinnare: string) =>
+    `<utskottsforslag><punkt>${punkt}</punkt><rubrik>${rubrik}</rubrik><forslag>x</forslag><vinnare>${vinnare}</vinnare></utskottsforslag>`;
+  const wrap = (html: string) => html.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const body = wrap(
+    '<h1>Utskottets förslag till riksdagsbeslut</h1><p>Riksdagen ställer sig bakom det som utskottet anför om digitala prov och tillkännager detta för regeringen.</p>' +
+      '<h1>Reservationer</h1>' +
+      '<h2>Lagförslaget, punkt 1 (SD)</h2><p>av A (SD).</p><h2>Förslag till riksdagsbeslut</h2><p>Riksdagen avslår lagförslaget.</p>' +
+      '<h2>Digitala nationella prov, punkt 3 (S, C, V, MP)</h2><p>av B (S).</p><h2>Förslag till riksdagsbeslut</h2><p>Riksdagen avslår motionerna.</p><h2>Ställningstagande</h2><p>Tillkännagivandet behövs inte.</p>' +
+      '<h1>Särskilda yttranden</h1><p>Ett yttrande.</p>',
+  );
+  const xml =
+    `<dokumentstatus><dokument><doktyp>bet</doktyp></dokument>` +
+    rdbeslut(
+      'Kammaren biföll dels reservation 2 under punkt 3, dels i övrigt utskottets förslag.',
+    ) +
+    `<dokutskottsforslag>${point('0', 'Återförvisning', 'avslag')}${point('1', 'Lagförslaget', 'utskottet')}${point('3', 'Digitala nationella prov', 'reservation 2')}${point('4', 'Budget', 'ovrigtyrkande')}${point('5', 'Delar som vilar', 'Avslagen')}${point('6', 'Okänt', '')}</dokutskottsforslag>` +
+    `<html>${body}</html></dokumentstatus>`;
+
+  it('lists the points where the committee did not win, skipping point 0 and unknown winners', () => {
+    const c = chamberDecision(xml);
+    expect(c?.text).toBe(
+      'Kammaren biföll dels reservation 2 under punkt 3, dels i övrigt utskottets förslag.',
+    );
+    expect(c?.overrides).toEqual([
+      { punkt: '3', rubrik: 'Digitala nationella prov', winner: 'reservation 2' },
+      { punkt: '4', rubrik: 'Budget', winner: 'ovrigtyrkande' },
+      { punkt: '5', rubrik: 'Delar som vilar', winner: 'Avslagen' },
+    ]);
+    expect(chamberDeparts(c ?? undefined)).toBe(true);
+  });
+
+  it('flags a point the rdbeslut text and the per-point winner disagree on (H901JuU35)', () => {
+    const c = chamberDecision(
+      rdbeslut(
+        'Kammaren biföll dels reservation 3 under punkt 3, dels i övrigt utskottets förslag.',
+      ) +
+        point('3', 'Övriga ändringar', 'utskottet') +
+        point('5', 'Mened', 'reservation 3'),
+    );
+    expect(c?.overrides.map((o) => o.punkt)).toEqual(['5']);
+    expect(c?.conflicts).toEqual(['3']);
+    expect(chamberDecision(xml)?.conflicts).toBeUndefined();
+  });
+
+  it('is null before a decision and plain when the chamber followed the committee', () => {
+    expect(chamberDecision('<dokumentstatus><doktyp>bet</doktyp></dokumentstatus>')).toBeNull();
+    const plain = chamberDecision(
+      rdbeslut('Kammaren biföll utskottets förslag.') + point('1', 'A', 'utskottet'),
+    );
+    expect(plain).toEqual({ text: 'Kammaren biföll utskottets förslag.', overrides: [] });
+    expect(chamberDeparts(plain ?? undefined)).toBe(false);
+    expect(chamberDeparts(undefined)).toBe(false);
+    // A decision with no overridden point but more to say (a bill sent back to rest) still departs.
+    expect(
+      chamberDeparts({
+        text: 'Kammaren beslutade att återförvisa regeringens lagförslag ...',
+        overrides: [],
+      }),
+    ).toBe(true);
+  });
+
+  it('finds the winning reservation by position and checks its point', () => {
+    const won = winningReservations(`<html>${body}</html>`, [
+      { punkt: '3', rubrik: 'Digitala nationella prov', winner: 'reservation 2' },
+    ]);
+    expect(won).toHaveLength(1);
+    expect(won[0]!.heading).toContain('Reservation 2, bifallen av kammaren');
+    expect(won[0]!.text).toContain('Riksdagen avslår motionerna.');
+    expect(won[0]!.text).toContain('Tillkännagivandet behövs inte.');
+    expect(won[0]!.text).not.toContain('Ett yttrande');
+    // A number whose heading names another point is not trusted.
+    expect(
+      winningReservations(`<html>${body}</html>`, [
+        { punkt: '3', rubrik: '', winner: 'reservation 1' },
+      ]),
+    ).toEqual([]);
+    expect(
+      winningReservations(`<html>${body}</html>`, [
+        { punkt: '4', rubrik: '', winner: 'ovrigtyrkande' },
+      ]),
+    ).toEqual([]);
+  });
+
+  it('reads a single reservation without a point heading, and numbered paragraph headings', () => {
+    const single = wrap(
+      '<h1>Utskottets förslag till riksdagsbeslut</h1><p>Riksdagen antar utskottets förslag.</p>' +
+        '<h1>Reservation</h1><p>Budget (S, C)</p><h2>Förslag till riksdagsbeslut</h2><p>Riksdagen antar regeringens förslag.</p>' +
+        '<h1>Särskilda yttranden</h1><p>Ett yttrande.</p>',
+    );
+    const won = winningReservations(`<html>${single}</html>`, [
+      { punkt: '1', rubrik: 'Budget', winner: 'reservation 1' },
+    ]);
+    expect(won).toHaveLength(1);
+    expect(won[0]!.text).toContain('Riksdagen antar regeringens förslag.');
+    expect(won[0]!.text).not.toContain('Ett yttrande');
+    const numbered = wrap(
+      '<h1>Reservationer</h1><p>1.Riktlinjerna, punkt 1 (M, KD)</p><p>Vi anser att förslaget under punkt 1 borde ha följande lydelse.</p>' +
+        '<p>2.Rambeslutet, punkt 2 (M, KD)</p><p>Ramarna enligt reservanterna.</p>',
+    );
+    const two = winningReservations(`<html>${numbered}</html>`, [
+      { punkt: '2', rubrik: 'Rambeslutet', winner: 'reservation 2' },
+    ]);
+    expect(two.map((x) => x.text)).toEqual(['Ramarna enligt reservanterna.']);
+  });
+
+  it('puts the winning reservation first in a bet extract and records the decision', () => {
+    const doc = extractTier1('H901UbU7', 'bet', xml);
+    expect(doc.chamber?.overrides.map((o) => o.punkt)).toEqual(['3', '4', '5']);
+    expect(doc.sections[0]!.heading).toContain('Reservation 2');
+    expect(doc.sections.map((s) => s.text).join('\n')).toContain('digitala prov');
   });
 });
