@@ -4,6 +4,7 @@ import { getDefaultTerm } from '@/lib/term-data';
 import { navTermHrefs } from '@/lib/terms';
 import { suggestPromiseUrl } from '@/lib/promise-page';
 import { SUBMISSION_NOTICE } from '@/lib/repo';
+import { webSubmissions } from '@/lib/web-submission-site';
 
 interface Props {
   /** Term of the page being shown; the term links fall back to the default term without it. */
@@ -12,7 +13,9 @@ interface Props {
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-const submitHref = suggestPromiseUrl();
+// With web submissions on, the form is on the site itself: same tab, no GitHub notice.
+const web = webSubmissions.enabled;
+const submitHref = web ? `${base}skicka-in/` : suggestPromiseUrl();
 
 const hrefs = navTermHrefs(base, Astro.props.term, await getDefaultTerm());
 const links = [
@@ -53,6 +56,16 @@ const current = (section: string) =>
           ))
         }
       </ul>
+      {
+        web ? (
+          <a
+            href={submitHref}
+            aria-current={segments[0] === 'skicka-in' ? 'page' : undefined}
+            class="hidden md:inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 whitespace-nowrap"
+          >
+            Föreslå ett löfte
+          </a>
+        ) : (
       <a
         href={submitHref}
         target="_blank"
@@ -63,6 +76,8 @@ const current = (section: string) =>
         Föreslå ett löfte<span aria-hidden="true">&nbsp;&#8599;</span>
         <span class="sr-only">. {SUBMISSION_NOTICE}</span>
       </a>
+        )
+      }
       <ThemeToggle client:load />
       <button
         type="button"
@@ -92,6 +107,17 @@ const current = (section: string) =>
           </li>
         ))
       }
+      {
+        web ? (
+          <li class="py-1">
+            <a
+              href={submitHref}
+              class="inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
+            >
+              Föreslå ett löfte
+            </a>
+          </li>
+        ) : (
       <li class="py-1">
         <a
           href={submitHref}
@@ -103,6 +129,8 @@ const current = (section: string) =>
         </a>
         <p class="mt-1 text-xs text-muted-foreground">{SUBMISSION_NOTICE}</p>
       </li>
+        )
+      }
     </ul>
   </div>
 </header>

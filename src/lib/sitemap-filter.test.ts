@@ -9,7 +9,18 @@ describe('sitemap filter', () => {
 
   it('keeps canonical pages only', () => {
     const keep = (path: string) => isSitemapPage(`https://example.se${path}`, '2026-2030');
-    expect(['/', '/2022-2026/', '/2026-2030/facit/', '/budget/stat/'].every(keep)).toBe(true);
-    expect(['/2026-2030/', '/search/', '/partier/m/', '/budget/'].some(keep)).toBe(false);
+    expect(
+      [
+        '/',
+        '/2022-2026/',
+        '/2026-2030/facit/',
+        '/budget/stat/',
+        '/skicka-in/',
+        '/integritet/',
+      ].every(keep),
+    ).toBe(true);
+    expect(['/2026-2030/', '/search/', '/partier/m/', '/budget/', '/inskick/'].some(keep)).toBe(
+      false,
+    );
   });
 });

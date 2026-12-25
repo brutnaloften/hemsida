@@ -7,6 +7,7 @@ import { getTerms } from '@/lib/term-data';
 import { suggestPromiseUrl } from '@/lib/promise-page';
 import { SUBMISSION_NOTICE } from '@/lib/repo';
 import { termPagePath } from '@/lib/terms';
+import { webSubmissions } from '@/lib/web-submission-site';
 
 interface Props {
   term: string;
@@ -28,6 +29,13 @@ const initialRows = rows.slice(0, LOFTER_PAGE_SIZE).map((r) => ({ ...r, text: ''
 >
   <div class="container mx-auto px-4 py-8 md:px-6 md:py-12">
     <h1 class="text-2xl font-bold tracking-tight md:text-4xl">Löften</h1>
+    {webSubmissions.enabled ? (
+    <p class="mt-2 text-sm text-muted-foreground">
+      Saknas ett löfte?{' '}
+      <a href={`${base}skicka-in/`} class="underline underline-offset-2 hover:text-foreground">Föreslå ett löfte</a>.
+      Du behöver inget konto.
+    </p>
+    ) : (
     <p class="mt-2 text-sm text-muted-foreground">
       Saknas ett löfte?{' '}
       <a
@@ -40,6 +48,7 @@ const initialRows = rows.slice(0, LOFTER_PAGE_SIZE).map((r) => ({ ...r, text: ''
       </a>
       {' '}(<a href={`${base}om-metoden/#skicka-in`} class="underline underline-offset-2 hover:text-foreground">så går det till</a>). {SUBMISSION_NOTICE}
     </p>
+    )}
     {
       rows.length === 0 ? (
         <div class="mt-6">

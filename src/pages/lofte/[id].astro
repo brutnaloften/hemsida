@@ -4,6 +4,8 @@ import type { GetStaticPaths } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import { AiTag } from '@/components/ui/ai-tag';
 import { SUBMISSION_NOTICE } from '@/lib/repo';
+import SubmissionForm from '@/components/submission/SubmissionForm';
+import { webSubmissions } from '@/lib/web-submission-site';
 import { VerdictBadge } from '@/components/ui/verdict-badge';
 import { AgreementBadge } from '@/components/ui/agreement-badge';
 import { PartyChip } from '@/components/ui/party-chip';
@@ -517,6 +519,39 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
           }
         </section>
 
+        {webSubmissions.enabled ? (
+        <section id="foresla-kalla" class="scroll-mt-20">
+          <h2 class={sideTitle}>Föreslå en källa</h2>
+          <p class="mt-2 text-sm text-muted-foreground">
+            Känner du till ett dokument från riksdagen som visar vad som har hänt med löftet? Skicka in
+            det här. Du behöver inget konto. Det du skickar in blir offentligt, och en AI granskar det
+            automatiskt mot dokumentet.{' '}
+            <a href={`${base}om-metoden/#skicka-in`} class={link}>Så går det till</a>
+          </p>
+          <details class="submission-details mt-2">
+            <summary class="inline-flex min-h-11 w-full cursor-pointer list-none items-center justify-center border-2 border-foreground px-4 text-sm font-medium hover:bg-muted lg:w-auto [&::-webkit-details-marker]:hidden">
+              Föreslå en källa
+            </summary>
+            <div class="mt-4">
+              <SubmissionForm
+                client:visible
+                mode={{ kind: 'evidence', promiseId: promise.id, promiseTitle: promise.title }}
+                apiUrl={webSubmissions.apiUrl}
+                turnstileSiteKey={webSubmissions.turnstileSiteKey}
+                githubUrl={suggestSourceUrl(promise)}
+                methodUrl={`${base}om-metoden/#skicka-in`}
+              />
+              <noscript>
+                <p class="text-sm">
+                  Formuläret behöver JavaScript. Har du ett GitHub-konto kan du{' '}
+                  <a href={suggestSourceUrl(promise)} class={link}>skicka in direkt på GitHub</a> i
+                  stället.
+                </p>
+              </noscript>
+            </div>
+          </details>
+        </section>
+        ) : (
         <section>
           <h2 class={sideTitle}>Saknas något?</h2>
           <p class="mt-2 text-sm text-muted-foreground">
@@ -537,6 +572,7 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
             <a href={`${base}om-metoden/#skicka-in`} class={link}>Så går det till</a>
           </p>
         </section>
+        )}
 
         {
           related.length > 0 && (

@@ -1,0 +1,158 @@
+---
+// Routed only while web submissions are on (astro.config.mjs, src/lib/web-submission-config.mjs).
+// Describes what the code actually stores: the Worker (worker/README.md, "Privacy"), the islands
+// in src/components/submission/ and the site's own localStorage keys. Change it with them.
+import Layout from '../layouts/Layout.astro';
+import { PUBLISHER } from '../lib/publisher';
+import { REPO_URL } from '../lib/repo';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const link = 'underline underline-offset-4 hover:text-foreground';
+const GITHUB_PRIVACY =
+  'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
+const description =
+  'Här står vilka uppgifter Brutna Löften sparar när du besöker sajten eller skickar in ett ' +
+  'förslag, och hur du får dem borttagna.';
+---
+
+<Layout
+  title="Integritet – Brutna Löften"
+  description={description}
+>
+  <article class="container mx-auto max-w-3xl space-y-10 px-4 py-10 md:px-6">
+    <header class="space-y-3">
+      <h1 class="text-3xl font-bold">Integritet</h1>
+      <p class="text-muted-foreground">
+        Här beskriver vi vilka uppgifter vi sparar när du besöker sajten och när du skickar in ett
+        förslag, var de finns och hur länge. Du behöver inget konto, och vi ber aldrig om ditt namn
+        eller din e-postadress.
+      </p>
+    </header>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">Vem ansvarar för uppgifterna?</h2>
+      <p>
+        Personuppgiftsansvarig är {PUBLISHER.name}, som ger ut sajten. Frågor och önskemål om
+        borttagning skickar du till{' '}
+        <a href={`mailto:${PUBLISHER.email}`} class={link}>{PUBLISHER.email}</a>.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">När du skickar in ett förslag</h2>
+      <p>
+        Det du skriver i formuläret blir ett offentligt ärende i{' '}
+        <a href={`${REPO_URL}/issues`} class={link}>projektets arkiv på GitHub</a>: löftet eller
+        partiet, dokumenten eller citatet och det du skriver under Övrigt. Godkänns förslaget hamnar
+        det också i ett ändringsförslag och sedan i sajtens data. Det är därför du kryssar i att du
+        förstår att inskicket blir offentligt. Skriv inga personuppgifter under Övrigt.
+      </p>
+      <p>
+        Vi publicerar inte vem som skickade in något. Ärendet skapas av sajtens egen GitHub-app och
+        inte av ett personligt konto.
+      </p>
+      <p>
+        Formuläret skickar inskicket till en tjänst som vi driver hos Cloudflare. Den ser din
+        IP-adress men sparar den aldrig. För att begränsa hur många inskick som kan komma från
+        samma anslutning räknar den i stället inskicken per hash av adressen och dagens datum.
+        Hashen är ändå en personuppgift. Med nyckeln och en känd IP-adress går det att räkna fram
+        samma hash, och nyckeln har vi. Tjänsten sparar också en hash av varje inskick,
+        så att samma inskick inte kan skickas två gånger direkt efter varandra. Räknarna
+        och hasharna raderas efter två dygn. Tjänsten för ingen logg över anrop.
+      </p>
+      <p>
+        Innan inskicket skickas kontrollerar Cloudflare Turnstile att det är en människa som
+        skickar. Då behandlar Cloudflare uppgifter om din webbläsare och anslutning
+        enligt sin{' '}
+        <a href="https://www.cloudflare.com/privacypolicy/" class={link}>integritetspolicy</a>.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">Svarslänken</h2>
+      <p>
+        Efter inskicket får du en personlig länk. Med den kan du se hur det går och dra tillbaka
+        inskicket. Har du föreslagit ett dokument kan du också skicka andra dokument om förslaget
+        avvisas. Länkens hemliga del står efter
+        tecknet #. Webbläsaren skickar inte med den delen när den hämtar sidan, och inte heller
+        till sidor du går vidare till. Sidan med svarslänken har ingen besöksstatistik. När sidan
+        har läst den hemliga delen tar den bort delen ur adressfältet. Sedan skickar sidan den bara
+        till vår tjänst hos Cloudflare. Webbläsarens historik kan ändå ha sparat hela länken.
+        Behandla den därför som ett lösenord: den som har länken kan göra samma saker som du.
+      </p>
+      <p>
+        Vi sparar bara en hash av länkens hemliga del, tillsammans med numren på dina ärenden och
+        hur många gånger du har svarat eller skickat in igen. Också det är personuppgifter, eftersom
+        den som har länken kan kopplas till ärendena. Uppgifterna raderas efter ett år, och sedan
+        slutar länken att fungera.
+      </p>
+      <p>
+        Drar du tillbaka ett inskick ersätter vi texten i ärendet med ett meddelande om att det är
+        tillbakadraget och stänger ärendet. Det går bara så länge granskningen inte har lett till
+        ett ändringsförslag. Att dra tillbaka ett inskick döljer texten, men det raderar inte alla
+        kopior av den.
+      </p>
+      <ul class="list-disc space-y-1 pl-5">
+        <li>
+          GitHub sparar ärendets tidigare versioner, och vem som helst som kan läsa ärendet kan se
+          dem. Vi kan ta bort ärendet med dess historik om du ber om det.
+        </li>
+        <li>
+          Kopior som redan har gjorts kan vi inte ta tillbaka: de e-postmeddelanden som GitHub
+          skickade till dem som följer projektet när ärendet skapades, offentliga arkiv över
+          händelser på GitHub som har sparat den ursprungliga texten, och kommentarer,
+          ändringsförslag eller sparade sidor som citerar den.
+        </li>
+      </ul>
+      <p>
+        Skicka därför bara in det du är beredd att låta vara offentligt. Har du tappat bort länken
+        kan du skriva till oss med numret på inskicket.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">Det som sparas i din webbläsare</h2>
+      <p>
+        Sajten sätter inga kakor. Några uppgifter sparas i din egen webbläsare och skickas inte till
+        oss:
+      </p>
+      <ul class="list-disc space-y-1 pl-5">
+        <li>om du har valt mörkt eller ljust tema,</li>
+        <li>
+          lönen och de andra uppgifterna du fyller i på{' '}
+          <a href={`${base}budget/`} class={link}>budgetsidan</a>, om du gör det,
+        </li>
+        <li>
+          numren på de inskick du har skickat från den här webbläsaren och deras svarslänkar, så att
+          du hittar dem under <a href={`${base}inskick/`} class={link}>Dina inskick</a>. Där kan du
+          också ta bort dem. Öppnar du en svarslänk i en annan webbläsare sparas den inte där.
+        </li>
+      </ul>
+      <p>Du kan tömma allt det här när du vill genom att rensa webbplatsdata i webbläsaren.</p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">Besöksstatistik och drift</h2>
+      <p>
+        Vi räknar sidvisningar med Umami, som vi driver själva. Umami registrerar vilken sida du
+        besöker, vilken sida du kom från, webbläsare, operativsystem, typ av enhet och land. Din
+        IP-adress används i förbigående för att ta reda på landet och för att räkna ut en
+        besöksidentitet som byts ut regelbundet, men den sparas inte. Umami sätter inga kakor.
+        Sajten ligger på GitHub Pages, och GitHub behandlar uppgifter om anslutningen enligt
+        sin <a href={GITHUB_PRIVACY} class={link}>integritetspolicy</a>.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">Dina rättigheter</h2>
+      <p>
+        Du har rätt att få veta vilka uppgifter vi har om dig, att få dem rättade eller borttagna
+        och att invända mot hur vi använder dem. Skriv till{' '}
+        <a href={`mailto:${PUBLISHER.email}`} class={link}>{PUBLISHER.email}</a>. Uppgifterna om
+        anslutningar använder vi för att hindra missbruk av formuläret, och inskicket publicerar vi
+        för att du har bett om det. Är du inte nöjd med hur vi hanterar dina uppgifter kan du vända
+        dig till <a href="https://www.imy.se/" class={link}>Integritetsskyddsmyndigheten</a>.
+      </p>
+    </section>
+  </article>
+</Layout>

@@ -15,6 +15,8 @@ import { getTerms } from '@/lib/term-data';
 import { ROLE_LABELS, isTermEnded, partyRole, termOfFilePath, termPagePath } from '@/lib/terms';
 import { partyRoleHistory, roleHistoryShort, roleHistoryText } from '@/lib/role-changes';
 import { AREAS } from '@/schema/areas';
+import { currentTermId } from '@/lib/submission-form-data';
+import { webSubmissions } from '@/lib/web-submission-site';
 
 interface Props {
   term: string;
@@ -33,6 +35,15 @@ const all = (await getCollection('promises'))
 const model = buildPartyModel(termRecord, party, sources, all);
 const ended = isTermEnded(termRecord, terms);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// New promises are taken only for the current term (docs/user-submissions.md, section 2).
+const suggestHref =
+  webSubmissions.enabled &&
+  currentTermId(
+    terms.map((t) => t.id),
+    new Date(),
+  ) === term
+    ? `${base}skicka-in/?parti=${party.toLowerCase()}`
+    : undefined;
 
 // The agreement the party stands behind in this term, read from the term record (zero or one in practice).
 const agreement = model.agreements[0];
@@ -196,6 +207,12 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
           )}
           <section class="mt-10">
             <h2 class="mb-3 text-xl font-semibold">Löften</h2>
+            {suggestHref && (
+              <p class="mb-3 text-sm text-muted-foreground">
+                Saknas ett löfte?{' '}
+                <a href={suggestHref} class="underline underline-offset-2 hover:text-foreground">Föreslå det</a>.
+              </p>
+            )}
             <PartyList
               client:load
               rows={rows}
