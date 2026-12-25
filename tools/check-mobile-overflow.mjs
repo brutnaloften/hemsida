@@ -1,6 +1,7 @@
 // Manual regression guard: fail if any built page scrolls horizontally on a phone, or if an AI-tag
 // popup (opened by hover and by keyboard focus, and kept open across a viewport resize) is not fully
-// inside the viewport, or if an AI tag sits inside a link. HTTP errors and page crashes fail the run.
+// inside the viewport, if a touch tap does not leave it open, or if an AI tag sits inside a link. HTTP
+// errors and page crashes fail the run.
 // Needs Playwright (not a repo dependency): `npm i --no-save playwright && npx playwright install chromium`
 // or point PLAYWRIGHT at an existing install (absolute path to its index.mjs). Usage:
 //   pnpm build && pnpm preview --port 4321 &
@@ -121,6 +122,20 @@ const measureTag = (page, n, open, block) =>
 const adjacent = (m) =>
   [m.top - m.anchorBottom, m.anchorTop - m.bottom].some((gap) => gap >= -1 && gap <= 40);
 
+/** A touch tap must leave the popup open, also after the events that follow the tap. */
+const checkTap = async (page, path) => {
+  await closePopup(page);
+  await page.mouse.move(0, 0);
+  const anchor = page.locator('.ai-tag').first().locator('button');
+  await anchor.evaluate((a) => a.scrollIntoView({ block: 'center' }));
+  await anchor.tap();
+  await page.waitForTimeout(100);
+  tagsChecked++;
+  if (await page.locator('#ai-warning').isHidden())
+    fail(`${path} (AI tag #0, tap): popup #ai-warning not open after the tap`);
+  await anchor.blur();
+};
+
 /** A popup left open while the viewport turns from landscape to portrait must move with its tag. */
 const checkResize = async (page, n, path) => {
   await closePopup(page);
@@ -215,7 +230,10 @@ const checkPage = async (page, state, path) => {
         fail(`${label}: opening it makes the page ${m.over}px too wide`);
     }
   }
-  if (count > 0) await checkResize(page, count - 1, path);
+  if (count > 0) {
+    await checkTap(page, path);
+    await checkResize(page, count - 1, path);
+  }
   if (state.problem) fail(`${path}: ${state.problem}`);
 };
 
@@ -223,7 +241,9 @@ const queue = paths.filter((_, i) => i % sample === 0);
 let next = 0;
 // One context per worker, so each has its own mouse and focus.
 const worker = async () => {
-  const page = await (await browser.newContext({ viewport: { width, height: 800 } })).newPage();
+  const page = await (
+    await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true })
+  ).newPage();
   // Page errors and crashes are failures, not something to swallow.
   const state = { problem: null };
   page.on('pageerror', (e) => (state.problem = `page error: ${e.message}`));

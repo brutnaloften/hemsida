@@ -179,7 +179,9 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
         place();
       };
       // Stay open while the pointer or focus moves between a tag and the popup.
-      const hide = (e: MouseEvent | FocusEvent) => {
+      const hide = (e: PointerEvent | FocusEvent) => {
+        // A finger leaves the tag when it lifts; only the mouse closes the popup by leaving.
+        if ("pointerType" in e && e.pointerType !== "mouse") return;
         const next = e.relatedTarget as Node | null;
         if (!tagOf(e.target) && !popup.contains(e.target as Node)) return;
         if (next && (popup.contains(next) || tagOf(next))) return;
@@ -203,7 +205,8 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
       window.addEventListener("resize", place);
       document.addEventListener("mouseover", show);
       document.addEventListener("focusin", show);
-      document.addEventListener("mouseout", hide);
+      // pointerout, not mouseout: after a tap Chromium can send mouseout for where the mouse rests.
+      document.addEventListener("pointerout", hide);
       document.addEventListener("focusout", hide);
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") popup.hidden = true;
