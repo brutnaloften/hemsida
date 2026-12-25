@@ -79,7 +79,13 @@ import { blockedDokIds, loadVerdictHistory } from './lib/data-review/history.ts'
 import { CONFIDENCES } from './lib/link/config.ts';
 import { addDecisions, isBetDecided } from './lib/decided-by.ts';
 import { SFS_JUDGE_TEMPLATE_VERSION, SFS_RECHECK_TEMPLATE_VERSION } from './lib/sfs-judge.ts';
-import { applySfsPropCorrections, sfsPropCorrectionsSchema } from './lib/sfs-register.ts';
+import {
+  applySfsPropCorrections,
+  applySfsSupplements,
+  sfsPropCorrectionsSchema,
+  sfsSupplementsSchema,
+  type SfsStore,
+} from './lib/sfs-register.ts';
 import { loadJson, writeJson } from './lib/json.ts';
 import { defaultStorePath } from './lib/riksdag-ingest.ts';
 import { isRiksdagEvidence, promiseSchema, verdictSchema } from './lib/schema.ts';
@@ -246,7 +252,13 @@ if (!!values['sfs-store'] !== !!values['sfs-run']) {
   throw new Error('--sfs-store and --sfs-run go together');
 }
 if (values['sfs-store']) {
-  const sfsStore = loadJson(resolve(values['sfs-store'])) as SfsInput;
+  // Laws the register gives no Förarbeten are added here too, so an older store has them.
+  const supplementsFile = resolve(root, 'tools/sfs-supplements.json');
+  const sfsStore = applySfsSupplements(
+    loadJson(resolve(values['sfs-store'])) as SfsStore,
+    existsSync(supplementsFile) ? sfsSupplementsSchema.parse(loadJson(supplementsFile)) : {},
+    docs,
+  );
   // Several runs, comma separated, earliest first: a later run's judgement of the same
   // (promise, law) replaces the earlier one.
   const sfsResults = mergeSfsResults(
