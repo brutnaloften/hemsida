@@ -579,6 +579,16 @@ jobs:
             writeFileSync('$RUNNER_TEMP/issue.json', JSON.stringify(issue));
           "
 
+      # Revising a new promise re-reads its source PDF. The runner's system python has no pypdf (PEP 668 also blocks a
+      # system-wide pip install), so it goes into a venv that is put first on PATH: the extractor
+      # runs `python3 -I`, which ignores `pip --user` installs but sees a venv's packages.
+      - name: Install pypdf
+        if: success() && steps.gate2.outputs.proceed == 'true' && github.event_name == 'issue_comment'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pdfvenv"
+          "$RUNNER_TEMP/pdfvenv/bin/pip" install --require-hashes -r tools/requirements-pdf.txt
+          echo "$RUNNER_TEMP/pdfvenv/bin" >> "$GITHUB_PATH"
+
       # The ONLY step with ANTHROPIC_API_KEY alongside the re-review call — no git/gh token
       # anywhere in this block (epic design S-11). `process-submission.ts` itself never touches
       # git; the triggering comment's text is threaded into the DRAFTER only (never the reviewer,

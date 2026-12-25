@@ -77,6 +77,9 @@ Both submission types go through the same pipeline shape (parse → resolve → 
      reviewer (`reviewNewPromise`, `tools/lib/submission/promise-review.ts`, a different model
      from the drafter) checks fidelity (does the drafted record actually match what the quote
      says) and runs a duplicate check against existing promises.
+     Every manifesto and agreement source is a PDF, extracted with pypdf, which GitHub's runners do
+     not ship. `submission-process.yml` and the `--revise` path of `submission-review.yml` install
+     the hash-pinned `tools/requirements-pdf.txt` into a venv first.
 4. **Outcome.** `open_pr` only when every step succeeded and the reviewer's decision is defensible
    at high confidence with no hard findings. Otherwise: `reject` (closes the issue, Swedish
    explanation of exactly what failed — unreachable source, quote not found, low confidence, not
