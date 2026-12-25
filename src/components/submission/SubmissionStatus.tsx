@@ -330,6 +330,12 @@ function ReplyView({
         </p>
       )}
 
+      {action === null && (
+        <p className="text-sm text-muted-foreground">
+          Spara svarslänken om du vill öppna inskicket igen. Vi har tagit bort den hemliga delen ur
+          adressfältet, och länken finns bara sparad i den webbläsare som du skickade in från.
+        </p>
+      )}
       {action === 'reply' && (
         <section className="space-y-4">
           <h2 ref={actionHeading} tabIndex={-1} className="text-lg font-semibold">
@@ -515,7 +521,8 @@ export default function SubmissionStatus({ apiUrl, turnstileSiteKey }: Props) {
             )
           }
           onLookup={(n) => {
-            history.pushState(null, '', `?nr=${n}`);
+            // Absolute: a relative URL would resolve against <base href> to the start page.
+            history.pushState(null, '', `${location.pathname}?nr=${n}`);
             setTarget({ kind: 'status', number: n });
           }}
         />

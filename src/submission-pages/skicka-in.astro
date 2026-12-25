@@ -17,19 +17,22 @@ if (!data) throw new Error('skicka-in: no current term to take new promises for'
 const lofterHref = `${base}${termPagePath('lofter', await getDefaultTerm())}`;
 const githubUrl = suggestPromiseUrl();
 const link = 'underline underline-offset-2 hover:text-foreground';
+const description =
+  'Saknas ett löfte på sajten? Skicka in ett citat ur valmanifestet eller överenskommelsen. ' +
+  'Du behöver inget konto.';
 ---
 
 <Layout
   title="Föreslå ett löfte – Brutna Löften"
-  description="Saknas ett löfte på sajten? Skicka in ett citat ur valmanifestet eller överenskommelsen. Du behöver inget konto."
+  description={description}
 >
   <article class="container mx-auto max-w-2xl space-y-6 px-4 py-8 md:px-6 md:py-12">
     <header class="space-y-3">
       <h1 class="text-2xl font-bold tracking-tight md:text-4xl">Föreslå ett löfte</h1>
       <p>
         Har vi missat ett löfte? Skicka in det här med ett ordagrant citat ur källan. Du behöver
-        inget konto. Det du skickar in blir offentligt, och en AI granskar det automatiskt mot källan.
-        Vi tar emot löften för mandatperioden {data.term.replace('-', '–')}.{' '}
+        inget konto. Det du skickar in blir offentligt, och en AI granskar det automatiskt mot
+        källan. Vi tar emot löften för mandatperioden {data.term.replace('-', '–')}.{' '}
         <a href={`${base}om-metoden/#skicka-in`} class={link}>Så går det till</a>
       </p>
       <p class="text-sm text-muted-foreground">
@@ -54,9 +57,8 @@ const link = 'underline underline-offset-2 hover:text-foreground';
     </noscript>
 
     <p class="text-xs text-muted-foreground">
-      Läs om hur vi hanterar uppgifterna i inskicket på sidan om <a href={`${base}integritet/`} class={link}
-        >integritet</a
-      >.
+      Läs om hur vi hanterar uppgifterna i inskicket på sidan om{' '}
+      <a href={`${base}integritet/`} class={link}>integritet</a>.
     </p>
   </article>
 </Layout>

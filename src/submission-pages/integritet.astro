@@ -8,11 +8,16 @@ import { REPO_URL } from '../lib/repo';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const link = 'underline underline-offset-4 hover:text-foreground';
+const GITHUB_PRIVACY =
+  'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
+const description =
+  'Vilka uppgifter Brutna Löften sparar när du besöker sajten och när du skickar in ett förslag, ' +
+  'och hur du får dem borttagna.';
 ---
 
 <Layout
   title="Integritet – Brutna Löften"
-  description="Vilka uppgifter Brutna Löften sparar när du besöker sajten och när du skickar in ett förslag, och hur du får dem borttagna."
+  description={description}
 >
   <article class="container mx-auto max-w-3xl space-y-10 px-4 py-10 md:px-6">
     <header class="space-y-3">
@@ -49,11 +54,11 @@ const link = 'underline underline-offset-4 hover:text-foreground';
       <p>
         Formuläret skickar inskicket till en tjänst som vi driver hos Cloudflare. Den ser din
         IP-adress men sparar den aldrig. För att begränsa hur många inskick som kan komma från
-        samma anslutning räknar den i stället inskicken per hash av adressen och dagens datum. Hashen
-        är ändå en personuppgift, eftersom vi har nyckeln och den som känner till adressen kan räkna
-        fram samma hash med den. Tjänsten sparar också en hash av varje
-        inskick, så att samma inskick inte kan skickas två gånger direkt efter varandra. Räknarna och
-        hasharna raderas efter två dygn. Tjänsten för ingen logg över anrop.
+        samma anslutning räknar den i stället inskicken per hash av adressen och dagens datum.
+        Hashen är ändå en personuppgift, eftersom vi har nyckeln och den som känner till adressen
+        kan räkna fram samma hash med den. Tjänsten sparar också en hash av varje inskick,
+        så att samma inskick inte kan skickas två gånger direkt efter varandra. Räknarna
+        och hasharna raderas efter två dygn. Tjänsten för ingen logg över anrop.
       </p>
       <p>
         Innan inskicket skickas gör Cloudflare Turnstile en säkerhetskontroll av att det är en
@@ -67,23 +72,23 @@ const link = 'underline underline-offset-4 hover:text-foreground';
       <h2 class="text-xl font-semibold">Svarslänken</h2>
       <p>
         Efter inskicket får du en personlig länk. Med den kan du se hur det går, skicka andra
-        dokument om inskicket avvisas och dra tillbaka det. Länkens hemliga del står efter tecknet #.
-        Webbläsaren skickar inte med den delen när den hämtar sidan, och inte heller till sidor du
-        går vidare till. Sidan med svarslänken har ingen besöksstatistik, och när den har läst den
-        hemliga delen tar den bort den ur adressfältet. Sedan skickar sidan den bara till vår tjänst
-        hos Cloudflare. Webbläsarens historik kan ändå ha sparat hela länken. Behandla den därför som
-        ett lösenord: den som har länken kan göra samma saker som du.
+        dokument om inskicket avvisas och dra tillbaka det. Länkens hemliga del står efter
+        tecknet #. Webbläsaren skickar inte med den delen när den hämtar sidan, och inte heller
+        till sidor du går vidare till. Sidan med svarslänken har ingen besöksstatistik, och när den
+        har läst den hemliga delen tar den bort den ur adressfältet. Sedan skickar sidan den bara
+        till vår tjänst hos Cloudflare. Webbläsarens historik kan ändå ha sparat hela länken.
+        Behandla den därför som ett lösenord: den som har länken kan göra samma saker som du.
       </p>
       <p>
-        Vi sparar bara en hash av länkens hemliga del, tillsammans med numren på dina ärenden och hur
-        många gånger du har svarat eller skickat in igen. Också det är personuppgifter, eftersom den
-        som har länken kan kopplas till ärendena. Uppgifterna raderas efter ett år, och sedan slutar
-        länken att fungera.
+        Vi sparar bara en hash av länkens hemliga del, tillsammans med numren på dina ärenden och
+        hur många gånger du har svarat eller skickat in igen. Också det är personuppgifter, eftersom
+        den som har länken kan kopplas till ärendena. Uppgifterna raderas efter ett år, och sedan
+        slutar länken att fungera.
       </p>
       <p>
         Drar du tillbaka ett inskick ersätter vi texten i ärendet med ett meddelande om att det är
-        tillbakadraget och stänger ärendet. Det går bara så länge granskningen inte har lett till ett
-        ändringsförslag. Att dra tillbaka ett inskick döljer texten, men det raderar inte alla
+        tillbakadraget och stänger ärendet. Det går bara så länge granskningen inte har lett till
+        ett ändringsförslag. Att dra tillbaka ett inskick döljer texten, men det raderar inte alla
         kopior av den.
       </p>
       <ul class="list-disc space-y-1 pl-5">
@@ -131,11 +136,9 @@ const link = 'underline underline-offset-4 hover:text-foreground';
         Vi räknar sidvisningar med Umami, som vi driver själva. Umami registrerar vilken sida du
         besöker, vilken sida du kom från, webbläsare, operativsystem, typ av enhet och land. Din
         IP-adress används i förbigående för att ta reda på landet och för att räkna ut en
-        besöksidentitet som byts ut regelbundet, men den sparas inte. Umami sätter inga kakor. Sajten ligger på GitHub Pages, och GitHub behandlar uppgifter om
-        anslutningen enligt sin{' '}
-        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" class={link}
-          >integritetspolicy</a
-        >.
+        besöksidentitet som byts ut regelbundet, men den sparas inte. Umami sätter inga kakor.
+        Sajten ligger på GitHub Pages, och GitHub behandlar uppgifter om anslutningen enligt
+        sin <a href={GITHUB_PRIVACY} class={link}>integritetspolicy</a>.
       </p>
     </section>
 
