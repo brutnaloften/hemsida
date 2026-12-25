@@ -93,5 +93,15 @@
     "relevance": "partial",
     "note": null,
     "reason": "Relevance lowered by hand from full to partial in PR 423 (SOU 2026:64)."
+  },
+  "val2018-sd-riktiga-livstidsstraff::H603138": {
+    "relevance": "partial",
+    "note": "Propositionen gör att livstids fängelse döms ut oftare för mord. Den ändrar inte vad ett livstidsstraff innebär, alltså att det ska gälla på riktigt för de särskilt farliga.",
+    "reason": "hemsida-16lu: Prop. 2018/19:138 (Straffet för mord) widens when life imprisonment is imposed for murder. SD's manifesto promises 'riktiga livstidsstraff för de särskilt farliga brottslingarna', i.e. life sentences that last; the bill's law SFS 2019:805 is already overridden to none for that reason, so the bill cannot be full. Partial (a neighbouring step on the same sentence), not full."
+  },
+  "val2018-m-myndighet-for-psykologiskt-forsvar::H801FöU4": {
+    "relevance": "partial",
+    "note": "Riksdagen ställde sig bakom inriktningen för totalförsvaret, där regeringen anger att den avser att inrätta myndigheten 2022. Själva myndigheten inrättades av regeringen, inte genom detta beslut.",
+    "reason": "hemsida-16lu: Bet. 2020/21:FöU4 only welcomes the government's intention to set up the agency in 2022; for an other_action promise a full bet must be the act itself (docs/data-model.md, 'Other-action promises'). The same betänkande is partial on januari-myndighet-for-psykologiskt-forsvar; this aligns the two."
   }
 }

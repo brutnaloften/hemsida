@@ -19,7 +19,7 @@
   "verdict": {
     "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i mars 2021 om ändrade regler i sjukförsäkringen, och lagen trädde i kraft den 15 mars 2021. Den skjuter upp prövningen mot normalt förekommande arbete när personen sannolikt kan återgå till sin arbetsgivare senast dag 365, vilket täcker en del av löftet. I oktober 2021 beslutade riksdagen om en ändring där prövningen efter dag 180 sker mot en angiven yrkesgrupp.",
+    "reasoning": "Regeringen föreslog i januari 2021 ändrade regler i sjukförsäkringen: prövningen mot normalt förekommande arbete vid dag 180 skjuts upp när personen sannolikt återgår till sin arbetsgivare senast dag 365. Riksdagen beslutade om detta i mars 2021 och ändringen i socialförsäkringsbalken trädde i kraft den 15 mars 2021. Lagen täcker en del av löftet, en svagare variant än prövning mot yrken inom det egna kompetensområdet.",
     "date": "2026-12-24",
     "history": [
       {
@@ -65,16 +65,6 @@
       "url": "https://svenskforfattningssamling.se/doc/2021160.html",
       "relevance": "partial",
       "note": "Ingen generell prövning mot yrken inom den försäkrades kompetensområde i stället för hela arbetsmarknaden fram till dag 365. Ändringen gäller bara dem som väntas återgå till sin arbetsgivare, och den innebär att prövningen skjuts upp, inte att den ändras."
-    },
-    {
-      "kind": "bet",
-      "dok_id": "H901SfU5",
-      "designation": "Bet. 2021/22:SfU5",
-      "title": "Angiven yrkesgrupp – åtgärder för en begriplig sjukförsäkring",
-      "date": "2021-10-22",
-      "url": "https://data.riksdagen.se/dokument/H901SfU5.html",
-      "relevance": "full",
-      "note": null
     }
   ]
 }

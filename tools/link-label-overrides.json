@@ -734,5 +734,53 @@
     "stage": "definitive",
     "reason": "The Riksdag adopted Prop. 2021/22:134 with the new residence permit for highly qualified people to look for work or explore starting a business, but only for those with a degree at advanced level and for at most nine months; expertise without such a degree is not covered, as the SFS 2022:303 entry notes. The chamber override in this betänkande (human smuggling) does not touch it.",
     "date": "2026-12-25"
+  },
+  {
+    "promise_id": "val2018-v-social-trygghet-for-foretagare",
+    "dok_id": "H903126",
+    "label": "no_match",
+    "stage": "preparatory",
+    "reason": "hemsida-mht7: Prop. 2021/22:126 is only the bill behind SFS 2022:445, a 25 percent tax reduction on the unemployment-fund fee for every member (67 kap. 49-52 §§ inkomstskattelagen), now overridden to none in tools/sfs-overrides.json. It was linked only from the law side; it is not aimed at people who start a business and changes neither cover nor benefits, so it says nothing about stronger social security for new business owners.",
+    "date": "2026-12-25"
+  },
+  {
+    "promise_id": "val2018-v-social-trygghet-for-foretagare",
+    "dok_id": "H901SkU24",
+    "label": "no_match",
+    "stage": "definitive",
+    "reason": "hemsida-mht7: Bet. 2021/22:SkU24 is only the bill behind SFS 2022:445, a 25 percent tax reduction on the unemployment-fund fee for every member (67 kap. 49-52 §§ inkomstskattelagen), now overridden to none in tools/sfs-overrides.json. It was linked only from the law side; it is not aimed at people who start a business and changes neither cover nor benefits, so it says nothing about stronger social security for new business owners.",
+    "date": "2026-12-25"
+  },
+  {
+    "promise_id": "val2018-s-obligatorisk-lovskola",
+    "dok_id": "H90336",
+    "label": "no_match",
+    "stage": "preparatory",
+    "reason": "hemsida-16lu: Prop. 2021/22:36 is the subject-grades reform. Its only lovskola change rewords the existing 10 kap. 23 a § skollagen (an offer after year 8, 50 hours, in force since 2017) from the knowledge requirements to 'betygskriterierna för betyget E'; it neither extends lovskola nor makes it compulsory. The lovskola extension is Prop. 2021/22:111 (SFS 2022:730), which stays partial.",
+    "date": "2026-12-25"
+  },
+  {
+    "promise_id": "val2018-s-obligatorisk-lovskola",
+    "dok_id": "H901UbU7",
+    "label": "no_match",
+    "stage": "definitive",
+    "reason": "hemsida-16lu: Bet. 2021/22:UbU7 decided Prop. 2021/22:36, the subject-grades reform; its lovskola content is only the rewording of the existing 23 a § to the new grading terms (see the H90336 entry). Not progress on a compulsory lovskola.",
+    "date": "2026-12-25"
+  },
+  {
+    "promise_id": "val2018-m-aganderattsutredning",
+    "dok_id": "H601KU27",
+    "label": "no_match",
+    "stage": "definitive",
+    "reason": "hemsida-16lu: Bet. 2018/19:KU27 point 15 rejects the M motion for an äganderätts- och näringsfrihetskommission ('Motionen 2018/19:2812 yrkande 9 avstyrks därför', with an M reservation). A betänkande that only rejects motions is no step towards the inquiry; the promise rests on Dir. 2019:46.",
+    "date": "2026-12-25"
+  },
+  {
+    "promise_id": "val2018-sd-bedomning-dag-180-rehabiliteringskedjan",
+    "dok_id": "H901SfU5",
+    "label": "no_match",
+    "stage": "definitive",
+    "reason": "hemsida-16lu: Bet. 2021/22:SfU5 decided Prop. 2020/21:171 (SFS 2021:990, overridden to none in tools/sfs-overrides.json): the assessment after day 180 against normally occurring work in an 'angiven yrkesgrupp' is a clarity change, 'varken bredare eller smalare', not a narrowing to the person's own competence area. It was labelled full on topic alone.",
+    "date": "2026-12-25"
   }
 ]
