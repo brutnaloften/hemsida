@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["nyanlända", "trygghetssystem", "kvalificering", "bidrag"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i oktober 2023 en utredning i uppdrag att föreslå en ny modell där nyanlända och icke-medborgare gradvis kvalificerar sig till socialförsäkring och ekonomiskt bistånd genom arbete, vistelsetid och egen insats. Riksdagen beslutade i maj 2026 om en kvalificeringstid, som kan förkortas genom arbete, för bosättningsbaserade förmåner i socialförsäkringen.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen gav i oktober 2023 en utredare i uppdrag att ta fram en ny modell för kvalificering till socialförsäkring och bistånd för nyanlända. I februari 2026 lade regeringen fram ett förslag om kvalificering till socialförsäkringen, och riksdagen beslutade om det i maj 2026. Den beslutade lagändringen i socialförsäkringsbalken träder i kraft 1 januari 2027 och täcker en del av löftet.",
+    "date": "2026-12-25",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i oktober 2023 en utredning i uppdrag att föreslå en ny modell där nyanlända och icke-medborgare gradvis kvalificerar sig till socialförsäkring och ekonomiskt bistånd genom arbete, vistelsetid och egen insats. Riksdagen beslutade i maj 2026 om en kvalificeringstid, som kan förkortas genom arbete, för bosättningsbaserade förmåner i socialförsäkringen.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -41,6 +47,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03136",
+      "designation": "Prop. 2025/26:136",
+      "title": "Kvalificering till socialförsäkringen",
+      "date": "2026-02-23",
+      "url": "https://data.riksdagen.se/dokument/HD03136.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SfU21",
       "designation": "Bet. 2025/26:SfU21",
@@ -49,6 +65,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01SfU21.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-853",
+      "designation": "SFS 2026:853",
+      "title": "Lag (2026:853) om ändring i socialförsäkringsbalken",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026853.html",
+      "relevance": "partial",
+      "note": "Kvalificeringen gäller bara vissa bosättningsbaserade förmåner, inte trygghetssystemen i övrigt, och gäller inte personer som bosatt sig före ikraftträdandet."
     }
   ]
 }
