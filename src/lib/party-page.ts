@@ -5,7 +5,7 @@
  * sources and the term's promises; nothing here names an agreement or a party role.
  */
 import { AREAS } from '@/schema/areas';
-import { agreementName } from '@/schema/promise';
+import { AGREEMENT_OUTCOMES, VERDICTS, agreementName } from '@/schema/promise';
 import type { AgreementOutcome, Evidence, PromiseRecord } from '@/schema/promise';
 import type { Term } from '@/schema/term';
 import { agreementOutcomeCounts, agreementPointStats } from '@/lib/party-stats';
@@ -140,15 +140,44 @@ export function filterPartyRows(rows: readonly PartyRow[], f: PartyFilter): Part
   );
 }
 
+/**
+ * Number of rows per sidebar option. Each filter group counts the rows that match every other
+ * filter but not its own selection, so a count says what ticking that option would show.
+ */
+export function partyFacetCounts(rows: readonly PartyRow[], f: PartyFilter) {
+  const verdict = Object.fromEntries(VERDICTS.map((v) => [v, 0])) as Record<
+    PartyRow['verdict'],
+    number
+  >;
+  const outcome = Object.fromEntries(AGREEMENT_OUTCOMES.map((o) => [o, 0])) as Record<
+    AgreementOutcome,
+    number
+  >;
+  for (const r of filterPartyRows(rows, { ...f, verdicts: [] })) verdict[r.verdict]++;
+  for (const r of filterPartyRows(rows, { ...f, outcomes: [] })) {
+    if (r.outcome) outcome[r.outcome]++;
+  }
+  return { verdict, outcome };
+}
+
+/** Order of the rows within each group. */
+export type PartySort = 'titel' | 'bedomning';
+
 export interface RowGroup {
   /** Area name, or null for the "Övriga utfästelser" group. */
   area: string | null;
   rows: PartyRow[];
 }
 
-/** Groups in AREAS order, rows sorted by title; mid-term pledges form a last group. */
-export function groupRows(rows: readonly PartyRow[]): RowGroup[] {
+/**
+ * Groups in AREAS order; mid-term pledges form a last group. Rows are sorted by title, or by
+ * assessment with title order among equals.
+ */
+export function groupRows(rows: readonly PartyRow[], sort: PartySort = 'titel'): RowGroup[] {
   const sorted = [...rows].sort((a, b) => a.title.localeCompare(b.title, 'sv'));
+  if (sort === 'bedomning') {
+    sorted.sort((a, b) => VERDICTS.indexOf(a.verdict) - VERDICTS.indexOf(b.verdict));
+  }
   const groups: RowGroup[] = AREAS.map((area) => ({
     area: area as string | null,
     rows: sorted.filter((r) => !r.other && r.area === area),
@@ -157,14 +186,17 @@ export function groupRows(rows: readonly PartyRow[]): RowGroup[] {
   return groups.filter((g) => g.rows.length > 0);
 }
 
-/** Cut groups after `limit` rows in total (the group containing the limit is cut in place). */
+/**
+ * Whole groups until at least `limit` rows are included, so that no area is split between
+ * two "Visa fler" steps.
+ */
 export function limitGroups(groups: readonly RowGroup[], limit: number): RowGroup[] {
   const out: RowGroup[] = [];
-  let left = limit;
+  let count = 0;
   for (const g of groups) {
-    if (left <= 0) break;
-    out.push({ area: g.area, rows: g.rows.slice(0, left) });
-    left -= g.rows.length;
+    if (count >= limit) break;
+    out.push(g);
+    count += g.rows.length;
   }
   return out;
 }

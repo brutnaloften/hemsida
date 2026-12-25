@@ -320,7 +320,8 @@ export default function LofterList({
         </div>
         {failed && (
           <p role="alert" className="mt-2 text-sm">
-            Kunde inte ladda alla löften. Ladda om sidan för att söka, filtrera och se fler.
+            Kunde inte ladda alla löften. Ladda om sidan för att söka, filtrera, sortera och se
+            fler.
           </p>
         )}
         <ul className="mt-2 divide-y rounded-md border">

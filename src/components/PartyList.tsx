@@ -5,10 +5,13 @@ import {
   filterPartyRows,
   groupRows,
   limitGroups,
+  partyFacetCounts,
   type PartyFilter,
   type PartyRow,
+  type PartySort,
 } from '@/lib/party-page';
 import { toggleValue } from '@/lib/lofter-filter';
+import { cn } from '@/lib/utils';
 import {
   AGREEMENT_OUTCOMES,
   AGREEMENT_OUTCOME_PHRASES,
@@ -68,36 +71,35 @@ const EMPTY: PartyFilter = { q: '', verdicts: [], outcomes: [], area: '' };
 export default function PartyList({ rows, areas, agreement }: Props) {
   const [filter, setFilter] = useState<PartyFilter>(EMPTY);
   const [shown, setShown] = useState(PAGE_SIZE);
+  const [sort, setSort] = useState<PartySort>('titel');
   const update = (patch: Partial<PartyFilter>) => {
     setFilter((f) => ({ ...f, ...patch }));
     setShown(PAGE_SIZE);
   };
 
   const matched = useMemo(() => filterPartyRows(rows, filter), [rows, filter]);
-  const groups = useMemo(() => limitGroups(groupRows(matched), shown), [matched, shown]);
+  const groups = useMemo(
+    () => limitGroups(groupRows(matched, sort), shown),
+    [matched, sort, shown],
+  );
 
-  const counts = useMemo(() => {
-    const verdict = new Map<string, number>();
-    const outcome = new Map<string, number>();
-    for (const r of rows) {
-      verdict.set(r.verdict, (verdict.get(r.verdict) ?? 0) + 1);
-      if (r.outcome) outcome.set(r.outcome, (outcome.get(r.outcome) ?? 0) + 1);
-    }
-    return { verdict, outcome };
-  }, [rows]);
+  const counts = useMemo(() => partyFacetCounts(rows, filter), [rows, filter]);
 
-  const verdictOptions = VERDICTS.filter((v) => counts.verdict.has(v)).map((v) => ({
+  // Options come from all rows, so a ticked or empty option never disappears while filtering.
+  const verdictOptions = VERDICTS.filter((v) => rows.some((r) => r.verdict === v)).map((v) => ({
     value: v,
     label: VERDICT_LABELS[v],
-    count: counts.verdict.get(v) ?? 0,
+    count: counts.verdict[v],
   }));
-  const outcomeOptions = AGREEMENT_OUTCOMES.filter((o) => counts.outcome.has(o)).map((o) => ({
-    value: o,
-    label: agreement
-      ? `${AGREEMENT_OUTCOME_PHRASES[o]} ${agreement.shortTitle ?? agreement.title}`
-      : o,
-    count: counts.outcome.get(o) ?? 0,
-  }));
+  const outcomeOptions = AGREEMENT_OUTCOMES.filter((o) => rows.some((r) => r.outcome === o)).map(
+    (o) => ({
+      value: o,
+      label: agreement
+        ? `${AGREEMENT_OUTCOME_PHRASES[o]} ${agreement.shortTitle ?? agreement.title}`
+        : o,
+      count: counts.outcome[o],
+    }),
+  );
   const active =
     filter.q.trim() !== '' ||
     filter.area !== '' ||
@@ -171,12 +173,33 @@ export default function PartyList({ rows, areas, agreement }: Props) {
       </form>
 
       <div>
-        <p className="text-sm text-muted-foreground" aria-live="polite">
-          {active ? `${matched.length} av ${rows.length} löften` : `${rows.length} löften`}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm text-muted-foreground" aria-live="polite">
+            {active ? `${matched.length} av ${rows.length} löften` : `${rows.length} löften`}
+          </p>
+          <label className="flex items-center gap-2 text-sm">
+            Sortera efter
+            <select
+              className={cn(selectClass, 'w-auto')}
+              value={sort}
+              onChange={(e) => {
+                setSort(e.target.value as PartySort);
+                setShown(PAGE_SIZE);
+              }}
+            >
+              <option value="titel">Titel (A–Ö)</option>
+              <option value="bedomning">Bedömning</option>
+            </select>
+          </label>
+        </div>
         {groups.map((g) => (
           <section key={g.area ?? 'other'} className="mt-5">
-            <h3 className="mb-2 text-base font-semibold">{g.area ?? 'Övriga utfästelser'}</h3>
+            <h3 className="mb-2 text-base font-semibold">
+              {g.area ?? 'Övriga utfästelser'}{' '}
+              <span className="text-sm font-normal text-muted-foreground">
+                {g.rows.length} {g.rows.length === 1 ? 'löfte' : 'löften'}
+              </span>
+            </h3>
             {g.area === null && (
               <p className="mb-2 text-sm text-muted-foreground">
                 Utfästelser som partiet gjort utanför valmanifestet.
@@ -208,7 +231,7 @@ export default function PartyList({ rows, areas, agreement }: Props) {
           <button
             type="button"
             className="mt-4 h-10 rounded-md border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
-            onClick={() => setShown((n) => n + PAGE_SIZE)}
+            onClick={() => setShown(shownCount + PAGE_SIZE)}
           >
             Visa fler ({matched.length - shownCount} kvar)
           </button>

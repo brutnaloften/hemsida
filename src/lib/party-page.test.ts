@@ -4,6 +4,7 @@ import {
   filterPartyRows,
   groupRows,
   limitGroups,
+  partyFacetCounts,
   type PartyPagePromise,
   type PartyRow,
   type PartySource,
@@ -71,6 +72,11 @@ describe('buildPartyModel', () => {
     expect(m.agreements[1]?.pageExists).toBe(false);
   });
 
+  it('skips an agreement id that has no source', () => {
+    const m = buildPartyModel({ agreements: ['missing', 'deal'] }, 'M', sources, promises);
+    expect(m.agreements.map((a) => a.source.id)).toEqual(['deal']);
+  });
+
   it('has no agreement when the party is not behind it', () => {
     expect(buildPartyModel({ agreements: ['deal'] }, 'S', sources, promises).agreements).toEqual(
       [],
@@ -112,8 +118,27 @@ describe('rows', () => {
     expect(filterPartyRows(rows, { ...f, verdicts: [], q: 'B' }).map((r) => r.id)).toEqual(['b']);
   });
 
-  it('limits across groups', () => {
-    const l = limitGroups(groupRows(rows), 2);
-    expect(l.map((g) => g.rows.length)).toEqual([1, 1]);
+  it('sorts by assessment within a group, then by title', () => {
+    const mixed = [row('a', 'Energi', false, 'broken'), row('c', 'Energi'), row('b', 'Energi')];
+    const ids = groupRows(mixed, 'bedomning')[0]?.rows.map((r) => r.id);
+    expect(ids).toEqual(['b', 'c', 'a']);
+  });
+
+  it('adds whole groups up to the limit without splitting an area', () => {
+    expect(limitGroups(groupRows(rows), 2).map((g) => g.rows.length)).toEqual([1, 2]);
+    expect(limitGroups(groupRows(rows), 1).map((g) => g.rows.length)).toEqual([1]);
+    expect(limitGroups(groupRows(rows), 10)).toEqual(groupRows(rows));
+  });
+
+  it('counts each filter group under the other filters', () => {
+    const counts = partyFacetCounts(rows, {
+      q: '',
+      verdicts: ['broken'],
+      outcomes: [],
+      area: 'Energi',
+    });
+    // The verdict selection does not narrow the verdict counts, the area does.
+    expect(counts.verdict.unassessed).toBe(3);
+    expect(counts.verdict.broken).toBe(0);
   });
 });
