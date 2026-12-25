@@ -631,12 +631,17 @@ function isCompleteDocument(xml: string): boolean {
   );
 }
 
+/** An SFS law's `.text` is plain text, not a dokumentstatus document. */
+const SFS_DOK_ID = /^sfs-\d{4}-\d+$/;
+
 /**
  * Fetches `<dok_id>.text` into the cache (gitignored `tools/out/riksdag-text/`) unless
  * already there (or `refetchIf` says the cached copy is stale). Requests are spaced
  * `minIntervalMs` apart (default 1000), retried on 429/5xx. Returns the raw response, or null
  * when the document has no text (404/empty, neither of which is cached). An incomplete response
  * is never cached: a first fetch retries it and then throws, a refetch keeps the cached copy.
+ * A first fetch of an SFS law cannot be checked for truncation (plain text, no end marker); only
+ * markup such as an HTML error page is rejected.
  */
 export function createTextFetcher(
   options: FetchTextOptions,
@@ -699,8 +704,10 @@ export function createTextFetcher(
         // fetched again (except a bet `refetchIf` still considers undecided). A refetch is only
         // ever for a bet, so it must also be recognisable as one.
         const complete =
-          isCompleteDocument(text) &&
-          (fallback === undefined || isBetDecided(text) || isUndecidedBet(text));
+          fallback === undefined && SFS_DOK_ID.test(dokId)
+            ? !text.trimStart().startsWith('<')
+            : isCompleteDocument(text) &&
+              (fallback === undefined || isBetDecided(text) || isUndecidedBet(text));
         if (!complete) {
           if (fallback !== undefined) return fallback || null;
           if (attempt >= 2) throw new Error(`Incomplete response for ${dokId}.text`);

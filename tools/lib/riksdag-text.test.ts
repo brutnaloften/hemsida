@@ -208,6 +208,23 @@ describe('createTextFetcher', () => {
     expect(existsSync(join(dir, 'HB01UU1.xml'))).toBe(false);
   });
 
+  it('caches a plain-text SFS law but not an HTML error page in its place', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'rt-'));
+    const law = 'Lag (2022:66) om ett test\n\nSFS nr:     2022:66\n';
+    const fetcher = (body: string) =>
+      createTextFetcher({
+        cacheDir: dir,
+        sleep: async () => undefined,
+        fetch: (async () => ok(body)) as unknown as typeof fetch,
+      });
+    await expect(
+      fetcher('<!DOCTYPE html><html>Server Error</html>')('sfs-2022-66'),
+    ).rejects.toThrow('Incomplete response');
+    expect(existsSync(join(dir, 'sfs-2022-66.xml'))).toBe(false);
+    expect(await fetcher(law)('sfs-2022-66')).toBe(law);
+    expect(readFileSync(join(dir, 'sfs-2022-66.xml'), 'utf8')).toBe(law);
+  });
+
   it('refetches a cached document when refetchIf says so (hemsida-ber9), then updates the cache', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'rt-'));
     const calls: string[] = [];
