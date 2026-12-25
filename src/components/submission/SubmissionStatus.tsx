@@ -220,7 +220,7 @@ function ReplyView({
       const r = await api.reply(token, docs, notes.trim() === '' ? undefined : notes, captcha);
       setBusy(false);
       if (r.ok) {
-        setDone(`Tack! Dokumenten är inskickade som inskick nummer ${r.data.number}.`);
+        setDone(`Tack! Vi har tagit emot dokumenten som inskick nummer ${r.data.number}.`);
         finish();
       } else {
         if (r.error !== 'invalid') resetCaptcha();
@@ -232,7 +232,7 @@ function ReplyView({
       const r = await api.retry(token, captcha);
       setBusy(false);
       if (r.ok) {
-        setDone(`Inskicket är inskickat igen som nummer ${r.data.number}.`);
+        setDone(`Vi har skickat in inskicket på nytt. Det har nu nummer ${r.data.number}.`);
         finish();
       } else {
         resetCaptcha();
@@ -319,7 +319,7 @@ function ReplyView({
         retryAt &&
         retryAt.getTime() > Date.now() && (
           <p className="text-sm">
-            Du kan skicka in det igen härifrån från och med {dateTime.format(retryAt)}.
+            Från och med {dateTime.format(retryAt)} kan du skicka in det igen här.
           </p>
         )}
       {action === null && view.actions.reply && (
@@ -332,8 +332,9 @@ function ReplyView({
 
       {action === null && (
         <p className="text-sm text-muted-foreground">
-          Spara svarslänken om du vill öppna inskicket igen. Vi har tagit bort den hemliga delen ur
-          adressfältet, och länken finns bara sparad i den webbläsare som du skickade in från.
+          Vill du öppna inskicket igen behöver du svarslänken som du fick när du skickade in. Den
+          syns inte i adressfältet här. I den webbläsare som du skickade in från finns inskicket
+          också under Dina inskick.
         </p>
       )}
       {action === 'reply' && (
@@ -470,8 +471,9 @@ function StatusOnly({ number, apiUrl }: { number: number; apiUrl: string }) {
     <div className="space-y-4">
       <StatusBlock status={status} />
       <p className="text-sm text-muted-foreground">
-        Har du svarslänken från kvittot kan du öppna den i stället. Med den kan du också skicka
-        andra dokument eller dra tillbaka inskicket.
+        Har du svarslänken från kvittot kan du öppna den i stället. Med den kan du också dra
+        tillbaka inskicket. Har du föreslagit ett dokument som avvisades kan du skicka andra
+        dokument.
       </p>
     </div>
   );

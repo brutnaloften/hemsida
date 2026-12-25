@@ -127,9 +127,13 @@ export default function SubmissionForm({
     if (!party) fillProblems.push('Välj ett parti.');
     if (!sourceId) fillProblems.push('Välj en källa.');
     if (qLen < MIN_QUOTE_LENGTH) {
-      fillProblems.push(`Citatet behöver vara minst ${MIN_QUOTE_LENGTH} tecken.`);
+      fillProblems.push(
+        `Citatet behöver vara minst ${MIN_QUOTE_LENGTH.toLocaleString('sv-SE')} tecken.`,
+      );
     } else if (qLen > MAX_QUOTE_LENGTH) {
-      fillProblems.push(`Citatet får vara högst ${MAX_QUOTE_LENGTH} tecken.`);
+      fillProblems.push(
+        `Citatet får vara högst ${MAX_QUOTE_LENGTH.toLocaleString('sv-SE')} tecken.`,
+      );
     }
   }
 
@@ -205,14 +209,16 @@ export default function SubmissionForm({
           Tack! Vi har tagit emot inskick nummer {receipt.number}.
         </h3>
         <p className="text-sm">
-          Granskningen brukar ta några minuter. Godkänns inskicket blir det ett ändringsförslag, som
-          syns på sajten först när det har publicerats.
+          Granskningen brukar ta några minuter. Godkänns inskicket blir det ett ändringsförslag.
+          Ändringen syns på sajten först när förslaget har publicerats.
         </p>
         {receipt.token ? (
           <p className="text-sm">
-            Spara länken nedan. Med den kan du följa inskicket, skicka andra dokument om det avvisas
-            och dra tillbaka det. Den som har länken kan göra samma sak, så dela den inte. Vi kan
-            inte skicka den till dig igen.
+            {mode.kind === 'evidence'
+              ? 'Spara länken nedan. Med den kan du följa inskicket, skicka andra dokument om det avvisas och dra tillbaka det.'
+              : 'Spara länken nedan. Med den kan du följa inskicket och dra tillbaka det.'}{' '}
+            Den som har länken kan göra samma sak, så dela den inte. Vi kan inte skicka den till dig
+            igen.
           </p>
         ) : (
           <p className="text-sm">
@@ -406,7 +412,9 @@ export default function SubmissionForm({
               className={inputClass}
             />
             <p className="text-right text-xs text-muted-foreground">
-              {qLen} tecken, minst {MIN_QUOTE_LENGTH} och högst {MAX_QUOTE_LENGTH}
+              {qLen.toLocaleString('sv-SE')} tecken, minst{' '}
+              {MIN_QUOTE_LENGTH.toLocaleString('sv-SE')} och högst{' '}
+              {MAX_QUOTE_LENGTH.toLocaleString('sv-SE')}
             </p>
           </Field>
         </>

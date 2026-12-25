@@ -113,7 +113,7 @@ export function NotesField({ value, onChange }: { value: string; onChange: (v: s
     <Field
       label="Övrigt (valfritt)"
       htmlFor={id}
-      help="Frivilligt. Texten visas offentligt men läses bara av människor, inte av AI:n. Skriv inga personuppgifter här."
+      help="Texten visas offentligt men läses bara av människor, inte av AI:n. Skriv inga personuppgifter här."
     >
       <textarea
         id={id}

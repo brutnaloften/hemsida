@@ -11,8 +11,8 @@ const link = 'underline underline-offset-4 hover:text-foreground';
 const GITHUB_PRIVACY =
   'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement';
 const description =
-  'Vilka uppgifter Brutna Löften sparar när du besöker sajten och när du skickar in ett förslag, ' +
-  'och hur du får dem borttagna.';
+  'Här står vilka uppgifter Brutna Löften sparar när du besöker sajten eller skickar in ett ' +
+  'förslag, och hur du får dem borttagna.';
 ---
 
 <Layout
@@ -30,7 +30,7 @@ const description =
     </header>
 
     <section class="space-y-3">
-      <h2 class="text-xl font-semibold">Vem som ansvarar</h2>
+      <h2 class="text-xl font-semibold">Vem ansvarar för uppgifterna?</h2>
       <p>
         Personuppgiftsansvarig är {PUBLISHER.name}, som ger ut sajten. Frågor och önskemål om
         borttagning skickar du till{' '}
@@ -55,14 +55,14 @@ const description =
         Formuläret skickar inskicket till en tjänst som vi driver hos Cloudflare. Den ser din
         IP-adress men sparar den aldrig. För att begränsa hur många inskick som kan komma från
         samma anslutning räknar den i stället inskicken per hash av adressen och dagens datum.
-        Hashen är ändå en personuppgift, eftersom vi har nyckeln och den som känner till adressen
-        kan räkna fram samma hash med den. Tjänsten sparar också en hash av varje inskick,
+        Hashen är ändå en personuppgift. Med nyckeln och en känd IP-adress går det att räkna fram
+        samma hash, och nyckeln har vi. Tjänsten sparar också en hash av varje inskick,
         så att samma inskick inte kan skickas två gånger direkt efter varandra. Räknarna
         och hasharna raderas efter två dygn. Tjänsten för ingen logg över anrop.
       </p>
       <p>
-        Innan inskicket skickas gör Cloudflare Turnstile en säkerhetskontroll av att det är en
-        människa som skickar. Då behandlar Cloudflare uppgifter om din webbläsare och anslutning
+        Innan inskicket skickas kontrollerar Cloudflare Turnstile att det är en människa som
+        skickar. Då behandlar Cloudflare uppgifter om din webbläsare och anslutning
         enligt sin{' '}
         <a href="https://www.cloudflare.com/privacypolicy/" class={link}>integritetspolicy</a>.
       </p>
@@ -71,11 +71,12 @@ const description =
     <section class="space-y-3">
       <h2 class="text-xl font-semibold">Svarslänken</h2>
       <p>
-        Efter inskicket får du en personlig länk. Med den kan du se hur det går, skicka andra
-        dokument om inskicket avvisas och dra tillbaka det. Länkens hemliga del står efter
+        Efter inskicket får du en personlig länk. Med den kan du se hur det går och dra tillbaka
+        inskicket. Har du föreslagit ett dokument kan du också skicka andra dokument om förslaget
+        avvisas. Länkens hemliga del står efter
         tecknet #. Webbläsaren skickar inte med den delen när den hämtar sidan, och inte heller
-        till sidor du går vidare till. Sidan med svarslänken har ingen besöksstatistik, och när den
-        har läst den hemliga delen tar den bort den ur adressfältet. Sedan skickar sidan den bara
+        till sidor du går vidare till. Sidan med svarslänken har ingen besöksstatistik. När sidan
+        har läst den hemliga delen tar den bort delen ur adressfältet. Sedan skickar sidan den bara
         till vår tjänst hos Cloudflare. Webbläsarens historik kan ändå ha sparat hela länken.
         Behandla den därför som ett lösenord: den som har länken kan göra samma saker som du.
       </p>

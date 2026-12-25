@@ -183,7 +183,7 @@ export const REASON_TEXT: Record<string, string> = {
   promise_not_found: 'Löftet finns inte på sajten.',
   already_known: 'Det vi fick in finns redan på sajten.',
   source_not_accepted:
-    'Vi tar bara emot riksdagens direktiv, utredningar, propositioner och betänkanden som belägg, och nya löften bara ur källor för den pågående mandatperioden.',
+    'Som belägg tar vi bara emot riksdagens direktiv, utredningar, propositioner och betänkanden. Nya löften tar vi bara emot ur källor för den pågående mandatperioden.',
   evidence_not_supported:
     'Granskningen fann inte att dokumentet visar något om löftet, eller kunde inte bekräfta det.',
   promise_not_drafted: 'Granskningen kunde inte göra ett löfte av citatet.',
@@ -197,7 +197,7 @@ export const REASON_TEXT: Record<string, string> = {
   resubmission_blocked: 'Samma inskick har avvisats tidigare under de senaste 90 dagarna.',
   pr_open: 'Det finns redan ett ändringsförslag för inskicket.',
   pipeline_failure: 'Ett tekniskt fel stoppade granskningen.',
-  review_escalated: 'Den oberoende granskningen ville att en människa tittar på förslaget.',
+  review_escalated: 'Den oberoende granskningen ville att en människa skulle titta på förslaget.',
   review_cap: 'Den oberoende granskningen blev för omfattande och avbröts.',
   awaiting_merge: 'Förslaget väntar på att publiceras.',
   merging: 'Förslaget håller på att publiceras.',

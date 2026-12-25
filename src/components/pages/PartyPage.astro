@@ -209,7 +209,8 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
             <h2 class="mb-3 text-xl font-semibold">Löften</h2>
             {suggestHref && (
               <p class="mb-3 text-sm text-muted-foreground">
-                <a href={suggestHref} class="underline underline-offset-2 hover:text-foreground">Saknas ett löfte?</a>
+                Saknas ett löfte?{' '}
+                <a href={suggestHref} class="underline underline-offset-2 hover:text-foreground">Föreslå det</a>.
               </p>
             )}
             <PartyList
