@@ -2828,3 +2828,103 @@ describe('laws decided after the term (hemsida-vi01)', () => {
     },
   );
 });
+
+describe('relevance overrides (hemsida-1ftr)', () => {
+  const over = (
+    dok_id: string,
+    relevance: 'full' | 'partial' | 'contradicts',
+    note: string | null = 'Anteckning',
+  ) => ({ [`tido-x::${dok_id}`]: { relevance, note, reason: 'r' } });
+  const run = (
+    pairs: JudgedPair[],
+    overrides: ReturnType<typeof over>,
+    decidedBy?: Map<string, string[]>,
+  ) =>
+    applyLinks(
+      base,
+      pairs,
+      docs,
+      '2026-12-01',
+      decidedBy,
+      undefined,
+      new Set(),
+      [],
+      undefined,
+      overrides,
+    )!;
+  const entries = (r: { evidence: unknown[] }) =>
+    (r.evidence as { dok_id: string; relevance: string; note: string | null }[]).map((e) => [
+      e.dok_id,
+      e.relevance,
+      e.note,
+    ]);
+
+  it('sets relevance and note over the judge, on a rerun too', () => {
+    const first = run([pair('S1')], over('S1', 'partial'));
+    expect(entries(first)).toEqual([['S1', 'partial', 'Anteckning']]);
+    const rerun = applyLinks(
+      promiseSchema.parse({ ...base, ...first }),
+      [pair('S1'), pair('P1')],
+      docs,
+      '2026-12-02',
+      undefined,
+      undefined,
+      new Set(),
+      [],
+      undefined,
+      over('S1', 'partial'),
+    )!;
+    expect(entries(rerun)).toContainEqual(['S1', 'partial', 'Anteckning']);
+  });
+
+  it('keeps a document the judge turned down', () => {
+    const r = run(
+      [pair('S1', { label: 'no_match', proposed: false, stage: 'background' })],
+      over('S1', 'partial'),
+    );
+    expect(entries(r)).toEqual([['S1', 'partial', 'Anteckning']]);
+  });
+
+  it('keeps a hand-set contradicts that the off-topic filter would drop', () => {
+    const r = run(
+      [pair('S1', { label: 'contradicts', reason: 'unrelated' })],
+      over('S1', 'contradicts'),
+    );
+    expect(entries(r)).toEqual([['S1', 'contradicts', 'Anteckning']]);
+    expect(r.verdict.value).toBe('unassessed');
+  });
+
+  it('never adds a document without a pair', () => {
+    expect(entries(run([pair('P1')], over('S1', 'partial')))).toEqual([['P1', 'full', null]]);
+  });
+
+  it('gives an inherited deciding betänkande its own override, not the proposition note', () => {
+    const decidedBy = new Map([['P1', ['B1']]]);
+    expect(entries(run([pair('P1')], over('P1', 'partial'), decidedBy))).toEqual([
+      ['P1', 'partial', 'Anteckning'],
+      ['B1', 'partial', null],
+    ]);
+    expect(entries(run([pair('P1')], over('B1', 'contradicts'), decidedBy))).toEqual([
+      ['P1', 'full', null],
+      ['B1', 'contradicts', 'Anteckning'],
+    ]);
+  });
+
+  it('stops --incremental from raising a hand-lowered relevance', () => {
+    const lowered = run([pair('S1')], over('S1', 'partial'));
+    const after = applyLinksIncremental(
+      promiseSchema.parse({ ...base, ...lowered }),
+      [pair('S1')],
+      docs,
+      '2026-12-02',
+      undefined,
+      undefined,
+      new Set(),
+      [],
+      'medium',
+      undefined,
+      { relevanceOverrides: over('S1', 'partial') },
+    );
+    expect(after).toBeNull();
+  });
+});

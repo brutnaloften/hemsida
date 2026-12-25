@@ -24,6 +24,7 @@
  * several propositions links only its budget bills and the propositions a link run judged on topic;
  * the others are listed, and --outside-props-out <file> writes them as an eval-pairs file for
  * `pnpm link-pairs`, whose run then goes in --run.
+ * Hand-set relevance and notes (tools/relevance-overrides.json) win over the runs' judgements.
  * Budget promises are never touched, and a fulfilled / partially_fulfilled verdict is only recomputed
  * for legislative promises (with SFS input) and inquiry promises; elsewhere it is kept.
  * A run that would lower a fulfilled / partially_fulfilled verdict keeps it and lists it, unless
@@ -71,6 +72,7 @@ import { dirOverridesSchema } from './lib/dir-overrides.ts';
 import {
   documentDateOverridesSchema,
   linkLabelOverridesSchema,
+  relevanceOverridesSchema,
   withDocumentDates,
   withEvidenceDates,
   withLabelOverrides,
@@ -346,6 +348,12 @@ const dirOverrides = existsSync(dirOverridesFile)
   ? dirOverridesSchema.parse(loadJson(dirOverridesFile))
   : [];
 
+// Hand-set relevance and notes on single evidence entries, so a rerun reproduces them.
+const relevanceOverridesFile = resolve(root, 'tools/relevance-overrides.json');
+const relevanceOverrides = existsSync(relevanceOverridesFile)
+  ? relevanceOverridesSchema.parse(loadJson(relevanceOverridesFile))
+  : {};
+
 const dir = resolve(root, 'src/data', values.term!, 'promises');
 const csv = (v?: string) => new Set((v ?? '').split(',').filter(Boolean));
 const only = csv(values.ids);
@@ -430,7 +438,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         dirOverrides,
         incrementalMinConfidence,
         promiseDecidedBets,
-        { refreshSfsNotes: values['refresh-sfs-notes'] },
+        { refreshSfsNotes: values['refresh-sfs-notes'], relevanceOverrides },
       )
     : applyLinks(
         promise,
@@ -442,6 +450,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         rejectedBy.get(id) ?? new Set(),
         dirOverrides,
         promiseDecidedBets,
+        relevanceOverrides,
       );
   if (!applied && datedEvidence !== parsed.evidence && !reopen)
     applied = { evidence: promise.evidence, verdict: promise.verdict };

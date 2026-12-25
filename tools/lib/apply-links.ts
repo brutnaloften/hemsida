@@ -71,6 +71,7 @@
  */
 import type { EvalFile } from '../../src/schema/eval.ts';
 import { findDirOverride, type DirOverride } from './dir-overrides.ts';
+import { withRelevanceOverride, type RelevanceOverrides } from './link-overrides.ts';
 import { isBudgetBill, type PropDoc } from './sfs-law-text.ts';
 import {
   isAnnualBudgetBillDesignation,
@@ -103,6 +104,11 @@ export interface JudgedPair {
   reason?: string;
   /** Hand-checked: a `contradicts` label that is off topic (tools/contradicts-overrides.json). */
   notContradiction?: boolean;
+  /**
+   * Set from tools/relevance-overrides.json: the label was chosen by hand (the off-topic and
+   * rejected-motions filters do not apply) and `note` goes on the evidence entry.
+   */
+  handSet?: { note: string | null };
 }
 
 const REJECTS_MOTIONS = /\b(rejects|avslag|avstyr\w*)\b[^.]*\bmotion/i;
@@ -226,7 +232,7 @@ export function evidenceFor(
     url: doc.url,
     relevance:
       pair.label === 'match' ? 'full' : pair.label === 'contradicts' ? 'contradicts' : 'partial',
-    note: null,
+    note: pair.handSet?.note ?? null,
   };
 }
 
@@ -740,8 +746,12 @@ export function applyLinks(
   dirOverrides: readonly DirOverride[] = [],
   /** Bet dok_ids with a real recorded decision (`isBetDecided`). Omitted = assume all are decided. */
   decidedBets?: ReadonlySet<string>,
+  /** Hand-set relevance and notes (tools/relevance-overrides.json); they win over every judgement. */
+  relevanceOverrides: RelevanceOverrides = {},
 ): Applied | null {
-  const pairs = withDirOverrides(promise, rawPairs, docs, dirOverrides);
+  const pairs = withDirOverrides(promise, rawPairs, docs, dirOverrides).map((p) =>
+    withRelevanceOverride(p, relevanceOverrides),
+  );
   // Budget promises are judged by the budget flow (anslag and macro data), never by link evidence.
   if (UNMANAGED_TYPES.has(promise.type)) return null;
   // `expired` is set only by the term-end sweep; a link run never recomputes or overwrites it.
@@ -811,7 +821,7 @@ export function applyLinks(
       continue;
     if (notYetDecidedBet(doc) || lateBet(doc)) continue;
     if (pair.label === 'contradicts') {
-      if (pair.notContradiction || falseContradiction(pair, doc)) {
+      if (!pair.handSet && (pair.notContradiction || falseContradiction(pair, doc))) {
         rejectedMotions.add(doc.dok_id);
         continue;
       }
@@ -837,8 +847,13 @@ export function applyLinks(
       // the part of it the promise is about) stays `contradicts`; it is not support by inheritance.
       if (against.has(betId)) continue;
       if (notYetDecidedBet(bet) || lateBet(bet)) continue;
-      byDoc.set(bet.dok_id, {
-        pair: { ...pair, document_id: betId, stage: 'definitive' },
+      // The proposition's hand-set note is about the proposition; the betänkande has its own.
+      const inherited = withRelevanceOverride(
+        { ...pair, document_id: betId, stage: 'definitive', handSet: undefined },
+        relevanceOverrides,
+      );
+      (inherited.label === 'contradicts' ? against : byDoc).set(bet.dok_id, {
+        pair: inherited,
         doc: bet,
       });
     }
@@ -1443,7 +1458,7 @@ export function applyLinksIncremental(
   minConfidence: JudgedPair['confidence'] = 'low',
   decidedBets?: ReadonlySet<string>,
   /** Take a new non-empty gap note on an `sfs` entry whose relevance is unchanged (default off). */
-  opts: { refreshSfsNotes?: boolean } = {},
+  opts: { refreshSfsNotes?: boolean; relevanceOverrides?: RelevanceOverrides } = {},
 ): Applied | null {
   const baselinePairs = synthesizeBaselinePairs(promise, docs, minConfidence);
   const pairs = [...baselinePairs, ...rawPairs];
@@ -1463,6 +1478,7 @@ export function applyLinksIncremental(
     rejected,
     dirOverrides,
     decidedBets,
+    opts.relevanceOverrides,
   );
   if (!result) return null;
   const evidence = reconcileCommittedRiksdagEvidence(

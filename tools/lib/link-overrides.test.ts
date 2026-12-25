@@ -5,6 +5,7 @@ import type { JudgedPair } from './apply-links.ts';
 import {
   documentDateOverridesSchema,
   linkLabelOverridesSchema,
+  relevanceOverridesSchema,
   withDocumentDates,
   withEvidenceDates,
   withLabelOverrides,
@@ -109,5 +110,22 @@ describe('committed evidence dates', () => {
         .map((file) => `${term}/${file}`);
     });
     expect(stale).toEqual([]);
+  });
+});
+
+describe('tools/relevance-overrides.json', () => {
+  it('parses and names existing promises', () => {
+    const overrides = relevanceOverridesSchema.parse(
+      JSON.parse(readFileSync(resolve(root, 'tools/relevance-overrides.json'), 'utf-8')),
+    );
+    for (const key of Object.keys(overrides)) {
+      const id = key.split('::')[0];
+      expect(
+        readdirSync(resolve(root, 'src/data')).some((term) =>
+          existsSync(resolve(root, 'src/data', term, 'promises', `${id}.json`)),
+        ),
+        key,
+      ).toBe(true);
+    }
   });
 });
