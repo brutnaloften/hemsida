@@ -46,6 +46,13 @@ export interface Tier1Doc {
 const CHARS_PER_TOKEN = 3;
 /** Fallback when a sou/ds/prop has no usable ToC: this much of the start of the body, after the front matter. */
 export const FALLBACK_TOKENS = 6000;
+/**
+ * Upper bound on one ToC section of a sou/ds/prop. A range runs to the next ToC entry, so appended matter
+ * that the ToC does not list (a Riksrevisionen report behind a skrivelse's Sammanfattning) ends up in it.
+ * Keep this well above the per-document cuts of the judges (the largest is 12 000 characters): a lower
+ * value changes their input and with it their cache keys.
+ */
+export const SECTION_CAP_TOKENS = 30_000;
 
 export const tokensOf = (s: string): number => Math.round(s.length / CHARS_PER_TOKEN);
 
@@ -346,7 +353,10 @@ export function bodyStartPage(pages: Map<number, string>): number {
   return nums[last]! + 1;
 }
 
-/** A proposition's "Propositionens huvudsakliga innehåll" sits on the first pages, before the ToC and not in it. */
+/**
+ * The "huvudsakliga innehåll" of a proposition or skrivelse sits on the first pages, before the ToC and not
+ * in it.
+ */
 export function frontSummary(pages: Map<number, string>): string | null {
   const nums = [...pages.keys()].sort((a, b) => a - b);
   const out: string[] = [];
@@ -381,6 +391,11 @@ function htmlOf(raw: string): string {
   return m ? decodeEntities(m[1]!) : raw;
 }
 
+function capSection(s: Tier1Section): Tier1Section {
+  const text = s.text.slice(0, SECTION_CAP_TOKENS * CHARS_PER_TOKEN);
+  return text === s.text ? s : { ...s, text, est_tokens: tokensOf(text) };
+}
+
 export function extractConverted(
   raw: string,
   doktyp: string,
@@ -412,7 +427,9 @@ export function extractConverted(
     });
     // The front summary of a proposition or skrivelse is not in the ToC; the ToC may list "Sammanfattning" too.
     if (front) sections.unshift(front);
-    const unique = sections.filter((x, i) => sections.findIndex((y) => y.text === x.text) === i);
+    const unique = sections
+      .filter((x, i) => sections.findIndex((y) => y.text === x.text) === i)
+      .map(capSection);
     if (unique.length) return { sections: unique, structure: 'toc' };
   }
   // No ToC or no wanted section in it: the start of the body after the front matter (title page and the

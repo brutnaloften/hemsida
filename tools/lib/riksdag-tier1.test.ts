@@ -11,6 +11,7 @@ import {
   extractTier1,
   pagesOf,
   parseToc,
+  SECTION_CAP_TOKENS,
   stageOf,
   wanted,
   winningReservations,
@@ -162,6 +163,16 @@ describe('front matter', () => {
       'Kort om skrivelsen.',
       'Brödtext efter innehållsförteckningen.',
     ]);
+  });
+});
+
+describe('ToC section cap', () => {
+  it('cuts a section that runs on through matter the ToC does not list', () => {
+    const appended = 'Granskningsrapporten fortsätter. '.repeat(4000);
+    const html = converted.replace('Vi föreslår en ny lag om elbilar.', appended);
+    const [summary] = extractConverted(html, 'sou').sections;
+    expect(summary!.text).toHaveLength(SECTION_CAP_TOKENS * 3);
+    expect(summary!.est_tokens).toBe(SECTION_CAP_TOKENS);
   });
 });
 
