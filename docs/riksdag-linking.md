@@ -87,6 +87,19 @@ A betänkande's tier-1 extract is the committee's own proposal, which reads as d
 
 Screening committed evidence: `node --experimental-strip-types tools/audit-chamber-overrides.ts --term <term> [--pairs-out tools/link-configs/pairs/chamber-overrides-<term>.json]` (offline) lists every `full`/`partial` bet entry on such a betänkande and writes the pairs for a re-judgement run, `pnpm link-pairs tools/link-configs/link-chamber-overrides-<term>-sonnet-v1.json`. A changed label that the chamber decision explains is recorded in `tools/link-label-overrides.json` and applied to the promise file; a changed label with another cause (judge variance on a pair the chamber decision does not touch) is left for its own bead.
 
+### Screening committed partial evidence (`hemsida-zox`)
+
+A `partial` label can rest on a shared keyword only (SOU 2023:99 on customs sanctions was proposed for a promise on new forms of forfeiture). The screen runs in two passes and then a hand read:
+
+1. `node --experimental-strip-types tools/screen-partial-evidence.ts --term <term> [--kinds sou,dir,ds,prop,bet] --pairs-out tools/out/partial-screen/<term>.json` (offline) writes every committed `partial` entry of those kinds as an unlabelled eval-pairs file. Motions (`mot`) have no cached text and are left out by default; `sfs` entries come from `judge-sfs`, not the link judge, and are not screened here.
+2. `pnpm link-pairs tools/link-configs/link-zox-partial-screen-<term>-haiku-v2.json`: Haiku with the v2 prompt (the CI prompt, with its rule for documents that only appropriate money).
+3. `screen-partial-evidence.ts --pairs-out tools/out/partial-screen/<term>.json --flagged-from <haiku run> --flagged-out tools/out/partial-screen/<term>-flagged.json` keeps the pairs Haiku called `no_match`, and `pnpm link-pairs tools/link-configs/link-zox-partial-screen-<term>-sonnet-v2.json` judges them again with Sonnet.
+4. Read every pair both judges call `no_match` in the document's full text (`tools/out/riksdag-text/<dok_id>.xml`), not the tier-1 extract the judges see. A clearly off-topic pair goes in `rejected-candidates.json`, and `apply-links --incremental --ids <promises> --run <sonnet run>` (with `--sfs-store`/`--sfs-run` for a `fulfilled` legislative promise, or the run keeps it untouched) drops the entry and recomputes the verdict. Then `write-reasoning --ids-file` rewrites the reasoning of promises whose text named the removed document.
+
+Keep a pair when the full text shows a link the extract cut off. On 2022-2026 (2026-12-25) the read kept: a betänkande that formally decides another bill's law text "av samordningsskäl" (Bet. 2025/26:UbU26 for Prop. 2025/26:194 and 195, Bet. 2025/26:JuU41 for Prop. 2025/26:295), a bill with one on-topic section (Prop. 2024/25:186 on police firearms also extends 28 a § polislagen, which lets officers use another identifier than their name), and Prop. 2025/26:229, the new reception law, which makes samhällsintroduktion compulsory. Budget documents (utgiftsområde betänkanden, budget bills) are not judged by hand from a 12,000-token extract: their partial label depends on one appropriation deep in the text.
+
+That run screened 1,725 pairs (Haiku called 162 `no_match`, Sonnet 77 of those). Of the 77, 41 are budget documents, left for `hemsida-vpaf`, and 36 were read. 4 were rejected, and no verdict changed.
+
 ## CI: the incremental pipeline (`hemsida-4np.21.8`)
 
 `tools/riksdag-incremental.ts` (`.github/workflows/riksdag-incremental.yml`, `workflow_dispatch` only) chains steps 1 to 9 into one job that opens a single PR per run, using the billed `api` judge kind instead of a subscription login. It defaults to the current open term, `2026-2030` (both the script's own `--term` default and the workflow's `term` dispatch input); pass `--term 2022-2026` (or set that dispatch input) to run it against the closed term instead — see "Per-term config" below.
