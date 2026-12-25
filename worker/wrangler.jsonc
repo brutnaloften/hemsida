@@ -1,0 +1,43 @@
+// The web-submission Worker (docs/design/submission-flow.md; worker/README.md).
+// Secrets are never in this file: set them with `wrangler secret put` (README, "Owner setup").
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brutnaloften-inskick",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Builds src/generated/catalog.json from src/data before every deploy and dev run.
+  "build": {
+    "command": "node --experimental-strip-types scripts/build-catalog.ts",
+  },
+  // The shared submission modules under tools/ import zod; bundle the Worker's own copy.
+  "alias": {
+    "zod": "./node_modules/zod",
+  },
+  // The workers.dev URL stays off; the owner attaches the custom domain after the first deploy.
+  "workers_dev": false,
+  "preview_urls": false,
+  // No request logs: a log line could carry an IP or, worse, a reply token
+  // (docs/design/submission-flow.md, section 4.5, "Request logs").
+  "observability": {
+    "enabled": false,
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "SUBMISSION_STORE", "class_name": "SubmissionStore" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SubmissionStore"] }],
+  "vars": {
+    // Kill switch. Anything but "true" refuses new submissions, replies and retries.
+    "SUBMISSIONS_OPEN": "false",
+    "ALLOWED_ORIGIN": "https://brutnaloften.se",
+    "GITHUB_REPO": "brutnaloften/hemsida",
+    // The GitHub App's bot login, `<app-slug>[bot]`; the same value as the repository variable
+    // SUBMISSION_WEB_BOT_LOGIN. Empty keeps the Worker unconfigured (every endpoint but /health
+    // answers 503).
+    "WEB_BOT_LOGIN": "",
+    "TURNSTILE_HOSTNAME": "brutnaloften.se",
+    "TURNSTILE_ACTION": "submit",
+    "GLOBAL_DAILY_LIMIT": "20",
+    "IP_DAILY_LIMIT": "5",
+    "IP_MINUTE_LIMIT": "3",
+  },
+}

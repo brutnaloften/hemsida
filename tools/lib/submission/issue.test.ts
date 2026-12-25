@@ -412,6 +412,46 @@ describe('renderSubmissionIssueBody', () => {
     expect(submission.type === 'promise' && submission.notes).toContain('＠someone');
   });
 
+  it('neutralises Markdown links and images, entities, autolinks and GH-N references (hemsida-aco0)', () => {
+    const notes = [
+      'Se [länken](https://github.com/brutnaloften/hemsida/issues/12) och ![bild](https://x.example/p.png)',
+      '[ref]: https://example.com',
+      'Även www.example.com, gh-12, GH-7 och &#64;someone &#35;12',
+    ].join('\n');
+    const { body, submission } = rendered({ ...evidence, notes });
+    const out = submission.notes!;
+    for (const forbidden of ['[', ']', '&', '://', 'www.', 'gh-1', 'GH-7']) {
+      expect(out).not.toContain(forbidden);
+      expect(body.split('### Övrigt')[1]).not.toContain(forbidden);
+    }
+    expect(out).toContain('https：//github.com');
+    // Idempotent: rendering the already-neutralised text again changes nothing.
+    expect(rendered({ ...evidence, notes: out }).submission.notes).toBe(out);
+    // And NFKC folds it all back, so a quote stays locatable.
+    expect(out.normalize('NFKC')).toBe(notes);
+  });
+
+  it('keeps a quote with brackets, an ampersand or a URL locatable', () => {
+    const withLinks = `Vi ska bygga [fler] reaktorer & läs mer på https://www.example.se om GH-1 nu och sedan.`;
+    const { submission } = rendered({ ...promise, quote: withLinks });
+    const q = submission.type === 'promise' ? submission.quote : '';
+    expect(q).not.toContain('://');
+    expect(locateQuote([`Inledning. ${withLinks} Slut.`], q).ok).toBe(true);
+  });
+
+  it('names which source line is not a link or a source id', () => {
+    const problems = problemsOf({
+      ...promise,
+      refs: [
+        { kind: 'url', url: 'tidoavtalet' },
+        { kind: 'url', url: 'two words' },
+      ],
+    });
+    expect(problems).toEqual([
+      'Källa 2 är varken en länk eller id:t för en källa som finns på sajten.',
+    ]);
+  });
+
   it('keeps a neutralised quote locatable (NFKC folds the fullwidth forms back)', () => {
     const withMarkup = `Vi vill att minst 50 % av eleverna når målen <i>senast</i> år 2030 och #1 i Europa.`;
     const { submission } = rendered({ ...promise, quote: withMarkup });

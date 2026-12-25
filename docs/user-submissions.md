@@ -503,8 +503,8 @@ the inverse of `parseSubmissionIssue`: it renders the Issue Form's own `### <lab
 verifies the round trip itself, returning `{ body, submission }` where `submission` is exactly what
 the pipeline will parse back (show that one to the visitor as "what will be published"). It refuses
 control, bidi and invisible characters; collapses the quote to one line; swaps `#`, `@`, `<` and `>`
-in the quote and in Övrigt for their fullwidth forms (no field injection, mentions, issue links or
-HTML comments; NFKC folds them back, so `locateQuote` still finds the quote); caps Övrigt at 500
+(and, since `hemsida-aco0`, `[`, `]`, `&`, `://`, `www.` and `GH-N`; section 11) in the quote and in
+Övrigt for their fullwidth forms (no field injection, mentions, issue links or HTML comments; NFKC folds them back, so `locateQuote` still finds the quote); caps Övrigt at 500
 characters; and accepts a `url` ref only as a plain http(s) URL or a source id. Anything that would
 parse back differently is refused, not filed. `issue.ts` (and `outcome-marker.ts`,
 `web-author.ts`) import nothing but `zod` and each other, no `node:*` and no model SDK, so the
@@ -550,9 +550,50 @@ trigger with its own caps, not a side effect.
 `issues: opened` payload already carries both labels (they are set in the create call, so it
 should).
 
+## 11. Web submissions: the Worker (`hemsida-pbqx`)
+
+Phase 2a of `docs/design/submission-flow.md`: the Cloudflare Worker in `worker/` (API, privacy and
+owner setup in `worker/README.md`). It is inert until the owner deploys it with its secrets and
+sets `SUBMISSIONS_OPEN=true`; the site forms come in `hemsida-9as6`.
+
+What it adds in front of the pipeline, all before any model spend: Turnstile (siteverify plus its
+own used-token record), quotas in one SQLite Durable Object (per IP hash per minute and per day,
+global per day; the IP only as a daily-keyed HMAC), the 10-minute duplicate check, and validation
+against a catalog of promise and source ids built from `src/data/` at deploy time
+(`worker/scripts/build-catalog.ts`; `worker-deploy.yml` redeploys when that data changes). It files
+the issue with `renderSubmissionIssueBody` through the App, labelled `user-submission` and
+`web-submission`, and from there section 10's path applies unchanged.
+
+**Status** comes from `tools/lib/submission/outcome-marker.ts`'s `latestOutcome` (only
+`github-actions[bot]` markers count), the issue's own state, and the Worker's store (withdrawn,
+superseded). It returns codes only, never comment text.
+
+**The reply link** (design 4.9) lets the submitter reply with more documents to a rejected
+evidence submission (at most twice), retry one deferred by the daily budget (at most twice, from
+12 hours after the budget comment; this is `hemsida-aco0`'s retry path), and withdraw. A reply or
+retry is a new App-authored issue on the existing `issues: opened` path, not a comment, so the
+pipeline needed no change: the caps, daily ledger, 90-day memory and blind review all apply as for
+any submission, and App comments still trigger nothing. A follow-up issue starts with one line above
+the first `###` heading that links the earlier issue; `parseSubmissionIssue` ignores text before
+the first heading. No reply-link action is allowed once the pipeline has ever posted a `proposal`
+marker on the issue (an escalated review posts `needs_human` while the PR is still open). Withdrawal
+replaces the body of every issue of the submission with a fixed notice and closes them; the
+`edited` events this causes are refused by both `submission-intake.yml` and
+`submission-process.yml`, which skip App-authored issues. It hides the text, it does not erase it:
+GitHub's edit history (the owner can delete it on request), notification emails already sent and
+public event mirrors keep the original (`worker/README.md`, "Privacy"). `GET /status` answers only
+for issues the Worker filed (an index in its store), so unknown numbers never reach GitHub.
+
+**Övrigt and the quote** (`hemsida-aco0`): besides `#`, `@`, `<` and `>`, the renderer now swaps
+`[`, `]` and `&` for their fullwidth forms and breaks `://`, `www.` and `GH-<digits>`, so a web
+issue cannot render a link or image, autolink a URL, add a cross-reference to another issue's
+timeline, or smuggle `@`/`#` back in as an HTML entity. NFKC folds all of it back, so the quote
+locator is unaffected.
+
 ## Out of scope (for now)
 
 Same as the original design doc: rate limiting beyond the confirmation gate and the cost caps, and
 email/notification integration beyond GitHub's own. The web front end is designed in
-`docs/design/submission-flow.md` and built in phases (section 10 above is phase 1). Media or news
+`docs/design/submission-flow.md` and built in phases (sections 10 and 11 above are phases 1 and
+2a). Media or news
 articles as a (weaker) evidence tier is tracked separately as `hemsida-eejt`.

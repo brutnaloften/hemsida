@@ -1,0 +1,22 @@
+{
+  "name": "brutna-loften-submission-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "catalog": "node --experimental-strip-types scripts/build-catalog.ts",
+    "typecheck": "node --experimental-strip-types scripts/build-catalog.ts && tsc",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
+  }
+}
