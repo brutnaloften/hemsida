@@ -514,7 +514,8 @@ function sfsOutcome(
   for (const prop of props) {
     const keys = sfs.byProp[prop.dok_id] ?? [];
     // An issued law with a known in-force date (past or future) counts for the proposition
-    // whatever the judge made of it.
+    // whatever the judge made of it. That includes a law rejected for this promise: the rejection
+    // says it is not evidence here, not that the bill is still waiting for a decision.
     if (keys.some((k) => sfs.laws[k]?.ikraft)) {
       if (prop.date > newestDecided) newestDecided = prop.date;
     } else pending.push(prop);
