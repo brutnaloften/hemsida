@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Två statliga utredningar lades fram den 17 december 2026 om hur vattendirektivet genomförs i Sverige. De föreslår bland annat fler undantag och enklare prövning av tillstånd. Dokumenten visar förslag men inget beslut. De gäller bara en del av löftet, nämligen tillståndsprocesser som rör vattenverksamhet.",
+    "reasoning": "Två statliga utredningar lades fram den 16 december 2026 om hur vattendirektivet genomförs i Sverige. De föreslår bland annat fler undantag och enklare prövning av tillstånd. Dokumenten visar förslag men inget beslut. De gäller bara en del av löftet, nämligen tillståndsprocesser som rör vattenverksamhet.",
     "date": "2026-12-21",
     "history": [
       {
@@ -31,11 +31,19 @@
   },
   "evidence": [
     {
+      "kind": "agreement",
+      "source": "samarbetsregeringen-2026",
+      "date": "2026-11-27",
+      "promises": [],
+      "outcome": "not_addressed",
+      "note": null
+    },
+    {
       "kind": "sou",
       "dok_id": "HEB370",
       "designation": "SOU 2026:70",
       "title": "Ett förbättrat genomförande av vattendirektivet - vägen till enklare prövning",
-      "date": "2026-12-17",
+      "date": "2026-12-16",
       "url": "https://data.riksdagen.se/dokument/HEB370.html",
       "relevance": "partial",
       "note": null
@@ -45,17 +53,9 @@
       "dok_id": "HEB370d2",
       "designation": "SOU 2026:70",
       "title": "Ett förbättrat genomförande av vattendirektivet - vägen till enklare prövning, del 2",
-      "date": "2026-12-17",
+      "date": "2026-12-16",
       "url": "https://data.riksdagen.se/dokument/HEB370d2.html",
       "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "agreement",
-      "source": "samarbetsregeringen-2026",
-      "date": "2026-11-27",
-      "promises": [],
-      "outcome": "not_addressed",
       "note": null
     }
   ]

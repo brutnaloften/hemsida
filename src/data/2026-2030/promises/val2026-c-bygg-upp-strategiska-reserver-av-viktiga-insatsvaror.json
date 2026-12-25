@@ -31,21 +31,21 @@
   },
   "evidence": [
     {
-      "kind": "sou",
-      "dok_id": "HEB368",
-      "designation": "SOU 2026:68",
-      "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
-      "date": "2026-12-02",
-      "url": "https://data.riksdagen.se/dokument/HEB368.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
       "kind": "agreement",
       "source": "samarbetsregeringen-2026",
       "date": "2026-11-27",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB368",
+      "designation": "SOU 2026:68",
+      "title": "Privat-offentlig samverkan för ett starkare totalförsvar",
+      "date": "2026-12-01",
+      "url": "https://data.riksdagen.se/dokument/HEB368.html",
+      "relevance": "partial",
       "note": null
     }
   ]

@@ -31,21 +31,21 @@
   },
   "evidence": [
     {
-      "kind": "sou",
-      "dok_id": "HEB374",
-      "designation": "SOU 2026:74",
-      "title": "Kommunerna och företagen",
-      "date": "2026-12-18",
-      "url": "https://data.riksdagen.se/dokument/HEB374.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
       "kind": "agreement",
       "source": "samarbetsregeringen-2026",
       "date": "2026-11-27",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB374",
+      "designation": "SOU 2026:74",
+      "title": "Kommunerna och företagen",
+      "date": "2026-12-17",
+      "url": "https://data.riksdagen.se/dokument/HEB374.html",
+      "relevance": "partial",
       "note": null
     }
   ]

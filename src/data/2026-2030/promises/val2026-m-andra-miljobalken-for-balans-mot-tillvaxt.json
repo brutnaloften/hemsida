@@ -31,11 +31,19 @@
   },
   "evidence": [
     {
+      "kind": "agreement",
+      "source": "samarbetsregeringen-2026",
+      "date": "2026-11-27",
+      "promises": [],
+      "outcome": "not_addressed",
+      "note": null
+    },
+    {
       "kind": "sou",
       "dok_id": "HEB371",
       "designation": "SOU 2026:71",
       "title": "Ändamålsenliga vattenmiljökrav i Natura 2000-områden",
-      "date": "2026-12-09",
+      "date": "2026-12-08",
       "url": "https://data.riksdagen.se/dokument/HEB371.html",
       "relevance": "partial",
       "note": null
@@ -45,7 +53,7 @@
       "dok_id": "HEB370",
       "designation": "SOU 2026:70",
       "title": "Ett förbättrat genomförande av vattendirektivet - vägen till enklare prövning",
-      "date": "2026-12-17",
+      "date": "2026-12-16",
       "url": "https://data.riksdagen.se/dokument/HEB370.html",
       "relevance": "partial",
       "note": null
@@ -58,14 +66,6 @@
       "date": "2026-12-17",
       "url": "https://data.riksdagen.se/dokument/HEB372.html",
       "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "agreement",
-      "source": "samarbetsregeringen-2026",
-      "date": "2026-11-27",
-      "promises": [],
-      "outcome": "not_addressed",
       "note": null
     }
   ]
