@@ -795,6 +795,33 @@ describe('write-reasoning', () => {
   });
 });
 
+describe('absence claims about what is not set (hemsida-h6wq)', () => {
+  it.each([
+    'Ingen lägstanivå på 15 timmar är satt.',
+    'Något timkrav för den obligatoriska förskolan är inte fastställt.',
+    'Skyldigheten saknar lag i kraft.',
+    'Någon gräns har inte satts.',
+    'Lagen sätter inget golv för antalet timmar.',
+    'Något krav fastställs inte.',
+    'Delen om resurssvaga områden saknar egen post.',
+    'Texten visar ingen garanterad minsta omfattning.',
+    'Dokumentet anger inget belopp.',
+  ])('rejects "%s"', (sentence) => {
+    expect(absenceSentences(sentence)).toEqual([sentence]);
+    expect(reasoningProblems(sentence, [])).toContain('makes an absence claim');
+  });
+
+  it.each([
+    'Riksdagen satte en lägsta nivå på 15 timmar.',
+    'Nivån är fastställd i lagen.',
+    'Förslaget gäller personer som saknar lagligt stöd för att vistas i Sverige.',
+    'Barn som saknar svenska ska erbjudas förskola.',
+    'Dokumenten visar förslag, inget beslut.',
+  ])('allows "%s"', (sentence) => {
+    expect(absenceSentences(sentence)).toEqual([]);
+  });
+});
+
 describe('pins', () => {
   const promise = { title: 'T', description: 'D' };
   const sfs: ReasoningItem = { ...item, kind: 'sfs', relevance: 'partial', note: 'gap list' };

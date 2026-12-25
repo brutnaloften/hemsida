@@ -15,6 +15,8 @@
 import { isolatedQuery } from './isolated-query.ts';
 import { priceForModel } from './api-billing.ts';
 import { CLAUDE_MAX_TURNS } from './score/scorer.ts';
+import { isRiksdagEvidence, type PromiseRecord } from './schema.ts';
+import { absenceSentences } from './write-reasoning.ts';
 
 /**
  * Bump this whenever `STEM_SYSTEM`, `JUDGE_SYSTEM`, `pickPassages` or `renderPassages` below
@@ -31,6 +33,67 @@ export interface Passage {
   designation: string;
   text: string;
   score: number;
+}
+
+/** Any negation; see `noteSentences`. */
+const NEGATION = /(?<!\p{L})(?:ingen|inget|inga|inte|ej|saknar|saknas|varken)(?!\p{L})/iu;
+
+/**
+ * The sentences of an `sfs` evidence note to audit (hemsida-h6wq). A note says what the law does and
+ * what it lacks, in far freer wording than the reasoning rules allow, so every negated sentence is
+ * taken and the model decides. Unlike `absenceSentences` this only selects audit candidates and
+ * rejects nothing. A full stop followed by a lower-case word ("t.ex. lyxbilar") ends no sentence.
+ */
+export function noteSentences(note: string): string[] {
+  return note.split(/(?<=[.!?])\s+(?!\p{Ll})/u).filter((s) => NEGATION.test(s));
+}
+
+/** One sentence to audit, with where it came from and the documents it is checked against. */
+export interface CorpusClaim extends AbsenceClaim {
+  id: string;
+  verdict: string;
+  source: 'reasoning' | 'sfs-note';
+  docs: { designation: string; kind: string; dok_id: string }[];
+}
+
+/**
+ * The claims of one promise: the absence claims of an AI verdict's reasoning and, with `sfsNotes`,
+ * the negated sentences of its `sfs` evidence notes (shown on the promise page). Both are checked
+ * against the linked documents other than the laws themselves.
+ */
+export function promiseClaims(
+  promise: PromiseRecord,
+  opts: { sfsNotes?: boolean } = {},
+): CorpusClaim[] {
+  const riksdag = promise.evidence.filter(isRiksdagEvidence);
+  const base = {
+    id: promise.id,
+    verdict: promise.verdict.value,
+    title: promise.title,
+    description: promise.description,
+    docs: riksdag
+      .filter((e) => e.kind !== 'sfs')
+      .map((e) => ({ designation: e.designation, kind: e.kind, dok_id: e.dok_id })),
+  };
+  const claims: CorpusClaim[] =
+    promise.verdict.assessedBy === 'ai'
+      ? absenceSentences(promise.verdict.reasoning).map((sentence) => ({
+          ...base,
+          source: 'reasoning',
+          sentence,
+        }))
+      : [];
+  if (!opts.sfsNotes) return claims;
+  const seen = new Set<string>();
+  for (const e of riksdag) {
+    if (e.kind !== 'sfs' || !e.note) continue;
+    for (const sentence of noteSentences(e.note)) {
+      if (seen.has(sentence)) continue;
+      seen.add(sentence);
+      claims.push({ ...base, source: 'sfs-note', sentence });
+    }
+  }
+  return claims;
 }
 
 /** Search stems from the model: lower-cased, trimmed, at least three characters. */

@@ -599,6 +599,29 @@ export const ABSENCE_CLAIM =
   /\b(?:gäller|rör|beskriver|beskrivs|innehåller|behandlar|behandlas|tar|tas|redovisar|finns)\s+(?:inte|ej)\b|\bingen\s+finansiering\b|\bvisar\s+inga\s+(?:regler|åtgärder|pengar)\b|\b(?:syns|visas|redovisas)\s+(?:inte|ej)\b|(?:^|\s)(?:är|var)\s+(?:inte|ej)\s+(?:en\s+)?del\s+av\b|lämnas\s+(?:uttryckligen\s+)?utanför|\binte\s+uttryckligen\b|\b(?:gäller|täcker|handlar\s+om)\s+(?:bara|endast|enbart)\b[^.!?]*,\s+(?:inte|ej)\s+(?!ett\s+(?:beslut|förslag)\b)\S|\b(?:berörs|täcks|anges|framgår|nämner|tas\s+upp|omfattas)\s+(?:inte|ej)\b|nämns\s+(?:inte|ej)|ingår\s+(?:inte|ej)|\bsaknas\s+(?:i|det|helt)\b|\b(?:direktivet|uppdraget|utredningen|dokumenten|texten)\s+saknar\b|(?:inte|ej)\s+i\s+dokument/i;
 
 /**
+ * "Is (not) set / established" words (hemsida-h6wq): "ingen lägstanivå på 15 timmar är satt" and
+ * "något timkrav ... är inte fastställt" claim an absence without any of the verbs listed below.
+ */
+const SET_PARTICIPLE = String.raw`(?:satt|satts|satta|fastställd|fastställt|fastställda|fastställts|angiven|angivet|angivna|angetts|bestämd|bestämt|bestämda|bestämts|preciserad|preciserat|preciserade|preciserats|reglerad|reglerat|reglerade|reglerats|införd|infört|införda|införts|ställt|ställts|lagfäst|lagfästa|lagfästs)`;
+/** The present-tense forms of the same, passive ("sätts") and active ("sätter"). */
+const SET_PASSIVE = String.raw`(?:sätts|fastställs|preciseras|ställs|införs|lagfästs)`;
+const SET_ACTIVE = String.raw`(?:sätter|fastställer|ställer|inför|preciserar|anger|visar)`;
+/** `\b` is ASCII-only here, so a word ending is spelled out. */
+const WORD_END = String.raw`(?![a-zåäö])`;
+/** Up to `n` words inside one clause. */
+const words = (n: number) => String.raw`(?:[^\s.,;:!?]+\s+){0,${n}}?`;
+const SET_ABSENCE = [
+  // "ingen/inget/inga <noun phrase> är satt / sätts"
+  String.raw`\b(?:ingen|inget|inga)\s+(?!beslut)${words(8)}(?:(?:är|var|har|hade|blir|blev)\s+${words(2)}${SET_PARTICIPLE}|${SET_PASSIVE})${WORD_END}`,
+  // "... är inte fastställt", "har inte satts", "inte lagfäst"
+  String.raw`\b(?:inte|ej)\s+${words(2)}${SET_PARTICIPLE}${WORD_END}`,
+  // "... fastställs inte", "sätter ingen gräns", "visar inga regler"
+  String.raw`\b(?:${SET_PASSIVE}|${SET_ACTIVE})\s+${words(2)}(?:inte|ej|ingen|inget|inga)${WORD_END}(?!\s+beslut)`,
+  // "saknar lag i kraft", "saknar egen post"; not "personer som saknar lagligt uppehåll"
+  String.raw`\bsaknar\s+${words(2)}(?:lag|lagstöd|författning|krav|regel|regler|post|finansiering|i\s+kraft)${WORD_END}`,
+];
+
+/**
  * Further phrasings for the Tidö texts (hemsida-6vh): contrast and negation forms ("men inte X",
  * "..., inte X", "täcker inte", "visas inte") that said the same thing in other words. Since
  * hemsida-9ql every text, manifesto ones included, is checked with both patterns.
@@ -622,6 +645,7 @@ const TIDO_ABSENCE_EXTRA = new RegExp(
     String.raw`\bn[åa]gon\s+(?:[^\s.]+\s+){1,4}(?:g[öo]rs|finns|n[äa]mns|anges|tills[äa]tts|f[öo]resl[åa]s|framg[åa]r)\s+(?:inte|ej)\b`,
     String.raw`\binget\s+i\s+(?:det|dem|den|dokumentet|dokumenten|direktivet)\b`,
     String.raw`(?:^|\s)(?:[äa]r|var)\s+(?:inget|ingen|inga)\s+(?!beslut)`,
+    ...SET_ABSENCE,
   ].join('|'),
   'i',
 );
