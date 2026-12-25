@@ -9,9 +9,10 @@
  * committee majority, reservation or special statement by party, motion by party).
  * Pure functions are separate from the fetcher so they can be tested on fixtures.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { isBetDecided, isUndecidedBet } from './decided-by.ts';
+import { writeFileAtomic } from './json.ts';
 import { RIKSDAG_BASE_URL } from './riksdag.ts';
 
 export interface RawParagraph {
@@ -725,7 +726,8 @@ export function createTextFetcher(
           continue;
         }
         mkdirSync(dirname(file), { recursive: true });
-        writeFileSync(file, text);
+        // Atomic: a process killed mid-write must not leave a truncated file that is never refetched.
+        writeFileAtomic(file, text);
         return text;
       }
       await res.body?.cancel().catch(() => undefined);

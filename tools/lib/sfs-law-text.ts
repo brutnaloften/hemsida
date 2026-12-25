@@ -336,3 +336,59 @@ export function excerptLawText(text: string, stems: readonly string[], max: numb
   parts.push(text.slice(Math.max(tailStart, at)));
   return parts.join('\n');
 }
+
+const MONTHS = [
+  'januari',
+  'februari',
+  'mars',
+  'april',
+  'maj',
+  'juni',
+  'juli',
+  'augusti',
+  'september',
+  'oktober',
+  'november',
+  'december',
+];
+const MONTH = `(${MONTHS.join('|')})`;
+const iso = (y: number, m: number, d: number) =>
+  new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10);
+
+/**
+ * Whether a register Omfattning is a pure repeal (`upph. 17 kap. 6 a §`, `upph.`): such an act has
+ * no Ikraft line in the register (hemsida-8xp4), because the date is in the act's own text as the
+ * day the provisions stop applying. An act that also amends or adds (`upph. 9 kap.; ändr. 1 kap.
+ * 3 §`) is not a pure repeal.
+ */
+export function isRepealOnly(omfattning: string | null): boolean {
+  if (!omfattning || !/^upph\.(\s|$)/.test(omfattning)) return false;
+  // `(?<!\p{L})`, not `\b`: an ASCII `\b` never matches before "ä".
+  return !/(?<!\p{L})(ändr|nya?(?!\p{L})|betecknas|utgår|ikrafttr)/iu.test(omfattning);
+}
+
+/**
+ * The day a repeal-only act takes effect, from its own text: the day after "ska upphöra att gälla vid
+ * utgången av december 2023" (2024-01-01), "vid utgången av 2024" (2025-01-01) or "vid utgången av
+ * den 7 november 2024" (2024-11-08), or the day itself for "ska upphöra att gälla den 1 juli 2024".
+ * Null when the text gives no such date (repealed "den dag som regeringen bestämmer"). The earliest
+ * date wins, as in the register's Ikraft. Only for repeal-only acts (`isRepealOnly`): in an act that
+ * amends another act, "träder i kraft" and "upphöra att gälla" can be about the other act.
+ */
+export function repealDateFromText(text: string): string | null {
+  // PDF text keeps hyphenated line breaks ("sep- tember").
+  const t = text.replace(/(\p{L})- (\p{L})/gu, '$1$2').replace(/\s+/g, ' ');
+  const dates: string[] = [];
+  const re = new RegExp(
+    `upphöra att gälla (?:vid utgången av (?:den (\\d{1,2}) ${MONTH} (\\d{4})|${MONTH} (\\d{4})|(\\d{4}))|den (\\d{1,2}) ${MONTH} (\\d{4}))`,
+    'gi',
+  );
+  const month = (name: string) => MONTHS.indexOf(name.toLowerCase()) + 1;
+  for (const m of t.matchAll(re)) {
+    if (m[1]) dates.push(iso(Number(m[3]), month(m[2]!), Number(m[1]) + 1));
+    else if (m[4]) dates.push(iso(Number(m[5]), month(m[4]) + 1, 1));
+    else if (m[6]) dates.push(iso(Number(m[6]) + 1, 1, 1));
+    else if (m[7]) dates.push(iso(Number(m[9]), month(m[8]!), Number(m[7])));
+  }
+  return dates.sort()[0] ?? null;
+}

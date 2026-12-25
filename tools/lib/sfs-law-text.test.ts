@@ -3,12 +3,14 @@ import {
   CUT_MARKER,
   excerptLawText,
   isBudgetBill,
+  isRepealOnly,
   keywordHits,
   lawCandidates,
   lawsInScope,
   lawTextFromPages,
   predatesTerm,
   promiseTermStems,
+  repealDateFromText,
   sfsPdfUrl,
   termStartYear,
 } from './sfs-law-text.ts';
@@ -311,5 +313,53 @@ describe('excerptLawText (hemsida-m4hj)', () => {
       'uppsk',
       'uppskovsrän',
     ]);
+  });
+});
+
+describe('repeal-only acts (hemsida-8xp4)', () => {
+  it('recognises a pure repeal by its Omfattning', () => {
+    expect(isRepealOnly('upph. 17 kap. 6 a §')).toBe(true);
+    expect(isRepealOnly('upph.')).toBe(true);
+    expect(isRepealOnly('upph. 5 kap. 6 §, rubr. närmast före 5 kap. 6 §')).toBe(true);
+    expect(isRepealOnly('upph. 9 kap.; ändr. 1 kap. 3 §')).toBe(false);
+    expect(isRepealOnly('upph. p 13 ikrafttr.- och övergångsbest.')).toBe(false);
+    expect(isRepealOnly('ändr. 1 §')).toBe(false);
+    expect(isRepealOnly('utgår genom 2023:412')).toBe(false);
+    expect(isRepealOnly(null)).toBe(false);
+  });
+
+  it('reads the day the repeal takes effect from the act text', () => {
+    // SFS 2023:866, as fetch-sfs-text extracts it (footnote digits glued to words).
+    expect(
+      repealDateFromText(
+        'Enligt riksdagens beslut1 föreskrivs att 17 kap. 6 a § miljöbalken2 ska upphöra att gälla vid utgången av december 2023. På regeringens vägnar',
+      ),
+    ).toBe('2024-01-01');
+    expect(repealDateFromText('ska upphöra att gälla vid utgången av juni 2026.')).toBe(
+      '2026-07-01',
+    );
+    expect(repealDateFromText('ska upphöra att gälla vid utgången av 2024.')).toBe('2025-01-01');
+    expect(repealDateFromText('ska upphöra att gälla vid utgången av den 7 november 2024.')).toBe(
+      '2024-11-08',
+    );
+    expect(repealDateFromText('ska upphöra att gälla vid utgången av den 31 december 2023.')).toBe(
+      '2024-01-01',
+    );
+    expect(repealDateFromText('ska upphöra att gälla den 10 sep- tember 2031.')).toBe('2031-09-10');
+    // Two dates: the earliest, as in the register's Ikraft.
+    expect(
+      repealDateFromText(
+        '1 § ska upphöra att gälla den 1 juli 2025 och 2 § ska upphöra att gälla vid utgången av mars 2025.',
+      ),
+    ).toBe('2025-04-01');
+  });
+
+  it('gives null when the text names no date', () => {
+    expect(
+      repealDateFromText(
+        'föreskrivs att 61 b § ska upphöra att gälla. Denna lag träder i kraft den dag som regeringen bestämmer.',
+      ),
+    ).toBeNull();
+    expect(repealDateFromText('Denna lag träder i kraft den 1 januari 2024.')).toBeNull();
   });
 });

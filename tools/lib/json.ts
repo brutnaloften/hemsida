@@ -12,7 +12,8 @@
  * array property (e.g. `{ candidates: [...] }`).
  */
 
-import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import type { z } from 'zod/v4';
 
 /**
@@ -43,11 +44,25 @@ export function loadJson(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf-8'));
 }
 
-/** Write via a temp file and rename, so an interrupted write never leaves a truncated file. */
+/**
+ * Write via a temp file in the same directory and rename, so an interrupted write never leaves a
+ * truncated file at `path`. The temp name is unique per process and call, so two processes writing
+ * the same cache file never interleave; a failed write removes its temp file.
+ */
+export function writeFileAtomic(path: string, data: string | Uint8Array): void {
+  const tmp = `${path}.${process.pid}.${randomBytes(4).toString('hex')}.tmp`;
+  try {
+    writeFileSync(tmp, data);
+    renameSync(tmp, path);
+  } catch (err) {
+    rmSync(tmp, { force: true });
+    throw err;
+  }
+}
+
+/** Write JSON via a temp file and rename (`writeFileAtomic`). */
 export function writeJsonAtomic(path: string, data: unknown): void {
-  const tmp = `${path}.tmp`;
-  writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n');
-  renameSync(tmp, path);
+  writeFileAtomic(path, JSON.stringify(data, null, 2) + '\n');
 }
 
 export function writeJson(path: string, data: unknown): void {

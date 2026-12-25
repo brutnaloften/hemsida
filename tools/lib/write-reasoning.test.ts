@@ -112,6 +112,10 @@ describe('write-reasoning', () => {
       'Frågan i direktivet ska avgöras av riksdagen.',
       'Riksdagen och kommittén ska besluta om saken.',
       'Utredningen ska ta ställning till om riksdagen ska besluta.',
+      // "ska ännu" and "ska besluta" claim a pending decision, not a mandate (hemsida-9gp).
+      'Utredningen ska ännu besluta om lagen.',
+      'Utredningen ska ännu ta ställning till lagen.',
+      'Kommittén ska besluta om saken.',
     ]) {
       expect(reasoningProblems(`${base} ${mixed}`, []), mixed).not.toEqual([]);
     }
