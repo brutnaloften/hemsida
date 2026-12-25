@@ -282,6 +282,19 @@ describe('chamber decision (hemsida-x1oh)', () => {
     expect(chamberDeparts(c ?? undefined)).toBe(true);
   });
 
+  it('flags a point the rdbeslut text and the per-point winner disagree on (H901JuU35)', () => {
+    const c = chamberDecision(
+      rdbeslut(
+        'Kammaren biföll dels reservation 3 under punkt 3, dels i övrigt utskottets förslag.',
+      ) +
+        point('3', 'Övriga ändringar', 'utskottet') +
+        point('5', 'Mened', 'reservation 3'),
+    );
+    expect(c?.overrides.map((o) => o.punkt)).toEqual(['5']);
+    expect(c?.conflicts).toEqual(['3']);
+    expect(chamberDecision(xml)?.conflicts).toBeUndefined();
+  });
+
   it('is null before a decision and plain when the chamber followed the committee', () => {
     expect(chamberDecision('<dokumentstatus><doktyp>bet</doktyp></dokumentstatus>')).toBeNull();
     const plain = chamberDecision(

@@ -69,6 +69,12 @@ export interface ChamberDecision {
   /** The chamber's decision (`rdbeslut`), e.g. "Kammaren biföll dels reservation 2 under punkt 3, ...". */
   text: string;
   overrides: ChamberOverride[];
+  /**
+   * Points the `rdbeslut` text says a reservation won ("reservation 3 under punkt 3") where the
+   * per-point data (`vinnare`) says otherwise, e.g. H901JuU35: the two sources disagree, so neither
+   * is trusted for that point. Absent when they agree.
+   */
+  conflicts?: string[];
 }
 
 /** `vinnare` values meaning the committee's proposal under that point was not what the chamber decided. */
@@ -110,7 +116,15 @@ export function chamberDecision(raw: string): ChamberDecision | null {
     if (!punkt || punkt === '0' || !OVERRIDING_WINNER.test(winner)) continue;
     overrides.push({ punkt, rubrik: field('rubrik'), winner });
   }
-  return { text, overrides };
+  const byPoint = new Map(overrides.map((o) => [o.punkt, o.winner.toLowerCase()]));
+  const conflicts = [
+    ...new Set(
+      [...text.matchAll(/reservation (\d+) under punkt (\d+)/gi)]
+        .filter((m) => byPoint.get(m[2]!) !== `reservation ${m[1]}`)
+        .map((m) => m[2]!),
+    ),
+  ];
+  return conflicts.length ? { text, overrides, conflicts } : { text, overrides };
 }
 
 /** Whether the chamber's decision departs from the committee's proposal anywhere (or says more than that). */

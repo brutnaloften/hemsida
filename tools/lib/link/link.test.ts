@@ -662,6 +662,9 @@ describe('evidence and inputs', () => {
       'Under punkt 5 blev utskottets förslag inte riksdagens beslut; kammaren avslog utskottets förslag.',
     );
     expect(text).toContain('kammaren biföll ett annat yrkande än utskottets');
+    expect(chamberLines({ text: 'X', overrides: [], conflicts: ['3'] })).toContain(
+      'OBS: Beslutstexten och uppgifterna per punkt stämmer inte överens för punkt 3 (beslutstexten nämner en reservation, uppgifterna per punkt anger utskottets förslag). Vad som beslutades under den punkten är osäkert.',
+    );
     // A plain decision adds nothing, so the evidence text (and its cache keys) stay as before.
     expect(chamberLines({ text: 'Kammaren biföll utskottets förslag.', overrides: [] })).toEqual(
       [],

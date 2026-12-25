@@ -72,6 +72,10 @@ export function chamberLines(chamber: Tier1Doc['chamber']): string[] {
           : 'kammaren biföll ett annat yrkande än utskottets';
       return `OBS: Under punkt ${o.punkt}${o.rubrik ? ` (${o.rubrik})` : ''} blev utskottets förslag inte riksdagens beslut; ${won}. Det utskottet föreslår under den punkten är alltså inte beslutat.`;
     }),
+    ...(chamber.conflicts ?? []).map(
+      (punkt) =>
+        `OBS: Beslutstexten och uppgifterna per punkt stämmer inte överens för punkt ${punkt} (beslutstexten nämner en reservation, uppgifterna per punkt anger utskottets förslag). Vad som beslutades under den punkten är osäkert.`,
+    ),
   ];
 }
 
