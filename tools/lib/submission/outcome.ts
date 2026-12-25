@@ -6,7 +6,9 @@
  *  - `renderIssueComment` (Swedish, visitor-facing, epic S-7): what was checked, what passed, and
  *    exactly what failed in plain Swedish, plus the hidden `<!-- submission-key ... -->` and
  *    `<!-- submission-cost usd=... -->` markers (epic S-6/S-5) the calling workflow's daily-cap
- *    ledger and rejection-memory re-submission check read back later.
+ *    ledger and rejection-memory re-submission check read back later, and, as its last line, the
+ *    `<!-- submission-outcome v1 ... -->` marker (`./outcome-marker.ts`) a status reader maps to a
+ *    fixed Swedish sentence.
  *  - `renderPrBody` (English, code/PR-facing, epic S-7): "Closes #N", what changed, the drafter's
  *    own quote(s) (`quotes`, verbatim from the submitted document/source, never from `reasons`)
  *    and English justification (`note_en`, when the drafter gave one), the reviewer's verdict,
@@ -20,6 +22,7 @@
  * file against the PR branch's current HEAD — `no_change` when identical, `revised` otherwise.
  */
 import { z } from 'zod';
+import { renderOutcomeMarker, type OutcomeMarker, type OutcomeReason } from './outcome-marker.ts';
 import { escapeHtml } from './untrusted.ts';
 
 export const SUBMISSION_TYPES = ['evidence', 'promise'] as const;
@@ -36,6 +39,22 @@ export const SUBMISSION_ACTIONS = [
 ] as const;
 export const submissionActionSchema = z.enum(SUBMISSION_ACTIONS);
 export type SubmissionAction = z.infer<typeof submissionActionSchema>;
+
+/** Why a `reject` happened, as a stable code for the hidden outcome marker
+ * (`./outcome-marker.ts`); `reasons` holds the Swedish detail. Set by `./run.ts` on every
+ * rejection it produces; absent means `unspecified`. */
+export const SUBMISSION_REJECT_REASONS = [
+  'invalid_submission',
+  'promise_not_found',
+  'already_known',
+  'source_not_accepted',
+  'evidence_not_supported',
+  'promise_not_drafted',
+  'review_not_confirmed',
+  'technical_error',
+] as const satisfies readonly OutcomeReason[];
+export const submissionRejectReasonSchema = z.enum(SUBMISSION_REJECT_REASONS);
+export type SubmissionRejectReason = z.infer<typeof submissionRejectReasonSchema>;
 
 export const submissionFindingSchema = z.object({
   category: z.string(),
@@ -57,6 +76,8 @@ export const submissionOutcomeSchema = z.object({
    * workflow's own validation, but this tool re-parses defensively). */
   type: submissionTypeSchema.optional(),
   action: submissionActionSchema,
+  /** Only meaningful for `action: 'reject'`: see `SUBMISSION_REJECT_REASONS`. */
+  reject_reason: submissionRejectReasonSchema.optional(),
   promise_id: z.string().optional(),
   term: z.string().optional(),
   /** Repo-relative paths written this run — empty for every action except `open_pr`/`revised`. */
@@ -102,6 +123,25 @@ export type SubmissionOutcome = z.infer<typeof submissionOutcomeSchema>;
 const SUBMISSION_KEY_MARKER = (key: string) => `<!-- submission-key ${key} -->`;
 const SUBMISSION_COST_MARKER = (usd: number) => `<!-- submission-cost usd=${usd.toFixed(4)} -->`;
 
+/** The hidden outcome marker for one orchestrator run (`./outcome-marker.ts`, which holds the
+ * trust rules for reading it). */
+export function outcomeMarkerFor(outcome: SubmissionOutcome): OutcomeMarker {
+  switch (outcome.action) {
+    case 'open_pr':
+      return { state: 'proposal', reason: 'pr_opened' };
+    case 'reject':
+      return { state: 'rejected', reason: outcome.reject_reason ?? 'unspecified' };
+    case 'budget_exceeded':
+      return { state: 'needs_human', reason: 'cost_cap' };
+    case 'error':
+      return { state: 'needs_human', reason: 'technical_error' };
+    case 'no_change':
+      return { state: 'proposal', reason: 'no_change' };
+    case 'revised':
+      return { state: 'proposal', reason: 'revised' };
+  }
+}
+
 function swedishActionHeadline(outcome: SubmissionOutcome): string {
   switch (outcome.action) {
     case 'open_pr':
@@ -140,7 +180,11 @@ export function renderIssueComment(outcome: SubmissionOutcome): string {
   }
   if (outcome.review && outcome.review.findings.length > 0) {
     lines.push('', 'Granskningens synpunkter:');
-    for (const f of outcome.review.findings) lines.push(`- [${f.category}] ${f.detail}`);
+    // `category` comes from a model's structured output; escaped like `reasons` so it can never
+    // carry a `<!--` that imitates one of the markers below.
+    for (const f of outcome.review.findings) {
+      lines.push(`- [${escapeHtml(f.category)}] ${f.detail}`);
+    }
   }
   lines.push(
     '',
@@ -153,6 +197,9 @@ export function renderIssueComment(outcome: SubmissionOutcome): string {
     lines.push('', SUBMISSION_KEY_MARKER(escapeHtml(outcome.submission_key)));
   }
   lines.push(SUBMISSION_COST_MARKER(outcome.spend.spent_usd));
+  // Always the last line (`./outcome-marker.ts`, rule 4).
+  const marker = outcomeMarkerFor(outcome);
+  lines.push(renderOutcomeMarker(marker.state, marker.reason));
   return lines.join('\n');
 }
 

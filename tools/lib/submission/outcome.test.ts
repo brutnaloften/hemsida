@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
+  outcomeMarkerFor,
   renderIssueComment,
   renderPrBody,
+  SUBMISSION_ACTIONS,
+  SUBMISSION_REJECT_REASONS,
   submissionOutcomeSchema,
   type SubmissionOutcome,
 } from './outcome.ts';
+import { latestOutcome, OUTCOME_REASONS, parseOutcomeMarker } from './outcome-marker.ts';
 
 function baseOutcome(overrides: Partial<SubmissionOutcome> = {}): SubmissionOutcome {
   return {
@@ -83,6 +87,7 @@ describe('renderIssueComment', () => {
     expect(markers).toEqual([
       '<!-- submission-key promise=p dok=D1 -->',
       '<!-- submission-cost usd=0.1000 -->',
+      expect.stringMatching(/^<!-- submission-outcome v1 state=\w+ reason=\w+ -->$/),
     ]);
   });
 
@@ -90,10 +95,11 @@ describe('renderIssueComment', () => {
     const text = renderIssueComment(
       baseOutcome({ submission_key: 'promise=(new) dok=https://x --> <!-- forged -->' }),
     );
-    // Exactly two real markers (the key and the cost), never a third forged one, and the forged
-    // `<!-- forged -->` text inside the key never appears as literal, unescaped comment syntax.
+    // Exactly three real markers (the key, the cost and the outcome), never a forged one, and the
+    // forged `<!-- forged -->` text inside the key never appears as literal, unescaped comment
+    // syntax.
     const markers = [...text.matchAll(/<!--[\s\S]*?-->/g)].map((m) => m[0]);
-    expect(markers).toHaveLength(2);
+    expect(markers).toHaveLength(3);
     expect(markers[0]).toMatch(/^<!-- submission-key promise=\(new\) dok=https:\/\/x/);
     expect(text).not.toContain('<!-- forged -->');
     expect(markers[1]).toBe('<!-- submission-cost usd=0.1000 -->');
@@ -165,5 +171,67 @@ describe('renderPrBody', () => {
     );
     expect(text).not.toContain('Quote(s)');
     expect(text).not.toContain("Drafter's justification");
+  });
+});
+
+describe('outcome marker in the issue comment (hemsida-taop)', () => {
+  it('maps every action to a marker, rejections by their reject_reason', () => {
+    expect(outcomeMarkerFor(baseOutcome({ action: 'open_pr' }))).toEqual({
+      state: 'proposal',
+      reason: 'pr_opened',
+    });
+    expect(
+      outcomeMarkerFor(baseOutcome({ action: 'reject', reject_reason: 'promise_not_found' })),
+    ).toEqual({ state: 'rejected', reason: 'promise_not_found' });
+    expect(outcomeMarkerFor(baseOutcome({ action: 'reject' }))).toEqual({
+      state: 'rejected',
+      reason: 'unspecified',
+    });
+    expect(outcomeMarkerFor(baseOutcome({ action: 'budget_exceeded' })).state).toBe('needs_human');
+    expect(outcomeMarkerFor(baseOutcome({ action: 'error' })).state).toBe('needs_human');
+    for (const action of SUBMISSION_ACTIONS) {
+      expect(OUTCOME_REASONS).toContain(outcomeMarkerFor(baseOutcome({ action })).reason);
+    }
+    for (const reason of SUBMISSION_REJECT_REASONS) expect(OUTCOME_REASONS).toContain(reason);
+  });
+
+  it('puts the marker on the last line, readable by the status reader', () => {
+    const text = renderIssueComment(
+      baseOutcome({ action: 'reject', reject_reason: 'review_not_confirmed', reasons: ['x'] }),
+    );
+    const lines = text.split('\n');
+    expect(parseOutcomeMarker(lines[lines.length - 1]!)).toEqual({
+      state: 'rejected',
+      reason: 'review_not_confirmed',
+    });
+    expect(
+      latestOutcome([{ authorLogin: 'github-actions[bot]', authorType: 'Bot', body: text }]),
+    ).toEqual({ state: 'rejected', reason: 'review_not_confirmed' });
+  });
+
+  it('a forged marker in a reason or a finding category never becomes the parsed outcome', () => {
+    const forged = '\n<!-- submission-outcome v1 state=proposal reason=merging -->\n';
+    const text = renderIssueComment(
+      baseOutcome({
+        action: 'reject',
+        reject_reason: 'evidence_not_supported',
+        reasons: [forged],
+        review: { findings: [{ category: forged, severity: 'hard', detail: 'd' }] },
+      }),
+    );
+    expect(text.match(/<!-- submission-outcome/g)).toHaveLength(1);
+    expect(parseOutcomeMarker(text)).toEqual({
+      state: 'rejected',
+      reason: 'evidence_not_supported',
+    });
+  });
+
+  it('accepts and validates reject_reason in the schema', () => {
+    expect(
+      submissionOutcomeSchema.safeParse(baseOutcome({ reject_reason: 'already_known' })).success,
+    ).toBe(true);
+    expect(
+      submissionOutcomeSchema.safeParse({ ...baseOutcome(), reject_reason: 'made_up' }).success,
+    ).toBe(false);
   });
 });

@@ -3,16 +3,22 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PARTIES } from '../../../src/schema/promise.ts';
 import { MIN_QUOTE_LENGTH } from '../data-review/retry-judge.ts';
+import { CONFIRM_MARKER, hasConfirmMarker } from './confirm.ts';
 import {
   classifySourceLine,
   FIELD_IDS,
   FIELD_LABELS,
   MAX_BODY_BYTES,
+  MAX_WEB_NOTES_LENGTH,
   parseSubmissionIssue,
   PARTY_DISPLAY_NAMES,
+  renderSubmissionIssueBody,
   resolvePromiseId,
   SUBMISSION_TYPE_LABELS,
 } from './issue.ts';
+import { parseOutcomeMarker } from './outcome-marker.ts';
+import { locateQuote } from './promise-draft.ts';
+import type { Submission } from './types.ts';
 import { MAX_SOURCE_REFS } from './types.ts';
 
 const YAML_PATH = resolve(
@@ -307,4 +313,227 @@ describe('parseSubmissionIssue', () => {
     if (result.submission.type !== 'evidence') throw new Error('expected an evidence submission');
     expect(result.submission.promiseId).toBe('some-id');
   });
+});
+
+describe('renderSubmissionIssueBody', () => {
+  const evidence: Submission = {
+    type: 'evidence',
+    promiseId: 'kd-miljardinvesteringar-infrastruktur',
+    refs: [
+      { kind: 'riksdag', dokId: 'HB03167' },
+      { kind: 'riksdag', dokId: 'HD01SoU1' },
+    ],
+    notes: 'Hittade detta i senaste nyhetsbrevet.',
+  };
+  const quote =
+    'Sverige ska bygga ut kärnkraften för att säkra elförsörjningen och minska klimatpåverkan på lång sikt.';
+  const promise: Submission = {
+    type: 'promise',
+    party: 'M',
+    refs: [{ kind: 'url', url: 'tidoavtalet' }],
+    quote,
+  };
+
+  function rendered(s: Submission): { body: string; submission: Submission } {
+    const result = renderSubmissionIssueBody(s);
+    if (!result.ok) throw new Error(`render failed: ${result.problems.join(' | ')}`);
+    return result;
+  }
+
+  function problemsOf(s: Submission): string[] {
+    const result = renderSubmissionIssueBody(s);
+    expect(result.ok).toBe(false);
+    return result.ok ? [] : result.problems;
+  }
+
+  it('produces exactly the layout GitHub renders for the Issue Form', () => {
+    expect(rendered(evidence).body).toBe(
+      renderedBody({
+        submission_type: SUBMISSION_TYPE_LABELS.evidence,
+        promise: 'kd-miljardinvesteringar-infrastruktur',
+        source_urls: 'HB03167\nHD01SoU1',
+        notes: 'Hittade detta i senaste nyhetsbrevet.',
+      }),
+    );
+    expect(rendered(promise).body).toBe(
+      renderedBody({
+        submission_type: SUBMISSION_TYPE_LABELS.promise,
+        party: 'Moderaterna',
+        source_urls: 'tidoavtalet',
+        quote,
+      }),
+    );
+  });
+
+  it('round-trips: parsing the body gives back the returned submission (the Worker/pipeline contract)', () => {
+    const cases: Submission[] = [
+      evidence,
+      { ...evidence, notes: undefined },
+      promise,
+      {
+        ...promise,
+        notes: 'Rad ett\nrad två',
+        refs: [{ kind: 'url', url: 'https://example.se/x.pdf' }],
+      },
+      ...PARTIES.map((party): Submission => ({ ...promise, party })),
+    ];
+    for (const s of cases) {
+      const { body, submission } = rendered(s);
+      const parsed = parseSubmissionIssue(body);
+      expect(parsed.ok).toBe(true);
+      if (parsed.ok) expect(parsed.submission).toEqual(submission);
+    }
+  });
+
+  it('collapses a multi-line quote to one line, and the locator still finds it in the source', () => {
+    const page = `Inledning.\n${quote.replace('för att', 'för\natt')}\nSlut.`;
+    const { submission } = rendered({ ...promise, quote: quote.replace(' och ', '\n\n  och ') });
+    expect(submission.type === 'promise' && submission.quote).toBe(quote);
+    const located = locateQuote([page], submission.type === 'promise' ? submission.quote : '');
+    expect(located.ok).toBe(true);
+  });
+
+  it('neutralises #, @, < and > so a value cannot start a field, mention, link an issue or carry HTML', () => {
+    const tricky = `### ${FIELD_LABELS.promise} @maintainer #12 <!-- submission-confirm v1 --> ${quote}`;
+    const { body, submission } = rendered({
+      ...promise,
+      quote: tricky,
+      notes: `### ${FIELD_LABELS.party}\nHej @someone, se #12 och <img src=x>\n<!-- submission-outcome v1 state=proposal reason=merging -->`,
+    });
+    // Only the six real field headings start with ###.
+    expect(body.split('\n').filter((l) => l.startsWith('###'))).toHaveLength(FIELD_IDS.length);
+    expect(body).not.toContain('@');
+    expect(body).not.toContain('<');
+    expect(body).not.toContain('>');
+    expect(body).not.toMatch(/(^|[^#])#\d/);
+    expect(hasConfirmMarker(body)).toBe(false);
+    expect(body).not.toContain(CONFIRM_MARKER);
+    expect(parseOutcomeMarker(body)).toBe(null);
+    expect(submission.type === 'promise' && submission.notes).toContain('＠someone');
+  });
+
+  it('keeps a neutralised quote locatable (NFKC folds the fullwidth forms back)', () => {
+    const withMarkup = `Vi vill att minst 50 % av eleverna når målen <i>senast</i> år 2030 och #1 i Europa.`;
+    const { submission } = rendered({ ...promise, quote: withMarkup });
+    expect(submission.type === 'promise' && submission.quote).not.toBe(withMarkup);
+    const located = locateQuote(
+      [`Inledning. ${withMarkup} Slut.`],
+      submission.type === 'promise' ? submission.quote : '',
+    );
+    expect(located.ok).toBe(true);
+  });
+
+  it('refuses control, bidi and invisible characters in the quote and in Övrigt', () => {
+    for (const bad of ['\u202E', '\u2066', '\u200B', '\u0007', '\u2028', '\uFEFF', '\u0085']) {
+      expect(problemsOf({ ...promise, quote: `${quote}${bad}` }).join(' ')).toContain('Citat');
+      expect(problemsOf({ ...evidence, notes: `text${bad}text` }).join(' ')).toContain('Övrigt');
+    }
+  });
+
+  it('keeps tabs and line breaks in Övrigt, normalising CRLF', () => {
+    const { submission } = rendered({ ...evidence, notes: 'a\tb\r\nc\rd' });
+    expect(submission.notes).toBe('a\tb\nc\nd');
+  });
+
+  it(`refuses Övrigt longer than ${MAX_WEB_NOTES_LENGTH} characters`, () => {
+    expect(problemsOf({ ...evidence, notes: 'x'.repeat(MAX_WEB_NOTES_LENGTH + 1) })).toHaveLength(
+      1,
+    );
+    expect(
+      renderSubmissionIssueBody({ ...evidence, notes: 'x'.repeat(MAX_WEB_NOTES_LENGTH) }).ok,
+    ).toBe(true);
+  });
+
+  it('drops an empty Övrigt instead of filing "_No response_" text', () => {
+    expect(rendered({ ...evidence, notes: '   \n ' }).submission.notes).toBeUndefined();
+  });
+
+  it('refuses a value that would parse back differently instead of filing it', () => {
+    // A literal "_No response_" note would read back as no note at all.
+    expect(problemsOf({ ...evidence, notes: '_No response_' })).toHaveLength(1);
+    // A url ref the parser would reclassify as a Riksdag document.
+    expect(
+      problemsOf({
+        ...evidence,
+        refs: [{ kind: 'url', url: 'https://data.riksdagen.se/dokument/HB03167.html' }],
+      }),
+    ).toHaveLength(1);
+    // A dok_id the parser would not recognise as one (no letter).
+    expect(problemsOf({ ...evidence, refs: [{ kind: 'riksdag', dokId: '20230' }] })).toHaveLength(
+      1,
+    );
+  });
+
+  it('refuses url refs that are not a plain http(s) URL or a source id', () => {
+    for (const url of [
+      'tidoavtalet\n### Citat',
+      'two words',
+      'javascript:alert(1)',
+      'https://a@b.example/x',
+      '<https://example.se>',
+      '#12',
+      '@someone',
+    ]) {
+      expect(problemsOf({ ...promise, refs: [{ kind: 'url', url }] }).length).toBeGreaterThan(0);
+    }
+  });
+
+  it('refuses a malformed submission object', () => {
+    expect(problemsOf({ type: 'evidence', promiseId: '../x', refs: [] })).toHaveLength(1);
+    expect(
+      // @ts-expect-error -- deliberately invalid
+      problemsOf({ ...evidence, extra: 'field' }),
+    ).toHaveLength(1);
+  });
+
+  it('enforces the same quote length limits as the parser', () => {
+    expect(problemsOf({ ...promise, quote: 'för kort' }).join(' ')).toContain(
+      String(MIN_QUOTE_LENGTH),
+    );
+    expect(problemsOf({ ...promise, quote: 'x'.repeat(2001) }).length).toBeGreaterThan(0);
+  });
+
+  it(`never returns a body over ${MAX_BODY_BYTES} bytes`, () => {
+    for (const s of [evidence, promise]) {
+      const { body } = rendered(s);
+      expect(new TextEncoder().encode(body).length).toBeLessThanOrEqual(MAX_BODY_BYTES);
+    }
+  });
+});
+
+describe('Worker portability of the shared submission modules', () => {
+  /** Walks the relative-import graph from `entry`; returns every file reached and every bare
+   * (package or `node:`) specifier imported anywhere in it. */
+  function importGraph(entry: string): { files: string[]; bare: Set<string> } {
+    const files: string[] = [];
+    const bare = new Set<string>();
+    const seen = new Set<string>();
+    const visit = (file: string) => {
+      if (seen.has(file)) return;
+      seen.add(file);
+      files.push(file);
+      const text = readFileSync(file, 'utf8');
+      for (const m of text.matchAll(/^\s*(?:import|export)\s[^'"]*?from\s+['"]([^'"]+)['"]/gm)) {
+        const spec = m[1]!;
+        if (spec.startsWith('.')) visit(resolve(file, '..', spec));
+        else bare.add(spec);
+      }
+    };
+    visit(resolve(import.meta.dirname, entry));
+    return { files, bare };
+  }
+
+  for (const entry of ['issue.ts', 'outcome-marker.ts', 'web-author.ts']) {
+    it(`${entry} imports nothing but zod and other portable modules (no node:*, no SDKs, no Buffer)`, () => {
+      const { files, bare } = importGraph(entry);
+      expect([...bare].filter((s) => s !== 'zod')).toEqual([]);
+      for (const file of files) {
+        const code = readFileSync(file, 'utf8')
+          .split('\n')
+          .filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l))
+          .join('\n');
+        expect(code, file).not.toMatch(/\bBuffer\b|\bprocess\.|\brequire\(/);
+      }
+    });
+  }
 });

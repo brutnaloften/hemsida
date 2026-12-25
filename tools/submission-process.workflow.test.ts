@@ -47,9 +47,9 @@ function stepEnvMapping(block: string): string {
 }
 
 describe('submission-process.yml', () => {
-  it('triggers on issues edited and workflow_dispatch with issue_number/max_cost_usd', () => {
+  it('triggers on issues opened (web submissions only, hemsida-taop) and edited, and workflow_dispatch with issue_number/max_cost_usd', () => {
     const onBlock = yaml.slice(yaml.indexOf('\non:'), yaml.indexOf('\npermissions:'));
-    expect(onBlock).toMatch(/issues:\s*\n\s*types:\s*\[edited\]/);
+    expect(onBlock).toMatch(/issues:\s*\n\s*types:\s*\[opened, edited\]/);
     expect(onBlock).toMatch(/workflow_dispatch:/);
     expect(onBlock).toMatch(/issue_number:/);
     expect(onBlock).toMatch(/max_cost_usd:/);

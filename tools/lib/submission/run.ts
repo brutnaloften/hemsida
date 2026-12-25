@@ -325,6 +325,7 @@ async function runEvidenceFlow(
     return {
       ...base,
       action: 'reject',
+      reject_reason: 'promise_not_found',
       reasons: [`Löftet "${submission.promiseId}" kunde inte hittas.`],
       spend: spendOf(deps),
     };
@@ -385,6 +386,7 @@ async function runEvidenceFlow(
     return {
       ...base,
       action: 'reject',
+      reject_reason: 'already_known',
       reasons: reasons.length ? reasons : ['Inget av de inskickade dokumenten kunde verifieras.'],
       spend: spendOf(deps),
     };
@@ -395,6 +397,7 @@ async function runEvidenceFlow(
     return {
       ...base,
       action: 'reject',
+      reject_reason: 'source_not_accepted',
       reasons: [...reasons, ...resolved.problems],
       spend: spendOf(deps),
     };
@@ -567,6 +570,7 @@ async function runEvidenceFlow(
     return {
       ...base,
       action: 'reject',
+      reject_reason: 'evidence_not_supported',
       reasons: reasons.length ? reasons : ['Inget av de inskickade dokumenten kunde verifieras.'],
       spend: spendOf(deps),
     };
@@ -622,6 +626,7 @@ async function runEvidenceFlow(
   return {
     ...base,
     action: 'reject',
+    reject_reason: result.error ? 'technical_error' : 'review_not_confirmed',
     promise_id: originalBase.id,
     term,
     reasons: [
@@ -668,7 +673,13 @@ async function runPromiseFlow(
 
   const resolved = await resolveSources(submission, deps.sourceDeps);
   if (!resolved.ok) {
-    return { ...base, action: 'reject', reasons: resolved.problems, spend: spendOf(deps) };
+    return {
+      ...base,
+      action: 'reject',
+      reject_reason: 'source_not_accepted',
+      reasons: resolved.problems,
+      spend: spendOf(deps),
+    };
   }
   const reasons: string[] = [...resolved.problems];
 
@@ -878,6 +889,7 @@ async function runPromiseFlow(
     return {
       ...base,
       action: 'reject',
+      reject_reason: 'review_not_confirmed',
       term,
       reasons: [
         ...reasons,
@@ -891,6 +903,7 @@ async function runPromiseFlow(
   return {
     ...base,
     action: 'reject',
+    reject_reason: 'promise_not_drafted',
     term,
     reasons: reasons.length ? reasons : ['Citatet kunde inte hittas i någon av källorna.'],
     spend: spendOf(deps),
@@ -910,6 +923,7 @@ export async function processSubmission(
     return {
       issue: input.issueNumber,
       action: 'reject',
+      reject_reason: 'invalid_submission',
       files: [],
       reasons: parsed.problems,
       quotes: [],
