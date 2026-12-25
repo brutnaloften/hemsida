@@ -617,14 +617,15 @@ const SET_ABSENCE = [
   // "ingen/inget/inga <noun phrase> är satt / sätts"
   String.raw`${NOT_ADVOCATED}\b(?:ingen|inget|inga)\s+(?!beslut)${words(8)}(?:(?:är|var|har|hade|blir|blev)\s+${words(2)}${SET_PARTICIPLE}|${SET_PASSIVE})${WORD_END}`,
   // "... är inte fastställt", "har inte satts", "inte lagfäst"; not "inte bara reglerad", and not the
-  // status "ännu inte infört" that an in_progress text may state
+  // status "ännu inte infört" that an in_progress text may state. Accepted trade-off: "något timkrav
+  // är ännu inte infört" passes too
   String.raw`\b(?:inte|ej)\s+(?!bara\s)${words(2)}(?!(?<=ännu\s+(?:inte|ej)\s+)infö)${SET_PARTICIPLE}${WORD_END}`,
   // "... fastställs inte", "sätter ingen gräns", "visar inga regler"
   String.raw`\b(?:${SET_PASSIVE}|${SET_ACTIVE})\s+${words(2)}(?:inte|ej|ingen|inget|inga)${WORD_END}(?!\s+(?:beslut|bara))`,
   // "saknar lag i kraft", "saknar egen post"
   String.raw`\bsaknar\s+${words(2)}(?:lag|lagstöd|författning|post|finansiering|i\s+kraft)${WORD_END}`,
   // "förslaget saknar krav"; not "personer som saknar krav på visum"
-  String.raw`(?<!\bsom\s+)\bsaknar\s+${words(2)}(?:krav|regel|regler)${WORD_END}`,
+  String.raw`(?<!\b(?:personer|den|de|dem|barn)\s+som\s+)\bsaknar\s+${words(2)}(?:krav|regel|regler)${WORD_END}`,
 ];
 
 /**
@@ -663,7 +664,7 @@ export function absenceSentences(text: string): string[] {
   // Likewise "dokumenten visar ingen kopplad författning", the premise the in_progress prompt states.
   // Only as a whole statement: "visar ingen författning om <topic>" is an absence claim.
   const noLinkedLaw =
-    /(?<=\bvisar\s+)ingen\s+(?:(?:kopplad|antagen|ändrad)(?:\s+eller\s+(?:kopplad|antagen|ändrad))?\s+)?(?:författning|lag)(?:\s+(?:som\s+är\s+)?kopplad\s+till\s+löftet)?(?=\s*(?:[.,;!?]|$|eller\s))/gi;
+    /(?<=\bvisar\s+)ingen\s+(?:(?:kopplad|antagen|ändrad)(?:\s+eller\s+(?:kopplad|antagen|ändrad))?\s+)?(?:författning|lag)(?:\s+(?:som\s+är\s+)?kopplad\s+till\s+löftet)?(?=\s*(?:[.,;!?]|$|eller\s+(?:något|ett)\s+beslut\b))/gi;
   return text
     .split(/(?<=[.!?])\s+/)
     .map((x) => x.replace(noDecision, ''))

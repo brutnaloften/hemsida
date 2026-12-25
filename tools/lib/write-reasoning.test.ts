@@ -809,6 +809,11 @@ describe('absence claims about what is not set (hemsida-h6wq)', () => {
     'Det finns ingen antagen lag.',
     'Dokumenten visar ingen författning om en förstärkt bonus.',
     'Förslaget saknar krav på språk.',
+    'Förslaget, som saknar regler om sanktioner, gäller bara skolor.',
+    'Direktivet är ett uppdrag som saknar krav på språkkunskaper.',
+    'Dokumenten visar ingen lag eller finansiering för satsningen.',
+    'Dokumenten visar ingen lag eller något anslag.',
+    'Dokumenten visar ingen ändrad lag eller några pengar till kommunerna.',
     'Något timkrav är ännu inte fastställt.',
   ])('rejects "%s"', (sentence) => {
     expect(absenceSentences(sentence)).toEqual([sentence]);
