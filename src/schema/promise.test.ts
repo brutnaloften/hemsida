@@ -699,6 +699,27 @@ describe('promiseSchema', () => {
       expect(ok(make('broken', 'Upphävdes genom Prop. 2024/25:10.', [prop]))).toBe(true);
     });
 
+    it('broken is allowed on a cited reversing law tagged contradicts', () => {
+      const law = ev('sfs', { relevance: 'contradicts' });
+      const gov = { parties: ['M'], roles: { M: 'government' } };
+      expect(ok(make('broken', 'Upphävdes genom SFS 2023:300.', [law], gov))).toBe(true);
+      expect(ok(make('broken', 'Upphävdes.', [law], gov))).toBe(false);
+      const mixed = { parties: ['S', 'SD'], roles: { S: 'opposition', SD: 'support' } };
+      expect(ok(make('broken', 'Upphävdes genom SFS 2023:300.', [law], mixed))).toBe(true);
+      // it still qualifies nothing else
+      for (const v of ['in_progress', 'partially_fulfilled', 'fulfilled']) {
+        expect(ok(make(v, 'Se SFS 2023:300.', [law], gov)), v).toBe(false);
+      }
+    });
+
+    it('a government law never breaks an opposition-only promise', () => {
+      const law = ev('sfs', { relevance: 'contradicts' });
+      for (const type of ['legislative', 'budget']) {
+        const opp = { type, parties: ['S'], roles: { S: 'opposition' } };
+        expect(ok(make('broken', 'Upphävdes genom SFS 2023:300.', [law], opp)), type).toBe(false);
+      }
+    });
+
     it('broken is rejected without a cited document', () => {
       expect(ok(make('broken', 'De gjorde tvärtom.', []))).toBe(false);
       expect(ok(make('broken', 'De gjorde tvärtom.', [ev('bet')]))).toBe(false);
