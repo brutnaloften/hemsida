@@ -17,10 +17,10 @@
   "committee": "SoU",
   "keywords": ["tandvård", "högkostnadsskydd", "sjukvård"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i oktober 2023 en utredning tilläggsdirektiv om att föreslå hur tandvårdens högkostnadsskydd kan stärkas så att det mer liknar skyddet i övrig hälso- och sjukvård. Uppdraget omfattar kostnadsberäkningar och lagförslag och gäller främst äldre med sämst munhälsa. Dokumenten visar ett direktiv, inget beslut.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen gav i oktober 2023 tilläggsdirektiv till en utredning om tandvårdsstöd. I oktober 2025 lade regeringen fram ett förslag om ett förstärkt högkostnadsskydd för tandvård, och riksdagen beslutade om det i november 2025. Lagändringen trädde i kraft den 1 januari 2026. Den inför en särskild tandvårdsersättning för de patienter och den vård som regeringen bestämmer. Det är ett riktat stöd vid sidan av det tandvårdsstöd som redan fanns, så lagen täcker bara en del av löftet om samma högkostnadsskydd som för övrig hälso- och sjukvård.",
+    "date": "2026-12-25",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i oktober 2023 en utredning tilläggsdirektiv om att föreslå hur tandvårdens högkostnadsskydd kan stärkas så att det mer liknar skyddet i övrig hälso- och sjukvård. Uppdraget omfattar kostnadsberäkningar och lagförslag och gäller främst äldre med sämst munhälsa. Dokumenten visar ett direktiv, inget beslut.",
         "date": "2026-11-12"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i oktober 2023 en utredning tilläggsdirektiv om att föreslå hur tandvårdens högkostnadsskydd kan stärkas så att det mer liknar skyddet i övrig hälso- och sjukvård. Uppdraget omfattar kostnadsberäkningar och lagförslag och gäller främst äldre med sämst munhälsa. Dokumenten visar ett direktiv, inget beslut.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -45,6 +51,36 @@
       "url": "https://data.riksdagen.se/dokument/HBB1138.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0327",
+      "designation": "Prop. 2025/26:27",
+      "title": "Ett förstärkt högkostnadsskydd för tandvård",
+      "date": "2025-10-02",
+      "url": "https://data.riksdagen.se/dokument/HD0327.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU10",
+      "designation": "Bet. 2025/26:SoU10",
+      "title": "Ett förstärkt högkostnadsskydd för tandvård",
+      "date": "2025-11-27",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU10.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1437",
+      "designation": "SFS 2025:1437",
+      "title": "Lag (2025:1437) om ändring i lagen (2008:145) om statligt tandvårdsstöd",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251437.html",
+      "relevance": "partial",
+      "note": "Tandvården ingår inte i samma högkostnadsskydd som övrig hälso- och sjukvård. Lagen inför en särskild tandvårdsersättning för de patienter och den vård som regeringen bestämmer, vid sidan av det tandvårdsstöd som redan fanns."
     }
   ]
 }
