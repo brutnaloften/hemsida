@@ -27,8 +27,9 @@ export function AgreementBadge({
     <span
       data-outcome={outcome}
       className={cn(
-        'agreement-badge shrink-0 px-2.5',
-        size === 'list' ? 'h-[26px]' : 'h-8 px-3 text-sm',
+        // Wraps only when the label is wider than its container (long agreement name, narrow phone).
+        'agreement-badge max-w-full shrink-0 whitespace-normal px-2.5 py-1 leading-tight',
+        size === 'list' ? 'min-h-[26px]' : 'min-h-8 px-3 text-sm',
         className,
       )}
       {...rest}
