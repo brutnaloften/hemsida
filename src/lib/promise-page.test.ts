@@ -92,6 +92,43 @@ describe('buildTimelineSteps', () => {
     ]);
   });
 
+  it('shows no missing law step next to the contradicting law of a broken promise', () => {
+    const law = { ...doc('sfs', '2025-01-01'), relevance: 'contradicts' } as Evidence;
+    const sfsMissing = (
+      value: 'broken' | 'unassessed',
+      role: 'government' | 'support' | 'opposition',
+    ) =>
+      buildTimelineSteps(
+        { source: { id: 'm-2022' }, evidence: [law], roles: { M: role }, verdict: { value } },
+        manifesto,
+      ).some((s) => s.type === 'missing' && s.stage === 'sfs');
+
+    expect(sfsMissing('broken', 'government')).toBe(false);
+    expect(sfsMissing('broken', 'support')).toBe(false);
+    expect(sfsMissing('broken', 'opposition')).toBe(true);
+    expect(sfsMissing('unassessed', 'government')).toBe(true);
+  });
+
+  it('keeps the other stages of a broken promise missing when their documents contradict it', () => {
+    const against = { ...doc('prop', '2025-01-01'), relevance: 'contradicts' } as Evidence;
+    const steps = buildTimelineSteps(
+      {
+        source: { id: 'm-2022' },
+        evidence: [against],
+        roles: { M: 'government' },
+        verdict: { value: 'broken' },
+      },
+      manifesto,
+    );
+    expect(steps.flatMap((s) => (s.type === 'missing' ? [s.stage] : []))).toEqual([
+      'dir',
+      'utredning',
+      'prop',
+      'bet',
+      'sfs',
+    ]);
+  });
+
   it('has no agreement step without agreement evidence', () => {
     expect(types([])).not.toContain('agreement');
   });
