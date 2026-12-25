@@ -81,14 +81,15 @@
       "snippet": "BET 2023/24 MJU1 | 2023-12-11 | utskott/organ MJU | träffade sökningarna: keyword:koldioxidinfångning, all-keywords, committee:MJU",
       "url": "https://data.riksdagen.se/dokument/HB01MJU1.html",
       "search_score": 3,
-      "label": "match",
+      "label": "no_match",
       "note": "Nämner inte specifikt 2 auktioner, men tilldelar pengarna som behövs",
-      "stage": "definitive",
+      "stage": "background",
       "review": {
-        "by": "claude-sonnet (subagent), blind, full document text",
+        "by": "claude-sonnet, re-judged after code review of the blind label (not blind)",
         "date": "2026-12-25",
         "confidence": "medium",
-        "reason": "The adopted budget funds driftstöd for bio-CCS through reverse auctions (15 MSEK and a 36 bn kr commitment authority 2026-2046)."
+        "reason": "Continuing budget line: anslag 1:20 for bio-CCS reverse auctions is cut to 15 MSEK because costs are expected to be lower (25 MSEK the year before), and the 36 billion kronor commitment authority 2026-2046 repeats the one already adopted in HA01MJU1. No new or increased funding or action.",
+        "previous_label": "match"
       }
     },
     {

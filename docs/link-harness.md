@@ -27,7 +27,7 @@ Add a provider by implementing `Judge` in `tools/lib/link/judge.ts` and register
 - `judge`: `{kind, model}`.
 - `template_version` and `instructions`: the system prompt (label and stage definitions from `docs/eval-set.md`). Bump `template_version` whenever `instructions` changes meaning, it is part of every cache key.
 - `inputs.promises`: `{term, id_prefix}` (the manifesto promises are `val2022-`, the Tidö ones `tido-`; the matcher prioritises manifesto promises).
-- `inputs.pairs`: `{kind: "eval-pairs", pairs_file}` judges the 51 hand-labelled pairs; `{kind: "candidates", min_relevance?, max_per_promise?, pairs_file?, found_by?, documents_since?}` judges documents in `src/data/<term>/riksdag-candidates/` (keyword hits plus score hits from `link-scores.ts`), best first, optionally only those the scoring run rated at least `min_relevance`; `pairs_file` supplies hand labels for the report. `found_by` keeps only candidates whose `found_by` array includes that exact string (e.g. `score:<run name>`, to judge only one scoring run's hits); `documents_since` (`YYYY-MM-DD`) keeps only candidates for documents dated on or after it. Both are optional and, left out, judge every candidate as before — this is how a CI run restricts judging to this run's own new candidates instead of re-judging everything the cache has ever found (see "CI incremental runs" below).
+- `inputs.pairs`: `{kind: "eval-pairs", pairs_file}` judges the 51 eval pairs; `{kind: "candidates", min_relevance?, max_per_promise?, pairs_file?, found_by?, documents_since?}` judges documents in `src/data/<term>/riksdag-candidates/` (keyword hits plus score hits from `link-scores.ts`), best first, optionally only those the scoring run rated at least `min_relevance`; `pairs_file` supplies reference labels for the report. `found_by` keeps only candidates whose `found_by` array includes that exact string (e.g. `score:<run name>`, to judge only one scoring run's hits); `documents_since` (`YYYY-MM-DD`) keeps only candidates for documents dated on or after it. Both are optional and, left out, judge every candidate as before — this is how a CI run restricts judging to this run's own new candidates instead of re-judging everything the cache has ever found (see "CI incremental runs" below).
 - `evidence`: `max_tokens` and `chars_per_token` cap the tier-1 text per document; optional `briefs_dir` appends the eval brief's passages for pairs that have one.
 - `thresholds`: `accept_labels` and `min_confidence`; judgements that pass are flagged `proposed` in `results.json`.
 - `budget`: `max_cost_usd` (hard guard, also `--max-cost`) and `usd_per_million_tokens` for the estimate.
@@ -40,36 +40,36 @@ Cache key: sha256 of judge kind, model, `template_version`, the hash of `instruc
 
 ## Output
 
-`tools/out/link-runs/<name>/`: `manifest.json` (config, status, counts, tokens, cost), `results.json` (judgement per pair, `proposed` flag) and, when the pairs carry hand labels and the run is complete, `report.json`: the **agreement report** against the hand labels, which is how a model is chosen. It lists exact label agreement, relevance precision and recall (match and partial against no_match; contradicts is left out), the confusion matrix, stage agreement where a hand stage exists, how the thresholds' proposals line up with the hand labels, and every disagreement. The blind baselines in `src/data/2022-2026/eval/model-labels.json` (Haiku exact 30/51, 31/33 relevant found, 1 FP) are the numbers to compare with.
+`tools/out/link-runs/<name>/`: `manifest.json` (config, status, counts, tokens, cost), `results.json` (judgement per pair, `proposed` flag) and, when the pairs carry labels and the run is complete, `report.json`: the **agreement report** against those labels (the tool calls them hand labels; see below for who set them), which is how a model is chosen. It lists exact label agreement, relevance precision and recall (match and partial against no_match; contradicts is left out), the confusion matrix, stage agreement where a stage is labelled, how the thresholds' proposals line up with the labels, and every disagreement. The blind baselines in `src/data/2022-2026/eval/model-labels.json` (table below) are the numbers to compare with.
 
 ## Agreement on the eval set
 
-The 51 eval pairs were labelled again on 2026-12-25 (`hemsida-yorh`), because the first hand labels predate the rule for documents that only appropriate money and counted plain mentions as relevant. The current `label` and `stage` are a **model's** labels, not the user's: a Claude Sonnet subagent read each document's full text, without seeing the earlier labels or any model output, under the definitions in `docs/eval-set.md` plus the appropriation rule. Each pair's `review` holds its reason and confidence and, where the label changed, the hand label in `previous_label`. 16 of 51 changed (7 `match` and 5 `partial` to `no_match`, 4 `match` to `partial`), leaving 21 relevant (`match` or `partial`) and 30 `no_match` pairs, no `contradicts`. The labeller and the measured Sonnet judge are the same model family, so read the Sonnet figures as probably flattering; the older blind Opus baseline agrees with the new labels on relevance for 43 of 51 pairs (the old hand labels, 39).
+The 51 eval pairs were labelled again on 2026-12-25 (`hemsida-yorh`), because the first hand labels predate the rule for documents that only appropriate money and counted plain mentions as relevant. The current `label` and `stage` are a **model's** labels, not the user's: a Claude Sonnet subagent read each document's full text, without seeing the earlier labels or any model output, under the definitions in `docs/eval-set.md` plus the appropriation rule. Each pair's `review` holds its reason and confidence and, where the label changed, the hand label in `previous_label`. 17 of 51 changed (8 `match` and 5 `partial` to `no_match`, 4 `match` to `partial`; one of them, Bet. HB01MJU1, re-judged after code review), leaving 20 relevant (`match` or `partial`) and 31 `no_match` pairs, no `contradicts`. The labeller and the measured Sonnet judge are the same model family, so read the Sonnet figures as probably flattering; the older blind Opus baseline agrees with the new labels on relevance for 42 of 51 pairs, fewer than with the old hand labels (45), though on exact label it agrees more (36 against 32).
 
 Recomputed through the `claude` judge kind from the cached judgements of `eval-v1.json` (Haiku), `eval-sonnet-v1.json` and `eval-sonnet-v2.json` (the v2 prompt of the CI templates adds the appropriation rule). "Proposed" is what the committed thresholds (`match` or `partial`, confidence at least `medium`) accept.
 
 | Judge and prompt          | Exact label | Relevant found | False positives | Stage | Proposed: relevant / `no_match` | List-price cost (first run) |
 | ------------------------- | ----------- | -------------- | --------------- | ----- | ------------------------------- | --------------------------- |
-| `claude-haiku-5-5`, v1    | 36/51       | 19/21          | 7               | 39/51 | 17 / 7                          | $0.14                       |
-| `claude-sonnet-5-5`, v1   | 34/51       | 21/21          | 9               | 41/51 | 16 / 5                          | $1.11                       |
-| `claude-sonnet-5-5`, v2   | 38/51       | 18/21          | 5               | 36/51 | 16 / 2                          | $1.85                       |
-| Blind baseline Haiku 5.5  | 27/51       | 20/21          | 12              |       |                                 |                             |
-| Blind baseline Sonnet 5.5 | 29/51       | 20/21          | 13              |       |                                 |                             |
-| Blind baseline Opus       | 37/51       | 21/21          | 8               | 40/51 |                                 |                             |
+| `claude-haiku-5-5`, v1    | 36/51       | 18/20          | 8               | 38/51 | 17 / 7                          | $0.14                       |
+| `claude-sonnet-5-5`, v1   | 34/51       | 20/20          | 10              | 40/51 | 16 / 5                          | $1.11                       |
+| `claude-sonnet-5-5`, v2   | 39/51       | 18/20          | 5               | 35/51 | 16 / 2                          | $1.85                       |
+| Blind baseline Haiku 5.5  | 26/51       | 19/20          | 13              |       |                                 |                             |
+| Blind baseline Sonnet 5.5 | 28/51       | 19/20          | 14              |       |                                 |                             |
+| Blind baseline Opus       | 36/51       | 20/20          | 9               | 39/51 |                                 |                             |
 
-The baselines (`model-labels.json`) read the full document text with an evidence brief, but were made under the old definitions; the harness judge reads only the tier-1 extract. The three relevant pairs v2 misses (Bet. HB01MJU1, Prop. HC031d8, Bet. HC01FiU1) are ones where the labeller's support is text outside what the extract shows. Each model ran once.
+The baselines (`model-labels.json`) read the full document text with an evidence brief, but were made under the old definitions; the harness judge reads only the tier-1 extract. The two relevant pairs v2 misses (Prop. HC031d8, Bet. HC01FiU1) are ones where the labeller's support is text outside what the extract shows. Each model ran once.
 
-**Model: `claude-sonnet-5-5`, v2 prompt** (as in the CI templates). v2 has the fewest false positives and the most exact labels; it gives up three relevant pairs that v1 finds. Haiku stays useful as a screen before Sonnet (`docs/riksdag-linking.md`, the directive pass).
+**Model: `claude-sonnet-5-5`, v2 prompt** (as in the CI templates). v2 has the fewest false positives and the most exact labels; it gives up two relevant pairs that v1 finds. Haiku stays useful as a screen before Sonnet (`docs/riksdag-linking.md`, the directive pass).
 
 ### Does confidence separate right from wrong?
 
-`src/data/2022-2026/eval/confidence-pairs.json` holds 60 more pairs, labelled the same way: a seeded sample of 30 `low` and 30 `medium` confidence `partial`/`match` judgements from the v2 Sonnet run `link-zox-partial-screen-2022-2026-sonnet-v2` (`eval-confidence-sonnet-v2.json` reruns it). Share of accepted judgements the label calls relevant:
+`src/data/2022-2026/eval/confidence-pairs.json` holds 60 more pairs, labelled the same way: a sample (the first 30 of each in order of sha256 of `20261225` + pair id, excluding eval pairs) of 30 `low` and 30 `medium` confidence `partial`/`match` judgements from the v2 Sonnet run `link-zox-partial-screen-2022-2026-sonnet-v2` (`eval-confidence-sonnet-v2.json` reruns it). Share of accepted judgements the label calls relevant:
 
 | Judge confidence | Confidence sample (v2) | Eval set (v2) | Eval set (v1) |
 | ---------------- | ---------------------- | ------------- | ------------- |
 | `high`           |                        | 6/6           | 7/7           |
 | `medium`         | 12/29                  | 10/12         | 9/14          |
-| `low`            | 12/30                  | 2/5           | 5/9           |
+| `low`            | 12/30                  | 2/5           | 4/9           |
 
 (29 and not 30 `medium`: the rerun judged one pair differently from the sampled run.)
 

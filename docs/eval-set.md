@@ -129,9 +129,9 @@ relevant, but it is recorded for any label the user chooses to give it.
 Hand labels made before the stage axis existed treated documents that prepare the measure (inquiry directive, SOU,
 committee report) as `match`, and `partial` was defined as "covers part of the promise or only prepares it". Old
 `partial` labels may therefore need a second look with `--redo`/`--only-file`. `stage` is optional in the schema and
-empty for every pair until it is hand-labelled.
+empty for a new pair until it is labelled.
 
-`model-labels.json` has a stage only for Opus; the Sonnet and Haiku judgements have none. Once hand stages exist, compare:
+`model-labels.json` has a stage only for Opus; the Sonnet and Haiku judgements have none. To compare them with the stages in `pairs.json`:
 
 ```sh
 node --experimental-strip-types tools/eval-stage-agreement.ts [--model opus]
@@ -145,4 +145,4 @@ Commit the labelled `pairs.json` when done.
 short reason; Opus also a document stage), made blind to the hand labels over the full document text. Its `meta` field
 records the date, what blind means and how each model was prompted; the two prompts differ (Opus was also told that
 lower spending alone is not contradiction and asked for a stage), and exact model snapshot ids were not recorded. It is
-a comparison baseline and never ground truth: the hand label in `pairs.json` is. Its keys must match the pair ids.
+a comparison baseline and never ground truth: the label in `pairs.json` is the reference (hand-set, or a model's where the pair has a `review`). Its keys must match the pair ids.
