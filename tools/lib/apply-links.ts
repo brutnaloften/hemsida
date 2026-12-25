@@ -67,7 +67,9 @@
  *    in by dok_id; one that already has a dir/sou/ds/prop is treated as curated and skipped) and ones
  *    whose verdict is tagged `assessedBy: 'ai'`, which are recomputed (their Riksdag evidence is
  *    replaced and the earlier verdict goes to history when its value changes), so a later backfill
- *    reaches them; any other verdict is left alone, which keeps hand edits safe.
+ *    reaches them; any other verdict is left alone, which keeps hand edits safe;
+ *  - hand-added `skr`/`mot` entries (`HAND_ADDED_KINDS`) are always kept as committed, even when
+ *    this run judged their document (hemsida-p28f).
  */
 import type { EvalFile } from '../../src/schema/eval.ts';
 import { findDirOverride, type DirOverride } from './dir-overrides.ts';
@@ -167,6 +169,17 @@ export function mergeRunPairs(runs: readonly (readonly JudgedPair[])[]): Map<str
 }
 
 const PLANNING = new Set(['dir', 'sou', 'ds', 'prop']);
+
+/**
+ * Evidence kinds this tool never produces: a `skr` (regeringsskrivelse, filed under doktyp `prop`
+ * in the store but excluded by `isSkrivelse`) or a `mot` entry is only ever added by hand, after
+ * reading the document (docs/other-action-promises.md). `applyLinks` keeps such an entry verbatim
+ * whatever this run judged its document as (hemsida-p28f): an AI verdict's rerun used to drop a
+ * `skr` entry whose skrivelse the judge had a pair for, since `isSkrivelse` keeps it out of the
+ * rebuilt evidence. Hand-set relevance on the promise's other entries is protected separately, by
+ * tools/relevance-overrides.json.
+ */
+export const HAND_ADDED_KINDS: ReadonlySet<string> = new Set(['skr', 'mot']);
 
 /** Evidence that counts toward a verdict: everything except a document working against the promise. */
 const isSupporting = (e: RiksdagEvidence): boolean => e.relevance !== 'contradicts';
@@ -929,7 +942,11 @@ export function applyLinks(
     (e) =>
       !rejected.has(e.dok_id) && !(e.relevance === 'contradicts' && rejectedMotions.has(e.dok_id)),
   );
-  const unjudged = existingKept.filter((e) => !judged.has(e.dok_id));
+  // A hand-added skr/mot entry is never rebuilt from a pair (`isSkrivelse`, and `mot` is not a pair
+  // kind), so it counts as unjudged even when this run judged its document.
+  const unjudged = existingKept.filter(
+    (e) => !judged.has(e.dok_id) || HAND_ADDED_KINDS.has(e.kind),
+  );
   const riksdag: RiksdagEvidence[] = rerunAi
     ? [...unjudged, ...fresh.filter((f) => !unjudged.some((x) => x.dok_id === f.dok_id))].sort(
         (a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id),

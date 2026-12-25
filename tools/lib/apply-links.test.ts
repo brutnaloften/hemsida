@@ -3037,3 +3037,98 @@ describe('orphanedBetCandidates (hemsida-jd6)', () => {
     ).toEqual([{ bet: 'B1', prop: 'P1' }]);
   });
 });
+
+describe('hand-added skr/mot evidence (hemsida-p28f)', () => {
+  const skrDocs = new Map([
+    ...docs,
+    [
+      'SKR1',
+      { ...doc('SKR1', 'prop', '2025-01-10', '77'), text: 'Regeringens skrivelse 2024/25:77' },
+    ],
+    ['M1', doc('M1', 'mot', '2025-10-01', '100')],
+  ]);
+  const skrEntry = {
+    kind: 'skr',
+    dok_id: 'SKR1',
+    designation: 'Skr. 2024/25:77',
+    title: 'T',
+    date: '2025-01-10',
+    url: 'https://x/SKR1',
+    relevance: 'partial',
+    note: 'Handskriven anteckning.',
+  };
+  const motEntry = {
+    kind: 'mot',
+    dok_id: 'M1',
+    designation: 'Mot. 2025/26:100',
+    title: 'T',
+    date: '2025-10-01',
+    url: 'https://x/M1',
+    relevance: 'partial',
+    note: null,
+  };
+  const propEntry = {
+    kind: 'prop',
+    dok_id: 'P1',
+    designation: 'Prop. 2025/26:207',
+    title: 'T',
+    date: '2026-03-17',
+    url: 'https://x/P1',
+    relevance: 'partial',
+    note: null,
+  };
+  const inProgress = promiseSchema.parse({
+    ...base,
+    type: 'other_action',
+    evidence: [skrEntry, motEntry, propEntry],
+    verdict: {
+      value: 'in_progress',
+      assessedBy: 'ai',
+      reasoning: 'r',
+      date: '2026-11-25',
+      history: [],
+    },
+  });
+  const hand = (r: { evidence: unknown[] } | null) =>
+    r!.evidence.filter(
+      (e) =>
+        isRiksdagEvidence(e as never) && ['SKR1', 'M1'].includes((e as { dok_id: string }).dok_id),
+    );
+
+  it('keeps skr and mot entries on an AI rerun that judges their documents', () => {
+    // The run proposes pairs for the skrivelse and the motion themselves, and a new SOU.
+    const r = applyLinks(
+      inProgress,
+      [pair('SKR1'), pair('M1'), pair('P1', { label: 'partial' }), pair('S2')],
+      skrDocs,
+      '2026-12-25',
+    );
+    expect(r).not.toBeNull();
+    expect(hand(r)).toEqual([skrEntry, motEntry]);
+    expect(r!.evidence.some((e) => isRiksdagEvidence(e) && e.dok_id === 'S2')).toBe(true);
+  });
+
+  it('keeps them when the run drops every other judged document too', () => {
+    const r = applyLinks(
+      inProgress,
+      [pair('SKR1'), pair('M1'), pair('P1', { label: 'no_match', proposed: false })],
+      skrDocs,
+      '2026-12-25',
+    );
+    expect(r!.verdict.value).toBe('unassessed');
+    expect(hand(r)).toEqual([skrEntry, motEntry]);
+  });
+
+  it('still drops a skr entry on the rejection list', () => {
+    const r = applyLinks(
+      inProgress,
+      [pair('SKR1'), pair('S2')],
+      skrDocs,
+      '2026-12-25',
+      new Map(),
+      undefined,
+      new Set(['SKR1']),
+    );
+    expect(r!.evidence.some((e) => isRiksdagEvidence(e) && e.dok_id === 'SKR1')).toBe(false);
+  });
+});
