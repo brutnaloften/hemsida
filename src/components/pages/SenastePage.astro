@@ -16,7 +16,7 @@ interface Props {
 const { term, changes, page, lastPage } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const groups = groupByDate(changes);
-const pageHref = (n: number) => `${base}${termPagePath('senaste', term)}${n > 1 ? `/${n}` : ''}`;
+const pageHref = (n: number) => `${base}${termPagePath('senaste', term)}${n > 1 ? `${n}/` : ''}`;
 const pageSuffix = page > 1 ? `, sida ${page}` : '';
 ---
 

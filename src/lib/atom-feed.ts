@@ -61,8 +61,9 @@ export function buildAtomFeed(opts: FeedOptions): string {
     lines.push(
       '  <entry>',
       `    <title>${escapeXml(title)}</title>`,
-      // The date makes a later change to the same promise a new entry.
-      `    <id>${escapeXml(`${url}#${c.date}`)}</id>`,
+      // The date makes a later change to the same promise a new entry. No trailing slash: ids are
+      // identifiers, and changing them would show every old entry as new in feed readers.
+      `    <id>${escapeXml(`${url.replace(/\/$/, '')}#${c.date}`)}</id>`,
       `    <link rel="alternate" type="text/html" href="${escapeXml(url)}"/>`,
       `    <updated>${stamp(c.date)}</updated>`,
       `    <summary>${escapeXml(`Bedömningen ändrades från ”${VERDICT_LABELS[c.from]}” till ”${VERDICT_LABELS[c.to]}”.`)}</summary>`,

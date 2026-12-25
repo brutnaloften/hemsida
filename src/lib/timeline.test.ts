@@ -36,6 +36,6 @@ describe('orderTimeline', () => {
 
 describe('promisePath', () => {
   it('builds a relative path', () => {
-    expect(promisePath('tido-x')).toBe('lofte/tido-x');
+    expect(promisePath('tido-x')).toBe('lofte/tido-x/');
   });
 });
