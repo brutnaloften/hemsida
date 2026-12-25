@@ -48,6 +48,16 @@
   },
   "evidence": [
     {
+      "kind": "mot",
+      "dok_id": "HB022761",
+      "designation": "Mot. 2023/24:2761",
+      "title": "med anledning av prop. 2023/24:28 Sänkning av reduktionsplikten för bensin och diesel",
+      "date": "2023-11-01",
+      "url": "https://data.riksdagen.se/dokument/HB022761.html",
+      "relevance": "partial",
+      "note": "S-motion (Anna-Caren Sätherberg) som föreslår inblandningsmodellen \"Sverigebränslet\" med en stabil bashalt av biodrivmedel och statligt stöd för att stimulera den inhemska produktionen. Avslogs i Bet. 2023/24:MJU5."
+    },
+    {
       "kind": "bet",
       "dok_id": "HB01MJU5",
       "designation": "Bet. 2023/24:MJU5",
@@ -62,30 +72,10 @@
       "dok_id": "HBB384",
       "designation": "SOU 2023:84",
       "title": "En hållbar bioekonomistrategi- för ett välmående fossilfritt samhälle",
-      "date": "2023-12-04",
+      "date": "2023-12-01",
       "url": "https://data.riksdagen.se/dokument/HBB384.html",
       "relevance": "partial",
       "note": null
-    },
-    {
-      "kind": "bet",
-      "dok_id": "HC01MJU17",
-      "designation": "Bet. 2024/25:MJU17",
-      "title": "Nya regler för datacenter och hållbara bränslen samt en ny reduktionsplikt",
-      "date": "2025-05-15",
-      "url": "https://data.riksdagen.se/dokument/HC01MJU17.html",
-      "relevance": "partial",
-      "note": null
-    },
-    {
-      "kind": "mot",
-      "dok_id": "HB022761",
-      "designation": "Mot. 2023/24:2761",
-      "title": "med anledning av prop. 2023/24:28 Sänkning av reduktionsplikten för bensin och diesel",
-      "date": "2023-11-01",
-      "url": "https://data.riksdagen.se/dokument/HB022761.html",
-      "relevance": "partial",
-      "note": "S-motion (Anna-Caren Sätherberg) som föreslår inblandningsmodellen \"Sverigebränslet\" med en stabil bashalt av biodrivmedel och statligt stöd för att stimulera den inhemska produktionen. Avslogs i Bet. 2023/24:MJU5."
     },
     {
       "kind": "mot",
@@ -116,6 +106,16 @@
       "url": "https://data.riksdagen.se/dokument/HC023368.html",
       "relevance": "partial",
       "note": "S-motion (Anna-Caren Sätherberg m.fl.), yrkande 1, underlag för S-reservationen (punkt 2) i Bet. 2024/25:MJU17 om en ny inblandningsmodell för att stärka den inhemska produktionen av förnybara biodrivmedel. Reservationen avslogs."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01MJU17",
+      "designation": "Bet. 2024/25:MJU17",
+      "title": "Nya regler för datacenter och hållbara bränslen samt en ny reduktionsplikt",
+      "date": "2025-05-15",
+      "url": "https://data.riksdagen.se/dokument/HC01MJU17.html",
+      "relevance": "partial",
+      "note": null
     }
   ]
 }
