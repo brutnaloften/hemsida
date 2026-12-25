@@ -160,7 +160,7 @@ describe('withOutsideLawPairs on a law that cites several propositions (hemsida-
   });
 });
 
-describe('applyLinksIncremental refreshes an sfs note (hemsida-iliq)', () => {
+describe('applyLinksIncremental and sfs notes (hemsida-iliq)', () => {
   const docs = new Map<string, StoreDocument>([
     [
       'P1',
@@ -224,7 +224,7 @@ describe('applyLinksIncremental refreshes an sfs note (hemsida-iliq)', () => {
     byProp: { P1: ['sfs-2026-100'] },
     judgements: sfsJudgements([], overrides),
   });
-  const run = (s: ReturnType<typeof sfs>) =>
+  const run = (s: ReturnType<typeof sfs>, refreshSfsNotes = true) =>
     applyLinksIncremental(
       committed,
       [pair('P1', 'partial')],
@@ -235,14 +235,33 @@ describe('applyLinksIncremental refreshes an sfs note (hemsida-iliq)', () => {
       new Set(),
       [],
       'medium',
+      undefined,
+      { refreshSfsNotes },
     );
+  const corrected = sfs({
+    'p::sfs-2026-100': { label: 'partial', reason: 'r', missing_sv: 'Ny text.' },
+  });
   const note = (r: ReturnType<typeof run>) =>
     r?.evidence.find((e) => 'dok_id' in e && e.dok_id === 'sfs-2026-100')?.note;
 
-  it('takes a corrected override note and is idempotent afterwards', () => {
-    const corrected = sfs({
-      'p::sfs-2026-100': { label: 'partial', reason: 'r', missing_sv: 'Ny text.' },
-    });
+  it('keeps a hand-edited note by default, whatever the override or a re-judgement says', () => {
+    // The committed note differs from both the override's gap text and the run's own judgement.
+    expect(run(corrected, false)).toBeNull();
+    const rejudged = {
+      ...sfs({}),
+      judgements: sfsJudgements([
+        {
+          id: 'p::sfs-2026-100',
+          label: 'partial',
+          confidence: 'high',
+          missing_sv: 'Domarens text.',
+        },
+      ]),
+    };
+    expect(run(rejudged, false)).toBeNull();
+  });
+
+  it('with refreshSfsNotes takes a corrected override note and is idempotent afterwards', () => {
     const r = run(corrected);
     expect(note(r)).toBe('Ny text.');
     expect(r!.verdict.value).toBe('partially_fulfilled');
@@ -256,11 +275,13 @@ describe('applyLinksIncremental refreshes an sfs note (hemsida-iliq)', () => {
       new Set(),
       [],
       'medium',
+      undefined,
+      { refreshSfsNotes: true },
     );
     expect(again).toBeNull();
   });
 
-  it('keeps the committed note when nothing new replaces it', () => {
+  it('with refreshSfsNotes keeps the committed note when nothing new replaces it', () => {
     expect(run(sfs({}))).toBeNull();
     // An override without its own gap text never wipes the committed one.
     expect(run(sfs({ 'p::sfs-2026-100': { label: 'partial', reason: 'r' } }))).toBeNull();

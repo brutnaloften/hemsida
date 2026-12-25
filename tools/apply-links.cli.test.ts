@@ -254,6 +254,19 @@ describe('apply-links CLI', () => {
     ]);
   });
 
+  it('allows --refresh-sfs-notes only with --incremental and --ids (hemsida-iliq)', () => {
+    const t = setup();
+    const full = t.results('full-run', 'full');
+    expect(() => t.run([full], '--incremental', '--refresh-sfs-notes')).toThrow(
+      /needs --incremental and --ids/,
+    );
+    expect(() => t.run([full], '--refresh-sfs-notes', '--ids', 'tido-x')).toThrow(
+      /needs --incremental and --ids/,
+    );
+    t.run([full], '--incremental', '--refresh-sfs-notes', '--ids', 'tido-x');
+    expect(t.verdict()).toBe('fulfilled');
+  });
+
   it('merges comma separated --sfs-run files, the later judgement replacing the earlier', () => {
     const t = setup();
     const none = t.results('none-run', 'none');

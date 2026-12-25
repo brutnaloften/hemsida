@@ -11,7 +11,11 @@
  *      (several judge runs, comma separated, earliest first: a later run's judgement of the same
  *       promise/law replaces the earlier one)
  *      [--sfs-overrides tools/sfs-overrides.json]]
- *     [--incremental [--touched-out <file>]]
+ *     [--incremental [--touched-out <file>] [--refresh-sfs-notes]]
+ *                                   (--refresh-sfs-notes, only with --ids: an sfs entry whose
+ *                                    relevance is unchanged takes the new gap text from a corrected
+ *                                    override or re-judgement; off by default because committed notes
+ *                                    are often later hand rewrites, never used in CI)
  *     [--reopen-expired]            (an `expired` promise is recomputed from its pre-sweep verdict and
  *                                    written only when a law now makes it fulfilled or
  *                                    partially_fulfilled; see preExpiryVerdict)
@@ -102,12 +106,16 @@ const { values } = parseArgs({
     'touched-out': { type: 'string' },
     'reopen-expired': { type: 'boolean', default: false },
     'outside-props-out': { type: 'string' },
+    'refresh-sfs-notes': { type: 'boolean', default: false },
   },
 });
 const root = resolve(values.root!);
 if (!values.run) throw new Error('usage: apply-links.ts --run <name> [--dry-run]');
 if (values.incremental && values['allow-downgrade']) {
   throw new Error('--incremental and --allow-downgrade are mutually exclusive');
+}
+if (values['refresh-sfs-notes'] && !(values.incremental && values.ids)) {
+  throw new Error('--refresh-sfs-notes needs --incremental and --ids');
 }
 if (values['touched-out'] && !values.incremental) {
   throw new Error('--touched-out only makes sense with --incremental');
@@ -410,6 +418,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
         dirOverrides,
         incrementalMinConfidence,
         promiseDecidedBets,
+        { refreshSfsNotes: values['refresh-sfs-notes'] },
       )
     : applyLinks(
         promise,
@@ -531,8 +540,14 @@ if (values['outside-props-out']) {
       promiseSchema.parse(loadJson(resolve(dir, `${id}.json`))),
     ]),
   );
-  writeJson(
-    resolve(values['outside-props-out']),
-    outsidePropsForJudging(values.term!, unjudgedSelected, promises, docs),
+  const file = outsidePropsForJudging(values.term!, unjudgedSelected, promises, docs);
+  const missing = unjudgedSelected.filter(
+    (u) => !file.pairs.some((p) => p.id === `${u.promise_id}::${u.document_id}`),
   );
+  if (missing.length > 0) {
+    console.warn(
+      `warning: ${missing.length} unjudged propositions are not in the store and were left out of --outside-props-out: ${missing.map((u) => `${u.promise_id}::${u.document_id}`).join(', ')}`,
+    );
+  }
+  writeJson(resolve(values['outside-props-out']), file);
 }

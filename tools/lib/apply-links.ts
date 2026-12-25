@@ -367,7 +367,9 @@ export interface OutsideUnjudgedProp {
  * side only when it is a budget bill (`isBudgetBill`: its store text has no law text for the link
  * judge to read, so the law's own text is the only evidence there is); any other proposition of such
  * a law needs its own judged pair. A proposed `match`/`partial` pair already counts as usual, a
- * judged `no_match` keeps it out, and a proposition with no pair at all is left out and reported in
+ * judged `no_match` keeps it out, and so does a judged pair the run did not propose (e.g. a
+ * low-confidence `partial`: the judge read it and did not back it, so it is neither linked nor
+ * reported). A proposition with no pair at all is left out and reported in
  * `opts.unjudged`, so the link judge can read it (`apply-links --outside-props-out`). Without
  * `opts.docs` no proposition is known to be a budget bill. A law with one proposition links it as
  * before: that proposition is necessarily the one that carries the law.
@@ -423,7 +425,8 @@ export function withOutsideLawPairs(
 /**
  * The unjudged propositions of multi-proposition outside laws (`withOutsideLawPairs`) as an
  * unlabelled eval-pairs file, for a `link-pairs` run (`inputs.pairs.kind: "eval-pairs"`). Its
- * results then go in `apply-links --run`, so each proposition is linked on its own judgement.
+ * results then go in `apply-links --run`, so each proposition is linked on its own judgement. A row
+ * whose promise or document is not given is left out (the CLI warns about it).
  */
 export function outsidePropsForJudging(
   term: string,
@@ -1261,9 +1264,9 @@ const RELEVANCE_RANK: Record<RiksdagEvidence['relevance'], number> = {
  * covers part of it"), so it would read wrong next to a raised one (and a full SFS law's note from an
  * earlier, lower-relevance judgement could even read wrong next to a now-`fulfilled` verdict, a
  * combination the non-incremental path can never produce since `sfsEvidence` always nulls a full law's
- * note). A raise therefore takes the result's `note` along with its `relevance`. An `sfs` entry whose
- * relevance stays the same takes the result's note when it is a new, non-empty gap text (this run's
- * judgement or an override in tools/sfs-overrides.json rewrote it, hemsida-iliq); everything else
+ * note). A raise therefore takes the result's `note` along with its `relevance`. Only with
+ * `refreshSfsNotes` (opt-in, never in CI) does an `sfs` entry whose relevance stays the same take the
+ * result's note when it is a new, non-empty gap text (hemsida-iliq); everything else
  * `applyLinks` never recomputes at all either way (`votes`, `vote_point`, `figures`) stays as
  * committed, raise or not. A committed entry missing from the result entirely (the SFS store no
  * longer links its law to a proposition, `isSkrivelse` filtered a hand-curated `skr`/`mot` entry
@@ -1281,6 +1284,7 @@ function reconcileCommittedRiksdagEvidence(
   docs: ReadonlyMap<string, StoreDocument>,
   rejected: ReadonlySet<string>,
   laws: SfsInput['laws'] = {},
+  refreshSfsNotes = false,
 ): Evidence[] {
   const committedRiksdag = promise.evidence.filter(isRiksdagEvidence);
   const resultRiksdag = resultEvidence.filter(isRiksdagEvidence);
@@ -1306,12 +1310,13 @@ function reconcileCommittedRiksdagEvidence(
       continue;
     }
     if (RELEVANCE_RANK[fresh.relevance] <= RELEVANCE_RANK[committed.relevance]) {
-      // An `sfs` note is the gap text of the judgement that won (`sfsEvidence`). With the
-      // relevance unchanged it is the committed note again (the baseline judgement carries it),
-      // unless this run's judgement or an override replaced it: then the new gap text is the one
-      // that describes the law (hemsida-iliq). An empty new note never wipes a committed one: an
-      // override without `missing_sv` has no gap text of its own in an incremental run.
+      // Opt-in only (`refreshSfsNotes`, `apply-links --refresh-sfs-notes --ids`, hemsida-iliq): an
+      // `sfs` note with the relevance unchanged takes the new gap text of the judgement that won.
+      // Off by default because a committed note is often a later hand rewrite that neither the
+      // judge's nor the override's text knows about (PR #505 review); CI never passes it. An empty
+      // new note never wipes a committed one (an override without `missing_sv`).
       const refreshNote =
+        refreshSfsNotes &&
         committed.kind === 'sfs' &&
         fresh.relevance === committed.relevance &&
         !!fresh.note &&
@@ -1437,6 +1442,8 @@ export function applyLinksIncremental(
   dirOverrides: readonly DirOverride[] = [],
   minConfidence: JudgedPair['confidence'] = 'low',
   decidedBets?: ReadonlySet<string>,
+  /** Take a new non-empty gap note on an `sfs` entry whose relevance is unchanged (default off). */
+  opts: { refreshSfsNotes?: boolean } = {},
 ): Applied | null {
   const baselinePairs = synthesizeBaselinePairs(promise, docs, minConfidence);
   const pairs = [...baselinePairs, ...rawPairs];
@@ -1464,6 +1471,7 @@ export function applyLinksIncremental(
     docs,
     rejected,
     sfs?.laws,
+    opts.refreshSfsNotes ?? false,
   );
   if (
     result.verdict.value === promise.verdict.value &&
