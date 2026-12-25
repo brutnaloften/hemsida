@@ -733,6 +733,8 @@ export function reasoningProblems(
   prompt?: string,
 ): string[] {
   const problems: string[] = [];
+  // Every accepted text is read back from the cache through reasoningSchema (hemsida-974o).
+  if (text.length < reasoningSchema.shape.reasoning.minLength!) problems.push('too short');
   // No text may claim absence (hemsida-6vh); manifesto texts used a narrower rule until hemsida-9ql.
   if (absenceSentences(text).length > 0) problems.push('makes an absence claim');
   if (inquiry) {

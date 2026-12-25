@@ -1,5 +1,13 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -381,6 +389,34 @@ describe('write-reasoning.ts CLI --complete-through / completeness marker', () =
     );
     return { scratchRoot, runName };
   }
+
+  // hemsida-974o: a too-short text used to reach the pins file and the cache before the schema
+  // rejected it on read-back.
+  it('rejects a too-short --pin text without writing the pins file, the cache or the promise', () => {
+    const { scratchRoot, runName } = setupScratchRoot();
+    const promisePath = join(scratchRoot, `src/data/${term}/promises/${PROMISE_ID}.json`);
+    const before = readFileSync(promisePath, 'utf8');
+    const result = run([
+      '--run',
+      runName,
+      '--term',
+      term,
+      '--root',
+      scratchRoot,
+      '--judge',
+      'fake',
+      '--pin',
+      PROMISE_ID,
+      '--text',
+      'x',
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/pinned text rejected: too short/);
+    expect(existsSync(join(scratchRoot, 'tools/reasoning-pins.json'))).toBe(false);
+    const cacheDir = join(scratchRoot, 'tools/out/reasoning-cache');
+    expect(existsSync(cacheDir) ? readdirSync(cacheDir) : []).toEqual([]);
+    expect(readFileSync(promisePath, 'utf8')).toBe(before);
+  });
 
   function pin(scratchRoot: string, runName: string, extraArgs: string[]) {
     return run([
