@@ -13,7 +13,8 @@ interface Props {
 
 /**
  * Small "AI" tag next to a verdict that was set by a model. Hover, focus or tap shows the shared
- * warning popup (positioned by a script in Layout.astro, so this needs no hydration); screen readers
+ * warning popup (positioned by a delegated script in Layout.astro, so the tag has no handlers of its
+ * own, also where a React island renders it); screen readers
  * get the same element as the tag's description. It is a button, so never put it inside a link.
  */
 export function AiTag({ className }: Props) {

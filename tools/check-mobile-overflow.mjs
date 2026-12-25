@@ -1,6 +1,7 @@
 // Manual regression guard: fail if any built page scrolls horizontally on a phone, or if an AI-tag
-// popup (opened by hover and by keyboard focus) is not fully inside the viewport. HTTP errors and
-// page crashes fail the run.
+// popup (opened by hover and by keyboard focus, and kept open across a viewport resize) is not fully
+// inside the viewport, if a touch tap does not leave it open, or if an AI tag sits inside a link. HTTP
+// errors and page crashes fail the run.
 // Needs Playwright (not a repo dependency): `npm i --no-save playwright && npx playwright install chromium`
 // or point PLAYWRIGHT at an existing install (absolute path to its index.mjs). Usage:
 //   pnpm build && pnpm preview --port 4321 &
@@ -103,17 +104,71 @@ const measureTag = (page, n, open, block) =>
         right: r.right,
         shown: r.width > 0,
         over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        vw: window.innerWidth,
-        vh: window.innerHeight,
+        // Without scrollbars, as the popup script measures it.
+        vw: document.documentElement.clientWidth,
+        vh: document.documentElement.clientHeight,
         top: r.top,
         bottom: r.bottom,
-        anchorY: anchor.getBoundingClientRect().bottom,
+        anchorTop: anchor.getBoundingClientRect().top,
+        anchorBottom: anchor.getBoundingClientRect().bottom,
       };
       if (open === 'focus') anchor.blur();
       return out;
     },
     [n, open, block],
   );
+
+/** Directly below the tag, or directly above it (flipped near the bottom of the viewport). */
+const adjacent = (m) =>
+  [m.top - m.anchorBottom, m.anchorTop - m.bottom].some((gap) => gap >= -1 && gap <= 40);
+
+/** A touch tap must leave the popup open, also after the events that follow the tap. */
+const checkTap = async (page, path) => {
+  await closePopup(page);
+  await page.mouse.move(0, 0);
+  const anchor = page.locator('.ai-tag').first().locator('button');
+  await anchor.evaluate((a) => a.scrollIntoView({ block: 'center' }));
+  await anchor.tap();
+  await page.waitForTimeout(100);
+  tagsChecked++;
+  if (await page.locator('#ai-warning').isHidden())
+    fail(`${path} (AI tag #0, tap): popup #ai-warning not open after the tap`);
+  await anchor.blur();
+};
+
+/** A popup left open while the viewport turns from landscape to portrait must move with its tag. */
+const checkResize = async (page, n, path) => {
+  await closePopup(page);
+  await page.setViewportSize({ width: 800, height: width });
+  const anchor = page.locator('.ai-tag').nth(n).locator('button');
+  await anchor.focus();
+  await page.setViewportSize({ width, height: 800 });
+  const m = await anchor.evaluate(async (a) => {
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const popup = document.getElementById('ai-warning');
+    const r = popup.getBoundingClientRect();
+    const t = a.getBoundingClientRect();
+    a.blur();
+    return {
+      shown: r.width > 0,
+      left: r.left,
+      right: r.right,
+      top: r.top,
+      bottom: r.bottom,
+      anchorTop: t.top,
+      anchorBottom: t.bottom,
+      vw: document.documentElement.clientWidth,
+    };
+  });
+  tagsChecked++;
+  const label = `${path} (AI tag #${n}, open during a resize)`;
+  if (!m.shown) fail(`${label}: popup #ai-warning not shown`);
+  else if (m.left < -0.5 || m.right > m.vw + 0.5 || !adjacent(m))
+    fail(
+      `${label}: popup spans x ${m.left.toFixed(0)}..${m.right.toFixed(0)} of 0..${m.vw}, ` +
+        `y ${m.top.toFixed(0)}..${m.bottom.toFixed(0)}, tag ${m.anchorTop.toFixed(0)}..${m.anchorBottom.toFixed(0)}`,
+    );
+};
 
 const checkPage = async (page, state, path) => {
   state.problem = null;
@@ -129,7 +184,11 @@ const checkPage = async (page, state, path) => {
   );
   if (over > 0) fail(`${path}: ${over}px wider than the ${width}px viewport`);
 
-  // Open AI tags by keyboard focus and by hover; the popup must stay inside [0, innerWidth].
+  const linked = await page.locator('a .ai-tag').count();
+  // A tap on such a tag would follow the link instead of opening the popup.
+  if (linked > 0) fail(`${path}: ${linked} AI tags inside a link`);
+
+  // Open AI tags by keyboard focus and by hover; the popup must stay inside the viewport.
   const count = await page.locator('.ai-tag').count();
   const step = Math.max(1, Math.ceil(count / maxTags));
   for (let n = 0; n < count; n += step) {
@@ -137,6 +196,7 @@ const checkPage = async (page, state, path) => {
       ['focus', 'center'],
       ['hover', 'center'],
       ['focus', 'start'],
+      ['focus', 'end'],
     ]) {
       await closePopup(page);
       if (how === 'hover') {
@@ -161,13 +221,18 @@ const checkPage = async (page, state, path) => {
         fail(
           `${label}: popup spans y ${m.top.toFixed(0)}..${m.bottom.toFixed(0)}, viewport 0..${m.vh}`,
         );
-      else if (m.top - m.anchorY < -1 || m.top - m.anchorY > 40)
+      else if (!adjacent(m))
         fail(
-          `${label}: popup is not directly below its tag (gap ${(m.top - m.anchorY).toFixed(0)}px)`,
+          `${label}: popup is not next to its tag (y ${m.top.toFixed(0)}..${m.bottom.toFixed(0)}, ` +
+            `tag ${m.anchorTop.toFixed(0)}..${m.anchorBottom.toFixed(0)})`,
         );
       if (m.over > Math.max(over, 0))
         fail(`${label}: opening it makes the page ${m.over}px too wide`);
     }
+  }
+  if (count > 0) {
+    await checkTap(page, path);
+    await checkResize(page, count - 1, path);
   }
   if (state.problem) fail(`${path}: ${state.problem}`);
 };
@@ -176,7 +241,9 @@ const queue = paths.filter((_, i) => i % sample === 0);
 let next = 0;
 // One context per worker, so each has its own mouse and focus.
 const worker = async () => {
-  const page = await (await browser.newContext({ viewport: { width, height: 800 } })).newPage();
+  const page = await (
+    await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true })
+  ).newPage();
   // Page errors and crashes are failures, not something to swallow.
   const state = { problem: null };
   page.on('pageerror', (e) => (state.problem = `page error: ${e.message}`));
