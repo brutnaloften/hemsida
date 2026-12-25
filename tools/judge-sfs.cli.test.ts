@@ -365,3 +365,58 @@ describe('judge-sfs.ts CLI --outside-laws', () => {
     expect(result.stdout).toMatch(/0 keyword candidates/);
   });
 });
+
+// hemsida-ok0b: a law the register gives no Förarbeten reaches its promises through the committed
+// tools/sfs-supplements.json (SFS 2026:253 -> HD0395), even when the store was ingested without it.
+describe('judge-sfs.ts CLI sfs-supplements', () => {
+  it('plans pairs for a supplemented law that the store itself does not have', () => {
+    const outDir = mkdtempSync(join(tmpdir(), 'judge-sfs-cli-'));
+    tmpDirs.push(outDir);
+    mkdirSync(join(outDir, 'riksdag-store'), { recursive: true });
+    mkdirSync(join(outDir, 'sfs-store'), { recursive: true });
+    writeFileSync(
+      join(outDir, 'riksdag-store', '2022-2026.json'),
+      JSON.stringify({
+        version: 1,
+        term: '2022-2026',
+        cursors: {},
+        next_seq: 2,
+        documents: {
+          HD0395: {
+            seq: 1,
+            dok_id: 'HD0395',
+            doktyp: 'prop',
+            rm: '2025/26',
+            beteckning: '95',
+            titel: 'Säkerhetsförvaring – en ny tidsobestämd frihetsberövande påföljd',
+            datum: '2026-01-22',
+            organ: '',
+            url: 'https://data.riksdagen.se/dokument/HD0395.html',
+            text: '',
+          },
+        },
+      }),
+    );
+    writeFileSync(
+      join(outDir, 'sfs-store', '2022-2026.json'),
+      JSON.stringify({
+        version: 1,
+        term: '2022-2026',
+        fetchedAt: '2026-01-01T00:00:00Z',
+        laws: {},
+        byProp: {},
+      }),
+    );
+    const result = run([
+      '--out-dir',
+      outDir,
+      '--only',
+      'val2022-m-forvaringsstraff',
+      '--judge',
+      'fake',
+      '--dry-run',
+    ]);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toMatch(/1 promises, 1 pairs/);
+  });
+});

@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["förvaring", "förvaringsstraff", "serievåldtäktsmän", "samhällsfarliga"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen föreslog i januari 2026 en ny tidsobestämd påföljd, säkerhetsförvaring, för personer som begått allvarliga brott och riskerar återfalla. Riksdagen biföll förslaget i mars 2026. En lag om verkställighet av säkerhetsförvaring trädde i kraft den 15 april 2026. Riksdagen beslutade i juni 2026 också om begränsade socialförsäkringsförmåner för dem som avtjänar säkerhetsförvaring. Lagen täcker en del av löftet.",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen lade i januari 2026 fram ett förslag om säkerhetsförvaring, en ny tidsobestämd frihetsberövande påföljd för personer som begått allvarliga våldsbrott och har hög risk att återfalla. Riksdagen biföll förslaget i mars 2026. Lagen som genomför löftet trädde i kraft den 15 april 2026. Den ändrar brottsbalken så att säkerhetsförvaring kan dömas ut, och en särskild lag reglerar hur den verkställs.",
+    "date": "2026-12-25",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "partially_fulfilled",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen föreslog i januari 2026 en ny tidsobestämd påföljd, säkerhetsförvaring, för personer som begått allvarliga brott och riskerar återfalla. Riksdagen biföll förslaget i mars 2026. En lag om verkställighet av säkerhetsförvaring trädde i kraft den 15 april 2026. Riksdagen beslutade i juni 2026 också om begränsade socialförsäkringsförmåner för dem som avtjänar säkerhetsförvaring. Lagen täcker en del av löftet.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -81,7 +87,17 @@
       "date": "2026-04-15",
       "url": "https://svenskforfattningssamling.se/doc/2026252.html",
       "relevance": "partial",
-      "note": "Själva införandet av den tidsobestämda påföljden, alltså när den kan dömas ut och hur ramtiden kan förlängas så länge den dömde är farlig, finns i brottsbalken och inte i den här lagen."
+      "note": "Lagen reglerar verkställigheten. Själva påföljden, när den kan dömas ut och hur ramtiden kan förlängas, införs i brottsbalken genom SFS 2026:253."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-253",
+      "designation": "SFS 2026:253",
+      "title": "Lag (2026:253) om ändring i brottsbalken",
+      "date": "2026-04-15",
+      "url": "https://svenskforfattningssamling.se/doc/2026253.html",
+      "relevance": "full",
+      "note": null
     },
     {
       "kind": "prop",

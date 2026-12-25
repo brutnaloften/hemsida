@@ -2700,5 +2700,14 @@
     "label": "partial",
     "reason": "Label kept (partial). The judge note said the text does not show which sections of this law give the support; the law own text (tools/out/sfs-text) does: the new 32 b § makes lagen om målsägandebiträde and lagen om särskild företrädare för barn apply when an investigation under 31 § (a suspect under 15) is opened. A biträde is then appointed only on the conditions of those laws, which stays the gap (hemsida-aihd).",
     "missing_sv": "Lagen gör lagen om målsägandebiträde och lagen om särskild företrädare för barn tillämpliga i utredningar om brott av barn under 15 år, men ett biträde förordnas bara när villkoren i de lagarna är uppfyllda, inte i alla fall."
+  },
+  "val2022-m-forvaringsstraff::sfs-2026-252": {
+    "label": "partial",
+    "reason": "Judge label kept (partial, medium); only the note is corrected. Read in Prop. 2025/26:95: SFS 2026:252 is the enforcement act for säkerhetsförvaring; the påföljd itself (when it can be imposed, minimitid and ramtid, extension of the ramtid by at most three years at a time) is the new 33 kap. brottsbalken, SFS 2026:253, which is evidence on the promise too. The judge's note read as if that part were missing from the promise's delivery.",
+    "missing_sv": "Lagen reglerar verkställigheten. Själva påföljden, när den kan dömas ut och hur ramtiden kan förlängas, införs i brottsbalken genom SFS 2026:253."
+  },
+  "val2022-m-forvaringsstraff::sfs-2026-253": {
+    "label": "full",
+    "reason": "Judge label full at medium confidence, confirmed by reading Prop. 2025/26:95: SFS 2026:253 adds the new 33 kap. brottsbalken, a tidsobestämd frihetsberövande påföljd (säkerhetsförvaring) for serious crimes against liv, hälsa, frihet or frid with a high risk of relapse, whose ramtid may be extended by at most three years at a time while continued deprivation of liberty is absolutely necessary to keep the offender from relapsing. That is the new type of förvaringsstraff that holds dangerous offenders for as long as they are dangerous; the enforcement act is SFS 2026:252. Same reading as tido-forvaringsdom::sfs-2026-253."
   }
 }
