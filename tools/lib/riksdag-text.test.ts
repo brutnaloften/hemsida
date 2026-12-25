@@ -432,6 +432,29 @@ describe('PDF-to-HTML sections (SOU, Ds, prop)', () => {
     ]);
   });
 
+  it('ignores a running header in front of a ToC number (hemsida-dbm)', () => {
+    const header = 'Prop. 2021/22:286';
+    const row = (cells: string[]) =>
+      `<TR>${cells.map((c) => `<TD><A href="#page_6">${c}</A></TD>`).join('')}</TR>\n`;
+    const bilaga = '<TR><TD>&nbsp;</TD><TD>&nbsp;</TD><TD><A href="#page_7">';
+    expect(SOU_PDF_TOC).toContain(bilaga);
+    const toc = SOU_PDF_TOC.replace(
+      bilaga,
+      row([header, '3.1', 'Samma rätt']) +
+        row([`${header} 3.2 Mer om detta`]) +
+        row([header, '4', 'Ikraftträdande']) +
+        bilaga,
+    );
+    expect(extractToc(toc).map((e) => `${e.number} ${e.title}`)).toEqual([
+      'null Sammanfattning',
+      '1 Författningsförslag',
+      '2 Utredningens uppdrag och arbete',
+      '3 Konsekvenser',
+      '4 Ikraftträdande',
+      'null Bilaga 1 Direktiv',
+    ]);
+  });
+
   it('drops the ToC page and sets section from the ToC, synthesising missing headings', () => {
     const paras = annotateParagraphs(parseRiksdagText(SOU_PDF_TOC), 'sou');
     const sec = (start: string) => paras.find((p) => p.text.startsWith(start))?.section;

@@ -207,7 +207,13 @@ export function extractToc(raw: string): TocEntry[] {
     const row = r[0];
     const target = /href="#page_(\d+)"/i.exec(row);
     const cells = cellsOf(row);
+    // Some rows carry the page's running header ("Prop. 2021/22:286") in front of the section number,
+    // alone in a cell or not; with it, a sub-entry ("8.3.4") would read as a top-level section.
     let nonEmpty = cells.filter((c) => c !== '');
+    if (nonEmpty.length > 0) {
+      const first = nonEmpty[0]!.replace(/^(Prop|Skr)\. \d{4}\/\d{2}:\d+\s*(?=\d|Bilaga|$)/, '');
+      nonEmpty = first === '' ? nonEmpty.slice(1) : [first, ...nonEmpty.slice(1)];
+    }
     if (nonEmpty.length === 0) {
       lastWasTop = false;
       continue;

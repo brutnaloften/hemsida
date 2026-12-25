@@ -572,6 +572,20 @@ if (orphans.length > 0) {
     `\n${orphans.length} betänkanden decide a dropped proposition and no run passed accepts them (nothing removed; check each and remove by hand through rejected-candidates.json):\n${orphans.join('\n')}`,
   );
 }
+// Without --sfs-store a fulfilled / partially_fulfilled law verdict cannot be recomputed, so
+// `applyLinks` leaves the whole promise alone, a rejected law included. Say so instead of dropping
+// evidence the kept verdict rests on.
+const stillCited = selected.flatMap((p) =>
+  (evidenceAfter.get(p.id) ?? p.evidence)
+    .filter(isRiksdagEvidence)
+    .filter((e) => rejectedBy.get(p.id)?.has(e.dok_id))
+    .map((e) => `${p.id} ${e.dok_id}`),
+);
+if (stillCited.length > 0) {
+  console.warn(
+    `\n${stillCited.length} evidence entries are rejected or blocked for their promise but still cited (nothing removed; rerun with --sfs-store and --sfs-run, or check by hand):\n${stillCited.join('\n')}`,
+  );
+}
 if (values['touched-out']) writeJson(resolve(values['touched-out']), touched.slice().sort());
 // Only the selected promises (--id-prefix, --ids, --exclude) are reported, and no pair that is
 // already rejected (it could never become evidence whatever the link judge says).

@@ -1028,6 +1028,24 @@ describe('applyLinks with SFS', () => {
     expect(r.verdict.value).toBe('in_progress');
   });
 
+  it('a proposition whose law is rejected is still decided, not pending (hemsida-473)', () => {
+    const sfs = sfsFor(
+      { P1: ['sfs-2026-100'], PB: ['sfs-2026-101'] },
+      { 'sfs-2026-100': ['full', 'high'], 'sfs-2026-101': ['partial', 'high'] },
+    );
+    const r = applyLinks(
+      base,
+      [pair('P1'), pair('PB')],
+      sdocs,
+      today,
+      new Map(),
+      sfs,
+      new Set(['sfs-2026-101']),
+    )!;
+    expect(r.verdict.value).toBe('fulfilled');
+    expect(sfsOf(r)).toHaveLength(1);
+  });
+
   it('ignores a budget proposition without laws when looking for pending propositions', () => {
     const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
     expect(run(sfs, [pair('P1'), pair('PB')])!.verdict.value).toBe('fulfilled');

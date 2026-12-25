@@ -191,6 +191,28 @@ describe('apply-links CLI', () => {
     expect(t.verdict()).toBe('in_progress');
   });
 
+  it('reports a rejected law still cited when the run has no SFS input (hemsida-473)', () => {
+    const t = setup();
+    t.write('src/data/2022-2026/rejected-candidates.json', [
+      { promise_id: 'tido-x', dok_id: 'sfs-2026-100' },
+    ]);
+    const before = readFileSync(t.file, 'utf8');
+    const out = spawnSync(
+      'node',
+      [
+        '--experimental-strip-types',
+        join(import.meta.dirname, 'apply-links.ts'),
+        '--root',
+        t.root,
+        '--run',
+        'r1',
+      ],
+      { encoding: 'utf8' },
+    );
+    expect(out.stderr).toContain('tido-x sfs-2026-100');
+    expect(readFileSync(t.file, 'utf8')).toBe(before);
+  });
+
   it("keeps a downgrade-blocked verdict but still merges this run's new evidence (hemsida-jbi5)", () => {
     const t = setup();
     // A second document (a kommittédirektiv unrelated to the SFS step) that this run newly proposes
