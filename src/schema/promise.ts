@@ -378,7 +378,11 @@ const verdictEntry = z.object({
   date: isoDate,
 });
 
-/** Reasoning is required for every verdict value except `unassessed` and `no_evidence`. */
+/**
+ * Non-empty reasoning for every verdict value except `unassessed` and `no_evidence`. The
+ * `no_evidence` exemption only has effect on `history[]` entries: a current `no_evidence` verdict
+ * needs reasoning recording a dated search, which checkVerdictEvidence enforces.
+ */
 function requireReasoning(
   v: { value: string; reasoning: string },
   ctx: z.core.$RefinementCtx,
@@ -387,7 +391,8 @@ function requireReasoning(
     ctx.addIssue({
       code: 'custom',
       path: ['reasoning'],
-      message: 'reasoning is required unless the verdict is unassessed or no_evidence',
+      message:
+        'reasoning is required unless the verdict is unassessed (a current no_evidence verdict needs a dated search note instead, checked separately)',
     });
   }
 }
