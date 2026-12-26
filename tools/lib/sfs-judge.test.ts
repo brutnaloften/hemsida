@@ -130,6 +130,33 @@ describe('planSfsPairs', () => {
     // Without --since the date is not needed.
     expect(planSfsPairs(ps, sfs, docs)).toHaveLength(2);
   });
+
+  it('with laws adds a newly issued law of an already linked proposition, past ids and since (hemsida-8acj)', () => {
+    const datedDocs = [
+      { dok_id: 'P1', doktyp: 'prop', rm: '2022/23', beteckning: 'X1', datum: '2023-01-01' },
+      { dok_id: 'P2', doktyp: 'prop', rm: '2023/24', beteckning: 'X2', datum: '2024-06-01' },
+      { dok_id: 'P3', doktyp: 'prop', rm: '2023/24', beteckning: 'X3', datum: '2023-02-01' },
+    ];
+    const ps = [
+      prom('a', 'legislative', [propEv('P2')]),
+      // P1 was linked long before the window, so --since alone never plans its laws again.
+      prom('b', 'legislative', [propEv('P1')]),
+      prom('c', 'legislative', [propEv('P3')]),
+      prom('d', 'budget', [propEv('P1')]),
+    ];
+    const opts = { since: '2024-01-01', ids: new Set(['a']) };
+    expect(planSfsPairs(ps, sfs, datedDocs, opts).map((p) => p.id)).toEqual(['a::sfs-2025-2']);
+    const withLaws = planSfsPairs(ps, sfs, datedDocs, { ...opts, laws: new Set(['sfs-2025-1']) });
+    // b reaches the new law through its old P1; c's law is not new, d is not legislative.
+    expect(withLaws.map((p) => p.id)).toEqual(['a::sfs-2025-2', 'b::sfs-2025-1']);
+    expect(withLaws[1]!.prop_ids).toEqual(['P1']);
+    // A promise outside ids can still not get an old law that is not in the set.
+    expect(withLaws.some((p) => p.id === 'b::sfs-2025-2')).toBe(false);
+    // idPrefix and only still apply to the added pairs.
+    expect(
+      planSfsPairs(ps, sfs, datedDocs, { ...opts, laws: new Set(['sfs-2025-1']), only: 'a' }),
+    ).toHaveLength(1);
+  });
 });
 
 describe('prompt and key', () => {

@@ -131,6 +131,9 @@ function setup({ term, promiseId, watermark, docDate }: TermFixture) {
   });
   mkdirSync(join(root, `src/data/${term}/riksdag-candidates`), { recursive: true });
   write(`src/data/${term}/rejected-candidates.json`, []);
+  // hemsida-8acj: the fixture law counts as already considered, so only the tests below that clear
+  // this ledger exercise the newly-issued-law path.
+  write(`src/data/${term}/sfs-considered-laws.json`, [SFS_KEY]);
   write('tools/contradicts-overrides.json', {});
 
   write(`tools/out/riksdag-store/${term}.json`, {
@@ -580,10 +583,11 @@ describe('riksdag-incremental.ts --fake: link-pairs ending budget_exceeded with 
 
   it('judges one pair, leaves the other, and still commits the one it finished', () => {
     const root = setupTwoPairs();
-    // Each real request costs ~$0.0017-0.0018; a $0.003 cap affords exactly one, not both — proven by
-    // the assertions below rather than assumed, so a change to the fake judge's cost model would fail
-    // this test loudly instead of silently judging both or neither.
-    const result = runPipeline(root, term, ['--max-cost', '0.003']);
+    // Each request is estimated at ~$0.0031-0.0032 (the estimate grows with the link instructions); a
+    // $0.005 cap affords exactly one, not both — proven by the assertions below rather than assumed, so
+    // a change to the fake judge's cost model would fail this test loudly instead of silently judging
+    // both or neither.
+    const result = runPipeline(root, term, ['--max-cost', '0.005']);
     expect(result.status, result.output).toBe(0);
     expect(result.output).toMatch(
       /::warning::riksdag-incremental: budget exceeded at step "link-pairs"/,
@@ -1060,5 +1064,149 @@ describe('riksdag-incremental.ts --fake: real AI reasoning that cites a designat
       .filter(Boolean);
     expect(committedPaths).not.toContain(`src/data/${term}/promises/${REAL_ID}.json`);
     expect(readFileSync(realPromisePath, 'utf8')).toBe(before);
+  });
+});
+
+/**
+ * hemsida-8acj: a law issued AFTER its proposition was linked in an earlier run. The promise's
+ * committed evidence already has the proposition (dated long before this run's window, so neither
+ * link-pairs nor judge-sfs's `--since` reaches it again), and the law is new to the considered-laws
+ * ledger committed next to the promises. The run must judge that law and commit the `sfs` evidence,
+ * with the advanced ledger inside the same commit; with the law already in the ledger, it must not
+ * judge it again. The ledger must only advance through a PR: a capped run, a term with no ledger
+ * and a PR that is never merged all leave the next run judging the law again.
+ */
+describe('riksdag-incremental.ts --fake: a newly issued law of an already linked proposition', () => {
+  const fixture = TERM_FIXTURES[0]!;
+  const { term, promiseId } = fixture;
+  const ledgerRel = `src/data/${term}/sfs-considered-laws.json`;
+  const promiseRel = `src/data/${term}/promises/${promiseId}.json`;
+
+  /** `ledger` undefined: the term has no ledger file at all. */
+  function setupLinked(ledger: string[] | undefined): string {
+    const root = setup(fixture);
+    const storePath = join(root, 'tools/out/riksdag-store', `${term}.json`);
+    const store = JSON.parse(readFileSync(storePath, 'utf8')) as {
+      documents: Record<string, { datum: string }>;
+    };
+    store.documents[DOK_ID]!.datum = '2025-03-01';
+    writeFileSync(storePath, JSON.stringify(store, null, 2));
+    const promisePath = join(root, promiseRel);
+    const promise = JSON.parse(readFileSync(promisePath, 'utf8')) as Record<string, unknown>;
+    writeFileSync(
+      promisePath,
+      JSON.stringify(
+        {
+          ...promise,
+          verdict: {
+            value: 'in_progress',
+            assessedBy: 'ai',
+            reasoning: 'Regeringen har lagt fram Prop. 2026/27:42 om detta.',
+            date: '2025-03-10',
+          },
+          evidence: [
+            {
+              kind: 'prop',
+              dok_id: DOK_ID,
+              designation: 'Prop. 2026/27:42',
+              title: 'En proposition',
+              date: '2025-03-01',
+              url: `https://data.riksdagen.se/dokument/${DOK_ID}.html`,
+              relevance: 'full',
+              note: null,
+            },
+          ],
+        },
+        null,
+        2,
+      ),
+    );
+    if (ledger === undefined) git(root, 'rm', '-q', ledgerRel);
+    else writeFileSync(join(root, ledgerRel), JSON.stringify(ledger));
+    git(root, 'commit', '-q', '-a', '-m', 'prop linked by an earlier run');
+    return root;
+  }
+
+  const dataBranchOf = (root: string) =>
+    git(root, 'branch', '--list', 'data/riksdag-incremental-*', '--format=%(refname:short)');
+  const hasSfsOn = (root: string, ref: string): boolean =>
+    (
+      JSON.parse(git(root, 'show', `${ref}:${promiseRel}`)) as { evidence: { kind: string }[] }
+    ).evidence.some((e) => e.kind === 'sfs');
+  const ledgerOn = (root: string, ref: string): unknown =>
+    JSON.parse(git(root, 'show', `${ref}:${ledgerRel}`));
+  /** A run that judges the law: its commit has the sfs evidence and the advanced ledger. */
+  function expectLawJudged(root: string): void {
+    // An earlier run in this root cleaned the (untracked, empty) candidates directory away.
+    mkdirSync(join(root, `src/data/${term}/riksdag-candidates`), { recursive: true });
+    const result = runPipeline(root, term);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toContain('1 law(s) new since the last merged run');
+    const dataBranch = dataBranchOf(root);
+    expect(dataBranch).not.toBe('');
+    expect(hasSfsOn(root, dataBranch)).toBe(true);
+    expect(ledgerOn(root, dataBranch)).toEqual([SFS_KEY]);
+  }
+
+  it('judges the new law and commits its sfs evidence together with the advanced ledger', () => {
+    const root = setupLinked([]);
+    expectLawJudged(root);
+    // The base branch's ledger is untouched: it moves only when that PR is merged.
+    expect(ledgerOn(root, 'HEAD')).toEqual([]);
+    expect(JSON.parse(readFileSync(join(root, ledgerRel), 'utf8'))).toEqual([]);
+  });
+
+  it('does not judge a law the ledger already holds', () => {
+    const root = setupLinked([SFS_KEY]);
+    const result = runPipeline(root, term);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toContain('No new prop pair and no newly issued law this run');
+    const dataBranch = dataBranchOf(root);
+    if (dataBranch !== '') expect(hasSfsOn(root, dataBranch)).toBe(false);
+  });
+
+  it('leaves the ledger alone when judge-sfs is capped, so the next run judges the law', () => {
+    const root = setupLinked([]);
+    const capped = runPipeline(root, term, ['--max-cost', '0.0000001']);
+    expect(capped.status, capped.output).toBe(0);
+    expect(capped.output).toMatch(/budget exceeded at step "judge-sfs"/);
+    expect(JSON.parse(readFileSync(join(root, ledgerRel), 'utf8'))).toEqual([]);
+    expectLawJudged(root);
+  });
+
+  it('counts every law as new on a term with no ledger, even after a capped run', () => {
+    // The capped run stands in for one whose ingest added the law: the SFS store (cached by the
+    // workflow even then) now holds it, and nothing in git says it was considered.
+    const root = setupLinked(undefined);
+    const capped = runPipeline(root, term, ['--max-cost', '0.0000001']);
+    expect(capped.status, capped.output).toBe(0);
+    expect(capped.output).toContain('every law in the store counts');
+    expect(existsSync(join(root, ledgerRel))).toBe(false);
+    expectLawJudged(root);
+  });
+
+  it('judges the law again when the PR that advanced the ledger is never merged', () => {
+    const root = setupLinked([]);
+    expectLawJudged(root);
+    // The PR is closed unmerged: its branch is gone and the base branch never saw the ledger move.
+    git(root, 'branch', '-q', '-D', dataBranchOf(root));
+    expectLawJudged(root);
+  });
+
+  it('reverts an advanced ledger when there is no PR to open', () => {
+    // A new law that reaches no linked proposition: judge-sfs has nothing to plan, completes, and
+    // the run has no promise change to open a PR for.
+    const root = setupLinked([SFS_KEY]);
+    const sfsPath = join(root, 'tools/out/sfs-store', `${term}.json`);
+    const sfs = JSON.parse(readFileSync(sfsPath, 'utf8')) as {
+      laws: Record<string, Record<string, unknown>>;
+    };
+    sfs.laws['sfs-unrelated'] = { ...sfs.laws[SFS_KEY]!, sfs: '2026:1000', props: [] };
+    writeFileSync(sfsPath, JSON.stringify(sfs, null, 2));
+    const result = runPipeline(root, term);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toContain('1 law(s) new since the last merged run');
+    expect(result.output).toContain('no PR to open');
+    expect(git(root, 'status', '--porcelain', '--', ledgerRel)).toBe('');
   });
 });

@@ -14,8 +14,9 @@ import { assertCiApiBilling, costUsdFromUsage, priceForModel } from './api-billi
 import { createClient } from './claude.ts';
 import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './submission/untrusted.ts';
 import { CLAUDE_MAX_TURNS } from './score/scorer.ts';
+import { SWEDISH_COPY_RULES } from './swedish-copy-rules.ts';
 
-export const REASONING_TEMPLATE_VERSION = 'v3';
+export const REASONING_TEMPLATE_VERSION = 'v5';
 
 /**
  * `max_tokens` the `api` judge sends on every request (`createApiReasoningJudge` below). A truncated
@@ -181,6 +182,26 @@ function completenessInstructions(date: string): string {
 }
 
 /**
+ * A document that changes a level, rate or amount (hemsida-4hqz, from visitor feedback on
+ * val2026-c-sank-elskatten): "regeringen föreslog att skatten sänks till 36,0 öre" hides that 36,0 was
+ * the earlier level, so a reader takes a restored level for a cut. The text states the level it
+ * changes from, as the note gives it, and says so when the new level only restores an earlier one.
+ */
+export const LEVEL_CHANGE_RULE = `Om anteckningen anger att ett dokument ändrar en nivå, en skattesats, ett belopp eller en gräns och vilka nivåerna är, skriv vilken nivå dokumentet ändrar från och vilken det ändrar till, med samma tal och enheter som i anteckningen men med decimalkomma, så att anteckningens 36.2 blir 36,2 (till exempel "sänker skatten från 36,2 till 36,0 öre per kilowattimme"). Om den nya nivån enligt anteckningen är densamma som en tidigare nivå, skriv det som en jämförelse (till exempel "alltså samma nivå som under 2026"). Skriv inte vad ändringen inte är eller inte gör. Anger anteckningen inte nivåerna, gissa dem inte.`;
+
+/**
+ * Appended to every reasoning prompt (`reasoningInstructions`, so also the data-review retry and the
+ * user-submission path): the level-change rule and the swedish-copy hard rules (hemsida-ol3f).
+ *
+ * Part of the cache key like the rest of the instructions, so the key always stands for the prompt
+ * that was sent and an edit here reaches every cached text on its next run. Adding the block moved
+ * the template versions to v5/v6 (`templateVersion`); the hand pins in `tools/reasoning-pins.json`
+ * were carried over with `write-reasoning --repin-stale`, which re-keys a pin only when its evidence
+ * hash is unchanged and it passes the validator.
+ */
+export const REASONING_WRITING_RULES = `\n\n${LEVEL_CHANGE_RULE}\n\n${SWEDISH_COPY_RULES}`;
+
+/**
  * The system prompt for a promise: the base instructions plus the extra rules when needed. A law in
  * An issued law (SFS entry) is what makes fulfilled / partially_fulfilled, in force or not: a law
  * whose in-force date is still ahead gets future-tense instructions; for in_progress it adds a note.
@@ -199,7 +220,8 @@ export function reasoningInstructions(
 ): string {
   return (
     reasoningInstructionsCore(items, verdict, today, type, noAbsenceClaims) +
-    (completeThrough ? completenessInstructions(completeThrough) : '')
+    (completeThrough ? completenessInstructions(completeThrough) : '') +
+    REASONING_WRITING_RULES
   );
 }
 
@@ -461,9 +483,12 @@ export function buildReasoningPrompt(
   return `Löfte: ${promise.title}\n${promise.description}\n\nDokument:\n${docs}`;
 }
 
-/** v4 = the absence ban (Tidö); the manifesto texts keep v3 so their caches stay valid. */
+/**
+ * v4 was the absence ban (Tidö) and v3 the older manifesto text; v6 and v5 are the same two with the
+ * writing rules (`REASONING_WRITING_RULES`, hemsida-4hqz, hemsida-ol3f).
+ */
 function templateVersion(instructions: string): string {
-  return instructions.includes(ABSENCE_BAN_MARKER) ? 'v4' : REASONING_TEMPLATE_VERSION;
+  return instructions.includes(ABSENCE_BAN_MARKER) ? 'v6' : REASONING_TEMPLATE_VERSION;
 }
 const ABSENCE_BAN_MARKER = '- Skriv aldrig vad som saknas';
 
@@ -531,7 +556,7 @@ export function reasoningKey(
   kind: string,
   model: string,
   prompt: string,
-  instructions: string = REASONING_INSTRUCTIONS,
+  instructions: string = REASONING_INSTRUCTIONS + REASONING_WRITING_RULES,
 ): string {
   const parts =
     kind === 'claude'
