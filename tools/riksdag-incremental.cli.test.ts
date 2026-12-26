@@ -583,10 +583,11 @@ describe('riksdag-incremental.ts --fake: link-pairs ending budget_exceeded with 
 
   it('judges one pair, leaves the other, and still commits the one it finished', () => {
     const root = setupTwoPairs();
-    // Each real request costs ~$0.0017-0.0018; a $0.003 cap affords exactly one, not both — proven by
-    // the assertions below rather than assumed, so a change to the fake judge's cost model would fail
-    // this test loudly instead of silently judging both or neither.
-    const result = runPipeline(root, term, ['--max-cost', '0.003']);
+    // Each request is estimated at ~$0.0031-0.0032 (the estimate grows with the link instructions); a
+    // $0.005 cap affords exactly one, not both — proven by the assertions below rather than assumed, so
+    // a change to the fake judge's cost model would fail this test loudly instead of silently judging
+    // both or neither.
+    const result = runPipeline(root, term, ['--max-cost', '0.005']);
     expect(result.status, result.output).toBe(0);
     expect(result.output).toMatch(
       /::warning::riksdag-incremental: budget exceeded at step "link-pairs"/,
