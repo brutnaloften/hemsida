@@ -659,11 +659,13 @@ try {
       (considered ? '.' : ` (no ${consideredLawsPath(term)} yet: every law in the store counts).`),
   );
   // Called once judge-sfs has judged every pair this run planned (or there was none to plan).
+  let ledgerWritten = false;
   const markLawsConsidered = (): void => {
     const next = advanceConsideredLaws(considered, lawsNow);
     if (considered && next.length === considered.length) return;
     mkdirSync(dirname(ledgerPath), { recursive: true });
     writeFileSync(ledgerPath, `${JSON.stringify(next, null, 2)}\n`);
+    ledgerWritten = true;
   };
   const storePath = resolve(scoreOutDir, 'riksdag-store', `${term}.json`);
   const store = JSON.parse(readFileSync(storePath, 'utf8')) as {
@@ -881,7 +883,8 @@ try {
   // `--root` has no package.json/node_modules of its own for `pnpm fmt` to run against: real runs
   // still need it (this run's output is not pre-formatted), --fake runs don't (nothing from a
   // scratch root is ever pushed or opened as a PR).
-  if (!fake && reasoningIds.length > 0) run('pnpm', ['fmt'], root);
+  // A short ledger is not oxfmt-clean as written (hemsida-nrj6), so it needs the pass too.
+  if (!fake && (reasoningIds.length > 0 || ledgerWritten)) run('pnpm', ['fmt'], root);
 
   // hemsida-hmf2: a link-pairs/judge-sfs
   // step ending anything but `complete` (`failed` never reaches here — it threw

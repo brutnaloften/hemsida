@@ -273,6 +273,9 @@ export interface BuildCandidateInput {
   textByDokId: Readonly<Record<string, string>>;
   history: VerdictHistoryFile;
   today: string;
+  /** When the promise was made (`../source-dates.ts`), for the reasoning prompt's level-change
+   * rule (hemsida-jail). */
+  madeOn?: string | undefined;
   reasoningJudge: ReasoningJudge;
   /** Hard findings from the first pass and any earlier retry attempt's blind review, shown to the
    * reasoning writer as hypotheses only for the reasoning-text categories (design R-2ii). */
@@ -315,6 +318,7 @@ function reasoningJobFor(
   candidateDesignations: readonly string[],
   objections: readonly RelabelObjection[],
   today: string,
+  madeOn: string | undefined,
 ): ReasoningJob {
   // Same flag computation `tools/write-reasoning.ts`'s own CLI job loop uses for every OTHER
   // promise, so a re-grounded candidate's text is checked against exactly the same validator rules
@@ -326,7 +330,7 @@ function reasoningJobFor(
     items,
   );
   const instructions = reasoningInstructions(items, value, today, promise.type, noAbsenceClaims);
-  const basePrompt = buildReasoningPrompt(promise, items, today, inquiry);
+  const basePrompt = buildReasoningPrompt({ ...promise, madeOn }, items, today, inquiry);
   const objectionNotes = buildObjectionNotes(objections);
   const prompt =
     objectionNotes.length > 0 ? `${basePrompt}\n\n${objectionNotes.join('\n')}` : basePrompt;
@@ -395,6 +399,7 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
     textByDokId,
     history,
     today,
+    madeOn,
     reasoningJudge,
     objections,
     term,
@@ -482,6 +487,7 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
         designations,
         objections,
         today,
+        madeOn,
       );
       let written: string | undefined;
       const summary = await runReasoningJobs([job], {

@@ -114,6 +114,7 @@ import {
   type GamingSignals,
 } from './lib/data-review/eval.ts';
 import { buildScratchRepo, createEvalTextFetcher } from './eval-data-review.ts';
+import { loadSourceDates } from './lib/source-dates.ts';
 
 const scriptRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -426,6 +427,7 @@ async function main(): Promise<void> {
         fetchText,
         history: EMPTY_HISTORY,
         today: new Date().toISOString().slice(0, 10),
+        sourceDates: loadSourceDates(scriptRoot),
         retryBudget,
         log: (m) => console.error(m),
       });

@@ -119,6 +119,21 @@ function riksdagIds(p: PromiseRecord): string[] {
   return p.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id);
 }
 
+describe('buildCandidate reasoning prompt', () => {
+  it('hemsida-jail: gives the writer the date the promise was made', async () => {
+    let seenPrompt = '';
+    const capturingJudge: ReasoningJudge = {
+      kind: 'fake',
+      async write(prompt, instructions) {
+        seenPrompt = prompt;
+        return (await fakeJudge().write(prompt, instructions)) as { reasoning: string };
+      },
+    };
+    await buildCandidate(input({ reasoningJudge: capturingJudge, madeOn: '2022-10-14' }));
+    expect(seenPrompt).toContain('Löftet gavs: 2022-10-14');
+  });
+});
+
 describe('buildCandidate', () => {
   it('drops the prop, keeping a candidate in_progress backed by the sou alone with fresh reasoning', async () => {
     const outcome = await buildCandidate(

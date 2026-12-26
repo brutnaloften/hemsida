@@ -20,6 +20,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { shouldRefetchBet } from './lib/decided-by.ts';
+import { loadTermPromises, priorProps } from './lib/prior-props.ts';
 import { createTextFetcher, parseRiksdagText } from './lib/riksdag-text.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -38,7 +39,11 @@ const store = JSON.parse(readFileSync(storePath, 'utf8')) as {
   documents: Record<string, { dok_id: string; doktyp: string; datum?: string }>;
 };
 const types = new Set(values.types!.split(','));
-let docs = Object.values(store.documents).filter((d) => types.has(d.doktyp));
+// Plus the propositions promises link from before the store's window (hemsida-nrj6), for judge-sfs.
+let docs = [
+  ...Object.values(store.documents),
+  ...priorProps(loadTermPromises(root, values.term!), store.documents),
+].filter((d) => types.has(d.doktyp));
 if (values.limit) docs = docs.slice(0, Number(values.limit));
 const datumByDokId = new Map(docs.map((d) => [d.dok_id, d.datum ?? '']));
 

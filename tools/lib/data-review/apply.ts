@@ -54,6 +54,7 @@ import {
   type RevertedFile,
   type RoundSummary,
 } from './outcome.ts';
+import { loadSourceDates } from '../source-dates.ts';
 
 export interface ApplyLoopOptions {
   root: string;
@@ -730,6 +731,7 @@ async function runRetryIntegration(opts: RetryIntegrationOptions): Promise<Retry
         fetchText: opts.fetchText,
         history: loadVerdictHistory(opts.root, opts.term),
         today: new Date().toISOString().slice(0, 10),
+        sourceDates: loadSourceDates(opts.root),
         retryBudget,
         maxRetries: opts.maxRetries,
         acceptConfidence: opts.acceptConfidence,
