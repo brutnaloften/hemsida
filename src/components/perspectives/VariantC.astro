@@ -1,0 +1,53 @@
+---
+/**
+ * Variant C, "quote-led": each side opens with its verbatim quote in large serif type and who said
+ * it, so the block scans as real voices from the documents; the written argument opens under
+ * "Läs mer". A side without a quote leads with its first sentence instead.
+ */
+import type { PairView } from '@/lib/perspectives-view';
+import Header from './Header.astro';
+import Quote from './Quote.astro';
+
+interface Props {
+  pairs: PairView[];
+}
+const { pairs } = Astro.props;
+---
+
+<section class="mt-10" aria-labelledby="perspektiv">
+  <Header />
+  {
+    pairs.map((pair) => (
+      <div class="mt-6 border-t border-border pt-4">
+        <h3 class="font-serif text-xl font-semibold">{pair.title}</h3>
+        <div class="mt-4 grid grid-cols-1 gap-8 md:grid-cols-2">
+          {pair.sides.map((s) => (
+            <article class="min-w-0">
+              <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <span class="inline-flex size-5 shrink-0 items-center justify-center border border-foreground font-mono text-xs leading-none text-foreground" aria-hidden="true">
+                  {s.mark}
+                </span>
+                {s.label}
+              </p>
+              {s.quote ? (
+                <Quote quote={s.quote} large class="mt-3" />
+              ) : (
+                <p class="mt-3 font-serif text-lg leading-snug">{s.lead}</p>
+              )}
+              <details class="group mt-2">
+                <summary class="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-medium underline underline-offset-4 [&::-webkit-details-marker]:hidden">
+                  <span class="group-open:hidden">Läs mer</span>
+                  <span class="hidden group-open:inline">Visa mindre</span>
+                </summary>
+                <p class="text-sm leading-relaxed">{s.quote ? s.text : s.rest}</p>
+              </details>
+            </article>
+          ))}
+          {pair.missing.map((m) => (
+            <p class="text-sm text-muted-foreground">Inget {m.label.toLowerCase()}.</p>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</section>

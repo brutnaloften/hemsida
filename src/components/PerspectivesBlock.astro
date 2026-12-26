@@ -1,149 +1,44 @@
 ---
 /**
  * "Positivt och negativt perspektiv": model-written, deliberately angled readings of a promise
- * (bead hemsida-feou, docs/design/perspectives.md). Closed by default and set apart from the
- * verdict box, so a reader opens it on purpose. Renders nothing unless the promise has
- * perspectives written from its current verdict and evidence.
+ * (bead hemsida-feou, docs/design/perspectives.md), marked only with the site's AI tag. Renders
+ * nothing unless the promise has perspectives written from its current verdict and evidence.
+ *
+ * PROTOTYPE: three design variants for the owner to compare (src/components/perspectives/). The
+ * dev server renders all three and shows the one named by `?perspektiv=a|b|c` (default A); a
+ * build renders only PUBLIC_PERSPECTIVES_VARIANT, else A. Once the owner
+ * picks one, the others and this switch go.
  */
-import { isRiksdagEvidence, type PromiseRecord, type Source } from '@/schema/promise';
-import {
-  perspectivesAreCurrent,
-  type PerspectivePair,
-  type PerspectiveSide,
-} from '@/schema/perspectives';
-import { sourceLinks } from '@/lib/source-link';
+import type { PromiseRecord, Source } from '@/schema/promise';
+import { perspectivesView } from '@/lib/perspectives-view';
+import VariantA from './perspectives/VariantA.astro';
+import VariantB from './perspectives/VariantB.astro';
+import VariantC from './perspectives/VariantC.astro';
 
 interface Props {
   promise: PromiseRecord;
   source: Source | undefined;
 }
 const { promise, source } = Astro.props;
-const perspectives = perspectivesAreCurrent(promise) ? promise.perspectives : undefined;
-
-const documents = new Map(
-  promise.evidence.filter(isRiksdagEvidence).map((e) => [e.dok_id, e] as const),
-);
-const sourceHref = source ? (sourceLinks(source).original ?? sourceLinks(source).archive) : undefined;
-
-/** Link text and target for a quote's source: a Riksdag document or the promise's own source. */
-function cite(id: string): { label: string; href?: string } {
-  const doc = documents.get(id);
-  if (doc) return { label: doc.designation, href: doc.url };
-  if (source && id === source.id) {
-    const page = promise.source.page !== undefined ? `, s. ${promise.source.page}` : '';
-    return { label: `${source.title}${page}`, href: sourceHref };
-  }
-  return { label: id };
-}
-
-const pairs: { key: string; title: string; question: string; pair: PerspectivePair }[] = [];
-if (perspectives?.promise) {
-  pairs.push({
-    key: 'lofte',
-    title: 'Om löftet',
-    question: 'Är det en bra idé? Argumenten kommer från källan och dokumenten.',
-    pair: perspectives.promise,
-  });
-}
-if (perspectives?.execution) {
-  pairs.push({
-    key: 'genomforande',
-    title: 'Om genomförandet',
-    question: 'Hur har det gått, mätt mot det som lovades?',
-    pair: perspectives.execution,
-  });
-}
-
-const sides: { key: 'positive' | 'negative'; label: string; mark: string }[] = [
-  { key: 'positive', label: 'Positivt perspektiv', mark: '+' },
-  { key: 'negative', label: 'Negativt perspektiv', mark: '−' },
-];
-const empty = 'Det finns inget i underlaget att bygga den här sidan på.';
-const link = 'underline underline-offset-2';
-const sideOf = (pair: PerspectivePair, key: 'positive' | 'negative'): PerspectiveSide | undefined =>
-  pair[key];
+const pairs = perspectivesView(promise, source);
+const dev = import.meta.env.DEV;
+// Dev only: keep the variant named in the query string, drop the other two.
+const pick = `document.querySelectorAll('[data-persp-variant]').forEach((el) => { if (el.dataset.perspVariant === (new URLSearchParams(location.search).get('perspektiv') || 'a')) el.removeAttribute('hidden'); else el.remove(); });`;
+const variant = String(import.meta.env.PUBLIC_PERSPECTIVES_VARIANT ?? 'a').toLowerCase();
 ---
 
 {
-  perspectives && (
-    <details class="perspectives group mt-8 border border-dashed border-foreground/70" data-perspectives>
-      <summary class="flex min-h-11 cursor-pointer list-none items-start gap-3 p-4 [&::-webkit-details-marker]:hidden">
-        <span class="min-w-0 flex-1">
-          <span class="flex flex-wrap items-center gap-2">
-            <span class="text-sm font-semibold uppercase tracking-wider">Positivt och negativt perspektiv</span>
-            <span class="inline-flex h-[18px] items-center border border-foreground px-1.5 text-[0.6875rem] font-bold leading-none tracking-wider" aria-hidden="true">
-              AI
-            </span>
-          </span>
-          <span class="mt-1 block text-sm text-muted-foreground">
-            Medvetet vinklade texter, skrivna av en AI-modell. De är inte vår bedömning och påverkar den inte.
-          </span>
-        </span>
-        <span class="mt-0.5 shrink-0 text-sm font-medium underline underline-offset-2">
-          <span class="group-open:hidden">Visa</span>
-          <span class="hidden group-open:inline">Dölj</span>
-        </span>
-      </summary>
-
-      <div class="border-t border-dashed border-foreground/40 px-4 pb-5 pt-4">
-        <p class="text-sm">
-          En AI-modell (Claude) har skrivit de här texterna för att visa de starkaste argumenten åt båda
-          hållen. Modellen har bara använt löftets källa och dokumenten i tidslinjen, och citaten är
-          ordagranna ur dem. Ingen människa har granskat texterna, och de kan innehålla fel.
-        </p>
-
-        {pairs.map(({ key, title, question, pair }) => (
-          <section class="mt-6" aria-labelledby={`perspektiv-${key}`}>
-            <h3 id={`perspektiv-${key}`} class="font-serif text-xl font-semibold">{title}</h3>
-            <p class="mt-1 text-sm text-muted-foreground">{question}</p>
-            <div class="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
-              {sides.map(({ key: sideKey, label, mark }) => {
-                const side = sideOf(pair, sideKey);
-                const c = side?.quote ? cite(side.quote.source) : undefined;
-                return (
-                  <article class="flex min-w-0 flex-col border border-border bg-muted/30 p-4">
-                    <h4 class="flex items-center gap-2 text-sm font-semibold">
-                      <span class="inline-flex size-5 shrink-0 items-center justify-center border border-foreground font-mono text-xs leading-none" aria-hidden="true">
-                        {mark}
-                      </span>
-                      {label}
-                    </h4>
-                    {side ? (
-                      <>
-                        <p class="mt-2 text-sm leading-relaxed">{side.text}</p>
-                        {side.quote && c && (
-                          <figure class="mt-3">
-                            <blockquote class="border-l-2 border-foreground/60 pl-3 font-serif text-sm italic [overflow-wrap:anywhere]">
-                              ”{side.quote.text}”
-                            </blockquote>
-                            <figcaption class="mt-1 pl-3 text-xs text-muted-foreground [overflow-wrap:anywhere]">
-                              {side.quote.by} ·{' '}
-                              {c.href ? (
-                                <a href={c.href} target="_blank" rel="noopener noreferrer" class={link}>
-                                  {c.label}
-                                </a>
-                              ) : (
-                                c.label
-                              )}
-                            </figcaption>
-                          </figure>
-                        )}
-                      </>
-                    ) : (
-                      <p class="mt-2 text-sm italic text-muted-foreground">{empty}</p>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-        ))}
-
-        <p class="mt-5 text-xs text-muted-foreground">
-          Skrivna {perspectives.date}. När bedömningen eller dokumenten ändras döljer vi texterna tills
-          modellen har skrivit nya.
-        </p>
-      </div>
-    </details>
+  pairs && pairs.length > 0 && !dev && (
+    variant === 'b' ? <VariantB pairs={pairs} /> : variant === 'c' ? <VariantC pairs={pairs} /> : <VariantA pairs={pairs} />
+  )
+}
+{
+  pairs && pairs.length > 0 && dev && (
+    <>
+      <div data-persp-variant="a"><VariantA pairs={pairs} /></div>
+      <div data-persp-variant="b" hidden><VariantB pairs={pairs} /></div>
+      <div data-persp-variant="c" hidden><VariantC pairs={pairs} /></div>
+      <script is:inline set:html={pick} />
+    </>
   )
 }

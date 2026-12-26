@@ -29,7 +29,7 @@ import {
 import { absenceSentences } from './write-reasoning.ts';
 
 /** Bump when the instructions or the passage selection change in a way that changes the output. */
-export const PERSPECTIVES_TEMPLATE_VERSION = 'v1';
+export const PERSPECTIVES_TEMPLATE_VERSION = 'v2';
 
 export const PERSPECTIVES_INSTRUCTIONS = `Du skriver vinklade läsningar av ett politiskt löfte för en svensk granskningssajt. Sajten har redan en neutral bedömning av löftet. Dina texter visas för sig, tydligt märkta som skrivna av en AI-modell och medvetet vinklade, så att läsaren ser de bästa argumenten åt båda hållen. Läsaren är en vanlig medborgare utan förkunskaper.
 
@@ -42,7 +42,7 @@ Svarsfälten: promise_* är paret "Om löftet" och execution_* paret "Om genomf�
 Regler:
 - Använd bara fakta som finns i underlaget nedan. Lägg inte till egna fakta, siffror eller händelser. Gissa inte.
 - Upprepa inte och ifrågasätt inte sajtens bedömning. Skriv inte orden "uppfyllt", "brutet" eller "AI", och hänvisa inte till sajtens bedömning.
-- Mandatperioden pågår om underlaget säger det. Då får ingen text, och särskilt inte ett negativt perspektiv, kritisera tiden: skriv aldrig att något "bara är ett förslag", "bara en utredning", "ännu inte" har hänt, "fortfarande" saknas, att tiden är kort, att något dröjer eller går långsamt. Ett negativt perspektiv får däremot visa vad ett förslag, ett direktiv eller en lag gör mindre av än löftet, om underlaget visar det.
+- Mandatperioden pågår om underlaget säger det. Då får ingen text, och särskilt inte ett negativt perspektiv, kritisera tiden: skriv aldrig att något "bara är ett förslag", "bara en utredning", "ännu inte" har hänt, "fortfarande" saknas, att tiden är kort, att något dröjer eller går långsamt. Kritisera inte heller när en åtgärd börjar gälla eller träder i kraft, till exempel att den gäller från ett senare datum än årsskiftet eller "först" från ett visst år. Datum för ikraftträdande hör inte hemma i ett negativt perspektiv. Ett negativt perspektiv får däremot visa vad ett förslag, ett direktiv eller en lag gör mindre av än löftet, om underlaget visar det.
 - Du ser bara utdrag ur dokumenten. Påstå därför aldrig att något saknas, inte nämns eller lämnas utanför, om inte dokumentet självt säger det. Säger dokumentet det, citera det.
 - Ett citat är ordagrant: kopiera exakt, tecken för tecken, en sammanhängande bit på 40–400 tecken ur ett av de utdrag som har en källa (id) nedan, och ange källans id. Ändra inget ord, ingen böjning och inget skiljetecken, och klipp inte ihop bitar. Citatet visas under texten, så upprepa det inte i texten. Lämna citatfälten tomma ("") för en sida utan citat. Ange i fältet för vem som citeras (quote_by) kort vem som säger det, till exempel "Reservation (S, V) i betänkandet", "Regeringen i propositionen", "Partiets valmanifest", "Remissinstanser enligt propositionen".
 - Ett citat ska handla om samma åtgärd som löftet. Handlar det om något bredare eller annat, skriv i texten vad det gällde eller välj ett annat citat.
@@ -50,6 +50,7 @@ Regler:
 - Hellre en tom sida än en tänjd. Lämna en sida tom ("") om underlaget inte ger något ärligt att säga för den. För ett löfte som har genomförts i sin helhet är det negativa perspektivet om genomförandet oftast tomt. Paret "Om löftet" visas bara när båda sidor finns; har bara den ena sidan något att stå på, lämna båda tomma.
 - Skriv inte om underlaget, utdragen eller anteckningarna; läsaren ser dem inte. Skriv om det dokumenten säger.
 - Ett negativt perspektiv om genomförandet får inte säga att något "är en utredning, inte en lag" eller liknande. Att en åtgärd ännu är på förslags- eller utredningsstadiet är ingen brist under en pågående mandatperiod.
+- Är partiet i opposition handlar "Om genomförandet" bara om vad partiet självt har gjort i riksdagen (egna motioner och reservationer), mätt mot löftet. Regeringens åtgärder är inte partiets genomförande. Underlaget säger om partiet har agerat självt; har det inte det, lämna hela paret tomt.
 - Använd inte partiets egna argument mot sitt eget löfte som negativt perspektiv om löftet. Ta argument från andra.
 - Ha samma ton och ungefär samma längd på båda sidor i ett par: 250–600 tecken per sida, två till fyra meningar. Skriv sakligt och konkret, med siffror och datum ur underlaget där de finns.
 - Svenska: hela meningar med verb, aktiv form med namngiven aktör, vanliga ord. Små bokstäver för riksdagen och regeringen mitt i en mening. Ingen tankstreck av engelsk typ (—), inga ord som "sviker", "lyckas", "misslyckas", "tyvärr". Inled inte en mening med en siffra. Inga rubriker eller punktlistor.
@@ -149,6 +150,57 @@ export interface PerspectivesContext {
   source?: SourceMaterial;
   agreementNotes: string[];
   documents: DocumentMaterial[];
+  /**
+   * Set for a promise whose parties are all in opposition: the party's own acts in its evidence
+   * (motions and reservations). The execution pair is written only when there is
+   * at least one; government acts are not the party's delivery.
+   */
+  opposition?: { acts: string[] };
+}
+
+/** Every party of the promise is in opposition. */
+export function isOppositionOnly(p: Pick<PromiseRecord, 'parties' | 'roles'>): boolean {
+  return p.parties.length > 0 && p.parties.every((x) => p.roles[x] === 'opposition');
+}
+
+/**
+ * The party's own acts in the promise's Riksdag documents: a linked motion, or a reservation or
+ * motion paragraph signed by one of the promise's parties that touches the
+ * promise (matches one of its search terms). Labels are for the prompt.
+ */
+export function ownActs(
+  p: Pick<PromiseRecord, 'parties' | 'title' | 'keywords' | 'description'>,
+  docs: readonly {
+    kind: string;
+    designation: string;
+    relevance: string;
+    paragraphs: readonly Paragraph[];
+  }[],
+): string[] {
+  const terms = searchTerms(p);
+  const acts = new Set<string>();
+  for (const d of docs) {
+    if (d.relevance === 'contradicts') continue;
+    if (d.kind === 'mot') {
+      acts.add(`motion ${d.designation}`);
+      continue;
+    }
+    for (const para of d.paragraphs) {
+      const k = para.speaker.kind;
+      // A special statement proposes nothing; only a reservation or a motion is the party's own act.
+      if (k !== 'reservation' && k !== 'motion') continue;
+      if (!para.speaker.parties.some((x) => (p.parties as readonly string[]).includes(x))) continue;
+      const text = para.text.toLowerCase();
+      if (!terms.some((t) => text.includes(t))) continue;
+      acts.add(`${para.speaker.label} i ${d.designation}`);
+    }
+  }
+  return [...acts];
+}
+
+/** Whether the execution pair may be written at all (see `PerspectivesContext.opposition`). */
+export function executionAllowed(ctx: Pick<PerspectivesContext, 'opposition'>): boolean {
+  return ctx.opposition === undefined || ctx.opposition.acts.length > 0;
 }
 
 const STOP = new Set([
@@ -265,6 +317,11 @@ export function renderPerspectivesPrompt(ctx: PerspectivesContext): string {
     `Mandatperiod: ${p.term} (${ctx.termRunning ? 'pågår' : 'är slut'})`,
     `Bedömning (visas redan på sajten, upprepa den inte): ${VERDICT_SV[p.verdict.value] ?? p.verdict.value}`,
     p.verdict.reasoning ? `Motivering till bedömningen: ${p.verdict.reasoning}` : '',
+    ctx.opposition
+      ? ctx.opposition.acts.length > 0
+        ? `Partiet är i opposition. Partiets egna steg i dokumenten: ${ctx.opposition.acts.join('; ')}. Skriv "Om genomförandet" bara om dem.`
+        : 'Partiet är i opposition och har inte agerat självt i dokumenten. Lämna paret "Om genomförandet" helt tomt.'
+      : '',
     '',
     'Underlag:',
   ];
@@ -302,6 +359,8 @@ const words = (alternatives: readonly string[], flags = 'iu') =>
 
 const TIME_CRITICISM = words([
   String.raw`ännu|fortfarande|hittills inget|dröj\p{L}*|långsam\p{L}*|för sent|hunnit|hinner|hinna|tidsplan\p{L}*|återstår`,
+  // Start dates: "börjar gälla den 1 februari, inte vid årsskiftet", "träder i kraft först 2028".
+  String.raw`börjar gälla|träder i kraft|trätt i kraft|ikraftträd\p{L}*|årsskiftet|inte förrän|först (?:den|från|i|år|om|efter|\d)\p{L}*`,
   String.raw`(?:bara|endast|enbart|än så länge) (?:ett|en) (?:förslag|utredning|direktiv|uppdrag)`,
   String.raw`(?:är|var) (?:ett|en) (?:förslag|utredning|direktiv|uppdrag),? (?:och )?inte`,
 ]);
@@ -381,6 +440,17 @@ export function perspectiveProblems(raw: RawPerspectives, ctx: PerspectivesConte
       }
     }
   }
+  if (!executionAllowed(ctx)) {
+    for (const side of ['execution_positive', 'execution_negative'] as const) {
+      if (raw[side].text.trim() !== '') {
+        problems.push({
+          side,
+          problem:
+            'the party is in opposition and has not acted itself: leave the "execution" pair empty',
+        });
+      }
+    }
+  }
   for (const pair of ['promise', 'execution'] as const) {
     const pos = raw[`${pair}_positive`];
     const neg = raw[`${pair}_negative`];
@@ -404,6 +474,18 @@ export function perspectiveProblems(raw: RawPerspectives, ctx: PerspectivesConte
 /** The model found nothing honest to write on any side: a valid answer, but nothing to store. */
 export function isEmptyAnswer(raw: RawPerspectives): boolean {
   return SIDE_KEYS.every((k) => raw[k].text.trim() === '');
+}
+
+/**
+ * Whether an answer leaves anything to store: a promise pair with both sides, or (when allowed) an
+ * execution pair with at least one side. Mirrors what `toPerspectives` keeps.
+ */
+export function hasStorablePair(raw: RawPerspectives, execution = true): boolean {
+  const has = (k: SideKey) => raw[k].text.trim() !== '';
+  return (
+    (has('promise_positive') && has('promise_negative')) ||
+    (execution && (has('execution_positive') || has('execution_negative')))
+  );
 }
 
 /** Unquoted "something is missing" sentences in the "Om löftet" pair, for the run report. They are
@@ -433,7 +515,7 @@ function toSide(s: RawSide): PerspectiveSide | undefined {
 export function toPerspectives(
   raw: RawPerspectives,
   promise: PromiseRecord,
-  meta: { model: string; date: string },
+  meta: { model: string; date: string; execution?: boolean },
 ): Perspectives {
   const pair = (k: 'promise' | 'execution') => {
     const positive = toSide(raw[`${k}_positive`]);
@@ -444,7 +526,7 @@ export function toPerspectives(
   // A lone side about the promise itself is one side's pitch, not a pair of readings: leave it out.
   const both = pair('promise');
   const promisePair = both?.positive && both.negative ? both : undefined;
-  const executionPair = pair('execution');
+  const executionPair = meta.execution === false ? undefined : pair('execution');
   return perspectivesSchema.parse({
     basis: perspectivesBasis(promise),
     date: meta.date,

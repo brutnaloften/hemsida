@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   absenceWarnings,
+  executionAllowed,
   flatten,
+  hasStorablePair,
   isEmptyAnswer,
+  isOppositionOnly,
+  ownActs,
   perspectiveProblems,
   perspectivesJudge,
   PERSPECTIVES_INSTRUCTIONS,
@@ -165,6 +169,39 @@ describe('perspectiveProblems', () => {
     expect(perspectiveProblems(r, ctx(false))).toEqual([]);
   });
 
+  it('rejects a negative that faults the start date during a running term', () => {
+    for (const extra of [
+      'Sänkningen börjar gälla den 1 februari 2027, inte vid årsskiftet.',
+      'Lagen träder i kraft först 2028.',
+      'Reglerna gäller inte förrän i juli.',
+    ]) {
+      const r = raw({ execution_negative: side({ text: `${TEXT} ${extra}` }) });
+      const problems = perspectiveProblems(r, ctx());
+      expect(
+        problems.some((p) => p.side === 'execution_negative' && /faults time/.test(p.problem)),
+      ).toBe(true);
+      expect(perspectiveProblems(r, ctx(false)).some((p) => /faults time/.test(p.problem))).toBe(
+        false,
+      );
+    }
+    // A positive may say when a measure starts.
+    const pos = raw({
+      execution_positive: side({ text: `${TEXT} Sänkningen börjar gälla den 1 februari 2027.` }),
+    });
+    expect(perspectiveProblems(pos, ctx())).toEqual([]);
+  });
+
+  it('rejects an execution pair for an opposition party that has not acted itself', () => {
+    const opp = { ...ctx(), opposition: { acts: [] } };
+    expect(executionAllowed(opp)).toBe(false);
+    expect(perspectiveProblems(raw(), opp).map((p) => p.side)).toEqual(['execution_positive']);
+    const acted = { ...ctx(), opposition: { acts: ['Reservation (C) i Bet. 2026/27:NU3'] } };
+    expect(executionAllowed(acted)).toBe(true);
+    expect(perspectiveProblems(raw(), acted)).toEqual([]);
+    expect(renderPerspectivesPrompt(opp)).toContain('Lämna paret "Om genomförandet" helt tomt');
+    expect(renderPerspectivesPrompt(acted)).toContain('Reservation (C) i Bet. 2026/27:NU3');
+  });
+
   it('rejects calling a measure "an inquiry, not a law" during a running term', () => {
     const r = raw({
       execution_negative: side({ text: `${TEXT} Det är en utredning, inte en straffskärpning.` }),
@@ -234,6 +271,46 @@ describe('perspectiveProblems', () => {
   });
 });
 
+describe('opposition acts', () => {
+  const opposition = { ...promise, roles: { C: 'opposition' as const } };
+  const doc = (kind: string, paragraphs: Paragraph[], relevance = 'partial') => ({
+    kind,
+    designation: 'Bet. 2026/27:NU3',
+    relevance,
+    paragraphs,
+  });
+  const reservation = (parties: string[], text: string) =>
+    para(0, text, {
+      speaker: { kind: 'reservation', parties, label: `Reservation (${parties.join(', ')})` },
+    });
+
+  it('tells opposition-only promises apart', () => {
+    expect(isOppositionOnly(promise)).toBe(false);
+    expect(isOppositionOnly(opposition)).toBe(true);
+  });
+
+  it("finds the party's own reservation on the promise, a linked motion, and nothing else", () => {
+    expect(
+      ownActs(opposition, [doc('bet', [reservation(['C'], 'Elskatten bör sänkas mer.')])]),
+    ).toEqual(['Reservation (C) i Bet. 2026/27:NU3']);
+    expect(
+      ownActs(opposition, [doc('bet', [reservation(['V'], 'Elskatten bör sänkas mer.')])]),
+    ).toEqual([]);
+    expect(ownActs(opposition, [doc('bet', [reservation(['C'], 'Om något helt annat.')])])).toEqual(
+      [],
+    );
+    expect(ownActs(opposition, [doc('bet', [para(0, 'Regeringen sänker elskatten.')])])).toEqual(
+      [],
+    );
+    const statement = para(0, 'Elskatten bör sänkas mer.', {
+      speaker: { kind: 'special_statement', parties: ['C'], label: 'Särskilt yttrande (C)' },
+    });
+    expect(ownActs(opposition, [doc('bet', [statement])])).toEqual([]);
+    expect(ownActs(opposition, [doc('mot', [])])).toEqual(['motion Bet. 2026/27:NU3']);
+    expect(ownActs(opposition, [doc('mot', [], 'contradicts')])).toEqual([]);
+  });
+});
+
 describe('absenceWarnings', () => {
   it('flags an unquoted claim that something is missing in the promise pair', () => {
     const r = raw({
@@ -257,6 +334,19 @@ describe('toPerspectives', () => {
     });
     expect(rec.promise).toBeUndefined();
     expect(rec.execution?.positive?.text).toBe(TEXT);
+  });
+
+  it('drops the execution pair when it is not allowed, and says when nothing is left', () => {
+    const rec = toPerspectives(raw(), promise, {
+      model: 'm',
+      date: '2026-12-26',
+      execution: false,
+    });
+    expect(rec.execution).toBeUndefined();
+    expect(rec.promise).toBeDefined();
+    const onlyExecution = raw({ promise_negative: none });
+    expect(hasStorablePair(onlyExecution)).toBe(true);
+    expect(hasStorablePair(onlyExecution, false)).toBe(false);
   });
 
   it('carries a verified quote with its attribution', () => {

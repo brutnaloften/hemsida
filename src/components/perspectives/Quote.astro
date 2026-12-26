@@ -1,0 +1,37 @@
+---
+/** A perspective's verbatim quote with who says it and a link to the document. */
+import type { SideView } from '@/lib/perspectives-view';
+
+interface Props {
+  quote: NonNullable<SideView['quote']>;
+  class?: string;
+  /** Larger serif quote, for the quote-led variant. */
+  large?: boolean;
+}
+const { quote, class: className = '', large = false } = Astro.props;
+---
+
+<figure class={className}>
+  <blockquote
+    class:list={[
+      'font-serif italic [overflow-wrap:anywhere]',
+      large ? 'text-lg leading-snug' : 'border-l-2 border-foreground/60 pl-3 text-sm',
+    ]}
+  >
+    ”{quote.text}”
+  </blockquote>
+  <figcaption
+    class:list={['mt-1 text-xs text-muted-foreground [overflow-wrap:anywhere]', !large && 'pl-3']}
+  >
+    {quote.by} ·{' '}
+    {
+      quote.href ? (
+        <a href={quote.href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">
+          {quote.label}
+        </a>
+      ) : (
+        quote.label
+      )
+    }
+  </figcaption>
+</figure>

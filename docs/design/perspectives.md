@@ -14,8 +14,14 @@ cost. It is a prototype on a draft PR, shown to the owner before anything is mer
   its verdict and reasoning, its agreement entries and its Riksdag evidence documents. No extra
   Riksdag search and no news.
 - No evidence, no perspectives.
-- During a running term no text faults time or calls something "only a proposal". A negative may
-  still say what a measure does less of than the promise, if the document shows it.
+- During a running term no text faults time or calls something "only a proposal", and no negative
+  faults when a measure starts or enters into force ("from 1 February, not at New Year"). A
+  negative may still say what a measure does less of than the promise, if the document shows it.
+- **Opposition promises** (every party in opposition) get an "Om genomförandet" pair only when the
+  party has acted itself: a linked motion, or a reservation or motion paragraph signed by the party
+  that touches the promise (`ownActs` in `tools/lib/perspectives.ts`; a special statement proposes
+  nothing and does not count). The pair then measures only the party's own steps, never what the
+  government did. Without such an act the tool drops the pair.
 - Quotes on both sides of a pair or on neither. A quote is verbatim from a linked document.
 - Leave a side out rather than stretch it. Perspectives never change the verdict.
 
@@ -34,25 +40,28 @@ Two rules added while building the prototype, both for the owner to confirm:
 
 ## Placement and interaction
 
-The block sits right below the verdict box ("Vår bedömning") and above the timeline ("Vad har
-hänt?"). It is a native `<details>` element, closed by default, so it needs no JavaScript and
-works with a keyboard and a screen reader.
+The owner rejected the first prototype (one closed dashed box with an AI explanation, a "Visa"
+link that looked like the AI info button, and more AI helper text inside). The block is now an
+ordinary open section between the verdict box and the timeline, headed "Positivt och negativt
+perspektiv" at the same size as "Vad har hänt?", with the site's normal `AiTag` beside the
+heading and no other text about AI, no intro line and no footer. Sides use neutral colours and
+"+" / "−" marks, never the verdict colours.
 
-- **Closed:** a dashed box (the verdict box is solid and black), the heading "Positivt och negativt
-  perspektiv", an "AI" mark and one line: "Medvetet vinklade texter, skrivna av en AI-modell. De
-  är inte vår bedömning och påverkar den inte." A "Visa"/"Dölj" link on the right.
-- **Open:** a short note on who wrote the texts, what they are based on and that nobody reviewed
-  them. Then each pair as a heading with a one-line question, and two cards. On a phone the cards
-  stack (positive first); from `md` up they sit side by side. A quote is set under the text as a
-  short block quote with who said it and a link to the document (or to the manifesto page).
-- The cards use neutral colours and "+" / "−" marks, never the verdict colours, so they cannot be
-  read as a second verdict.
-- A page whose promise has no current perspectives is unchanged.
+Three variants are on the branch for the owner to choose from (`src/components/perspectives/`,
+switch in `PerspectivesBlock.astro`: `?perspektiv=a|b|c` on the dev server, else
+`PUBLIC_PERSPECTIVES_VARIANT` at build, default A):
 
-Collapsed by default works well on a phone: closed, the block is about 160 px high and keeps the
-timeline near the verdict. Open, a two-pair promise is three to four phone screens long, which is
-fine for something the reader asked for. Screenshots of two pages, closed and open, at phone and
-desktop width are attached to the PR description.
+- **A, open cards:** each pair a small caps label, its two sides as cards (stacked on a phone,
+  side by side from `md`), each showing the first sentence or two; the rest and the quote open
+  per card under "Läs mer".
+- **B, tabs and columns:** a full-width two-way switch "Om löftet" / "Om genomförandet" (radio
+  buttons, no JavaScript), under it both sides in full with their quotes, as columns with a thick
+  top rule.
+- **C, quote-led:** each side opens with its verbatim quote in large serif type and who said it;
+  the written argument opens under "Läs mer". A side without a quote leads with its first
+  sentence.
+
+A missing side of the execution pair shows one muted line ("Inget negativt perspektiv …").
 
 ## Data shape
 
@@ -155,10 +164,8 @@ login, so they count against the login's usage limits rather than being billed.
 
 ## Open points for the owner
 
-- Who argues for an opposition promise: for S, MP and V the "Om löftet" positive often comes from
-  the government's own bill or the party's manifesto, and the execution pair for an opposition
-  party is measured against what the government did (V's budget example). Is that the reading you
-  want for opposition promises?
+- Which variant (A, B or C). The `AiTag` popup still says "Den här bedömningen …"; with the tag
+  reused here it needs a wording that also fits a text, or a second popup.
 - Quotes reveal parties once clicked; the text names parties when the document does.
 - The tool does not yet run in CI; a production version would rerun on the promises each data PR
   touches and add the absence audit (`tools/audit-absence-claims.ts`) for the "Om löftet" pair.

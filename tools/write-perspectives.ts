@@ -24,7 +24,11 @@ import { parseArgs } from 'node:util';
 import { writeJson } from './lib/json.ts';
 import {
   absenceWarnings,
+  executionAllowed,
+  hasStorablePair,
   isEmptyAnswer,
+  isOppositionOnly,
+  ownActs,
   PERSPECTIVES_INSTRUCTIONS,
   perspectiveProblems,
   perspectivesJudge,
@@ -128,10 +132,22 @@ async function buildContext(p: PromiseRecord): Promise<PerspectivesContext> {
   const terms = searchTerms(p);
   const documents: DocumentMaterial[] = [];
   const riksdag = p.evidence.filter(isRiksdagEvidence);
+  const withParas: {
+    kind: string;
+    designation: string;
+    relevance: string;
+    paragraphs: Paragraph[];
+  }[] = [];
   // Fewer documents get more room each; the whole input stays around 40 000 characters.
   const perDoc = Math.max(5000, Math.min(14000, Math.floor(36000 / Math.max(1, riksdag.length))));
   for (const e of riksdag) {
     const paras = await documentParagraphs(e);
+    withParas.push({
+      kind: e.kind,
+      designation: e.designation,
+      relevance: e.relevance,
+      paragraphs: paras,
+    });
     documents.push({
       id: e.dok_id,
       label: e.designation,
@@ -165,6 +181,7 @@ async function buildContext(p: PromiseRecord): Promise<PerspectivesContext> {
       : {}),
     agreementNotes,
     documents,
+    ...(isOppositionOnly(p) ? { opposition: { acts: ownActs(p, withParas) } } : {}),
   };
 }
 
@@ -262,8 +279,21 @@ async function run(id: string): Promise<ItemReport> {
     ...(output ? { notes: output.notes } : {}),
   };
   if (!output || problems.length > 0) return report;
-  if (isEmptyAnswer(output)) return { ...report, status: 'nothing_to_say' };
-  rawJson.perspectives = toPerspectives(output, p, { model: values.model!, date: today });
+  const allowed = executionAllowed(ctx);
+  const nothing = !hasStorablePair(output, allowed);
+  if (nothing) {
+    // A rerun that finds nothing removes texts written earlier, so nothing stale stays in the file.
+    if ('perspectives' in rawJson) {
+      delete rawJson.perspectives;
+      writeFileSync(file, `${JSON.stringify(rawJson, null, 2)}\n`);
+    }
+    return { ...report, status: 'nothing_to_say' };
+  }
+  rawJson.perspectives = toPerspectives(output, p, {
+    model: values.model!,
+    date: today,
+    execution: allowed,
+  });
   promiseSchema.parse(rawJson);
   writeFileSync(file, `${JSON.stringify(rawJson, null, 2)}\n`);
   return { ...report, status: 'written' };
