@@ -21,7 +21,8 @@
  *    date is still in the future counts as fulfilling the promise, with the in-force date in the
  *    reasoning (future tense); the date does not gate the verdict. No law at all: `in_progress`.
  *    Pending work keeps `in_progress` too: another linked proposition (budget excluded) with no dated
- *    law yet, or a linked dir/sou/ds dated after the newest proposition that has a law. With nothing
+ *    law yet, or a linked dir/sou/ds dated after the newest proposition that has a law; once the
+ *    promise's term has ended (`termHasEnded`) nothing is pending any more and neither blocks. With nothing
  *    pending: `fulfilled` only when a law judged `full` at `high` confidence is linked, no linked law
  *    is judged `weaker`, and no judged law is undated (an undated law on the same proposition blocks
  *    `fulfilled`, so the promise gets `partially_fulfilled` instead); `partially_fulfilled` when a
@@ -299,6 +300,17 @@ export function decidedAfterTerm(
   return refs.some((ref) => Number(ref.slice(0, 4)) >= end);
 }
 
+/**
+ * Whether `term` (`2018-2022`) has ended on `today` (hemsida-7lus): from 1 October of its election
+ * year, when the riksmöte the next Riksdag decides in has opened (the same boundary as
+ * `decidedAfterTerm`). On an ended term nothing is pending any more: a later dir/sou/ds or another
+ * proposition with no law no longer holds a law-backed promise at `in_progress`
+ * (docs/data-model.md, "Term-end finalisation").
+ */
+export function termHasEnded(term: PromiseRecord['term'], today: string): boolean {
+  return today >= `${term.split('-')[1]}-10-01`;
+}
+
 /** Inputs for the SFS rules; `judgements` is keyed `<promise_id>::<law key>` (see `sfsJudgements`). */
 export interface SfsInput {
   laws: Readonly<Record<string, SfsLawInfo>>;
@@ -530,6 +542,7 @@ function sfsOutcome(
   sfs: SfsInput,
   rejected: ReadonlySet<string>,
   term: PromiseRecord['term'],
+  ended = false,
 ): SfsOutcome {
   const seen = new Map<string, SfsLinked>();
   const pending: RiksdagEvidence[] = [];
@@ -566,8 +579,10 @@ function sfsOutcome(
   );
   // An inquiry or directive newer than the newest enacted proposition is work still going on.
   const later = newestDecided ? planning.filter((e) => e.date > newestDecided) : [];
+  // Once the term has ended nothing is pending: the laws issued in it decide (hemsida-7lus).
+  const held = !ended && (pending.length > 0 || later.length > 0);
   let value: SfsOutcome['value'] = 'in_progress';
-  if (laws.length > 0 && pending.length === 0 && later.length === 0) {
+  if (laws.length > 0 && !held) {
     const fullHigh = laws.some(
       (l) => l.judgement.label === 'full' && l.judgement.confidence === 'high',
     );
@@ -577,7 +592,10 @@ function sfsOutcome(
     // A full below high confidence alone is unconfirmed: it neither fulfils nor partly fulfils.
     else if (fullHigh || partial) value = 'partially_fulfilled';
   }
-  return { laws, pending, later, undated, value };
+  // On an ended term they are not reported either: they no longer explain an `in_progress`.
+  return ended
+    ? { laws, pending: [], later: [], undated, value }
+    : { laws, pending, later, undated, value };
 }
 
 function sfsEvidence(l: SfsLinked): RiksdagEvidence {
@@ -1013,7 +1031,15 @@ export function applyLinks(
     const planning = riksdag.filter(
       (e) => ['dir', 'sou', 'ds'].includes(e.kind) && isSupporting(e),
     );
-    const o = sfsOutcome(promise.id, props, planning, sfs!, rejected, promise.term);
+    const o = sfsOutcome(
+      promise.id,
+      props,
+      planning,
+      sfs!,
+      rejected,
+      promise.term,
+      termHasEnded(promise.term, today),
+    );
     if (o.laws.length > 0) outcome = o;
   }
   const sfsEntries = outcome ? outcome.laws.map(sfsEvidence) : [];

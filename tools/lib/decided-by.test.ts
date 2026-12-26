@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   addDecisions,
+  hasVilandeDecision,
   isAbandonedUndecidedBet,
   isBetDecided,
   isUndecidedBet,
@@ -150,5 +151,50 @@ describe('shouldRefetchBet', () => {
   it('leaves a decided bet alone', () => {
     const decided = bet('', uppgift('rdbeslut', 'Kammaren biföll utskottets förslag.'));
     expect(shouldRefetchBet(decided, '2026-11-01', now)).toBe(false);
+  });
+});
+
+describe('hasVilandeDecision', () => {
+  const point = (rubrik: string, forslag: string) =>
+    `<utskottsforslag><punkt>1</punkt><rubrik>${rubrik}</rubrik><forslag>${forslag}</forslag></utskottsforslag>`;
+  const withPoints = (points: string, body = '') =>
+    bet('').replace(
+      '</dokumentstatus>',
+      `<dokutskottsforslag>${points}</dokutskottsforslag>${body}</dokumentstatus>`,
+    );
+
+  it('finds a first reading in a committee point, also split by escaped tags', () => {
+    expect(
+      hasVilandeDecision(
+        withPoints(
+          point(
+            'Grundlagsförslaget',
+            'Riksdagen antar som &lt;/span&gt;&lt;span&gt;vilande regeringens förslag till lag om ändring i regeringsformen.',
+          ),
+        ),
+      ),
+    ).toBe(true);
+    expect(
+      hasVilandeDecision(withPoints(point('Vilandeförklaring', 'Riksdagen beslutar ...'))),
+    ).toBe(true);
+  });
+
+  it('ignores a final adoption and a first reading mentioned only in the body text', () => {
+    const final = point(
+      'Regeringens lagförslag',
+      'Riksdagen antar regeringens förslag till lag om ändring i abortlagen.',
+    );
+    expect(
+      hasVilandeDecision(
+        withPoints(
+          final,
+          '<text>föreslog att riksdagen antar som vilande regeringens förslag (bet. 2025/26:KU34)</text>',
+        ),
+      ),
+    ).toBe(false);
+    const vilande = point('Grundlagsförslaget', 'Riksdagen antar som vilande regeringens förslag.');
+    expect(hasVilandeDecision(withPoints(vilande).replace('<doktyp>bet', '<doktyp>prop'))).toBe(
+      false,
+    );
   });
 });
