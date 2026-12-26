@@ -17,12 +17,29 @@
   "committee": "KU",
   "keywords": ["regeringsformen", "domstolarnas oberoende", "grundlag"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen föreslog i april 2025 ändringar i regeringsformen som ska stärka domstolarnas och domarnas oberoende och minska risken för politisk styrning av domstolsadministrationen. Riksdagen antog förslaget som vilande hösten 2025 och fattade efter valet det slutliga beslutet hösten 2026. Ändringen i regeringsformen träder i kraft 1 april 2027.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HC03165",
+      "designation": "Prop. 2024/25:165",
+      "title": "Stärkt skydd för demokratin och domstolarnas oberoende",
+      "date": "2025-04-28",
+      "url": "https://data.riksdagen.se/dokument/HC03165.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "HE01KU4",
@@ -40,6 +57,26 @@
       "promises": ["sr2026-starkt-domstolarnas-oberoende"],
       "outcome": "weakened",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1895",
+      "designation": "SFS 2026:1895",
+      "title": "Lag (2026:1895) om ändring i regeringsformen",
+      "date": "2027-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261895.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1896",
+      "designation": "SFS 2026:1896",
+      "title": "Lag (2026:1896) om ändring i riksdagsordningen",
+      "date": "2027-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261896.html",
+      "relevance": "partial",
+      "note": "Följdändring i riksdagsordningen: hur riksdagen kan skilja en ledamot från uppdraget, till exempel i styrelsen för den myndighet som administrerar domstolarna."
     }
   ]
 }

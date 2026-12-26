@@ -19,8 +19,8 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i september 2026 husrannsakan för att kunna delge förbud och ett bredare straffansvar för att hindra den elektroniska övervakningen av preventiva vistelseförbud. Riksdagen har i november 2026 också slutligt antagit en grundlagsändring som gör det möjligt att i lag begränsa föreningsfriheten för brottsliga sammanslutningar, och sagt ja till nya regler om förverkande av bostadsrätt vid brott. Varje dokument gäller en del av löftet.",
-    "date": "2026-12-14",
+    "reasoning": "Regeringen föreslog i december 2025 en grundlagsändring som gör det möjligt att i lag begränsa föreningsfriheten för sammanslutningar som ägnar sig åt allvarlig brottslighet. Riksdagen fattade det slutliga beslutet i november 2026, och ändringen träder i kraft 1 januari 2027. En statlig utredning föreslog i september 2026 husrannsakan för att kunna delge förbud och ett bredare straffansvar för den som hindrar elektronisk övervakning av preventiva vistelseförbud. Riksdagen har också sagt ja till nya regler om förverkande av bostadsrätt vid brott. Varje dokument gäller en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
@@ -30,6 +30,16 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HD0378",
+      "designation": "Prop. 2025/26:78",
+      "title": "En grundlagsskyddad aborträtt samt utökade möjligheter att begränsa föreningsfriheten och rätten till medborgarskap",
+      "date": "2025-12-05",
+      "url": "https://data.riksdagen.se/dokument/HD0378.html",
+      "relevance": "partial",
+      "note": "Propositionen gör det möjligt att i lag begränsa föreningsfriheten för sammanslutningar som ägnar sig åt allvarlig brottslighet för att uppnå ekonomisk vinning."
+    },
     {
       "kind": "sou",
       "dok_id": "HEB362",
@@ -59,6 +69,16 @@
       "url": "https://data.riksdagen.se/dokument/HE01CU2.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1894",
+      "designation": "SFS 2026:1894",
+      "title": "Lag (2026:1894) om ändring i regeringsformen",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261894.html",
+      "relevance": "partial",
+      "note": "Föreningsfriheten får begränsas för sammanslutningar som ägnar sig åt allvarlig brottslighet för ekonomisk vinning eller annan otillbörlig fördel. Lagen gäller en del av löftet."
     }
   ]
 }

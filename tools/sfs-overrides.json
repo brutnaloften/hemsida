@@ -417,6 +417,55 @@
     "missing_sv": "Följdändring i lagen om kärnteknisk verksamhet.",
     "reason": "Consequential amendment to the removal of the miljöbalken bans; hand-added evidence. (hemsida-461)"
   },
+  "tido-skarpt-hedersforstryck-lagstiftning::sfs-2026-950": {
+    "label": "partial",
+    "missing_sv": "Höjer maximistraffet för äktenskapstvång från fängelse i fyra år till sex år. Övriga delar av löftet finns inte i den här lagen.",
+    "reason": "Read in the law and Prop. 2025/26:213 (hand-linked): 4 kap. 4 c § brottsbalken now gives fängelse i lägst sex månader och högst sex år for äktenskapstvång, one part of the promise. The proposition keeps the hedersförtryck scale ('Straffskalan för hedersförtryck bör inte ändras'). The judge never saw the pair because the proposition was not linked (hemsida-czk)."
+  },
+  "tido-skarpt-hedersforstryck-lagstiftning::sfs-2026-949": {
+    "label": "none",
+    "reason": "Rättegångsbalken amendment of Prop. 2025/26:213: secret coercive measures in investigations of äktenskapstvång and barnäktenskapsbrott; no part of the promise (hemsida-czk)."
+  },
+  "tido-skarpt-hedersforstryck-lagstiftning::sfs-2026-951": {
+    "label": "none",
+    "reason": "Äktenskapsbalken amendment of Prop. 2025/26:213 on recognising foreign marriages; no part of the promise (hemsida-czk)."
+  },
+  "tido-ny-socialtjanstlag-brottsforebyggande::sfs-2023-196": {
+    "label": "partial",
+    "missing_sv": "Lagen reglerar kommunernas brottsförebyggande arbete med lägesbild, åtgärdsplan och samordning. Socialtjänstlagen ändras inte i den.",
+    "reason": "Read in the law: kommuner must produce a lägesbild, an åtgärdsplan and a samordningsfunktion for crime prevention, which is the agreement's own sentence 'Kommunernas brottsförebyggande arbete ska regleras i lag'. Prop. 2022/23:43 was hand-linked; the socialtjänstlag part is SFS 2025:400 (hemsida-czk)."
+  },
+  "val2026-m-andra-regeringsformen-mot-politisk-styrning-av-domstolarna::sfs-2026-1895": {
+    "label": "full",
+    "reason": "Read in the print (footnote: Prop. 2024/25:165, bet. 2025/26:KU2, rskr. 2025/26:3, bet. 2026/27:KU4, rskr. 2026/27:8; utfärdad 2026-11-19, in force 2027-04-01): 1 kap. 8 § (oberoende domstolar) and 11 kap. (justitieråd numbers, retirement age, a domstolsadministration led by a board with a judge majority). The promise paraphrases the proposition's own aim. The final decision falls in the 2026-2030 term (docs/data-model.md, 'Laws decided after the term'). Added by hand; no 2026-2030 SFS store yet (hemsida-7icb)."
+  },
+  "val2026-m-andra-regeringsformen-mot-politisk-styrning-av-domstolarna::sfs-2026-1896": {
+    "label": "partial",
+    "missing_sv": "Följdändring i riksdagsordningen: hur riksdagen kan skilja en ledamot från uppdraget, till exempel i styrelsen för den myndighet som administrerar domstolarna.",
+    "reason": "Riksdagsordningen amendment of the same bill (new 13 kap. 25 § on removing board members under 11 kap. 16 § RF); consequential (hemsida-7icb)."
+  },
+  "val2026-m-gora-det-svarare-att-andra-grundlag::sfs-2026-1895": {
+    "label": "full",
+    "reason": "Read in the print: 8 kap. 14 § RF now requires more than half of the members for the vilande decision and two thirds of the members for the second decision, plus time limits before the election. That is the promise. Final decision in the 2026-2030 term; added by hand (hemsida-7icb)."
+  },
+  "val2026-m-gora-det-svarare-att-andra-grundlag::sfs-2026-1896": {
+    "label": "none",
+    "reason": "Riksdagsordningen amendment of Prop. 2024/25:165 on reporting vilande decisions and removing board members; it does not change how hard a grundlag is to amend (hemsida-7icb)."
+  },
+  "val2026-s-utvidga-mojligheterna-till-begransningsatgarder-mot-gangkrim::sfs-2026-1894": {
+    "label": "partial",
+    "missing_sv": "Föreningsfriheten får begränsas för sammanslutningar som ägnar sig åt allvarlig brottslighet för ekonomisk vinning eller annan otillbörlig fördel. Lagen gäller en del av löftet.",
+    "reason": "Read in the print (Prop. 2025/26:78, bet. 2025/26:KU34, rskr. 2025/26:266, bet. 2026/27:KU9, rskr. 2026/27:14; in force 2027-01-01): new 2 kap. 24 § ground for restricting föreningsfrihet. One kind of restriction measure; the verdict stays in_progress because SOU 2026:62 is newer than the proposition (hemsida-7icb)."
+  },
+  "val2022-m-ta-bort-tak-tio-reaktorer::sfs-2023-866": {
+    "label": "full",
+    "reason": "Repeals 17 kap. 6 a § miljöbalken, which capped reactors in simultaneous operation at ten (Prop. 2023/24:19, Bet. 2023/24:NU5); that cap is the whole promise. Committed evidence had no judge-sfs result or override, so an apply-links rerun would have dropped it and lowered the verdict to in_progress (hemsida-c8u8)."
+  },
+  "val2022-m-ta-bort-tak-tio-reaktorer::sfs-2023-867": {
+    "label": "partial",
+    "missing_sv": "Följdändring i lagen om kärnteknisk verksamhet.",
+    "reason": "Consequential amendment to the repeal of the miljöbalken cap; committed evidence kept on rerun (hemsida-c8u8)."
+  },
   "tido-skarpta-straff-gangrelaterad-brottslighet::sfs-2023-872": {
     "label": "partial",
     "missing_sv": "Skärper straffskalorna för vapenbrott.",
