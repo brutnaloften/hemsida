@@ -33,5 +33,55 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "17b8daa7c77534d8",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet är ett mål för vården: sjukvården ska vara tillgänglig och människor ska inte behöva vänta länge. Vänsterpartiet nämner det i valplattformen som en del av en stark välfärd i hela landet. I riksdagens budgetarbete för 2027 föreslår partiet 5 miljarder kronor mer till sektorsbidraget för hälso- och sjukvården. Partiet avvisar de prestationsbundna statsbidragen för kortare vårdköer.",
+      "affected": [
+        {
+          "group": "Regionerna",
+          "text": "Regionerna får i regeringens förslag prestationsbundna statsbidrag för att korta köer och väntetider, medan Vänsterpartiet vill ge dem ett större generellt sektorsbidrag.",
+          "cites": ["HE01SoU1"]
+        },
+        {
+          "group": "Hälso- och sjukvårdens medarbetare",
+          "text": "Bidraget till folkhälsa och sjukvård får användas för att förbättra förutsättningarna för ökad bemanning inom vården.",
+          "cites": ["HE01SoU1"]
+        }
+      ],
+      "cites": ["valmanifest-2026-v", "HE01SoU1"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Vänsterpartiet har efter att löftet gavs lagt en budgetmotion för 2027 inom utgiftsområde 9. Partiet föreslår där 5 miljarder kronor mer till anslaget 1:6 för att stärka sjukvården, med motiveringen att vården behöver tillskott.",
+          "quote": {
+            "text": "Anslaget 1:6 ökas med 5 000 000 000 kronor för att förstärka sektorsbidraget till hälso- och sjukvården.",
+            "source": "HE01SoU1",
+            "by": "Motion (V) i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Vänsterpartiet avvisar i motionen hela anslaget 1:11, som regeringen vill använda för att korta köer och väntetider. Pengarna går i stället till ett generellt sektorsbidrag, så motionen riktar inga medel specifikt mot väntetiderna.",
+          "quote": {
+            "text": "Samtidigt avvisar vi hela regeringens förslag till prestationsbundna insatser för att korta vårdköer (anslaget 1:11). Riktade, prestationsbundna statsbidrag ger osäkra planeringsförutsättningar och riskerar att öka ojämlikheten i vården mellan regionerna.",
+            "source": "HE01SoU1",
+            "by": "Särskilt yttrande (V) i betänkandet"
+          }
+        }
+      }
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att patienter snabbt kommer till vård och att individen inte ska fastna i köer. Samtidigt kan den ifrågasätta om ett större generellt bidrag ger tillräckliga incitament att korta väntetider.",
+      "conservatism": "Den som utgår från konservatism kan värdera en sjukvård som fungerar och bär upp förtroendet för gemensamma institutioner. Samtidigt kan hen vara försiktig med större statliga tillskott och fråga om det är regionernas eget ansvar att prioritera.",
+      "socialism": "En socialistisk läsning lägger vikt vid att vård fördelas efter behov och inte efter plånbok eller bostadsort, vilket stämmer med tanken på ett generellt bidrag. Spänningen kan ligga i hur stora resurser som krävs och hur de ska finansieras.",
+      "ecologism": "Den som utgår från ekologism kan värdera en tillgänglig vård som en grund för människors hälsa och ett långsiktigt hållbart samhälle. Samtidigt kan hen fråga hur ökade resurser till vården förhåller sig till andra investeringar, till exempel i klimatomställningen."
+    }
+  }
 }

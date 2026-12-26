@@ -33,5 +33,34 @@
       "relevance": "contradicts",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "806fa6a839f7030c",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller högkostnadsskyddet för läkemedel, alltså taket för hur mycket en person själv betalar för sina mediciner. Egenavgiften i skyddet höjdes den 1 juli 2025. I budgetmotionen för 2027 föreslår Miljöpartiet 3 miljarder kronor extra till läkemedelsförmånerna för att återställa reglerna till hur de såg ut före den dagen.",
+      "affected": [
+        {
+          "group": "Personer som behöver läkemedel",
+          "text": "Löftet syftar till att människor ska ha råd med sina mediciner, och egenavgiften i högkostnadsskyddet är det som de själva betalar.",
+          "cites": ["valmanifest-2026-mp", "HE01SoU1"]
+        },
+        {
+          "group": "Regionerna",
+          "text": "Miljöpartiets motion lägger pengarna på anslaget för att ersätta regionerna för de lägre egenavgifterna.",
+          "cites": ["HE01SoU1"]
+        }
+      ],
+      "cites": ["valmanifest-2026-mp", "HE01SoU1"]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att människor ska kunna hämta ut nödvändig medicin utan att kostnaden stoppar dem, och ser värde i en lägre egenavgift. Samtidigt kan den fråga hur stora statliga utgifter för läkemedelsförmånerna bör vara.",
+      "conservatism": "Den som utgår från konservatism kan värdera att samhället ger trygghet åt sjuka och att vardagen blir förutsägbar för hushållen. Samtidigt kan hen peka på försiktighet med statens utgifter och fråga om en så stor satsning går att bära över tid.",
+      "socialism": "En socialistisk läsning lägger vikt vid att tillgången till mediciner inte ska bero på hur mycket pengar någon har, och att gemensamma resurser jämnar ut skillnader. Samtidigt kan den fråga om en lägre egenavgift når dem som har det svårast.",
+      "ecologism": "Den som utgår från ekologism kan värdera en välfärd där människors hälsa och grundläggande behov tryggas som del av ett hållbart samhälle. Samtidigt kan hen fråga hur ökade utgifter vägs mot andra gemensamma mål, till exempel klimatomställningen."
+    }
+  }
 }
