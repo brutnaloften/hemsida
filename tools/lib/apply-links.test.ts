@@ -3413,3 +3413,74 @@ describe('tools/sfs-prop-caps.json', () => {
     }
   });
 });
+
+describe('a no_evidence verdict (hemsida-z90k)', () => {
+  const kept = (evidenceIds: string[]) =>
+    promiseSchema.parse({
+      ...base,
+      keywords: ['elskatt'],
+      verdict: {
+        value: 'no_evidence',
+        assessedBy: 'ai',
+        reasoning: 'Förslaget ändrar inte nivån. Sökning på elskatt, 2026-12-26.',
+        date: '2026-12-26',
+        history: [],
+      },
+      evidence: evidenceIds.map((id) => evidenceFor(pair(id, { label: 'partial' }), docs.get(id)!)),
+    });
+
+  it('is not turned back into in_progress by the documents it already has', () => {
+    const promise = kept(['P1']);
+    expect(applyLinks(promise, [pair('P1', { label: 'partial' })], docs, '2027-01-10')).toBeNull();
+    expect(applyLinksIncremental(promise, [], docs, '2027-01-10')).toBeNull();
+  });
+
+  it('does not fall back to unassessed when nothing is judged', () => {
+    expect(applyLinks(kept([]), [], docs, '2027-01-10')).toBeNull();
+  });
+
+  it('keeps the verdict while merging a deciding betänkande', () => {
+    const r = applyLinks(
+      kept(['P1']),
+      [pair('P1', { label: 'partial' })],
+      docs,
+      '2027-02-10',
+      new Map([['P1', ['B1']]]),
+    )!;
+    expect(r.verdict.value).toBe('no_evidence');
+    expect(r.evidence.map((e) => (e as { dok_id: string }).dok_id).sort()).toEqual(['B1', 'P1']);
+  });
+
+  it('is recomputed once a new supporting planning document arrives', () => {
+    const r = applyLinks(
+      kept(['P1']),
+      [pair('P1', { label: 'partial' }), pair('S2')],
+      docs,
+      '2027-01-10',
+    )!;
+    expect(r.verdict.value).toBe('in_progress');
+    expect(r.verdict.history.at(-1)?.value).toBe('no_evidence');
+  });
+
+  it('is recomputed once a law of a linked proposition is judged to deliver something', () => {
+    const sfs: SfsInput = {
+      laws: {
+        'sfs-2026-100': { sfs: '2026:100', title: 'Lag (2026:100) om X', ikraft: '2026-07-01' },
+      },
+      byProp: { P1: ['sfs-2026-100'] },
+      judgements: sfsJudgements([
+        { id: 'tido-x::sfs-2026-100', label: 'partial', confidence: 'high', missing_sv: 'Del.' },
+      ]),
+    };
+    const r = applyLinks(
+      kept(['P1']),
+      [pair('P1', { label: 'partial' })],
+      docs,
+      '2027-01-10',
+      new Map(),
+      sfs,
+    )!;
+    expect(r.verdict.value).toBe('partially_fulfilled');
+    expect(r.verdict.history.at(-1)?.value).toBe('no_evidence');
+  });
+});

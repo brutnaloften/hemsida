@@ -13,6 +13,8 @@
  *    from Riksdag documents at all (a measured result decides it, see docs/data-model.md);
  *  - never `no_evidence` (the search must be exhaustive first) and never `broken` (a `contradicts`
  *    label is written as `contradicts` evidence, "Motverkar", but never counts toward a verdict);
+ *    an existing `no_evidence` verdict is kept until a new supporting planning document or a
+ *    delivering law arrives (see the guard in `applyLinks`);
  *  - SFS (only when `sfs` is passed, and only for `legislative` promises): the laws reached through the
  *    propositions in the evidence (`sfs.byProp`) become `sfs` evidence when the judge (or an override)
  *    gave them coverage full, partial or weaker (relevance `full` for full, otherwise `partial`, with
@@ -1043,6 +1045,22 @@ export function applyLinks(
   const sameEvidence =
     JSON.stringify(riksdag.map((e) => [e.dok_id, e.relevance])) ===
     JSON.stringify(existingRiksdag.map((e) => [e.dok_id, e.relevance]));
+
+  // `no_evidence` is never set by this tool: it is an individual finding that the documents already
+  // attached do not deliver the promise (docs/data-model.md), e.g. a proposal that only restores the
+  // level in force when the promise was made (hemsida-z90k). A rerun must not turn the same documents
+  // back into `in_progress`, nor fall back to `unassessed`: the verdict is kept, and only evidence
+  // that changes nothing about it (a deciding betänkande, a new note) is merged. It is recomputed as
+  // usual once a supporting dir/sou/ds/prop that is not in its evidence yet arrives, or a law of a
+  // linked proposition is judged to deliver something.
+  if (
+    promise.verdict.value === 'no_evidence' &&
+    !actionPlanning.some(
+      (e) => !existingRiksdag.some((x) => x.dok_id === e.doc.dok_id) || deliversLaw(e.doc.dok_id),
+    )
+  ) {
+    return sameEvidence ? null : { evidence, verdict: promise.verdict };
+  }
 
   if (!hasPlanning) {
     // Nothing that shows action. An AI verdict falls back to unassessed (and keeps its old text in

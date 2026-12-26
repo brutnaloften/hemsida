@@ -158,6 +158,39 @@ describe('selectPassages', () => {
     expect(both).toHaveLength(2);
     expect(both[0]).toMatch(/^\[Regeringen\] Elskatten/);
   });
+
+  it("keeps every proposal of a long document's summary (hemsida-e5jq)", () => {
+    const filler = 'Åldersgränsen för sociala medier skyddar barn enligt utredningen. '.repeat(20);
+    const paras = [
+      para(0, 'Utredningen föreslår en åldersgräns på 15 år för sociala medier.', {
+        section: 'Sammanfattning',
+      }),
+      para(1, `Vårdnadshavare föreslås inte kunna samtycka till barnets tillgång. ${filler}`, {
+        section: 'Sammanfattning',
+      }),
+      ...Array.from({ length: 10 }, (_, i) =>
+        para(2 + i, `Åldersgränsen och sociala medier och barn. ${filler}`, {
+          section: '12 Överväganden',
+        }),
+      ),
+    ];
+    const out = selectPassages(paras, ['åldersg', 'sociala', 'barn'], 4000);
+    expect(out).toContain('Vårdnadshavare föreslås inte kunna samtycka');
+    expect(out).toContain('Utredningen föreslår en åldersgräns');
+    expect(out.length).toBeLessThan(4600);
+  });
+
+  it('spreads the ranked paragraphs over sections', () => {
+    const filler = 'Elskatten diskuteras här på ett allmänt sätt i texten. '.repeat(12);
+    const paras = [
+      ...Array.from({ length: 6 }, (_, i) =>
+        para(i, `Elskatten och elskatten. ${filler}`, { section: '3 Inledning' }),
+      ),
+      para(6, `Elskatten. ${filler}`, { section: '5 Förslag' }),
+    ];
+    const out = selectPassages(paras, ['elskatt'], 2200);
+    expect(out).toContain('5 Förslag');
+  });
 });
 
 describe('renderPerspectivesPrompt', () => {
@@ -419,7 +452,7 @@ describe('the new side rules', () => {
       perspectiveProblems(cut, { ...ctx(), netChange: 'none' })
         .map((p) => p.problem)
         .join(' '),
-    ).toMatch(/compared with what/);
+    ).toMatch(/compared with what|same as when the promise was made/);
     expect(perspectiveProblems({ ...cut, net_change: 'none' }, ctx()).length).toBeGreaterThan(0);
   });
 });

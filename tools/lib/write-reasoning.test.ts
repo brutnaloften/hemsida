@@ -387,7 +387,7 @@ describe('write-reasoning', () => {
       );
       // Golden hash: a deliberate prompt change updates it (and REASONING_TEMPLATE_VERSION).
       expect(createHash('sha256').update(JSON.stringify(outputs)).digest('hex')).toBe(
-        '21f50d09e558b5565cc013354e9902d30c28561e2a22a5909342c362990cdc6d',
+        'd5f6aad4383e4eeb64ca9bd1ac54cd1cfc480e92a22a939af44881928ede04fe',
       );
       expect(reasoningInstructions([item])).not.toContain(UNTRUSTED_DATA_RULE);
       expect(reasoningInstructions([item])).not.toContain(NO_CREDENTIALS_RULE);
@@ -1057,7 +1057,7 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
     // old one for `claude`, whichever template version they resolve to.
     const real = reasoningInstructions([item]);
     const expectedReal = createHash('sha256')
-      .update(JSON.stringify([model, 'v10', real, prompt]))
+      .update(JSON.stringify([model, 'v12', real, prompt]))
       .digest('hex');
     expect(reasoningKey('claude', model, prompt, real)).toBe(expectedReal);
   });
@@ -1584,10 +1584,14 @@ describe('zero net change since the promise (hemsida-k75u)', () => {
     ).toMatch(/^Löfte: T\nD\nLöftet gavs: 2026-07-03\n\nDokument:/);
   });
 
-  it('asks the text to open with the no-net-change fact', () => {
+  it('asks the text to open with what was proposed, then the no-net-change fact', () => {
     expect(LEVEL_CHANGE_RULE).toContain('densamma som den som gällde när löftet gavs');
-    expect(LEVEL_CHANGE_RULE).toContain('börja då texten med en mening som säger just det');
-    expect(REASONING_TEMPLATE_VERSION).toBe('v9');
+    expect(LEVEL_CHANGE_RULE).toContain(
+      'Börja då texten med vad dokumentet föreslår eller beslutar och vilken nivå det ändrar till',
+    );
+    expect(LEVEL_CHANGE_RULE).toContain('Börja aldrig texten med vad dokumentet inte ändrar.');
+    expect(LEVEL_CHANGE_RULE).not.toContain('ändrar inte elskatten');
+    expect(REASONING_TEMPLATE_VERSION).toBe('v11');
   });
 
   it('excepts promises to stop a change or restore a level', () => {
@@ -1595,6 +1599,6 @@ describe('zero net change since the promise (hemsida-k75u)', () => {
       'ett löfte om att stoppa, slopa eller inte genomföra en höjning eller sänkning',
     );
     expect(LEVEL_CHANGE_RULE).toContain('ett löfte om att återställa en tidigare nivå');
-    expect(LEVEL_CHANGE_RULE).toContain('så börja inte texten så');
+    expect(LEVEL_CHANGE_RULE).toContain('så skriv inte att förslaget inte räknas');
   });
 });
