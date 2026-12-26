@@ -6,14 +6,17 @@
  * `verdict.history`. Promises with no history, or whose latest history entry has the same value
  * (a re-written reasoning, not a new verdict), are not changes.
  */
-import type { VERDICTS } from '@/schema/promise';
+import type { ROLES, VERDICTS } from '@/schema/promise';
 
 type VerdictValue = (typeof VERDICTS)[number];
+type Role = (typeof ROLES)[number];
 
 export interface RecentChange {
   id: string;
   title: string;
   parties: string[];
+  /** The promise's own party roles; a party is missing while its role is pending. */
+  roles: Partial<Record<string, Role>>;
   from: VerdictValue;
   to: VerdictValue;
   /** ISO date of the current verdict. */
@@ -24,6 +27,7 @@ interface PromiseLike {
   id: string;
   title: string;
   parties: readonly string[];
+  roles: Readonly<Partial<Record<string, Role>>>;
   verdict: {
     value: VerdictValue;
     date: string;
@@ -41,6 +45,7 @@ export function buildRecentChanges(promises: readonly PromiseLike[]): RecentChan
       id: p.id,
       title: p.title,
       parties: [...p.parties],
+      roles: { ...p.roles },
       from: previous.value,
       to: p.verdict.value,
       date: p.verdict.date,

@@ -6,6 +6,7 @@ const change = (id: string, date: string, title = id): RecentChange => ({
   id,
   title,
   parties: ['S'],
+  roles: {},
   from: 'unassessed',
   to: 'in_progress',
   date,
