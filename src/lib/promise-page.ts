@@ -291,16 +291,21 @@ export function whyFulfilled(
   const docs = promise.evidence
     .filter(isRiksdagEvidence)
     .filter((e) => e.relevance !== 'contradicts');
-  if (promise.type === 'inquiry')
-    return docs.some((e) => e.kind === 'dir')
-      ? 'Löftet gäller en utredning, och det räcker att den har tillsatts genom ett direktiv.'
+  const opposition = promise.parties.every((p) => promise.roles[p] === 'opposition');
+  if (promise.type === 'inquiry') {
+    if (docs.some((e) => e.kind === 'dir'))
+      return 'Löftet gäller en utredning, och det räcker att den har tillsatts genom ett direktiv.';
+    // An opposition party cannot appoint an inquiry; its own motion asking for it is its act
+    // (hemsida-89cr, `checkVerdictEvidence`).
+    return opposition && docs.some((e) => e.kind === 'mot' && e.relevance === 'full')
+      ? 'Partiet var i opposition och kunde inte själv tillsätta en utredning. Det föreslog utredningen i en motion. Det betyder inte att riksdagen beslutade om det.'
       : undefined;
+  }
   if (promise.type === 'outcome')
     return 'Löftet gäller ett resultat. Statistiken visar att målet har nåtts, och det finns också dokument om åtgärder.';
   if (docs.some((e) => e.kind === 'sfs'))
     return 'Lagen är utfärdad. Det räcker även om den träder i kraft senare.';
   if (promise.type === 'budget') {
-    const opposition = promise.parties.every((p) => promise.roles[p] === 'opposition');
     if (opposition)
       return docs.some((e) => e.kind === 'mot' && e.relevance === 'full')
         ? 'Partiet var i opposition och föreslog själv det utlovade i sin budgetmotion. Det betyder inte att riksdagen beslutade om det.'

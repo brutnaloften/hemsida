@@ -17,18 +17,35 @@
   "committee": "NU",
   "keywords": ["elprisområden", "elområden", "elpriser", "översyn"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Löftet är Socialdemokraternas och gäller en översyn av indelningen av elprisområden. En sådan översyn tillsätts genom kommittédirektiv eller uppdrag till en myndighet. Kommittédirektiven under mandatperioden gäller andra ämnen. Uppdrag till myndigheter ges i regeringsbeslut.",
-    "date": "2026-11-25",
+    "reasoning": "Socialdemokraterna var i opposition under mandatperioden. I en motion i november 2022 föreslog partiet att riksdagen skulle ställa sig bakom en översyn av Sveriges elprisområden. Motionen skriver att en översyn av indelningen av elprisområden bör göras, med samma ord som löftet. Riksdagen avslog yrkandet i april 2023. Uppfyllt betyder här att partiet självt lade fram förslaget om översynen.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Löftet är Socialdemokraternas och gäller en översyn av indelningen av elprisområden. En sådan översyn tillsätts genom kommittédirektiv eller uppdrag till en myndighet. Kommittédirektiven under mandatperioden gäller andra ämnen. Uppdrag till myndigheter ges i regeringsbeslut.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Löftet är Socialdemokraternas och gäller en översyn av indelningen av elprisområden. En sådan översyn tillsätts genom kommittédirektiv eller uppdrag till en myndighet. Kommittédirektiven under mandatperioden gäller andra ämnen. Uppdrag till myndigheter ges i regeringsbeslut.",
+        "date": "2026-11-25"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "mot",
+      "dok_id": "HA022112",
+      "designation": "Mot. 2022/23:2112",
+      "title": "El- och energiförsörjning för ökad tillväxt och välstånd",
+      "date": "2022-11-23",
+      "url": "https://data.riksdagen.se/dokument/HA022112.html",
+      "relevance": "full",
+      "note": "Socialdemokraternas motion, yrkande 4 om en översyn av Sveriges elprisområden. Riksdagen avslog yrkandet (Bet. 2022/23:NU9)."
+    }
+  ]
 }
