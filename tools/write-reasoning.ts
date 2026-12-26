@@ -196,7 +196,7 @@ async function run(): Promise<void> {
     coverage?: 'unconfirmed_full' | 'partial';
     /** An inquiry promise (type inquiry): the text is about the directive, never a law. */
     inquiry: boolean;
-    /** Budget, other_action, outcome or vague promise without a law: no law talk, no absence claims. */
+    /** Manifesto promise in_progress with no law linked (any type, see `ReasoningJobFlags`). */
     nonLegislative: boolean;
     manifesto: boolean;
     evidence: string;

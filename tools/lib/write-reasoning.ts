@@ -362,9 +362,10 @@ export interface ReasoningJobFlags {
   /** Not from a government agreement: absence claims about linked documents cannot be verified. */
   manifesto: boolean;
   inquiry: boolean;
-  /** A manifesto promise (budget, other_action, outcome, vague... in practice: in_progress with no
-   * law behind it): there is no missing law to talk about, and the writer cannot know what the
-   * linked documents leave out. */
+  /** A manifesto promise of any type, legislative included, that is in_progress with no law (sfs)
+   * linked: its coverage is always partial and the writer cannot know what the linked documents
+   * leave out. Not the same as `reasoningInstructionsCore`'s own `nonLegislative`, which also
+   * excludes legislative promises and picks the no-law-talk instructions. */
   nonLegislative: boolean;
   noAbsenceClaims: boolean;
   coverage: 'unconfirmed_full' | 'partial' | undefined;
@@ -762,7 +763,7 @@ export function reasoningProblems(
     problems.push('describes the tool input (shown text, truncation) instead of the law');
   if (coverage === 'unconfirmed_full' || coverage === 'partial') {
     if (
-      /(?:täcker|genomför|omfattar)\s+(?:hela|fullt ut|helt)\b|\bhela\s+löftet|\bi\s+sin\s+helhet/i.test(
+      /(?:täcker|genomför|omfattar)\s+(?:hela|fullt ut|helt)\b|\bhela\s+löftet|\bi\s+sin\s+helhet|\blöftet\s+som\s+helhet\b/i.test(
         text,
       )
     )
