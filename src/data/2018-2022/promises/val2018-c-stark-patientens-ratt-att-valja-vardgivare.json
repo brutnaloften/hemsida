@@ -17,14 +17,20 @@
   "committee": "SoU",
   "keywords": ["fritt vårdval", "patientlagen", "väntetider", "vårdgivare"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Riksdagen beslutade i maj 2019 om ett tillkännagivande om att patienter ska kunna välja vårdgivare i öppen och sluten specialiserad vård i andra regioner. En utredning föreslog i oktober 2019 ett listningsbaserat vårdval i primärvården. Riksdagen beslutade i maj 2022 om en nationell plattform med information om vårdval, kvalitet och väntetider. Ett beslut i april 2022 motverkar löftet genom obligatorisk listning med begränsning av byten.",
-    "date": "2026-12-23",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i maj 2019 om ett tillkännagivande om att patienter ska kunna välja vårdgivare i öppen och sluten specialiserad vård i andra regioner. En utredning föreslog i oktober 2019 ett listningsbaserat vårdval i primärvården. Riksdagen beslutade i maj 2022 om en nationell plattform med information om vårdval, kvalitet och väntetider. Ett beslut i april 2022 motverkar löftet genom obligatorisk listning med begränsning av byten.",
         "date": "2026-12-23"
       }
     ]

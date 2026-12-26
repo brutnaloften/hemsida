@@ -17,14 +17,20 @@
   "committee": "UbU",
   "keywords": ["religiösa friskolor", "konfessionella skolor", "etableringsstopp", "skollagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning lämnade i januari 2020 förslag på nya regler för skolor med konfessionell inriktning, bland annat ett stopp för nya anmälningar av sådan inriktning. Riksdagen beslutade i juni 2022 om skärpta krav i skollagen, med tillståndskrav och demokrativillkor för religiösa friskolor. Det beslutet gäller en del av löftet, skärpt kontroll av religiösa friskolor, och nämner att regeringen avser återkomma om ett etableringsstopp.",
-    "date": "2026-12-23",
+    "reasoning": "En statlig utredning föreslog i januari 2020 nya regler för skolor med konfessionell inriktning. Regeringen lade i mars 2022 fram ett förslag om tydligare krav på sådana skolor, och riksdagen beslutade i juni 2022 i enlighet med det. Ändringen i skollagen trädde i kraft den 2 januari 2023 och täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning lämnade i januari 2020 förslag på nya regler för skolor med konfessionell inriktning, bland annat ett stopp för nya anmälningar av sådan inriktning. Riksdagen beslutade i juni 2022 om skärpta krav i skollagen, med tillståndskrav och demokrativillkor för religiösa friskolor. Det beslutet gäller en del av löftet, skärpt kontroll av religiösa friskolor, och nämner att regeringen avser återkomma om ett etableringsstopp.",
         "date": "2026-12-23"
       }
     ]
@@ -49,6 +55,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H903157",
+      "designation": "Prop. 2021/22:157",
+      "title": "Tydligare krav på fristående förskolor, skolor och fritidshem med konfessionell inriktning",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903157.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901UbU29",
       "designation": "Bet. 2021/22:UbU29",
@@ -57,6 +73,16 @@
       "url": "https://data.riksdagen.se/dokument/H901UbU29.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1088",
+      "designation": "SFS 2022:1088",
+      "title": "Lag (2022:1088) om ändring i skollagen (2010:800)",
+      "date": "2023-01-02",
+      "url": "https://svenskforfattningssamling.se/doc/20221088.html",
+      "relevance": "partial",
+      "note": "Lagen stoppar inte nya religiösa friskolor och hindrar inte befintliga från att utöka verksamheten. Konfessionell inriktning kan fortfarande godkännas, och befintliga skolor får fortsätta efter anmälan."
     }
   ]
 }

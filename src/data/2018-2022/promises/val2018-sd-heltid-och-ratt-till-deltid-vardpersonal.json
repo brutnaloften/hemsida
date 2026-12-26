@@ -17,15 +17,21 @@
   "committee": "AU",
   "keywords": ["heltid", "deltid", "vårdpersonal", "arbetstid"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2022 fram ett förslag som genomför EU:s arbetsvillkorsdirektiv. Arbetsgivare ska ge skriftligt svar när en anställd begär högre sysselsättningsgrad eller en annan anställningsform. Riksdagen beslutade om förslaget i maj 2022. Det gäller anställda i allmänhet och rör alltså bara en del av löftet om heltid och deltid för vårdpersonal.",
-    "date": "2026-12-24",
+    "reasoning": "Regeringen lade i mars 2022 fram två förslag, ett om genomförande av EU:s arbetsvillkorsdirektiv och ett om flexibilitet och trygghet på arbetsmarknaden. Riksdagen beslutade om dem i maj och juni 2022. En ändring i lagen om anställningsskydd trädde i kraft den 30 juni 2022 och täcker en del av löftet om heltid och deltid för vårdpersonal.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2022 fram ett förslag som genomför EU:s arbetsvillkorsdirektiv. Arbetsgivare ska ge skriftligt svar när en anställd begär högre sysselsättningsgrad eller en annan anställningsform. Riksdagen beslutade om förslaget i maj 2022. Det gäller anställda i allmänhet och rör alltså bara en del av löftet om heltid och deltid för vårdpersonal.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -41,6 +47,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H903176",
+      "designation": "Prop. 2021/22:176",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903176.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901AU11",
       "designation": "Bet. 2021/22:AU11",
@@ -49,6 +65,26 @@
       "url": "https://data.riksdagen.se/dokument/H901AU11.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901AU12",
+      "designation": "Bet. 2021/22:AU12",
+      "title": "Flexibilitet, omställningsförmåga och trygghet på arbetsmarknaden",
+      "date": "2022-06-07",
+      "url": "https://data.riksdagen.se/dokument/H901AU12.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-835",
+      "designation": "SFS 2022:835",
+      "title": "Lag (2022:835) om ändring i lagen (1982:80) om anställningsskydd",
+      "date": "2022-06-30",
+      "url": "https://svenskforfattningssamling.se/doc/2022835.html",
+      "relevance": "partial",
+      "note": "Ingen särskild rätt till deltid och ingen särskild reglering för vårdpersonal; heltidsnormen gäller alla arbetstagare och kan avtalas bort, och rätten till deltid utökas inte."
     }
   ]
 }

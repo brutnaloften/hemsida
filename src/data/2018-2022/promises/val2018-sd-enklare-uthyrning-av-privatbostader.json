@@ -17,15 +17,21 @@
   "committee": "CU",
   "keywords": ["andrahandsuthyrning", "privatuthyrning", "uthyrning", "hyreslagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen lade i juni 2021 fram ett förslag om stärkt skydd för hyresgäster, med ändringar i lagen om uthyrning av egen bostad. Riksdagen sa i november 2021 ja till en del av förslaget, bland annat att hyran vid privatuthyrning också ska kunna bestämmas efter lägenhetens bruksvärde. Riksdagen avslog förslaget att ta bort hyresvärdens rätt att säga upp ett tidsbegränsat avtal i förtid. Dokumenten gäller en del av löftet.",
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i juni 2021 fram ett förslag om stärkt skydd för hyresgäster, med ändringar i lagen om uthyrning av egen bostad. Riksdagen sa i november 2021 ja till en del av förslaget, bland annat att hyran vid privatuthyrning också ska kunna bestämmas efter lägenhetens bruksvärde. Riksdagen avslog förslaget att ta bort hyresvärdens rätt att säga upp ett tidsbegränsat avtal i förtid. Dokumenten gäller en del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },

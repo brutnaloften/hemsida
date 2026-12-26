@@ -17,15 +17,21 @@
   "committee": "SkU",
   "keywords": ["jobbskatteavdrag", "äldre", "arbete efter pension", "skattereduktion"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen lade i oktober 2020 fram ett förslag om en allmän skattereduktion för förvärvsinkomster, 1 500 kronor för 2021, som fungerar som ett jobbskatteavdrag. Riksdagen beslutade om förslaget i december 2020. Det gäller alla som arbetar och är inte riktat till äldre, så det täcker bara en del av löftet.",
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i oktober 2020 fram ett förslag om en allmän skattereduktion för förvärvsinkomster, 1 500 kronor för 2021, som fungerar som ett jobbskatteavdrag. Riksdagen beslutade om förslaget i december 2020. Det gäller alla som arbetar och är inte riktat till äldre, så det täcker bara en del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },

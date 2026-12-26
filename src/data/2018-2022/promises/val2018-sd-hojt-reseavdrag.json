@@ -17,15 +17,21 @@
   "committee": "SkU",
   "keywords": ["reseavdrag", "pendling", "skatteavdrag", "landsbygd"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen lade i april 2022 fram ett förslag om att ersätta det kostnadsbaserade reseavdraget med en skattelättnad på 50 öre per kilometer, oberoende av färdmedel. Riksdagen fattade beslut om förslaget i juni 2022. Dokumenten gäller en omläggning av reseavdraget, alltså bara en del av löftet om ett höjt avdrag.",
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2022 fram ett förslag om att ersätta det kostnadsbaserade reseavdraget med en skattelättnad på 50 öre per kilometer, oberoende av färdmedel. Riksdagen fattade beslut om förslaget i juni 2022. Dokumenten gäller en omläggning av reseavdraget, alltså bara en del av löftet om ett höjt avdrag.",
+        "date": "2026-12-24"
       }
     ]
   },

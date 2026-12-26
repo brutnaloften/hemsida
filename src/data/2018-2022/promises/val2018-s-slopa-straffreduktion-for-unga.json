@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["ungdomsrabatt", "straffreduktion", "unga lagöverträdare", "brottsbalken"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i december 2018 att straffrabatten bara ska gälla personer under 18 år. Riksdagen beslutade i november 2021 om en lag som slopar rabatten för 18–20-åringar vid allvarlig brottslighet. I april 2022 upprepade riksdagen sitt tillkännagivande till regeringen om att helt slopa rabatten för unga vuxna över 18 år.",
-    "date": "2026-12-23",
+    "reasoning": "En utredning föreslog i december 2018 att straffrabatten för unga myndiga slopas. Riksdagen beslutade i februari 2020 om en proposition om unga lagöverträdare, och i november 2021 om slopad straffrabatt vid allvarlig brottslighet. Ändringen i brottsbalken trädde i kraft den 2 januari 2022 och gäller den allvarliga brottsligheten, alltså en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i december 2018 att straffrabatten bara ska gälla personer under 18 år. Riksdagen beslutade i november 2021 om en lag som slopar rabatten för 18–20-åringar vid allvarlig brottslighet. I april 2022 upprepade riksdagen sitt tillkännagivande till regeringen om att helt slopa rabatten för unga vuxna över 18 år.",
         "date": "2026-12-23"
       }
     ]
@@ -59,6 +65,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H90317",
+      "designation": "Prop. 2021/22:17",
+      "title": "Slopad straffrabatt för unga myndiga vid allvarlig brottslighet",
+      "date": "2021-09-23",
+      "url": "https://data.riksdagen.se/dokument/H90317.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901JuU5",
       "designation": "Bet. 2021/22:JuU5",
@@ -67,6 +83,16 @@
       "url": "https://data.riksdagen.se/dokument/H901JuU5.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-1103",
+      "designation": "SFS 2021:1103",
+      "title": "Lag (2021:1103) om ändring i brottsbalken",
+      "date": "2022-01-02",
+      "url": "https://svenskforfattningssamling.se/doc/20211103.html",
+      "relevance": "partial",
+      "note": "Straffreduktionen slopas inte helt för alla brott: 18–20-åringar får fortfarande ungdomsreduktion för brott under ett års straffvärde, och ungdomspåföljder kan ges över 18 år vid särskilda skäl."
     },
     {
       "kind": "bet",

@@ -17,14 +17,20 @@
   "committee": "SoU",
   "keywords": ["fast vårdkontakt", "patientkontrakt", "patientlagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Flera utredningar föreslog 2021–2022 en fast vårdkontakt för barn och unga, för personer med samsjuklighet och för äldre i kommunal primärvård, samt krav på information om fast vårdkontakt. Riksdagen biföll i april 2022 en primärvårdsreform med fast läkarkontakt och möjlighet till fast vårdkontakt. Dokumenten visar förslag för delar av målgrupperna.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i december 2021 fram en proposition om en primärvårdsreform, och riksdagen beslutade om den i april 2022. Två lagändringar, i patientlagen och i hälso- och sjukvårdslagen, trädde i kraft den 1 juli 2022. De täcker en del av löftet om fast vårdkontakt och patientkontrakt.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Flera utredningar föreslog 2021–2022 en fast vårdkontakt för barn och unga, för personer med samsjuklighet och för äldre i kommunal primärvård, samt krav på information om fast vårdkontakt. Riksdagen biföll i april 2022 en primärvårdsreform med fast läkarkontakt och möjlighet till fast vårdkontakt. Dokumenten visar förslag för delar av målgrupperna.",
         "date": "2026-12-23"
       }
     ]
@@ -59,6 +65,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H90372",
+      "designation": "Prop. 2021/22:72",
+      "title": "Ökad kontinuitet och effektivitet i vården - en primärvårdsreform",
+      "date": "2021-12-14",
+      "url": "https://data.riksdagen.se/dokument/H90372.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901SoU22",
       "designation": "Bet. 2021/22:SoU22",
@@ -87,6 +103,26 @@
       "url": "https://data.riksdagen.se/dokument/HAB341.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-272",
+      "designation": "SFS 2022:272",
+      "title": "Lag (2022:272) om ändring i patientlagen (2014:821)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022272.html",
+      "relevance": "partial",
+      "note": "Ingen ny rätt till fast vårdkontakt eller patientkontrakt (vårdplan) införs; patientkontrakt nämns inte alls."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-273",
+      "designation": "SFS 2022:273",
+      "title": "Lag (2022:273) om ändring i hälso- och sjukvårdslagen (2017:30)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022273.html",
+      "relevance": "partial",
+      "note": "Patientkontrakt, alltså en vårdplan och en fast vårdkontakt (inte bara läkarkontakt) för den som är sjuk, regleras inte i denna lag."
     }
   ]
 }

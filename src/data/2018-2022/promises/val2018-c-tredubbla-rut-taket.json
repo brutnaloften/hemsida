@@ -17,14 +17,20 @@
   "committee": "SkU",
   "keywords": ["RUT-avdrag", "skattereduktion", "hushållsnära tjänster", "tak"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2019 att höja taket för RUT-avdraget från 25 000 till 50 000 kronor, alltså en fördubbling. En statlig utredning i januari 2020 föreslog fyra nya RUT-tjänster och ett högre gemensamt tak för ROT och RUT på 75 000 kronor. En utredning i september 2020 gällde särskilt RUT-avdrag för personer över 65 år, med extra tjänster för den gruppen.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i april 2019 fram ett förslag om höjt tak för RUT-avdraget, och riksdagen beslutade om det i juni 2019. Ändringar i skattelagarna om RUT-avdraget trädde i kraft 1 juli 2019. De täcker en del av löftet, höjt tak. Två utredningar från 2020 handlar om fler RUT-tjänster och högre tak.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i juni 2019 att höja taket för RUT-avdraget från 25 000 till 50 000 kronor, alltså en fördubbling. En statlig utredning i januari 2020 föreslog fyra nya RUT-tjänster och ett högre gemensamt tak för ROT och RUT på 75 000 kronor. En utredning i september 2020 gällde särskilt RUT-avdrag för personer över 65 år, med extra tjänster för den gruppen.",
         "date": "2026-12-23"
       }
     ]
@@ -39,6 +45,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H60389",
+      "designation": "Prop. 2018/19:89",
+      "title": "Höjt tak för rutavdrag",
+      "date": "2019-04-09",
+      "url": "https://data.riksdagen.se/dokument/H60389.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H601SkU20",
       "designation": "Bet. 2018/19:SkU20",
@@ -47,6 +63,36 @@
       "url": "https://data.riksdagen.se/dokument/H601SkU20.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-450",
+      "designation": "SFS 2019:450",
+      "title": "Lag (2019:450) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019450.html",
+      "relevance": "partial",
+      "note": "Lagen tredubblar inte taket och inkluderar inga fler tjänster i rutavdraget."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-451",
+      "designation": "SFS 2019:451",
+      "title": "Lag (2019:451) om ändring i lagen (2009:194) om förfarandet vid skattereduktion för hushållsarbete",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019451.html",
+      "relevance": "partial",
+      "note": "Ingen utökning av vilka tjänster som ger rutavdrag; och taket för rutavdrag blir inte tredubblat utan fördubblat (25 000 till 50 000)."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-452",
+      "designation": "SFS 2019:452",
+      "title": "Lag (2019:452) om ändring i skatteförfarandelagen (2011:1244)",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019452.html",
+      "relevance": "partial",
+      "note": "Taket tredubblas inte (det går från 25 000 till 50 000, en fördubbling för vissa) och inga fler tjänster inkluderas."
     },
     {
       "kind": "sou",

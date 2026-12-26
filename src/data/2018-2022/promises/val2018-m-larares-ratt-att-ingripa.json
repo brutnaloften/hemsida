@@ -17,15 +17,21 @@
   "committee": "UbU",
   "keywords": ["ordning och reda", "lärares befogenheter", "disciplinära åtgärder", "skollagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En departementspromemoria föreslog i maj 2021 tydliga befogenheter för all skolpersonal att ingripa för trygghet och studiero. Riksdagen biföll i juni 2022 regeringens förslag om att skollagen ska ge all personal, även lärare, uttrycklig rätt att ingripa fysiskt mot våld, kränkningar och ordningsstörningar, till exempel bråk på rasten.",
-    "date": "2026-12-24",
+    "reasoning": "En departementspromemoria i maj 2021 handlade om en nationell plan för trygghet och studiero. Regeringen lade i mars 2022 fram en proposition om skolans arbete med trygghet och studiero, och riksdagen beslutade om den i juni 2022. Lagen som genomför löftet trädde i kraft den 1 augusti 2022. Den ändrar skollagen och ger lärare och övrig personal en tydlig rätt att ingripa vid ordningsproblem.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En departementspromemoria föreslog i maj 2021 tydliga befogenheter för all skolpersonal att ingripa för trygghet och studiero. Riksdagen biföll i juni 2022 regeringens förslag om att skollagen ska ge all personal, även lärare, uttrycklig rätt att ingripa fysiskt mot våld, kränkningar och ordningsstörningar, till exempel bråk på rasten.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -41,12 +47,32 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H903160",
+      "designation": "Prop. 2021/22:160",
+      "title": "Skolans arbete med trygghet och studiero",
+      "date": "2022-03-22",
+      "url": "https://data.riksdagen.se/dokument/H903160.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901UbU28",
       "designation": "Bet. 2021/22:UbU28",
       "title": "Skolans arbete med trygghet och studiero",
       "date": "2022-06-02",
       "url": "https://data.riksdagen.se/dokument/H901UbU28.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-940",
+      "designation": "SFS 2022:940",
+      "title": "Lag (2022:940) om ändring i skollagen (2010:800)",
+      "date": "2022-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022940.html",
       "relevance": "full",
       "note": null
     }

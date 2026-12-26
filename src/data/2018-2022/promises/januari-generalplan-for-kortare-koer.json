@@ -20,14 +20,20 @@
   "committee": "SoU",
   "keywords": ["vårdköer", "landstingen", "SKL", "överenskommelse"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Riksdagen beslutade i december 2019 om budgeten för hälso- och sjukvård, med 2,9 miljarder kronor till kömiljarden. I augusti 2020 beslutade regeringen om direktiv som tillsammans med regionernas handlingsplaner utgör generalplanen för kortare köer, och som omfattar utvecklingen av kömiljarden. I november 2021 utökades utredningen med förslag om vårdgaranti och patientens val av utförare.",
-    "date": "2026-12-23",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i december 2019 om budgeten för hälso- och sjukvård, med 2,9 miljarder kronor till kömiljarden. I augusti 2020 beslutade regeringen om direktiv som tillsammans med regionernas handlingsplaner utgör generalplanen för kortare köer, och som omfattar utvecklingen av kömiljarden. I november 2021 utökades utredningen med förslag om vårdgaranti och patientens val av utförare.",
         "date": "2026-12-23"
       }
     ]
