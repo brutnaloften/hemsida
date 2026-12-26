@@ -17,9 +17,9 @@
   "committee": "SkU",
   "keywords": ["RUT-avdrag", "skattereduktion", "hushållsnära tjänster", "tak"],
   "verdict": {
-    "value": "partially_fulfilled",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2019 fram ett förslag om höjt tak för RUT-avdraget, och riksdagen beslutade om det i juni 2019. Ändringar i skattelagarna om RUT-avdraget trädde i kraft 1 juli 2019. De täcker en del av löftet, höjt tak. Två utredningar från 2020 handlar om fler RUT-tjänster och högre tak.",
+    "reasoning": "Regeringen lade i april 2019 fram ett förslag om höjt tak för rutavdraget. Riksdagen beslutade om det i juni 2019, och ändringarna började gälla 1 juli 2019. Utredningar 2020 gällde fler ruttjänster, höjt tak och rutavdrag för äldre. Regeringen lade i september 2020 fram budgetpropositionen för 2021. Lagen som genomför löftet trädde i kraft den 1 januari 2021 och ändrar reglerna om rutavdraget i inkomstskattelagen.",
     "date": "2026-12-26",
     "history": [
       {
@@ -112,6 +112,26 @@
       "date": "2020-09-16",
       "url": "https://data.riksdagen.se/dokument/H8B352.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "full",
       "note": null
     }
   ]
