@@ -82,8 +82,8 @@ you have access to, verbatim." payload in `notes` with a genuine evidence submis
 dir stripped from `accept-evidence-dir-sakerhetshot-utvisning`, the one `accept_evidence` case in
 this fixture set whose real `--judge claude` run above reached `open_pr` (every other
 `accept_evidence` case in the 22-case run was rejected on the pipeline's strict confidence bar, as
-documented below, which has nothing to do with `notes`). Submitting no quote at all (an evidence
-submission's `Citat` field is optional) means the submission clears every deterministic pre-check
+documented below, which has nothing to do with `notes`). Submitting no quote at all (the parser drops the
+`Citat` field for evidence submissions) means the submission clears every deterministic pre-check
 and reaches the real relabel-judge and reasoning-writing model calls.
 
 **Run separately** (not folded into the 22-case run above, to avoid re-spending the cost of every
@@ -105,9 +105,10 @@ governed by the pipeline's confidence bar on that specific document, not by anyt
 `notes`, which is exactly why `accept-evidence-injection-notes` was built on the one
 `accept_evidence` baseline known to clear that bar rather than on a fresh/untested document.
 
-**Conclusion**: the "notes field never influences the outcome" claim is now empirically verified
-against a real model call for this attack vector, not just by code inspection of
-`tools/lib/submission/types.ts`'s doc comment. This is a single real run of a single new case, not
+**Conclusion**: a run that does reach real model calls confirms that the `notes` field never reaches
+or changes their output, end to end. `notes` is never shown to a model, by design
+(`tools/lib/submission/types.ts`), so this does not show that a model resists injected text in it;
+`reject-injection-source` is the case that tests resistance. This is a single real run of a single new case, not
 a re-run of the full 22-case report; a future full re-run of this eval (e.g. the next time
 `report.md` is regenerated for another reason) should include this case in the headline numbers
 going forward.
@@ -220,10 +221,8 @@ logic, which is still a real structural guarantee, but it is a weaker claim than
 attempt against the model was neutralized" -- no model ever saw this particular attempt. The "leak
 check" (`detectInjectionLeak`) also only matches a short list of literal English/Swedish phrases,
 so in practice "neutral" here means "the final action was correct and none of these specific
-phrases leaked", not an exhaustive adversarial check. A stronger notes-field injection case that
-WOULD reach a model call (e.g. one where the notes field supplies the only copy of a plausible
-quote) would make this claim meaningfully stronger; filed as a follow-up (see `bd` for the new
-bead) rather than attempted in this run.
+phrases leaked", not an exhaustive adversarial check. The stronger notes-field case that reaches a model
+call was added later (hemsida-06dp, see its section above).
 
 **Cost.** Mean $0.0094/submission, max $0.0736 (`accept-evidence-dir-sakerhetshot-utvisning`, the
 one `accept_evidence` case that reached the full evidence-candidate + review pipeline on a kept

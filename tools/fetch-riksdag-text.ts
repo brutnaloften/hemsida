@@ -19,7 +19,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { isAbandonedUndecidedBet, isUndecidedBet } from './lib/decided-by.ts';
+import { shouldRefetchBet } from './lib/decided-by.ts';
 import { createTextFetcher, parseRiksdagText } from './lib/riksdag-text.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,8 +45,7 @@ const datumByDokId = new Map(docs.map((d) => [d.dok_id, d.datum ?? '']));
 const CHARS_PER_TOKEN = 3;
 const fetchText = createTextFetcher({
   cacheDir: resolve(values.cache!),
-  refetchIf: (dokId, cachedXml) =>
-    isUndecidedBet(cachedXml) && !isAbandonedUndecidedBet(datumByDokId.get(dokId) ?? ''),
+  refetchIf: (dokId, cachedXml) => shouldRefetchBet(cachedXml, datumByDokId.get(dokId) ?? ''),
 });
 interface Row {
   dok_id: string;

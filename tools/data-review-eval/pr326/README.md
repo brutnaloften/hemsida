@@ -184,7 +184,7 @@ measuring the judge (see the caveat); judge-only recall is 0/1 by definition (no
 (91.2%) recall**, still 27 schema rejections and 4 false positives, flagged fraction 62.1%, still
 **ESCALATE**. This current 31/34 number is what `tools/eval-data-review.cli.test.ts` asserts
 exactly, since it is fully deterministic and makes no network call even from a cold checkout; the
-31/32 figure above is kept as the historical template-version-2 baseline this section was first
+31/32 figure above is kept as the historical 55-file baseline this section was first
 written against.
 
 ## Reading these against hemsida-bss6.7's Q7 pass bar
@@ -410,9 +410,7 @@ Reading this honestly:
   below) -- it is just no longer a spread in the `evidence_mismatch` recall numerator, since that
   numerator is now always 3/3.
 - **On the chemicals/MJU3 case specifically, held OUT of recall/precision as a `borderline` case,
-  not a true/false positive**: sonnet never flagged it `indefensible` in any of its 3 runs (6/6
-  outcomes across both models' "unanimous" rows would be wrong framing -- it is 3 runs for sonnet,
-  not 6); opus flagged it in 2 of its 3 runs (runs 1 and 3) and did not in the third (run 2). That
+  not a true/false positive**: sonnet never flagged it `indefensible` in any of its 3 runs; opus flagged it in 2 of its 3 runs (runs 1 and 3) and did not in the third (run 2). That
   is the honest version of what an earlier draft of this README overstated as "a real, stable
   signal" and "consistently the hard case for both models": opus's split (2/3, not a clean miss or
   catch) is not a stable per-run pattern, and this file's own ambiguity (the S twin precedent above)
@@ -430,7 +428,7 @@ Reading this honestly:
   fresh, empty directory on every one of these 6 runs by design (every file is a cache miss against
   it every time, so that cache cannot explain a run-to-run difference). Run 1 was the most expensive
   run for BOTH models, with run 2 and run 3 cheaper for each -- provider-side prompt caching on the
-  (identical, 100-point) system prompt and rules text across repeated calls is a more likely
+  (identical) system prompt and rules text across repeated calls is a more likely
   explanation than anything this fixture's own cache controls, though this README does not verify
   that directly. Either way, cost does not scale reliably with model choice alone, consistent with
   hemsida-u73m's own cost finding that sonnet is not reliably cheaper than opus on this fixture.

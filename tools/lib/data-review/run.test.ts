@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { isUndecidedBet } from '../decided-by.ts';
+import { createReviewTextFetcher } from './text-fetcher.ts';
 import { writeJsonAtomic } from '../json.ts';
 import { createTextFetcher } from '../riksdag-text.ts';
 import { createBudget } from '../run-budget.ts';
@@ -479,7 +479,14 @@ const DECIDED_BET_XML =
   '<dokuppgift><uppgift><kod>rdbeslut</kod><text>Kammaren biföll.</text></uppgift></dokuppgift>' +
   '</dokumentstatus>';
 
-describe('createTextFetcher + isUndecidedBet (the refetchIf wiring tools/review-data-pr.ts uses)', () => {
+describe('createReviewTextFetcher (the fetcher tools/review-data-pr.ts uses)', () => {
+  it('is the only fetcher the CLI constructs, on both the report and the --apply path', () => {
+    // The CLI runs on import, so its wiring is checked on its source (hemsida-rakl).
+    const cli = readFileSync(resolve(import.meta.dirname, '../../review-data-pr.ts'), 'utf8');
+    expect(cli.match(/createReviewTextFetcher\(root\)/g)).toHaveLength(2);
+    expect(cli).not.toMatch(/createTextFetcher\(/);
+  });
+
   it('refetches a cached-but-undecided bet and no longer flags it as planned_not_decided once the refetch shows it decided', async () => {
     const root = setupPlannedBet();
     const cacheDir = join(root, 'tools/out/riksdag-text');
@@ -489,9 +496,7 @@ describe('createTextFetcher + isUndecidedBet (the refetchIf wiring tools/review-
     writeFileSync(join(cacheDir, 'B9.xml'), UNDECIDED_BET_XML);
 
     let fetchCalls = 0;
-    const fetchText = createTextFetcher({
-      cacheDir,
-      refetchIf: (_dokId, cachedXml) => isUndecidedBet(cachedXml),
+    const fetchText = createReviewTextFetcher(root, {
       fetch: async () => {
         fetchCalls++;
         return { ok: true, text: async () => DECIDED_BET_XML } as unknown as Response;

@@ -61,7 +61,7 @@
  *      is this run's own `touched` union with `src/data/<term>/reasoning-pending.json` — the
  *      AUTHORITATIVE list of promises still on apply-links' mechanical placeholder, read back from
  *      write-reasoning's own prior `--skipped-out` report rather than re-derived by scanning promise
- *      content (hemsida-hmf2's review round 2 Critical B: scanning the reasoning text for a
+ *      content (hemsida-hmf2: scanning the reasoning text for a
  *      designation substring false-positived on real, already-written AI reasoning that happens to
  *      cite a designation for an unrelated reason). The file is overwritten after every write-reasoning
  *      call with whatever it reports is STILL pending, so a promise write-reasoning alone failed to
@@ -421,7 +421,7 @@ if (!previous) {
   );
 }
 const since = windowStart(previous.latestPeriod);
-// hemsida-5n3 (code review round 1 rework): the dedicated completeness marker, separate from the
+// hemsida-5n3: the dedicated completeness marker, separate from the
 // freshness watermark above — see tools/lib/reasoning-completeness.ts for why. Read here, BEFORE
 // this run's own write-reasoning call (step 9) and BEFORE the hold-back/revert check below that
 // alone decides whether THIS run's own new advance gets to extend it: write-reasoning must only ever
@@ -728,7 +728,7 @@ try {
     .filter((t) => t.from !== t.to);
 
   // --- 9. Plain-Swedish reasoning for the touched promises (PLUS any straggler), then pnpm fmt. ------
-  // hemsida-hmf2 (revised, review round 2 Critical B): `--ids-file` is this run's own `touchedIds`
+  // hemsida-hmf2: `--ids-file` is this run's own `touchedIds`
   // UNIONED with `reasoning-pending.json` — the AUTHORITATIVE list of promises still on apply-links'
   // mechanical placeholder, maintained by reading write-reasoning's own `--skipped-out` report back
   // after every run, never by re-deriving "still a placeholder" from promise content (an earlier
@@ -819,7 +819,7 @@ try {
       : reasoningIds;
     writeFileSync(pendingPath, JSON.stringify(skippedIds));
   }
-  // hemsida-hmf2 (review round 3): run unconditionally for whichever branch above wrote
+  // hemsida-hmf2: run unconditionally for whichever branch above wrote
   // `pendingPath` (the budget-skip branch writes it too, with the same bare `JSON.stringify`, so it
   // needs the same formatting pass — oxfmt --check would otherwise reject a real run that happens to
   // land there) — write-reasoning now also runs under --fake (with its own fake judge), but a scratch
@@ -828,7 +828,7 @@ try {
   // scratch root is ever pushed or opened as a PR).
   if (!fake && reasoningIds.length > 0) run('pnpm', ['fmt'], root);
 
-  // hemsida-hmf2 (CRITICAL — review round 1, narrowed in round 2 Critical A): a link-pairs/judge-sfs
+  // hemsida-hmf2: a link-pairs/judge-sfs
   // step ending anything but `complete` (`failed` never reaches here — it threw
   // `BilledStepInterrupted`, caught at the bottom of this file, before this point) leaves real
   // candidates unjudged INSIDE this run's window `[windowStart, latestPeriod)`; `ingest-riksdag.ts`
@@ -863,7 +863,7 @@ try {
   // a fully `complete` run may ever move `latestPeriod` forward.
   const watermarkAdvanced = Boolean(after && after.latestPeriod !== previous.latestPeriod);
 
-  // hemsida-5n3 (code review round 1 rework): advance the dedicated completeness marker ONLY now
+  // hemsida-5n3: advance the dedicated completeness marker ONLY now
   // that this run's own hold-back/revert decision is final, and only in lockstep with a REAL,
   // surviving watermark advance (`watermarkAdvanced`) — never from a bare, possibly-reverted ingest
   // advance. `shouldAdvanceCompleteness` additionally requires the marker to already have been
@@ -871,8 +871,7 @@ try {
   // was never seeded, or whose marker has fallen behind for any reason, simply never advances
   // automatically. The write happens before `allChanged` below, so a genuine advance is committed
   // in the same PR as everything else this run touched under `src/data`. `shouldAdvanceCompleteness`
-  // is a pure function tested directly in `tools/lib/reasoning-completeness.test.ts` (code review
-  // round 2, minor finding): the `--fake` end-to-end CLI test below cannot exercise the
+  // is a pure function tested directly in `tools/lib/reasoning-completeness.test.ts`, because the `--fake` end-to-end CLI test below cannot exercise the
   // `watermarkAdvanced` gate itself, since the watermark never advances under `--fake` either way.
   if (
     after &&

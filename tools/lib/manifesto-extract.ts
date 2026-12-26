@@ -164,6 +164,15 @@ export function normalizeText(s: string, softHyphen: 'join' | 'hyphen' = 'join')
     .trim();
 }
 
+/** Hyphens and whitespace: the characters the loose comparison ignores. */
+const LOOSE_STRIP_RE = /[-\s]/g;
+
+/** Per-character form of `LOOSE_STRIP_RE`, for `looseMatchSpan`. Its own literal on purpose:
+ * `.test` on a `/g` regex is stateful (`lastIndex`), so the shared one cannot be reused here. */
+function isLooseStripped(ch: string): boolean {
+  return /[-\s]/.test(ch);
+}
+
 /**
  * Strip every hyphen and space from the normalised text: the fallback comparison when a real
  * hyphen was split by a line break (`quoteMatchKind`'s `'loose'` tier), and also the right
@@ -173,13 +182,6 @@ export function normalizeText(s: string, softHyphen: 'join' | 'hyphen' = 'join')
  * quote for the same underlying text may be in healed (or differently split) form; comparing with
  * `normalizeText` alone would miss that they are the same passage (hemsida-wylq).
  */
-const LOOSE_STRIP_RE = /[-\s]/g;
-
-/** Characters `looseKey` and `looseMatchSpan` both ignore: hyphens and whitespace. */
-function isLooseStripped(ch: string): boolean {
-  return /[-\s]/.test(ch);
-}
-
 export function looseKey(s: string): string {
   return normalizeText(s).replace(LOOSE_STRIP_RE, '');
 }

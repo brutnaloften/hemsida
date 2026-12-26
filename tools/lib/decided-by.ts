@@ -97,3 +97,12 @@ export function isAbandonedUndecidedBet(datum: string, now: Date = new Date()): 
   const ageMs = now.getTime() - published;
   return ageMs > MAX_UNDECIDED_BET_AGE_DAYS * 24 * 60 * 60 * 1000;
 }
+
+/** `tools/fetch-riksdag-text.ts`'s `refetchIf`: still undecided and not yet given up on. */
+export function shouldRefetchBet(
+  cachedXml: string,
+  datum: string,
+  now: Date = new Date(),
+): boolean {
+  return isUndecidedBet(cachedXml) && !isAbandonedUndecidedBet(datum, now);
+}

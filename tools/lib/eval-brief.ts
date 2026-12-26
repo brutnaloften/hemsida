@@ -83,7 +83,7 @@ export interface Amount {
   /** As written in the text, e.g. "1 000 000 000 kronor". */
   raw: string;
   kronor: number;
-  /** First year (20xx) in the same sentence, else null. */
+  /** The year {@link yearOfAmount} ties to this amount within its sentence, else null. */
   year: number | null;
   /** True when the sentence says "per år" / "årligen". */
   per_year: boolean;
@@ -104,7 +104,6 @@ const UNIT: Record<string, number> = {
   tusen: 1e3,
 };
 
-/** Parse kronor amounts ("1 000 000 000 kronor", "127 miljarder kronor") with their year. */
 /** Characters between a preposition-year and the amount it may belong to. */
 const MAX_YEAR_DISTANCE = 40;
 
@@ -167,6 +166,11 @@ export function yearOfAmount(sentence: string, at: number, length: number): numb
   return tied[0]?.year ?? null;
 }
 
+/**
+ * Parse kronor amounts ("1 000 000 000 kronor", "127 miljarder kronor") with their year. The brief's
+ * passages run this on the excerpt they show, so a passage's amounts (and its "Belopp:" line) never
+ * include a figure that is not in the quote.
+ */
 export function parseAmounts(text: string): Amount[] {
   const out: Amount[] = [];
   for (const sentence of sentenceSpans(text).map((sp) => text.slice(sp.start, sp.end))) {

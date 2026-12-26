@@ -1,5 +1,5 @@
 /**
- * Dedicated "reasoning completeness" marker (hemsida-5n3, code review round 1 rework).
+ * Dedicated "reasoning completeness" marker (hemsida-5n3).
  *
  * `src/data/freshness.json`'s `riksdag-<term>` watermark is NOT a completeness proof by itself:
  * `tools/ingest-riksdag.ts` advances it the moment ingestion alone finishes, with no guarantee that
@@ -53,11 +53,11 @@ export function loadCompleteThrough(path: string): string | undefined {
 }
 
 /**
- * Minor finding, code review round 2: the caller always passes a riksdag ingest watermark
+ * The caller always passes a riksdag ingest watermark
  * (`freshness.ts`'s `latestPeriod`), whose schema allows `YYYY` or `YYYY-MM` as well as a full date —
  * `reasoningCompletenessSchema.parse` below would throw mid-pipeline (after the hold-back revert) if
- * that ever happened here. Riksdag ingest always writes a full `YYYY-MM-DD` in practice (reviewer
- * judged the looser forms theoretical for this caller), so this is left as the schema's own Zod error
+ * that ever happened here. Riksdag ingest always writes a full `YYYY-MM-DD` in practice (the looser forms
+ * are theoretical for this caller), so this is left as the schema's own Zod error
  * rather than a bespoke guard; if a future ingest source legitimately writes a coarser period, add a
  * guard here with a clearer message pointing at that mismatch instead of widening this file's own
  * `isoDate`.
@@ -85,7 +85,7 @@ export function canAdvanceCompleteness(
 
 /**
  * The full gate `tools/riksdag-incremental.ts` applies before writing a new marker value, pulled out
- * as a pure function so it can be unit-tested directly (code review round 2, minor finding): the
+ * as a pure function so it can be unit-tested directly: the
  * `--fake` end-to-end CLI test for "a held-back run leaves the marker untouched" cannot distinguish a
  * correct implementation from a broken one, because under `--fake` the freshness watermark never
  * advances either way, so `watermarkAdvanced` is always false regardless of the hold-back check. This

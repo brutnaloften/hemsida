@@ -400,6 +400,36 @@ describe('processSubmission', () => {
   // Multi-document evidence (code review #367, blocking findings #1 and #2).
   // ---------------------------------------------------------------------------
 
+  it('the same document cited twice is drafted and billed once (hemsida-z5x0)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
+    tmpDirs.push(dir);
+    writeTerm(dir);
+    writeBasePromise(dir, 'val2026-c-test', { type: 'legislative' });
+    const fixtures: FakeSourceFixtures = {
+      riksdagDocuments: {
+        PR01: {
+          doktyp: 'prop',
+          rm: '2026/27',
+          beteckning: '45',
+          titel: 'Proposition 1 om testlöftet',
+          datum: '2026-10-01',
+          dokument_url_html: 'https://data.riksdagen.se/dokument/PR01',
+          text: 'Regeringen föreslår åtgärder för att genomföra testlöftet.',
+        },
+      },
+    };
+    const budget = createBudget(10);
+    const deps = fakeFixtureDeps(dir, fixtures, { budget });
+    const outcome = await processSubmission(
+      { issueNumber: 14, issueBody: EVIDENCE_BODY_MULTI('val2026-c-test', ['PR01', 'PR01']) },
+      deps,
+    );
+    expect(outcome.action).toBe('open_pr');
+    const steps = budget.summary().entries.map((e) => e.step);
+    expect(steps.filter((s) => s === 'submission-evidence-relabel')).toHaveLength(1);
+    expect(steps).toContain('submission-evidence-candidate:PR01');
+  });
+
   it('two kept documents: real spend of EACH call is recorded on the shared budget', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'process-submission-run-'));
     tmpDirs.push(dir);

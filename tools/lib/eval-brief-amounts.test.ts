@@ -81,6 +81,17 @@ describe('year attribution (hemsida-wzb2, real-data finding)', () => {
     );
   });
 
+  it('does not attach a year across a comma', () => {
+    const [amount] = parseAmounts('Anslaget för 2024 ökar, regeringen föreslår 5 000 000 kronor.');
+    expect(amount).toMatchObject({ kronor: 5_000_000, year: null });
+  });
+
+  it('treats a decimal comma as part of the amount, not as a clause boundary', () => {
+    expect(parseAmounts('Stödet för 2024 är 1,5 miljoner kronor.')).toMatchObject([
+      { kronor: 1_500_000, year: 2024 },
+    ]);
+  });
+
   it('findPassages never cites a figure its own displayed quote does not contain (HA01SkU1)', () => {
     // Real government passage: long enough that the excerpt shown is a window around the
     // matched term, not the whole paragraph. The "793 miljarder kronor" sentence sits well
