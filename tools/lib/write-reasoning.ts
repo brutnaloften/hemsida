@@ -474,8 +474,30 @@ export function hasLawInForce(
   return items.some((i) => i.kind === 'sfs' && i.date <= today);
 }
 
+/**
+ * The latest `broken` verdict in a promise's history, when the promise was broken earlier in the
+ * term and has since moved on (hemsida-fu6g): the reasoning then tells the whole story.
+ */
+export function earlierBreak(
+  history: readonly { value: string; reasoning: string; date: string }[],
+): { date: string; reasoning: string } | undefined {
+  const b = history.findLast((h) => h.value === 'broken');
+  // The prompt never shows designations (the documents are described in words), so neither does
+  // the earlier reasoning it quotes.
+  return b
+    ? { date: b.date, reasoning: b.reasoning.replace(DESIGNATION_IN_TEXT, 'ett dokument') }
+    : undefined;
+}
+const DESIGNATION_IN_TEXT =
+  /\b(?:(?:Bet|Prop|Mot|Skr|Dir)\.\s+\d{4}(?:\/\d{2})?:[\p{L}\p{N}]+|(?:SFS|SOU|Ds)\s+\d{4}:\d+)/gu;
+
 export function buildReasoningPrompt(
-  promise: { title: string; description: string; madeOn?: string | undefined },
+  promise: {
+    title: string;
+    description: string;
+    madeOn?: string | undefined;
+    earlierBreak?: { date: string; reasoning: string } | undefined;
+  },
   items: readonly ReasoningItem[],
   today: string = todayIso(),
   inquiry = false,
@@ -487,7 +509,10 @@ export function buildReasoningPrompt(
     )
     .join('\n');
   const madeOn = promise.madeOn ? `\nLöftet gavs: ${promise.madeOn}` : '';
-  return `Löfte: ${promise.title}\n${promise.description}${madeOn}\n\nDokument:\n${docs}`;
+  const broke = promise.earlierBreak
+    ? `\n\nTidigare bedömning: löftet bedömdes som brutet ${promise.earlierBreak.date}. Motiveringen då: ${promise.earlierBreak.reasoning}\nBerätta i motiveringen kort att partiet först gick emot löftet och vad som har hänt sedan.`
+    : '';
+  return `Löfte: ${promise.title}\n${promise.description}${madeOn}\n\nDokument:\n${docs}${broke}`;
 }
 
 /**

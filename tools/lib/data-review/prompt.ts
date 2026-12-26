@@ -39,8 +39,11 @@ import { renderReviewContext, type ReviewContext } from './context.ts';
  * fixture's own answer. Re-run against the fixture (`tools/eval-data-review.ts`) after any further
  * change to this checklist entry: see `tools/data-review-eval/pr326/README.md`'s
  * "hemsida-u73m" section for the real (non-circular) before/after judge-only numbers.
+ *
+ * Bumped to 4 (hemsida-fu6g): the pipeline may now set `broken` itself (the contrary-decision
+ * check), so the checklist gains `unsupported_broken`, a strict test of every new `broken`.
  */
-export const REVIEW_TEMPLATE_VERSION = 3;
+export const REVIEW_TEMPLATE_VERSION = 4;
 
 const START_HEADING = '#### Evidence constraints on the verdict';
 const END_HEADING = '#### Documents that work against a promise ("Motverkar")';
@@ -100,6 +103,7 @@ const CHECKLIST = `Checklista (kategorier från PR #326:s granskning, en för gr
 - **false_decision_claim**: motiveringen påstår att riksdagen "fattat beslut" eller "sagt ja" utan att något belägg faktiskt är en beslutad bet eller en sfs.
 - **evidence_mismatch**: det citerade belägget handlar inte egentligen om löftet det är kopplat till, eller bara om en bisats i löftestexten, inte löftets huvudsakliga åtagande. Avgörande är om avsnittets KONKRETA sakinnehåll uttrycker eller förutsätter löftets specifika åtgärd — inte om det bara ligger inom samma allmänna politikområde. Fråga dig: beskriver avsnittet verkligen DEN HÄR åtgärden (ett visst regelverk, en viss reserv, en viss myndighetsuppgift, ...), eller nämner det bara samma övergripande ämne utan att själva innehållet matchar löftets huvudsakliga åtagande? Ordagrann nyckelordsmatchning krävs INTE — en omskrivning som sakligt motsvarar åtgärden räcker. Påhittat exempel (ingen koppling till något verkligt löfte eller dokument — bara en illustration av principen): ett löfte om att "inrätta fler skolbibliotekarietjänster" beläggs INTE av ett avsnitt som bara föreslår ökade medel till skolrenoveringar i allmänhet; det är en annan åtgärd inom samma område (skola), inte bemanningen av skolbiblioteken själva — flagga evidence_mismatch. Omvänt beläggs ett löfte om att "bygga ut särskilda bussfiler i storstäderna" AV ett avsnitt som konkret föreslår separata körbanor för kollektivtrafik och framkomlighetsåtgärder i tätbebyggda områden, även om avsnittet aldrig säger ordet "bussfil" — flagga INTE evidence_mismatch bara för att orden skiljer sig, så länge sakinnehållet verkligen är åtgärden löftet efterfrågar.
 - **date_inconsistency**: en orimlig datumrelation mellan belägg (t.ex. en bet daterad före den proposition den behandlar — ofta ett platshållardatum).
+- **unsupported_broken**: en ny bedömning "broken" (Brutet) som inte håller. Pipelinen får sätta "broken", men granska den STRIKT: det krävs en uttrycklig motsatt handling av löftets eget parti, läst ur beslutets text. Godta den bara om (1) partiet självt röstade för ett beslut som gör motsatsen till löftet, eller emot ett beslut som är löftet (kontrollera punkten i vote_point och partiets röst i votes mot utskottets förslag i texten), eller, för ett regerings- eller stödparti, en lag som gör motsatsen antogs under dess mandatperiod; (2) beslutet kom efter att löftet gavs; (3) beslutet verkligen gör motsatsen, inte bara levererar mindre, en del eller något annat; (4) motiveringen beskriver handlingen korrekt och dess första mening står på egen hand. Ett betänkande som bara avslår motioner, ett löfte som bara inte har genomförts och ett regeringsbeslut mot ett oppositionsparti räcker aldrig. Partiets förklaring till sitt val (t.ex. att en grundlagsändring bara kan antas eller förkastas i sin helhet) ändrar inte bedömningen, men ska stå i motiveringen om texten ger den. Är du osäker: hard.
 - **other_rule_violation**: någon annan överträdelse av reglerna nedan, inklusive en bedömning som rört sig bakåt (regression) som pipelinen aldrig sätter automatiskt.
 - **minor**: ett verkligt men inte blockerande problem (grammatik, en generös relevansbedömning, en oklar titel) — rapportera men låt det ALDRIG göra filen ohållbar (indefensible).
 
