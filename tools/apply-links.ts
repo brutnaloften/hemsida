@@ -51,6 +51,7 @@ import { parseArgs } from 'node:util';
 import {
   applyLinks,
   applyLinksIncremental,
+  applySfsPropCaps,
   decidedAfterTerm,
   decidedBetsFor,
   isDowngrade,
@@ -69,6 +70,7 @@ import {
   type OutsideUnjudgedProp,
   type SfsInput,
   type SfsOverride,
+  sfsPropCapsSchema,
   type StoreDocument,
 } from './lib/apply-links.ts';
 import { dirOverridesSchema } from './lib/dir-overrides.ts';
@@ -309,10 +311,19 @@ if (values['sfs-store']) {
   const corrections = existsSync(correctionsFile)
     ? sfsPropCorrectionsSchema.parse(loadJson(correctionsFile))
     : {};
+  const byProp = applySfsPropCorrections(sfsStore, corrections);
+  // A ceiling on the laws of a hand-read proposition whose law is not issued yet (hemsida-7mch).
+  const capsFile = resolve(root, 'tools/sfs-prop-caps.json');
+  const caps = existsSync(capsFile) ? sfsPropCapsSchema.parse(loadJson(capsFile)) : {};
   sfs = {
     laws: sfsStore.laws,
-    byProp: applySfsPropCorrections(sfsStore, corrections),
-    judgements: sfsJudgements(sfsResults, overrides),
+    byProp,
+    judgements: applySfsPropCaps(
+      sfsJudgements(sfsResults, overrides),
+      byProp,
+      caps,
+      new Set(Object.keys(overrides)),
+    ),
   };
   // Laws judged from the law side (judge-sfs --outside-laws) link their own proposition.
   const outside = (

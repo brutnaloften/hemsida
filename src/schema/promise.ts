@@ -505,9 +505,15 @@ function citesDesignation(text: string, designation: string): boolean {
 /**
  * Evidence-to-verdict constraints for the CURRENT verdict (history entries are not checked; they
  * were judged against the evidence available at the time). Only Riksdag evidence counts, and a
- * `contradicts` entry never qualifies a verdict, with two exceptions, both only for `broken`: the
- * party's own contrary motion on an opposition-only budget promise, and a cited law (`sfs`) that
- * does the opposite of a promise with a government or support party; `agreement` evidence never qualifies; `budget` evidence only through the budget verdict rule; `statistic` evidence only through the statistic verdict rule. See "Verdict" in docs/data-model.md.
+ * `contradicts` entry never qualifies a verdict, with three exceptions, all only for `broken`: the
+ * party's own contrary motion on an opposition-only budget promise, a cited law (`sfs`) that
+ * does the opposite of a promise with a government or support party, and, on a negative promise
+ * (`negative: true`, a promise not to do something), a cited entry of any Riksdag kind that is the
+ * act the promise ruled out (for an opposition-only negative promise only the party's own `mot`);
+ * `agreement` evidence never qualifies; `budget` evidence only through the budget verdict rule;
+ * `statistic` evidence only through the statistic verdict rule. An opposition-only inquiry promise
+ * may also be judged on the party's own motion (`mot`), as an opposition-only budget promise is.
+ * See "Verdict" in docs/data-model.md.
  */
 function checkVerdictEvidence(
   p: {
@@ -519,12 +525,13 @@ function checkVerdictEvidence(
     evidence: Evidence[];
     committee?: string | undefined;
     keywords: string[];
+    negative?: true | undefined;
   },
   ctx: z.core.$RefinementCtx,
 ): void {
   const { value, reasoning } = p.verdict;
-  // A document that works against the promise never qualifies a verdict; the two exceptions, both
-  // for `broken`, are checked separately below.
+  // A document that works against the promise never qualifies a verdict; the exceptions, all for
+  // `broken`, are checked separately below.
   const riksdag = p.evidence.filter(isRiksdagEvidence).filter((e) => e.relevance !== 'contradicts');
   const fail = (message: string) =>
     ctx.addIssue({ code: 'custom', path: ['verdict', 'value'], message });
@@ -573,22 +580,36 @@ function checkVerdictEvidence(
   const budgetOutcome = anchored && tiered.some((e) => e.tier === 'outcome');
   // An opposition-only budget promise is judged on the party's own act: a motion (its budget
   // alternative) that proposes the money. `fulfilled` needs a motion judged to cover all of it.
-  const oppositionOnlyBudget =
-    p.type === 'budget' &&
-    p.parties.length > 0 &&
-    p.parties.every((x) => p.roles[x] === 'opposition');
-  const ownAct = oppositionOnlyBudget ? riksdag.filter((e) => e.kind === 'mot') : [];
+  // The same holds for an opposition-only inquiry promise (hemsida-89cr): the party cannot appoint
+  // an inquiry, so its own motion asking for it is its act.
+  const oppositionOnly =
+    p.parties.length > 0 && p.parties.every((x) => p.roles[x] === 'opposition');
+  const oppositionOnlyBudget = p.type === 'budget' && oppositionOnly;
+  const oppositionOnlyInquiry = p.type === 'inquiry' && oppositionOnly;
+  const ownAct =
+    oppositionOnlyBudget || oppositionOnlyInquiry ? riksdag.filter((e) => e.kind === 'mot') : [];
   // A law that does the opposite of a promise is naturally tagged `contradicts`. It can document
   // `broken` only for a promise with a government or support party: government acts never break an
   // opposition party's promise (docs/data-model.md, "Documents that work against a promise").
   const hasGoverningParty = Object.values(p.roles).some(
     (r) => r === 'government' || r === 'support',
   );
-  const contraryLaws = hasGoverningParty
-    ? p.evidence
-        .filter(isRiksdagEvidence)
-        .filter((e) => e.kind === 'sfs' && e.relevance === 'contradicts')
-    : [];
+  const contradicting = p.evidence
+    .filter(isRiksdagEvidence)
+    .filter((e) => e.relevance === 'contradicts');
+  // On a negative promise (a promise NOT to do something, hemsida-pc2f) the contrary act is the
+  // very act the promise ruled out, which is naturally tagged `contradicts` whatever its kind: a
+  // directive, a proposition or a law. For an opposition-only negative promise only the party's own
+  // motion counts, since government acts never break an opposition promise.
+  const contraryActs = p.negative
+    ? hasGoverningParty
+      ? contradicting
+      : oppositionOnly
+        ? contradicting.filter((e) => e.kind === 'mot')
+        : []
+    : hasGoverningParty
+      ? contradicting.filter((e) => e.kind === 'sfs')
+      : [];
 
   if (
     value === 'in_progress' &&
@@ -626,10 +647,16 @@ function checkVerdictEvidence(
   if (value === 'fulfilled' || value === 'partially_fulfilled') {
     if (p.type === 'inquiry') {
       // An inquiry promise is met once the government has appointed the inquiry: the directive is the
-      // evidence, a later SOU is only shown. No law is needed (or expected) for it.
-      if (!riksdag.some((e) => e.kind === 'dir')) {
+      // evidence, a later SOU is only shown. No law is needed (or expected) for it. An opposition-only
+      // inquiry promise may instead rest on the party's own motion asking for the inquiry.
+      if (
+        !riksdag.some((e) => e.kind === 'dir') &&
+        !(value === 'partially_fulfilled'
+          ? ownAct.length > 0
+          : ownAct.some((e) => e.relevance === 'full'))
+      ) {
         fail(
-          `verdict ${value} on an inquiry promise requires Riksdag evidence of kind dir (the inquiry directive; agreement and budget evidence do not count)`,
+          `verdict ${value} on an inquiry promise requires Riksdag evidence of kind dir (the inquiry directive; agreement and budget evidence do not count), or, for an opposition-only inquiry promise, a mot entry (the party's own motion asking for the inquiry${value === 'fulfilled' ? ', with relevance full' : ''})`,
         );
       }
     } else if (p.type === 'outcome') {
@@ -689,9 +716,9 @@ function checkVerdictEvidence(
     // A recorded vote alone proves nothing: nearly every decided bet has one, and `yes`/`no` answer
     // the committee's proposal, so the schema cannot tell which way a party went on the promise.
     // The reasoning has to name the document, a vote's betänkande included.
-    if (![...riksdag, ...contraryLaws].some((e) => citesDesignation(reasoning, e.designation))) {
+    if (![...riksdag, ...contraryActs].some((e) => citesDesignation(reasoning, e.designation))) {
       fail(
-        'verdict broken requires reasoning that cites the designation of a Riksdag evidence entry: the betänkande with the contrary vote, or the document documenting the reversal (a contradicts entry counts only if it is a law (sfs) and the promise has a government or support party)',
+        "verdict broken requires reasoning that cites the designation of a Riksdag evidence entry: the betänkande with the contrary vote, or the document documenting the reversal (a contradicts entry counts only if it is a law (sfs) and the promise has a government or support party, or if the promise is negative: any kind with a government or support party, the party's own mot if opposition-only)",
       );
     }
   }
@@ -740,6 +767,13 @@ export const promiseSchema = z
     area: z.enum(AREAS),
     committee: z.string().optional(),
     keywords: z.array(z.string()).default([]),
+    /**
+     * A promise NOT to do something ("inte höja skatten", "kommer inte att driva förslag om ...").
+     * Only `true` is written; leave it out for an ordinary promise. On a negative promise a
+     * `contradicts` entry that is the act the promise ruled out can back `broken` (hemsida-pc2f,
+     * docs/data-model.md, "Negative promises").
+     */
+    negative: z.literal(true).optional(),
     verdict: verdictSchema,
     evidence: z.array(evidenceSchema).default([]),
   })
