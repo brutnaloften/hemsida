@@ -6,6 +6,7 @@ const p = (id: string, value: string, date: string, history: string[]) =>
     id,
     title: `Löfte ${id}`,
     parties: ['M'],
+    roles: { M: 'government' },
     verdict: { value, date, history: history.map((v) => ({ value: v })) },
   }) as never;
 
@@ -18,6 +19,11 @@ describe('buildRecentChanges', () => {
     ]);
     expect(out.map((c) => c.id)).toEqual(['c', 'a', 'b']);
     expect(out[0]).toMatchObject({ from: 'in_progress', to: 'fulfilled', date: '2026-12-10' });
+  });
+
+  it("carries the promise's party roles, for the party chips", () => {
+    const [c] = buildRecentChanges([p('a', 'fulfilled', '2026-12-10', ['in_progress'])]);
+    expect(c.roles).toEqual({ M: 'government' });
   });
 
   it('uses only the latest transition', () => {

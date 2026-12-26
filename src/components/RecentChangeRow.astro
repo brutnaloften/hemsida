@@ -21,7 +21,7 @@ const base = siteBase();
     {
       change.parties.map((party) => (
         <span title={partyName(party)}>
-          <PartyChip party={party} size="inline" decorative />
+          <PartyChip party={party} role={change.roles[party]} size="inline" decorative />
           <span class="sr-only">{partyName(party)}</span>
         </span>
       ))
