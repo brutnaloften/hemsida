@@ -264,6 +264,34 @@ describe('apply-links CLI', () => {
     expect(after.evidence.map((e) => (e as { dok_id?: string }).dok_id)).toContain('D1');
   });
 
+  it('leaves the file unchanged and warns when a rejected entry is what the kept verdict rests on (hemsida-7fln)', () => {
+    const t = setup();
+    t.write('src/data/2022-2026/rejected-candidates.json', [
+      { promise_id: 'tido-x', dok_id: 'sfs-2026-100' },
+    ]);
+    const before = readFileSync(t.file, 'utf8');
+    const out = spawnSync(
+      'node',
+      [
+        '--experimental-strip-types',
+        join(import.meta.dirname, 'apply-links.ts'),
+        '--root',
+        t.root,
+        '--run',
+        'r1',
+        '--sfs-store',
+        join(t.root, 'sfs-store.json'),
+        '--sfs-run',
+        t.results('full-run', 'full'),
+      ],
+      { encoding: 'utf8' },
+    );
+    expect(out.status).toBe(0);
+    expect(out.stderr).toContain('-1 rejected documents dropped');
+    expect(out.stderr).toMatch(/tido-x: kept fulfilled verdict no longer validates/);
+    expect(readFileSync(t.file, 'utf8')).toBe(before);
+  });
+
   it('does not let an outside law decided after the term link its proposition (hemsida-vi01)', () => {
     const t = setup();
     const store = t.write('late-store.json', {
@@ -366,6 +394,25 @@ describe('apply-links CLI', () => {
       const t = setup();
       const none = t.results('none-run', 'none');
       t.run([none], '--incremental');
+      expect(t.verdict()).toBe('fulfilled');
+    });
+
+    it('applies a new SFS judgement to a promise the link run has no pair for (hemsida-pur9)', () => {
+      const t = setup();
+      // The promise as committed before the law was judged: in_progress through P1, no sfs entry.
+      const inProgress = applyLinks(base, [linkPair], new Map([['P1', prop]]), '2026-11-10')!;
+      expect(inProgress.verdict.value).toBe('in_progress');
+      writeFileSync(
+        t.file,
+        JSON.stringify(promiseSchema.parse({ ...base, ...inProgress }), null, 2),
+      );
+      // This link run has nothing for tido-x; only the SFS run judges its law.
+      writeFileSync(join(t.root, 'tools/out/link-runs/r1/results.json'), '[]');
+      const full = t.results('full-run', 'full');
+      // A full (non-incremental) run still needs a pair: it would otherwise rebuild from nothing.
+      t.run([full]);
+      expect(t.verdict()).toBe('in_progress');
+      t.run([full], '--incremental');
       expect(t.verdict()).toBe('fulfilled');
     });
 

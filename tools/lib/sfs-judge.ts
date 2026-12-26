@@ -119,8 +119,10 @@ export interface SfsPair {
 /**
  * One pair per (promise, law): only legislative promises, only laws reached through a proposition that
  * is already linked as evidence (relevance full or partial, not `contradicts`). With `since`, a law
- * reached only through propositions dated before it is dropped (laws also reached through a newer
- * proposition are kept, with `prop_ids` restricted to the newer ones). Sorted by id.
+ * reached only through propositions dated before it is dropped; a law also reached through a newer
+ * proposition is kept with its full `prop_ids`, so the judge sees the same context (and the pair has
+ * the same cache key) as in a run without `since` (hemsida-q9f6). Under `since`, a linked proposition
+ * that reaches a law but has no date in `docs` throws instead of being silently dropped. Sorted by id.
  */
 export function planSfsPairs(
   promises: readonly PlannablePromise[],
@@ -157,7 +159,6 @@ export function planSfsPairs(
     const linked = new Set(
       p.evidence
         .filter((e) => e.kind === 'prop' && (e.relevance === 'full' || e.relevance === 'partial'))
-        .filter((e) => !opts.since || (propDateById.get(e.dok_id!) ?? '') >= opts.since)
         .map((e) => e.dok_id!)
         .map((id) => canonical.get(id) ?? id),
     );
@@ -170,7 +171,16 @@ export function planSfsPairs(
         set.add(propId);
       }
     }
+    const isNew = (propId: string): boolean => {
+      const datum = propDateById.get(propId);
+      if (datum === undefined)
+        throw new Error(
+          `--since: proposition ${propId} (linked on ${p.id}) has no date in the Riksdag store, so it cannot be compared with ${opts.since}`,
+        );
+      return datum >= opts.since!;
+    };
     for (const [key, propIds] of byLaw) {
+      if (opts.since && ![...propIds].some(isNew)) continue;
       const law = sfs.laws[key]!;
       pairs.push({
         id: `${p.id}::${key}`,
@@ -800,6 +810,14 @@ export function parseApiCoverage(
 }
 
 /**
+ * The `api` judge's `max_tokens`, which `estimateCostUsd`'s worst-case output must assume
+ * (hemsida-m6te, same gap as hemsida-8b2j in write-reasoning): with several requests in flight the
+ * guard reserves each one's estimate, so a short-output guess let a batch of long (or truncated)
+ * responses overspend the cap. Exported so the two stay in sync.
+ */
+export const SFS_JUDGE_MAX_OUTPUT_TOKENS = 1024;
+
+/**
  * Billed Messages API (needs ANTHROPIC_API_KEY, gated behind `assertCiApiBilling`). Cost is computed
  * from the response's real token usage at the per-model price table in `api-billing.ts`, not the flat
  * `estimateCostUsd` guess, so `--max-cost` caps real spend.
@@ -810,7 +828,7 @@ export function createApiCoverageJudge(model: string, client?: Anthropic): Cover
     async judge(prompt, instructions) {
       const response = await (client ??= createClient()).messages.create({
         model,
-        max_tokens: 1024,
+        max_tokens: SFS_JUDGE_MAX_OUTPUT_TOKENS,
         system: `${instructions}\n\nAlways call the \`coverage\` tool with your answer; never reply with plain text.`,
         tools: [
           {
@@ -909,8 +927,10 @@ export interface RunSummary {
 }
 
 /**
- * Flat price used to estimate a request before it is sent (input at Sonnet pricing plus a small
- * output, scaled by 1.5 after the pilot: SDK overhead made real cost about 1.5x the raw estimate).
+ * Flat price used to estimate a request before it is sent (input at Sonnet pricing plus the
+ * worst-case output of `SFS_JUDGE_MAX_OUTPUT_TOKENS`, scaled by 1.5 after the pilot: SDK overhead made
+ * real cost about 1.5x the raw estimate). The output used to be a 400-token guess; under concurrency
+ * that under-reserved for long responses (hemsida-m6te).
  * This predates `api-billing.ts`'s price table and still uses the older Sonnet rate it was tuned
  * against ($3/$15 per MTok) rather than the current `claude-sonnet-5-5` price ($2/$10) — deliberately
  * left higher: it is only a pre-send sizing guess for the budget guard (`runRequests`'s
@@ -918,7 +938,9 @@ export interface RunSummary {
  * afterwards, so overestimating here makes the guard conservative rather than wrong.
  */
 export const estimateCostUsd = (prompt: string, instructions: string): number =>
-  1.5 * (((prompt.length + instructions.length) / 3) * (3 / 1e6) + 400 * (15 / 1e6));
+  1.5 *
+  (((prompt.length + instructions.length) / 3) * (3 / 1e6) +
+    SFS_JUDGE_MAX_OUTPUT_TOKENS * (15 / 1e6));
 
 /** Runs the uncached requests with a concurrency limit and a hard cost guard; completed ones are cached. */
 export async function runRequests(

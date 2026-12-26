@@ -7,7 +7,7 @@ const readJson = (path: string) => JSON.parse(readFileSync(new URL(path, root), 
 
 interface PromiseFile {
   id: string;
-  evidence: { kind?: string; dok_id?: string; note?: string | null }[];
+  evidence: { kind?: string; dok_id?: string; note?: string | null; date?: string }[];
 }
 
 const promises = readdirSync(new URL('src/data/', root))
@@ -30,6 +30,19 @@ describe('tools/sfs-overrides.json', () => {
       const entry = byId.get(promiseId)?.evidence.find((e) => e.kind === 'sfs' && e.dok_id === law);
       // A full entry carries no note.
       return entry?.note && entry.note !== override.missing_sv ? [key] : [];
+    });
+    expect(stale).toEqual([]);
+  });
+
+  // An `ikraft` override dates the promise's sfs entry (hemsida-g0xf); keep the two in step.
+  it('has the same ikraft as the date of the sfs entry committed on the promise', () => {
+    const overrides: Record<string, SfsOverride> = readJson('tools/sfs-overrides.json');
+    const byId = new Map(promises.map((p) => [p.id, p]));
+    const stale = Object.entries(overrides).flatMap(([key, override]) => {
+      if (!override.ikraft) return [];
+      const [promiseId, law] = key.split('::');
+      const entry = byId.get(promiseId)?.evidence.find((e) => e.kind === 'sfs' && e.dok_id === law);
+      return entry && entry.date !== override.ikraft ? [key] : [];
     });
     expect(stale).toEqual([]);
   });

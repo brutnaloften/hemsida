@@ -12,7 +12,7 @@
  *    delivers a law through the SFS step below; and an `outcome` promise never reaches `in_progress`
  *    from Riksdag documents at all (a measured result decides it, see docs/data-model.md);
  *  - never `no_evidence` (the search must be exhaustive first) and never `broken` (a `contradicts`
- *    label is only reported);
+ *    label is written as `contradicts` evidence, "Motverkar", but never counts toward a verdict);
  *  - SFS (only when `sfs` is passed, and only for `legislative` promises): the laws reached through the
  *    propositions in the evidence (`sfs.byProp`) become `sfs` evidence when the judge (or an override)
  *    gave them coverage full, partial or weaker (relevance `full` for full, otherwise `partial`, with
@@ -255,6 +255,8 @@ export interface SfsJudgement {
   label: SfsLabel;
   confidence: 'high' | 'medium' | 'low';
   missing_sv: string;
+  /** In-force date for this promise only, from an override (`SfsOverride.ikraft`). */
+  ikraft?: string;
 }
 
 export interface SfsOverride {
@@ -262,6 +264,13 @@ export interface SfsOverride {
   reason: string;
   /** Replaces the judge's note about what the law leaves out (default: the judge's own note). */
   missing_sv?: string;
+  /**
+   * YYYY-MM-DD: the in-force date of the provisions this promise rests on, when the law enters into
+   * force in stages ("träder i kraft den 1 januari 2023 och i övrigt den 1 juli 2023 i fråga om ...")
+   * and the SFS register's single `ikraft` is the wrong one for this promise (hemsida-g0xf). It
+   * becomes the sfs entry's `date`, and so the date the reasoning gives.
+   */
+  ikraft?: string;
 }
 
 /** The slice of an SFS law the verdict rules need (a subset of `SfsLaw`). */
@@ -354,10 +363,13 @@ export function sfsJudgements(
   }
   for (const [id, o] of Object.entries(overrides)) {
     const old = out.get(id);
+    if (o.ikraft !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(o.ikraft))
+      throw new Error(`sfs override ${id}: ikraft must be YYYY-MM-DD, got ${o.ikraft}`);
     out.set(id, {
       label: o.label,
       confidence: 'high',
       missing_sv: o.label === 'full' ? '' : (o.missing_sv ?? old?.missing_sv ?? ''),
+      ...(o.ikraft ? { ikraft: o.ikraft } : {}),
     });
   }
   return out;
@@ -540,11 +552,13 @@ function sfsOutcome(
       if (!law || !judgement || judgement.label === 'none') continue;
       // Decided by the next term's Riksdag: not a delivery of this term.
       if (decidedAfterTerm(law, term)) continue;
-      if (!law.ikraft) {
+      // A per-promise date from an override wins over the register's (hemsida-g0xf).
+      const ikraft = judgement.ikraft ?? law.ikraft;
+      if (!ikraft) {
         undated++;
         continue;
       }
-      if (!seen.has(key)) seen.set(key, { key, law: { ...law, ikraft: law.ikraft }, judgement });
+      if (!seen.has(key)) seen.set(key, { key, law: { ...law, ikraft }, judgement });
     }
   }
   const laws = [...seen.values()].sort(
@@ -594,6 +608,18 @@ function distinctGaps(texts: readonly string[]): string[] {
     if (!byKey.has(key)) byKey.set(key, text);
   }
   return [...byKey.values()];
+}
+
+/**
+ * Placeholder sentence listing every document in the written evidence that works against the
+ * promise, including a `contradicts` entry kept from an earlier run that this run did not judge
+ * (hemsida-z5d); empty when there is none.
+ */
+function opposedSentence(riksdag: readonly RiksdagEvidence[]): string {
+  const opposed = riksdag.filter((e) => e.relevance === 'contradicts');
+  if (opposed.length === 0) return '';
+  const list = opposed.map((e) => `${e.designation} (${e.title})`).join('; ');
+  return `${opposed.length === 1 ? 'Ett dokument' : 'Dokument'} motverkar löftet: ${list}.`;
 }
 
 /** Placeholder sentences about the laws; write-reasoning replaces them with prose later. */
@@ -796,44 +822,13 @@ export function applyLinks(
   const pairs = withDirOverrides(promise, rawPairs, docs, dirOverrides).map((p) =>
     withRelevanceOverride(p, relevanceOverrides),
   );
-  // Budget promises are judged by the budget flow (anslag and macro data), never by link evidence.
-  if (UNMANAGED_TYPES.has(promise.type)) return null;
-  // `expired` is set only by the term-end sweep; a link run never recomputes or overwrites it.
-  if (promise.verdict.value === 'expired') return null;
-  // `unfulfilled`, `abandoned` and `broken` come only from an individual assessment that read the
-  // documents (docs/data-model.md); this tool cannot reproduce them, so a rerun keeps them.
-  if (INDIVIDUAL_VERDICTS.has(promise.verdict.value)) return null;
+  if (applyLinksIneligibility(promise, sfs, rejected) !== null) return null;
   const rerunAi = promise.verdict.assessedBy === 'ai';
-  if (!rerunAi && promise.verdict.value !== 'unassessed') return null;
-  // A fulfilled / partially_fulfilled verdict is only reproducible from what this tool reads: laws
-  // for a legislative promise (so only with SFS input), a directive for an inquiry. Anywhere else
-  // it was set by another flow and recomputing would downgrade it: keep it.
-  if (
-    ['fulfilled', 'partially_fulfilled'].includes(promise.verdict.value) &&
-    !(promise.type === 'inquiry' || (promise.type === 'legislative' && sfs))
-  )
-    return null;
   // With SFS input the sfs entries are recomputed from the judgements; otherwise they stay as they are.
   const useSfs = !!sfs && promise.type === 'legislative';
   const allRiksdag = promise.evidence.filter(isRiksdagEvidence);
   const existingSfs = useSfs ? allRiksdag.filter((e) => e.kind === 'sfs') : [];
   const existingRiksdag = useSfs ? allRiksdag.filter((e) => e.kind !== 'sfs') : allRiksdag;
-  // Unassessed with a dir/sou/ds/prop already attached was curated by someone: leave it. A budget-
-  // bill chapter alone does not count as that signal (hemsida-1ds7, round 4 review): this tool
-  // itself can leave an `unassessed` promise with only a budget-bill chapter as evidence (the
-  // lone-chapter and SFS-step fallbacks below), and that must not look hand-curated, or a later run
-  // with a real dir/sou/ds/prop would never be allowed to attach it or promote the promise.
-  if (
-    !rerunAi &&
-    existingRiksdag.some(
-      (e) =>
-        isSupporting(e) &&
-        PLANNING.has(e.kind) &&
-        !rejected.has(e.dok_id) &&
-        !isBudgetPropEvidence(e),
-    )
-  )
-    return null;
   const otherEvidence = promise.evidence.filter((e) => !isRiksdagEvidence(e));
 
   // A `bet` evidence entry inherently means a decision (docs/data-model.md): there is no "pending"
@@ -1000,16 +995,7 @@ export function applyLinks(
   }
 
   if (promise.type === 'inquiry') {
-    return applyInquiry(
-      promise,
-      evidence,
-      riksdag,
-      entries,
-      contradicting,
-      rerunAi,
-      sameEvidence,
-      today,
-    );
+    return applyInquiry(promise, evidence, riksdag, entries, rerunAi, sameEvidence, today);
   }
 
   // SFS: laws reached through the linked propositions. A budget bill counts only when one of its
@@ -1077,7 +1063,6 @@ export function applyLinks(
   const full = planning.some((e) => e.pair.label === 'match');
   const list = (xs: typeof entries) =>
     xs.map((e) => `${designationOf(e.doc)} (${e.doc.titel})`).join('; ');
-  const opposed = contradicting.filter((e) => riksdag.some((r) => r.dok_id === e.doc.dok_id));
   const reasoning = [
     `${planning.length === 1 ? 'Ett dokument' : 'Dokument'} i riksdagens register visar att åtgärden pågår: ${list(planning)}.`,
     full
@@ -1087,9 +1072,7 @@ export function applyLinks(
       : planning.length === 1
         ? 'Dokumentet behandlar bara en del av löftet.'
         : 'Dokumenten behandlar bara delar av löftet.',
-    opposed.length > 0
-      ? `${opposed.length === 1 ? 'Ett dokument' : 'Dokument'} motverkar löftet: ${list(opposed)}.`
-      : '',
+    opposedSentence(riksdag),
     ...(outcome
       ? [
           decided.length > 0 ? `Riksdagen har även fattat beslut i ${list(decided)}.` : '',
@@ -1132,7 +1115,6 @@ function applyInquiry(
   evidence: Evidence[],
   riksdag: readonly RiksdagEvidence[],
   entries: readonly { pair: JudgedPair; doc: StoreDocument }[],
-  contradicting: readonly { pair: JudgedPair; doc: StoreDocument }[],
   rerunAi: boolean,
   sameEvidence: boolean,
   today: string,
@@ -1159,7 +1141,6 @@ function applyInquiry(
   const later = entries.filter(
     (e) => ['sou', 'ds'].includes(e.doc.doktyp) && dirDocs.some((d) => e.doc.datum > d.doc.datum),
   );
-  const opposed = contradicting.filter((e) => riksdag.some((r) => r.dok_id === e.doc.dok_id));
   const plural = dirDocs.length > 1;
   // A supplementary directive changes an inquiry that already exists; it does not appoint one.
   const supplementary =
@@ -1178,9 +1159,7 @@ function applyInquiry(
     later.length > 0
       ? `${later.length === 1 ? 'Utredningens betänkande' : 'Betänkanden'} ${list(later)} visas som underlag och påverkar inte bedömningen.`
       : '',
-    opposed.length > 0
-      ? `${opposed.length === 1 ? 'Ett dokument' : 'Dokument'} motverkar löftet: ${list(opposed)}.`
-      : '',
+    opposedSentence(riksdag),
   ]
     .filter((t) => t !== '')
     .join(' ');
@@ -1490,9 +1469,96 @@ export const APPLY_LINKS_NO_CHANGE_REASONS = [
 export type ApplyLinksNoChangeReason = (typeof APPLY_LINKS_NO_CHANGE_REASONS)[number];
 
 /**
+ * The downgrade guard's merge (tools/apply-links.ts): a run that would lower a fulfilled /
+ * partially_fulfilled verdict keeps the committed verdict, and its evidence becomes the committed
+ * Riksdag evidence plus only the documents this run adds that are not there yet (hemsida-jbi5).
+ * `applied.evidence` cannot be used wholesale: it was recomputed from the same partial input that
+ * caused the downgrade, so it can lack the very evidence (e.g. the sfs law) the kept verdict needs.
+ * An existing entry is never changed by this path. A committed entry on the rejection list is
+ * dropped, as `applyLinks` would drop it (hemsida-7fln); the caller must check the result still
+ * validates, since a dropped entry may be what the kept verdict rests on. The kept verdict's
+ * reasoning is not rewritten here: the promise lands in `--touched-out`, so the CI write-reasoning
+ * step rewrites it from the merged evidence; a `contradicts` document merged under a fulfilled
+ * verdict never counts toward the verdict (docs/data-model.md, "Motverkar"). Null when nothing
+ * changes.
+ */
+export function mergeUnderKeptVerdict(
+  promise: PromiseRecord,
+  applied: Pick<Applied, 'evidence'>,
+  rejected: ReadonlySet<string>,
+): { applied: Pick<Applied, 'evidence' | 'verdict'>; added: string[]; removed: string[] } | null {
+  const committedRiksdag = promise.evidence.filter(isRiksdagEvidence);
+  const existingRiksdag = committedRiksdag.filter((e) => !rejected.has(e.dok_id));
+  const removed = committedRiksdag.filter((e) => rejected.has(e.dok_id)).map((e) => e.dok_id);
+  const existingIds = new Set(committedRiksdag.map((e) => e.dok_id));
+  const newRiksdag = applied.evidence
+    .filter(isRiksdagEvidence)
+    .filter((e) => !existingIds.has(e.dok_id) && !rejected.has(e.dok_id));
+  if (newRiksdag.length === 0 && removed.length === 0) return null;
+  const mergedRiksdag = [...existingRiksdag, ...newRiksdag].sort(
+    (a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id),
+  );
+  const otherEvidence = promise.evidence.filter((e) => !isRiksdagEvidence(e));
+  return {
+    applied: { evidence: [...otherEvidence, ...mergedRiksdag], verdict: promise.verdict },
+    added: newRiksdag.map((e) => e.dok_id),
+    removed,
+  };
+}
+
+/**
+ * The guards that make `applyLinks` leave a promise untouched before it looks at any pair, in order;
+ * null when the promise is eligible. The one implementation both `applyLinks` and
+ * `explainApplyLinksNoChange` use (hemsida-e318), so a guard added here is reported correctly too.
+ */
+export function applyLinksIneligibility(
+  promise: PromiseRecord,
+  sfs: SfsInput | undefined,
+  rejected: ReadonlySet<string>,
+): Exclude<ApplyLinksNoChangeReason, 'no_actual_change'> | null {
+  // Budget promises are judged by the budget flow (anslag and macro data), never by link evidence.
+  if (UNMANAGED_TYPES.has(promise.type)) return 'unmanaged_type';
+  // `expired` is set only by the term-end sweep; a link run never recomputes or overwrites it.
+  if (promise.verdict.value === 'expired') return 'expired';
+  // `unfulfilled`, `abandoned` and `broken` come only from an individual assessment that read the
+  // documents (docs/data-model.md); this tool cannot reproduce them, so a rerun keeps them.
+  if (INDIVIDUAL_VERDICTS.has(promise.verdict.value)) return 'unreproducible_verdict';
+  const rerunAi = promise.verdict.assessedBy === 'ai';
+  if (!rerunAi && promise.verdict.value !== 'unassessed') return 'not_ai_assessed';
+  // A fulfilled / partially_fulfilled verdict is only reproducible from what this tool reads: laws
+  // for a legislative promise (so only with SFS input), a directive for an inquiry. Anywhere else
+  // it was set by another flow and recomputing would downgrade it: keep it.
+  if (
+    ['fulfilled', 'partially_fulfilled'].includes(promise.verdict.value) &&
+    !(promise.type === 'inquiry' || (promise.type === 'legislative' && sfs))
+  )
+    return 'unreproducible_verdict';
+  const useSfs = !!sfs && promise.type === 'legislative';
+  const allRiksdag = promise.evidence.filter(isRiksdagEvidence);
+  const existingRiksdag = useSfs ? allRiksdag.filter((e) => e.kind !== 'sfs') : allRiksdag;
+  // Unassessed with a dir/sou/ds/prop already attached was curated by someone: leave it. A budget-
+  // bill chapter alone does not count as that signal (hemsida-1ds7, round 4 review): this tool
+  // itself can leave an `unassessed` promise with only a budget-bill chapter as evidence (the
+  // lone-chapter and SFS-step fallbacks below), and that must not look hand-curated, or a later run
+  // with a real dir/sou/ds/prop would never be allowed to attach it or promote the promise.
+  if (
+    !rerunAi &&
+    existingRiksdag.some(
+      (e) =>
+        isSupporting(e) &&
+        PLANNING.has(e.kind) &&
+        !rejected.has(e.dok_id) &&
+        !isBudgetPropEvidence(e),
+    )
+  )
+    return 'curated_planning_evidence';
+  return null;
+}
+
+/**
  * Diagnostic twin of `applyLinksIncremental`'s null return: when that call already returned null
- * for the same `promise`/`sfs`/`rejected`, this replays `applyLinks`'s own early-return guards (in
- * the same order) plus the "curated by someone" guard to say which one actually produced it,
+ * for the same `promise`/`sfs`/`rejected`, this runs `applyLinks`'s own early-return guards
+ * (`applyLinksIneligibility`, the same function) to say which one actually produced it,
  * instead of a caller guessing or reporting one fixed cause. Only takes the arguments those guards
  * actually read — not `applyLinksIncremental`'s full argument list — since the remaining guards
  * (decided-by/bet-decided filtering, dir overrides, baseline synthesis) never return null
@@ -1505,31 +1571,7 @@ export function explainApplyLinksNoChange(
   sfs?: SfsInput,
   rejected: ReadonlySet<string> = new Set(),
 ): ApplyLinksNoChangeReason {
-  if (UNMANAGED_TYPES.has(promise.type)) return 'unmanaged_type';
-  if (promise.verdict.value === 'expired') return 'expired';
-  if (INDIVIDUAL_VERDICTS.has(promise.verdict.value)) return 'unreproducible_verdict';
-  const rerunAi = promise.verdict.assessedBy === 'ai';
-  if (!rerunAi && promise.verdict.value !== 'unassessed') return 'not_ai_assessed';
-  if (
-    ['fulfilled', 'partially_fulfilled'].includes(promise.verdict.value) &&
-    !(promise.type === 'inquiry' || (promise.type === 'legislative' && sfs))
-  )
-    return 'unreproducible_verdict';
-  const useSfs = !!sfs && promise.type === 'legislative';
-  const allRiksdag = promise.evidence.filter(isRiksdagEvidence);
-  const existingRiksdag = useSfs ? allRiksdag.filter((e) => e.kind !== 'sfs') : allRiksdag;
-  if (
-    !rerunAi &&
-    existingRiksdag.some(
-      (e) =>
-        isSupporting(e) &&
-        PLANNING.has(e.kind) &&
-        !rejected.has(e.dok_id) &&
-        !isBudgetPropEvidence(e),
-    )
-  )
-    return 'curated_planning_evidence';
-  return 'no_actual_change';
+  return applyLinksIneligibility(promise, sfs, rejected) ?? 'no_actual_change';
 }
 
 /**

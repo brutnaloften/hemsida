@@ -34,8 +34,9 @@
  * committed evidence is treated as an already-judged baseline, so a run that only covers part of a
  * term adds to that baseline instead of recomputing from (and so only reflecting) itself: existing
  * evidence is never removed, and never downgraded in confidence or relevance (see
- * tools/lib/apply-links.ts, `applyLinksIncremental`). Only promises with at least one pair in the
- * given runs are touched; every other promise's file is left byte-identical. Mutually exclusive with
+ * tools/lib/apply-links.ts, `applyLinksIncremental`). Only promises with at least one proposed pair
+ * in the given runs, or a law judgement in the given --sfs-run results, are touched; every other
+ * promise's file is left byte-identical. Mutually exclusive with
  * --allow-downgrade (a plain error, since the point of --incremental is that nothing is ever lowered).
  * --touched-out <file>: with --incremental, write the ids of every promise this run actually changed
  * to <file> as a JSON array (for a later CI step that re-writes reasoning for just those promises).
@@ -54,6 +55,7 @@ import {
   decidedBetsFor,
   isDowngrade,
   mergeRunPairs,
+  mergeUnderKeptVerdict,
   orphanedBetCandidates,
   mergeSfsResults,
   outsidePropsForJudging,
@@ -256,6 +258,9 @@ function currentlyDecidedOf(dokId: string): boolean | undefined {
 let sfs: SfsInput | undefined;
 // Propositions of multi-proposition outside laws that no link run has judged (hemsida-iliq).
 const outsideUnjudged: OutsideUnjudgedProp[] = [];
+// Promises the given SFS runs judged a law for (hemsida-pur9): with --incremental they are processed
+// even when the link runs have no pair for them, so a new law judgement is not skipped.
+const sfsJudgedPromiseIds = new Set<string>();
 if (!!values['sfs-store'] !== !!values['sfs-run']) {
   throw new Error('--sfs-store and --sfs-run go together');
 }
@@ -280,6 +285,9 @@ if (values['sfs-store']) {
         return (loadJson(runPath) as { results: Parameters<typeof sfsJudgements>[0] }).results;
       }),
   );
+  // `id` is `<promise_id>::<sfs-key>`, the same key `sfsJudgements` reads.
+  for (const r of sfsResults as readonly { id: string }[])
+    sfsJudgedPromiseIds.add(r.id.split('::')[0]!);
   const overrides = loadJson(
     values['sfs-overrides']
       ? resolve(values['sfs-overrides'])
@@ -422,12 +430,18 @@ const evidenceAfter = new Map<string, PromiseRecord['evidence']>();
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   const id = file.replace(/\.json$/, '');
   if (!id.startsWith(values['id-prefix']!) || !selectedId(id, only, exclude)) continue;
-  const pairs = pairsBy.get(id);
-  if (!pairs) continue;
   // --incremental only touches promises this run actually has a real, proposed, non-no_match pair
-  // for; a promise mentioned only via no_match/not-proposed pairs (candidates the judge rejected)
-  // must stay byte-identical, not get rewritten by reconciliation activity alone.
-  if (values.incremental && !pairs.some((p) => p.proposed && p.label !== 'no_match')) continue;
+  // for, or a law judgement from the given SFS runs (hemsida-pur9: before, a promise with a new SFS
+  // judgement but no link pair was skipped); a promise mentioned only via no_match/not-proposed pairs
+  // (candidates the judge rejected) must stay byte-identical, not get rewritten by reconciliation
+  // activity alone. Its committed evidence is the baseline, so no pairs at all is safe there. A full
+  // (non-incremental) run still needs pairs: it rebuilds evidence from them, and none would drop it.
+  const runPairsFor = pairsBy.get(id);
+  if (values.incremental) {
+    const hasPair = (runPairsFor ?? []).some((p) => p.proposed && p.label !== 'no_match');
+    if (!hasPair && !sfsJudgedPromiseIds.has(id)) continue;
+  } else if (!runPairsFor) continue;
+  const pairs = runPairsFor ?? [];
   const raw = loadJson(resolve(dir, file));
   const parsed = promiseSchema.parse(raw);
   // Evidence written before a date override existed gets the corrected date even when nothing else
@@ -474,30 +488,32 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   if (!applied) continue;
   if (reopen && !REOPENS_EXPIRED.has(applied.verdict.value)) continue;
   if (!values['allow-downgrade'] && isDowngrade(promise.verdict.value, applied.verdict.value)) {
-    kept.push(`${id}: ${promise.verdict.value} -> ${applied.verdict.value}`);
-    // The guard protects only the VERDICT from regressing: a run recomputing from partial input (SFS
-    // store drift, a missing judgement) must not demote a fulfilled / partially_fulfilled promise.
-    // Before hemsida-jbi5 that also meant `continue`-ing past the whole promise, so any genuinely NEW
-    // document this run found for it (a dir/sou/ds/prop/bet it had no evidence for before) was
-    // discarded along with the rejected downgrade, potentially forever. `applied.evidence` cannot be
-    // used wholesale here instead -- it was recomputed from the SAME partial input that caused the
-    // downgrade, so it can be missing the very evidence (e.g. the sfs law) the KEPT verdict needs,
-    // which would fail `checkVerdictEvidence` below. So merge additively: keep every existing Riksdag
-    // evidence entry exactly as committed (the kept verdict's own basis, untouched), and add only the
-    // dok_ids this run proposes that are not already there. An existing entry's relevance/confidence is
-    // never changed by this path -- only brand new documents are added -- which keeps the "never
-    // downgrade" guarantee for evidence too, not just the verdict.
-    const existingRiksdag = promise.evidence.filter(isRiksdagEvidence);
-    const existingIds = new Set(existingRiksdag.map((e) => e.dok_id));
-    const newRiksdag = applied.evidence
-      .filter(isRiksdagEvidence)
-      .filter((e) => !existingIds.has(e.dok_id));
-    if (newRiksdag.length === 0) continue;
-    const mergedRiksdag = [...existingRiksdag, ...newRiksdag].sort(
-      (a, b) => a.date.localeCompare(b.date) || a.dok_id.localeCompare(b.dok_id),
+    // The guard protects only the VERDICT from regressing; genuinely new documents this run found are
+    // still merged in additively (hemsida-jbi5), and committed entries now on the rejection list go
+    // (hemsida-7fln). See `mergeUnderKeptVerdict`.
+    const merged = mergeUnderKeptVerdict(promise, applied, rejectedBy.get(id) ?? new Set());
+    const change = merged
+      ? [
+          merged.added.length > 0 ? `+${merged.added.length} new documents merged` : '',
+          merged.removed.length > 0 ? `-${merged.removed.length} rejected documents dropped` : '',
+        ]
+          .filter(Boolean)
+          .join(', ')
+      : '';
+    kept.push(
+      `${id}: ${promise.verdict.value} -> ${applied.verdict.value}${change ? ` (verdict kept; ${change})` : ''}`,
     );
-    const otherEvidence = promise.evidence.filter((e) => !isRiksdagEvidence(e));
-    applied = { evidence: [...otherEvidence, ...mergedRiksdag], verdict: promise.verdict };
+    if (!merged) continue;
+    const check = promiseSchema.safeParse({ ...(raw as object), ...merged.applied });
+    if (!check.success) {
+      // Dropping a rejected entry left the kept verdict without the evidence it needs: the verdict
+      // has to be reassessed (e.g. with --allow-downgrade), not silently kept on missing evidence.
+      console.warn(
+        `warning: ${id}: kept ${promise.verdict.value} verdict no longer validates after the merge, file left unchanged: ${check.error.issues[0]?.message ?? ''}`,
+      );
+      continue;
+    }
+    applied = merged.applied;
   }
   const { later, ...written } = applied;
   const verdict = rebaseVerdict(written.verdict, baseVerdict(file), values.today!);
@@ -549,7 +565,7 @@ if (kept.length > 0) {
     ? '--incremental never applies a downgrade (and rejects --allow-downgrade outright)'
     : 'pass --allow-downgrade to apply';
   console.warn(
-    `\nKept ${kept.length} fulfilled / partially_fulfilled verdicts that these runs would lower (${hint}):\n${kept.join('\n')}`,
+    `\nKept ${kept.length} fulfilled / partially_fulfilled verdicts that these runs would lower (${hint}); a line's parenthesis says what still changed:\n${kept.join('\n')}`,
   );
 }
 if (fulfilledRows.length > 0) {
