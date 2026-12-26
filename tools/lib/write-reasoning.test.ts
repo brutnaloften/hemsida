@@ -387,7 +387,7 @@ describe('write-reasoning', () => {
       );
       // Golden hash: a deliberate prompt change updates it (and REASONING_TEMPLATE_VERSION).
       expect(createHash('sha256').update(JSON.stringify(outputs)).digest('hex')).toBe(
-        '1883ad571606a8c3cb1ecd1d07116896760f5c0d865eb0b60cc64b7d14a9fff6',
+        'd7b052d11827d994383dfbc72b844daeef54db83335247269f56c2bf322f6091',
       );
       expect(reasoningInstructions([item])).not.toContain(UNTRUSTED_DATA_RULE);
       expect(reasoningInstructions([item])).not.toContain(NO_CREDENTIALS_RULE);
@@ -1057,7 +1057,7 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
     // old one for `claude`, whichever template version they resolve to.
     const real = reasoningInstructions([item]);
     const expectedReal = createHash('sha256')
-      .update(JSON.stringify([model, 'v6', real, prompt]))
+      .update(JSON.stringify([model, 'v8', real, prompt]))
       .digest('hex');
     expect(reasoningKey('claude', model, prompt, real)).toBe(expectedReal);
   });
@@ -1564,5 +1564,29 @@ describe('writing rules (hemsida-4hqz, hemsida-ol3f)', () => {
     expect(reasoningKey('claude', 'm', 'p', reasoningInstructions([item]))).not.toBe(
       reasoningKey('claude', 'm', 'p', reasoningInstructions([item, law], 'fulfilled')),
     );
+  });
+});
+
+describe('zero net change since the promise (hemsida-k75u)', () => {
+  it('gives the writer the date the promise was made only when it is known', () => {
+    const item = {
+      kind: 'prop',
+      date: '2026-12-21',
+      title: 'Extra ändringsbudget',
+      note: 'Lowers the tax from 36.2 to 36.0 öre/kWh, the 2026 level.',
+      relevance: 'partial',
+    } as const;
+    expect(buildReasoningPrompt({ title: 'T', description: 'D' }, [item])).toMatch(
+      /^Löfte: T\nD\n\nDokument:/,
+    );
+    expect(
+      buildReasoningPrompt({ title: 'T', description: 'D', madeOn: '2026-07-03' }, [item]),
+    ).toMatch(/^Löfte: T\nD\nLöftet gavs: 2026-07-03\n\nDokument:/);
+  });
+
+  it('asks the text to open with the no-net-change fact', () => {
+    expect(LEVEL_CHANGE_RULE).toContain('densamma som den som gällde när löftet gavs');
+    expect(LEVEL_CHANGE_RULE).toContain('börja då texten med en mening som säger just det');
+    expect(REASONING_TEMPLATE_VERSION).toBe('v7');
   });
 });

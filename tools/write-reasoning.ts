@@ -75,6 +75,7 @@ import { z } from 'zod';
 import { loadJson, writeJson, writeJsonAtomic } from './lib/json.ts';
 import { defaultCompletenessPath, loadCompleteThrough } from './lib/reasoning-completeness.ts';
 import { isRiksdagEvidence, promiseSchema } from './lib/schema.ts';
+import { loadSourceDates, promiseMadeOn } from './lib/source-dates.ts';
 import { type StepSummary, writeStepSummary } from './lib/run-budget.ts';
 import {
   buildReasoningPrompt,
@@ -212,6 +213,8 @@ async function run(): Promise<void> {
     ? new Set(z.array(z.string()).parse(loadJson(resolve(values['ids-file']!))))
     : undefined;
   const jobs: Job[] = [];
+  // When each promise was made, for the level-change rule (hemsida-k75u).
+  const sourceDates = loadSourceDates(root);
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     if (!file.replace(/\.json$/, '').startsWith(values['id-prefix']!)) continue;
     if (only && file !== `${only}.json`) continue;
@@ -245,7 +248,12 @@ async function run(): Promise<void> {
       );
       continue;
     }
-    const prompt = buildReasoningPrompt(p, items, today, inquiry);
+    const prompt = buildReasoningPrompt(
+      { ...p, madeOn: promiseMadeOn(p, sourceDates) },
+      items,
+      today,
+      inquiry,
+    );
     // A manifesto promise backed by a law gets the same strict instructions as the Tidö ones.
     const instructions = reasoningInstructions(
       items,

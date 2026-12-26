@@ -16,7 +16,7 @@ import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './submission/untrusted
 import { CLAUDE_MAX_TURNS } from './score/scorer.ts';
 import { SWEDISH_COPY_RULES } from './swedish-copy-rules.ts';
 
-export const REASONING_TEMPLATE_VERSION = 'v5';
+export const REASONING_TEMPLATE_VERSION = 'v7';
 
 /**
  * `max_tokens` the `api` judge sends on every request (`createApiReasoningJudge` below). A truncated
@@ -186,8 +186,11 @@ function completenessInstructions(date: string): string {
  * val2026-c-sank-elskatten): "regeringen föreslog att skatten sänks till 36,0 öre" hides that 36,0 was
  * the earlier level, so a reader takes a restored level for a cut. The text states the level it
  * changes from, as the note gives it, and says so when the new level only restores an earlier one.
+ * When the new level is the one in force when the promise was made (the "Löftet gavs" line of
+ * `buildReasoningPrompt`), the net change is zero and the text says that first (hemsida-k75u,
+ * `docs/data-model.md`, "A change is measured from where things stood when the promise was made").
  */
-export const LEVEL_CHANGE_RULE = `Om anteckningen anger att ett dokument ändrar en nivå, en skattesats, ett belopp eller en gräns och vilka nivåerna är, skriv vilken nivå dokumentet ändrar från och vilken det ändrar till, med samma tal och enheter som i anteckningen men med decimalkomma, så att anteckningens 36.2 blir 36,2 (till exempel "sänker skatten från 36,2 till 36,0 öre per kilowattimme"). Om den nya nivån enligt anteckningen är densamma som en tidigare nivå, skriv det som en jämförelse (till exempel "alltså samma nivå som under 2026"). Skriv inte vad ändringen inte är eller inte gör. Anger anteckningen inte nivåerna, gissa dem inte.`;
+export const LEVEL_CHANGE_RULE = `Om anteckningen anger att ett dokument ändrar en nivå, en skattesats, ett belopp eller en gräns och vilka nivåerna är, skriv vilken nivå dokumentet ändrar från och vilken det ändrar till, med samma tal och enheter som i anteckningen men med decimalkomma, så att anteckningens 36.2 blir 36,2 (till exempel "sänker skatten från 36,2 till 36,0 öre per kilowattimme"). Om den nya nivån enligt anteckningen är densamma som den som gällde när löftet gavs (se "Löftet gavs"), ändrar dokumentet inte nivån jämfört med när löftet gavs, och det räknas inte som att löftet genomförs: börja då texten med en mening som säger just det (till exempel "Regeringens förslag ändrar inte elskatten jämfört med när löftet gavs."), och skriv nivåerna efter den. Om den nya nivån är densamma som en annan tidigare nivå, skriv det som en jämförelse (till exempel "alltså samma nivå som under 2026"). Skriv i övrigt inte vad ändringen inte är eller inte gör. Anger anteckningen inte nivåerna, gissa dem inte.`;
 
 /**
  * Appended to every reasoning prompt (`reasoningInstructions`, so also the data-review retry and the
@@ -469,7 +472,7 @@ export function hasLawInForce(
 }
 
 export function buildReasoningPrompt(
-  promise: { title: string; description: string },
+  promise: { title: string; description: string; madeOn?: string | undefined },
   items: readonly ReasoningItem[],
   today: string = todayIso(),
   inquiry = false,
@@ -480,15 +483,17 @@ export function buildReasoningPrompt(
         `${n + 1}. ${kindLabel(i)}, ${dateLabel(i, today, inquiry)}: "${i.title}". ${RELEVANCE_SV[i.relevance]}. Anteckning: ${i.note || '(saknas)'}`,
     )
     .join('\n');
-  return `Löfte: ${promise.title}\n${promise.description}\n\nDokument:\n${docs}`;
+  const madeOn = promise.madeOn ? `\nLöftet gavs: ${promise.madeOn}` : '';
+  return `Löfte: ${promise.title}\n${promise.description}${madeOn}\n\nDokument:\n${docs}`;
 }
 
 /**
  * v4 was the absence ban (Tidö) and v3 the older manifesto text; v6 and v5 are the same two with the
- * writing rules (`REASONING_WRITING_RULES`, hemsida-4hqz, hemsida-ol3f).
+ * writing rules (`REASONING_WRITING_RULES`, hemsida-4hqz, hemsida-ol3f); v8 and v7 add the
+ * zero-net-change lead to the level rule and the "Löftet gavs" line (hemsida-k75u).
  */
 function templateVersion(instructions: string): string {
-  return instructions.includes(ABSENCE_BAN_MARKER) ? 'v6' : REASONING_TEMPLATE_VERSION;
+  return instructions.includes(ABSENCE_BAN_MARKER) ? 'v8' : REASONING_TEMPLATE_VERSION;
 }
 const ABSENCE_BAN_MARKER = '- Skriv aldrig vad som saknas';
 

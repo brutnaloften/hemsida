@@ -14,10 +14,16 @@ import { isRiksdagEvidence, type PromiseRecord } from './schema.ts';
 import { excerptLawText, lawCandidates, predatesTerm, promiseTermStems } from './sfs-law-text.ts';
 import type { SfsLaw, SfsStore } from './sfs-register.ts';
 import { sha256, stableJson } from './score/plan.ts';
+import { SWEDISH_COPY_RULES } from './swedish-copy-rules.ts';
 
-export const SFS_JUDGE_TEMPLATE_VERSION = 'v4';
-/** Version of results re-judged with the complete law section (`judge-sfs.ts --recheck`); same instructions as v4. */
-export const SFS_RECHECK_TEMPLATE_VERSION = 'v5';
+/**
+ * v6 (hemsida-k75u, hemsida-o5t0): the level-change rule (a change is measured from the level when
+ * the promise was made; zero net change is none), the promise's date in the prompt and the
+ * swedish-copy hard rules for covered_sv/missing_sv. v4 and v5 were the instructions before them.
+ */
+export const SFS_JUDGE_TEMPLATE_VERSION = 'v6';
+/** Version of results re-judged with the complete law section (`judge-sfs.ts --recheck`); same instructions as v6 (v5 was the recheck of v4). */
+export const SFS_RECHECK_TEMPLATE_VERSION = 'v7';
 /** Per-run cap on the law section in recheck mode (the normal cap is 2500): about 20k tokens; 14 of the 21 v4 fulls fit, the rest are omnibus sections of 60k+ chars, and judge-sfs warns for each that is still cut. */
 export const RECHECK_LAW_SECTION_CHARS = 60000;
 
@@ -58,7 +64,7 @@ Välj en etikett:
 - full: lagen genomför hela åtagandet så som det är formulerat, inklusive alla delar och den skärpning, det belopp eller den målgrupp som nämns. Använd inte full om en del av löftet saknas i texten du ser.
 - partial: lagen genomför bara en del av åtagandet (till exempel en av flera delar, en delmängd av målgruppen eller ett första steg).
 - weaker: lagen går åt samma håll men är tydligt svagare eller snävare än löftet (lägre nivå, fler undantag, möjlighet i stället för skyldighet).
-- none: lagen ligger i samma proposition men rör inte det här åtagandet (typiskt för en proposition med många lagändringar).
+- none: lagen ligger i samma proposition men rör inte det här åtagandet (typiskt för en proposition med många lagändringar), eller lagen lämnar nivån där den var när löftet gavs (se regeln om nivåer nedan).
 
 Regler:
 - Bedöm ENDAST vad just den här lagen gör, med dess rubrik och omfattning i registerposten som utgångspunkt. Propositionstexten är sammanhang, inte poäng: att propositionen som helhet genomför löftet gör inte varje lag i den till en genomförare av löftet.
@@ -70,10 +76,15 @@ Regler:
 - Lagens omfattning (vilka paragrafer som ändras) är bara ett stöd; avgörande är vad propositionen och utskottets förslag säger att lagen innebär.
 - När lagens egen lagtext eller författningskommentar visas är den huvudunderlaget: bedöm utifrån vad just de paragraferna säger, inte utifrån paragrafnummer eller propositionens sammanfattning. Visas ingen sådan text för en proposition med flera lagar, var försiktig med full.
 - Bedöm bara om lagen genomför åtagandet, inte om den är bra eller om den har börjat gälla.
+- När lagen ändrar en nivå, en skattesats, en avgift, ett belopp eller en gräns: mät ändringen från den nivå som gällde när löftet gavs (datumet står under LÖFTE när det är känt), inte från vad nivån annars skulle ha blivit. En lag som bara häver en planerad eller redan genomförd ändring så att nivån blir densamma som när löftet gavs (till exempel tar bort en årlig indexuppräkning) har ingen nettoförändring och är none för ett löfte att sänka eller höja nivån. Ändrar lagen nivån förbi den nivå som gällde när löftet gavs bedöms den som vanligt utifrån den skillnaden. Undantag, som bedöms mot vad som annars skulle ha hänt: ett löfte om att stoppa, slopa eller inte genomföra en höjning eller sänkning, och ett löfte om att återställa en tidigare nivå ("återställ", "återinför", "till 2022 års nivå"). Skriv i reason vilken nivå lagen ändrar från och till, med lagens tal och enheter, och om nivån blir densamma som när löftet gavs.
 - confidence: high när texten tydligt visar svaret, medium när det kräver en rimlig tolkning, low när texten är tunn eller oklar.
 - covered_sv: en kort svensk mening om vad lagen genomför av åtagandet (tom sträng vid none).
 - missing_sv: en kort svensk mening om vad av åtagandet lagen inte genomför (tom sträng vid full).
-- reason: en till tre meningar på engelska som motiverar etiketten och hänvisar till texten du ser.`;
+- reason: en till tre meningar på engelska som motiverar etiketten och hänvisar till texten du ser.
+
+covered_sv och missing_sv visas för besökare och följer dessutom de här reglerna:
+
+${SWEDISH_COPY_RULES}`;
 
 // ---- pair planning ----
 
@@ -480,7 +491,13 @@ export function planRelatedLawPairs(
 // ---- prompt ----
 
 export interface JudgeInput {
-  promise: { title: string; description: string; quote?: string | undefined };
+  /** `madeOn`: the date the promise was made (its source's date, `source-dates.ts`), when known. */
+  promise: {
+    title: string;
+    description: string;
+    quote?: string | undefined;
+    madeOn?: string | undefined;
+  };
   law: Pick<SfsLaw, 'sfs' | 'title' | 'omfattning' | 'ikraft'>;
   /** Tier-1 text of each linked proposition the law cites, already trimmed. */
   propTexts: { designation: string; text: string }[];
@@ -498,7 +515,8 @@ export function buildPrompt(i: JudgeInput): string {
   const om = i.law.omfattning ?? '(saknas)';
   const parts = [
     `LÖFTE\nTitel: ${i.promise.title}\nBeskrivning: ${i.promise.description}` +
-      (i.promise.quote ? `\nCitat ur överenskommelsen: ${i.promise.quote}` : ''),
+      (i.promise.quote ? `\nCitat ur överenskommelsen: ${i.promise.quote}` : '') +
+      (i.promise.madeOn ? `\nLöftet gavs: ${i.promise.madeOn}` : ''),
     `LAG (författningsregistret)\nRubrik: ${i.law.title}\nSFS: ${i.law.sfs}\nOmfattning: ${
       om.length > MAX_OMFATTNING_CHARS ? om.slice(0, MAX_OMFATTNING_CHARS) + ' [...]' : om
     }\nIkraft: ${i.law.ikraft ?? '(saknas)'}`,
