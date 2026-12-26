@@ -18,6 +18,13 @@ export const STARTING_POINT_RULE =
   'Utgångsläget: en förändring mäts från läget när löftet gavs. Beskriver en text vad ett förslag eller en lag ändrar, säg först hur mycket det ändras jämfört med det läget. Blir det ingen förändring jämfört med det läget har löftet inte genomförts i den delen, även om förslaget kallas en sänkning eller en höjning. Undantag: ett löfte att stoppa eller riva upp en höjning mäts mot vad som annars hade hänt, och ett löfte att återställa en nivå mäts mot den nivån.';
 
 /**
+ * Order in a text (owner feedback on val2026-c-sank-elskatten): what is proposed comes before
+ * what it means, so a reader is never told "the tax does not change" without knowing the change.
+ */
+export const ORDER_RULE =
+  'Börja aldrig en text med en slutsats som "propositionen ändrar inte skatten". Säg först vad som föreslås eller har beslutats (från vilken nivå, till vilken och från när), och sedan vad det betyder jämfört med läget när löftet gavs. Mäts en förändring mot vad som annars hade gällt, till exempel en uppräknad nivå, ska texten också säga att nivån är densamma som när löftet gavs.';
+
+/**
  * How every writer declares the starting point (its `net_change` answer field). A call's "none"
  * carries into the later calls' prompts and checks (`AnalysisContext.netChange`).
  */
@@ -80,6 +87,11 @@ export interface DocumentMaterial {
   fullText: string;
   /** The passages the model sees. */
   passages: string;
+  /**
+   * A shorter selection of the passages that match the promise, for the progress call
+   * (`renderMaterial`'s `brief`); `passages` when absent.
+   */
+  brief?: string;
   /** Passages from the document's impact assessment (konsekvensanalys), when it has one. */
   impact?: string;
 }
@@ -256,10 +268,70 @@ function paragraphScore(p: Paragraph, terms: readonly string[]): number {
 const label = (p: Paragraph) =>
   `[${p.speaker.label}${p.section ? ` · ${p.section.slice(0, 90)}` : ''}] ${p.text}`;
 
+/** A document's own summary of what it proposes (SOU, Ds, proposition, betänkande). */
+const SUMMARY_SECTION =
+  /^(?:\d+\s+)?(?:sammanfattning(?!\s*[–-]\s*enkel)|propositionens huvudsakliga innehåll|huvudsakligt innehåll|utskottets förslag i korthet)/iu;
+/** A summary paragraph that states a proposal or a position. */
+const PROPOSAL_CUE = /föresl\p{L}*|bedöm\p{L}*|träda i kraft/iu;
+/** Share of the budget the summary's proposals may take, before the ranked paragraphs. */
+const SUMMARY_SHARE = 0.3;
+/** Each further paragraph from the same section counts this much less, so one chapter cannot take it all. */
+const SECTION_DECAY = 0.85;
+const MAX_PARAGRAPH = 1500;
+
+/** The first sentences of a text, up to `max` characters (whole sentences when they fit). */
+function leadSentences(text: string, max: number): string {
+  if (text.length <= max) return text;
+  let out = '';
+  for (const s of text.split(/(?<=[.!?])\s+/)) {
+    if (out && out.length + s.length + 1 > max) break;
+    out = out ? `${out} ${s}` : s;
+  }
+  return out.length > max ? `${out.slice(0, max)} …` : `${out} …`;
+}
+
 /**
- * The paragraphs the model sees from one document: all of it when it is short, otherwise the
- * highest-scoring paragraphs up to `maxChars`, back in document order, each labelled with its
- * speaker and section so the model can say who argues what.
+ * Picks paragraphs greedily by score until `budget`, each further one from a section already
+ * picked counting less (`SECTION_DECAY`), so that one chapter cannot take the whole budget.
+ */
+function pickRanked(
+  pool: readonly { p: Paragraph; s: number }[],
+  budget: number,
+  used: number,
+): Paragraph[] {
+  const left = [...pool];
+  const perSection = new Map<string, number>();
+  const chosen: Paragraph[] = [];
+  while (left.length > 0) {
+    let best = 0;
+    let bestScore = -Infinity;
+    left.forEach((x, i) => {
+      const eff = x.s * SECTION_DECAY ** (perSection.get(x.p.section) ?? 0);
+      if (eff > bestScore || (eff === bestScore && x.p.index < left[best]!.p.index)) {
+        best = i;
+        bestScore = eff;
+      }
+    });
+    const { p } = left.splice(best, 1)[0]!;
+    const len = Math.min(p.text.length, MAX_PARAGRAPH);
+    if (used + len > budget) continue;
+    chosen.push(p);
+    used += len;
+    perSection.set(p.section, (perSection.get(p.section) ?? 0) + 1);
+  }
+  return chosen;
+}
+
+const truncated = (p: Paragraph): Paragraph =>
+  p.text.length > MAX_PARAGRAPH ? { ...p, text: `${p.text.slice(0, MAX_PARAGRAPH)} …` } : p;
+
+/**
+ * The paragraphs the model sees from one document: all of it when it is short. Otherwise, first
+ * the lead sentences of the summary paragraphs that state a proposal and share a word with the
+ * promise (up to `SUMMARY_SHARE` of `maxChars`), so that no proposal of a long SOU goes missing
+ * (hemsida-e5jq: the parental-consent proposal of SOU 2026:35 did); then the highest-scoring
+ * paragraphs, spread over the document's sections, up to `maxChars`. Back in document order, each
+ * labelled with its speaker and section so the model can say who argues what.
  */
 export function selectPassages(
   paras: readonly Paragraph[],
@@ -269,36 +341,66 @@ export function selectPassages(
   const body = paras.filter((p) => !p.heading && p.text.length >= 40);
   const total = body.reduce((s, p) => s + p.text.length, 0);
   if (total <= maxChars) return body.map(label).join('\n');
-  const ranked = body
-    .map((p) => ({ p, s: paragraphScore(p, terms) }))
-    .filter((x) => x.s > 0)
-    .sort((a, b) => b.s - a.s || a.p.index - b.p.index);
-  const chosen: Paragraph[] = [];
+  const chosen = new Map<number, Paragraph>();
   let used = 0;
-  for (const { p } of ranked) {
-    const len = Math.min(p.text.length, 1500);
-    if (used + len > maxChars) continue;
-    chosen.push(p);
-    used += len;
+  const summary = body.filter(
+    (p) =>
+      SUMMARY_SECTION.test(p.section) && PROPOSAL_CUE.test(p.text) && paragraphScore(p, terms) > 0,
+  );
+  // Proposals before assessments.
+  const proposes = (p: Paragraph) => /föresl/iu.test(p.text);
+  for (const p of [...summary.filter(proposes), ...summary.filter((p) => !proposes(p))]) {
+    const text = leadSentences(p.text, 300);
+    if (used + text.length > maxChars * SUMMARY_SHARE) continue;
+    chosen.set(p.index, { ...p, text });
+    used += text.length;
   }
-  return chosen
+  const pool = body
+    .filter((p) => !chosen.has(p.index))
+    .map((p) => ({ p, s: paragraphScore(p, terms) }))
+    .filter((x) => x.s > 0);
+  for (const p of pickRanked(pool, maxChars, used)) chosen.set(p.index, truncated(p));
+  return [...chosen.values()]
     .sort((a, b) => a.index - b.index)
-    .map((p) => label(p.text.length > 1500 ? { ...p, text: `${p.text.slice(0, 1500)} …` } : p))
+    .map(label)
     .join('\n');
 }
 
 /** Section headings of an impact assessment ("Konsekvenser", "Konsekvensanalys", "Ekonomiska konsekvenser"). */
 const IMPACT_SECTION = /konsekvens|offentligfinansiella effekter|effekter av förslag/i;
+/** An amount of money or staff ("3,4 miljoner kronor", "0,15 mdkr", "två årsarbetskrafter"). */
+const MONEY =
+  /\d(?:,\d+)?\s*(?:kr\b|kronor|tkr|mnkr|mkr|mdkr|miljon\p{L}*|miljard\p{L}*)|årsarbetskraft\p{L}*/iu;
+/** A total, which a cost estimate states once and which must not be cut. */
+const TOTAL = /totalt|sammanlagt|sammantaget|sammantagen|sammanlagd|totala|sammanfattningsvis/iu;
+/** Who pays: the state, its agencies, municipalities, regions. */
+const PUBLIC_COST =
+  /stat(?:en|ens|lig\p{L}*)|myndighet\p{L}*|anslag\p{L}*|finansier\p{L}*|kommun\p{L}*|region\p{L}*/iu;
+
+/** Cost figures first, totals and public costs above all, then the promise's terms. */
+export function impactScore(p: Paragraph, terms: readonly string[]): number {
+  const text = p.text.toLowerCase();
+  let s = 0;
+  for (const t of terms) if (text.includes(t)) s++;
+  if (MONEY.test(p.text)) {
+    s += 3;
+    if (TOTAL.test(p.text)) s += 2;
+    if (PUBLIC_COST.test(p.text)) s += 1;
+  }
+  return s;
+}
 
 /**
- * The paragraphs of a document's impact assessment, in document order, up to `maxChars`; those
- * that match the promise's terms first when there is more than fits. Empty when the document has
- * no such section.
+ * The paragraphs of a document's impact assessment, in document order, up to `maxChars`. When
+ * there is more than fits, paragraphs with cost figures come first (totals and costs for the state
+ * and its agencies above all), then those that match the promise's terms, spread over the
+ * assessment's sections (hemsida-e5jq: ranking by the promise's terms alone cut the agencies' cost
+ * totals of SOU 2026:35). Empty when the document has no such section.
  */
 export function impactPassages(
   paras: readonly Paragraph[],
   terms: readonly string[],
-  maxChars = 6000,
+  maxChars = 8000,
 ): string {
   const body = paras.filter(
     (p) => !p.heading && p.text.length >= 30 && IMPACT_SECTION.test(p.section),
@@ -306,7 +408,11 @@ export function impactPassages(
   if (body.length === 0) return '';
   const total = body.reduce((s, p) => s + p.text.length, 0);
   if (total <= maxChars) return body.map(label).join('\n');
-  return selectPassages(body, terms, maxChars);
+  const pool = body.map((p) => ({ p, s: impactScore(p, terms) }));
+  return pickRanked(pool, maxChars, 0)
+    .sort((a, b) => a.index - b.index)
+    .map((p) => label(truncated(p)))
+    .join('\n');
 }
 
 /** The promise's own page of its source (neighbouring pages carry other promises). */
@@ -328,10 +434,14 @@ const VERDICT_SV: Record<string, string> = {
   not_assessable: 'går inte att bedöma',
 };
 
-/** The promise header and its material, shared by every writer's prompt. */
+/**
+ * The promise header and its material, shared by every writer's prompt. `brief` (the progress
+ * call, hemsida-agri) gives each document's `brief` passages and leaves out the source page: the
+ * lists never cite the source, and the promise's own words in it are given as the quote.
+ */
 export function renderMaterial(
   ctx: AnalysisContext,
-  opts: { impact?: boolean; extra?: readonly string[] } = {},
+  opts: { impact?: boolean; extra?: readonly string[]; brief?: boolean } = {},
 ): string {
   const p = ctx.promise;
   const lines = [
@@ -354,7 +464,7 @@ export function renderMaterial(
     lines.push(
       `Källa, id ${ctx.source.id}: ${ctx.source.title}`,
       p.source.quote ? `Löftets ord i källan: "${p.source.quote}"` : '',
-      ctx.source.excerpt
+      ctx.source.excerpt && !opts.brief
         ? renderUntrusted(`${ctx.source.title}, id ${ctx.source.id}`, ctx.source.excerpt)
         : '',
     );
@@ -370,7 +480,10 @@ export function renderMaterial(
       '',
       `Dokument, id ${e.dok_id} (${e.kind}): ${e.designation} ${e.title} (${e.date}${beforePromise(ctx, e.date) ? ', före löftet: bakgrund, inget genomförande' : ''}${deadlineOnly}). Täcker ${e.relevance === 'full' ? 'hela löftet' : e.relevance === 'contradicts' ? 'inget, motverkar löftet' : 'en del av löftet'}.${e.note ? ` Anteckning: ${e.note}` : ''}`,
       doc && doc.passages
-        ? renderUntrusted(`${e.designation}, id ${e.dok_id}`, doc.passages)
+        ? renderUntrusted(
+            `${e.designation}, id ${e.dok_id}`,
+            opts.brief ? (doc.brief ?? doc.passages) : doc.passages,
+          )
         : '(ingen text)',
     );
     if (opts.impact && doc?.impact) {

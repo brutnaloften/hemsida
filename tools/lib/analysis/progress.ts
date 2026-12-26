@@ -22,6 +22,7 @@ import {
   citedTexts,
   commonProblems,
   mergeNetChange,
+  remainingLineProblems,
   startingPointProblems,
   unsupportedNumbers,
   yearsIn,
@@ -33,21 +34,24 @@ import {
   deliveringLaws,
   executionAllowed,
   NET_CHANGE_RULE,
+  ORDER_RULE,
   renderMaterial,
+  searchTerms,
   STARTING_POINT_RULE,
   type AnalysisContext,
 } from './material.ts';
 
-export const PROGRESS_TEMPLATE_VERSION = 'v4';
+export const PROGRESS_TEMPLATE_VERSION = 'v5';
 
 export const PROGRESS_INSTRUCTIONS = `Du skriver korta listor om ett politiskt löfte för en svensk granskningssajt: vad dokumenten visar är gjort (done), vilka delar av löftet dokumenten inte levererar (remaining) och vad som motverkar löftet (against). Listorna visas under sajtens bedömning, så att läsaren snabbt ser vad som är gjort och vad som inte är det. Läsaren är en vanlig medborgare utan förkunskaper.
 
 Regler:
 - Använd bara fakta som finns i dokumenten nedan. Varje siffra i en rad ska stå i ett dokument som raden citerar. Gissa inte.
 - ${STARTING_POINT_RULE} Ett förslag eller en lag som inte ändrar något jämfört med läget när löftet gavs hör hemma under remaining, aldrig under done. ${NET_CHANGE_RULE}
+- ${ORDER_RULE}
 - ${BEFORE_PROMISE_RULE}
 - done: det ett dokument visar är gjort efter att löftet gavs, mätt mot löftet. Varje rad citerar minst ett dokument som täcker hela eller en del av löftet, aldrig ett dokument som motverkar det och aldrig bara dokument från före löftet. Finns en utfärdad lag (sfs) som täcker hela eller en del av löftet, säger första raden att lagen är beslutad och citerar lagen: ett utskotts förslag är inte det slutliga beslutet. Nämn inga år före löftet i done.
-- remaining: de delar av löftet som dokumenten inte levererar. Första raden är den största luckan. Blir det ingen förändring jämfört med utgångsläget säger första raden det. Ta inte med steg som inte skulle leverera löftet ändå: om ett förslag inte ändrar något är det ingen lucka att riksdagen inte har röstat om det. Säger en rad att något saknas i ett dokument eller inte finns med där, ska raden citera det dokumentet, och dokumentet självt ska visa det.
+- remaining: det som fortfarande saknas för att löftet ska vara genomfört, varje rad en konkret åtgärd eller ett konkret resultat, till exempel "Elskatten behöver sänkas under 36,0 öre per kilowattimme, nivån när löftet gavs." eller "Riksdagen behöver besluta om lagen.". Första raden är den största luckan. Skriv inga kommentarer om vad ett dokument gör eller inte gör ("Propositionen ändrar inte ..."), inga remissinstansers, kritikers eller andras önskemål och ingen rad som upprepar en annan. Färre rader är bättre än tänjda. Ta inte med steg som inte skulle leverera löftet ändå: om ett förslag inte ändrar något är det ingen lucka att riksdagen inte har röstat om det. Säger en rad att något saknas i ett dokument eller inte finns med där, ska raden citera det dokumentet, och dokumentet självt ska visa det.
 - against: dokument som motverkar löftet. Varje rad citerar ett dokument som motverkar löftet.
 - När något börjar gälla hör inte hemma i remaining eller against: ett datum för ikraftträdande är ingen lucka.
 - Högst fyra rader per lista. Lämna en lista tom hellre än att tänja den.
@@ -56,9 +60,10 @@ Regler:
 - Svenska: hela meningar med verb, aktiv form med namngiven aktör, vanliga ord. Små bokstäver för riksdagen och regeringen mitt i en mening. Inget tankstreck av engelsk typ (—). Inled inte en mening med en siffra.
 - cites är en kommaseparerad lista med dokumentens id, som de står efter "Dokument, id" eller "Belägg, id" nedan. Källan (valmanifestet eller överenskommelsen) citeras aldrig i listorna.
 - Är partiet i opposition: done tar bara upp vad partiet självt har gjort i riksdagen (egna motioner, reservationer det står bakom) och riksdagsbeslut i frågan. remaining tar bara upp luckor i partiets egna steg mätt mot löftet. Skriv aldrig att regeringen inte har gjort något: partiet bedöms inte efter regeringens steg.
+- omit: svara "yes" när listorna bara skulle upprepa motiveringen till bedömningen eller säga om löftet, till exempel ett löfte med en enda del där inget är gjort ("Skatten behöver sänkas", "Riksdagen behöver besluta"). Listorna är värda att skriva när löftet har flera delar eller konkreta steg, där några är gjorda och några inte. Svarar du "yes", lämna alla rader tomma; annars "no".
 - I "notes" skriver du på engelska, kort, vad som var svårt eller osäkert. Det visas inte på sajten.
 
-Svarsfälten: done_1_text till done_4_text med done_1_cites till done_4_cites, likadant för remaining och against. Lämna oanvända fält tomma ("").
+Svarsfälten: done_1_text till done_4_text med done_1_cites till done_4_cites, likadant för remaining och against, samt omit, net_change och notes. Lämna oanvända fält tomma ("").
 
 ${UNTRUSTED_DATA_RULE}
 ${NO_CREDENTIALS_RULE}`;
@@ -69,6 +74,7 @@ const SLOTS = [1, 2, 3, 4] as const;
 const FLAT_KEYS = [
   ...LIST_KEYS.flatMap((k) => SLOTS.flatMap((i) => [`${k}_${i}_text`, `${k}_${i}_cites`])),
   'net_change',
+  'omit',
   'notes',
 ];
 
@@ -88,7 +94,12 @@ export interface RawLine {
   text: string;
   cites: string[];
 }
-export type RawProgress = Record<ListKey, RawLine[]> & { net_change: string; notes: string };
+export type RawProgress = Record<ListKey, RawLine[]> & {
+  net_change: string;
+  notes: string;
+  /** No lists on purpose (`progress.omitted`): they would only repeat the reasoning or the promise. */
+  omit?: boolean;
+};
 
 const splitCites = (s: string) =>
   s
@@ -108,11 +119,16 @@ export function unflattenProgress(flat: FlatProgress): RawProgress {
     against: list('against'),
     net_change: (flat.net_change ?? '').trim(),
     notes: flat.notes ?? '',
+    omit: /^(?:yes|ja|true)$/i.test((flat.omit ?? '').trim()),
   };
 }
 
 export function flattenProgress(raw: RawProgress): FlatProgress {
-  const out: FlatProgress = { net_change: raw.net_change, notes: raw.notes };
+  const out: FlatProgress = {
+    net_change: raw.net_change,
+    notes: raw.notes,
+    omit: raw.omit ? 'yes' : 'no',
+  };
   for (const k of LIST_KEYS) {
     for (const i of SLOTS) {
       const line = raw[k][i - 1];
@@ -136,6 +152,65 @@ export function withoutSourceCites(raw: RawProgress, ctx: AnalysisContext): RawP
     done: clean(raw.done),
     remaining: clean(raw.remaining),
     against: clean(raw.against),
+  };
+}
+
+/** Share of a line's words that are the promise's own words, above which the line restates it. */
+const RESTATE_SHARE = 0.5;
+
+/** A line that only says the promise again in other order ("Elskatten sänks."). */
+export function restatesPromise(text: string, ctx: Pick<AnalysisContext, 'promise'>): boolean {
+  const own = searchTerms(ctx.promise);
+  const ws = text
+    .toLowerCase()
+    .split(/[^\p{L}\d-]+/u)
+    .filter((w) => w.length >= 4);
+  if (ws.length === 0) return false;
+  const hits = ws.filter((w) => own.some((t) => w.startsWith(t) || t.startsWith(w.slice(0, 7))));
+  return hits.length / ws.length >= RESTATE_SHARE;
+}
+
+/**
+ * Why the lists are left out, or undefined when they are worth showing (owner rule, hemsida-agri):
+ * the model said so (`omit`), or nothing is done or against and what remains is at most one line,
+ * or only lines that restate the promise. Such lists repeat the verdict reasoning or the promise.
+ */
+export function omissionReason(raw: RawProgress, ctx: AnalysisContext): string | undefined {
+  if (raw.omit) return 'the model left the lists out';
+  if (raw.done.length > 0 || raw.against.length > 0) return undefined;
+  // Forced only on lists that are valid for the verdict as returned: an empty answer on a fulfilled,
+  // partially fulfilled or broken promise, or one with no remaining line, is a broken answer to
+  // retry, not a short one to leave out (review of hemsida-agri).
+  if (!listsFitVerdict(raw, ctx)) return undefined;
+  if (raw.remaining.length <= 1) return 'nothing done and at most one remaining line';
+  if (raw.remaining.every((l) => restatesPromise(l.text, ctx))) {
+    return 'nothing done and every remaining line restates the promise';
+  }
+  return undefined;
+}
+
+/** Whether the returned lists, kept as they are, pass the verdict-dependent list rules. */
+function listsFitVerdict(raw: RawProgress, ctx: AnalysisContext): boolean {
+  const draft = toProgressRecord(
+    { ...raw, omit: false },
+    ctx.promise,
+    { model: 'draft', date: '2000-01-01' },
+    false,
+  );
+  return progressIssues({ ...ctx.promise, progress: draft }).length === 0;
+}
+
+/** The answer with the lists emptied and `omit` set when `omissionReason` says so. Run after `withoutSourceCites`. */
+export function withOmission(raw: RawProgress, ctx: AnalysisContext): RawProgress {
+  const reason = omissionReason(raw, ctx);
+  if (!reason) return { ...raw, omit: false };
+  return {
+    ...raw,
+    omit: true,
+    done: [],
+    remaining: [],
+    against: [],
+    notes: `${raw.notes}${raw.notes ? ' ' : ''}[lists omitted: ${reason}]`,
   };
 }
 
@@ -169,7 +244,7 @@ export function renderProgressPrompt(ctx: AnalysisContext): string {
       `Utfärdad lag som levererar löftet: ${laws.join(', ')}. Första raden i done säger att lagen är beslutad och citerar den.`,
     );
   }
-  return renderMaterial(ctx, { extra });
+  return renderMaterial(ctx, { extra, brief: true });
 }
 
 /** "Samma nivå" and "oförändrad" describe zero net change, which is never done. */
@@ -187,6 +262,11 @@ export interface LineProblem {
 /** Problems that make an answer unusable; the run retries once with them, then gives up. */
 export function progressProblems(raw: RawProgress, ctx: AnalysisContext): LineProblem[] {
   const out: LineProblem[] = [];
+  if (!['none', 'some', 'not_applicable'].includes(raw.net_change)) {
+    out.push({ where: 'net_change', problem: 'net_change is none, some or not_applicable' });
+  }
+  // Deliberately without lists: nothing to check.
+  if (raw.omit) return out;
   const kinds = new Map<string, string>();
   const early = new Set<string>();
   for (const e of ctx.promise.evidence) {
@@ -209,9 +289,6 @@ export function progressProblems(raw: RawProgress, ctx: AnalysisContext): LinePr
       where: 'done',
       problem: `a law delivers the promise (${laws.join(', ')}): a done line states that it is decided and cites it`,
     });
-  }
-  if (!['none', 'some', 'not_applicable'].includes(raw.net_change)) {
-    out.push({ where: 'net_change', problem: 'net_change is none, some or not_applicable' });
   }
   if (raw.net_change === 'none' && raw.done.length > 0) {
     out.push({
@@ -307,6 +384,9 @@ export function progressProblems(raw: RawProgress, ctx: AnalysisContext): LinePr
       }
     });
   }
+  for (const { index, problem } of remainingLineProblems(raw.remaining.map((l) => l.text))) {
+    out.push({ where: `remaining_${index + 1}`, problem });
+  }
   // The verdict rules and cite targets, as the schema will check them.
   const draft = toProgressRecord(raw, ctx.promise, { model: 'draft', date: '2000-01-01' }, false);
   for (const issue of progressIssues({ ...ctx.promise, progress: draft })) {
@@ -332,9 +412,10 @@ function toProgressRecord(
     date: meta.date,
     by: 'ai' as const,
     model: meta.model,
-    done: raw.done,
-    remaining: raw.remaining,
-    against: raw.against,
+    done: raw.omit ? [] : raw.done,
+    remaining: raw.omit ? [] : raw.remaining,
+    against: raw.omit ? [] : raw.against,
+    ...(raw.omit ? { omitted: true as const } : {}),
   };
   return validate ? progressSchema.parse(record) : record;
 }
@@ -362,5 +443,6 @@ export const progressJudge = createStructuredJudgeFactory<{ prompt: string }, Fl
       against: [],
       net_change: 'not_applicable',
       notes: 'fake',
+      omit: false,
     }),
 });

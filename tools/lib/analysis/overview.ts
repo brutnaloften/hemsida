@@ -23,6 +23,7 @@ import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from '../submission/untruste
 import {
   citedTexts,
   commonProblems,
+  conclusionFirstProblems,
   containsNumber,
   mergeNetChange,
   numbersIn,
@@ -32,12 +33,13 @@ import {
 } from './checks.ts';
 import {
   NET_CHANGE_RULE,
+  ORDER_RULE,
   renderMaterial,
   STARTING_POINT_RULE,
   type AnalysisContext,
 } from './material.ts';
 
-export const OVERVIEW_TEMPLATE_VERSION = 'v2';
+export const OVERVIEW_TEMPLATE_VERSION = 'v3';
 
 export const OVERVIEW_INSTRUCTIONS = `Du skriver tre beskrivande avsnitt om ett politiskt löfte för en svensk granskningssajt. Läsaren är en vanlig medborgare utan förkunskaper. Sajten har redan en bedömning av löftet; dina texter beskriver, de värderar inte.
 
@@ -50,6 +52,7 @@ export const OVERVIEW_INSTRUCTIONS = `Du skriver tre beskrivande avsnitt om ett 
 Regler för alla tre:
 - Använd bara fakta som finns i dokumenten nedan. Varje siffra i meaning och affected ska stå i ett dokument som texten citerar; varje siffra i effects ska stå i konsekvensanalysen. Gissa inte. Knyt en siffra eller ett datum bara till det som dokumentet själv knyter den till: en straffskala som redan gäller är inte en nyhet från ett senare datum.
 - ${STARTING_POINT_RULE} Det gäller alla tre avsnitten, också "Vem påverkas?" och ideology: skriv aldrig att en grupp får lägre eller högre kostnader utan att säga jämfört med vad. ${NET_CHANGE_RULE}
+- ${ORDER_RULE} Det gäller meaning och varje text i "Vem påverkas?".
 - Mandatperioden pågår om underlaget säger det. Kritisera då inte tiden och skriv aldrig att något "bara är ett förslag".
 - Påstå aldrig att något saknas eller inte nämns, om inte ett dokument som texten citerar självt visar det.
 - Skriv inte orden "uppfyllt", "brutet" eller "AI", och hänvisa inte till sajtens bedömning. Nämn inga dokument-id i texterna. Skriv inte om underlaget, utdragen eller anteckningarna och inte "dokumenten visar"; läsaren ser dem inte. Säg vilket dokument det gäller ("propositionen", "utredningen").
@@ -200,8 +203,13 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
   // Descriptive texts may say when a measure starts; only "only a proposal" is barred.
   const opts = { termRunning: ctx.termRunning, negative: false };
   const netChange = mergeNetChange(ctx.netChange, raw.net_change);
+  // Effects restate the impact assessment's own comparison; the other texts are read on their own
+  // and must also state the starting level.
   const level = (section: OverviewSection, where: string, text: string) => {
-    for (const p of startingPointProblems(text, netChange)) add(section, `${where}${p}`);
+    const statement = section !== 'effects';
+    for (const p of startingPointProblems(text, netChange, { statement })) {
+      add(section, `${where}${p}`);
+    }
   };
 
   // meaning
@@ -216,6 +224,7 @@ export function overviewProblems(raw: RawOverview, ctx: AnalysisContext): Sectio
     if (m.cites.length === 0) add('meaning', 'meaning_cites is empty');
     for (const c of m.cites) if (!allowed.has(c)) add('meaning', `cites ${c}, not in the material`);
     for (const p of commonProblems(m.text, opts)) add('meaning', p);
+    for (const p of conclusionFirstProblems(m.text)) add('meaning', p);
     level('meaning', '', m.text);
     for (const n of unsupportedNumbers(m.text, citedTexts(ctx, m.cites))) {
       add('meaning', `the figure ${n} is in none of the documents meaning cites`);

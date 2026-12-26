@@ -9,6 +9,12 @@
  * that changes nothing from where things stood when the promise was made goes under `remaining`,
  * never `done`.
  *
+ * `omitted: true` records a deliberate decision to show no lists (hemsida-agri): they would only
+ * repeat the verdict reasoning or restate the promise, for instance a promise with a single part
+ * and nothing done. The lists are then empty, the site shows the verdict box without them, and the
+ * record is current like any other, so a rerun or the pipeline does not write the lists again
+ * until the evidence changes. Optional, so every file written before it is valid unchanged.
+ *
  * The stored lines never carry time words ("ännu", "än så länge"); the site's heading carries the
  * time (Återstår while the term runs, Inte genomfört after), so a line stays true when the term
  * ends.
@@ -58,8 +64,15 @@ export const progressSchema = z
     done: lines,
     remaining: lines,
     against: lines,
+    /** No lists on purpose: they would only repeat the reasoning or the promise. */
+    omitted: z.literal(true).optional(),
   })
   .strict()
+  .refine(
+    (p) =>
+      !p.omitted || (p.done.length === 0 && p.remaining.length === 0 && p.against.length === 0),
+    { path: ['omitted'], message: 'omitted progress has no lines' },
+  )
   .refine((p) => p.by !== 'ai' || p.model !== undefined, {
     path: ['model'],
     message: 'model is required when the lists are written by a model',
@@ -115,6 +128,8 @@ export function progressIssues(p: {
     add([], `no progress lists on a promise with verdict ${v}`);
     return issues;
   }
+  // Deliberately without lists: the verdict rules on the lists do not apply.
+  if (p.progress.omitted) return issues;
   if (v === 'fulfilled') {
     if (done.length === 0) add(['done'], 'a fulfilled promise lists at least one done line');
     if (remaining.length > 0) add(['remaining'], 'a fulfilled promise has nothing remaining');

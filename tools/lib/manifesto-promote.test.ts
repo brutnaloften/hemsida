@@ -44,11 +44,12 @@ describe('committed promise files', () => {
         .promises.map((p) => `${p.id}.json`)
         .sort(),
     );
-    // Verdict and Riksdag evidence are set later by apply-links, so only the generated fields
-    // (everything but the verdict and the non-agreement evidence) must match.
+    // Verdict and Riksdag evidence are set later by apply-links, and `negative` by hand
+    // (hemsida-8xf6), so only the generated fields (everything but those) must match.
     const generated = (p: PromiseRecord) => ({
       ...p,
       verdict: undefined,
+      negative: undefined,
       evidence: p.evidence.filter((e) => e.kind === 'agreement'),
     });
     for (const p of committed) {

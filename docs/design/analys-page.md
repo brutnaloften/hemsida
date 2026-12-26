@@ -192,13 +192,26 @@ party is not judged by them. An opposition promise where the party has not acted
    starting-point rule. Every line cites at least one evidence entry with relevance `full` or
    `partial`. A `contradicts` document is never cited under Klart. A proposal that changes
    nothing from the starting point goes under Återstår, not Klart.
-2. **Återstår** lines state a part of the promise the documents do not deliver. The first line
-   is the biggest gap. Where net change is zero, the first line says so (the starting-point rule
-   applied to presentation). A line that says something is missing from a document ("finns inte
+2. **Återstår** lines state a concrete step or result still missing for the promise to be met
+   ("Elskatten behöver sänkas under 36,0 öre per kilowattimme, nivån när löftet gavs.",
+   "Riksdagen behöver besluta om lagen."). The first line is the biggest gap. No commentary on
+   what a document does or does not change, no consultation bodies' or critics' wishes, no line
+   that repeats another (owner feedback, 2026-12-26; `remainingLineProblems` in
+   `tools/lib/analysis/checks.ts`). A line that says something is missing from a document ("finns inte
    med", "saknas") must cite that document and pass `tools/audit-absence-claims.ts`, like verdict
    reasoning (`hemsida-6vh`).
-3. **Motverkar** lines cite a `contradicts` entry. Same wording as the timeline's "Motverkar".
-4. Plain statements, 20–220 characters, no verdict labels, no adjectives of judgement ("bara",
+3. **No lists that only repeat** (owner rule, 2026-12-26): when the lists would only repeat the
+   verdict reasoning or restate the promise (a single-part promise with nothing done), the
+   generator writes `progress` with `omitted: true` and no lines, and the box shows no lists. The
+   lists are worth showing when the promise has several parts or concrete steps, some done and
+   some not.
+4. **Motverkar** lines cite a `contradicts` entry. Same wording as the timeline's "Motverkar".
+5. **Order:** no text opens with a conclusion such as "propositionen ändrar inte skatten". What is
+   proposed or decided comes first (from what level, to what, from when), then what it means
+   against the level when the promise was made; a change measured only against what would
+   otherwise have applied (the indexed level) must also say that the level is the same as when the
+   promise was made (`conclusionFirstProblems`, `startingPointProblems`).
+6. Plain statements, 20–220 characters, no verdict labels, no adjectives of judgement ("bara",
    "endast", "äntligen", "tyvärr"), no "förslaget är bara ett förslag", no criticism of timing
    during a running term. A figure in a line must appear in the cited document's text.
 
@@ -220,6 +233,10 @@ genomfört ännu.                      skatten på 36,0 öre per kilowattimme, s
 The second Återstår line is an absence claim about the proposition and passes the absence audit
 only if the proposition's text supports it; otherwise the generator drops it. "Riksdagen har inte
 röstat om förslaget" is left out: the vote would not deliver the promise either way.
+
+Superseded for this promise by the owner's rules of 2026-12-26 (rules 2, 3 and 5 above): the
+lines above are commentary, not steps still missing, and a single-part promise with nothing done
+gets `omitted: true` and no lists; the reasoning above the box carries the answer.
 
 ### Analys page template
 
@@ -435,7 +452,8 @@ No backfill of the database. The fields are written:
 2. **From then on, by the incremental pipeline:** `tools/riksdag-incremental.ts` gets a final step
    that runs the progress writer on every current-term promise whose `progress` is missing-but-
    eligible or stale after the run's verdict and evidence changes, under the run's `--max-cost`
-   (about 0.01–0.03 USD per promise; one short call). The same step rewrites a stale `analysis`
+   (one short call on a slimmed prompt: about 0.04 USD per promise on Sonnet in the
+   `hemsida-agri` measurement, down from about 0.10 with the full material). The same step rewrites a stale `analysis`
    only for promises that already have one, under a separate cap; when the cap is hit it leaves
    the analysis stale, which the page handles.
 3. The data-PR review (`tools/review-data-pr.ts`) sees the new lines in the diff and judges them

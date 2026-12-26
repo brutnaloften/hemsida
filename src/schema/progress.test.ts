@@ -117,6 +117,14 @@ describe('progress field', () => {
     );
   });
 
+  it('accepts deliberately omitted lists, but only empty ones and not on unassessed', () => {
+    const omitted = progress({ remaining: [], omitted: true });
+    expect(messages(parse(omitted))).toBe('');
+    expect(messages(parse(omitted, verdict('fulfilled')))).toBe('');
+    expect(messages(parse(progress({ omitted: true })))).toMatch(/omitted progress has no lines/);
+    expect(messages(parse(omitted, verdict('unassessed')))).toMatch(/no progress lists/);
+  });
+
   it('applies the broken rules', () => {
     const broken = {
       ...verdict('broken'),

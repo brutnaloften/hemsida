@@ -95,6 +95,7 @@ import {
   type CoverageCache,
   type SfsRequest,
 } from './lib/sfs-judge.ts';
+import { loadTermPromises, priorProps } from './lib/prior-props.ts';
 import { loadSourceDates, promiseMadeOn } from './lib/source-dates.ts';
 import { z } from 'zod';
 
@@ -167,7 +168,11 @@ async function run(): Promise<void> {
   const OUT_VERSION = recheck ? SFS_RECHECK_TEMPLATE_VERSION : SFS_JUDGE_TEMPLATE_VERSION;
 
   const store = loadStore(resolve(outDir, 'riksdag-store', `${term}.json`), term);
-  const docs = Object.values(store.documents) as StoreDocument[];
+  // Plus the propositions promises link from before the store's window (hemsida-nrj6).
+  const docs = [
+    ...(Object.values(store.documents) as StoreDocument[]),
+    ...priorProps(loadTermPromises(values['promises-root'] ?? root, term), store.documents),
+  ];
   const docById = new Map(docs.map((d) => [d.dok_id, d]));
   // Laws the register gives no Förarbeten (tools/sfs-supplements.json) are added here as in
   // apply-links, so a store ingested before a supplement was committed still reaches them.

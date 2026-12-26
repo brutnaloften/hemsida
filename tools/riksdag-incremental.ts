@@ -79,7 +79,10 @@
  *      exists and went stale, under its OWN cap `--analysis-max-cost` (default 0: off; the workflow
  *      resolves it with `resolveAnalysisMaxCostUsd`), never more than the shared budget has left. When a
  *      cap stops either, the field stays stale, which the site treats as absent; neither step holds
- *      the watermark back. No promise nobody touched ever gets a list (no backfill). Then `pnpm fmt`.
+ *      the watermark back. Any error in either (write-analysis crashing, a `failed` summary) is
+ *      recorded as `incomplete` and never loses the run. A promise whose evidence has no text in CI
+ *      (`--doc-text-dir`, no `--allow-missing-text`) gets no list and makes the step `incomplete`.
+ *      No promise nobody touched ever gets a list (no backfill). Then `pnpm fmt`.
  *  10. Revert `riksdag-candidates/` on disk, then the staging guard (`assertStagingGuard`): compute
  *      the FULL changed-path set under `src/data/` and `tools/out/` (not just the paths this script
  *      intended to touch) and hard-abort if it contains anything other than a promise file or
@@ -687,11 +690,13 @@ try {
       (considered ? '.' : ` (no ${consideredLawsPath(term)} yet: every law in the store counts).`),
   );
   // Called once judge-sfs has judged every pair this run planned (or there was none to plan).
+  let ledgerWritten = false;
   const markLawsConsidered = (): void => {
     const next = advanceConsideredLaws(considered, lawsNow);
     if (considered && next.length === considered.length) return;
     mkdirSync(dirname(ledgerPath), { recursive: true });
     writeFileSync(ledgerPath, `${JSON.stringify(next, null, 2)}\n`);
+    ledgerWritten = true;
   };
   const storePath = resolve(scoreOutDir, 'riksdag-store', `${term}.json`);
   const store = JSON.parse(readFileSync(storePath, 'utf8')) as {
@@ -925,9 +930,57 @@ try {
   } else {
     const analysisIdsPath = resolve(scoreOutDir, `${linkRunName}-analysis-ids.json`);
     writeFileSync(analysisIdsPath, JSON.stringify(analysisIds));
+    // Optional text about promises this run already changed: any error in it (a crash before the
+    // summary is written, a `failed` summary, a bad judge setup) is recorded as `incomplete` and
+    // never loses the run's evidence, verdicts and reasoning. Every promise file write in
+    // write-analysis is a whole-file write, so a run cut short leaves valid files.
     const writeAnalysis = (step: string, cap: number, args: string[]): StepSummary => {
       const summaryPath = resolve(scoreOutDir, `${linkRunName}-${step}-summary.json`);
       analysisRan = true;
+      try {
+        // A summary left by an earlier run must never stand in for this one's.
+        rmSync(summaryPath, { force: true });
+        return runWriteAnalysis(step, cap, args, summaryPath);
+      } catch (err) {
+        const known =
+          err instanceof BilledStepInterrupted
+            ? err.summary
+            : existsSync(summaryPath)
+              ? safeReadSummary(summaryPath, step)
+              : undefined;
+        const summary: StepSummary = {
+          status: 'incomplete',
+          cost_usd: known?.cost_usd ?? 0,
+          sent: known?.sent ?? 0,
+          cached: known?.cached ?? 0,
+          skipped: known?.skipped ?? 0,
+          total: analysisIds.length,
+          remaining: known?.remaining ?? analysisIds.length,
+        };
+        // runBilled already pushed a `failed` report for a BilledStepInterrupted: replace it.
+        const last = stepReports.at(-1);
+        if (last && last.step === step && last.run_name === linkRunName) stepReports.pop();
+        stepReports.push(reportOf(step, linkRunName, summary));
+        console.error(
+          `::warning::riksdag-incremental: ${step} failed (${err instanceof Error ? err.message : String(err)}); ` +
+            'recorded as incomplete, the rest of the run is committed as usual.',
+        );
+        return summary;
+      }
+    };
+    const safeReadSummary = (path: string, step: string): StepSummary | undefined => {
+      try {
+        return readSummary(path, step);
+      } catch {
+        return undefined;
+      }
+    };
+    const runWriteAnalysis = (
+      step: string,
+      cap: number,
+      args: string[],
+      summaryPath: string,
+    ): StepSummary => {
       return runBilled(
         [
           '--experimental-strip-types',
@@ -952,6 +1005,12 @@ try {
           resolve(scoreOutDir, `${linkRunName}-${step}-report.json`),
           '--root',
           root,
+          // Imported text for documents the open data has none for (tools/import-document-text.ts).
+          // No --allow-missing-text: a promise whose evidence has no text gets no list (the model
+          // would read "(ingen text)" as absence), and write-analysis reports the step as
+          // `incomplete` and names the documents on stderr, so the PR shows the step as partial.
+          '--doc-text-dir',
+          resolve(root, 'tools/out/document-text'),
           ...args,
         ],
         summaryPath,
@@ -1001,7 +1060,9 @@ try {
       budget.record(ANALYSIS_STEP, analysisSummary.cost_usd);
     }
   }
-  if (!fake && (reasoningIds.length > 0 || analysisRan)) run('pnpm', ['fmt'], root);
+  // A short ledger is not oxfmt-clean as written (hemsida-nrj6), so it needs the pass too.
+  if (!fake && (reasoningIds.length > 0 || ledgerWritten || analysisRan))
+    run('pnpm', ['fmt'], root);
 
   // hemsida-hmf2: a link-pairs/judge-sfs
   // step ending anything but `complete` (`failed` never reaches here — it threw

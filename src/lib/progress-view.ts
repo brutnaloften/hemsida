@@ -100,7 +100,8 @@ export function progressView(
   { ended, today, seriesLabels = {} }: ProgressViewOptions,
 ): ProgressView | undefined {
   const progress = promise.progress;
-  if (!progress || !isCurrent(promise, progress)) return undefined;
+  // `omitted`: no lists on purpose; the verdict box shows as it does without progress.
+  if (!progress || progress.omitted || !isCurrent(promise, progress)) return undefined;
   const v = promise.verdict.value;
   if (NO_LISTS.has(v)) return undefined;
 

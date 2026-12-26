@@ -19,8 +19,8 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav den 3 september 2026 en utredare i uppdrag att se över straffrättsliga åtgärder mot användning av illegal arbetskraft. Utredningen gäller att utvidga det straffrättsliga ansvaret till fler aktörer i entreprenadkedjan, och att överväga en höjd särskild avgift och utökade företagsbotar. Direktivet gäller alltså bara en del av löftet. Direktivet anger också att straffet för att ha en utlänning anställd som saknar rätt att vistas eller arbeta i Sverige höjdes till fängelse i högst två år den 1 september 2026, före mandatperiodens början.",
-    "date": "2026-12-14",
+    "reasoning": "Straffet för att ha en utlänning anställd som saknar rätt att vistas eller arbeta i Sverige höjdes före mandatperiodens början. Lagen, som riksdagen antog på regeringens förslag under förra mandatperioden, trädde i kraft den 1 september 2026 och höjde det högsta straffet från fängelse i ett år till fängelse i två år. Den 3 september 2026 gav regeringen en utredare i uppdrag att se över fler straffrättsliga åtgärder mot illegal arbetskraft: att utvidga ansvaret till fler aktörer i entreprenadkedjan och att överväga en höjd särskild avgift och utökade företagsbotar.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
@@ -30,6 +30,16 @@
     ]
   },
   "evidence": [
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1259",
+      "designation": "SFS 2026:1259",
+      "title": "Lag (2026:1259) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-09-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261259.html",
+      "relevance": "full",
+      "note": null
+    },
     {
       "kind": "dir",
       "dok_id": "HEB1114",

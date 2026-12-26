@@ -17,18 +17,75 @@
   "committee": "FiU",
   "keywords": ["skatteutjämning", "kommuner", "kommunalekonomi", "offentlig service"],
   "verdict": {
-    "value": "expired",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Löftet är Socialdemokraternas och gäller en översyn av skatteutjämningssystemet. De tilläggsdirektiv till Utjämningskommittén som regeringen har gett gäller en kommitté som redan hade sitt uppdrag och motsvarar därför en fortsättning av det arbetet snarare än en ny översyn.",
-    "date": "2026-11-25",
+    "reasoning": "Den socialdemokratiska regeringen gav den 28 april 2022, före mandatperiodens början, en parlamentariskt sammansatt kommitté i uppdrag att se över den kommunalekonomiska utjämningen. Syftet är att kommuner och regioner ska få likvärdiga ekonomiska förutsättningar att ge välfärd och annan kommunal service, trots skillnader i skattekraft och strukturella förutsättningar. Det är den översyn löftet gäller. Under mandatperioden var Socialdemokraterna i opposition och föreslog i flera motioner ett mer utjämnande system. Riksdagen avslog yrkandena.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Löftet är Socialdemokraternas och gäller en översyn av skatteutjämningssystemet. De tilläggsdirektiv till Utjämningskommittén som regeringen har gett gäller en kommitté som redan hade sitt uppdrag och motsvarar därför inte en ny översyn. Löftet kan därför inte bedömas.",
         "date": "2026-11-24"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Löftet är Socialdemokraternas och gäller en översyn av skatteutjämningssystemet. De tilläggsdirektiv till Utjämningskommittén som regeringen har gett gäller en kommitté som redan hade sitt uppdrag och motsvarar därför en fortsättning av det arbetet snarare än en ny översyn.",
+        "date": "2026-11-25"
       }
     ]
   },
-  "evidence": []
+  "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HAB136",
+      "designation": "Dir. 2022:36",
+      "title": "En ändamålsenlig kommunalekonomisk utjämning",
+      "date": "2022-04-28",
+      "url": "https://data.riksdagen.se/dokument/HAB136.html",
+      "relevance": "full",
+      "note": "Utjämningskommittén, tillsatt före mandatperioden."
+    },
+    {
+      "kind": "mot",
+      "dok_id": "HB022646",
+      "designation": "Mot. 2023/24:2646",
+      "title": "Utgiftsområde 25 Allmänna bidrag till kommuner",
+      "date": "2023-10-05",
+      "url": "https://data.riksdagen.se/dokument/HB022646.html",
+      "relevance": "partial",
+      "note": "Yrkande 4: den pågående utredningen om skatteutjämningssystemet bör ge förslag som i större utsträckning främjar en likvärdig välfärd i hela landet. Riksdagen avslog yrkandet (Bet. 2023/24:FiU26)."
+    },
+    {
+      "kind": "mot",
+      "dok_id": "HC023197",
+      "designation": "Mot. 2024/25:3197",
+      "title": "Utgiftsområde 25 Allmänna bidrag till kommuner",
+      "date": "2024-10-04",
+      "url": "https://data.riksdagen.se/dokument/HC023197.html",
+      "relevance": "partial",
+      "note": "Yrkande 12: ett uppdaterat, mer utjämnande utjämningssystem baserat på Utjämningskommitténs förslag. Riksdagen avslog yrkandet (Bet. 2024/25:FiU26)."
+    },
+    {
+      "kind": "mot",
+      "dok_id": "HD023560",
+      "designation": "Mot. 2025/26:3560",
+      "title": "Utgiftsområde 25 Allmänna bidrag till kommuner",
+      "date": "2025-10-07",
+      "url": "https://data.riksdagen.se/dokument/HD023560.html",
+      "relevance": "partial",
+      "note": "Yrkande 14: ett uppdaterat, mer utjämnande utjämningssystem baserat på Utjämningskommitténs förslag. Riksdagen avslog yrkandet (Bet. 2025/26:FiU26)."
+    },
+    {
+      "kind": "mot",
+      "dok_id": "HD024026",
+      "designation": "Mot. 2025/26:4026",
+      "title": "med anledning av prop. 2025/26:158 Hela Sverige ska fungera – politik för starkare landsbygder",
+      "date": "2026-04-01",
+      "url": "https://data.riksdagen.se/dokument/HD024026.html",
+      "relevance": "partial",
+      "note": "Yrkande 20: ett uppdaterat, mer utjämnande utjämningssystem baserat på Utjämningskommitténs förslag. Riksdagen avslog yrkandet (Bet. 2025/26:NU21)."
+    }
+  ]
 }
