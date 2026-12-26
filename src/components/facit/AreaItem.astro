@@ -7,13 +7,22 @@ interface Props {
   area: PartyFacit['areas'][number];
   /** CSS width of the bar, proportional to the number of promises. */
   width: string;
+  href?: string | undefined;
 }
-const { area: a, width } = Astro.props;
+const { area: a, width, href } = Astro.props;
 ---
 
 <li>
   <p class="flex flex-wrap items-baseline justify-between gap-x-3">
-    <span class="font-semibold">{a.area}</span>
+    {
+      href ? (
+        <a href={href} class="inline-flex min-h-11 items-center font-semibold underline underline-offset-2">
+          {a.area}
+        </a>
+      ) : (
+        <span class="font-semibold">{a.area}</span>
+      )
+    }
     <span class="text-sm tabular-nums text-muted-foreground">
       {a.total} {a.total === 1 ? 'löfte' : 'löften'}
     </span>

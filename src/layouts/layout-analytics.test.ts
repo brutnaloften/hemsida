@@ -12,7 +12,11 @@ const layoutSource = readFileSync(
 
 describe('Layout.astro analytics script', () => {
   it('is gated to production builds', () => {
-    expect(layoutSource).toMatch(/import\.meta\.env\.PROD\s*&&/);
+    // The PROD check must open the very expression that renders the analytics script, not just
+    // appear somewhere in the file: only `&&` conditions may stand between it and the tag.
+    expect(layoutSource).toMatch(
+      /\{\s*import\.meta\.env\.PROD\s*&&[^{}<]*\(\s*<script\b[^>]*\bsrc="https:\/\/analytics\.xn--brutnalften-xfb\.se\/script\.js"/,
+    );
   });
 
   it('points at the live Umami instance with the right website id', () => {
@@ -24,6 +28,8 @@ describe('Layout.astro analytics script', () => {
     // import.meta.env.PROD is also true under `pnpm preview` (which serves the built
     // dist/), so data-domains is required in addition to the PROD check to keep
     // preview/local traffic out of the analytics.
+    // Only the bare domain is listed: www (and the xn-- form) answer with a 301 to
+    // https://brutnaloften.se/ (checked 2026-12-26), so no page is served under another hostname.
     expect(layoutSource).toContain('data-domains="brutnaloften.se"');
   });
 });

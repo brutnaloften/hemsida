@@ -7,7 +7,7 @@ import PartyList from '@/components/PartyList';
 import PartyOutcomeCounts from '@/components/PartyOutcomeCounts.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import { partyName } from '@/lib/promise-labels';
-import { agreementEntry, buildPartyModel, type PartyRow } from '@/lib/party-page';
+import { PARTY_LIST_ANCHOR, agreementEntry, buildPartyModel, type PartyRow } from '@/lib/party-page';
 import { breadcrumbLd, partyDescription } from '@/lib/seo';
 import { sourceLinks } from '@/lib/source-link';
 import { promisePath } from '@/lib/timeline';
@@ -205,7 +205,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
               Partiet står inte bakom någon skriftlig överenskommelse under {term}.
             </p>
           )}
-          <section class="mt-10">
+          <section id={PARTY_LIST_ANCHOR} class="mt-10 scroll-mt-20">
             <h2 class="mb-3 text-xl font-semibold">Löften</h2>
             {suggestHref && (
               <p class="mb-3 text-sm text-muted-foreground">

@@ -9,6 +9,7 @@ import ReadingGuide from '@/components/facit/ReadingGuide.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import freshness from '@/data/freshness.json';
 import { MIN_SHARE_TOTAL, buildPartyFacit, shareText } from '@/lib/facit';
+import { partyListHref } from '@/lib/party-page';
 import { breadcrumbLd } from '@/lib/seo';
 import { partyName } from '@/lib/promise-labels';
 import { formatDate } from '@/lib/start-page';
@@ -49,6 +50,10 @@ for (const t of terms) {
   if (r) subtitles[t.id] = ROLE_LABELS[r];
 }
 const h2 = 'font-serif text-2xl font-semibold';
+// Counts and area names link to the party page's list. The report card counts manifesto promises
+// only, so the list is narrowed to them when the party also has mid-term pledges.
+const listHref = (filter: Parameters<typeof partyListHref>[1]) =>
+  partyListHref(path('party', term, party), filter, f.otherPledges > 0);
 ---
 
 <Layout
@@ -113,6 +118,7 @@ const h2 = 'font-serif text-2xl font-semibold';
               ended={f.ended}
               total={f.total}
               caption={`${name}: vallöften per bedömning, ${term}`}
+              countHref={(verdict) => listHref({ verdict })}
             />
             <p class="mt-4 text-sm text-muted-foreground">
               {f.total >= MIN_SHARE_TOTAL
@@ -126,7 +132,7 @@ const h2 = 'font-serif text-2xl font-semibold';
             <p class="mt-2 text-sm text-muted-foreground">
               Områden med flest löften först. Stapelns längd visar hur många löften området har.
             </p>
-            <AreaRows areas={f.areas} maxTotal={f.maxAreaTotal} />
+            <AreaRows areas={f.areas} maxTotal={f.maxAreaTotal} areaHref={(area) => listHref({ area })} />
           </section>
 
           {f.agreements.map((a) => {

@@ -9,6 +9,7 @@ import {
   VERDICT_LABELS,
 } from "../schema/promise";
 
+import { MIN_SHARE_TOTAL, outcomeGroups } from "../lib/facit";
 import { joinSwedish, termMethod, verdictUsage } from "../lib/method-page";
 import { partyName, VERDICT_DESCRIPTIONS as verdictDescriptions } from "../lib/promise-labels";
 import { suggestPromiseUrl } from "../lib/promise-page";
@@ -33,6 +34,13 @@ const usage = verdictUsage(entries.map((e) => e.data));
 const unused = VERDICTS.filter((v) => usage[v] === 0);
 const number = (n: number) => n.toLocaleString("sv-SE");
 const years = (id: string) => id.replace("-", "–");
+// The report card's groups as an ended term shows them, with every verdict present.
+const facitGroups = outcomeGroups(
+  Object.fromEntries(VERDICTS.map((v) => [v, 1])) as Record<(typeof VERDICTS)[number], number>,
+  { withDocuments: 1, withoutDocuments: 1 },
+  true,
+);
+const expiredRow = facitGroups.flatMap((g) => g.rows).find((r) => r.verdict === "expired");
 
 const stages = [
   { code: "dir", label: "Kommittédirektiv", text: "Regeringen ger en utredning i uppdrag att undersöka frågan." },
@@ -206,10 +214,10 @@ const stages = [
       <h3 class="text-lg font-medium pt-2">Bedömningsskalan</h3>
       <p>
         Siffran vid varje värde är antalet löften som har det just nu, för alla mandatperioder
-        tillsammans.
+        tillsammans.{" "}
         {
           unused.length > 0 &&
-            ` ${joinSwedish(unused.map((v) => `"${VERDICT_LABELS[v]}"`))} finns i skalan men används inte för något löfte just nu.`
+            `${joinSwedish(unused.map((v) => `"${VERDICT_LABELS[v]}"`))} finns i skalan men används inte för något löfte just nu.`
         }
       </p>
       <dl class="space-y-3">
@@ -234,6 +242,42 @@ const stages = [
         uppfyllt&quot; och &quot;Övergivet&quot; sätts aldrig av genomgången. De sätts bara i en enskild
         bedömning, när en bestämd åtgärd skulle ha gjorts under perioden och tydligt uteblev, eller när
         löftet uttryckligen har släppts, och motiveringen anger vilken åtgärd eller återkallelse det gäller.
+      </p>
+    </section>
+
+    <section id="facit" class="space-y-3 scroll-mt-20">
+      <h2 class="text-xl font-semibold">Så räknar vi i facit</h2>
+      <p>
+        Varje parti har en sida med facit för mandatperioden. Medan perioden pågår heter sidan
+        &quot;Läget hittills&quot;. Där räknar vi löftena i partiets valmanifest. Ett löfte som flera
+        partier står bakom räknas för varje parti. Punkterna i en överenskommelse som partiet står bakom
+        visar vi för sig, och partiets övriga utfästelser under perioden ingår inte.
+      </p>
+      <p>Vi delar in bedömningarna i fem grupper:</p>
+      <dl class="space-y-3">
+        {
+          facitGroups.map((g) => (
+            <div class="rounded-md border p-3">
+              <dt class="font-medium">{g.heading}</dt>
+              <dd class="text-sm text-muted-foreground">
+                {joinSwedish(g.rows.map((r) => `"${VERDICT_LABELS[r.verdict]}"`))}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <h3 class="text-lg font-medium pt-2">Löpt ut, med och utan dokument</h3>
+      <p>
+        Löften som har löpt ut delar vi upp i två delar. I den första finns löften där minst ett
+        riksdagsdokument som talar för löftet är kopplat, till exempel en utredning, en proposition eller
+        ett betänkande, men där det inte finns någon beslutad lag. I den andra finns löften utan kopplade
+        riksdagsdokument. Vi räknar inte överenskommelser, budgetuppgifter eller statistik som dokument
+        här, och inte heller ett dokument som talar emot löftet.
+      </p>
+      {expiredRow?.subNote && <p>{expiredRow.subNote}</p>}
+      <p>
+        Andelar i procent visar vi bara på ett enskilt partis sida, och bara när partiet har minst{" "}
+        {number(MIN_SHARE_TOTAL)} vallöften. Vi rangordnar inte partierna efter resultat.
       </p>
     </section>
 

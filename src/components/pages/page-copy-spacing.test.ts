@@ -8,11 +8,21 @@ import { describe, expect, it } from 'vitest';
  * a sentence terminator that is not followed by a space (or `{' '}`) before an inline element, an
  * expression or the text after a conditional fragment.
  */
-const FILES = ['StartPage.astro', 'PartierPage.astro', 'PartyPage.astro'];
+const FILES = [
+  'StartPage.astro',
+  'PartierPage.astro',
+  'PartyPage.astro',
+  '../../pages/om-metoden.astro',
+];
+/** A line of running text: ends in a word or comma and holds no markup or code. */
+const TEXT_LINE = /^[^<>{}=;()]*[\p{L}\d,]$/u;
 const INLINE = /^(<(strong|a|em|span|code)[\s>]|\{)/;
 
 function problems(source: string): string[] {
-  const lines = source.split('\n');
+  // Only the template: the frontmatter is code.
+  const fence = source.startsWith('---') ? source.indexOf('\n---', 3) : -1;
+  const template = fence === -1 ? source : source.slice(fence + 4);
+  const lines = template.split('\n');
   const found: string[] = [];
   lines.forEach((line, i) => {
     const t = line.trim();
@@ -23,6 +33,11 @@ function problems(source: string): string[] {
     if (/[.!?:]$/.test(t)) {
       const next = lines.slice(i + 1).find((l) => l.trim() !== '');
       if (next && INLINE.test(next.trim())) found.push(`${i + 1}: "${t}" then "${next.trim()}"`);
+    }
+    // Line break mid-sentence: "minst\n{number(n)} vallöften" renders as "minstN vallöften".
+    if (TEXT_LINE.test(t)) {
+      const next = lines.slice(i + 1).find((l) => l.trim() !== '');
+      if (next?.trim().startsWith('{')) found.push(`${i + 1}: "${t}" then "${next.trim()}"`);
     }
   });
   return found;
@@ -39,5 +54,8 @@ describe('page copy spacing', () => {
     expect(problems("<p>\n  Klart.{' '}\n  <strong>Löpt ut</strong>\n</p>")).toEqual([]);
     expect(problems('Klart.</>}Löpt')).toHaveLength(1);
     expect(problems('Klart.<a href="x">länk</a>')).toHaveLength(1);
+    expect(problems('<p>\n  har minst\n  {number(n)} vallöften.\n</p>')).toHaveLength(1);
+    expect(problems('<p>\n  har minst{" "}\n  {number(n)} vallöften.\n</p>')).toEqual([]);
+    expect(problems('---\nconst a = b\n{x}\n---\n<p>ok</p>')).toEqual([]);
   });
 });

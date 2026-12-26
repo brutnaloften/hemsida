@@ -1,12 +1,20 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PromiseRow } from '@/components/PromiseRow';
 import { Input } from '@/components/ui/input';
 import {
+  EMPTY_PARTY_FILTER,
+  PARTY_KINDS,
   filterPartyRows,
   groupRows,
+  hasActivePartyFilter,
+  hasBothKinds,
+  offeredFilter,
   limitGroups,
+  parsePartyQuery,
   partyFacetCounts,
+  serializePartyQuery,
   type PartyFilter,
+  type PartyKind,
   type PartyRow,
   type PartySort,
 } from '@/lib/party-page';
@@ -66,12 +74,40 @@ function CheckGroup<T extends string>({
   );
 }
 
-const EMPTY: PartyFilter = { q: '', verdicts: [], outcomes: [], area: '' };
+const KIND_LABELS: Record<PartyKind, string> = {
+  vallofte: 'Vallöften',
+  ovrigt: 'Övriga utfästelser',
+};
 
 export default function PartyList({ rows, areas, agreement }: Props) {
-  const [filter, setFilter] = useState<PartyFilter>(EMPTY);
+  const [filter, setFilter] = useState<PartyFilter>(EMPTY_PARTY_FILTER);
   const [shown, setShown] = useState(PAGE_SIZE);
   const [sort, setSort] = useState<PartySort>('titel');
+  const [loaded, setLoaded] = useState(false);
+  // The kind group only appears when the party has both kinds of rows.
+  const bothKinds = hasBothKinds(rows);
+
+  // Read the URL once on mount (not in the initial state, to match the server render).
+  useEffect(() => {
+    const q = parsePartyQuery(window.location.search);
+    setFilter(offeredFilter(q.filter, rows, areas, agreement !== undefined));
+    setSort(q.sort);
+    setLoaded(true);
+    // Props are static build-time data, so the URL is read exactly once.
+  }, []);
+
+  // Keep the URL in sync so a filtered view can be shared; never before it has been read.
+  useEffect(() => {
+    if (!loaded) return;
+    const qs = serializePartyQuery(filter, sort);
+    if (qs !== window.location.search) {
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${qs}${window.location.hash}`,
+      );
+    }
+  }, [loaded, filter, sort]);
   const update = (patch: Partial<PartyFilter>) => {
     setFilter((f) => ({ ...f, ...patch }));
     setShown(PAGE_SIZE);
@@ -100,11 +136,10 @@ export default function PartyList({ rows, areas, agreement }: Props) {
       count: counts.outcome[o],
     }),
   );
-  const active =
-    filter.q.trim() !== '' ||
-    filter.area !== '' ||
-    filter.verdicts.length > 0 ||
-    filter.outcomes.length > 0;
+  const kindOptions = bothKinds
+    ? PARTY_KINDS.map((k) => ({ value: k, label: KIND_LABELS[k], count: counts.kind[k] }))
+    : [];
+  const active = hasActivePartyFilter(filter);
   const shownCount = groups.reduce((n, g) => n + g.rows.length, 0);
 
   return (
@@ -140,6 +175,14 @@ export default function PartyList({ rows, areas, agreement }: Props) {
             onToggle={(v) => update({ outcomes: toggleValue(filter.outcomes, v) })}
           />
         )}
+        {kindOptions.length > 0 && (
+          <CheckGroup
+            legend="Typ"
+            options={kindOptions}
+            selected={filter.kinds}
+            onToggle={(v) => update({ kinds: toggleValue(filter.kinds, v) })}
+          />
+        )}
         <div>
           <label htmlFor="party-area" className="mb-1 block text-sm font-semibold">
             Område
@@ -163,7 +206,7 @@ export default function PartyList({ rows, areas, agreement }: Props) {
             type="button"
             className="h-10 rounded-md border border-input bg-background px-4 text-sm font-medium hover:bg-accent"
             onClick={() => {
-              setFilter(EMPTY);
+              setFilter(EMPTY_PARTY_FILTER);
               setShown(PAGE_SIZE);
             }}
           >

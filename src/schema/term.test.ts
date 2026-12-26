@@ -132,6 +132,20 @@ describe('committed term records', () => {
     }
     expect(problems).toEqual([]);
   });
+
+  it.each(terms)('$dir: every promise party has a role once roles are known', ({ dir, term }) => {
+    // Agreeing with the term record is not enough: an empty `roles` agrees with anything.
+    if (term.rolesPending) return;
+    const promisesDir = `${dataRoot}/${dir}/promises`;
+    const files = existsSync(promisesDir) ? readdirSync(promisesDir) : [];
+    const missing: string[] = [];
+    for (const f of files.filter((f) => f.endsWith('.json'))) {
+      const p = promiseSchema.parse(readJson(`${promisesDir}/${f}`));
+      const without = p.parties.filter((party) => p.roles[party] === undefined);
+      if (without.length > 0) missing.push(`${p.id}: no role for ${without.join(', ')}`);
+    }
+    expect(missing).toEqual([]);
+  });
 });
 
 describe('defaultTerm on the real term records', () => {
