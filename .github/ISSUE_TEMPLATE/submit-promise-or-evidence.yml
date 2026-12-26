@@ -61,8 +61,11 @@ body:
     attributes:
       label: Källor (en URL eller ett dok_id per rad, högst 5)
       description: >-
-        En riksdagen.se-/data.riksdagen.se-länk, ett dok_id (t.ex. HB03167), eller en annan
-        webbadress — en per rad.
+        Skriv en källa per rad. Föreslår du ett nytt belägg anger du dokumentets länk på
+        riksdagen.se eller data.riksdagen.se, eller dess dok_id (till exempel HB03167). Föreslår du
+        ett nytt löfte anger du länken till valmanifestet eller överenskommelsen där löftet står.
+        Manifestet eller överenskommelsen måste redan finnas på sajten för den pågående
+        mandatperioden.
       placeholder: |
         https://data.riksdagen.se/dokument/HB03167.html
     validations:

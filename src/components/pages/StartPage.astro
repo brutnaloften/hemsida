@@ -1,4 +1,5 @@
 ---
+import { siteBase } from '@/lib/site-base';
 import { getCollection } from 'astro:content';
 import { feedPath, feedTitle } from '@/lib/feed-pages';
 import Layout from '../../layouts/Layout.astro';
@@ -26,7 +27,7 @@ interface Props {
   home?: boolean;
 }
 const { term, home = false } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = siteBase();
 const path = (kind: Parameters<typeof termPagePath>[0], param?: string) =>
   `${base}${termPagePath(kind, term, param)}`;
 const num = (n: number) => n.toLocaleString('sv-SE');

@@ -113,15 +113,14 @@ export interface PartyRow {
   id: string;
   title: string;
   area: string;
-  href: string;
   verdict: PromiseRecord['verdict']['value'];
   assessedBy?: 'ai' | 'human';
   /** Page in the source document. */
   page?: number;
   /** Outcome in the (first) agreement the party stands behind. */
   outcome?: AgreementOutcome;
-  /** Mid-term pledge ("Övriga utfästelser"). */
-  other: boolean;
+  /** Mid-term pledge ("Övriga utfästelser"); left out when false to keep the island props small. */
+  other?: true;
 }
 
 /** Kind of a row: a manifesto promise ("vallöfte") or a mid-term pledge ("övrig utfästelse"). */

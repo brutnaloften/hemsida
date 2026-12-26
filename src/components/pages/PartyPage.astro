@@ -1,4 +1,5 @@
 ---
+import { siteBase } from '@/lib/site-base';
 import { getCollection } from 'astro:content';
 import { feedPath, feedTitle } from '@/lib/feed-pages';
 import Layout from '../../layouts/Layout.astro';
@@ -10,7 +11,6 @@ import { partyName } from '@/lib/promise-labels';
 import { PARTY_LIST_ANCHOR, agreementEntry, buildPartyModel, type PartyRow } from '@/lib/party-page';
 import { breadcrumbLd, partyDescription } from '@/lib/seo';
 import { sourceLinks } from '@/lib/source-link';
-import { promisePath } from '@/lib/timeline';
 import { getTerms } from '@/lib/term-data';
 import { ROLE_LABELS, isTermEnded, partyRole, termOfFilePath, termPagePath } from '@/lib/terms';
 import { partyRoleHistory, roleHistoryShort, roleHistoryText } from '@/lib/role-changes';
@@ -34,7 +34,7 @@ const all = (await getCollection('promises'))
   .map((e) => e.data);
 const model = buildPartyModel(termRecord, party, sources, all);
 const ended = isTermEnded(termRecord, terms);
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = siteBase();
 // New promises are taken only for the current term (docs/user-submissions.md, section 2).
 const suggestHref =
   webSubmissions.enabled &&
@@ -55,12 +55,11 @@ const toRow =
       id: p.id,
       title: p.title,
       area: p.area,
-      href: `${base}${promisePath(p.id)}`,
       verdict: p.verdict.value,
       ...(p.verdict.assessedBy && { assessedBy: p.verdict.assessedBy }),
       ...(p.source.page !== undefined && { page: p.source.page }),
       ...(outcome && { outcome }),
-      other,
+      ...(other && { other: true as const }),
     };
   };
 const rows = [...model.manifesto.map(toRow(false)), ...model.other.map(toRow(true))];
@@ -216,6 +215,7 @@ const otherTerm = terms.filter((t) => t.id !== term && t.promiseCount > 0).at(-1
             <PartyList
               client:load
               rows={rows}
+              base={base}
               areas={areas}
               agreement={agreement && { shortTitle: agreement.source.shortTitle, title: agreement.source.title }}
             />

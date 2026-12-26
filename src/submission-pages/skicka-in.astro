@@ -1,5 +1,6 @@
 ---
 // Routed only while web submissions are on (astro.config.mjs, src/lib/web-submission-config.mjs).
+import { siteBase } from '@/lib/site-base';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import SubmissionForm from '../components/submission/SubmissionForm';
@@ -9,7 +10,7 @@ import { getDefaultTerm } from '../lib/term-data';
 import { termPagePath } from '../lib/terms';
 import { webSubmissions } from '../lib/web-submission-site';
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = siteBase();
 const terms = (await getCollection('terms')).map((e) => e.data);
 const sources = (await getCollection('sources')).map((e) => e.data);
 const data = promiseFormData(terms, sources, new Date());

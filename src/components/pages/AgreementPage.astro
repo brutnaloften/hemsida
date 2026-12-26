@@ -1,4 +1,5 @@
 ---
+import { siteBase } from '@/lib/site-base';
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { PartyChip } from '@/components/ui/party-chip';
@@ -21,7 +22,7 @@ interface Props {
 }
 
 const { term, agreement: agreementId } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = siteBase();
 const source = (await getCollection('sources')).map((e) => e.data).find((s) => s.id === agreementId)!;
 const name = agreementName(source);
 const termRecord = (await getTerms()).find((t) => t.id === term)!;
@@ -97,15 +98,15 @@ const roleChanges = roleChangeSentences(termRecord, signatories);
                       <p class="text-muted-foreground">Motsvarande vallöften</p>
                       <ul class="mt-1 space-y-1">
                         {point.matched.map((m) => (
-                          <li class="flex items-start gap-x-2 gap-y-1 max-sm:flex-wrap">
-                            <span class="flex shrink-0 gap-1">
+                          <li class="promise-line">
+                            <span class="promise-line-chips">
                               {m.parties.map((party) => (
                                 <a href={partyHref(party)} aria-label={`${party} ${PARTY_NAMES[party as keyof typeof PARTY_NAMES] ?? party}`}>
                                   <PartyChip party={party} role={roleOf(party)} size="inline" />
                                 </a>
                               ))}
                             </span>
-                            <a href={promiseHref(m.id)} class="min-w-0 underline underline-offset-2">{m.title}</a>
+                            <a href={promiseHref(m.id)} class="promise-line-title">{m.title}</a>
                             <AgreementBadge outcome={m.outcome} source={source} />
                           </li>
                         ))}
@@ -141,15 +142,15 @@ const roleChanges = roleChangeSentences(termRecord, signatories);
                 </h3>
                 <ul class="divide-y">
                   {group.items.map((p) => (
-                    <li class="flex items-start gap-x-2 gap-y-1 max-sm:flex-wrap py-2">
-                      <span class="flex shrink-0 gap-1">
+                    <li class="promise-line py-2">
+                      <span class="promise-line-chips">
                         {p.parties.map((party) => (
                           <a href={partyHref(party)} aria-label={`${party} ${PARTY_NAMES[party as keyof typeof PARTY_NAMES] ?? party}`}>
                             <PartyChip party={party} role={roleOf(party)} size="inline" />
                           </a>
                         ))}
                       </span>
-                      <a href={promiseHref(p.id)} class="min-w-0 underline underline-offset-2">{p.title}</a>
+                      <a href={promiseHref(p.id)} class="promise-line-title">{p.title}</a>
                     </li>
                   ))}
                 </ul>

@@ -364,6 +364,39 @@
 
 /* In @layer components so utilities such as text-sm and px-3 can override badge defaults. */
 @layer components {
+  /* PartyChip: short class names instead of a dozen utilities, since agreement pages render
+     more than a thousand chips. Government and support parties are filled; the rest outlined. */
+  .party-chip {
+    @apply inline-flex shrink-0 items-center justify-center border-foreground bg-transparent font-mono font-medium text-foreground;
+  }
+  .party-chip:is([data-role="government"], [data-role="support"]) {
+    @apply bg-foreground text-background;
+  }
+  .party-chip[data-letters]::before {
+    content: attr(data-letters);
+  }
+  .party-chip-inline {
+    @apply h-7 w-8 rounded-md border-[1.5px] text-xs;
+  }
+  .party-chip-card {
+    @apply size-10 rounded-lg border-2 text-sm;
+  }
+  .party-chip-board {
+    @apply size-11 rounded-lg border-2 text-sm;
+  }
+  .party-chip-header {
+    @apply size-[72px] rounded-lg border-2 text-2xl;
+  }
+  /* A promise line on the agreement pages (chips, linked title, badge), repeated ~1 000 times. */
+  .promise-line {
+    @apply flex items-start gap-x-2 gap-y-1 max-sm:flex-wrap;
+  }
+  .promise-line-chips {
+    @apply flex shrink-0 gap-1;
+  }
+  .promise-line-title {
+    @apply min-w-0 underline underline-offset-2;
+  }
   .verdict-badge,
   .agreement-badge {
     display: inline-flex;

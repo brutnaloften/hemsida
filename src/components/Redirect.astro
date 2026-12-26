@@ -3,12 +3,13 @@
  * Thin stub for an old URL. GitHub Pages has no redirects, so the page carries a
  * canonical link, a meta refresh and a visible link. `to` is site-relative.
  */
+import { siteBase } from '@/lib/site-base';
 interface Props {
   to: string;
   /** Carry the query string and hash over to the target (needs JavaScript; else the plain URL). */
   keepQuery?: boolean;
 }
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = siteBase();
 const target = new URL(`${base}${Astro.props.to}`, Astro.site).href;
 ---
 

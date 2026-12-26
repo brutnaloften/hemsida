@@ -8,11 +8,12 @@ export function isFilledRole(role: Role | undefined): boolean {
   return role === 'government' || role === 'support';
 }
 
+/** Size classes, defined in globals.css (`.party-chip-*`). */
 const SIZES = {
-  inline: 'h-7 w-8 rounded-md text-xs border-[1.5px]',
-  card: 'size-10 rounded-lg text-sm border-2',
-  board: 'size-11 rounded-lg text-sm border-2',
-  header: 'size-[72px] rounded-lg text-2xl border-2',
+  inline: 'party-chip-inline',
+  card: 'party-chip-card',
+  board: 'party-chip-board',
+  header: 'party-chip-header',
 } as const;
 
 interface Props extends React.HTMLAttributes<HTMLSpanElement> {
@@ -34,7 +35,6 @@ interface Props extends React.HTMLAttributes<HTMLSpanElement> {
 
 /** Neutral letter chip in mono type; the role is the only thing that varies. */
 export function PartyChip({ party, role, size = 'card', decorative, className, ...rest }: Props) {
-  const filled = isFilledRole(role);
   return (
     <span
       data-role={role}
@@ -43,14 +43,7 @@ export function PartyChip({ party, role, size = 'card', decorative, className, .
       {...(role === undefined
         ? { title: 'Roll ej fastställd', 'aria-label': `${party}, roll ej fastställd` }
         : {})}
-      className={cn(
-        'inline-flex shrink-0 items-center justify-center border-foreground font-mono font-medium',
-        filled ? 'bg-foreground text-background' : 'bg-transparent text-foreground',
-        role === undefined && 'border-dashed',
-        decorative && 'before:content-[attr(data-letters)]',
-        SIZES[size],
-        className,
-      )}
+      className={cn('party-chip', SIZES[size], role === undefined && 'border-dashed', className)}
       {...rest}
     >
       {decorative ? null : party}

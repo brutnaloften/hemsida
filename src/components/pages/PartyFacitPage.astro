@@ -1,4 +1,5 @@
 ---
+import { siteBase } from '@/lib/site-base';
 import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
 import VerdictBar from '@/components/VerdictBar.astro';
@@ -8,7 +9,7 @@ import OutcomeTable from '@/components/facit/OutcomeTable.astro';
 import ReadingGuide from '@/components/facit/ReadingGuide.astro';
 import { PartyChip } from '@/components/ui/party-chip';
 import freshness from '@/data/freshness.json';
-import { MIN_SHARE_TOTAL, buildPartyFacit, shareText } from '@/lib/facit';
+import { MIN_SHARE_TOTAL, buildPartyFacit, facitImagePath, shareText } from '@/lib/facit';
 import { partyListHref } from '@/lib/party-page';
 import { breadcrumbLd } from '@/lib/seo';
 import { partyName } from '@/lib/promise-labels';
@@ -32,7 +33,7 @@ const promises = (await getCollection('promises'))
   .map((e) => e.data);
 const f = buildPartyFacit(termRecord, terms, party, sources, promises);
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = siteBase();
 const path = (kind: Parameters<typeof termPagePath>[0], t: string = term, param?: string) =>
   `${base}${termPagePath(kind, t, param)}`;
 const num = (n: number) => n.toLocaleString('sv-SE');
@@ -59,6 +60,7 @@ const listHref = (filter: Parameters<typeof partyListHref>[1]) =>
 <Layout
   title={`${name}: ${heading.toLowerCase()} ${term} – Brutna Löften`}
   description={shareText(f)}
+  image={facitImagePath(f)}
   jsonLd={[
     breadcrumbLd(
       [

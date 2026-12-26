@@ -19,6 +19,7 @@ import {
   type PartySort,
 } from '@/lib/party-page';
 import { toggleValue } from '@/lib/lofter-filter';
+import { promisePath } from '@/lib/timeline';
 import { cn } from '@/lib/utils';
 import {
   AGREEMENT_OUTCOMES,
@@ -31,6 +32,8 @@ const PAGE_SIZE = 50;
 
 interface Props {
   rows: PartyRow[];
+  /** Site base path with a trailing slash; promise links are built from it and the row id. */
+  base: string;
   areas: string[];
   /** The agreement the party stands behind, only when the term has one. */
   agreement?: { shortTitle?: string; title: string };
@@ -79,7 +82,7 @@ const KIND_LABELS: Record<PartyKind, string> = {
   ovrigt: 'Övriga utfästelser',
 };
 
-export default function PartyList({ rows, areas, agreement }: Props) {
+export default function PartyList({ rows, base, areas, agreement }: Props) {
   const [filter, setFilter] = useState<PartyFilter>(EMPTY_PARTY_FILTER);
   const [shown, setShown] = useState(PAGE_SIZE);
   const [sort, setSort] = useState<PartySort>('titel');
@@ -253,7 +256,7 @@ export default function PartyList({ rows, areas, agreement }: Props) {
                 <PromiseRow
                   key={r.id}
                   id={r.id}
-                  href={r.href}
+                  href={`${base}${promisePath(r.id)}`}
                   title={r.title}
                   page={r.page}
                   verdict={r.verdict}

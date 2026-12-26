@@ -4,6 +4,7 @@
  * it without shipping the committed JSON (docs/design/budget-explorer.md P1-P4, P14).
  * view.ts re-exports everything here and adds the data-backed tree builders.
  */
+import { siteBase } from '@/lib/site-base';
 import type { YearTotals } from '@/lib/budget/data';
 import { LABELS, smallerLabel } from '@/lib/budget/labels';
 import { revenueExplanation } from '@/lib/budget/revenue-labels';
@@ -53,7 +54,7 @@ export type BuildOptions = {
 };
 
 export function baseOf(opts?: BuildOptions): string {
-  return (opts?.base ?? import.meta.env.BASE_URL ?? '/').replace(/\/?$/, '/');
+  return siteBase(opts?.base);
 }
 
 export const round1 = (v: number): number => Math.round(v * 10) / 10;

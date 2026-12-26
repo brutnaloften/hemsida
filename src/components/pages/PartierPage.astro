@@ -1,4 +1,5 @@
 ---
+import { siteBase } from '@/lib/site-base';
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { PartyChip } from '@/components/ui/party-chip';
@@ -20,7 +21,7 @@ const promises = (await getCollection('promises'))
   .map((e) => e.data);
 const termRecord = (await getCollection('terms')).map((e) => e.data).find((t) => t.id === term);
 const sources = (await getCollection('sources')).map((e) => e.data);
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = siteBase();
 const rows = termRecord ? buildPartierRows(termRecord, promises, sources) : [];
 const agreements = (termRecord?.agreements ?? [])
   .map((id) => sources.find((s) => s.id === id))
@@ -44,8 +45,12 @@ const pct = (n: number, total: number) => `${(n / total) * 100}%`;
   <div class="container mx-auto max-w-[1200px] px-4 py-8 md:px-6 md:py-12">
     <h1 class="font-serif text-3xl font-bold tracking-tight md:text-4xl">Partier</h1>
     <p class="mt-3 max-w-2xl text-muted-foreground">
-      Här kan du jämföra partierna sida vid sida. Ett löfte som flera partier står bakom räknas för varje parti.{' '}
-      {hasUnassessed && <>&quot;Inte bedömt&quot; betyder bara att löftet inte har bedömts ännu, inte att det är infriat eller brutet.{' '}</>}{hasExpired && <>&quot;Löpt ut&quot; betyder att mandatperioden tog slut utan att löftet fick en avgörande bedömning. Det betyder inte att löftet har svikits.{' '}</>}{hasNotAssessable && <><strong>Ej bedömbart</strong> gäller löften som är för vaga för att kunna bedömas. De räknas inte som bedömda.</>}
+      {[
+        'Här kan du jämföra partierna sida vid sida. Ett löfte som flera partier står bakom räknas för varje parti.',
+        hasUnassessed && '"Inte bedömt" betyder bara att löftet inte har bedömts ännu, inte att det är infriat eller brutet.',
+        hasExpired && '"Löpt ut" betyder att mandatperioden tog slut utan att löftet fick en avgörande bedömning. Det betyder inte att löftet har svikits.',
+        hasNotAssessable && '"Ej bedömbart" gäller löften som är för vaga för att kunna bedömas. De räknas inte som bedömda.',
+      ].filter(Boolean).join(' ')}
     </p>
 
     {rows.some((r) => r.promiseCount > 0) && (
