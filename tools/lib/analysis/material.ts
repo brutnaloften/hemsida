@@ -429,7 +429,7 @@ export function sourceExcerpt(pages: readonly string[], page: number | undefined
 
 const VERDICT_SV: Record<string, string> = {
   unassessed: 'inte bedömt',
-  no_evidence: 'inga belägg',
+  no_evidence: 'inga framsteg',
   in_progress: 'pågår',
   fulfilled: 'uppfyllt',
   partially_fulfilled: 'delvis uppfyllt',

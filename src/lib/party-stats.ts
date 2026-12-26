@@ -119,7 +119,7 @@ const OUTCOME_PHRASES: Record<VerdictValue, readonly [string, string]> = {
   fulfilled: ['uppfyllt', 'uppfyllda'],
   partially_fulfilled: ['delvis uppfyllt', 'delvis uppfyllda'],
   in_progress: ['pågår', 'pågår'],
-  no_evidence: ['utan funna belägg', 'utan funna belägg'],
+  no_evidence: ['utan framsteg', 'utan framsteg'],
   unfulfilled: ['ej uppfyllt', 'ej uppfyllda'],
   abandoned: ['övergivet', 'övergivna'],
   broken: ['brutet', 'brutna'],

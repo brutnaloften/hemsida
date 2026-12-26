@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["väntetider", "vårdgaranti", "tillgänglig vård", "sjukvård"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagens beslut om budgeten för hälso- och sjukvård 2027 (Bet. 2026/27:SoU1) behåller de prestationsbundna statsbidragen för att korta vårdköerna, 6 632 miljoner kronor, men ett budgetbeslut visar inte att väntetiderna blir kortare. Budgeten lades fram av en övergångsregering och utgick från 2026 års budget. Löftet gäller ett resultat, som bara statistik över väntetider kan visa.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-12-10",
       "url": "https://data.riksdagen.se/dokument/HE01SoU1.html",
       "relevance": "partial",
-      "note": null
+      "note": "Betänkandet anvisar 6 632 miljoner kronor 2027 till prestationsbundna statsbidrag för att korta vårdköerna, en fortsättning på 2026 års budget."
     }
   ],
   "analysis": {

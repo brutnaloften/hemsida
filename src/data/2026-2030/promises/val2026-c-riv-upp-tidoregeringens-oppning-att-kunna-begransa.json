@@ -17,12 +17,37 @@
   "committee": "SoU",
   "keywords": ["abort", "utländska medborgare", "aborträtt", "Tidöregeringen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "broken",
+    "assessedBy": "ai",
+    "reasoning": "Centerpartiet röstade i november 2026 ja till den grundlagsändring som gör det möjligt att begränsa aborträtten för utländska medborgare, i stället för att riva upp den möjligheten. I Bet. 2026/27:KU9 antog riksdagen den 11 november 2026 slutligt ändringen i regeringsformen. Partiets 23 närvarande ledamöter röstade ja, och partiet reserverade sig inte. Lagen, SFS 2026:1894, träder i kraft den 1 januari 2027. Enligt 2 kap. 25 § regeringsformen får rätten att avbryta en graviditet begränsas i lag för andra än svenska medborgare. Möjligheten ingick i samma vilande grundlagsförslag som grundlagsskyddet för aborträtten. Det skyddet hade Centerpartiet också lovat, och förslaget kunde bara antas eller förkastas i sin helhet. Partiet kunde alltså inte stoppa det ena utan att stoppa det andra. I ett särskilt yttrande skrev partiets ledamot i konstitutionsutskottet att det saknas skäl för undantaget och att han ska verka för att alla i Sverige omfattas av aborträtten oavsett medborgarskap. I Bet. 2026/27:SoU3 gav riksdagen dessutom regeringen i uppdrag att återkomma med ett förslag om att rätten till abort ska gälla alla som vistas i Sverige.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "agreement",
+      "source": "samarbetsregeringen-2026",
+      "date": "2026-11-27",
+      "promises": [],
+      "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HE01KU9",
+      "designation": "Bet. 2026/27:KU9",
+      "title": "En grundlagsskyddad aborträtt samt utökade möjligheter att begränsa föreningsfriheten och rätten till medborgarskap (vilande grundlagsförslag)",
+      "date": "2026-11-05",
+      "url": "https://data.riksdagen.se/dokument/HE01KU9.html",
+      "relevance": "contradicts",
+      "note": "Riksdagen antog slutligt grundlagsändringen den 11 november 2026 med 292 röster mot 51. Centerpartiet röstade ja (23 ja, 2 frånvarande) och reserverade sig inte, men lämnade ett särskilt yttrande mot undantaget för utländska medborgare."
+    },
     {
       "kind": "bet",
       "dok_id": "HE01SoU3",
@@ -34,12 +59,14 @@
       "note": null
     },
     {
-      "kind": "agreement",
-      "source": "samarbetsregeringen-2026",
-      "date": "2026-11-27",
-      "promises": [],
-      "outcome": "not_addressed",
-      "note": null
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1894",
+      "designation": "SFS 2026:1894",
+      "title": "Lag (2026:1894) om ändring i regeringsformen",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261894.html",
+      "relevance": "contradicts",
+      "note": "2 kap. 25 § tillåter särskilda begränsningar i lag av rätten att avbryta en graviditet för andra än svenska medborgare."
     }
   ]
 }

@@ -17,12 +17,29 @@
   "committee": "SfU",
   "keywords": ["återkallelse av medborgarskap", "medborgarskap", "systemhotande brottslighet"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagen beslutade i november 2026 slutligt en ändring i regeringsformen som gör det möjligt att i lag föreskriva att den som också är medborgare i ett annat land ska fråntas sitt svenska medborgarskap. Det gäller den som har fått medborgarskapet genom oriktiga eller vilseledande uppgifter, och den som har dömts för brott som allvarligt skadar Sveriges vitala intressen. Ändringen tar inte själv ifrån någon medborgarskapet, det måste en lag föreskriva. Sverigedemokraterna nämner bland annat upprepad grov brottslighet, sexualbrott och andra våldsbrott. Regeringen lade fram förslaget i Prop. 2025/26:78 i december 2025, och enligt Bet. 2026/27:KU9 träder ändringen i kraft den 1 januari 2027.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HD0378",
+      "designation": "Prop. 2025/26:78",
+      "title": "En grundlagsskyddad aborträtt samt utökade möjligheter att begränsa föreningsfriheten och rätten till medborgarskap",
+      "date": "2025-12-05",
+      "url": "https://data.riksdagen.se/dokument/HD0378.html",
+      "relevance": "partial",
+      "note": "Regeringen föreslog att det i lag ska kunna föreskrivas att medborgarskapet fråntas den med dubbelt medborgarskap i två fall: oriktiga uppgifter vid förvärvet och brott som allvarligt skadar Sveriges vitala intressen."
+    },
     {
       "kind": "bet",
       "dok_id": "HE01KU9",
@@ -31,7 +48,7 @@
       "date": "2026-11-05",
       "url": "https://data.riksdagen.se/dokument/HE01KU9.html",
       "relevance": "partial",
-      "note": null
+      "note": "Riksdagen antog slutligt grundlagsändringen, som tillåter att medborgarskapet fråntas i två fall: oriktiga uppgifter vid förvärvet och brott som allvarligt skadar Sveriges vitala intressen."
     }
   ]
 }

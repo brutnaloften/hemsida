@@ -17,10 +17,17 @@
   "committee": "KU",
   "keywords": ["förordna", "regeringen", "beredskap", "regeringsformen"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Bet. 2026/27:KU6 är riksdagens slutliga beslut om grundlagsändringar för krig och allvarliga kriser i fredstid, och de ger inte regeringen någon allmän möjlighet att förordna fram brådskande beslut för omställningen. Riksdagen kan med kvalificerad majoritet ge regeringen särskilda befogenheter att meddela föreskrifter när det behövs för att hantera en allvarlig kris i fredstid, och riksdagen kan när som helst återkalla dem. Riksdagen antog ändringarna slutligt i november 2026, och de träder i kraft den 1 januari 2027.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -31,7 +38,7 @@
       "date": "2026-11-05",
       "url": "https://data.riksdagen.se/dokument/HE01KU6.html",
       "relevance": "partial",
-      "note": null
+      "note": "Grundlagsändringarna gäller riksdagens och regeringens arbete i krig och allvarliga kriser i fredstid, inte snabbare beslut för omställningen."
     },
     {
       "kind": "agreement",
