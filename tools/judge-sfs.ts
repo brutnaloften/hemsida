@@ -95,6 +95,7 @@ import {
   type CoverageCache,
   type SfsRequest,
 } from './lib/sfs-judge.ts';
+import { loadSourceDates, promiseMadeOn } from './lib/source-dates.ts';
 import { z } from 'zod';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -192,6 +193,8 @@ async function run(): Promise<void> {
     .sort()
     .map((f) => promiseSchema.parse(loadJson(resolve(promiseDir, f))));
   const promiseById = new Map(promises.map((p) => [p.id, p]));
+  // When each promise was made, for the level-change rule (hemsida-k75u).
+  const sourceDates = loadSourceDates(values['promises-root'] ?? root);
 
   const limit = values.limit ? Number(values.limit) : undefined;
   const outsideScope = values['outside-laws'] as LawScope | undefined;
@@ -308,10 +311,12 @@ async function run(): Promise<void> {
       .object({ template_version: z.string(), results: z.array(z.looseObject({ id: z.string() })) })
       .parse(loadJson(resolve(values['pairs-from'])));
     const earlier = resultsWithFileVersion(file.template_version, file.results);
-    // splitByEarlierRun compares against v4: v5 results (full law section) would be re-judged with the short
-    // section and silently downgraded.
+    // splitByEarlierRun compares against the judge version: recheck results (full law section) would be
+    // re-judged with the short section and silently downgraded.
     if (earlier.some((r) => r.template_version === SFS_RECHECK_TEMPLATE_VERSION))
-      throw new Error('--pairs-from cannot take a run containing recheck (v5) results');
+      throw new Error(
+        `--pairs-from cannot take a run containing recheck (${SFS_RECHECK_TEMPLATE_VERSION}) results`,
+      );
     ({ rerun: toJudge, kept } = splitByEarlierRun(
       pairs,
       earlier,
@@ -324,7 +329,7 @@ async function run(): Promise<void> {
   }
 
   // --recheck <run or results.json>: re-judge only the pairs that run labelled full (any confidence) with the
-  // complete law section (template v5); every other result is carried over unchanged.
+  // complete law section (SFS_RECHECK_TEMPLATE_VERSION); every other result is carried over unchanged.
   if (recheck) {
     const arg = values.recheck!;
     const path = arg.endsWith('.json')
@@ -377,6 +382,7 @@ async function run(): Promise<void> {
         title: promise.title,
         description: promise.description,
         quote: promise.source && 'quote' in promise.source ? promise.source.quote : undefined,
+        madeOn: promiseMadeOn(promise, sourceDates),
       },
       law,
       propTexts,
