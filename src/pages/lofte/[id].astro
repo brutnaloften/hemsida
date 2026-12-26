@@ -72,7 +72,6 @@ export const getStaticPaths = (async () => {
       ),
       retraction: retractionOf(promise, reviewHistory),
       reviews: reviewRecords(promise.id, reviewHistory),
-      termHasRecords: `../../data/${promise.term}/verdict-history.json` in historyFiles,
       basedOn: (reverse.get(promise.id) ?? []).map((p) => ({ id: p.id, title: p.title })),
       related: relatedFromOtherParties(promise, reverse).map((p) => ({
         id: p.id,
@@ -93,7 +92,6 @@ const {
   linkedTimelines,
   retraction,
   reviews,
-  termHasRecords,
   basedOn,
   related,
 } = Astro.props;
@@ -278,7 +276,6 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
               evidence={promise.evidence}
               reviews={reviews}
               historyHref={history}
-              termHasRecords={termHasRecords}
             />
           )}
         </section>

@@ -14,10 +14,8 @@ interface Props {
   evidence: PromiseRecord['evidence'];
   reviews: ReviewRecord[];
   historyHref: string | undefined;
-  /** False when the term has no verdict-history.json at all. */
-  termHasRecords: boolean;
 }
-const { verdict, ai, evidence, reviews, historyHref, termHasRecords } = Astro.props;
+const { verdict, ai, evidence, reviews, historyHref } = Astro.props;
 // `expired` is written by the rule-based term-end sweep, not judged by a model (docs/data-model.md).
 const swept = verdict.value === 'expired';
 const assessed = verdict.value !== 'unassessed';
@@ -79,38 +77,30 @@ const heading = 'mt-4 font-semibold';
     )
   }
 
-  <h3 class={heading}>Andra granskningen</h3>
   {
-    !termHasRecords ? (
-      <p class="mt-1 text-muted-foreground">
-        Det finns inga granskningsposter för den här mandatperioden. Vi sparar sådana poster bara
-        från de nyare körningarna.
-      </p>
-    ) : reviews.length === 0 ? (
-      <p class="mt-1 text-muted-foreground">
-        Vi har inte registrerat någon underkänd eller rättad bedömning för löftet. Godkännanden sparas
-        inte här, så det säger inget om bedömningen har granskats.
-      </p>
-    ) : (
-      <ul class="mt-1 space-y-2">
-        {reviews.map((r) => (
-          <li>
-            <p>
-              <span class="text-muted-foreground">{r.date}</span> {r.text}
-            </p>
-            {r.reasons.map((reason) => (
-              <p class="mt-1 text-muted-foreground">{reason}</p>
-            ))}
-            {r.pr && (
-              <p class="mt-1">
-                <a href={r.pr.url} target="_blank" rel="noopener noreferrer" class={link}>
-                  Se granskningens ändringar (PR {r.pr.number} på GitHub)
-                </a>
+    reviews.length > 0 && (
+      <>
+        <h3 class={heading}>Underkända förslag</h3>
+        <ul class="mt-1 space-y-2">
+          {reviews.map((r) => (
+            <li>
+              <p>
+                <span class="text-muted-foreground">{r.date}</span> {r.text}
               </p>
-            )}
-          </li>
-        ))}
-      </ul>
+              {r.reasons.map((reason) => (
+                <p class="mt-1 text-muted-foreground">{reason}</p>
+              ))}
+              {r.pr && (
+                <p class="mt-1">
+                  <a href={r.pr.url} target="_blank" rel="noopener noreferrer" class={link}>
+                    Se ändringsförslaget och granskningen (PR {r.pr.number} på GitHub)
+                  </a>
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </>
     )
   }
 
