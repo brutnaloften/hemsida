@@ -759,6 +759,7 @@ async function runRetryIntegration(opts: RetryIntegrationOptions): Promise<Retry
           dropped: r.dropped.map((d) => d.designation),
           spend_usd: r.spend_usd,
           applied: opts.retryMode === 'on',
+          ...(r.review.summary_en ? { review_summary: r.review.summary_en } : {}),
         }
       : {
           id: r.id,

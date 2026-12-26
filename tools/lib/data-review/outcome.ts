@@ -77,6 +77,9 @@ export const retriedFileSchema = z.strictObject({
    * failed, not just that it did (code review round 1, minor b). Absent for an `accepted` entry
    * (there is nothing to explain; the commit message/history entry already say what was dropped). */
   reason: z.string().min(1).optional(),
+  /** The blind review's own summary of the accepted candidate (epic design). Absent for a
+   * `reverted` entry. */
+  review_summary: z.string().min(1).optional(),
 });
 export type RetriedFile = z.infer<typeof retriedFileSchema>;
 
@@ -193,10 +196,11 @@ export function renderOutcomeMarkdown(outcome: Outcome): string {
   }
   lines.push('');
 
-  // Re-grounding (epic hemsida-rbfg, design R-6d): a separate section, never folded into the
-  // "Reverted" list above or any clean-approval count — an accepted retry is NOT a clean
-  // first-pass approval (R-6, the provenance requirement this renders for) and a `retry_mode:
-  // 'off'` or no-retry-eligible-file run must render nothing extra here at all.
+  // Re-grounding (epic hemsida-rbfg, design R-6d): a separate section, since an accepted retry is
+  // NOT a clean first-pass approval (R-6, the provenance requirement this renders for). An applied
+  // accepted retry is not in the "Reverted" list above; a file that exhausted its retries and was
+  // reverted appears in both. A `retry_mode: 'off'` or no-retry-eligible-file run renders nothing
+  // extra here at all.
   if (outcome.retry_mode !== 'off' && outcome.retried.length > 0) {
     const accepted = outcome.retried.filter((r) => r.outcome === 'accepted');
     const reverted = outcome.retried.filter((r) => r.outcome === 'reverted');
@@ -211,7 +215,8 @@ export function renderOutcomeMarkdown(outcome: Outcome): string {
       for (const r of accepted) {
         lines.push(
           `- \`${r.id}\` (${r.path}), attempt ${r.attempts}, original: ${r.original_categories.join(', ') || 'none'}` +
-            (r.dropped.length > 0 ? `, dropped: ${r.dropped.join(', ')}` : ''),
+            (r.dropped.length > 0 ? `, dropped: ${r.dropped.join(', ')}` : '') +
+            (r.review_summary ? `\n  - Review: ${r.review_summary.replace(/\s+/g, ' ')}` : ''),
         );
       }
     } else {
@@ -248,7 +253,12 @@ export function renderOutcomeMarkdown(outcome: Outcome): string {
     '',
     `Last round totals: ${lastRound.totals.defensible} accepted, ` +
       `${lastRound.totals.indefensible} flagged, ${lastRound.totals.unjudged} unjudged of ` +
-      `${lastRound.totals.reviewed_promise_files} reviewed promise file(s).`,
+      `${lastRound.totals.reviewed_promise_files} reviewed promise file(s).` +
+      // A later round reviews an applied re-grounded file again, so it is in these totals too.
+      (outcome.rounds.length > 1 &&
+      outcome.retried.some((r) => r.outcome === 'accepted' && r.applied)
+        ? ' Re-grounded files reviewed again in that round are included.'
+        : ''),
   );
 
   lines.push('', '```json', JSON.stringify(outcome, null, 2), '```');

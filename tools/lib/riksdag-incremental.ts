@@ -110,6 +110,24 @@ export function resolveMaxCostUsd({
   return n;
 }
 
+export type RetryMode = 'off' | 'shadow' | 'on';
+
+/**
+ * `riksdag-review.yml`'s re-grounding mode from `vars.DATA_REVIEW_RETRY` (epic hemsida-rbfg, design
+ * R-7): unset means `shadow`, never `off` or `on`; an unknown value means `off`, with a warning.
+ */
+export function resolveRetryMode(repoVar: string | undefined): {
+  mode: RetryMode;
+  warning?: string;
+} {
+  if (repoVar === undefined || repoVar === '') return { mode: 'shadow' };
+  if (repoVar === 'off' || repoVar === 'shadow' || repoVar === 'on') return { mode: repoVar };
+  return {
+    mode: 'off',
+    warning: `riksdag-review: vars.DATA_REVIEW_RETRY=${JSON.stringify(repoVar)} is not one of off/shadow/on; defaulting to off`,
+  };
+}
+
 // ---- which promises need the SFS judge --------------------------------------------------------
 
 export interface PairResultLike {
