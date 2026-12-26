@@ -34,6 +34,7 @@ import {
   type SfsRequest,
 } from './sfs-judge.ts';
 import type { SfsLaw } from './sfs-register.ts';
+import { SWEDISH_COPY_RULES } from './swedish-copy-rules.ts';
 
 const law = (sfs: string, extra: Partial<SfsLaw> = {}): SfsLaw => ({
   sfs,
@@ -180,6 +181,21 @@ describe('prompt and key', () => {
     expect(
       buildPrompt({ ...input, betProposal: { designation: 'Bet. 2024/25:JuU1', text: 'T' } }),
     ).toContain('UTSKOTTETS FÖRSLAG');
+  });
+
+  it('gives the date the promise was made only when it is known (hemsida-k75u)', () => {
+    expect(buildPrompt(input)).not.toContain('Löftet gavs');
+    const p = buildPrompt({ ...input, promise: { ...input.promise, madeOn: '2026-07-03' } });
+    expect(p).toContain('Citat ur överenskommelsen: Citat\nLöftet gavs: 2026-07-03\n\nLAG');
+  });
+
+  it('measures a level change from the promise and carries the swedish-copy rules (hemsida-k75u, hemsida-o5t0)', () => {
+    expect(SFS_JUDGE_INSTRUCTIONS).toContain(
+      'mät ändringen från den nivå som gällde när löftet gavs',
+    );
+    expect(SFS_JUDGE_INSTRUCTIONS).toContain('har ingen nettoförändring och är none');
+    expect(SFS_JUDGE_INSTRUCTIONS).toContain('ett löfte om att återställa en tidigare nivå');
+    expect(SFS_JUDGE_INSTRUCTIONS.endsWith(SWEDISH_COPY_RULES)).toBe(true);
   });
 
   it('cache key includes the judge kind, so a fake run never fills real keys', () => {
@@ -623,7 +639,7 @@ describe('v2 additions', () => {
   it('the prompt tells the judge to assess only this law and bumps the template version', () => {
     expect(SFS_JUDGE_INSTRUCTIONS).toMatch(/ENDAST vad just den här lagen gör/);
     expect(SFS_JUDGE_INSTRUCTIONS).toMatch(/följdändring/);
-    expect(SFS_JUDGE_TEMPLATE_VERSION).toBe('v4');
+    expect(SFS_JUDGE_TEMPLATE_VERSION).toBe('v6');
   });
 
   it('plans pairs for a budget bill through its main document', () => {
@@ -908,7 +924,7 @@ describe('recheck mode', () => {
       old('a', 'full'),
       old('b', 'partial'),
       old('c', 'none'),
-      old('d', 'full', 'v5'),
+      old('d', 'full', 'v7'),
     ];
     const { rerun, kept, unjudged } = splitForRecheck(['a', 'b', 'c', 'd', 'e'].map(pair), earlier);
     expect(rerun.map((p) => p.id)).toEqual(['a']);
