@@ -621,6 +621,32 @@ describe('write-reasoning', () => {
       );
     });
 
+    it('lets a verified SOU be credited to the inquiry, and keeps the unattributed wording otherwise (hemsida-wygp)', () => {
+      const tillagg = { ...dir, title: 'Tilläggsdirektiv till Utredningen om X' };
+      for (const [items, verdict] of [
+        [[dir], 'fulfilled'],
+        [[dir], 'partially_fulfilled'],
+        [[tillagg], 'fulfilled'],
+      ] as const) {
+        const plain = reasoningInstructions(items, verdict, today, 'inquiry');
+        expect(plain).toContain('Ett betänkande i dokumenten kan komma från en annan');
+        expect(
+          reasoningInstructions(items, verdict, today, 'inquiry', false, undefined, false),
+        ).toBe(plain);
+        const verified = reasoningInstructions(
+          items,
+          verdict,
+          today,
+          'inquiry',
+          false,
+          undefined,
+          true,
+        );
+        expect(verified).toContain('du får skriva att utredningen lämnade sitt betänkande');
+        expect(verified).not.toContain('Ett betänkande i dokumenten kan komma från en annan');
+      }
+    });
+
     it('hides a placeholder 1 January SOU date in inquiry prompts only', () => {
       const sou = { ...item, kind: 'sou', date: '2025-01-01' };
       expect(buildReasoningPrompt({ title: 'T', description: 'D' }, [sou], today, true)).toContain(

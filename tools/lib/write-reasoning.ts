@@ -113,6 +113,18 @@ Löftet gäller att tillsätta en utredning och bedömningen är satt till uppfy
 Löftet gäller att tillsätta en utredning och bedömningen är satt till delvis uppfyllt: regeringen har tillsatt en utredning genom ett kommittédirektiv med det angivna datumet, men direktivet täcker bara en del av det som löftet gäller. Skriv att regeringen tillsatte utredningen genom ett direktiv den <datum> och vad utredningen fick i uppdrag att göra. Om ett betänkande (SOU) finns bland dokumenten, nämn det som en egen händelse med sitt eget datum (till exempel "En statlig utredning lämnade i <datum> ett betänkande om ..."): skriv inte att det är just den utredning som tillsattes genom direktivet som lämnade betänkandet, och skriv inte att direktivet ledde fram till betänkandet. Ett betänkande i dokumenten kan komma från en annan, tidigare utredning. Skriv ingenting om lagar, lagstiftning, ikraftträdande eller riksdagsbeslut. Skriv inte vad som inte finns eller inte nämns ("nämns inte", "saknas", "ingår inte"): beskriv bara vad direktivet säger.`,
 };
 
+/** The unattributed-SOU sentences of the inquiry instructions (hemsida-qgc), as they appear in them. */
+const SOU_UNATTRIBUTED =
+  'Om ett betänkande (SOU) finns bland dokumenten, nämn det som en egen händelse med sitt eget datum (till exempel "En statlig utredning lämnade i <datum> ett betänkande om ..."): skriv inte att det är just den utredning som tillsattes genom direktivet som lämnade betänkandet, och skriv inte att direktivet ledde fram till betänkandet. Ett betänkande i dokumenten kan komma från en annan, tidigare utredning.';
+const SOU_UNATTRIBUTED_SUPPLEMENTARY =
+  'Om ett betänkande (SOU) finns bland dokumenten, nämn det som en egen händelse med sitt eget datum: skriv inte att det är just denna utredning som lämnade betänkandet, och skriv inte att direktivet ledde fram till betänkandet. Ett betänkande i dokumenten kan komma från en annan, tidigare utredning.';
+/**
+ * Replaces them when every linked SOU names a linked directive in its own text (`souVerifiedFromDir`,
+ * tools/lib/sou-directive.ts, hemsida-wygp): the writer may then credit the betänkande to the inquiry.
+ */
+const SOU_VERIFIED =
+  'Varje betänkande (SOU) bland dokumenten anger i sin egen text att det kommer från den utredning som direktivet gäller: du får skriva att utredningen lämnade sitt betänkande, med betänkandets eget datum.';
+
 /**
  * When every qualifying directive is a tilläggsdirektiv, the inquiry already existed: the directive
  * gave it a new or changed assignment (or deadline). Saying it "tillsatte" the inquiry would be false.
@@ -196,9 +208,10 @@ export function reasoningInstructions(
   type?: string,
   noAbsenceClaims = false,
   completeThrough?: string,
+  souVerifiedFromDir = false,
 ): string {
   return (
-    reasoningInstructionsCore(items, verdict, today, type, noAbsenceClaims) +
+    reasoningInstructionsCore(items, verdict, today, type, noAbsenceClaims, souVerifiedFromDir) +
     (completeThrough ? completenessInstructions(completeThrough) : '')
   );
 }
@@ -209,6 +222,7 @@ function reasoningInstructionsCore(
   today: string = todayIso(),
   type?: string,
   noAbsenceClaims = false,
+  souVerifiedFromDir = false,
 ): string {
   const noLaw = verdict === 'in_progress' && !items.some((i) => i.kind === 'sfs');
   const BASE_INSTRUCTIONS = noAbsenceClaims ? LEGACY_INSTRUCTIONS : REASONING_INSTRUCTIONS;
@@ -237,11 +251,12 @@ function reasoningInstructionsCore(
     const unknownDate = items.some((i) => i.kind === 'sou' && /-01-01$/.test(i.date))
       ? ' Om ett dokument har datumet "okänt", nämn inget datum för det.'
       : '';
-    return (
-      out +
-      (supplementary ? SUPPLEMENTARY_INSTRUCTIONS : INQUIRY_INSTRUCTIONS[verdict]) +
-      unknownDate
-    );
+    let inquiryText = supplementary ? SUPPLEMENTARY_INSTRUCTIONS : INQUIRY_INSTRUCTIONS[verdict]!;
+    if (souVerifiedFromDir)
+      inquiryText = inquiryText
+        .replace(SOU_UNATTRIBUTED, SOU_VERIFIED)
+        .replace(SOU_UNATTRIBUTED_SUPPLEMENTARY, SOU_VERIFIED);
+    return out + inquiryText + unknownDate;
   }
   const laws = items.filter((i) => i.kind === 'sfs');
   if (nonLegislative) {
@@ -372,9 +387,10 @@ export interface ReasoningJobFlags {
   /**
    * Whether a betänkande (SOU) among the evidence has actually been verified to come from the
    * inquiry the linked directive appointed (matching committee designation, or the directive's own
-   * text naming it), rather than merely being linked to the same promise (hemsida-qgc). There is no
-   * such cross-reference data available yet (see that bead's follow-up), so this is always `false`;
-   * the writer then always describes any SOU as a separate, unattributed event.
+   * text naming it), rather than merely being linked to the same promise (hemsida-qgc). Always
+   * `false` here, since the flags see no document text: `tools/write-reasoning.ts` sets it from
+   * `souVerifiedFromDir` (tools/lib/sou-directive.ts, hemsida-wygp), which reads each SOU's cached
+   * text. While `false`, the writer describes any SOU as a separate, unattributed event.
    */
   souVerifiedFromDir: boolean;
 }

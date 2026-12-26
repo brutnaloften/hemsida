@@ -9,6 +9,9 @@
  * `src/data/<term>/promises` and `tools/reasoning-pins.json` are all read/written from (default: this
  * repo), for a caller that needs them fully isolated from the real tree (hemsida-hmf2, mirroring
  * link.ts/judge-sfs.ts's `--promises-root`).
+ * An inquiry promise's text may credit a linked SOU to the directive's inquiry only when every linked
+ * SOU's cached text (`<root>/tools/out/riksdag-text/<dok_id>.xml`) names a linked directive
+ * (tools/lib/sou-directive.ts, hemsida-wygp); a missing text keeps the unattributed framing.
  * --judge fake (hemsida-hmf2) is the offline, no-network, no-credentials smoke-test judge
  * (`createFakeReasoningJudge` in tools/lib/write-reasoning.ts) used by `tools/riksdag-incremental.ts
  * --fake` and its own CLI tests; it is never used for a real run.
@@ -75,6 +78,7 @@ import { z } from 'zod';
 import { loadJson, writeJson, writeJsonAtomic } from './lib/json.ts';
 import { defaultCompletenessPath, loadCompleteThrough } from './lib/reasoning-completeness.ts';
 import { isRiksdagEvidence, promiseSchema } from './lib/schema.ts';
+import { souVerifiedFromDir as souVerifiedFromDirText } from './lib/sou-directive.ts';
 import { type StepSummary, writeStepSummary } from './lib/run-budget.ts';
 import {
   buildReasoningPrompt,
@@ -211,6 +215,11 @@ async function run(): Promise<void> {
   const idsFile = values['ids-file']
     ? new Set(z.array(z.string()).parse(loadJson(resolve(values['ids-file']!))))
     : undefined;
+  const textDir = resolve(root, 'tools/out/riksdag-text');
+  const readCachedText = (dokId: string): string | undefined => {
+    const f = resolve(textDir, `${dokId}.xml`);
+    return existsSync(f) ? readFileSync(f, 'utf8') : undefined;
+  };
   const jobs: Job[] = [];
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     if (!file.replace(/\.json$/, '').startsWith(values['id-prefix']!)) continue;
@@ -234,8 +243,14 @@ async function run(): Promise<void> {
         judgementBy.get(`${p.id}:${e.dok_id}`)?.reason ??
         (e.kind === 'bet' ? 'Riksdagens beslut om en proposition som hör till löftet.' : ''),
     }));
-    const { manifesto, inquiry, nonLegislative, noAbsenceClaims, coverage, souVerifiedFromDir } =
-      reasoningJobFlags(p, p.verdict.value, items);
+    const { manifesto, inquiry, nonLegislative, noAbsenceClaims, coverage } = reasoningJobFlags(
+      p,
+      p.verdict.value,
+      items,
+    );
+    // hemsida-wygp: an inquiry text may credit a linked SOU to the directive's inquiry only when
+    // every linked SOU names a linked directive in its own cached text.
+    const souVerifiedFromDir = inquiry && souVerifiedFromDirText(riksdag, readCachedText);
     if (
       p.verdict.value !== 'in_progress' &&
       !items.some((i) => i.kind === (p.type === 'inquiry' ? 'dir' : 'sfs'))
@@ -254,6 +269,7 @@ async function run(): Promise<void> {
       p.type,
       noAbsenceClaims,
       completeThrough,
+      souVerifiedFromDir,
     );
     jobs.push({
       file,
