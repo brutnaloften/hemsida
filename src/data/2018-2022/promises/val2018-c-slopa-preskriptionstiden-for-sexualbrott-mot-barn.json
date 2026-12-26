@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["preskription", "sexualbrott mot barn", "brottsbalken", "preskriptionstid"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i april 2019 om ett tillkännagivande till regeringen om att preskriptionen för vissa sexualbrott bör slopas eller förlängas. Regeringen föreslog i januari 2020 att preskriptionen slopas för våldtäkt och könsstympning av barn, och riksdagen biföll det i april 2020. En lagändring i brottsbalken trädde i kraft 1 maj 2020. En utredning från december 2021 såg över preskriptionsreglerna. Dokumenten täcker bara en del av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog i januari 2020 att preskriptionstiden slopas för vissa brott mot barn, och riksdagen biföll det i april 2020. En lagändring i brottsbalken trädde i kraft den 1 maj 2020 och slopar preskriptionstiden för våldtäkt och könsstympning av flickor när brotten begås mot barn. Det är bara en del av löftet, som gäller sexualbrott mot barn.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i april 2019 om ett tillkännagivande till regeringen om att preskriptionen för vissa sexualbrott bör slopas eller förlängas. Regeringen föreslog i januari 2020 att preskriptionen slopas för våldtäkt och könsstympning av barn, och riksdagen biföll det i april 2020. En lagändring i brottsbalken trädde i kraft 1 maj 2020. En utredning från december 2021 såg över preskriptionsreglerna. Dokumenten täcker bara en del av löftet.",
         "date": "2026-12-23"
       }
     ]

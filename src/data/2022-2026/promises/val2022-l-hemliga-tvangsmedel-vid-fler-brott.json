@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["hemliga tvångsmedel", "avlyssning", "rättegångsbalken", "brottsmisstanke"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i september 2023 om en proposition om hemliga tvångsmedel för att förhindra och utreda allvarliga brott. Därefter beslutade riksdagen i maj 2024 och i september 2025 om ytterligare tvångsmedelsregler, bland annat när barn under 15 år begår brott. Regeringen gav i februari 2025 en utredning i uppdrag att se över hemliga och preventiva tvångsmedel, och två lagändringar trädde i kraft 1 januari 2026.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade i september 2023 att hemliga tvångsmedel ska kunna användas i större utsträckning än tidigare, och 2024 kom en ny lag om tvångsmedel för att hitta personer som undviker straff. Två ändringar i rättegångsbalken och i lagen om förebyggande av särskilt allvarliga brott trädde i kraft den 1 januari 2026. Dessa täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i september 2023 om en proposition om hemliga tvångsmedel för att förhindra och utreda allvarliga brott. Därefter beslutade riksdagen i maj 2024 och i september 2025 om ytterligare tvångsmedelsregler, bland annat när barn under 15 år begår brott. Regeringen gav i februari 2025 en utredning i uppdrag att se över hemliga och preventiva tvångsmedel, och två lagändringar trädde i kraft 1 januari 2026.",
+        "date": "2026-11-24"
       }
     ]
   },

@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["medborgarskap", "välfärd", "kvalificering"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2024 fram ett förslag om ändringar i medborgarskapslagen, och riksdagen beslutade om det i maj 2024. Lagändringar trädde i kraft i oktober 2024 och i juni 2026, efter nya förslag om skärpta krav för medborgarskap och kvalificering till socialförsäkringen. En lag om socialförsäkringen träder i kraft den 1 januari 2027 och en om medborgarskap den 1 oktober 2027. Dokumenten täcker var och en en del av löftet.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade i maj 2024 om ändringar i medborgarskapslagen, och ändringarna trädde i kraft den 1 oktober 2024. I juni 2026 trädde ytterligare ändringar i medborgarskapslagen i kraft, efter ett riksdagsbeslut i april 2026 om skärpta krav. Det täcker medborgarskapsdelen av löftet. En ändring i socialförsäkringsbalken, som höjer kraven för vissa bosättningsbaserade förmåner, träder i kraft den 1 januari 2027.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2024 fram ett förslag om ändringar i medborgarskapslagen, och riksdagen beslutade om det i maj 2024. Lagändringar trädde i kraft i oktober 2024 och i juni 2026, efter nya förslag om skärpta krav för medborgarskap och kvalificering till socialförsäkringen. En lag om socialförsäkringen träder i kraft den 1 januari 2027 och en om medborgarskap den 1 oktober 2027. Dokumenten täcker var och en en del av löftet.",
+        "date": "2026-11-24"
       }
     ]
   },

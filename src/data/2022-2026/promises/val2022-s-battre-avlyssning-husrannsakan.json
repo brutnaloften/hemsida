@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["avlyssning", "husrannsakan", "hemliga tvångsmedel", "polisen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i september 2023 om hemliga tvångsmedel mot allvarliga brott. Under 2024 och 2025 följde beslut om bland annat preventiva tvångsmedel och hemlig dataavläsning, och ändringar i rättegångsbalken och dataavläsningslagen trädde i kraft 2024, 2025 och 2026. Flera av dokumenten täcker bara en del av löftet.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade i september 2023 om utökade hemliga tvångsmedel, bland annat avlyssning. Ändringar i rättegångsbalken trädde i kraft 1 juli 2024 och 1 januari 2026, och den 1 april 2025 blev lagen om hemlig dataavläsning permanent och vidgades. Lagarna ger polisen fler verktyg, men dokumenten täcker bara en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i september 2023 om hemliga tvångsmedel mot allvarliga brott. Under 2024 och 2025 följde beslut om bland annat preventiva tvångsmedel och hemlig dataavläsning, och ändringar i rättegångsbalken och dataavläsningslagen trädde i kraft 2024, 2025 och 2026. Flera av dokumenten täcker bara en del av löftet.",
+        "date": "2026-11-24"
       }
     ]
   },

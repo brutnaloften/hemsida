@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["försörjningsstöd", "aktivitetskrav", "socialbidrag", "socialtjänst"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En promemoria i november 2024 föreslog ett obligatoriskt aktivitetskrav för vuxna som får försörjningsstöd. Regeringen lade i mars 2026 fram ett lagförslag och riksdagen biföll det i maj 2026. En lag om ändring i socialtjänstlagen trädde i kraft 1 juli 2026 och ställer krav på aktivitet för den som får försörjningsstöd. En promemoria från september 2026 föreslår utökad tillsyn över barn till föräldrar som omfattas av kravet.",
-    "date": "2026-11-24",
+    "reasoning": "En promemoria från november 2024 föreslog ett aktivitetskrav för vuxna som får försörjningsstöd. Regeringen lade i mars 2026 fram en proposition om detta, och riksdagen biföll den i maj 2026. Lagen som genomför löftet trädde i kraft den 1 juli 2026. Den ändrar socialtjänstlagen så att aktivitet blir ett krav för att få försörjningsstöd.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En promemoria i november 2024 föreslog ett obligatoriskt aktivitetskrav för vuxna som får försörjningsstöd. Regeringen lade i mars 2026 fram ett lagförslag och riksdagen biföll det i maj 2026. En lag om ändring i socialtjänstlagen trädde i kraft 1 juli 2026 och ställer krav på aktivitet för den som får försörjningsstöd. En promemoria från september 2026 föreslår utökad tillsyn över barn till föräldrar som omfattas av kravet.",
+        "date": "2026-11-24"
       }
     ]
   },

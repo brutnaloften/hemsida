@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["Tullverket", "befogenheter", "stöldgods", "utförsel", "fordon"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i september 2020 att Tullverkets förundersökningsrätt utvidgas. Regeringen föreslog i maj 2021 vidare befogenheter att ingripa mot brott, och riksdagen biföll det i juni 2021. En lag om ändring i smugglingslagen trädde i kraft 1 augusti 2021 och ger tulltjänstemän rätt att ingripa vid misstänkt stöldgods under tullkontroller. En utredning föreslog 2022 en allmän rätt att stoppa fordon.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i juni 2021 att ge Tullverket utökade möjligheter att ingripa när tulltjänstemän möter misstänkt stöldgods vid tullkontroller. Ändringen i smugglingslagen trädde i kraft den 1 augusti 2021. Den ger Tullverket befogenheter som rör misstänkt stöldgods i samband med tullkontroller, vilket är en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i september 2020 att Tullverkets förundersökningsrätt utvidgas. Regeringen föreslog i maj 2021 vidare befogenheter att ingripa mot brott, och riksdagen biföll det i juni 2021. En lag om ändring i smugglingslagen trädde i kraft 1 augusti 2021 och ger tulltjänstemän rätt att ingripa vid misstänkt stöldgods under tullkontroller. En utredning föreslog 2022 en allmän rätt att stoppa fordon.",
+        "date": "2026-12-24"
       }
     ]
   },

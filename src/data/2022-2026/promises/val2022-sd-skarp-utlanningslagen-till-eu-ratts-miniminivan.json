@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["utlänningslagen", "EU-rätten", "asylregler"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i november 2023 fram ett förslag om ändringar i reglerna om säkerhetsärenden, och riksdagen beslutade om det i januari 2024. Ändringen i utlänningslagen trädde i kraft den 1 mars 2024. En utredning föreslog i december 2025 skärpningar. I juni 2026 beslutade riksdagen om utmönstring av permanent uppehållstillstånd, skärpta regler om uppsikt och förvar, återvändande och utvisning på grund av brott. Varje dokument täcker en del av löftet.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade i januari 2024 om ändringar i utlänningslagen för säkerhetsärenden, och en lagändring trädde i kraft 1 mars 2024. Den täcker bara en del av löftet. I juni 2026 godkände riksdagen även skärpta regler om uppsikt, förvar, återvändande och utvisning på grund av brott.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i november 2023 fram ett förslag om ändringar i reglerna om säkerhetsärenden, och riksdagen beslutade om det i januari 2024. Ändringen i utlänningslagen trädde i kraft den 1 mars 2024. En utredning föreslog i december 2025 skärpningar. I juni 2026 beslutade riksdagen om utmönstring av permanent uppehållstillstånd, skärpta regler om uppsikt och förvar, återvändande och utvisning på grund av brott. Varje dokument täcker en del av löftet.",
+        "date": "2026-11-24"
       }
     ]
   },

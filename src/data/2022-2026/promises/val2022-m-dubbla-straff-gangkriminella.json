@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["dubbla straff", "gängkriminella", "straffskärpning", "gängbrott"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i maj 2023 om riktade straffhöjningar för brott i kriminella nätverk. Regeringen lade i april 2026 fram ett förslag om dubbla straff för brott i kriminella nätverk, riksdagen biföll det i juni 2026 och en ändring i brottsbalken trädde i kraft 1 augusti 2026. Bedömningen står kvar som pågående eftersom ett direktiv från juli 2026 om en särlagstiftning för kriminella organisationer är nyare än lagen och är kopplat till löftet.",
-    "date": "2026-11-23",
+    "reasoning": "Regeringen lade i april 2026 fram ett förslag om att brott kopplade till kriminella nätverk ska värderas som dubbelt så allvarliga. Riksdagen biföll det i juni 2026. Straffvärdet fördubblas för sådana brott, och maxstraffet för flera samtidiga brott fördubblas också. Lagen som genomför löftet trädde i kraft den 1 augusti 2026.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i maj 2023 om riktade straffhöjningar för brott i kriminella nätverk. Regeringen lade i april 2026 fram ett förslag om dubbla straff för brott i kriminella nätverk, riksdagen biföll det i juni 2026 och en ändring i brottsbalken trädde i kraft 1 augusti 2026. Bedömningen står kvar som pågående eftersom ett direktiv från juli 2026 om en särlagstiftning för kriminella organisationer är nyare än lagen och är kopplat till löftet.",
+        "date": "2026-11-23"
       }
     ]
   },
