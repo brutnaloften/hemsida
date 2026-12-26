@@ -15,12 +15,12 @@ describe('Layout.astro analytics script', () => {
     // The PROD check must open the very expression that renders the analytics script, not just
     // appear somewhere in the file: only `&&` conditions may stand between it and the tag.
     expect(layoutSource).toMatch(
-      /\{\s*import\.meta\.env\.PROD\s*&&[^{}<]*\(\s*<script\b[^>]*\bsrc="https:\/\/analytics\.xn--brutnalften-xfb\.se\/script\.js"/,
+      /\{\s*import\.meta\.env\.PROD\s*&&[^{}<]*\(\s*<script\b[^>]*\bsrc="https:\/\/analytics\.brutnaloften\.se\/script\.js"/,
     );
   });
 
   it('points at the live Umami instance with the right website id', () => {
-    expect(layoutSource).toContain('src="https://analytics.xn--brutnalften-xfb.se/script.js"');
+    expect(layoutSource).toContain('src="https://analytics.brutnaloften.se/script.js"');
     expect(layoutSource).toContain('data-website-id="3a917c21-b4e1-4aa1-aa98-0e90c94705f0"');
   });
 
