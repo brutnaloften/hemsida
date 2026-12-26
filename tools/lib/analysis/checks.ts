@@ -127,15 +127,128 @@ export type NetChange = 'none' | 'some' | 'not_applicable';
  * "samma nivå som 2026"), unless it is about the promise or what someone wants rather than about
  * what a proposal does.
  */
-export function startingPointProblems(text: string, netChange: NetChange | undefined): string[] {
+export function startingPointProblems(
+  text: string,
+  netChange: NetChange | undefined,
+  opts: { statement?: boolean } = {},
+): string[] {
   if (netChange !== 'none') return [];
-  return text
+  const changing = text
     .split(/(?<=[.!?])\s+/)
-    .filter((s) => saysLevelChanges(s) && !CHANGE_REFERENCE.test(s) && !ABOUT_THE_PROMISE.test(s))
+    .filter((s) => saysLevelChanges(s) && !ABOUT_THE_PROMISE.test(s));
+  const out = changing
+    .filter((s) => !CHANGE_REFERENCE.test(s) && !STATES_PROPOSAL.test(s))
     .map(
       (s) =>
         `presents a change although the documents leave the level where it stood when the promise was made; say compared with what (e.g. "jämfört med den uppräknade nivån, samma nivå som när löftet gavs"): "${s.slice(0, 160)}"`,
     );
+  // A change measured only against what would otherwise have applied ("0,2 öre lägre än den
+  // uppräknade nivån") reads as a cut on its own: the text must also say that the level is where
+  // it stood when the promise was made (hemsida-agri).
+  if (
+    (opts.statement ?? true) &&
+    out.length === 0 &&
+    changing.length > 0 &&
+    !STARTING_POINT_STATEMENT.test(text)
+  ) {
+    out.push(
+      `measures a change only against what would otherwise have applied ("${changing[0]!.slice(0, 120)}"); the text must also say that the level is the same as when the promise was made, before the comparison (e.g. "Skatten blir samma som 2026, när löftet gavs. Jämfört med den uppräknade nivån ...")`,
+    );
+  }
+  return out;
+}
+
+/**
+ * A sentence that states the proposal or decision itself, with its figures ("Regeringen föreslår
+ * att skatten sänks från 36,2 till 36,0 öre"): the order rule asks for it first, and the text's
+ * other sentences must then state the starting level (the statement check below).
+ */
+const STATES_PROPOSAL = new RegExp(
+  String.raw`från \d[\d,]*(?:\s+\p{L}+)*?\s+till \d|(?:föresl\p{L}*|beslut\p{L}*|sätts till|sätta till)[^.!?]*\d`,
+  'iu',
+);
+
+/** A text that says the level is where it stood when the promise was made. */
+const STARTING_POINT_STATEMENT = words([
+  String.raw`samma nivå|samma som|densamma|detsamma|oförändrad\p{L}*|ingen förändring|ändras inte|ändrar inte|inte lägre|inte högre|lika hög|lika låg|när löftet gavs|\d{4} års nivå`,
+]);
+
+/** A sentence that concludes that something does not change. */
+const NO_CHANGE_CLAIM = words([
+  String.raw`ändrar inte|ändras inte|ingen förändring|ingen ändring|oförändrad\p{L}*|samma nivå|inte lägre|inte högre|sänks inte|höjs inte|sänker inte|höjer inte`,
+]);
+
+/**
+ * A text that opens with a conclusion ("Propositionen ändrar inte elskatten jämfört med ...")
+ * before saying what is proposed or decided: the reader is left asking what the change is. The
+ * first sentence that concludes there is no change must also give the proposal itself, a figure
+ * or a date (owner feedback on val2026-c-sank-elskatten, hemsida-agri).
+ */
+export function conclusionFirstProblems(text: string): string[] {
+  const first = text.split(/(?<=[.!?])\s+/)[0] ?? '';
+  if (!NO_CHANGE_CLAIM.test(first) || /\d/.test(first)) return [];
+  return [
+    `opens with a conclusion ("${first.slice(0, 120)}"): say first what is proposed or decided (from what level, to what, from when), then what that means against the level when the promise was made`,
+  ];
+}
+
+/** Commentary or critics' wishes, which are no step still missing for the promise. */
+const REMAINING_COMMENTARY = words([
+  String.raw`remissinstans\p{L}*|efterfråga\p{L}*|kritiser\p{L}*|kritik\p{L}*|invänd\p{L}*|avstyrk\p{L}*|menar att|anser att|vill se|önskar`,
+]);
+/** Says what is needed: a remaining line names the step or result still missing. */
+const NEED_CUE = words([
+  String.raw`behöver|måste|krävs|kräver|ska|saknas|inget beslut|ingen lag|inte beslutat|inte fattat`,
+]);
+
+const wordSet = (t: string) =>
+  new Set(
+    t
+      .toLowerCase()
+      .split(/[^\p{L}\d,]+/u)
+      .filter((w) => w.length >= 4),
+  );
+
+/**
+ * Problems with remaining lines that are not things that remain (owner feedback on
+ * val2026-c-sank-elskatten): commentary on what a document does not do, critics' and consultation
+ * bodies' wishes, and lines that repeat another. Each remaining line names a concrete step or
+ * result still missing for the promise to be met.
+ */
+export function remainingLineProblems(
+  lines: readonly string[],
+): { index: number; problem: string }[] {
+  const out: { index: number; problem: string }[] = [];
+  const sets = lines.map(wordSet);
+  lines.forEach((t, i) => {
+    const commentary = REMAINING_COMMENTARY.exec(t);
+    if (commentary) {
+      out.push({
+        index: i,
+        problem: `commentary or someone's wish ("${commentary[0]}"), not a step still missing: name the action or result the promise still needs (e.g. "Elskatten behöver sänkas under 36,0 öre per kilowattimme, nivån när löftet gavs.")`,
+      });
+    } else if (NO_CHANGE_CLAIM.test(t) && !NEED_CUE.test(t)) {
+      out.push({
+        index: i,
+        problem:
+          'describes what a document does not change instead of what is still missing: name the action or result the promise still needs',
+      });
+    }
+    for (let j = 0; j < i; j++) {
+      const a = sets[i]!;
+      const b = sets[j]!;
+      const shared = [...a].filter((w) => b.has(w)).length;
+      const union = new Set([...a, ...b]).size;
+      if (union > 0 && shared / union >= 0.5) {
+        out.push({
+          index: i,
+          problem: `repeats remaining line ${j + 1}: each line says something new`,
+        });
+        break;
+      }
+    }
+  });
+  return out;
 }
 
 /** A change from where things stood, as a call declares it; "none" wins over a later "some". */
