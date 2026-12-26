@@ -226,7 +226,12 @@ export function advanceConsideredLaws(
  * over by an advancing watermark.
  */
 export function shouldHoldBackWatermark(reports: readonly StepReport[]): boolean {
-  return reports.some((r) => r.status !== 'complete' && !OUTSIDE_WINDOW_STEPS.has(r.step));
+  return reports.some((r) => r.status !== 'complete' && stepHoldsBackWatermark(r.step));
+}
+
+/** Whether `step` ending anything but `complete` holds the freshness watermark back by itself. */
+export function stepHoldsBackWatermark(step: string): boolean {
+  return !OUTSIDE_WINDOW_STEPS.has(step);
 }
 
 // ---- Klart / Återstår lists and stale analyses (hemsida-jpgr, docs/design/analys-page.md) --------
@@ -470,12 +475,16 @@ export function jobSummaryLines(
     ),
     '',
     committed
-      ? 'This run committed what it DID finish instead of discarding it (see the PR). Every ' +
-        'judgement already sent is cached (content-addressed, independent of the run name) — but this ' +
-        'script refuses to start while a riksdag-incremental PR is open (step 1), and a partial run ' +
-        "never advances the freshness watermark, so re-running right now would redo this SAME run's " +
-        'work rather than continue it. Merge or close this PR first, then re-run to pick up what is ' +
-        'still remaining above.'
+      ? shouldHoldBackWatermark(reports)
+        ? 'This run committed what it DID finish instead of discarding it (see the PR). Every ' +
+          'judgement already sent is cached (content-addressed, independent of the run name) — but ' +
+          'this script refuses to start while a riksdag-incremental PR is open (step 1), and a step ' +
+          'inside the scored window did not finish, so the freshness watermark was held back and ' +
+          "re-running right now would redo this SAME run's work rather than continue it. Merge or " +
+          'close this PR first, then re-run to pick up what is still remaining above.'
+        : 'This run committed what it DID finish instead of discarding it (see the PR). Only steps ' +
+          'that write text about promises this run changed did not finish, so the freshness ' +
+          'watermark advanced as usual; the annotations name what each of them left undone.'
       : 'No commit and no PR were made this run. Every judgement already sent is cached ' +
         '(content-addressed, independent of the run name), so the next run recovers from the cache ' +
         'and only pays for what is still remaining above.',
@@ -547,6 +556,46 @@ export interface InterruptedOutcome {
  * status, since committed, already safe-to-publish work is never itself a CI failure. Either way the
  * run is recoverable — the next run judges only what is still remaining, from the same cache.
  */
+/**
+ * What to do after a committed partial run, per step. A step inside the scored window (link-pairs,
+ * judge-sfs) held the watermark back, so the next run redoes the window from the cache; a step
+ * outside it (write-reasoning, write-progress, rewrite-analysis) did not, so the watermark advanced.
+ * write-reasoning's stragglers are retried by later runs (reasoning-pending.json); the
+ * write-analysis steps are not: what they left undone stays missing or stale (the site hides both)
+ * until the promise changes again or someone runs tools/write-analysis.ts for it.
+ */
+function committedFollowUp(step: string, status: string): string {
+  if (stepHoldsBackWatermark(step)) {
+    return (
+      'Every judgement already sent is cached; ' +
+      (status === 'budget_exceeded'
+        ? 'raise vars.JUDGE_MAX_COST_USD (or the workflow_dispatch max_cost_usd input), then '
+        : '') +
+      'MERGE OR CLOSE THIS PR and re-run to continue from the cache (this script will not start a ' +
+      'second run while the PR is open, and this step held the freshness watermark back).'
+    );
+  }
+  const cap =
+    status !== 'budget_exceeded'
+      ? ''
+      : step === ANALYSIS_STEP
+        ? 'Its own cap is vars.ANALYSIS_MAX_COST_USD (or the analysis_max_cost_usd input). '
+        : 'Raise vars.JUDGE_MAX_COST_USD (or the max_cost_usd input) to give it more. ';
+  if (step === 'write-reasoning') {
+    return (
+      cap +
+      'This step does not hold the freshness watermark back; the promises it did not finish are ' +
+      'kept in reasoning-pending.json and retried by the next run.'
+    );
+  }
+  return (
+    cap +
+    'This step does not hold the freshness watermark back and later runs do not retry it: what it ' +
+    'did not write stays missing or stale (the site hides both) until the promise changes again ' +
+    'or tools/write-analysis.ts is run for it. See the step log for the promises it skipped.'
+  );
+}
+
 export function interruptedOutcome(
   step: string,
   runName: string,
@@ -559,11 +608,8 @@ export function interruptedOutcome(
       exitCode: 0,
       annotation: committed
         ? `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
-          'committed what this run DID finish instead of discarding it (see the PR). Every ' +
-          'judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD (or the workflow_dispatch ' +
-          'max_cost_usd input), then MERGE OR CLOSE THIS PR and re-run to continue from the cache ' +
-          '(this script will not start a second run while the PR is open, and this one never ' +
-          'advanced the freshness watermark).'
+          'committed what this run DID finish instead of discarding it (see the PR). ' +
+          committedFollowUp(step, 'budget_exceeded')
         : `::warning::riksdag-incremental: budget exceeded at step "${step}" (run ${runName}); ` +
           'no commit, no PR. Every judgement already sent is cached; raise vars.JUDGE_MAX_COST_USD ' +
           '(or the workflow_dispatch max_cost_usd input) and re-run to continue from the cache.',
@@ -575,8 +621,7 @@ export function interruptedOutcome(
       annotation:
         `::warning::riksdag-incremental: step "${step}" (run ${runName}) ended with status ` +
         `"${status}"; committed what this run DID finish instead of discarding it (see the PR). ` +
-        'Merge or close this PR, then re-run to continue from the cache (this script will not start ' +
-        'a second run while the PR is open, and this one never advanced the freshness watermark).',
+        committedFollowUp(step, status),
     };
   }
   return {

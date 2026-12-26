@@ -617,6 +617,24 @@ describe('reviewProgress / the progress section (hemsida-jpgr)', () => {
     expect(renderReviewContext(ctx)).not.toContain('Progress lists');
   });
 
+  it('leaves out an omitted record (no lists on purpose): the site shows none', () => {
+    const head = {
+      ...assessed,
+      progress: { basis: evidenceBasis(assessed), ...lists, remaining: [], omitted: true },
+    } as PromiseRecord;
+    const ctx = buildReviewContext(input({ head }));
+    expect(ctx.progress).toBeUndefined();
+    expect(renderReviewContext(ctx)).not.toContain('Progress lists');
+  });
+
+  it('counts lists replacing an omitted record as new', () => {
+    const omitted = {
+      ...assessed,
+      progress: { basis: evidenceBasis(assessed), ...lists, remaining: [], omitted: true },
+    } as PromiseRecord;
+    expect(reviewProgress(omitted, withLists(assessed))?.changed).toBe(true);
+  });
+
   it('leaves out the section when there are no lists', () => {
     expect(reviewProgress(undefined, assessed)).toBeUndefined();
   });

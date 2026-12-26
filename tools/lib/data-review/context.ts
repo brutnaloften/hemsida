@@ -403,8 +403,8 @@ export interface ReviewContext {
   preflightFindings: readonly Finding[];
   /**
    * The head's Klart / Återstår / Motverkar lists (hemsida-jpgr), only when they are current (their
-   * `basis` matches the head promise): a stale list is never shown on the site, so there is nothing
-   * to judge. `changed` is false when base has the same, current lists.
+   * `basis` matches the head promise) and not `omitted`: a stale or omitted list is never shown on
+   * the site, so there is nothing to judge. `changed` is false when base has the same, current lists.
    */
   progress?: {
     changed: boolean;
@@ -416,15 +416,19 @@ export interface ReviewContext {
 
 type ProgressLines = Progress['done'];
 
-/** The head's current progress lists for the review, or undefined when absent or stale. */
+/** The head's current progress lists for the review, or undefined when absent, stale or omitted. */
 export function reviewProgress(
   base: PromiseRecord | undefined,
   head: PromiseRecord,
 ): ReviewContext['progress'] {
-  const p = head.progress;
-  if (!p || !isCurrent(head, p)) return undefined;
+  // Shown on the site only when current and not `omitted` (src/lib/progress-view.ts): an omitted
+  // record (no lists on purpose, three empty lists) has no line to judge.
+  const shown = (x: PromiseRecord | undefined) =>
+    x?.progress && !x.progress.omitted && isCurrent(x, x.progress) ? x.progress : undefined;
+  const p = shown(head);
+  if (!p) return undefined;
   const lists = (x: Progress) => JSON.stringify([x.done, x.remaining, x.against]);
-  const before = base?.progress && isCurrent(base, base.progress) ? base.progress : undefined;
+  const before = shown(base);
   return {
     changed: before === undefined || lists(before) !== lists(p),
     done: p.done,

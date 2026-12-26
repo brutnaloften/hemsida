@@ -183,6 +183,14 @@ function setup({ term, promiseId, watermark, docDate }: TermFixture) {
   });
   mkdirSync(join(root, 'tools/out/riksdag-text'), { recursive: true });
   writeFileSync(join(root, 'tools/out/riksdag-text', `${DOK_ID}.xml`), DOC_XML);
+  // The law's own text (tools/fetch-sfs-text.ts): write-analysis skips a promise whose evidence has
+  // no text (skipped_missing_text), so step 9b needs it to write any list.
+  mkdirSync(join(root, 'tools/out/sfs-text'), { recursive: true });
+  writeFileSync(
+    join(root, 'tools/out/sfs-text', 'sfs-2026-999.txt'),
+    '1 § Denna lag innehåller bestämmelser om det som propositionen föreslog, och den träder i ' +
+      'kraft den dag regeringen bestämmer.\n\n2 § Regeringen får meddela närmare föreskrifter.',
+  );
 
   git(root, 'init', '-q');
   git(root, 'config', 'user.email', 'test@example.com');
@@ -1268,7 +1276,8 @@ describe('riksdag-incremental.ts --fake: Klart / Återstår lists and stale anal
     const promise = promiseOn(root, dataBranchOf(root), running.term, running.promiseId);
     expect(promise.verdict.value).toBe('in_progress');
     expect(promise.progress).toBeDefined();
-    expect(promise.progress!.remaining.length).toBeGreaterThan(0);
+    // With the fake judge the record comes out `omitted` (no lists on purpose, hemsida #595); what
+    // matters here is that it is written, and current for this run's evidence.
     expect(promise.progress!.basis).toBe(await basisOf(promise));
     // Untouched by the zero cap: still the earlier run's analysis, now stale.
     expect(promise.analysis).toEqual(OLD_ANALYSIS);
@@ -1295,6 +1304,53 @@ describe('riksdag-incremental.ts --fake: Klart / Återstår lists and stale anal
     const result = runPipeline(root, running.term, ['--max-cost', '0.07']);
     expect(result.status, result.output).toBe(0);
     expect(result.output).toMatch(/budget exceeded at step "write-progress"/);
+    const promise = promiseOn(root, dataBranchOf(root), running.term, running.promiseId);
+    expect(promise.evidence.length).toBeGreaterThan(0);
+    expect(promise.progress).toBeUndefined();
+  });
+
+  // Step 9b is optional text: whatever goes wrong in write-analysis is recorded as `incomplete` and
+  // the evidence, verdicts and reasoning the run already produced are still committed (exit 0).
+  const progressOut = (root: string, file: 'report' | 'summary'): string => {
+    // windowStart(2026-11-15) = 2026-11-01; GITHUB_RUN_ID is cleared below, so the run is 'local'.
+    const runName = `${running.term}-2026-11-01-local`;
+    return join(root, 'tools/out', `${runName}-write-progress-${file}.json`);
+  };
+  it.each([
+    // write-analysis writes the list, then its report write throws: a `failed` summary.
+    ['a failed summary (its report write throws)', 'report', true],
+    // The step throws before write-analysis runs (the stale-summary cleanup hits a directory): the
+    // same path as write-analysis dying before it writes any summary.
+    ['an error before any summary exists', 'summary', false],
+  ] as const)('9b ending in %s still commits the evidence', (_label, file, listWritten) => {
+    const root = setup(running);
+    // A directory where a file is written or removed: that call throws.
+    mkdirSync(progressOut(root, file), { recursive: true });
+    const result = runPipeline(root, running.term, [], {
+      GITHUB_RUN_ID: undefined,
+      GITHUB_RUN_ATTEMPT: undefined,
+    });
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toMatch(/write-progress failed .*recorded as incomplete/);
+    expect(result.output).toMatch(
+      /::warning::riksdag-incremental: step "write-progress" .* ended with status "incomplete"/,
+    );
+    expect(result.output).not.toContain('::error::');
+    const promise = promiseOn(root, dataBranchOf(root), running.term, running.promiseId);
+    expect(promise.evidence.length).toBeGreaterThan(0);
+    // Whole-file writes: a list written before the failure is kept as is.
+    expect(promise.progress !== undefined).toBe(listWritten);
+  });
+
+  it('reports a promise skipped for evidence without text as incomplete, not complete', () => {
+    const root = setup(running);
+    rmSync(join(root, 'tools/out/sfs-text'), { recursive: true, force: true });
+    const result = runPipeline(root, running.term);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toContain('skipped for evidence without text');
+    expect(result.output).toMatch(
+      /::warning::riksdag-incremental: step "write-progress" .* ended with status "incomplete"/,
+    );
     const promise = promiseOn(root, dataBranchOf(root), running.term, running.promiseId);
     expect(promise.evidence.length).toBeGreaterThan(0);
     expect(promise.progress).toBeUndefined();
