@@ -545,10 +545,19 @@ export const normalizeLawTitle = (title: string, loose = false): string => {
 /** A bill's lagtext or författningskommentar heading: `2.1Förslag till ...`, `10.2Förslaget till ...`, `Förslag till ...`. */
 const LAW_HEADING = /^(\d+(\.\d+)*\s*)?Förslag(et)? till (lag|förordning|[a-zåäö]+lag\b)/i;
 const DOT_LEADER = /\.{4,}/;
+/**
+ * A lagtext footnote (`1 Senaste lydelse 2024:1220.`, `1Lagen omtryckt 1991:677. Senaste lydelse av`), which
+ * starts like a numbered chapter heading but sits in the middle of the law's text.
+ */
+const FOOTNOTE =
+  /^\d{1,2}\s*(Senaste lydelse|Lagen omtryckt|Balken omtryckt|Förordningen omtryckt|Jfr |Se )/;
 /** A bill chapter or annex heading (short, no sentence punctuation, no `§`), which ends a law's run. */
 const isSectionEnd = (t: string): boolean =>
   /^Bilaga \d/.test(t) ||
-  (/^\d{1,2}\s*[A-ZÅÄÖ][a-zåäö]/.test(t) && t.length < 90 && !/[.:;§]$|§/.test(t));
+  (/^\d{1,2}\s*[A-ZÅÄÖ][a-zåäö]/.test(t) &&
+    t.length < 90 &&
+    !/[.:;§]$|§/.test(t) &&
+    !FOOTNOTE.test(t));
 /** A standalone heading before an annex that reprints an inquiry's or the Council on Legislation's draft. */
 const DRAFT_MARKER = /^(Betänkandets|Promemorians|Lagrådsremissens|Utkastet till) lagförslag\s*$/i;
 const MIN_RUN_CHARS = 150;

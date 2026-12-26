@@ -50,9 +50,9 @@ If the text cache lacks documents (the `list` output shows the coverage watermar
 
 ## 2. Choose the configs
 
-Committed configs: `tools/score-configs/tido-corpus-v1.json` (whole cached corpus x the 274 Tidö promises, scorer `jev`) and `tools/link-configs/eval-v1.json` (judge `claude`, the 51 eval pairs). Cache keys contain scorer kind, model, template version and text, **not the run name**, so a differently named copy shares cache with anyone using the same settings. Use the model the maintainer names, otherwise your results do not merge with theirs.
+Committed configs: `tools/score-configs/tido-corpus-v1.json` (whole cached corpus x the Tidö promises, 295 as of December 2026, scorer `jev`) and `tools/link-configs/eval-v1.json` (judge `claude`, the 51 eval pairs). Cache keys contain scorer kind, model, template version and text, **not the run name**, so a differently named copy shares cache with anyone using the same settings. Use the model the maintainer names, otherwise your results do not merge with theirs.
 
-Scorer kinds: `jev` needs a `JEV_TOKEN` (from the maintainer; about $48 for the whole corpus; fast). `claude` runs on your subscription, is slow (about 45 s per request per concurrency slot) and is limited by your rate-limit window; its dollar figures are nominal, so size a run by its request count. For a subscription run, make a local copy of the corpus config that changes only the scorer:
+Scorer kinds: `jev` needs a `JEV_TOKEN` (from the maintainer; about $101 for the whole corpus as of December 2026, over the config's $60 cap, so run it in two `--shard` halves; fast). `claude` runs on your subscription, is slow (about 45 s per request per concurrency slot) and is limited by your rate-limit window; its dollar figures are nominal, so size a run by its request count. For a subscription run, make a local copy of the corpus config that changes only the scorer:
 
 ```sh
 node -e '

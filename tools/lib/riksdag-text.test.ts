@@ -14,6 +14,7 @@ import {
   HB03138_TOC,
   HD01SOU1_TEXT,
   MULTI_VOLUME_SOU_TOC,
+  offsetToc,
   OUT_OF_RANGE_TOC,
   REACTOR_TABLE_FALSE_TOC,
   SOU_PDF_NO_TOC,
@@ -550,6 +551,40 @@ describe('PDF-to-HTML sections (SOU, Ds, prop)', () => {
       { number: '4', title: 'Syfte', page: 3 },
       { number: '5', title: 'Nulägesbeskrivning', page: 3 },
     ]);
+  });
+
+  it('applies a constant printed-vs-real page offset to unlinked rows (hemsida-40ht)', () => {
+    expect(extractToc(offsetToc([1, 3, 5]))).toEqual([
+      { number: '1', title: 'Inledning', page: 3 },
+      { number: '2', title: 'Bakgrund', page: 5 },
+      { number: '3', title: 'Metod', page: 7 },
+      { number: '4', title: 'Syfte', page: 9 },
+      { number: '5', title: 'Avslutning', page: 11 },
+    ]);
+  });
+
+  it('skips unlinked rows when linked rows disagree on the offset (hemsida-40ht)', () => {
+    expect(extractToc(offsetToc([1, 3, 6])).map((e) => e.number)).toEqual(['1', '2', '3']);
+  });
+
+  it('drops a shifted unlinked row whose target page does not show its title (hemsida-40ht)', () => {
+    expect(
+      extractToc(offsetToc([1, 3, 5], 'Kronologisk förteckning')).map((e) => e.number),
+    ).toEqual(['1', '2', '3', '4']);
+  });
+
+  it('keeps a linked annex on the page a shifted sub-entry lands on (hemsida-40ht, H903249)', () => {
+    const raw = offsetToc([1, 3, 5]).replace(
+      '</TABLE>',
+      `<TR><TD>5.1</TD><TD>Vårdfrågor ................................</TD><TD>9</TD></TR>
+<TR><TD><A href="#page_11">Bilaga 1</A></TD><TD><A href="#page_11">Socialutskottets betänkande</A></TD></TR>
+</TABLE>`,
+    );
+    expect(extractToc(raw).at(-1)).toEqual({
+      number: null,
+      title: 'Bilaga 1 Socialutskottets betänkande',
+      page: 11,
+    });
   });
 
   it('still reads a fully-linked ToC unchanged (regression for hemsida-4pr)', () => {

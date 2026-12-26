@@ -348,3 +348,22 @@ export const OUT_OF_RANGE_TOC = `<DIV id="page_1">
 </TABLE>
 </DIV>
 <DIV id="page_3"></DIV>`;
+
+/** Linked rows whose printed numbers are all two below their real `page_N` (a cover the printed
+ * numbering skips), plus unlinked rows with dot leaders (hemsida-40ht). `lastPage` is the text of
+ * the page the last unlinked row points to once shifted. */
+export const offsetToc = (
+  printed: [number, number, number],
+  lastPage = '5 Avslutning',
+) => `<DIV id="page_1">
+<TABLE>
+<TR><TD><A href="#page_3">1 Inledning ........</A></TD><TD><A href="#page_3">${printed[0]}</A></TD></TR>
+<TR><TD><A href="#page_5">2 Bakgrund ........</A></TD><TD><A href="#page_5">${printed[1]}</A></TD></TR>
+<TR><TD><A href="#page_7">3 Metod ........</A></TD><TD><A href="#page_7">${printed[2]}</A></TD></TR>
+<TR><TD>4 Syfte ....................................................</TD><TD>7</TD></TR>
+<TR><TD>5 Avslutning ....................................................</TD><TD>9</TD></TR>
+</TABLE>
+</DIV>
+<DIV id="page_3"><P>1 Inledning</P></DIV><DIV id="page_5"><P>2 Bakgrund</P></DIV>
+<DIV id="page_7"><P>3 Metod</P></DIV><DIV id="page_9"><P>4 Syfte</P></DIV>
+<DIV id="page_11"><P>${lastPage}</P></DIV>`;

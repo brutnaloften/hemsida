@@ -152,6 +152,23 @@ function maxRealPage(html: string): number {
 }
 
 /**
+ * Whether page `page` of the document shows a ToC row's title: its first 15 letters and digits, or
+ * for an annex just "Bilaga N" (the annex's own title page often differs from the ToC wording).
+ */
+function pageShows(html: string, page: number, title: string): boolean {
+  const start = new RegExp(`<DIV id="page_${page}"[^>]*>`, 'i').exec(html);
+  if (!start) return false;
+  const from = start.index + start[0].length;
+  const next = html.slice(from).search(/<DIV id="page_\d+"/i);
+  const text = norm(plain(next < 0 ? html.slice(from) : html.slice(from, from + next)));
+  const annex = /^Bilaga \d+/i.exec(title)?.[0];
+  // "bilaga 1" must not match "bilaga 12"; a cut title key may end mid-word.
+  if (annex) return ` ${text} `.includes(` ${norm(annex)} `);
+  const key = norm(title).slice(0, 15);
+  return key.length > 3 && text.includes(key);
+}
+
+/**
  * A PDF ToC fills the gap between title and page number with dot leaders ("......" or ". . .").
  * Only the "..." run is actually checked for: `stripLeaders` does not strip a spaced ". . ."
  * leader, so a row using that style still has its trailing text rejected later as not looking
@@ -186,23 +203,35 @@ export function extractToc(raw: string): TocEntry[] {
       : [plain(row)];
   // A multi-volume document (SOU part 2, 3, ...) prints page numbers that continue from an
   // earlier volume, so an unlinked row's own printed number is not this volume's page_N. Detect
-  // that by comparing a LINKED row's printed number against its real target; any mismatch means
-  // printed numbers in this document cannot be trusted, so unlinked rows are skipped entirely
-  // rather than risk a wrong target (hemsida-4pr).
-  let allowUnlinked = true;
+  // that by comparing each LINKED row's printed number against its real target (hemsida-4pr). When
+  // every linked row is off by the same amount (a cover or preface the printed numbering does not
+  // count), that offset is applied to unlinked rows' printed numbers (hemsida-40ht); offsets that
+  // differ between rows mean printed numbers cannot be trusted, so unlinked rows are skipped
+  // entirely rather than risk a wrong target. A non-zero offset needs at least two linked rows that
+  // agree on it, and a row it shifts is kept only if its target page shows the row's title
+  // (`pageShows`): linked rows can share an offset that the unlinked ones do not (an annual report
+  // reprinted with its own numbering, a volume whose linked rows are all annexes).
+  const offsets = new Set<number>();
+  let samples = 0;
   for (const r of rows) {
     const row = r[0];
     const target = /href="#page_(\d+)"/i.exec(row);
     if (!target) continue;
     const nonEmpty = cellsOf(row).filter((c) => c !== '');
     const last = nonEmpty[nonEmpty.length - 1];
-    if (last !== undefined && /^\d{1,4}$/.test(last) && Number(last) !== Number(target[1])) {
-      allowUnlinked = false;
-      break;
+    if (last !== undefined && /^\d{1,4}$/.test(last)) {
+      offsets.add(Number(target[1]) - Number(last));
+      samples++;
     }
   }
+  const offset = offsets.size === 1 ? [...offsets][0]! : 0;
+  const allowUnlinked =
+    offsets.size === 0 || (offsets.size === 1 && (offset === 0 || samples >= 2));
   const entries: TocEntry[] = [];
   let lastTarget = -1;
+  // A linked row is never read as the continuation of a shifted one: the shifted page is computed,
+  // and may land on the page a linked annex starts on.
+  let lastTargetShifted = false;
   let lastWasTop = false;
   for (const r of rows) {
     const row = r[0];
@@ -223,6 +252,7 @@ export function extractToc(raw: string): TocEntry[] {
       continue;
     }
     let page: number;
+    let shifted = false;
     if (target) {
       page = Number(target[1]);
     } else {
@@ -240,8 +270,9 @@ export function extractToc(raw: string): TocEntry[] {
         lastWasTop = false;
         continue;
       }
-      page = Number(last);
-      if (page > maxPage) {
+      page = Number(last) + offset;
+      shifted = offset !== 0;
+      if (page > maxPage || page < 1) {
         lastWasTop = false;
         continue;
       }
@@ -265,6 +296,7 @@ export function extractToc(raw: string): TocEntry[] {
     }
     if (/^\d+\.\d/.test(nonEmpty[0]!)) {
       lastTarget = page;
+      lastTargetShifted = shifted;
       lastWasTop = false;
       continue;
     }
@@ -277,12 +309,17 @@ export function extractToc(raw: string): TocEntry[] {
       }
     }
     // Law-text sections ("2 b §"), body sentences and lowercase continuations are not sections.
-    const isContinuation = number === null && page === lastTarget;
+    const isContinuation =
+      number === null && page === lastTarget && (shifted || !lastTargetShifted);
     if (
       title.length > 160 ||
       /§|[.,;:]$/.test(title) ||
       (!isContinuation && !/^[A-ZÅÄÖ]/.test(title))
     ) {
+      lastWasTop = false;
+      continue;
+    }
+    if (shifted && !isContinuation && !pageShows(html, page, title)) {
       lastWasTop = false;
       continue;
     }
@@ -294,8 +331,9 @@ export function extractToc(raw: string): TocEntry[] {
     if (number !== null) {
       if (title) entries.push({ number, title, page });
       lastTarget = page;
+      lastTargetShifted = shifted;
       lastWasTop = true;
-    } else if (page === lastTarget) {
+    } else if (isContinuation) {
       // Wrapped continuation of the previous row.
       if (lastWasTop && title && !/^\d+$/.test(title)) {
         const e = entries[entries.length - 1]!;
@@ -308,6 +346,7 @@ export function extractToc(raw: string): TocEntry[] {
         lastWasTop = true;
       } else lastWasTop = false;
       lastTarget = page;
+      lastTargetShifted = shifted;
     }
   }
   return entries;

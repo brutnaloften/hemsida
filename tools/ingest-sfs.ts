@@ -12,7 +12,9 @@
  * law in the previous store). Searches with more than 30 hits are read page by page; a single
  * hit comes back as the register page itself. A repeal-only act has no Ikraft in the register; its
  * in-force date is read from its own text in --sfs-text (tools/out/sfs-text, from fetch-sfs-text)
- * when that is cached, or from tools/sfs-supplements.json. Output: tools/out/sfs-store/<term>.json (gitignored). See
+ * when that is cached, or from tools/sfs-supplements.json. After the run it warns about laws whose
+ * deciding betänkande (cached in tools/out/riksdag-text) treats none of the cited propositions, as
+ * tools/check-sfs-bets.ts does. Output: tools/out/sfs-store/<term>.json (gitignored). See
  * docs/riksdag-api.md ("SFS register").
  */
 
@@ -25,6 +27,11 @@ import { writeFileAtomic, writeJsonAtomic } from './lib/json.ts';
 import { defaultStorePath, loadStore } from './lib/riksdag-ingest.ts';
 import { isRepealOnly, repealDateFromText } from './lib/sfs-law-text.ts';
 import {
+  betIdsByDesignation,
+  lawsWithUntreatedProps,
+  renderUntreatedProps,
+} from './lib/sfs-bet-check.ts';
+import {
   applySfsSupplements,
   collectSearchHits,
   matchingLaws,
@@ -36,6 +43,7 @@ import {
   SEARCH_PAGE_SIZE,
   sfsKey,
   sfsStoreSchema,
+  sfsPropCorrectionsSchema,
   sfsSupplementsSchema,
   unsourcedNeighbours,
   type BasedEntry,
@@ -330,6 +338,30 @@ if (neighbours.length) {
       `  SFS ${entry.sfs} ${entry.title} (base ${entry.base_sfs}, in force ${entry.ikraft}); near ` +
         near.map((l) => `SFS ${l.sfs} [${l.props.join(' ')}]`).join(', '),
     );
+  }
+}
+
+// hemsida-deee: a law whose deciding betänkande treats none of the cited propositions (warning only).
+{
+  const correctionsFile = resolve(root, 'tools/sfs-prop-corrections.json');
+  const textDir = resolve(root, 'tools/out/riksdag-text');
+  const untreated = lawsWithUntreatedProps(
+    store.laws,
+    betIdsByDesignation(docs),
+    (id) => {
+      const f = resolve(textDir, `${id}.xml`);
+      return existsSync(f) ? readFileSync(f, 'utf-8') : undefined;
+    },
+    existsSync(correctionsFile)
+      ? sfsPropCorrectionsSchema.parse(JSON.parse(readFileSync(correctionsFile, 'utf-8')))
+      : {},
+  );
+  if (untreated.length) {
+    console.log(
+      `\n${untreated.length} laws whose betänkande treats none of the cited propositions ` +
+        '(check Förarbeten; correct in tools/sfs-prop-corrections.json):',
+    );
+    for (const line of renderUntreatedProps(untreated)) console.log(line);
   }
 }
 

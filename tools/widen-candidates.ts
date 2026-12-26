@@ -4,7 +4,8 @@
  *     [--term 2022-2026] [--since <date>] [--per 6] [--min-score 1000: only phrase hits] [--dry-run]
  * The terms file maps promise ids to hand-written synonyms and law names ({"<id>": ["säkerhetszoner"]}).
  * New hits are appended to src/data/<term>/riksdag-candidates/<id>.json with `found_by`
- * `widen:<terms>` and a high score so `link-pairs` judges them first. Documents already in the file
+ * `widen:<terms>` and a score of 10 or more, counting down in rank order, so `link-pairs` judges them
+ * first and in rank order. Documents already in the file
  * or in rejected-candidates.json are skipped. Needs the store from `tools/ingest-riksdag.ts`.
  */
 import { readFileSync, existsSync } from 'node:fs';
@@ -15,7 +16,7 @@ import { z } from 'zod';
 import { loadJson, writeJson } from './lib/json.ts';
 import { candidateFileSchema, searchWindow, type CandidateFile } from './lib/riksdag-candidates.ts';
 import { defaultStorePath, storeSchema } from './lib/riksdag-ingest.ts';
-import { buildIdf, widenSearch } from './lib/widen-candidates.ts';
+import { buildIdf, widenCandidateScores, widenSearch } from './lib/widen-candidates.ts';
 import { rejectedCandidatesFileSchema } from '../src/schema/rejected.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -95,8 +96,9 @@ for (const [id, terms] of Object.entries(extra)) {
     candidates: [],
   };
   next.queries = [...next.queries.filter((q) => !q.startsWith('widen:')), label];
+  const scores = widenCandidateScores(hits.length);
   next.candidates = [
-    ...hits.map((h) => ({
+    ...hits.map((h, rank) => ({
       dok_id: h.doc.dok_id,
       doktyp: h.doc.doktyp,
       rm: h.doc.rm,
@@ -106,7 +108,7 @@ for (const [id, terms] of Object.entries(extra)) {
       organ: h.doc.organ,
       url: h.doc.url,
       found_by: [label],
-      score: 10,
+      score: scores[rank]!,
     })),
     ...next.candidates,
   ];

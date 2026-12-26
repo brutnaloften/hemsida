@@ -184,7 +184,41 @@ const STOPWORDS = new Set([
   'avslog',
   'avslagit',
   'beslutat',
+  // Function words seen in real reasonings that are substrings of common words ("före" in
+  // "företag"/"förebygga", "vara" in "varaktig"): each matches 7-12% of a real budget document's
+  // paragraphs (hemsida-a41w, measured on HE031d22).
+  'från',
+  'före',
+  'vara',
+  'görs',
 ]);
+
+/** Words that negate an absence claim; the claim's subject is the content word nearest before one. */
+const NEGATION = /^(?:inte|ej|ingen|inget|inga|saknas|saknar)$/;
+
+/** Content words (4+ letters, not stopwords, not pure digits) of one sentence, lowercased, in order. */
+function contentWords(sentence: string): { word: string; index: number }[] {
+  const out: { word: string; index: number }[] = [];
+  const all = sentence.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  all.forEach((w, index) => {
+    if (w.length >= 4 && !STOPWORDS.has(w) && !/^\d+$/.test(w)) out.push({ word: w, index });
+  });
+  return out;
+}
+
+/**
+ * The subject of one absence-claim sentence: the content word nearest before its first negation
+ * ("Skogsskyddet nämns inte", "eftersom urskogar inte nämns"), else the first content word after it
+ * ("inga steg för ..."), else the first content word. Undefined when the sentence has none.
+ */
+export function absenceSubject(sentence: string): string | undefined {
+  const all = sentence.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const neg = all.findIndex((w) => NEGATION.test(w));
+  const words = contentWords(sentence);
+  if (neg < 0) return words[0]?.word;
+  const before = words.filter((w) => w.index < neg);
+  return before.at(-1)?.word ?? words.find((w) => w.index > neg)?.word;
+}
 
 function sentencesOf(text: string): string[] {
   return text.split(/(?<=[.!?])\s+/).filter((s) => s.trim() !== '');
@@ -216,21 +250,44 @@ function absenceClaimSentences(reasoning: string): string[] {
  * on why those are not restricted to flagged sentences). Exported for the judge's tests.
  */
 export function reasoningStems(reasoning: string): string[] {
-  const flagged = [
-    ...absenceClaimSentences(reasoning),
-    ...sentencesOf(reasoning).filter((s) => DECISION_CLAIM.test(s)),
-  ];
+  const { absence, other } = reasoningStemGroups(reasoning);
+  return cleanStems([...new Set([...absence.flatMap((g) => g.stems), ...other])]);
+}
+
+/** One absence-claim sentence's word stems and the claim's subject (`absenceSubject`). */
+export interface AbsenceStemGroup {
+  subject: string;
+  stems: string[];
+}
+
+/**
+ * `reasoningStems` split by origin: each absence-claim sentence's word stems with its subject, and
+ * the stems that are always searched (decision-claim sentences' words and every number).
+ * `buildReviewContext` drops an absence group whose subject occurs in none of the new documents: a
+ * TRUE absence claim's other words ("medel", "anvisas", "satsning") are generic and would otherwise
+ * return unrelated passages (hemsida-a41w).
+ */
+export function reasoningStemGroups(reasoning: string): {
+  absence: AbsenceStemGroup[];
+  other: string[];
+} {
   // `\p{N}` in the word pattern lets a word stem keep internal digits (e.g. "covid19"), but a
   // PURE digit run must be excluded here: numbers are handled uniformly below via `NUMBER_STEM`
   // (including the year-drop and multi-group normalization), so letting this pattern also catch
   // a bare "2026" would re-introduce the year-noise problem through a second path.
-  const words = flagged
-    .flatMap((s) => s.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? [])
-    .filter((w) => !STOPWORDS.has(w) && !/^\d+$/.test(w));
+  const wordsOf = (s: string) => contentWords(s).map((w) => w.word);
+  const absence: AbsenceStemGroup[] = [];
+  for (const s of absenceClaimSentences(reasoning)) {
+    const subject = absenceSubject(s);
+    if (subject !== undefined) absence.push({ subject, stems: cleanStems(wordsOf(s)) });
+  }
+  const decisionWords = sentencesOf(reasoning)
+    .filter((s) => DECISION_CLAIM.test(s))
+    .flatMap(wordsOf);
   const numbers = (reasoning.match(NUMBER_STEM) ?? [])
     .map((n) => n.trim())
     .filter((n) => !isYearLike(n));
-  return cleanStems([...new Set([...words, ...numbers])]);
+  return { absence, other: cleanStems([...new Set([...decisionWords, ...numbers])]) };
 }
 
 /**
@@ -431,9 +488,6 @@ export function buildReviewContext(input: BuildReviewContextInput): ReviewContex
   // decimal notation either side used; a map back from the normalized paragraph to its ORIGINAL
   // text restores the real formatting for display (`pickPassages`'s `Passage.text` would
   // otherwise be the mangled, digit-stripped copy).
-  const stems = reasoningStems(head.verdict.reasoning)
-    .map(toSearchStem)
-    .filter((s) => s.length >= 3);
   const originalByNormalized = new Map<string, string>();
 
   // Passages are picked once across all new documents (pickPassages caps per-doc and overall), so a
@@ -453,6 +507,23 @@ export function buildReviewContext(input: BuildReviewContextInput): ReviewContex
     });
     paragraphsByDokId.set(doc.dok_id, normalized);
   }
+  // A stem is checked against STOPWORDS again after trimming ("beslutats" -> "beslut"), and an
+  // absence claim's words only count when its subject occurs in some new document (see
+  // `reasoningStemGroups`).
+  const keep = (s: string) => s.length >= 3 && !STOPWORDS.has(s);
+  const lowered = [...paragraphsByDokId.values()].flat().map((p) => p.toLowerCase());
+  const occurs = (s: string) => lowered.some((p) => p.includes(s));
+  const groups = reasoningStemGroups(head.verdict.reasoning);
+  const stems = [
+    ...new Set(
+      [
+        ...groups.other,
+        ...groups.absence.filter((g) => occurs(toSearchStem(g.subject))).flatMap((g) => g.stems),
+      ]
+        .map(toSearchStem)
+        .filter(keep),
+    ),
+  ];
   const allPassages =
     stems.length > 0
       ? pickPassages(

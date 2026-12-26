@@ -771,6 +771,21 @@ describe('v2 additions', () => {
     expect(out).not.toContain('Bakgrund som inte hör till lagen');
   });
 
+  it('does not end a run at a lagtext footnote mid-text', () => {
+    const ps = prop(
+      '2.1Förslag till lag om ändring i brottsbalken',
+      body('3 kap. 1 § brottsbalken'),
+      '1 Senaste lydelse 2024:1220. 5',
+      '2Lagen omtryckt 1991:677. Senaste lydelse av',
+      body('4 kap. 2 § brottsbalken efter fotnoten'),
+      '3 Ärendet och dess beredning',
+      'Bakgrund som inte hör till lagen. '.repeat(10),
+    );
+    const out = extractLawSections(ps, 'Lag (2026:295) om ändring i brottsbalken', 5000)!;
+    expect(out).toContain('efter fotnoten');
+    expect(out).not.toContain('Bakgrund som inte hör till lagen');
+  });
+
   it('gives nothing for a law that only has table-of-contents rows', () => {
     const ps = prop(
       'Förslaget till lag om ändring i lagen (2025:000) om',

@@ -107,3 +107,15 @@ export function widenSearch(
   hits.sort((a, b) => b.score - a.score || b.doc.datum.localeCompare(a.doc.datum));
   return hits.slice(0, limit);
 }
+
+/** Candidate-file score of the lowest-ranked widened hit; above any keyword score, so widened hits are judged first. */
+export const WIDEN_BASE_SCORE = 10;
+
+/**
+ * Candidate-file scores for widened hits in `widenSearch` order: distinct integers counting down to
+ * `WIDEN_BASE_SCORE`, so `link-pairs` (which sorts by score, then dok_id) keeps the widen ranking
+ * (phrase hits, then idf score, then newest) when `max_per_promise` cuts the list.
+ */
+export function widenCandidateScores(count: number): number[] {
+  return Array.from({ length: count }, (_, rank) => WIDEN_BASE_SCORE + count - 1 - rank);
+}
