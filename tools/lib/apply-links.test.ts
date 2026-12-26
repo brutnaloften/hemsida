@@ -27,6 +27,7 @@ import {
   type SfsInput,
   type SfsLabel,
   type StoreDocument,
+  noEvidenceReasoning,
 } from './apply-links.ts';
 
 const base = promiseSchema.parse({
@@ -3524,8 +3525,32 @@ describe('documents that do not qualify give no_evidence in a running term (hems
     const r = run(outcome, [p('S7')])!;
     expect(r.verdict.value).toBe('no_evidence');
     expect(r.verdict.reasoning).toContain('räcker inte för att visa att löftet uppfylls');
-    expect(r.verdict.reasoning).toContain('statistik');
+    expect(r.verdict.reasoning).toContain(
+      'Löftet gäller ett resultat. Om det uppfylls avgör statistiken, inte riksdagens dokument ensamma.',
+    );
     expect(() => parsed(outcome, r)).not.toThrow();
+  });
+
+  it('names a budget chapter once and joins several documents against the promise', () => {
+    type Docs = Parameters<typeof noEvidenceReasoning>[1];
+    const text = (items: object[]) => noEvidenceReasoning('legislative', items as unknown as Docs);
+    const chapter = {
+      kind: 'prop',
+      designation: 'Prop. 2026/27:1',
+      title: 'Budgetpropositionen för 2027 - Utgiftsområde 21 Energi',
+      relevance: 'partial',
+    };
+    const against = (designation: string) => ({
+      kind: 'bet',
+      designation,
+      title: 'T',
+      relevance: 'contradicts',
+    });
+    expect(text([chapter])).toMatch(/^Prop\. 2026\/27:1 \(Budgetpropositionen /);
+    expect(text([against('Bet. A'), against('Bet. B'), against('Bet. C')])).toContain(
+      'Bet. A, Bet. B och Bet. C går emot löftet',
+    );
+    expect(text([{ ...against('SFS 2026:1'), kind: 'sfs' }])).toMatch(/^SFS 2026:1 \(T\) räcker/);
   });
 
   it('says a document that works against the promise does not count', () => {

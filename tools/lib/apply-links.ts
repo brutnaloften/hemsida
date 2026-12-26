@@ -698,10 +698,10 @@ function opposedSentence(riksdag: readonly RiksdagEvidence[]): string {
 /**
  * What a document is, as the opening words of a `no_evidence` reasoning sentence, or '' when the
  * designation already says it ("Bet.", "Prop.", "Dir.", "Mot.", "Skr.", "SFS"), so the kind is not
- * named twice ("Riksdagens betänkande Bet. ...").
+ * named twice ("Riksdagens betänkande Bet. ..."). A budget-bill chapter needs none either: its
+ * title already names the budget bill.
  */
 function documentLabel(e: RiksdagEvidence): string {
-  if (isBudgetPropEvidence(e)) return 'Budgetpropositionens kapitel';
   switch (e.kind) {
     case 'sou':
       return 'Utredningens betänkande';
@@ -726,8 +726,11 @@ export function noEvidenceReasoning(
   type: PromiseRecord['type'],
   riksdag: readonly RiksdagEvidence[],
 ): string {
-  const docs = riksdag.filter((e) => e.kind !== 'sfs');
+  // With only laws there is nothing else to name.
+  const other = riksdag.filter((e) => e.kind !== 'sfs');
+  const docs = other.length > 0 ? other : riksdag;
   const named = (e: RiksdagEvidence) => `${e.designation} (${e.title})`;
+  const listed = (items: string[]) => items.join(', ').replace(/, ([^,]*)$/, ' och $1');
   const outcome = type === 'outcome';
   const not = outcome
     ? 'räcker inte för att visa att löftet uppfylls'
@@ -735,14 +738,11 @@ export function noEvidenceReasoning(
   const first =
     docs.length === 1
       ? `${[documentLabel(docs[0]!), named(docs[0]!)].filter(Boolean).join(' ')} ${not}.`
-      : `Dokumenten ${docs
-          .map(named)
-          .join(', ')
-          .replace(/, ([^,]*)$/, ' och $1')} ${not}.`;
+      : `Dokumenten ${listed(docs.map(named))} ${not}.`;
   const out = [first];
   if (outcome) {
     out.push(
-      'Löftet gäller ett resultat, och det avgörs av statistik över resultatet, inte av riksdagens dokument ensamma.',
+      'Löftet gäller ett resultat. Om det uppfylls avgör statistiken, inte riksdagens dokument ensamma.',
     );
     return out.join(' ');
   }
@@ -752,7 +752,7 @@ export function noEvidenceReasoning(
     out.push(
       docs.length === 1
         ? 'Dokumentet går emot löftet och räknas därför inte som framsteg.'
-        : `${against.map((e) => e.designation).join(' och ')} går emot löftet och räknas därför inte som framsteg.`,
+        : `${listed(against.map((e) => e.designation))} går emot löftet och räknas därför inte som framsteg.`,
     );
   }
   if (supporting.some((e) => e.kind === 'bet')) {
