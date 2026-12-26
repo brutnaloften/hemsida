@@ -16,7 +16,7 @@ import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './submission/untrusted
 import { CLAUDE_MAX_TURNS } from './score/scorer.ts';
 import { SWEDISH_COPY_RULES } from './swedish-copy-rules.ts';
 
-export const REASONING_TEMPLATE_VERSION = 'v3';
+export const REASONING_TEMPLATE_VERSION = 'v5';
 
 /**
  * `max_tokens` the `api` judge sends on every request (`createApiReasoningJudge` below). A truncated
@@ -187,19 +187,17 @@ function completenessInstructions(date: string): string {
  * the earlier level, so a reader takes a restored level for a cut. The text states the level it
  * changes from, as the note gives it, and says so when the new level only restores an earlier one.
  */
-export const LEVEL_CHANGE_RULE = `Om anteckningen anger att ett dokument ändrar en nivå, en skattesats, ett belopp eller en gräns och vilka nivåerna är, skriv vilken nivå dokumentet ändrar från och vilken det ändrar till, med samma tal som i anteckningen (till exempel "sänker skatten från 36,2 till 36,0 öre per kilowattimme"). Om den nya nivån enligt anteckningen är densamma som en tidigare nivå, skriv det som en jämförelse (till exempel "alltså samma nivå som under 2026"). Skriv inte vad ändringen inte är eller inte gör. Anger anteckningen inte nivåerna, gissa dem inte.`;
+export const LEVEL_CHANGE_RULE = `Om anteckningen anger att ett dokument ändrar en nivå, en skattesats, ett belopp eller en gräns och vilka nivåerna är, skriv vilken nivå dokumentet ändrar från och vilken det ändrar till, med samma tal och enheter som i anteckningen men med decimalkomma, så att anteckningens 36.2 blir 36,2 (till exempel "sänker skatten från 36,2 till 36,0 öre per kilowattimme"). Om den nya nivån enligt anteckningen är densamma som en tidigare nivå, skriv det som en jämförelse (till exempel "alltså samma nivå som under 2026"). Skriv inte vad ändringen inte är eller inte gör. Anger anteckningen inte nivåerna, gissa dem inte.`;
 
 /**
  * Appended to every reasoning prompt (`reasoningInstructions`, so also the data-review retry and the
  * user-submission path): the level-change rule and the swedish-copy hard rules (hemsida-ol3f).
  *
- * Deliberately left out of the cache key (`reasoningKey` strips it): both rules shape how a NEW text
- * is worded and widen nothing an existing text may claim, while hashing them would change every key
- * at once, so every cached text in `tools/out/reasoning-cache` would be re-bought on its next run and
- * each of the hand-corrected pins in `tools/reasoning-pins.json` would go stale and be overwritten by
- * a model text the next time its promise is touched. A text is still rewritten whenever its evidence
- * changes (the prompt part of the key) or it fails the validator. Changing this block therefore never
- * forces a rewrite; a change that must reach existing texts belongs in the keyed instructions above.
+ * Part of the cache key like the rest of the instructions, so the key always stands for the prompt
+ * that was sent and an edit here reaches every cached text on its next run. Adding the block moved
+ * the template versions to v5/v6 (`templateVersion`); the hand pins in `tools/reasoning-pins.json`
+ * were carried over with `write-reasoning --repin-stale`, which re-keys a pin only when its evidence
+ * hash is unchanged and it passes the validator.
  */
 export const REASONING_WRITING_RULES = `\n\n${LEVEL_CHANGE_RULE}\n\n${SWEDISH_COPY_RULES}`;
 
@@ -485,9 +483,12 @@ export function buildReasoningPrompt(
   return `Löfte: ${promise.title}\n${promise.description}\n\nDokument:\n${docs}`;
 }
 
-/** v4 = the absence ban (Tidö); the manifesto texts keep v3 so their caches stay valid. */
+/**
+ * v4 was the absence ban (Tidö) and v3 the older manifesto text; v6 and v5 are the same two with the
+ * writing rules (`REASONING_WRITING_RULES`, hemsida-4hqz, hemsida-ol3f).
+ */
 function templateVersion(instructions: string): string {
-  return instructions.includes(ABSENCE_BAN_MARKER) ? 'v4' : REASONING_TEMPLATE_VERSION;
+  return instructions.includes(ABSENCE_BAN_MARKER) ? 'v6' : REASONING_TEMPLATE_VERSION;
 }
 const ABSENCE_BAN_MARKER = '- Skriv aldrig vad som saknas';
 
@@ -555,10 +556,8 @@ export function reasoningKey(
   kind: string,
   model: string,
   prompt: string,
-  instructions: string = REASONING_INSTRUCTIONS,
+  instructions: string = REASONING_INSTRUCTIONS + REASONING_WRITING_RULES,
 ): string {
-  // The writing rules never take part in the key (see REASONING_WRITING_RULES).
-  instructions = instructions.replace(REASONING_WRITING_RULES, '');
   const parts =
     kind === 'claude'
       ? [model, templateVersion(instructions), instructions, prompt]

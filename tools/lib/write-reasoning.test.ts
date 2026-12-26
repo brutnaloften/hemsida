@@ -378,13 +378,16 @@ describe('write-reasoning', () => {
       ).map(([items, verdict, today, type, noAbsenceClaims]) =>
         reasoningInstructions(items, verdict, today, type, noAbsenceClaims),
       );
-      // Every prompt ends with the writing rules, which stay out of the cache key (hemsida-4hqz,
-      // hemsida-ol3f); the keyed part before them is unchanged.
+      // Every prompt ends with the writing rules (hemsida-4hqz, hemsida-ol3f); the part before them
+      // is the same as before they were added.
       for (const o of outputs) expect(o.endsWith(REASONING_WRITING_RULES)).toBe(true);
-      const keyed = outputs.map((o) => o.replace(REASONING_WRITING_RULES, ''));
-      // Golden hash: a deliberate prompt change updates it (and REASONING_TEMPLATE_VERSION).
-      expect(createHash('sha256').update(JSON.stringify(keyed)).digest('hex')).toBe(
+      const before = outputs.map((o) => o.replace(REASONING_WRITING_RULES, ''));
+      expect(createHash('sha256').update(JSON.stringify(before)).digest('hex')).toBe(
         '42b1682c69ec3f4379f2deb1ee54dbc77d325781bd0c8dcf9cc12459fc006ddd',
+      );
+      // Golden hash: a deliberate prompt change updates it (and REASONING_TEMPLATE_VERSION).
+      expect(createHash('sha256').update(JSON.stringify(outputs)).digest('hex')).toBe(
+        '1883ad571606a8c3cb1ecd1d07116896760f5c0d865eb0b60cc64b7d14a9fff6',
       );
       expect(reasoningInstructions([item])).not.toContain(UNTRUSTED_DATA_RULE);
       expect(reasoningInstructions([item])).not.toContain(NO_CREDENTIALS_RULE);
@@ -1052,10 +1055,9 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
     expect(reasoningKey('claude', model, prompt, instructions)).toBe(expected);
     // Same real instructions used elsewhere in this file: the kind-aware formula still matches the
     // old one for `claude`, whichever template version they resolve to.
-    // The writing rules are stripped before hashing (see REASONING_WRITING_RULES).
     const real = reasoningInstructions([item]);
     const expectedReal = createHash('sha256')
-      .update(JSON.stringify([model, 'v4', real.replace(REASONING_WRITING_RULES, ''), prompt]))
+      .update(JSON.stringify([model, 'v6', real, prompt]))
       .digest('hex');
     expect(reasoningKey('claude', model, prompt, real)).toBe(expectedReal);
   });
@@ -1547,13 +1549,14 @@ describe('writing rules (hemsida-4hqz, hemsida-ol3f)', () => {
       expect(v).toContain(SWEDISH_COPY_RULES);
     }
     expect(LEVEL_CHANGE_RULE).toContain('från 36,2 till 36,0');
+    expect(LEVEL_CHANGE_RULE).toContain('men med decimalkomma');
     expect(SWEDISH_COPY_RULES).toMatch(/Börja aldrig en mening med en siffra/);
   });
 
-  it('keeps the writing rules out of the cache key, so cached texts and pins stay valid', () => {
+  it('keys the writing rules like the rest of the instructions', () => {
     for (const kind of ['claude', 'api']) {
       const full = reasoningInstructions([item, law], 'fulfilled', '2026-12-26');
-      expect(reasoningKey(kind, 'm', 'p', full)).toBe(
+      expect(reasoningKey(kind, 'm', 'p', full)).not.toBe(
         reasoningKey(kind, 'm', 'p', full.replace(REASONING_WRITING_RULES, '')),
       );
     }

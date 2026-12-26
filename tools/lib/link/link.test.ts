@@ -888,6 +888,9 @@ describe('ci-incremental link configs (hemsida-4hqz)', () => {
       expect(c.instructions).toContain('only restores an earlier level');
       expect(c.instructions).toContain('is partial, not match');
       expect(c.instructions).toContain(
+        'unless the promise itself asks to restore that earlier level or names it as its goal',
+      );
+      expect(c.instructions).toContain(
         'states the level it changes from and the level it changes to',
       );
     }
