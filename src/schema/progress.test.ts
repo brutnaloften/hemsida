@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { evidenceSchema, promiseSchema } from '@/schema/promise';
 import { evidenceBasis } from '@/schema/basis';
-import { progressCiteId, progressLineSchema, shownProgressLists } from '@/schema/progress';
+import {
+  decidedCiteIds,
+  progressCiteId,
+  progressLineSchema,
+  shownProgressLists,
+} from '@/schema/progress';
 
 const doc = (kind: string, dok_id: string, relevance: string) => ({
   kind,
@@ -282,6 +287,48 @@ describe('shownProgressLists (hemsida-144y)', () => {
 
   it('needs a remaining line', () => {
     expect(shown('in_progress', lists([decidedLine], []))).toBeUndefined();
+  });
+
+  it('never shows a line that describes a proposal or cites a motion, whatever else it cites', () => {
+    const proposal = line('Utskottet föreslår att riksdagen antar förslaget.', ['B2']);
+    expect(shown('in_progress', lists([proposal]))).toBeUndefined();
+    const withMot = shownProgressLists({
+      verdict: { value: 'in_progress' },
+      evidence: [...evidence, doc('mot', 'M1', 'full')],
+      progress: lists([line('Partiet har lagt en motion om sänkt skatt.', ['M1', 'B2'])]),
+    });
+    expect(withMot).toBeUndefined();
+  });
+
+  it('counts a betänkande only with a linked proposition it decided, not vilande', () => {
+    const betOnly = [doc('dir', 'D1', 'full'), doc('bet', 'B2', 'partial')];
+    const l = lists([decidedLine]);
+    // A betänkande alone only rejects motions (an opposition promise's own motion, for one).
+    expect(
+      shownProgressLists({ verdict: { value: 'in_progress' }, evidence: betOnly, progress: l }),
+    ).toBeUndefined();
+    expect(decidedCiteIds(evidence)).toEqual(new Set(['B2', 'S1']));
+    // The tools' XML check: not decided, or adopted as vilande.
+    expect(decidedCiteIds(evidence, { betDecides: () => false })).toEqual(new Set(['S1']));
+    expect(
+      shownProgressLists(
+        { verdict: { value: 'in_progress' }, evidence, progress: l },
+        { betDecides: () => false },
+      ),
+    ).toBeUndefined();
+  });
+
+  it('counts a budget entry only with a tier, and nothing from before the promise', () => {
+    const budget = (tier?: string) => ({
+      kind: 'budget',
+      anslag: { kod: '1234567' },
+      relevance: 'partial',
+      date: '2026-10-01',
+      ...(tier ? { tier } : {}),
+    });
+    expect(decidedCiteIds([budget()]).size).toBe(0);
+    expect(decidedCiteIds([budget('ceiling')])).toEqual(new Set(['budget:1234567']));
+    expect(decidedCiteIds([budget('ceiling')], { promiseDate: '2026-11-01' }).size).toBe(0);
   });
 
   it('shows nothing for any other verdict', () => {

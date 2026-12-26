@@ -55,6 +55,8 @@ export interface ProgressViewOptions {
   ended: boolean;
   /** Display labels of the statistic series, by id. */
   seriesLabels?: Readonly<Record<string, string>>;
+  /** When the promise was made (its source's date): earlier documents are not a decided part. */
+  promiseDate?: string;
 }
 
 function citeLabel(e: Evidence, seriesLabels: Readonly<Record<string, string>>): string {
@@ -79,12 +81,12 @@ export function anchoredEvidence(evidence: readonly Evidence[]): Map<Evidence, s
 
 export function progressView(
   promise: PromiseRecord,
-  { ended, seriesLabels = {} }: ProgressViewOptions,
+  { ended, seriesLabels = {}, promiseDate }: ProgressViewOptions,
 ): ProgressView | undefined {
   const progress = promise.progress;
   // `omitted`: no lists on purpose; the verdict box shows as it does without progress.
   if (!progress || progress.omitted || !isCurrent(promise, progress)) return undefined;
-  const shown = shownProgressLists({ ...promise, progress });
+  const shown = shownProgressLists({ ...promise, progress }, { promiseDate });
   if (!shown) return undefined;
 
   const byId = new Map<string, Evidence>();

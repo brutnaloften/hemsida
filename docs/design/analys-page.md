@@ -176,21 +176,23 @@ länge", "inte hunnit"); the heading carries the time, so a line stays true when
 The lists show only when part of the promise is decided and part is not (`hemsida-144y`,
 `shownProgressLists` in `src/schema/progress.ts`):
 
-| Verdict                                                                                                     | Lists shown                                                                                                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `partially_fulfilled`, `in_progress`                                                                        | Only with at least one Klart line that cites a decided document (`sfs`, `bet` or `budget`, relevance `full`/`partial`) and at least one Återstår line. Motverkar under them if it has lines. |
-| `fulfilled`, `broken`, `unfulfilled`, `abandoned`, `expired`, `unassessed`, `no_evidence`, `not_assessable` | Never.                                                                                                                                                                                       |
+| Verdict                                                                                                     | Lists shown                                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `partially_fulfilled`, `in_progress`                                                                        | Only with at least one decided Klart line (`isDecidedLine`: cites a law, a betänkande that decided a linked proposition, or a tiered budget entry, relevance `full`/`partial`; no motion; no proposal text) and at least one Återstår line. Motverkar under them if it has lines. |
+| `fulfilled`, `broken`, `unfulfilled`, `abandoned`, `expired`, `unassessed`, `no_evidence`, `not_assessable` | Never.                                                                                                                                                                                                                                                                            |
 
-Klart lines that cite no decided document (an inquiry, a directive, a proposal or a motion only)
-are not shown. So Klart is never empty and there is no empty line for it, and a fulfilled promise
+Klart lines that are not decided (resting on an inquiry, a directive, a proposal, a motion or a
+vilande decision, or worded as a proposal) are not shown. So Klart is never empty and there is no empty line for it, and a fulfilled promise
 has no "Inget." or in-force line: the box shows the verdict and its reasoning only. A `progress`
 record written under the earlier, wider rules (lists on `fulfilled`, `broken` and the rest, or a
 Klart line citing a proposal) stays valid data; the page simply does not show it, and
 `tools/write-analysis.ts` removes it on its next run over the promise. Before this rule, 14
-current records showed lists; after it, 2 do.
+current records showed lists; after it, 1 does (the two that still passed the first version of
+the rule were rewritten under v6: one now has a decided Klart line, the other is `omitted`).
 
-**Opposition promises** (every party in opposition): Klart lists only what the party itself did
-in the Riksdag (its own motion, a reservation it signed) and any Riksdag decision on the matter.
+**Opposition promises** (every party in opposition): Klart lists only what is decided on the
+matter (a law, or a Riksdag decision on a linked proposition), never the party's own motion or a
+reservation it signed: those are proposals (`hemsida-144y`).
 Återstår lists only gaps in the party's own steps measured against its promise. It never lists
 steps that only a government can take ("Regeringen har inte lagt fram något förslag"), because the
 party is not judged by them. An opposition promise where the party has not acted gets no
@@ -199,9 +201,11 @@ party is not judged by them. An opposition promise where the party has not acted
 #### Rules for a line (enforced by the schema where possible, the rest by the generator)
 
 1. **Klart** lines state a part that is decided, measured with the starting-point rule. Every
-   line cites at least one decided document (an issued law, a betänkande, a budget appropriation)
-   with relevance `full` or `partial` (`hemsida-144y`); a line resting only on a directive, an
-   inquiry, a proposal or a motion is rejected and the step goes under Återstår. A `contradicts` document is never cited under Klart. A proposal that changes
+   line cites at least one decided document (an issued law, a betänkande that decided a linked
+   proposition and is not vilande, a tiered budget appropriation) with relevance `full` or
+   `partial` (`hemsida-144y`), cites no motion and does not describe a proposal ("föreslår"); a
+   line resting only on a directive, an inquiry, a proposal or a motion is rejected and the step
+   goes under Återstår. A `contradicts` document is never cited under Klart. A proposal that changes
    nothing from the starting point goes under Återstår, not Klart.
 2. **Återstår** lines state a concrete step or result still missing for the promise to be met
    ("Elskatten behöver sänkas under 36,0 öre per kilowattimme, nivån när löftet gavs.",

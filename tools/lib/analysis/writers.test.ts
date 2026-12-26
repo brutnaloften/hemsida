@@ -385,13 +385,68 @@ describe('progressProblems', () => {
       { text: 'Regeringen föreslår att elskatten sänks till 36,0 öre.', cites: ['HE0334'] },
     ];
     expect(problems(progress({ done, net_change: 'some' }), opp).join(' ')).toMatch(
-      /party's own motion/,
+      /cites no decided document/,
     );
     const decidedOpp = ctx({ ...opp, promise: withDecided });
     expect(progressAllowed(ctx({ promise: withDecided, opposition: { acts: [] } }))).toBe(false);
     expect(progressAllowed(decidedOpp)).toBe(true);
     // A proposal only: nothing is decided, so no lists.
     expect(progressAllowed(opp)).toBe(false);
+  });
+
+  it("never lists the party's own motion as done (hemsida-144y)", () => {
+    const withMotion = promiseSchema.parse({
+      ...withDecided,
+      parties: ['V'],
+      roles: { V: 'opposition' },
+      evidence: [
+        ...withDecided.evidence,
+        {
+          kind: 'mot',
+          dok_id: 'HE021941',
+          designation: 'Mot. 2026/27:1941',
+          title: 'Sänkt elskatt',
+          date: '2026-12-22',
+          url: 'https://data.riksdagen.se/dokument/HE021941.html',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+    });
+    const c = ctx({ promise: withMotion, opposition: { acts: ['Mot. 2026/27:1941'] } });
+    const done = [
+      { text: 'V lämnade en motion om lägre elskatt.', cites: ['HE021941', 'HE01SkU1'] },
+    ];
+    expect(problems(progress({ done, net_change: 'some' }), c).join(' ')).toMatch(/cites a motion/);
+  });
+
+  it('counts a betänkande only when it decided a linked proposition, not vilande', () => {
+    // No linked proposition: a betänkande alone only rejects motions.
+    const betOnly = promiseSchema.parse({
+      ...withDecided,
+      evidence: withDecided.evidence.map((e) =>
+        e.kind === 'prop'
+          ? { ...e, kind: 'dir', dok_id: 'HE0B1', designation: 'Dir. 2026:1', title: 'Elskatt' }
+          : e,
+      ),
+    });
+    expect(progressListsPossible(betOnly)).toBe(false);
+    // The XML says the betänkande did not decide the proposition (or adopted it as vilande).
+    expect(progressListsPossible(withDecided, { betDecides: () => false })).toBe(false);
+    expect(
+      progressListsPossible(withDecided, { betDecides: (b, ps) => ps.includes('HE0334') }),
+    ).toBe(true);
+    expect(progressAllowed(ctx({ promise: withDecided, betDecides: () => false }))).toBe(false);
+  });
+
+  it('rejects a done line that describes a proposal, even citing a decision', () => {
+    const done = [
+      { text: 'Utskottet föreslår att riksdagen antar förslaget.', cites: ['HE01SkU1'] },
+    ];
+    const c = ctx({ promise: withDecided });
+    expect(problems(progress({ done, net_change: 'some' }), c).join(' ')).toMatch(
+      /describes a proposal/,
+    );
   });
 
   it('builds a record that is current and valid, and a prompt that wraps documents', () => {
@@ -476,7 +531,7 @@ describe('progressProblems', () => {
     // A proposal and a contradicting betänkande decide nothing.
     expect(v('in_progress', promise)).toBe(false);
     // A decision from before the promise does not count.
-    expect(progressListsPossible(withDecided, '2027-01-01')).toBe(false);
+    expect(progressListsPossible(withDecided, { promiseDate: '2027-01-01' })).toBe(false);
     expect(renderProgressPrompt(ctx({ promise: withDecided }))).toMatch(
       /done tar bara upp det som är beslutat/,
     );

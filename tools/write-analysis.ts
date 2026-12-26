@@ -83,7 +83,6 @@ import {
 import {
   progressAllowed,
   progressJudge,
-  progressListsPossible,
   progressProblems,
   PROGRESS_INSTRUCTIONS,
   renderProgressPrompt,
@@ -93,6 +92,7 @@ import {
   withoutSourceCites,
   type RawProgress,
 } from './lib/analysis/progress.ts';
+import { hasVilandeDecision, isBetDecided, propsHandledBy } from './lib/decided-by.ts';
 import {
   annotateParagraphs,
   createTextFetcher,
@@ -295,9 +295,26 @@ async function buildContext(
       `${AGREEMENT_OUTCOME_PHRASES[e.outcome]} ${name} (${e.date}).${e.note ? ` ${e.note}` : ''}`,
     ];
   });
+  // Which betänkanden decided a linked proposition (hemsida-144y): read from the cached XML, which
+  // records the propositions a betänkande handles, the chamber decision and a vilande adoption. A
+  // betänkande without XML decides nothing here.
+  const betDecisions = new Map<string, { props: string[]; decided: boolean }>();
+  for (const e of riksdag) {
+    if (e.kind !== 'bet') continue;
+    const xml = await fetchText(e.dok_id);
+    betDecisions.set(e.dok_id, {
+      props: xml ? propsHandledBy(xml) : [],
+      decided: xml ? isBetDecided(xml) && !hasVilandeDecision(xml) : false,
+    });
+  }
+  const betDecides = (betId: string, props: readonly string[]) => {
+    const d = betDecisions.get(betId);
+    return d !== undefined && d.decided && d.props.some((x) => props.includes(x));
+  };
   const ctx: AnalysisContext = {
     promise: p,
     termRunning,
+    betDecides,
     ...(src ? { promiseDate: src.date } : {}),
     ...(src && pages.length > 0
       ? {
@@ -452,16 +469,19 @@ async function run(id: string): Promise<ItemReport> {
   const wantAnalysis =
     want('analysis') &&
     ['meaning', 'perspectives', 'effects', 'ideology'].some((s) => sections.has(s as Section));
-  // A stored record the page can never show (hemsida-144y: not partly decided) is removed on any
-  // run that covers progress, current or not, without a model call.
-  const dropProgress =
-    sections.has('progress') && p.progress !== undefined && !progressListsPossible(p);
-  const wantProgress = (want('progress') || dropProgress) && sections.has('progress');
+  // A stored record is checked against the decided-part rule (hemsida-144y) on any run that covers
+  // progress, current or not: one the page can never show is removed without a model call.
+  const progressDue = want('progress') && sections.has('progress');
+  const recheckProgress = sections.has('progress') && p.progress !== undefined && !progressDue;
+  const wantProgress = progressDue || recheckProgress;
   if (!wantAnalysis && !wantProgress) return { ...base, status: 'skipped_current' };
 
   const started = Date.now();
   const { ctx, missingText } = await buildContext(p);
-  if (missingText.length > 0) {
+  if (!wantAnalysis && !progressDue && progressAllowed(ctx)) {
+    return { ...base, status: 'skipped_current' };
+  }
+  if (missingText.length > 0 && (wantAnalysis || progressDue)) {
     const how =
       'fetch a law with tools/fetch-sfs-text.ts, import any other document with tools/import-document-text.ts <pdf or url> <dok_id>, or pass --allow-missing-text';
     if (!values['allow-missing-text']) {
@@ -473,7 +493,7 @@ async function run(id: string): Promise<ItemReport> {
   const calls: CallReport[] = [];
 
   let progressOut: RawProgress | undefined;
-  if (wantProgress && progressAllowed(ctx)) {
+  if (progressDue && progressAllowed(ctx)) {
     const r = await checkedCall(
       'progress',
       id,
@@ -598,6 +618,8 @@ async function run(id: string): Promise<ItemReport> {
     } else if ('progress' in rawJson && !progressAllowed(ctx)) {
       delete rawJson.progress;
       report.progress = 'removed';
+    } else if (p.progress) {
+      report.progress = 'kept';
     }
   } else if (p.progress) {
     report.progress = 'kept';
