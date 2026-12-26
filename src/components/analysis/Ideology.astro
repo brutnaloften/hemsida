@@ -1,0 +1,30 @@
+---
+/** "Ideologiska perspektiv": four traditions in a fixed order, all four or none. */
+import type { Ideology } from '@/schema/analysis';
+import { IDEOLOGIES, IDEOLOGY_LABELS } from '@/lib/analysis-view';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  ideology: Ideology;
+  class?: string;
+}
+const { ideology, class: className } = Astro.props;
+---
+
+<section class={className} aria-labelledby="ideologiska-perspektiv">
+  <SectionHeading id="ideologiska-perspektiv" ai={ideology.by === 'ai'}>Ideologiska perspektiv</SectionHeading>
+  <p class="mt-3 text-sm text-muted-foreground">
+    Så kan fyra politiska idétraditioner se på löftet. Texterna beskriver tankesätt, inte vad
+    partierna tycker.
+  </p>
+  <dl class="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-[9rem_minmax(0,1fr)]">
+    {
+      IDEOLOGIES.map((k) => (
+        <>
+          <dt class="font-semibold">{IDEOLOGY_LABELS[k]}</dt>
+          <dd class="-mt-3 sm:mt-0">{ideology[k]}</dd>
+        </>
+      ))
+    }
+  </dl>
+</section>

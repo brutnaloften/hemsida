@@ -1,0 +1,42 @@
+---
+/**
+ * "Perspektiv": Om löftet, then Om genomförandet, stacked (no tabs). Each pair shows its sides as
+ * columns with a thick top rule from md, one under the other below it.
+ */
+import type { PairView } from '@/lib/analysis-view';
+import SectionHeading from './SectionHeading.astro';
+import Quote from './Quote.astro';
+
+interface Props {
+  pairs: PairView[];
+  ai: boolean;
+  class?: string;
+}
+const { pairs, ai, class: className } = Astro.props;
+---
+
+<section class={className} aria-labelledby="perspektiv">
+  <SectionHeading id="perspektiv" ai={ai}>Perspektiv</SectionHeading>
+  {
+    pairs.map((pair, i) => (
+      <div class={i === 0 ? 'mt-3' : 'mt-8'}>
+        <h3 class="font-serif text-lg font-semibold">{pair.title}</h3>
+        <div class="mt-3 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {pair.sides.map((s) => (
+            <article class="min-w-0 border-t-4 border-foreground pt-3">
+              <h4 class="flex items-center gap-2 font-serif text-base font-semibold">
+                <span class="font-mono" aria-hidden="true">{s.mark}</span>
+                {s.label}
+              </h4>
+              <p class="mt-2 leading-relaxed">{s.text}</p>
+              {s.quote && <Quote quote={s.quote} />}
+            </article>
+          ))}
+          {pair.missing.map((m) => (
+            <p class="min-w-0 border-t-4 border-border pt-3 text-sm text-muted-foreground">{m}</p>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</section>

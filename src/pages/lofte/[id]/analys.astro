@@ -1,0 +1,143 @@
+---
+/**
+ * A promise's Analys page (bead hemsida-jpgr, docs/design/analys-page.md): Vad betyder det?,
+ * Perspektiv, Kostnad och effekter, Ideologiska perspektiv, in that order. Built only for promises
+ * with an `analysis` field and linked only from the promise page. A stale analysis (the promise has
+ * changed since it was written) gives a notice page with noindex, so a shared link keeps working.
+ */
+import { siteBase } from '@/lib/site-base';
+import { getCollection } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../../layouts/Layout.astro';
+import { VerdictBadge } from '@/components/ui/verdict-badge';
+import { PartyChip } from '@/components/ui/party-chip';
+import Meaning from '@/components/analysis/Meaning.astro';
+import Perspectives from '@/components/analysis/Perspectives.astro';
+import Effects from '@/components/analysis/Effects.astro';
+import Ideology from '@/components/analysis/Ideology.astro';
+import { partyName } from '@/lib/promise-labels';
+import { analysisTitle, breadcrumbLd, truncate } from '@/lib/seo';
+import { termOfFilePath, termPagePath } from '@/lib/terms';
+import { analysisPath, promisePath } from '@/lib/timeline';
+import {
+  analysisState,
+  citeResolver,
+  effectsLead,
+  firstSentence,
+  perspectivePairs,
+} from '@/lib/analysis-view';
+import { isRiksdagEvidence } from '@/schema/promise';
+
+export const getStaticPaths = (async () => {
+  const sources = new Map((await getCollection('sources')).map((e) => [e.data.id, e.data]));
+  return (await getCollection('promises'))
+    .filter(({ data }) => data.analysis !== undefined)
+    .map(({ data: promise, filePath }) => ({
+      params: { id: promise.id },
+      props: {
+        promise,
+        term: termOfFilePath(filePath ?? ''),
+        source: sources.get(promise.source.id),
+      },
+    }));
+}) satisfies GetStaticPaths;
+
+const { promise, term, source } = Astro.props;
+const base = siteBase();
+const analysis = promise.analysis!;
+const current = analysisState(promise) === 'current';
+const cite = citeResolver(promise, source);
+const mainParty = promise.parties[0];
+const promiseHref = `${base}${promisePath(promise.id)}`;
+const pairs = analysis.perspectives ? perspectivePairs(analysis.perspectives, cite) : [];
+const effectsDoc = analysis.effects
+  ? promise.evidence.filter(isRiksdagEvidence).find((e) => e.dok_id === analysis.effects!.doc)
+  : undefined;
+const crumbs = [
+  ...(term && mainParty
+    ? ([
+        [`Partier ${term}`, termPagePath('partier', term)],
+        [partyName(mainParty), termPagePath('party', term, mainParty)],
+      ] as const)
+    : []),
+  [promise.title, promisePath(promise.id)] as const,
+  ['Analys', analysisPath(promise.id)] as const,
+];
+const description = truncate(
+  current && analysis.meaning ? firstSentence(analysis.meaning.text) : promise.description,
+);
+// Sections in page order; the first sits 24px under the title, the rest 40px apart.
+const sections = current
+  ? [
+      analysis.meaning && 'meaning',
+      pairs.length > 0 && 'perspectives',
+      analysis.effects && 'effects',
+      analysis.ideology && 'ideology',
+    ].filter((k): k is string => typeof k === 'string')
+  : [];
+const gap = (key: string) => (sections[0] === key ? 'mt-6' : 'mt-10');
+const ai = sections.some((k) =>
+  k === 'perspectives'
+    ? analysis.perspectives?.by === 'ai'
+    : analysis[k as 'meaning' | 'effects' | 'ideology']?.by === 'ai',
+);
+---
+
+<Layout
+  title={analysisTitle(promise.parties.map(partyName), promise.title)}
+  description={description}
+  term={term}
+  image={`og/${promise.id}.png`}
+  jsonLd={[breadcrumbLd(crumbs, Astro.site!)]}
+  noindex={!current}
+  aiText={ai}
+>
+  <article class="container mx-auto max-w-3xl px-4 py-8 md:px-6 md:py-12">
+    <a href={promiseHref} class="text-sm text-muted-foreground hover:text-foreground [overflow-wrap:anywhere]">
+      &larr; {promise.title}
+    </a>
+
+    <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+      {
+        promise.parties.map((p) => (
+          <span class="inline-flex items-center gap-2">
+            <PartyChip party={p} role={promise.roles[p]} size="inline" decorative />
+            <span>{partyName(p)}</span>
+          </span>
+        ))
+      }
+      {source?.kind === 'manifesto' && term && <span>Vallöfte {term.slice(0, 4)}</span>}
+      <VerdictBadge verdict={promise.verdict.value} />
+      <span>Analys</span>
+    </div>
+    <h1 class="mt-4 font-serif text-3xl font-bold tracking-tight [overflow-wrap:anywhere] md:text-4xl">
+      {promise.title}
+    </h1>
+
+    {
+      current ? (
+        <>
+          {analysis.meaning && sections.includes('meaning') && (
+            <Meaning meaning={analysis.meaning} cite={cite} class={gap('meaning')} />
+          )}
+          {sections.includes('perspectives') && (
+            <Perspectives pairs={pairs} ai={analysis.perspectives?.by === 'ai'} class={gap('perspectives')} />
+          )}
+          {analysis.effects && (
+            <Effects effects={analysis.effects} lead={effectsLead(effectsDoc)} class={gap('effects')} />
+          )}
+          {analysis.ideology && <Ideology ideology={analysis.ideology} class={gap('ideology')} />}
+        </>
+      ) : (
+        <p class="mt-6">
+          Löftet har fått nya belägg eller en ny bedömning sedan analysen skrevs. Analysen visas igen
+          när den har skrivits om.
+        </p>
+      )
+    }
+
+    <p class="mt-12 text-sm">
+      <a href={promiseHref} class="underline underline-offset-2">&larr; Tillbaka till löftet</a>
+    </p>
+  </article>
+</Layout>

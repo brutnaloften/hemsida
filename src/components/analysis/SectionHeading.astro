@@ -1,0 +1,15 @@
+---
+/** An Analys section's h2, with the small AI tag on the right when a model wrote the section. */
+import { AiTag } from '@/components/ui/ai-tag';
+
+interface Props {
+  id: string;
+  ai: boolean;
+}
+const { id, ai } = Astro.props;
+---
+
+<div class="flex items-center justify-between gap-3">
+  <h2 id={id} class="font-serif text-2xl font-semibold"><slot /></h2>
+  {ai && <AiTag kind="text" />}
+</div>

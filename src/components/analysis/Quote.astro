@@ -1,0 +1,27 @@
+---
+/** A perspective's verbatim quote, with who says it and a link to the document. */
+import type { SideView } from '@/lib/analysis-view';
+
+interface Props {
+  quote: NonNullable<SideView['quote']>;
+}
+const { quote } = Astro.props;
+---
+
+<figure class="mt-3">
+  <blockquote class="border-l-4 border-foreground pl-4 font-serif italic [overflow-wrap:anywhere]">
+    ”{quote.text}”
+  </blockquote>
+  <figcaption class="mt-1 pl-5 text-sm text-muted-foreground [overflow-wrap:anywhere]">
+    {quote.by} ·{' '}
+    {
+      quote.href ? (
+        <a href={quote.href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">
+          {quote.label}
+        </a>
+      ) : (
+        quote.label
+      )
+    }
+  </figcaption>
+</figure>

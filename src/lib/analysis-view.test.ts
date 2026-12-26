@@ -1,0 +1,84 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { promiseSchema, type PromiseRecord, type RiksdagEvidence } from '@/schema/promise';
+import type { Analysis } from '@/schema/analysis';
+import {
+  analysisSections,
+  analysisState,
+  effectsLead,
+  firstSentence,
+  linkCardSummary,
+  perspectivePairs,
+} from '@/lib/analysis-view';
+import { analysisTitle } from '@/lib/seo';
+import { analysisPath } from '@/lib/timeline';
+
+const elskatt = (): PromiseRecord =>
+  promiseSchema.parse(
+    JSON.parse(
+      readFileSync(
+        new URL('../data/2026-2030/promises/val2026-c-sank-elskatten.json', import.meta.url),
+        'utf8',
+      ),
+    ),
+  );
+
+describe('analysisState', () => {
+  it('tells current, stale and missing apart', () => {
+    const p = elskatt();
+    expect(analysisState(p)).toBe('current');
+    expect(analysisState({ ...p, verdict: { ...p.verdict, value: 'broken' } })).toBe('stale');
+    const { analysis: _, ...none } = p;
+    expect(analysisState(none as PromiseRecord)).toBe('none');
+  });
+});
+
+describe('link card and sections', () => {
+  const a = elskatt().analysis!;
+  it('lists the sections in page order', () => {
+    expect(analysisSections(a)).toEqual(['meaning', 'perspectives', 'effects', 'ideology']);
+  });
+  it('names only the sections the page has', () => {
+    expect(linkCardSummary(a)).toBe(
+      'Vad det betyder, perspektiv, kostnad och effekter samt ideologiska perspektiv.',
+    );
+    const { effects: _, ...noEffects } = a;
+    expect(linkCardSummary(noEffects as Analysis)).toBe(
+      'Vad det betyder, perspektiv och ideologiska perspektiv.',
+    );
+    const { perspectives: _p, effects: _e, ideology: _i, ...meaningOnly } = a;
+    expect(linkCardSummary(meaningOnly as Analysis)).toBe('Vad det betyder.');
+  });
+});
+
+describe('perspectivePairs', () => {
+  it('keeps the pair order and marks a missing execution side', () => {
+    const pairs = perspectivePairs(elskatt().analysis!.perspectives!, (id) => ({ label: id }));
+    expect(pairs.map((p) => p.title)).toEqual(['Om löftet', 'Om genomförandet']);
+    expect(pairs[1]!.sides.map((s) => s.key)).toEqual(['negative']);
+    expect(pairs[1]!.missing).toEqual([
+      'Dokumenten ger inget att bygga ett positivt perspektiv på.',
+    ]);
+    expect(pairs[0]!.sides[1]!.quote?.label).toBe('HE0334');
+  });
+});
+
+describe('small helpers', () => {
+  it('names who made the impact assessment', () => {
+    const doc = (kind: string) => ({ kind, designation: 'D 1' }) as RiksdagEvidence;
+    expect(effectsLead(doc('prop'))).toBe('Ur regeringens konsekvensanalys i D 1.');
+    expect(effectsLead(doc('sou'))).toBe('Ur utredningens konsekvensanalys i D 1.');
+    expect(effectsLead(undefined)).toBeUndefined();
+  });
+  it('takes the first sentence', () => {
+    expect(firstSentence('Löftet gäller elskatten. Regeringen föreslår 36,0 öre.')).toBe(
+      'Löftet gäller elskatten.',
+    );
+  });
+  it('builds the path and title', () => {
+    expect(analysisPath('x')).toBe('lofte/x/analys/');
+    expect(analysisTitle(['Centerpartiet'], 'Sänk elskatten')).toBe(
+      'Analys: Sänk elskatten – Centerpartiet – Brutna Löften',
+    );
+  });
+});

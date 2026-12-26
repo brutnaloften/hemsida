@@ -1,0 +1,27 @@
+---
+/**
+ * Klart / Återstår (Inte genomfört) / Motverkar lists inside the verdict box (bead hemsida-jpgr,
+ * docs/design/analys-page.md). Rendered only for a promise with current `progress`
+ * (`progressView`); without it the box is exactly as before.
+ */
+import type { ProgressView } from '@/lib/progress-view';
+import ProgressList from './ProgressList.astro';
+
+interface Props {
+  view: ProgressView;
+}
+const { view } = Astro.props;
+---
+
+<div class="mt-4 space-y-6 border-t border-border pt-4">
+  {
+    view.columns.length > 0 && (
+      <div class:list={['grid gap-6', view.columns.length > 1 && 'sm:grid-cols-2']}>
+        {view.columns.map((list) => (
+          <ProgressList list={list} />
+        ))}
+      </div>
+    )
+  }
+  {view.against && <ProgressList list={view.against} />}
+</div>

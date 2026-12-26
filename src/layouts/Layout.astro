@@ -2,7 +2,12 @@
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import PeriodBar from '../components/PeriodBar.astro';
-import { AI_TAG_WARNING, AI_WARNING_ID } from '../components/ui/ai-tag';
+import {
+  AI_TAG_WARNING,
+  AI_TEXT_WARNING,
+  AI_TEXT_WARNING_ID,
+  AI_WARNING_ID,
+} from '../components/ui/ai-tag';
 import { inPageHref } from '../lib/in-page-link';
 import { serializeJsonLd, type JsonLd } from '../lib/seo';
 import type { PageKind } from '../lib/terms';
@@ -31,14 +36,20 @@ interface Props {
    * no analytics script, no Referer on links out, and kept out of search engines.
    */
   privateUrl?: boolean;
+  /** Kept out of search engines (a stale Analys page). */
+  noindex?: boolean;
+  /** Renders the popup for AI tags on model-written texts (`<AiTag kind="text" />`). */
+  aiText?: boolean;
 }
 
 const {
+  aiText = false,
   canonical = new URL(Astro.url.pathname, Astro.site).href,
   feed,
   image,
   jsonLd = [],
   period,
+  noindex = false,
   privateUrl = false,
   term,
   title = 'Brutna Löften',
@@ -68,7 +79,7 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
     <meta name="twitter:image" content={imageUrl} />
     <meta name="theme-color" content="#ffe14d" />
     {privateUrl && <meta name="referrer" content="no-referrer" />}
-    {privateUrl && <meta name="robots" content="noindex" />}
+    {(privateUrl || noindex) && <meta name="robots" content="noindex" />}
     {
       feed && (
         <link
@@ -133,6 +144,18 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
     >
       {AI_TAG_WARNING}
     </div>
+    {
+      aiText && (
+        <div
+          id={AI_TEXT_WARNING_ID}
+          role="tooltip"
+          hidden
+          class="absolute z-20 w-64 max-w-[calc(100vw-2rem)] border border-foreground bg-background p-2 text-xs font-normal leading-snug text-foreground shadow-md"
+        >
+          {AI_TEXT_WARNING}
+        </div>
+      )
+    }
     <script>
       // Move to the content without navigating, which would drop the query string (list filters).
       document.getElementById("skip-link")?.addEventListener("click", (e) => {
@@ -144,15 +167,20 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
       });
     </script>
     <script>
-      // One popup for every AI tag, placed under the tag that is hovered, focused or tapped (above it
+      // One popup per kind of AI tag (verdict, and on some pages text; the tag's aria-describedby
+      // names it), placed under the tag that is hovered, focused or tapped (above it
       // when there is only room there) and kept inside the viewport with a 16px side gutter. Delegated
       // listeners: the tags need no handlers of their own, whether they are static HTML or rendered by
       // a React island.
       import { AI_WARNING_ID } from "../components/ui/ai-tag";
 
       const GUTTER = 16;
-      const popup = document.getElementById(AI_WARNING_ID)!;
       const tagOf = (node: EventTarget | null) => (node as Element | null)?.closest?.(".ai-tag");
+      const popupOf = (tag: Element) =>
+        document.getElementById(
+          tag.querySelector("[aria-describedby]")?.getAttribute("aria-describedby") ?? AI_WARNING_ID,
+        ) ?? document.getElementById(AI_WARNING_ID)!;
+      let popup = document.getElementById(AI_WARNING_ID)!;
       let anchor: Element | null = null;
       const place = () => {
         if (popup.hidden || !anchor) return;
@@ -174,6 +202,9 @@ const imageUrl = new URL(image ?? 'og-image.png', Astro.site).href;
       const show = (e: Event) => {
         const tag = tagOf(e.target);
         if (!tag) return;
+        const next = popupOf(tag);
+        if (next !== popup) popup.hidden = true;
+        popup = next;
         anchor = tag;
         popup.hidden = false;
         place();
