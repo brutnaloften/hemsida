@@ -58,5 +58,46 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "perspectives": {
+    "basis": "0313fb0121fc2ba9",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "promise": {
+      "positive": {
+        "text": "Regeringen motiverar sänkningen med att elpriserna är höga och svårförutsägbara, särskilt i södra Sverige, och med att skatten under 2027 inte ska vara högre än 2026 års nivå. Flera företrädare för näringslivet och Villaägarnas riksförbund välkomnar förslaget eftersom det minskar elkostnaderna. Regeringen räknar med att hushållens skattekostnader blir 0,10 miljarder kronor lägre 2027.",
+        "quote": {
+          "text": "Flera representanter för näringslivet, däribland Företagarna, Svenskt Näringsliv och Småföretagarnas riksförbund, samt Villaägarnas riksförbund välkomnar förslaget då det leder till minskade elkostnader",
+          "source": "HE0334",
+          "by": "Remissinstanser enligt propositionen"
+        }
+      },
+      "negative": {
+        "text": "Naturskyddsföreningen och Energimyndigheten avstyrker förslaget och pekar på elskattens betydelse för energieffektiviseringen, något Naturvårdsverket också tar upp. Energimyndigheten anser dessutom att en slopad indexering ger lägre reala elkostnader över tid. Regeringen räknar själv med att ett hushåll med 20 000 kilowattimmar i förbrukning får 44 kronor lägre kostnad under 2027.",
+        "quote": {
+          "text": "Naturskyddsföreningen och Statens energimyndighet avstyrker förslaget. Båda dessa nämner elskattens betydelse för att nå målen om energieffektivisering, något som även Naturvårdsverket tar upp.",
+          "source": "HE0334",
+          "by": "Remissinstanser enligt propositionen"
+        }
+      }
+    },
+    "execution": {
+      "positive": {
+        "text": "Regeringen har i en proposition i december 2026 lagt fram ett förslag om att sänka energiskatten på el till 36,0 öre per kilowattimme, alltså tillbaka till 2026 års nivå. Förslaget gäller all elförbrukning som inte redan är undantagen eller nedsatt, och regeringen anser att det är angeläget att det kan börja gälla tidigt. Riksdagen har dessutom tillfört 2 miljarder kronor till energistöd mot höga elpriser.",
+        "quote": {
+          "text": "För att skatten under 2027 inte ska vara högre än 2026 års nivå föreslår regeringen att skattesatsen sänks till den nivå som gällt under 2026, dvs. 36,0 öre per kilowattimme.",
+          "source": "HE0334",
+          "by": "Regeringen i propositionen"
+        }
+      },
+      "negative": {
+        "text": "Förslaget innebär en sänkning med 0,2 öre per kilowattimme jämfört med den uppräknade nivån, vilket är en liten förändring. Regeringen anger själv att skattebelastningen inte minskar för elanvändning som redan beskattas med 0,6 öre, till exempel i industriell tillverkning och jordbruk. Energistödet som riksdagen tillförde är ett stöd mot höga priser och ingen sänkning av skatten.",
+        "quote": {
+          "text": "Skattebelastningen minskar således inte för elanvändningen i t.ex. tillverkningsprocessen i industriell verksamhet samt i jordbruks-, skogsbruks- och vattenbruksverksamhet vilken redan beskattas med 0,6 öre per kilowattimme.",
+          "source": "HE0334",
+          "by": "Regeringen i propositionen"
+        }
+      }
+    }
+  }
 }

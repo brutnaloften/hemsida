@@ -1,0 +1,44 @@
+---
+/**
+ * "Positivt och negativt perspektiv": model-written, deliberately angled readings of a promise
+ * (bead hemsida-feou, docs/design/perspectives.md), marked only with the site's AI tag. Renders
+ * nothing unless the promise has perspectives written from its current verdict and evidence.
+ *
+ * PROTOTYPE: three design variants for the owner to compare (src/components/perspectives/). The
+ * dev server renders all three and shows the one named by `?perspektiv=a|b|c` (default A); a
+ * build renders only PUBLIC_PERSPECTIVES_VARIANT, else A. Once the owner
+ * picks one, the others and this switch go.
+ */
+import type { PromiseRecord, Source } from '@/schema/promise';
+import { perspectivesView } from '@/lib/perspectives-view';
+import VariantA from './perspectives/VariantA.astro';
+import VariantB from './perspectives/VariantB.astro';
+import VariantC from './perspectives/VariantC.astro';
+
+interface Props {
+  promise: PromiseRecord;
+  source: Source | undefined;
+}
+const { promise, source } = Astro.props;
+const pairs = perspectivesView(promise, source);
+const dev = import.meta.env.DEV;
+// Dev only: keep the variant named in the query string, drop the other two.
+const pick = `document.querySelectorAll('[data-persp-variant]').forEach((el) => { if (el.dataset.perspVariant === (new URLSearchParams(location.search).get('perspektiv') || 'a')) el.removeAttribute('hidden'); else el.remove(); });`;
+const variant = String(import.meta.env.PUBLIC_PERSPECTIVES_VARIANT ?? 'a').toLowerCase();
+---
+
+{
+  pairs && pairs.length > 0 && !dev && (
+    variant === 'b' ? <VariantB pairs={pairs} /> : variant === 'c' ? <VariantC pairs={pairs} /> : <VariantA pairs={pairs} />
+  )
+}
+{
+  pairs && pairs.length > 0 && dev && (
+    <>
+      <div data-persp-variant="a"><VariantA pairs={pairs} /></div>
+      <div data-persp-variant="b" hidden><VariantB pairs={pairs} /></div>
+      <div data-persp-variant="c" hidden><VariantC pairs={pairs} /></div>
+      <script is:inline set:html={pick} />
+    </>
+  )
+}

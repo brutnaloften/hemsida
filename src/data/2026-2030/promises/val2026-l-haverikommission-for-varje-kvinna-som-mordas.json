@@ -48,5 +48,28 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "perspectives": {
+    "basis": "c91ab6246e0950bd",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "execution": {
+      "positive": {
+        "text": "Regeringen gav den 3 september 2026 en särskild utredare i uppdrag att se över samhällets skyddsnät mot mäns våld mot kvinnor. Uppdraget pekar ut Socialstyrelsens skade- och dödsfallsutredningar, som regeringen skriver rapporterar återkommande om brister i skyddsnätet. Utredaren ska bland annat belysa vilka dödsfall som ska utredas, vilket ligger nära löftet om att granska hur samhället brustit. Slutredovisning ska ske senast den 3 september 2029.",
+        "quote": {
+          "text": "Inom ramen för en sådan kartläggning kan det finnas skäl att särskilt se över vilka gärningar - som innefattat dödligt våld mot kvinnor - som bör omfattas av skyldigheten att genomföra en skade- och dödsfallsutredning.",
+          "source": "HEB1113",
+          "by": "Regeringen i kommittédirektivet"
+        }
+      },
+      "negative": {
+        "text": "Löftet gäller att en haverikommission ska tillsättas för varje kvinna som mördas. Direktivet beskriver i stället en översyn av skyddsnätet i stort, med fokus på regelverk, myndighetsansvar och riskfaktorer som strypvåld. Utredaren ska ta ställning till vilka fall som bör omfattas av skade- och dödsfallsutredningar och om lagen är ändamålsenlig. Det är en annan konstruktion än en egen kommission för varje mord, och direktivet omfattar även våld som inte är dödligt.",
+        "quote": {
+          "text": "Det finns därför behov av en översyn av myndigheters, kommuners, regioners och andra berörda aktörers arbete med att förebygga, upptäcka och bekämpa mäns våld mot kvinnor och våld i nära relationer",
+          "source": "HEB1113",
+          "by": "Regeringen i kommittédirektivet"
+        }
+      }
+    }
+  }
 }

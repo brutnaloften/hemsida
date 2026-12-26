@@ -58,5 +58,28 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "perspectives": {
+    "basis": "5857061e93102275",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "execution": {
+      "positive": {
+        "text": "Regeringen lade i september 2026 fram en proposition med ett nytt brott, olaga nyttjande av tjänst, och ändringar i alla tre upphandlingslagarna: den om offentlig upphandling, den om försörjningssektorerna och den om koncessioner. Den som har dömts för brottet ska kunna uteslutas från upphandlingar. Riksdagen sa ja till förslaget i november 2026. Det ger löftet om uteslutning från upphandlingar ett första stöd i lag.",
+        "quote": {
+          "text": "En upphandlande myndighet ska utesluta en leverantör från att delta i en upphandling, om myndigheten genom kontroll enligt 15 kap. eller på annat sätt får kännedom om att leverantören enligt en dom som fått laga kraft är dömd för brott som innefattar",
+          "source": "HD03313",
+          "by": "Regeringen i propositionen (lagtext)"
+        }
+      },
+      "negative": {
+        "text": "Löftet gäller arbetsgivare som fuskar i allmänhet och nämner både arbetstillstånd, upphandlingar och stöd. Lagändringarna som riksdagen antog rör uteslutning från upphandlingar, och bara för den som dömts för vissa brott, bland dem det nya brottet olaga nyttjande av tjänst. Det brottet riktar sig mot den som använder tjänster från människor som utnyttjas, och inte mot arbetsgivare i allmänhet.",
+        "quote": {
+          "text": "Den kriminalisering som avses i ändringsdirektivet tar i stället sikte på användaren av en tjänst, och förutsätter inte att användaren själv behandlat offret för människohandel på något otillbörligt sätt.",
+          "source": "HD03313",
+          "by": "Regeringen i propositionen"
+        }
+      }
+    }
+  }
 }

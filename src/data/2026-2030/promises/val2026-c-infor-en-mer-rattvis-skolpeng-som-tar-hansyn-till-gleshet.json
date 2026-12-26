@@ -48,5 +48,46 @@
       "outcome": "weakened",
       "note": null
     }
-  ]
+  ],
+  "perspectives": {
+    "basis": "4f4d288d7d440827",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "promise": {
+      "positive": {
+        "text": "Centerpartiet skriver i sitt valmanifest att skolan är en förutsättning för levande lokalsamhällen och att ett regelverk byggt för stora skolor gör det svårare att driva landsbygdsskolor. Partiet vill att skolpengen tar hänsyn till gleshet och små elevunderlag, så att små skolor med goda resultat inte tvingas lägga ner. Målet är att elever ska ha samma möjligheter oavsett var de bor.",
+        "quote": {
+          "text": "När skolan försvinner så börjar utflyttningen från bygden. På många håll i landsbygderna är det svårare att rekrytera behöriga lärare, resultaten är lägre och hotet om nedläggning ständigt närvarande.",
+          "source": "valmanifest-2026-c",
+          "by": "Partiets valmanifest"
+        }
+      },
+      "negative": {
+        "text": "En statlig utredning om resursfördelning till gymnasieskolan varnar för att resurser inte automatiskt ger likvärdig utbildning. Utredningen pekar på att kommuner gör olika kostnadspåverkande val och att sambandet mellan resurser och kvalitet inte är tydligt. Den hänvisar också till Expertgruppen för studier i offentlig ekonomi (ESO), som anser att en statlig modell riskerar att bli för grov.",
+        "quote": {
+          "text": "Enligt ESO riskerar därför ett statligt finansieringssystem att bli för ”trubbigt”, när det inte kan ta hänsyn till alla olika lokala förhållanden.",
+          "source": "HEB365",
+          "by": "Utredningen om ESO:s invändning"
+        }
+      }
+    },
+    "execution": {
+      "positive": {
+        "text": "En statlig utredning från oktober 2026 om resursfördelning till gymnasieskolan har tagit upp gleshet i sitt arbete. Den föreslår villkorade belopp och har räknat med en justering för gleshet och löneläge när den prövat en skolpengsnorm. Förslagen gäller gymnasieskolan, en del av det som löftet omfattar.",
+        "quote": {
+          "text": "Utifrån utredningens direktiv om att normen ska ta hänsyn till huvud- männens strukturella förutsättningar och behov har utredningen, utöver en justering för gleshet och löneläge, också övervägt två alter- nativa modeller för att justera riksprislistan efter elevernas socio- ekonomiska förutsättningar.",
+          "source": "HEB365",
+          "by": "Utredningen (SOU 2026:65)"
+        }
+      },
+      "negative": {
+        "text": "Utredningen avråder från en bindande skolpengsnorm för gymnasieskolan och förordar i stället en vägledande norm. En vägledande norm styr kommunerna mindre än löftet om en skolpeng som tar hänsyn till gleshet. Utredningen gäller dessutom gymnasieskolan och inte skolpengen i stort.",
+        "quote": {
+          "text": "Utredningens sammantagna bedömning är att en bindande norm inte bör införas inom gymnasieskolan.",
+          "source": "HEB365",
+          "by": "Utredningen (SOU 2026:65)"
+        }
+      }
+    }
+  }
 }

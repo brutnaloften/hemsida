@@ -33,5 +33,28 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "perspectives": {
+    "basis": "17b8daa7c77534d8",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "execution": {
+      "positive": {
+        "text": "Vänsterpartiet lade i budgetmotionen för utgiftsområde 9 fram ett eget förslag för 2027. Partiet vill öka anslaget 1:6 Bidrag till folkhälsa och sjukvård med 5 miljarder kronor för att förstärka sektorsbidraget till hälso- och sjukvården. Pengarna ska enligt partiet gå till vården där behoven är som störst, och förslaget är ett konkret steg för en mer tillgänglig sjukvård.",
+        "quote": {
+          "text": "Sjukvården är den del av välfärden som drabbats hårdast av regeringens neddragningar de senaste åren och som har störst behov av tillskott.",
+          "source": "HE01SoU1",
+          "by": "Särskilt yttrande (V) i betänkandet"
+        }
+      },
+      "negative": {
+        "text": "Vänsterpartiets 5 miljarder kronor går till ett generellt sektorsbidrag och är inte knutna till kortare väntetider. Partiet avvisar dessutom hela anslaget 1:11, som är det anslag i budgeten som uttryckligen avser att korta köer och väntetider. Partiet skriver själv att förslaget är mindre än vad det hade velat göra.",
+        "quote": {
+          "text": "Vänsterpartiet hade i ett normalt budgetläge genomfört omfattande förstärkningar av sjukvården, tandvården, socialtjänsten, den personliga assistansen och tillsynen över vård och omsorg.",
+          "source": "HE01SoU1",
+          "by": "Särskilt yttrande (V) i betänkandet"
+        }
+      }
+    }
+  }
 }

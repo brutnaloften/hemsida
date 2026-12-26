@@ -15,6 +15,7 @@ import { TimelineMarker } from '@/components/ui/timeline-marker';
 import { agreementName, VERDICT_LABELS } from '@/schema/promise';
 import RiksdagEntry from '@/components/RiksdagEntry.astro';
 import ReviewBlock from '@/components/ReviewBlock.astro';
+import PerspectivesBlock from '@/components/PerspectivesBlock.astro';
 import BudgetEntry from '@/components/BudgetEntry.astro';
 import StatisticEntry from '@/components/StatisticEntry.astro';
 import { TYPE_LABELS, partyName } from '@/lib/promise-labels';
@@ -279,6 +280,8 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
             />
           )}
         </section>
+
+        <PerspectivesBlock promise={promise} source={source} />
 
         <section class="mt-10" aria-labelledby="tidslinje">
           <h2 id="tidslinje" class="font-serif text-2xl font-semibold">Vad har hänt?</h2>

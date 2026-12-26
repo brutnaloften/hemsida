@@ -1,0 +1,79 @@
+---
+/**
+ * Variant B, "tabs and columns": a two-way switch between "Om löftet" and "Om genomförandet"
+ * (radio buttons, no JavaScript), and under it the two sides in full as columns with a thick top
+ * rule, stacked on a phone. Quotes are shown under each text.
+ */
+import type { PairView } from '@/lib/perspectives-view';
+import Header from './Header.astro';
+import Quote from './Quote.astro';
+
+interface Props {
+  pairs: PairView[];
+}
+const { pairs } = Astro.props;
+const tabs = pairs.length > 1;
+---
+
+<section class="persp-b mt-10" aria-labelledby="perspektiv">
+  <Header />
+  {
+    tabs && (
+      <fieldset class="mt-4 grid grid-cols-2 border-2 border-foreground">
+        <legend class="sr-only">Välj perspektiv</legend>
+        {pairs.map((pair, i) => (
+          <label class="tab flex min-h-11 cursor-pointer items-center justify-center px-3 text-center text-sm font-semibold">
+            <input
+              type="radio"
+              name="perspektiv-flik"
+              value={pair.key}
+              class="sr-only"
+              checked={i === 0}
+              data-tab={pair.key}
+            />
+            {pair.title}
+          </label>
+        ))}
+      </fieldset>
+    )
+  }
+  {
+    pairs.map((pair) => (
+      <div class="panel mt-5" data-panel={pair.key}>
+        {!tabs && <h3 class="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{pair.title}</h3>}
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+          {pair.sides.map((s) => (
+            <article class="min-w-0 border-t-4 border-foreground pt-3">
+              <h4 class="flex items-center gap-2 font-serif text-lg font-semibold">
+                <span class="font-mono text-xl leading-none" aria-hidden="true">
+                  {s.mark}
+                </span>
+                {s.label}
+              </h4>
+              <p class="mt-2 leading-relaxed">{s.text}</p>
+              {s.quote && <Quote quote={s.quote} class="mt-3" />}
+            </article>
+          ))}
+          {pair.missing.map((m) => (
+            <p class="border-t-4 border-border pt-3 text-sm text-muted-foreground">Inget {m.label.toLowerCase()}.</p>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .persp-b .tab:has(input:checked) {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+  .persp-b .tab:has(input:focus-visible) {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  .persp-b:has([data-tab='lofte']:checked) [data-panel='genomforande'],
+  .persp-b:has([data-tab='genomforande']:checked) [data-panel='lofte'] {
+    display: none;
+  }
+</style>

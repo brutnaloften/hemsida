@@ -7,6 +7,7 @@
  */
 import { z } from 'zod';
 import { AREAS } from './areas.ts';
+import { hasPerspectiveMaterial, perspectivesSchema } from './perspectives.ts';
 
 /**
  * An absolute http(s) URL. Data URLs are rendered as hrefs on the site, so other schemes
@@ -727,6 +728,45 @@ function checkVerdictEvidence(
   }
 }
 
+/**
+ * Perspectives stand only on the promise's own material: a quote cites one of its Riksdag evidence
+ * documents or its source, and a promise with no usable evidence has none.
+ */
+function checkPerspectives(
+  p: {
+    source: { id: string };
+    evidence: Evidence[];
+    perspectives?: z.infer<typeof perspectivesSchema> | undefined;
+  },
+  ctx: z.core.$RefinementCtx,
+): void {
+  if (!p.perspectives) return;
+  if (!hasPerspectiveMaterial(p)) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['perspectives'],
+      message:
+        'perspectives need a Riksdag evidence document or an agreement entry other than not_addressed',
+    });
+  }
+  const allowed = new Set<string>([
+    p.source.id,
+    ...p.evidence.flatMap((e) => (isRiksdagEvidence(e) ? [e.dok_id] : [])),
+  ]);
+  for (const pairKey of ['promise', 'execution'] as const) {
+    for (const side of ['positive', 'negative'] as const) {
+      const quote = p.perspectives[pairKey]?.[side]?.quote;
+      if (quote && !allowed.has(quote.source)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['perspectives', pairKey, side, 'quote', 'source'],
+          message: `quote source ${quote.source} is neither a Riksdag evidence dok_id nor the promise's source`,
+        });
+      }
+    }
+  }
+}
+
 export const promiseSchema = z
   .object({
     id: slug,
@@ -742,6 +782,8 @@ export const promiseSchema = z
     keywords: z.array(z.string()).default([]),
     verdict: verdictSchema,
     evidence: z.array(evidenceSchema).default([]),
+    /** Model-written angled readings, shown apart from the verdict (docs/design/perspectives.md). */
+    perspectives: perspectivesSchema.optional(),
   })
   .superRefine((p, ctx) => {
     for (const party of Object.keys(p.roles)) {
@@ -775,6 +817,7 @@ export const promiseSchema = z
       }
     });
     checkVerdictEvidence(p, ctx);
+    checkPerspectives(p, ctx);
   });
 
 export const SERIES_SOURCES = [

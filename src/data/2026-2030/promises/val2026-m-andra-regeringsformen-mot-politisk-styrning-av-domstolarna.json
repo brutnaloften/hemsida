@@ -78,5 +78,33 @@
       "relevance": "partial",
       "note": "Följdändring i riksdagsordningen: hur riksdagen kan skilja en ledamot från uppdraget, till exempel i styrelsen för den myndighet som administrerar domstolarna."
     }
-  ]
+  ],
+  "perspectives": {
+    "basis": "0ac9885ef6709208",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "promise": {
+      "positive": {
+        "text": "Regeringen skriver i propositionen att utvecklingen i delar av Europa visar hur politiska krafter kan undergräva rättsstaten på kort tid. Den anser att skyddet inte bara bör utgå från hur det ser ut i dag, och att Sverige bör använda den stabila period landet befinner sig i för att stärka skyddet. Regeringen pekar också på att EU-rätten haft svårt att få genomslag i länder där makthavare utmanar rättsstatens principer.",
+        "quote": {
+          "text": "Utvecklingen i delar av Europa under senare år visar också på vikten av ett oberoende domstolsväsende samt att domstolar och domare skyddas från otillbörlig påverkan från framför allt den verkställande makten.",
+          "source": "HC03165",
+          "by": "Regeringen i propositionen"
+        }
+      },
+      "negative": {
+        "text": "Kritiken mot det paket som löftet ingår i kommer från SD. I en reservation i konstitutionsutskottets betänkande skriver partiet att det redan i dag finns ett starkt skydd för grundlagarna. SD stöder övriga delar av förslaget men vill förkasta det i sin helhet, eftersom kravet på två tredjedelars majoritet vid grundlagsändringar enligt partiet går för långt. Invändningen gäller alltså majoritetskravet, inte själva domstolsdelen.",
+        "quote": {
+          "text": "Som förslaget är utformat riskerar det att leda till att nödvändiga, brådskande eller tekniska ändringar som stöds av en kammarmajoritet kan blockeras av en förhållandevis liten minoritet.",
+          "source": "HE01KU4",
+          "by": "Reservation (SD) i betänkandet"
+        }
+      }
+    },
+    "execution": {
+      "positive": {
+        "text": "Regeringen lade fram propositionen i april 2025. Riksdagen antog förslaget som vilande den 1 oktober 2025 och fattade slutligt beslut efter valet. Ändringarna i regeringsformen innebär bland annat att myndigheten som administrerar domstolarna ska ledas av en styrelse med domarmajoritet. De innebär också att regeringsformen tar in regler om antalet justitieråd och om avgångsålder. Myndigheter under regeringen ska inte längre kunna utöva tillsyn över domstolarnas rättskipande verksamhet. Lagen träder i kraft den 1 april 2027."
+      }
+    }
+  }
 }
