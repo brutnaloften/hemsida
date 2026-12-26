@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["kravbaserad integration", "välfärdsförmåner", "språkinlärning", "medborgarskap"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juni 2024 tilläggsdirektiv till utredningen om skärpta krav för att förvärva svenskt medborgarskap, och riksdagen fattade i april 2026 beslut om skärpta krav för svenskt medborgarskap. Det rör medborgarskap och är en del av en kravbaserad integrationspolitik.",
-    "date": "2026-11-23",
+    "reasoning": "Regeringen lade i februari 2026 fram ett förslag om kvalificering till socialförsäkringen, och riksdagen beslutade om det i maj 2026. Det ledde till en ändring i socialförsäkringsbalken som träder i kraft 1 januari 2027. Lagen täcker bara en del av löftet, nämligen att rättigheter i välfärden knyts till kvalificering.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2024 tilläggsdirektiv till utredningen om skärpta krav för att förvärva svenskt medborgarskap, och riksdagen fattade i april 2026 beslut om skärpta krav för svenskt medborgarskap. Det rör medborgarskap och är en del av en kravbaserad integrationspolitik.",
+        "date": "2026-11-23"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03136",
+      "designation": "Prop. 2025/26:136",
+      "title": "Kvalificering till socialförsäkringen",
+      "date": "2026-02-23",
+      "url": "https://data.riksdagen.se/dokument/HD03136.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SfU28",
       "designation": "Bet. 2025/26:SfU28",
@@ -57,6 +73,26 @@
       "url": "https://data.riksdagen.se/dokument/HD01SfU28.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU21",
+      "designation": "Bet. 2025/26:SfU21",
+      "title": "Kvalificering till socialförsäkringen",
+      "date": "2026-05-06",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU21.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-853",
+      "designation": "SFS 2026:853",
+      "title": "Lag (2026:853) om ändring i socialförsäkringsbalken",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026853.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte en generell kravbaserad integrationspolitik: inget krav på språkinlärning, ingen koppling till medborgarskap och inga andra välfärdsområden än vissa socialförsäkringsförmåner."
     }
   ]
 }

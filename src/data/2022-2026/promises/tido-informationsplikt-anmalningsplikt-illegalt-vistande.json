@@ -26,15 +26,21 @@
     "skuggsamhället"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i november 2024 att myndigheter som Skatteverket, Försäkringskassan och Kriminalvården ska vara skyldiga att anmäla personer utan uppehållsrätt till Polisen, som kan lämna uppgifterna till Migrationsverket. Utredningen resonerar också om undantag för bland annat sjukvård, skola och socialtjänst. Riksdagen beslutade i juni 2026 att sex statliga myndigheter, bland dem Skatteverket, Försäkringskassan och Kriminalvården, på eget initiativ ska lämna sådana uppgifter till Polisen. Beslutet gäller statliga myndigheter, medan löftet också nämner kommuner.",
-    "date": "2026-11-11",
+    "reasoning": "En statlig utredning lade i november 2024 fram förslag om åtgärder för stärkt återvändandeverksamhet och utlänningskontroll. Regeringen lade i april 2026 fram en proposition, och riksdagen beslutade i juni 2026 i enlighet med den. En ändring i utlänningslagen trädde i kraft den 13 juli 2026 och täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i november 2024 att myndigheter som Skatteverket, Försäkringskassan och Kriminalvården ska vara skyldiga att anmäla personer utan uppehållsrätt till Polisen, som kan lämna uppgifterna till Migrationsverket. Utredningen resonerar också om undantag för bland annat sjukvård, skola och socialtjänst. Riksdagen beslutade i juni 2026 att sex statliga myndigheter, bland dem Skatteverket, Försäkringskassan och Kriminalvården, på eget initiativ ska lämna sådana uppgifter till Polisen. Beslutet gäller statliga myndigheter, medan löftet också nämner kommuner.",
+        "date": "2026-11-11"
       }
     ]
   },
@@ -50,6 +56,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03263",
+      "designation": "Prop. 2025/26:263",
+      "title": "Stärkt återvändandeverksamhet",
+      "date": "2026-04-30",
+      "url": "https://data.riksdagen.se/dokument/HD03263.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SfU32",
       "designation": "Bet. 2025/26:SfU32",
@@ -58,6 +74,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01SfU32.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1339",
+      "designation": "SFS 2026:1339",
+      "title": "Lag (2026:1339) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-07-13",
+      "url": "https://svenskforfattningssamling.se/doc/20261339.html",
+      "relevance": "partial",
+      "note": "Skyldigheten omfattar inte kommuner och bara ett urval statliga myndigheter, och sekretessbelagda uppgifter är undantagna. Migrationsverket får inte uppgifterna direkt från alla myndigheter."
     }
   ]
 }

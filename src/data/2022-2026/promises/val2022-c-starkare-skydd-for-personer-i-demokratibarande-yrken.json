@@ -17,15 +17,21 @@
   "committee": "KU",
   "keywords": ["hot och våld", "journalister", "religiösa samfund", "förvaltning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i februari 2023 tilläggsdirektiv till en utredning om offentliganställdas utsatthet. Riksdagen beslutade i juni 2023 om skärpta regler för brott mot journalister och vissa andra samhällsnyttiga funktioner, och ändringen i brottsbalken trädde i kraft i augusti 2023. Därefter kom förslag och beslut om skydd för offentliganställda och förtroendevalda, med lagändringar som trädde i kraft i juli 2025. Dessa täcker delar av löftet.",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen lade i april 2023 fram ett förslag om skärpt syn på brott mot journalister och vissa andra samhällsnyttiga funktioner. Riksdagen beslutade i juni 2023, och ändringen i brottsbalken trädde i kraft den 1 augusti 2023. Senare lagändringar, som trädde i kraft den 2 juli 2025, gäller skydd för offentliganställda. Dokumenten täcker bara en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2023 tilläggsdirektiv till en utredning om offentliganställdas utsatthet. Riksdagen beslutade i juni 2023 om skärpta regler för brott mot journalister och vissa andra samhällsnyttiga funktioner, och ändringen i brottsbalken trädde i kraft i augusti 2023. Därefter kom förslag och beslut om skydd för offentliganställda och förtroendevalda, med lagändringar som trädde i kraft i juli 2025. Dessa täcker delar av löftet.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -122,16 +128,6 @@
     },
     {
       "kind": "sfs",
-      "dok_id": "sfs-2025-374",
-      "designation": "SFS 2025:374",
-      "title": "Lag (2025:374) om ändring i kommunallagen (2017:725)",
-      "date": "2025-07-01",
-      "url": "https://svenskforfattningssamling.se/doc/2025374.html",
-      "relevance": "partial",
-      "note": "Skydd för personer verksamma i media och religiösa samfund saknas, liksom skydd för anställda i offentlig förvaltning och förtroendevalda med mindre uppdrag. Lagen innehåller dessutom inga straffrättsliga eller andra skyddsåtgärder mot hat och trakasserier."
-    },
-    {
-      "kind": "sfs",
       "dok_id": "sfs-2025-579",
       "designation": "SFS 2025:579",
       "title": "Lag (2025:579) om ändring i brottsbalken",
@@ -149,16 +145,6 @@
       "url": "https://svenskforfattningssamling.se/doc/2025581.html",
       "relevance": "partial",
       "note": "Ger sekretess för personuppgifter i polisutbildning och starkare sekretess i personaladministrativ verksamhet, vilket skyddar offentliganställda. Det straffrättsliga skyddet finns i brottsbalken."
-    },
-    {
-      "kind": "sfs",
-      "dok_id": "sfs-2025-582",
-      "designation": "SFS 2025:582",
-      "title": "Lag (2025:582) om ändring i förvaltningslagen (2017:900)",
-      "date": "2025-07-02",
-      "url": "https://svenskforfattningssamling.se/doc/2025582.html",
-      "relevance": "partial",
-      "note": "Gör det möjligt att utelämna beslutsfattarens namn i skriftliga underrättelser om beslut när det finns risk för hot och trakasserier, vilket skyddar offentliganställda."
     },
     {
       "kind": "dir",

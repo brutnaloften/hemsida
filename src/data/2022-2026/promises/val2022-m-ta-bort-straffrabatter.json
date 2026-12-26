@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["straffrabatt", "mängdrabatt", "ungdomsrabatt", "straffmätning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att se över straffskalorna, bland annat att de tre grövsta brotten ska räknas fullt ut vid flera brott och att billighetsskälen ska begränsas eller tas bort. Riksdagen biföll i augusti 2026 ett nytt påföljdssystem som begränsar strafflindringsgrunderna och ersätter reglerna om flera brott med ett nytt sätt att bestämma gemensamt straff. Det gäller mängdrabatten och en del av straffrabatterna.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen gav i juli 2023 i uppdrag att se över straffskalorna och påföljdssystemet. Våren och sommaren 2026 lade den fram förslag om dubbla straff i kriminella nätverk, skärpta regler för unga och ett nytt påföljdssystem, och riksdagen beslutade om dem. Ändringar i brottsbalken trädde i kraft 1 augusti och 10 september 2026, men de täcker bara en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att se över straffskalorna, bland annat att de tre grövsta brotten ska räknas fullt ut vid flera brott och att billighetsskälen ska begränsas eller tas bort. Riksdagen biföll i augusti 2026 ett nytt påföljdssystem som begränsar strafflindringsgrunderna och ersätter reglerna om flera brott med ett nytt sätt att bestämma gemensamt straff. Det gäller mängdrabatten och en del av straffrabatterna.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -49,6 +55,66 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03218",
+      "designation": "Prop. 2025/26:218",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-04-09",
+      "url": "https://data.riksdagen.se/dokument/HD03218.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU42",
+      "designation": "Bet. 2025/26:JuU42",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03293",
+      "designation": "Prop. 2025/26:293",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03293.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03297",
+      "designation": "Prop. 2025/26:297",
+      "title": "Ett nytt straffrättsligt påföljdssystem",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03297.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1318",
+      "designation": "SFS 2026:1318",
+      "title": "Lag (2026:1318) om ändring i brottsbalken",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261318.html",
+      "relevance": "partial",
+      "note": "Det framgår inte att alla straffrabatter för den som fyllt 18 år (t.ex. för unga vuxna) tas bort, och mängdrabatten slopas inte helt utan bara minskas."
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU41",
+      "designation": "Bet. 2025/26:JuU41",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2026-08-12",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU41.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01JuU48",
       "designation": "Bet. 2025/26:JuU48",
@@ -57,6 +123,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01JuU48.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1528",
+      "designation": "SFS 2026:1528",
+      "title": "Lag (2026:1528) om ändring i brottsbalken",
+      "date": "2026-09-10",
+      "url": "https://svenskforfattningssamling.se/doc/20261528.html",
+      "relevance": "partial",
+      "note": "Mängdrabatterna slopas inte, och straffrabatter för under 18-åringar kvarstår (om än minskade); inte heller visas att alla vuxenrabatter är borttagna."
     }
   ]
 }

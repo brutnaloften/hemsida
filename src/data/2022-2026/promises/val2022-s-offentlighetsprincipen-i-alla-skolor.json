@@ -17,15 +17,21 @@
   "committee": "KU",
   "keywords": ["offentlighetsprincipen", "friskolor", "insyn", "transparens"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i april 2024 att offentlighetsprincipen ska gälla i fristående förskolor, skolor och fritidshem samt vissa folkhögskolor och komvux på entreprenad. I maj 2026 biföll riksdagen ett förslag om att utvidga offentlighetsprincipen till skolhuvudmän, även enskilda, med lättnader för mindre huvudmän och sekretess för affärsuppgifter.",
-    "date": "2026-11-23",
+    "reasoning": "En statlig utredning föreslog i april 2024 hur allmänheten ska få insyn i enskilda aktörer inom skolväsendet. Regeringen lade i mars 2026 fram ett förslag om offentlighetsprincipen med lättnadsregler för mindre enskilda huvudmän, och riksdagen beslutade i maj 2026 i enlighet med det. Lagen som genomför löftet är beslutad och träder i kraft den 1 januari 2027. Den ändrar offentlighets- och sekretesslagen och skollagen.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i april 2024 att offentlighetsprincipen ska gälla i fristående förskolor, skolor och fritidshem samt vissa folkhögskolor och komvux på entreprenad. I maj 2026 biföll riksdagen ett förslag om att utvidga offentlighetsprincipen till skolhuvudmän, även enskilda, med lättnader för mindre huvudmän och sekretess för affärsuppgifter.",
+        "date": "2026-11-23"
       }
     ]
   },
@@ -41,6 +47,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03191",
+      "designation": "Prop. 2025/26:191",
+      "title": "Offentlighetsprincipen med lättnadsregler för enskilda mindre huvudmän i skolväsendet",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03191.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01UbU20",
       "designation": "Bet. 2025/26:UbU20",
@@ -49,6 +65,26 @@
       "url": "https://data.riksdagen.se/dokument/HD01UbU20.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-714",
+      "designation": "SFS 2026:714",
+      "title": "Lag (2026:714) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026714.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-716",
+      "designation": "SFS 2026:716",
+      "title": "Lag (2026:716) om ändring i skollagen (2010:800)",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026716.html",
+      "relevance": "partial",
+      "note": "Själva införandet av offentlighetsprincipen hos enskilda huvudmän sker i offentlighets- och sekretesslagen och arkivlagen, inte i denna lag. Skollagen ger dessutom lättnader för mindre huvudmän, så insynen blir inte full i alla skolor."
     }
   ]
 }

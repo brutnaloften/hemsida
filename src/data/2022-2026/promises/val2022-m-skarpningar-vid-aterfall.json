@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["återfall", "straffskärpning", "recidiv", "straffmätning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juni 2023 en utredning tilläggsdirektiv att föreslå en skärpt återfallsreglering. I juli 2023 fick en annan utredning i uppdrag att se över straffskalorna, vilket gäller en del av löftet. Riksdagen biföll i maj 2026 ett förslag om skärpt återfallsreglering och tydligare reaktioner vid återfall, genom ändringar i brottsbalken och fängelselagen.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen gav under 2023 utredare i uppdrag att se över straffen och risken för återfall. Riksdagen beslutade i november 2025 om skärpta regler för villkorlig frigivning, och regeringen lade i mars 2026 fram ett förslag om tydligare reaktioner vid återfall i brott. Riksdagen beslutade om det i maj 2026. Lagen som genomför löftet trädde i kraft den 2 juli 2026.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2023 en utredning tilläggsdirektiv att föreslå en skärpt återfallsreglering. I juli 2023 fick en annan utredning i uppdrag att se över straffskalorna, vilket gäller en del av löftet. Riksdagen biföll i maj 2026 ett förslag om skärpt återfallsreglering och tydligare reaktioner vid återfall, genom ändringar i brottsbalken och fängelselagen.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -59,12 +65,62 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD0334",
+      "designation": "Prop. 2025/26:34",
+      "title": "Skärpta regler för villkorlig frigivning",
+      "date": "2025-10-16",
+      "url": "https://data.riksdagen.se/dokument/HD0334.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU8",
+      "designation": "Bet. 2025/26:JuU8",
+      "title": "Skärpta regler för villkorlig frigivning",
+      "date": "2025-11-28",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1414",
+      "designation": "SFS 2025:1414",
+      "title": "Lag (2025:1414) om ändring i brottsbalken",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251414.html",
+      "relevance": "partial",
+      "note": "Något egentligt system med kraftiga straffskärpningar vid återfall, till exempel högre straffskalor eller straffmätning vid upprepad brottslighet, införs inte. Förverkandet har undantag för särskilda skäl."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03181",
+      "designation": "Prop. 2025/26:181",
+      "title": "Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03181.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01JuU38",
       "designation": "Bet. 2025/26:JuU38",
       "title": "Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott",
       "date": "2026-05-27",
       "url": "https://data.riksdagen.se/dokument/HD01JuU38.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-924",
+      "designation": "SFS 2026:924",
+      "title": "Lag (2026:924) om ändring i brottsbalken",
+      "date": "2026-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/2026924.html",
       "relevance": "full",
       "note": null
     }

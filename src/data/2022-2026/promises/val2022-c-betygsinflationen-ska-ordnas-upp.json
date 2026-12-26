@@ -17,15 +17,21 @@
   "committee": "UbU",
   "keywords": ["betygsinflation", "oberoende rättning", "betyg"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att föreslå åtgärder mot betygsinflation. Centralt rättade prov skulle användas för att kontrollera betygen. Riksdagen biföll i juni 2026 ett förslag om ett nytt betygssystem. Det innehåller kalibrerade betygsvärden, centralt rättade nationella slutprov som ger oberoende information och en ny beräkning av meritvärden.",
-    "date": "2026-11-23",
+    "reasoning": "Regeringen gav i juni 2023 en utredning i uppdrag att se över likvärdiga betyg och meritvärden. I mars 2026 lades en proposition om ett likvärdigt betygssystem fram, och riksdagen beslutade om den i juni 2026. Den beslutade ändringen i skollagen träder i kraft den 2 juli 2028 och täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att föreslå åtgärder mot betygsinflation. Centralt rättade prov skulle användas för att kontrollera betygen. Riksdagen biföll i juni 2026 ett förslag om ett nytt betygssystem. Det innehåller kalibrerade betygsvärden, centralt rättade nationella slutprov som ger oberoende information och en ny beräkning av meritvärden.",
+        "date": "2026-11-23"
       }
     ]
   },
@@ -41,6 +47,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03197",
+      "designation": "Prop. 2025/26:197",
+      "title": "Ett likvärdigt betygssystem",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03197.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01UbU26",
       "designation": "Bet. 2025/26:UbU26",
@@ -49,6 +65,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01UbU26.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1243",
+      "designation": "SFS 2026:1243",
+      "title": "Lag (2026:1243) om ändring i skollagen (2010:800)",
+      "date": "2028-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/20261243.html",
+      "relevance": "partial",
+      "note": "Texten visar inte tydligt en skyldighet till oberoende eller central rättning av proven i lagtexten, och inte heller någon mekanism för kontroll av resultat. Den tydligaste kontrollen är att huvudmän ska lämna betygsuppgifter till en myndighet, men den syns bara i propositionens sammanfattning."
     }
   ]
 }

@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["socialtjänst", "tvångsåtgärder", "unga lagöverträdare", "LVU"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i februari 2023 fram ett förslag om att sänka åldersgränsen för öppna insatser till barn utan vårdnadshavarens samtycke. Riksdagen beslutade om det i maj 2023, och ändringen i socialtjänstlagen trädde i kraft 1 juli 2023. Riksdagen beslutade också i maj och augusti 2026 om bättre utredningsmöjligheter och skärpta regler för unga lagöverträdare. Dessa täcker en del av löftet.",
-    "date": "2026-11-15",
+    "reasoning": "Riksdagen sänkte 2023 åldersgränsen för öppna insatser till barn utan vårdnadshavarens samtycke. I augusti 2026 utfärdades en lag om tvingande insatser inom socialtjänsten. Den låter socialnämnden besluta att ett barn eller en ung person som begår brott ska delta i insatser och följa särskilda villkor, till exempel om skolgång eller att vara hemma kvällstid. Lagen träder i kraft den 2 januari 2027. Samtidigt utfärdades en ny lag om omhändertagande för vård av barn och unga, som träder i kraft den 1 januari 2027, och skärpta regler för unga lagöverträdare.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i februari 2023 fram ett förslag om att sänka åldersgränsen för öppna insatser till barn utan vårdnadshavarens samtycke. Riksdagen beslutade om det i maj 2023, och ändringen i socialtjänstlagen trädde i kraft 1 juli 2023. Riksdagen beslutade också i maj och augusti 2026 om bättre utredningsmöjligheter och skärpta regler för unga lagöverträdare. Dessa täcker en del av löftet.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -59,16 +65,6 @@
       "note": null
     },
     {
-      "kind": "sfs",
-      "dok_id": "sfs-2023-292",
-      "designation": "SFS 2023:292",
-      "title": "Lag (2023:292) om ändring i socialtjänstlagen (2001:453)",
-      "date": "2023-07-01",
-      "url": "https://svenskforfattningssamling.se/doc/2023292.html",
-      "relevance": "partial",
-      "note": "Lagen är inte riktad särskilt mot barn och unga som begår brott och innehåller inga egentliga tvingande åtgärder, eftersom barnet måste samtycka. Insatserna är frivilliga för barnet och gäller bara barn från 12 år."
-    },
-    {
       "kind": "bet",
       "dok_id": "HD01JuU37",
       "designation": "Bet. 2025/26:JuU37",
@@ -76,6 +72,56 @@
       "date": "2026-05-29",
       "url": "https://data.riksdagen.se/dokument/HD01JuU37.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03293",
+      "designation": "Prop. 2025/26:293",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03293.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03294",
+      "designation": "Prop. 2025/26:294",
+      "title": "För barns rättigheter och trygghet – en ny lag om omhändertagande för vård av barn och unga",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03294.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03295",
+      "designation": "Prop. 2025/26:295",
+      "title": "Förebyggande insatser inom socialtjänsten till skydd för barn och unga vid bristande medverkan",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03295.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU38",
+      "designation": "Bet. 2025/26:SoU38",
+      "title": "För barns rättigheter och trygghet – en ny lag om omhändertagande för vård av barn och unga",
+      "date": "2026-08-07",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU38.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU39",
+      "designation": "Bet. 2025/26:SoU39",
+      "title": "Förebyggande insatser inom socialtjänsten till skydd för barn och unga vid bristande medverkan",
+      "date": "2026-08-07",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU39.html",
+      "relevance": "full",
       "note": null
     },
     {
@@ -87,6 +133,46 @@
       "url": "https://data.riksdagen.se/dokument/HD01JuU41.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1528",
+      "designation": "SFS 2026:1528",
+      "title": "Lag (2026:1528) om ändring i brottsbalken",
+      "date": "2026-09-10",
+      "url": "https://svenskforfattningssamling.se/doc/20261528.html",
+      "relevance": "partial",
+      "note": "Lagen ger inte socialtjänsten nya tvingande åtgärder (t.ex. i socialtjänstlagen eller LVU) och stärker inte sociala insatser i övrigt. Den ändrar bara påföljdsreglerna i brottsbalken."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1600",
+      "designation": "SFS 2026:1600",
+      "title": "Lag (2026:1600) om omhändertagande för vård av barn och unga",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261600.html",
+      "relevance": "partial",
+      "note": "Utöver att vård blir obligatorisk för barn som dömts till fängelse och vid villkorlig frigivning har ett uppenbart vårdbehov (3 kap. 4 §) för lagen i stort sett över grunderna för omhändertagande från LVU."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1637",
+      "designation": "SFS 2026:1637",
+      "title": "Lag (2026:1637) om insatser inom socialtjänsten när samtycke saknas",
+      "date": "2027-01-02",
+      "url": "https://svenskforfattningssamling.se/doc/20261637.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1651",
+      "designation": "SFS 2026:1651",
+      "title": "Lag (2026:1651) om ändring i socialtjänstlagen (2025:400)",
+      "date": "2027-01-02",
+      "url": "https://svenskforfattningssamling.se/doc/20261651.html",
+      "relevance": "partial",
+      "note": "De egentliga tvingande åtgärderna (insatser utan samtycke, särskilda villkor, vite, omhändertagande av polis) finns i en annan lag, och mer omfattande sociala insatser för barn och unga som begår brott ingår inte här."
     }
   ]
 }

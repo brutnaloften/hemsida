@@ -17,15 +17,21 @@
   "committee": "UbU",
   "keywords": ["läroplan", "faktakunskaper", "kursplaner", "Finland"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i december 2023 en utredning i uppdrag att föreslå läroplansändringar som ger en tydligare kunskapsinriktning med fokus på fakta, även i betygskriterierna. Riksdagen beslutade i maj 2026 om principer för nya läroplaner med kunskapsfokus: läsning, skrivning, räkning och en ny kunskapssyn. Det beslutet gäller en del av löftet.",
-    "date": "2026-11-23",
+    "reasoning": "Regeringen gav i december 2023 i uppdrag åt en utredning att se över en tydligare kunskapsinriktning i läroplanerna. I mars 2026 lade den fram ett förslag om nya läroplaner, och riksdagen beslutade om det i maj 2026. Riksdagen fattade även beslut om betygssystemet i juni 2026. En lagändring i skollagen är beslutad och träder i kraft den 2 juli 2028, men den täcker bara en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i december 2023 en utredning i uppdrag att föreslå läroplansändringar som ger en tydligare kunskapsinriktning med fokus på fakta, även i betygskriterierna. Riksdagen beslutade i maj 2026 om principer för nya läroplaner med kunskapsfokus: läsning, skrivning, räkning och en ny kunskapssyn. Det beslutet gäller en del av löftet.",
+        "date": "2026-11-23"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03194",
+      "designation": "Prop. 2025/26:194",
+      "title": "Nya läroplaner – för en stark kunskapsskola",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03194.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01UbU23",
       "designation": "Bet. 2025/26:UbU23",
@@ -57,6 +73,26 @@
       "url": "https://data.riksdagen.se/dokument/HD01UbU23.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU26",
+      "designation": "Bet. 2025/26:UbU26",
+      "title": "Ett likvärdigt betygssystem",
+      "date": "2026-06-03",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU26.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1243",
+      "designation": "SFS 2026:1243",
+      "title": "Lag (2026:1243) om ändring i skollagen (2010:800)",
+      "date": "2028-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/20261243.html",
+      "relevance": "partial",
+      "note": "Lagtexten innehåller inget uttryckligt krav på mätbara faktakunskaper eller något som anger Finlands läroplan som förebild. Själva läroplansinnehållet fastställs i läroplanerna, inte i lagen."
     }
   ]
 }

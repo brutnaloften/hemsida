@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["terrordömda", "utvisning", "medborgarskap"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i mars 2026 regler om att återkalla medborgarskap för personer med dubbelt medborgarskap som dömts för terrorbrott och andra grova brott. Regeringen föreslog i april skärpta utvisningsregler vid brott, och riksdagen biföll dem i juni. Riksdagen biföll även i juni ändringar om utvisning av kvalificerade säkerhetshot. Dokumenten gäller utvisning och ett förslag om medborgarskap.",
-    "date": "2026-11-24",
+    "reasoning": "En statlig utredning om återkallelse av svenskt medborgarskap kom i mars 2026. Regeringen lade i april fram förslag om skärpta regler för utvisning på grund av brott och om skärpta krav på vandel för uppehållstillstånd. Riksdagen beslutade om dessa i juni 2026, och en ändring i utlänningslagen trädde i kraft den 13 juli 2026. Lagen täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i mars 2026 regler om att återkalla medborgarskap för personer med dubbelt medborgarskap som dömts för terrorbrott och andra grova brott. Regeringen föreslog i april skärpta utvisningsregler vid brott, och riksdagen biföll dem i juni. Riksdagen biföll även i juni ändringar om utvisning av kvalificerade säkerhetshot. Dokumenten gäller utvisning och ett förslag om medborgarskap.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -62,12 +68,32 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03264",
+      "designation": "Prop. 2025/26:264",
+      "title": "Skärpta och tydligare krav på vandel för uppehållstillstånd",
+      "date": "2026-04-30",
+      "url": "https://data.riksdagen.se/dokument/HD03264.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SfU33",
       "designation": "Bet. 2025/26:SfU33",
       "title": "Skärpta regler om utvisning på grund av brott",
       "date": "2026-06-11",
       "url": "https://data.riksdagen.se/dokument/HD01SfU33.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU36",
+      "designation": "Bet. 2025/26:SfU36",
+      "title": "Skärpta och tydligare krav på vandel för uppehållstillstånd",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU36.html",
       "relevance": "partial",
       "note": null
     },
@@ -80,6 +106,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01JuU45.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1221",
+      "designation": "SFS 2026:1221",
+      "title": "Lag (2026:1221) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-07-13",
+      "url": "https://svenskforfattningssamling.se/doc/20261221.html",
+      "relevance": "partial",
+      "note": "Lagen reglerar inte utvisning på grund av brott eller specifikt terrordömda, och inte återkallelse av medborgarskap (medborgarskapslagen). Återkallelse av tillstånd är dessutom en möjlighet, inte en skyldighet."
     }
   ]
 }

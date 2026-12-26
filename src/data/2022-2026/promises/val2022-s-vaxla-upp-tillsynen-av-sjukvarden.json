@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["tillsyn", "sjukvård", "kvalitet", "ivo"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i april 2025 en utredare i uppdrag att utreda insatser för att stärka patientsäkerheten inom hälso- och sjukvården, bland annat om Inspektionen för vård och omsorg behöver utökade tillsynsbefogenheter, till exempel testköp hos estetiska verksamheter, och tillgång till uppgifter från belastningsregistret. Uppdraget gäller en del av tillsynen och täcker en del av löftet.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen gav i april 2025 en utredare i uppdrag att utreda insatser för att stärka patientsäkerheten inom hälso- och sjukvården, bland annat om Inspektionen för vård och omsorg behöver utökade tillsynsbefogenheter, till exempel testköp hos estetiska verksamheter, och tillgång till uppgifter från belastningsregistret. Uppdraget gäller en del av tillsynen.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i april 2025 en utredare i uppdrag att utreda insatser för att stärka patientsäkerheten inom hälso- och sjukvården, bland annat om Inspektionen för vård och omsorg behöver utökade tillsynsbefogenheter, till exempel testköp hos estetiska verksamheter, och tillgång till uppgifter från belastningsregistret. Uppdraget gäller en del av tillsynen och täcker en del av löftet.",
+        "date": "2026-11-25"
       }
     ]
   },

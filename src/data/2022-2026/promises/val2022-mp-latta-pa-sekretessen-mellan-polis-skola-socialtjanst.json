@@ -17,19 +17,35 @@
   "committee": "KU",
   "keywords": ["sekretess", "informationsdelning", "områdespoliser", "socialtjänst"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i februari 2025 om en lag som gör att myndigheter, bland annat skolor och socialtjänst, ska lämna information till brottsbekämpningen trots sekretess. I september 2026 kom ett utredningsuppdrag om att avskaffa sekretess mellan myndigheter och en promemoria om stärkt samverkan mellan skola, socialtjänst, polis och fritid. Dokumenten visar förslag, inget beslut.",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen lade i november 2024 fram ett förslag om ökat informationsflöde till brottsbekämpningen, och riksdagen beslutade om det i februari 2025. Ändringar i sekretesslagstiftningen och en ny uppgiftsskyldighet till brottsbekämpande myndigheter trädde i kraft 1 april 2025. En ny sekretessbrytande bestämmelse mellan myndigheter trädde i kraft 1 december 2025. Lagarna täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i februari 2025 om en lag som gör att myndigheter, bland annat skolor och socialtjänst, ska lämna information till brottsbekämpningen trots sekretess. I september 2026 kom ett utredningsuppdrag om att avskaffa sekretess mellan myndigheter och en promemoria om stärkt samverkan mellan skola, socialtjänst, polis och fritid. Dokumenten visar förslag, inget beslut.",
+        "date": "2026-11-24"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HC0365",
+      "designation": "Prop. 2024/25:65",
+      "title": "Ökat informationsflöde till brottsbekämpningen",
+      "date": "2024-11-28",
+      "url": "https://data.riksdagen.se/dokument/HC0365.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "bet",
       "dok_id": "HC01JuU9",
@@ -39,6 +55,56 @@
       "url": "https://data.riksdagen.se/dokument/HC01JuU9.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-170",
+      "designation": "SFS 2025:170",
+      "title": "Lag (2025:170) om skyldighet att lämna uppgifter till de brottsbekämpande myndigheterna",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025170.html",
+      "relevance": "partial",
+      "note": "Lagen gäller inte uppgiftsutbyte i andra riktningar, inte särskilt områdespoliser, och inte stärkt samarbete med civilsamhället. Socialtjänstens och sjukvårdens uppgiftslämnande regleras i andra lagar i propositionen och många uppgifter är undantagna."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-179",
+      "designation": "SFS 2025:179",
+      "title": "Lag (2025:179) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025179.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte skolan (skollagen ändras i en annan lag), inte uppgiftslämnande mellan polis, skola och socialtjänst i båda riktningarna och inte samarbete med civilsamhället."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03180",
+      "designation": "Prop. 2024/25:180",
+      "title": "Ökat informationsutbyte mellan myndigheter – en ny sekretessbrytande bestämmelse",
+      "date": "2025-05-28",
+      "url": "https://data.riksdagen.se/dokument/HC03180.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01KU6",
+      "designation": "Bet. 2025/26:KU6",
+      "title": "Ökat informationsutbyte mellan myndigheter – en ny sekretessbrytande bestämmelse",
+      "date": "2025-10-16",
+      "url": "https://data.riksdagen.se/dokument/HD01KU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-934",
+      "designation": "SFS 2025:934",
+      "title": "Lag (2025:934) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "date": "2025-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025934.html",
+      "relevance": "partial",
+      "note": "Lagen är inte särskilt riktad mot områdespoliser, skola och socialtjänst i det förebyggande arbetet med barn. Den gäller bara uppgiftslämnande mellan myndigheter, så samarbete med civilsamhället ingår inte. Viktig sekretess, bland annat inom socialtjänst och hälso- och sjukvård, undantas, och en intresseavvägning krävs."
     },
     {
       "kind": "dir",

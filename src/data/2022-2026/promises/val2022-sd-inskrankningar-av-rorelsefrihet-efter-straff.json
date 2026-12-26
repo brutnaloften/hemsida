@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["rörelsefrihet", "vistelseförbud", "uppföljning efter straff"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att föreslå en ny påföljd med anvisningar om var dömda får vistas. Riksdagen beslutade i januari 2024 om preventiva vistelseförbud och i maj 2026 om utökade möjligheter att styra var dömda får vistas. Besluten täcker en del av löftet: vistelseförbud och vistelseföreskrifter.",
-    "date": "2026-11-23",
+    "reasoning": "Regeringen gav i juni 2023 en utredning tilläggsdirektiv om samhällsskydd och återfall i brott, och en promemoria om vistelseförbud lades fram samma månad. Riksdagen beslutade i januari 2024 om preventiva vistelseförbud. Efter en proposition i mars 2026 beslutade riksdagen i maj 2026 om ett förstärkt samhällsskydd. En ändring i brottsbalken trädde i kraft 2 juli 2026 och täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att föreslå en ny påföljd med anvisningar om var dömda får vistas. Riksdagen beslutade i januari 2024 om preventiva vistelseförbud och i maj 2026 om utökade möjligheter att styra var dömda får vistas. Besluten täcker en del av löftet: vistelseförbud och vistelseföreskrifter.",
+        "date": "2026-11-23"
       }
     ]
   },
@@ -69,6 +75,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03181",
+      "designation": "Prop. 2025/26:181",
+      "title": "Ett förstärkt samhällsskydd och tydligare reaktioner vid återfall i brott",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03181.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01JuU38",
       "designation": "Bet. 2025/26:JuU38",
@@ -77,6 +93,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01JuU38.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-924",
+      "designation": "SFS 2026:924",
+      "title": "Lag (2026:924) om ändring i brottsbalken",
+      "date": "2026-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/2026924.html",
+      "relevance": "partial",
+      "note": "Lagen gäller bara övervakning vid villkorlig frigivning och skyddstillsyn, alltså inte allmänna inskränkningar av rörelsefriheten efter fullt avtjänat straff."
     }
   ]
 }

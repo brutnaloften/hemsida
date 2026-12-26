@@ -17,15 +17,21 @@
   "committee": "NU",
   "keywords": ["kärnkraft", "SMR", "nybyggnation", "reaktorer"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i november 2023 om ändringar som tar bort förbuden mot nya reaktorer på fler platser och taket på tio reaktorer. I maj 2025 beslutade riksdagen om statliga lån och dubbelriktade kontrakt för att möjliggöra ny kärnkraft. I oktober 2025 tillsattes en utredning om ersättning vid politiskt beslutad avveckling av reaktorer. Dessa steg gäller förutsättningar för ny kärnkraft.",
-    "date": "2026-11-15",
+    "reasoning": "Riksdagen beslutade i november 2023 om ett första steg för ny kärnkraft, och en ändring i miljöbalken började gälla 1 januari 2024. Ett statligt stöd för investeringar i ny kärnkraft började gälla 1 augusti 2025. Under 2026 trädde ändringar i lagen om kärnteknisk verksamhet (17 juni) och miljöbalken (15 juli) i kraft. Lagarna täcker bara en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i november 2023 om ändringar som tar bort förbuden mot nya reaktorer på fler platser och taket på tio reaktorer. I maj 2025 beslutade riksdagen om statliga lån och dubbelriktade kontrakt för att möjliggöra ny kärnkraft. I oktober 2025 tillsattes en utredning om ersättning vid politiskt beslutad avveckling av reaktorer. Dessa steg gäller förutsättningar för ny kärnkraft.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -44,12 +50,42 @@
       "note": "Avtalet anger lagändringar för att möjliggöra ny kärnkraft, statliga kreditgarantier, kortare tillståndsprocess och att regelverk skyndsamt ska utvecklas så att små modulära reaktorer (SMR) kan byggas. En färdplan nämns inte."
     },
     {
+      "kind": "prop",
+      "dok_id": "HB0319",
+      "designation": "Prop. 2023/24:19",
+      "title": "Ny kärnkraft i Sverige – ett första steg",
+      "date": "2023-10-03",
+      "url": "https://data.riksdagen.se/dokument/HB0319.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HB01NU5",
       "designation": "Bet. 2023/24:NU5",
       "title": "Ny kärnkraft i Sverige",
       "date": "2023-11-23",
       "url": "https://data.riksdagen.se/dokument/HB01NU5.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-866",
+      "designation": "SFS 2023:866",
+      "title": "Lag (2023:866) om ändring i miljöbalken",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023866.html",
+      "relevance": "partial",
+      "note": "Ingen färdplan för SMR-reaktorer, inget särskilt stöd för SMR och inga andra förutsättningar (t.ex. finansiering) eller nya platser utanför befintliga anläggningar."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03150",
+      "designation": "Prop. 2024/25:150",
+      "title": "Finansiering och riskdelning vid investeringar i ny kärnkraft",
+      "date": "2025-03-27",
+      "url": "https://data.riksdagen.se/dokument/HC03150.html",
       "relevance": "partial",
       "note": null
     },
@@ -64,6 +100,16 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-587",
+      "designation": "SFS 2025:587",
+      "title": "Lag (2025:587) om statligt stöd för investeringar i ny kärnkraft",
+      "date": "2025-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025587.html",
+      "relevance": "partial",
+      "note": "Någon färdplan för byggandet av SMR-reaktorer ingår inte, och lagen är inte specifikt inriktad på SMR."
+    },
+    {
       "kind": "dir",
       "dok_id": "HDB189",
       "designation": "Dir. 2025:89",
@@ -72,6 +118,66 @@
       "url": "https://data.riksdagen.se/dokument/HDB189.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03160",
+      "designation": "Prop. 2025/26:160",
+      "title": "Ny kärnkraft i Sverige – fler möjliga platser vid kusten",
+      "date": "2026-03-10",
+      "url": "https://data.riksdagen.se/dokument/HD03160.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03171",
+      "designation": "Prop. 2025/26:171",
+      "title": "En mer ändamålsenlig prövning av kärntekniska anläggningar",
+      "date": "2026-03-10",
+      "url": "https://data.riksdagen.se/dokument/HD03171.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01NU19",
+      "designation": "Bet. 2025/26:NU19",
+      "title": "En mer ändamålsenlig prövning av kärntekniska anläggningar",
+      "date": "2026-04-29",
+      "url": "https://data.riksdagen.se/dokument/HD01NU19.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01NU24",
+      "designation": "Bet. 2025/26:NU24",
+      "title": "Ny kärnkraft i Sverige – fler möjliga platser vid kusten",
+      "date": "2026-06-05",
+      "url": "https://data.riksdagen.se/dokument/HD01NU24.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-587",
+      "designation": "SFS 2026:587",
+      "title": "Lag (2026:587) om ändring i lagen (1984:3) om kärnteknisk verksamhet",
+      "date": "2026-06-17",
+      "url": "https://svenskforfattningssamling.se/doc/2026587.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller ingen färdplan för byggandet av SMR-reaktorer och nämner inte SMR särskilt; huvudreformen (regeringens godkännande) ligger i en annan lag."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1381",
+      "designation": "SFS 2026:1381",
+      "title": "Lag (2026:1381) om ändring i miljöbalken",
+      "date": "2026-07-15",
+      "url": "https://svenskforfattningssamling.se/doc/20261381.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller ingen färdplan för byggandet av SMR-reaktorer och inga andra åtgärder för ny kärnkraft; SMR nämns inte."
     }
   ]
 }

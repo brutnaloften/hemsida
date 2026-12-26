@@ -17,19 +17,45 @@
   "committee": "SfU",
   "keywords": ["arbetskraftsinvandring", "arbetstillstånd", "migration", "arbetslöshet"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i februari 2023 en utredning tilläggsdirektiv om att skärpa reglerna, bland annat med krav på medianlön och försäkring, så att fler som redan är i Sverige kan få jobben. Riksdagen beslutade i mars 2026 om skärpta regler: högre lönekrav, krav på sjukförsäkring och möjlighet att utesluta yrken. Det gäller delen om att begränsa arbetskraftsinvandringen.",
-    "date": "2026-11-23",
+    "reasoning": "Regeringen föreslog i september 2022 ett höjt försörjningskrav för arbetskraftsinvandrare, och riksdagen beslutade om det i november 2022. En ändring i utlänningslagen trädde i kraft den 1 november 2023. Riksdagen fattade fler beslut om arbetskraftsinvandring 2023 och 2024, och en ny lagändring trädde i kraft den 1 juni 2026. Lagarna täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2023 en utredning tilläggsdirektiv om att skärpa reglerna, bland annat med krav på medianlön och försäkring, så att fler som redan är i Sverige kan få jobben. Riksdagen beslutade i mars 2026 om skärpta regler: högre lönekrav, krav på sjukförsäkring och möjlighet att utesluta yrken. Det gäller delen om att begränsa arbetskraftsinvandringen.",
+        "date": "2026-11-23"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "H903284",
+      "designation": "Prop. 2021/22:284",
+      "title": "Ett höjt försörjningskrav för arbetskraftsinvandrare",
+      "date": "2022-09-06",
+      "url": "https://data.riksdagen.se/dokument/H903284.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01SfU9",
+      "designation": "Bet. 2022/23:SfU9",
+      "title": "Ett höjt försörjningskrav för arbetskraftsinvandrare",
+      "date": "2022-11-25",
+      "url": "https://data.riksdagen.se/dokument/HA01SfU9.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "dir",
       "dok_id": "HBB125",
@@ -51,12 +77,32 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1847",
+      "designation": "SFS 2022:1847",
+      "title": "Lag (2022:1847) om ändring i utlänningslagen (2005:716)",
+      "date": "2023-11-01",
+      "url": "https://svenskforfattningssamling.se/doc/20221847.html",
+      "relevance": "partial",
+      "note": "Ingen generell begränsning av arbetskraftsinvandringen och ingen åtgärd för att i första hand få arbetslösa i Sverige i arbete."
+    },
+    {
       "kind": "bet",
       "dok_id": "HB01SfU11",
       "designation": "Bet. 2023/24:SfU11",
       "title": "Arbetskraftsinvandring",
       "date": "2024-02-21",
       "url": "https://data.riksdagen.se/dokument/HB01SfU11.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0387",
+      "designation": "Prop. 2025/26:87",
+      "title": "Nya regler för arbetskraftsinvandring",
+      "date": "2025-12-16",
+      "url": "https://data.riksdagen.se/dokument/HD0387.html",
       "relevance": "partial",
       "note": null
     },
@@ -69,6 +115,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01SfU12.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-295",
+      "designation": "SFS 2026:295",
+      "title": "Lag (2026:295) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026295.html",
+      "relevance": "partial",
+      "note": "Lagen sätter inget tak eller tydlig kvantitativ begränsning av arbetskraftsinvandringen och har ingen regel om att arbetslösa i Sverige i första hand ska komma i arbete. Den främjar dessutom invandring av högkvalificerad arbetskraft och förlänger vissa tillståndstider."
     }
   ]
 }

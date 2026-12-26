@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["läkare", "äldreomsorg", "kommuner", "hälso- och sjukvårdslagen", "kommunal läkare"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att föreslå hur kommuner kan anställa läkare. I maj 2026 godkände riksdagen regeringens ändring i hälso- och sjukvårdslagen som låter kommuner anställa läkare i kommunal hälso- och sjukvård.",
-    "date": "2026-11-23",
+    "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att se över kommunernas medicinska kompetens inom hälso- och sjukvården. I april 2026 lade regeringen fram en proposition, och riksdagen beslutade i slutet av maj 2026 i enlighet med den. Lagen som genomför löftet trädde i kraft den 1 augusti 2026. Den ändrar hälso- och sjukvårdslagen så att kommuner får anställa läkare i äldreomsorgen.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2023 en utredare i uppdrag att föreslå hur kommuner kan anställa läkare. I maj 2026 godkände riksdagen regeringens ändring i hälso- och sjukvårdslagen som låter kommuner anställa läkare i kommunal hälso- och sjukvård.",
+        "date": "2026-11-23"
       }
     ]
   },
@@ -49,12 +55,32 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03216",
+      "designation": "Prop. 2025/26:216",
+      "title": "Stärkt medicinsk kompetens i kommunal hälso- och sjukvård",
+      "date": "2026-04-01",
+      "url": "https://data.riksdagen.se/dokument/HD03216.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SoU32",
       "designation": "Bet. 2025/26:SoU32",
       "title": "Stärkt medicinsk kompetens i kommunal hälso- och sjukvård",
       "date": "2026-05-29",
       "url": "https://data.riksdagen.se/dokument/HD01SoU32.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1124",
+      "designation": "SFS 2026:1124",
+      "title": "Lag (2026:1124) om ändring i hälso- och sjukvårdslagen (2017:30)",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261124.html",
       "relevance": "full",
       "note": null
     }

@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["utvisning", "gängmedlemmar", "utlänningslagen", "medborgarskap"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2026 fram ett förslag om skärpta utvisningsregler för utländska medborgare som begår brott, och riksdagen biföll det i juni 2026. Reglerna gäller vid påföljd strängare än böter och är inte riktade mot gängmedlemmar. I juni 2026 beslutade riksdagen också om skärpta regler för utlänningar som utgör kvalificerade säkerhetshot.",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen lade i april 2026 fram förslag om skärpta regler för utvisning på grund av brott och om strängare krav på vandel för uppehållstillstånd. Riksdagen beslutade om dem i juni 2026. En ändring i utlänningslagen trädde i kraft den 13 juli 2026 och täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2026 fram ett förslag om skärpta utvisningsregler för utländska medborgare som begår brott, och riksdagen biföll det i juni 2026. Reglerna gäller vid påföljd strängare än böter och är inte riktade mot gängmedlemmar. I juni 2026 beslutade riksdagen också om skärpta regler för utlänningar som utgör kvalificerade säkerhetshot.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -49,12 +55,32 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03264",
+      "designation": "Prop. 2025/26:264",
+      "title": "Skärpta och tydligare krav på vandel för uppehållstillstånd",
+      "date": "2026-04-30",
+      "url": "https://data.riksdagen.se/dokument/HD03264.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SfU33",
       "designation": "Bet. 2025/26:SfU33",
       "title": "Skärpta regler om utvisning på grund av brott",
       "date": "2026-06-11",
       "url": "https://data.riksdagen.se/dokument/HD01SfU33.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU36",
+      "designation": "Bet. 2025/26:SfU36",
+      "title": "Skärpta och tydligare krav på vandel för uppehållstillstånd",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU36.html",
       "relevance": "partial",
       "note": null
     },
@@ -67,6 +93,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01JuU45.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1221",
+      "designation": "SFS 2026:1221",
+      "title": "Lag (2026:1221) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-07-13",
+      "url": "https://svenskforfattningssamling.se/doc/20261221.html",
+      "relevance": "partial",
+      "note": "Lagen har ingen koppling till gängmedlemskap och ger ingen generell skyldighet att utvisa gängmedlemmar som inte är svenska medborgare oavsett dom. Den gäller bara utlänningar med tillstånd och bristande vandel."
     }
   ]
 }

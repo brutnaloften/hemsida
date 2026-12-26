@@ -17,15 +17,21 @@
   "committee": "MJU",
   "keywords": ["strandskydd", "bostadsbyggande", "miljöbalken", "strandnära boende"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i maj 2025 om lättnader i strandskyddet som ett första steg: inget generellt skydd vid små vatten och konstgjorda vatten, samt undantag för vattenbruk. I juni 2025 gav regeringen en utredare i uppdrag att reformera strandskyddet och öka möjligheterna att bygga nära vatten. I maj 2026 förlängdes utredningstiden till 31 december 2026. Dessa steg gäller en del av löftet.",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen lade i februari 2025 fram förslaget \"Lättnader i strandskyddet – ett första steg\", och riksdagen beslutade om det i maj 2025. En ändring i miljöbalken trädde i kraft den 1 juli 2025. Den ger lättnader i strandskyddet, alltså en del av löftet. Det är en svagare variant än att avskaffa strandskyddet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i maj 2025 om lättnader i strandskyddet som ett första steg: inget generellt skydd vid små vatten och konstgjorda vatten, samt undantag för vattenbruk. I juni 2025 gav regeringen en utredare i uppdrag att reformera strandskyddet och öka möjligheterna att bygga nära vatten. I maj 2026 förlängdes utredningstiden till 31 december 2026. Dessa steg gäller en del av löftet.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -36,6 +42,16 @@
       "date": "2022-10-14",
       "promises": [],
       "outcome": "not_addressed",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03102",
+      "designation": "Prop. 2024/25:102",
+      "title": "Lättnader i strandskyddet – ett första steg",
+      "date": "2025-02-10",
+      "url": "https://data.riksdagen.se/dokument/HC03102.html",
+      "relevance": "partial",
       "note": null
     },
     {
@@ -57,6 +73,16 @@
       "url": "https://data.riksdagen.se/dokument/HDB159.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-512",
+      "designation": "SFS 2025:512",
+      "title": "Lag (2025:512) om ändring i miljöbalken",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025512.html",
+      "relevance": "partial",
+      "note": "Strandskyddet avskaffas inte generellt; det gäller kvar vid havet och större insjöar och vattendrag, med 100 meters skyddsområde, och dispens- och upphävandesystemet finns kvar."
     },
     {
       "kind": "dir",

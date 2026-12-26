@@ -17,15 +17,21 @@
   "committee": "SkU",
   "keywords": ["fastighetsskatt", "fastighetsavgift", "skatter", "bostadsskatt"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "En statlig utredning föreslog i mars 2024 att värdet av maskiner i vissa industribyggnader ska undantas från fastighetsskatt. Det gäller bara en del av löftet. Riksdagen beslutade i april 2025, efter skatteutskottets förslag, att avslå förslag om en statlig fastighetsskatt.",
-    "date": "2026-11-15",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i mars 2024 att värdet av maskiner i vissa industribyggnader ska undantas från fastighetsskatt. Det gäller bara en del av löftet. Riksdagen beslutade i april 2025, efter skatteutskottets förslag, att avslå förslag om en statlig fastighetsskatt.",
+        "date": "2026-11-15"
       }
     ]
   },

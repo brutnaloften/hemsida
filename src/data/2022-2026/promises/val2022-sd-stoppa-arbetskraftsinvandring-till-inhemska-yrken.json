@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["arbetskraftsinvandring", "arbetstillstånd", "lönekrav"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i februari 2023 utredningen om arbetskraftsinvandring tilläggsdirektiv om ett medianlönekrav och möjlighet att undanta vissa yrken från arbetstillstånd. Riksdagen biföll i mars 2026 nya regler med högre lönekrav och rätt för regeringen att undanta yrken. Dessa steg gäller en del av löftet: yrken som inhemsk arbetskraft kan fylla.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen gav i februari 2023 tilläggsdirektiv till en utredning om behovsprövad arbetskraftsinvandring. I december 2025 lade den fram ett förslag om nya regler för arbetskraftsinvandring, och riksdagen beslutade om det i mars 2026. Ändringar i utlänningslagen trädde i kraft den 1 juni 2026 och täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2023 utredningen om arbetskraftsinvandring tilläggsdirektiv om ett medianlönekrav och möjlighet att undanta vissa yrken från arbetstillstånd. Riksdagen biföll i mars 2026 nya regler med högre lönekrav och rätt för regeringen att undanta yrken. Dessa steg gäller en del av löftet: yrken som inhemsk arbetskraft kan fylla.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -52,6 +58,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD0387",
+      "designation": "Prop. 2025/26:87",
+      "title": "Nya regler för arbetskraftsinvandring",
+      "date": "2025-12-16",
+      "url": "https://data.riksdagen.se/dokument/HD0387.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SfU12",
       "designation": "Bet. 2025/26:SfU12",
@@ -60,6 +76,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01SfU12.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-295",
+      "designation": "SFS 2026:295",
+      "title": "Lag (2026:295) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-06-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026295.html",
+      "relevance": "partial",
+      "note": "Lagen stoppar inte själv arbetskraftsinvandring till yrken som kan tillgodoses av inhemsk arbetskraft. Den innehåller ingen arbetsmarknadsprövning och inga yrken utesluts i lagen, utan det överlåts åt regeringens föreskrifter."
     }
   ]
 }

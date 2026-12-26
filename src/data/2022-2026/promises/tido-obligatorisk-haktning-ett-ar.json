@@ -20,19 +20,55 @@
   "committee": "JuU",
   "keywords": ["obligatorisk häktning", "häktning", "rättegångsbalken", "fängelse"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att föreslå att häktning ska bli huvudregel vid allvarliga brott i fler fall. Utredningen föreslog i juni 2025 att regeln skulle gälla fler brott. Riksdagen beslutade i juni 2026 att utvidga den till fler brott samt till försök och förberedelse till brott med minst fyra års fängelse. Dokumenten täcker bara en del av löftet.",
-    "date": "2026-11-11",
+    "reasoning": "Regeringen lade i januari 2023 fram ett förslag om skärpta straff för brott i kriminella nätverk, och riksdagen beslutade om det i maj 2023. En ändring i rättegångsbalken trädde i kraft den 1 juli 2023. Den täcker bara en del av löftet om att sänka gränsen för obligatorisk häktning till ett års fängelse.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juli 2023 en utredare i uppdrag att föreslå att häktning ska bli huvudregel vid allvarliga brott i fler fall. Utredningen föreslog i juni 2025 att regeln skulle gälla fler brott. Riksdagen beslutade i juni 2026 att utvidga den till fler brott samt till försök och förberedelse till brott med minst fyra års fängelse. Dokumenten täcker bara en del av löftet.",
+        "date": "2026-11-11"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HA0353",
+      "designation": "Prop. 2022/23:53",
+      "title": "Skärpta straff för brott i kriminella nätverk",
+      "date": "2023-01-31",
+      "url": "https://data.riksdagen.se/dokument/HA0353.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU8",
+      "designation": "Bet. 2022/23:JuU8",
+      "title": "Skärpta straff för brott i kriminella nätverk",
+      "date": "2023-05-03",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-256",
+      "designation": "SFS 2023:256",
+      "title": "Lag (2023:256) om ändring i rättegångsbalken",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023256.html",
+      "relevance": "partial",
+      "note": "Gränsen sänks inte hela vägen till ett års fängelse som löftet anger, utan stannar vid ett år och sex månader."
+    },
     {
       "kind": "dir",
       "dok_id": "HBB1115",
