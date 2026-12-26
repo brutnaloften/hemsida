@@ -83,12 +83,14 @@ export function loadAreaMapping(): { mapping: Map<string, Area>; overrides: Map<
   return { mapping, overrides };
 }
 
+let cachedMapping: ReturnType<typeof loadAreaMapping> | undefined;
+
 /**
  * Best-effort area for model output: a per-id override, the mapping, then the committee
  * default. Returns the trimmed label unchanged when nothing resolves, so the schema rejects it.
  */
 export function normalizeArea(label: string, committee: string | undefined, id?: string): string {
-  const { mapping, overrides } = loadAreaMapping();
+  const { mapping, overrides } = (cachedMapping ??= loadAreaMapping());
   const r = resolveArea(label, committee, mapping, id ? overrides.get(id) : undefined);
   return r.area ?? label.trim();
 }

@@ -56,6 +56,8 @@ A document that promises come from.
 
 `src/data/<term>/term.json` is the single place that says who governed in a term. Schema: `src/schema/term.ts`, loaded as the `terms` content collection.
 
+A record with a role change (the change is hypothetical, only there to show the shape):
+
 ```json
 {
   "id": "2022-2026",
@@ -77,7 +79,7 @@ A document that promises come from.
 - `id` is `YYYY-YYYY` and equals the directory name.
 - `roles` lists every party with its role at the start of the term (`government`, `support`, `opposition`).
 - `agreements` holds ids of `government_agreement` sources. Zero (`[]`), one or several are all valid.
-- `role_changes` (optional) are dated changes mid-term, e.g. a government change. The first change per party must differ from the starting role.
+- `role_changes` (optional) are dated changes mid-term, e.g. a government change. Each change must differ from the role the party already had, dates must fall within the term's years, and the entries are listed in date order.
 - `published` (default `false`) is the "fully collected" flag, see "Default term" below.
 - Data tests check that `agreements` are `government_agreement` source files and that the `roles` in every promise file agree with the term record.
 

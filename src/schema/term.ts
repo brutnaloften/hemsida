@@ -68,15 +68,29 @@ export const termSchema = z
     if (new Set(t.agreements).size !== t.agreements.length) {
       ctx.addIssue({ code: 'custom', path: ['agreements'], message: 'duplicate agreement id' });
     }
+    const current = { ...t.roles };
     t.role_changes.forEach((c, i) => {
-      if (
-        c.role === t.roles[c.party] &&
-        t.role_changes.findIndex((o) => o.party === c.party) === i
-      ) {
+      if (c.role === current[c.party]) {
         ctx.addIssue({
           code: 'custom',
           path: ['role_changes', i, 'role'],
-          message: 'first change must differ from the starting role',
+          message: 'a role change must differ from the role the party already has',
+        });
+      }
+      current[c.party] = c.role;
+      const year = Number(c.date.slice(0, 4));
+      if (year < from || year > to) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['role_changes', i, 'date'],
+          message: 'date must be within the term years',
+        });
+      }
+      if (i > 0 && c.date < t.role_changes[i - 1]!.date) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['role_changes', i, 'date'],
+          message: 'role changes must be in date order',
         });
       }
     });

@@ -77,6 +77,16 @@ describe('termSchema', () => {
     );
     expect(termSchema.safeParse({ ...valid, agreements: ['a', 'a'] }).success).toBe(false);
   });
+  it('requires role changes within the term, in date order and actually changing the role', () => {
+    const first = { date: '2024-05-01', party: 'S', role: 'government' };
+    const parse = (role_changes: unknown[]) =>
+      termSchema.safeParse({ ...valid, role_changes }).success;
+    const back = { ...first, date: '2025-01-01', role: 'opposition' };
+    expect(parse([first, back])).toBe(true);
+    expect(parse([back, first])).toBe(false);
+    expect(parse([first, { ...first, date: '2025-01-01' }])).toBe(false);
+    expect(parse([{ ...first, date: '2019-05-01' }])).toBe(false);
+  });
   it('accepts dated role changes but not a no-op first change', () => {
     const ok = { date: '2024-05-01', party: 'S', role: 'government' };
     expect(termSchema.safeParse({ ...valid, role_changes: [ok] }).success).toBe(true);
