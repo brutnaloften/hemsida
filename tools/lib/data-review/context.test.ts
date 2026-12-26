@@ -11,6 +11,7 @@ import {
   evidenceKey,
   normalizeDigits,
   reasoningStems,
+  absenceSubject,
   renderReviewContext,
   toSearchStem,
   type BuildReviewContextInput,
@@ -179,6 +180,19 @@ describe('toSearchStem', () => {
 
   it('normalizes a number stem instead of trimming it', () => {
     expect(toSearchStem('1,445')).toBe('1445');
+  });
+});
+
+describe('absenceSubject', () => {
+  it('takes the content word nearest before the negation, else the first after it', () => {
+    expect(absenceSubject('Skogsskyddet nämns inte, och inga medel anvisas till det.')).toBe(
+      'skogsskyddet',
+    );
+    expect(absenceSubject('Satsningen på urskogar nämns inte i betänkandet.')).toBe('urskogar');
+    expect(absenceSubject('Dokumentet visar förslag och inga steg för vattenstrategin.')).toBe(
+      'steg',
+    );
+    expect(absenceSubject('Det finns inte.')).toBeUndefined();
   });
 });
 
@@ -476,6 +490,43 @@ Utskottet konstaterar att frågan om skydd av urskogar har behandlats i ett anna
     });
     const ctx = buildReviewContext(input({ head, rawTextByDokId: { HE031d22: raw } }));
     expect(ctx.documents[0]!.passages).toEqual([]);
+  });
+
+  it.each([
+    'Skogsskyddet nämns inte, och inga medel anvisas till det.',
+    'Skogsskyddet nämns inte i propositionen och ingen satsning görs.',
+  ])(
+    'returns NO passages when a true absence claim also has generic words (hemsida-a41w): %s',
+    (reasoning) => {
+      const raw = readFileSync(resolve(FIXTURES_DIR, 'HE031d22.xml'), 'utf8');
+      const newDoc = riksdagEvidence({ kind: 'prop', dok_id: 'HE031d22' });
+      const head = promise({
+        evidence: [newDoc],
+        verdict: { value: 'in_progress', reasoning, date: '2026-12-04', history: [] },
+      });
+      const ctx = buildReviewContext(input({ head, rawTextByDokId: { HE031d22: raw } }));
+      expect(ctx.documents[0]!.passages).toEqual([]);
+    },
+  );
+
+  it('drops a stem that becomes a stopword after trimming ("beslutats" -> "beslut")', () => {
+    const newDoc = riksdagEvidence({ kind: 'bet', dok_id: 'B1' });
+    const head = promise({
+      evidence: [newDoc],
+      verdict: {
+        value: 'in_progress',
+        reasoning: 'Urskogar nämns inte, och inget har beslutats.',
+        date: '2026-12-01',
+        history: [],
+      },
+    });
+    const raw = `<dokument><html><p>Ett stycke om skydd av urskogar som är långt nog att räknas här.</p>
+<p>Ett annat stycke där riksdagen har beslutat något helt annat i en annan fråga.</p></html></dokument>`;
+    const ctx = buildReviewContext(input({ head, rawTextByDokId: { B1: raw } }));
+    const passages = ctx.documents[0]!.passages;
+    expect(passages.map((p) => p.text)).toEqual([
+      'Ett stycke om skydd av urskogar som är långt nog att räknas här.',
+    ]);
   });
 
   it('cuts the tier-1 extract to maxCharsPerDoc', () => {
