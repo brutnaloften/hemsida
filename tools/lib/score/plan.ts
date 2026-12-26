@@ -13,6 +13,7 @@ import type { ScoreConfig } from './config.ts';
 export interface PlanDocument {
   id: string;
   title: string;
+  /** May be a getter that reads the text on every access (`./inputs.ts`), so read it once per use. */
   paragraphs: string[];
 }
 export interface PlanPromise {
@@ -41,6 +42,9 @@ export interface Plan {
   estimated_input_tokens: number;
   estimated_cost_usd: number;
 }
+
+/** How many documents' chunk states are kept while requests are being sent. */
+const STATE_CACHE_DOCS = 8;
 
 /** Characters each question adds beyond its text and id (JSON framing, type field). */
 const QUESTION_OVERHEAD_CHARS = 20;
@@ -102,14 +106,24 @@ export function buildPlan(
   );
   const longest = rendered.reduce((m, [id, q]) => Math.max(m, questionChars(id, q)), 0);
 
-  const chunked = docs.map((d) => ({
-    doc: d,
-    states: chunkParagraphs(d.paragraphs, config.chunk.max_chars).map((c) => renderState(d, c)),
-  }));
-  const maxStateChars = chunked.reduce(
-    (m, c) => c.states.reduce((mm, s) => Math.max(mm, s.length), m),
+  const statesOf = (d: PlanDocument): string[] =>
+    chunkParagraphs(d.paragraphs, config.chunk.max_chars).map((c) => renderState(d, c));
+  // Document text is never retained: the whole corpus does not fit in the heap. It is read here to
+  // find the largest chunk, again below for the keys, and once more when a request is sent.
+  const maxStateChars = docs.reduce(
+    (m, d) => statesOf(d).reduce((mm, s) => Math.max(mm, s.length), m),
     0,
   );
+  const recent = new Map<PlanDocument, string[]>();
+  const recentStates = (d: PlanDocument): string[] => {
+    let states = recent.get(d);
+    if (!states) {
+      states = statesOf(d);
+      recent.set(d, states);
+      if (recent.size > STATE_CACHE_DOCS) recent.delete(recent.keys().next().value!);
+    }
+    return states;
+  };
   if (estimateTokens(maxStateChars + longest, cpt) > limits.max_state_plus_question_tokens) {
     throw new Error(
       `largest chunk plus longest question exceeds max_state_plus_question_tokens ` +
@@ -140,11 +154,20 @@ export function buildPlan(
 
   const requests: Request[] = [];
   let chunks = 0;
-  for (const { doc, states } of chunked) {
-    for (const [chunkIndex, state] of states.entries()) {
+  const batchQuestions = batches.map((batch) => Object.fromEntries(batch));
+  for (const doc of docs) {
+    for (const [chunkIndex, state] of statesOf(doc).entries()) {
       chunks++;
+      const stateHash = sha256(state);
+      const load = (): string => {
+        const again = recentStates(doc)[chunkIndex];
+        if (again === undefined || sha256(again) !== stateHash) {
+          throw new Error(`text of document ${doc.id} changed during the run`);
+        }
+        return again;
+      };
       for (const [batchIndex, batch] of batches.entries()) {
-        const questions = Object.fromEntries(batch);
+        const questions = batchQuestions[batchIndex]!;
         const tokens = estimateTokens(
           state.length + batch.reduce((a, [id, q]) => a + questionChars(id, q), 0),
           cpt,
@@ -154,7 +177,9 @@ export function buildPlan(
           document_id: doc.id,
           chunk_index: chunkIndex,
           batch_index: batchIndex,
-          state,
+          get state() {
+            return load();
+          },
           questions,
           estimated_input_tokens: tokens,
           estimated_cost_usd: tokens * price,
