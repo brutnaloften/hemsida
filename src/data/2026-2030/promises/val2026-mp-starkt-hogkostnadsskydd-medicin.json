@@ -17,10 +17,17 @@
   "committee": "SoU",
   "keywords": ["högkostnadsskydd", "läkemedel", "medicinkostnader", "egenavgift"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "Riksdagens beslut om budgeten för hälso- och sjukvård 2027 (Bet. 2026/27:SoU1) behåller den högre egenavgiften i högkostnadsskyddet för läkemedel, som gäller sedan den 1 juli 2025. Riksdagen avslog Miljöpartiets motion om 3 000 miljoner kronor för att återställa högkostnadsskyddet till reglerna före den 1 juli 2025. Beslutet ändrar alltså inte skyddet jämfört med när löftet gavs.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
     {
@@ -30,8 +37,8 @@
       "title": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
       "date": "2026-12-10",
       "url": "https://data.riksdagen.se/dokument/HE01SoU1.html",
-      "relevance": "contradicts",
-      "note": null
+      "relevance": "partial",
+      "note": "Anslaget till läkemedelsförmånerna minskas med 540 miljoner kronor 2027 eftersom egenavgiften höjdes den 1 juli 2025; Miljöpartiets motion om att återställa skyddet avslogs."
     }
   ],
   "analysis": {

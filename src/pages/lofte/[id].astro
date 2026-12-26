@@ -149,8 +149,7 @@ const sideTitle = 'text-xs font-semibold uppercase tracking-wider text-muted-for
 // is now. Without them every line below renders exactly as before (docs/design/analys-page.md).
 const progress = progressView(promise, {
   ended: termEnded,
-  // The build date: "börjar gälla den …" stays until the first build after that day.
-  today: new Date().toISOString().slice(0, 10),
+  ...(source ? { promiseDate: source.date } : {}),
   seriesLabels: Object.fromEntries(Object.entries(series).map(([id, s]) => [id, s.label])),
 });
 const analysis = analysisState(promise) === 'current' ? promise.analysis : undefined;

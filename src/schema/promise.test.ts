@@ -922,6 +922,21 @@ describe('promiseSchema', () => {
         expect(m).toContain('"asyl", "uppehållstillstånd"');
       });
 
+      it('accepts reasoning that cites one of its own Riksdag documents instead of a search (hemsida-chul)', () => {
+        const bet = ev('bet', { designation: 'Bet. 2026/27:SoU1' });
+        const r =
+          'Riksdagens betänkande Bet. 2026/27:SoU1 räcker inte för att visa att arbetet med löftet har kommit i gång.';
+        expect(ok(make('no_evidence', r, [bet], withTerms))).toBe(true);
+        const against = ev('bet', { designation: 'Bet. 2026/27:SoU1', relevance: 'contradicts' });
+        expect(ok(make('no_evidence', r, [against], withTerms))).toBe(true);
+        // A designation that is only a prefix of the cited one does not count, nor one not in evidence.
+        const other = ev('bet', { designation: 'Bet. 2026/27:SoU1' });
+        expect(ok(make('no_evidence', 'Bet. 2026/27:SoU12 räcker inte.', [other], withTerms))).toBe(
+          false,
+        );
+        expect(ok(make('no_evidence', r, [], withTerms))).toBe(false);
+      });
+
       it('falls back to a minimum length when the promise has no committee or keywords', () => {
         const base = { committee: undefined, keywords: [] };
         expect(ok(make('no_evidence', '2026-10-01 inget.', [], base))).toBe(false);

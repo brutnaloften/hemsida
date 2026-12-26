@@ -32,7 +32,7 @@ const headingId = `lista-${list.key}`;
     {list.heading}
   </h3>
   {
-    list.lines.length > 0 ? (
+    list.lines.length > 0 && (
       <ul class="mt-2 grid list-disc gap-2 pl-5 text-sm" aria-labelledby={headingId}>
         {list.lines.map((l) => (
           <li>
@@ -51,9 +51,6 @@ const headingId = `lista-${list.key}`;
           </li>
         ))}
       </ul>
-    ) : (
-      list.empty && <p class="mt-2 text-sm text-muted-foreground">{list.empty}</p>
     )
   }
-  {list.after && <p class="mt-2 text-sm">{list.after}</p>}
 </div>

@@ -27,6 +27,12 @@
  * and progress are kept or dropped whole; of the descriptive sections only the failing ones are
  * dropped.
  *
+ * The progress call is made only for a promise the page can show lists for (hemsida-144y): an
+ * `in_progress` or `partially_fulfilled` promise with a decided document (law, Riksdag decision,
+ * appropriation) among its evidence. Any other promise gets no call, and a `progress` record it
+ * still has is removed. An `in_progress` answer with nothing decided under done is stored as
+ * omitted.
+ *
  * --max-cost (default 10 USD, SDK-reported) is an overall cap per run: once the promises finished so
  * far have spent it, the rest are reported as skipped_budget. Calls already running finish, so a run
  * can end up to one promise per worker above the cap.
@@ -86,6 +92,7 @@ import {
   withoutSourceCites,
   type RawProgress,
 } from './lib/analysis/progress.ts';
+import { hasVilandeDecision, isBetDecided, propsHandledBy } from './lib/decided-by.ts';
 import {
   annotateParagraphs,
   createTextFetcher,
@@ -288,9 +295,26 @@ async function buildContext(
       `${AGREEMENT_OUTCOME_PHRASES[e.outcome]} ${name} (${e.date}).${e.note ? ` ${e.note}` : ''}`,
     ];
   });
+  // Which betänkanden decided a linked proposition (hemsida-144y): read from the cached XML, which
+  // records the propositions a betänkande handles, the chamber decision and a vilande adoption. A
+  // betänkande without XML decides nothing here.
+  const betDecisions = new Map<string, { props: string[]; decided: boolean }>();
+  for (const e of riksdag) {
+    if (e.kind !== 'bet') continue;
+    const xml = await fetchText(e.dok_id);
+    betDecisions.set(e.dok_id, {
+      props: xml ? propsHandledBy(xml) : [],
+      decided: xml ? isBetDecided(xml) && !hasVilandeDecision(xml) : false,
+    });
+  }
+  const betDecides = (betId: string, props: readonly string[]) => {
+    const d = betDecisions.get(betId);
+    return d !== undefined && d.decided && d.props.some((x) => props.includes(x));
+  };
   const ctx: AnalysisContext = {
     promise: p,
     termRunning,
+    betDecides,
     ...(src ? { promiseDate: src.date } : {}),
     ...(src && pages.length > 0
       ? {
@@ -445,12 +469,19 @@ async function run(id: string): Promise<ItemReport> {
   const wantAnalysis =
     want('analysis') &&
     ['meaning', 'perspectives', 'effects', 'ideology'].some((s) => sections.has(s as Section));
-  const wantProgress = want('progress') && sections.has('progress');
+  // A stored record is checked against the decided-part rule (hemsida-144y) on any run that covers
+  // progress, current or not: one the page can never show is removed without a model call.
+  const progressDue = want('progress') && sections.has('progress');
+  const recheckProgress = sections.has('progress') && p.progress !== undefined && !progressDue;
+  const wantProgress = progressDue || recheckProgress;
   if (!wantAnalysis && !wantProgress) return { ...base, status: 'skipped_current' };
 
   const started = Date.now();
   const { ctx, missingText } = await buildContext(p);
-  if (missingText.length > 0) {
+  if (!wantAnalysis && !progressDue && progressAllowed(ctx)) {
+    return { ...base, status: 'skipped_current' };
+  }
+  if (missingText.length > 0 && (wantAnalysis || progressDue)) {
     const how =
       'fetch a law with tools/fetch-sfs-text.ts, import any other document with tools/import-document-text.ts <pdf or url> <dok_id>, or pass --allow-missing-text';
     if (!values['allow-missing-text']) {
@@ -462,7 +493,7 @@ async function run(id: string): Promise<ItemReport> {
   const calls: CallReport[] = [];
 
   let progressOut: RawProgress | undefined;
-  if (wantProgress && progressAllowed(ctx)) {
+  if (progressDue && progressAllowed(ctx)) {
     const r = await checkedCall(
       'progress',
       id,
@@ -587,6 +618,8 @@ async function run(id: string): Promise<ItemReport> {
     } else if ('progress' in rawJson && !progressAllowed(ctx)) {
       delete rawJson.progress;
       report.progress = 'removed';
+    } else if (p.progress) {
+      report.progress = 'kept';
     }
   } else if (p.progress) {
     report.progress = 'kept';

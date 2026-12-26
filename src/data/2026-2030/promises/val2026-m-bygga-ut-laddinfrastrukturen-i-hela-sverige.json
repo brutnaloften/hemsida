@@ -17,9 +17,10 @@
   "committee": "TU",
   "keywords": ["laddinfrastruktur", "elbil", "laddstolpar", "elektrifiering"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-12-04",
+    "value": "no_evidence",
+    "assessedBy": "ai",
+    "reasoning": "I budgetpropositionen för 2027, Prop. 2026/27:1, föreslår övergångsregeringen 850 miljoner kronor till stöd för laddinfrastruktur, men ökningen från 605 miljoner kronor 2026 genomför bara förändringar som var beräknade sedan tidigare. Propositionen bygger på principer för en övergångsregering och innehåller inga nya beslut om utbyggnaden. För 2028 och 2029 beräknas anslaget till 535 respektive 530 miljoner kronor.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
@@ -31,6 +32,11 @@
         "reasoning": "Regeringen lade den 12 november 2026 fram budgetpropositionen för 2027 för energiområdet. Den innehåller ett eget anslag för laddinfrastruktur på 850 miljoner kronor för 2027 och ett bemyndigande att beställa för 1,2 miljarder kronor för 2028–2030. Dokumentet visar ett förslag om pengar till utbyggnad av laddinfrastruktur, inget beslut.",
         "date": "2026-12-04",
         "assessedBy": "ai"
+      },
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-12-04"
       }
     ]
   },
@@ -42,8 +48,8 @@
       "title": "Budgetpropositionen för 2027 - Utgiftsområde 21 Energi",
       "date": "2026-11-12",
       "url": "https://data.riksdagen.se/dokument/HE031d23.html",
-      "relevance": "full",
-      "note": null
+      "relevance": "partial",
+      "note": "Anslaget 1:8 Laddinfrastruktur föreslås till 850 miljoner kronor 2027, mot 605 miljoner kronor 2026. Ökningen genomför förändringar som var beräknade sedan tidigare."
     },
     {
       "kind": "agreement",
