@@ -420,6 +420,36 @@ describe('runReview', () => {
       expect(report.spend.spent_usd).toBeCloseTo(0.4);
     },
   );
+
+  it('also stops when the overrun is on a judge call that FAILED with a known cost', async () => {
+    const root = setupManyClean(5);
+    let calls = 0;
+    const failingCostlyJudge: FileJudge = {
+      kind: 'fake-failing-costly',
+      async judge(): Promise<FileJudgeResult> {
+        calls++;
+        throw new FileJudgementError('boom', 0.2);
+      },
+    };
+    const report = await runReview({
+      root,
+      baseRef: 'base',
+      headRef: 'HEAD',
+      fetchText: async () => null,
+      judge: failingCostlyJudge,
+      judgeKind: 'fake',
+      model: 'claude-haiku-5-5',
+      rulesText: '#### Evidence constraints on the verdict\n\nTest rules.\n',
+      maxCostUsd: 0.3,
+      concurrency: 1,
+    });
+    expect(calls).toBe(2);
+    // The first file's ordinary judge error outranks `budget_exceeded` in the run status.
+    expect(report.status).toBe('incomplete');
+    expect(report.spend.spent_usd).toBeCloseTo(0.4);
+    expect(report.files.filter((f) => f.error === 'boom')).toHaveLength(1);
+    expect(report.files.filter((f) => f.error?.startsWith('budget_exceeded'))).toHaveLength(4);
+  });
 });
 
 /** A scratch repo with a single promise whose verdict is UNCHANGED but which adds one new `bet`
@@ -673,6 +703,50 @@ describe('reviewCandidate (hemsida-rbfg.2)', () => {
     expect(result.decided_by).toBe('unjudged');
     expect(result.error).toBe('boom');
     expect(budget.summary().spent_usd).toBe(0.01);
+  });
+
+  it('does not cache a judgement whose cost the budget refused to record', async () => {
+    const root = setup();
+    const base = promiseSchema.parse(JSON.parse(showAt(root, 'base', CANDIDATE_PATH)!));
+    const candidate = promiseSchema.parse(
+      promise({
+        id: 'val2026-clean',
+        verdict: { value: 'in_progress', reasoning: 'x', date: '2026-11-01' },
+        evidence: [evidence({ kind: 'dir', dok_id: 'D1' })],
+      }),
+    );
+    let calls = 0;
+    const judge: FileJudge = {
+      kind: 'fake',
+      async judge(): Promise<FileJudgeResult> {
+        calls++;
+        return {
+          ...finalizeJudgement({ findings: [], confidence: 'high', summary_en: 'ok' }),
+          tokens: 10,
+          cost_usd: 100,
+        };
+      },
+    };
+    const cache = createReviewFileCache(join(root, 'tools/out/data-review-cache'));
+    const run = () =>
+      reviewCandidate({
+        path: CANDIDATE_PATH,
+        id: 'val2026-clean',
+        term: '2026-2030',
+        base,
+        candidate,
+        fetchText: async () => null,
+        judge,
+        judgeKind: 'fake',
+        model: 'claude-haiku-5-5',
+        rulesText: RULES_TEXT,
+        cache,
+        budget: createBudget(0.5),
+      });
+
+    expect((await run()).decision).toBe('unjudged');
+    expect((await run()).decision).toBe('unjudged');
+    expect(calls).toBe(2);
   });
 
   it('reports unjudged/budget_exceeded (never calling the judge) when the estimate does not fit, exactly like a first-pass file (AC3)', async () => {

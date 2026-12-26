@@ -728,6 +728,27 @@ describe('runRetries budget', () => {
     expect(reverted.reasoning_cost_usd).toBeGreaterThanOrEqual(100);
   });
 
+  it('charges a RELABEL overrun to spend_usd and the relabel leg, then reverts', async () => {
+    const a = singleDocPreparedItem('a', 'src/data/2026-2030/promises/a.json');
+    const budget = createBudget(0.5);
+    const results = await runRetries(
+      baseRunOpts({
+        items: [a.item],
+        preparedById: new Map([[a.item.id, a.prepared]]),
+        relabelJudge: sequentialRelabelJudge([{ error: 'billed something huge', cost_usd: 100 }])
+          .judge,
+        retryBudget: budget,
+      }),
+    );
+    const reverted = revertedOf(results);
+    expect(reverted.reason).toBe('retry budget exhausted');
+    expect(budget.summary().spent_usd).toBeCloseTo(100);
+    expect(reverted.spend_usd).toBeCloseTo(100);
+    expect(reverted.relabel_cost_usd).toBeCloseTo(100);
+    expect(reverted.reasoning_cost_usd).toBe(0);
+    expect(reverted.review_cost_usd).toBe(0);
+  });
+
   it('never throws when a billed REVIEW error carries an absurd cost_usd (code review round 3, minor a, run.ts judgeOne)', async () => {
     const a = singleDocPreparedItem('a', 'src/data/2026-2030/promises/a.json');
     // `reviewCandidate` -> `judgeOne` (`./run.ts`) is a FOURTH charge site, not one of the three in
@@ -1139,6 +1160,7 @@ describe('runRetries blindness (design R-2iii)', () => {
     'Den tidigare,motiveringen var fel.',
     'Granskaren invänder mot detta påstående.',
     'Det har invänts mot detta i efterhand.',
+    'De tidigare motiveringarnas slutsatser höll inte.',
   ])(
     'catches a Swedish PARAPHRASE of the retry framing, not just the exact template phrase: %s',
     async (leakedSentence) => {

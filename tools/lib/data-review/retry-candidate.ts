@@ -343,6 +343,23 @@ function reasoningJobFor(
   };
 }
 
+/** Why a head-added document that the relabel did not drop is still missing from the candidate's
+ * evidence, naming the `apply-links.ts` rule where it can be told apart. */
+function exclusionReason(
+  e: RiksdagEvidence,
+  rejected: ReadonlySet<string>,
+  textByDokId: Readonly<Record<string, string>>,
+  decidedBets: ReadonlySet<string>,
+): string {
+  const prefix = "not present in the candidate's evidence";
+  if (rejected.has(e.dok_id)) return `${prefix} (blocked by the verdict history)`;
+  if (e.kind === 'sfs') return `${prefix} (re-grounding does not re-judge SFS entries)`;
+  if (e.kind === 'bet' && textByDokId[e.dok_id] !== undefined && !decidedBets.has(e.dok_id)) {
+    return `${prefix} (the betänkande is not decided yet)`;
+  }
+  return `${prefix} (an apply-links rule excluded it)`;
+}
+
 /** Builds the `ReasoningItem[]` for the candidate's own evidence, the same shape
  * `tools/write-reasoning.ts`'s CLI job loop builds: a bet's note falls back to the standard "Riksdagens
  * beslut" sentence only when the relabel never judged it directly (it decided a linked proposition and
@@ -527,6 +544,10 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
     // R-6 is "never hidden", so every head-added document missing from the final evidence that
     // `dropped` does not already explain gets a generic entry here rather than disappearing
     // silently.
+    //
+    // An empty `dropped` list can look surprising when head removed a supporting base document and
+    // the verdict did not change: the candidate keeps that document (it starts from base) and only
+    // HEAD-ADDED documents that are missing are reported here.
     const candidateRiksdagIds = new Set(
       applied.evidence.filter(isRiksdagEvidence).map((e) => e.dok_id),
     );
@@ -536,7 +557,7 @@ export async function buildCandidate(input: BuildCandidateInput): Promise<Candid
       dropped.push({
         dok_id: e.dok_id,
         designation: e.designation,
-        reason: "not present in the candidate's evidence (an apply-links rule excluded it)",
+        reason: exclusionReason(e, rejected, textByDokId, decidedBets),
       });
     }
 

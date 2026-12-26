@@ -3,7 +3,7 @@ import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { assertHeadMatches, runApplyLoop } from './apply.ts';
+import { assertHeadMatches, runApplyLoop, sanitizeRetryStatus } from './apply.ts';
 import { createFakeFileJudge } from './judge.ts';
 
 const tmpDirs: string[] = [];
@@ -334,5 +334,15 @@ describe('runApplyLoop — partial pipeline run surfacing', () => {
     const sha = git(root, 'rev-parse', 'HEAD');
     const outcome = await runApplyLoop({ ...baseLoopOpts(root, sha), shadow: true });
     expect(outcome.pipeline_run_partial).toBe(false);
+  });
+});
+
+describe('sanitizeRetryStatus', () => {
+  it('collapses an unexpected candidate build error, matched by its exact prefix only', () => {
+    expect(sanitizeRetryStatus('candidate build failed: unexpected error: ECONNRESET')).toBe(
+      're-grounding attempt failed (internal error)',
+    );
+    const quoting = 'blind review rejected: the text says "unexpected error: x"';
+    expect(sanitizeRetryStatus(quoting)).toBe(quoting);
   });
 });

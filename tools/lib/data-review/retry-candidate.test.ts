@@ -201,6 +201,14 @@ describe('buildCandidate', () => {
     expect(outcome.kind).toBe('candidate');
     if (outcome.kind !== 'candidate') throw new Error('expected a candidate');
     expect(riksdagIds(outcome.record)).not.toContain('B1');
+    // The catch-all: B1 is in neither of the relabel's lists, yet must be reported.
+    expect(outcome.dropped).toEqual([
+      {
+        dok_id: 'B1',
+        designation: 'Bet. 2026/27:CU1',
+        reason: "not present in the candidate's evidence (the betänkande is not decided yet)",
+      },
+    ]);
   });
 
   it('a pair blocked by verdict history never enters evidence', async () => {
@@ -224,6 +232,13 @@ describe('buildCandidate', () => {
     if (outcome.kind !== 'candidate') throw new Error('expected a candidate');
     expect(riksdagIds(outcome.record)).not.toContain('P1');
     expect(riksdagIds(outcome.record)).toEqual(['S1']);
+    expect(outcome.dropped).toEqual([
+      {
+        dok_id: 'P1',
+        designation: 'Prop. 2026/27:12',
+        reason: "not present in the candidate's evidence (blocked by the verdict history)",
+      },
+    ]);
   });
 
   it('fails (never a candidate) when the reasoning validator is exhausted, and never writes a placeholder', async () => {
@@ -705,5 +720,7 @@ describe('code review round 2 fix: a document head removed relative to base', ()
     expect(outcome.kind).toBe('failed');
     if (outcome.kind !== 'failed') throw new Error('expected failed');
     expect(outcome.reason).toContain('outranks');
+    // `./apply.ts`'s `sanitizeRetryStatus` keys off this exact prefix.
+    expect(outcome.reason.startsWith('unexpected error: ')).toBe(true);
   });
 });

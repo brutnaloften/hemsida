@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  assertNotAmbiguousModelAlias,
   canonicalModelId,
   createApiRelabelJudge,
   createFakeRelabelJudge,
@@ -60,7 +61,44 @@ function input(overrides: Partial<RelabelInput> = {}): RelabelInput {
   };
 }
 
+describe('canonicalModelId provider prefix, suffixes and invisible characters', () => {
+  it('treats a provider-prefixed, doubly suffixed or zero-width-padded id as the same model', () => {
+    for (const id of [
+      'anthropic/claude-opus-5-5',
+      'claude-opus-5-5[1m][1m]',
+      'claude-opus-5-5\u200b',
+    ]) {
+      expect(canonicalModelId(id)).toBe('claude-opus-5-5');
+    }
+  });
+
+  it.each(['anthropic/default', 'default\u200b', 'default[1m][1m]'])(
+    'refuses %j as an ambiguous alias',
+    (id) => {
+      expect(() => assertNotAmbiguousModelAlias(id, 'relabel')).toThrow(/is an alias/);
+    },
+  );
+});
+
 describe('quoteFoundInText', () => {
+  it('rejects a number quote cut off at a decimal separator inside a longer number', () => {
+    const text = 'Regeringen avsätter för perioden sammanlagt upp till 15,5 miljarder kronor.';
+    const quote = 'Regeringen avsätter för perioden sammanlagt upp till 15,';
+    expect(quoteFoundInText(quote, text)).toBe(false);
+    const leading = ',5 miljarder kronor under de kommande åren till vägar.';
+    expect(
+      quoteFoundInText(
+        leading,
+        'sammanlagt 15,5 miljarder kronor under de kommande åren till vägar.',
+      ),
+    ).toBe(false);
+  });
+
+  it('accepts a number quote ending in a comma that is ordinary punctuation', () => {
+    const quote = 'Regeringen avsätter för perioden sammanlagt upp till 15,';
+    expect(quoteFoundInText(quote, `${quote} vilket redovisas nedan.`)).toBe(true);
+  });
+
   it('finds an exact substring at least MIN_QUOTE_LENGTH long', () => {
     expect(quoteFoundInText(GOOD_QUOTE, LONG_TEXT)).toBe(true);
     expect(GOOD_QUOTE.length).toBeGreaterThanOrEqual(MIN_QUOTE_LENGTH);
