@@ -8,6 +8,8 @@ import {
   evidenceFor,
   explainApplyLinksNoChange,
   mergeRunPairs,
+  mergeUnderKeptVerdict,
+  applyLinksIneligibility,
   mergeSfsJudgementsNeverLower,
   orphanedBetCandidates,
   isDowngrade,
@@ -627,6 +629,20 @@ describe('applyLinks', () => {
       expect(promiseSchema.safeParse({ ...base, ...r }).success).toBe(true);
     });
 
+    it('placeholder reasoning names a contradicting document kept from an earlier run (hemsida-z5d)', () => {
+      // Run 1 writes S1 as contradicts on an AI verdict; run 2 judges only P1.
+      const run1 = applyLinks(base, [pair('P1'), against('S1')], docs, '2026-11-10')!;
+      const committed = { ...base, ...run1 } as typeof base;
+      const run2 = applyLinks(
+        { ...committed, verdict: { ...committed.verdict, reasoning: 'x' } },
+        [pair('P1', { label: 'partial' })],
+        docs,
+        '2026-11-20',
+      )!;
+      expect(run2.evidence.some((e) => (e as { dok_id?: string }).dok_id === 'S1')).toBe(true);
+      expect(run2.verdict.reasoning).toContain('motverkar löftet: SOU 2025/26:1 (Titel S1).');
+    });
+
     it('does not use a contradicting dir/sou/ds/prop as the planning that sets in_progress', () => {
       // Only a contradicting document: shown as evidence, the promise stays unassessed.
       const only = applyLinks(base, [against('S1')], docs, '2026-11-10')!;
@@ -840,7 +856,10 @@ describe('applyLinks with SFS', () => {
   const sfsFor = (
     byProp: Record<string, string[]>,
     labels: Record<string, [SfsLabel, 'high' | 'medium' | 'low']>,
-    overrides: Record<string, { label: SfsLabel; reason: string; missing_sv?: string }> = {},
+    overrides: Record<
+      string,
+      { label: SfsLabel; reason: string; missing_sv?: string; ikraft?: string }
+    > = {},
   ): SfsInput => ({
     laws,
     byProp,
@@ -872,6 +891,34 @@ describe('applyLinks with SFS', () => {
     expect((r.evidence.find((e) => e.kind === 'sfs') as { note: string }).note).toBe(
       'Ny anteckning.',
     );
+  });
+
+  it('takes a per-promise in-force date from an override for a law in force in stages (hemsida-g0xf)', () => {
+    const r = run(
+      sfsFor(
+        { P1: ['sfs-2026-100'] },
+        { 'sfs-2026-100': ['full', 'high'] },
+        { 'tido-x::sfs-2026-100': { label: 'full', reason: 'r', ikraft: '2026-09-01' } },
+      ),
+    )!;
+    expect(sfsOf(r).map((e) => e.date)).toEqual(['2026-09-01']);
+    expect(r.verdict.reasoning).toContain('2026-09-01');
+    expect(r.verdict.reasoning).not.toContain('2026-07-01');
+    valid(r);
+    // It also dates a law the register has no date for.
+    const undated = run(
+      sfsFor(
+        { P1: ['sfs-2026-200'] },
+        { 'sfs-2026-200': ['full', 'high'] },
+        { 'tido-x::sfs-2026-200': { label: 'full', reason: 'r', ikraft: '2026-03-01' } },
+      ),
+    )!;
+    expect(sfsOf(undated).map((e) => e.date)).toEqual(['2026-03-01']);
+    expect(() =>
+      sfsJudgements([], {
+        'tido-x::sfs-2026-100': { label: 'full', reason: 'r', ikraft: '1 juli' },
+      }),
+    ).toThrow(/YYYY-MM-DD/);
   });
 
   it('says why, not that a part is missing, when only an undated law blocks fulfilled', () => {
@@ -3130,5 +3177,73 @@ describe('hand-added skr/mot evidence (hemsida-p28f)', () => {
       new Set(['SKR1']),
     );
     expect(r!.evidence.some((e) => isRiksdagEvidence(e) && e.dok_id === 'SKR1')).toBe(false);
+  });
+});
+
+describe('mergeUnderKeptVerdict (downgrade guard, hemsida-jbi5 / hemsida-7fln)', () => {
+  const committed = (() => {
+    const r = applyLinks(base, [pair('P1'), pair('S1')], docs, '2026-11-10')!;
+    return { ...base, ...r } as typeof base;
+  })();
+  const ids = (ev: readonly unknown[]) =>
+    ev.filter((e) => isRiksdagEvidence(e as never)).map((e) => (e as { dok_id: string }).dok_id);
+
+  it('adds only new documents and keeps the committed verdict and entries', () => {
+    const run = applyLinks(base, [pair('S2')], docs, '2026-11-20')!;
+    const m = mergeUnderKeptVerdict(committed, run, new Set())!;
+    expect(m.added).toEqual(['S2']);
+    expect(m.removed).toEqual([]);
+    expect(ids(m.applied.evidence)).toEqual(['S1', 'P1', 'S2']);
+    expect(m.applied.verdict).toBe(committed.verdict);
+  });
+
+  it('is null when nothing is new and nothing is rejected', () => {
+    expect(mergeUnderKeptVerdict(committed, committed, new Set())).toBeNull();
+  });
+
+  it('drops a committed entry that is now on the rejection list', () => {
+    const m = mergeUnderKeptVerdict(committed, committed, new Set(['S1']))!;
+    expect(m.removed).toEqual(['S1']);
+    expect(ids(m.applied.evidence)).toEqual(['P1']);
+  });
+
+  it('never adds a rejected document', () => {
+    const run = applyLinks(base, [pair('S2')], docs, '2026-11-20')!;
+    expect(mergeUnderKeptVerdict(committed, run, new Set(['S2']))).toBeNull();
+  });
+});
+
+describe('applyLinksIneligibility (shared with explainApplyLinksNoChange, hemsida-e318)', () => {
+  it('agrees with applyLinks returning null on every guard', () => {
+    const ai = (value: string, over: object = {}) =>
+      ({
+        ...base,
+        ...over,
+        verdict: { ...base.verdict, value, assessedBy: 'ai', reasoning: 'x' },
+      }) as unknown as typeof base;
+    const cases: [typeof base, string | null][] = [
+      [{ ...base, type: 'budget' } as typeof base, 'unmanaged_type'],
+      [ai('expired'), 'expired'],
+      [ai('broken'), 'unreproducible_verdict'],
+      [
+        { ...base, verdict: { ...base.verdict, value: 'in_progress' } } as typeof base,
+        'not_ai_assessed',
+      ],
+      [ai('fulfilled'), 'unreproducible_verdict'],
+      [base, null],
+    ];
+    for (const [p, reason] of cases) {
+      expect(applyLinksIneligibility(p, undefined, new Set())).toBe(reason);
+      expect(explainApplyLinksNoChange(p)).toBe(reason ?? 'no_actual_change');
+      if (reason) expect(applyLinks(p, [pair('P1')], docs, '2026-11-10')).toBeNull();
+    }
+    const curated = { ...base, ...applyLinks(base, [pair('P1')], docs, '2026-11-10')! };
+    const handSet = { ...curated, verdict: { ...base.verdict } } as typeof base;
+    expect(applyLinksIneligibility(handSet, undefined, new Set())).toBe(
+      'curated_planning_evidence',
+    );
+    expect(applyLinks(handSet, [pair('S1')], docs, '2026-11-10')).toBeNull();
+    // A rejected planning document does not count as curation.
+    expect(applyLinksIneligibility(handSet, undefined, new Set(['P1']))).toBeNull();
   });
 });

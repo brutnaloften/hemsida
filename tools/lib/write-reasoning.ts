@@ -589,9 +589,14 @@ const SOU_CREDITED_TO_DIRECTIVES_INQUIRY =
 
 const IN_FORCE_CLAIM =
   /\btr[äa]dde\s+i\s+kraft|\b(?:har|hade)\s+(?:nu\s+)?trätt\s+i\s+kraft|\bträtt\s+i\s+kraft|\bgäller\s+(?:sedan|från)|\bgäller\s+nu|\bär\s+i\s+kraft|\bi\s+kraft\s+sedan|\bbörjade\s+gälla/i;
-/** "Framgår inte att lagen har trätt i kraft" is not a claim that it did. */
+/**
+ * "Framgår inte att lagen har trätt i kraft" is not a claim that it did. The negated "att" clause ends
+ * at a clause boundary (comma, semicolon, colon, dash, or "men"/"och"/"medan"/"utan"), so a second
+ * clause that does claim force is still caught; a comma-enclosed relative clause ("lagen, som
+ * beslutades i juni, har trätt i kraft") stays inside the negated clause (hemsida-da6).
+ */
 const NEGATED_IN_FORCE =
-  /framgår\s+(?:inte|ej)\s+att(?:(?![,;]|\s(?:men|och)\s)[^.!?])*?(?:i\s+kraft|gäller)|\b(?:inte|ej)\s+(?:ännu\s+)?(?:(?:har|hade)\s+)?(?:trätt\s+i\s+kraft|trädde\s+i\s+kraft|i\s+kraft|gäller)|\bännu\s+inte\s+(?:(?:har|hade)\s+)?(?:trätt\s+)?i\s+kraft|\bännu\s+inte\s+trätt\s+i\s+kraft/gi;
+  /framgår\s+(?:inte|ej)\s+att(?:,\s*som\s[^,.;:!?–—]*,|(?![,;:–—]|\s-\s|\s(?:men|och|medan|utan)\s)[^.!?])*?(?:i\s+kraft|gäller)|\b(?:inte|ej)\s+(?:ännu\s+)?(?:(?:har|hade)\s+)?(?:trätt\s+i\s+kraft|trädde\s+i\s+kraft|i\s+kraft|gäller)|\bännu\s+inte\s+(?:(?:har|hade)\s+)?(?:trätt\s+)?i\s+kraft|\bännu\s+inte\s+trätt\s+i\s+kraft/gi;
 
 /**
  * A claim that something is absent from the documents. The writer never sees the whole documents, so

@@ -147,7 +147,7 @@ describe('judge-sfs.ts CLI --summary-out / --ci-api-billing gate', () => {
   it('writes a budget_exceeded --summary-out when this invocation stops on its own cost guard', () => {
     const { outDir } = setup();
     const summaryOut = join(outDir, 'summary.json');
-    // A single request's flat estimate is always >= $0.009 (estimateCostUsd's output-token floor); a
+    // A single request's flat estimate is always >= $0.023 (estimateCostUsd's worst-case output-token floor); a
     // tiny positive cap stays above the earlier "already exhausted" check but trips runRequests's guard.
     const result = run([
       '--out-dir',

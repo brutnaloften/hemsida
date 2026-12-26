@@ -492,11 +492,19 @@ describe('write-reasoning', () => {
         'Regeringen har inte ändrat förslaget och lagen gäller sedan juli.',
         'Det framgår inte att regeringen ändrat förslaget, men lagen trädde i kraft den 1 juli.',
         'Det framgår inte att något ändrats och lagen har trätt i kraft.',
+        // hemsida-da6: other clause boundaries
+        'Det framgår inte att något ändrats medan lagen trädde i kraft den 1 juli.',
+        'Det framgår inte att något ändrats utan lagen trädde i kraft den 1 juli.',
+        'Det framgår inte att något ändrats: lagen trädde i kraft den 1 juli.',
+        'Det framgår inte att något ändrats – lagen trädde i kraft den 1 juli.',
+        'Det framgår inte att något ändrats - lagen trädde i kraft den 1 juli.',
       ])
         expect(reasoningProblems(t, [], false)).toContain('claims a law is in force');
       for (const t of [
         'Det framgår inte att lagen har trätt i kraft.',
         'Lagen trädde inte i kraft.',
+        // hemsida-da6: a comma-enclosed relative clause stays inside the negated clause
+        'Det framgår inte att lagen, som beslutades i juni, har trätt i kraft.',
       ])
         expect(reasoningProblems(t, [], false)).not.toContain('claims a law is in force');
       expect(reasoningProblems('Lagen har ännu inte trätt i kraft.', [], false)).not.toContain(

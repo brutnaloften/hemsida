@@ -20,6 +20,7 @@ import {
   createFakeCoverageJudge,
   createMemoryCoverageCache,
   estimateCostUsd,
+  SFS_JUDGE_MAX_OUTPUT_TOKENS,
   judgeKey,
   parseApiCoverage,
   parseClaudeCoverage,
@@ -113,8 +114,21 @@ describe('planSfsPairs', () => {
     expect(withoutSince.map((p) => p.id)).toEqual(['a::sfs-2025-1', 'a::sfs-2025-2']);
     const withSince = planSfsPairs(ps, sfs, datedDocs, { since: '2024-01-01' });
     expect(withSince.map((p) => p.id)).toEqual(['a::sfs-2025-2']);
-    expect(withSince[0]!.prop_ids).toEqual(['P2']);
+    // hemsida-q9f6: the kept law keeps its full prop_ids, the same as a run without --since.
+    expect(withSince[0]!.prop_ids).toEqual(['P1', 'P2']);
+    expect(withSince[0]).toEqual(withoutSince[1]);
     expect(withSince.length).toBeLessThanOrEqual(withoutSince.length);
+  });
+
+  it('with --since fails loud on a linked proposition with no date (hemsida-q9f6)', () => {
+    const docs = [
+      { dok_id: 'P1', doktyp: 'prop', rm: '2022/23', beteckning: 'X1' },
+      { dok_id: 'P2', doktyp: 'prop', rm: '2023/24', beteckning: 'X2', datum: '2024-06-01' },
+    ];
+    const ps = [prom('a', 'legislative', [propEv('P1')])];
+    expect(() => planSfsPairs(ps, sfs, docs, { since: '2024-01-01' })).toThrow(/P1.*no date/);
+    // Without --since the date is not needed.
+    expect(planSfsPairs(ps, sfs, docs)).toHaveLength(2);
   });
 });
 
@@ -487,6 +501,11 @@ describe('runRequests', () => {
   });
   it('estimates a positive cost', () => {
     expect(estimateCostUsd('x'.repeat(3000), 'y'.repeat(3000))).toBeGreaterThan(0);
+  });
+  it('reserves the worst-case output (max_tokens), not a short-output guess (hemsida-m6te)', () => {
+    // Empty input: what is left is the output reservation alone, 1.5 x max_tokens at $15/MTok.
+    expect(estimateCostUsd('', '')).toBeCloseTo(1.5 * SFS_JUDGE_MAX_OUTPUT_TOKENS * (15 / 1e6), 10);
+    expect(SFS_JUDGE_MAX_OUTPUT_TOKENS).toBe(1024);
   });
 });
 

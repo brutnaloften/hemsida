@@ -226,6 +226,61 @@ describe('buildSubmissionEvidenceCandidate', () => {
     expect(outcome).toEqual({ kind: 'no_change', reason: 'not_ai_assessed' });
   });
 
+  // hemsida-e318: the remaining no_change reasons, so every one of the seven is covered.
+  it('a budget promise yields no_change with reason "unmanaged_type"', async () => {
+    const outcome = await buildSubmissionEvidenceCandidate(
+      input({ base: basePromise({ type: 'budget' }) }),
+    );
+    expect(outcome).toEqual({ kind: 'no_change', reason: 'unmanaged_type' });
+  });
+
+  it('an individually assessed verdict yields no_change with reason "unreproducible_verdict"', async () => {
+    // Not through promiseSchema: a valid `broken` needs contrary-vote evidence this test does not need.
+    const existing = {
+      ...basePromise(),
+      verdict: {
+        value: 'broken',
+        assessedBy: 'ai',
+        reasoning: 'Regeringen har gått emot löftet.',
+        date: TODAY,
+        history: [],
+      },
+    } as PromiseRecord;
+    const outcome = await buildSubmissionEvidenceCandidate(input({ base: existing }));
+    expect(outcome).toEqual({ kind: 'no_change', reason: 'unreproducible_verdict' });
+  });
+
+  it('unassessed with curated planning evidence yields no_change with reason "curated_planning_evidence"', async () => {
+    const existing = basePromise({
+      evidence: [
+        {
+          kind: 'dir',
+          dok_id: 'D1',
+          designation: 'Dir. 2026/27:1',
+          title: 'Kommittédirektiv om bostäder',
+          date: '2026-09-01',
+          url: 'https://data.riksdagen.se/dokument/D1.html',
+          relevance: 'full',
+          note: null,
+        },
+      ],
+    });
+    const outcome = await buildSubmissionEvidenceCandidate(input({ base: existing }));
+    expect(outcome).toEqual({ kind: 'no_change', reason: 'curated_planning_evidence' });
+  });
+
+  it('an eligible promise whose only document is an undecided betänkande yields "no_actual_change"', async () => {
+    // A bet with no recorded decision never becomes evidence, so nothing changes.
+    const outcome = await buildSubmissionEvidenceCandidate(
+      input({
+        doc: prop({ dok_id: 'B1', doktyp: 'bet', beteckning: 'CU1', titel: 'Bostäder' }),
+        text: 'Utskottet föreslår att riksdagen antar regeringens förslag om bostäder.',
+        label: { kind: 'kept', label: keptLabel({ dok_id: 'B1' }) },
+      }),
+    );
+    expect(outcome).toEqual({ kind: 'no_change', reason: 'no_actual_change' });
+  });
+
   it('fails cleanly (never throws) on a term mismatch', async () => {
     const outcome = await buildSubmissionEvidenceCandidate(input({ term: '2022-2026' }));
     expect(outcome.kind).toBe('failed');
