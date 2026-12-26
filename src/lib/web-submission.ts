@@ -187,7 +187,7 @@ export const REASON_TEXT: Record<string, string> = {
   evidence_not_supported:
     'Granskningen fann inte att dokumentet visar något om löftet, eller kunde inte bekräfta det.',
   promise_not_drafted: 'Granskningen kunde inte göra ett löfte av citatet.',
-  review_not_confirmed: 'AI-modellen som kontrollerade förslaget bekräftade det inte.',
+  review_not_confirmed: 'Den oberoende granskningen bekräftade inte förslaget.',
   cost_cap: 'Granskningen blev för omfattande och avbröts.',
   technical_error: 'Ett tekniskt fel stoppade granskningen.',
   unspecified: 'Granskningen angav inget närmare skäl.',
