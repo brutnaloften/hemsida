@@ -4,6 +4,14 @@ Hand-labelled promise/document pairs used to choose the matcher model (Haiku vs 
 `hemsida-4np.5`). The set is `src/data/2022-2026/eval/pairs.json`; its Zod schema is
 `src/schema/eval.ts`.
 
+**Model labels since 2026-12-25 (`hemsida-yorh`).** The `label` and `stage` of the 51 pairs are now a model's, set
+blind under the definitions below plus the appropriation rule (a document that only appropriates money is `match` or
+`partial` only for new or increased funding or action; continuing funding is `no_match`, a cut the promise relies on is
+`contradicts`) and with mere mentions and rejected motions as `no_match`. A pair's `review` records who labelled it, the
+reason, and the replaced hand label (`previous_label`). The user's `note` is kept, so a note can argue for the earlier
+label. Relabelling a pair in the labeller removes its `review`. `confidence-pairs.json` holds 60 further model-labelled
+pairs for the confidence threshold (`docs/link-harness.md`, "Agreement on the eval set").
+
 ## Generate
 
 ```sh
@@ -124,9 +132,9 @@ relevant, but it is recorded for any label the user chooses to give it.
 Hand labels made before the stage axis existed treated documents that prepare the measure (inquiry directive, SOU,
 committee report) as `match`, and `partial` was defined as "covers part of the promise or only prepares it". Old
 `partial` labels may therefore need a second look with `--redo`/`--only-file`. `stage` is optional in the schema and
-empty for every pair until it is hand-labelled.
+empty for a new pair until it is labelled.
 
-`model-labels.json` has a stage only for Opus; the Sonnet and Haiku judgements have none. Once hand stages exist, compare:
+`model-labels.json` has a stage only for Opus; the Sonnet and Haiku judgements have none. To compare them with the stages in `pairs.json`:
 
 ```sh
 node --experimental-strip-types tools/eval-stage-agreement.ts [--model opus]
@@ -140,4 +148,4 @@ Commit the labelled `pairs.json` when done.
 short reason; Opus also a document stage), made blind to the hand labels over the full document text. Its `meta` field
 records the date, what blind means and how each model was prompted; the two prompts differ (Opus was also told that
 lower spending alone is not contradiction and asked for a stage), and exact model snapshot ids were not recorded. It is
-a comparison baseline and never ground truth: the hand label in `pairs.json` is. Its keys must match the pair ids.
+a comparison baseline and never ground truth: the label in `pairs.json` is the reference (hand-set, or a model's where the pair has a `review`). Its keys must match the pair ids.

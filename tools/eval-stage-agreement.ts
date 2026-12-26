@@ -1,7 +1,7 @@
 /**
- * Report agreement between the hand stages in pairs.json and a model's blind stages in model-labels.json.
+ * Report agreement between the stages in pairs.json (hand or reviewed labels) and a model's blind stages in model-labels.json.
  *   node --experimental-strip-types tools/eval-stage-agreement.ts [--term 2022-2026] [--model opus]
- * Only pairs with both a hand stage and a model stage count (only Opus has stages). See docs/eval-set.md.
+ * Only pairs with both a labelled stage and a model stage count (only Opus has stages). See docs/eval-set.md.
  */
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +23,7 @@ const { labels } = modelLabelsFileSchema.parse(loadJson(resolve(dir, 'model-labe
 const r = stageAgreement(pairs, labels, values.model!);
 const handStages = pairs.filter((p) => p.stage).length;
 console.log(
-  `Hand stages: ${handStages}/${pairs.length}. Compared with ${values.model}: ${r.compared}.`,
+  `Labelled stages: ${handStages}/${pairs.length}. Compared with ${values.model}: ${r.compared}.`,
 );
 if (r.compared)
   console.log(`Agreement: ${r.agree}/${r.compared} (${Math.round((100 * r.agree) / r.compared)}%)`);

@@ -202,6 +202,8 @@ while (nav.current !== null) {
     : 'Note (optional): ';
   const note = (await rl.question(prompt)).trim();
   p.label = label;
+  // The label is the user's again, so a model review no longer describes it.
+  delete p.review;
   if (stage === null) delete p.stage;
   else if (stage) p.stage = stage;
   if (note === '-') delete p.note;
