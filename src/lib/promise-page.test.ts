@@ -424,6 +424,21 @@ describe('whyFulfilled', () => {
     );
     expect(why('other_action', [doc('bet', '2023-01-01')])).toContain('åtgärd');
   });
+  it('explains an opposition inquiry promise fulfilled on the party own motion', () => {
+    expect(why('inquiry', [doc('mot', '2023-01-01')], 'fulfilled', 'opposition')).toContain(
+      'motion',
+    );
+    // A governing party's motion is not the route, and a directive still takes precedence.
+    expect(why('inquiry', [doc('mot', '2023-01-01')])).toBeUndefined();
+    expect(
+      why(
+        'inquiry',
+        [doc('dir', '2022-04-28'), doc('mot', '2023-01-01')],
+        'fulfilled',
+        'opposition',
+      ),
+    ).toContain('direktiv');
+  });
   it('is silent for other verdicts and when no rule applies', () => {
     expect(why('legislative', [doc('sfs', '2023-01-01')], 'in_progress')).toBeUndefined();
     expect(why('legislative', [])).toBeUndefined();

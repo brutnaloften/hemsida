@@ -127,9 +127,26 @@ const stages = [
       <p>
         Ett dokument kan också motverka löftet, till exempel ett förslag som går åt motsatt håll eller
         försvårar det löftet gäller. Det visas i tidslinjen med etiketten &quot;Motverkar&quot;. Ett sådant
-        dokument räknas inte som ett steg framåt, fyller inte något steg i kedjan nedan och kan aldrig
-        ensamt ge en bedömning. Det gör aldrig löftet &quot;Brutet&quot; av sig självt, och ett löfte där det
-        bara finns sådana dokument står kvar som &quot;Inte bedömt&quot;.
+        dokument räknas aldrig som ett steg framåt. För det mesta fyller det inte heller något steg i
+        kedjan nedan och räcker inte ensamt för en bedömning. Ett löfte där det bara finns sådana
+        dokument står därför oftast kvar som &quot;Inte bedömt&quot;.
+      </p>
+      <p>I tre fall kan ett dokument som motverkar löftet ändå göra att det bedöms som &quot;Brutet&quot;:</p>
+      <ul class="list-disc space-y-2 pl-5">
+        <li>En lag gör tvärtemot vad ett regeringsparti eller stödparti har lovat.</li>
+        <li>
+          Ett oppositionsparti har lovat pengar till något, men partiets egen budgetmotion stryker
+          eller minskar just de pengarna utan att ersätta dem.
+        </li>
+        <li>
+          Löftet är att inte göra något, och dokumentet gör ändå just det som löftet uteslöt, till
+          exempel ett direktiv, ett förslag eller en lag. Har bara oppositionspartier gett löftet
+          räknas bara deras egna motioner.
+        </li>
+      </ul>
+      <p>
+        I det första och det tredje fallet fyller dokumentet då också sitt steg i kedjan nedan, om
+        ett regeringsparti eller stödparti har gett löftet.
       </p>
       <p>Dokumenten ordnas i en tidslinje längs lagstiftningskedjan:</p>
       <ol class="space-y-2">

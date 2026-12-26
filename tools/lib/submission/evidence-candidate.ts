@@ -69,6 +69,9 @@ export interface BuildSubmissionEvidenceCandidateInput {
   label: SubmissionEvidenceLabel;
   history: VerdictHistoryFile;
   today: string;
+  /** When the promise was made (`../source-dates.ts`), for the reasoning prompt's level-change
+   * rule (hemsida-jail). */
+  madeOn?: string | undefined;
   reasoningJudge: ReasoningJudge;
   term: string;
   /** Caps `runReasoningJobs`'s own real spend on this one reasoning call (same contract
@@ -115,6 +118,7 @@ function reasoningJobFor(
   items: readonly ReasoningItem[],
   candidateDesignations: readonly string[],
   today: string,
+  madeOn: string | undefined,
 ): ReasoningJob {
   const { inquiry, nonLegislative, noAbsenceClaims, coverage } = reasoningJobFlags(
     promise,
@@ -132,6 +136,7 @@ function reasoningJobFor(
     {
       title: renderUntrusted('submitted promise title', promise.title),
       description: renderUntrusted('submitted promise description', promise.description),
+      madeOn,
     },
     items,
     today,
@@ -200,6 +205,9 @@ export interface BuildSubmissionEvidenceCandidateBatchInput {
   items: readonly SubmissionEvidenceBatchItem[];
   history: VerdictHistoryFile;
   today: string;
+  /** When the promise was made (`../source-dates.ts`), for the reasoning prompt's level-change
+   * rule (hemsida-jail). */
+  madeOn?: string | undefined;
   reasoningJudge: ReasoningJudge;
   term: string;
   /** Caps `runReasoningJobs`'s own real spend on the one reasoning call this batch may make (same
@@ -238,7 +246,7 @@ export interface SubmissionEvidenceCandidateBatchOutcome {
 export async function buildSubmissionEvidenceCandidateBatch(
   input: BuildSubmissionEvidenceCandidateBatchInput,
 ): Promise<SubmissionEvidenceCandidateBatchOutcome> {
-  const { base, items, history, today, reasoningJudge, term, maxCostUsd } = input;
+  const { base, items, history, today, madeOn, reasoningJudge, term, maxCostUsd } = input;
   const perDoc = new Map<string, SubmissionEvidenceDocOutcome>();
   if (base.term !== term) {
     return { cost_usd: 0, perDoc, failed: { reason: `term mismatch: expected ${term}` } };
@@ -316,7 +324,14 @@ export async function buildSubmissionEvidenceCandidateBatch(
     let reasoning = applied.verdict.reasoning;
     if (applied.verdict.value !== 'unassessed') {
       const reasoningItems = reasoningItemsFor(applied.evidence, noteByDokId);
-      const job = reasoningJobFor(base, applied.verdict.value, reasoningItems, designations, today);
+      const job = reasoningJobFor(
+        base,
+        applied.verdict.value,
+        reasoningItems,
+        designations,
+        today,
+        madeOn,
+      );
       let written: string | undefined;
       const summary = await runReasoningJobs([job], {
         judge: reasoningJudge,
@@ -361,12 +376,14 @@ export async function buildSubmissionEvidenceCandidateBatch(
 export async function buildSubmissionEvidenceCandidate(
   input: BuildSubmissionEvidenceCandidateInput,
 ): Promise<SubmissionEvidenceCandidateOutcome> {
-  const { base, doc, text, label, history, today, reasoningJudge, term, maxCostUsd } = input;
+  const { base, doc, text, label, history, today, madeOn, reasoningJudge, term, maxCostUsd } =
+    input;
   const batch = await buildSubmissionEvidenceCandidateBatch({
     base,
     items: [{ doc, text, label }],
     history,
     today,
+    madeOn,
     reasoningJudge,
     term,
     maxCostUsd,
