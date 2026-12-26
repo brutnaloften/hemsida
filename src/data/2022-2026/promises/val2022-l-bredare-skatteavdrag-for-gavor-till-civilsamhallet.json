@@ -23,15 +23,21 @@
     "gåvoskatteavdrag"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En utredning föreslog i december 2024 ett skatteavdrag för juridiska personers gåvor till godkända mottagare, vilket täcker en del av löftet. Regeringen lade fram budgetpropositionen för 2026 i september 2025. En ändring i inkomstskattelagen trädde i kraft 1 januari 2026 och verkar täcka löftet, men det är obekräftat. Riksdagen noterade i mars 2026 att avdraget breddats till juridiska personers gåvor.",
-    "date": "2026-11-24",
+    "reasoning": "En utredning föreslog i december 2024 ett skatteavdrag för företags och andra juridiska personers gåvor till godkända mottagare. Regeringen tog upp frågan i budgetpropositionen i september 2025. Lagen som genomför löftet trädde i kraft den 1 januari 2026. Den ändrar inkomstskattelagen så att skatteavdraget för gåvor även omfattar juridiska personers gåvor.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En utredning föreslog i december 2024 ett skatteavdrag för juridiska personers gåvor till godkända mottagare, vilket täcker en del av löftet. Regeringen lade fram budgetpropositionen för 2026 i september 2025. En ändring i inkomstskattelagen trädde i kraft 1 januari 2026 och verkar täcka löftet, men det är obekräftat. Riksdagen noterade i mars 2026 att avdraget breddats till juridiska personers gåvor.",
+        "date": "2026-11-24"
       }
     ]
   },

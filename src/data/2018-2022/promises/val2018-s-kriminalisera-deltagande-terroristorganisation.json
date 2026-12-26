@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["terroristorganisation", "deltagande", "terroristbrottslagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i januari 2020 om straff för samröre med en terroristorganisation, och en lagändring om terroristbrott trädde i kraft 1 mars 2020. Riksdagen uppmanade regeringen 2021 och 2022 att ta fram straff för deltagande, och en promemoria i april 2022 föreslog ett sådant straff. Besluten och lagen täcker en del av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "En lag som trädde i kraft den 1 mars 2020 införde ett särskilt straffansvar för samröre med en terroristorganisation, bland annat genom ändringar i lagen om straff för offentlig uppmaning, rekrytering och utbildning avseende terroristbrott. Riksdagen bad samtidigt regeringen utreda straff för själva deltagandet. Lagen täcker alltså en del av löftet, den snävare varianten samröre.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i januari 2020 om straff för samröre med en terroristorganisation, och en lagändring om terroristbrott trädde i kraft 1 mars 2020. Riksdagen uppmanade regeringen 2021 och 2022 att ta fram straff för deltagande, och en promemoria i april 2022 föreslog ett sådant straff. Besluten och lagen täcker en del av löftet.",
         "date": "2026-12-23"
       }
     ]

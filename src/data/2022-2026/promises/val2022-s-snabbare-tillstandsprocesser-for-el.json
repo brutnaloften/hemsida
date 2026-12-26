@@ -17,15 +17,21 @@
   "committee": "MJU",
   "keywords": ["tillståndsprocesser", "tillståndsprövning", "elproduktion", "byråkrati"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i maj 2024 fram ett förslag om effektivare miljöprövning. Riksdagen beslutade om det i oktober 2024, och en ändring i miljöbalken trädde i kraft i januari 2025. Efter ett förslag i februari 2026 om tillståndsprövning för förnybar energi beslutade riksdagen i april 2026, och flera lagar trädde i kraft 1 juli 2026. Riksdagens beslut i februari 2026 om subsidiaritetsprövning av ett EU-förslag om tillståndsförfaranden motverkar löftet. Dokumenten täcker en del av löftet.",
-    "date": "2026-11-24",
+    "reasoning": "Miljöbalken ändrades för effektivare miljöprövning från 1 januari 2025, efter riksdagsbeslut i oktober 2024. Efter riksdagsbeslut i april 2026 trädde nya lagar i kraft 1 juli 2026 med snabbare tillstånd för förnybar energi, till exempel tidsfrister och enklare samråd. Det täcker en del av löftet. Ett riksdagsbeslut i februari 2026 motverkar löftet genom att invända mot ett EU-förslag om snabbare tillståndsprocesser.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i maj 2024 fram ett förslag om effektivare miljöprövning. Riksdagen beslutade om det i oktober 2024, och en ändring i miljöbalken trädde i kraft i januari 2025. Efter ett förslag i februari 2026 om tillståndsprövning för förnybar energi beslutade riksdagen i april 2026, och flera lagar trädde i kraft 1 juli 2026. Riksdagens beslut i februari 2026 om subsidiaritetsprövning av ett EU-förslag om tillståndsförfaranden motverkar löftet. Dokumenten täcker en del av löftet.",
+        "date": "2026-11-24"
       }
     ]
   },

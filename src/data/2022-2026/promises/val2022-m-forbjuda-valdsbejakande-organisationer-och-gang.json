@@ -22,15 +22,21 @@
     "organisationsförbud"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i april 2023 om ett straffbud för deltagande i en terroristorganisation, och den lagändringen trädde i kraft 1 juni 2023. Det täcker en del av löftet. Riksdagen beslutade i maj 2023 om skärpta straff för brott i kriminella nätverk. En utredning föreslog i februari 2026 straffansvar för deltagande i kriminella sammanslutningar, och riksdagen beslutade i juni 2026 om dubbla straff för brott i kriminella nätverk.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade i april 2023 om en särskild straffbestämmelse för deltagande i en terroristorganisation, och ändringen i terroristbrottslagen trädde i kraft den 1 juni 2023. Lagen straffbelägger alltså deltagande i en terroristorganisation, vilket täcker en del av löftet. Riksdagen beslutade också om skärpta straff för brott i kriminella nätverk.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i april 2023 om ett straffbud för deltagande i en terroristorganisation, och den lagändringen trädde i kraft 1 juni 2023. Det täcker en del av löftet. Riksdagen beslutade i maj 2023 om skärpta straff för brott i kriminella nätverk. En utredning föreslog i februari 2026 straffansvar för deltagande i kriminella sammanslutningar, och riksdagen beslutade i juni 2026 om dubbla straff för brott i kriminella nätverk.",
+        "date": "2026-11-24"
       }
     ]
   },

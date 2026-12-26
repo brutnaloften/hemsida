@@ -17,14 +17,20 @@
   "committee": "CU",
   "keywords": ["plan- och bygglagen", "byggregler", "regelförenkling", "bostadsbyggande"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i januari 2020 om större komplementbostadshus, och en ändring i plan- och bygglagen om detta trädde i kraft 1 mars 2020. En statlig utredning föreslog i december 2019 modernare och enklare byggregler, och en i juni 2021 nya, enklare bygglovsregler. Riksdagen godkände i juni 2022 certifierade byggprojekteringsföretag för en enklare byggprocess. Dessa delar täcker bara en del av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen föreslog hösten 2019 att större komplementbostadshus ska tillåtas, och riksdagen beslutade om det i januari 2020. En ändring i plan- och bygglagen trädde i kraft den 1 mars 2020. Två utredningar (2019 och 2021) föreslog enklare byggregler och bygglov, och 2022 godkände riksdagen certifierade byggprojekteringsföretag. Lagen täcker bara en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i januari 2020 om större komplementbostadshus, och en ändring i plan- och bygglagen om detta trädde i kraft 1 mars 2020. En statlig utredning föreslog i december 2019 modernare och enklare byggregler, och en i juni 2021 nya, enklare bygglovsregler. Riksdagen godkände i juni 2022 certifierade byggprojekteringsföretag för en enklare byggprocess. Dessa delar täcker bara en del av löftet.",
         "date": "2026-12-23"
       }
     ]

@@ -20,14 +20,20 @@
   "committee": "SkU",
   "keywords": ["plastpåseskatt", "engångsartiklar", "bärkassar", "plast"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i september 2019 en utredare i uppdrag att utforma en skatt på engångsartiklar. I november 2019 föreslog regeringen en skatt på plastbärkassar, och riksdagen beslutade i januari 2020 om den. Lagen om skatt på plastbärkassar trädde i kraft 1 mars 2020. En utredning i augusti 2020 föreslog skatt på plastmuggar och matlådor av plast. Bärkassarna täcker en del av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen gav i september 2019 en utredare i uppdrag att se över en skatt på engångsartiklar. Riksdagen beslutade i januari 2020 om en skatt på plastbärkassar, och lagen trädde i kraft den 1 mars 2020. Den täcker bärkassedelen av löftet. En utredning om skatt på engångsartiklar lades fram i augusti 2020.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i september 2019 en utredare i uppdrag att utforma en skatt på engångsartiklar. I november 2019 föreslog regeringen en skatt på plastbärkassar, och riksdagen beslutade i januari 2020 om den. Lagen om skatt på plastbärkassar trädde i kraft 1 mars 2020. En utredning i augusti 2020 föreslog skatt på plastmuggar och matlådor av plast. Bärkassarna täcker en del av löftet.",
         "date": "2026-12-23"
       }
     ]

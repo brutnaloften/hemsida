@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["preskription", "sexualbrott", "preskriptionstid", "brottsbalken"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i april 2019 att uppmana regeringen att avskaffa eller förlänga preskriptionstiderna för vissa sexualbrott. Regeringen föreslog i januari 2020 att preskriptionen slopas för våldtäkt och könsstympning av barn, och riksdagen biföll det i april 2020. Lagändringen trädde i kraft 1 maj 2020 och täcker en del av löftet. I september 2020 gav regeringen i uppdrag att se över preskriptionstiderna för allvarliga sexualbrott mot vuxna.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen bad i april 2019 regeringen att slopa eller förlänga preskriptionstiden för vissa sexualbrott. Regeringen föreslog i januari 2020 att preskriptionen slopas för våldtäkt och könsstympning av barn, och riksdagen biföll det i april 2020. Ändringen i brottsbalken trädde i kraft 1 maj 2020 och täcker alltså bara en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i april 2019 att uppmana regeringen att avskaffa eller förlänga preskriptionstiderna för vissa sexualbrott. Regeringen föreslog i januari 2020 att preskriptionen slopas för våldtäkt och könsstympning av barn, och riksdagen biföll det i april 2020. Lagändringen trädde i kraft 1 maj 2020 och täcker en del av löftet. I september 2020 gav regeringen i uppdrag att se över preskriptionstiderna för allvarliga sexualbrott mot vuxna.",
+        "date": "2026-12-24"
       }
     ]
   },

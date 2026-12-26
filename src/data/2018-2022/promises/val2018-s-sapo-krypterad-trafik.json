@@ -17,14 +17,20 @@
   "committee": "JuU",
   "keywords": ["hemlig dataavläsning", "Säkerhetspolisen", "krypterad kommunikation"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i december 2019 fram ett förslag om hemlig dataavläsning, ett hemligt tvångsmedel för att ta sig förbi kryptering. Riksdagen beslutade i februari 2020 om lagen, och den trädde i kraft 1 april 2020. Den låter brottsbekämpande myndigheter läsa information som annars inte är åtkomlig. En utredning från april 2022 föreslog ytterligare utökade hemliga tvångsmedel. Dokumenten täcker en del av löftet.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i december 2019 fram ett förslag om hemlig dataavläsning, och riksdagen beslutade om det i februari 2020. Lagen trädde i kraft den 1 april 2020 och låter brottsbekämpande myndigheter läsa information, även krypterad kommunikation, som annars inte är tillgänglig. Den gäller myndigheter i allmänhet, så löftet täcks bara delvis.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i december 2019 fram ett förslag om hemlig dataavläsning, ett hemligt tvångsmedel för att ta sig förbi kryptering. Riksdagen beslutade i februari 2020 om lagen, och den trädde i kraft 1 april 2020. Den låter brottsbekämpande myndigheter läsa information som annars inte är åtkomlig. En utredning från april 2022 föreslog ytterligare utökade hemliga tvångsmedel. Dokumenten täcker en del av löftet.",
         "date": "2026-12-23"
       }
     ]
