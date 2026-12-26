@@ -20,6 +20,7 @@ import {
   type CandidateFile,
   type SearchPromise,
 } from './riksdag-candidates.ts';
+import { isKeywordCandidate } from './score-link.ts';
 import type { StoredDocument } from './riksdag-ingest.ts';
 
 /** Keywords of at least this many characters match anywhere (Swedish compounds end in the key word). */
@@ -102,11 +103,12 @@ export interface MergeResult {
 
 /**
  * Merge locally matched documents into a promise's candidate file.
- * Existing candidate entries are kept as they are (found_by, score and all);
- * only documents not yet listed are added. New hits are ranked as in the API search and only fill free slots up to
- * the cap, so a full file never changes. Pairs
+ * Existing candidate entries are kept as they are (found_by, score and all), except that an entry
+ * only a scoring run had found gets the keyword labels once it matches by keyword too, so the
+ * recall report stops counting it as missed. Otherwise only documents not yet listed are added. New hits are ranked as in the API search and only fill free slots up to
+ * the cap, so a full file gets no new documents. Pairs
  * in `rejected` are never added. Returns `changed: false` (and the existing
- * file untouched) when nothing was added.
+ * file untouched) when nothing was added or labelled.
  */
 export function mergeCandidates(
   promise: SearchPromise,
@@ -117,24 +119,35 @@ export function mergeCandidates(
 ): MergeResult {
   const known = new Set(existing?.candidates.map((c) => c.dok_id));
   const additions: CandidateDocument[] = [];
+  const labelled = new Map<string, string[]>();
+  const scoreOnly = new Set(
+    existing?.candidates.filter((c) => !isKeywordCandidate(c)).map((c) => c.dok_id),
+  );
   for (const doc of docs) {
-    if (known.has(doc.dok_id) || rejected.has(rejectedKey(promise.id, doc.dok_id))) continue;
+    if (rejected.has(rejectedKey(promise.id, doc.dok_id))) continue;
+    if (scoreOnly.has(doc.dok_id)) {
+      const hits = matchLabels(promise, doc);
+      if (hits.length > 0) labelled.set(doc.dok_id, hits);
+      continue;
+    }
+    if (known.has(doc.dok_id)) continue;
     const labels = matchLabels(promise, doc);
     if (labels.length > 0) additions.push(toCandidate(doc, labels));
   }
   const rank = (a: CandidateDocument, b: CandidateDocument) =>
     b.score - a.score || b.datum.localeCompare(a.datum);
-  const before = existing?.candidates ?? [];
+  const before = (existing?.candidates ?? []).map((c) => {
+    const hits = labelled.get(c.dok_id);
+    return hits ? { ...c, found_by: [...hits, ...c.found_by], score: hits.length } : c;
+  });
   // Existing entries are never reordered or evicted; new ones only fill free slots.
   // Score-only entries (found by a scoring run, see tools/link-scores.ts) do not use up slots.
-  const free = Math.max(
-    0,
-    MAX_CANDIDATES - before.filter((c) => c.found_by.some((l) => !l.startsWith('score:'))).length,
-  );
+  const free = Math.max(0, MAX_CANDIDATES - before.filter(isKeywordCandidate).length);
   const added = additions.sort(rank).slice(0, free);
   const candidates = [...before, ...added];
 
-  if (existing && added.length === 0) return { file: existing, changed: false };
+  if (existing && added.length === 0 && labelled.size === 0)
+    return { file: existing, changed: false };
   return {
     changed: true,
     file: {

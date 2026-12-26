@@ -73,6 +73,54 @@ describe('promiseMatchHash', () => {
 });
 
 describe('mergeCandidates', () => {
+  const entry = (id: string, found_by: string[]) => ({
+    dok_id: id,
+    doktyp: 'bet' as const,
+    rm: '2023/24',
+    beteckning: 'NU1',
+    datum: '2024-01-01',
+    titel: 'T',
+    organ: 'NU',
+    url: `https://data.riksdagen.se/dokument/${id}.html`,
+    found_by,
+    score: 1,
+  });
+  const fileWith = (candidates: ReturnType<typeof entry>[]) => ({
+    ...mergeCandidates(promise, undefined, [], new Set(), '2026-01-01').file,
+    candidates,
+  });
+
+  it('does not let score-only entries use up slots', () => {
+    const scored = Array.from({ length: 15 }, (_, i) => entry(`S${i}`, ['score:run']));
+    const r = mergeCandidates(promise, fileWith(scored), [sdoc('NEW')], new Set(), '2026-10-28');
+    expect(r.file.candidates.map((c) => c.dok_id)).toContain('NEW');
+    const keyword = Array.from({ length: 15 }, (_, i) => entry(`K${i}`, ['keyword:x']));
+    const full = mergeCandidates(
+      promise,
+      fileWith([...keyword, ...scored]),
+      [sdoc('NEW')],
+      new Set(),
+      '2026-10-28',
+    );
+    expect(full.changed).toBe(false);
+  });
+
+  it('adds keyword labels to a score-only entry that later matches by keyword', () => {
+    const r = mergeCandidates(
+      promise,
+      fileWith([entry('S', ['score:run'])]),
+      [sdoc('S')],
+      new Set(),
+      '2026-10-28',
+    );
+    expect(r.changed).toBe(true);
+    expect(r.file.candidates).toHaveLength(1);
+    expect(r.file.candidates[0]!.found_by).toContain('keyword:reservkraft');
+    expect(r.file.candidates[0]!.found_by).toContain('score:run');
+    const again = mergeCandidates(promise, r.file, [sdoc('S')], new Set(), '2026-10-29');
+    expect(again.changed).toBe(false);
+  });
+
   it('creates a valid file, ranked by score then newest', () => {
     const { file, changed } = mergeCandidates(
       promise,
