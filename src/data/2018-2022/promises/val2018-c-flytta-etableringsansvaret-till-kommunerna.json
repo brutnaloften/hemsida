@@ -17,14 +17,20 @@
   "committee": "AU",
   "keywords": ["etableringsuppdraget", "kommunerna", "Arbetsförmedlingen", "nyanlända"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen lade i november 2021 fram ett förslag om att kommunerna ska ansvara för en sammanhållen utbildning för nyanlända som har utbildningsplikt. Riksdagen fattade beslut om detta i februari 2022. Det gäller utbildningsdelen av etableringen. Etableringsprogrammet i övrigt ligger enligt dokumenten kvar hos Arbetsförmedlingen.",
-    "date": "2026-12-23",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i november 2021 fram ett förslag om att kommunerna ska ansvara för en sammanhållen utbildning för nyanlända som har utbildningsplikt. Riksdagen fattade beslut om detta i februari 2022. Det gäller utbildningsdelen av etableringen. Etableringsprogrammet i övrigt ligger enligt dokumenten kvar hos Arbetsförmedlingen.",
         "date": "2026-12-23"
       }
     ]

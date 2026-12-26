@@ -17,15 +17,21 @@
   "committee": "AU",
   "keywords": ["kollektivavtal", "utstationering", "lex Laval", "svenska modellen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i juni 2019 hur ändringarna i EU:s utstationeringsdirektiv ska genomföras. Utländska arbetsgivare skulle följa svenska kollektivavtalsvillkor, och fack skulle kunna vidta stridsåtgärder. Riksdagen beslutade i juni 2020 om lagändringar för likabehandling och skydd vid utstationering. Detta gäller utstationerade arbetstagare, alltså en del av löftet.",
-    "date": "2026-12-24",
+    "reasoning": "En statlig utredning föreslog i juni 2019 hur ändringar i utstationeringsdirektivet skulle genomföras. Regeringen lade fram ett förslag i april 2020 och riksdagen beslutade i juni 2020 om det. En ändring i lagen om utstationering av arbetstagare trädde i kraft den 30 juli 2020. Den gäller likabehandling och skydd för utstationerade, alltså en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i juni 2019 hur ändringarna i EU:s utstationeringsdirektiv ska genomföras. Utländska arbetsgivare skulle följa svenska kollektivavtalsvillkor, och fack skulle kunna vidta stridsåtgärder. Riksdagen beslutade i juni 2020 om lagändringar för likabehandling och skydd vid utstationering. Detta gäller utstationerade arbetstagare, alltså en del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -41,6 +47,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H703150",
+      "designation": "Prop. 2019/20:150",
+      "title": "Mer likabehandling och ett stärkt skydd vid utstationering",
+      "date": "2020-04-07",
+      "url": "https://data.riksdagen.se/dokument/H703150.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H701AU14",
       "designation": "Bet. 2019/20:AU14",
@@ -49,6 +65,16 @@
       "url": "https://data.riksdagen.se/dokument/H701AU14.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-594",
+      "designation": "SFS 2020:594",
+      "title": "Lag (2020:594) om ändring i lagen (1999:678) om utstationering av arbetstagare",
+      "date": "2020-07-30",
+      "url": "https://svenskforfattningssamling.se/doc/2020594.html",
+      "relevance": "partial",
+      "note": "Lagen ger inte alla som arbetar i Sverige en generell rätt till svenska kollektivavtal. Den gäller bara utstationerade arbetstagare, och kollektivavtalsvillkor kan bara krävas genom stridsåtgärder under vissa förutsättningar."
     }
   ]
 }

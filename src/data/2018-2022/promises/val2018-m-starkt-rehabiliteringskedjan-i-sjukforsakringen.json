@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["rehabiliteringskedjan", "sjukförsäkring", "sjukpenning", "återgång i arbete"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Två statliga utredningar lade i januari och april 2020 fram förslag om ändringar i rehabiliteringskedjan och sjukförsäkringen, bland annat mer flexibel delvis sjukpenning. Riksdagen beslutade i mars 2021 om regler som gör att arbetsförmågan efter dag 180 kan prövas senare, och i oktober 2021 om en lagändring om bedömningen efter dag 180. Dokumenten gäller bedömningen av arbetsförmågan i rehabiliteringskedjan, en del av löftet.",
-    "date": "2026-12-24",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Två statliga utredningar lade i januari och april 2020 fram förslag om ändringar i rehabiliteringskedjan och sjukförsäkringen, bland annat mer flexibel delvis sjukpenning. Riksdagen beslutade i mars 2021 om regler som gör att arbetsförmågan efter dag 180 kan prövas senare, och i oktober 2021 om en lagändring om bedömningen efter dag 180. Dokumenten gäller bedömningen av arbetsförmågan i rehabiliteringskedjan, en del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },

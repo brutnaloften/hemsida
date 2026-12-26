@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["kvalificering", "socialförsäkringar", "bosättningsbaserade förmåner", "nyanlända"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i december 2019 en grundpension kopplad till bosättningstid och arbetsbaserad försäkringstid. I juni 2020 föreslog en ny utredning att regeln som räknar bosättningstid i ett tidigare hemland som försäkringstid för grundpension och sjukersättning tas bort. Riksdagen beslutade i juni 2021 att tidsbegränsade uppehållstillstånd blir huvudregel och att permanent tillstånd kräver självförsörjning samt kunskaper i svenska och samhällskunskap. Dokumenten gäller pension, sjukersättning och uppehållstillstånd.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i juni 2021 om ändrade regler i utlänningslagen, och en ändring i studiestödslagen trädde i kraft i juli 2021. I juni 2022 beslutade riksdagen att ta bort regler om tillgodoräknande av försäkringstid, och två lagändringar om socialförsäkringen trädde i kraft i december 2022. Lagarna täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i december 2019 en grundpension kopplad till bosättningstid och arbetsbaserad försäkringstid. I juni 2020 föreslog en ny utredning att regeln som räknar bosättningstid i ett tidigare hemland som försäkringstid för grundpension och sjukersättning tas bort. Riksdagen beslutade i juni 2021 att tidsbegränsade uppehållstillstånd blir huvudregel och att permanent tillstånd kräver självförsörjning samt kunskaper i svenska och samhällskunskap. Dokumenten gäller pension, sjukersättning och uppehållstillstånd.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -51,6 +57,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H803191",
+      "designation": "Prop. 2020/21:191",
+      "title": "Ändrade regler i utlänningslagen",
+      "date": "2021-04-29",
+      "url": "https://data.riksdagen.se/dokument/H803191.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H801SfU28",
       "designation": "Bet. 2020/21:SfU28",
@@ -59,6 +75,56 @@
       "url": "https://data.riksdagen.se/dokument/H801SfU28.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2021-770",
+      "designation": "SFS 2021:770",
+      "title": "Lag (2021:770) om ändring i studiestödslagen (1999:1395)",
+      "date": "2021-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/2021770.html",
+      "relevance": "partial",
+      "note": "Lagen ändrar bara studiestödet och genomför inte ett allmänt system där bidrag och välfärd stegvis kvalificeras genom arbete eller permanent bosättning. Övriga bidrag och välfärdsförmåner omfattas inte."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H903237",
+      "designation": "Prop. 2021/22:237",
+      "title": "Borttagande av regler för tillgodoräknande av försäkringstid i vissa situationer",
+      "date": "2022-04-19",
+      "url": "https://data.riksdagen.se/dokument/H903237.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H901SfU30",
+      "designation": "Bet. 2021/22:SfU30",
+      "title": "Borttagande av regler för tillgodoräknande av försäkringstid",
+      "date": "2022-06-13",
+      "url": "https://data.riksdagen.se/dokument/H901SfU30.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1266",
+      "designation": "SFS 2022:1266",
+      "title": "Lag (2022:1266) om ändring i socialförsäkringsbalken",
+      "date": "2022-12-02",
+      "url": "https://svenskforfattningssamling.se/doc/20221266.html",
+      "relevance": "partial",
+      "note": "Ingen generell koppling av tillgång till bidrag och välfärd till arbete eller permanent och laglig bosättning, ingen stegvis kvalificering för nyanlända och inga ändringar för andra förmåner (sjukersättning och aktivitetsersättning berörs inte)."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-1267",
+      "designation": "SFS 2022:1267",
+      "title": "Lag (2022:1267) om ändring i lagen (2010:111) om införande av socialförsäkringsbalken",
+      "date": "2022-12-02",
+      "url": "https://svenskforfattningssamling.se/doc/20221267.html",
+      "relevance": "partial",
+      "note": "Lagen inför inget generellt system där tillgång till bidrag och välfärd kräver arbete eller permanent och laglig bosättning; den rör bara garantipension och omställningspension, och sjukersättning/aktivitetsersättning berörs inte."
     }
   ]
 }

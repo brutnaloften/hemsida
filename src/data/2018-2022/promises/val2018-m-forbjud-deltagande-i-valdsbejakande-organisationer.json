@@ -22,15 +22,21 @@
     "föreningsfrihet"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juli 2019 en utredare i uppdrag att överväga straffansvar för deltagande i rasistiska organisationer, och utredningen lade i maj 2021 fram ett sådant förslag. Riksdagen beslutade i januari 2020 om straff för samröre med terroristorganisation, och därefter i juni 2021 och maj 2022 om tillkännagivanden om att göra deltagande i terroristorganisation straffbart. Dokumenten gäller rasistiska och terroristorganisationer, alltså en del av löftet.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i januari 2020 om ett särskilt straffansvar för samröre med en terroristorganisation, och lagändringen trädde i kraft den 1 mars 2020. Efter ett nytt förslag om en samlad terrorismlagstiftning beslutade riksdagen i maj 2022, och en ny terroristbrottslag trädde i kraft den 1 juli 2022. Lagarna täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juli 2019 en utredare i uppdrag att överväga straffansvar för deltagande i rasistiska organisationer, och utredningen lade i maj 2021 fram ett sådant förslag. Riksdagen beslutade i januari 2020 om straff för samröre med terroristorganisation, och därefter i juni 2021 och maj 2022 om tillkännagivanden om att göra deltagande i terroristorganisation straffbart. Dokumenten gäller rasistiska och terroristorganisationer, alltså en del av löftet.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -46,6 +52,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H70336",
+      "designation": "Prop. 2019/20:36",
+      "title": "Ett särskilt straffansvar för samröre med en terroristorganisation",
+      "date": "2019-10-29",
+      "url": "https://data.riksdagen.se/dokument/H70336.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H701JuU13",
       "designation": "Bet. 2019/20:JuU13",
@@ -54,6 +70,16 @@
       "url": "https://data.riksdagen.se/dokument/H701JuU13.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-14",
+      "designation": "SFS 2020:14",
+      "title": "Lag (2020:14) om ändring i lagen (2010:299) om straff för offentlig uppmaning, rekrytering och utbildning avseende terroristbrott och annan särskilt allvarlig brottslighet",
+      "date": "2020-03-01",
+      "url": "https://svenskforfattningssamling.se/doc/202014.html",
+      "relevance": "partial",
+      "note": "Lagen ininför inget generellt förbud mot deltagande eller medlemskap i våldsbejakande organisationer, och den gäller bara terroristorganisationer och vissa stödhandlingar, inte våldsbejakande organisationer i allmänhet."
     },
     {
       "kind": "sou",
@@ -76,6 +102,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H903133",
+      "designation": "Prop. 2021/22:133",
+      "title": "En samlad straffrättslig terrorismlagstiftning",
+      "date": "2022-03-01",
+      "url": "https://data.riksdagen.se/dokument/H903133.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H901JuU31",
       "designation": "Bet. 2021/22:JuU31",
@@ -84,6 +120,16 @@
       "url": "https://data.riksdagen.se/dokument/H901JuU31.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2022-666",
+      "designation": "SFS 2022:666",
+      "title": "Terroristbrottslag (2022:666)",
+      "date": "2022-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2022666.html",
+      "relevance": "partial",
+      "note": "Lagen förbjuder inte deltagande eller medlemskap i våldsbejakande organisationer generellt; den gäller bara terroristorganisationer och kräver stödhandlingar."
     }
   ]
 }

@@ -22,15 +22,21 @@
     "äktenskapsbalken"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i november 2018 att förbjuda erkännande av utländska barnäktenskap när en part är under 18 år. I maj 2020 uppmanade riksdagen regeringen att snabbt föreslå strängare regler mot utländska månggiften. Regeringen lade i mars 2021 fram ett förslag om förbud mot erkännande av utländska månggiften, och riksdagen fattade beslut om det i maj 2021. Dokumenten gäller erkännande av utländska äktenskap.",
-    "date": "2026-12-24",
+    "reasoning": "Riksdagen beslutade i november 2018 om förbud mot att erkänna utländska barnäktenskap, och i maj 2020 om ökat skydd mot hedersrelaterad brottslighet. Lagändringar i brottsbalken och i lagen om vård av unga trädde i kraft 1 juli 2020. Riksdagen beslutade också i maj 2021 om förbud mot att erkänna utländska månggiften. Dokumenten täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i november 2018 att förbjuda erkännande av utländska barnäktenskap när en part är under 18 år. I maj 2020 uppmanade riksdagen regeringen att snabbt föreslå strängare regler mot utländska månggiften. Regeringen lade i mars 2021 fram ett förslag om förbud mot erkännande av utländska månggiften, och riksdagen fattade beslut om det i maj 2021. Dokumenten gäller erkännande av utländska äktenskap.",
+        "date": "2026-12-24"
       }
     ]
   },
@@ -46,6 +52,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H703131",
+      "designation": "Prop. 2019/20:131",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-03-24",
+      "url": "https://data.riksdagen.se/dokument/H703131.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H701CU17",
       "designation": "Bet. 2019/20:CU17",
@@ -54,6 +70,36 @@
       "url": "https://data.riksdagen.se/dokument/H701CU17.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "H701JuU23",
+      "designation": "Bet. 2019/20:JuU23",
+      "title": "Ökat skydd mot hedersrelaterad brottslighet",
+      "date": "2020-05-14",
+      "url": "https://data.riksdagen.se/dokument/H701JuU23.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-349",
+      "designation": "SFS 2020:349",
+      "title": "Lag (2020:349) om ändring i brottsbalken",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020349.html",
+      "relevance": "partial",
+      "note": "Ingen reglering av månggifte och ingen ändring av äktenskapsrättens regler (t.ex. ogiltigförklaring eller förbud mot erkännande); det är en straffbestämmelse, inte ett civilrättsligt undantagslöst förbud."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-352",
+      "designation": "SFS 2020:352",
+      "title": "Lag (2020:352) om ändring i lagen (1990:52) med särskilda bestämmelser om vård av unga",
+      "date": "2020-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2020352.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inget generellt undantagslöst förbud mot barnäktenskap och inget förbud mot månggifte; själva barnäktenskapsbrottet ligger i brottsbalken."
     },
     {
       "kind": "prop",

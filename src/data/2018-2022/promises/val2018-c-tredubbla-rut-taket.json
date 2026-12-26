@@ -17,14 +17,20 @@
   "committee": "SkU",
   "keywords": ["RUT-avdrag", "skattereduktion", "hushållsnära tjänster", "tak"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2019 att höja taket för RUT-avdraget från 25 000 till 50 000 kronor, alltså en fördubbling. En statlig utredning i januari 2020 föreslog fyra nya RUT-tjänster och ett högre gemensamt tak för ROT och RUT på 75 000 kronor. En utredning i september 2020 gällde särskilt RUT-avdrag för personer över 65 år, med extra tjänster för den gruppen.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i april 2019 fram ett förslag om höjt tak för rutavdraget. Riksdagen beslutade om det i juni 2019, och ändringarna började gälla 1 juli 2019. Utredningar 2020 gällde fler ruttjänster, höjt tak och rutavdrag för äldre. Regeringen lade i september 2020 fram budgetpropositionen för 2021. Lagen som genomför löftet trädde i kraft den 1 januari 2021 och ändrar reglerna om rutavdraget i inkomstskattelagen.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i juni 2019 att höja taket för RUT-avdraget från 25 000 till 50 000 kronor, alltså en fördubbling. En statlig utredning i januari 2020 föreslog fyra nya RUT-tjänster och ett högre gemensamt tak för ROT och RUT på 75 000 kronor. En utredning i september 2020 gällde särskilt RUT-avdrag för personer över 65 år, med extra tjänster för den gruppen.",
         "date": "2026-12-23"
       }
     ]
@@ -39,6 +45,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "H60389",
+      "designation": "Prop. 2018/19:89",
+      "title": "Höjt tak för rutavdrag",
+      "date": "2019-04-09",
+      "url": "https://data.riksdagen.se/dokument/H60389.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "H601SkU20",
       "designation": "Bet. 2018/19:SkU20",
@@ -47,6 +63,36 @@
       "url": "https://data.riksdagen.se/dokument/H601SkU20.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-450",
+      "designation": "SFS 2019:450",
+      "title": "Lag (2019:450) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019450.html",
+      "relevance": "partial",
+      "note": "Lagen tredubblar inte taket och inkluderar inga fler tjänster i rutavdraget."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-451",
+      "designation": "SFS 2019:451",
+      "title": "Lag (2019:451) om ändring i lagen (2009:194) om förfarandet vid skattereduktion för hushållsarbete",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019451.html",
+      "relevance": "partial",
+      "note": "Ingen utökning av vilka tjänster som ger rutavdrag; och taket för rutavdrag blir inte tredubblat utan fördubblat (25 000 till 50 000)."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2019-452",
+      "designation": "SFS 2019:452",
+      "title": "Lag (2019:452) om ändring i skatteförfarandelagen (2011:1244)",
+      "date": "2019-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2019452.html",
+      "relevance": "partial",
+      "note": "Taket tredubblas inte (det går från 25 000 till 50 000, en fördubbling för vissa) och inga fler tjänster inkluderas."
     },
     {
       "kind": "sou",
@@ -66,6 +112,26 @@
       "date": "2020-09-16",
       "url": "https://data.riksdagen.se/dokument/H8B352.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "H8031",
+      "designation": "Prop. 2020/21:1",
+      "title": "Budgetpropositionen för 2021",
+      "date": "2020-09-21",
+      "url": "https://data.riksdagen.se/dokument/H8031.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2020-1068",
+      "designation": "SFS 2020:1068",
+      "title": "Lag (2020:1068) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2021-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20201068.html",
+      "relevance": "full",
       "note": null
     }
   ]

@@ -20,14 +20,20 @@
   "committee": "SkU",
   "keywords": ["reseavdrag", "avståndsbaserat", "arbetsresor"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i april 2022 fram ett förslag om en skattelättnad för arbetsresor som baseras på avstånd och gäller oavsett färdmedel, och riksdagen biföll det i juni 2022. Lagen utfärdades samma månad och skulle börja gälla den 1 januari 2023. I december 2022 beslutade riksdagen att lagen skulle utgå, så den började aldrig gälla. Eftersom lagen upphävdes innan den skulle börja gälla räknas den inte som genomförd, och löftet står kvar som pågående.",
-    "date": "2026-12-23",
+    "reasoning": "Regeringen lade i april 2022 fram ett förslag om en skattelättnad för arbetsresor som baseras på avstånd och gäller oavsett färdmedel, och riksdagen biföll det i juni 2022. Lagen utfärdades samma månad och skulle börja gälla den 1 januari 2023. I december 2022, efter mandatperiodens slut, beslutade riksdagen att lagen skulle utgå, så den upphävdes innan den började gälla. Därför räknas löftet inte som genomfört under mandatperioden.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
+        "date": "2026-12-23"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i april 2022 fram ett förslag om en skattelättnad för arbetsresor som baseras på avstånd och gäller oavsett färdmedel, och riksdagen biföll det i juni 2022. Lagen utfärdades samma månad och skulle börja gälla den 1 januari 2023. I december 2022 beslutade riksdagen att lagen skulle utgå, så den började aldrig gälla. Eftersom lagen upphävdes innan den skulle börja gälla räknas den inte som genomförd, och löftet står kvar som pågående.",
         "date": "2026-12-23"
       }
     ]
