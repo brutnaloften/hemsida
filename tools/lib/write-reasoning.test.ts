@@ -296,6 +296,12 @@ describe('write-reasoning', () => {
     expect(reasoningProblems(`${ok} Lagen täcker hela löftet.`, [], true, 'partial')).toContain(
       'claims full coverage',
     );
+    expect(
+      reasoningProblems(`${ok} Lagen genomför löftet som helhet.`, [], true, 'partial'),
+    ).toContain('claims full coverage');
+    expect(
+      reasoningProblems(`${ok} Anslaget som helhet minskade.`, [], true, 'partial'),
+    ).not.toContain('claims full coverage');
     expect(reasoningProblems(`${ok} Lagen täcker hela löftet.`, [], true)).toEqual([]);
     expect(reasoningProblems(`${ok} Lagen täcker löftet.`, [], true, 'unconfirmed_full')).toContain(
       'must say the coverage is unconfirmed',

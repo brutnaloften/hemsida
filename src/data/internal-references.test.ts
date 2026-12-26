@@ -9,7 +9,7 @@ const dataRoot = fileURLToPath(new URL('.', import.meta.url));
  * tool names. The pattern is deliberately narrow so ordinary Swedish words do not match.
  */
 const INTERNAL =
-  /\bhemsida-[a-z0-9]+|\b(?:docs|tools)\/[\w.-]+|\b[\w-]+\.md\b|\bPR\s*#?\d+|\bpnpm\s+\w+|\bbd\s+(?:show|create|update|close|note)\b/i;
+  /\bhemsida-[a-z0-9]+|\b(?:docs|tools)\/[\w.-]+|\b[\w-]+\.md\b|\b(?:PR|[Pp]ull request)\s*#?\d+|\bpnpm\s+\w+|\bbd\s+(?:show|create|update|close|note)\b/;
 
 function strings(value: unknown, path: string, out: [string, string][]) {
   if (typeof value === 'string') out.push([path, value]);
@@ -38,19 +38,25 @@ describe('site-facing promise text', () => {
   });
 
   it('matcher flags internal references and spares ordinary text', () => {
-    for (const s of ['se docs/budget-promises.md', 'hemsida-9lbv', 'PR #12', 'tools/x.ts'])
+    for (const s of ['se docs/budget-promises.md', 'hemsida-9lbv', 'PR #12', 'PR 5', 'tools/x.ts'])
       expect(INTERNAL.test(s)).toBe(true);
-    for (const s of ['Regeringens docs är klara', 'prop. 2023/24:1', 'ett bd av lagen'])
+    for (const s of [
+      'Regeringens docs är klara',
+      'prop. 2023/24:1',
+      'ett bd av lagen',
+      'pr 5',
+      'Pr 12',
+    ])
       expect(INTERNAL.test(s)).toBe(false);
   });
 
-  it('contains no bead IDs, doc paths, PR numbers or tool names in reasoning or evidence notes', () => {
+  it('contains no bead IDs, doc paths, PR numbers or tool names in any site-facing text', () => {
     const problems: string[] = [];
     for (const file of promiseFiles()) {
       const p = JSON.parse(readFileSync(file, 'utf8'));
       const texts: [string, string][] = [];
-      strings(p.verdict, 'verdict', texts);
-      strings(p.evidence, 'evidence', texts);
+      for (const key of ['title', 'description', 'source', 'verdict', 'evidence'])
+        strings(p[key], key, texts);
       for (const [path, text] of texts) {
         if (/\.(url|dok_id|id)$/.test(path)) continue;
         const m = INTERNAL.exec(text);
