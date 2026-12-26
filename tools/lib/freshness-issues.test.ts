@@ -12,13 +12,30 @@ describe('planActions', () => {
   });
 
   it('does nothing when the open issue is already up to date', () => {
-    const open = [{ number: 3, title: issueTitle(stale.id), body: issueBody(stale, today) }];
+    const open = [{ number: 3, title: issueTitle(stale.id), body: issueBody(stale) }];
     expect(planActions([stale], open, today)).toEqual([]);
   });
 
   it('updates when the reason changed', () => {
-    const open = [{ number: 3, title: issueTitle(stale.id), body: issueBody(stale, '2026-10-01') }];
+    const body = issueBody({ ...stale, reason: 'latest period 2024, expected 2025' });
+    const open = [{ number: 3, title: issueTitle(stale.id), body }];
     expect(planActions([stale], open, today)).toMatchObject([{ type: 'update', number: 3 }]);
+  });
+
+  it('does not update when only the age and the run date changed', () => {
+    const aged = (days: number) => ({
+      ...stale,
+      reason: `last fetched 2026-09-01, ${days} days ago (max 30)`,
+    });
+    const open = [{ number: 3, title: issueTitle(stale.id), body: issueBody(aged(61)) }];
+    expect(planActions([aged(68)], open, '2026-11-08')).toEqual([]);
+  });
+
+  it('closes the issue of a dataset that is no longer tracked', () => {
+    const open = [{ number: 6, title: issueTitle('gone'), body: '' }];
+    expect(planActions([fresh], open, today)).toMatchObject([
+      { type: 'close', id: 'gone', number: 6 },
+    ]);
   });
 
   it('matches by title when the marker is missing', () => {
@@ -27,12 +44,12 @@ describe('planActions', () => {
   });
 
   it('closes the issue when the dataset is fresh', () => {
-    const open = [{ number: 5, title: issueTitle('budget'), body: issueBody(fresh, today) }];
+    const open = [{ number: 5, title: issueTitle('budget'), body: issueBody(fresh) }];
     expect(planActions([fresh], open, today)).toMatchObject([{ type: 'close', number: 5 }]);
   });
 
   it('collapses duplicates onto the oldest issue', () => {
-    const body = issueBody(stale, today);
+    const body = issueBody(stale);
     const open = [
       { number: 9, title: issueTitle(stale.id), body },
       { number: 7, title: issueTitle(stale.id), body },

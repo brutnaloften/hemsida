@@ -9,7 +9,7 @@ Turn one stale dataset into one data PR. Argument: a dataset id (`budget`, `macr
 
 ## 1. Resolve the dataset and issue
 
-- Issue number given: `gh issue view <n> --json title,body,labels`. The body starts with a marker `<!-- data-stale:<id> -->`; `<id>` is the dataset. Stop if the label is not `data-stale` or the issue is closed.
+- Issue number given: `gh issue view <n> --json title,body,labels,state`. The body starts with a marker `<!-- data-stale:<id> -->`; `<id>` is the dataset. Stop if the label is not `data-stale` or the state is not `OPEN`.
 - Dataset id given: find its open issue with `gh issue list --label data-stale --state open --json number,title,body` (match the marker or the title `Stale dataset: <id>`). No issue is fine; the PR then closes nothing.
 - Confirm it is really stale: `node --experimental-strip-types tools/check-freshness.ts` (exit 1 means stale; the line for `<id>` gives the reason). If the dataset is fresh, say so and stop. Rules live in `tools/lib/freshness-check.ts`.
 - Check no PR for it is already open: `gh pr list --search "<id> in:title,body" --state open`.
@@ -44,18 +44,13 @@ For `riksdag-2022-2026` the store is gitignored, so the committed diff is only t
 
 ## 5. Dataset gotchas (check before committing)
 
-Full background: `docs/budget-data.md` (Gotchas, Refresh).
-
 **budget (ESV/Statskontoret)**
 
-- The tool scrapes the listing page and picks the newest zip per type. Verify the files and status in the output match the release you expect; the annual endpoint silently returns the wrong file for monthly URLs (the tool validates headers; do not bypass).
-- Anslag codes are only unique within one release, so everything is regenerated from one release of each file. Never merge old and new rows.
-- Discontinued anslag carry a space-and-year suffix (`0501003 2024`); a plain and a suffixed code are different anslag.
-- Revenue finality is configuration: when ESV publishes a definitive revenue file, raise `--revenue-final-through` (default `DEFAULT_REVENUE_FINAL_THROUGH` in `tools/lib/budget-ingest.ts`) in the same PR.
-- Empty is not zero: `null` cells stay `null`.
-- `meta.json` keeps the previous `fetched` date when the CSV sha256 is unchanged; a no-op rerun must give no data diff.
-- After the run `pnpm test` must pass; `src/lib/budget/data.test.ts` checks the 2024 totals against the reconciliation (saldo about -104.27 mdkr).
-- Zip entry names are CP437-garbled; the tool opens the single entry. Never match by name.
+The gotchas live in `docs/budget-data.md` ("Gotchas" and "Refresh"); read both before committing. Then check:
+
+- The files and status in the tool output match the release you expect.
+- A definitive revenue file raises `--revenue-final-through` in the same PR.
+- A rerun gives no further data diff, and `pnpm test` passes (the 2024 reconciliation is one of the tests).
 
 **macro (SCB PxWebApi v2)**
 
@@ -67,15 +62,15 @@ Full background: `docs/budget-data.md` (Gotchas, Refresh).
 
 - Incremental: fetches documents after the per-type cursor minus a lookback; interrupted runs resume from the cursor. Requests are 1 per second.
 - The 2022-2026 term is treated as closed by one fetch on or after 2026-10-31; after that the dataset is final and not stale again.
-- Fetching does not edit promise files. Matching (`match-riksdag-candidates.ts`) and any evidence or verdict change are separate PRs, one per change.
+- Fetching does not edit promise files. Matching (`match-riksdag-candidates.ts`) and any evidence or verdict change are a separate PR from the refresh, one PR for the whole run (AGENTS.md, "Data changes").
 
 ## 6. Gates
 
-`pnpm build`, `pnpm fmt:check` (run `pnpm fmt` if only formatting fails), `pnpm test`, `pnpm typecheck`. If a data schema test fails, the data is wrong or the schema needs a deliberate change, not a workaround.
+`pnpm build`, `pnpm fmt:check` (run `pnpm fmt` if only formatting fails), `pnpm test`, `pnpm typecheck`, and `pnpm typecheck` inside `tools/`. If a data schema test fails, the data is wrong or the schema needs a deliberate change, not a workaround.
 
 ## 7. PR
 
-Commit with Conventional Commits: `chore(data): refresh <id> (<latestPeriod>)`. `tools/lib/pr.ts` (`openPrPerChange`) is the helper for one branch, commit and PR per change when scripting several; for a single dataset plain `git push -u origin <branch>` and `gh pr create` are enough.
+Commit with Conventional Commits: `chore(data): refresh <id> (<latestPeriod>)`. Use plain `git push -u origin <branch>` and `gh pr create`. Do not use `openPrPerChange` from `tools/lib/pr.ts`: a refresh is one commit and one PR for the whole run, and the helper does `git reset --hard`, which throws away the uncommitted ingest output.
 
 PR body: `Closes #<n>` when there is an issue, what ran (command, source files/releases used), the diff summary from step 4, and gate results. No Claude attribution line or session link. Then wait for CI and fix failures.
 
@@ -85,7 +80,7 @@ Do not merge unless auto-run mode applies (squash-merge once CI is green and `co
 
 ## Rules
 
-- One dataset per PR; one data change, one PR.
+- One dataset per PR: everything one ingest run changed goes in that PR.
 - Never hand-edit generated data files; fix the tool instead (separate bead).
 - Never push to `main`. Never skip a failing validation.
-- A new gotcha belongs in this file and `docs/budget-data.md`.
+- A new budget gotcha goes in `docs/budget-data.md` only; a macro or riksdag one goes in this file.
