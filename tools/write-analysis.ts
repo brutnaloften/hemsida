@@ -1,0 +1,580 @@
+/**
+ * Write the Analys page sections and the Klart / Återstår lists of promises (bead hemsida-jpgr,
+ * docs/design/analys-page.md):
+ *
+ *   node --experimental-strip-types tools/write-analysis.ts --ids <id,id,...> | --ids-file f.json
+ *     [--term 2026-2030] [--sections meaning,perspectives,effects,ideology,progress]
+ *     [--model claude-sonnet-5-5] [--judge claude|fake] [--concurrency 3] [--force] [--stale-only]
+ *     [--dry-run] [--report tools/out/analysis-report.json] [--prompts-dir <dir>]
+ *     [--text-dir tools/out/riksdag-text] [--sfs-text-dir tools/out/sfs-text] [--source-dir tools/out]
+ *
+ * Runs on the local Claude login only (the `claude` judge refuses an API key). Input per promise:
+ * its source page (`<source-dir>/<source-id>.txt`, form-feed separated pages from
+ * tools/extract-pdf-text.ts), its verdict and reasoning, its agreement entries, its budget and
+ * statistic evidence and passages from each Riksdag evidence document (cached text, fetched at
+ * 1 request/s when missing). Three model calls at most: perspectives, the descriptive sections
+ * (meaning, effects, ideology) and the progress lists. Every answer is checked
+ * (tools/lib/analysis/); a failing answer is retried with its problems listed (once, twice for
+ * the short progress call). Perspectives
+ * and progress are kept or dropped whole; of the descriptive sections only the failing ones are
+ * dropped.
+ *
+ * A field whose `basis` matches the promise is skipped unless --force; --stale-only rewrites only
+ * fields that exist and are stale (for the incremental pipeline). --dry-run builds the prompts
+ * without a model call. Writes `analysis` and `progress` into the promise file and a report with
+ * tokens, SDK-reported cost and time per promise. Run `pnpm fmt` afterwards.
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { writeJson } from './lib/json.ts';
+import { retryPrompt } from './lib/analysis/checks.ts';
+import {
+  executionAllowed,
+  impactPassages,
+  isOppositionOnly,
+  ownActs,
+  searchTerms,
+  selectPassages,
+  sourceExcerpt,
+  type AnalysisContext,
+  type DocumentMaterial,
+} from './lib/analysis/material.ts';
+import {
+  overviewJudge,
+  overviewProblems,
+  OVERVIEW_INSTRUCTIONS,
+  renderOverviewPrompt,
+  toOverviewSections,
+  unflattenOverview,
+  type RawOverview,
+  type SectionProblem,
+} from './lib/analysis/overview.ts';
+import {
+  absenceWarnings,
+  perspectiveProblems,
+  perspectivesJudge,
+  PERSPECTIVES_INSTRUCTIONS,
+  renderPerspectivesPrompt,
+  toPerspectives,
+  unflatten,
+  type RawPerspectives,
+} from './lib/analysis/perspectives.ts';
+import {
+  progressAllowed,
+  progressJudge,
+  progressProblems,
+  PROGRESS_INSTRUCTIONS,
+  renderProgressPrompt,
+  toProgress,
+  unflattenProgress,
+  withoutSourceCites,
+  type RawProgress,
+} from './lib/analysis/progress.ts';
+import {
+  annotateParagraphs,
+  createTextFetcher,
+  parseRiksdagText,
+  type Paragraph,
+} from './lib/riksdag-text.ts';
+import {
+  agreementName,
+  AGREEMENT_OUTCOME_PHRASES,
+  analysisSchema,
+  isCurrent,
+  isRiksdagEvidence,
+  progressCiteId,
+  promiseSchema,
+  sourceSchema,
+  evidenceBasis,
+  type Analysis,
+  type PromiseRecord,
+  type RiksdagEvidence,
+} from './lib/schema.ts';
+import type { StructuredJudge } from './lib/submission/structured-judge.ts';
+import { termDateRange } from './lib/submission/sources.ts';
+
+const SECTIONS = ['meaning', 'perspectives', 'effects', 'ideology', 'progress'] as const;
+type Section = (typeof SECTIONS)[number];
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const { values } = parseArgs({
+  options: {
+    ids: { type: 'string' },
+    'ids-file': { type: 'string' },
+    term: { type: 'string', default: '2026-2030' },
+    sections: { type: 'string', default: SECTIONS.join(',') },
+    model: { type: 'string', default: 'claude-sonnet-5-5' },
+    judge: { type: 'string', default: 'claude' },
+    concurrency: { type: 'string', default: '3' },
+    force: { type: 'boolean', default: false },
+    'stale-only': { type: 'boolean', default: false },
+    'dry-run': { type: 'boolean', default: false },
+    report: { type: 'string', default: 'tools/out/analysis-report.json' },
+    'text-dir': { type: 'string', default: 'tools/out/riksdag-text' },
+    'sfs-text-dir': { type: 'string', default: 'tools/out/sfs-text' },
+    'source-dir': { type: 'string', default: 'tools/out' },
+    date: { type: 'string' },
+    /** Write each rendered prompt to <dir>/<id>.<call>.txt, to read what the model sees. */
+    'prompts-dir': { type: 'string' },
+  },
+});
+
+const sections = new Set(values.sections!.split(',').map((s) => s.trim()) as Section[]);
+for (const s of sections) {
+  if (!SECTIONS.includes(s)) {
+    console.error(`unknown section ${s}; expected ${SECTIONS.join(', ')}`);
+    process.exit(1);
+  }
+}
+const promiseDir = resolve(root, 'src/data', values.term!, 'promises');
+const ids: string[] = values.ids
+  ? values.ids
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+  : values['ids-file']
+    ? (JSON.parse(readFileSync(values['ids-file'], 'utf8')) as string[])
+    : [];
+if (ids.length === 0) {
+  console.error('give --ids or --ids-file');
+  process.exit(1);
+}
+const now = new Date();
+const today = values.date ?? now.toISOString().slice(0, 10);
+const termRunning = termDateRange(values.term!).end.getTime() > now.getTime();
+const fetchText = createTextFetcher({ cacheDir: resolve(root, values['text-dir']!) });
+
+function loadSource(id: string) {
+  const file = resolve(root, 'src/data/sources', `${id}.json`);
+  return existsSync(file) ? sourceSchema.parse(JSON.parse(readFileSync(file, 'utf8'))) : undefined;
+}
+
+async function documentParagraphs(e: RiksdagEvidence): Promise<Paragraph[]> {
+  if (e.kind === 'sfs') {
+    const file = resolve(root, values['sfs-text-dir']!, `${e.dok_id}.txt`);
+    const raw = existsSync(file) ? readFileSync(file, 'utf8') : ((await fetchText(e.dok_id)) ?? '');
+    return raw
+      .split(/(?<=[.:])\s+(?=\d+ (?:kap\.|§))|\n\s*\n/)
+      .map((text, index) => ({
+        text: text.replace(/\s+/g, ' ').trim(),
+        heading: false,
+        index,
+        section: '',
+        anslag: null,
+        speaker: { kind: 'other' as const, parties: [], label: 'Lagtexten' },
+      }))
+      .filter((p) => p.text.length > 0);
+  }
+  const raw = await fetchText(e.dok_id);
+  return raw ? annotateParagraphs(parseRiksdagText(raw), e.kind) : [];
+}
+
+const fmtMn = (n: number) => `${Math.round(n).toLocaleString('sv-SE')} mn kr`;
+
+async function buildContext(p: PromiseRecord): Promise<AnalysisContext> {
+  const terms = searchTerms(p);
+  const documents: DocumentMaterial[] = [];
+  const riksdag = p.evidence.filter(isRiksdagEvidence);
+  const withParas: {
+    kind: string;
+    designation: string;
+    relevance: string;
+    paragraphs: Paragraph[];
+  }[] = [];
+  // Fewer documents get more room each; the whole input stays around 40 000 characters.
+  const perDoc = Math.max(5000, Math.min(14000, Math.floor(36000 / Math.max(1, riksdag.length))));
+  for (const e of riksdag) {
+    const paras = await documentParagraphs(e);
+    withParas.push({
+      kind: e.kind,
+      designation: e.designation,
+      relevance: e.relevance,
+      paragraphs: paras,
+    });
+    const impact =
+      e.kind === 'prop' || e.kind === 'sou' || e.kind === 'ds' ? impactPassages(paras, terms) : '';
+    documents.push({
+      id: e.dok_id,
+      kind: e.kind,
+      label: e.designation,
+      fullText: paras.map((x) => x.text).join('\n'),
+      passages: selectPassages(paras, terms, perDoc),
+      ...(impact ? { impact } : {}),
+    });
+  }
+  for (const e of p.evidence) {
+    const id = progressCiteId(e);
+    if (id === undefined || isRiksdagEvidence(e)) continue;
+    const text =
+      e.kind === 'budget'
+        ? `Anslaget ${e.anslag.kod} ${e.anslag.namn}: ${fmtMn(e.amounts.before)} ${e.years.from}, ${fmtMn(e.amounts.after)} ${e.years.to} (${e.tier === 'outcome' ? 'utfall' : 'anvisat'}, löpande priser). Täcker ${e.relevance === 'full' ? 'hela' : 'en del av'} löftet.${e.note ? ` ${e.note}` : ''}`
+        : e.kind === 'statistic'
+          ? `Statistikserien ${e.series}: ${e.baseline.v} (${e.baseline.period}), ${e.latest.v} (${e.latest.period}). Täcker ${e.relevance === 'full' ? 'hela' : 'en del av'} löftet.${e.note ? ` ${e.note}` : ''}`
+          : '';
+    if (text) {
+      documents.push({ id, kind: e.kind, label: id, fullText: text, passages: text });
+    }
+  }
+  const src = loadSource(p.source.id);
+  const srcFile = resolve(root, values['source-dir']!, `${p.source.id}.txt`);
+  const pages = existsSync(srcFile) ? readFileSync(srcFile, 'utf8').split('\f') : [];
+  const agreementNotes = p.evidence.flatMap((e) => {
+    if (e.kind !== 'agreement') return [];
+    const a = loadSource(e.source);
+    const name = a ? agreementName(a) : e.source;
+    return [
+      `${AGREEMENT_OUTCOME_PHRASES[e.outcome]} ${name} (${e.date}).${e.note ? ` ${e.note}` : ''}`,
+    ];
+  });
+  return {
+    promise: p,
+    termRunning,
+    ...(src && pages.length > 0
+      ? {
+          source: {
+            id: src.id,
+            title: src.title,
+            pages,
+            excerpt: sourceExcerpt(pages, p.source.page),
+          },
+        }
+      : {}),
+    agreementNotes,
+    documents,
+    ...(isOppositionOnly(p) ? { opposition: { acts: ownActs(p, withParas) } } : {}),
+  };
+}
+
+interface CallReport {
+  call: 'perspectives' | 'overview' | 'progress';
+  status: 'ok' | 'empty' | 'failed' | 'dry_run';
+  attempts: number;
+  tokens: number;
+  cost_usd?: number;
+  prompt_chars: number;
+  problems: string[];
+  warnings: string[];
+  notes?: string;
+  error?: string;
+}
+
+interface ItemReport {
+  id: string;
+  status:
+    | 'written'
+    | 'nothing_to_say'
+    | 'skipped_current'
+    | 'skipped_no_material'
+    | 'failed'
+    | 'dry_run';
+  analysis: 'written' | 'removed' | 'kept' | 'none';
+  progress: 'written' | 'removed' | 'kept' | 'none';
+  sections: string[];
+  tokens: number;
+  cost_usd: number;
+  duration_ms: number;
+  calls: CallReport[];
+}
+
+const judgeOpts = [values.judge!, values.model!, values['dry-run']!] as const;
+const judges = {
+  perspectives: perspectivesJudge.judgeFor(...judgeOpts),
+  overview: overviewJudge.judgeFor(...judgeOpts),
+  progress: progressJudge.judgeFor(...judgeOpts),
+};
+
+/**
+ * One checked model call, retried once with the problems listed. `problemsOf` returns readable
+ * problems; `keepPartial` (overview) accepts an answer with problems after the retry, so that
+ * clean sections can still be kept.
+ */
+async function checkedCall<T>(
+  call: CallReport['call'],
+  id: string,
+  judge: StructuredJudge<{ prompt: string }, Record<string, string>>,
+  instructions: string,
+  prompt: string,
+  parse: (flat: Record<string, string>) => T,
+  problemsOf: (raw: T) => string[],
+  empty: (raw: T) => boolean,
+  maxAttempts = 2,
+): Promise<{ report: CallReport; output?: T }> {
+  const report: CallReport = {
+    call,
+    status: 'failed',
+    attempts: 0,
+    tokens: 0,
+    cost_usd: 0,
+    prompt_chars: prompt.length + instructions.length,
+    problems: [],
+    warnings: [],
+  };
+  if (values['prompts-dir']) {
+    mkdirSync(values['prompts-dir'], { recursive: true });
+    writeFileSync(resolve(values['prompts-dir'], `${id}.${call}.txt`), prompt);
+  }
+  if (values['dry-run']) return { report: { ...report, status: 'dry_run' } };
+  let output: T | undefined;
+  let problems: string[] = [];
+  try {
+    for (report.attempts = 1; report.attempts <= maxAttempts; report.attempts++) {
+      const res = await judge.judge({
+        instructions,
+        context: {
+          prompt: report.attempts === 1 ? prompt : retryPrompt(prompt, problems),
+        },
+      });
+      report.tokens += res.tokens;
+      report.cost_usd =
+        report.cost_usd === undefined || res.cost_usd === undefined
+          ? undefined
+          : report.cost_usd + res.cost_usd;
+      output = parse(res.output);
+      if (empty(output)) {
+        problems = [];
+        break;
+      }
+      problems = problemsOf(output);
+      if (problems.length === 0) break;
+      console.error(`${id}: ${call} attempt ${report.attempts}: ${problems.join('; ')}`);
+    }
+  } catch (err) {
+    report.error = err instanceof Error ? err.message : String(err);
+    return { report };
+  }
+  report.attempts = Math.min(report.attempts, maxAttempts);
+  report.problems = problems;
+  report.status = output && empty(output) ? 'empty' : problems.length === 0 ? 'ok' : 'failed';
+  return { report, output };
+}
+
+function writeFile(file: string, json: Record<string, unknown>): void {
+  promiseSchema.parse(json);
+  writeFileSync(file, `${JSON.stringify(json, null, 2)}\n`);
+}
+
+async function run(id: string): Promise<ItemReport> {
+  const file = resolve(promiseDir, `${id}.json`);
+  const rawJson = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
+  const p = promiseSchema.parse(rawJson);
+  const base: ItemReport = {
+    id,
+    status: 'failed',
+    analysis: 'none',
+    progress: 'none',
+    sections: [],
+    tokens: 0,
+    cost_usd: 0,
+    duration_ms: 0,
+    calls: [],
+  };
+  if (!p.evidence.some(isRiksdagEvidence)) return { ...base, status: 'skipped_no_material' };
+  const want = (field: 'analysis' | 'progress') => {
+    const existing = p[field];
+    if (values['stale-only']) return existing !== undefined && !isCurrent(p, existing);
+    return values.force || !isCurrent(p, existing);
+  };
+  const wantAnalysis =
+    want('analysis') &&
+    ['meaning', 'perspectives', 'effects', 'ideology'].some((s) => sections.has(s as Section));
+  const wantProgress = want('progress') && sections.has('progress');
+  if (!wantAnalysis && !wantProgress) return { ...base, status: 'skipped_current' };
+
+  const started = Date.now();
+  const ctx = await buildContext(p);
+  const calls: CallReport[] = [];
+
+  let perspectivesOut: RawPerspectives | undefined;
+  if (wantAnalysis && sections.has('perspectives')) {
+    const r = await checkedCall(
+      'perspectives',
+      id,
+      judges.perspectives,
+      PERSPECTIVES_INSTRUCTIONS,
+      renderPerspectivesPrompt(ctx),
+      unflatten,
+      (raw) => perspectiveProblems(raw, ctx).map((x) => `${x.side}: ${x.problem}`),
+      (raw) => toPerspectives(raw, { execution: executionAllowed(ctx) }) === undefined,
+    );
+    if (r.output)
+      r.report.warnings = absenceWarnings(r.output).map((w) => `${w.side}: ${w.problem}`);
+    if (r.output) r.report.notes = r.output.notes;
+    calls.push(r.report);
+    if (r.report.status === 'ok') perspectivesOut = r.output;
+  }
+
+  let overviewOut: { raw: RawOverview; problems: SectionProblem[] } | undefined;
+  const overviewSections = ['meaning', 'effects', 'ideology'].filter((s) =>
+    sections.has(s as Section),
+  );
+  if (wantAnalysis && overviewSections.length > 0) {
+    let lastProblems: SectionProblem[] = [];
+    const r = await checkedCall(
+      'overview',
+      id,
+      judges.overview,
+      OVERVIEW_INSTRUCTIONS,
+      renderOverviewPrompt(ctx),
+      unflattenOverview,
+      (raw) => {
+        lastProblems = overviewProblems(raw, ctx).filter((x) => sections.has(x.section));
+        return lastProblems.map((x) => `${x.section}: ${x.problem}`);
+      },
+      (raw) => raw.meaning.text === '' && raw.effects.doc === '' && raw.ideology.liberalism === '',
+    );
+    if (r.output) r.report.notes = r.output.notes;
+    calls.push(r.report);
+    if (r.output && r.report.error === undefined) {
+      overviewOut = { raw: r.output, problems: lastProblems };
+      // Partly usable: the clean sections are kept.
+      if (r.report.status === 'failed') r.report.status = 'ok';
+    }
+  }
+
+  let progressOut: RawProgress | undefined;
+  if (wantProgress && progressAllowed(ctx)) {
+    const r = await checkedCall(
+      'progress',
+      id,
+      judges.progress,
+      PROGRESS_INSTRUCTIONS,
+      renderProgressPrompt(ctx),
+      (flat) => withoutSourceCites(unflattenProgress(flat), ctx),
+      (raw) => progressProblems(raw, ctx).map((x) => `${x.where}: ${x.problem}`),
+      () => false,
+      // One short call: a third attempt is cheap, and the lists are the promise page's answer.
+      3,
+    );
+    if (r.output) r.report.notes = r.output.notes;
+    calls.push(r.report);
+    if (r.report.status === 'ok') progressOut = r.output;
+  }
+
+  const report: ItemReport = {
+    ...base,
+    calls,
+    tokens: calls.reduce((s, c) => s + c.tokens, 0),
+    cost_usd: calls.reduce((s, c) => s + (c.cost_usd ?? 0), 0),
+    duration_ms: Date.now() - started,
+  };
+  if (values['dry-run']) return { ...report, status: 'dry_run' };
+  if (calls.some((c) => c.error !== undefined)) return report;
+
+  if (wantAnalysis) {
+    const previous = p.analysis && isCurrent(p, p.analysis) ? p.analysis : undefined;
+    const kept = <K extends 'meaning' | 'perspectives' | 'effects' | 'ideology'>(s: K) =>
+      sections.has(s) ? undefined : previous?.[s];
+    const fresh = overviewOut ? toOverviewSections(overviewOut.raw, overviewOut.problems) : {};
+    const perspectives = perspectivesOut
+      ? toPerspectives(perspectivesOut, { execution: executionAllowed(ctx) })
+      : undefined;
+    const candidate: Partial<Analysis> = {
+      meaning: sections.has('meaning') ? fresh.meaning : kept('meaning'),
+      perspectives: sections.has('perspectives') ? perspectives : kept('perspectives'),
+      effects: sections.has('effects') ? fresh.effects : kept('effects'),
+      ideology: sections.has('ideology') ? fresh.ideology : kept('ideology'),
+    };
+    const present = Object.entries(candidate).filter(([, v]) => v !== undefined);
+    if (candidate.meaning || candidate.perspectives) {
+      rawJson.analysis = analysisSchema.parse({
+        basis: evidenceBasis(p),
+        date: today,
+        model: values.model,
+        ...Object.fromEntries(present),
+      });
+      report.analysis = 'written';
+      report.sections = present.map(([k]) => k);
+    } else if ('analysis' in rawJson) {
+      // A rerun that finds nothing removes texts written earlier, so nothing stale stays in the file.
+      delete rawJson.analysis;
+      report.analysis = 'removed';
+    }
+  } else if (p.analysis) {
+    report.analysis = 'kept';
+  }
+
+  if (wantProgress) {
+    if (progressOut) {
+      rawJson.progress = toProgress(progressOut, p, { model: values.model!, date: today });
+      report.progress = 'written';
+      report.sections.push('progress');
+    } else if ('progress' in rawJson && !progressAllowed(ctx)) {
+      delete rawJson.progress;
+      report.progress = 'removed';
+    }
+  } else if (p.progress) {
+    report.progress = 'kept';
+  }
+
+  const failed = calls.some((c) => c.status === 'failed');
+  if (
+    report.analysis === 'written' ||
+    report.progress === 'written' ||
+    report.analysis === 'removed' ||
+    report.progress === 'removed'
+  ) {
+    writeFile(file, rawJson);
+  }
+  report.status =
+    report.analysis === 'written' || report.progress === 'written'
+      ? 'written'
+      : failed
+        ? 'failed'
+        : 'nothing_to_say';
+  return report;
+}
+
+const reports: ItemReport[] = [];
+const queue = [...ids];
+const workers = Array.from({ length: Math.max(1, Number(values.concurrency)) }, async () => {
+  for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
+    let r: ItemReport;
+    try {
+      r = await run(id);
+    } catch (err) {
+      r = {
+        id,
+        status: 'failed',
+        analysis: 'none',
+        progress: 'none',
+        sections: [],
+        tokens: 0,
+        cost_usd: 0,
+        duration_ms: 0,
+        calls: [],
+      };
+      console.error(`${id}: ${err instanceof Error ? err.message : String(err)}`);
+    }
+    reports.push(r);
+    console.log(
+      `${r.status.padEnd(20)} ${id} sections=${r.sections.join(',') || '-'} tokens=${r.tokens} cost=${r.cost_usd.toFixed(3)} ${(r.duration_ms / 1000).toFixed(0)}s`,
+    );
+  }
+});
+const t0 = Date.now();
+await Promise.all(workers);
+const summary = {
+  run: {
+    date: today,
+    model: values.model,
+    judge: values.judge,
+    term: values.term,
+    termRunning,
+    sections: [...sections],
+  },
+  wall_ms: Date.now() - t0,
+  totals: {
+    promises: reports.length,
+    written: reports.filter((r) => r.status === 'written').length,
+    failed: reports.filter((r) => r.status === 'failed').length,
+    nothing_to_say: reports.filter((r) => r.status === 'nothing_to_say').length,
+    skipped: reports.filter((r) => r.status.startsWith('skipped')).length,
+    tokens: reports.reduce((s, r) => s + r.tokens, 0),
+    cost_usd: reports.reduce((s, r) => s + r.cost_usd, 0),
+  },
+  items: reports.sort((a, b) => a.id.localeCompare(b.id)),
+};
+writeJson(resolve(root, values.report!), summary);
+console.log(JSON.stringify(summary.totals));

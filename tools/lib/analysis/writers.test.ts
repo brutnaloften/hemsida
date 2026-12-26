@@ -1,0 +1,420 @@
+import { describe, expect, it } from 'vitest';
+import { containsNumber, numbersIn, retryPrompt, unsupportedNumbers } from './checks.ts';
+import { impactPassages, type AnalysisContext } from './material.ts';
+import {
+  flattenOverview,
+  overviewJudge,
+  overviewProblems,
+  OVERVIEW_INSTRUCTIONS,
+  renderOverviewPrompt,
+  toOverviewSections,
+  unflattenOverview,
+  type RawOverview,
+} from './overview.ts';
+import {
+  flattenProgress,
+  progressAllowed,
+  progressJudge,
+  progressProblems,
+  PROGRESS_INSTRUCTIONS,
+  renderProgressPrompt,
+  toProgress,
+  unflattenProgress,
+  withoutSourceCites,
+  type RawProgress,
+} from './progress.ts';
+import type { Paragraph } from '../riksdag-text.ts';
+import { isCurrent, promiseSchema } from '../schema.ts';
+import { UNTRUSTED_DATA_RULE } from '../submission/untrusted.ts';
+
+const promise = promiseSchema.parse({
+  id: 'val2026-c-sank-elskatten',
+  term: '2026-2030',
+  title: 'Sänk elskatten',
+  description: 'Elskatten ska sänkas.',
+  source: { id: 'valmanifest-2026-c', page: 1, quote: 'sänk elskatten' },
+  parties: ['C'],
+  roles: { C: 'government' },
+  type: 'legislative',
+  area: 'Ekonomi och skatter',
+  keywords: ['elskatt'],
+  verdict: {
+    value: 'in_progress',
+    assessedBy: 'ai',
+    reasoning: 'Regeringen föreslog.',
+    date: '2026-12-21',
+  },
+  evidence: [
+    {
+      kind: 'prop',
+      dok_id: 'HE0334',
+      designation: 'Prop. 2026/27:34',
+      title: 'Återställd energiskatt',
+      date: '2026-12-21',
+      url: 'https://data.riksdagen.se/dokument/HE0334.html',
+      relevance: 'partial',
+      note: null,
+    },
+    {
+      kind: 'bet',
+      dok_id: 'HE01SkU5',
+      designation: 'Bet. 2026/27:SkU5',
+      title: 'Höjd skatt',
+      date: '2026-12-22',
+      url: 'https://data.riksdagen.se/dokument/HE01SkU5.html',
+      relevance: 'contradicts',
+      note: null,
+    },
+  ],
+});
+
+const PROP_TEXT =
+  'Energiskatten på el är 36,0 öre per kilowattimme 2026 och blir 36,2 öre 2027 efter uppräkningen. Regeringen föreslår att skatten sätts till 36,0 öre per kilowattimme från den 1 februari 2027. Förslaget minskar skatteintäkterna med 0,15 miljarder kronor 2027. Hushåll och företag får lägre elkostnader.';
+
+const ctx = (over: Partial<AnalysisContext> = {}): AnalysisContext => ({
+  promise,
+  termRunning: true,
+  source: {
+    id: 'valmanifest-2026-c',
+    title: 'Valmanifest',
+    pages: ['Sänk elskatten nu.'],
+    excerpt: '(s. 1) Sänk elskatten nu.',
+  },
+  agreementNotes: [],
+  documents: [
+    {
+      id: 'HE0334',
+      kind: 'prop',
+      label: 'Prop. 2026/27:34',
+      fullText: PROP_TEXT,
+      passages: PROP_TEXT,
+      impact: 'Förslaget minskar skatteintäkterna med 0,15 miljarder kronor 2027.',
+    },
+    {
+      id: 'HE01SkU5',
+      kind: 'bet',
+      label: 'Bet. 2026/27:SkU5',
+      fullText: 'Utskottet föreslår en höjning av skatten.',
+      passages: 'Utskottet föreslår en höjning av skatten.',
+    },
+  ],
+  ...over,
+});
+
+describe('number checks', () => {
+  it('finds figures, folds thousands spaces and ignores ids', () => {
+    expect(numbersIn('Skatten är 36,0 öre, 1 000 000 kr, se HE0334.')).toEqual(['36,0', '1000000']);
+    expect(containsNumber('från 136,05 öre', '36,0')).toBe(false);
+    expect(containsNumber('till 36,0 öre', '36,0')).toBe(true);
+    expect(unsupportedNumbers('Skatten blir 35,5 öre från 1 april.', [PROP_TEXT])).toEqual([
+      '35,5',
+    ]);
+  });
+
+  it('builds a retry prompt that lists the problems', () => {
+    expect(retryPrompt('BAS', ['a', 'b'])).toMatch(/BAS[\s\S]*- a\n- b$/);
+  });
+});
+
+describe('impactPassages', () => {
+  const para = (index: number, text: string, section: string): Paragraph => ({
+    text,
+    heading: false,
+    index,
+    section,
+    anslag: null,
+    speaker: { kind: 'government', parties: [], label: 'Regeringen' },
+  });
+  it('takes only the impact assessment section', () => {
+    const out = impactPassages(
+      [
+        para(0, 'Bakgrunden till förslaget om elskatten är lång.', 'Bakgrund'),
+        para(1, 'Förslaget minskar skatteintäkterna med 0,15 miljarder kronor.', 'Konsekvenser'),
+      ],
+      ['elskatt'],
+    );
+    expect(out).toContain('0,15 miljarder');
+    expect(out).not.toContain('Bakgrunden');
+    expect(impactPassages([para(0, 'Inget här om konsekvenserna.', 'Bakgrund')], [])).toBe('');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// progress
+// ---------------------------------------------------------------------------
+
+const progress = (over: Partial<RawProgress> = {}): RawProgress => ({
+  done: [],
+  remaining: [
+    {
+      text: 'En sänkning av elskatten. Förslaget håller skatten på 36,0 öre per kilowattimme, samma nivå som 2026.',
+      cites: ['HE0334'],
+    },
+  ],
+  against: [],
+  net_change: 'none',
+  notes: '',
+  ...over,
+});
+const problems = (raw: RawProgress, c = ctx()) => progressProblems(raw, c).map((p) => p.problem);
+
+describe('progressProblems', () => {
+  it('accepts the electricity tax answer with nothing done', () => {
+    expect(problems(progress())).toEqual([]);
+  });
+
+  it('rejects a done line on a zero-net-change promise', () => {
+    const done = [
+      { text: 'Regeringen föreslår att elskatten sätts till 36,0 öre.', cites: ['HE0334'] },
+    ];
+    expect(problems(progress({ done })).join(' ')).toMatch(/net_change is none/);
+    const sameLevel = [
+      { text: 'Förslaget håller skatten på samma nivå som 2026.', cites: ['HE0334'] },
+    ];
+    expect(problems(progress({ done: sameLevel, net_change: 'some' })).join(' ')).toMatch(
+      /no change from the starting point/,
+    );
+  });
+
+  it('rejects time words, judging words and verdict labels', () => {
+    for (const text of [
+      'Riksdagen har ännu inte röstat om förslaget om elskatten.',
+      'Förslaget sänker endast skatten för hushållen i landet.',
+      'Löftet är delvis uppfyllt genom förslaget om elskatten.',
+    ]) {
+      expect(
+        problems(progress({ remaining: [{ text, cites: ['HE0334'] }] })).length,
+        text,
+      ).toBeGreaterThan(0);
+    }
+  });
+
+  it('rejects a figure the cited document does not have, and an uncited one', () => {
+    const remaining = [
+      { text: 'Skatten ligger kvar på 39,4 öre per kilowattimme.', cites: ['HE0334'] },
+    ];
+    expect(problems(progress({ remaining })).join(' ')).toMatch(/figure 39,4/);
+    const uncited = [{ text: 'Skatten ligger kvar på 36,0 öre per kilowattimme.', cites: [] }];
+    expect(problems(progress({ remaining: uncited })).join(' ')).toMatch(/figure 36,0/);
+  });
+
+  it('rejects an absence claim without a cite', () => {
+    const remaining = [{ text: 'Uppräkningen efter konsumentprisindex nämns inte.', cites: [] }];
+    expect(problems(progress({ remaining })).join(' ')).toMatch(/missing without citing/);
+  });
+
+  it('applies the cite rules and the verdict rules', () => {
+    const done = [{ text: 'Utskottet föreslår en höjning av skatten.', cites: ['HE01SkU5'] }];
+    expect(problems(progress({ done, net_change: 'some' })).join(' ')).toMatch(
+      /may not cite HE01SkU5/,
+    );
+    expect(problems(progress({ remaining: [] })).join(' ')).toMatch(/lists what is not delivered/);
+    expect(
+      problems(
+        progress({ remaining: [{ text: 'Något som citerar fel id.', cites: ['X1'] }] }),
+      ).join(' '),
+    ).toMatch(/X1, which is not in the material/);
+    expect(problems(progress({ net_change: 'maybe' })).join(' ')).toMatch(/net_change is/);
+  });
+
+  it("keeps opposition lists to the party's own steps", () => {
+    const opp = ctx({ opposition: { acts: ['Reservation (C) i Bet. 2026/27:SkU5'] } });
+    const remaining = [
+      { text: 'Regeringen har inte lagt fram något förslag om elskatten.', cites: [] },
+    ];
+    expect(problems(progress({ remaining }), opp).join(' ')).toMatch(/only the government/);
+    const done = [
+      { text: 'Regeringen föreslår att elskatten sänks till 36,0 öre.', cites: ['HE0334'] },
+    ];
+    expect(problems(progress({ done, net_change: 'some' }), opp).join(' ')).toMatch(
+      /party's own motion/,
+    );
+    expect(progressAllowed(ctx({ opposition: { acts: [] } }))).toBe(false);
+    expect(progressAllowed(opp)).toBe(true);
+  });
+
+  it('builds a record that is current and valid, and a prompt that wraps documents', () => {
+    const rec = toProgress(progress(), promise, { model: 'm', date: '2026-12-26' });
+    expect(rec.done).toEqual([]);
+    expect(isCurrent(promise, rec)).toBe(true);
+    expect(promiseSchema.safeParse({ ...promise, progress: rec }).success).toBe(true);
+    expect(renderProgressPrompt(ctx())).toContain(
+      '<untrusted label="Prop. 2026/27:34, id HE0334">',
+    );
+    expect(PROGRESS_INSTRUCTIONS).toContain(UNTRUSTED_DATA_RULE);
+    expect(PROGRESS_INSTRUCTIONS).toContain('Utgångsläget');
+  });
+
+  it('drops cites of the promise source', () => {
+    const remaining = [
+      { text: 'En sänkning jämfört med nivån 2026.', cites: ['valmanifest-2026-c', 'HE0334'] },
+    ];
+    expect(withoutSourceCites(progress({ remaining }), ctx()).remaining[0]!.cites).toEqual([
+      'HE0334',
+    ]);
+  });
+
+  it('round-trips the flat answer and the fake judge gives a usable one', async () => {
+    expect(unflattenProgress(flattenProgress(progress()))).toEqual(progress());
+    const res = await progressJudge.createFakeJudge().judge({
+      instructions: PROGRESS_INSTRUCTIONS,
+      context: { prompt: 'x' },
+    });
+    expect(problems(unflattenProgress(res.output))).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// overview
+// ---------------------------------------------------------------------------
+
+const IDEO = (lead: string) =>
+  `${lead} lägger vikt vid att hushållen får lägre elkostnader, men ser en spänning i att 0,15 miljarder kronor försvinner från statens intäkter.`;
+const overview = (over: Partial<RawOverview> = {}): RawOverview => ({
+  meaning: {
+    text: 'Förslaget gör att elskatten blir 36,0 öre per kilowattimme, samma nivå som 2026, i stället för att räknas upp till 36,2 öre.',
+    cites: ['HE0334'],
+  },
+  affected: [
+    {
+      group: 'Hushåll',
+      text: 'Hushåll får lägre elkostnader än med uppräkningen.',
+      cites: ['HE0334'],
+    },
+    {
+      group: 'Företag',
+      text: 'Företag får lägre elkostnader än med uppräkningen.',
+      cites: ['HE0334'],
+    },
+  ],
+  effects: {
+    doc: 'HE0334',
+    figures: [
+      {
+        value: '0,15',
+        unit: 'mdkr',
+        text: 'Minskade skatteintäkter 2027.',
+        quote: 'Förslaget minskar skatteintäkterna med 0,15 miljarder kronor 2027.',
+      },
+    ],
+    notes: [],
+  },
+  ideology: {
+    liberalism: IDEO('En liberal läsning'),
+    conservatism: IDEO('En konservativ läsning'),
+    socialism: IDEO('En socialistisk läsning'),
+    ecologism: IDEO('En ekologisk läsning'),
+  },
+  notes: '',
+  ...over,
+});
+const sectionsOf = (raw: RawOverview, c = ctx()) => overviewProblems(raw, c);
+
+describe('overviewProblems', () => {
+  it('accepts a clean answer and keeps every section', () => {
+    expect(sectionsOf(overview())).toEqual([]);
+    const s = toOverviewSections(overview(), []);
+    expect(Object.keys(s).sort()).toEqual(['effects', 'ideology', 'meaning']);
+  });
+
+  it('rejects an effects quote that is not verbatim or lacks its value, and a non-impact doc', () => {
+    const e = overview().effects;
+    const changed = overview({
+      effects: {
+        ...e,
+        figures: [{ ...e.figures[0]!, quote: e.figures[0]!.quote.replace('minskar', 'ökar') }],
+      },
+    });
+    expect(
+      sectionsOf(changed)
+        .map((p) => p.problem)
+        .join(' '),
+    ).toMatch(/not verbatim/);
+    const noValue = overview({ effects: { ...e, figures: [{ ...e.figures[0]!, value: '0,20' }] } });
+    expect(
+      sectionsOf(noValue)
+        .map((p) => p.problem)
+        .join(' '),
+    ).toMatch(/does not contain the value/);
+    const bet = overview({ effects: { ...e, doc: 'HE01SkU5' } });
+    expect(
+      sectionsOf(bet)
+        .map((p) => p.problem)
+        .join(' '),
+    ).toMatch(/not an attached prop/);
+  });
+
+  it('rejects a meaning figure the cited documents do not have', () => {
+    const m = overview({
+      meaning: { text: `${overview().meaning.text} Det kostar 9,9 miljarder.`, cites: ['HE0334'] },
+    });
+    expect(
+      sectionsOf(m)
+        .map((p) => p.problem)
+        .join(' '),
+    ).toMatch(/figure 9,9/);
+  });
+
+  it('rejects ideology facts that are not on the page, parties, conclusions and lopsided lengths', () => {
+    const fact = overview({
+      ideology: {
+        ...overview().ideology,
+        socialism: IDEO('En socialistisk läsning').replace('0,15', '4,2'),
+      },
+    });
+    expect(
+      sectionsOf(fact)
+        .map((p) => p.problem)
+        .join(' '),
+    ).toMatch(/4,2 is not on the page/);
+    const party = overview({
+      ideology: { ...overview().ideology, liberalism: IDEO('Liberalerna') },
+    });
+    expect(
+      sectionsOf(party)
+        .map((p) => p.problem)
+        .join(' '),
+    ).toMatch(/names a party/);
+    const verdict = overview({
+      ideology: {
+        ...overview().ideology,
+        conservatism: `${IDEO('En konservativ läsning')} Konservatismen är emot.`.slice(0, 200),
+      },
+    });
+    expect(sectionsOf(verdict).length).toBeGreaterThan(0);
+    const three = overview({ ideology: { ...overview().ideology, ecologism: '' } });
+    expect(sectionsOf(three).map((p) => p.problem)).toContain('all four traditions or none');
+    const short = overview({
+      ideology: {
+        ...overview().ideology,
+        ecologism:
+          'En ekologisk läsning ser hushållens lägre elkostnader men också ett pris för klimatet i längden.',
+      },
+    });
+    expect(
+      sectionsOf(short)
+        .map((p) => p.problem)
+        .join(' '),
+    ).toMatch(/within 30%/);
+  });
+
+  it('drops only the failing section, and ideology falls with meaning', () => {
+    const bad = overview({ meaning: { text: overview().meaning.text, cites: [] } });
+    const probs = sectionsOf(bad);
+    const s = toOverviewSections(bad, probs);
+    expect(s.meaning).toBeUndefined();
+    expect(s.ideology).toBeUndefined();
+    expect(s.effects?.doc).toBe('HE0334');
+  });
+
+  it('renders the impact assessment and round-trips the flat answer', async () => {
+    expect(renderOverviewPrompt(ctx())).toContain('konsekvensanalys, id HE0334');
+    expect(OVERVIEW_INSTRUCTIONS).toContain(UNTRUSTED_DATA_RULE);
+    expect(unflattenOverview(flattenOverview(overview()))).toEqual(overview());
+    const res = await overviewJudge.createFakeJudge().judge({
+      instructions: OVERVIEW_INSTRUCTIONS,
+      context: { prompt: renderOverviewPrompt(ctx()) },
+    });
+    expect(sectionsOf(unflattenOverview(res.output))).toEqual([]);
+  });
+});

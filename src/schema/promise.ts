@@ -6,7 +6,9 @@
  * browser imports so plain Node can load it.
  */
 import { z } from 'zod';
+import { analysisIssues, analysisSchema } from './analysis.ts';
 import { AREAS } from './areas.ts';
+import { progressIssues, progressSchema } from './progress.ts';
 
 /**
  * An absolute http(s) URL. Data URLs are rendered as hrefs on the site, so other schemes
@@ -776,6 +778,13 @@ export const promiseSchema = z
     negative: z.literal(true).optional(),
     verdict: verdictSchema,
     evidence: z.array(evidenceSchema).default([]),
+    /**
+     * Klart / Återstår / Motverkar lists for the verdict box (src/schema/progress.ts). Optional and
+     * never backfilled: a promise without it looks as it always has.
+     */
+    progress: progressSchema.optional(),
+    /** The Analys page (src/schema/analysis.ts). Optional; without it there is no such page. */
+    analysis: analysisSchema.optional(),
   })
   .superRefine((p, ctx) => {
     for (const party of Object.keys(p.roles)) {
@@ -809,6 +818,11 @@ export const promiseSchema = z
       }
     });
     checkVerdictEvidence(p, ctx);
+    const extra = [
+      ...(p.progress ? progressIssues({ ...p, progress: p.progress }) : []),
+      ...(p.analysis ? analysisIssues({ ...p, analysis: p.analysis }) : []),
+    ];
+    for (const issue of extra) ctx.addIssue({ code: 'custom', ...issue });
   });
 
 export const SERIES_SOURCES = [

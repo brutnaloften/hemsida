@@ -1,0 +1,285 @@
+/**
+ * The input every analysis writer sees (bead hemsida-jpgr, docs/design/analys-page.md, "Sections:
+ * content, inputs, grounding"): the promise's source page, its verdict and reasoning, its agreement
+ * entries and passages from its Riksdag evidence documents. No search, no news. Pure helpers; the
+ * file and network I/O is in tools/write-analysis.ts.
+ *
+ * Ported from draft PR #579's tools/lib/perspectives.ts (hemsida-feou).
+ */
+import type { Paragraph } from '../riksdag-text.ts';
+import { isRiksdagEvidence, type PromiseRecord } from '../schema.ts';
+import { renderUntrusted } from '../submission/untrusted.ts';
+
+/**
+ * The starting-point rule (hemsida-k75u, docs/data-model.md) as every writer's prompt states it:
+ * a change is measured from where things stood when the promise was made.
+ */
+export const STARTING_POINT_RULE =
+  'Utgångsläget: en förändring mäts från läget när löftet gavs. Beskriver en text vad ett förslag eller en lag ändrar, säg först hur mycket det ändras jämfört med det läget. Blir det ingen förändring jämfört med det läget har löftet inte genomförts i den delen, även om förslaget kallas en sänkning eller en höjning. Undantag: ett löfte att stoppa eller riva upp en höjning mäts mot vad som annars hade hänt, och ett löfte att återställa en nivå mäts mot den nivån.';
+
+/** Material kinds that are numbers from the site's own data, not a document with text to quote. */
+export const NUMBER_KINDS = new Set(['budget', 'statistic']);
+
+export interface DocumentMaterial {
+  /** The id a quote or a cite names: a `dok_id`, or `progressCiteId` for budget and statistic
+   * evidence (kind `budget` / `statistic`, whose text the tool writes from the data). */
+  id: string;
+  kind: string;
+  label: string;
+  /** Full plain text, for quote and figure verification. */
+  fullText: string;
+  /** The passages the model sees. */
+  passages: string;
+  /** Passages from the document's impact assessment (konsekvensanalys), when it has one. */
+  impact?: string;
+}
+
+export interface SourceMaterial {
+  id: string;
+  title: string;
+  /** All pages, 1-based page N at index N-1. */
+  pages: string[];
+  /** The page text the model sees (the promise's own page). */
+  excerpt: string;
+}
+
+export interface AnalysisContext {
+  promise: PromiseRecord;
+  termRunning: boolean;
+  source?: SourceMaterial;
+  agreementNotes: string[];
+  documents: DocumentMaterial[];
+  /**
+   * Set for a promise whose parties are all in opposition: the party's own acts in its evidence
+   * (motions and reservations). Execution texts and progress lists are written only when there is
+   * at least one; government acts are not the party's delivery.
+   */
+  opposition?: { acts: string[] };
+}
+
+/** Every party of the promise is in opposition. */
+export function isOppositionOnly(p: Pick<PromiseRecord, 'parties' | 'roles'>): boolean {
+  return p.parties.length > 0 && p.parties.every((x) => p.roles[x] === 'opposition');
+}
+
+/** Whether texts about delivery may be written at all (see `AnalysisContext.opposition`). */
+export function executionAllowed(ctx: Pick<AnalysisContext, 'opposition'>): boolean {
+  return ctx.opposition === undefined || ctx.opposition.acts.length > 0;
+}
+
+/**
+ * The party's own acts in the promise's Riksdag documents: a linked motion, or a reservation or
+ * motion paragraph signed by one of the promise's parties that touches the promise (matches one of
+ * its search terms). Labels are for the prompt.
+ */
+export function ownActs(
+  p: Pick<PromiseRecord, 'parties' | 'title' | 'keywords' | 'description'>,
+  docs: readonly {
+    kind: string;
+    designation: string;
+    relevance: string;
+    paragraphs: readonly Paragraph[];
+  }[],
+): string[] {
+  const terms = searchTerms(p);
+  const acts = new Set<string>();
+  for (const d of docs) {
+    if (d.relevance === 'contradicts') continue;
+    if (d.kind === 'mot') {
+      acts.add(`motion ${d.designation}`);
+      continue;
+    }
+    for (const para of d.paragraphs) {
+      const k = para.speaker.kind;
+      // A special statement proposes nothing; only a reservation or a motion is the party's own act.
+      if (k !== 'reservation' && k !== 'motion') continue;
+      if (!para.speaker.parties.some((x) => (p.parties as readonly string[]).includes(x))) continue;
+      const text = para.text.toLowerCase();
+      if (!terms.some((t) => text.includes(t))) continue;
+      acts.add(`${para.speaker.label} i ${d.designation}`);
+    }
+  }
+  return [...acts];
+}
+
+const STOP = new Set([
+  'att',
+  'och',
+  'för',
+  'som',
+  'med',
+  'den',
+  'det',
+  'ska',
+  'till',
+  'från',
+  'inte',
+  'eller',
+  'fler',
+  'mer',
+  'mot',
+  'alla',
+  'över',
+  'under',
+  'efter',
+  'genom',
+  'sverige',
+  'svenska',
+]);
+
+/** Lower-case word prefixes for scoring passages: the promise's keywords, then title words. */
+export function searchTerms(
+  p: Pick<PromiseRecord, 'title' | 'keywords' | 'description'>,
+): string[] {
+  const words = [...p.keywords, ...`${p.title} ${p.description}`.split(/[^\p{L}\d-]+/u)]
+    .map((w) => w.toLowerCase().trim())
+    .filter((w) => w.length >= 4 && !STOP.has(w));
+  const stems = words.map((w) => (w.length > 7 ? w.slice(0, 7) : w));
+  return [...new Set(stems)];
+}
+
+const ARGUMENT_SECTION =
+  /remiss|skälen|skäl för|bakgrund|uppdraget|motiv|konsekvens|bedömning|ställningstagande|överväganden|reservation|yttrande|motion/i;
+
+function paragraphScore(p: Paragraph, terms: readonly string[]): number {
+  const text = p.text.toLowerCase();
+  let hits = 0;
+  for (const t of terms) if (text.includes(t)) hits++;
+  if (hits === 0) return 0;
+  const speaker =
+    p.speaker.kind === 'reservation' ||
+    p.speaker.kind === 'special_statement' ||
+    p.speaker.kind === 'motion'
+      ? 1.5
+      : 0;
+  const section = ARGUMENT_SECTION.test(p.section) ? 1 : 0;
+  return hits + speaker + section;
+}
+
+const label = (p: Paragraph) =>
+  `[${p.speaker.label}${p.section ? ` · ${p.section.slice(0, 90)}` : ''}] ${p.text}`;
+
+/**
+ * The paragraphs the model sees from one document: all of it when it is short, otherwise the
+ * highest-scoring paragraphs up to `maxChars`, back in document order, each labelled with its
+ * speaker and section so the model can say who argues what.
+ */
+export function selectPassages(
+  paras: readonly Paragraph[],
+  terms: readonly string[],
+  maxChars = 9000,
+): string {
+  const body = paras.filter((p) => !p.heading && p.text.length >= 40);
+  const total = body.reduce((s, p) => s + p.text.length, 0);
+  if (total <= maxChars) return body.map(label).join('\n');
+  const ranked = body
+    .map((p) => ({ p, s: paragraphScore(p, terms) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s || a.p.index - b.p.index);
+  const chosen: Paragraph[] = [];
+  let used = 0;
+  for (const { p } of ranked) {
+    const len = Math.min(p.text.length, 1500);
+    if (used + len > maxChars) continue;
+    chosen.push(p);
+    used += len;
+  }
+  return chosen
+    .sort((a, b) => a.index - b.index)
+    .map((p) => label(p.text.length > 1500 ? { ...p, text: `${p.text.slice(0, 1500)} …` } : p))
+    .join('\n');
+}
+
+/** Section headings of an impact assessment ("Konsekvenser", "Konsekvensanalys", "Ekonomiska konsekvenser"). */
+const IMPACT_SECTION = /konsekvens|offentligfinansiella effekter|effekter av förslag/i;
+
+/**
+ * The paragraphs of a document's impact assessment, in document order, up to `maxChars`; those
+ * that match the promise's terms first when there is more than fits. Empty when the document has
+ * no such section.
+ */
+export function impactPassages(
+  paras: readonly Paragraph[],
+  terms: readonly string[],
+  maxChars = 6000,
+): string {
+  const body = paras.filter(
+    (p) => !p.heading && p.text.length >= 30 && IMPACT_SECTION.test(p.section),
+  );
+  if (body.length === 0) return '';
+  const total = body.reduce((s, p) => s + p.text.length, 0);
+  if (total <= maxChars) return body.map(label).join('\n');
+  return selectPassages(body, terms, maxChars);
+}
+
+/** The promise's own page of its source (neighbouring pages carry other promises). */
+export function sourceExcerpt(pages: readonly string[], page: number | undefined): string {
+  if (page === undefined || page < 1 || page > pages.length) return '';
+  return `(s. ${page}) ${pages[page - 1]!.slice(0, 6000)}`.trim();
+}
+
+const VERDICT_SV: Record<string, string> = {
+  unassessed: 'inte bedömt',
+  no_evidence: 'inga belägg',
+  in_progress: 'pågår',
+  fulfilled: 'uppfyllt',
+  partially_fulfilled: 'delvis uppfyllt',
+  unfulfilled: 'ej uppfyllt',
+  abandoned: 'övergivet',
+  broken: 'brutet',
+  expired: 'löpt ut',
+  not_assessable: 'går inte att bedöma',
+};
+
+/** The promise header and its material, shared by every writer's prompt. */
+export function renderMaterial(
+  ctx: AnalysisContext,
+  opts: { impact?: boolean; extra?: readonly string[] } = {},
+): string {
+  const p = ctx.promise;
+  const lines = [
+    `Löfte: ${p.title}`,
+    `Beskrivning: ${p.description}`,
+    `Parti: ${p.parties.map((x) => `${x} (${p.roles[x] ?? 'okänd roll'})`).join(', ')}`,
+    `Typ av löfte: ${p.type}${p.negative ? ' (ett löfte att INTE göra något)' : ''}`,
+    `Mandatperiod: ${p.term} (${ctx.termRunning ? 'pågår' : 'är slut'})`,
+    `Bedömning (visas redan på sajten, upprepa den inte): ${VERDICT_SV[p.verdict.value] ?? p.verdict.value}`,
+    p.verdict.reasoning ? `Motivering till bedömningen: ${p.verdict.reasoning}` : '',
+    ...(opts.extra ?? []),
+    '',
+    'Underlag:',
+  ];
+  if (ctx.source) {
+    lines.push(
+      `Källa, id ${ctx.source.id}: ${ctx.source.title}`,
+      p.source.quote ? `Löftets ord i källan: "${p.source.quote}"` : '',
+      ctx.source.excerpt
+        ? renderUntrusted(`${ctx.source.title}, id ${ctx.source.id}`, ctx.source.excerpt)
+        : '',
+    );
+  }
+  for (const note of ctx.agreementNotes) lines.push(`Överenskommelse: ${note}`);
+  for (const e of p.evidence) {
+    if (!isRiksdagEvidence(e)) continue;
+    const doc = ctx.documents.find((d) => d.id === e.dok_id);
+    lines.push(
+      '',
+      `Dokument, id ${e.dok_id} (${e.kind}): ${e.designation} ${e.title} (${e.date}). Täcker ${e.relevance === 'full' ? 'hela löftet' : e.relevance === 'contradicts' ? 'inget, motverkar löftet' : 'en del av löftet'}.${e.note ? ` Anteckning: ${e.note}` : ''}`,
+      doc && doc.passages
+        ? renderUntrusted(`${e.designation}, id ${e.dok_id}`, doc.passages)
+        : '(ingen text)',
+    );
+    if (opts.impact && doc?.impact) {
+      lines.push(
+        `Konsekvensanalys i ${e.designation}, id ${e.dok_id}:`,
+        renderUntrusted(`${e.designation}, konsekvensanalys, id ${e.dok_id}`, doc.impact),
+      );
+    }
+  }
+  // Budget and statistic evidence, described by the tool from the data (no document text).
+  for (const d of ctx.documents) {
+    if (!NUMBER_KINDS.has(d.kind)) continue;
+    lines.push('', `Belägg, id ${d.id}: ${d.passages}`);
+  }
+  return lines.filter((l) => l !== '').join('\n');
+}
