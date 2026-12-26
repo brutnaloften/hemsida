@@ -10,8 +10,12 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { disallowedStagingPaths } from './lib/riksdag-incremental.ts';
+
+// Every run starts a dozen node processes; since hemsida-jpgr a running-term run also starts
+// write-analysis, which takes a 2026-2030 run past the default 30 s under a loaded parallel suite.
+vi.setConfig({ testTimeout: 120_000 });
 
 /**
  * Genuine end-to-end smoke test for the incremental Riksdag pipeline (hemsida-4np.21.8): runs the
@@ -1208,5 +1212,120 @@ describe('riksdag-incremental.ts --fake: a newly issued law of an already linked
     expect(result.output).toContain('1 law(s) new since the last merged run');
     expect(result.output).toContain('no PR to open');
     expect(git(root, 'status', '--porcelain', '--', ledgerRel)).toBe('');
+  });
+});
+
+/**
+ * hemsida-jpgr (docs/design/analys-page.md, PR 3): step 9b writes the Klart / Återstår lists for the
+ * promises a run changed, while the term runs, and rewrites a stale analysis only under its own cap.
+ * Nothing is backfilled: a promise the run did not touch keeps no lists.
+ */
+describe('riksdag-incremental.ts --fake: Klart / Återstår lists and stale analyses (hemsida-jpgr)', () => {
+  const running = TERM_FIXTURES[1]!;
+  const ended = TERM_FIXTURES[0]!;
+  const OLD_ANALYSIS = {
+    basis: '0000000000000000',
+    date: '2026-11-01',
+    model: 'claude-sonnet-5-5',
+    meaning: {
+      by: 'ai',
+      text: 'En äldre text om vad löftet betyder, skriven innan löftet fick nya belägg i den här körningen.',
+      cites: ['tidoavtalet'],
+    },
+  };
+
+  type Written = {
+    verdict: { value: string };
+    evidence: unknown[];
+    progress?: { basis: string; remaining: unknown[] };
+    analysis?: { basis: string; date: string };
+  };
+  const dataBranchOf = (root: string) =>
+    git(root, 'branch', '--list', 'data/riksdag-incremental-*', '--format=%(refname:short)');
+  const promiseOn = (root: string, ref: string, term: string, id: string): Written =>
+    JSON.parse(git(root, 'show', `${ref}:src/data/${term}/promises/${id}.json`)) as Written;
+  const basisOf = async (promise: unknown): Promise<string> => {
+    const { evidenceBasis, promiseSchema } = await import('./lib/schema.ts');
+    return evidenceBasis(promiseSchema.parse(promise));
+  };
+
+  /** Gives the fixture promise an analysis written before this run (so it is stale afterwards). */
+  function withOldAnalysis(root: string, term: string, id: string): void {
+    const path = join(root, `src/data/${term}/promises/${id}.json`);
+    const promise = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+    writeFileSync(path, JSON.stringify({ ...promise, analysis: OLD_ANALYSIS }, null, 2));
+    git(root, 'commit', '-q', '-a', '-m', 'an analysis from an earlier run');
+  }
+
+  it('writes current lists for the promise it changed and leaves the analysis stale with no analysis cap', async () => {
+    const root = setup(running);
+    withOldAnalysis(root, running.term, running.promiseId);
+    const result = runPipeline(root, running.term);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toContain('write-progress');
+    expect(result.output).toContain('stale analyses stay stale');
+
+    const promise = promiseOn(root, dataBranchOf(root), running.term, running.promiseId);
+    expect(promise.verdict.value).toBe('in_progress');
+    expect(promise.progress).toBeDefined();
+    expect(promise.progress!.remaining.length).toBeGreaterThan(0);
+    expect(promise.progress!.basis).toBe(await basisOf(promise));
+    // Untouched by the zero cap: still the earlier run's analysis, now stale.
+    expect(promise.analysis).toEqual(OLD_ANALYSIS);
+  });
+
+  it('rewrites the stale analysis when it has a cap of its own', async () => {
+    const root = setup(running);
+    withOldAnalysis(root, running.term, running.promiseId);
+    const result = runPipeline(root, running.term, ['--analysis-max-cost', '1']);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toContain('rewrite-analysis');
+
+    const promise = promiseOn(root, dataBranchOf(root), running.term, running.promiseId);
+    expect(promise.analysis).toBeDefined();
+    expect(promise.analysis!.basis).toBe(await basisOf(promise));
+    expect(promise.progress!.basis).toBe(await basisOf(promise));
+  });
+
+  it('a cap too small for one call leaves the lists unwritten and still commits the evidence', () => {
+    const root = setup(running);
+    // The fake link, SFS and reasoning judges charge their estimates (about $0.057 together); what
+    // is left is far below the pre-call estimate of one progress call (its output allowance alone
+    // is $0.03).
+    const result = runPipeline(root, running.term, ['--max-cost', '0.07']);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toMatch(/budget exceeded at step "write-progress"/);
+    const promise = promiseOn(root, dataBranchOf(root), running.term, running.promiseId);
+    expect(promise.evidence.length).toBeGreaterThan(0);
+    expect(promise.progress).toBeUndefined();
+  });
+
+  it('never gives a list to a promise the run did not touch (no backfill)', () => {
+    const root = setup(running);
+    addStraggler(root, running.term, 'val2026-untouched');
+    // Not pending: an ordinary, already assessed promise no step of this run changes.
+    writeFileSync(join(root, `src/data/${running.term}/reasoning-pending.json`), '[]');
+    git(root, 'commit', '-q', '-a', '-m', 'not pending');
+    const result = runPipeline(root, running.term);
+    expect(result.status, result.output).toBe(0);
+    const untouched = promiseOn(root, dataBranchOf(root), running.term, 'val2026-untouched');
+    expect(untouched.progress).toBeUndefined();
+  });
+
+  it('writes no lists for a term that has ended', () => {
+    const root = setup(ended);
+    const result = runPipeline(root, ended.term);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toContain(`Term ${ended.term} has ended`);
+    const promise = promiseOn(root, dataBranchOf(root), ended.term, ended.promiseId);
+    expect(promise.progress).toBeUndefined();
+  });
+
+  it('--dry-run lists the step and its caps', () => {
+    const root = setup(running);
+    const result = runPipeline(root, running.term, ['--dry-run', '--analysis-max-cost', '0.5']);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toContain('9b. write-analysis --sections progress');
+    expect(result.output).toContain('--analysis-max-cost $0.5');
   });
 });

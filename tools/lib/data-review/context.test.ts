@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { DocumentStatus } from '../riksdag.ts';
-import { promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
+import { evidenceBasis, promiseSchema, type Evidence, type PromiseRecord } from '../schema.ts';
 import {
   buildReviewContext,
   DEFAULT_PASSAGES_PER_DOC,
@@ -13,6 +13,7 @@ import {
   reasoningStems,
   absenceSubject,
   renderReviewContext,
+  reviewProgress,
   toSearchStem,
   type BuildReviewContextInput,
 } from './context.ts';
@@ -561,5 +562,62 @@ describe('renderReviewContext', () => {
     expect(rendered).toContain('"dok_id": "B1"');
     expect(rendered).toContain('Dir. 2026:1');
     expect(rendered).not.toContain('"dok_id": "D1"');
+  });
+});
+
+describe('reviewProgress / the progress section (hemsida-jpgr)', () => {
+  const doc = riksdagEvidence({ kind: 'prop', dok_id: 'P1', designation: 'Prop. 2026/27:42' });
+  const assessed = promise({
+    evidence: [doc],
+    verdict: {
+      value: 'in_progress',
+      reasoning: 'Regeringen har lagt fram Prop. 2026/27:42 om saken.',
+      date: '2026-12-01',
+      history: [],
+    },
+  });
+  const lists = {
+    date: '2026-12-26',
+    by: 'ai' as const,
+    model: 'claude-sonnet-5-5',
+    done: [],
+    remaining: [
+      { text: 'Riksdagen har inte beslutat om förslaget i propositionen.', cites: ['P1'] },
+    ],
+    against: [],
+  };
+  const withLists = (p: PromiseRecord, basis = evidenceBasis(p)): PromiseRecord =>
+    ({ ...p, progress: { basis, ...lists } }) as PromiseRecord;
+
+  it('shows current lists, marked as new when base had none', () => {
+    const head = withLists(assessed);
+    const ctx = buildReviewContext(input({ head }));
+    expect(ctx.progress).toEqual({
+      changed: true,
+      done: [],
+      remaining: lists.remaining,
+      against: [],
+    });
+    const text = renderReviewContext(ctx);
+    expect(text).toContain('Progress lists shown on the promise page');
+    expect(text).toContain('new or changed in this PR');
+    expect(text).toContain('[cites: P1]');
+    expect(text).toContain('done (Klart):\n(empty)');
+  });
+
+  it('marks lists that base already had, unchanged and current', () => {
+    const head = withLists(assessed);
+    expect(reviewProgress(head, head)?.changed).toBe(false);
+  });
+
+  it('leaves out stale lists: the site does not show them', () => {
+    const head = withLists(assessed, '0000000000000000');
+    const ctx = buildReviewContext(input({ head }));
+    expect(ctx.progress).toBeUndefined();
+    expect(renderReviewContext(ctx)).not.toContain('Progress lists');
+  });
+
+  it('leaves out the section when there are no lists', () => {
+    expect(reviewProgress(undefined, assessed)).toBeUndefined();
   });
 });

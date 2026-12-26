@@ -402,26 +402,28 @@ describe('planRetries', () => {
     },
   );
 
-  it.each(['outcome_type_rule', 'budget_direction_contradicts', 'other_rule_violation'] as const)(
-    'reverts now when the only hard finding is non-retryable (%s)',
-    (category) => {
-      const r = report({
-        files: [
-          fileResult({
-            id: 'a',
-            decision: 'indefensible',
-            findings: [finding({ category })],
-          }),
-        ],
-      });
-      const result = planRetries(decisionWith([revertItem('a', [category])]), r, neverAddsSfs());
-      expect(result.retry).toEqual([]);
-      expect(result.revertNow).toHaveLength(1);
-      expect(result.revertNow[0]!.id).toBe('a');
-      expect(result.revertNow[0]!.not_retryable_reason).toMatch(/not retryable/);
-      expect(result.revertNow[0]!.not_retryable_reason).toMatch(new RegExp(category));
-    },
-  );
+  it.each([
+    'outcome_type_rule',
+    'budget_direction_contradicts',
+    'other_rule_violation',
+    'progress_line',
+  ] as const)('reverts now when the only hard finding is non-retryable (%s)', (category) => {
+    const r = report({
+      files: [
+        fileResult({
+          id: 'a',
+          decision: 'indefensible',
+          findings: [finding({ category })],
+        }),
+      ],
+    });
+    const result = planRetries(decisionWith([revertItem('a', [category])]), r, neverAddsSfs());
+    expect(result.retry).toEqual([]);
+    expect(result.revertNow).toHaveLength(1);
+    expect(result.revertNow[0]!.id).toBe('a');
+    expect(result.revertNow[0]!.not_retryable_reason).toMatch(/not retryable/);
+    expect(result.revertNow[0]!.not_retryable_reason).toMatch(new RegExp(category));
+  });
 
   it('reverts now when one hard finding is retryable but another on the same file is not', () => {
     const r = report({

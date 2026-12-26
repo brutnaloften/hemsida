@@ -19,8 +19,10 @@ import { renderEvidence } from '../link/inputs.ts';
 import { parseRiksdagText } from '../riksdag-text.ts';
 import { absenceSentences } from '../write-reasoning.ts';
 import {
+  isCurrent,
   isRiksdagEvidence,
   type Evidence,
+  type Progress,
   type PromiseRecord,
   type RiksdagEvidence,
 } from '../schema.ts';
@@ -399,6 +401,36 @@ export interface ReviewContext {
   evidenceDiff: EvidenceDiff;
   documents: ReviewDocument[];
   preflightFindings: readonly Finding[];
+  /**
+   * The head's Klart / Återstår / Motverkar lists (hemsida-jpgr), only when they are current (their
+   * `basis` matches the head promise): a stale list is never shown on the site, so there is nothing
+   * to judge. `changed` is false when base has the same, current lists.
+   */
+  progress?: {
+    changed: boolean;
+    done: ProgressLines;
+    remaining: ProgressLines;
+    against: ProgressLines;
+  };
+}
+
+type ProgressLines = Progress['done'];
+
+/** The head's current progress lists for the review, or undefined when absent or stale. */
+export function reviewProgress(
+  base: PromiseRecord | undefined,
+  head: PromiseRecord,
+): ReviewContext['progress'] {
+  const p = head.progress;
+  if (!p || !isCurrent(head, p)) return undefined;
+  const lists = (x: Progress) => JSON.stringify([x.done, x.remaining, x.against]);
+  const before = base?.progress && isCurrent(base, base.progress) ? base.progress : undefined;
+  return {
+    changed: before === undefined || lists(before) !== lists(p),
+    done: p.done,
+    remaining: p.remaining,
+    against: p.against,
+  };
 }
 
 /** A stable identity for one evidence entry, so the diff can tell "same entry, changed" from
@@ -480,6 +512,7 @@ export function buildReviewContext(input: BuildReviewContextInput): ReviewContex
   } = input;
 
   const evidenceDiff = diffEvidence(base?.evidence, head.evidence);
+  const progress = reviewProgress(base, head);
   const newDocs = newRiksdagEvidence(evidenceDiff);
   // Every stem is run through `toSearchStem` (digit normalization for a number, a bounded suffix
   // trim for a word) before matching; a result shorter than 3 characters (e.g. "1,5" -> "15") is
@@ -568,6 +601,7 @@ export function buildReviewContext(input: BuildReviewContextInput): ReviewContex
     evidenceDiff,
     documents,
     preflightFindings,
+    ...(progress ? { progress } : {}),
   };
 }
 
@@ -644,6 +678,27 @@ export function renderReviewContext(ctx: ReviewContext): string {
         ].join('\n\n'),
       );
     }
+  }
+
+  if (ctx.progress) {
+    const list = (name: string, lines: ProgressLines) =>
+      `${name}:\n${
+        lines.length
+          ? lines
+              .map((l) => `- ${l.text}${l.cites.length ? ` [cites: ${l.cites.join(', ')}]` : ''}`)
+              .join('\n')
+          : '(empty)'
+      }`;
+    parts.push(
+      [
+        `Progress lists shown on the promise page (Klart / Återstår / Motverkar), ${
+          ctx.progress.changed ? 'new or changed in this PR' : 'unchanged from base'
+        }:`,
+        list('done (Klart)', ctx.progress.done),
+        list('remaining (Återstår)', ctx.progress.remaining),
+        list('against (Motverkar)', ctx.progress.against),
+      ].join('\n\n'),
+    );
   }
 
   if (ctx.preflightFindings.length) {

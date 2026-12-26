@@ -55,6 +55,14 @@ describe('riksdag-incremental.yml', () => {
     expect(yaml).toMatch(/--max-cost "\$\{\{ steps\.cost\.outputs\.max_cost_usd \}\}"/);
   });
 
+  it('passes the separate stale-analysis cap, resolved from vars.ANALYSIS_MAX_COST_USD (hemsida-jpgr)', () => {
+    expect(yaml).toMatch(/vars\.ANALYSIS_MAX_COST_USD/);
+    expect(yaml).toMatch(/resolveAnalysisMaxCostUsd/);
+    expect(yaml).toMatch(
+      /--analysis-max-cost "\$\{\{ steps\.cost\.outputs\.analysis_max_cost_usd \}\}"/,
+    );
+  });
+
   // Recovery (hemsida-4np.21.9): an interrupted run (cost cap, timeout, transient API errors) must be
   // picked up by the next run without re-judging. See docs/riksdag-linking.md, "Recovery".
   describe('recovery (hemsida-4np.21.9)', () => {

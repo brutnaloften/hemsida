@@ -205,6 +205,7 @@ export const REVERT_REASONS: Record<string, string> = {
   date_inconsistency:
     'Datumen på beläggen stämde inte med varandra, eller så saknades ett riktigt datum.',
   other_rule_violation: 'Bedömningen följde inte reglerna för hur vi bedömer löften.',
+  progress_line: 'Listorna över vad som är klart och vad som återstår stämde inte med dokumenten.',
 };
 
 export interface Retraction {

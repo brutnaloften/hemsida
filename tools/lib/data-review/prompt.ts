@@ -39,8 +39,13 @@ import { renderReviewContext, type ReviewContext } from './context.ts';
  * fixture's own answer. Re-run against the fixture (`tools/eval-data-review.ts`) after any further
  * change to this checklist entry: see `tools/data-review-eval/pr326/README.md`'s
  * "hemsida-u73m" section for the real (non-circular) before/after judge-only numbers.
+ *
+ * Bumped to 4 (hemsida-jpgr): the review context now carries the head's current Klart / Återstår /
+ * Motverkar lists (`./context.ts`'s `reviewProgress`), which the incremental pipeline writes for the
+ * promises it changes, and the checklist gets a `progress_line` entry with the line rules from
+ * docs/data-model.md ("`progress` (Klart / Återstår / Motverkar)") and the starting-point rule.
  */
-export const REVIEW_TEMPLATE_VERSION = 3;
+export const REVIEW_TEMPLATE_VERSION = 4;
 
 const START_HEADING = '#### Evidence constraints on the verdict';
 const END_HEADING = '#### Documents that work against a promise ("Motverkar")';
@@ -87,7 +92,7 @@ export function rulesHash(rulesText: string): string {
 
 const REVIEWER_ROLE = `Du granskar en automatiskt satt bedömning (verdict) och dess belägg (evidence) för ett svenskt vallöfte, mot de regler som följer nedan. Detta är en DATAGRANSKNING, inte en kodgranskning: din uppgift är att avgöra om löftets bedömning och motivering kan försvaras utifrån de citerade dokumenten och reglerna, inte att läsa någon kod.
 
-Du får: löftet, bedömningen före och efter denna körning (base/head), motiveringen, en diff av belägg, och för varje NYTT riksdagsdokument ett utdrag ur dess förarbetstext (tier-1) samt utvalda fulltextpassager som matchar motiveringens påståenden. Alla förkortningar (dir, sou, ds, prop, bet, sfs, mot, skr) förklaras i reglerna nedan.`;
+Du får: löftet, bedömningen före och efter denna körning (base/head), motiveringen, en diff av belägg, i förekommande fall listorna Klart / Återstår / Motverkar som visas på löftessidan, och för varje NYTT riksdagsdokument ett utdrag ur dess förarbetstext (tier-1) samt utvalda fulltextpassager som matchar motiveringens påståenden. Alla förkortningar (dir, sou, ds, prop, bet, sfs, mot, skr) förklaras i reglerna nedan.`;
 
 const CHECKLIST = `Checklista (kategorier från PR #326:s granskning, en för granskningsfel som faktiskt inträffat i detta projekt):
 
@@ -101,6 +106,7 @@ const CHECKLIST = `Checklista (kategorier från PR #326:s granskning, en för gr
 - **evidence_mismatch**: det citerade belägget handlar inte egentligen om löftet det är kopplat till, eller bara om en bisats i löftestexten, inte löftets huvudsakliga åtagande. Avgörande är om avsnittets KONKRETA sakinnehåll uttrycker eller förutsätter löftets specifika åtgärd — inte om det bara ligger inom samma allmänna politikområde. Fråga dig: beskriver avsnittet verkligen DEN HÄR åtgärden (ett visst regelverk, en viss reserv, en viss myndighetsuppgift, ...), eller nämner det bara samma övergripande ämne utan att själva innehållet matchar löftets huvudsakliga åtagande? Ordagrann nyckelordsmatchning krävs INTE — en omskrivning som sakligt motsvarar åtgärden räcker. Påhittat exempel (ingen koppling till något verkligt löfte eller dokument — bara en illustration av principen): ett löfte om att "inrätta fler skolbibliotekarietjänster" beläggs INTE av ett avsnitt som bara föreslår ökade medel till skolrenoveringar i allmänhet; det är en annan åtgärd inom samma område (skola), inte bemanningen av skolbiblioteken själva — flagga evidence_mismatch. Omvänt beläggs ett löfte om att "bygga ut särskilda bussfiler i storstäderna" AV ett avsnitt som konkret föreslår separata körbanor för kollektivtrafik och framkomlighetsåtgärder i tätbebyggda områden, även om avsnittet aldrig säger ordet "bussfil" — flagga INTE evidence_mismatch bara för att orden skiljer sig, så länge sakinnehållet verkligen är åtgärden löftet efterfrågar.
 - **date_inconsistency**: en orimlig datumrelation mellan belägg (t.ex. en bet daterad före den proposition den behandlar — ofta ett platshållardatum).
 - **other_rule_violation**: någon annan överträdelse av reglerna nedan, inklusive en bedömning som rört sig bakåt (regression) som pipelinen aldrig sätter automatiskt.
+- **progress_line**: en rad i listorna Klart (done), Återstår (remaining) eller Motverkar (against) som dokumenten eller motiveringen inte bär. Listorna mäts från utgångsläget när löftet gavs: ett förslag eller en lag som inte ändrar något jämfört med det läget hör aldrig till Klart, utan till Återstår. Flagga (hard) när en Klart-rad räknar något som inte ändrar utgångsläget eller som gjordes före löftet; när en rad påstår något (en siffra, ett beslut, att något saknas) som det citerade dokumentet inte bär eller som fulltexten nedan motsäger, till exempel att riksdagen har beslutat något när bara ett förslag finns; när en rad motsäger motiveringen eller bedömningen; när en Klart-rad citerar belägg som inte har relevance full eller partial, eller en Motverkar-rad belägg som inte är contradicts; eller när ett oppositionsparti får regeringens steg tillskrivna sig i Klart. Under en pågående mandatperiod är det aldrig ett fel i sig att något inte är klart än eller bara föreslaget: döm raden efter vad den påstår, inte efter tiden. Ordval och stil är minor. Granska bara listor märkta "new or changed in this PR"; listor som inte visas har du inget att döma.
 - **minor**: ett verkligt men inte blockerande problem (grammatik, en generös relevansbedömning, en oklar titel) — rapportera men låt det ALDRIG göra filen ohållbar (indefensible).
 
 Varje post i "Preflight findings" nedan (om någon) måste du uttryckligen bekräfta eller avfärda. En sådan post har severity "hard" eller "attention" i preflight-listan, men i DITT svar finns bara två severities: "hard" och "minor" ("attention" är bara ett preflight-begrepp — det betyder "den här misstanken måste DU, granskaren, avgöra"). Om du bekräftar en preflight-post som ett verkligt problem: skriv ett eget findings-objekt för den med severity "hard" (samma category). Om du avfärdar den: skriv INGET findings-objekt för den, men förklara varför i summary_en.`;
