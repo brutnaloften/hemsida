@@ -15,7 +15,14 @@ const load = (id: string): PromiseRecord =>
       readFileSync(new URL(`../data/2026-2030/promises/${id}.json`, import.meta.url), 'utf8'),
     ),
   );
-const elskatt = () => load('val2026-c-sank-elskatten');
+/** A frozen copy of an in_progress promise with current progress and analysis, so the tests do not
+ * follow later changes to the live data (hemsida-z90k moved the original to no_evidence). */
+const elskatt = (): PromiseRecord =>
+  promiseSchema.parse(
+    JSON.parse(
+      readFileSync(new URL('./fixtures/progress-analysis-promise.json', import.meta.url), 'utf8'),
+    ),
+  );
 const grundlag = () => load('val2026-m-gora-det-svarare-att-andra-grundlag');
 const running = { ended: false, today: '2026-12-26' };
 

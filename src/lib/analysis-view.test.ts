@@ -16,10 +16,7 @@ import { analysisPath } from '@/lib/timeline';
 const elskatt = (): PromiseRecord =>
   promiseSchema.parse(
     JSON.parse(
-      readFileSync(
-        new URL('../data/2026-2030/promises/val2026-c-sank-elskatten.json', import.meta.url),
-        'utf8',
-      ),
+      readFileSync(new URL('./fixtures/progress-analysis-promise.json', import.meta.url), 'utf8'),
     ),
   );
 
