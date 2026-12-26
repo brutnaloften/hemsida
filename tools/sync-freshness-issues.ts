@@ -3,6 +3,9 @@
  * Reads the manifest only; never ingests or pushes data. Always exits 0 on stale data (a stale
  * dataset is a report, not a failure).
  *   node --experimental-strip-types tools/sync-freshness-issues.ts [--today YYYY-MM-DD] [--dry-run]
+ * Running it by hand needs an authenticated `gh` recent enough to have `gh label` (used before
+ * creating an issue); `--dry-run` still needs `gh` to list the open issues.
+ * Only the first 200 open `data-stale` issues are read; there is one per dataset, far below that.
  */
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';

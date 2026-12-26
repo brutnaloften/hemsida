@@ -15,6 +15,27 @@ runs need no human and no session at all.
 **`DATA_REVIEW_AUTO_MERGE` is NOT flipped yet (it ships, and still defaults, to shadow mode) — this
 skill currently has TWO jobs, not one:**
 
+## Triggering a run and diagnosing a failed one
+
+`riksdag-incremental.yml` runs weekly and calls the review workflow itself when it opens a PR. To start
+a run by hand: `gh workflow run riksdag-incremental.yml -f term=<term>` (default `2026-2030`), then
+`gh run list --workflow=riksdag-incremental.yml --limit 1` for its id. A successful run with no new PR
+is a clean no-op or a capped run with nothing to commit.
+
+A failed run is not automatically a pipeline bug. Read the job's error annotation and job summary
+first, then the log if needed (`gh api repos/<owner>/<repo>/actions/jobs/<job_id>/logs`;
+`gh run view --log` has been unreliable here):
+
+- A step ended `incomplete` (skipped 429/529/5xx errors) with nothing to commit: re-run; it continues
+  from the cache (`docs/riksdag-linking.md`, "Recovery").
+- The called `review` job failed: it is a review case. Go to section B; the workflow opens an
+  escalation issue when the job got as far as reading the PR.
+- A step ended `failed`, or any other real error: file a bead and fix it through the normal code loop.
+
+**Waiting on a run:** long GitHub Actions waits are flaky in this project (`Monitor` and background
+`Bash` waits have both failed to notify). Pair any wait with a `ScheduleWakeup` fallback of about 900 s
+and, when it fires, check `gh run view <id> --json status,conclusion` directly.
+
 ## A. Before go-live (shadow mode): every PR still needs a human to act on the comment
 
 In shadow mode the workflow computes the full loop, posts exactly the same PR comment it would in a
@@ -32,11 +53,15 @@ open escalation issue:
   hand: `gh pr merge <n> --squash --delete-branch`.
 - **Outcome `revert_and_continue`:** the comment lists exactly which promise files this round found
   indefensible and why. Shadow mode never pushed that revert, so do it yourself -- restore each flagged
-  file to the base ref:
+  file to the merge base, so that `main` having moved since the PR was opened does not leak into the
+  PR (the workflow itself restores to `--base-ref`, the tip of `origin/main`; the two are the same
+  unless `main` changed that file):
   ```
-  git show origin/main:src/data/<term>/promises/<id>.json > src/data/<term>/promises/<id>.json
+  git fetch origin
+  git checkout "$(git merge-base origin/main HEAD)" -- src/data/<term>/promises/<id>.json
   ```
-  Confirm with `git diff origin/main -- <file>` that the diff for that file is now empty. Commit with a
+  For a file the PR added (not in the merge base), `git rm` it instead. Confirm after committing that
+  `git diff origin/main...HEAD -- <file>` is empty. Commit with a
   message that names _why_ each id was reverted (not just "per review"), push, then go to section C
   below to re-dispatch review on the reduced diff. Repeat until an outcome of `merge` (merge by hand, as
   above) or `escalate` (section B).
@@ -67,8 +92,9 @@ this history file, the commit body and the PR comment.
 **This is the narrower job the automated workflow leaves for a human once go-live has happened: a PR
 it could NOT resolve.** It escalates instead of guessing whenever a run looks broken rather than just
 imperfect (more than half a round's promotions flagged, a revert that would empty the PR, the review
-itself failing to finish, an out-of-scope file changed, a disallowed transition, or more than 3 rounds
-without reaching `merge`) -- the same conditions a human used to apply by judgement, now enforced as
+itself failing to finish, an out-of-scope file changed, a disallowed transition, a non-deterministic review
+(a file judged defensible in an earlier round is flagged later), a path changed between rounds by
+something other than the loop's own revert commit, or more than 3 rounds without reaching `merge`) -- the same conditions a human used to apply by judgement, now enforced as
 policy (`tools/lib/data-review/policy.ts`). An escalated PR is labelled `needs-human-review` and has an
 open GitHub issue labelled `riksdag-review-escalation` linking it; `riksdag-incremental.ts` refuses to
 start a new run while that PR stays open, so it blocks the pipeline until someone acts. Note that an
@@ -86,12 +112,15 @@ the job itself crashed rather than producing a clean outcome, says so plainly.
 ### 2. Decide: revert, close, or fix the pipeline
 
 The automated loop already did everything it safely could -- it stopped short specifically because
-continuing on its own judgement was the wrong call. Read the findings and the diff and choose one:
+continuing on its own judgement was the wrong call. Check the review comments on earlier
+`riksdag-incremental` PRs too: if the same root-cause category recurs across separate runs, an earlier
+fix did not land or something has regressed, so treat it as a pipeline bug (and tell the user) rather
+than reverting it once more. Read the findings and the diff and choose one:
 
 - **Finish the revert by hand.** If most of the remaining findings are ordinary bad calls (the same
   categories `tools/lib/data-review/types.ts` defines: `planned_not_decided`, `continuing_budget_line`,
   `unit_error`, `false_absence_claim`, `evidence_mismatch`, etc.) and reverting them would not empty
-  the PR, restore exactly those promise files to the base ref the same way section A does above.
+  the PR, restore exactly those promise files the same way section A does above.
 - **Close the PR** if a revert would leave it empty (every promotion in the run turns out
   indefensible) -- say so rather than silently discarding the run.
 - **File a pipeline bug** if the findings point at something the ingest/judge/verdict logic should have

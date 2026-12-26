@@ -38,6 +38,19 @@ Read `gh pr diff <pr>` against the bead.
 - **Conventions:** follows CLAUDE.md and the surrounding code; Conventional Commit messages; no bead IDs in commit messages.
 - **Security:** secrets, unsafe shell (`execSync` with interpolated strings instead of `execFileSync`), injected HTML.
 
+### Verdict against evidence (PRs that change promise verdicts, evidence or reasoning)
+
+Check every changed promise file, not a sample. The rules are in `docs/data-model.md`, "Rules for setting a verdict from evidence"; schema validation only enforces their floors.
+
+- **Read the documents:** open each cited `evidence[]` document (cached text in `tools/out/riksdag-text`, else its `url`). Title, `designation`, date and `note` must match what it says.
+- **Relevance:** `full` / `partial` / `contradicts` matches what the document does to this promise's wording, including direction, amounts and dates. Being on the same topic is not enough.
+- **Decided or only planned:** an inquiry, proposition or betänkande is not reported as a decision or a law; `fulfilled` / `partially_fulfilled` rest on what the rules require for the promise type.
+- **Budget lines:** continued funding, a cut where the promise asks for more, or a budget-bill chapter alone is not progress.
+- **Reasoning:** every statement is supported by a listed document; no claim that something is missing, undecided or absent unless the rules allow it.
+- **History:** a changed verdict keeps the earlier one in `history`.
+
+A promotion that cannot be defended from the document text blocks: ask for it to be reverted, not reworded.
+
 Severity: **Critical** (bug, spec violation, failed gate) and **Important** (convention, maintainability) block. **Minor** never blocks on its own — list it anyway.
 
 ## Verdict

@@ -45,7 +45,10 @@ jobs:
         # submission workflows, hemsida-wb9e) that no actionlint release knows yet
         # (rhysd/actionlint#654). `tools/submission-concurrency.workflow.test.ts` asserts its
         # value. Drop the flag once the pinned actionlint accepts the key.
-        run: /tmp/actionlint -color -ignore 'unexpected key "queue" for "concurrency" section'
+        # actionlint skips that pass silently when shellcheck is missing, so check for it first.
+        run: |
+          command -v shellcheck >/dev/null || { echo "::error::shellcheck is not on PATH"; exit 1; }
+          /tmp/actionlint -color -ignore 'unexpected key "queue" for "concurrency" section'
 
       - name: Setup pnpm
         uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
