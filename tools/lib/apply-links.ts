@@ -72,6 +72,7 @@
  *  - hand-added `skr`/`mot` entries (`HAND_ADDED_KINDS`) are always kept as committed, even when
  *    this run judged their document (hemsida-p28f).
  */
+import { z } from 'zod/v4';
 import type { EvalFile } from '../../src/schema/eval.ts';
 import { findDirOverride, type DirOverride } from './dir-overrides.ts';
 import { withRelevanceOverride, type RelevanceOverrides } from './link-overrides.ts';
@@ -383,6 +384,54 @@ export function sfsJudgements(
       missing_sv: o.label === 'full' ? '' : (o.missing_sv ?? old?.missing_sv ?? ''),
       ...(o.ikraft ? { ikraft: o.ikraft } : {}),
     });
+  }
+  return out;
+}
+
+/**
+ * A ceiling on the SFS label of every law a proposition enacts, for one promise
+ * (`tools/sfs-prop-caps.json`, keyed `<promise>::<prop dok_id>`, hemsida-7mch). It is set from a
+ * hand read of the proposition before its law is issued, when the bill cannot deliver more than part
+ * of the promise whatever its law text looks like on its own (Prop. 2026/27:34 only restores the 2026
+ * electricity tax rate, so its law must not make "Sänk elskatten" fulfilled). The law's SFS number is
+ * not known yet, so a pair entry in `tools/sfs-overrides.json` cannot be written in advance.
+ */
+export const sfsPropCapsSchema = z.record(
+  z.string().regex(/^[^:]+::[^:]+$/),
+  z.object({
+    /** The highest label a law of the proposition may have for the promise. */
+    max: z.enum(['partial', 'weaker', 'none']),
+    /** English: why, from the proposition text. */
+    reason: z.string().min(1),
+    /** Swedish: the note on the law's sfs entry when the cap lowers a judgement. */
+    missing_sv: z.string().min(1),
+  }),
+);
+export type SfsPropCaps = z.infer<typeof sfsPropCapsSchema>;
+export type SfsPropCap = SfsPropCaps[string];
+
+/**
+ * Judgements with the proposition caps applied: a judgement of a law that `byProp` reaches from a
+ * capped proposition is lowered to the cap's `max` (keeping its confidence) and takes the cap's
+ * `missing_sv`. A judgement at or below the cap is kept as is, and so is a pair with its own entry in
+ * `tools/sfs-overrides.json` (`overridden`), which is a hand read of that very law and wins.
+ */
+export function applySfsPropCaps(
+  judgements: ReadonlyMap<string, SfsJudgement>,
+  byProp: Readonly<Record<string, readonly string[]>>,
+  caps: Readonly<Record<string, SfsPropCap>>,
+  overridden: ReadonlySet<string> = new Set(),
+): Map<string, SfsJudgement> {
+  const out = new Map(judgements);
+  for (const [key, cap] of Object.entries(caps)) {
+    const [promiseId, propId] = key.split('::');
+    if (!promiseId || !propId) throw new Error(`sfs prop cap ${key}: expected <promise>::<dok_id>`);
+    for (const law of byProp[propId] ?? []) {
+      const id = `${promiseId}::${law}`;
+      const j = out.get(id);
+      if (!j || overridden.has(id) || SFS_LABEL_RANK[j.label] <= SFS_LABEL_RANK[cap.max]) continue;
+      out.set(id, { ...j, label: cap.max, missing_sv: cap.max === 'none' ? '' : cap.missing_sv });
+    }
   }
   return out;
 }

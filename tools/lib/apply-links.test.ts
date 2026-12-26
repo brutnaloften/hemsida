@@ -1,3 +1,4 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { isRiksdagEvidence, promiseSchema } from './schema.ts';
 import {
@@ -11,6 +12,8 @@ import {
   mergeRunPairs,
   mergeUnderKeptVerdict,
   applyLinksIneligibility,
+  applySfsPropCaps,
+  sfsPropCapsSchema,
   mergeSfsJudgementsNeverLower,
   orphanedBetCandidates,
   isDowngrade,
@@ -3300,5 +3303,113 @@ describe('applyLinksIneligibility (shared with explainApplyLinksNoChange, hemsid
     expect(applyLinks(handSet, [pair('S1')], docs, '2026-11-10')).toBeNull();
     // A rejected planning document does not count as curation.
     expect(applyLinksIneligibility(handSet, undefined, new Set(['P1']))).toBeNull();
+  });
+});
+
+describe('applySfsPropCaps', () => {
+  const judged = (label: SfsLabel, missing_sv = '') =>
+    ({ label, confidence: 'high', missing_sv }) as const;
+  const byProp = { P1: ['sfs-2027-1', 'sfs-2027-2'], P2: ['sfs-2027-3'] };
+  const caps = { 'p::P1': { max: 'partial', reason: 'r', missing_sv: 'Bara en del.' } } as const;
+
+  it('lowers a law of the capped proposition to the cap and gives it the cap note', () => {
+    const out = applySfsPropCaps(
+      new Map([
+        ['p::sfs-2027-1', judged('full')],
+        ['p::sfs-2027-2', judged('weaker', 'Svagare.')],
+        ['p::sfs-2027-3', judged('full')],
+        ['q::sfs-2027-1', judged('full')],
+      ]),
+      byProp,
+      caps,
+    );
+    expect(out.get('p::sfs-2027-1')).toEqual(judged('partial', 'Bara en del.'));
+    // At or below the cap, another proposition's law and another promise are untouched.
+    expect(out.get('p::sfs-2027-2')).toEqual(judged('weaker', 'Svagare.'));
+    expect(out.get('p::sfs-2027-3')).toEqual(judged('full'));
+    expect(out.get('q::sfs-2027-1')).toEqual(judged('full'));
+  });
+
+  it('keeps the confidence, adds no judgement and lets a pair override win', () => {
+    const out = applySfsPropCaps(
+      new Map([
+        ['p::sfs-2027-1', { label: 'full', confidence: 'medium', missing_sv: '' } as const],
+      ]),
+      byProp,
+      caps,
+    );
+    expect(out.get('p::sfs-2027-1')?.confidence).toBe('medium');
+    expect(out.has('p::sfs-2027-2')).toBe(false);
+    const kept = applySfsPropCaps(
+      new Map([['p::sfs-2027-1', judged('full')]]),
+      byProp,
+      caps,
+      new Set(['p::sfs-2027-1']),
+    );
+    expect(kept.get('p::sfs-2027-1')?.label).toBe('full');
+  });
+
+  it('caps a full law so the promise is not fulfilled', () => {
+    const docs = new Map<string, StoreDocument>([
+      [
+        'P1',
+        {
+          dok_id: 'P1',
+          doktyp: 'prop',
+          rm: '2026/27',
+          beteckning: '34',
+          datum: '2026-12-21',
+          titel: 'Prop',
+          url: 'u',
+        },
+      ],
+    ]);
+    const pairP1: JudgedPair = {
+      promise_id: 'tido-x',
+      document_id: 'P1',
+      label: 'match',
+      confidence: 'high',
+      stage: 'definitive',
+      proposed: true,
+    };
+    const run = (judgements: SfsInput['judgements']) =>
+      applyLinks(base, [pairP1], docs, '2027-03-01', new Map(), {
+        laws: { 'sfs-2027-1': { sfs: '2027:1', title: 'Lag', ikraft: '2027-02-01' } },
+        byProp: { P1: ['sfs-2027-1'] },
+        judgements,
+      });
+    const judgements = new Map([['tido-x::sfs-2027-1', judged('full')]]);
+    expect(run(judgements)?.verdict.value).toBe('fulfilled');
+    const capped = run(
+      applySfsPropCaps(
+        judgements,
+        { P1: ['sfs-2027-1'] },
+        {
+          'tido-x::P1': { max: 'partial', reason: 'r', missing_sv: 'Bara en del.' },
+        },
+      ),
+    );
+    expect(capped?.verdict.value).toBe('partially_fulfilled');
+    expect(capped?.evidence.find((e) => e.kind === 'sfs')).toMatchObject({
+      relevance: 'partial',
+      note: 'Bara en del.',
+    });
+  });
+});
+
+describe('tools/sfs-prop-caps.json', () => {
+  it('parses and names existing promises', () => {
+    const root = new URL('../../', import.meta.url);
+    const caps = sfsPropCapsSchema.parse(
+      JSON.parse(readFileSync(new URL('tools/sfs-prop-caps.json', root), 'utf8')),
+    );
+    const terms = readdirSync(new URL('src/data/', root)).filter((d) => /^\d{4}-\d{4}$/.test(d));
+    for (const key of Object.keys(caps)) {
+      const id = key.split('::')[0];
+      expect(
+        terms.some((t) => existsSync(new URL(`src/data/${t}/promises/${id}.json`, root))),
+        key,
+      ).toBe(true);
+    }
   });
 });
