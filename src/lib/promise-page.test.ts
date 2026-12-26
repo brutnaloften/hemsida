@@ -129,6 +129,24 @@ describe('buildTimelineSteps', () => {
     ]);
   });
 
+  it('lets the ruled-out act fill its stage on a broken negative promise', () => {
+    const against = { ...doc('dir', '2022-06-30'), relevance: 'contradicts' } as Evidence;
+    const missing = (negative: true | undefined, role: 'government' | 'opposition') =>
+      buildTimelineSteps(
+        {
+          source: { id: 'm-2022' },
+          evidence: [against],
+          roles: { M: role },
+          verdict: { value: 'broken' },
+          negative,
+        },
+        manifesto,
+      ).flatMap((s) => (s.type === 'missing' ? [s.stage] : []));
+    expect(missing(true, 'government')).toEqual(['utredning', 'prop', 'bet', 'sfs']);
+    expect(missing(undefined, 'government')).toContain('dir');
+    expect(missing(true, 'opposition')).toContain('dir');
+  });
+
   it('has no agreement step without agreement evidence', () => {
     expect(types([])).not.toContain('agreement');
   });

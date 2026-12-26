@@ -749,6 +749,85 @@ describe('promiseSchema', () => {
       expect(ok(make('broken', 'De gjorde tvärtom.', [ev('prop')]))).toBe(false);
     });
 
+    describe('negative promises (hemsida-pc2f)', () => {
+      const gov = { parties: ['M'], roles: { M: 'government' } };
+      const dir = ev('dir', { designation: 'Dir. 2022:102', relevance: 'contradicts' });
+      const cites = 'Regeringen gav i Dir. 2022:102 en utredare i uppdrag att ta fram förbudet.';
+
+      it('lets a cited contradicting entry of any kind back broken', () => {
+        for (const kind of ['dir', 'sou', 'ds', 'prop', 'bet', 'sfs']) {
+          const e = ev(kind, { relevance: 'contradicts' });
+          const r = `Se ${e.designation}.`;
+          expect(ok(make('broken', r, [e], { ...gov, negative: true })), kind).toBe(true);
+        }
+        expect(ok(make('broken', cites, [dir], { ...gov, negative: true }))).toBe(true);
+        // the reasoning must cite it
+        expect(
+          ok(make('broken', 'Regeringen gjorde tvärtom.', [dir], { ...gov, negative: true })),
+        ).toBe(false);
+      });
+
+      it('keeps the old rule for an ordinary promise', () => {
+        expect(ok(make('broken', cites, [dir], gov))).toBe(false);
+      });
+
+      it('never lets a contradicting entry qualify anything else', () => {
+        for (const v of ['in_progress', 'partially_fulfilled', 'fulfilled']) {
+          expect(ok(make(v, cites, [dir], { ...gov, negative: true })), v).toBe(false);
+        }
+      });
+
+      it('counts only the party’s own motion on an opposition-only negative promise', () => {
+        const opp = { parties: ['S'], roles: { S: 'opposition' }, negative: true };
+        expect(ok(make('broken', cites, [dir], opp))).toBe(false);
+        const mot = ev('mot', { designation: 'Mot. 2023/24:100', relevance: 'contradicts' });
+        expect(ok(make('broken', 'Partiet föreslog det i Mot. 2023/24:100.', [mot], opp))).toBe(
+          true,
+        );
+        // a party with no recorded role is neither governing nor opposition
+        const unknown = { parties: ['S', 'V'], roles: { S: 'opposition' }, negative: true };
+        expect(ok(make('broken', 'Se Mot. 2023/24:100.', [mot], unknown))).toBe(false);
+      });
+
+      it('only accepts negative: true', () => {
+        expect(ok(make('unassessed', '', [], { negative: true }))).toBe(true);
+        expect(ok(make('unassessed', '', [], { negative: false }))).toBe(false);
+      });
+    });
+
+    describe('opposition-only inquiry promises (hemsida-89cr)', () => {
+      const opp = { type: 'inquiry', parties: ['S'], roles: { S: 'opposition' } };
+      const mot = ev('mot', { designation: 'Mot. 2022/23:2112' });
+
+      it("are judged on the party's own motion", () => {
+        for (const v of ['in_progress', 'partially_fulfilled', 'fulfilled']) {
+          expect(ok(make(v, 'Partiet föreslog utredningen.', [mot], opp)), v).toBe(true);
+        }
+        const partial = { ...mot, relevance: 'partial' };
+        expect(ok(make('partially_fulfilled', 'Delvis.', [partial], opp))).toBe(true);
+        expect(ok(make('fulfilled', 'Klart.', [partial], opp))).toBe(false);
+        expect(
+          ok(
+            make('partially_fulfilled', 'Motverkar.', [{ ...mot, relevance: 'contradicts' }], opp),
+          ),
+        ).toBe(false);
+        // the directive path still works
+        expect(ok(make('fulfilled', 'Direktivet finns.', [ev('dir')], opp))).toBe(true);
+      });
+
+      it('give a government or mixed inquiry promise nothing from a motion', () => {
+        const inquiry = { type: 'inquiry' };
+        expect(ok(make('fulfilled', 'Klart.', [mot], inquiry))).toBe(false);
+        const mixed = {
+          type: 'inquiry',
+          parties: ['S', 'SD'],
+          roles: { S: 'opposition', SD: 'support' },
+        };
+        expect(ok(make('partially_fulfilled', 'Delvis.', [mot], mixed))).toBe(false);
+        expect(ok(make('in_progress', 'Pågår.', [mot], mixed))).toBe(false);
+      });
+    });
+
     describe('no_evidence', () => {
       const withTerms = { committee: 'Justitieutskottet', keywords: ['skärpta straff'] };
 
