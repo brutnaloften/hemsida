@@ -23,7 +23,7 @@ import { SWEDISH_COPY_RULES } from '../swedish-copy-rules.ts';
 import type { DecisionMaterial, DecisionPoint } from './material.ts';
 import { quoteInText } from './material.ts';
 
-export const CONTRARY_TEMPLATE_VERSION = 'contrary-v1';
+export const CONTRARY_TEMPLATE_VERSION = 'contrary-v2';
 export const DEFAULT_CONTRARY_MODEL = 'claude-opus-5-5';
 export const CONTRARY_MAX_OUTPUT_TOKENS = 2048;
 
@@ -39,6 +39,8 @@ export const contraryJudgementSchema = z.strictObject({
       quote: z.string(),
       /** The committee point the party's vote is on, '' for a law or when none applies. */
       vote_punkt: z.string(),
+      /** For a betänkande, the vote that makes up the act ("yes" for the committee's proposal); '' for a law. */
+      party_vote: z.enum(['yes', 'no', '']),
       party_act_en: z.string(),
     }),
   ),
@@ -59,13 +61,22 @@ export const CONTRARY_JSON_SCHEMA = {
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['dok_id', 'label', 'confidence', 'quote', 'vote_punkt', 'party_act_en'],
+        required: [
+          'dok_id',
+          'label',
+          'confidence',
+          'quote',
+          'vote_punkt',
+          'party_vote',
+          'party_act_en',
+        ],
         properties: {
           dok_id: { type: 'string' },
           label: { type: 'string', enum: [...CONTRARY_LABELS] },
           confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
           quote: { type: 'string' },
           vote_punkt: { type: 'string' },
+          party_vote: { type: 'string', enum: ['yes', 'no', ''] },
           party_act_en: { type: 'string' },
         },
       },
@@ -82,16 +93,17 @@ A promise is broken only by an explicit contrary act of the promise's own party,
 - the party voted for a decision that does the opposite of the promise, or against a decision that is the promise (see the committee points and the recorded party votes: "yes" means for the committee's proposal), or
 - for a party in government or support, a law adopted during its term that does the opposite of the promise (the government's own act).
 Government acts never break a promise of a party in opposition: there only that party's own vote counts.
-These are NOT a contrary act: a betänkande that only rejects motions about the topic; a decision that delivers less than the promise, or only part of it; a decision the party voted against or reserved itself against when the promise asked it to stop that decision; a decision taken before the promise was made (see "Löftet gavs"); a decision that is merely not the promise. A party's explanation for its choice (for instance that a constitutional amendment can only be adopted or rejected as a whole, or that it was part of a coalition deal) does not undo the act: it belongs in the reasoning, never in the verdict.
+These are NOT a contrary act: a betänkande that only rejects motions about the topic; a decision that delivers less than the promise, or only part of it; a decision the party voted against or reserved itself against when the promise asked it to stop that decision; a decision taken before the promise was made (see "Löftet gavs"); a decision that is merely not the promise; a government or support party's yes to its own budget frame or appropriations (budget betänkanden such as FiU1 or the xU1 betänkanden), unless the point itself decides the opposite measure: funding that is lower than promised is never a contrary act. When a promise has several parties, it is broken only if every one of them made the contrary act. A party's explanation for its choice (for instance that a constitutional amendment can only be adopted or rejected as a whole, or that it was part of a coalition deal) does not undo the act: it belongs in the reasoning, never in the verdict.
 
 For every decision, give:
 - label: "contrary_act" (the party's explicit act against the promise), "works_against" (the decision goes against the promise, but it is not the party's own act as defined above) or "not_against";
 - confidence: "high" only when the text leaves no doubt;
 - quote: a verbatim passage (40-400 characters, copied character for character from the text shown for that decision) that shows the decision goes against the promise; it is checked automatically, so a paraphrase fails; "" for not_against;
 - vote_punkt: for a betänkande, the number of the committee point whose recorded vote is the party's act; "" for a law;
+- party_vote: for a betänkande, the vote that is the act: "yes" (for the committee's proposal) or "no" (against it); "" for a law;
 - party_act_en: one English sentence on what the party did (its vote, reservation or special statement).
 
-Set broken to true only when at least one decision is a contrary_act at high confidence. Then write reasoning_sv: 2-4 sentences in Swedish for an ordinary reader. The first sentence must stand on its own: name the party and say what it did and how that goes against the promise, without referring back to anything ("Detta", "Det", "Beslutet" are not a subject the reader knows). Cite the decision with its designation exactly as given (e.g. "Bet. 2026/27:KU9", "SFS 2026:1894"). If the party gave an explanation in a reservation or special statement, say so briefly in its own words. The date given for a law (sfs) is the day it comes into force: if it is after today's date ("Dagens datum"), write that it comes into force on that day, not that it has. Cite only the decisions shown here. Do not speculate beyond the text. When broken is false, reasoning_sv is "".
+Set broken to true only when at least one decision is a contrary_act at high confidence. Then write reasoning_sv: 2-4 sentences in Swedish for an ordinary reader. The first sentence must stand on its own: name the party and say what it did and how that goes against the promise, without referring back to anything ("Detta", "Det", "Beslutet" are not a subject the reader knows). Cite the decision with its designation exactly as given (e.g. "Bet. 2026/27:KU9", "SFS 2026:1894"). If the party gave an explanation in a reservation or special statement, say so briefly in its own words. The date given for a law (sfs) is the day it comes into force ("utfärdad" is the day it was issued): if it is after today's date ("Dagens datum"), write that it comes into force on that day, not that it has. Cite only the decisions shown here. Do not speculate beyond the text. When broken is false, reasoning_sv is "".
 
 ${SWEDISH_COPY_RULES}
 
@@ -132,8 +144,10 @@ export function buildContraryPrompt(
     .join('\n');
   const docs = materials.map((m, i) => {
     const e = m.entry;
+    const date =
+      e.kind === 'sfs' ? `ikraftträdande ${e.date}, utfärdad ${m.issued ?? 'okänt'}` : e.date;
     const lines = [
-      `### Beslut ${i + 1}: ${e.designation} (dok_id ${e.dok_id}, ${e.kind}, ${e.date})`,
+      `### Beslut ${i + 1}: ${e.designation} (dok_id ${e.dok_id}, ${e.kind}, ${date})`,
       `Rubrik: ${e.title}`,
       `Kopplat till löftet/löftena: ${m.sourceIds.join(', ')}`,
     ];
@@ -182,6 +196,16 @@ export function estimateContraryCostUsd(prompt: string, model = DEFAULT_CONTRARY
   );
 }
 
+/** A paid answer that could not be used; `cost_usd` is what it cost, so the run still records it. */
+export class ContraryJudgeError extends Error {
+  readonly cost_usd: number;
+  constructor(message: string, cost_usd: number) {
+    super(message);
+    this.name = 'ContraryJudgeError';
+    this.cost_usd = cost_usd;
+  }
+}
+
 export interface ContraryJudgeResult {
   judgement: ContraryJudgement;
   cost_usd: number;
@@ -199,11 +223,19 @@ export function parseApiContrary(
   },
   model: string,
 ): ContraryJudgeResult {
+  // The cost first: a paid answer that fails to parse is still spent.
+  const cost_usd = costUsdFromUsage(model, message.usage);
   const block = message.content.find((b) => b.type === 'tool_use' && b.name === 'contrary');
-  if (!block) throw new Error('api: the model did not call the `contrary` tool');
+  if (!block)
+    throw new ContraryJudgeError('api: the model did not call the `contrary` tool', cost_usd);
   const parsed = contraryJudgementSchema.safeParse(block.input);
-  if (!parsed.success) throw new Error(`api: invalid contrary judgement: ${parsed.error.message}`);
-  return { judgement: parsed.data, cost_usd: costUsdFromUsage(model, message.usage) };
+  if (!parsed.success) {
+    throw new ContraryJudgeError(
+      `api: invalid contrary judgement: ${parsed.error.message}`,
+      cost_usd,
+    );
+  }
+  return { judgement: parsed.data, cost_usd };
 }
 
 export function createApiContraryJudge(model: string, client?: Anthropic): ContraryJudge {
@@ -258,12 +290,16 @@ export function createClaudeContraryJudge(model: string): ContraryJudge {
           structured_output?: unknown;
           total_cost_usd?: number;
         };
+        const cost = m.total_cost_usd ?? 0;
         if (m.subtype !== 'success' || m.is_error) {
-          throw new Error(`claude: ${m.subtype}: ${m.result ?? 'no detail'}`);
+          throw new ContraryJudgeError(`claude: ${m.subtype}: ${m.result ?? 'no detail'}`, cost);
         }
         const parsed = contraryJudgementSchema.safeParse(m.structured_output);
         if (!parsed.success) {
-          throw new Error(`claude: invalid contrary judgement: ${parsed.error.message}`);
+          throw new ContraryJudgeError(
+            `claude: invalid contrary judgement: ${parsed.error.message}`,
+            cost,
+          );
         }
         return { judgement: parsed.data, cost_usd: m.total_cost_usd ?? 0 };
       }
@@ -295,12 +331,15 @@ export function createFakeContraryJudge(): ContraryJudge {
         const text = block.split('\nText:\n')[1]?.trim() ?? '';
         const hit = undo && words.some((w) => text.toLocaleLowerCase('sv').includes(w));
         const point = /^- Punkt (\S+) /m.exec(block)?.[1] ?? '';
+        const isLaw = dokId.startsWith('sfs-');
+        const vote = new RegExp(`Röster: [^\\n]*\\b${party}: (yes|no)\\b`).exec(block)?.[1];
         decisions.push({
           dok_id: dokId,
           label: hit ? 'contrary_act' : 'not_against',
           confidence: hit ? 'high' : 'low',
           quote: hit ? (text.split('\n')[0] ?? '').replace(/^\[[^\]]*\] /, '').slice(0, 80) : '',
-          vote_punkt: hit && dokId.startsWith('sfs-') ? '' : point,
+          vote_punkt: hit && isLaw ? '' : point,
+          party_vote: isLaw ? '' : vote === 'no' ? 'no' : 'yes',
           party_act_en: 'fake judge',
         });
         if (hit && !reasoning) {
@@ -361,8 +400,41 @@ export type Acceptance =
 const LEANING_OPENER =
   /^(Detta|Det här|Dessa|Denna|Därför|Men|Dock|Också|Även|Samtidigt|Beslutet)\b/;
 
-const hasGoverningParty = (p: Pick<PromiseRecord, 'roles'>) =>
-  Object.values(p.roles).some((r) => r === 'government' || r === 'support');
+/** Every party of the promise is in government or support: a law is then each one's own act. */
+const allGoverning = (p: Pick<PromiseRecord, 'parties' | 'roles'>) =>
+  p.parties.length > 0 &&
+  p.parties.every((x) => {
+    const r = p.roles[x as keyof typeof p.roles];
+    return r === 'government' || r === 'support';
+  });
+
+/** The point numbers a reservation heading names ("punkt 3", "punkterna 2 och 4", "punkt 5–7"). */
+function headingPoints(heading: string): string[] | undefined {
+  const m = /punkt(?:erna)?\s+(\d+(?:\s*(?:,|och|[–-])\s*\d+)*)/i.exec(heading);
+  if (!m) return undefined;
+  const out: string[] = [];
+  for (const part of m[1]!.split(/\s*(?:,|och)\s*/)) {
+    const range = /^(\d+)\s*[–-]\s*(\d+)$/.exec(part);
+    if (range) {
+      for (let n = Number(range[1]); n <= Number(range[2]) && n - Number(range[1]) < 100; n++)
+        out.push(String(n));
+    } else out.push(part.trim());
+  }
+  return out;
+}
+
+/**
+ * Whether the party is on a reservation against this point: one whose heading names the point, or
+ * names no point at all (then it may be on any point, so it counts). A special statement does not.
+ */
+function reservesOn(m: DecisionMaterial, party: string, punkt: string): boolean {
+  return m.dissents.some(
+    (d) =>
+      d.kind === 'reservation' &&
+      d.parties.includes(party) &&
+      (headingPoints(d.heading)?.includes(punkt) ?? true),
+  );
+}
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** The designation as a whole token ("Bet. 2024/25:JuU1" does not match "JuU10"). */
@@ -390,8 +462,19 @@ export function acceptJudgement(
       why.push(`${tag}: quote not found verbatim in the document text`);
       continue;
     }
-    if (madeOn !== undefined && m.entry.date < madeOn) {
-      why.push(`${tag}: dated ${m.entry.date}, before the promise was made (${madeOn})`);
+    // The decision date: a law's issue date (its entry `date` is when it comes into force), a
+    // betänkande's own date. Without either date the check fails closed.
+    const decided = m.entry.kind === 'sfs' ? m.issued : m.entry.date;
+    if (madeOn === undefined) {
+      why.push(`${tag}: the date the promise was made is unknown`);
+      continue;
+    }
+    if (decided === undefined) {
+      why.push(`${tag}: no issue date ("Utfärdad den …") in the law text`);
+      continue;
+    }
+    if (decided < madeOn) {
+      why.push(`${tag}: decided ${decided}, before the promise was made (${madeOn})`);
       continue;
     }
     const item: AcceptedAct = { material: m, quote: d.quote, partyAct: d.party_act_en };
@@ -406,24 +489,46 @@ export function acceptJudgement(
       continue;
     }
     if (m.entry.kind === 'sfs') {
-      if (!hasGoverningParty(promise)) {
-        why.push(`${tag}: a law never breaks an opposition-only promise`);
+      // A law is the government's act: it breaks a joint promise only when every party of it is
+      // in government or support, never one with an opposition party.
+      if (!allGoverning(promise)) {
+        why.push(
+          `${tag}: a law breaks a promise only when every promise party governs or supports`,
+        );
         continue;
       }
       acts.push(item);
       continue;
     }
     const point = m.points.find((p) => p.punkt === d.vote_punkt);
-    const voted =
-      point?.kind === 'decision' &&
-      promise.parties.some((x) => {
-        const v = point.votes?.[x as keyof NonNullable<typeof point.votes>];
-        return v === 'yes' || v === 'no';
-      });
-    if (!point || !voted) {
+    if (!point || point.kind !== 'decision') {
+      why.push(`${tag}: no recorded decision vote on point "${d.vote_punkt}"`);
+      continue;
+    }
+    if (d.party_vote !== 'yes' && d.party_vote !== 'no') {
+      why.push(`${tag}: the judge named no vote (yes/no) that makes up the act`);
+      continue;
+    }
+    // Every party of the promise must have cast that very vote: a joint promise is broken only by
+    // all of them, and one party without a recorded vote means no verdict.
+    const off = promise.parties.filter(
+      (x) => point.votes?.[x as keyof NonNullable<typeof point.votes>] !== d.party_vote,
+    );
+    if (off.length > 0) {
       why.push(
-        `${tag}: no recorded decision vote of ${promise.parties.join('/')} on point "${d.vote_punkt}"`,
+        `${tag}: ${off.join('/')} did not vote ${d.party_vote} on point ${point.punkt} (${off
+          .map(
+            (x) => `${x}: ${point.votes?.[x as keyof NonNullable<typeof point.votes>] ?? 'none'}`,
+          )
+          .join(', ')})`,
       );
+      continue;
+    }
+    // A yes for a point the party reserved itself against is not a clear act of its own.
+    const reserving =
+      d.party_vote === 'yes' ? promise.parties.filter((x) => reservesOn(m, x, point.punkt)) : [];
+    if (reserving.length > 0) {
+      why.push(`${tag}: ${reserving.join('/')} reserved against point ${point.punkt}`);
       continue;
     }
     acts.push({ ...item, point });

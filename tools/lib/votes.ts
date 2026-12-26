@@ -105,15 +105,34 @@ export function partyChoice(row: PartyVotes): VoteChoice | undefined {
   return top.length === 1 ? top[0][0] : undefined;
 }
 
+export interface AggregateOptions {
+  /**
+   * Leave a party out of `votes` unless at least this share of its members voted (yes, no or
+   * abstain): one member voting while the rest are absent is no party position. Unset: no minimum.
+   */
+  minPresentShare?: number;
+}
+
 /**
  * Aggregates party rows. Rows for non-parties (the speaker, "-") are ignored,
  * and so are rows with no members at all: those are empty, not tied.
  */
-export function aggregateParties(rows: PartyVotes[]): { votes: PartyVoteMap; tied: Party[] } {
+export function aggregateParties(
+  rows: PartyVotes[],
+  opts: AggregateOptions = {},
+): { votes: PartyVoteMap; tied: Party[] } {
   const votes: PartyVoteMap = {};
   const tied: Party[] = [];
   for (const row of rows) {
     if (!isParty(row.parti)) continue;
+    const present = row.Ja + row.Nej + row.Avstår;
+    const members = present + row.Frånvarande;
+    if (
+      opts.minPresentShare !== undefined &&
+      members > 0 &&
+      present < opts.minPresentShare * members
+    )
+      continue;
     const choice = partyChoice(row);
     if (choice !== undefined) votes[row.parti] = choice;
     else if (row.Ja + row.Nej + row.Avstår + row.Frånvarande > 0) tied.push(row.parti);
@@ -165,6 +184,7 @@ export async function resolvePoint(
   proposals: Array<{ punkt: string; votering_id: string }>,
   ref: { rm: string; bet: string; punkt: string },
   getVoteMembers: VotesClient['getVoteMembers'],
+  opts: AggregateOptions = {},
 ): Promise<PointVotesResult> {
   const { rm, bet, punkt } = ref;
   const proposal = proposals.find((p) => p.punkt === punkt);
@@ -191,7 +211,7 @@ export async function resolvePoint(
     };
   }
   const partyRows = toPartyRows(rows);
-  const { votes, tied } = aggregateParties(partyRows);
+  const { votes, tied } = aggregateParties(partyRows, opts);
   return { status: 'ok', punkt, votingId, kind, votes, tied, totals: sumRows(partyRows) };
 }
 

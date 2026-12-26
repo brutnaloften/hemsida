@@ -752,6 +752,11 @@ describe('promiseSchema', () => {
         // still qualifies nothing else
         expect(ok(make('in_progress', text, [bet({ S: 'yes' })], p))).toBe(false);
       }
+      // A joint promise needs a recorded yes or no of every one of its parties.
+      const joint = { parties: ['S', 'V'], roles: { S: 'opposition', V: 'opposition' } };
+      expect(ok(make('broken', text, [bet({ S: 'yes', V: 'yes' })], joint))).toBe(true);
+      expect(ok(make('broken', text, [bet({ S: 'yes' })], joint))).toBe(false);
+      expect(ok(make('broken', text, [bet({ S: 'yes', V: 'absent' })], joint))).toBe(false);
       const noPoint = { ...bet({ S: 'yes' }) } as Record<string, unknown>;
       delete noPoint.vote_point;
       expect(

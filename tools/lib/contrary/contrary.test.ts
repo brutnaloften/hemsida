@@ -13,7 +13,9 @@ import type { DecisionMaterial, DecisionPoint } from './material.ts';
 import {
   acceptJudgement,
   buildContraryPrompt,
+  ContraryJudgeError,
   createFakeContraryJudge,
+  parseApiContrary,
   type ContraryJudgement,
 } from './judge.ts';
 import { applyBroken } from './apply.ts';
@@ -156,6 +158,7 @@ describe('contrary judge gate', () => {
         confidence: 'high',
         quote: QUOTE_KU9,
         vote_punkt: '1',
+        party_vote: 'yes',
         party_act_en: 'C voted yes',
         ...d,
       },
@@ -218,11 +221,99 @@ describe('contrary judge gate', () => {
         dok_id: 'sfs-2026-1894',
         quote: QUOTE_LAW,
         vote_punkt: '',
+        party_vote: '',
       },
     );
     expect(acceptJudgement(TEAR_UP, [law()], j, madeOn).accepted).toBe(true);
     const opp = with_(TEAR_UP, { roles: { C: 'opposition' } });
     expect(acceptJudgement(opp, [law()], j, madeOn).accepted).toBe(false);
+    // A joint promise with an opposition party is not broken by the government's law.
+    const joint = with_(TEAR_UP, {
+      parties: ['C', 'S'],
+      roles: { C: 'government', S: 'opposition' },
+    });
+    expect(acceptJudgement(joint, [law()], j, madeOn).accepted).toBe(false);
+  });
+
+  it("uses a law's issue date, not its in-force date, and fails closed without one", () => {
+    const j = judgement(
+      { reasoning_sv: REASONING.replace('Bet. 2026/27:KU9', 'SFS 2026:1894') },
+      { dok_id: 'sfs-2026-1894', quote: QUOTE_LAW, vote_punkt: '', party_vote: '' },
+    );
+    expect(law().issued).toBe('2026-11-19');
+    // Issued 19 Nov 2026, in force 1 Jan 2027: a promise made 1 Dec 2026 came after the decision.
+    const late = acceptJudgement(TEAR_UP, [law()], j, '2026-12-01');
+    expect(late.accepted).toBe(false);
+    if (!late.accepted) expect(late.why.join(' ')).toMatch(/decided 2026-11-19, before/);
+    const undated = lawMaterial(
+      SFS1894,
+      [PROTECT.id],
+      SFS1894_TEXT.replace('Utfärdad den 19 november 2026. ', ''),
+      ['graviditet'],
+    );
+    const r = acceptJudgement(TEAR_UP, [undated], j, madeOn);
+    expect(r.accepted).toBe(false);
+    if (!r.accepted) expect(r.why.join(' ')).toMatch(/no issue date/);
+    const unknown = acceptJudgement(TEAR_UP, [ku9()], judgement(), undefined);
+    expect(unknown.accepted).toBe(false);
+    if (!unknown.accepted) expect(unknown.why.join(' ')).toMatch(/promise was made is unknown/);
+  });
+
+  it('needs the vote the judge named, cast by the party', () => {
+    // C voted yes on point 1; a judge that calls a no the act is wrong about the record.
+    const r = acceptJudgement(TEAR_UP, [ku9()], judgement({}, { party_vote: 'no' }), madeOn);
+    expect(r.accepted).toBe(false);
+    if (!r.accepted) expect(r.why.join(' ')).toMatch(/C did not vote no on point 1 \(C: yes\)/);
+    const noVote = acceptJudgement(TEAR_UP, [ku9()], judgement({}, { party_vote: '' }), madeOn);
+    expect(noVote.accepted).toBe(false);
+    const cNo = [{ ...points[0]!, votes: { ...points[0]!.votes, C: 'no' } }] as DecisionPoint[];
+    const m = betMaterial(KU9, [PROTECT.id], KU9_TEXT, TEAR_UP.keywords, cNo);
+    expect(acceptJudgement(TEAR_UP, [m], judgement(), madeOn).accepted).toBe(false);
+  });
+
+  it('breaks a joint promise only when every party cast the act vote', () => {
+    const joint = with_(TEAR_UP, {
+      parties: ['C', 'L'],
+      roles: { C: 'government', L: 'government' },
+    });
+    const pts = (votes: object) => [{ ...points[0]!, votes }] as unknown as DecisionPoint[];
+    const m = (votes: object) =>
+      betMaterial(KU9, [PROTECT.id], KU9_TEXT, TEAR_UP.keywords, pts(votes));
+    expect(acceptJudgement(joint, [m({ C: 'yes', L: 'yes' })], judgement(), madeOn).accepted).toBe(
+      true,
+    );
+    const split = acceptJudgement(joint, [m({ C: 'yes', L: 'no' })], judgement(), madeOn);
+    expect(split.accepted).toBe(false);
+    if (!split.accepted) expect(split.why.join(' ')).toMatch(/L did not vote yes/);
+    // No recorded vote for one party: no broken.
+    expect(acceptJudgement(joint, [m({ C: 'yes' })], judgement(), madeOn).accepted).toBe(false);
+    expect(
+      acceptJudgement(joint, [m({ C: 'yes', L: 'absent' })], judgement(), madeOn).accepted,
+    ).toBe(false);
+  });
+
+  it('rejects a yes on a point the party reserved itself against', () => {
+    const withReservation = (heading: string) =>
+      KU9_TEXT.replace(
+        '&lt;p class="Avsnittsrubrik"&gt;&lt;span&gt;Särskilda yttranden',
+        `&lt;p class="Avsnittsrubrik"&gt;&lt;span&gt;Reservationer&lt;/span&gt;&lt;/p&gt;
+&lt;p class="Reservationsrubrik"&gt;&lt;span&gt;${heading}&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;span&gt;Riksdagen borde ha avslagit förslaget i denna del.&lt;/span&gt;&lt;/p&gt;
+&lt;p class="Avsnittsrubrik"&gt;&lt;span&gt;Särskilda yttranden`,
+      );
+    const material = (heading: string) =>
+      betMaterial(KU9, [PROTECT.id], withReservation(heading), TEAR_UP.keywords, points);
+    const onPoint = material('1.\tVilande förslag, punkt 1 (C)');
+    expect(onPoint.dissents.some((d) => d.kind === 'reservation' && d.parties.includes('C'))).toBe(
+      true,
+    );
+    const r = acceptJudgement(TEAR_UP, [onPoint], judgement(), madeOn);
+    expect(r.accepted).toBe(false);
+    if (!r.accepted) expect(r.why.join(' ')).toMatch(/C reserved against point 1/);
+    // A reservation on another point does not count; the special statement never does.
+    expect(
+      acceptJudgement(TEAR_UP, [material('2.\tAnnat, punkt 2 (C)')], judgement(), madeOn).accepted,
+    ).toBe(true);
   });
 
   it('keeps a medium contrary act as "works against", and never lets the reasoning cite a dropped one', () => {
@@ -236,6 +327,7 @@ describe('contrary judge gate', () => {
           confidence: 'medium',
           quote: QUOTE_LAW,
           vote_punkt: '',
+          party_vote: '',
           party_act_en: 'x',
         },
       ],
@@ -274,6 +366,26 @@ describe('contrary judge gate', () => {
   });
 });
 
+describe('parseApiContrary', () => {
+  it('records the cost of a paid answer that does not parse', () => {
+    const usage = { input_tokens: 1_000_000, output_tokens: 0 };
+    let err: unknown;
+    try {
+      parseApiContrary({ content: [{ type: 'text' }], usage }, 'claude-opus-5-5');
+    } catch (e) {
+      err = e;
+    }
+    expect(err).toBeInstanceOf(ContraryJudgeError);
+    expect((err as ContraryJudgeError).cost_usd).toBeGreaterThan(0);
+    expect(() =>
+      parseApiContrary(
+        { content: [{ type: 'tool_use', name: 'contrary', input: { broken: true } }], usage },
+        'claude-opus-5-5',
+      ),
+    ).toThrow(ContraryJudgeError);
+  });
+});
+
 describe('applyBroken', () => {
   const accepted = (promise: PromiseRecord) => {
     const m = betMaterial(KU9, [PROTECT.id], KU9_TEXT, promise.keywords, points);
@@ -288,6 +400,7 @@ describe('applyBroken', () => {
             confidence: 'high',
             quote: 'särskilda begränsningar av aborträtten får göras genom lag',
             vote_punkt: '1',
+            party_vote: 'yes',
             party_act_en: 'C voted yes',
           },
         ],
@@ -296,7 +409,7 @@ describe('applyBroken', () => {
           'Centerpartiet röstade för grundlagsändringen i Bet. 2026/27:KU9, som låter riksdagen begränsa aborträtten för andra än svenska medborgare.',
         reason_en: 'r',
       },
-      undefined,
+      '2026-06-01',
     );
     if (!a.accepted) throw new Error(a.why.join('; '));
     return a;

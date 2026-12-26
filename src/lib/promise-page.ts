@@ -149,13 +149,14 @@ export function buildTimelineSteps(
   const brokenByLaw =
     promise.verdict?.value === 'broken' &&
     Object.values(promise.roles ?? {}).some((r) => r === 'government' || r === 'support');
-  // A contrary decision with the promise party's own recorded vote (hemsida-fu6g) is that party's
-  // act whatever its role, so on a broken promise it fills the decision stage.
+  // A contrary decision with a recorded vote of every promise party (hemsida-fu6g) is their own
+  // act whatever their role, so on a broken promise it fills the decision stage.
   const brokenByOwnVote = (d: RiksdagEvidence) =>
     promise.verdict?.value === 'broken' &&
     d.kind === 'bet' &&
     d.vote_point !== undefined &&
-    (promise.parties ?? []).some((x) => {
+    (promise.parties ?? []).length > 0 &&
+    (promise.parties ?? []).every((x) => {
       const v = d.votes?.[x as keyof NonNullable<typeof d.votes>];
       return v === 'yes' || v === 'no';
     });

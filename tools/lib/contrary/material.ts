@@ -38,6 +38,33 @@ export interface DecisionMaterial {
   excerpt: string;
   points: DecisionPoint[];
   dissents: Dissent[];
+  /** A law's issue date ("Utfärdad den 19 november 2026" -> 2026-11-19), when its text has one. */
+  issued?: string;
+}
+
+const MONTHS = [
+  'januari',
+  'februari',
+  'mars',
+  'april',
+  'maj',
+  'juni',
+  'juli',
+  'augusti',
+  'september',
+  'oktober',
+  'november',
+  'december',
+];
+
+/** The issue date of a law from its text ("Utfärdad den 19 november 2026"), ISO, or undefined. */
+export function issuedOn(text: string): string | undefined {
+  const m = /Utfärdad\s+den\s+(\d{1,2})\s+(\p{L}+)\s+(\d{4})/iu.exec(text);
+  if (!m) return undefined;
+  const month = MONTHS.indexOf(m[2]!.toLocaleLowerCase('sv'));
+  const day = Number(m[1]);
+  if (month < 0 || day < 1 || day > 31) return undefined;
+  return `${m[3]}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
 const MAX_EXCERPT_CHARS = 9000;
@@ -133,6 +160,7 @@ export function lawMaterial(
     excerpt: excerpt.slice(0, MAX_EXCERPT_CHARS),
     points: [],
     dissents: [],
+    issued: issuedOn(fullText),
   };
 }
 

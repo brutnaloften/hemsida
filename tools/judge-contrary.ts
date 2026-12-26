@@ -45,6 +45,7 @@ import {
   acceptJudgement,
   buildContraryPrompt,
   contraryKey,
+  ContraryJudgeError,
   contraryJudgementSchema,
   createContraryJudge,
   DEFAULT_CONTRARY_MODEL,
@@ -53,6 +54,9 @@ import {
 import type { ContraryJudgement } from './lib/contrary/judge.ts';
 import { applyBroken } from './lib/contrary/apply.ts';
 import { isTransientApiError } from './lib/claude.ts';
+
+/** A party's vote backs `broken` only when at least half of its members voted (yes, no, abstain). */
+const CONTRARY_MIN_PRESENT_SHARE = 0.5;
 
 const scriptRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { values } = parseArgs({
@@ -224,6 +228,7 @@ async function pointsFetcher(): Promise<(dokId: string) => Promise<DecisionPoint
           committeeProposals,
           { rm: '', bet: dokId, punkt: p.punkt },
           (id) => client.getVoteMembers(id),
+          { minPresentShare: CONTRARY_MIN_PRESENT_SHARE },
         );
         if (r.status === 'ok') {
           point.votes = r.votes;
@@ -255,9 +260,63 @@ async function judgeAll(
   let cached = 0;
   let skipped = notJudged;
   let capped = false;
-  let incomplete = false;
+  // Targets beyond --max-targets were never judged: the run is not complete.
+  let incomplete = notJudged > 0;
+
+  // Writes the outputs and the summary as they stand; called after every target, so an error that
+  // still escapes keeps what was spent and written.
+  const record = (final: boolean) => {
+    if (values['touched-out']) writeJson(resolve(values['touched-out']), [...touched].sort());
+    if (values['report-out']) writeJson(resolve(values['report-out']), report);
+    summary = {
+      status: final
+        ? capped
+          ? 'budget_exceeded'
+          : incomplete
+            ? 'incomplete'
+            : 'complete'
+        : 'failed',
+      cost_usd: spent,
+      sent,
+      cached,
+      skipped,
+      total: targets.length + notJudged,
+      remaining: skipped,
+    };
+  };
 
   for (const t of targets) {
+    const p = t.promise;
+    const row: Record<string, unknown> = {
+      id: p.id,
+      decisions: t.decisions.map((d) => ({
+        designation: d.entry.designation,
+        overlap: d.overlap,
+        sources: d.sourceIds,
+      })),
+    };
+    report.push(row);
+    try {
+      await judgeOne(t, row);
+    } catch (err) {
+      // One target's error (a votes fetch, an answer that does not parse, a model that stopped
+      // early) never loses the run: the target is skipped and the step ends incomplete.
+      if (err instanceof ContraryJudgeError) {
+        spent += err.cost_usd;
+        sent++;
+      }
+      console.error(
+        `ERROR on ${p.id}, skipped: ${err instanceof Error ? err.message : String(err)}`,
+      );
+      row.outcome = 'skipped: error';
+      row.error = err instanceof Error ? err.message : String(err);
+      incomplete = true;
+      skipped++;
+    }
+    record(false);
+  }
+
+  async function judgeOne(t: ContraryTarget, row: Record<string, unknown>) {
     const p = t.promise;
     const materials: DecisionMaterial[] = [];
     const missing: string[] = [];
@@ -283,20 +342,11 @@ async function judgeAll(
         materials.push(betMaterial(e, d.sourceIds, readFileSync(file, 'utf8'), p.keywords, points));
       }
     }
-    const row: Record<string, unknown> = {
-      id: p.id,
-      decisions: t.decisions.map((d) => ({
-        designation: d.entry.designation,
-        overlap: d.overlap,
-        sources: d.sourceIds,
-      })),
-      ...(missing.length > 0 ? { no_text: missing } : {}),
-    };
-    report.push(row);
+    if (missing.length > 0) row.no_text = missing;
     if (materials.length === 0) {
       row.outcome = 'skipped: no document text';
       skipped++;
-      continue;
+      return;
     }
     const madeOn = promiseMadeOn(p, sourceDates);
     const prompt = buildContraryPrompt(p, materials, madeOn, today);
@@ -312,7 +362,7 @@ async function judgeAll(
         row.outcome = 'skipped: budget';
         capped = true;
         skipped++;
-        continue;
+        return;
       }
       let r;
       try {
@@ -323,7 +373,7 @@ async function judgeAll(
         row.outcome = 'skipped: transient API error';
         incomplete = true;
         skipped++;
-        continue;
+        return;
       }
       spent += r.cost_usd;
       sent++;
@@ -335,13 +385,13 @@ async function judgeAll(
     if (!acceptance.accepted) {
       row.outcome = 'kept';
       row.why = acceptance.why;
-      continue;
+      return;
     }
     const result = applyBroken(p, acceptance, today);
     if (!result.ok) {
       row.outcome = 'rejected by the schema';
       row.why = result.issues;
-      continue;
+      return;
     }
     row.outcome = 'broken';
     touched.push(p.id);
@@ -357,17 +407,7 @@ async function judgeAll(
     console.error(`BROKEN ${p.id}: ${acceptance.reasoning}`);
   }
 
-  if (values['touched-out']) writeJson(resolve(values['touched-out']), touched.sort());
-  if (values['report-out']) writeJson(resolve(values['report-out']), report);
-  summary = {
-    status: capped ? 'budget_exceeded' : incomplete ? 'incomplete' : 'complete',
-    cost_usd: spent,
-    sent,
-    cached,
-    skipped,
-    total: targets.length + notJudged,
-    remaining: skipped,
-  };
+  record(true);
   console.error(
     `${summary.status}: ${touched.length} broken, sent ${sent}, cached ${cached}, skipped ${skipped}, $${spent.toFixed(4)}`,
   );

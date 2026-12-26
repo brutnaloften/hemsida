@@ -122,6 +122,11 @@ describe('aggregateParties', () => {
     expect(votes).toEqual({ M: 'yes' });
     expect(tied).toEqual(['S']);
   });
+  it('with minPresentShare, leaves out a party most of whose members were absent', () => {
+    const rows = [row('M', 1, 0, 60), row('S', 50, 0, 50), row('V', 0, 0, 5)];
+    expect(aggregateParties(rows).votes).toEqual({ M: 'yes', S: 'yes', V: 'absent' });
+    expect(aggregateParties(rows, { minPresentShare: 0.5 }).votes).toEqual({ S: 'yes' });
+  });
   it('does not call an all-zero party row tied', () => {
     const { votes, tied } = aggregateParties([row('M', 5), row('S')]);
     expect(votes).toEqual({ M: 'yes' });

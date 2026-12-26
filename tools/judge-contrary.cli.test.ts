@@ -109,6 +109,54 @@ describe('judge-contrary.ts --judge fake', () => {
     expect(JSON.parse(readFileSync(join(root, 'touched2.json'), 'utf8'))).toEqual([]);
   });
 
+  it('skips a target whose material fails to load and ends incomplete, not failed', () => {
+    const { root, dir, out } = setup();
+    // A law text that cannot be read (a directory): the error stays with its target.
+    rmSync(join(out, 'sfs-text', 'sfs-2026-1894.txt'));
+    mkdirSync(join(out, 'sfs-text', 'sfs-2026-1894.txt'));
+    const r = run(root, [
+      '--all',
+      '--touched-out',
+      join(root, 'touched.json'),
+      '--summary-out',
+      join(root, 'summary.json'),
+      '--report-out',
+      join(root, 'report.json'),
+    ]);
+    expect(r.status, r.stderr).toBe(0);
+    expect(JSON.parse(readFileSync(join(root, 'summary.json'), 'utf8'))).toMatchObject({
+      status: 'incomplete',
+      skipped: 1,
+    });
+    expect(JSON.parse(readFileSync(join(root, 'report.json'), 'utf8'))[0]).toMatchObject({
+      id: TEAR_UP.id,
+      outcome: 'skipped: error',
+    });
+    expect(JSON.parse(readFileSync(join(root, 'touched.json'), 'utf8'))).toEqual([]);
+    expect(
+      promiseSchema.parse(JSON.parse(readFileSync(join(dir, `${TEAR_UP.id}.json`), 'utf8'))).verdict
+        .value,
+    ).toBe('unassessed');
+  });
+
+  it('reports a run capped by --max-targets as incomplete', () => {
+    const { root } = setup();
+    const r = run(root, [
+      '--all',
+      '--max-targets',
+      '0',
+      '--summary-out',
+      join(root, 'summary.json'),
+    ]);
+    expect(r.status, r.stderr).toBe(0);
+    expect(JSON.parse(readFileSync(join(root, 'summary.json'), 'utf8'))).toMatchObject({
+      status: 'incomplete',
+      sent: 0,
+      skipped: 1,
+      total: 1,
+    });
+  });
+
   it('only tests decisions that are new against the base ref', () => {
     const { root, dir } = setup();
     const git = (...args: string[]) => execFileSync('git', args, { cwd: root, stdio: 'pipe' });
