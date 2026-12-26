@@ -78,7 +78,8 @@ export function isTermEnded(info: Pick<TermInfo, 'id'>, terms: readonly TermInfo
 export function dataStatusLabel(info: TermInfo, terms: readonly TermInfo[]): string {
   if (info.promiseCount === 0) return 'Insamling pågår';
   if (isTermEnded(info, terms)) return 'Mandatperioden slut';
-  return info.complete ? 'Avslutad, alla löften genomgångna' : 'Pågående mandatperiod';
+  // Not "Avslutad": a fully reviewed term can still be running; whether it has ended is the check above.
+  return info.complete ? 'Alla löften genomgångna' : 'Pågående mandatperiod';
 }
 
 /** Site-relative path of a term-dependent page, with the trailing slash of its canonical URL. */

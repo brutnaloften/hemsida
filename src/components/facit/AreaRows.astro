@@ -5,8 +5,10 @@ import type { PartyFacit } from '@/lib/facit';
 interface Props {
   areas: PartyFacit['areas'];
   maxTotal: number;
+  /** Link for an area name, to the list of the area's promises. */
+  areaHref?: (area: string) => string;
 }
-const { areas, maxTotal } = Astro.props;
+const { areas, maxTotal, areaHref } = Astro.props;
 const VISIBLE = 8;
 // Bar length encodes the number of promises, so a one-promise area is a stub, not a full bar.
 const width = (n: number) => `${Math.max(n / maxTotal, 0.04) * 100}%`;
@@ -14,7 +16,7 @@ const chunks = [areas.slice(0, VISIBLE), areas.slice(VISIBLE)] as const;
 ---
 
 <ul class="mt-4 space-y-5">
-  {chunks[0].map((a) => <AreaItem area={a} width={width(a.total)} />)}
+  {chunks[0].map((a) => <AreaItem area={a} width={width(a.total)} href={areaHref?.(a.area)} />)}
 </ul>
 {
   chunks[1].length > 0 && (
@@ -24,7 +26,7 @@ const chunks = [areas.slice(0, VISIBLE), areas.slice(VISIBLE)] as const;
       </summary>
       <ul class="mt-4 space-y-5">
         {chunks[1].map((a) => (
-          <AreaItem area={a} width={width(a.total)} />
+          <AreaItem area={a} width={width(a.total)} href={areaHref?.(a.area)} />
         ))}
       </ul>
     </details>

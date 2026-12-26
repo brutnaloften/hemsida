@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
+  EMPTY_PARTY_FILTER,
   buildPartyModel,
   filterPartyRows,
   groupRows,
+  hasActivePartyFilter,
   limitGroups,
+  parsePartyQuery,
   partyFacetCounts,
+  partyListHref,
+  serializePartyQuery,
   type PartyPagePromise,
   type PartyRow,
   type PartySource,
@@ -113,7 +118,7 @@ describe('rows', () => {
   });
 
   it('filters', () => {
-    const f = { q: '', verdicts: ['broken' as const], outcomes: [], area: '' };
+    const f = { ...EMPTY_PARTY_FILTER, verdicts: ['broken' as const] };
     expect(filterPartyRows(rows, f).map((r) => r.id)).toEqual(['c']);
     expect(filterPartyRows(rows, { ...f, verdicts: [], q: 'B' }).map((r) => r.id)).toEqual(['b']);
   });
@@ -132,13 +137,66 @@ describe('rows', () => {
 
   it('counts each filter group under the other filters', () => {
     const counts = partyFacetCounts(rows, {
-      q: '',
+      ...EMPTY_PARTY_FILTER,
       verdicts: ['broken'],
-      outcomes: [],
       area: 'Energi',
     });
     // The verdict selection does not narrow the verdict counts, the area does.
     expect(counts.verdict.unassessed).toBe(3);
     expect(counts.verdict.broken).toBe(0);
+    // Kind counts ignore the kind selection but follow the other filters.
+    const kinds = partyFacetCounts(rows, { ...EMPTY_PARTY_FILTER, kinds: ['ovrigt'] }).kind;
+    expect(kinds).toEqual({ vallofte: 3, ovrigt: 1 });
+  });
+
+  it('filters by kind: manifesto promises or mid-term pledges', () => {
+    const only = (kinds: ('vallofte' | 'ovrigt')[]) =>
+      filterPartyRows(rows, { ...EMPTY_PARTY_FILTER, kinds }).map((r) => r.id);
+    expect(only(['vallofte'])).toEqual(['b', 'a', 'c']);
+    expect(only(['ovrigt'])).toEqual(['z']);
+    expect(only(['vallofte', 'ovrigt'])).toHaveLength(4);
+  });
+});
+
+describe('party list query string', () => {
+  it('reads verdict, area, kind and sort, as the Löften page names them', () => {
+    const q = parsePartyQuery(
+      '?bedomning=expired&bedomning=broken&omrade=Energi&typ=vallofte&sortera=bedomning&q=%20skatt',
+    );
+    expect(q.filter.verdicts).toEqual(['broken', 'expired']);
+    expect(q.filter.area).toBe('Energi');
+    expect(q.filter.kinds).toEqual(['vallofte']);
+    expect(q.filter.q).toBe(' skatt');
+    expect(q.sort).toBe('bedomning');
+    expect(hasActivePartyFilter(q.filter)).toBe(true);
+  });
+
+  it('ignores unknown values so stale links still work', () => {
+    const q = parsePartyQuery('?bedomning=nope&omrade=Nowhere&typ=x&sortera=omrade&parti=M');
+    expect(q.filter).toEqual(EMPTY_PARTY_FILTER);
+    expect(q.sort).toBe('titel');
+    expect(hasActivePartyFilter(q.filter)).toBe(false);
+  });
+
+  it('round-trips and leaves the default view without a query string', () => {
+    expect(serializePartyQuery(EMPTY_PARTY_FILTER)).toBe('');
+    const f = {
+      ...EMPTY_PARTY_FILTER,
+      q: 'skatt ',
+      verdicts: ['expired' as const],
+      area: 'Energi',
+      kinds: ['vallofte' as const],
+    };
+    const qs = serializePartyQuery(f, 'bedomning');
+    expect(parsePartyQuery(qs)).toEqual({ filter: { ...f, q: 'skatt' }, sort: 'bedomning' });
+  });
+
+  it('links a report card count or area to the list section', () => {
+    expect(partyListHref('/2022-2026/partier/m/', { verdict: 'expired' }, false)).toBe(
+      '/2022-2026/partier/m/?bedomning=expired#loften',
+    );
+    expect(partyListHref('/2022-2026/partier/m/', { area: 'Ekonomi och skatter' }, true)).toBe(
+      '/2022-2026/partier/m/?omrade=Ekonomi+och+skatter&typ=vallofte#loften',
+    );
   });
 });

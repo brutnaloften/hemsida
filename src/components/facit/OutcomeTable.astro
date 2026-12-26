@@ -1,7 +1,7 @@
 ---
 import { VerdictBadge } from '@/components/ui/verdict-badge';
 import { outcomeGroups, shareOf } from '@/lib/facit';
-import type { PartyFacit } from '@/lib/facit';
+import type { OutcomeRow, PartyFacit } from '@/lib/facit';
 
 interface Props {
   counts: PartyFacit['counts'];
@@ -11,8 +11,10 @@ interface Props {
   caption: string;
   /** Agreement blocks: no share column and no explanations (they are already on the page). */
   compact?: boolean;
+  /** Link for a verdict's count, to the list of those promises; counts of 0 are never linked. */
+  countHref?: (verdict: OutcomeRow['verdict']) => string;
 }
-const { counts, expired, ended, total, caption, compact = false } = Astro.props;
+const { counts, expired, ended, total, caption, compact = false, countHref } = Astro.props;
 const groups = outcomeGroups(counts, expired, ended);
 const showShare = !compact && shareOf(0, total) !== undefined;
 const cols = showShare ? 3 : 2;
@@ -46,7 +48,18 @@ const num = (n: number) => n.toLocaleString('sv-SE');
               <th scope="row" class="h-11 py-2 pr-2 font-normal">
                 <VerdictBadge verdict={r.verdict} />
               </th>
-              <td class="px-2 text-right text-lg font-semibold tabular-nums">{num(r.n)}</td>
+              <td class="px-2 text-right text-lg font-semibold tabular-nums">
+                {countHref && r.n > 0 ? (
+                  <a
+                    href={countHref(r.verdict)}
+                    class="inline-flex min-h-11 min-w-11 items-center justify-end underline underline-offset-2"
+                  >
+                    {num(r.n)}
+                  </a>
+                ) : (
+                  num(r.n)
+                )}
+              </td>
               {showShare && (
                 <td class="w-16 pl-2 text-right text-sm tabular-nums text-muted-foreground">
                   {r.n > 0 ? shareOf(r.n, total) : ''}

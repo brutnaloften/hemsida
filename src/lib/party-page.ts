@@ -8,6 +8,8 @@ import { AREAS } from '@/schema/areas';
 import { AGREEMENT_OUTCOMES, VERDICTS, agreementName } from '@/schema/promise';
 import type { AgreementOutcome, Evidence, PromiseRecord } from '@/schema/promise';
 import type { Term } from '@/schema/term';
+import { hasAgreementPoints } from '@/lib/agreement-page';
+import { parseFilters } from '@/lib/lofter-filter';
 import { agreementOutcomeCounts, agreementPointStats } from '@/lib/party-stats';
 import { manifestoOnly } from '@/lib/manifesto';
 import { isAgreement } from '@/lib/timeline';
@@ -95,7 +97,7 @@ export function buildPartyModel<T extends PartyPagePromise>(
         ...agreementOutcomeCounts(forAgreement),
         points: pts.points,
         pointsAssessed: pts.assessed,
-        pageExists: promises.some((p) => p.source.id === id),
+        pageExists: hasAgreementPoints(id, promises),
       },
     ];
   });
@@ -122,12 +124,27 @@ export interface PartyRow {
   other: boolean;
 }
 
+/** Kind of a row: a manifesto promise ("vallöfte") or a mid-term pledge ("övrig utfästelse"). */
+export const PARTY_KINDS = ['vallofte', 'ovrigt'] as const;
+export type PartyKind = (typeof PARTY_KINDS)[number];
+
+export const rowKind = (r: Pick<PartyRow, 'other'>): PartyKind => (r.other ? 'ovrigt' : 'vallofte');
+
 export interface PartyFilter {
   q: string;
   verdicts: readonly PartyRow['verdict'][];
   outcomes: readonly AgreementOutcome[];
   area: string;
+  kinds: readonly PartyKind[];
 }
+
+export const EMPTY_PARTY_FILTER: PartyFilter = {
+  q: '',
+  verdicts: [],
+  outcomes: [],
+  area: '',
+  kinds: [],
+};
 
 export function filterPartyRows(rows: readonly PartyRow[], f: PartyFilter): PartyRow[] {
   const q = f.q.trim().toLocaleLowerCase('sv');
@@ -136,8 +153,75 @@ export function filterPartyRows(rows: readonly PartyRow[], f: PartyFilter): Part
       (q === '' || r.title.toLocaleLowerCase('sv').includes(q)) &&
       (f.verdicts.length === 0 || f.verdicts.includes(r.verdict)) &&
       (f.outcomes.length === 0 || (r.outcome !== undefined && f.outcomes.includes(r.outcome))) &&
-      (f.area === '' || r.area === f.area),
+      (f.area === '' || r.area === f.area) &&
+      (f.kinds.length === 0 || f.kinds.includes(rowKind(r))),
   );
+}
+
+export function hasActivePartyFilter(f: PartyFilter): boolean {
+  return (
+    f.q.trim() !== '' ||
+    f.area !== '' ||
+    f.verdicts.length > 0 ||
+    f.outcomes.length > 0 ||
+    f.kinds.length > 0
+  );
+}
+
+/**
+ * Party list state in the URL query string. `q`, `bedomning`, `omrade` and `overenskommelse` are
+ * parsed as on the Löften page (`parseFilters`); `typ` (repeatable) is the row kind and `sortera`
+ * the order. Unknown or invalid values are ignored so stale links still work.
+ */
+export function parsePartyQuery(search: string): { filter: PartyFilter; sort: PartySort } {
+  const f = parseFilters(search);
+  const p = new URLSearchParams(search);
+  const kinds = p.getAll('typ');
+  return {
+    filter: {
+      q: f.q,
+      verdicts: f.verdicts,
+      outcomes: f.outcomes,
+      area: f.area,
+      kinds: PARTY_KINDS.filter((k) => kinds.includes(k)),
+    },
+    sort: p.get('sortera') === 'bedomning' ? 'bedomning' : 'titel',
+  };
+}
+
+/** Serialise to a query string (with leading `?`, or empty for the default view). */
+export function serializePartyQuery(f: PartyFilter, sort: PartySort = 'titel'): string {
+  const p = new URLSearchParams();
+  if (f.q.trim()) p.set('q', f.q.trim());
+  if (f.area) p.set('omrade', f.area);
+  for (const v of f.verdicts) p.append('bedomning', v);
+  for (const v of f.outcomes) p.append('overenskommelse', v);
+  for (const v of f.kinds) p.append('typ', v);
+  if (sort !== 'titel') p.set('sortera', sort);
+  const s = p.toString();
+  return s ? `?${s}` : '';
+}
+
+/** Id of the list section on the party page, the target of links into a filtered list. */
+export const PARTY_LIST_ANCHOR = 'loften';
+
+/**
+ * Link from the report card into the party page's list of manifesto promises, filtered to one
+ * verdict or one area. `manifestoOnly` adds the kind filter, so the list shows exactly the counted
+ * promises; it is only needed when the party has mid-term pledges, which the report card leaves out.
+ */
+export function partyListHref(
+  partyPage: string,
+  filter: { verdict?: PartyRow['verdict']; area?: string },
+  manifestoOnly: boolean,
+): string {
+  const qs = serializePartyQuery({
+    ...EMPTY_PARTY_FILTER,
+    verdicts: filter.verdict ? [filter.verdict] : [],
+    area: filter.area ?? '',
+    kinds: manifestoOnly ? ['vallofte'] : [],
+  });
+  return `${partyPage}${qs}#${PARTY_LIST_ANCHOR}`;
 }
 
 /**
@@ -145,6 +229,7 @@ export function filterPartyRows(rows: readonly PartyRow[], f: PartyFilter): Part
  * filter but not its own selection, so a count says what ticking that option would show.
  */
 export function partyFacetCounts(rows: readonly PartyRow[], f: PartyFilter) {
+  const kind = Object.fromEntries(PARTY_KINDS.map((k) => [k, 0])) as Record<PartyKind, number>;
   const verdict = Object.fromEntries(VERDICTS.map((v) => [v, 0])) as Record<
     PartyRow['verdict'],
     number
@@ -157,7 +242,8 @@ export function partyFacetCounts(rows: readonly PartyRow[], f: PartyFilter) {
   for (const r of filterPartyRows(rows, { ...f, outcomes: [] })) {
     if (r.outcome) outcome[r.outcome]++;
   }
-  return { verdict, outcome };
+  for (const r of filterPartyRows(rows, { ...f, kinds: [] })) kind[rowKind(r)]++;
+  return { verdict, outcome, kind };
 }
 
 /** Order of the rows within each group. */
