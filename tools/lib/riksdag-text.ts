@@ -229,6 +229,9 @@ export function extractToc(raw: string): TocEntry[] {
     offsets.size === 0 || (offsets.size === 1 && (offset === 0 || samples >= 2));
   const entries: TocEntry[] = [];
   let lastTarget = -1;
+  // A linked row is never read as the continuation of a shifted one: the shifted page is computed,
+  // and may land on the page a linked annex starts on.
+  let lastTargetShifted = false;
   let lastWasTop = false;
   for (const r of rows) {
     const row = r[0];
@@ -293,6 +296,7 @@ export function extractToc(raw: string): TocEntry[] {
     }
     if (/^\d+\.\d/.test(nonEmpty[0]!)) {
       lastTarget = page;
+      lastTargetShifted = shifted;
       lastWasTop = false;
       continue;
     }
@@ -305,7 +309,8 @@ export function extractToc(raw: string): TocEntry[] {
       }
     }
     // Law-text sections ("2 b §"), body sentences and lowercase continuations are not sections.
-    const isContinuation = number === null && page === lastTarget;
+    const isContinuation =
+      number === null && page === lastTarget && (shifted || !lastTargetShifted);
     if (
       title.length > 160 ||
       /§|[.,;:]$/.test(title) ||
@@ -326,8 +331,9 @@ export function extractToc(raw: string): TocEntry[] {
     if (number !== null) {
       if (title) entries.push({ number, title, page });
       lastTarget = page;
+      lastTargetShifted = shifted;
       lastWasTop = true;
-    } else if (page === lastTarget) {
+    } else if (isContinuation) {
       // Wrapped continuation of the previous row.
       if (lastWasTop && title && !/^\d+$/.test(title)) {
         const e = entries[entries.length - 1]!;
@@ -340,6 +346,7 @@ export function extractToc(raw: string): TocEntry[] {
         lastWasTop = true;
       } else lastWasTop = false;
       lastTarget = page;
+      lastTargetShifted = shifted;
     }
   }
   return entries;

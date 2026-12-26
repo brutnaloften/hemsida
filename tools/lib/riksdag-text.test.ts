@@ -573,6 +573,20 @@ describe('PDF-to-HTML sections (SOU, Ds, prop)', () => {
     ).toEqual(['1', '2', '3', '4']);
   });
 
+  it('keeps a linked annex on the page a shifted sub-entry lands on (hemsida-40ht, H903249)', () => {
+    const raw = offsetToc([1, 3, 5]).replace(
+      '</TABLE>',
+      `<TR><TD>5.1</TD><TD>Vårdfrågor ................................</TD><TD>9</TD></TR>
+<TR><TD><A href="#page_11">Bilaga 1</A></TD><TD><A href="#page_11">Socialutskottets betänkande</A></TD></TR>
+</TABLE>`,
+    );
+    expect(extractToc(raw).at(-1)).toEqual({
+      number: null,
+      title: 'Bilaga 1 Socialutskottets betänkande',
+      page: 11,
+    });
+  });
+
   it('still reads a fully-linked ToC unchanged (regression for hemsida-4pr)', () => {
     expect(extractToc(SOU_PDF_TOC)).toEqual([
       { number: null, title: 'Sammanfattning', page: 3 },
