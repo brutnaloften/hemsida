@@ -48,5 +48,46 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "perspectives": {
+    "basis": "6e9fe045cc00e63e",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "promise": {
+      "positive": {
+        "text": "Regeringen menar att dagens två svenskämnen ger ojämn kvalitet. I direktivet pekar den på brist på behöriga lärare, otydlighet om vilka elever som ska läsa vilket ämne och olika kravnivåer, trots att betygen ger samma behörighet. Skolinspektionen fann utvecklingsbehov på 24 av 30 granskade skolor. Moderaterna vill ersätta ämnet med grundläggande språkundervisning för elever med stora behov.",
+        "quote": {
+          "text": "Den nuvarande indelningen av svenskämnena riskerar att leda till att elever inte får en likvärdig undervisning av hög kvalitet.",
+          "source": "HEB1107",
+          "by": "Regeringen i direktivet"
+        }
+      },
+      "negative": {
+        "text": "Direktivet återger invändningar mot ett gemensamt svenskämne. Skolverket har i sin översyn pekat på risker, och lärare har uttryckt oro för större skillnader inom elevgrupperna. Regeringen skriver själv att gruppstorlekarna kan öka och att undervisningen då kan påverkas negativt, om svenska som andraspråk inte finns kvar.",
+        "quote": {
+          "text": "Lärare har också, enligt Skolverket, framfört oro för att ett gemensamt svenskämne skulle innebära mer heterogena elevgrupper än i dag, vilket kan försvåra deras arbete. Det finns också en oro för att kompetensen inom andraspråksdidaktik skulle minska på skolorna.",
+          "source": "HEB1107",
+          "by": "Lärare enligt Skolverket, återgivet i direktivet"
+        }
+      }
+    },
+    "execution": {
+      "positive": {
+        "text": "Regeringen gav den 3 september 2026 en särskild utredare i uppdrag att se över svenskämnenas indelning. Utredaren ska föreslå antingen en ny indelning eller en sammanslagning till ett ämne med två kursplaner, varav en är grundläggande svenska. Riksdagen har dessutom beslutat om en kursplan i grundläggande svenska för nybörjare, och Skolverket arbetar med den.",
+        "quote": {
+          "text": "Regeringen bedömer att införandet av en ny kursplan för grundläggande svenska kommer att leda till att elever som är nybörjare i svenska snabbare lär sig språket.",
+          "source": "HEB1107",
+          "by": "Regeringen i direktivet"
+        }
+      },
+      "negative": {
+        "text": "Löftet var att avskaffa svenska som andraspråk som eget ämne. Riksdagens beslut innebär i stället två kursplaner inom ämnet svenska som andraspråk, där en heter grundläggande svenska. Direktivet nämner också en indelning i två ämnen, och för komvux på grundläggande nivå anger det att avsteg från en ny struktur kan vara aktuella.",
+        "quote": {
+          "text": "Alternativet med två ämnen skulle innebära att ämnet svenska ska läsas av det stora flertalet av eleverna, medan ämnet grundläggande svenska skulle rikta sig till en mindre grupp nybörjare i svenska språket.",
+          "source": "HEB1107",
+          "by": "Regeringen i direktivet"
+        }
+      }
+    }
+  }
 }

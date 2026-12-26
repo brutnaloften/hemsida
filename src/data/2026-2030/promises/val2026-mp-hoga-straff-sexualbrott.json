@@ -60,5 +60,46 @@
       "relevance": "partial",
       "note": null
     }
-  ]
+  ],
+  "perspectives": {
+    "basis": "0ac397613c2ac917",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "promise": {
+      "positive": {
+        "text": "Miljöpartiet skriver i sitt valmanifest att trygghet kräver att brott både stoppas och förebyggs. Partiet menar att den som begår brott ska stoppas och straffas men också få en väg tillbaka. Höga straff för sexualbrott och andra grova kränkningar ska enligt partiet gå hand i hand med stöd, hjälp och upprättelse för brottsoffer.",
+        "quote": {
+          "text": "Straffen för sexualbrott och andra brott som allvarligt kränker och skadar människor ska vara höga och brottsoffer få stöd, hjälp och upprättelse.",
+          "source": "valmanifest-2026-mp",
+          "by": "Partiets valmanifest"
+        }
+      },
+      "negative": {
+        "text": "Regeringen redovisar i ett utredningsdirektiv att tidigare översyner har kommit fram till att vissa straffskalor redan är rimliga. Det gäller grov fridskränkning, där ett betänkande från 2025 bedömde att maximistraffet var ändamålsenligt. Regeringen instämde då i att skalan inte borde ändras, vilket visar att det finns ett argument för att inte höja straffen generellt.",
+        "quote": {
+          "text": "Maximistraffet för brotten har därefter varit föremål för en översyn såväl i betänkandet En effektivare kontaktförbudslagstiftning - ett utökat skydd för utsatta personer (SOU 2024:13) som i betänkandet En straffreform (SOU 2025:66), där den nuvarande straffskalan ansågs vara ändamålsenligt utformad.",
+          "source": "HEB1113",
+          "by": "Regeringen i direktivet"
+        }
+      }
+    },
+    "execution": {
+      "positive": {
+        "text": "Regeringen har skärpt straffen på flera områden. Den 1 augusti 2026 trädde lagändringar i kraft som skärper ett femtiotal straffskalor, bland annat för grov misshandel och grov våldtäkt, och livstids fängelse kan dömas ut för vissa upprepade sexualbrott. I september 2026 gav regeringen också en utredare i uppdrag att se över skyddet mot våldtäkt och straffskalorna för fridskränkning, olaga förföljelse och hedersförtryck. Riksdagen beslutade dessutom i november om ett nytt brott med upp till fyra års fängelse.",
+        "quote": {
+          "text": "Den 1 augusti 2026 höjdes maximistraffen för grov våldtäkt och grov våldtäkt mot barn till fängelse i tolv år.",
+          "source": "HEB1113",
+          "by": "Regeringen i direktivet"
+        }
+      },
+      "negative": {
+        "text": "Löftet gäller höga straff för sexualbrott och andra allvarliga kränkningar i allmänhet. Det nya brottet olaga nyttjande av tjänst riktar sig mot den som utnyttjar offer för människohandel eller människoexploatering och har ett maxstraff på fyra år, alltså en smalare åtgärd. För grov fridskränkning har regeringen tidigare instämt i att straffskalan inte borde ändras.",
+        "quote": {
+          "text": "Regeringen instämde i att straffskalan inte borde ändras (propositionen Kontaktförbud - ett utökat skydd för utsatta personer, prop. 2024/25:123 och propositionen Dubbla straff för brott i kriminella nätverk och skärpta straffskalor, prop. 2025/26:218).",
+          "source": "HEB1113",
+          "by": "Regeringen i direktivet"
+        }
+      }
+    }
+  }
 }

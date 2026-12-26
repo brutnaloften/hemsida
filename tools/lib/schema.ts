@@ -2,3 +2,4 @@
 export * from '../../src/schema/promise.ts';
 export * from '../../src/schema/budget.ts';
 export * from '../../src/schema/macro.ts';
+export * from '../../src/schema/perspectives.ts';

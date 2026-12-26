@@ -80,5 +80,46 @@
       "relevance": "partial",
       "note": "Föreningsfriheten får begränsas för sammanslutningar som ägnar sig åt allvarlig brottslighet för ekonomisk vinning eller annan otillbörlig fördel. Lagen gäller en del av löftet."
     }
-  ]
+  ],
+  "perspectives": {
+    "basis": "a8890f5ad10ce50a",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "promise": {
+      "positive": {
+        "text": "Regeringen vill i propositionen göra det möjligt att i lag begränsa föreningsfriheten för kriminella sammanslutningar. Enligt propositionen stöds det av en majoritet av remissinstanserna, bland dem flera myndigheter som arbetar mot organiserad brottslighet. Vänsterpartiet skriver i ett särskilt yttrande att den organiserade brottsligheten är systemhotande och att situationen är allvarlig.",
+        "quote": {
+          "text": "En majoritet av remissinstanserna, däribland Ekobrottsmyndigheten, Polismyndigheten, Timbro och Åklagarmyndigheten, instämmer i eller har inga invändningar mot att det införs utökade möjligheter att begränsa föreningsfriheten när det gäller kriminella sammanslutningar.",
+          "source": "HD0378",
+          "by": "Regeringen om remissinstanserna i propositionen"
+        }
+      },
+      "negative": {
+        "text": "Flera remissinstanser, bland dem Civil Rights Defenders, Sveriges advokatsamfund, Saco och TCO, anser enligt propositionen att skälen för att utöka möjligheterna att begränsa föreningsfriheten inte är tillräckliga. Vänsterpartiet skriver i ett särskilt yttrande att det finns en legitim oro för att lagändringen på sikt kan hota fackföreningsrörelsen och folkrörelserna.",
+        "quote": {
+          "text": "Forum – idéburna organisationer med social inriktning anser att en möjlighet att begränsa föreningsfriheten i förhållande till kriminella sammanslutningar utgör ett principiellt skifte med långtgående konsekvenser för demokratin och rättssäkerheten.",
+          "source": "HD0378",
+          "by": "Remissinstans enligt propositionen"
+        }
+      }
+    },
+    "execution": {
+      "positive": {
+        "text": "Riksdagen beslutade i november 2026 om en ändring i regeringsformen som gör det möjligt att begränsa föreningsfriheten för sammanslutningar som ägnar sig åt allvarlig brottslighet för ekonomisk vinning. Ändringen börjar gälla 1 januari 2027. Riksdagen har dessutom antagit regler om förverkande av bostadsrätt vid brott. En statlig utredning föreslog i september 2026 skärpt straffansvar för den som hindrar elektronisk övervakning av vistelseförbud.",
+        "quote": {
+          "text": "Genom den nya regleringen införs det bl.a. möjligheter att förverka en bostadsrätt vid brottslighet eller annat som skapar otrygghet.",
+          "source": "HE01CU2",
+          "by": "Utskottet (majoriteten) i betänkandet om bostadsrätter"
+        }
+      },
+      "negative": {
+        "text": "Grundlagsändringen gäller sammanslutningar som ägnar sig åt allvarlig brottslighet för ekonomisk vinning eller annan otillbörlig fördel, och själva begränsningarna ska regleras i vanlig lag. Reglerna om förverkande av bostadsrätt riktar sig mot bostadsrättshavare som begår brott, inte mot gängkriminella som grupp. Utskottsmajoriteten vill dessutom att regeringen återkommer med enhetliga kriterier för när en förening får neka medlemskap på grund av brott.",
+        "quote": {
+          "text": "Det ska inte finnas varierande praxis bland bostadsrättsföreningar, och regeringen bör därför återkomma med förslag som säkerställer rättssäkra och enhetliga kriterier för prövningen.",
+          "source": "HE01CU2",
+          "by": "Utskottet (majoriteten) i betänkandet om bostadsrätter"
+        }
+      }
+    }
+  }
 }

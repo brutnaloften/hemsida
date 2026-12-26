@@ -68,5 +68,33 @@
       "relevance": "full",
       "note": null
     }
-  ]
+  ],
+  "perspectives": {
+    "basis": "c2781f546a8fbbd2",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "promise": {
+      "positive": {
+        "text": "Regeringen skriver i propositionen att utvecklingen i andra länder visar att politiska krafter kan undergräva demokratin och rättsstaten på kort tid, och att grundlagarna är en viktig del av skyddet mot det. Enligt regeringen kan ett krav på kvalificerad majoritet skydda demokratin även när en hastigt uppblossad folkopinion ifrågasätter grundprinciper. Moderaterna för fram samma motiv i sitt valmanifest.",
+        "quote": {
+          "text": "I och med att grundlagarna ger uttryck för viktiga värden och principer som det svenska samhället bygger på och som är grundläggande för vår konstitutionella demokrati är det avgörande att en ändring av dessa inte kan genomföras alltför snabbt och enkelt.",
+          "source": "HC03165",
+          "by": "Regeringen i propositionen"
+        }
+      },
+      "negative": {
+        "text": "I en reservation i betänkandet avvisar SD förslaget. SD skriver att dagens ordning, med två likalydande beslut och ett val emellan, redan ger ett starkt skydd. Partiet välkomnar ett starkare lås för vissa fundamentala delar men anser att ett generellt krav är för långtgående. Enligt propositionen invände också Centrum för rättvisa mot att kraven ska gälla tryckfrihetsförordningen och yttrandefrihetsgrundlagen.",
+        "quote": {
+          "text": "Ett generellt krav på kvalificerad majoritet för alla grundlagsändringar kan innebära ett hinder för en stabil, långsiktig och nödvändig grundlagsutveckling. Som förslaget är utformat riskerar det att leda till att nödvändiga, brådskande eller tekniska ändringar som stöds av en kammarmajoritet kan blockeras av en förhållandevis liten minoritet.",
+          "source": "HE01KU4",
+          "by": "Reservation (SD) i betänkandet"
+        }
+      }
+    },
+    "execution": {
+      "positive": {
+        "text": "Regeringen lade fram propositionen i april 2025, och riksdagen antog förslaget som vilande den 1 oktober 2025. Efter valet antog riksdagen det slutligt hösten 2026. Kravet blir minst hälften av ledamöterna vid det första beslutet och minst två tredjedelar vid det andra, och det gäller även huvudbestämmelser i riksdagsordningen. Ändringen träder i kraft den 1 april 2027."
+      }
+    }
+  }
 }
