@@ -53,7 +53,10 @@
  *      first version of this pipeline.)
  *   7. `ingest-sfs.ts` (free), then `judge-sfs.ts --judge api --since <window start> --ids <promises
  *      this run's own link results proposed a NEW prop pair for>` — now that step 6 has written that
- *      prop evidence, there is something for it to find.
+ *      prop evidence, there is something for it to find. Plus `--laws <keys>` (hemsida-8acj): laws new to the
+ *      SFS store since the last completed run (a ledger in tools/out/sfs-store), judged for every
+ *      promise whose already linked proposition reaches them, so a law issued after an earlier run
+ *      linked its proposition is not missed.
  *   8. `apply-links.ts --incremental` AGAIN, this time WITH the SFS run, to fold the law judgement
  *      into the verdict. `--touched-out` from steps 6 and 8 are unioned for write-reasoning below.
  *   9. `write-reasoning.ts --judge api --ids-file <touched + pending> --skipped-out <pending file>`
@@ -134,6 +137,8 @@ import {
   githubOutputLines,
   interruptedOutcome,
   jobSummaryLines,
+  consideredLawsPath,
+  newlyIssuedLaws,
   parsePrNumberFromGhPrCreateOutput,
   promiseIdsWithNewPropPairs,
   shouldHoldBackWatermark,
@@ -226,7 +231,10 @@ if (dryRun) {
     );
     console.log('5. link-pairs on a generated ci-incremental config, scoped to this run’s score.');
     console.log('6. apply-links --incremental (no SFS) — writes this run’s new Riksdag evidence.');
-    console.log('7. ingest-sfs, then judge-sfs on promises with a NEW prop pair from step 6.');
+    console.log(
+      '7. ingest-sfs, then judge-sfs on promises with a NEW prop pair from step 6, plus every ' +
+        'promise a law new since the last completed run reaches (tools/out/sfs-store ledger).',
+    );
     console.log('8. apply-links --incremental again, with the SFS run, to fold in law coverage.');
     console.log('9. write-reasoning on the touched promises, then pnpm fmt.');
     console.log('10. Revert riksdag-candidates/, then the staging guard on the full change set.');
@@ -612,8 +620,43 @@ try {
   applyLinks(touchedPath1);
   const touched1 = readTouched(touchedPath1);
 
-  // --- 7. SFS: ingest (free, skipped under --fake), then judge only promises with a NEW prop pair. ---
+  // --- 7. SFS: ingest (free, skipped under --fake), then judge promises with a NEW prop pair, and ----
+  // (hemsida-8acj) every promise whose ALREADY linked proposition reaches a law that is new since the
+  // last completed run: `--since` alone only plans laws of propositions dated inside this window, so a
+  // law issued later for a proposition an earlier run linked would never be judged. "New" is read from
+  // a ledger of considered store keys next to the cached SFS store (`newlyIssuedLaws`), advanced only
+  // once this run has finished with judge-sfs complete (see `markLawsConsidered` below).
+  const sfsStorePath = resolve(scoreOutDir, 'sfs-store', `${term}.json`);
+  const ledgerPath = consideredLawsPath(scoreOutDir, term);
+  const lawKeysOf = (path: string): string[] | undefined => {
+    try {
+      return Object.keys((JSON.parse(readFileSync(path, 'utf8')) as { laws: object }).laws);
+    } catch {
+      return undefined;
+    }
+  };
+  const lawsBeforeIngest = lawKeysOf(sfsStorePath);
   if (!fake) nodeRun('tools/ingest-sfs.ts', ['--term', term]);
+  const lawsNow = lawKeysOf(sfsStorePath) ?? [];
+  const considered = existsSync(ledgerPath)
+    ? (JSON.parse(readFileSync(ledgerPath, 'utf8')) as string[])
+    : undefined;
+  const newLaws = newlyIssuedLaws(lawsNow, considered, lawsBeforeIngest);
+  console.error(
+    newLaws.baseline === 'none'
+      ? `No ${ledgerPath} and no SFS store before this run: no law counts as newly issued this run.`
+      : `${newLaws.laws.length} law(s) new since the last completed run (baseline: ${newLaws.baseline}).`,
+  );
+  // Set once judge-sfs has judged every pair this run planned (or there was none to plan).
+  let lawsJudged = false;
+  const markLawsConsidered = (): void => {
+    if (!lawsJudged) return;
+    mkdirSync(dirname(ledgerPath), { recursive: true });
+    writeFileSync(
+      ledgerPath,
+      JSON.stringify([...new Set([...(considered ?? []), ...lawsNow])].sort()),
+    );
+  };
   const storePath = resolve(scoreOutDir, 'riksdag-store', `${term}.json`);
   const store = JSON.parse(readFileSync(storePath, 'utf8')) as {
     documents: Record<string, { doktyp: string; datum: string }>;
@@ -626,8 +669,9 @@ try {
   const sfsRunName = `${linkRunName}-sfs`;
   let sfsResultsPath: string | undefined;
   let sfsPairsJudged = 0;
-  if (sfsIds.length === 0) {
-    console.error('No promise proposed a new prop pair this run; skipping judge-sfs.');
+  if (sfsIds.length === 0 && newLaws.laws.length === 0) {
+    console.error('No new prop pair and no newly issued law this run; skipping judge-sfs.');
+    lawsJudged = true;
   } else if (budget.remaining() <= 0) {
     // hemsida-hmf2 (acceptance criterion 5): link-pairs already spent the whole shared cap. Calling
     // judge-sfs with a zero/negative --max-cost would hit its own argument-validation throw (a bug,
@@ -641,7 +685,8 @@ try {
     // deterministic fake-judge cost model can be made to trigger by itself.
     console.error(
       `No budget remaining ($${budget.remaining().toFixed(4)}); skipping judge-sfs for ` +
-        `${sfsIds.length} promise(s). A re-run with a higher cap judges them from the cache.`,
+        `${sfsIds.length} promise(s) and ${newLaws.laws.length} new law(s). A re-run with a ` +
+        'higher cap judges them from the cache.',
     );
     stepReports.push(
       reportOf('judge-sfs', sfsRunName, {
@@ -666,6 +711,7 @@ try {
         since,
         '--ids',
         sfsIds.join(','),
+        ...(newLaws.laws.length > 0 ? ['--laws', newLaws.laws.join(',')] : []),
         '--name',
         sfsRunName,
         '--judge',
@@ -686,6 +732,7 @@ try {
     );
     budget.record('judge-sfs', sfsSummary.cost_usd);
     sfsPairsJudged = sfsSummary.sent + sfsSummary.cached;
+    lawsJudged = sfsSummary.status === 'complete';
     sfsResultsPath = resolve(scoreOutDir, 'sfs-judge-runs', sfsRunName, 'results.json');
   }
 
@@ -933,6 +980,7 @@ try {
       }
     }
     console.error('No promise changes and the watermark did not advance; no PR to open.');
+    markLawsConsidered();
     try {
       gitAt(root, 'checkout', '--', 'src/data/freshness.json');
     } catch {
@@ -985,6 +1033,7 @@ try {
         `--fake: committed on scratch branch ${branch} (not pushed, no PR). Would-be PR title: ${title}`,
       );
       console.error(body);
+      markLawsConsidered();
     } else {
       gitAt(root, 'push', '-u', 'origin', branch);
       try {
@@ -1016,6 +1065,7 @@ try {
         pr_number: prNumber,
         head_sha: gitAt(root, 'rev-parse', 'HEAD'),
       });
+      markLawsConsidered();
     }
   } finally {
     try {

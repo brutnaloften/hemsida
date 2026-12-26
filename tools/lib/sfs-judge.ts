@@ -122,13 +122,24 @@ export interface SfsPair {
  * reached only through propositions dated before it is dropped; a law also reached through a newer
  * proposition is kept with its full `prop_ids`, so the judge sees the same context (and the pair has
  * the same cache key) as in a run without `since` (hemsida-q9f6). Under `since`, a linked proposition
- * that reaches a law but has no date in `docs` throws instead of being silently dropped. Sorted by id.
+ * that reaches a law but has no date in `docs` throws instead of being silently dropped.
+ * `ids` keeps only those promises. `laws` (hemsida-8acj) adds, for every promise (ignoring `ids` and
+ * `since`, still honouring `idPrefix` and `only`), the pairs whose law is one of these keys: a law
+ * issued after its proposition was already linked, which `since` alone would never plan again.
+ * Sorted by id.
  */
 export function planSfsPairs(
   promises: readonly PlannablePromise[],
   sfs: Pick<SfsStore, 'laws' | 'byProp'>,
   docs: readonly PlannableDoc[],
-  opts: { idPrefix?: string; only?: string; limit?: number; since?: string } = {},
+  opts: {
+    idPrefix?: string;
+    only?: string;
+    limit?: number;
+    since?: string;
+    ids?: ReadonlySet<string>;
+    laws?: ReadonlySet<string>;
+  } = {},
 ): SfsPair[] {
   const betByRef = new Map(
     docs.filter((d) => d.doktyp === 'bet').map((d) => [`${d.rm}:${d.beteckning}`, d.dok_id]),
@@ -179,8 +190,12 @@ export function planSfsPairs(
         );
       return datum >= opts.since!;
     };
+    const selected = !opts.ids || opts.ids.has(p.id);
     for (const [key, propIds] of byLaw) {
-      if (opts.since && ![...propIds].some(isNew)) continue;
+      if (!opts.laws?.has(key)) {
+        if (!selected) continue;
+        if (opts.since && ![...propIds].some(isNew)) continue;
+      }
       const law = sfs.laws[key]!;
       pairs.push({
         id: `${p.id}::${key}`,

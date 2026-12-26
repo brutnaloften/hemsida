@@ -157,6 +157,35 @@ export function promiseIdsWithNewPropPairs(
   return [...ids].sort();
 }
 
+/**
+ * Laws in the SFS store that no earlier completed run has planned judge-sfs pairs for (hemsida-8acj).
+ * `promiseIdsWithNewPropPairs` plus judge-sfs's `--since` only reach a law through a proposition this
+ * run linked, so a law issued AFTER its proposition was linked in an earlier run was never judged.
+ * The pipeline keeps the store keys it has already considered in a ledger next to the cached SFS
+ * store (`considered`, from `consideredLawsPath`) and judges the rest. With no ledger yet (the first
+ * run after this change, or a cold cache), the store as it was before this run's ingest stands in
+ * for it (`beforeIngest`), so only laws this run's ingest added count as new; with neither, nothing
+ * is new (there is no way to tell which laws are, and judging every law of the term is unbounded).
+ */
+export function newlyIssuedLaws(
+  current: readonly string[],
+  considered: readonly string[] | undefined,
+  beforeIngest: readonly string[] | undefined,
+): { laws: string[]; baseline: 'ledger' | 'store-before-ingest' | 'none' } {
+  const known = considered ?? beforeIngest;
+  if (!known) return { laws: [], baseline: 'none' };
+  const seen = new Set(known);
+  return {
+    laws: [...new Set(current)].filter((k) => !seen.has(k)).sort(),
+    baseline: considered ? 'ledger' : 'store-before-ingest',
+  };
+}
+
+/** The ledger of SFS store keys `newlyIssuedLaws` treats as already considered, per term. */
+export function consideredLawsPath(outDir: string, term: string): string {
+  return `${outDir}/sfs-store/${term}.considered-laws.json`;
+}
+
 // ---- write-reasoning stragglers (hemsida-hmf2) -------------------------------------------------
 
 /**

@@ -1062,3 +1062,99 @@ describe('riksdag-incremental.ts --fake: real AI reasoning that cites a designat
     expect(readFileSync(realPromisePath, 'utf8')).toBe(before);
   });
 });
+
+/**
+ * hemsida-8acj: a law issued AFTER its proposition was linked in an earlier run. The promise's
+ * committed evidence already has the proposition (dated long before this run's window, so neither
+ * link-pairs nor judge-sfs's `--since` reaches it again), and the law is new to the considered-laws
+ * ledger next to the SFS store. The run must judge that law and commit the `sfs` evidence; with the
+ * law already in the ledger, it must not judge it again.
+ */
+describe('riksdag-incremental.ts --fake: a newly issued law of an already linked proposition', () => {
+  const fixture = TERM_FIXTURES[0]!;
+  const { term, promiseId } = fixture;
+  const ledgerPath = (root: string) =>
+    join(root, 'tools/out/sfs-store', `${term}.considered-laws.json`);
+
+  function setupLinked(ledger: string[]): string {
+    const root = setup(fixture);
+    const storePath = join(root, 'tools/out/riksdag-store', `${term}.json`);
+    const store = JSON.parse(readFileSync(storePath, 'utf8')) as {
+      documents: Record<string, { datum: string }>;
+    };
+    store.documents[DOK_ID]!.datum = '2025-03-01';
+    writeFileSync(storePath, JSON.stringify(store, null, 2));
+    const promisePath = join(root, `src/data/${term}/promises/${promiseId}.json`);
+    const promise = JSON.parse(readFileSync(promisePath, 'utf8')) as Record<string, unknown>;
+    writeFileSync(
+      promisePath,
+      JSON.stringify(
+        {
+          ...promise,
+          verdict: {
+            value: 'in_progress',
+            assessedBy: 'ai',
+            reasoning: 'Regeringen har lagt fram Prop. 2026/27:42 om detta.',
+            date: '2025-03-10',
+          },
+          evidence: [
+            {
+              kind: 'prop',
+              dok_id: DOK_ID,
+              designation: 'Prop. 2026/27:42',
+              title: 'En proposition',
+              date: '2025-03-01',
+              url: `https://data.riksdagen.se/dokument/${DOK_ID}.html`,
+              relevance: 'full',
+              note: null,
+            },
+          ],
+        },
+        null,
+        2,
+      ),
+    );
+    git(root, 'commit', '-q', '-a', '-m', 'prop linked by an earlier run');
+    writeFileSync(ledgerPath(root), JSON.stringify(ledger));
+    return root;
+  }
+
+  const dataBranchOf = (root: string) =>
+    git(root, 'branch', '--list', 'data/riksdag-incremental-*', '--format=%(refname:short)');
+
+  it('judges the new law, commits its sfs evidence and records it as considered', () => {
+    const root = setupLinked([]);
+    const result = runPipeline(root, term);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toContain('1 law(s) new since the last completed run (baseline: ledger)');
+    const dataBranch = dataBranchOf(root);
+    expect(dataBranch).not.toBe('');
+    const promise = JSON.parse(
+      git(root, 'show', `${dataBranch}:src/data/${term}/promises/${promiseId}.json`),
+    ) as { evidence: { kind: string; dok_id: string }[] };
+    expect(promise.evidence.some((e) => e.kind === 'sfs')).toBe(true);
+    expect(JSON.parse(readFileSync(ledgerPath(root), 'utf8'))).toEqual([SFS_KEY]);
+  });
+
+  it('does not judge a law the ledger already holds', () => {
+    const root = setupLinked([SFS_KEY]);
+    const result = runPipeline(root, term);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toContain('No new prop pair and no newly issued law this run');
+    const dataBranch = dataBranchOf(root);
+    if (dataBranch !== '') {
+      const promise = JSON.parse(
+        git(root, 'show', `${dataBranch}:src/data/${term}/promises/${promiseId}.json`),
+      ) as { evidence: { kind: string }[] };
+      expect(promise.evidence.some((e) => e.kind === 'sfs')).toBe(false);
+    }
+  });
+
+  it('leaves the ledger alone when judge-sfs is capped, so the next run retries the law', () => {
+    const root = setupLinked([]);
+    const result = runPipeline(root, term, ['--max-cost', '0.0000001']);
+    expect(result.status, result.output).toBe(0);
+    expect(result.output).toMatch(/budget exceeded at step "judge-sfs"/);
+    expect(JSON.parse(readFileSync(ledgerPath(root), 'utf8'))).toEqual([]);
+  });
+});
