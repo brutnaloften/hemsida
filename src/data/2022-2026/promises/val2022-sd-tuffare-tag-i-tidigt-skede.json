@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["socialtjänst", "tidiga insatser", "mellantvång", "ungdomskriminalitet"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i februari 2023 fram ett förslag om att sänka åldersgränsen för öppna insatser till barn utan vårdnadshavarens samtycke. Riksdagen beslutade om det i maj 2023, och ändringen i socialtjänstlagen trädde i kraft 1 juli 2023. Regeringen gav i augusti 2023 direktiv om en översyn av socionomexamen, och riksdagen beslutade i september 2025 om hemliga och preventiva tvångsmedel när barn under 15 år begår brott. Dokumenten täcker en del av löftet.",
-    "date": "2026-11-15",
+    "reasoning": "Riksdagen beslutade i maj 2023 om en sänkt åldersgräns för öppna insatser till barn utan vårdnadshavarens samtycke. Den 1 oktober 2025 trädde ändringar i kraft som rör hemliga och preventiva tvångsmedel när barn under 15 år begår brott. Det gäller bland annat rättegångsbalken och reglerna om unga lagöverträdare. En annan lag om socialtjänstinsatser utan samtycke träder i kraft 2 januari 2027. Lagarna täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i februari 2023 fram ett förslag om att sänka åldersgränsen för öppna insatser till barn utan vårdnadshavarens samtycke. Riksdagen beslutade om det i maj 2023, och ändringen i socialtjänstlagen trädde i kraft 1 juli 2023. Regeringen gav i augusti 2023 direktiv om en översyn av socionomexamen, och riksdagen beslutade i september 2025 om hemliga och preventiva tvångsmedel när barn under 15 år begår brott. Dokumenten täcker en del av löftet.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -59,22 +65,22 @@
       "note": null
     },
     {
-      "kind": "sfs",
-      "dok_id": "sfs-2023-292",
-      "designation": "SFS 2023:292",
-      "title": "Lag (2023:292) om ändring i socialtjänstlagen (2001:453)",
-      "date": "2023-07-01",
-      "url": "https://svenskforfattningssamling.se/doc/2023292.html",
-      "relevance": "partial",
-      "note": "Åtgärder för skola och rättsväsende, och tuffare ingripanden i bredare mening än frivilliga öppna insatser med barnets samtycke."
-    },
-    {
       "kind": "dir",
       "dok_id": "HBB1121",
       "designation": "Dir. 2023:121",
       "title": "Översyn av socionomexamen för att motverka ungdomskriminalitet",
       "date": "2023-08-18",
       "url": "https://data.riksdagen.se/dokument/HBB1121.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03175",
+      "designation": "Prop. 2024/25:175",
+      "title": "Hemliga och preventiva tvångsmedel när barn under 15 år begår brott",
+      "date": "2025-05-28",
+      "url": "https://data.riksdagen.se/dokument/HC03175.html",
       "relevance": "partial",
       "note": null
     },
@@ -87,6 +93,86 @@
       "url": "https://data.riksdagen.se/dokument/HD01JuU2.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-860",
+      "designation": "SFS 2025:860",
+      "title": "Lag (2025:860) om ändring i rättegångsbalken",
+      "date": "2025-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025860.html",
+      "relevance": "partial",
+      "note": "Lagen ger inga nya befogenheter för socialtjänst och skola och innehåller inte de andra tidiga ingripandena (t.ex. hemliga och preventiva tvångsmedel mot barn), som finns i andra lagar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-861",
+      "designation": "SFS 2025:861",
+      "title": "Lag (2025:861) om ändring i lagen (1964:167) med särskilda bestämmelser om unga lagöverträdare",
+      "date": "2025-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025861.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga nya ingripandemöjligheter för socialtjänst och skola, och den täcker bara en del av rättsväsendets tidiga ingripanden, främst allvarlig brottslighet och kvarhållning."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-863",
+      "designation": "SFS 2025:863",
+      "title": "Lag (2025:863) om ändring i lagen (2007:979) om åtgärder för att förhindra vissa särskilt allvarliga brott",
+      "date": "2025-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025863.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte socialtjänst och skola, och omfattar bara preventiva tvångsmedel mot vissa allvarliga brott, inte tuffare tag i tidigt skede i allmänhet."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-868",
+      "designation": "SFS 2025:868",
+      "title": "Lag (2025:868) om ändring i lagen (2020:62) om hemlig dataavläsning",
+      "date": "2025-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025868.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte socialtjänstens eller skolans möjligheter att ingripa, och den täcker bara ett hemligt tvångsmedel inom rättsväsendet."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03295",
+      "designation": "Prop. 2025/26:295",
+      "title": "Förebyggande insatser inom socialtjänsten till skydd för barn och unga vid bristande medverkan",
+      "date": "2026-06-30",
+      "url": "https://data.riksdagen.se/dokument/HD03295.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SoU39",
+      "designation": "Bet. 2025/26:SoU39",
+      "title": "Förebyggande insatser inom socialtjänsten till skydd för barn och unga vid bristande medverkan",
+      "date": "2026-08-07",
+      "url": "https://data.riksdagen.se/dokument/HD01SoU39.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU41",
+      "designation": "Bet. 2025/26:JuU41",
+      "title": "Skärpta regler för unga lagöverträdare",
+      "date": "2026-08-12",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU41.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1637",
+      "designation": "SFS 2026:1637",
+      "title": "Lag (2026:1637) om insatser inom socialtjänsten när samtycke saknas",
+      "date": "2027-01-02",
+      "url": "https://svenskforfattningssamling.se/doc/20261637.html",
+      "relevance": "partial",
+      "note": "Lagen rör bara socialtjänsten; den ger inga nya tuffare möjligheter för skolan och rättsväsendet."
     }
   ]
 }

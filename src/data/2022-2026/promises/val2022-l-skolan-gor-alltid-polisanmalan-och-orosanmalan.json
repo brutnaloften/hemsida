@@ -17,15 +17,21 @@
   "committee": "UbU",
   "keywords": ["polisanmälan", "orosanmälan", "skola", "anmälningsplikt", "socialtjänst"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i december 2024 bredare möjligheter för skolor att lämna information till socialtjänsten och andra skolor. Riksdagen beslutade i maj 2025 att skolan eller rektorn ska anmäla misstänkt brott till polisen, utan åldersgräns. Dokumenten gäller främst polisanmälan, och utskottet noterar att den inte ersätter en orosanmälan till socialnämnden.",
-    "date": "2026-11-15",
+    "reasoning": "En utredning om ökat uppgiftsutbyte i det brottsförebyggande arbetet lämnades i december 2024. Regeringen lade i april 2025 fram förslaget \"Skolor mot brott\", och riksdagen beslutade om det i maj 2025. En ändring i skollagen trädde i kraft 1 juli 2025 och täcker en del av löftet om att skolan ska anmäla misstänkt brottslighet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i december 2024 bredare möjligheter för skolor att lämna information till socialtjänsten och andra skolor. Riksdagen beslutade i maj 2025 att skolan eller rektorn ska anmäla misstänkt brott till polisen, utan åldersgräns. Dokumenten gäller främst polisanmälan, och utskottet noterar att den inte ersätter en orosanmälan till socialnämnden.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HC03160",
+      "designation": "Prop. 2024/25:160",
+      "title": "Skolor mot brott",
+      "date": "2025-04-16",
+      "url": "https://data.riksdagen.se/dokument/HC03160.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HC01UbU21",
       "designation": "Bet. 2024/25:UbU21",
@@ -57,6 +73,26 @@
       "url": "https://data.riksdagen.se/dokument/HC01UbU21.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01UbU17",
+      "designation": "Bet. 2024/25:UbU17",
+      "title": "En tioårig grundskola",
+      "date": "2025-06-09",
+      "url": "https://data.riksdagen.se/dokument/HC01UbU17.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-625",
+      "designation": "SFS 2025:625",
+      "title": "Lag (2025:625) om ändring i skollagen (2010:800)",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025625.html",
+      "relevance": "partial",
+      "note": "Orosanmälan till socialtjänsten ingår inte, och polisanmälningsskyldigheten gäller bara brott begångna av elever i samband med verksamheten och har undantag när övervägande skäl talar emot."
     }
   ]
 }

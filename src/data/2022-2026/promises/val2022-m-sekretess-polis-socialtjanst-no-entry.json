@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["sekretess", "socialtjänst", "no entry", "unga i riskzonen", "kriminell karriär"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i februari 2025 om en skyldighet att lämna information till brottsbekämpningen och ändrade sekretessreglerna. I augusti 2026 beslutade den om nya befogenheter för socialnämnden gentemot unga i riskzonen, och en ändring i sekretesslagen är beslutad och träder i kraft 2 januari 2027. I september 2026 fick en utredare i uppdrag att pröva om sekretessen mellan myndigheter ska avskaffas. Dokumenten täcker en del av löftet.",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen lade i november 2024 fram ett förslag om ökat informationsflöde till brottsbekämpningen, och riksdagen beslutade om det i februari 2025. Ändringar i sekretesslagen trädde i kraft 1 april och 1 december 2025 och rör informationsutbyte mellan myndigheter. Lagarna täcker en del av löftet om att ta bort sekretesshindren.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i februari 2025 om en skyldighet att lämna information till brottsbekämpningen och ändrade sekretessreglerna. I augusti 2026 beslutade den om nya befogenheter för socialnämnden gentemot unga i riskzonen, och en ändring i sekretesslagen är beslutad och träder i kraft 2 januari 2027. I september 2026 fick en utredare i uppdrag att pröva om sekretessen mellan myndigheter ska avskaffas. Dokumenten täcker en del av löftet.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -42,6 +48,16 @@
       "note": "Avtalet inför en huvudregel om informationsdelning med brottsbekämpare, men inget nationellt no entry-program."
     },
     {
+      "kind": "prop",
+      "dok_id": "HC0365",
+      "designation": "Prop. 2024/25:65",
+      "title": "Ökat informationsflöde till brottsbekämpningen",
+      "date": "2024-11-28",
+      "url": "https://data.riksdagen.se/dokument/HC0365.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HC01JuU9",
       "designation": "Bet. 2024/25:JuU9",
@@ -50,6 +66,46 @@
       "url": "https://data.riksdagen.se/dokument/HC01JuU9.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-179",
+      "designation": "SFS 2025:179",
+      "title": "Lag (2025:179) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025179.html",
+      "relevance": "partial",
+      "note": "Sekretesshindren tas inte bort helt (en möjlighet att lämna uppgifter med kvarstående förutsättningar och lämplighetsprövning), och inget nationellt no entry-program för unga i riskzonen inrättas."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03180",
+      "designation": "Prop. 2024/25:180",
+      "title": "Ökat informationsutbyte mellan myndigheter – en ny sekretessbrytande bestämmelse",
+      "date": "2025-05-28",
+      "url": "https://data.riksdagen.se/dokument/HC03180.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01KU6",
+      "designation": "Bet. 2025/26:KU6",
+      "title": "Ökat informationsutbyte mellan myndigheter – en ny sekretessbrytande bestämmelse",
+      "date": "2025-10-16",
+      "url": "https://data.riksdagen.se/dokument/HD01KU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-934",
+      "designation": "SFS 2025:934",
+      "title": "Lag (2025:934) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "date": "2025-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025934.html",
+      "relevance": "partial",
+      "note": "Det nationella no entry-programmet för unga i riskzonen inrättas inte, och sekretesshindren tas inte bort helt eftersom en intresseavvägning krävs och viss sekretess undantas."
     },
     {
       "kind": "prop",
@@ -100,16 +156,6 @@
       "url": "https://data.riksdagen.se/dokument/HEB418.html",
       "relevance": "partial",
       "note": null
-    },
-    {
-      "kind": "sfs",
-      "dok_id": "sfs-2026-1647",
-      "designation": "SFS 2026:1647",
-      "title": "Lag (2026:1647) om ändring i offentlighets- och sekretesslagen (2009:400)",
-      "date": "2027-01-02",
-      "url": "https://svenskforfattningssamling.se/doc/20261647.html",
-      "relevance": "partial",
-      "note": "Ett nationellt no entry-program för unga i riskzonen inrättas inte, och sekretesshindren mellan polis och socialtjänst tas inte bort generellt, utan bara inom den nya lagens ram."
     }
   ]
 }

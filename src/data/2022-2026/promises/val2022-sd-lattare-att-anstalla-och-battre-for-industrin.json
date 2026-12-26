@@ -17,15 +17,21 @@
   "committee": "NU",
   "keywords": ["anställa", "industri", "lägre anställningskostnader"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i februari 2026 om tillfälligt nedsatta arbetsgivaravgifter för unga, vilket gäller anställning. I juni 2026 lade en statlig utredning fram förslag om kommuners mottagande av stora industrietableringar. I juli och september 2026 gav regeringen tilläggsdirektiv till Accelerationskontoret och ett nytt uppdrag om industrins konkurrenskraft.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade i november 2024 om budgeten för 2025, och från 1 januari 2025 gäller en ändrad lag som utvidgar nedsättningen av arbetsgivaravgifter för enmansföretag som anställer. Från 1 april 2026 gäller även en lag om lägre arbetsgivaravgifter för unga mellan 18 och 22 år. Lagarna täcker en del av löftet om att göra det lättare att anställa.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i februari 2026 om tillfälligt nedsatta arbetsgivaravgifter för unga, vilket gäller anställning. I juni 2026 lade en statlig utredning fram förslag om kommuners mottagande av stora industrietableringar. I juli och september 2026 gav regeringen tilläggsdirektiv till Accelerationskontoret och ett nytt uppdrag om industrins konkurrenskraft.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -42,6 +48,46 @@
       "note": "Avtalet anger att arbetsgivare som anställer långtidsarbetslösa bör mötas av lägre anställningskostnader och att de administrativa kostnaderna för företagen ska bli lägre."
     },
     {
+      "kind": "prop",
+      "dok_id": "HC0325",
+      "designation": "Prop. 2024/25:25",
+      "title": "Utvidgat växa-stöd – nedsättning av arbetsgivaravgifterna för upp till två anställda",
+      "date": "2024-10-03",
+      "url": "https://data.riksdagen.se/dokument/HC0325.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01FiU1",
+      "designation": "Bet. 2024/25:FiU1",
+      "title": "Statens budget 2025 – Rambeslutet",
+      "date": "2024-11-22",
+      "url": "https://data.riksdagen.se/dokument/HC01FiU1.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-1158",
+      "designation": "SFS 2024:1158",
+      "title": "Lag (2024:1158) om ändring i lagen (2016:1053) om särskild beräkning av vissa avgifter för enmansföretag",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20241158.html",
+      "relevance": "partial",
+      "note": "Löftet om att skapa bästa förutsättningar för svensk industri och att göra det lättare att anställa i allmänhet genomförs inte; lagen gäller bara små företag med växa-stöd."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0366",
+      "designation": "Prop. 2025/26:66",
+      "title": "Tillfälligt nedsatta arbetsgivaravgifter för 19–23-åringar",
+      "date": "2025-11-27",
+      "url": "https://data.riksdagen.se/dokument/HD0366.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SfU11",
       "designation": "Bet. 2025/26:SfU11",
@@ -50,6 +96,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01SfU11.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-100",
+      "designation": "SFS 2026:100",
+      "title": "Lag (2026:100) om särskild beräkning av arbetsgivaravgifter och allmän löneavgift för personer som vid årets ingång fyllt 18 men inte 23 år",
+      "date": "2026-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026100.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inga andra åtgärder för att göra det lättare att anställa generellt (till exempel för andra åldersgrupper) och ingen åtgärd riktad mot svensk industri."
     },
     {
       "kind": "sou",

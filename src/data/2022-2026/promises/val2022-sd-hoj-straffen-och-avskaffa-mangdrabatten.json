@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["straff", "mängdrabatt", "brott mot person", "straffskalor"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i juli 2023 en utredning i uppdrag att föreslå skärpta straffskalor, särskilt för våldsbrott och sexualbrott, och en ny modell där de tre allvarligaste brotten räknas fullt ut, vilket tar bort mängdrabatten. I december 2023 beslutade riksdagen om höjda straff för allvarliga vapen-, sprängämnes- och smugglingsbrott, och utredningens tid kortades till maj 2025.",
-    "date": "2026-11-15",
+    "reasoning": "Riksdagen beslutade i maj 2023 om skärpta straff för brott i kriminella nätverk, och en ändring i brottsbalken trädde i kraft 1 juli 2023. Straffen för vissa brott har därefter skärpts i flera steg, bland annat genom lagändringar som trädde i kraft i juli 2025 och i juli och augusti 2026. Dessa lagar täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juli 2023 en utredning i uppdrag att föreslå skärpta straffskalor, särskilt för våldsbrott och sexualbrott, och en ny modell där de tre allvarligaste brotten räknas fullt ut, vilket tar bort mängdrabatten. I december 2023 beslutade riksdagen om höjda straff för allvarliga vapen-, sprängämnes- och smugglingsbrott, och utredningens tid kortades till maj 2025.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -37,6 +43,36 @@
       "promises": ["tido-avskaffa-mangdrabatt", "tido-oversyn-straffskalor-vald-sexualbrott"],
       "outcome": "included",
       "note": "Avtalet avskaffar dagens form av mängdrabatt och anger att straffen för våldsbrott och sexualbrott ska skärpas."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HA0353",
+      "designation": "Prop. 2022/23:53",
+      "title": "Skärpta straff för brott i kriminella nätverk",
+      "date": "2023-01-31",
+      "url": "https://data.riksdagen.se/dokument/HA0353.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU8",
+      "designation": "Bet. 2022/23:JuU8",
+      "title": "Skärpta straff för brott i kriminella nätverk",
+      "date": "2023-05-03",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU8.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-257",
+      "designation": "SFS 2023:257",
+      "title": "Lag (2023:257) om ändring i brottsbalken",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023257.html",
+      "relevance": "partial",
+      "note": "Lagen avskaffar inte mängdrabatten generellt och höjer inte straffen för allvarliga brott mot person i stort (t.ex. mord, misshandel, våldtäkt); straffhöjningarna är begränsade till vissa brott."
     },
     {
       "kind": "dir",
@@ -65,6 +101,96 @@
       "title": "Tilläggsdirektiv till Straffreformutredningen (Ju 2023:14)",
       "date": "2023-12-21",
       "url": "https://data.riksdagen.se/dokument/HBB1181.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03141",
+      "designation": "Prop. 2024/25:141",
+      "title": "Ett starkare skydd för offentliganställda mot våld, hot och trakasserier m.m.",
+      "date": "2025-03-18",
+      "url": "https://data.riksdagen.se/dokument/HC03141.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU29",
+      "designation": "Bet. 2024/25:JuU29",
+      "title": "Ett starkare skydd för offentliganställda mot våld, hot och trakasserier m.m.",
+      "date": "2025-05-14",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU29.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-579",
+      "designation": "SFS 2025:579",
+      "title": "Lag (2025:579) om ändring i brottsbalken",
+      "date": "2025-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/2025579.html",
+      "relevance": "partial",
+      "note": "Avskaffandet av mängdrabatten samt höjda straff för allvarliga brott mot person i allmänhet (t.ex. mord, misshandel, våldtäkt) ingår inte."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03213",
+      "designation": "Prop. 2025/26:213",
+      "title": "Stärkt lagstiftning mot hedersrelaterat våld och förtryck",
+      "date": "2026-03-19",
+      "url": "https://data.riksdagen.se/dokument/HD03213.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03218",
+      "designation": "Prop. 2025/26:218",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-04-09",
+      "url": "https://data.riksdagen.se/dokument/HD03218.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU43",
+      "designation": "Bet. 2025/26:JuU43",
+      "title": "Stärkt lagstiftning mot hedersrelaterat våld och förtryck",
+      "date": "2026-05-20",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU43.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01JuU42",
+      "designation": "Bet. 2025/26:JuU42",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-950",
+      "designation": "SFS 2026:950",
+      "title": "Lag (2026:950) om ändring i brottsbalken",
+      "date": "2026-07-02",
+      "url": "https://svenskforfattningssamling.se/doc/2026950.html",
+      "relevance": "partial",
+      "note": "Kraftiga straffhöjningar för allvarliga brott mot person i övrigt och avskaffandet av mängdrabatten genomförs inte."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1318",
+      "designation": "SFS 2026:1318",
+      "title": "Lag (2026:1318) om ändring i brottsbalken",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261318.html",
       "relevance": "partial",
       "note": null
     }

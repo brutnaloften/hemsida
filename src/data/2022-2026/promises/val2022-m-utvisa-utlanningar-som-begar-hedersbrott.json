@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["utvisning", "hedersbrott", "medborgarskap", "utvisning på grund av brott"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen tillsatte i maj 2024 en utredning om att skärpa reglerna för utvisning på grund av brott, för alla typer av brott. I juni 2026 biföll riksdagen ett betänkande som skärper reglerna för utvisning av utländska medborgare som döms för brott, och som gör att hedersbrott kan leda till utvisning. Dokumenten gäller utvisning vid brott i allmänhet, alltså en del av löftet.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen gav i maj 2024 en utredare i uppdrag att skärpa reglerna om utvisning på grund av brott. Under våren 2026 lade regeringen fram förslag om skärpta utvisningsregler och om strängare krav på vandel för uppehållstillstånd. Riksdagen beslutade om båda i juni 2026. Två ändringar i utlänningslagen trädde i kraft 13 juli och 1 september 2026. De täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen tillsatte i maj 2024 en utredning om att skärpa reglerna för utvisning på grund av brott, för alla typer av brott. I juni 2026 biföll riksdagen ett betänkande som skärper reglerna för utvisning av utländska medborgare som döms för brott, och som gör att hedersbrott kan leda till utvisning. Dokumenten gäller utvisning vid brott i allmänhet, alltså en del av löftet.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -49,6 +55,26 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03235",
+      "designation": "Prop. 2025/26:235",
+      "title": "Skärpta regler om utvisning på grund av brott",
+      "date": "2026-04-01",
+      "url": "https://data.riksdagen.se/dokument/HD03235.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03264",
+      "designation": "Prop. 2025/26:264",
+      "title": "Skärpta och tydligare krav på vandel för uppehållstillstånd",
+      "date": "2026-04-30",
+      "url": "https://data.riksdagen.se/dokument/HD03264.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SfU33",
       "designation": "Bet. 2025/26:SfU33",
@@ -57,6 +83,36 @@
       "url": "https://data.riksdagen.se/dokument/HD01SfU33.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU36",
+      "designation": "Bet. 2025/26:SfU36",
+      "title": "Skärpta och tydligare krav på vandel för uppehållstillstånd",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU36.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1221",
+      "designation": "SFS 2026:1221",
+      "title": "Lag (2026:1221) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-07-13",
+      "url": "https://svenskforfattningssamling.se/doc/20261221.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller ingen specifik regel om hedersbrott och ingen automatisk utvisning av icke-medborgare som begår sådana brott; det är en allmän skärpning av vandelsprövningen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1259",
+      "designation": "SFS 2026:1259",
+      "title": "Lag (2026:1259) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-09-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261259.html",
+      "relevance": "partial",
+      "note": "Lagen har ingen särskild bestämmelse om hedersbrott och gör inte utvisning obligatorisk. Skyddade grupper som flyktingar och EES-medborgare undantas, och en avvägning görs fortfarande i varje fall."
     }
   ]
 }

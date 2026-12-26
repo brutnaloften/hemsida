@@ -23,15 +23,21 @@
     "organiserad brottslighet"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2024 att utöka möjligheterna till hemliga tvångsmedel i förebyggande syfte, utan konkret brottsmisstanke. Reglerna skulle gälla från 1 september 2024. I mars 2026 gav regeringen en utredning tilläggsdirektiv att analysera tillstånd kopplade till en person och förebyggande tvångsmedel utan koppling till en organisation eller grupp.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen lade i juni 2023 fram ett förslag om hemliga tvångsmedel för att förhindra och utreda allvarliga brott, och riksdagen beslutade om det i september 2023. Lagen som genomför löftet trädde i kraft den 1 oktober 2023. Den ändrar lagen om åtgärder för att förhindra särskilt allvarliga brott, så att hemliga tvångsmedel kan användas förebyggande efter domstolsbeslut.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i juni 2024 att utöka möjligheterna till hemliga tvångsmedel i förebyggande syfte, utan konkret brottsmisstanke. Reglerna skulle gälla från 1 september 2024. I mars 2026 gav regeringen en utredning tilläggsdirektiv att analysera tillstånd kopplade till en person och förebyggande tvångsmedel utan koppling till en organisation eller grupp.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -45,6 +51,46 @@
       "note": "Avtalet nämner bara att preventiva tvångsmedel mot kriminella nätverk ska övervägas och att författningsförslag ska lämnas, inte att de införs, och anger varken domstolsbeslut eller att konkret brottsmisstanke inte krävs."
     },
     {
+      "kind": "prop",
+      "dok_id": "HA03126",
+      "designation": "Prop. 2022/23:126",
+      "title": "Hemliga tvångsmedel – effektiva verktyg för att förhindra och utreda allvarliga brott",
+      "date": "2023-06-01",
+      "url": "https://data.riksdagen.se/dokument/HA03126.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HA01JuU31",
+      "designation": "Bet. 2022/23:JuU31",
+      "title": "Hemliga tvångsmedel - effektiva verktyg för att förhindra och utreda allvarliga brott",
+      "date": "2023-09-07",
+      "url": "https://data.riksdagen.se/dokument/HA01JuU31.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-537",
+      "designation": "SFS 2023:537",
+      "title": "Lag (2023:537) om ändring i lagen (2007:979) om åtgärder för att förhindra vissa särskilt allvarliga brott",
+      "date": "2023-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023537.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB03117",
+      "designation": "Prop. 2023/24:117",
+      "title": "Preventiva tvångsmedel för att förebygga och förhindra allvarliga brott",
+      "date": "2024-04-03",
+      "url": "https://data.riksdagen.se/dokument/HB03117.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HB01JuU24",
       "designation": "Bet. 2023/24:JuU24",
@@ -53,6 +99,16 @@
       "url": "https://data.riksdagen.se/dokument/HB01JuU24.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-560",
+      "designation": "SFS 2024:560",
+      "title": "Lag (2024:560) om ändring i lagen (2007:979) om åtgärder för att förhindra vissa särskilt allvarliga brott",
+      "date": "2024-09-01",
+      "url": "https://svenskforfattningssamling.se/doc/2024560.html",
+      "relevance": "partial",
+      "note": "Lagen ger inget tvångsmedel riktat mot organiserade gängmedlemmar som sådana; den kräver påtaglig risk för vissa listade allvarliga brott (bl.a. terrorism, sabotage och vissa grova brott av kriminella organisationer) och tillämpas inte generellt på gängmedlemmar."
     },
     {
       "kind": "dir",

@@ -17,15 +17,21 @@
   "committee": "AU",
   "keywords": ["integration", "anställningsbarhet", "krav"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i juni 2026 om en ny lag om tidsbegränsat boende för vissa nyanlända, med fokus på egna insatser för arbete och boende. Regeringen gav samma månad ett utredningsuppdrag om kvalificeringskrav för personlig assistans och i juni ett om att stärka svenskan med fler incitament. I augusti beslutade riksdagen om skärpta villkor för anhöriginvandring. Dokumenten gäller boende, assistans, språk och anhöriginvandring.",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen lade i mars 2026 fram ett förslag om tidsbegränsat boende för vissa nyanlända, och riksdagen beslutade om det i juni 2026. Lagen om bosättning för vissa nyanlända träder i kraft 1 januari 2027 och täcker en del av löftet. Riksdagen beslutade också i augusti 2026 om skärpta villkor för anhöriginvandring.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade i juni 2026 om en ny lag om tidsbegränsat boende för vissa nyanlända, med fokus på egna insatser för arbete och boende. Regeringen gav samma månad ett utredningsuppdrag om kvalificeringskrav för personlig assistans och i juni ett om att stärka svenskan med fler incitament. I augusti beslutade riksdagen om skärpta villkor för anhöriginvandring. Dokumenten gäller boende, assistans, språk och anhöriginvandring.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -37,6 +43,16 @@
       "promises": ["tido-bryta-passiv-langtidsarbetsloshet", "tido-sankt-etableringsstod"],
       "outcome": "weakened",
       "note": "Avtalet anger att passiv långtidsarbetslöshet ska brytas genom tydliga krav och möjligheter att genomföra insatser, och att etableringsersättningen ses över och reformeras."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03215",
+      "designation": "Prop. 2025/26:215",
+      "title": "Tidsbegränsat boende för vissa nyanlända invandrare – en ny lag om bosättning",
+      "date": "2026-03-31",
+      "url": "https://data.riksdagen.se/dokument/HD03215.html",
+      "relevance": "partial",
+      "note": null
     },
     {
       "kind": "bet",
@@ -77,6 +93,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01SfU37.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1326",
+      "designation": "SFS 2026:1326",
+      "title": "Lag (2026:1326) om bosättning för vissa nyanlända invandrare",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261326.html",
+      "relevance": "partial",
+      "note": "Lagen ställer inga bredare krav på icke integrerade att göra sig anställningsbara. Kraven gäller bara boende, och kommunen har bara en möjlighet att avsluta rätten till boende, inte en skyldighet."
     }
   ]
 }

@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["straffskärpning", "vapenbrott", "våldtäkt", "utpressning", "brottsbalken"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade 2023 om skärpta straff för brott i kriminella nätverk och för allvarliga vapenbrott. Under 2025 och 2026 följde beslut om skärpt syn på sexuella kränkningar och om skärpta straffskalor för nästan 50 brott. En utredning från 2024 föreslår skärpta straff för förberedelse och stämpling.",
-    "date": "2026-11-24",
+    "reasoning": "Straffen för utpressning skärptes den 1 juli 2023, när riksdagen antog skärpta straff för brott i kriminella nätverk. Den 1 januari 2024 skärptes straffen för de allvarligare vapen- och sprängämnesbrotten. Riksdagen beslutade i juni 2026 om dubbla straff för brott i kriminella nätverk och högre straffskalor i brottsbalken, bland annat för grov våldtäkt. Den lagen trädde i kraft den 1 augusti 2026. Tillsammans skärper lagarna straffen för de brott som löftet nämner.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen beslutade 2023 om skärpta straff för brott i kriminella nätverk och för allvarliga vapenbrott. Under 2025 och 2026 följde beslut om skärpt syn på sexuella kränkningar och om skärpta straffskalor för nästan 50 brott. En utredning från 2024 föreslår skärpta straff för förberedelse och stämpling.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -40,6 +46,16 @@
       ],
       "outcome": "included",
       "note": "Avtalet skärper straffen för våldsbrott och sexualbrott samt för gängrelaterade brott som vapenbrott och utpressning."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HA0353",
+      "designation": "Prop. 2022/23:53",
+      "title": "Skärpta straff för brott i kriminella nätverk",
+      "date": "2023-01-31",
+      "url": "https://data.riksdagen.se/dokument/HA0353.html",
+      "relevance": "partial",
+      "note": null
     },
     {
       "kind": "bet",
@@ -62,6 +78,26 @@
       "note": null
     },
     {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-257",
+      "designation": "SFS 2023:257",
+      "title": "Lag (2023:257) om ändring i brottsbalken",
+      "date": "2023-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023257.html",
+      "relevance": "partial",
+      "note": "Straffskärpning för vapenbrott och våldtäkt finns inte i den här lagen; vapenbrott och våldtäkt nämns inte i den lagtext som visas."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB0333",
+      "designation": "Prop. 2023/24:33",
+      "title": "Skjutvapen och explosiva varor – skärpta straff för de allvarligare brotten",
+      "date": "2023-10-26",
+      "url": "https://data.riksdagen.se/dokument/HB0333.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HB01JuU4",
       "designation": "Bet. 2023/24:JuU4",
@@ -70,6 +106,36 @@
       "url": "https://data.riksdagen.se/dokument/HB01JuU4.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-872",
+      "designation": "SFS 2023:872",
+      "title": "Lag (2023:872) om ändring i vapenlagen (1996:67)",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023872.html",
+      "relevance": "partial",
+      "note": "Straffskärpningar för våldtäkt och utpressning ingår inte i lagen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-873",
+      "designation": "SFS 2023:873",
+      "title": "Lag (2023:873) om ändring i lagen (2000:1225) om straff för smuggling",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023873.html",
+      "relevance": "partial",
+      "note": "Straffskärpning för våldtäkt och utpressning samt för vapenbrott i vapenlagen saknas i just den här lagen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-874",
+      "designation": "SFS 2023:874",
+      "title": "Lag (2023:874) om ändring i lagen (2010:1011) om brandfarliga och explosiva varor",
+      "date": "2024-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023874.html",
+      "relevance": "partial",
+      "note": "Straffskärpning för vapenbrott i vapenlagen, våldtäkt, utpressning och andra brott som löftet nämner genom \"bland annat\" ingår inte i den här lagen."
     },
     {
       "kind": "sou",
@@ -92,12 +158,32 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03218",
+      "designation": "Prop. 2025/26:218",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-04-09",
+      "url": "https://data.riksdagen.se/dokument/HD03218.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01JuU42",
       "designation": "Bet. 2025/26:JuU42",
       "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
       "date": "2026-06-11",
       "url": "https://data.riksdagen.se/dokument/HD01JuU42.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1318",
+      "designation": "SFS 2026:1318",
+      "title": "Lag (2026:1318) om ändring i brottsbalken",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261318.html",
       "relevance": "full",
       "note": null
     }

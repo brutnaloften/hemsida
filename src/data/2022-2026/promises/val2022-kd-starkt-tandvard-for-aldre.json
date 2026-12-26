@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["tandvård", "högkostnadsskydd", "äldre", "tandvårdsstöd"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i oktober 2023 en utredning i uppdrag att föreslå hur tandvårdens högkostnadsskydd kan stärkas, med fokus på äldre med sämst munhälsa. Riksdagen beslutade i november 2025 om en ny särskild tandvårdsersättning där ålder är första steget. Beslutet gäller en del av löftet: reformen genomförs stegvis.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen lade i oktober 2025 fram ett förslag om ett förstärkt högkostnadsskydd för tandvård, och riksdagen beslutade om det i november 2025. En ändring i lagen om statligt tandvårdsstöd trädde i kraft den 1 januari 2026. Lagen täcker en del av löftet om stärkt tandvård för äldre.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i oktober 2023 en utredning i uppdrag att föreslå hur tandvårdens högkostnadsskydd kan stärkas, med fokus på äldre med sämst munhälsa. Riksdagen beslutade i november 2025 om en ny särskild tandvårdsersättning där ålder är första steget. Beslutet gäller en del av löftet: reformen genomförs stegvis.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD0327",
+      "designation": "Prop. 2025/26:27",
+      "title": "Ett förstärkt högkostnadsskydd för tandvård",
+      "date": "2025-10-02",
+      "url": "https://data.riksdagen.se/dokument/HD0327.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SoU10",
       "designation": "Bet. 2025/26:SoU10",
@@ -57,6 +73,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01SoU10.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-1437",
+      "designation": "SFS 2025:1437",
+      "title": "Lag (2025:1437) om ändring i lagen (2008:145) om statligt tandvårdsstöd",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251437.html",
+      "relevance": "partial",
+      "note": "Lagtexten sänker inte själv högkostnadsskyddet eller anger att stödet riktas till äldre. Målgrupp, nivåer och andelar överlåts till föreskrifter som inte visas."
     }
   ]
 }

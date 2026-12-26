@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["sjukförsäkring", "utförsäkring", "Försäkringskassan", "sjukpenning"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen lade i november 2025 fram ett förslag om arbetsprövning med bibehållen sjukpenning. Riksdagen beslutade i januari 2026 att den som har full sjukpenning kan pröva arbete i två perioder om 14 dagar. Dokumenten gäller en del av löftet, en lättnad vid återgång i arbete i sjukförsäkringen.",
-    "date": "2026-11-24",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i november 2025 fram ett förslag om arbetsprövning med bibehållen sjukpenning. Riksdagen beslutade i januari 2026 att den som har full sjukpenning kan pröva arbete i två perioder om 14 dagar. Dokumenten gäller en del av löftet, en lättnad vid återgång i arbete i sjukförsäkringen.",
+        "date": "2026-11-24"
       }
     ]
   },

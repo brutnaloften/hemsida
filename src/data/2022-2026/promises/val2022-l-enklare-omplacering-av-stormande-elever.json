@@ -17,15 +17,21 @@
   "committee": "UbU",
   "keywords": ["omplacering", "rektor", "ordning", "mobbning", "skollagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i november 2023 en utredare i uppdrag att föreslå att omplacering och avstängning av elever ska kunna ske i fler fall och under längre tid. I maj 2026 beslutade riksdagen om skollagsändringar som stärker åtgärder som utvisning ur klassrummet och kvarsittning och tar bort dokumentationskravet. Det gäller en del av löftet.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen gav i november 2023 en utredare i uppdrag att se över hur tryggheten och studieron i skolan kan förbättras. I mars 2026 lade regeringen fram ett förslag om bättre förutsättningar för trygghet och studiero, och riksdagen beslutade om det i maj 2026. Lagen om ändring i skollagen, som genomför löftet, trädde i kraft den 1 augusti 2026.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i november 2023 en utredare i uppdrag att föreslå att omplacering och avstängning av elever ska kunna ske i fler fall och under längre tid. I maj 2026 beslutade riksdagen om skollagsändringar som stärker åtgärder som utvisning ur klassrummet och kvarsittning och tar bort dokumentationskravet. Det gäller en del av löftet.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03193",
+      "designation": "Prop. 2025/26:193",
+      "title": "Bättre förutsättningar för trygghet och studiero i skolan",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03193.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01UbU22",
       "designation": "Bet. 2025/26:UbU22",
@@ -56,6 +72,16 @@
       "date": "2026-05-22",
       "url": "https://data.riksdagen.se/dokument/HD01UbU22.html",
       "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1198",
+      "designation": "SFS 2026:1198",
+      "title": "Lag (2026:1198) om ändring i skollagen (2010:800)",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261198.html",
+      "relevance": "full",
       "note": null
     }
   ]

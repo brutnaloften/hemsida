@@ -17,15 +17,21 @@
   "committee": "SkU",
   "keywords": ["företagsskatt", "konkurrenskraft", "skattenivå"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i december 2025 fondandelsbolag och särskilda skatteregler, bland annat skattefrihet för Eltif-fonder, för att göra den svenska fondmarknaden mer konkurrenskraftig. Riksdagen beslutade i juni 2026 om förbättrade regler för svensk tonnagebeskattning för att stärka sjöfartens konkurrenskraft. Dokumenten gäller fondmarknaden och sjöfarten, två delar av löftet.",
-    "date": "2026-11-24",
+    "reasoning": "En statlig utredning föreslog i december 2025 en ny bolagsform, fondandelsbolag, för en mer konkurrenskraftig fondmarknad. Regeringen lade i april 2026 fram ett förslag om förbättrade regler för tonnagebeskattning av sjöfart, och riksdagen beslutade om det i juni 2026. Ändringar i inkomstskattelagen trädde i kraft den 20 juli 2026 och täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i december 2025 fondandelsbolag och särskilda skatteregler, bland annat skattefrihet för Eltif-fonder, för att göra den svenska fondmarknaden mer konkurrenskraftig. Riksdagen beslutade i juni 2026 om förbättrade regler för svensk tonnagebeskattning för att stärka sjöfartens konkurrenskraft. Dokumenten gäller fondmarknaden och sjöfarten, två delar av löftet.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03243",
+      "designation": "Prop. 2025/26:243",
+      "title": "Förbättrade regler för svensk tonnagebeskattning",
+      "date": "2026-04-14",
+      "url": "https://data.riksdagen.se/dokument/HD03243.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SkU29",
       "designation": "Bet. 2025/26:SkU29",
@@ -57,6 +73,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01SkU29.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1304",
+      "designation": "SFS 2026:1304",
+      "title": "Lag (2026:1304) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2026-07-20",
+      "url": "https://svenskforfattningssamling.se/doc/20261304.html",
+      "relevance": "partial",
+      "note": "Löftet om en generellt konkurrensneutral skattenivå för svenska företag i alla branscher genomförs inte; lagen gäller bara sjöfartsnäringen."
     }
   ]
 }

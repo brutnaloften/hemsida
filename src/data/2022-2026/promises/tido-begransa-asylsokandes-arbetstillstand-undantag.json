@@ -20,15 +20,21 @@
   "committee": "SfU",
   "keywords": ["asylsökande", "arbetstillstånd", "AT-UND", "undantag", "spårbyte"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i november 2022 att boende i asylboende och genomförd samhällsintroduktion skulle krävas för undantag från arbetstillstånd. I oktober 2024 föreslog en utredning att asylsökande får arbeta utan arbetstillstånd först sex månader efter ansökan. En promemoria i november 2025 föreslog tidsgräns för arbetsmarknadstillträde. Riksdagen biföll i maj 2026 regeringens förslag om sexmånadersregeln.",
-    "date": "2026-11-11",
+    "reasoning": "Utredningar presenterade 2022 och 2024 förslag om asylsökandes mottagande, och regeringen lade i mars 2026 fram ett förslag om en ny mottagandelag. Riksdagen beslutade om den i maj 2026. Lagen innebär att möjligheten till undantag från kravet på arbetstillstånd för asylsökande begränsas. Lagen som genomför löftet trädde i kraft den 1 oktober 2026.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-10-14"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i november 2022 att boende i asylboende och genomförd samhällsintroduktion skulle krävas för undantag från arbetstillstånd. I oktober 2024 föreslog en utredning att asylsökande får arbeta utan arbetstillstånd först sex månader efter ansökan. En promemoria i november 2025 föreslog tidsgräns för arbetsmarknadstillträde. Riksdagen biföll i maj 2026 regeringens förslag om sexmånadersregeln.",
+        "date": "2026-11-11"
       }
     ]
   },
@@ -64,12 +70,72 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03229",
+      "designation": "Prop. 2025/26:229",
+      "title": "En ny mottagandelag",
+      "date": "2026-03-31",
+      "url": "https://data.riksdagen.se/dokument/HD03229.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03262",
+      "designation": "Prop. 2025/26:262",
+      "title": "Utmönstring av permanent uppehållstillstånd och anpassning av svensk rätt till EU:s migrations- och asylpakt",
+      "date": "2026-04-30",
+      "url": "https://data.riksdagen.se/dokument/HD03262.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SfU35",
       "designation": "Bet. 2025/26:SfU35",
       "title": "En ny mottagandelag",
       "date": "2026-05-29",
       "url": "https://data.riksdagen.se/dokument/HD01SfU35.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU30",
+      "designation": "Bet. 2025/26:SfU30",
+      "title": "Utmönstring av permanent uppehållstillstånd och anpassning av svensk rätt till EU:s migrations- och asylpakt",
+      "date": "2026-06-04",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU30.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU31",
+      "designation": "Bet. 2025/26:SfU31",
+      "title": "Skärpta regler om uppsikt och förvar",
+      "date": "2026-06-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU31.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-999",
+      "designation": "SFS 2026:999",
+      "title": "Mottagandelag (2026:999)",
+      "date": "2026-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026999.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1168",
+      "designation": "SFS 2026:1168",
+      "title": "Lag (2026:1168) om ändring i mottagandelagen (2026:999)",
+      "date": "2026-10-02",
+      "url": "https://svenskforfattningssamling.se/doc/20261168.html",
       "relevance": "full",
       "note": null
     }

@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["vittnesskydd", "brottsoffer", "skydd", "vittnen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen sköt i februari 2023 upp ikraftträdandet av skärpt domstolssekretess för kontaktuppgifter och antog i november 2024 en lag om anonyma vittnen. I april och maj 2026 beslutade den om ändringar som ska skona brottsoffer och vittnen under rättegång samt öka brottsoffers trygghet vid återfall i brott. Ett direktiv från augusti 2026 gäller en utredning om barns skydd som brottsoffer.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade i november 2024 om anonyma vittnen, och nya lagar om anonyma vittnen i brottmål trädde i kraft den 1 januari 2025. I juli 2025 trädde ändringar i kraft som ger utökat skydd genom kontaktförbud. Lagarna täcker en del av löftet om stärkt skydd för vittnen och brottsoffer.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Riksdagen sköt i februari 2023 upp ikraftträdandet av skärpt domstolssekretess för kontaktuppgifter och antog i november 2024 en lag om anonyma vittnen. I april och maj 2026 beslutade den om ändringar som ska skona brottsoffer och vittnen under rättegång samt öka brottsoffers trygghet vid återfall i brott. Ett direktiv från augusti 2026 gäller en utredning om barns skydd som brottsoffer.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -49,6 +55,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HC0320",
+      "designation": "Prop. 2024/25:20",
+      "title": "Anonyma vittnen",
+      "date": "2024-10-01",
+      "url": "https://data.riksdagen.se/dokument/HC0320.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HC01JuU6",
       "designation": "Bet. 2024/25:JuU6",
@@ -57,6 +73,86 @@
       "url": "https://data.riksdagen.se/dokument/HC01JuU6.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-1180",
+      "designation": "SFS 2024:1180",
+      "title": "Lag (2024:1180) om anonyma vittnen i brottmål",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20241180.html",
+      "relevance": "partial",
+      "note": "Lagen omfattar inte brottsoffer som sådana och inte andra skyddsåtgärder för vittnen och brottsoffer; anonymitet gäller bara vid brott med minst två års fängelse och efter intresseavvägning."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-1181",
+      "designation": "SFS 2024:1181",
+      "title": "Lag (2024:1181) om ändring i rättegångsbalken",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20241181.html",
+      "relevance": "partial",
+      "note": "Själva grunden för anonyma vittnen finns i en separat lag, och lagen innehåller inga andra åtgärder för brottsoffer eller ett bredare vittnesskydd."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-1182",
+      "designation": "SFS 2024:1182",
+      "title": "Lag (2024:1182) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20241182.html",
+      "relevance": "partial",
+      "note": "Själva möjligheten att höra vittnen anonymt och det övriga skyddet för vittnen och brottsoffer ligger i andra lagar; denna lag täcker bara sekretessdelen."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03123",
+      "designation": "Prop. 2024/25:123",
+      "title": "Kontaktförbud – ett utökat skydd för utsatta personer",
+      "date": "2025-03-18",
+      "url": "https://data.riksdagen.se/dokument/HC03123.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU31",
+      "designation": "Bet. 2024/25:JuU31",
+      "title": "Kontaktförbud – ett utökat skydd för utsatta personer",
+      "date": "2025-05-14",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU31.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-561",
+      "designation": "SFS 2025:561",
+      "title": "Lag (2025:561) om ändring i lagen (1988:688) om kontaktförbud",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025561.html",
+      "relevance": "partial",
+      "note": "Lagen täcker bara kontaktförbud; andra skyddsåtgärder för vittnen och brottsoffer (t.ex. skyddad identitet, stöd eller andra processuella skydd) ingår inte."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-562",
+      "designation": "SFS 2025:562",
+      "title": "Lag (2025:562) om ändring i lagen (1999:997) om särskild företrädare för barn",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025562.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte skyddet för vittnen eller brottsoffer i övrigt (vuxna), och inte själva kontaktförbudsreglerna, skärpta straff eller andra skyddsåtgärder."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-564",
+      "designation": "SFS 2025:564",
+      "title": "Lag (2025:564) om ändring i lagen (2015:642) om europeisk skyddsorder",
+      "date": "2025-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025564.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inte de centrala åtgärderna för vittnen och brottsoffer, som nya grunder för kontaktförbud, skydd för målsägande och vittnen i rättsprocess eller presumtion för kontaktförbud. De finns i andra lagar i propositionen."
     },
     {
       "kind": "bet",

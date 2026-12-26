@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["asyllagstiftning", "EU-rätt", "miniminivå", "asylrätt"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen tillsatte i oktober 2023 en utredare som ska föreslå ändringar för att anpassa asylreglerna till EU-rättens miniminivå. I november 2024 ändrades uppdraget: utredaren ska begränsa asylsökandes rättigheter så långt EU-rätten tillåter. I juni 2026 biföll riksdagen ett förslag om anpassning av svensk rätt till EU:s migrations- och asylpakt.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen gav i oktober 2023 en utredare i uppdrag att anpassa asylreglerna till EU-rättens miniminivå. Riksdagen beslutade i oktober 2023 om skärpta villkor för anhöriginvandring, och en ändring i utlänningslagen trädde i kraft 1 december 2023. Ändringar i utlänningslagen trädde även i kraft 12 juli och 1 oktober 2026, och en i mottagandelagen 2 oktober 2026. Lagarna täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen tillsatte i oktober 2023 en utredare som ska föreslå ändringar för att anpassa asylreglerna till EU-rättens miniminivå. I november 2024 ändrades uppdraget: utredaren ska begränsa asylsökandes rättigheter så långt EU-rätten tillåter. I juni 2026 biföll riksdagen ett förslag om anpassning av svensk rätt till EU:s migrations- och asylpakt.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -39,6 +45,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HB0318",
+      "designation": "Prop. 2023/24:18",
+      "title": "Vissa skärpta villkor för anhöriginvandring och begränsade möjligheter till uppehållstillstånd av humanitära skäl",
+      "date": "2023-09-26",
+      "url": "https://data.riksdagen.se/dokument/HB0318.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "dir",
       "dok_id": "HBB1137",
       "designation": "Dir. 2023:137",
@@ -47,6 +63,26 @@
       "url": "https://data.riksdagen.se/dokument/HBB1137.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HB01SfU5",
+      "designation": "Bet. 2023/24:SfU5",
+      "title": "Vissa skärpta villkor för anhöriginvandring och begränsade möjligheter till uppehållstillstånd av humanitära skäl",
+      "date": "2023-10-30",
+      "url": "https://data.riksdagen.se/dokument/HB01SfU5.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2023-652",
+      "designation": "SFS 2023:652",
+      "title": "Lag (2023:652) om ändring i utlänningslagen (2005:716)",
+      "date": "2023-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2023652.html",
+      "relevance": "partial",
+      "note": "Lagen anpassar inte asyllagstiftningen i övrigt till EU-rättens miniminivå; den ändrar bara delar av anhörig- och humanitära tillstånd i 5 kap. utlänningslagen."
     },
     {
       "kind": "dir",
@@ -59,6 +95,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03262",
+      "designation": "Prop. 2025/26:262",
+      "title": "Utmönstring av permanent uppehållstillstånd och anpassning av svensk rätt till EU:s migrations- och asylpakt",
+      "date": "2026-04-30",
+      "url": "https://data.riksdagen.se/dokument/HD03262.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SfU30",
       "designation": "Bet. 2025/26:SfU30",
@@ -67,6 +113,56 @@
       "url": "https://data.riksdagen.se/dokument/HD01SfU30.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03301",
+      "designation": "Prop. 2025/26:301",
+      "title": "Skärpta villkor för anhöriginvandring",
+      "date": "2026-06-25",
+      "url": "https://data.riksdagen.se/dokument/HD03301.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1142",
+      "designation": "SFS 2026:1142",
+      "title": "Lag (2026:1142) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-07-12",
+      "url": "https://svenskforfattningssamling.se/doc/20261142.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01SfU37",
+      "designation": "Bet. 2025/26:SfU37",
+      "title": "Skärpta villkor för anhöriginvandring",
+      "date": "2026-08-11",
+      "url": "https://data.riksdagen.se/dokument/HD01SfU37.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1686",
+      "designation": "SFS 2026:1686",
+      "title": "Lag (2026:1686) om ändring i utlänningslagen (2005:716)",
+      "date": "2026-10-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261686.html",
+      "relevance": "partial",
+      "note": "Lagen anpassar inte asyllagstiftningen i övrigt (till exempel skyddsgrunder och asylprocess) till EU-rättens miniminivå, utan bara anhöriginvandringen."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1168",
+      "designation": "SFS 2026:1168",
+      "title": "Lag (2026:1168) om ändring i mottagandelagen (2026:999)",
+      "date": "2026-10-02",
+      "url": "https://svenskforfattningssamling.se/doc/20261168.html",
+      "relevance": "partial",
+      "note": "Resten av asyllagstiftningen, till exempel utlänningslagens regler om permanent uppehållstillstånd och asylförfarandet, ändras inte i denna lag."
     }
   ]
 }

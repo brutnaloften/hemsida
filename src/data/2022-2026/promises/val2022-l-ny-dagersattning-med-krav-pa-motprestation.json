@@ -23,15 +23,21 @@
     "aktivitetskrav"
   ],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen presenterade i november 2024 ett förslag om aktivitetskrav för vuxna som får försörjningsstöd, till exempel språkutbildning, kompetenshöjande insatser eller jobbsökande, med avdrag om man tackar nej. Riksdagen biföll i maj 2026 ett obligatoriskt aktivitetskrav för försörjningsstöd. Dokumenten gäller bara en del av löftet.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen presenterade i november 2024 en promemoria om aktivitetskrav inom försörjningsstödet och lade i mars 2026 fram en proposition om det. Riksdagen beslutade i maj 2026 i enlighet med den. En lag om ändring i socialtjänstlagen trädde i kraft den 1 juli 2026 och täcker en del av löftet: aktivitetskrav för dem som får försörjningsstöd.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2022-08-08"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen presenterade i november 2024 ett förslag om aktivitetskrav för vuxna som får försörjningsstöd, till exempel språkutbildning, kompetenshöjande insatser eller jobbsökande, med avdrag om man tackar nej. Riksdagen biföll i maj 2026 ett obligatoriskt aktivitetskrav för försörjningsstöd. Dokumenten gäller bara en del av löftet.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -58,6 +64,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03207",
+      "designation": "Prop. 2025/26:207",
+      "title": "Aktivitetskrav för mottagare av försörjningsstöd",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03207.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SoU29",
       "designation": "Bet. 2025/26:SoU29",
@@ -66,6 +82,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01SoU29.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-730",
+      "designation": "SFS 2026:730",
+      "title": "Lag (2026:730) om ändring i socialtjänstlagen (2025:400)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026730.html",
+      "relevance": "partial",
+      "note": "Ingen ny, separat dagersättning införs; kravet kopplas till det befintliga kommunala försörjningsstödet, och kravet gäller först efter tre månader med vissa undantag."
     }
   ]
 }

@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["LVU", "lagen om vård av unga", "unga lagöverträdare", "omhändertagande"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i april 2025 vidgade grunder för omhändertagande, bland annat ett nytt grundande på destruktivt beteende. Regeringen lade i juni 2026 fram en proposition om en ny lag som ersätter LVU, och riksdagen biföll den i augusti 2026. Dokumenten täcker en del av löftet: ändrade grunder för omhändertagande, men inget som särskilt gäller unga lagöverträdare.",
-    "date": "2026-11-24",
+    "reasoning": "En statlig utredning lades fram i april 2025 om omhändertagande av barn och unga. Regeringen föreslog i juni 2026 en ny lag om omhändertagande för vård av barn och unga, och riksdagen beslutade om den i augusti 2026. Lagen träder i kraft den 1 januari 2027 och täcker en del av löftet om att fler unga lagöverträdare ska omhändertas.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i april 2025 vidgade grunder för omhändertagande, bland annat ett nytt grundande på destruktivt beteende. Regeringen lade i juni 2026 fram en proposition om en ny lag som ersätter LVU, och riksdagen biföll den i augusti 2026. Dokumenten täcker en del av löftet: ändrade grunder för omhändertagande, men inget som särskilt gäller unga lagöverträdare.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -67,6 +73,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01SoU38.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1600",
+      "designation": "SFS 2026:1600",
+      "title": "Lag (2026:1600) om omhändertagande för vård av barn och unga",
+      "date": "2027-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261600.html",
+      "relevance": "partial",
+      "note": "Lagen är mestadels en redaktionell omarbetning av LVU och riktar sig inte specifikt mot unga lagöverträdare. Texten visar inget uttryckligt mål eller någon åtgärd för att fler unga lagöverträdare ska omhändertas."
     }
   ]
 }

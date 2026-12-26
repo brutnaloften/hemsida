@@ -17,15 +17,21 @@
   "committee": "UbU",
   "keywords": ["lärarbefogenheter", "lärare", "skollagen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "En statlig utredning föreslog i mars 2025 mindre administration, reglerad undervisningstid och minsta planeringstid för lärare. Riksdagen beslutade i maj 2025 om visitationsrätt för rektorer, och i maj 2026 om reglering av tid för undervisningsuppdraget. Regeringen gav i juli 2025 ett utredningsuppdrag om skolplikt och i augusti 2026 ett om klasstorlekar. Dokumenten gäller delar av löftet.",
-    "date": "2026-11-24",
+    "reasoning": "Riksdagen beslutade i maj och juni 2026 om flera skolpropositioner, bland annat om trygghet och studiero, nya läroplaner och tid för undervisningsuppdraget. En ändring i skollagen trädde i kraft 1 augusti 2026 och gäller en del av löftet om lärares befogenheter och ställning. En annan skollagsändring träder i kraft 1 juli 2027.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "En statlig utredning föreslog i mars 2025 mindre administration, reglerad undervisningstid och minsta planeringstid för lärare. Riksdagen beslutade i maj 2025 om visitationsrätt för rektorer, och i maj 2026 om reglering av tid för undervisningsuppdraget. Regeringen gav i juli 2025 ett utredningsuppdrag om skolplikt och i augusti 2026 ett om klasstorlekar. Dokumenten gäller delar av löftet.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -72,6 +78,56 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD03193",
+      "designation": "Prop. 2025/26:193",
+      "title": "Bättre förutsättningar för trygghet och studiero i skolan",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03193.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03194",
+      "designation": "Prop. 2025/26:194",
+      "title": "Nya läroplaner – för en stark kunskapsskola",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03194.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03196",
+      "designation": "Prop. 2025/26:196",
+      "title": "Tid för undervisningsuppdraget",
+      "date": "2026-03-17",
+      "url": "https://data.riksdagen.se/dokument/HD03196.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU22",
+      "designation": "Bet. 2025/26:UbU22",
+      "title": "Bättre förutsättningar för trygghet och studiero i skolan",
+      "date": "2026-05-22",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU22.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01UbU23",
+      "designation": "Bet. 2025/26:UbU23",
+      "title": "Nya läroplaner – för en stark kunskapsskola",
+      "date": "2026-05-28",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU23.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01UbU25",
       "designation": "Bet. 2025/26:UbU25",
@@ -82,6 +138,26 @@
       "note": null
     },
     {
+      "kind": "bet",
+      "dok_id": "HD01UbU26",
+      "designation": "Bet. 2025/26:UbU26",
+      "title": "Ett likvärdigt betygssystem",
+      "date": "2026-06-03",
+      "url": "https://data.riksdagen.se/dokument/HD01UbU26.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1198",
+      "designation": "SFS 2026:1198",
+      "title": "Lag (2026:1198) om ändring i skollagen (2010:800)",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261198.html",
+      "relevance": "partial",
+      "note": "Lagen genomför inte andra delar av lärares ökade ställning i yrkesrollen, till exempel i fråga om status, arbetsvillkor eller bredare befogenheter utanför trygghet och studiero."
+    },
+    {
       "kind": "dir",
       "dok_id": "HEB196",
       "designation": "Dir. 2026:96",
@@ -90,6 +166,26 @@
       "url": "https://data.riksdagen.se/dokument/HEB196.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1097",
+      "designation": "SFS 2026:1097",
+      "title": "Lag (2026:1097) om ändring i skollagen (2010:800)",
+      "date": "2027-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261097.html",
+      "relevance": "partial",
+      "note": "Lagen ger inga uttryckliga ökade befogenheter åt lärare (till exempel disciplinära eller ordningsbefogenheter) och löftet om bättre ställning genomförs bara i fråga om undervisningsuppdraget."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1242",
+      "designation": "SFS 2026:1242",
+      "title": "Lag (2026:1242) om ändring i skollagen (2010:800)",
+      "date": "2028-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261242.html",
+      "relevance": "partial",
+      "note": "Lagen innehåller inga bredare nya befogenheter för lärare (t.ex. disciplinåtgärder eller ordning i klassrummet) eller andra åtgärder som tydligt ger bättre ställning i yrkesrollen."
     }
   ]
 }

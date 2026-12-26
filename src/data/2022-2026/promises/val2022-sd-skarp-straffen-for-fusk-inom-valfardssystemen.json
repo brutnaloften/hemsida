@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["bidragsbrott", "välfärdsfusk", "straff"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen lade i mars 2026 fram ett förslag om bidragsspärr och sanktionsavgift i socialförsäkringen, och riksdagen beslutade om det i maj. I juni beslutade riksdagen om skärpta straffskalor, bland annat i bidragsbrottslagen och subventionsbrottslagen. Från 1 juli 2026 gäller en lagändring om statligt tandvårdsstöd. I augusti beslutade riksdagen om ett skärpt påföljdssystem. Dokumenten täcker bara delar av löftet.",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen lade i mars 2026 fram ett förslag om bidragsspärr och sanktionsavgift i socialförsäkringen, och riksdagen beslutade om det i maj 2026. En ändring i bidragsbrottslagen trädde i kraft den 1 augusti 2026. Lagen täcker en del av löftet, eftersom den gäller straff för fusk i socialförsäkringen.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i mars 2026 fram ett förslag om bidragsspärr och sanktionsavgift i socialförsäkringen, och riksdagen beslutade om det i maj. I juni beslutade riksdagen om skärpta straffskalor, bland annat i bidragsbrottslagen och subventionsbrottslagen. Från 1 juli 2026 gäller en lagändring om statligt tandvårdsstöd. I augusti beslutade riksdagen om ett skärpt påföljdssystem. Dokumenten täcker bara delar av löftet.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -45,6 +51,16 @@
       "title": "Bidragsspärr och sanktionsavgift i socialförsäkringen",
       "date": "2026-03-19",
       "url": "https://data.riksdagen.se/dokument/HD03210.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03218",
+      "designation": "Prop. 2025/26:218",
+      "title": "Dubbla straff för brott i kriminella nätverk och skärpta straffskalor",
+      "date": "2026-04-09",
+      "url": "https://data.riksdagen.se/dokument/HD03218.html",
       "relevance": "partial",
       "note": null
     },
@@ -70,13 +86,13 @@
     },
     {
       "kind": "sfs",
-      "dok_id": "sfs-2026-726",
-      "designation": "SFS 2026:726",
-      "title": "Lag (2026:726) om ändring i lagen (2008:145) om statligt tandvårdsstöd",
-      "date": "2026-07-01",
-      "url": "https://svenskforfattningssamling.se/doc/2026726.html",
+      "dok_id": "sfs-2026-1322",
+      "designation": "SFS 2026:1322",
+      "title": "Lag (2026:1322) om ändring i bidragsbrottslagen (2007:612)",
+      "date": "2026-08-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261322.html",
       "relevance": "partial",
-      "note": "Lagen gäller bara tandvårdsstödet och vårdgivare, inte övriga välfärdssystem eller enskilda mottagare, och den ändrar inte straffen (straffrättsliga påföljder) för fusk."
+      "note": "Skärpta straff för fusk i övriga välfärdssystem, till exempel normalgraden av bidragsbrott, maxstraffet och andra välfärdsbrott, ingår inte i denna lag."
     },
     {
       "kind": "bet",

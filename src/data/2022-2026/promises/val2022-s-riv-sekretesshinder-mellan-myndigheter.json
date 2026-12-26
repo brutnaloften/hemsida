@@ -17,15 +17,21 @@
   "committee": "KU",
   "keywords": ["sekretess", "informationsutbyte", "myndighetssamverkan", "polisen"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i januari 2023 en utredning i uppdrag att föreslå en ny huvudregel i sekretesslagstiftningen så att myndigheter kan lämna information till brottsbekämpande myndigheter. Riksdagen beslutade i februari 2025 om en ny lag som ger skyldighet att lämna uppgifter till brottsbekämpningen trots sekretess, med följdändringar i sekretesslagen och andra lagar.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen gav i januari 2023 tilläggsdirektiv till en utredning om informationsutbyte med brottsbekämpande myndigheter. Riksdagen beslutade i februari 2025 om ett ökat informationsflöde till brottsbekämpningen. Flera lagändringar om uppgiftsskyldighet och sekretess trädde i kraft 1 april 2025, och ytterligare en ändring i sekretesslagen 1 december 2025. Lagarna täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i januari 2023 en utredning i uppdrag att föreslå en ny huvudregel i sekretesslagstiftningen så att myndigheter kan lämna information till brottsbekämpande myndigheter. Riksdagen beslutade i februari 2025 om en ny lag som ger skyldighet att lämna uppgifter till brottsbekämpningen trots sekretess, med följdändringar i sekretesslagen och andra lagar.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -41,6 +47,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HC0365",
+      "designation": "Prop. 2024/25:65",
+      "title": "Ökat informationsflöde till brottsbekämpningen",
+      "date": "2024-11-28",
+      "url": "https://data.riksdagen.se/dokument/HC0365.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HC01JuU9",
       "designation": "Bet. 2024/25:JuU9",
@@ -49,6 +65,66 @@
       "url": "https://data.riksdagen.se/dokument/HC01JuU9.html",
       "relevance": "full",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-170",
+      "designation": "SFS 2025:170",
+      "title": "Lag (2025:170) om skyldighet att lämna uppgifter till de brottsbekämpande myndigheterna",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025170.html",
+      "relevance": "partial",
+      "note": "Lagen rör bara uppgiftslämnande till brottsbekämpande myndigheter och har flera undantag (bl.a. viss sekretess och tystnadsplikt). Sekretesshinder mellan myndigheter i övrigt och för andra yrkesgrupper rivs inte generellt."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-179",
+      "designation": "SFS 2025:179",
+      "title": "Lag (2025:179) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025179.html",
+      "relevance": "partial",
+      "note": "Lagen rör inte sekretesshinder generellt mellan alla myndigheter och yrkesgrupper. Många sekretessgränser finns kvar, och den nya lagen om uppgiftsskyldighet finns i en annan lag."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-180",
+      "designation": "SFS 2025:180",
+      "title": "Lag (2025:180) om ändring i patientsäkerhetslagen (2010:659)",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025180.html",
+      "relevance": "partial",
+      "note": "Övriga sekretesshinder mellan myndigheter (t.ex. socialtjänst, skola, andra myndigheter och yrkesgrupper) hanteras inte i denna lag."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC03180",
+      "designation": "Prop. 2024/25:180",
+      "title": "Ökat informationsutbyte mellan myndigheter – en ny sekretessbrytande bestämmelse",
+      "date": "2025-05-28",
+      "url": "https://data.riksdagen.se/dokument/HC03180.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01KU6",
+      "designation": "Bet. 2025/26:KU6",
+      "title": "Ökat informationsutbyte mellan myndigheter – en ny sekretessbrytande bestämmelse",
+      "date": "2025-10-16",
+      "url": "https://data.riksdagen.se/dokument/HD01KU6.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-934",
+      "designation": "SFS 2025:934",
+      "title": "Lag (2025:934) om ändring i offentlighets- och sekretesslagen (2009:400)",
+      "date": "2025-12-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025934.html",
+      "relevance": "partial",
+      "note": "Sekretesshindren rivs inte generellt: bestämmelsen kräver en intresseavvägning, undantar viss sekretess helt och gäller bara vissa syften, och andra yrkesgrupper eller sekretessregler utanför 21–40 kap. omfattas inte."
     }
   ]
 }

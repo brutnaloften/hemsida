@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["spårbyte", "arbetstillstånd", "asylansökan", "avslag"],
   "verdict": {
-    "value": "in_progress",
+    "value": "fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i oktober 2023 en utredare i uppdrag att se över asylreglerna. Uppdraget omfattar bland annat att ta bort möjligheten att få uppehållstillstånd för arbete efter avslag på asylansökan, det vill säga spårbyte. I mars 2025 beslutade riksdagen att ställa sig bakom regeringens förslag till ändringar i utlänningslagen som avskaffar spårbyte.",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen gav i oktober 2023 ett uppdrag om att anpassa asylreglerna till EU-rättens miniminivå. I januari 2025 lade den fram en proposition, och riksdagen beslutade i mars 2025 att avskaffa spårbytet. Lagen ändrar utlänningslagen så att den som fått avslag på sin asylansökan inte kan få arbetstillstånd i stället. Lagen som genomför löftet trädde i kraft den 1 april 2025.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i oktober 2023 en utredare i uppdrag att se över asylreglerna. Uppdraget omfattar bland annat att ta bort möjligheten att få uppehållstillstånd för arbete efter avslag på asylansökan, det vill säga spårbyte. I mars 2025 beslutade riksdagen att ställa sig bakom regeringens förslag till ändringar i utlänningslagen som avskaffar spårbyte.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -49,12 +55,32 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HC0392",
+      "designation": "Prop. 2024/25:92",
+      "title": "Preskription av avlägsnandebeslut och vissa frågor om återreseförbud",
+      "date": "2025-01-23",
+      "url": "https://data.riksdagen.se/dokument/HC0392.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HC01SfU17",
       "designation": "Bet. 2024/25:SfU17",
       "title": "Preskription av avlägsnandebeslut, avskaffande av spårbyte och vissa frågor om återreseförbud",
       "date": "2025-03-04",
       "url": "https://data.riksdagen.se/dokument/HC01SfU17.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2025-225",
+      "designation": "SFS 2025:225",
+      "title": "Lag (2025:225) om ändring i utlänningslagen (2005:716)",
+      "date": "2025-04-01",
+      "url": "https://svenskforfattningssamling.se/doc/2025225.html",
       "relevance": "full",
       "note": null
     }

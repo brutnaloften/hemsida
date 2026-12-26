@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["assistans", "vinstuttag", "assistansbolag", "kriminalitet"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i april 2025 en utredare i uppdrag att se över åtgärder mot välfärdsbrott inom personlig assistans, och uppdraget utökades i september 2026. Riksdagen beslutade 2025 om bättre uppgiftsinhämtning och skarpare verktyg för tillsyn, och 2026 om utökade registerkontroller. En lag om ändring i socialförsäkringsbalken trädde i kraft i december 2025.",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen gav i april 2025 en utredning i uppdrag att se över åtgärder mot välfärdsbrott inom personlig assistans. Riksdagen beslutade under hösten 2025 om skarpare verktyg för kontroll och tillsyn. En lag om ändring i lagen om stöd och service till vissa funktionshindrade trädde i kraft 1 januari 2026. Den täcker en del av löftet.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i april 2025 en utredare i uppdrag att se över åtgärder mot välfärdsbrott inom personlig assistans, och uppdraget utökades i september 2026. Riksdagen beslutade 2025 om bättre uppgiftsinhämtning och skarpare verktyg för tillsyn, och 2026 om utökade registerkontroller. En lag om ändring i socialförsäkringsbalken trädde i kraft i december 2025.",
+        "date": "2026-11-24"
       }
     ]
   },
@@ -47,6 +53,16 @@
       "title": "Bättre verktyg för kontroll – uppgiftsinhämtning inom socialförsäkringen och ekonomiskt bistånd",
       "date": "2025-05-28",
       "url": "https://data.riksdagen.se/dokument/HC03179.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD0315",
+      "designation": "Prop. 2025/26:15",
+      "title": "Skarpare verktyg till Inspektionen för vård och omsorg",
+      "date": "2025-09-18",
+      "url": "https://data.riksdagen.se/dokument/HD0315.html",
       "relevance": "partial",
       "note": null
     },
@@ -82,13 +98,13 @@
     },
     {
       "kind": "sfs",
-      "dok_id": "sfs-2025-937",
-      "designation": "SFS 2025:937",
-      "title": "Lag (2025:937) om ändring i socialförsäkringsbalken",
-      "date": "2025-12-01",
-      "url": "https://svenskforfattningssamling.se/doc/2025937.html",
+      "dok_id": "sfs-2025-1298",
+      "designation": "SFS 2025:1298",
+      "title": "Lag (2025:1298) om ändring i lagen (1993:387) om stöd och service till vissa funktionshindrade",
+      "date": "2026-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20251298.html",
       "relevance": "partial",
-      "note": "Lagen innehåller inga direkta åtgärder mot vinstuttag eller vinstjakt hos assistansanordnare, till exempel krav på tillstånd, vinstbegränsning eller skärpta villkor för anordnare. Den nämner inte heller uttryckligen kriminellt utnyttjande av brukare eller assistenter."
+      "note": "Lagen riktar sig inte uttryckligen mot vinstjakt, till exempel vinstbegränsning eller andra ekonomiska styrmedel, och den gäller inte assistansersättningen i socialförsäkringsbalken eller hela assistanssektorn."
     },
     {
       "kind": "bet",
@@ -99,16 +115,6 @@
       "url": "https://data.riksdagen.se/dokument/HD01JuU22.html",
       "relevance": "partial",
       "note": null
-    },
-    {
-      "kind": "sfs",
-      "dok_id": "sfs-2026-48",
-      "designation": "SFS 2026:48",
-      "title": "Lag (2026:48) om ändring i lagen (2010:479) om registerkontroll av personal som utför vissa insatser åt barn med funktionshinder",
-      "date": "2026-03-01",
-      "url": "https://svenskforfattningssamling.se/doc/202648.html",
-      "relevance": "partial",
-      "note": "Lagen gör inget direkt mot vinstjakten inom assistansen (till exempel vinstuttag eller begränsningar för vinstdrivande bolag) och gäller bara en del av assistansen."
     },
     {
       "kind": "dir",

@@ -17,15 +17,21 @@
   "committee": "AU",
   "keywords": ["nyanlända", "särbehandling", "bostadskö", "subventionerade anställningar"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen gav i februari 2024 en utredare i uppdrag att ta fram ett nytt bosättningssystem med tidsbegränsat boende. Utredningen föreslog i april 2025 en lag om etableringsboende, och regeringen lade i mars 2026 fram en proposition. Riksdagen beslutade i juni 2026 om en ny bosättningslag med tidsbegränsat boende för vissa nyanlända. Dokumenten gäller bara bostadsdelen.",
-    "date": "2026-11-24",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i februari 2024 en utredare i uppdrag att ta fram ett nytt bosättningssystem med tidsbegränsat boende. Utredningen föreslog i april 2025 en lag om etableringsboende, och regeringen lade i mars 2026 fram en proposition. Riksdagen beslutade i juni 2026 om en ny bosättningslag med tidsbegränsat boende för vissa nyanlända. Dokumenten gäller bara bostadsdelen.",
+        "date": "2026-11-24"
       }
     ]
   },

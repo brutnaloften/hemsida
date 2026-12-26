@@ -17,15 +17,21 @@
   "committee": "SfU",
   "keywords": ["välfärdsbrott", "socialförsäkring", "bidragsbrott"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen gav i juni 2024 en utredare i uppdrag att se över hur ökad digitalisering inom socialförsäkringen kan motverka bidragsbrott och felaktiga utbetalningar. Riksdagen beslutade i mars 2025 att lägga en skrivelse om Riksrevisionens granskning av utländska inkomster i socialförsäkringen till handlingarna. Dokumenten gäller digitalisering och kontroller av utbetalningar, alltså en del av löftet.",
-    "date": "2026-11-15",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-02"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i juni 2024 en utredare i uppdrag att se över hur ökad digitalisering inom socialförsäkringen kan motverka bidragsbrott och felaktiga utbetalningar. Riksdagen beslutade i mars 2025 att lägga en skrivelse om Riksrevisionens granskning av utländska inkomster i socialförsäkringen till handlingarna. Dokumenten gäller digitalisering och kontroller av utbetalningar, alltså en del av löftet.",
+        "date": "2026-11-15"
       }
     ]
   },

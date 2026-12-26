@@ -17,15 +17,21 @@
   "committee": "JuU",
   "keywords": ["utvisning", "dubbelt medborgarskap", "brott", "fängelse"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
-    "reasoning": "Ett dokument i riksdagens register visar att åtgärden pågår: Prop. 2025/26:235 (Skärpta regler om utvisning på grund av brott). Dokumentet behandlar bara en del av löftet. Riksdagen har även fattat beslut i Bet. 2025/26:SfU33 (Skärpta regler om utvisning på grund av brott), men ingen SFS-författning är kopplad till löftet, så det bedöms inte som uppfyllt.",
-    "date": "2026-11-24",
+    "reasoning": "Regeringen lade i april 2026 fram skärpta regler om utvisning på grund av brott, och riksdagen biföll dem i juni 2026. Reglerna gäller utlänningar. Den som har dubbelt medborgarskap är svensk medborgare och kan inte utvisas enligt utlänningslagen.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Ett dokument i riksdagens register visar att åtgärden pågår: Prop. 2025/26:235 (Skärpta regler om utvisning på grund av brott). Dokumentet behandlar bara en del av löftet. Riksdagen har även fattat beslut i Bet. 2025/26:SfU33 (Skärpta regler om utvisning på grund av brott), men ingen SFS-författning är kopplad till löftet, så det bedöms inte som uppfyllt.",
+        "date": "2026-11-24"
       }
     ]
   },

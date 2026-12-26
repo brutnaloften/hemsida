@@ -17,15 +17,21 @@
   "committee": "SoU",
   "keywords": ["språkkrav", "välfärd", "svenska", "utbildningsinsatser"],
   "verdict": {
-    "value": "in_progress",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i mars 2023 en utredare i uppdrag att se över språkkrav och stöd för personal i äldreomsorgen. Riksdagen beslutade i mars 2026 om ett språkkrav i socialtjänstlagen för äldreomsorgen, på nivå B2, med start 1 juli 2026. Dokumenten gäller bara äldreomsorgen, en del av välfärden, och språkkravet är en del av löftet.",
-    "date": "2026-11-15",
+    "reasoning": "Regeringen gav i mars 2023 en utredare i uppdrag att se över språkkrav för personal i äldreomsorgen. I januari 2026 lade regeringen fram ett förslag om språkkrav inom äldreomsorgen, och riksdagen beslutade om det i mars 2026. En ändring i socialtjänstlagen trädde i kraft 1 juli 2026. Den täcker en del av löftet: språkkrav inom äldreomsorgen.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-11-01"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i mars 2023 en utredare i uppdrag att se över språkkrav och stöd för personal i äldreomsorgen. Riksdagen beslutade i mars 2026 om ett språkkrav i socialtjänstlagen för äldreomsorgen, på nivå B2, med start 1 juli 2026. Dokumenten gäller bara äldreomsorgen, en del av välfärden, och språkkravet är en del av löftet.",
+        "date": "2026-11-15"
       }
     ]
   },
@@ -41,6 +47,16 @@
       "note": null
     },
     {
+      "kind": "prop",
+      "dok_id": "HD0393",
+      "designation": "Prop. 2025/26:93",
+      "title": "Ett språkkrav inom äldreomsorgen",
+      "date": "2026-01-20",
+      "url": "https://data.riksdagen.se/dokument/HD0393.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
       "kind": "bet",
       "dok_id": "HD01SoU26",
       "designation": "Bet. 2025/26:SoU26",
@@ -49,6 +65,16 @@
       "url": "https://data.riksdagen.se/dokument/HD01SoU26.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-342",
+      "designation": "SFS 2026:342",
+      "title": "Lag (2026:342) om ändring i socialtjänstlagen (2025:400)",
+      "date": "2026-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/2026342.html",
+      "relevance": "partial",
+      "note": "Språkkrav för övriga delar av välfärden (t.ex. funktionshinderomsorg, sjukvård, skola) och konkreta utbildningsinsatser; kravet är ett \"arbeta för\"-krav och inte ett absolut krav på god svenska."
     }
   ]
 }

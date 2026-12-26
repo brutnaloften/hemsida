@@ -17,15 +17,21 @@
   "committee": "SkU",
   "keywords": ["folkräkning", "folkbokföring", "bidragsbrott", "samordningsnummer"],
   "verdict": {
-    "value": "in_progress",
+    "value": "expired",
     "assessedBy": "ai",
     "reasoning": "Regeringen lade i maj 2026 fram ett förslag om utökade befogenheter för Skatteverket i folkbokföringen, med ett nytt brott och biometrisk registrering. Riksdagen beslutade i juni 2026 om utökade befogenheter, bland annat biometrisk jämförelse med Migrationsverket. Dokumenten gäller bara en del av löftet: arbetet mot felaktig folkbokföring och identitetsbedrägerier.",
-    "date": "2026-11-24",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "reasoning": "",
         "date": "2026-10-29"
+      },
+      {
+        "value": "in_progress",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen lade i maj 2026 fram ett förslag om utökade befogenheter för Skatteverket i folkbokföringen, med ett nytt brott och biometrisk registrering. Riksdagen beslutade i juni 2026 om utökade befogenheter, bland annat biometrisk jämförelse med Migrationsverket. Dokumenten gäller bara en del av löftet: arbetet mot felaktig folkbokföring och identitetsbedrägerier.",
+        "date": "2026-11-24"
       }
     ]
   },
