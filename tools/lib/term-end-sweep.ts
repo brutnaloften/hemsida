@@ -6,12 +6,20 @@
  *   partially_fulfilled / fulfilled under the normal rules is only FLAGGED (the rule check is a
  *   separate run, never this tool); one whose only Riksdag evidence is inquiry documents
  *   (dir/sou/ds, no law) becomes `expired`; the rest is left alone and listed for a decision;
+ * - term-end finalisation (hemsida-7lus, decision by Andreas 2026-12-26): on an ended term nothing
+ *   is pending, so a legislative or other_action `in_progress` promise that nothing delivered in the
+ *   term also becomes `expired` (`expire_not_delivered`): a betänkande without a linked bill (rejected
+ *   motions, a tillkännagivande) no longer blocks it, nor does a linked bill decided in the term
+ *   without a law that delivers the promise. It stays `in_progress` when a linked bill was decided
+ *   after the term or is vilande (its laws are decided by the next Riksdag), or when the proposition
+ *   status cannot be told; an other_action promise whose linked bill enacted laws is kept as a retype
+ *   candidate (it may have been delivered by law, which only a legislative promise is judged on);
  * - nothing else changes. `unfulfilled` is never set here.
  *
  * Pure logic. The CLI (tools/term-end-sweep.ts) loads the files and writes the report.
  */
 
-import { isRiksdagEvidence, promiseSchema } from './schema.ts';
+import { isAnnualBudgetBillDesignation, isRiksdagEvidence, promiseSchema } from './schema.ts';
 import type { PromiseRecord } from './schema.ts';
 import type { LawCheck } from './term-end-law-check.ts';
 import { lawCheckLines } from './term-end-law-check.ts';
@@ -20,8 +28,52 @@ import { absenceSentences } from './write-reasoning.ts';
 export type SweepAction =
   | 'expire' // unassessed -> expired
   | 'expire_inquiry_only' // in_progress with only dir/sou/ds -> expired
+  | 'expire_not_delivered' // in_progress, term ended, nothing pending and nothing delivered
   | 'rule_check' // in_progress that already qualifies for partially_fulfilled / fulfilled
   | 'keep_needs_decision'; // in_progress, none of the above
+
+/** The actions that write `expired`. */
+export function isExpiring(action: SweepAction): boolean {
+  return (
+    action === 'expire' || action === 'expire_inquiry_only' || action === 'expire_not_delivered'
+  );
+}
+
+/**
+ * What became of a linked proposition, from the SFS register (`propStatusFrom`):
+ * - `enacted`: at least one of its laws has an in-force date and was decided within the term;
+ * - `late`: it has laws, but none decided within the term with an in-force date (decided after the
+ *   term, adopted as vilande, or no in-force date yet);
+ * - `no_law`: no law in the register cites it (a bill that changes no law, or one never decided).
+ */
+export type PropStatus = 'enacted' | 'late' | 'no_law';
+
+/** Store data the finalisation step needs; without it, no `expire_not_delivered` is proposed. */
+export interface SweepContext {
+  propStatus: (dokId: string) => PropStatus;
+}
+
+/** `PropStatus` of every proposition in an SFS store (`byProp` with the prop corrections applied). */
+export function propStatusFrom(
+  sfs: {
+    laws: Readonly<Record<string, { ikraft?: string | null; rskr?: string[]; bets?: string[] }>>;
+    byProp: Readonly<Record<string, readonly string[]>>;
+  },
+  term: string,
+): (dokId: string) => PropStatus {
+  const end = Number(term.split('-')[1]);
+  // Same boundary as apply-links' decidedAfterTerm: the last decision, by rskr, else betänkande.
+  const late = (law: { rskr?: string[]; bets?: string[] }) =>
+    (law.rskr?.length ? law.rskr : (law.bets ?? [])).some((r) => Number(r.slice(0, 4)) >= end);
+  return (dokId) => {
+    const laws = (sfs.byProp[dokId] ?? []).map((k) => sfs.laws[k]).filter((l) => l !== undefined);
+    if (laws.length === 0) return 'no_law';
+    return laws.some((l) => l.ikraft && !late(l)) ? 'enacted' : 'late';
+  };
+}
+
+/** Riksmöte start year of a designation such as `Bet. 2021/22:MJU16` or `Prop. 2021/22:58`. */
+const rmYear = (designation: string) => Number(/(\d{4})\/\d{2}:/.exec(designation)?.[1] ?? NaN);
 
 export interface SweepItem {
   id: string;
@@ -91,7 +143,7 @@ export function stageGroup(p: PromiseRecord): string {
 }
 
 /** What the sweep would do with one promise; null when it is left untouched. */
-export function classify(p: PromiseRecord): SweepItem | null {
+export function classify(p: PromiseRecord, ctx?: SweepContext): SweepItem | null {
   const base = {
     id: p.id,
     type: p.type,
@@ -145,12 +197,77 @@ export function classify(p: PromiseRecord): SweepItem | null {
       why: `Only inquiry documents (${kinds.join('+')}), no law: the term ended with the work at the planning stage.`,
     };
   }
+  const finalised = ctx ? notDelivered(p, ctx) : null;
+  if (finalised?.expire) {
+    return {
+      ...base,
+      proposedVerdict: 'expired',
+      action: 'expire_not_delivered',
+      group: signature(p),
+      why: finalised.why,
+    };
+  }
   return {
     ...base,
     proposedVerdict: 'in_progress (unchanged)',
     action: 'keep_needs_decision',
-    group: stageGroup(p),
-    why: `In progress on ${signature(p)} without a law or inquiry-only evidence; needs a decision.`,
+    group: finalised?.group ?? stageGroup(p),
+    why:
+      finalised?.why ??
+      `In progress on ${signature(p)} without a law or inquiry-only evidence; needs a decision.`,
+  };
+}
+
+/**
+ * Term-end finalisation for a legislative or other_action `in_progress` promise that does not
+ * qualify for a law-backed verdict: expire it unless a linked bill is still open at term end.
+ * Null when the promise is outside this step (other types, statistic or budget evidence).
+ */
+function notDelivered(
+  p: PromiseRecord,
+  ctx: SweepContext,
+): { expire: boolean; why: string; group?: string } | null {
+  if (p.type !== 'legislative' && p.type !== 'other_action') return null;
+  if (!p.evidence.every((e) => isRiksdagEvidence(e) || e.kind === 'agreement')) return null;
+  const end = Number(p.term.split('-')[1]);
+  const riksdag = countingRiksdag(p);
+  // A budget-bill chapter is never a bill that is still waiting (it is decided every year).
+  const props = riksdag.filter(
+    (e) => e.kind === 'prop' && !isAnnualBudgetBillDesignation(e.designation),
+  );
+  const bets = riksdag.filter((e) => e.kind === 'bet' && rmYear(e.designation) < end);
+  const status = props.map((e) => {
+    const s = ctx.propStatus(e.dok_id);
+    // A bill that changes no law is decided in the term when a betänkande of the term, dated on or
+    // after it, is evidence too; otherwise its decision cannot be told and it is left open.
+    if (s === 'no_law') return bets.some((b) => b.date >= e.date) ? 'decided' : 'open';
+    return s === 'late' ? 'open' : 'enacted';
+  });
+  const open = props.filter((_, i) => status[i] === 'open');
+  if (open.length > 0) {
+    return {
+      expire: false,
+      group: 'bill decided after the term, vilande or undetermined',
+      why: `Linked bill ${open.map((e) => e.designation).join('; ')} has no law decided in the term (decided after it, vilande, no in-force date, or no deciding betänkande of the term); stays in_progress.`,
+    };
+  }
+  const enacted = props.filter((_, i) => status[i] === 'enacted');
+  if (p.type === 'other_action' && enacted.length > 0) {
+    return {
+      expire: false,
+      group: 'other_action with an enacted bill (retype candidate)',
+      why: `other_action promise whose linked bill ${enacted.map((e) => e.designation).join('; ')} enacted laws: may have been delivered by law; retype to legislative and run the SFS step before deciding.`,
+    };
+  }
+  if (props.length === 0) {
+    return {
+      expire: true,
+      why: `No linked bill: the in_progress rested on ${signature(p)}; a betänkande without a bill (rejected motions, a tillkännagivande) does not deliver the promise, so the term ended at the planning stage.`,
+    };
+  }
+  return {
+    expire: true,
+    why: `Linked bill ${props.map((e) => e.designation).join('; ')} decided in the term, with no law that delivers the promise; nothing is pending after the term.`,
   };
 }
 
@@ -162,6 +279,7 @@ export interface SweepReport {
   counts: {
     expire: number;
     expireInquiryOnly: number;
+    expireNotDelivered: number;
     ruleCheck: number;
     keepNeedsDecision: number;
     unfulfilledCandidates: number;
@@ -192,16 +310,17 @@ export function buildReport(
   promises: readonly PromiseRecord[],
   date: string,
   generatedAt = new Date().toISOString(),
+  ctx?: SweepContext,
 ): SweepReport {
   const items = promises
-    .map(classify)
+    .map((p) => classify(p, ctx))
     .filter((x): x is SweepItem => x !== null)
     .sort((a, b) => a.id.localeCompare(b.id));
   const byTypeAndParty: Record<string, Record<string, number>> = {};
   const keepGroups: Record<string, number> = {};
   const ruleCheckGroups: Record<string, number> = {};
   for (const i of items) {
-    if (i.action === 'expire' || i.action === 'expire_inquiry_only') {
+    if (isExpiring(i.action)) {
       const row = (byTypeAndParty[i.type] ??= {});
       for (const party of i.parties) bump(row, party);
     }
@@ -217,12 +336,11 @@ export function buildReport(
     counts: {
       expire: n('expire'),
       expireInquiryOnly: n('expire_inquiry_only'),
+      expireNotDelivered: n('expire_not_delivered'),
       ruleCheck: n('rule_check'),
       keepNeedsDecision: n('keep_needs_decision'),
       unfulfilledCandidates: 0,
-      failureImplying: items.filter(
-        (i) => (i.action === 'expire' || i.action === 'expire_inquiry_only') && i.failureImplying,
-      ).length,
+      failureImplying: items.filter((i) => isExpiring(i.action) && i.failureImplying).length,
     },
     byTypeAndParty,
     keepGroups,
@@ -257,6 +375,7 @@ export function renderMarkdown(r: SweepReport): string {
     `- ${r.total} promises in the term`,
     `- ${r.counts.expire} unassessed -> expired`,
     `- ${r.counts.expireInquiryOnly} in_progress with only dir/sou/ds -> expired`,
+    `- ${r.counts.expireNotDelivered} in_progress with nothing pending and nothing delivered in the term -> expired (term-end finalisation)`,
     `- ${r.counts.ruleCheck} in_progress that already qualify for partially_fulfilled / fulfilled (flag for the rule check, not changed)`,
     `- ${r.counts.keepNeedsDecision} in_progress kept, needs a decision`,
     `- ${r.counts.failureImplying} of the expired reasonings would read as failure-implying (flagged below)`,
@@ -278,19 +397,11 @@ export function renderMarkdown(r: SweepReport): string {
     '',
     '### Failure-implying reasoning: rewrite before `--apply` (the tool refuses otherwise)',
     '',
-    ...table(
-      r.items.filter(
-        (i) => (i.action === 'expire' || i.action === 'expire_inquiry_only') && i.failureImplying,
-      ),
-    ),
+    ...table(r.items.filter((i) => isExpiring(i.action) && i.failureImplying)),
     '',
     '### Expired group promises that carry a `contradicts` entry, unassessed ones included (check before applying)',
     '',
-    ...table(
-      r.items.filter(
-        (i) => (i.action === 'expire' || i.action === 'expire_inquiry_only') && i.contradicts,
-      ),
-    ),
+    ...table(r.items.filter((i) => isExpiring(i.action) && i.contradicts)),
     '',
     '## (b1) in_progress that should already be partial/fulfilled: flag for the rule check',
     '',
@@ -301,6 +412,10 @@ export function renderMarkdown(r: SweepReport): string {
     '## (b2) in_progress with only dir/sou/ds -> expired',
     '',
     ...table(by('expire_inquiry_only')),
+    '',
+    '## (b2b) in_progress, nothing pending and nothing delivered in the term -> expired',
+    '',
+    ...table(by('expire_not_delivered')),
     '',
     '## (b3) in_progress kept, needs a decision',
     '',
@@ -354,7 +469,7 @@ export function applyVerdict(
   date: string,
   allowFailureWording = false,
 ): PromiseRecord['verdict'] | null {
-  if (item.action !== 'expire' && item.action !== 'expire_inquiry_only') return null;
+  if (!isExpiring(item.action)) return null;
   const prev: PromiseRecord['verdict']['history'][number] = {
     value: base.value,
     ...(base.assessedBy ? { assessedBy: base.assessedBy } : {}),

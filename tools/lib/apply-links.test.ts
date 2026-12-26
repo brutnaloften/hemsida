@@ -4,6 +4,7 @@ import {
   applyLinks,
   applyLinksIncremental,
   decidedAfterTerm,
+  termHasEnded,
   designationOf,
   evidenceFor,
   explainApplyLinksNoChange,
@@ -846,7 +847,8 @@ describe('applyLinks with SFS', () => {
     ['P2', doc('P2', 'prop', '2025-09-01', '50')],
     ['PB', { ...doc('PB', 'prop', '2025-09-20', '1'), titel: 'Budgetpropositionen för 2026' }],
   ]);
-  const today = '2026-11-10';
+  // Still within the 2022-2026 term: pending work holds a verdict (it no longer does once the term ends).
+  const today = '2026-09-30';
   const laws = {
     'sfs-2026-100': { sfs: '2026:100', title: 'Lag (2026:100) om X', ikraft: '2026-07-01' },
     'sfs-2026-101': { sfs: '2026:101', title: 'Lag (2026:101) om Y', ikraft: '2026-07-01' },
@@ -1058,6 +1060,41 @@ describe('applyLinks with SFS', () => {
     expect(sfsOf(r)).toHaveLength(1);
     expect(r.verdict.reasoning).toContain('Prop. 2025/26:50');
     valid(r);
+  });
+
+  describe('once the term has ended (hemsida-7lus)', () => {
+    const ended = '2026-12-26';
+
+    it('termHasEnded starts on 1 October of the election year', () => {
+      expect(termHasEnded('2022-2026', '2026-09-30')).toBe(false);
+      expect(termHasEnded('2022-2026', '2026-10-01')).toBe(true);
+      expect(termHasEnded('2018-2022', '2026-01-01')).toBe(true);
+    });
+
+    it('another proposition with no law no longer holds a full law at in_progress', () => {
+      const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'high'] });
+      const r = run(sfs, [pair('P1'), pair('P2')], base, ended)!;
+      expect(r.verdict.value).toBe('fulfilled');
+      expect(r.verdict.reasoning).not.toContain('har ännu ingen beslutad lag');
+      valid(r);
+    });
+
+    it('a later dir/sou/ds no longer holds a partial law, and is not reported as later', () => {
+      const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['partial', 'high'] });
+      const r = run(sfs, [pair('P1'), pair('S2')], base, ended)!;
+      expect(r.verdict.value).toBe('partially_fulfilled');
+      expect(r.later).toBeUndefined();
+      valid(r);
+    });
+
+    it('a lone full below high confidence stays in_progress (still unconfirmed)', () => {
+      const sfs = sfsFor({ P1: ['sfs-2026-100'] }, { 'sfs-2026-100': ['full', 'medium'] });
+      expect(run(sfs, [pair('P1'), pair('S2')], base, ended)!.verdict.value).toBe('in_progress');
+    });
+
+    it('a proposition with no law at all still gives in_progress, not a law verdict', () => {
+      expect(run(sfsFor({}, {}), [pair('P2')], base, ended)!.verdict.value).toBe('in_progress');
+    });
   });
 
   it('never writes a rejected law, and the promise then stays without law evidence', () => {

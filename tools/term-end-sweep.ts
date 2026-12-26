@@ -24,20 +24,31 @@
  * verdict object, assessedBy ai, reasoning untouched. It refuses while any swept promise has
  * failure-implying reasoning (rewrite those first) unless --allow-failure-wording. File key order
  * is kept; every file is validated before it is written. Rules: docs/data-model.md, "expired".
+ * Term-end finalisation (hemsida-7lus) reads <out-dir>/sfs-store/<term>.json to tell an enacted
+ * bill from one decided after the term; without it no `expire_not_delivered` is proposed.
  */
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { writeJsonAtomic } from './lib/json.ts';
 import { promiseSchema } from './lib/schema.ts';
 import type { PromiseRecord } from './lib/schema.ts';
+import { loadJson } from './lib/json.ts';
+import {
+  applySfsPropCorrections,
+  sfsPropCorrectionsSchema,
+  sfsStoreSchema,
+} from './lib/sfs-register.ts';
 import { checkOutsideLaws, lawCheckBlocks, lawCheckLines } from './lib/term-end-law-check.ts';
 import {
   applyVerdict,
   buildReport,
   classify,
+  isExpiring,
+  propStatusFrom,
+  type SweepContext,
   inKeyOrder,
   renderMarkdown,
   resolveBaseVerdict,
@@ -78,6 +89,30 @@ const lawScope = values['law-scope'];
 if (lawScope !== 'all-outside' && lawScope !== 'all') {
   throw new Error('--law-scope must be all-outside or all');
 }
+/**
+ * Term-end finalisation needs the SFS store to tell an enacted bill from one decided after the term
+ * (hemsida-7lus). Without it, no `expire_not_delivered` is proposed and the run says so.
+ */
+function sweepContext(): SweepContext | undefined {
+  const sfsPath = resolve(outDir, 'sfs-store', `${term}.json`);
+  if (!existsSync(sfsPath)) {
+    console.warn(`no ${sfsPath}: term-end finalisation (expire_not_delivered) skipped`);
+    return undefined;
+  }
+  const store = sfsStoreSchema.parse(loadJson(sfsPath));
+  const correctionsFile = resolve(root, 'tools/sfs-prop-corrections.json');
+  const corrections = existsSync(correctionsFile)
+    ? sfsPropCorrectionsSchema.parse(loadJson(correctionsFile))
+    : {};
+  return {
+    propStatus: propStatusFrom(
+      { laws: store.laws, byProp: applySfsPropCorrections(store, corrections) },
+      term,
+    ),
+  };
+}
+const ctx = sweepContext();
+
 /** The check over the legislative promises among the ones the sweep would expire. */
 const lawCheckOf = (ids: readonly string[]) =>
   checkOutsideLaws({
@@ -94,18 +129,17 @@ if (!values.apply) {
     term,
     promises.map((x) => x.promise),
     date,
+    undefined,
+    ctx,
   );
-  report.lawCheck = lawCheckOf(
-    report.items
-      .filter((i) => i.action === 'expire' || i.action === 'expire_inquiry_only')
-      .map((i) => i.id),
-  );
+  report.lawCheck = lawCheckOf(report.items.filter((i) => isExpiring(i.action)).map((i) => i.id));
   mkdirSync(outDir, { recursive: true });
   writeJsonAtomic(join(outDir, `term-end-sweep-${term}.json`), report);
   writeFileSync(join(outDir, `term-end-sweep-${term}.md`), renderMarkdown(report));
   console.log(`[dry-run] ${term}: ${report.total} promises`);
   console.log(`  unassessed -> expired:                   ${report.counts.expire}`);
   console.log(`  in_progress, dir/sou/ds only -> expired: ${report.counts.expireInquiryOnly}`);
+  console.log(`  in_progress, not delivered -> expired:   ${report.counts.expireNotDelivered}`);
   console.log(`  in_progress, rule check (partial/full):  ${report.counts.ruleCheck}`);
   for (const [g, c] of Object.entries(report.ruleCheckGroups)) console.log(`    ${g}: ${c}`);
   console.log(`  in_progress, keep, needs a decision:     ${report.counts.keepNeedsDecision}`);
@@ -131,8 +165,8 @@ function baseText(file: string): string | null {
 }
 
 const swept = promises
-  .map(({ file, promise }) => ({ file, promise, item: classify(promise) }))
-  .filter((x) => x.item && (x.item.action === 'expire' || x.item.action === 'expire_inquiry_only'));
+  .map(({ file, promise }) => ({ file, promise, item: classify(promise, ctx) }))
+  .filter((x) => x.item && isExpiring(x.item.action));
 const flagged = swept.filter((x) => x.item!.failureImplying);
 if (flagged.length > 0 && !values['allow-failure-wording']) {
   console.error(
