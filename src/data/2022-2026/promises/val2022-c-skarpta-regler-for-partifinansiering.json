@@ -17,10 +17,10 @@
   "committee": "KU",
   "keywords": ["partifinansiering", "partistöd", "infiltration", "påverkan"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen beslutade i juni 2026 ett utredningsuppdrag om åtgärder mot infiltration och otillåten påverkan på förtroendevalda i kommuner och regioner. Det rör den del av löftet som handlar om att stärka motståndskraften mot infiltration. Dokumentet visar ett uppdrag till en utredare, inget beslut.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen lade i april 2026 fram en proposition om ökad insyn i politiska processer, och riksdagen beslutade om den i juni 2026. Beslutet har gett en lag som ändrar reglerna om insyn i partiers finansiering och som träder i kraft den 1 juli 2027. Lagen täcker en del av löftet. I juni 2026 beslutades även direktiv om motståndskraft mot infiltration.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
@@ -32,10 +32,36 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen beslutade i juni 2026 ett utredningsuppdrag om åtgärder mot infiltration och otillåten påverkan på förtroendevalda i kommuner och regioner. Det rör den del av löftet som handlar om att stärka motståndskraften mot infiltration. Dokumentet visar ett uppdrag till en utredare, inget beslut.",
         "date": "2026-11-12"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen beslutade i juni 2026 ett utredningsuppdrag om åtgärder mot infiltration och otillåten påverkan på förtroendevalda i kommuner och regioner. Det rör den del av löftet som handlar om att stärka motståndskraften mot infiltration. Dokumentet visar ett uppdrag till en utredare, inget beslut.",
+        "date": "2026-11-25"
       }
     ]
   },
   "evidence": [
+    {
+      "kind": "prop",
+      "dok_id": "HD03258",
+      "designation": "Prop. 2025/26:258",
+      "title": "Ökad insyn i politiska processer",
+      "date": "2026-04-30",
+      "url": "https://data.riksdagen.se/dokument/HD03258.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HD01KU39",
+      "designation": "Bet. 2025/26:KU39",
+      "title": "Ökad insyn i politiska processer",
+      "date": "2026-06-09",
+      "url": "https://data.riksdagen.se/dokument/HD01KU39.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "dir",
       "dok_id": "HEB163",
@@ -45,6 +71,16 @@
       "url": "https://data.riksdagen.se/dokument/HEB163.html",
       "relevance": "partial",
       "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-1461",
+      "designation": "SFS 2026:1461",
+      "title": "Lag (2026:1461) om ändring i lagen (2018:90) om insyn i finansiering av partier",
+      "date": "2027-07-01",
+      "url": "https://svenskforfattningssamling.se/doc/20261461.html",
+      "relevance": "partial",
+      "note": "Lagen skärper reglerna för bidrag till partier, men den innehåller inget om att stärka partiernas motståndskraft mot infiltration i övrigt."
     }
   ]
 }

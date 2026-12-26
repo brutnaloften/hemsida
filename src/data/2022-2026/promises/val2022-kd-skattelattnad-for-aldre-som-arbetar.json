@@ -17,18 +17,24 @@
   "committee": "SkU",
   "keywords": ["jobbskatteavdrag", "äldre", "arbeta längre", "skattelättnad"],
   "verdict": {
-    "value": "expired",
-    "reasoning": "Löftet gäller en skattelättnad för äldre över 69 år som fortsätter arbeta. Överenskommelsen vill stärka drivkrafterna för äldre att stanna kvar i arbetslivet i allmänhet.",
-    "date": "2026-11-25",
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i september 2024 fram budgetpropositionen för 2025, som täcker en del av löftet om skattelättnad för äldre som fortsätter arbeta. En ändring i inkomstskattelagen trädde i kraft den 1 januari 2025. Även den täcker en del av löftet, alltså en svagare variant av det som utlovades.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Överenskommelsen vill stärka drivkrafterna för äldre att stanna kvar i arbetslivet men nämner ingen särskild skattelättnad för dem över 69 år. Inga riksdagsdokument har ännu kopplats till löftet, och därför kan vi inte bedöma det.",
         "date": "2026-10-29"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Löftet gäller en skattelättnad för äldre över 69 år som fortsätter arbeta. Överenskommelsen vill stärka drivkrafterna för äldre att stanna kvar i arbetslivet i allmänhet.",
+        "date": "2026-11-25"
       }
-    ],
-    "assessedBy": "ai"
+    ]
   },
   "evidence": [
     {
@@ -38,6 +44,26 @@
       "promises": ["tido-drivkrafter-aldre-stanna-i-arbetslivet"],
       "outcome": "weakened",
       "note": "Avtalet vill stärka drivkrafterna för äldre att stanna kvar i arbetslivet, men nämner ingen särskild skattelättnad för 69+."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HC031",
+      "designation": "Prop. 2024/25:1",
+      "title": "Budgetpropositionen för 2025",
+      "date": "2024-09-19",
+      "url": "https://data.riksdagen.se/dokument/HC031.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-1131",
+      "designation": "SFS 2024:1131",
+      "title": "Lag (2024:1131) om ändring i inkomstskattelagen (1999:1229)",
+      "date": "2025-01-01",
+      "url": "https://svenskforfattningssamling.se/doc/20241131.html",
+      "relevance": "partial",
+      "note": "Lagen sänker skatten något för den som har fyllt 66 år och arbetar, men det finns ingen särskild skattelättnad för äldre från 69 år."
     }
   ]
 }

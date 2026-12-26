@@ -17,18 +17,24 @@
   "committee": "NU",
   "keywords": ["Ringhals", "kärnkraft", "återstart", "Ringhals 1", "Ringhals 2"],
   "verdict": {
-    "value": "expired",
-    "reasoning": "Överenskommelsen tar upp en utredning om återstart av Ringhals 1 och 2. Löftet gäller återstart av de nedlagda reaktorerna.",
-    "date": "2026-11-25",
+    "value": "partially_fulfilled",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen lade i mars 2026 fram ett förslag om en mer ändamålsenlig prövning av kärntekniska anläggningar. En ändring i lagen om kärnteknisk verksamhet trädde i kraft den 17 juni 2026. Den tar bort förbudet mot att åter ta en permanent avstängd reaktor i drift, och det täcker en del av löftet om att göra en återstart av Ringhals 1 och 2 möjlig.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
         "assessedBy": "ai",
         "reasoning": "Överenskommelsen tar upp en utredning om återstart av Ringhals 1 och 2. Löftet gäller återstart av de nedlagda reaktorerna, och därför kan vi ännu inte bedöma det.",
         "date": "2022-08-08"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Överenskommelsen tar upp en utredning om återstart av Ringhals 1 och 2. Löftet gäller återstart av de nedlagda reaktorerna.",
+        "date": "2026-11-25"
       }
-    ],
-    "assessedBy": "ai"
+    ]
   },
   "evidence": [
     {
@@ -41,6 +47,26 @@
       ],
       "outcome": "included",
       "note": "Avtalet utreder återstart av Ringhals 1 och 2 och tar bort förbudet mot att återstarta stängda reaktorer."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HD03171",
+      "designation": "Prop. 2025/26:171",
+      "title": "En mer ändamålsenlig prövning av kärntekniska anläggningar",
+      "date": "2026-03-10",
+      "url": "https://data.riksdagen.se/dokument/HD03171.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2026-587",
+      "designation": "SFS 2026:587",
+      "title": "Lag (2026:587) om ändring i lagen (1984:3) om kärnteknisk verksamhet",
+      "date": "2026-06-17",
+      "url": "https://svenskforfattningssamling.se/doc/2026587.html",
+      "relevance": "partial",
+      "note": "Lagen tar bort förbudet mot att starta om en permanent avstängd reaktor, men den innehåller inget som särskilt gäller Ringhals 1 och 2."
     }
   ]
 }

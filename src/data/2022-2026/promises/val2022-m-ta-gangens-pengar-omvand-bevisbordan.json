@@ -17,10 +17,10 @@
   "committee": "JuU",
   "keywords": ["omvänd bevisbörda", "beslag", "brottsvinster", "gängmedlemmar"],
   "verdict": {
-    "value": "expired",
+    "value": "partially_fulfilled",
     "assessedBy": "ai",
-    "reasoning": "Regeringen gav i december 2024 en utredare i uppdrag att lämna förslag om omvänd bevisbörda vid utvidgat förverkande. Uppdraget gäller också att egendom generellt ska kunna säkras i förverkandesyfte, vilket rör samma sak som löftet om att ta gängens pengar och lyxprylar. Dokumentet visar ett utredningsuppdrag, inget beslut om lag.",
-    "date": "2026-11-25",
+    "reasoning": "Regeringen lade i maj 2024 fram ett förslag om en ny förverkandelagstiftning, och riksdagen beslutade om det i september 2024. Ändringar i brottsbalken och rättegångsbalken samt en ny lag om förfarandet vid förverkande trädde i kraft den 8 november 2024. De täcker en del av löftet om att kunna ta egendom från kriminella.",
+    "date": "2026-12-26",
     "history": [
       {
         "value": "unassessed",
@@ -32,6 +32,12 @@
         "assessedBy": "ai",
         "reasoning": "Regeringen gav i december 2024 en utredare i uppdrag att lämna förslag om omvänd bevisbörda vid utvidgat förverkande. Uppdraget gäller också att egendom generellt ska kunna säkras i förverkandesyfte, vilket motsvarar att ta gängens pengar och lyxprylar. Dokumentet visar ett utredningsuppdrag, inget beslut om lag.",
         "date": "2026-11-23"
+      },
+      {
+        "value": "expired",
+        "assessedBy": "ai",
+        "reasoning": "Regeringen gav i december 2024 en utredare i uppdrag att lämna förslag om omvänd bevisbörda vid utvidgat förverkande. Uppdraget gäller också att egendom generellt ska kunna säkras i förverkandesyfte, vilket rör samma sak som löftet om att ta gängens pengar och lyxprylar. Dokumentet visar ett utredningsuppdrag, inget beslut om lag.",
+        "date": "2026-11-25"
       }
     ]
   },
@@ -43,6 +49,56 @@
       "promises": ["tido-nya-forverkandeformer"],
       "outcome": "weakened",
       "note": "Avtalet inför nya förverkandeformer och utreder en omvänd bevisbörda, men lovar den inte."
+    },
+    {
+      "kind": "prop",
+      "dok_id": "HB03144",
+      "designation": "Prop. 2023/24:144",
+      "title": "En ny förverkandelagstiftning",
+      "date": "2024-05-28",
+      "url": "https://data.riksdagen.se/dokument/HB03144.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "bet",
+      "dok_id": "HC01JuU3",
+      "designation": "Bet. 2024/25:JuU3",
+      "title": "En ny förverkandelagstiftning",
+      "date": "2024-09-26",
+      "url": "https://data.riksdagen.se/dokument/HC01JuU3.html",
+      "relevance": "partial",
+      "note": null
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-782",
+      "designation": "SFS 2024:782",
+      "title": "Lag (2024:782) om förfarandet vid förverkande av egendom och åläggande av företagsbot",
+      "date": "2024-11-08",
+      "url": "https://svenskforfattningssamling.se/doc/2024782.html",
+      "relevance": "partial",
+      "note": "Lagen gäller förfarandet vid förverkande. Den inför ingen omvänd bevisbörda och riktar sig inte särskilt mot gängmedlemmar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-783",
+      "designation": "SFS 2024:783",
+      "title": "Lag (2024:783) om ändring i brottsbalken",
+      "date": "2024-11-08",
+      "url": "https://svenskforfattningssamling.se/doc/2024783.html",
+      "relevance": "partial",
+      "note": "Lagen sänker beviskraven för att förverka egendom, men den inför ingen omvänd bevisbörda och riktar sig inte särskilt mot gängmedlemmar."
+    },
+    {
+      "kind": "sfs",
+      "dok_id": "sfs-2024-784",
+      "designation": "SFS 2024:784",
+      "title": "Lag (2024:784) om ändring i rättegångsbalken",
+      "date": "2024-11-08",
+      "url": "https://svenskforfattningssamling.se/doc/2024784.html",
+      "relevance": "partial",
+      "note": "Lagen ger nya tvångsmedel för att utreda förverkande. Den inför ingen omvänd bevisbörda och riktar sig inte särskilt mot gängmedlemmar."
     },
     {
       "kind": "dir",
