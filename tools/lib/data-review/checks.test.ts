@@ -756,3 +756,26 @@ describe('runPrChecks: reasoning-pending.json', () => {
     expect(findings).toContainEqual(expect.objectContaining({ category: 'other_rule_violation' }));
   });
 });
+
+describe('runPrChecks: sfs-considered-laws.json (hemsida-8acj)', () => {
+  const run = (base: unknown, head: unknown) =>
+    runPrChecks({
+      changedPaths: ['src/data/2026-2030/sfs-considered-laws.json'],
+      term: '2026-2030',
+      consideredLaws: { base, head },
+    });
+
+  it('allows the ledger path and a ledger that only grows', () => {
+    expect(run(['sfs-1'], ['sfs-1', 'sfs-2'])).toHaveLength(0);
+    expect(run([], ['sfs-1'])).toHaveLength(0);
+  });
+
+  it('flags a ledger that drops a law or does not parse as a string array', () => {
+    expect(run(['sfs-1', 'sfs-2'], ['sfs-2'])).toContainEqual(
+      expect.objectContaining({ category: 'other_rule_violation' }),
+    );
+    expect(run([], { laws: [] })).toContainEqual(
+      expect.objectContaining({ category: 'other_rule_violation' }),
+    );
+  });
+});

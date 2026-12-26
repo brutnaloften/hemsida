@@ -17,7 +17,7 @@
  * this run's newly-ingested propositions should be judged); it composes with --ids and --id-prefix.
  * --laws <sfs keys> (hemsida-8acj) also plans, for every legislative promise of the term regardless of
  * --ids and --since, the pairs whose law is one of these store keys (`sfs-YYYY-N`): CI passes the laws
- * newly issued since its last completed run, so a law for a proposition linked in an earlier run is
+ * newly issued since its last merged run, so a law for a proposition linked in an earlier run is
  * still judged. `--ids ''` selects no promise, so `--laws` alone decides what is planned.
  * --judge api is billed per token (the Messages API, not the subscription login) and only runs when
  * tools/lib/api-billing.ts's assertCiApiBilling gate passes: --ci-api-billing, env

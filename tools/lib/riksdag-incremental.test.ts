@@ -10,6 +10,8 @@ import {
   interruptedOutcome,
   jobSummaryLines,
   newlyIssuedLaws,
+  advanceConsideredLaws,
+  consideredLawsPath,
   parsePrNumberFromGhPrCreateOutput,
   promiseIdsWithNewPropPairs,
   resolveMaxCostUsd,
@@ -217,24 +219,26 @@ describe('promiseIdsWithNewPropPairs', () => {
 
 describe('newlyIssuedLaws (hemsida-8acj)', () => {
   it('returns the store keys the ledger has not seen, sorted', () => {
-    expect(newlyIssuedLaws(['sfs-3', 'sfs-1', 'sfs-2'], ['sfs-1'], ['sfs-1', 'sfs-2'])).toEqual({
-      laws: ['sfs-2', 'sfs-3'],
-      baseline: 'ledger',
-    });
+    expect(newlyIssuedLaws(['sfs-3', 'sfs-1', 'sfs-2'], ['sfs-1'])).toEqual(['sfs-2', 'sfs-3']);
   });
 
-  it('falls back to the store before this run ingested when there is no ledger', () => {
-    expect(newlyIssuedLaws(['sfs-1', 'sfs-2'], undefined, ['sfs-1'])).toEqual({
-      laws: ['sfs-2'],
-      baseline: 'store-before-ingest',
-    });
+  it('counts every law as new when the term has no ledger yet', () => {
+    expect(newlyIssuedLaws(['sfs-2', 'sfs-1'], undefined)).toEqual(['sfs-1', 'sfs-2']);
+  });
+});
+
+describe('advanceConsideredLaws (hemsida-8acj)', () => {
+  it('adds the store keys to the ledger, deduplicated and sorted', () => {
+    expect(advanceConsideredLaws(['sfs-1', 'sfs-9'], ['sfs-2', 'sfs-1'])).toEqual([
+      'sfs-1',
+      'sfs-2',
+      'sfs-9',
+    ]);
+    expect(advanceConsideredLaws(undefined, ['sfs-1'])).toEqual(['sfs-1']);
   });
 
-  it('treats nothing as new with neither a ledger nor an earlier store', () => {
-    expect(newlyIssuedLaws(['sfs-1'], undefined, undefined)).toEqual({
-      laws: [],
-      baseline: 'none',
-    });
+  it('keeps the ledger file on the staging allow-list', () => {
+    expect(disallowedStagingPaths([consideredLawsPath('2026-2030')])).toEqual([]);
   });
 });
 
