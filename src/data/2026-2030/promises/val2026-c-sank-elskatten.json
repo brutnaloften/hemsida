@@ -19,7 +19,7 @@
   "verdict": {
     "value": "in_progress",
     "assessedBy": "ai",
-    "reasoning": "Riksdagen beslutade i december 2026 att tillföra 2 miljarder kronor till energistöd som högkostnadsskydd mot höga elpriser. Det är ett stöd och ingen sänkning av elskatten. Regeringen föreslog därefter i en proposition i slutet av december 2026 att energiskatten på el sänks till 36,0 öre/kWh från 1 februari 2027. Dokumenten visar förslag, inget beslut om skattesänkningen.",
+    "reasoning": "Energiskatten på el var 36,0 öre per kilowattimme under 2026. Genom den årliga uppräkningen efter konsumentprisindex blir den 36,2 öre från den 1 januari 2027. Regeringen föreslog i december 2026 att skatten ska sänkas till 36,0 öre igen från den 1 februari 2027, alltså till 2026 års nivå. Dokumenten visar ett förslag men inget beslut om det. Riksdagen beslutade i december 2026 att tillföra 2 miljarder kronor till energistöd som högkostnadsskydd mot höga elpriser. Det är ett stöd och ingen sänkning av elskatten.",
     "date": "2026-12-21",
     "history": [
       {
@@ -47,8 +47,8 @@
       "title": "Extra ändringsbudget för 2027 – Återställd energiskatt på elektrisk kraft för 2027",
       "date": "2026-12-21",
       "url": "https://data.riksdagen.se/dokument/HE0334.html",
-      "relevance": "full",
-      "note": null
+      "relevance": "partial",
+      "note": "Förslaget sänker skatten från 36,2 till 36,0 öre per kilowattimme, det vill säga till samma nivå som under 2026."
     },
     {
       "kind": "agreement",
