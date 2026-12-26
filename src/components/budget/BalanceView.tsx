@@ -163,7 +163,7 @@ export function BalanceView({
       </p>
       {preliminary && (
         <div className="mt-2">
-          <PrelimBadge />
+          <PrelimBadge saldo />
         </div>
       )}
       <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">

@@ -67,7 +67,8 @@ export function DrillView({
         ? `Andel av ${formatMdkr(split.base)}, bruttobelopp före avdrag (${node.name})`
         : `Andel av ${formatMdkr(split.base)} före avdrag (${node.name})`;
 
-  // Kr mode (P8) applies to spending boxes; the revenue side stays in percent.
+  // Kr mode (P8): spending boxes get a pro rata share of the estimate, revenue boxes the
+  // estimate's own components (`revenue` below); boxes without one stay in percent.
   const kr = personal?.total != null && side === 'utgifter' ? personal.total : null;
   const revenue = side === 'inkomster' ? (personal?.revenue ?? null) : null;
   // Spending is spread pro rata over the side; revenue shows the panel's own breakdown, and only
@@ -105,6 +106,11 @@ export function DrillView({
     ...split.boxes.flatMap((n) => (n.kind === 'smaller' ? (n.children ?? []) : [n])),
     ...split.table,
   ].map((n) => ({ node: n, share: shareOf(n.value ?? 0, split.base) }));
+  // Only skatt på arbete (1100) can go negative: the skattereduktioner are counted, the
+  // kommunalskatt they are mostly taken from is not.
+  const negativePart =
+    revenue !== null &&
+    [node, ...tableRows.map((r) => r.node)].some((n) => (revenue(n.id) ?? 0) < 0);
 
   return (
     <>
@@ -141,6 +147,12 @@ export function DrillView({
         {advanced?.controls}
       </div>
 
+      {negativePart && (
+        <p className="mt-4 max-w-prose text-sm text-muted-foreground">
+          En negativ del betyder att skattereduktionerna, till exempel jobbskatteavdraget, är större
+          än den statliga inkomstskatten. Kommunalskatten räknas inte med.
+        </p>
+      )}
       {boxes.length > 0 ? (
         <>
           <p className="mt-4 text-sm text-muted-foreground">{caption}</p>

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { clearSalary, loadSalary, saveSalary } from '@/lib/budget/salary-storage';
 import {
+  DEFAULT_INPUTS,
   fallbackNotice,
   formatPart,
   formatTotal,
@@ -25,13 +26,19 @@ export type SalaryState = {
   applied: string | null;
   /** Whether kr amounts are shown per year (default) or per month. Persisted with the estimate. */
   period: Period;
+  /**
+   * Whether "Ändra antaganden" is expanded. Kept here, not in the <details>, so it survives the
+   * panel's remount when the view changes; never stored.
+   */
+  assumptionsOpen: boolean;
 };
 
 export const INITIAL_SALARY_STATE: SalaryState = {
   open: false,
-  inputs: { monthly: '', consumption: '85', vat: '11,4' },
+  inputs: DEFAULT_INPUTS,
   applied: null,
   period: 'year',
+  assumptionsOpen: false,
 };
 
 /**
@@ -184,7 +191,14 @@ export function SalaryPanel({ state, onChange, estimate, year }: Props) {
           )}
         </div>
 
-        <details className="mt-4">
+        <details
+          className="mt-4"
+          open={state.assumptionsOpen}
+          onToggle={(e) => {
+            const opened = e.currentTarget.open;
+            if (opened !== state.assumptionsOpen) onChange({ ...state, assumptionsOpen: opened });
+          }}
+        >
           <summary className="cursor-pointer text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring">
             Ändra antaganden
           </summary>
@@ -224,8 +238,8 @@ export function SalaryPanel({ state, onChange, estimate, year }: Props) {
               </p>
             )}
             <p className="max-w-prose text-muted-foreground">
-              Båda är antaganden, inte officiella siffror. Standardvärdena är 85 procent och 11,4
-              procent i genomsnitt.
+              Båda är antaganden, inte officiella siffror. Standardvärdena är{' '}
+              {DEFAULT_INPUTS.consumption} procent och {DEFAULT_INPUTS.vat} procent i genomsnitt.
             </p>
           </div>
         </details>

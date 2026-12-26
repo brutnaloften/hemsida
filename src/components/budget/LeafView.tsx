@@ -138,6 +138,11 @@ export function LeafView({
         </p>
       )}
 
+      {present && side === 'inkomster' && value < 0 && (
+        <p className="mt-2 max-w-prose text-sm text-muted-foreground">
+          Beloppet är negativt: posten minskar statens inkomster.
+        </p>
+      )}
       {preliminary && (
         <div className="mt-2">
           <PrelimBadge />
@@ -150,8 +155,9 @@ export function LeafView({
       </div>
       {present && yours !== null && (
         <p className="mt-3">
-          Din del: {formatPart(yours)} {periodLabel(personal?.period ?? 'year')}
-          <span className="sr-only"> ({krWords(yours)})</span>
+          Din del: <span aria-hidden="true">{formatPart(yours)}</span>
+          <span className="sr-only">{krWords(yours)}</span>{' '}
+          {periodLabel(personal?.period ?? 'year')}
         </p>
       )}
 

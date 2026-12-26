@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useLayoutEffect, useRef } from 'react';
 import type { GovernmentYear } from '@/schema/budget';
 import { formatNumber } from '@/lib/budget/format';
 import { governmentRuns, mdkrNumber, summarize, type Line } from '@/lib/budget/series';
@@ -38,7 +38,14 @@ function niceStep(span: number): number {
  */
 export function TimeSeriesChart({ title, lines, extra = [], note, tableNote, governments }: Props) {
   const id = useId();
+  const scroller = useRef<HTMLDivElement>(null);
   const years = lines[0]?.points.map((p) => p.year) ?? [];
+  // On a phone the chart is wider than the screen; start at the latest years, not the oldest.
+  const span = `${years[0]}-${years.at(-1)}`;
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, [span]);
   const values = lines.flatMap((l) => l.points.map((p) => p.value).filter((v) => v !== null));
   if (years.length === 0 || values.length === 0) return null;
 
@@ -72,6 +79,7 @@ export function TimeSeriesChart({ title, lines, extra = [], note, tableNote, gov
       <p className="mt-1 max-w-prose text-sm text-muted-foreground">{summary}</p>
       {/* Natural size on phones (11 px labels), scrolls sideways when the screen is narrower. */}
       <div
+        ref={scroller}
         className="mt-2 max-w-3xl overflow-x-auto"
         tabIndex={0}
         role="region"
@@ -213,8 +221,10 @@ export function TimeSeriesChart({ title, lines, extra = [], note, tableNote, gov
           <li className="flex items-center gap-2">
             <svg width="30" height="12" aria-hidden="true">
               <rect
-                width="30"
-                height="12"
+                x="0.5"
+                y="0.5"
+                width="29"
+                height="11"
                 className="fill-foreground/[0.06] stroke-foreground/30"
               />
             </svg>
@@ -299,7 +309,7 @@ export function TimeSeriesChart({ title, lines, extra = [], note, tableNote, gov
                   ))}
                   {runs.length > 0 && (
                     <td className="px-2 py-1 whitespace-nowrap">
-                      {governments?.find((g) => g.year === year)?.government ?? '–'}
+                      {governmentLabel(governments?.find((g) => g.year === year))}
                     </td>
                   )}
                   {extra.map((c) => (
@@ -319,6 +329,11 @@ export function TimeSeriesChart({ title, lines, extra = [], note, tableNote, gov
       </details>
     </figure>
   );
+}
+
+/** "Reinfeldt (M, C, FP, KD)", or "–" for a year without an entry. */
+function governmentLabel(g: GovernmentYear | undefined): string {
+  return g ? `${g.government} (${g.parties})` : '–';
 }
 
 function Marker({

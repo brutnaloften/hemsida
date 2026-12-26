@@ -285,7 +285,36 @@ describe('revenue boxes in kr mode', () => {
         personal={p}
       />,
     );
-    expect(host.textContent).toMatch(/Din del: ≈\s[\d\s]+\skr per månad/);
+    const line = [...host.querySelectorAll('p')].find((e) =>
+      e.textContent?.startsWith('Din del:'),
+    )!;
+    // The visible figure is hidden from screen readers, which hear the words instead (not both).
+    expect(line.querySelector('[aria-hidden="true"]')!.textContent).toMatch(/^≈\s[\d\s]+\skr$/);
+    expect(line.querySelector('.sr-only')!.textContent).toMatch(/^ungefär [\d\s]+ kronor$/);
+    expect(line.textContent).toMatch(/per månad$/);
     await act(async () => r.unmount());
+  });
+
+  it('DrillView: explains a negative part (1100 at a low salary), and only then', async () => {
+    const low = estimateFor({ ...DEFAULT_INPUTS, monthly: '15000' }, 2026)!.breakdown;
+    for (const [b, expected] of [
+      [low, revenuePartOf(low, 'rev:1100')! < 0],
+      [breakdown, revenuePartOf(breakdown, 'rev:1100')! < 0],
+    ] as const) {
+      const r = await render(
+        <DrillView
+          {...common}
+          node={skatter}
+          side="inkomster"
+          year={2026}
+          sideTotal={SIDE_TOTAL}
+          preliminary={false}
+          personal={{ ...personal(true), revenue: (id) => revenuePartOf(b, id) }}
+        />,
+      );
+      expect(host.textContent?.includes('En negativ del betyder')).toBe(expected);
+      await act(async () => r.unmount());
+    }
+    expect(revenuePartOf(low, 'rev:1100')!).toBeLessThan(0);
   });
 });
