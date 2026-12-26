@@ -387,7 +387,7 @@ describe('write-reasoning', () => {
       );
       // Golden hash: a deliberate prompt change updates it (and REASONING_TEMPLATE_VERSION).
       expect(createHash('sha256').update(JSON.stringify(outputs)).digest('hex')).toBe(
-        'd7b052d11827d994383dfbc72b844daeef54db83335247269f56c2bf322f6091',
+        '21f50d09e558b5565cc013354e9902d30c28561e2a22a5909342c362990cdc6d',
       );
       expect(reasoningInstructions([item])).not.toContain(UNTRUSTED_DATA_RULE);
       expect(reasoningInstructions([item])).not.toContain(NO_CREDENTIALS_RULE);
@@ -1057,7 +1057,7 @@ describe('api judge and budget guard (hemsida-4np.21.6)', () => {
     // old one for `claude`, whichever template version they resolve to.
     const real = reasoningInstructions([item]);
     const expectedReal = createHash('sha256')
-      .update(JSON.stringify([model, 'v8', real, prompt]))
+      .update(JSON.stringify([model, 'v10', real, prompt]))
       .digest('hex');
     expect(reasoningKey('claude', model, prompt, real)).toBe(expectedReal);
   });
@@ -1587,6 +1587,14 @@ describe('zero net change since the promise (hemsida-k75u)', () => {
   it('asks the text to open with the no-net-change fact', () => {
     expect(LEVEL_CHANGE_RULE).toContain('densamma som den som gällde när löftet gavs');
     expect(LEVEL_CHANGE_RULE).toContain('börja då texten med en mening som säger just det');
-    expect(REASONING_TEMPLATE_VERSION).toBe('v7');
+    expect(REASONING_TEMPLATE_VERSION).toBe('v9');
+  });
+
+  it('excepts promises to stop a change or restore a level', () => {
+    expect(LEVEL_CHANGE_RULE).toContain(
+      'ett löfte om att stoppa, slopa eller inte genomföra en höjning eller sänkning',
+    );
+    expect(LEVEL_CHANGE_RULE).toContain('ett löfte om att återställa en tidigare nivå');
+    expect(LEVEL_CHANGE_RULE).toContain('så börja inte texten så');
   });
 });

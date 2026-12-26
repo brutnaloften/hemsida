@@ -16,7 +16,7 @@ import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from './submission/untrusted
 import { CLAUDE_MAX_TURNS } from './score/scorer.ts';
 import { SWEDISH_COPY_RULES } from './swedish-copy-rules.ts';
 
-export const REASONING_TEMPLATE_VERSION = 'v7';
+export const REASONING_TEMPLATE_VERSION = 'v9';
 
 /**
  * `max_tokens` the `api` judge sends on every request (`createApiReasoningJudge` below). A truncated
@@ -189,8 +189,9 @@ function completenessInstructions(date: string): string {
  * When the new level is the one in force when the promise was made (the "Löftet gavs" line of
  * `buildReasoningPrompt`), the net change is zero and the text says that first (hemsida-k75u,
  * `docs/data-model.md`, "A change is measured from where things stood when the promise was made").
+ * Promises to stop a change or to restore a level are excepted, as in the SFS judge.
  */
-export const LEVEL_CHANGE_RULE = `Om anteckningen anger att ett dokument ändrar en nivå, en skattesats, ett belopp eller en gräns och vilka nivåerna är, skriv vilken nivå dokumentet ändrar från och vilken det ändrar till, med samma tal och enheter som i anteckningen men med decimalkomma, så att anteckningens 36.2 blir 36,2 (till exempel "sänker skatten från 36,2 till 36,0 öre per kilowattimme"). Om den nya nivån enligt anteckningen är densamma som den som gällde när löftet gavs (se "Löftet gavs"), ändrar dokumentet inte nivån jämfört med när löftet gavs, och det räknas inte som att löftet genomförs: börja då texten med en mening som säger just det (till exempel "Regeringens förslag ändrar inte elskatten jämfört med när löftet gavs."), och skriv nivåerna efter den. Om den nya nivån är densamma som en annan tidigare nivå, skriv det som en jämförelse (till exempel "alltså samma nivå som under 2026"). Skriv i övrigt inte vad ändringen inte är eller inte gör. Anger anteckningen inte nivåerna, gissa dem inte.`;
+export const LEVEL_CHANGE_RULE = `Om anteckningen anger att ett dokument ändrar en nivå, en skattesats, ett belopp eller en gräns och vilka nivåerna är, skriv vilken nivå dokumentet ändrar från och vilken det ändrar till, med samma tal och enheter som i anteckningen men med decimalkomma, så att anteckningens 36.2 blir 36,2 (till exempel "sänker skatten från 36,2 till 36,0 öre per kilowattimme"). Om den nya nivån enligt anteckningen är densamma som den som gällde när löftet gavs (se "Löftet gavs"), ändrar dokumentet inte nivån jämfört med när löftet gavs, och det räknas inte som att löftet genomförs: börja då texten med en mening som säger just det (till exempel "Regeringens förslag ändrar inte elskatten jämfört med när löftet gavs."), och skriv nivåerna efter den. Undantag, som bedöms mot vad som annars skulle ha hänt: ett löfte om att stoppa, slopa eller inte genomföra en höjning eller sänkning, och ett löfte om att återställa en tidigare nivå ("återställ", "återinför", "till 2022 års nivå"). För dem gäller inte att en oförändrad nivå betyder att löftet inte genomförs, så börja inte texten så. Om den nya nivån är densamma som en annan tidigare nivå, skriv det som en jämförelse (till exempel "alltså samma nivå som under 2026"). Skriv i övrigt inte vad ändringen inte är eller inte gör. Anger anteckningen inte nivåerna, gissa dem inte.`;
 
 /**
  * Appended to every reasoning prompt (`reasoningInstructions`, so also the data-review retry and the
@@ -490,10 +491,11 @@ export function buildReasoningPrompt(
 /**
  * v4 was the absence ban (Tidö) and v3 the older manifesto text; v6 and v5 are the same two with the
  * writing rules (`REASONING_WRITING_RULES`, hemsida-4hqz, hemsida-ol3f); v8 and v7 add the
- * zero-net-change lead to the level rule and the "Löftet gavs" line (hemsida-k75u).
+ * zero-net-change lead to the level rule and the "Löftet gavs" line, and v10 and v9 add its exceptions for
+ * promises to stop a change or restore a level (hemsida-k75u).
  */
 function templateVersion(instructions: string): string {
-  return instructions.includes(ABSENCE_BAN_MARKER) ? 'v8' : REASONING_TEMPLATE_VERSION;
+  return instructions.includes(ABSENCE_BAN_MARKER) ? 'v10' : REASONING_TEMPLATE_VERSION;
 }
 const ABSENCE_BAN_MARKER = '- Skriv aldrig vad som saknas';
 
