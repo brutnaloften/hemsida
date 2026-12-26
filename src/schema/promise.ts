@@ -6,7 +6,10 @@
  * browser imports so plain Node can load it.
  */
 import { z } from 'zod';
+import { analysisIssues, analysisSchema } from './analysis.ts';
 import { AREAS } from './areas.ts';
+import { isCurrent } from './basis.ts';
+import { progressIssues, progressSchema } from './progress.ts';
 
 /**
  * An absolute http(s) URL. Data URLs are rendered as hrefs on the site, so other schemes
@@ -776,6 +779,13 @@ export const promiseSchema = z
     negative: z.literal(true).optional(),
     verdict: verdictSchema,
     evidence: z.array(evidenceSchema).default([]),
+    /**
+     * Klart / Återstår / Motverkar lists for the verdict box (src/schema/progress.ts). Optional and
+     * never backfilled: a promise without it looks as it always has.
+     */
+    progress: progressSchema.optional(),
+    /** The Analys page (src/schema/analysis.ts). Optional; without it there is no such page. */
+    analysis: analysisSchema.optional(),
   })
   .superRefine((p, ctx) => {
     for (const party of Object.keys(p.roles)) {
@@ -809,6 +819,18 @@ export const promiseSchema = z
       }
     });
     checkVerdictEvidence(p, ctx);
+    // The verdict- and evidence-dependent rules hold only for a field written from the promise as
+    // it is now. A stale field (the verdict or evidence changed since, e.g. a review revert to
+    // unassessed) is a display rule, not a data error: the site hides it until it is rewritten.
+    const extra = [
+      ...(p.progress && isCurrent(p, p.progress)
+        ? progressIssues({ ...p, progress: p.progress })
+        : []),
+      ...(p.analysis && isCurrent(p, p.analysis)
+        ? analysisIssues({ ...p, analysis: p.analysis })
+        : []),
+    ];
+    for (const issue of extra) ctx.addIssue({ code: 'custom', ...issue });
   });
 
 export const SERIES_SOURCES = [

@@ -48,5 +48,92 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "c91ab6246e0950bd",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet säger att en haverikommission ska tillsättas för varje kvinna som mördas, för att granska hur samhället brustit i sitt stöd. Regeringen har gett en särskild utredare i uppdrag att göra en översyn av samhällets skyddsnät mot mäns våld mot kvinnor. Utredaren ska också se över lagen om utredningar för att förebygga vissa skador och dödsfall och vilka gärningar med dödligt våld mot kvinnor som ska omfattas av skyldigheten att göra en skade- och dödsfallsutredning. Uppdraget ska redovisas senast den 3 september 2029.",
+      "affected": [
+        {
+          "group": "Kvinnor som utsätts för våld",
+          "text": "Översynen gäller hur skyddsnätet fungerar för kvinnor som utsätts för våld i nära relationer och hur det kan förhindra dödligt våld.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Socialtjänsten",
+          "text": "Socialtjänsten är en central aktör i översynen och ska erbjuda stöd, skyddat boende och förebyggande insatser.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Polismyndigheten och rättsväsendet",
+          "text": "Polismyndigheten, åklagare, domstolar och Kriminalvården ingår i den rättskedja vars arbete utredaren ska granska.",
+          "cites": ["HEB1113"]
+        },
+        {
+          "group": "Hälso- och sjukvården",
+          "text": "Hälso- och sjukvården och tandvården har en roll i att identifiera utsatta personer och våldsutövare.",
+          "cites": ["HEB1113"]
+        }
+      ],
+      "cites": ["HEB1113", "valmanifest-2026-l"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade i september 2026 ett utredningsdirektiv om kvinnofrid. Utredaren ska göra en översyn av samhällets skyddsnät och identifiera brister, särskilt kring riskfaktorer som strypvåld. Det ligger nära löftets syfte att se över var samhället brustit i sitt stöd.",
+          "quote": {
+            "text": "Det är också av vikt att klarlägga vad bristerna kan bero på och hur samhällets aktörer kan agera annorlunda för att förhindra att det inträffar igen.",
+            "source": "HEB1113",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Löftet gäller att tillsätta en haverikommission för varje kvinna som mördas. Direktivet ger i stället en särskild utredare i uppdrag att göra en samlad översyn av skyddsnätet och att se över Socialstyrelsens skade- och dödsfallsutredningar. Det är en annan form än en kommission i varje enskilt fall.",
+          "quote": {
+            "text": "Inom ramen för en sådan kartläggning kan det finnas skäl att särskilt se över vilka gärningar - som innefattat dödligt våld mot kvinnor - som bör omfattas av skyldigheten att genomföra en skade- och dödsfallsutredning.",
+            "source": "HEB1113",
+            "by": "Regeringen i direktivet"
+          }
+        }
+      }
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att staten tar ansvar för att skydda den enskildes liv och frihet och granskar sina egna myndigheters brister. Samtidigt kan den fråga hur långt en fast skyldighet att granska varje dödsfall ska gå.",
+      "conservatism": "Den som utgår från konservativa tankar kan värdera att samhällets grundläggande uppgift, att skydda människors liv, granskas och att myndigheter lär av tidigare misstag. Samtidigt kan man vara försiktig med nya granskningsorgan som ändrar etablerade ansvarsförhållanden mellan myndigheter.",
+      "socialism": "En socialistisk läsning kan värdera att våld mot kvinnor ses som ett samhällsproblem med strukturella orsaker och inte bara som enskilda brott. Samtidigt kan den fråga om en granskning i efterhand räcker, eller om den måste följas av resurser till socialtjänst och andra aktörer.",
+      "ecologism": "Den som utgår från ekologism kan värdera ett systemperspektiv där man lär av var helheten brister och arbetar långsiktigt för att förebygga. Samtidigt kan man undra hur ett fokus på enskilda dödsfall förhåller sig till de djupare förhållanden som föder våld."
+    }
+  },
+  "progress": {
+    "basis": "c91ab6246e0950bd",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [
+      {
+        "text": "Regeringen beslutade i direktiv att en särskild utredare ska se över samhällets skyddsnät mot mäns våld mot kvinnor och identifiera brister i myndigheternas arbete.",
+        "cites": ["HEB1113"]
+      },
+      {
+        "text": "Utredaren ska se över vilka dödliga våldsgärningar mot kvinnor som ska omfattas av skyldigheten att göra skade- och dödsfallsutredning, och om lagen om sådana utredningar är ändamålsenlig.",
+        "cites": ["HEB1113"]
+      }
+    ],
+    "remaining": [
+      {
+        "text": "Direktivet innehåller inget krav på att en haverikommission tillsätts för varje kvinna som mördas. Det ger en översyn av regelverket och skyddsnätet, inte en kommission per dödsfall.",
+        "cites": ["HEB1113"]
+      },
+      {
+        "text": "Utredaren ska redovisa uppdraget senast den 3 september 2029. Före det finns inget förslag om att tillsätta kommissioner efter varje mord på en kvinna.",
+        "cites": ["HEB1113"]
+      }
+    ],
+    "against": []
+  }
 }

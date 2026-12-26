@@ -48,5 +48,127 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "4599555e0015484f",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller att barns kunskaper i svenska ska kontrolleras på barnavårdscentralen så att stöd kan sättas in tidigt. Promemorian föreslår en ny lag där regionerna ska identifiera barn med annat modersmål än svenska som behöver stöd i svenska före skolstart. Det sker genom en samlad bedömning, inte genom regelrätta test. Regionen ska sedan informera kommunen där barnet är folkbokfört. Föräldrar föreslås inte få någon skyldighet att komma till BVC.",
+      "affected": [
+        {
+          "group": "Regioner",
+          "text": "Regionerna får enligt förslaget en skyldighet att inom barnhälsovården identifiera barn som behöver stöd i svenska språket inför skolgång.",
+          "cites": ["HEB417"]
+        },
+        {
+          "group": "Kommuner",
+          "text": "Kommunen där barnet är folkbokfört ska få information från regionen om att barnet behöver stöd, och förskolan har en central roll i det fortsatta arbetet.",
+          "cites": ["HEB417"]
+        },
+        {
+          "group": "Barn med annat modersmål än svenska",
+          "text": "Förslaget är begränsat till barn med ett annat modersmål än svenska, och det är dessa barn som får sina färdigheter i svenska bedömda.",
+          "cites": ["HEB417"]
+        },
+        {
+          "group": "Vårdnadshavare",
+          "text": "Vårdnadshavare möter barnhälsovården som i dag, och förslaget innebär inget krav på dem att inställa sig till besök.",
+          "cites": ["HEB417"]
+        },
+        {
+          "group": "Barnhälsovårdens personal",
+          "text": "Barnhälsovårdssjuksköterskor ska göra en grundläggande bedömning av svenska i samband med den språkuppföljning som redan sker, och Socialstyrelsen föreslås ta fram metod och utbildning.",
+          "cites": ["HEB417"]
+        }
+      ],
+      "cites": ["valmanifest-2026-l", "HEB417"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Liberalerna skriver i sitt valmanifest att screeningen ska göra att stöd kan sättas in tidigt. Promemorian från september 2026 pekar på att barnhälsovården passar för uppgiften, eftersom den når nästan alla barn och redan följer upp språkutvecklingen.",
+          "quote": {
+            "text": "Barnhälsovården bedöms vara en lämplig aktör eftersom verksamheten träffar nästan alla barn och har ett ansvar för att följa upp barns tal- och språkutveckling.",
+            "source": "HEB417",
+            "by": "Utredaren i promemorian"
+          }
+        },
+        "negative": {
+          "text": "Enligt promemorian har företrädare för barnhälsovården, forskare och myndigheter invändningar. De säger att språkkunskaper i ett specifikt språk inte ingår i sjukvårdens uppdrag. De varnar också för att ett test vid ett enskilt tillfälle bara fångar ett tvärsnitt av en inlärningsprocess.",
+          "quote": {
+            "text": "De menar därför att en tidig bedömning av barnets färdigheter i svenska språket kan vara missvisande vad gäller den långsiktiga språkutvecklingen.",
+            "source": "HEB417",
+            "by": "Företrädare för barnhälsovården, forskare och myndigheter enligt promemorian"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Regeringskansliet gav i februari 2026 en särskild utredare i uppdrag att ta fram ett system för obligatorisk screening, och en promemoria presenterades i september 2026. Den föreslår en ny lag som ålägger regionerna att identifiera barn som behöver stöd i svenska före skolstart.",
+          "quote": {
+            "text": "Utredningen föreslår att det ska införas en ny lag som ska innehålla bestämmelser om att regionerna åläggs en skyldighet att inom barnhälsovårdens verksamhet identifiera de barn som är i behov av stöd i utvecklingen av sina färdigheter i svenska språket inför sin skolgång",
+            "source": "HEB417",
+            "by": "Utredaren i promemorian"
+          }
+        },
+        "negative": {
+          "text": "Promemorians förslag är utformat annorlunda än löftet om screening. Utredaren vill inte använda begreppet screening i lagen och föreslår inga regelrätta test. Skyldigheten läggs på regionerna, och vårdnadshavare ska inte åläggas att komma till BVC.",
+          "quote": {
+            "text": "I utredningsdirektivet anges att ett system för obligatorisk screening av små barns kunskaper i svenska språket ska föreslås. Utredningen anser dock att det inte är lämpligt att använda begreppet screening i den föreslagna lagen.",
+            "source": "HEB417",
+            "by": "Utredaren i promemorian"
+          }
+        }
+      }
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att tidigt stöd i svenska ger barn bättre möjligheter i livet, och att inget krav ställs på föräldrarna. Samtidigt kan den se en spänning i att staten bedömer enskilda barns språk.",
+      "conservatism": "Den som utgår från konservativa tankar kan värdera att ett gemensamt språk och en etablerad institution som barnhälsovården används för att stärka samhällets sammanhållning. Samtidigt kan hänsyn till familjens roll och förtroendet för vården väga tungt.",
+      "socialism": "En socialistisk läsning kan värdera att offentlig verksamhet når nästan alla barn och att stöd sätts in tidigt oavsett familjens bakgrund. Samtidigt kan den fråga om bedömningen av barn med annat modersmål ger likvärdiga villkor eller ökar skillnader.",
+      "ecologism": "Den som utgår från ett ekologiskt tänkande kan värdera att insatsen bygger på barnets närmiljö och språkliga omgivning, inte bara på ett enskilt test. Samtidigt kan den lyfta att modersmålet också är en del av barnets utveckling."
+    }
+  },
+  "progress": {
+    "basis": "4599555e0015484f",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [
+      {
+        "text": "Promemorian Ds 2026:17 föreslår en ny lag som ålägger regionerna att inom barnhälsovården identifiera barn som behöver stöd i svenska språket inför skolgången.",
+        "cites": ["HEB417"]
+      },
+      {
+        "text": "Promemorian föreslår att Socialstyrelsen tar fram en metod och kompetenshöjande insatser för personalen i barnhälsovården, så att arbetet blir likvärdigt i landet.",
+        "cites": ["HEB417"]
+      },
+      {
+        "text": "Promemorian föreslår att kommunen ska ge barn med behov av språkstärkande stöd en förskoleplats med förstärkt undervisning i svenska efter bedömningen.",
+        "cites": ["HEB417"]
+      }
+    ],
+    "remaining": [
+      {
+        "text": "Promemorian föreslår en ny lag, men ingen lag om identifiering av barns kunskaper i svenska på BVC är beslutad.",
+        "cites": ["HEB417"]
+      },
+      {
+        "text": "Promemorian föreslår inga regelrätta test av barnens svenska och anser att begreppet screening inte är lämpligt i lagen. Identifieringen ska bygga på en samlad bedömning.",
+        "cites": ["HEB417"]
+      },
+      {
+        "text": "Promemorian föreslår inget krav på vårdnadshavare att komma till BVC. Skyldigheten att identifiera barnen läggs på regionerna.",
+        "cites": ["HEB417"]
+      },
+      {
+        "text": "Metoden för identifieringen är inte framtagen. Promemorian föreslår att Socialstyrelsen får i uppdrag att utforma den.",
+        "cites": ["HEB417"]
+      }
+    ],
+    "against": []
+  }
 }

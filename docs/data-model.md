@@ -146,6 +146,8 @@ Tools and data tests read `src/data` directly and process unpublished terms like
 | `negative`             | `true`?      | Set only on a promise not to do something ("inte höja skatten"); left out otherwise. See "Negative promises" under the verdict rules                                                                         |
 | `verdict`              | object       | See _Verdict_                                                                                                                                                                                                |
 | `evidence`             | Evidence[]   | Sorted by date. See _Evidence_                                                                                                                                                                               |
+| `progress`             | object?      | Optional Klart / Återstår / Motverkar lists for the verdict box. See _Progress lists and analysis_                                                                                                           |
+| `analysis`             | object?      | Optional Analys page texts. See _Progress lists and analysis_                                                                                                                                                |
 
 Party codes: `S`, `M`, `SD`, `C`, `V`, `KD`, `L`, `MP`.
 
@@ -380,6 +382,69 @@ Each figure: `year`, `amount` (mn kr nominal, like budget evidence), `scope` (th
 Speaker roles: `government` (the proposition's own wording), `committee` (the committee's own wording), `reservation` (a party's formal reservation, voted on) and `statement` (a party's särskilt yttrande, a statement attached to the betänkande that is not voted on; in budget betänkanden the opposition uses it to abstain from the vote and give its own budget alternative). The text parser's `SpeakerKind` `special_statement` (`tools/lib/eval-summary.ts`) corresponds to `statement`.
 
 Figures are only allowed on `bet` and `prop` (enforced like `votes`) and never qualify a verdict: `checkVerdictEvidence` ignores them.
+
+### Progress lists and analysis
+
+Two optional model-written fields (bead `hemsida-jpgr`; presentation in `docs/design/analys-page.md`). Both are optional and **never backfilled**: a promise without them, which is every promise of an older term and every promise nobody has run the writer on, is valid unchanged and looks as it always has. They are written by `tools/write-analysis.ts` (helpers and checks in `tools/lib/analysis/`) on the local Claude login.
+
+**Staleness.** Both carry `basis`, a 16-hex-digit fingerprint (`evidenceBasis`, `src/schema/basis.ts`) of the verdict value and reasoning, the source reference and each evidence entry (for Riksdag documents only `kind`, `dok_id`, `relevance` and `note`, so filling in votes changes nothing). When the promise changes, the stored basis no longer matches (`isCurrent`) and the site treats the field as absent until it is written again. The schema does not reject a stale field: staleness is a display rule, not a data error. So the rules below that depend on the verdict or the evidence (which lists a verdict allows, which entries a line or a quote may cite) are checked only while the field is current; a stale field is checked for its own shape only. A review revert to `unassessed`, a promotion or a relabelled evidence entry therefore never makes a promise file invalid before the texts are rewritten.
+
+#### `progress` (Klart / Återstår / Motverkar)
+
+```json
+"progress": {
+  "basis": "0313fb0121fc2ba9",
+  "date": "2026-12-26",
+  "by": "ai",
+  "model": "claude-sonnet-5-5",
+  "done": [],
+  "remaining": [{ "text": "En sänkning av elskatten. …", "cites": ["HE0334"] }],
+  "against": []
+}
+```
+
+`done`, `remaining` and `against` hold at most four lines each; a line is `{ text, cites }`. A cite is a Riksdag `dok_id`, `budget:<anslag kod>` or `statistic:<series>` of the promise's own evidence (`progressCiteId`); agreement entries are not citable. `by` is `ai` or `human`; `model` is required for `ai`.
+
+Rules enforced by the schema (`progressIssues`, `src/schema/progress.ts`):
+
+| Verdict                                              | `done`                     | `remaining` | `against` |
+| ---------------------------------------------------- | -------------------------- | ----------- | --------- |
+| `unassessed`, `no_evidence`, `not_assessable`        | No `progress` field at all |             |           |
+| `in_progress`, `unfulfilled`, `abandoned`, `expired` | 0–4                        | 1–4         | 0–4       |
+| `partially_fulfilled`                                | 1–4                        | 1–4         | 0–4       |
+| `fulfilled`                                          | 1–4                        | empty       | empty     |
+| `broken`                                             | 0–4                        | empty       | 1–4       |
+
+- Every cite is one of the promise's own evidence entries. `done` and `against` lines cite at least one; `done` cites only `full`/`partial` evidence, `against` only `contradicts`.
+- A line is 20–220 characters, with no time words ("ännu", "än så länge", "hittills", "fortfarande", "inte hunnit", "återstår") and no judging words ("bara", "endast", "enbart", "äntligen", "tyvärr"). The site's heading carries the time (Återstår while the term runs, Inte genomfört after it), so a stored line stays true when the term ends.
+
+Rules enforced by the writer's checks (`tools/lib/analysis/progress.ts`): the starting-point rule (`hemsida-k75u`: a change is measured from where things stood when the promise was made; a proposal or law with zero net change is never `done`, and the first `remaining` line says so; the model declares `net_change` and an answer with `none` and a `done` line is rejected); every figure in a line occurs in a document the line cites; a line that says something is missing cites the document; no verdict labels, document ids or talk about the material (also "Dokumenten visar …": a line names the document it means); no time criticism or "bara ett förslag" during a running term. Figures include Swedish number words from ten up ("tolv" counts as 12). **Nothing before the promise counts as delivery**: the promise's date is its source's date, evidence dated earlier is marked as background in the prompt, a `done` line may not cite only such documents and names no year before the promise, and continued funding of something that already existed is not delivery. **A delivering law is the final decision**: when a `fulfilled` or `partially_fulfilled` promise has `full`/`partial` SFS evidence, a `done` line states that the law is decided and cites it, not the committee's proposal. **Opposition promises** (every party in opposition) get lists only when the party acted itself in the Riksdag on the promise (`ownActs`): a linked motion, or a reservation it signed that matches one of the promise's keywords and proposes something (a reservation that only shares a title word with the promise, or a special statement, does not count); `done` then cites a `mot`, `bet` or `sfs`, and `remaining` never lists a step only a government can take.
+
+#### `analysis` (the Analys page)
+
+```json
+"analysis": {
+  "basis": "0313fb0121fc2ba9",
+  "date": "2026-12-26",
+  "model": "claude-sonnet-5-5",
+  "meaning": { "by": "ai", "text": "…", "affected": [{ "group": "Hushåll", "text": "…", "cites": ["HE0334"] }], "cites": ["HE0334"] },
+  "perspectives": { "by": "ai", "promise": { "positive": { "text": "…", "quote": { "text": "…", "source": "HE0334", "by": "Regeringen i propositionen" } }, "negative": { … } }, "execution": { "positive": { "text": "…" } } },
+  "effects": { "by": "ai", "doc": "HE0334", "figures": [{ "value": "0,15", "unit": "mdkr", "text": "…", "quote": "…" }], "notes": ["…"] },
+  "ideology": { "by": "ai", "liberalism": "…", "conservatism": "…", "socialism": "…", "ecologism": "…" }
+}
+```
+
+Rules enforced by the schema (`src/schema/analysis.ts`, `src/schema/perspectives.ts`):
+
+- Only on a promise with at least one Riksdag evidence document. Needs `meaning` or `perspectives`; every section is optional otherwise and its own `by` decides whether the site shows an AI tag on it. `model` is required when any section is `ai`.
+- `meaning`: 60–700 characters, at least one cite; optional `affected` with 2–5 groups, each with a cite. Cites are the promise's Riksdag `dok_id`s or its source id.
+- `perspectives`: the `promise` pair has both sides or is left out; the `execution` pair may have one side. Quotes on both sides of a pair or on neither, and a lone side carries none. A quote's `source` is a Riksdag `dok_id` of the promise's evidence or its source id.
+- `effects`: `doc` is an attached `prop`, `sou` or `ds` that is not `contradicts`; up to three figures, each with a quote containing the figure, and up to four notes; at least one of the two.
+- `ideology`: all four traditions, in the fixed order liberalism, conservatism, socialism, ecologism, or none.
+
+Rules enforced by the writer's checks (`tools/lib/analysis/`): quotes verbatim in the cited document's full text or the source PDF text; every figure in the meaning and affected texts occurs in a cited document and every effects figure in the impact assessment (the model may not compute or convert); effects come only from the document's impact-assessment section (konsekvensanalys); the ideology texts use no figure that is not already in the meaning or effects texts, name no party, state no conclusion and stay within 30% of their mean length; no execution pair for an opposition party that has not acted; no time criticism in a negative perspective during a running term; a perspective side is two or three sentences (150–400 characters) with at most one quote, in its quote fields; the "Om genomförandet" pair credits nothing from before the promise (no earlier year, no quote from an earlier document on the positive side). **The starting-point rule in every section**: each of the three calls declares `net_change` (`NET_CHANGE_RULE` in `tools/lib/analysis/material.ts`); they run in the order progress, descriptive sections, perspectives, and a "none" carries into the later calls' prompts and checks. Once it is "none", any sentence in `meaning`, `affected`, `effects`, `ideology`, the execution pair or an `against` line that says a tax, fee, benefit, penalty or price goes down or up must say compared with what ("jämfört med den uppräknade nivån", "samma nivå som när löftet gavs"), unless it is about the promise itself or what someone wants (`startingPointProblems`).
+
+**Sample run (measured, 2026-12-26).** `claude-sonnet-5-5` on the local login, 21 current-term promises (government and opposition; `fulfilled`, `in_progress`, `unassessed`), including a rerun of the calls that failed their checks the first time: about 2.8 M tokens and 6.5 USD SDK-reported cost in all (perspectives 1.6, descriptive sections 2.7, progress 2.3), about 0.30 USD per promise. Every call gets the full material (about 40 000 characters), so the progress call costs about 0.10 USD, not the 0.01–0.03 the design assumed; a slimmer progress prompt is follow-up work before the incremental pipeline writes the lists.
 
 ### Rejected candidates
 

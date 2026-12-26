@@ -48,5 +48,66 @@
       "outcome": "weakened",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "178d71eae1733e68",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Kristdemokraterna lovar att införa en åldersgräns för sociala medier. Löftet hör ihop med att skydda barn från techjättarnas skadliga algoritmer och att ge föräldrar stöd att säga nej. Regeringen har låtit en utredning se över en åldersgräns. Genom tilläggsdirektivet i oktober 2026 flyttades redovisningen från den 14 november 2026 till senast den 31 december 2026.",
+      "affected": [
+        {
+          "group": "Barn",
+          "text": "Barn ska skyddas från techjättarnas skadliga algoritmer genom en åldersgräns för sociala medier.",
+          "cites": ["valmanifest-2026-kd"]
+        },
+        {
+          "group": "Föräldrar",
+          "text": "Föräldrar ska få stöd att säga nej när barn vill använda sociala medier.",
+          "cites": ["valmanifest-2026-kd"]
+        },
+        {
+          "group": "Techjättar",
+          "text": "Företagen bakom algoritmerna nämns som källan till det som barn ska skyddas från.",
+          "cites": ["valmanifest-2026-kd"]
+        }
+      ],
+      "cites": ["valmanifest-2026-kd", "HEB1123"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade den 22 oktober 2026 tilläggsdirektiv till utredningen om en åldersgräns på sociala medier. Enligt direktivet ska uppdraget redovisas senast den 31 december 2026. Utredningen arbetar alltså med den åldersgräns som löftet gäller."
+        }
+      }
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid individens frihet och vid att barn behöver skydd mot skadliga algoritmer. Spänningen ligger i att en gräns som staten sätter också begränsar valfriheten för både barn och föräldrar.",
+      "conservatism": "Den som utgår från konservativa idéer kan värdera att föräldrar får stöd att säga nej och att familjen ses som en bärande trygghet. Spänningen är att en gräns som staten sätter flyttar en del av ansvaret från familjen till lagen.",
+      "socialism": "En socialistisk läsning kan lägga vikt vid att skydda barn från techjättarnas skadliga algoritmer och att gemensamma regler gäller alla lika. Den kan samtidigt fråga om en åldersgräns räcker för att möta företagens makt.",
+      "ecologism": "Den som utgår från ekologism kan värdera att löftet sätter gränser för en teknik som drivs av företagens vinstintresse. Samtidigt kan den fråga om en åldersgräns når själva algoritmerna eller bara barnens användning av dem."
+    }
+  },
+  "progress": {
+    "basis": "178d71eae1733e68",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [
+      {
+        "text": "Regeringen beslutade den 22 oktober 2026 tilläggsdirektiv till utredningen om en åldersgräns på sociala medier. Direktivet flyttar redovisningen från den 14 november 2026 till den 31 december 2026.",
+        "cites": ["HEB1123"]
+      }
+    ],
+    "remaining": [
+      {
+        "text": "Tilläggsdirektivet innehåller inget förslag om vilken åldersgräns som ska gälla och ingen lag som inför en åldersgräns. Det reglerar utredningens tid för redovisning.",
+        "cites": ["HEB1123"]
+      }
+    ],
+    "against": []
+  }
 }

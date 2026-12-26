@@ -48,5 +48,114 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "6e9fe045cc00e63e",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet betyder att svenska som andraspråk inte längre ska vara ett eget ämne. Elever med stora behov ska i stället få grundläggande språkundervisning. I september 2026 gav regeringen en utredare i uppdrag att föreslå antingen en ny indelning av svenskämnena eller en sammanslagning till ett ämne med två kursplaner, där den ena gäller grundläggande svenska. Elever som läser enligt den kursplanen ska inte få betyg.",
+      "affected": [
+        {
+          "group": "Nybörjare i svenska",
+          "text": "Elever som är nybörjare i språket ska läsa enligt kursplanen för grundläggande svenska, utan betyg, och sedan gå över till ordinarie ämne så snart som möjligt.",
+          "cites": ["HEB1107"]
+        },
+        {
+          "group": "Elever som i dag läser svenska som andraspråk",
+          "text": "De kan i framtiden komma att läsa samma svenskämne som de flesta andra elever, eftersom utgångspunkten är att så många elever som möjligt ska läsa samma ämne.",
+          "cites": ["HEB1107"]
+        },
+        {
+          "group": "Lärare",
+          "text": "Lärare kan få mer blandade elevgrupper, och lärare har enligt Skolverket uttryckt oro för att kunskapen om andraspråksundervisning kan minska på skolorna.",
+          "cites": ["HEB1107"]
+        },
+        {
+          "group": "Elever i komvux på grundläggande nivå",
+          "text": "Av eleverna på grundläggande nivå är 94 procent utrikes födda, och direktivet kallar en särskild analys av deras situation befogad.",
+          "cites": ["HEB1107"]
+        }
+      ],
+      "cites": ["HEB1107", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen skriver i direktivet att dagens två svenskämnen riskerar att ge elever olika bra undervisning. Den pekar på brist på behöriga lärare, olika kravnivåer och att det är oklart vilket ämne en elev ska läsa. Regeringen vill att så många elever som möjligt läser samma ämne med samma kravnivå.",
+          "quote": {
+            "text": "Den nuvarande indelningen av svenskämnena riskerar att leda till att elever inte får en likvärdig undervisning av hög kvalitet. Ämnet svenska som andraspråk präglas av flera betydande utmaningar, såsom brist på behöriga lärare och utvecklingsbehov när det gäller undervisningen.",
+            "source": "HEB1107",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Regeringen återger i direktivet Skolverkets översyn från 2022, som varnar för risker med ett gemensamt svenskämne. Lärare befarar större skillnader inom elevgrupperna, och skolorna kan förlora kunskap om hur man undervisar elever som lär sig svenska som andraspråk. Regeringen själv nämner också risken för större grupper.",
+          "quote": {
+            "text": "Lärare har också, enligt Skolverket, framfört oro för att ett gemensamt svenskämne skulle innebära mer heterogena elevgrupper än i dag, vilket kan försvåra deras arbete. Det finns också en oro för att kompetensen inom andraspråksdidaktik skulle minska på skolorna.",
+            "source": "HEB1107",
+            "by": "Regeringen i direktivet, med hänvisning till Skolverket"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Regeringen gav den 3 september 2026 en särskild utredare i uppdrag att se över svenskämnena. Ett av de möjliga utfallen är att svenska som andraspråk slås samman med svenska och att en särskild kursplan i grundläggande svenska ersätter dagens ämne för nybörjare.",
+          "quote": {
+            "text": "En särskild utredare ska se över konstruktionen av ämnena svenska och svenska som andraspråk och lämna förslag som innebär att ämnena antingen delas in på ett annat sätt än i dag eller slås samman till ett ämne med två kursplaner, varav den ena ska avse grundläggande svenska.",
+            "source": "HEB1107",
+            "by": "Regeringen i direktivet"
+          }
+        },
+        "negative": {
+          "text": "Direktivet ger utredaren två vägar, och löftet om att avskaffa svenska som andraspråk som eget ämne är bara en av dem. Den andra vägen är två svenskämnen, där grundläggande svenska riktar sig till en mindre grupp nybörjare. Löftet gällde elever med stora behov av att lära sig språket.",
+          "quote": {
+            "text": "En ny struktur för svenskämnena skulle kunna åstadkommas på två sätt: antingen genom en indelning i två svenskämnen som benämns svenska och grundläggande svenska, eller genom ett samlat svenskämne för alla elever.",
+            "source": "HEB1107",
+            "by": "Regeringen i direktivet"
+          }
+        }
+      }
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att alla elever möts av samma kravnivå och får samma chans till vidare studier. Samtidigt kan den fråga om en gemensam ram ger varje elev det stöd just hennes språkliga förutsättningar kräver.",
+      "conservatism": "Den som utgår från konservatism kan värdera en gemensam kunskapsbas, till exempel litteraturhistoria, som alla elever delar. Samtidigt kan hen väga detta mot värdet av beprövad undervisning och den andraspråkskompetens som finns på skolorna.",
+      "socialism": "En socialistisk läsning kan värdera att likvärdig utbildning och lika kravnivåer minskar skillnader mellan elevgrupper. Samtidigt kan den fråga om större och mer blandade grupper, eller en period utan betyg, drabbar de elever som redan har minst resurser.",
+      "ecologism": "Ett ekologiskt perspektiv kan värdera att språkundervisning ger alla elever möjlighet att delta i samhällslivet och i lokalsamhället. Samtidigt kan det fästa uppmärksamhet vid om en ny ordning tar hänsyn till elevers olika bakgrund och förutsättningar."
+    }
+  },
+  "progress": {
+    "basis": "6e9fe045cc00e63e",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [
+      {
+        "text": "Regeringen har beslutat ett utredningsdirektiv. En särskild utredare ska föreslå en ny indelning av ämnena svenska och svenska som andraspråk eller en sammanslagning av dem.",
+        "cites": ["HEB1107"]
+      },
+      {
+        "text": "Direktivet säger att ett sammanslaget ämne ska ha två kursplaner, och att den ena ska avse grundläggande svenska för elever som är nybörjare i språket.",
+        "cites": ["HEB1107"]
+      }
+    ],
+    "remaining": [
+      {
+        "text": "Direktivet avskaffar inte svenska som andraspråk. Det ger en utredare i uppdrag att föreslå en ny indelning eller en sammanslagning, och ingen ändring av ämnena är beslutad.",
+        "cites": ["HEB1107"]
+      },
+      {
+        "text": "Direktivet tillåter en indelning i två ämnen, svenska och grundläggande svenska. Då kan ett eget ämne för elever med behov av andraspråksundervisning finnas kvar under ett annat namn.",
+        "cites": ["HEB1107"]
+      },
+      {
+        "text": "Direktivet tar upp att komvux på grundläggande nivå kan få avsteg från en ny ämnesstruktur, eftersom 40 000 av eleverna 2024 läste svenska som andraspråk.",
+        "cites": ["HEB1107"]
+      }
+    ],
+    "against": []
+  }
 }

@@ -58,5 +58,123 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "11d6df0b0ccc1a36",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet handlar om att stärka Natos europeiska del så att Europa kan försvaras, både militärt och mot hybridangrepp och cyberkrigföring. Regeringen har föreslagit och riksdagen har beslutat att regeringen under 2027 får sätta in svenska styrkor i Natos avskräckning och försvar, med högst 3 900 personer på marken, 850 till sjöss och 600 i luften. Styrkorna ska bland annat verka i Lettland och Finland.",
+      "affected": [
+        {
+          "group": "Försvarsmakten",
+          "text": "Försvarsmakten ska delta i Natos verksamhet som en del av sin ordinarie verksamhet, bland annat med ungefär 600 personer i Natos framskjutna närvaro i Finland.",
+          "cites": ["HE036"]
+        },
+        {
+          "group": "Allierade och grannländer",
+          "text": "Lettland och Finland får svenska markförband inom Natos framskjutna närvaro, och Sverige bidrar till luftförsvaret i Polen tillsammans med andra allierade.",
+          "cites": ["HE036"]
+        },
+        {
+          "group": "Riksdagen och regeringen",
+          "text": "Riksdagen sätter ramarna för insatsen, och utskottet vill att regeringen rapporterar till utskotten en gång per kvartal.",
+          "cites": ["HE01UFöU1"]
+        }
+      ],
+      "cites": ["HE036", "HE01UFöU1", "valmanifest-2026-l"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen skriver i propositionen att europeiska allierade och Kanada just nu tar ett större ansvar för det konventionella försvaret av Europa. Den menar också att Sveriges och Finlands Natomedlemskap gör alliansen starkare i Nordeuropa. Ett starkare europeiskt ansvar inom Nato är alltså något som alliansen själv rör sig mot.",
+          "quote": {
+            "text": "Inom alliansen pågår ett bördeskifte som innebär att europeiska allierade och Kanada tar ett större ansvar för det konventionella försvaret av Europa, bland annat genom ökade försvarsinvesteringar.",
+            "source": "HE036",
+            "by": "Regeringen i propositionen"
+          }
+        },
+        "negative": {
+          "text": "Vänsterpartiet och Miljöpartiet välkomnar fokus på närområdet i ett särskilt yttrande i betänkandet. De invänder ändå mot hur ett starkare europeiskt Nato ser ut i praktiken, eftersom det kan föra med sig kärnvapenövningar där svenska förband deltar.",
+          "quote": {
+            "text": "Vår uppfattning är dock att svenska förband inte ska delta i övningsverksamhet som inkluderar moment med kärnvapen. Vi beklagar att regeringen inte verkar för ett förbud mot kärnvapen på svensk mark.",
+            "source": "HE01UFöU1",
+            "by": "Särskilt yttrande (V, MP) i betänkandet"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Regeringen beslutade den 5 juni 2026 att Försvarsmakten ska delta med cirka 600 personer i Natos framskjutna närvaro i Finland. I oktober 2026 föreslog regeringen att svenska förband om högst 3 900 personer på mark, 850 till sjöss och 600 i luften ska bidra till Natos försvar under 2027, och utskottets majoritet ställde sig bakom det.",
+          "quote": {
+            "text": "Utskottet anser vidare att Sverige, utifrån sitt geostrategiska läge och sina säkerhetspolitiska intressen, ska ta ett särskilt ansvar för att stärka alliansens försvar av Nordeuropa.",
+            "source": "HE01UFöU1",
+            "by": "Utskottets majoritet i betänkandet"
+          }
+        },
+        "negative": {
+          "text": "Löftet gäller att utveckla Natos europeiska del både militärt och mot hybridangrepp och cyberkrigföring. Beslutet i betänkandet gäller däremot svenska väpnade styrkor som bidrag till Natos avskräckning och försvar, så det täcker den militära delen av löftet.",
+          "quote": {
+            "text": "De svenska väpnade styrkorna kommer som utgångspunkt att vara bidrag till Natos samlade fredstida verksamhet för avskräckning, vilket också är huvudsyftet.",
+            "source": "HE01UFöU1",
+            "by": "Utskottets majoritet i betänkandet"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HE036",
+      "figures": [],
+      "notes": [
+        "Regeringen bedömer att kostnaderna för de svenska bidragen under 2027 ryms inom de befintliga ekonomiska ramarna för utgiftsområde 6 Försvar och samhällets krisberedskap.",
+        "Deltagandet prioriteras som en del av Försvarsmaktens ordinarie verksamhet.",
+        "Överlåtelsen av vissa förvaltningsuppgifter till Nato medför i sig inte några kostnader."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid samarbete mellan fria demokratier och vid att styrkorna verkar enligt internationell rätt och med riksdagens ramar. Spänningen ligger i att makt över väpnade styrkor och befäl överlämnas till en gemensam militär ledning.",
+      "conservatism": "Den som utgår från konservativa tankar kan värdera att staten tar ansvar för landets och grannländernas säkerhet och håller fast vid beprövade allianser. Spänningen ligger i att svenskt befäl överlämnas till Nato och att styrkor under Natos befäl får agera på svenskt territorium.",
+      "socialism": "Den som utgår från socialistiska tankar kan värdera solidariteten mellan länder och att insatsen syftar till att avskräcka och förhindra krig. Spänningen ligger i att resurser går till militär verksamhet och att styrkor i en militärallians kan dras in i ett väpnat angrepp.",
+      "ecologism": "Den som utgår från ekologiska tankar kan värdera att insatsen vill bevara fred och säkerhet i vårt närområde, eftersom krig hotar både människor och natur. Spänningen ligger i att en växande militär verksamhet kräver resurser och kan stå i konflikt med en tanke om försiktighet och nedrustning."
+    }
+  },
+  "progress": {
+    "basis": "11d6df0b0ccc1a36",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [
+      {
+        "text": "Regeringen beslutade den 5 juni 2026 att Försvarsmakten ska delta med cirka 600 personer i Natos framskjutna närvaro i Finland och fortsätta utveckla den, med Sverige som ramverksnation.",
+        "cites": ["HE036"]
+      },
+      {
+        "text": "Riksdagen fattade den 4 juni 2026 ett särskilt beslut om Sveriges bidrag till Natos framskjutna närvaro i Finland. Beslutet gäller till och med den 31 december 2026.",
+        "cites": ["HE01UFöU1"]
+      },
+      {
+        "text": "Utskottet föreslår att regeringen under 2027 får sätta in högst 3 900 personer på marken, 850 till sjöss och 600 i luften för att bidra till Natos avskräckning och försvar.",
+        "cites": ["HE01UFöU1", "HE036"]
+      },
+      {
+        "text": "Propositionen föreslår att Nato under 2027 får vidta militära försvarsåtgärder på svenskt territorium inom den framskjutna närvaron i Finland, med svenskt förband baserat i Boden.",
+        "cites": ["HE036"]
+      }
+    ],
+    "remaining": [
+      {
+        "text": "Propositionen föreslår bidrag med mark-, sjö- och luftförband. Den innehåller inga åtgärder för att stärka Natos europeiska del mot hybridangrepp eller cyberkrigföring.",
+        "cites": ["HE036"]
+      },
+      {
+        "text": "Regeringen vill att Sveriges ansvar som ramverksnation för den framskjutna närvaron i Finland ska vara långsiktigt. Det föreslagna beslutet om styrkor och överlåtelse gäller till och med 2027.",
+        "cites": ["HE01UFöU1", "HE036"]
+      }
+    ],
+    "against": []
+  }
 }

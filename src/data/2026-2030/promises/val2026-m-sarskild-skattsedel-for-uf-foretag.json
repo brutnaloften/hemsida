@@ -48,5 +48,123 @@
       "outcome": "not_addressed",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "76def92b943c53f2",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Löftet gäller en särskild skattsedel för UF-företag, alltså elevers företag inom Ung Företagsamhet. I dag kan eleverna inte få F-skatt, så en kund som köper en tjänst kan bli skyldig att göra skatteavdrag, betala arbetsgivaravgifter och lämna kontrolluppgift. Förslaget i promemorian är en ny form av preliminärskatt, ÖA-skatt, som liknar F-skatt. Eleverna ansöker själva och betalar in sin skatt och sina avgifter. Reglerna är frivilliga.",
+      "affected": [
+        {
+          "group": "Elever i övningsföretag",
+          "text": "Eleverna kan ansöka om ÖA-skatt och själva betala in sin preliminära skatt och sina socialavgifter, vilket ger dem ett större eget ansvar.",
+          "cites": ["HEB421"]
+        },
+        {
+          "group": "Kunder",
+          "text": "Privatpersoner och företag som köper tjänster av ett övningsföretag får mindre administration, eftersom eleverna redovisar och betalar skatten själva.",
+          "cites": ["HEB421"]
+        },
+        {
+          "group": "Gymnasieskolor",
+          "text": "Vissa gymnasieskolor avstår i dag från att låta eleverna sälja tjänster, och de nya reglerna ska göra det enklare för skolorna att tillåta det.",
+          "cites": ["HEB421"]
+        }
+      ],
+      "cites": ["valmanifest-2026-m", "HEB421"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Utredningen i Ds 2026:21 beskriver att dagens regler avskräcker övningsföretag från att sälja tjänster. Kunden kan bli skyldig att göra skatteavdrag, betala arbetsgivaravgifter och lämna kontrolluppgift. Det drabbar enligt utredningen särskilt yrkesprogram som bygg, el och VVS, där eleverna ofta vill driva eget företag senare.",
+          "quote": {
+            "text": "Enligt UF gör nuvarande skatteregler det nästan omöjligt att driva ett UF-företag inom tjänstesektorn.",
+            "source": "HEB421",
+            "by": "Utredningen i Ds 2026:21, om Ung Företagsamhets syn"
+          }
+        },
+        "negative": {
+          "text": "Utredningen i Ds 2026:21 räknar med att nyttan blir begränsad. Elever som bara säljer varor har ingen nytta av ett särskilt förfarande, och reglerna är frivilliga. Eleven tar dessutom över ansvaret för att betala in skatt och avgifter, vilket kan göra att somliga väljer bort det.",
+          "quote": {
+            "text": "Vissa elever som säljer tjänster kanske föredrar det ordinarie skatteinbetalningsförfarandet eftersom det förenklade förfarandet innebär ett större eget personligt ansvar för eleven.",
+            "source": "HEB421",
+            "by": "Utredningen i Ds 2026:21"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Regeringen lät ta fram departementspromemorian Ds 2026:21, som är daterad den 19 november 2026. Den föreslår en ny form av debiterad preliminärskatt, ÖA-skatt, för unga i övningsföretag. Den som godkänns betalar själv in preliminärskatt och socialavgifter, och kunden gör inget skatteavdrag.",
+          "quote": {
+            "text": "Regelverket bör efterlikna F-skatt så långt det är möjligt och lämpligt.",
+            "source": "HEB421",
+            "by": "Utredningen i Ds 2026:21"
+          }
+        },
+        "negative": {
+          "text": "Förslaget gäller bara den som ansöker och blir godkänd, och med enstaka undantag bara personer mellan 16 och 20 år. Det är alltså ett valbart förfarande för den enskilde och inte en skattsedel som alla UF-företag automatiskt får.",
+          "quote": {
+            "text": "Om den unge inte ansöker om att få tillämpa det särskilda regelverket, eller ansökan inte blir godkänd, gäller alltså vanliga skatteförfaranderegler.",
+            "source": "HEB421",
+            "by": "Utredningen i Ds 2026:21"
+          }
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HEB421",
+      "figures": [
+        {
+          "value": "41 000",
+          "unit": "elever per år",
+          "text": "Utredningen antar att cirka så många elever driver övningsföretag varje år, men inte alla bedöms använda det nya förfarandet.",
+          "quote": "Utredningen gör ett antagande om att cirka 41 000 elever driver övningsföretag varje år även i fortsättningen"
+        }
+      ],
+      "notes": [
+        "Utredningen bedömer att andelen övningsföretag som säljer tjänster troligen ökar, snarare än att antalet övningsföretag ökar totalt.",
+        "Kunder får enklare administration, eftersom ungdomarna tar över redovisning och inbetalning av sin preliminära skatt.",
+        "Utredningen bedömer att konkurrensen för företag som säljer liknande tjänster bara skulle öka helt marginellt.",
+        "Om regleringen inte införs gäller de vanliga reglerna, vilket leder till att gymnasieskolor väljer bort tjänsteförsäljning."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att unga får ta eget ansvar för sin skatt och driva företag med mindre krångel. Samtidigt kan den uppmärksamma att ett större personligt ansvar inte passar alla elever, vilket är en orsak till att reglerna är frivilliga.",
+      "conservatism": "Den som utgår från konservatism kan värdera att reglerna bygger på ett etablerat utbildningskoncept och liknar den invanda F-skatten. Samtidigt kan hen väga in att ett nytt skatteförfarande för unga innebär en ny ordning vars följder är svåra att förutse.",
+      "socialism": "En socialistisk läsning kan lägga vikt vid att fler elever på yrkesprogram får möjlighet att pröva företagande, så att möjligheten inte bara finns på vissa program. Samtidigt kan den fråga om unga bär ett större ansvar än de bör, när eleven själv ska sköta skatten.",
+      "ecologism": "Den som utgår från ekologism kan se värdet i att unga lär sig driva verksamhet i liten skala, med tjänster som bygg, el och VVS som kan höra till omställningen. Samtidigt säger förslaget inget om hållbarhet, så perspektivet får vägas mot ett i första hand administrativt syfte."
+    }
+  },
+  "progress": {
+    "basis": "76def92b943c53f2",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [
+      {
+        "text": "Promemorian Ds 2026:21 föreslår att unga i övningsföretag, bland annat UF-företag, kan ansöka om en ny form av debiterad preliminärskatt, ÖA-skatt, som liknar F-skatt.",
+        "cites": ["HEB421"]
+      },
+      {
+        "text": "Promemorian föreslår att eleverna själva ska betala in sin preliminärskatt och sina socialavgifter för ersättning för tjänster. Då görs inget skatteavdrag när kunden betalar.",
+        "cites": ["HEB421"]
+      }
+    ],
+    "remaining": [
+      {
+        "text": "Promemorian innehåller förslag. Ingen lag om ÖA-skatt eller någon annan särskild skattsedel för UF-företag är beslutad av riksdagen.",
+        "cites": ["HEB421"]
+      },
+      {
+        "text": "Förslaget gör ÖA-skatt valbar för eleven. Den som inte ansöker, eller inte blir godkänd, omfattas av de vanliga skattereglerna.",
+        "cites": ["HEB421"]
+      }
+    ],
+    "against": []
+  }
 }

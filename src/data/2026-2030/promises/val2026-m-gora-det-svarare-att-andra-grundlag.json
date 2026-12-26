@@ -68,5 +68,97 @@
       "relevance": "full",
       "note": null
     }
-  ]
+  ],
+  "analysis": {
+    "basis": "c2781f546a8fbbd2",
+    "date": "2026-12-26",
+    "model": "claude-sonnet-5-5",
+    "meaning": {
+      "by": "ai",
+      "text": "Regeringen lade fram ett förslag om att ändra regeringsformen så att det blir svårare att ändra grundlag. Idag krävs två likalydande beslut med ett riksdagsval emellan. Enligt förslaget ska minst hälften av riksdagens ledamöter rösta för det första, vilande beslutet. Minst två tredjedelar ska rösta för det andra beslutet efter valet. Lagändringarna börjar gälla 1 april 2027.",
+      "affected": [
+        {
+          "group": "Riksdagens ledamöter",
+          "text": "Ledamöterna behöver rösta för ändringar i två steg, och det andra beslutet kräver minst två tredjedelar av ledamöterna.",
+          "cites": ["HE01KU4"]
+        },
+        {
+          "group": "Domare och domstolar",
+          "text": "Förslaget tydliggör att rättskipande verksamhet utövas av oberoende domstolar och ändrar regler om bland annat avgångsskyldighet på grund av ålder för ordinarie domare.",
+          "cites": ["HE01KU4"]
+        },
+        {
+          "group": "Lagrådet",
+          "text": "Förslag till grundlag om grundläggande fri- och rättigheter ska omfattas av Lagrådets granskningsområde.",
+          "cites": ["HE01KU4"]
+        }
+      ],
+      "cites": ["HC03165", "HE01KU4", "valmanifest-2026-m"]
+    },
+    "perspectives": {
+      "by": "ai",
+      "promise": {
+        "positive": {
+          "text": "Regeringen skriver i propositionen att grundlagarna uttrycker värden som samhället bygger på och att de inte bör kunna ändras alltför snabbt och enkelt. Den menar att högre krav ger skydd om demokratin kommer under tryck, som i flera andra länder.",
+          "quote": {
+            "text": "På det sättet kan den demokratiska styrelseformen skyddas även i en situation där en hastigt uppblossad folkopinion ifrågasätter annars vedertagna grundprinciper.",
+            "source": "HC03165",
+            "by": "Regeringen i propositionen"
+          }
+        },
+        "negative": {
+          "text": "SD reserverade sig mot förslaget i konstitutionsutskottets betänkande. Partiet välkomnar ett starkare skydd för vissa fundamentala delar men anser att ett generellt krav på kvalificerad majoritet för alla grundlagsändringar är alltför långtgående.",
+          "quote": {
+            "text": "Som förslaget är utformat riskerar det att leda till att nödvändiga, brådskande eller tekniska ändringar som stöds av en kammarmajoritet kan blockeras av en förhållandevis liten minoritet.",
+            "source": "HE01KU4",
+            "by": "Reservation (SD) i betänkandet"
+          }
+        }
+      },
+      "execution": {
+        "positive": {
+          "text": "Efter att löftet gavs föreslog konstitutionsutskottet i oktober 2026 att riksdagen slutligt antar ändringen, och beslutet ledde till lag 2026:1895 om ändring i regeringsformen. Kravet på kvalificerad majoritet i det andra beslutet gäller även huvudbestämmelser i riksdagsordningen, och det vilande beslutet ska som huvudregel fattas senast fyra månader före valdagen."
+        }
+      }
+    },
+    "effects": {
+      "by": "ai",
+      "doc": "HC03165",
+      "figures": [],
+      "notes": [
+        "Regeringen bedömer att ändringarna, bland annat beslutsreglerna vid grundlagsändring, inte får någon inverkan på statens budget eller några andra samhällsekonomiska konsekvenser för det allmänna eller enskilda.",
+        "Förslagen bedöms inte få konsekvenser för brottsligheten, offentlig service i olika delar av landet eller villkoren för små företag, och de har ingen påverkan på den kommunala självstyrelsen.",
+        "Ändrad ledningsform för domstolsadministrationen bedöms ge marginella kostnader som ryms inom befintliga anslagsramar."
+      ]
+    },
+    "ideology": {
+      "by": "ai",
+      "liberalism": "En liberal läsning lägger vikt vid att högre krav skyddar individens fri- och rättigheter och begränsar risken att en tillfällig majoritet ändrar spelreglerna. Spänningen är att kravet på två tredjedelar kan göra det svårare för en folkvald majoritet att få igenom ändringar.",
+      "conservatism": "Den som utgår från konservativa tankegångar kan värdera att grundlagen blir mer beständig och att ändringar sker med eftertanke och inte under ett hastigt uppblossat opinionstryck. Spänningen är att ett hårdare lås också kan hindra nödvändiga anpassningar när samhället förändras.",
+      "socialism": "En socialistisk läsning kan värdera att ett starkare skydd för demokratin och för domstolarnas oberoende gör det svårare att rubba folkstyrets grunder. Spänningen är att kravet på kvalificerad majoritet kan begränsa en folkmajoritets möjlighet att genomföra reformer.",
+      "ecologism": "Ur ett ekologiskt perspektiv kan beständiga grundlagar ge långsiktighet och stabilitet i en demokratisk ordning. Spänningen är att ett högre krav kan göra det svårare att på kort tid ändra grundlag, om samhällsutmaningar kräver snabba förändringar."
+    }
+  },
+  "progress": {
+    "basis": "c2781f546a8fbbd2",
+    "date": "2026-12-26",
+    "by": "ai",
+    "model": "claude-sonnet-5-5",
+    "done": [
+      {
+        "text": "Lag (2026:1895) om ändring i regeringsformen är beslutad. Ändringen gör det svårare att ändra grundlag och träder i kraft den 1 april 2027.",
+        "cites": ["sfs-2026-1895", "HE01KU4"]
+      },
+      {
+        "text": "Konstitutionsutskottet föreslår att riksdagen slutligt antar förslaget. Det kräver minst hälften av ledamöterna för ett vilande beslut och minst två tredjedelar för det andra beslutet efter ett val.",
+        "cites": ["HE01KU4"]
+      },
+      {
+        "text": "Kraven gäller också när huvudbestämmelser i riksdagsordningen ändras som grundlag. Ett vilande beslut måste som huvudregel fattas senast fyra månader före valdagen.",
+        "cites": ["HE01KU4"]
+      }
+    ],
+    "remaining": [],
+    "against": []
+  }
 }

@@ -1,0 +1,354 @@
+/**
+ * The Klart / Återstår / Motverkar writer (bead hemsida-jpgr, docs/design/analys-page.md, "Rules
+ * for a line"). One short model call per promise; the answer is checked against the line rules and
+ * the verdict-dependent list rules (`progressIssues` in src/schema/progress.ts) before it is stored
+ * as `progress`.
+ */
+import { z } from 'zod';
+import {
+  evidenceBasis,
+  progressCiteId,
+  progressIssues,
+  PROGRESS_JUDGEMENT_WORDS,
+  PROGRESS_TIME_WORDS,
+  progressSchema,
+  type Progress,
+  type PromiseRecord,
+} from '../schema.ts';
+import { createStructuredJudgeFactory } from '../submission/structured-judge.ts';
+import { NO_CREDENTIALS_RULE, UNTRUSTED_DATA_RULE } from '../submission/untrusted.ts';
+import { absenceSentences } from '../write-reasoning.ts';
+import {
+  citedTexts,
+  commonProblems,
+  mergeNetChange,
+  startingPointProblems,
+  unsupportedNumbers,
+  yearsIn,
+} from './checks.ts';
+import {
+  BEFORE_PROMISE_RULE,
+  beforePromise,
+  deliveringLaws,
+  executionAllowed,
+  NET_CHANGE_RULE,
+  renderMaterial,
+  STARTING_POINT_RULE,
+  type AnalysisContext,
+} from './material.ts';
+
+export const PROGRESS_TEMPLATE_VERSION = 'v3';
+
+export const PROGRESS_INSTRUCTIONS = `Du skriver korta listor om ett politiskt löfte för en svensk granskningssajt: vad dokumenten visar är gjort (done), vilka delar av löftet dokumenten inte levererar (remaining) och vad som motverkar löftet (against). Listorna visas under sajtens bedömning, så att läsaren snabbt ser vad som är gjort och vad som inte är det. Läsaren är en vanlig medborgare utan förkunskaper.
+
+Regler:
+- Använd bara fakta som finns i dokumenten nedan. Varje siffra i en rad ska stå i ett dokument som raden citerar. Gissa inte.
+- ${STARTING_POINT_RULE} Ett förslag eller en lag som inte ändrar något jämfört med läget när löftet gavs hör hemma under remaining, aldrig under done. ${NET_CHANGE_RULE}
+- ${BEFORE_PROMISE_RULE}
+- done: det ett dokument visar är gjort efter att löftet gavs, mätt mot löftet. Varje rad citerar minst ett dokument som täcker hela eller en del av löftet, aldrig ett dokument som motverkar det och aldrig bara dokument från före löftet. Finns en utfärdad lag (sfs) som täcker hela eller en del av löftet, säger första raden att lagen är beslutad och citerar lagen: ett utskotts förslag är inte det slutliga beslutet. Nämn inga år före löftet i done.
+- remaining: de delar av löftet som dokumenten inte levererar. Första raden är den största luckan. Blir det ingen förändring jämfört med utgångsläget säger första raden det. Ta inte med steg som inte skulle leverera löftet ändå: om ett förslag inte ändrar något är det ingen lucka att riksdagen inte har röstat om det. Säger en rad att något saknas i ett dokument eller inte finns med där, ska raden citera det dokumentet, och dokumentet självt ska visa det.
+- against: dokument som motverkar löftet. Varje rad citerar ett dokument som motverkar löftet.
+- När något börjar gälla hör inte hemma i remaining eller against: ett datum för ikraftträdande är ingen lucka.
+- Högst fyra rader per lista. Lämna en lista tom hellre än att tänja den.
+- Varje rad är ett sakligt påstående på 20–220 tecken, en eller två meningar. Inga tidsord: skriv aldrig "ännu", "än så länge", "hittills", "fortfarande", "inte hunnit" eller "återstår". Rubriken på sajten säger vilken tid som gäller, så raden ska vara sann också när mandatperioden är slut. Inga värderande ord som "bara", "endast", "enbart", "äntligen" eller "tyvärr". Skriv aldrig att något "bara är ett förslag", och kritisera inte tiden.
+- Skriv inte orden "uppfyllt", "brutet" eller "AI", och hänvisa inte till sajtens bedömning. Nämn inga dokument-id i texten; dokumenten anges i cites. Skriv inte om underlaget, utdragen eller anteckningarna, och inled aldrig med "Dokumenten visar" eller "Dokumenten innehåller": säg vilket dokument det gäller och vad det säger ("Propositionen föreslår ...", "Regeringen har inte ...").
+- Svenska: hela meningar med verb, aktiv form med namngiven aktör, vanliga ord. Små bokstäver för riksdagen och regeringen mitt i en mening. Inget tankstreck av engelsk typ (—). Inled inte en mening med en siffra.
+- cites är en kommaseparerad lista med dokumentens id, som de står efter "Dokument, id" eller "Belägg, id" nedan. Källan (valmanifestet eller överenskommelsen) citeras aldrig i listorna.
+- Är partiet i opposition: done tar bara upp vad partiet självt har gjort i riksdagen (egna motioner, reservationer det står bakom) och riksdagsbeslut i frågan. remaining tar bara upp luckor i partiets egna steg mätt mot löftet. Skriv aldrig att regeringen inte har gjort något: partiet bedöms inte efter regeringens steg.
+- I "notes" skriver du på engelska, kort, vad som var svårt eller osäkert. Det visas inte på sajten.
+
+Svarsfälten: done_1_text till done_4_text med done_1_cites till done_4_cites, likadant för remaining och against. Lämna oanvända fält tomma ("").
+
+${UNTRUSTED_DATA_RULE}
+${NO_CREDENTIALS_RULE}`;
+
+export const LIST_KEYS = ['done', 'remaining', 'against'] as const;
+type ListKey = (typeof LIST_KEYS)[number];
+const SLOTS = [1, 2, 3, 4] as const;
+const FLAT_KEYS = [
+  ...LIST_KEYS.flatMap((k) => SLOTS.flatMap((i) => [`${k}_${i}_text`, `${k}_${i}_cites`])),
+  'net_change',
+  'notes',
+];
+
+export const PROGRESS_JSON_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: FLAT_KEYS,
+  properties: Object.fromEntries(FLAT_KEYS.map((k) => [k, { type: 'string' }])),
+} as const;
+
+export const flatProgressSchema = z.strictObject(
+  Object.fromEntries(FLAT_KEYS.map((k) => [k, z.string()])) as Record<string, z.ZodString>,
+);
+export type FlatProgress = Record<string, string>;
+
+export interface RawLine {
+  text: string;
+  cites: string[];
+}
+export type RawProgress = Record<ListKey, RawLine[]> & { net_change: string; notes: string };
+
+const splitCites = (s: string) =>
+  s
+    .split(/[,;\s]+/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+
+export function unflattenProgress(flat: FlatProgress): RawProgress {
+  const list = (k: ListKey) =>
+    SLOTS.map((i) => ({
+      text: (flat[`${k}_${i}_text`] ?? '').trim(),
+      cites: splitCites(flat[`${k}_${i}_cites`] ?? ''),
+    })).filter((l) => l.text !== '');
+  return {
+    done: list('done'),
+    remaining: list('remaining'),
+    against: list('against'),
+    net_change: (flat.net_change ?? '').trim(),
+    notes: flat.notes ?? '',
+  };
+}
+
+export function flattenProgress(raw: RawProgress): FlatProgress {
+  const out: FlatProgress = { net_change: raw.net_change, notes: raw.notes };
+  for (const k of LIST_KEYS) {
+    for (const i of SLOTS) {
+      const line = raw[k][i - 1];
+      out[`${k}_${i}_text`] = line?.text ?? '';
+      out[`${k}_${i}_cites`] = line?.cites.join(', ') ?? '';
+    }
+  }
+  return out;
+}
+
+/**
+ * Drops cites of the promise's own source: the lists cite evidence only, and a model that cites the
+ * manifesto beside a document still has the document to stand on. Run before the checks.
+ */
+export function withoutSourceCites(raw: RawProgress, ctx: AnalysisContext): RawProgress {
+  const source = ctx.promise.source.id;
+  const clean = (lines: RawLine[]) =>
+    lines.map((l) => ({ ...l, cites: l.cites.filter((c) => c !== source) }));
+  return {
+    ...raw,
+    done: clean(raw.done),
+    remaining: clean(raw.remaining),
+    against: clean(raw.against),
+  };
+}
+
+/** Verdicts the lists are written for (the schema refuses them on the rest). */
+const NO_PROGRESS = new Set(['unassessed', 'no_evidence', 'not_assessable']);
+
+/**
+ * Whether a promise gets lists at all: a verdict that has them, and for an opposition promise a
+ * step the party took itself (docs/design/analys-page.md, "Opposition promises").
+ */
+export function progressAllowed(ctx: AnalysisContext): boolean {
+  return !NO_PROGRESS.has(ctx.promise.verdict.value) && executionAllowed(ctx);
+}
+
+export function renderProgressPrompt(ctx: AnalysisContext): string {
+  const extra: string[] = [];
+  if (ctx.opposition) {
+    extra.push(
+      `Partiet är i opposition. Partiets egna steg i dokumenten: ${ctx.opposition.acts.join('; ') || 'inga'}.`,
+    );
+  }
+  const v = ctx.promise.verdict.value;
+  if (v === 'fulfilled') extra.push('Löftet är genomfört: lämna remaining och against tomma.');
+  if (v === 'partially_fulfilled') {
+    extra.push('Löftet är delvis genomfört: done och remaining har minst en rad var.');
+  }
+  if (v === 'broken') extra.push('Löftet har brutits: against har minst en rad, remaining är tom.');
+  const laws = deliveringLaws(ctx);
+  if (laws.length > 0 && (v === 'fulfilled' || v === 'partially_fulfilled')) {
+    extra.push(
+      `Utfärdad lag som levererar löftet: ${laws.join(', ')}. Första raden i done säger att lagen är beslutad och citerar den.`,
+    );
+  }
+  return renderMaterial(ctx, { extra });
+}
+
+/** "Samma nivå" and "oförändrad" describe zero net change, which is never done. */
+const ZERO_CHANGE = /samma nivå|oförändrad|ingen förändring|lika hög som|lika låg som/i;
+/** Steps only a government takes; an opposition party is not judged by them. */
+const GOVERNMENT_GAP =
+  /regeringen\s+(?:har\s+)?(?:inte|ej|aldrig)\b|regeringen\s+har\s+inte\s+lagt/i;
+const OPPOSITION_DONE_KINDS = new Set(['mot', 'bet', 'sfs']);
+
+export interface LineProblem {
+  where: string;
+  problem: string;
+}
+
+/** Problems that make an answer unusable; the run retries once with them, then gives up. */
+export function progressProblems(raw: RawProgress, ctx: AnalysisContext): LineProblem[] {
+  const out: LineProblem[] = [];
+  const kinds = new Map<string, string>();
+  const early = new Set<string>();
+  for (const e of ctx.promise.evidence) {
+    const id = progressCiteId(e);
+    if (id === undefined) continue;
+    kinds.set(id, e.kind);
+    if ('date' in e && typeof e.date === 'string' && beforePromise(ctx, e.date)) early.add(id);
+  }
+  const netChange = mergeNetChange(ctx.netChange, raw.net_change);
+  const promiseYear = ctx.promiseDate ? Number(ctx.promiseDate.slice(0, 4)) : undefined;
+  const laws = deliveringLaws(ctx);
+  const v = ctx.promise.verdict.value;
+  if (
+    laws.length > 0 &&
+    (v === 'fulfilled' || v === 'partially_fulfilled') &&
+    !raw.done.some((l) => l.cites.some((c) => laws.includes(c)))
+  ) {
+    out.push({
+      where: 'done',
+      problem: `a law delivers the promise (${laws.join(', ')}): a done line states that it is decided and cites it`,
+    });
+  }
+  if (!['none', 'some', 'not_applicable'].includes(raw.net_change)) {
+    out.push({ where: 'net_change', problem: 'net_change is none, some or not_applicable' });
+  }
+  if (raw.net_change === 'none' && raw.done.length > 0) {
+    out.push({
+      where: 'done',
+      problem:
+        'net_change is none: a proposal or law that changes nothing from the starting point goes under remaining, not done',
+    });
+  }
+  for (const k of LIST_KEYS) {
+    raw[k].forEach((line, i) => {
+      const where = `${k}_${i + 1}`;
+      const t = line.text;
+      if (t.length < 20 || t.length > 220) {
+        out.push({ where, problem: `text is ${t.length} characters, expected 20–220` });
+      }
+      const time = PROGRESS_TIME_WORDS.exec(t);
+      if (time) out.push({ where, problem: `time word ("${time[0]}")` });
+      const judge = PROGRESS_JUDGEMENT_WORDS.exec(t);
+      if (judge) out.push({ where, problem: `judging word ("${judge[0]}")` });
+      for (const problem of commonProblems(t, {
+        termRunning: ctx.termRunning,
+        negative: k !== 'done',
+      })) {
+        out.push({ where, problem });
+      }
+      for (const c of line.cites) {
+        if (!kinds.has(c)) out.push({ where, problem: `cites ${c}, which is not in the material` });
+      }
+      for (const n of unsupportedNumbers(t, citedTexts(ctx, line.cites))) {
+        out.push({ where, problem: `the figure ${n} is in none of the documents the line cites` });
+      }
+      if (line.cites.length === 0) {
+        for (const s of absenceSentences(t)) {
+          out.push({
+            where,
+            problem: `says something is missing without citing the document: "${s}"`,
+          });
+        }
+      }
+      // A remaining line names the missing change ("En sänkning av elskatten."); done is barred above.
+      if (k === 'against') {
+        for (const problem of startingPointProblems(t, netChange)) out.push({ where, problem });
+      }
+      if (k === 'done' && line.cites.length > 0 && line.cites.every((c) => early.has(c))) {
+        out.push({
+          where,
+          problem: 'cites only documents from before the promise: earlier steps are not delivery',
+        });
+      }
+      if (k === 'done' && promiseYear !== undefined) {
+        for (const y of yearsIn(t)) {
+          if (y < promiseYear) {
+            out.push({
+              where,
+              problem: `describes a step from ${y}, before the promise was made: that is not delivery`,
+            });
+          }
+        }
+      }
+      if (k === 'done' && ZERO_CHANGE.test(t)) {
+        out.push({
+          where,
+          problem: 'describes no change from the starting point: that is remaining, not done',
+        });
+      }
+      if (ctx.opposition) {
+        if (k === 'remaining' && GOVERNMENT_GAP.test(t)) {
+          out.push({
+            where,
+            problem: 'lists a step only the government can take for an opposition promise',
+          });
+        }
+        if (
+          k === 'done' &&
+          !line.cites.some((c) => OPPOSITION_DONE_KINDS.has(kinds.get(c) ?? ''))
+        ) {
+          out.push({
+            where,
+            problem:
+              "an opposition promise's done line cites the party's own motion, a betänkande with its reservation, or a Riksdag decision",
+          });
+        }
+      }
+    });
+  }
+  // The verdict rules and cite targets, as the schema will check them.
+  const draft = toProgressRecord(raw, ctx.promise, { model: 'draft', date: '2000-01-01' }, false);
+  for (const issue of progressIssues({ ...ctx.promise, progress: draft })) {
+    out.push({ where: issue.path.slice(1).join('.') || 'progress', problem: issue.message });
+  }
+  const parsed = progressSchema.safeParse(draft);
+  if (!parsed.success) {
+    for (const i of parsed.error.issues) {
+      out.push({ where: i.path.join('.') || 'progress', problem: i.message });
+    }
+  }
+  return out;
+}
+
+function toProgressRecord(
+  raw: RawProgress,
+  promise: PromiseRecord,
+  meta: { model: string; date: string },
+  validate: boolean,
+): Progress {
+  const record = {
+    basis: evidenceBasis(promise),
+    date: meta.date,
+    by: 'ai' as const,
+    model: meta.model,
+    done: raw.done,
+    remaining: raw.remaining,
+    against: raw.against,
+  };
+  return validate ? progressSchema.parse(record) : record;
+}
+
+/** The record stored as `progress`. Throws if it does not satisfy the field schema. */
+export function toProgress(
+  raw: RawProgress,
+  promise: PromiseRecord,
+  meta: { model: string; date: string },
+): Progress {
+  return toProgressRecord(raw, promise, meta, true);
+}
+
+export const progressJudge = createStructuredJudgeFactory<{ prompt: string }, FlatProgress>({
+  toolName: 'write_progress',
+  toolDescription: 'Write the done / remaining / against lists for the promise.',
+  schema: flatProgressSchema,
+  jsonSchema: PROGRESS_JSON_SCHEMA as unknown as Record<string, unknown>,
+  renderUserMessage: (c) => c.prompt,
+  maxOutputTokens: 2000,
+  fakeOutput: () =>
+    flattenProgress({
+      done: [],
+      remaining: [{ text: 'Den falska modellen skriver den här raden i tester.', cites: [] }],
+      against: [],
+      net_change: 'not_applicable',
+      notes: 'fake',
+    }),
+});
