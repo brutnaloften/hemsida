@@ -17,12 +17,49 @@
   "committee": "KU",
   "keywords": ["åldersgräns", "sociala medier", "barn och unga", "15 år"],
   "verdict": {
-    "value": "unassessed",
-    "reasoning": "",
-    "date": "2026-11-25",
-    "history": []
+    "value": "in_progress",
+    "assessedBy": "ai",
+    "reasoning": "Regeringen beslutade i oktober 2025 att utreda en åldersgräns för barns användning av sociala medier (Dir. 2025:91). I delbetänkandet SOU 2026:35 den 2 juni 2026 föreslog utredningen en ny lag med vissa undantag, där barn inte får ha inloggad tillgång till sociala medier före det år de fyller 15 år. Lagen ska enligt förslaget börja gälla den 1 januari 2028. Direktivet och delbetänkandet kom före mandatperioden. I oktober 2026 gav regeringen utredningen längre tid för det återstående arbetet, till den 31 december 2026 (Dir. 2026:123). Löftet kräver en lag, och dokumenten visar hittills utredningens förslag.",
+    "date": "2026-12-26",
+    "history": [
+      {
+        "value": "unassessed",
+        "reasoning": "",
+        "date": "2026-11-25"
+      }
+    ]
   },
   "evidence": [
+    {
+      "kind": "dir",
+      "dok_id": "HDB191",
+      "designation": "Dir. 2025:91",
+      "title": "En åldersgräns till skydd för barns hälsa och trygghet i digitala miljöer",
+      "date": "2025-10-09",
+      "url": "https://data.riksdagen.se/dokument/HDB191.html",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "sou",
+      "dok_id": "HEB335",
+      "designation": "SOU 2026:35",
+      "title": "En åldersgräns för barns tillgång till sociala medier",
+      "date": "2026-06-02",
+      "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2026/06/sou-202635/",
+      "relevance": "full",
+      "note": null
+    },
+    {
+      "kind": "dir",
+      "dok_id": "HEB1123",
+      "designation": "Dir. 2026:123",
+      "title": "Tilläggsdirektiv till Utredningen om en åldersgräns på sociala medier (S 2025:11)",
+      "date": "2026-10-22",
+      "url": "https://data.riksdagen.se/dokument/HEB1123.html",
+      "relevance": "partial",
+      "note": null
+    },
     {
       "kind": "agreement",
       "source": "samarbetsregeringen-2026",
