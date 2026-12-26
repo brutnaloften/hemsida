@@ -108,10 +108,10 @@ reason recorded for each (approximate; a hand-read of the stance group follows):
 
 The other 47 expired `other_action` promises (210 - 163) are not class `b`. 12 are class `a`
 (checkable with Riksdag evidence; the class-a run found nothing decisive). 5 are class `c` that
-stayed `other_action` after the retype checks. 30 (13 Tidö, 17 manifesto) are not in the classification at all,
+stayed `other_action` after the retype checks. 30 (12 Tidö, 18 manifesto) are not in the classification at all,
 probably because they were retyped or split after it (not checked). 29 of these 30 already have a
-dir, SOU or Ds linked. For all 47
-the missing piece is the government's own act (an uppdrag, a förordning, an agency report), which
+dir, SOU or Ds linked. For the 47, the
+missing piece appears to be (not checked promise by promise) the government's own act (an uppdrag, a förordning, an agency report), which
 is an official source, not reporting.
 
 ### 2.3 Candidates for media, and what each would need
@@ -334,9 +334,10 @@ conservative than PolitiFact, not less.
   `checkVerdictEvidence`.
 - **Legal.** Lowest: no article text stored or shown; the pipeline only reads.
 - **Cost.** Small: for about 300 stuck promises per term, say 5 search results each, 1,500 short
-  judge calls. The Riksdag link runs cost about $0.017 per pair with Sonnet on longer documents. That figure is estimated subscription usage through the local login, not API billing, so treat the estimate below as indicative.
+  judge calls. The Riksdag link runs cost about $0.017 per pair with Sonnet on longer documents.
   (`docs/other-action-promises.md`, 168 pairs for $2.8), so about $25-40 per term plus search fees
-  (check current API pricing). A one-off per term, not a continuous crawl.
+  (check current API pricing). The per-pair figure is estimated subscription usage through the
+  local login, not API billing, so treat the estimate as indicative. A one-off per term, not a continuous crawl.
 - **Gain.** Mostly finds regeringen.se, agency and interpellation documents the Riksdag pipeline
   misses. How many promises it settles is unmeasured; the scope is up to about 289 in 2022-2026 (section 2.3), and the eval measures the hit rate.
 
